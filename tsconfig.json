@@ -17,7 +17,15 @@
     "lib": [
       "es2018",
       "dom"
-    ]
+    ],
+    "paths": {
+      "authentication-lib": [
+        "dist/authentication-lib"
+      ],
+      "authentication-lib/*": [
+        "dist/authentication-lib/*"
+      ]
+    }
   },
   "angularCompilerOptions": {
     "fullTemplateTypeCheck": true,
