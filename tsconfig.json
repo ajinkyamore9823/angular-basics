@@ -1,5 +1,5 @@
 {
-  "compileOnSave": false,
+  "compileOnSave": true,
   "compilerOptions": {
     "baseUrl": "./",
     "outDir": "./dist/out-tsc",
@@ -19,6 +19,9 @@
       "dom"
     ],
     "paths": {
+      "@angular/*": [
+        "../node_modules/@angular/*"
+      ],
       "authentication-lib": [
         "dist/authentication-lib"
       ],
