@@ -27,6 +27,12 @@
       ],
       "authentication-lib/*": [
         "dist/authentication-lib/*"
+      ],
+      "common-lib": [
+        "dist/common-lib"
+      ],
+      "common-lib/*": [
+        "dist/common-lib/*"
       ]
     }
   },
