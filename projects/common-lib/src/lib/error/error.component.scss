@@ -1,0 +1,100 @@
+.main_container {
+    background-color: #FFFFFF;
+    min-height: 550px;
+    height:calc(100vh - 64px);
+}
+.main_container1 {
+    background-color: #FFFFFF;
+    min-height: 300px;
+}
+#error-container-fluid {
+    height: 92vh;
+    background-color: #FFFFFF;
+}
+#error-container {
+    height: auto;
+}
+#error-title {
+    font-size: 20px;
+    font-weight: bold;
+}
+#error-description {
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+#error-description-1 {
+    margin-top: 15px;
+}
+.button-red {
+    background-color: #B91440;
+    border-radius: 4px;
+    height: 40px;
+    width: 115px;
+    color: #FFFFFF;
+    font-size: 18pt 32px 1.5em;
+    box-shadow: 0 2px 4px 0 #D8DDE0;
+    font-weight: bold;
+}
+
+.button-white {
+    background-color: #FFFFFF;
+    border-radius: 4px;
+    color: #2E2E2E;
+    font-family: "Open Sans";
+    font-weight: bold;
+    line-height: 22px;
+    text-align: center;
+    border: 1px solid #D8DDE0;
+    box-shadow: 0 2px 4px 0 #D8DDE0;
+    height: 40px;
+    width: 110px;
+    font-size: 16px;
+    font-weight: bold;
+    outline: none;
+}
+
+// Small devices (landscape phones, 576px and up)
+@media (min-width: 576px) {
+    #error-container {
+        height: 92vh;
+    }
+    .button-red, .button-white {
+        height: 50px;
+        width: 160px;
+    }
+    #error-title {
+        font-size: 24px;
+    }
+    #error-description {
+        font-size: 14px;
+    }
+}
+
+// Medium devices (tablets, 768px and up)
+@media (min-width: 768px) {
+    #error-title {
+        font-size: 30px;
+    }
+    #error-description {
+        font-size: 16px;
+    }
+ }
+
+// Large devices (desktops, 992px and up)
+@media (min-width: 992px) {
+    #error-title {
+        font-size: 48px;
+    }
+    #error-description {
+        font-size: 24px;
+    }
+    #error-description-1 {
+        font-size: 18px;
+    }
+ }
+
+.row-no-margin {
+  margin-left: -40px !important;
+  margin-right: -40px !important;
+}

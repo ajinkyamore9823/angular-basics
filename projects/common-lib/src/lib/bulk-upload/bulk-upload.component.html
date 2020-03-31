@@ -1,0 +1,108 @@
+<div class="modal-content"
+  [ngClass]="modalTitle==='finalRespone' ? 'common-modal-container-height' : 'common-modal-container'">
+  <div [ngClass]="modalTitle==='finalRespone' ? 'row-height' : 'row'">
+    <div class="common-modal-top">
+      <img class="close-icon" src="assets/img/icon/crossBulkUpload.svg" alt="close"
+        (click)="onButtonClick(modalTitle,'close')">
+    </div>
+
+
+    <div style="width: 100%" *ngIf="modalTitle === 'bulkUpload'">
+      <div *ngIf="!files.length" class="col-12 uploadDottedLine" appDrag (files)="filesDropped($event)">
+
+        <div class="imageForBrowse">
+          <img src="assets/img/bulk-upload/JsonFile_Icon.svg" class="imgCenter" alt="succesful-icon"
+            style="max-width: 100%;">
+          <div class="text-wrapper">
+            <div class="drag-your-file-here">Drag your file here </div>
+          </div>
+        </div>
+      </div>
+      <div class="textForBrowse">
+        <input #upload class="uploading" accept=".json" type="file" (change)="onFileChange($event,'upload')" />
+        or
+        <a class="browse" (click)="onLinkClick()"> Browse</a>
+      </div>
+    </div>
+
+    <div style="width: 100%" *ngIf="modalTitle ==='success'">
+      <div class="imageForSuccesful">
+        <img src="assets/img/bulk-upload/succesful.svg" class="imgCenter" alt="succesful-icon" style="max-width: 100%;">
+      </div>
+
+      <div class="textForSuccesful imgCenter">UPLOAD</div>
+      <div style="padding-left: 13px;" class="imgCenter">SUCCESSFUL!</div>
+
+    </div>
+    <div style="width: 100%" *ngIf="modalTitle ==='wrong_file_format'">
+      <div class="imageForSuccesful">
+        <img src="assets/img/bulk-upload/error.svg" class="imgCenter" alt="error-icon" style="max-width: 100%;">
+      </div>
+
+      <div style="padding-top: 10px;" class="textForError">The file is Invalid or not supported.</div>
+      <div style="padding-left: 13px;" class="textForError">
+        Allowed types: .json</div>
+      <div class="imageForRefresh">
+        <img src="assets/img/bulk-upload/refresh.svg" class="imgRefresh" alt="refresh-icon" style="max-width: 100%;"
+          (click)="modalTitle = 'bulkUpload';">
+      </div>
+    </div>
+    <div style="width: 100%" *ngIf="modalTitle ==='wrong_file_format1'">
+      <div class="imageForSuccesful">
+        <img src="assets/img/bulk-upload/error.svg" class="imgCenter" alt="error-icon" style="max-width: 100%;">
+      </div>
+
+      <div style="padding-top: 10px;" class="textForError">Invalid json file.</div>
+      <div class="imageForRefresh">
+        <img src="assets/img/bulk-upload/refresh.svg" class="imgRefresh" alt="refresh-icon" style="max-width: 100%;"
+          (click)="modalTitle = 'bulkUpload'; files = [];">
+      </div>
+    </div>
+
+    <div class="column" style="margin: 41px; min-height: 500px !important;" *ngIf="modalTitle ==='finalRespone'">
+      <mat-accordion>
+        <mat-expansion-panel id="panel-success" *ngIf="filterImportedDevices(modalBody.details).length" [expanded]="true">
+          <mat-expansion-panel-header class="display-success-msg" [collapsedHeight]="'45px'" [expandedHeight]="'45px'">
+            <mat-panel-title class="panel-header-title upload-success">
+              IMPORT SUCCESS
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <div class="sampleDummyLine">
+            <ol>
+              <div style="height: 20px;"></div>
+              <div *ngFor="let device of filterImportedDevices(modalBody.details)">
+                <li>
+                  <div style="padding-left: 25px; padding-top: 10px; padding-bottom: 10px;">
+                    {{device.imei}} imported successfully
+                  </div>
+                </li>
+              </div>
+            </ol> 
+          </div>
+        </mat-expansion-panel>
+        <div style="height: 10px;" *ngIf="filterImportedDevices(modalBody.details).length"></div>
+        <mat-expansion-panel id="panel-error" *ngIf="filterIgnoredDevices(modalBody.details).length" [expanded]="true">
+          <mat-expansion-panel-header class="display-error-msg" [collapsedHeight]="'45px'" [expandedHeight]="'45px'">
+          <mat-panel-title class="panel-header-title upload-failed">
+            IMPORT FAILED
+          </mat-panel-title>
+          </mat-expansion-panel-header>
+          <div class="sampleDummyLine">
+            <ol>
+              <div style="height: 20px;"></div>
+              <div *ngFor="let device of filterIgnoredDevices(modalBody.details)">
+                <li>
+                  <div style="padding-left: 25px; padding-top: 10px; padding-bottom: 10px;">
+                    {{device.reason}}
+                  </div>
+                </li>
+              </div>
+            </ol>
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </div>
+
+
+  </div>
+</div>

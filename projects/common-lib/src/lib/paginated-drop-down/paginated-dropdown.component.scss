@@ -1,0 +1,14 @@
+.mat-form-label {
+    color: #808080;
+    font-family: "Open Sans";
+    font-size: 14px;
+    letter-spacing: 1px;
+    padding-top: 5px;
+}
+::ng-deep .mat-select-panel {
+    max-width: 500px !important;
+}
+
+/* ::ng-deep .mat-select-search-panel {
+    max-height: none;
+} */

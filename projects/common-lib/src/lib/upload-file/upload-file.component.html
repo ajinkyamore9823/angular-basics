@@ -1,0 +1,31 @@
+<div fxLayout="row" fxLayoutAlign="center center" class="upload-container">
+    <div class="upload-col" appDrag (files)="filesDropped($event)" fxLayout="row" fxLayoutAlign="center center" [ngStyle.lt-md]="{'padding.px': 20}">
+
+       <div style="height: 100%">
+                <img src="{{'assets/img/icon/' + fileType + '_icon.svg'}}" alt="succesful-icon">
+       </div>
+        <div *ngIf="!files.length && !uploadingInProgress && !isInvalidFormat" fxLayout="column" fxLayoutAlign="space-between center" class="upload-text">
+                <span >Drag your file here</span>
+                <span> or <a class="browse" (click)="onLinkClick()"><u>Browse</u></a> </span>
+        
+                <input #upload id='upload' class="uploading" accept="{{'.'+fileType}}" type="file" (change)="onFileChange($event,'upload')" />     
+        </div>
+        <div *ngIf="uploadingInProgress" fxLayout="column" fxLayoutAlign="center center" class="upload-text">
+                <span class="upload-text">Uploading... </span> 
+        </div>
+        <div *ngIf="!uploadingInProgress && isInvalidFormat" fxLayout="column" fxLayoutAlign="space-between center" class="upload-text" style="height: 70px;">
+                <span id="errorMsg">Invalid File Format!</span>
+                <span> <img src="assets/img/icon/Refresh.svg" alt="Refresh" (click)="refresh()" style="cursor: pointer"> </span>
+        </div>
+        <div *ngIf="files.length && !uploadingInProgress && !isInvalidFormat" fxLayout="column" fxLayoutAlign="space-between start" class="upload-text" fxLayoutGap='5px'>
+                <span id="successMsg" [innerHtml]="succesMessage"></span>
+                <div fxLayout.xs="column">
+                    <button class="button-dimensions button-text" mat-raised-button (click)="discard()"
+                    type="button" id="cancel-btn">DISCARD</button>
+                    <button class=" button-dimensions button-text" mat-raised-button type="submit" style="margin-left: 7px"
+                             (click)="save()" color="primary">SAVE</button>
+                </div>
+                
+        </div>
+    </div>
+</div>

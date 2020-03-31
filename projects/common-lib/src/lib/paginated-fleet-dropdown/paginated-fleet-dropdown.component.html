@@ -1,0 +1,16 @@
+<mat-form-field #matFormField [floatLabel]="isFormField ? 'auto': 'never'" style="width: 100%;" hideRequiredMarker>
+  <mat-label *ngIf="isFormField">SELECT FLEET *</mat-label>
+  <mat-select [formControl]="fleetCtrl" [(value)]="selectedFleet" (selectionChange)="onFleetChange($event.value)"
+    #singleSelect (click)="openDropDown()" placeholder="SELECT FLEET" disableOptionCentering required>
+    <mat-select-search [formControl]="fleetFilterCtrl" [isLoadingData]="isLoadingDropdown" #matSelectSearch></mat-select-search>
+    <mat-option [title]="fleetObj.companyName" *ngFor="let fleetObj of filteredFleets | async" [value]="fleetObj">
+      {{fleetObj.companyName}}
+    </mat-option>
+    <!-- <mat-option *ngIf="isLoadingDropdown" style="text-align: center; padding-left: 40%;">
+      <mat-spinner [diameter]="25"></mat-spinner>
+    </mat-option> -->
+  </mat-select>
+  <mat-error *ngIf="error" color="warn">
+      Can not be left blank
+  </mat-error>
+</mat-form-field>

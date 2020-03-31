@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 
-import { CommonLibService } from './common-lib.service';
+import { TrimFormFieldService } from './trim-form-field.service';
 
-describe('CommonLibService', () => {
+describe('TrimFormFieldService', () => {
   beforeEach(() => TestBed.configureTestingModule({}));
 
   it('should be created', () => {
-    const service: CommonLibService = TestBed.get(CommonLibService);
+    const service: TrimFormFieldService = TestBed.get(TrimFormFieldService);
     expect(service).toBeTruthy();
   });
 });
