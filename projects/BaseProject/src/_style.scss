@@ -1,0 +1,298 @@
+@import "~bootstrap/scss/functions";
+@import "~bootstrap/scss/variables";
+@import "~bootstrap/scss/mixins";
+@import "~bootstrap/scss/reboot";
+@import "~bootstrap/scss/grid"; // add the grid
+
+.input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0px 1000px white inset;
+    box-shadow: 0 0 0px 1000px white inset;
+}
+
+// Brand Colors
+$color-red: #b91440;
+$color-black: #221815;
+$color-grey: #a0a0a0;
+$color-silver: #d8dde0;
+$color-gold: #e2cb7f;
+
+// Status & Alerts
+$color-error: #f04949;
+$color-succes: #64a973;
+$color-warning: #f5b43e;
+
+.background-color-white {
+    background-color: #ffffff;
+  }
+  // Classes for colors
+  .color-red {
+    color: $color-red;
+  }
+  .color-black {
+    color: $color-black;
+  }
+  .color-grey {
+    color: $color-grey;
+  }
+  .color-silver {
+    color: $color-silver;
+  }
+  .color-gold {
+    color: $color-gold;
+  }
+  .color-error {
+    color: $color-error;
+  }
+  .color-success {
+    color: $color-succes;
+  }
+  .color-warning {
+    color: $color-warning;
+  }
+  
+  // Classes for buttons
+  .button-on-red {
+    background-color: #3da4c2;
+    border-radius: 100px;
+    height: 50px;
+    width: 150px;
+    color: #ffffff;
+    font-size: 18pt 32px 1.5em;
+    text-transform: uppercase;
+  }
+  .button-on-red :hover {
+    border-radius: 100px;
+    height: 50px;
+    width: 150px;
+    background-color: #000000;
+  }
+  .button-on-red :focus {
+    background-color: #b2d4f4;
+  }
+  
+  .button-on-white {
+    background-color: #3da4c2;
+    border-radius: 100px;
+    height: 50px;
+    width: 150px;
+    color: #ffffff;
+    font-size: 16px;
+    font-family: "Open Sans";
+    font-weight: bold;
+    line-height: 22px;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .button-on-white :hover {
+    background-color: #50a0e7;
+  }
+  .button-on-white :focus {
+    background-color: #3da4c2;
+  }
+  
+  .button-white {
+    background-color: #ffffff;
+    border-radius: 100px;
+    height: 50px;
+    width: 150px;
+    color: $color-grey;
+    border: #a0a0a0;
+    font-size: 18pt 32px 1.5em;
+    text-transform: uppercase;
+  }
+  .button-white :hover {
+    //background-color: #f6f6f6;
+  }
+  .button-white :focus {
+    background-color: #ffffff;
+  }
+  
+  .button-inactive {
+    background-color: #b2d4f4;
+    color: #ffffff;
+    font-size: 18pt 32px 1.5em;
+    text-transform: uppercase;
+  }
+  
+  .error-message {
+    color: #337441;
+    background-color: #ffe6e6;
+    border: #f0c5c5;
+  }
+  
+  .success-message {
+    color: #337441;
+    background-color: #e6f6e9;
+    border: #c3e8ca;
+  }
+  .warning-message {
+    color: #a47116;
+    background-color: #fef2db;
+    border: #f1e0c1;
+  }
+  .mat-button-toggle-label-content{
+      line-height: 20px !important;
+  }
+  
+  button {
+    outline: none;
+  }
+  
+  mat-button-toggle-group {
+    width: 100%;
+  }
+  
+  mat-button-toggle {
+    flex: 1 1 100%;
+    box-sizing: border-box;
+    align-items: center;
+    flex-direction: row;
+    display: flex;
+  }
+  
+  //////////// Scrollbar Styling //////////////////
+  
+  /* width */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  /* Track */
+  ::-webkit-scrollbar-track {
+    // box-shadow: inset 0 0 5px grey;
+    border-radius: 4px;
+  }
+  
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background-color: #D8DDE0;
+    border-radius: 4px;
+  }
+  
+  /* Handle on hover */
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(147, 148, 148);
+  }
+  
+  .scroller {
+    overflow-y: scroll;
+    scrollbar-color: #D8DDE0 rgb(147, 148, 148);
+    scrollbar-width: 8px;
+    scrollbar-width: thin;
+  }
+  ////// Scrollbar styling ends //////////////
+  
+  // css for tooltip start
+  .tooltip.bottom .tooltip-arrow {
+    border-bottom-color: #ffffff !important;
+  }
+  
+  .tooltip-inner {
+    background-color: #ffffff !important;
+    height: 140px;
+    width: 186.6px;
+    border-radius: 4px;
+    box-shadow: 0px 1px 4px 0 rgba(0, 0, 0, 0.2);
+    padding: 1rem 0.5rem !important;
+  }
+  .bs-tooltip-auto[x-placement^="bottom"] .arrow::before,
+  .bs-tooltip-bottom .arrow::before {
+    border-bottom-color: #ffffff !important;
+  }
+  .tooltip.show{
+    opacity: 1;
+  }
+  
+  .password-rules {
+    margin-top: 5px;
+    height: 2.44%;
+    width: 8.4%;
+    color: #64a973;
+    font-family: "Open Sans";
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 22px;
+    text-align: center;
+  }
+  
+  .password-tooltip-text {
+    color: #2e2e2e;
+    font-family: "Open Sans";
+    font-size: 12px;
+    line-height: 22px;
+    text-align: center;
+    height: 17.89%;
+  }
+  // css for tooltip end
+  
+  //Mat dropdown - Select option css 
+  .cdk-global-overlay-wrapper,
+  .cdk-overlay-container {
+    z-index: 99999 !important;
+  }
+  
+  .mat-select-panel {
+    margin-top: 35px;
+    /*height: 170px;*/
+  }
+  
+  // css for mat select end
+  
+  
+  //// Class for selection disable
+  
+  .select-disable {
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select:none;
+    user-select:none;
+    -o-user-select:none;
+  
+  }
+  
+  
+  // css for toast message begin
+  
+  .snackbar-success {
+    background-color: $color-succes;
+    font-weight:bold;
+    color: $color-silver;
+  }
+  .snackbar-warn {
+    background-color: $color-warning;
+    font-weight:bold;
+    color: $color-silver;
+  }
+  .snackbar-error {
+    background-color: $color-error;
+    font-weight: bold;
+    color: $color-silver;
+  }
+  
+  // css for toast message end
+  
+  //css to remove up down arrow for input type number
+  
+  // input[type=number]::-webkit-inner-spin-button,
+  // input[type=number]::-webkit-outer-spin-button {
+  //     -webkit-appearance: none;
+  //     -moz-appearance: none;
+  //     appearance: none;
+  //     margin: 0;
+  // }
+  
+  /* Profile Menu */
+  .mat-menu-item {
+    font-size: 14px;
+    min-width: 200px;
+  }
+  
+  mat-form-field .mat-form-field {
+    &-underline {
+      position: static;
+    }
+    &-subscript-wrapper {
+      position: static;
+    }
+  }
