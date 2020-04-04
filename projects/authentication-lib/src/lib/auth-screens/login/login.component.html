@@ -1,0 +1,43 @@
+<div class="login">
+    <div *ngIf="errorMessage" class="alert alert-danger mb-5 center">{{errorMessage}}</div>
+
+    <div class="center">
+        <h2 class="login-header">Sign in to {{localStorageService.getItem('portalName')}} Portal</h2>
+
+        <span id="login-header-subtitle">Please enter your credentials to proceed</span>
+        <div style="height: 40px;"></div>
+
+        <form [formGroup]="loginForm" class="login-form" (ngSubmit)="login()">
+            <mat-form-field class="mb-1 input-control">
+                <input matInput type="text" placeholder="USERNAME" formControlName="username" autocomplete="on" name="username" >
+                <mat-icon [inline]="true"
+                    *ngIf="errorHandlingService.getErrorMsgsForFields(loginForm.get('username')).hasError" matSuffix
+                    color="warn">error_outline</mat-icon>
+                <mat-error *ngIf="errorHandlingService.getErrorMsgsForFields(loginForm.get('username')).hasError" color="warn">
+                    {{ errorHandlingService.getErrorMsgsForFields(loginForm.get('username')).getErrorMsg }}
+                </mat-error>
+            </mat-form-field>
+
+            <mat-form-field class="input-control">
+                <input matInput type="password" placeholder="PASSWORD" formControlName="password"
+                    [type]="hide ? 'password' : 'text'">
+                <button class="mr-2" type="button" mat-icon-button matSuffix (click)="hide = !hide"
+                    [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
+                    <mat-icon class="eye-grey">{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+                </button>
+                <mat-error *ngIf="errorHandlingService.getErrorMsgsForFields(loginForm.get('password')).hasError" color="warn">
+                    {{ errorHandlingService.getErrorMsgsForFields(loginForm.get('password')).getErrorMsg }}
+                </mat-error>
+
+            </mat-form-field>
+            <br><br>
+            <p>
+                <button id="login-submit" mat-raised-button class="submit-button" type="submit" color="primary" [disabled]="isLoading"><span id="signin-span">SIGN
+                        IN </span><span id="loader-signin"><mat-spinner *ngIf="isLoading" diameter=20></mat-spinner></span></button>
+            </p>
+
+
+            <a id="forgot" (click)="forgotPassword()" [ngClass]="{'disabled': isLoading}">Forgot Password?</a>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,146 @@
+@import '../mat-input.scss';
+
+.login {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 360px;
+    margin: 16px auto;
+    font-size: 16px;
+}
+
+.center {
+    margin: auto;
+    position: relative;
+    width: 360px;
+    max-width:360px;
+}
+
+.login-header {
+    color: #fff;
+    font-family: "Open Sans";
+    font-size: 30px;
+    font-weight: 300;
+    line-height: 56px;
+    text-align: left;
+    margin-bottom: 0px;
+}
+
+#login-header-subtitle {
+    color: #FFF;
+    font-family: "Open Sans";
+    font-size: 14px;
+    line-height: 19px;
+    text-align: left;
+}
+
+mat-form-field {
+    width: 100%;
+    line-height: 20px;
+}
+
+mat-error {
+    text-align: right;
+}
+
+mat-spinner {
+    z-index: 100;
+    position: relative;
+    overflow: show;
+    margin: auto;
+    top: 0;
+    right: 50%;
+    bottom: 0;
+    left: 0;
+    display: inline;
+    align-self: flex-end;
+    justify-self: flex-end;
+}
+
+:host::ng-deep #login-submit .mat-button-wrapper {
+    width: 100%;
+    flex-basis: 100%;
+    color: #FFFFFF;
+    font-family: "Open Sans";
+    font-weight: 600;
+    letter-spacing: 1.05px;
+    outline: none;
+    display: inline-flex;
+    justify-content: space-between;
+}
+
+:host::ng-deep .mat-form-field-empty.mat-form-field-label {
+    font-size: 14px;
+}
+
+.mat-flat-button {
+    width: 100%;
+    outline: none;
+}
+
+a#forgot {
+    float: right;
+    height: 19px;
+    color: #fff;
+    font-family: "Open Sans";
+    font-size: 14px;
+    font-style: italic;
+    line-height: 19px;
+    font-weight: bold;
+    text-align: right;
+    padding-top: 5px;
+    cursor: pointer;
+}
+
+.submit-button {
+    width: 100%;
+    color: #FFFFFF;
+    font-family: "Open Sans";
+    font-weight: 600;
+    letter-spacing: 1.05px;
+    outline: none;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.eye-grey {
+    color: #FFF;
+}
+
+.disabled {
+    color:gray;
+    cursor: not-allowed;
+    opacity: 0.5;
+    text-decoration: none;
+    pointer-events: none;
+}
+
+span#signin-span {
+    display: inline-flex;
+    justify-content: center;
+    flex-basis: 100%;
+}
+
+span#loader-signin {
+    display: inline-flex;
+    justify-content: flex-end;
+    flex-basis: 5%;
+}
+
+@media (max-width:575px) {
+    .login-header {
+
+        font-family: "Open Sans";
+        font-size: 6vw;
+        font-weight: 300;
+        line-height: 32px;
+    }
+
+    #login-header-subtitle {
+
+        font-family: "Open Sans";
+        font-size: 2.9vw;
+        line-height: 22px;
+        text-align: center;
+    }
+}
+

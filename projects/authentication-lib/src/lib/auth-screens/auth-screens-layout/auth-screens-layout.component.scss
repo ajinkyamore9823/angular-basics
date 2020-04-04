@@ -1,0 +1,57 @@
+#main-content {
+    height: 100vh;
+    display: flex;
+    background-color: #322C2C;
+
+    min-height: 520px;
+}
+
+#left-container {
+    //background-image: url('/assets/img/brand/login_illustration.svg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    //flex-basis: 55%;
+    width: calc(100vw - 456px);
+}
+
+video {
+  // width:305px;
+  // height:160px;
+  object-fit: fill;
+  margin-top: 5px;
+  height: calc(100% - 10px);
+  width: 100%;
+  background:transparent url('/assets/img/brand/login_illustration.png') no-repeat 0 0;
+  -webkit-background-size:cover;
+  -moz-background-size:cover;
+  -o-background-size:cover;
+  background-size:cover;
+}
+
+#right-container {
+    // background-color: #FFFFFF;
+    //flex-basis: 400px;
+    width: 456px;
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    justify-content: center;
+}
+
+#logo {
+    width:100px;
+    height: 25px;
+    display: block;
+    margin: 20px 0 0 40px;
+}
+
+@media (max-width: 575px) {
+    #left-container {
+        display: none;
+    }
+
+    #right-container {
+        flex-basis: 100%;
+    }
+}
+
