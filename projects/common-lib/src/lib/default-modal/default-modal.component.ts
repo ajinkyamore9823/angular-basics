@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { BsModalService, BsModalRef } from 'ngx-bootstrap';
 import { ErrorHandlingService } from '../services/error-handling.service';
-import { VehicleListItem, FleetvehicleService } from 'api-lib';
+//import { VehicleListItem, FleetvehicleService } from 'api-lib';
 import { Type } from '../models/config-parameters.model';
 import { map } from 'rxjs/operators';
 import { of, Observable, Subscription } from 'rxjs';
@@ -17,13 +17,15 @@ import { of, Observable, Subscription } from 'rxjs';
 A common Web-component wrapper for popups used in all portals.
 */
 export class DefaultModalComponent implements OnInit, OnDestroy {
-
+  // TODO: do something about it. where this component is used and why.
+  // if it using api-lib service than it should be not in common-lib
+  
   modalTitle: string;
   modalBody: string;
   type: string;
   icon: string;
   objectOfView;
-  listContent: VehicleListItem[];
+  listContent: any[];
   selectedValue: string | any;
   previousSelectedValue: string | any;
   queryString: string;
