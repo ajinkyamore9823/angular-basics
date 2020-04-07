@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { DefaultModalComponent } from './default-modal/default-modal.component';
+//import { DefaultModalComponent } from './default-modal/default-modal.component';
 import { ModalModule, BsModalRef } from 'ngx-bootstrap';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DefaultModalDirectiveComponent, DefaultModalSelectorComponent } from './default-modal-directive/default-modal-directive.component';
@@ -23,8 +23,8 @@ import { TextOnlyDirective } from './custom-directives/text-only.directive';
 import { FocusDirective } from './custom-directives/focus.directive';
 import { BulkUploadComponent } from './bulk-upload/bulk-upload.component';
 import { DragDropDirective } from './custom-directives/drag-drop.directive';
-import { PaginatedFleetDropdownComponent } from './paginated-fleet-dropdown/paginated-fleet-dropdown.component';
-import { MatSelectSearchModule } from './paginated-fleet-dropdown/mat-select-search/mat-select-search.module';
+//import { PaginatedFleetDropdownComponent } from './paginated-fleet-dropdown/paginated-fleet-dropdown.component';
+//import { MatSelectSearchModule } from './paginated-fleet-dropdown/mat-select-search/mat-select-search.module';
 import { NgxPermissionsModule } from 'ngx-permissions';
 import { CustomToolTipComponent } from './custom-tool-tip/custom-tool-tip.component';
 import { ToolTipRendererDirective } from './custom-directives/tool-tip-renderer.directive';
@@ -38,10 +38,11 @@ import { UploadFileComponent } from './upload-file/upload-file.component';
 import { AngularResizedEventModule } from 'angular-resize-event';
 import { DataTableComponent } from './data-table/data-table.component';
 import { DataTablesModule } from 'angular-datatables';
+import { MatSelectSearchModule } from './paginated-drop-down/mat-select-search/mat-select-search.module';
 
 @NgModule({
   declarations: [
-    DefaultModalComponent,
+    //DefaultModalComponent,
     DefaultModalDirectiveComponent,
     DefaultModalSelectorComponent,
     ErrorComponent,
@@ -70,7 +71,7 @@ import { DataTablesModule } from 'angular-datatables';
     TextWithDashlineDirective,
     NumberOnlyDirective,
     PaginatedDropdownComponent,
-    PaginatedFleetDropdownComponent,
+    //PaginatedFleetDropdownComponent,
     DataTableComponent,
     UploadFileComponent
   ],
@@ -87,7 +88,7 @@ import { DataTablesModule } from 'angular-datatables';
     AngularResizedEventModule
   ],
   exports: [
-    DefaultModalComponent,
+    //DefaultModalComponent,
     DefaultModalDirectiveComponent,
     DefaultModalSelectorComponent,
     ErrorComponent,
@@ -113,11 +114,11 @@ import { DataTablesModule } from 'angular-datatables';
     TextWithDashlineDirective,
     NumberOnlyDirective,
     PaginatedDropdownComponent,
-    PaginatedFleetDropdownComponent,
+    //PaginatedFleetDropdownComponent,
     DataTableComponent,
     UploadFileComponent
   ],
-  entryComponents: [DefaultModalComponent, DefaultModalDirectiveComponent, BulkUploadComponent, CustomToolTipComponent],
+  entryComponents: [/*DefaultModalComponent,*/ DefaultModalDirectiveComponent, BulkUploadComponent, CustomToolTipComponent],
   providers: [BsModalRef]
 })
 

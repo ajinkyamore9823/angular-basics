@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { LayoutComponent } from './layout/layout.component';
 import { RouterModule } from '@angular/router';
 import { ScreensModule } from '../screens/screens.module';
-import { PolicyLibModule } from 'policy-lib';
 import { TabsModule } from 'ngx-bootstrap/tabs';
 import { SharedMaterialLibModule } from 'shared-material-lib';
 import { AuthenticationGuard } from 'authentication-lib';

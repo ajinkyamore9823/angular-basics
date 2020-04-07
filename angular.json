@@ -74,7 +74,7 @@
               "node_modules/jquery/dist/jquery.js",
               "node_modules/datatables.net/js/jquery.dataTables.js",
               "node_modules/datatables.net-responsive/js/dataTables.responsive.js",
-              "projects/FleetPortal/src/assets/js/highstocks.js"
+              "projects/BaseProject/src/assets/js/highstocks.js"
             ]
           },
           "configurations": {
@@ -149,7 +149,7 @@
               "node_modules/jquery/dist/jquery.js",
               "node_modules/datatables.net/js/jquery.dataTables.js",
               "node_modules/datatables.net-responsive/js/dataTables.responsive.js",
-              "projects/FleetPortal/src/assets/js/highstocks.js"
+              "projects/BaseProject/src/assets/js/highstocks.js"
             ]
           }
         },
@@ -246,6 +246,76 @@
             "tsConfig": [
               "projects/api-lib/tsconfig.lib.json",
               "projects/api-lib/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "SharedMaterialLib": {
+      "projectType": "library",
+      "root": "projects/shared-material-lib",
+      "sourceRoot": "projects/shared-material-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/shared-material-lib/tsconfig.lib.json",
+            "project": "projects/shared-material-lib/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/shared-material-lib/src/test.ts",
+            "tsConfig": "projects/shared-material-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/shared-material-lib/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/shared-material-lib/tsconfig.lib.json",
+              "projects/shared-material-lib/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "AccessControlLib": {
+      "projectType": "library",
+      "root": "projects/access-control-lib",
+      "sourceRoot": "projects/access-control-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/access-control-lib/tsconfig.lib.json",
+            "project": "projects/access-control-lib/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/access-control-lib/src/test.ts",
+            "tsConfig": "projects/access-control-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/access-control-lib/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/access-control-lib/tsconfig.lib.json",
+              "projects/access-control-lib/tsconfig.spec.json"
             ],
             "exclude": [
               "**/node_modules/**"

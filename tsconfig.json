@@ -22,6 +22,12 @@
       "@angular/*": [
         "../node_modules/@angular/*"
       ],
+      "shared-material-lib": [
+        "dist/shared-material-lib"
+      ],
+      "shared-material-lib/*": [
+        "dist/shared-material-lib/*"
+      ],
       "authentication-lib": [
         "dist/authentication-lib"
       ],
@@ -33,6 +39,18 @@
       ],
       "common-lib/*": [
         "dist/common-lib/*"
+      ],
+      "api-lib": [
+        "dist/api-lib"
+      ],
+      "api-lib/*": [
+        "dist/api-lib/*"
+      ],
+      "access-control-lib": [
+        "dist/access-control-lib"
+      ],
+      "access-control-lib/*": [
+        "dist/access-control-lib/*"
       ]
     }
   },
