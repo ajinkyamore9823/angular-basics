@@ -1,9 +1,15 @@
 <div style="margin: 0" id="main-content">
-    <div id="left-container">
+    <div id="left-container" fxLayoutAlign="center center">
+        <!-- TODO: need a image or resource -->
         <!-- <img id="logo" src="assets/img/brand/logo_login.svg" alt="pioneer logo"> -->
-        <video id="login-animation" poster="assets/img/brand/Pioneer_Login_Frame1.png" autoplay loop muted>
+        <!-- <video id="login-animation" poster="assets/img/brand/Pioneer_Login_Frame1.png" autoplay loop muted>
           <source src="/assets/img/brand/login_animation.mp4" type="video/mp4">
-        </video>
+        </video> -->
+        <div fxLayout="column" fxLayoutAlign="space-between center" fxFlex="80%">
+            <div class="welcome" style="margin-bottom: 52px">WELCOME TO</div>
+            <div style="margin-bottom: 70px"><img src="assets/authentication-assets/img/KPIT-logo.svg" alt="KPIT-logo" width="354px" height="105px"></div>
+            <div class="mobility">MOBILITY AND FLEET PLATFORM</div>
+        </div>
     </div>
     <div id="right-container">
         <router-outlet></router-outlet>

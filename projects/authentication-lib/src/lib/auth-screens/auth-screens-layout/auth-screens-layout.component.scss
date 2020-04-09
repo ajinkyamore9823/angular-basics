@@ -1,17 +1,19 @@
 #main-content {
     height: 100vh;
     display: flex;
-    background-color: #322C2C;
-
     min-height: 520px;
+    background-image: url('/assets/authentication-assets/img/auth-screen-background.png');
+    background-repeat: no-repeat;
+    background-size: cover;
 }
 
 #left-container {
     //background-image: url('/assets/img/brand/login_illustration.svg');
-    background-repeat: no-repeat;
-    background-size: cover;
+    //background-repeat: no-repeat;
+    //background-size: cover;
     //flex-basis: 55%;
-    width: calc(100vw - 456px);
+    width: calc(100vw - 610px);
+    color: var(--primary-default-contrast);
 }
 
 video {
@@ -31,7 +33,7 @@ video {
 #right-container {
     // background-color: #FFFFFF;
     //flex-basis: 400px;
-    width: 456px;
+    width: 610px;
     display: flex;
     flex-direction: column;
     align-content: center;
@@ -45,6 +47,18 @@ video {
     margin: 20px 0 0 40px;
 }
 
+.welcome {
+    font-size: 36px;
+    letter-spacing: 1.5px;
+    line-height: 42px;
+}
+
+.mobility {
+    font-size: 50px;
+    letter-spacing: 2.08px;
+    line-height: 68px;
+    text-align: center;
+}
 @media (max-width: 575px) {
     #left-container {
         display: none;

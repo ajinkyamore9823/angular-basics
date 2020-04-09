@@ -12,11 +12,12 @@ export class AuthScreensLayoutComponent implements AfterViewInit {
   constructor() {}
 
   ngAfterViewInit() {
-    this.videoElement = document.getElementById('login-animation') as HTMLVideoElement;
-    this.videoElement.onloadeddata = () => {
-      this.videoElement.muted = true;
-      this.videoElement.play();
-    };
+    // TODO:
+    // this.videoElement = document.getElementById('login-animation') as HTMLVideoElement;
+    // this.videoElement.onloadeddata = () => {
+    //   this.videoElement.muted = true;
+    //   this.videoElement.play();
+    // };
   }
 
 }

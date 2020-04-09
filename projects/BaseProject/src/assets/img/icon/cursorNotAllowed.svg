@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="37px" viewBox="0 0 24 37" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 61.2 (89653) - https://sketch.com -->
+    <title>Cursor/Not-allowed</title>
+    <desc>Created with Sketch.</desc>
+    <defs>
+        <filter x="-27.0%" y="-16.4%" width="154.0%" height="132.7%" filterUnits="objectBoundingBox" id="filter-1">
+            <feOffset dx="0" dy="1" in="SourceAlpha" result="shadowOffsetOuter1"></feOffset>
+            <feGaussianBlur stdDeviation="0.9" in="shadowOffsetOuter1" result="shadowBlurOuter1"></feGaussianBlur>
+            <feColorMatrix values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.65 0" type="matrix" in="shadowBlurOuter1" result="shadowMatrixOuter1"></feColorMatrix>
+            <feMerge>
+                <feMergeNode in="shadowMatrixOuter1"></feMergeNode>
+                <feMergeNode in="SourceGraphic"></feMergeNode>
+            </feMerge>
+        </filter>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="linearGradient-2">
+            <stop stop-color="#F1F1F1" offset="0%"></stop>
+            <stop stop-color="#D6D6D6" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Cursors" transform="translate(-159.000000, -11.000000)">
+            <g id="Move" transform="translate(10.000000, 10.000000)">
+                <g id="Cursor/Circle/Not-allowed" transform="translate(147.000000, 0.000000)">
+                    <g id="notallowed" filter="url(#filter-1)" transform="translate(4.000000, 2.000000)">
+                        <g id="circle" transform="translate(0.000000, 13.000000)">
+                            <path d="M10,0.5 C4.75329488,0.5 0.5,4.75329488 0.5,10 C0.5,15.2467051 4.75329488,19.5 10,19.5 C15.2467051,19.5 19.5,15.2467051 19.5,10 C19.4944883,4.75557961 15.2444204,0.505511744 10,0.5 L10,0.5 Z M6.61,4.5 C7.62418044,3.85605488 8.79869434,3.5095906 10,3.5 C13.5875675,3.50550664 16.4944934,6.41243253 16.5,10 C16.4904094,11.2013057 16.1439451,12.3758196 15.5,13.39 L6.61,4.5 Z M10,16.5 C6.41243253,16.4944934 3.50550664,13.5875675 3.5,10 C3.50395994,8.78848054 3.85064774,7.60280826 4.5,6.58 L13.44,15.52 C12.4171917,16.1693523 11.2315195,16.5160401 10.02,16.52 L10,16.5 Z" id="circle-border" fill="#FFFFFF" fill-rule="nonzero"></path>
+                            <path d="M1,10 C1,14.97 5.03,19 10,19 C14.97,19 19,14.97 19,10 C19,5.029 14.97,1 10,1 C5.03,1 1,5.029 1,10 L1,10 Z M5.826,4.39 C6.993,3.521 8.434,3 10,3 C13.866,3 17,6.134 17,10 C17,11.567 16.48,13.008 15.61,14.174 L5.826,4.39 Z M3,10 C3,8.422 3.529,6.971 4.409,5.801 L14.199,15.591 C13.028,16.472 11.577,17 10,17 C6.134,17 3,13.866 3,10 L3,10 Z" fill="url(#linearGradient-2)"></path>
+                        </g>
+                        <g id="arrow">
+                            <polygon id="arrow-border" fill="#FFFFFF" points="0 16.5 0 0.5 11.6000004 12.1081174 4.55353306 12.1081174 4.40241581 12.2320012"></polygon>
+                            <polygon fill="#000000" points="1 2.79999995 1 13.9999998 3.969 11.1309258 4.129 10.9917767 9.165 11"></polygon>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>
