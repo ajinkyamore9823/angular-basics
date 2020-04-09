@@ -31,6 +31,7 @@ export class ForgotPasswordComponent implements OnDestroy {
   constructor(private authService: AuthenticationService, public router: Router , location: Location,
               public errorHandlingService: ErrorHandlingService) {
     this.initForm();
+    // TODO: donot understand, do we need this
     this.locationSubscription = location.subscribe(() => {
       if (this.isUsernameSubmitted) {
         history.go(1);
@@ -75,10 +76,12 @@ export class ForgotPasswordComponent implements OnDestroy {
   }
 
   forgotPassword() { // forgot password called after submitting username
-    if (this.usernameSubmitFormControls.username.invalid) {
+    if (this.usernameSubmitForm.invalid) {
+      this.usernameSubmitForm.markAllAsTouched();
       return;
     }
     this.isLoading = true;
+    // TODO: 
     this.authService.forgotPassword(this.usernameSubmitFormControls.username.value.replace(/ /g, ''))
       .then((response: any) => {
         if (response.CodeDeliveryDetails && response.CodeDeliveryDetails.Destination) {
@@ -108,6 +111,7 @@ export class ForgotPasswordComponent implements OnDestroy {
       return;
     }
     this.isLoading = true;
+    // TODO:
     this.authService.forgotPasswordSubmit(this.usernameSubmitFormControls.username.value.replace(/ /g, ''),
       this.formControls.verificationCode.value,
       this.passwordFormControls.password.value)

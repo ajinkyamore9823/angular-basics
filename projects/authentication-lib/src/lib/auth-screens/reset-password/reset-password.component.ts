@@ -20,13 +20,23 @@ export class ResetPasswordComponent {
   errMessage = '';
   matcher = new CustomErrorStateMatcher();
   confirmValidPasswordMatcher = new ConfirmValidPasswordMatcher();
+  email = null;
 
   constructor(private authService: AuthenticationService, private router: Router,
               public errorHandlingService: ErrorHandlingService) {
     this.initForm();
-    if (!this.authService.resetPasswordRequired) {
-      this.router.navigate(['screens']);
-    }
+    // TODO: below code is to check that no one can access the comp other than
+    // first login but in are case we will be redirecting this screen from top menu
+
+    // if (!this.authService.resetPasswordRequired) {
+    //   this.router.navigate(['screens']);
+    // }
+    this.authService.authState.subscribe((currentAuthState) => {
+      this.email = currentAuthState.email;
+    }, (error) => {
+      console.log(error);
+      this.email = '';
+    });
   }
 
   initForm() {
@@ -53,9 +63,11 @@ export class ResetPasswordComponent {
 
   confirmLogin() { // calling after submitting reset Password Form
     if (this.resetPasswordForm.invalid) {
+      this.resetPasswordForm.markAllAsTouched();
       return;
     }
     this.isLoading = true;
+    // TODO:
     this.authService.completeNewPassword(this.passwordFormControls.password.value)
                             .then(() => {
                               this.errMessage = '';
