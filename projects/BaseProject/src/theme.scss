@@ -3,23 +3,27 @@
 :root {
   /* Colors */
   --foreground-default: #3A3B3F;
-  // --foreground-secondary:
+  --primary-default-contrast: #ffffff;
   // --foreground-tertiary: 
   // --foreground-quaternary:
   // --foreground-light:
 
   --background-default: #EEE;
+  --background-error: #FDDBDA;
+  --background-success: #DCF6ED;
   // --background-secondary:
   // --background-tertiary:
   // --background-light:
 
-  --primary-default: #1A237E;
-  //--primary-dark: 
-  --primary-light: #3F51B5;
+  --primary-default: #3F51B5;
+  --primary-dark: #1A237E;
+  //--primary-light:  ;
+  --neutral-default: #081422;
 
   --error-default: #DE350B;
   // --error-dark:
   // --error-light:
+  --success-default: #4EAF86;
 
   /* Shadows */
   //--background-tertiary-shadow:
