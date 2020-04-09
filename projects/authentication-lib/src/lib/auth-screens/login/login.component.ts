@@ -38,6 +38,7 @@ export class LoginComponent implements OnInit {
 
   login() { // calling login on Form Submit Button
     if (this.loginForm.invalid) {
+      this.loginForm.markAllAsTouched();
       return;
     }
     this.isLoading = true;

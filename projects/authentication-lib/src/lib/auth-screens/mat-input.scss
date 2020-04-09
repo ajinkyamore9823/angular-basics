@@ -1,11 +1,11 @@
 :host::ng-deep .login-form .mat-form-field-underline, :host::ng-deep .login-form .mat-form-field-ripple :not(:focus) {
-    background-color: white !important;
+    background-color: var(--primary-default) !important;
   }
   
   
   :host::ng-deep .login-form mat-label, :host::ng-deep .login-form .mat-form-field-label, :host::ng-deep .login-form .mat-input-element, :host::ng-deep .login-form .mat-input-element::placeholder{
   
-    color: white !important;
+    color: var(--primary-default) !important;
   }
   
   // ::ng-deep .mat-error  {
@@ -29,5 +29,5 @@
   input:-webkit-autofill:focus, 
   input:-webkit-autofill:active  {
       -webkit-box-shadow: 0 0 0 30px #322C2C inset !important;
-      -webkit-text-fill-color: #FFFFFF !important;
+      -webkit-text-fill-color: var(--primary-default)!important;
   }
