@@ -3,11 +3,16 @@ import { Configuration } from './configuration';
 import { HttpClient } from '@angular/common/http';
 
 
+import { AccountResourceService } from './api/accountResource.service';
+import { UserResourceService } from './api/userResource.service';
+
 @NgModule({
   imports:      [],
   declarations: [],
   exports:      [],
-  providers: [] // add api services here.
+  providers: [
+    AccountResourceService,
+    UserResourceService ]
 })
 export class ApiModule {
     public static forRoot(configurationFactory: () => Configuration): ModuleWithProviders {

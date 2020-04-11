@@ -1,1 +1,5 @@
-export const fake = []; // jsut add random fake export so that model.ts can be imported in index.ts
+export * from './authenticationVM';
+export * from './loginSession';
+export * from './registerRespVM';
+export * from './user';
+export * from './userDTO';
