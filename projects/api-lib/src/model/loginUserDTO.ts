@@ -9,11 +9,10 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
-import { User } from './user';
 
 
-export interface LoginSession { 
-    user: User;
+export interface LoginUserDTO { 
+    login?: string;
     password?: string;
     refreshToken?: string;
 }

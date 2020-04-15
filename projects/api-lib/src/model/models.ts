@@ -1,5 +1,6 @@
+export * from './accessTokenResponse';
 export * from './authenticationVM';
-export * from './loginSession';
+export * from './loginUserDTO';
 export * from './registerRespVM';
 export * from './user';
 export * from './userDTO';

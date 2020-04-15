@@ -16,10 +16,11 @@ import { HttpClient, HttpHeaders, HttpParams,
          HttpResponse, HttpEvent }                           from '@angular/common/http';
 import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
-import { Observable }                                        from 'rxjs/Observable';
+import { Observable }                                        from 'rxjs';
 
+import { AccessTokenResponse } from '../model/accessTokenResponse';
 import { AuthenticationVM } from '../model/authenticationVM';
-import { LoginSession } from '../model/loginSession';
+import { LoginUserDTO } from '../model/loginUserDTO';
 import { RegisterRespVM } from '../model/registerRespVM';
 import { User } from '../model/user';
 import { UserDTO } from '../model/userDTO';
@@ -366,6 +367,53 @@ export class AccountResourceService {
     }
 
     /**
+     * getTokenByRefreshToken
+     * 
+     * @param userLogin userLogin
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getTokenByRefreshTokenUsingPOST(userLogin: LoginUserDTO, observe?: 'body', reportProgress?: boolean): Observable<AccessTokenResponse>;
+    public getTokenByRefreshTokenUsingPOST(userLogin: LoginUserDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<AccessTokenResponse>>;
+    public getTokenByRefreshTokenUsingPOST(userLogin: LoginUserDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<AccessTokenResponse>>;
+    public getTokenByRefreshTokenUsingPOST(userLogin: LoginUserDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (userLogin === null || userLogin === undefined) {
+            throw new Error('Required parameter userLogin was null or undefined when calling getTokenByRefreshTokenUsingPOST.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<AccessTokenResponse>(`${this.basePath}/api/v1/profile/account/user/refresh-login`,
+            userLogin,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * registerAccount
      * 
      * @param authenticationVM authenticationVM
@@ -555,17 +603,17 @@ export class AccountResourceService {
     /**
      * userLogin
      * 
-     * @param loginSession loginSession
+     * @param userLogin userLogin
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public userLoginUsingPOST(loginSession: LoginSession, observe?: 'body', reportProgress?: boolean): Observable<string>;
-    public userLoginUsingPOST(loginSession: LoginSession, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<string>>;
-    public userLoginUsingPOST(loginSession: LoginSession, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<string>>;
-    public userLoginUsingPOST(loginSession: LoginSession, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public userLoginUsingPOST(userLogin: LoginUserDTO, observe?: 'body', reportProgress?: boolean): Observable<AccessTokenResponse>;
+    public userLoginUsingPOST(userLogin: LoginUserDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<AccessTokenResponse>>;
+    public userLoginUsingPOST(userLogin: LoginUserDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<AccessTokenResponse>>;
+    public userLoginUsingPOST(userLogin: LoginUserDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
-        if (loginSession === null || loginSession === undefined) {
-            throw new Error('Required parameter loginSession was null or undefined when calling userLoginUsingPOST.');
+        if (userLogin === null || userLogin === undefined) {
+            throw new Error('Required parameter userLogin was null or undefined when calling userLoginUsingPOST.');
         }
 
         let headers = this.defaultHeaders;
@@ -588,8 +636,8 @@ export class AccountResourceService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.post<string>(`${this.basePath}/api/v1/profile/account/user/login`,
-            loginSession,
+        return this.httpClient.post<AccessTokenResponse>(`${this.basePath}/api/v1/profile/account/user/login`,
+            userLogin,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
