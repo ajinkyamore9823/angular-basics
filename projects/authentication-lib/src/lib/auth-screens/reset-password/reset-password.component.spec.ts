@@ -97,7 +97,7 @@ describe('ResetPasswordComponent', () => {
     component.resetPasswordForm.patchValue(user);
     expect(component.resetPasswordForm.valid).toBeTruthy();
     const form = debugEl.query(By.css('.reset-password-form'));
-    const submitSpy = spyOn(authService, 'completeNewPassword').and.returnValue(Promise.resolve({}));
+    const submitSpy = spyOn(authService, 'completeNewPassword').and.returnValue(Promise.resolve());
 
     form.triggerEventHandler('ngSubmit', null);
     fixture.detectChanges();

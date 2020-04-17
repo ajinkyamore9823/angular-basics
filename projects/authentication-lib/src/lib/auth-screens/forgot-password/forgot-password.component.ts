@@ -47,8 +47,8 @@ export class ForgotPasswordComponent implements OnDestroy {
     this.passwordFormGroup = new FormGroup({
       password: new FormControl(null, [
         Validators.required,
-        Validators.minLength(8),
-        Validators.maxLength(99),
+        Validators.minLength(5),
+        Validators.maxLength(10),
         Validators.pattern('(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[$@$!%*?&])[A-Za-z\d$@$!%*?&].{0,99}')
       ]),
       confirmPassword: new FormControl(null, [Validators.required/*,

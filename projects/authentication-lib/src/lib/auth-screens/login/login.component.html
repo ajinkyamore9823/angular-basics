@@ -1,7 +1,7 @@
 <div fxLayoutAlign="center center">
     <div class="login">
-        <div *ngIf="errorMessage" class="mb-5 center">
-            <alert [alertMsg]="errorMessage" [type]="'error'"></alert>
+        <div *ngIf="message" class="mb-5 center">
+            <alert [alertMsg]="message" [type]="msgType"></alert>
         </div>
 
         <div class="center">

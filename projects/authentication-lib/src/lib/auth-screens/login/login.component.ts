@@ -14,7 +14,8 @@ export class LoginComponent implements OnInit {
   loginForm: FormGroup;
   isLoading = false;
   hide = true;
-  errorMessage = '';
+  message: string = null;
+  msgType: string = null;
 
   constructor(private authService: AuthenticationService , public router: Router, public localStorageService: LocalStorageService,
               public errorHandlingService: ErrorHandlingService) {
@@ -23,14 +24,20 @@ export class LoginComponent implements OnInit {
 
   ngOnInit() {
     if (history.state.errorMessage === 'Session Expired') {
-      this.errorMessage = 'Session expired. Please sign in again.';
+      this.msgType = 'error';
+      this.message = 'Session expired. Please sign in again.';
+    }
+
+    if (history.state.errorMessage === 'Password reset') {
+      this.msgType = 'success';
+      this.message = 'Password reset successful!';
     }
   }
 
   initForm() {
     this.loginForm  =  new FormGroup({
-      username: new FormControl(null, [Validators.required, Validators.maxLength(128)]),
-      password: new FormControl(null, [Validators.required, Validators.maxLength(99)])
+      username: new FormControl(null, [Validators.required, Validators.maxLength(50)]),
+      password: new FormControl(null, [Validators.required, Validators.maxLength(10), Validators.minLength(5)])
     });
   }
 
@@ -45,11 +52,14 @@ export class LoginComponent implements OnInit {
     this.authService.signIn(this.formControls.username.value.replace(/ /g, ''),
                             this.formControls.password.value)
                         .then(() => {
-                          this.errorMessage = '';
+                          this.message = null;
+                          this.msgType = null;
                           this.isLoading = false;
+                          this.router.navigate(['screens']);
                         }).catch(err => {
                           this.isLoading = false;
-                          this.errorMessage = err;
+                          this.message = err;
+                          this.msgType = 'error';
                         });
   }
 
