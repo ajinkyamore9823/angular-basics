@@ -5,20 +5,25 @@ import { LoginComponent } from './login/login.component';
 import { ResetPasswordComponent } from './reset-password/reset-password.component';
 import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
 import { AuthScreensLayoutComponent } from './auth-screens-layout/auth-screens-layout.component';
+import { AuthenticationGuard } from '../authentication/authentication.guard';
 
 const routes: Routes = [
   {
     path: 'auth',
-    component: AuthScreensLayoutComponent, canActivate: [LoginScreenGuard],
+    component: AuthScreensLayoutComponent,
     children: [
-      { path: 'login', component: LoginComponent },
+      { path: 'login',
+        component: LoginComponent,
+        canActivate: [LoginScreenGuard] },
       {
         path: 'reset-password',
-        component: ResetPasswordComponent
+        component: ResetPasswordComponent,
+        canActivate: [AuthenticationGuard]
       },
       {
         path: 'forgot-password',
-        component: ForgotPasswordComponent
+        component: ForgotPasswordComponent,
+        canActivate: [LoginScreenGuard]
       }
     ]
   }
