@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
-import Auth from '@aws-amplify/auth';
-import { Hub } from '@aws-amplify/core';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { Router } from '@angular/router';
+import { AccountResourceService, UserDTO, AccessTokenResponse, LoginUserDTO, UserResourceService } from 'api-lib';
+import { HttpErrorResponse } from '@angular/common/http';
+import { ErrorHandlingService } from 'common-lib/public-api';
 
 /**
  * Auth state
@@ -16,8 +17,6 @@ export interface AuthState {
   role: string;
   fleetOperatorId: string | null;
 }
-
-
 
 @Injectable({
   providedIn: 'root'
@@ -34,7 +33,7 @@ export class AuthenticationService {
   /**
    * Current user details of logged in User
    */
-  currentAuthState = {
+  currentAuthState: AuthState = {
     isLoggedIn: false,
     userId: null,
     email: null,
@@ -49,10 +48,12 @@ export class AuthenticationService {
     this.currentAuthState
   );
 
-  user: any = null;
+  userDTO: UserDTO = null;
+  authTokens: AccessTokenResponse = {};
   resetPasswordRequired = false;
 
-  constructor(public router: Router) {
+  constructor(public router: Router, private accountResourceService: AccountResourceService,
+              private userResourceService: UserResourceService) {
     // TODO:
     // // Using Hub channel 'auth' to get notified on auth related changes
     // Hub.listen('auth', (data) => (this.onAuthHub(data)));
@@ -60,19 +61,32 @@ export class AuthenticationService {
   }
 
 
-  onAuthHub(capsule: any) {
-    const { channel, payload } = capsule;
-    if (channel === 'auth' && payload.event === 'signIn') {
-      this.getUser(); // getting Cognito User object on 'signIn' event
-    }
-  }
+  // onAuthHub(capsule: any) {
+  //   const { channel, payload } = capsule;
+  //   if (channel === 'auth' && payload.event === 'signIn') {
+  //     this.getUser(); // getting Cognito User object on 'signIn' event
+  //   }
+  // }
 
   /**
    * setting user and updating AuthState Observable
    * @param user set use details in observable.
    */
-  setUser(user: any) {
+  setUser(user: UserDTO): void {
     // TODO:
+    if (!user) {
+      return;
+    }
+    const userId = user.id;
+    const email = user.email;
+    const role = user.authorities[0];  // ask about muliple roles or single role
+    const fleetOperatorId = null;
+    const lastname = user.lastName;
+    const firstname = user.firstName;
+    this.userDTO = user;
+    this.currentAuthState = { isLoggedIn: true, userId, email, lastname, firstname, role, fleetOperatorId };
+    this.authState.next(this.currentAuthState);
+
     // if (!user) {
     //   return;
     // }
@@ -102,7 +116,7 @@ export class AuthenticationService {
   /**
    * getting Current Authenticated User from Amplify Auth Library
    */
-  getUser() {
+  getUser(): void {
     // TODO: 
     // Auth.currentAuthenticatedUser().then(
     //   (user) => this.setUser(user),
@@ -114,6 +128,16 @@ export class AuthenticationService {
 
     //   }
     // );
+    this.accountResourceService.getAccountUsingGET().subscribe(user => {
+      this.setUser(this.userDTO);
+    }, () => {
+      this.userDTO = null;
+      this.currentAuthState = {
+        isLoggedIn: false, userId: null, email: null, lastname: null,
+        firstname: null, role: null, fleetOperatorId: null
+      };
+      this.authState.next(this.currentAuthState);
+    });
   }
 
   /**
@@ -122,8 +146,27 @@ export class AuthenticationService {
    * @param password password used forsigning in
    *
    */
-  signIn(username: string, password: string) {
+  signIn(username: string, password: string, refreshToken?: string): Promise<void> {
     // TODO:
+    const loginUserDTO: LoginUserDTO = {
+      login: username,
+      password,
+      refreshToken: null
+    }
+    return new Promise((resolve, reject) => {
+      this.accountResourceService.userLoginUsingPOST(loginUserDTO).subscribe(tokens => {
+        this.authTokens = tokens;
+        this.getUser();
+        //this.router.navigate(['screens']);
+        resolve();
+      }, (error: HttpErrorResponse) => {
+        console.log(error);
+        this.authTokens = {};
+        // TODO: error handing of 400 error. send proper message not whole error object
+        reject(error.error.message);
+      });
+    });
+
     // return new Promise((resolve, reject) => {
     //   Auth.signIn(username, password)
     //     .then(user => {
@@ -177,7 +220,7 @@ export class AuthenticationService {
    *
    */
   completeNewPassword(password: string) {
-    // TODO: 
+    // TODO: This promise resolve when reset password is succefull and in it singout is successfull
     // return new Promise((resolve, reject) => {
     //   Auth.completeNewPassword(
     //     this.user,              // the Cognito User Object
@@ -200,21 +243,21 @@ export class AuthenticationService {
   /* signing Out the user buy calling Amplity Auth SignOut
     this automatically clears the AWS credentials in storage*/
   signOut() {
-    // TODO:
-    // this.currentAuthState = {isLoggedIn: false, userId: null, email: null, lastname: null,
-    //                           firstname: null, role: null, fleetOperatorId: null};
-    // return new Promise((resolve, reject) => {
-    //   Auth.signOut()
-    //     .then(() => {
-    //       this.authState.next(this.currentAuthState);
-    //       resolve();
-    //     })
-    //     .catch(() => {
-    //       this.authState.next(this.currentAuthState);
-    //       reject();
-    //     });
-    // });
-    return Promise.resolve();
+    // TODO
+    return new Promise((resolve, reject) => {
+      this.userResourceService.logoutCurrentUsingGET().subscribe(() => {
+        //this.router.navigate(['auth/login']);
+        this.currentAuthState = {
+          isLoggedIn: false, userId: null, email: null, lastname: null,
+          firstname: null, role: null, fleetOperatorId: null
+        };
+        this.authTokens = {};
+        resolve();
+      }, error => {
+        console.log(error);
+        reject('problems in signing out');
+      });
+    });
   }
 
 
@@ -283,4 +326,12 @@ export class AuthenticationService {
     return Promise.resolve();
   }
 
+  getAccessTokenByRefreshToken(refreshToken: string): Observable<AccessTokenResponse> {
+    const loginUserDTO: LoginUserDTO = {
+      login: null,
+      password: null,
+      refreshToken
+    };
+    return this.accountResourceService.getTokenByRefreshTokenUsingPOST(loginUserDTO);
+  }
 }
