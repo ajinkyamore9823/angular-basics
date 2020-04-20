@@ -49,3 +49,4 @@ export * from './lib/upload-file/upload-file.service';
 export * from './lib/services/trim-form-field.service';
 export * from './lib/data-table/data-table.component';
 export * from './lib/error-state-matchers/custom-error-state-matcher';
+export * from './lib/alert/alert.component';

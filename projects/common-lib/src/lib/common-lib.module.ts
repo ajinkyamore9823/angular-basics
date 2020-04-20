@@ -39,6 +39,7 @@ import { AngularResizedEventModule } from 'angular-resize-event';
 import { DataTableComponent } from './data-table/data-table.component';
 import { DataTablesModule } from 'angular-datatables';
 import { MatSelectSearchModule } from './paginated-drop-down/mat-select-search/mat-select-search.module';
+import { AlertComponent } from './alert/alert.component';
 
 @NgModule({
   declarations: [
@@ -73,7 +74,8 @@ import { MatSelectSearchModule } from './paginated-drop-down/mat-select-search/m
     PaginatedDropdownComponent,
     //PaginatedFleetDropdownComponent,
     DataTableComponent,
-    UploadFileComponent
+    UploadFileComponent,
+    AlertComponent
   ],
   imports: [
     ModalModule.forRoot(),
@@ -116,7 +118,8 @@ import { MatSelectSearchModule } from './paginated-drop-down/mat-select-search/m
     PaginatedDropdownComponent,
     //PaginatedFleetDropdownComponent,
     DataTableComponent,
-    UploadFileComponent
+    UploadFileComponent,
+    AlertComponent
   ],
   entryComponents: [/*DefaultModalComponent,*/ DefaultModalDirectiveComponent, BulkUploadComponent, CustomToolTipComponent],
   providers: [BsModalRef]
