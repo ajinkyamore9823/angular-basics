@@ -15,12 +15,12 @@ import { filter } from 'rxjs/operators';
 export class LayoutComponent implements OnInit {
 
   public sidebarMinimized = true;
-  public element: HTMLElement;
+  public element: HTMLElement;  // No use
   public isExpanded = true;
   public sideNavEnable = true;
   public breadcrumbEnable = true;
   public breadcrumbPathEnable = true;
-  public pageTitle = 'FLEET PORTAL';
+  public pageTitle = 'KPIT';
   public userRole = '';
   navItems: NavItem[] = navItems;
   loggedInUsername: string;
