@@ -112,7 +112,7 @@ export class ApplicationInterceptor implements HttpInterceptor {
   }
 
   error401Handler(Error401Count: number, next: HttpHandler, request: HttpRequest<any>, error: HttpErrorResponse) {
-    if (Error401Count < 1) {
+    if (Error401Count <= 1) {
       return this.authService.getAccessTokenByRefreshToken(this.authService.authTokens.refreshToken).pipe(catchError((err) => {
         this.authService.signOut().then(() => {
           this.error401Count = 0;
