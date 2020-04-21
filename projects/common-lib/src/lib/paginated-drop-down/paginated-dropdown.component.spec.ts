@@ -3,9 +3,8 @@ import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 import { PaginatedDropdownComponent } from './paginated-dropdown.component';
 import { SharedMaterialLibModule } from 'shared-material-lib';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { BsModalService } from 'ngx-bootstrap';
+import { BsModalService } from 'ngx-bootstrap/modal';
 import { MatSelectSearchModule } from './mat-select-search/mat-select-search.module';
-import { PioneerFleetService } from 'api-lib';
 import { of } from 'rxjs';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
@@ -34,8 +33,7 @@ describe('PaginatedDropdownComponent', () => {
     TestBed.configureTestingModule({
       declarations: [ PaginatedDropdownComponent ],
       imports: [BrowserAnimationsModule, SharedMaterialLibModule, MatSelectSearchModule, FormsModule, ReactiveFormsModule],
-      providers: [BsModalService,
-        { provide: PioneerFleetService, useClass: MockPioneerFleetSuccessService }]
+      providers: [BsModalService]
     })
     .compileComponents();
   }));

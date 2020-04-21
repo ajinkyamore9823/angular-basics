@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 //import { DefaultModalComponent } from './default-modal/default-modal.component';
-import { ModalModule, BsModalRef } from 'ngx-bootstrap';
+import { ModalModule, BsModalRef } from 'ngx-bootstrap/modal';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DefaultModalDirectiveComponent, DefaultModalSelectorComponent } from './default-modal-directive/default-modal-directive.component';
 import { CommonModule } from '@angular/common';

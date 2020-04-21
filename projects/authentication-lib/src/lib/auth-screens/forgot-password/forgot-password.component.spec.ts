@@ -8,7 +8,7 @@ import { AuthenticationService } from '../../authentication/authentication.servi
 import { BrowserModule, By } from '@angular/platform-browser';
 import { MatInputModule , MatProgressSpinnerModule, MatIconModule} from '@angular/material';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { TooltipModule } from 'ngx-bootstrap';
+import { TooltipModule } from 'ngx-bootstrap/tooltip';
 import { CommonLibModule } from 'common-lib';
 
 describe('ForgotPasswordComponent', () => {

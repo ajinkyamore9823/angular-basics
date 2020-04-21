@@ -7,7 +7,7 @@ import { ResetPasswordComponent } from './reset-password/reset-password.componen
 import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { TooltipModule } from 'ngx-bootstrap';
+import { TooltipModule } from 'ngx-bootstrap/tooltip';
 import { SharedMaterialLibModule } from 'shared-material-lib';
 import { AuthScreensLayoutComponent } from './auth-screens-layout/auth-screens-layout.component';
 import { CommonLibModule } from 'common-lib';

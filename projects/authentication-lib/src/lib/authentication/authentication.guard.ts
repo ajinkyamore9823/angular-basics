@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot, UrlTree, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { ErrorHandlingService } from 'common-lib';
-import { AuthenticationService } from 'authentication-lib';
+import { AuthenticationService } from './authentication.service';
 
 @Injectable()
 export class AuthenticationGuard implements CanActivate {

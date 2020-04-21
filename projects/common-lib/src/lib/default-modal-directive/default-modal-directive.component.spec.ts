@@ -1,6 +1,6 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 import { DefaultModalDirectiveComponent, DefaultModalSelectorComponent } from './default-modal-directive.component';
-import { BsModalRef, BsModalService, ModalModule } from 'ngx-bootstrap';
+import { BsModalRef, BsModalService, ModalModule } from 'ngx-bootstrap/modal';
 import { By, BrowserModule } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
 

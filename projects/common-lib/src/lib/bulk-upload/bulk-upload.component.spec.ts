@@ -1,7 +1,8 @@
 import { SharedMaterialLibModule } from 'shared-material-lib';
 import { async, ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { BulkUploadComponent } from './bulk-upload.component';
-import { BsModalRef, ModalModule, BsDropdownModule } from 'ngx-bootstrap';
+import { BsModalRef, ModalModule } from 'ngx-bootstrap/modal';
+import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
 import { BrowserModule, By } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
 import { BulkUploadService } from './bulk-upload.service';

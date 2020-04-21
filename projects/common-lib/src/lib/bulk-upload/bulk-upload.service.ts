@@ -1,5 +1,5 @@
 import { Injectable, OnDestroy } from '@angular/core';
-import { BsModalService, BsModalRef } from 'ngx-bootstrap';
+import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { BulkUploadComponent } from './bulk-upload.component';
 import { IConfigParameters } from '../models/config-parameters.model';
 import { Subject } from 'rxjs';
