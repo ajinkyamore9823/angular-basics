@@ -106,7 +106,9 @@ export const ScreenAccess: Screens = {
     routesAccess: [],
     featurePermissions: [
       // Side Menu visibility permission
-      { deviceManagementDrawer: [Roles.SYSTEM_ADMIN, Roles.FLEET_ADMIN, Roles.FLEET_MANAGER] },
+      { deviceManagementDrawer: [] },
+      { viewVehicleList: [] },
+      { viewDeviceList: [] }
     ]
   },
   vehicleManagement: { // Device Management Module

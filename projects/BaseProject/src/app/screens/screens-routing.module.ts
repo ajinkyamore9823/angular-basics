@@ -11,14 +11,14 @@ const routes: Routes = [
     path: 'screens',
     component: LayoutComponent,
     canActivate: [AuthenticationGuard],
-    canActivateChild: [NgxPermissionsGuard],
+    // canActivateChild: [NgxPermissionsGuard],
     data: {
       breadcrumb: ''
     },
 
     children: [
       {
-        path: 'device-list',
+        path: 'device-management',
         loadChildren: () => import('./device-management/device-management.module').then(m => m.DeviceManagementModule),
         data: {
           breadcrumb : 'Device Management',
@@ -30,7 +30,7 @@ const routes: Routes = [
       },
       {
         path: '',
-        redirectTo: 'device-list',
+        redirectTo: 'device-management',
         pathMatch: 'full'
       },
     ]

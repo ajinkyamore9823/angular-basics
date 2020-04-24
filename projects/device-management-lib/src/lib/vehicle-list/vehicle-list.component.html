@@ -35,7 +35,7 @@
                     <data-table-wrapper [dataColumns]="createDatatableColumn()"
                         [dataTableAjaxCallFunc]="dataTableAjaxCallFunc.bind(this)" [isFirstAjaxCall]="isFirstAjaxCall"
                         [dataTableRowCallBackFunc]="dataTableRowCallBackFunc.bind(this)"
-                        [totalItemsCount]="totalVehiclesCount" [listUrl]="'screens/device-list'"
+                        [totalItemsCount]="totalVehiclesCount" [listUrl]="'screens/device-management/vehicle-list'"
                         #datatablewrapper></data-table-wrapper>
                 </div>
                 <div [ngClass]="{'hide': !((totalVehiclesCount === 0) && noVehiclesAvailable )}">

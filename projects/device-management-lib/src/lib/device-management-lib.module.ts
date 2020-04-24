@@ -7,8 +7,9 @@ import { SharedMaterialLibModule } from 'shared-material-lib';
 import { CommonLibModule } from 'common-lib';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { VehicleListComponent } from './vehicle-list/vehicle-list.component';
+import { TabsLayoutComponent } from './tabs-layout/tabs-layout.component';
 @NgModule({
-  declarations: [DeviceListComponent, VehicleListComponent],
+  declarations: [TabsLayoutComponent, DeviceListComponent, VehicleListComponent],
   imports: [
     CommonModule,
     DeviceManagementRoutingModule,
@@ -16,7 +17,7 @@ import { VehicleListComponent } from './vehicle-list/vehicle-list.component';
     DataTablesModule,
     CommonLibModule,
     ReactiveFormsModule,
-    FormsModule
+    FormsModule,
   ]
 })
 export class DeviceManagementLibModule { }
