@@ -301,7 +301,8 @@ table.dataTable {
 .disabled-row, .disabled-row + .child  {
     background-color: #FFFFFF;
     box-shadow: 0 0 10px 0 rgba(0,0,0,0.15);
-    cursor: url('assets/img/icon/cursorNotAllowed.svg'), not-allowed;
+    // cursor: url('assets/img/icon/cursorNotAllowed.svg'), not-allowed;
+    cursor: not-allowed;
 }
 
 .disabled-row td, .disabled-row + .child {
