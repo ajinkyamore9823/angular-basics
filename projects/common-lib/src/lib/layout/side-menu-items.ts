@@ -45,10 +45,10 @@ export const navItems: NavItem[] = [
     permission: 'vehicleManagementDrawer',
   },
   {
-    displayName: 'DEVICE MANAGEMENT',
+    displayName: 'Device Management',
     iconName: 'device',
     route: 'screens/device-list',
-    permission: 'deviceManagementDrawer',
+    // permission: 'deviceManagementDrawer',
   },
   {
     displayName: 'FLEET MANAGEMENT',

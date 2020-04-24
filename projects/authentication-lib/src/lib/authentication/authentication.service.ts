@@ -82,7 +82,7 @@ export class AuthenticationService {
    */
   getUser(resolve, reject): void {
     this.accountResourceService.getAccountUsingGET().subscribe(user => {
-      this.setUser(this.userDTO);
+      this.setUser(user);
       resolve();
     }, (err) => {
       this.userDTO = null;

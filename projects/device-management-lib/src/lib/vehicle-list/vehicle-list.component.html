@@ -1,0 +1,51 @@
+<div>
+    <div fxLayout="column">
+
+        <div fxLayout="row" fxLayout.lt-md="column" class="margin-lr-24px" id="vehicle-management-header">
+
+            <div fxLayout="row" fxFlex.gt-sm="50%" ngClass.lt-md="margin-tb">
+                <div fxLayoutAlign="flex-start center">
+                    <div class="legend-text">Total <strong class="legend-text-total">{{ totalVehiclesCount }}</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div fxLayout="row" fxLayout.lt-md="column" fxFlex.gt-sm="50%" fxLayoutAlign.gt-sm="flex-end center"
+                ngClass.lt-md="margin-tb">
+
+                <div ngClass.lt-md="margin-tb" ngStyle.lt-md="margin-left: 15px;">
+                    <button style="color: #ffffff;font-weight: 600;letter-spacing: 1px;" mat-flat-button color="primary"
+                        routerLink="../add">
+                        <!-- <img src="assets/img/icon/CreateVehicle.svg" alt="add">&nbsp;&nbsp;CREATE VEHICLE -->
+                        Add New
+                    </button>
+                </div>
+                <div ngClass.lt-md="margin-tb" ngStyle.lt-md="margin-left: 15px;"
+                    style="margin-left: 10px;margin-right: 10px" id="search-col">
+                    <img src="assets/img/icon/search.svg" alt="search" class="search-icon">
+                    <input class="search form-control" maxlength="50" (click)="null"
+                        #searchInput placeholder="Search">
+                </div>
+            </div>
+        </div>
+
+        <div fxFlex="100" class="table-col margin-lr-24px">
+            <app-spinner [loading]="isLoading">
+                <div [ngClass]="{'hide': ((totalVehiclesCount === 0) && noVehiclesAvailable )}">
+                    <data-table-wrapper [dataColumns]="createDatatableColumn()"
+                        [dataTableAjaxCallFunc]="dataTableAjaxCallFunc.bind(this)" [isFirstAjaxCall]="isFirstAjaxCall"
+                        [dataTableRowCallBackFunc]="dataTableRowCallBackFunc.bind(this)"
+                        [totalItemsCount]="totalVehiclesCount" [listUrl]="'screens/device-list'"
+                        #datatablewrapper></data-table-wrapper>
+                </div>
+                <div [ngClass]="{'hide': !((totalVehiclesCount === 0) && noVehiclesAvailable )}">
+                    <app-error [attributes]="true" [errorTitle]="noVehiclesError.errorType"
+                        [errorDescription]="noVehiclesError.errorMessage1"
+                        [errorDescription1]="noVehiclesError.errorMessage2"
+                        [errorIconUrl]="'assets/img/errors/no_vehicles.svg'" [backButtonHide]="true"
+                        [backgroundColor]="'white'"></app-error>
+                </div>
+            </app-spinner>
+        </div>
+    </div>
+</div>

@@ -101,8 +101,9 @@ export const ScreenAccess: Screens = {
     ]
   },
   deviceManagement: { // Device Management Module
-    routesAccess: [Roles.ACCOUNT_MANAGER, Roles.AFTER_SALES_MANAGER, Roles.SYSTEM_ADMIN, Roles.FLEET_ADMIN, Roles.FLEET_MANAGER,
-    Roles.DRIVER, Roles.PRIVACY_OFFICER],
+    // routesAccess: [Roles.ACCOUNT_MANAGER, Roles.AFTER_SALES_MANAGER, Roles.SYSTEM_ADMIN, Roles.FLEET_ADMIN, Roles.FLEET_MANAGER,
+    // Roles.DRIVER, Roles.PRIVACY_OFFICER],
+    routesAccess: [],
     featurePermissions: [
       // Side Menu visibility permission
       { deviceManagementDrawer: [Roles.SYSTEM_ADMIN, Roles.FLEET_ADMIN, Roles.FLEET_MANAGER] },

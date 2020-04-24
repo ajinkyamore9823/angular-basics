@@ -66,12 +66,15 @@ export class LayoutComponent implements OnInit {
       this.sideNavEnable = true;
     }
 
-    if (currentPath.includes('/screens/policy-decline') || currentPath.includes('/screens/policy-acceptance') ||
-      currentPath.includes('/screens/error')) {
-      this.breadcrumbEnable = false;
-    } else {
-      this.breadcrumbEnable = true;
-    }
+    // temporary disabling breadcrums for all screens
+    // if (currentPath.includes('/screens/policy-decline') || currentPath.includes('/screens/policy-acceptance') ||
+    //   currentPath.includes('/screens/error')) {
+    //   this.breadcrumbEnable = false;
+    // } else {
+    //   this.breadcrumbEnable = true;
+    // }
+    this.breadcrumbEnable = false; // temporary disabling breadcrums for all screens
+
     if (currentPath.includes('/screens/triplist/trip-detail') || currentPath.includes('/screens/view-policies')) {
       this.isExpanded = false;
     } else {

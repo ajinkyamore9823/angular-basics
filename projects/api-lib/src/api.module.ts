@@ -5,6 +5,10 @@ import { HttpClient } from '@angular/common/http';
 
 import { AccountResourceService } from './api/accountResource.service';
 import { UserResourceService } from './api/userResource.service';
+import { StateDefinerResourceService } from './api/stateDefinerResource.service';
+import { VehiclePoolResourceService } from './api/vehiclePoolResource.service';
+import { VehicleResourceService } from './api/vehicleResource.service';
+import { VehicleStateMappingResourceService } from './api/vehicleStateMappingResource.service';
 
 @NgModule({
   imports:      [],
@@ -12,7 +16,11 @@ import { UserResourceService } from './api/userResource.service';
   exports:      [],
   providers: [
     AccountResourceService,
-    UserResourceService ]
+    UserResourceService,
+    StateDefinerResourceService,
+    VehiclePoolResourceService,
+    VehicleResourceService,
+    VehicleStateMappingResourceService ]
 })
 export class ApiModule {
     public static forRoot(configurationFactory: () => Configuration): ModuleWithProviders {

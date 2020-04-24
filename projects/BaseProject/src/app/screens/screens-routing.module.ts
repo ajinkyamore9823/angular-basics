@@ -18,19 +18,19 @@ const routes: Routes = [
 
     children: [
       {
-        path: 'dashboard',
-        loadChildren: () => import('./dashboard/dashboard.module').then(m => m.DashboardModule),
+        path: 'device-list',
+        loadChildren: () => import('./device-management/device-management.module').then(m => m.DeviceManagementModule),
         data: {
-          breadcrumb: 'Dashboard',
-          subTitle: 'Dashboard',
+          breadcrumb : 'Device Management',
+          subTitle: 'Device Management',
           permissions: {
-            only: AccessControlService.rolesAccessForScreen('dashboard')
+            only: AccessControlService.rolesAccessForScreen('deviceManagement')
           }
         },
       },
       {
         path: '',
-        redirectTo: 'dashboard',
+        redirectTo: 'device-list',
         pathMatch: 'full'
       },
     ]
