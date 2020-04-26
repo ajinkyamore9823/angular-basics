@@ -17,11 +17,10 @@ export class AuthenticationGuard implements CanActivate {
    * @returns guard
    */
   authenticationGuard(): boolean {
-    return true;
-    // if (!this.authService.currentAuthState.isLoggedIn) {
-    //   this.router.navigate(['auth/login']);
-    // }
-    // return this.authService.currentAuthState.isLoggedIn;
+    if (!this.authService.currentAuthState.isLoggedIn) {
+      this.router.navigate(['auth/login']);
+    }
+    return this.authService.currentAuthState.isLoggedIn;
   }
 
   canActivate(

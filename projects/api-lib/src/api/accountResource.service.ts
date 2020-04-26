@@ -22,7 +22,7 @@ import { AccessTokenResponse } from '../model/accessTokenResponse';
 import { AuthenticationVM } from '../model/authenticationVM';
 import { LoginUserDTO } from '../model/loginUserDTO';
 import { RegisterRespVM } from '../model/registerRespVM';
-import { User } from '../model/user';
+import { TblUser } from '../model/tblUser';
 import { UserDTO } from '../model/userDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
@@ -32,7 +32,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class AccountResourceService {
 
-    protected basePath = 'https://localhost:8080/services/profileservice';
+    protected basePath = 'https://13.71.2.88:8086';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -160,9 +160,9 @@ export class AccountResourceService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public createRoleUsingGET(roleName: string, observe?: 'body', reportProgress?: boolean): Observable<string>;
-    public createRoleUsingGET(roleName: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<string>>;
-    public createRoleUsingGET(roleName: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<string>>;
+    public createRoleUsingGET(roleName: string, observe?: 'body', reportProgress?: boolean): Observable<any>;
+    public createRoleUsingGET(roleName: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
+    public createRoleUsingGET(roleName: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
     public createRoleUsingGET(roleName: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (roleName === null || roleName === undefined) {
@@ -184,7 +184,7 @@ export class AccountResourceService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<string>(`${this.basePath}/api/v1/profile/createrole/${encodeURIComponent(String(roleName))}`,
+        return this.httpClient.get<any>(`${this.basePath}/api/v1/profile/createrole/${encodeURIComponent(String(roleName))}`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -288,9 +288,9 @@ export class AccountResourceService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public deleteUserUsingDELETE(userName: string, observe?: 'body', reportProgress?: boolean): Observable<any>;
-    public deleteUserUsingDELETE(userName: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
-    public deleteUserUsingDELETE(userName: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
+    public deleteUserUsingDELETE(userName: string, observe?: 'body', reportProgress?: boolean): Observable<string>;
+    public deleteUserUsingDELETE(userName: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<string>>;
+    public deleteUserUsingDELETE(userName: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<string>>;
     public deleteUserUsingDELETE(userName: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (userName === null || userName === undefined) {
@@ -312,7 +312,7 @@ export class AccountResourceService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.delete<any>(`${this.basePath}/api/v1/profile/deleteuser/${encodeURIComponent(String(userName))}`,
+        return this.httpClient.delete<string>(`${this.basePath}/api/v1/profile/deleteuser/${encodeURIComponent(String(userName))}`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -461,6 +461,52 @@ export class AccountResourceService {
     }
 
     /**
+     * removeRoleForUser
+     * 
+     * @param login login
+     * @param roleName roleName
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public removeRoleForUserUsingGET(login: string, roleName: string, observe?: 'body', reportProgress?: boolean): Observable<any>;
+    public removeRoleForUserUsingGET(login: string, roleName: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
+    public removeRoleForUserUsingGET(login: string, roleName: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
+    public removeRoleForUserUsingGET(login: string, roleName: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (login === null || login === undefined) {
+            throw new Error('Required parameter login was null or undefined when calling removeRoleForUserUsingGET.');
+        }
+
+        if (roleName === null || roleName === undefined) {
+            throw new Error('Required parameter roleName was null or undefined when calling removeRoleForUserUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<any>(`${this.basePath}/api/v1/profile/remove-role/${encodeURIComponent(String(roleName))}/${encodeURIComponent(String(login))}`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * removeScopeForRole
      * 
      * @param roleName roleName
@@ -513,10 +559,10 @@ export class AccountResourceService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public resetPasswordEmailUsingPOST(user: User, observe?: 'body', reportProgress?: boolean): Observable<any>;
-    public resetPasswordEmailUsingPOST(user: User, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
-    public resetPasswordEmailUsingPOST(user: User, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
-    public resetPasswordEmailUsingPOST(user: User, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public resetPasswordEmailUsingPOST(user: TblUser, observe?: 'body', reportProgress?: boolean): Observable<any>;
+    public resetPasswordEmailUsingPOST(user: TblUser, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
+    public resetPasswordEmailUsingPOST(user: TblUser, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
+    public resetPasswordEmailUsingPOST(user: TblUser, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (user === null || user === undefined) {
             throw new Error('Required parameter user was null or undefined when calling resetPasswordEmailUsingPOST.');

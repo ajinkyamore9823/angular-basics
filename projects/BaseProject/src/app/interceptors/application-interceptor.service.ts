@@ -43,7 +43,7 @@ export class ApplicationInterceptor implements HttpInterceptor {
 
         const accessToken = this.authService.authTokens.accessToken;
         next.handle(request.clone(
-          { headers: request.headers.set('Authorization', `${accessToken}`) }
+          { headers: request.headers.set('Authorization', `Bearer ${accessToken}`) }
         )).pipe(catchError(this.handleError(next, request)));
       } else {
         /*  allow other api-calls without appending jwt token */
@@ -82,7 +82,7 @@ export class ApplicationInterceptor implements HttpInterceptor {
           this.authService.authTokens = authTokens;
           const accessToken = authTokens.accessToken;
           return next.handle(request.clone(
-            { headers: request.headers.set('Authorization', `${accessToken}`) }
+            { headers: request.headers.set('Authorization', `Bearer ${accessToken}`) }
           )).pipe(catchError(this.handleError(next, request)));
         }));
     } else {

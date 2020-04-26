@@ -9,23 +9,23 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
+import { Timestamp } from './timestamp';
 
 
 export interface UserDTO { 
     activated?: boolean;
     authorities?: Array<string>;
     createdBy?: string;
-    createdDate?: Date;
+    createdDate?: Timestamp;
     email?: string;
     firstName?: string;
-    id?: string;
+    id?: number;
     imageUrl?: string;
     langKey?: string;
     lastModifiedBy?: string;
-    lastModifiedDate?: Date;
+    lastModifiedDate?: Timestamp;
     lastName?: string;
     login?: string;
-    status?: string;
     tenantId?: string;
     userDetails?: string;
 }

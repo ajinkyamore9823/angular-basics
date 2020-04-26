@@ -27,7 +27,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class UserResourceService {
 
-    protected basePath = 'https://localhost:8080/services/profileservice';
+    protected basePath = 'https://13.71.2.88:8086';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 

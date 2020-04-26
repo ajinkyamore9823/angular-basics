@@ -25,7 +25,7 @@ export class LayoutComponent implements OnInit {
   navItems: NavItem[] = navItems;
   loggedInUsername: string;
   public topMenuItems = topMenuItems;
-  loggedInUserId: string;
+  loggedInUserId: number;
 
   constructor(private authService: AuthenticationService, public router: Router, private portalNameService: PortalNameService,
               private localStorageService: LocalStorageService,
@@ -83,9 +83,10 @@ export class LayoutComponent implements OnInit {
   }
 
   clickTopMenuButton(event) {
-    // if (event === 'sign_out') {
-    //   this.logout();
-    // } else if (event === 'profile') {
+    if (event === 'sign_out') {
+      this.logout();
+    }
+    // else if (event === 'profile') {
     //   this.navigateToMyProfile();
     // } else if (event === 'policies') {
     //   this.navigateToViewPolicies();
@@ -98,15 +99,11 @@ export class LayoutComponent implements OnInit {
    * Logging out of application
    */
   logout() {
-    // this.localStorageService.removeItem('policySet');
-    // this.authService.signOut().then((success) => {
-    //   this.router.navigate(['auth/login']);
-    // },
-    //   (error) => {
-    //     this.router.navigate(['auth/login']);
-    //   });
-    // TODO:
-
+    this.authService.signOut().then((success) => {
+      this.router.navigate(['auth/login']);
+    }, (error) => {
+      this.router.navigate(['auth/login']);
+    });
   }
 
   // /**

@@ -5,7 +5,7 @@
 export const environment = {
   production: false,
   // TODO: proper base path and other variable below and in all environment files
-  baseUrl: 'localhost:8080/services/profileservice'// 'https://api.dev.pioneertelematics.com',
+  baseUrl: 'http://13.71.2.88:8096'// 'https://api.dev.pioneertelematics.com',
   // aws_project_region: 'eu-west-1',
   // aws_cognito_region: 'eu-west-1',
   // aws_user_pools_id: 'eu-west-1_BohVY32wg',

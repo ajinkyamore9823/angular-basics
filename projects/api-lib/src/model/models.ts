@@ -16,3 +16,7 @@ export * from './tblVehicleType';
 export * from './timestamp';
 export * from './vehicleDTO';
 export * from './vehiclePoolMappingDTO';
+export * from './auditEvent';
+export * from './tblAuthority';
+export * from './tblUser';
+export * from './tblUserAuthorityMapping';

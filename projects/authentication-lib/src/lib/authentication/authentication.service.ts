@@ -10,7 +10,7 @@ import { ErrorHandlingService } from 'common-lib/public-api';
  */
 export interface AuthState {
   isLoggedIn: boolean;
-  userId: string | null;
+  userId: number | null;
   email: string;
   lastname: string | null;
   firstname: string | null;
@@ -115,7 +115,7 @@ export class AuthenticationService {
         console.log(error);
         this.authTokens = {};
         // TODO: error handing of 400 error. send proper message not whole error object
-        reject(error.error.message);
+        reject(error.error.errorDescription);
       });
     });
   }
