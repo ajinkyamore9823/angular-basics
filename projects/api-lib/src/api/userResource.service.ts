@@ -251,11 +251,12 @@ export class UserResourceService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<any>(`${this.basePath}/api/v1/profile/users/logoutCurrent`,
+        return this.httpClient.get(`${this.basePath}/api/v1/profile/users/logoutCurrent`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,
+                responseType: 'text',
                 reportProgress: reportProgress
             }
         );
