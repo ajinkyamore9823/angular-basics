@@ -46,7 +46,7 @@ export const navItems: NavItem[] = [
   },
   {
     displayName: 'Device Management',
-    iconName: 'device',
+    iconName: 'icon-device-management',
     route: 'screens/device-management',
     // permission: 'deviceManagementDrawer',
   },

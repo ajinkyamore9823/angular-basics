@@ -30,7 +30,8 @@
           <div fxLayout="row" class="profile-button-div">
 
             <div class="profile-pic">
-              <img src="assets/img/layout/profile.svg" alt="{{loggedInUsername}}">
+              <!-- <img src="assets/img/layout/profile.svg" alt="{{loggedInUsername}}"> -->
+              <span class="icon-userprofile" style="font-size: 24px;"></span>
             </div>
 
             <div fxLayout="column" fxLayoutAlign="center start"  fxHide fxShow.gt-xs class="profile-user-info">
@@ -39,8 +40,9 @@
             </div>
 
             <div class="profile-dropdown-arrow">
-              <mat-icon>{{menuTrigger.menuOpen ? 'expand_less' : 'expand_more'}}</mat-icon>
-
+              <!-- <mat-icon>{{menuTrigger.menuOpen ? 'expand_less' : 'expand_more'}}</mat-icon> -->
+              <span *ngIf="!menuTrigger.menuOpen" class="icon-triangledown"></span>
+              <span *ngIf="menuTrigger.menuOpen" class="icon-triangleup"></span>
             </div>
 
           </div>
@@ -55,12 +57,12 @@
     <div class="dark-theme">
       <div *ngIf="!isExpanded" class="sidebar-cross">
         <button *ngIf="!isExpanded" mat-icon-button (click)="expand()" style="margin: 10px;">
-          <img src="assets/img/layout/hamburger.svg" alt="menu">
+          <span class="icon-longarrow-right" style="font-size: 20px;"></span>
         </button>
       </div>
 
       <div *ngIf="isExpanded" class="sidebar-top" (click)="expand()">
-        <span class="icon-longarrow-left"></span>
+        <span class="icon-longarrow-left" style="font-size: 20px;"></span>
         <span style="margin-left: 15px; color: #6D7986; cursor: pointer">Hide Menu</span>
       </div>
 

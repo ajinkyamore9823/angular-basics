@@ -8,7 +8,7 @@
     "test": "ng test",
     "lint": "ng lint",
     "e2e": "ng e2e",
-    "build-libs": "ng build SharedMaterialLib && ng build ApiLib && ng build CommonLib && ng build AuthenticationLib && ng build AccessControlLib && ng build DeviceManagementLib"
+    "build-libs": "ng build SharedMaterialLib && ng build ApiLib && ng build CommonLib && ng build AuthenticationLib && ng build AccessControlLib"
   },
   "private": true,
   "dependencies": {

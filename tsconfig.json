@@ -51,12 +51,6 @@
       ],
       "access-control-lib/*": [
         "dist/access-control-lib/*"
-      ],
-      "device-management-lib": [
-        "dist/device-management-lib"
-      ],
-      "device-management-lib/*": [
-        "dist/device-management-lib/*"
       ]
     }
   },

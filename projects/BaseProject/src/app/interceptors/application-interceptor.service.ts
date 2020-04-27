@@ -18,10 +18,9 @@ export class ApplicationInterceptor implements HttpInterceptor {
   Application interceptor to add jwt token in aws APIs and handle error scenarios
   */
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-    // TODO: add meaningful intercept  to add authorisation token
     const loginUrlPart = 'profile/account/user/login';
     const forgetUrlPart = 'profile/resetpassword';
-    const logoutUrlPart = 'profile/users/logoutCurrent';
+    // const logoutUrlPart = 'profile/users/logoutCurrent';
 
     // check to see if there's internet
     if (!window.navigator.onLine) {
@@ -38,11 +37,10 @@ export class ApplicationInterceptor implements HttpInterceptor {
           append('Pragma', 'no-cache')
       });
       // set authorization (id-token) in header only for urls pointing to aws domain.
-      if (req.url.includes(environment.baseUrl) && !req.url.includes(loginUrlPart) && !req.url.includes(forgetUrlPart)
-        && !req.url.includes(logoutUrlPart)) {
+      if (req.url.includes(environment.baseUrl) && !req.url.includes(loginUrlPart) && !req.url.includes(forgetUrlPart)) {
 
         const accessToken = this.authService.authTokens.accessToken;
-        next.handle(request.clone(
+        return next.handle(request.clone(
           { headers: request.headers.set('Authorization', `Bearer ${accessToken}`) }
         )).pipe(catchError(this.handleError(next, request)));
       } else {
@@ -50,7 +48,6 @@ export class ApplicationInterceptor implements HttpInterceptor {
         return next.handle(request);
       }
     }
-    return next.handle(req);
   }
 
   handleError(next: HttpHandler, request: HttpRequest<any>) {
@@ -67,7 +64,8 @@ export class ApplicationInterceptor implements HttpInterceptor {
     };
   }
 
-  error401Handler(Error401Count: number, next: HttpHandler, request: HttpRequest<any>, error: HttpErrorResponse) {
+  error401Handler(Error401Count: number, next: HttpHandler, request: HttpRequest<any>, error: HttpErrorResponse): 
+                  Observable<HttpEvent<any>> {
     if (Error401Count <= 1) {
       return this.authService.getAccessTokenByRefreshToken(this.authService.authTokens.refreshToken).pipe(catchError((err) => {
         this.authService.signOut().then(() => {

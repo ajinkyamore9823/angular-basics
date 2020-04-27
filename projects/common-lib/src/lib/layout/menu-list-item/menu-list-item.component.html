@@ -2,8 +2,9 @@
   [ngClass]="{'active': item.route ? router.isActive(item.route, false): false, 'expanded': expanded, 'disabled': item.disabled}"
   class="menu-list-item" *ngxPermissionsOnly="item.permission">
 
-  <img [hidden]="!item.disabled && item.route && router.isActive(item.route, false)" src="assets/img/layout/{{item.iconName}}.svg" alt="icon" style="width: 20px">
-  <img [hidden]="!item.disabled && !router.isActive(item.route, false)" src="assets/img/layout/{{item.iconName}}_active.svg"  alt="icon" style="width: 20px">
+  <!-- <img [hidden]="!item.disabled && item.route && router.isActive(item.route, false)" src="assets/img/layout/{{item.iconName}}.svg" alt="icon" style="width: 20px">
+  <img [hidden]="!item.disabled && !router.isActive(item.route, false)" src="assets/img/layout/{{item.iconName}}_active.svg"  alt="icon" style="width: 20px"> -->
+  <span [hidden]="!item.disabled && !router.isActive(item.route, false)" class="{{item.iconName}}" style="color: #FFFFFF;font-size: 22px;"></span>
 
   <!-- <object type="image/svg+xml" [data]="sanitizer.bypassSecurityTrustResourceUrl('assets/img/layout/'+item.iconName+'.svg')" class="icon">
     Bike

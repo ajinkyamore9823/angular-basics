@@ -84,7 +84,7 @@ export class VehicleListComponent implements OnInit, OnDestroy {
         orderable: false,
         responsivePriority: 2,
         render: () => {
-          return '<a class="button-on-table actionEdit" ><img src="assets/img/icon/edit_icon_hover.svg" alt="Edit"></a>';
+          return '<a class="button-on-table actionEdit" ><span class="icon-edit"></span></a>';
         }
       }
     ];

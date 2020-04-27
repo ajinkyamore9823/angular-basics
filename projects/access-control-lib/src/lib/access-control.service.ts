@@ -21,7 +21,7 @@ export class AccessControlService {
    */
   static accessData: any = {};
   private userRole = '';
-  private userId = '';
+  private userId = null;
 
 
   /**
