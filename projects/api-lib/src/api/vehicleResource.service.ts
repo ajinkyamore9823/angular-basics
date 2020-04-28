@@ -352,6 +352,22 @@ export class VehicleResourceService {
                     year: 2019,
                     capacity: 30,
                     isActive: false
+                   },
+                   {
+                    registrationNo: 'MH16KP7654',
+                    make: 'Maruti',
+                    model: 'Swift',
+                    year: 2014,
+                    capacity: 30,
+                    isActive: true
+                   },
+                   {
+                    registrationNo: 'MH01LX9009',
+                    make: 'Hyundai',
+                    model: 'i20',
+                    year: 2020,
+                    capacity: 25,
+                    isActive: false
                    }]);
     }
 
