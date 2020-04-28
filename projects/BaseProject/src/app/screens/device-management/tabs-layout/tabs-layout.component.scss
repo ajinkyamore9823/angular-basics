@@ -26,14 +26,14 @@
     background-color: #FFFFFF;
     box-shadow: 0 2px 4px 0 #BBBBBB;
     opacity: 1 !important;
-    color: #B91440 !important;
+    // color: #B91440 !important;
 }
 :host::ng-deep .user-management-tab .mat-tab-link,
 :host::ng-deep .user-management-tab .mat-tab-label {
     height: 56px !important;
     width: 240px !important;
     font-size: 14px;
-    font-weight: bold;
+    // font-weight: bold;
 }
 
 :host::ng-deep .user-management-tab .mat-tab-link-inactive,
