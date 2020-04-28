@@ -19,9 +19,6 @@ export class AppComponent {
               private transalteService: TranslateService,*/) {
     // this.transalteService.setDefaultLang('en');
     // this.transalteService.use('en');
-    this.localStorageService.setItem('portalName', 'Fleet');
-    //this.localStorageService.setItem('policySet', 'true');
-
   }
 
 

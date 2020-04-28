@@ -3,7 +3,7 @@ import { BehaviorSubject, Observable } from 'rxjs';
 import { Router } from '@angular/router';
 import { AccountResourceService, UserDTO, AccessTokenResponse, LoginUserDTO, UserResourceService } from 'api-lib';
 import { HttpErrorResponse } from '@angular/common/http';
-import { ErrorHandlingService } from 'common-lib/public-api';
+import { LocalStorageService } from 'common-lib';
 
 /**
  * Auth state
@@ -53,7 +53,11 @@ export class AuthenticationService {
   resetPasswordRequired = false;
 
   constructor(public router: Router, private accountResourceService: AccountResourceService,
-              private userResourceService: UserResourceService) {
+              private userResourceService: UserResourceService, private localStorageService: LocalStorageService) {
+    if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
+      this.authTokens = JSON.parse(this.localStorageService.getItem('authTokens'));
+      this.setUser(JSON.parse(this.localStorageService.getItem('userData')));
+    }
   }
 
 
@@ -83,6 +87,7 @@ export class AuthenticationService {
   getUser(resolve, reject): void {
     this.accountResourceService.getAccountUsingGET().subscribe(user => {
       this.setUser(user);
+      this.localStorageService.setItem('userData', JSON.stringify(user));
       resolve();
     }, (err) => {
       this.userDTO = null;
@@ -110,6 +115,7 @@ export class AuthenticationService {
     return new Promise((resolve, reject) => {
       this.accountResourceService.userLoginUsingPOST(loginUserDTO).subscribe(tokens => {
         this.authTokens = tokens;
+        this.localStorageService.setItem('authTokens', JSON.stringify(tokens));
         this.getUser(resolve, reject);
       }, (error: HttpErrorResponse) => {
         console.log(error);
@@ -136,7 +142,6 @@ export class AuthenticationService {
   /* signing Out the user buy calling Amplity Auth SignOut
     this automatically clears the AWS credentials in storage*/
   signOut() {
-    // TODO
     return new Promise((resolve, reject) => {
       this.userResourceService.logoutCurrentUsingGET().subscribe(() => {
         this.currentAuthState = {
@@ -144,6 +149,8 @@ export class AuthenticationService {
           firstname: null, role: null, fleetOperatorId: null
         };
         this.authTokens = {};
+        this.localStorageService.removeItem('authTokens');
+        this.localStorageService.removeItem('userData');
         resolve();
       }, error => {
         console.log(error);

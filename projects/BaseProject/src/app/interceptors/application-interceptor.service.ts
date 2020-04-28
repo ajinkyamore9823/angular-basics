@@ -5,14 +5,15 @@ import { map, mergeMap, catchError, timeout } from 'rxjs/operators';
 import { CognitoUserSession } from 'amazon-cognito-identity-js';
 import Auth from '@aws-amplify/auth';
 import { environment } from '../../environments/environment';
-import { ErrorHandlingService, ErrorType } from 'common-lib';
+import { ErrorHandlingService, ErrorType, LocalStorageService } from 'common-lib';
 import { AuthenticationService } from 'authentication-lib';
 import { Router } from '@angular/router';
 
 @Injectable()
 export class ApplicationInterceptor implements HttpInterceptor {
 
-  constructor(private errorHandlingService: ErrorHandlingService, private authService: AuthenticationService, private router: Router) { }
+  constructor(private errorHandlingService: ErrorHandlingService, private authService: AuthenticationService, 
+              private router: Router, private localStorageService: LocalStorageService) { }
   error401Count = 0;
   /*
   Application interceptor to add jwt token in aws APIs and handle error scenarios
@@ -78,6 +79,7 @@ export class ApplicationInterceptor implements HttpInterceptor {
       }),
         mergeMap(authTokens => {
           this.authService.authTokens = authTokens;
+          this.localStorageService.setItem('authTokens', JSON.stringify(authTokens));
           const accessToken = authTokens.accessToken;
           return next.handle(request.clone(
             { headers: request.headers.set('Authorization', `Bearer ${accessToken}`) }
