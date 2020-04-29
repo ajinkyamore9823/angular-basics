@@ -4,7 +4,7 @@
 
 export const environment = {
     production: true,
-    baseUrl: 'localhost:8080/services/profileservice'// 'https://api.stg.pioneertelematics.com',
+    baseUrl: 'http://13.71.2.88:8096'// 'https://api.stg.pioneertelematics.com',
     // aws_project_region: 'eu-west-1',
     // aws_cognito_region: 'eu-west-1',
     // aws_user_pools_id: 'eu-west-1_EhoedHTg9',
