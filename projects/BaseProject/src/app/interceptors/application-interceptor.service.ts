@@ -69,12 +69,21 @@ export class ApplicationInterceptor implements HttpInterceptor {
                   Observable<HttpEvent<any>> {
     if (Error401Count <= 1) {
       return this.authService.getAccessTokenByRefreshToken(this.authService.authTokens.refreshToken).pipe(catchError((err) => {
-        this.authService.signOut().then(() => {
-          this.error401Count = 0;
-          this.router.navigate(['auth/login'], { state: { errorMessage: 'Session Expired'}});
-        }, err => {
-          console.log(err);
-        });
+        // this.authService.signOut().then(() => {
+        //   this.error401Count = 0;
+        //   this.router.navigate(['auth/login'], { state: { errorMessage: 'Session Expired'}});
+        // }, err => {
+        //   console.log(err);
+        // });
+        this.error401Count = 0;
+        this.router.navigate(['auth/login'], { state: { errorMessage: 'Session Expired'}});
+        this.authService.currentAuthState = {
+          isLoggedIn: false, userId: null, email: null, lastname: null,
+          firstname: null, role: null, fleetOperatorId: null
+        };
+        this.authService.authTokens = {};
+        this.localStorageService.removeItem('authTokens');
+        this.localStorageService.removeItem('userData');
         return throwError(err);
       }),
         mergeMap(authTokens => {
@@ -86,12 +95,21 @@ export class ApplicationInterceptor implements HttpInterceptor {
           )).pipe(catchError(this.handleError(next, request)));
         }));
     } else {
-      this.authService.signOut().then(() => {
-        this.error401Count = 0;
-        this.router.navigate(['auth/login'], { state: { errorMessage: 'Session Expired'}});
-      }, err => {
-        console.log(err);
-      });
+      // this.authService.signOut().then(() => {
+      //   this.error401Count = 0;
+      //   this.router.navigate(['auth/login'], { state: { errorMessage: 'Session Expired'}});
+      // }, err => {
+      //   console.log(err);
+      // });
+      this.error401Count = 0;
+      this.router.navigate(['auth/login'], { state: { errorMessage: 'Session Expired'}});
+      this.authService.currentAuthState = {
+        isLoggedIn: false, userId: null, email: null, lastname: null,
+        firstname: null, role: null, fleetOperatorId: null
+      };
+      this.authService.authTokens = {};
+      this.localStorageService.removeItem('authTokens');
+      this.localStorageService.removeItem('userData');
       return throwError(error);
     }
   }
