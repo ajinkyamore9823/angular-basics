@@ -1,0 +1,115 @@
+import { Injectable } from '@angular/core';
+import { SnackBarService } from './snack-bar.service';
+import { Router } from '@angular/router';
+import { IErrorConfig, ErrorType } from '../models/error-config.model';
+import { AbstractControl, FormGroup } from '@angular/forms';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ErrorHandlingService {
+  private errorConfig: IErrorConfig;
+
+  constructor(public snackBarService: SnackBarService, private router: Router) { }
+
+  public errorHandling(errorCode: number, requestedKey: string = 'Fleet Operator', message?, errorType?: ErrorType, navigateUrl?: string) {
+    if (errorCode === 400) {
+      if (message) {
+        this.snackBarService.openSnackBar(message, 'error');
+      } else {
+        this.snackBarService.openSnackBar('Invalid request ', 'error');
+      }
+    } else if (errorCode === 401) {
+      this.snackBarService.openSnackBar('The user is not logged in ', 'error');
+    } else if (errorCode === 402) {
+      this.snackBarService.openSnackBar('Error occured ', 'error');
+    } else if (errorCode === 403) {
+      this.snackBarService.openSnackBar('Access denied to logged in user. ', 'error');
+    } else if (errorCode === 404) {
+      if (message) {
+        this.snackBarService.openSnackBar(message, 'error');
+      } else {
+        this.snackBarService.openSnackBar(requestedKey + ' not found ', 'error');
+      }
+    } else if (errorCode === 523) {
+      this.snackBarService.openSnackBar('Internet is required.', 'error');
+    } else {
+      this.snackBarService.openSnackBar('Unknown error occurred ', 'error');
+    }
+    if (errorType) {
+      this.goToErrorPage(errorType, navigateUrl);
+    }
+  }
+
+  public goToErrorPage(errorType: ErrorType, navigateUrl?: string, forwardNavigationUrl?: string) {
+    this.errorConfig = {
+      type: errorType,
+      navigateUrl,
+      forwardNavigationUrl
+    };
+
+    this.router.navigate(['screens/error'],
+      {
+        queryParams: this.errorConfig
+      });
+  }
+
+  public getErrorMsgsForFields(formControl: AbstractControl, needTouched = true) {
+    const passwordPattern = '^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[$@$!%*?&])[A-Za-z\d$@$!%*?&].{0,99}$';
+    const alphaNumericSpaceHyphenPattern = '/^[a-zA-Z0-9- ]+$/';
+    const alphaNumericSpacePattern = '/^[a-zA-Z0-9 ]+$/';
+    const contactNoPattern = '/^[+]?[0-9 ]+$/';
+    const alphaNumericHyphenSpecialLettersPattern = '/^[a-zA-Z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u00FF-]*$/';
+    const alphaNumericSpacesSpecialLettersPattern = '/^[a-zA-Z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u00FF ]*$/';
+    const numberDotsPattern = '/^[0-9.]+$/';
+    const alphaNumericPattern = '/^[a-zA-Z0-9]+$/';
+    const returnValue = {
+      hasError: false,
+      getErrorMsg: ''
+    };
+
+    if (!formControl || (!formControl.touched && needTouched)) {
+      return returnValue;
+    }
+
+    returnValue.hasError = true;
+    if (formControl.hasError('required')) {
+      returnValue.getErrorMsg = 'Can not be left blank';
+    } else if (formControl.hasError('maxlength') && formControl.hasError('minlength')) {
+      returnValue.getErrorMsg = 'Must be between ' + formControl.getError('minlength').requiredLength + ' and ' +
+      formControl.getError('maxlength').requiredLength + ' characters';
+    } else if (formControl.hasError('minlength')) {
+      returnValue.getErrorMsg = 'Must contain at least ' + formControl.getError('minlength').requiredLength + ' characters';
+    } else if (formControl.hasError('maxlength')) {
+      returnValue.getErrorMsg =  'Must contain at the most ' + formControl.getError('maxlength').requiredLength + ' characters';
+    } else if (formControl.hasError('doesMatchPassword')) {
+      returnValue.getErrorMsg = 'Password mismatch';
+    } else if (formControl.hasError('email') || formControl.hasError('invalidEmail')) {
+      returnValue.getErrorMsg = 'invalid email';
+    } else if (formControl.hasError('pattern')) {
+      const pattern = formControl.getError('pattern');
+      if (pattern.requiredPattern === passwordPattern) {
+        returnValue.getErrorMsg = 'Password requirements not matching';
+      } else if (pattern.requiredPattern === alphaNumericSpaceHyphenPattern) {
+        returnValue.getErrorMsg = 'only letters, numbers, spaces & "-"';
+      } else if (pattern.requiredPattern === alphaNumericSpacePattern) {
+        returnValue.getErrorMsg = 'only letters, numbers & spaces';
+      } else if (pattern.requiredPattern === contactNoPattern) {
+        returnValue.getErrorMsg = 'only "+", numbers & spaces';
+      } else if (pattern.requiredPattern === alphaNumericHyphenSpecialLettersPattern) {
+        returnValue.getErrorMsg = 'only letters, special letters & "-"';
+      } else if (pattern.requiredPattern === alphaNumericSpacesSpecialLettersPattern) {
+        returnValue.getErrorMsg = 'only letters, special letters & spaces';
+      } else if (pattern.requiredPattern === numberDotsPattern) {
+        returnValue.getErrorMsg = 'only numbers & "."';
+      } else if (pattern.requiredPattern === alphaNumericPattern) {
+        returnValue.getErrorMsg = 'only letters & numbers';
+      }
+    } else {
+      returnValue.getErrorMsg = '';
+      returnValue.hasError = false;
+    }
+
+    return returnValue;
+  }
+}

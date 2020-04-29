@@ -1,0 +1,51 @@
+import { NgModule } from '@angular/core';
+import { Routes, RouterModule } from '@angular/router';
+import { LayoutComponent } from '../layout/layout/layout.component';
+import { AuthenticationGuard} from 'authentication-lib';
+import { NgxPermissionsGuard } from 'ngx-permissions';
+import { AccessControlService } from 'access-control-lib';
+
+const routes: Routes = [
+
+  {
+    path: 'screens',
+    component: LayoutComponent,
+    canActivate: [AuthenticationGuard],
+    // canActivateChild: [NgxPermissionsGuard],
+    data: {
+      breadcrumb: ''
+    },
+
+    children: [
+      {
+        path: 'device-management',
+        loadChildren: () => import('./device-management/device-management.module').then(m => m.DeviceManagementModule),
+        data: {
+          breadcrumb : 'Device Management',
+          subTitle: 'Device Management',
+          permissions: {
+            only: AccessControlService.rolesAccessForScreen('deviceManagement')
+          }
+        },
+      },
+      {
+        path: '',
+        redirectTo: 'device-management',
+        pathMatch: 'full'
+      },
+    ]
+  },
+  {
+    path: '',
+    redirectTo: 'screens',
+    pathMatch: 'full'
+  }
+
+
+];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule]
+})
+export class ScreensRoutingModule { }

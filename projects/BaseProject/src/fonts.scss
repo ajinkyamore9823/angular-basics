@@ -1,0 +1,54 @@
+@font-face{
+    font-family: 'icomoon';
+    src: url("./assets/fonts/FMP-KPIT-iconfonts.ttf");
+  }
+
+  [class^="icon-"], [class*=" icon-"] {
+        font-family: 'icomoon';
+        speak: none;
+        font-style: normal;
+        font-weight: normal;
+        font-variant: normal;
+        text-transform: none;
+        line-height: 1;
+
+        /* Better Font Rendering =========== */
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+  .icon-longarrow-left:before {
+    content: "\e918";
+  }
+
+  .icon-longarrow-right:before {
+    content: "\e919";
+  }
+
+  .icon-edit:before {
+    content: "\e912";
+  }
+
+  .icon-search:before {
+    content: "\e920";
+  }
+
+  .icon-sort:before {
+    content: "\e921";
+  }
+
+  .icon-device-management:before {
+    content: "\e910";
+  }
+
+  .icon-userprofile:before {
+    content: "\e92c";
+  }
+
+  .icon-triangledown:before {
+    content: "\e926";
+  }
+
+  .icon-triangleup:before {
+    content: "\e929";
+  }

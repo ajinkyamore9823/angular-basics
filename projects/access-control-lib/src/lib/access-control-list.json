@@ -1,0 +1,327 @@
+{
+  "test": {
+    "Deactivate user": "",
+    "Delete user": "",
+    "Reset password": "",
+    "edit own profile": "",
+    "Show Privacy Policy": "",
+    "Update Privacy Policy": "",
+    "assign roles to the user": "",
+    "Data Export": "",
+    "Events": "",
+    "Dashboard": "",
+    "Trips": "",
+    "Notifications": "",
+    "Risk Dashboard": "",
+    "Fleet Depot Management": "",
+    "Privacy / GDPR": "",
+    "Manuals": "",
+    "Accounts": "",
+    "Analytics": "",
+    "Configuration": "",
+    "Contacts": "",
+    "Data Usage": "",
+    "Demo": "",
+    "Device management": "",
+    "Firmware Updates": "",
+    "Insurer Management": "",
+    "Master Data": "",
+    "cd": "d"
+  },
+  "screens": {
+    "dashboard": "",
+    "firmware": "",
+    "device-list": "",
+    "triplist": "",
+    "policy-decline": "",
+    "policy-acceptance": "",
+    "fleetmanagement": "",
+    "configurationmanagement": "",
+    "userManagement": {
+      "routesAccess": [
+        "FA",
+        "FM",
+        "Dr",
+        "SA",
+        "AM",
+        "ASM",
+        "DS",
+        "PO"
+      ],
+      "features": {
+        "addNewUser": [
+          {
+            "Account Manager": [
+              "SA"
+            ]
+          },
+          {
+            "Sales Manager": [
+              "SA"
+            ]
+          },
+          {
+            "Data Scientist": [
+              "SA"
+            ]
+          },
+          {
+            "System Admin": [
+              "SA"
+            ]
+          },
+          {
+            "Fleet Manager": [
+              "FA"
+            ]
+          },
+          {
+            "Fleet Admin": [
+              "FA",
+              "SA"
+            ]
+          },
+          {
+            "Driver": [
+              "FA",
+              "FM"
+            ]
+          }
+        ],
+        "viewUsers": [
+          {
+            "Account Manager": [
+              "SA"
+            ]
+          },
+          {
+            "Sales Manager": [
+              "SA"
+            ]
+          },
+          {
+            "Data Scientist": [
+              "SA"
+            ]
+          },
+          {
+            "System Admin": [
+              "SA"
+            ]
+          },
+          {
+            "Fleet Manager": [
+              "FA",
+              "FM"
+            ]
+          },
+          {
+            "Fleet Admin": [
+              "FA",
+              "FM",
+              "SA"
+            ]
+          },
+          {
+            "Drivers": [
+              "FA",
+              "FM"
+            ]
+          },
+          {
+            "Fleet Depots": [
+              "FM"
+            ]
+          }
+        ],
+        "deactivateUser": [
+          {
+            "Account Manager": [
+              "SA"
+            ]
+          },
+          {
+            "Sales Manager": [
+              "SA"
+            ]
+          },
+          {
+            "Data Scientist": [
+              "SA"
+            ]
+          },
+          {
+            "System Admin": [
+              "SA"
+            ]
+          },
+          {
+            "Fleet Manager": [
+              "FA"
+            ]
+          },
+          {
+            "Fleet Admin": [
+              "FA",
+              "SA"
+            ]
+          },
+          {
+            "Driver": [
+              "FA",
+              "FM"
+            ]
+          }
+        ],
+        "deleteUser": [
+          {
+            "Account Manager": [
+              "SA"
+            ]
+          },
+          {
+            "Sales Manager": [
+              "SA"
+            ]
+          },
+          {
+            "Data Scientist": [
+              "SA"
+            ]
+          },
+          {
+            "System Admin": [
+              "SA"
+            ]
+          },
+          {
+            "Fleet Manager": [
+              "FA"
+            ]
+          },
+          {
+            "Fleet Admin": [
+              "FA",
+              "SA"
+            ]
+          },
+          {
+            "Driver": [
+              "FA",
+              "FM"
+            ]
+          }
+        ],
+        "editProfile": [
+          {
+            "Account Manager": [
+              "SA"
+            ]
+          },
+          {
+            "Sales Manager": [
+              "SA"
+            ]
+          },
+          {
+            "Data Scientist": [
+              "SA"
+            ]
+          },
+          {
+            "System Admin": [
+              "SA"
+            ]
+          },
+          {
+            "Fleet Manager": [
+              "FA"
+            ]
+          },
+          {
+            "Fleet Admin": [
+              "FA"
+            ]
+          },
+          {
+            "Driver": [
+              "FA",
+              "FM"
+            ]
+          }
+        ],
+        "assignRole": [
+          {
+            "Account Manager": [
+              "SA"
+            ]
+          },
+          {
+            "Sales Manager": [
+              "SA"
+            ]
+          },
+          {
+            "Data Scientist": [
+              "SA"
+            ]
+          },
+          {
+            "System Admin": [
+              "SA"
+            ]
+          },
+          {
+            "Fleet Manager": [
+              "FA"
+            ]
+          },
+          {
+            "Fleet Admin": [
+              "FA"
+            ]
+          },
+          {
+            "Driver": [
+              "FA",
+              "FM"
+            ]
+          }
+        ]
+      }
+    },
+    "viewPolicy": {
+      "routesAccess": [
+        "FA",
+        "FM",
+        "Dr",
+        "SA",
+        "AM",
+        "ASM",
+        "DS",
+        "PO"
+      ],
+      "features": {}
+    },
+    "documents": {
+      "routesAccess": [
+        "FA",
+        "FM",
+        "Dr",
+        "SA",
+        "AM",
+        "ASM",
+        "DS",
+        "PO"
+      ],
+      "features": {
+        "updatefleetPrivacy": [
+          "FA"
+        ],
+        "updatePioneerPrivacy": [
+          "PO"
+        ]
+      }
+    }
+  }
+}

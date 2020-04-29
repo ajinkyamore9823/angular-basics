@@ -1,0 +1,136 @@
+@import '../mat-input.scss';
+
+.login {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 450px;
+    margin: 16px auto;
+    //padding: 75px 0px;
+    padding: auto 0px;
+    color: var(--primary-default);
+
+    border: 1px solid #DFE5F9;
+    border-radius: 5px;
+    background-color: var(--primary-default-contrast);
+    box-shadow: 0 0 50px 0 rgba(0,0,0,0.1);
+    height: 516px;
+}
+
+.center {
+    margin: auto;
+    position: relative;
+    width: 312px;
+    max-width: 312px;
+}
+
+.login-header {
+    //font-weight: 300;
+    text-align: left;
+    margin-bottom: 0px;
+    font-size: 32px;
+    letter-spacing: 0;
+    line-height: 50px;
+}
+
+#login-header-subtitle {
+    font-size: 14px;
+    letter-spacing: 0;
+    line-height: 16px;
+}
+
+mat-form-field {
+    width: 100%;
+    line-height: 20px;
+}
+
+mat-error {
+    text-align: right;
+}
+
+mat-spinner {
+    z-index: 100;
+    position: relative;
+    overflow: show;
+    margin: auto;
+    top: 0;
+    right: 50%;
+    bottom: 0;
+    left: 0;
+    display: inline;
+    align-self: flex-end;
+    justify-self: flex-end;
+}
+
+:host::ng-deep #login-submit .mat-button-wrapper {
+    width: 100%;
+    flex-basis: 100%;
+    display: inline-flex;
+    justify-content: space-between;
+}
+
+:host::ng-deep .mat-form-field-empty.mat-form-field-label {
+    font-size: 14px;
+    letter-spacing: 1px;
+    line-height: 16px;
+    opacity: 0.75;
+}
+
+a#forgot {
+    float: right;
+    text-align: right;
+    cursor: pointer;
+
+    font-size: 14px;
+    font-style: italic;
+    letter-spacing: 0;
+    line-height: 16px;
+}
+
+.submit-button {
+    width: 100%;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 1.33px;
+    line-height: 48px;
+    border-radius: 8px;
+}
+
+.eye-grey {
+    color: var(--primary-default);
+}
+
+.disabled {
+    color:gray;
+    cursor: not-allowed;
+    opacity: 0.5;
+    text-decoration: none;
+    pointer-events: none;
+}
+
+span#signin-span {
+    display: inline-flex;
+    justify-content: center;
+    flex-basis: 100%;
+}
+
+span#loader-signin {
+    display: inline-flex;
+    justify-content: flex-end;
+    flex-basis: 5%;
+}
+
+//TODO: lagacy code for responsiveness. changes when needed
+@media (max-width:575px) {
+    .login-header {
+
+        font-size: 6vw;
+        line-height: 32px;
+    }
+
+    #login-header-subtitle {
+        font-size: 2.9vw;
+        line-height: 22px;
+        text-align: center;
+    }
+}
+

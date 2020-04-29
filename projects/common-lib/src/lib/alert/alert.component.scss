@@ -1,0 +1,30 @@
+.alert-box {
+    box-sizing: border-box;
+    //border: 1px solid #DE350B;
+    border-radius: 5px;
+    //background-color: #FDDBDA;
+    font-size: 14px;
+    letter-spacing: 0;
+    line-height: 16px;
+    padding: 12px 15px;
+}
+
+.error {
+    color: var(--error-default);
+    background-color: var(--background-error);
+    border: 1px solid var(--error-default);
+
+    .icon {
+        fill: var(--error-default);
+    }
+}
+
+.success {
+    color: var(--success-default);
+    background-color: var(--background-success);
+    border: 1px solid var(--success-default);
+
+    .icon {
+        fill: var(--success-default);
+    }
+}

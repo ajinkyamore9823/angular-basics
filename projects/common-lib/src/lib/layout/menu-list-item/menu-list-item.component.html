@@ -1,0 +1,27 @@
+<a mat-list-item [ngStyle]="{'padding-left': (depth * 12) + 'px'}" (click)="onItemSelected(item)"
+  [ngClass]="{'active': item.route ? router.isActive(item.route, false): false, 'expanded': expanded, 'disabled': item.disabled}"
+  class="menu-list-item" *ngxPermissionsOnly="item.permission">
+
+  <!-- <img [hidden]="!item.disabled && item.route && router.isActive(item.route, false)" src="assets/img/layout/{{item.iconName}}.svg" alt="icon" style="width: 20px">
+  <img [hidden]="!item.disabled && !router.isActive(item.route, false)" src="assets/img/layout/{{item.iconName}}_active.svg"  alt="icon" style="width: 20px"> -->
+  <span [hidden]="!item.disabled && !router.isActive(item.route, false)" class="{{item.iconName}}" style="color: #FFFFFF;font-size: 22px;"></span>
+
+  <!-- <object type="image/svg+xml" [data]="sanitizer.bypassSecurityTrustResourceUrl('assets/img/layout/'+item.iconName+'.svg')" class="icon">
+    Bike
+  </object> -->
+
+   <img *ngIf="item.disabled" src="assets/img/layout/{{item.iconName}}_disabled.svg" alt="icon" style="width: 20px">
+  <span *ngIf="isExpanded" class="navlist-item">
+    {{item.displayName}}
+    <span fxFlex *ngIf="item.children && item.children.length">
+      <span fxFlex></span>
+      <mat-icon [@indicatorRotate]="expanded ? 'expanded': 'collapsed'">
+        expand_more
+      </mat-icon>
+    </span>
+  </span>
+</a>
+<div *ngIf="expanded">
+  <kpit-app-menu-list-item *ngFor="let child of item.children" [item]="child" [depth]="depth+1">
+  </kpit-app-menu-list-item>
+</div>

@@ -1,0 +1,132 @@
+import { NgModule } from '@angular/core';
+//import { DefaultModalComponent } from './default-modal/default-modal.component';
+import { ModalModule, BsModalRef } from 'ngx-bootstrap/modal';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { DefaultModalDirectiveComponent, DefaultModalSelectorComponent } from './default-modal-directive/default-modal-directive.component';
+import { CommonModule } from '@angular/common';
+import { ErrorComponent } from './error/error.component';
+import { SharedMaterialLibModule } from 'shared-material-lib';
+import { BreadcrumbComponent } from './breadcrumb/breadcrumb.component';
+import { RouterModule } from '@angular/router';
+import { FilterPipe } from './pipes/filter.pipe';
+import { LayoutComponent } from './layout/layout.component';
+import { MenuListItemComponent } from './layout/menu-list-item/menu-list-item.component';
+import { DayDatePipe } from './pipes/day-date.pipe';
+import { DateTimePipe } from './pipes/date-time.pipe';
+import { TimeConversionPipe } from './pipes/time-conversion.pipe';
+import { AddZeroForSingalDigitPipe } from './pipes/add-zero-for-singal-digit.pipe';
+import { SpinnerComponent } from './spinner/spinner.component';
+import { TranslateModule } from '@ngx-translate/core';
+import { ContactNumberDirective } from './custom-directives/contact-number.directive';
+import { ZipCodeDirective } from './custom-directives/zip-code.directive';
+import { TextOnlyDirective } from './custom-directives/text-only.directive';
+import { FocusDirective } from './custom-directives/focus.directive';
+import { BulkUploadComponent } from './bulk-upload/bulk-upload.component';
+import { DragDropDirective } from './custom-directives/drag-drop.directive';
+//import { PaginatedFleetDropdownComponent } from './paginated-fleet-dropdown/paginated-fleet-dropdown.component';
+//import { MatSelectSearchModule } from './paginated-fleet-dropdown/mat-select-search/mat-select-search.module';
+import { NgxPermissionsModule } from 'ngx-permissions';
+import { CustomToolTipComponent } from './custom-tool-tip/custom-tool-tip.component';
+import { ToolTipRendererDirective } from './custom-directives/tool-tip-renderer.directive';
+import { TextNumberOnlyDirective } from './custom-directives/text-number-only.directive';
+import { TextWithSpecialCharDirective } from './custom-directives/text-with-special-char.directive';
+import { TextWithDashlineDirective } from './custom-directives/text-with-dashline.directive';
+import { NumberOnlyDirective } from './custom-directives/number-only.directive';
+import { PaginatedDropdownComponent } from './paginated-drop-down/paginated-dropdown.component';
+import { TrimFormFieldDirective } from './custom-directives/trim-form-field.directive';
+import { UploadFileComponent } from './upload-file/upload-file.component';
+import { AngularResizedEventModule } from 'angular-resize-event';
+import { DataTableComponent } from './data-table/data-table.component';
+import { DataTablesModule } from 'angular-datatables';
+import { MatSelectSearchModule } from './paginated-drop-down/mat-select-search/mat-select-search.module';
+import { AlertComponent } from './alert/alert.component';
+
+@NgModule({
+  declarations: [
+    //DefaultModalComponent,
+    DefaultModalDirectiveComponent,
+    DefaultModalSelectorComponent,
+    ErrorComponent,
+    BreadcrumbComponent,
+    FilterPipe,
+    ErrorComponent,
+    BreadcrumbComponent,
+    LayoutComponent,
+    MenuListItemComponent,
+    DayDatePipe,
+    DateTimePipe,
+    CustomToolTipComponent,
+    ToolTipRendererDirective,
+    TimeConversionPipe,
+    AddZeroForSingalDigitPipe,
+    SpinnerComponent,
+    ContactNumberDirective,
+    ZipCodeDirective,
+    TextOnlyDirective,
+    TextNumberOnlyDirective,
+    TextWithSpecialCharDirective,
+    TrimFormFieldDirective,
+    FocusDirective,
+    BulkUploadComponent,
+    DragDropDirective,
+    TextWithDashlineDirective,
+    NumberOnlyDirective,
+    PaginatedDropdownComponent,
+    //PaginatedFleetDropdownComponent,
+    DataTableComponent,
+    UploadFileComponent,
+    AlertComponent
+  ],
+  imports: [
+    ModalModule.forRoot(),
+    FormsModule,
+    CommonModule,
+    SharedMaterialLibModule,
+    RouterModule,
+    DataTablesModule,
+    MatSelectSearchModule,
+    ReactiveFormsModule,
+    NgxPermissionsModule.forChild(),
+    AngularResizedEventModule
+  ],
+  exports: [
+    //DefaultModalComponent,
+    DefaultModalDirectiveComponent,
+    DefaultModalSelectorComponent,
+    ErrorComponent,
+    BreadcrumbComponent,
+    LayoutComponent,
+    TranslateModule,
+    DayDatePipe,
+    DateTimePipe,
+    CustomToolTipComponent,
+    ToolTipRendererDirective,
+    TimeConversionPipe,
+    AddZeroForSingalDigitPipe,
+    SpinnerComponent,
+    ContactNumberDirective,
+    ZipCodeDirective,
+    TextOnlyDirective,
+    TextNumberOnlyDirective,
+    TextWithSpecialCharDirective,
+    FocusDirective,
+    TrimFormFieldDirective,
+    BulkUploadComponent,
+    DragDropDirective,
+    TextWithDashlineDirective,
+    NumberOnlyDirective,
+    PaginatedDropdownComponent,
+    //PaginatedFleetDropdownComponent,
+    DataTableComponent,
+    UploadFileComponent,
+    AlertComponent
+  ],
+  entryComponents: [/*DefaultModalComponent,*/ DefaultModalDirectiveComponent, BulkUploadComponent, CustomToolTipComponent],
+  providers: [BsModalRef]
+})
+
+/*
+This is a common module exported from this library which contains
+angular-web-components, services, pipes, directives which are common across all the portals
+*/
+export class CommonLibModule { }

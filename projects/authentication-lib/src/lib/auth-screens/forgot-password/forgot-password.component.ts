@@ -1,0 +1,142 @@
+import { Component, OnDestroy } from '@angular/core';
+import { FormGroup, Validators, FormControl } from '@angular/forms';
+import { AuthenticationService } from '../../authentication/authentication.service';
+import { Router } from '@angular/router';
+import { PasswordMatchValidator, ConfirmValidPasswordMatcher } from '../passwordMatch.validator';
+import { Location } from '@angular/common';
+import { CustomErrorStateMatcher, ErrorHandlingService } from 'common-lib';
+
+@Component({
+  selector: 'app-forgot-password',
+  templateUrl: './forgot-password.component.html',
+  styleUrls: ['./forgot-password.component.scss']
+})
+
+/* ForgotPasswordComponent for resetting the password by verifying username */
+export class ForgotPasswordComponent implements OnDestroy {
+
+  usernameSubmitForm: FormGroup;
+  forgotPasswordForm: FormGroup;
+  passwordFormGroup: FormGroup;
+  isUsernameSubmitted = false;
+  isLoading = false;
+  errMessage = '';
+  email = null;
+  hide1 = true;
+  hide2 = true;
+  matcher = new CustomErrorStateMatcher();
+  confirmValidPasswordMatcher = new ConfirmValidPasswordMatcher();
+  locationSubscription;
+
+  constructor(private authService: AuthenticationService, public router: Router , location: Location,
+              public errorHandlingService: ErrorHandlingService) {
+    this.initForm();
+    // TODO: donot understand, do we need this
+    this.locationSubscription = location.subscribe(() => {
+      if (this.isUsernameSubmitted) {
+        history.go(1);
+      }
+    });
+  }
+
+  ngOnDestroy() {
+    this.locationSubscription.unsubscribe();
+  }
+
+  initForm() {
+    this.passwordFormGroup = new FormGroup({
+      password: new FormControl(null, [
+        Validators.required,
+        Validators.minLength(5),
+        Validators.maxLength(10),
+        Validators.pattern('(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[$@$!%*?&])[A-Za-z\d$@$!%*?&].{0,99}')
+      ]),
+      confirmPassword: new FormControl(null, [Validators.required/*,
+      Validators.pattern('(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[$@$!%*?&])[A-Za-z\d$@$!%*?&].{0,99}')*/])
+    }, {
+      validators: [PasswordMatchValidator.validate.bind(this)]
+    });
+    this.usernameSubmitForm = new FormGroup({
+      username: new FormControl(null, [Validators.required, Validators.maxLength(128)]),
+    });
+    this.forgotPasswordForm = new FormGroup({
+      verificationCode: new FormControl(null, [Validators.required]),
+      passwordFormGroup: this.passwordFormGroup
+    });
+  }
+
+  get formControls() { return this.forgotPasswordForm.controls; }
+
+  get usernameSubmitFormControls() { return this.usernameSubmitForm.controls; }
+
+  get passwordFormControls() { return (this.forgotPasswordForm.controls.passwordFormGroup as FormGroup).controls; }
+
+  eraseErrorMsg() {
+    this.errMessage = '';
+  }
+
+  forgotPassword() { // forgot password called after submitting username
+    if (this.usernameSubmitForm.invalid) {
+      this.usernameSubmitForm.markAllAsTouched();
+      return;
+    }
+    this.isLoading = true;
+    // TODO: 
+    this.authService.forgotPassword(this.usernameSubmitFormControls.username.value.replace(/ /g, ''))
+      .then((response: any) => {
+        if (response.CodeDeliveryDetails && response.CodeDeliveryDetails.Destination) {
+          this.email = response.CodeDeliveryDetails.Destination;
+        }
+        this.isUsernameSubmitted = true;
+        this.isLoading = false;
+        this.errMessage = '';
+        this.forgotPasswordForm.markAsUntouched();
+      }).catch((err) => {
+        this.isLoading = false;
+        this.forgotPasswordForm.markAsUntouched();
+
+        if (err === 'Attempt limit exceeded, please try after some time.') {
+          this.errMessage = err;
+        } else if (err === 'Cannot reset password for the user as there is no registered/verified email or phone_number') {
+          this.errMessage = err;
+        } else {
+          this.errMessage = 'Invalid username';
+        }
+
+      });
+  }
+
+  forgotPasswordSubmit() { // forgotPasswordSubmit called after submitting forgot password form
+    if (this.forgotPasswordForm.invalid) {
+      return;
+    }
+    this.isLoading = true;
+    // TODO:
+    this.authService.forgotPasswordSubmit(this.usernameSubmitFormControls.username.value.replace(/ /g, ''),
+      this.formControls.verificationCode.value,
+      this.passwordFormControls.password.value)
+      .then(() => {
+        this.errMessage = '';
+        this.router.navigate(['auth/login']);
+        this.isLoading = false;
+      }).catch((errMessage) => {
+        this.isLoading = false;
+        if (errMessage === 'Invalid verification code provided, please try again.') {
+          this.errMessage = errMessage;
+        } else {
+          this.errMessage = 'Failed! Could not reset Password.';
+        }
+      });
+  }
+
+  backToForgotPassword() {
+    this.initForm();
+    this.eraseErrorMsg();
+    this.isUsernameSubmitted = false;
+  }
+
+  btnBackClick() {
+    this.router.navigate(['auth/login']);
+  }
+
+}

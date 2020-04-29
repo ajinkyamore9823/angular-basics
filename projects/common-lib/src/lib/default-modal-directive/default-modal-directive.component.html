@@ -1,0 +1,39 @@
+<div class="common-modal-container">
+  <div class="row">
+    <div class="common-modal-top">
+      <img class="close-icon" src="assets/img/modal/cross.svg" alt="close" (click)="onButtonClick('Cancel Pressed')">
+    </div>
+    <div class="col-md-6 common-modal-icon mt-4">
+      <img *ngIf="icon==='success'" src="assets/img/modal/deactivate_account.svg" alt="success"
+        style="max-width: 100%;">
+      <img *ngIf="icon==='warning'" src="assets/img/modal/deactivate_account.svg" alt="warning"
+        style="max-width: 100%;">
+      <img *ngIf="icon==='error'" src="assets/img/modal/deactivate_account.svg" alt="error" style="max-width: 100%;">
+      <img *ngIf="icon==='info'" src="assets/img/modal/deactivate_account.svg" alt="info" style="max-width: 100%;">
+      <img *ngIf="icon==='activate'" src="assets/img/modal/activate_account.svg" alt="activate" style="max-width: 100%;">
+      <img *ngIf="icon==='deactivate'" src="assets/img/modal/deactivate_account.svg" alt="deactivate"
+        style="max-width: 100%;">
+      <img *ngIf="icon==='delete'" src="assets/img/modal/delete_account.svg" alt="delete" style="max-width: 100%;">
+      <img *ngIf="icon==='changeRole'" src="assets/img/modal/change_role.svg" alt="changeRole" style="max-width: 100%;">
+    </div>
+    <div class="col-md-6 common-modal-content justify-content-center align-self-center">
+      <div class="common-modal-header">
+        {{modalTitle}}
+      </div>
+      <br>
+      <div class="common-modal-body">
+        {{modalBody}}
+      </div>
+      <br>
+      <div *ngIf="type=='alert'">
+        <button id="okButton" mat-flat-button class="custom-button button-red"
+          (click)="onButtonClick('Ok Pressed')">Ok</button>
+      </div>
+      <div *ngIf="type=='confirmation'">
+        <button mat-flat-button class="custom-button button-white" (click)="onButtonClick('Cancel Pressed')">NO</button>
+        <button mat-flat-button class="custom-button button-red right-button-margin"
+          (click)="onButtonClick('Yes Pressed')">YES</button>
+      </div>
+    </div>
+  </div>
+</div>

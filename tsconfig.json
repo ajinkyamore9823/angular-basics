@@ -1,0 +1,61 @@
+{
+  "compileOnSave": true,
+  "compilerOptions": {
+    "baseUrl": "./",
+    "outDir": "./dist/out-tsc",
+    "sourceMap": true,
+    "declaration": false,
+    "downlevelIteration": true,
+    "experimentalDecorators": true,
+    "module": "esnext",
+    "moduleResolution": "node",
+    "importHelpers": true,
+    "target": "es2015",
+    "typeRoots": [
+      "node_modules/@types"
+    ],
+    "lib": [
+      "es2018",
+      "dom"
+    ],
+    "paths": {
+      "@angular/*": [
+        "../node_modules/@angular/*"
+      ],
+      "shared-material-lib": [
+        "dist/shared-material-lib"
+      ],
+      "shared-material-lib/*": [
+        "dist/shared-material-lib/*"
+      ],
+      "authentication-lib": [
+        "dist/authentication-lib"
+      ],
+      "authentication-lib/*": [
+        "dist/authentication-lib/*"
+      ],
+      "common-lib": [
+        "dist/common-lib"
+      ],
+      "common-lib/*": [
+        "dist/common-lib/*"
+      ],
+      "api-lib": [
+        "dist/api-lib"
+      ],
+      "api-lib/*": [
+        "dist/api-lib/*"
+      ],
+      "access-control-lib": [
+        "dist/access-control-lib"
+      ],
+      "access-control-lib/*": [
+        "dist/access-control-lib/*"
+      ]
+    }
+  },
+  "angularCompilerOptions": {
+    "fullTemplateTypeCheck": true,
+    "strictInjectionParameters": true
+  }
+}

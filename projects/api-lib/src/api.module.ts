@@ -1,0 +1,45 @@
+import { NgModule, ModuleWithProviders, SkipSelf, Optional } from '@angular/core';
+import { Configuration } from './configuration';
+import { HttpClient } from '@angular/common/http';
+
+
+import { AccountResourceService } from './api/accountResource.service';
+import { UserResourceService } from './api/userResource.service';
+import { StateDefinerResourceService } from './api/stateDefinerResource.service';
+import { VehiclePoolResourceService } from './api/vehiclePoolResource.service';
+import { VehicleResourceService } from './api/vehicleResource.service';
+import { VehicleStateMappingResourceService } from './api/vehicleStateMappingResource.service';
+import { AuditResourceService } from './api/auditResource.service';
+
+@NgModule({
+  imports:      [],
+  declarations: [],
+  exports:      [],
+  providers: [
+    AccountResourceService,
+    AuditResourceService,
+    UserResourceService,
+    StateDefinerResourceService,
+    VehiclePoolResourceService,
+    VehicleResourceService,
+    VehicleStateMappingResourceService ]
+})
+export class ApiModule {
+    public static forRoot(configurationFactory: () => Configuration): ModuleWithProviders {
+        return {
+            ngModule: ApiModule,
+            providers: [ { provide: Configuration, useFactory: configurationFactory } ]
+        };
+    }
+
+    constructor( @Optional() @SkipSelf() parentModule: ApiModule,
+                 @Optional() http: HttpClient) {
+        if (parentModule) {
+            throw new Error('ApiModule is already loaded. Import in your base AppModule only.');
+        }
+        if (!http) {
+            throw new Error('You need to import the HttpClientModule in your AppModule! \n' +
+            'See also https://github.com/angular/angular/issues/20575');
+        }
+    }
+}
