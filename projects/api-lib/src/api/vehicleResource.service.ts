@@ -34,6 +34,7 @@ export class VehicleResourceService {
 
     constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
         if (basePath) {
+            basePath = 'http://52.140.99.42:8088'; // Temporary adding this as vehicle apis are hosted on different port
             this.basePath = basePath;
         }
         if (configuration) {
@@ -328,47 +329,16 @@ export class VehicleResourceService {
         const consumes: string[] = [
         ];
 
-        // return this.httpClient.get<Array<TblVehicle>>(`${this.basePath}/api/v1/vehicle/`,
-        //     {
-        //         params: queryParameters,
-        //         withCredentials: this.configuration.withCredentials,
-        //         headers: headers,
-        //         observe: observe,
-        //         reportProgress: reportProgress
-        //     }
-        // );
-        return of([{
-                    registrationNo: 'MH12AA1234',
-                    make: 'Maruti',
-                    model: 'Celerio',
-                    year: 2018,
-                    capacity: 20,
-                    isActive: true
-                   },
-                   {
-                    registrationNo: 'MH14BA8855',
-                    make: 'Toyota',
-                    model: 'Camry',
-                    year: 2019,
-                    capacity: 30,
-                    isActive: false
-                   },
-                   {
-                    registrationNo: 'MH16KP7654',
-                    make: 'Maruti',
-                    model: 'Swift',
-                    year: 2014,
-                    capacity: 30,
-                    isActive: true
-                   },
-                   {
-                    registrationNo: 'MH01LX9009',
-                    make: 'Hyundai',
-                    model: 'i20',
-                    year: 2020,
-                    capacity: 25,
-                    isActive: false
-                   }]);
+        return this.httpClient.get<Array<TblVehicle>>(`${this.basePath}/api/v1/vehicle/`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+        // return this.httpClient.get<Array<TblVehicle>>('assets/data/vehicles.json');
     }
 
     /**

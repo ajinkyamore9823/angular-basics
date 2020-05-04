@@ -8,9 +8,11 @@ import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { VehicleListComponent } from './vehicle-list/vehicle-list.component';
 import { TabsLayoutComponent } from './tabs-layout/tabs-layout.component';
 import { DeviceListComponent } from './device-list/device-list.component';
+import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 @NgModule({
   declarations: [TabsLayoutComponent, VehicleListComponent, DeviceListComponent],
   imports: [
+    NgxDatatableModule,
     CommonModule,
     DeviceManagementRoutingModule,
     SharedMaterialLibModule,

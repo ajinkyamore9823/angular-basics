@@ -314,3 +314,33 @@ table.dataTable {
     border-radius: 50%;
     display: inline-block;
 }
+
+
+
+
+// ngx datatable css starts here
+
+.datatable-header {
+    border-bottom: none !important;
+}
+.datatable-header-cell {
+    font-size: 14px !important;
+    font-weight: bold !important;
+}
+.datatable-row-even {
+    background-color: #F2F4F5;
+}
+// .datatable-row-odd {
+//     background-color: #FFFFFF;
+// }
+.datatable-body-cell {
+    border-right: 2px solid #FFFFFF;
+}
+
+.datatable-body-cell:first-child {
+    padding-right: 25px !important;
+}
+
+.datatable-body-row.active .datatable-row-group {
+    background-color: #CFE6FF !important;
+}
