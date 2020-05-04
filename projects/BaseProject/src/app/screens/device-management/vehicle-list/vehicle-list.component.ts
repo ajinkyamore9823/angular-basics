@@ -1,41 +1,63 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
-import { DataTableConfigService, ErrorHandlingService, ErrorTypeMessages } from 'common-lib';
-import { Router, ActivatedRoute } from '@angular/router';
+import { Component, OnInit, ViewChild, OnDestroy } from '@angular/core';
+import { ColumnMode, SelectionType, DatatableComponent } from '@swimlane/ngx-datatable';
 import { VehicleResourceService, TblVehicle } from 'api-lib';
-import { AuthenticationService } from 'authentication-lib';
 import { Subscription } from 'rxjs';
+import { ErrorHandlingService, SnackBarService } from 'common-lib';
+import { Router } from '@angular/router';
+import { Page } from '../models/page';
 
 @Component({
-  selector: 'lib-vehicle-list',
+  selector: 'app-vehicle-list',
   templateUrl: './vehicle-list.component.html',
   styleUrls: ['./vehicle-list.component.scss']
 })
 export class VehicleListComponent implements OnInit, OnDestroy {
-
-  /**
-   * Local variables of vehicle list component
-   */
-  vehicles: TblVehicle[];
-  totalVehiclesCount = 0;
+  page = new Page();
+  temp = [];
+  rows: TblVehicle[] = [];
+  selected = [];
+  ColumnMode = ColumnMode;
+  SelectionType = SelectionType;
   isLoading = false;
-  fleetOperatorId: any;
   vehicleListSubscription: Subscription;
-  pageSize = 8;
-  isFirstAjaxCall = true;
-  noVehiclesError = {
-    errorType: ErrorTypeMessages.NO_VEHICLES_TITLE, errorMessage1: ErrorTypeMessages.NO_VEHICLES_DESCRIPTION,
-    errorMessage2: ErrorTypeMessages.NO_VEHICLES_DESCRIPTION_1
-  };
   noVehiclesAvailable = false;
+  @ViewChild(DatatableComponent, { static: false }) table: DatatableComponent;
 
-  constructor(public dataTableService: DataTableConfigService,
-              private errorHandlingService: ErrorHandlingService,
-              private vehicleResourceService: VehicleResourceService,
-              private authenticationService: AuthenticationService,
-              private router: Router,
-              private route: ActivatedRoute) { }
+  constructor(private vehicleResourceService: VehicleResourceService, public snackBarService: SnackBarService,
+              private errorHandlingService: ErrorHandlingService, private router: Router) {
+    this.page.page = 0;
+    this.page.size = 4;
+  }
 
   ngOnInit() {
+    this.setPage({ offset: 0 });
+  }
+
+  /**
+   * Populate the table with new data based on the page number
+   * @param page The page to select
+   */
+  setPage(pageInfo) {
+    this.page.page = pageInfo.offset;
+    this.isLoading = true;
+
+    this.vehicleListSubscription = this.vehicleResourceService.getAllVehiclesUsingGET(this.page.page, this.page.size, ['asc'], 'body')
+      .subscribe((responseData) => {
+        if (responseData && (responseData.length > 0)) {
+          // cache our list
+          this.temp = [...responseData];
+          this.rows = responseData;
+          this.page.totalElements = 50; // hardcoded this value for the time being since api doesn't return this value.
+        } else {
+          this.rows = [];
+          this.noVehiclesAvailable = true;
+        }
+        this.isLoading = false;
+      }, (error) => {
+        this.rows = [];
+        this.errorHandlingService.errorHandling(error.status, '', error.error ? error.error.message : null);
+        this.isLoading = false;
+      });
   }
 
   ngOnDestroy() {
@@ -44,112 +66,46 @@ export class VehicleListComponent implements OnInit, OnDestroy {
     }
   }
 
-  /**
-   * Creates datatable column
-   * @returns datatable column
-   */
-  createDatatableColumn(): any {
-    const columns: any = [
-      {
-        title: 'Vehicle No. ',
-        responsivePriority: 1,
-        data: 'registrationNo',
-        render: (registrationNo) => {
-          return this.dataTableService.dtToEllipsis(registrationNo, 20);
-        }
-      }, {
-        title: 'Make ',
-        data: 'make'
-      }, {
-        title: 'Model ',
-        data: 'model'
-      }, {
-        title: 'Year ',
-        data: 'year'
-      }, {
-        title: 'Capacity ',
-        data: 'capacity'
-      }, {
-        title: 'Status ',
-        data: 'isActive',
-        render: (isActive) => {
-          if (isActive) {
-            return '<span class="dot-active"></span> ' + 'Active';
-          } else {
-            return '<span class="dot-inactive"></span> ' + 'Inactive';
-          }
-        }
-      }, {
-        title: 'Action ',
-        orderable: false,
-        responsivePriority: 2,
-        render: () => {
-          return '<a class="button-on-table actionEdit" ><span class="icon-edit"></span></a>';
-        }
-      }
-    ];
-    return columns;
+  onSelect({ selected }) {
+    // console.log('Select Event', selected, this.selected);
+
+    this.selected.splice(0, this.selected.length);
+    this.selected.push(...selected);
   }
 
-  /**
-   * Datas table ajax call func
-   * @param dataTablesParameters dataTableParameters
-   * @param callback data callback
-   */
-  dataTableAjaxCallFunc(dataTablesParameters, callback: (data: any) => void, page) {
-    this.isLoading = true;
-    this.vehicleListSubscription = this.vehicleResourceService.getAllVehiclesUsingGET(page, this.pageSize, ['asc'], 'body')
-      .subscribe((responseData) => {
-        if (responseData && (responseData.length > 0)) {
-          this.vehicles = responseData;
-          this.totalVehiclesCount = responseData.length;
-        } else {
-          this.vehicles = [];
-          this.totalVehiclesCount = 0;
-          this.noVehiclesAvailable = true;
-        }
-        callback({
-          recordsTotal: this.totalVehiclesCount,
-          recordsFiltered: this.totalVehiclesCount,
-          data: this.vehicles
-        });
-        this.isLoading = false;
-        this.isFirstAjaxCall = false;
-      }, (error) => {
-        this.vehicles = [];
-        this.errorHandlingService.errorHandling(error.status, '', error.error ? error.error.message : null);
-        this.isLoading = false;
-        callback({
-          recordsTotal: this.totalVehiclesCount,
-          recordsFiltered: this.totalVehiclesCount,
-          data: []
-        });
-        this.isFirstAjaxCall = false;
-      });
-
+  navigateToMaps(vehicleId: any) {
+    console.log(vehicleId);
+    // this.router.navigate(['screens/vehicles/location', vehicleId]);
+    // this.router.navigate(['screens/vehicles/location'], { queryParams: { vehicleId } });
   }
 
-  /**
-   * Datas table row call back func
-   * @param row current row
-   * @param vehicles current vehicles
-   * @param index current index
-   * @returns  row
-   */
-  dataTableRowCallBackFunc(row: Node, vehicles: any, index: number, page) {
-    // action for edit button click
-    // $('.actionEdit', row).off();
-    $('.actionEdit', row).on('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      this.router.navigate(['screens/vehiclemanagement/update'],
-        {
-          queryParams: {
-            vehicleId: vehicles.vehicleId,
-            page
-          }
-        });
+  navigateToMapsOnCheckboxClick() {
+    if (this.selected.length === 0) {
+      this.snackBarService.openSnackBar('Please select vehicles', 'error');
+      return;
+    }
+    const selectedVehicleIds = [];
+    this.selected.forEach((element) => {
+      selectedVehicleIds.push(element.vehicleId);
     });
-    return row;
+    console.log(selectedVehicleIds);
+    // this.router.navigate(['screens/vehicles/location', vehicleId]);
+    const params = JSON.stringify(selectedVehicleIds);
+    this.router.navigate(['screens/device-management/device-list'], { queryParams: { params } });
   }
+
+  updateFilter(event) {
+    const val = event.target.value.toLowerCase();
+
+    // filter our data
+    const temp = this.temp.filter(function (d) {
+      return d.registrationNo.toLowerCase().indexOf(val) !== -1 || !val;
+    });
+
+    // update the rows
+    this.rows = temp;
+    // Whenever the filter changes, always go back to the first page
+    this.table.offset = 0;
+  }
+
 }

@@ -4,7 +4,7 @@
 
 export const environment = {
   production: true,
-  baseUrl: 'http://13.71.2.88:8096'// 'https://api.dev.pioneertelematics.com',
+  baseUrl: 'http://52.140.99.42:8096'// 'https://api.dev.pioneertelematics.com',
   // aws_project_region: 'eu-west-1',
   // aws_cognito_region: 'eu-west-1',
   // aws_user_pools_id: 'eu-west-1_BohVY32wg',

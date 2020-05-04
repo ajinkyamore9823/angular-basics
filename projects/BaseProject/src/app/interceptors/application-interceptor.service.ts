@@ -38,7 +38,8 @@ export class ApplicationInterceptor implements HttpInterceptor {
           append('Pragma', 'no-cache')
       });
       // set authorization (id-token) in header only for urls pointing to aws domain.
-      if (req.url.includes(environment.baseUrl) && !req.url.includes(loginUrlPart) && !req.url.includes(forgetUrlPart)) {
+      // if (req.url.includes(environment.baseUrl) && !req.url.includes(loginUrlPart) && !req.url.includes(forgetUrlPart)) {
+      if (!req.url.includes(loginUrlPart) && !req.url.includes(forgetUrlPart)) {
 
         const accessToken = this.authService.authTokens.accessToken;
         return next.handle(request.clone(

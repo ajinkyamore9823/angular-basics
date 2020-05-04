@@ -28,7 +28,7 @@
                         [type]="hide ? 'password' : 'text'">
                     <button class="mr-2" type="button" mat-icon-button matSuffix (click)="hide = !hide"
                         [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
-                        <mat-icon class="eye-grey">{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+                        <mat-icon class="eye-grey">{{hide ? 'visibility' : 'visibility_off'}}</mat-icon>
                     </button>
                     <mat-error *ngIf="errorHandlingService.getErrorMsgsForFields(loginForm.get('password')).hasError"
                         color="warn">

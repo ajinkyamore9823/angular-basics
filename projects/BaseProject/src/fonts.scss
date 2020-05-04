@@ -52,3 +52,32 @@
   .icon-triangleup:before {
     content: "\e929";
   }
+
+  .icon-location:before {
+    content: "\e917";
+  }
+
+  .icon-alert:before {
+    content: "\e902";
+  }
+
+  .icon-trash:before {
+    content: "\e925";
+  }
+
+  // [class*=' datatable-icon-down']:before {
+  //   font-family: 'icomoon' !important;
+  //   content: "\e921";
+  //   font-size: 18px;
+  //   padding-left: 5px;
+  // }
+
+  .sortable .sort-btn:before,
+  .sortable .sort-btn.datatable-icon-down:before,
+  .sortable .sort-btn.datatable-icon-up:before {
+    font-family: 'icomoon' !important;
+    content: "\e921";
+    font-weight: bold !important;
+    padding-left: 10px;
+    font-size: 16px;
+  }
