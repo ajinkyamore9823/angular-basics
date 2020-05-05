@@ -1,0 +1,20 @@
+.map-container {
+    padding: 10px;
+    height: 90%;
+}
+
+#myMap {
+    height: calc(100% - 20px);
+    width: calc(100% - 20px);
+}
+
+.device-management {
+    // height: 24px;
+    // width: 432px;
+    color: #081422;
+    // font-family: Roboto;
+    font-size: 16px;
+    letter-spacing: 0;
+    line-height: 21px;
+    margin-left: 10px;
+  }

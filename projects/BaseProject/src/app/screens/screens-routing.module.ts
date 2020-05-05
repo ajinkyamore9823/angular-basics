@@ -29,6 +29,10 @@ const routes: Routes = [
         },
       },
       {
+        path: 'vehicle-tracking',
+        loadChildren: () => import('./location-tracking/location-tracking.module').then(m => m.LocationTrackingModule),
+      },
+      {
         path: '',
         redirectTo: 'device-management',
         pathMatch: 'full'
