@@ -29,6 +29,17 @@ const routes: Routes = [
         },
       },
       {
+        path: 'remote-diagnostics',
+        loadChildren: () => import('./remote-diagnostics/remote-diagnostics.module').then(m => m.RemoteDiagnosticsModule),
+        data: {
+          breadcrumb : 'Remote Diagnostics',
+          subTitle: 'Remote Diagnostics',
+          permissions: {
+            only: AccessControlService.rolesAccessForScreen('remoteDiagnostics')
+          }
+        },
+      },
+      {
         path: '',
         redirectTo: 'device-management',
         pathMatch: 'full'
