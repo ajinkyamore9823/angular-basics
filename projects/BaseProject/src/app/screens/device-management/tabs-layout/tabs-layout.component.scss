@@ -7,6 +7,7 @@
 
 .mat-tab-header{
     border: none;
+    background-color: #A8B0BC;
 }
 
 :host::ng-deep .user-management-tab .mat-tab-group .mat-primary .mat-ink-bar, :host::ng-deep .user-management-tab .mat-tab-nav-bar.mat-primary .mat-ink-bar  {
@@ -20,9 +21,9 @@
 :host::ng-deep .user-management-tab .mat-tab-link-active,
 :host::ng-deep .user-management-tab .mat-tab-label-active,
 :host::ng-deep .user-management-tab .mat-tab-link-active:hover {
-    height: 56px;
+    height: 40px;
     width: 240px;
-    border-radius: 4px 4px 0 0;
+    // border-radius: 4px 4px 0 0;
     background-color: #FFFFFF;
     box-shadow: 0 2px 4px 0 #BBBBBB;
     opacity: 1 !important;
@@ -30,9 +31,9 @@
 }
 :host::ng-deep .user-management-tab .mat-tab-link,
 :host::ng-deep .user-management-tab .mat-tab-label {
-    height: 56px !important;
+    height: 40px !important;
     width: 240px !important;
-    font-size: 14px;
+    font-size: 16px;
     // font-weight: bold;
 }
 

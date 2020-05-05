@@ -21,6 +21,7 @@ export class VehicleListComponent implements OnInit, OnDestroy {
   isLoading = false;
   vehicleListSubscription: Subscription;
   noVehiclesAvailable = false;
+  isMultipleVehicleSelection = false;
   @ViewChild(DatatableComponent, { static: false }) table: DatatableComponent;
 
   constructor(private vehicleResourceService: VehicleResourceService, public snackBarService: SnackBarService,
@@ -71,6 +72,11 @@ export class VehicleListComponent implements OnInit, OnDestroy {
 
     this.selected.splice(0, this.selected.length);
     this.selected.push(...selected);
+    if (this.selected.length > 0) {
+      this.isMultipleVehicleSelection = true;
+    } else {
+      this.isMultipleVehicleSelection = false;
+    }
   }
 
   navigateToMaps(vehicleId: any) {

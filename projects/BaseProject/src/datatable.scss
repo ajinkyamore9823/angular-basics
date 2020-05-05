@@ -344,3 +344,12 @@ table.dataTable {
 .datatable-body-row.active .datatable-row-group {
     background-color: #CFE6FF !important;
 }
+
+.datatable-body-cell {
+    font-size: 16px !important;
+}
+// css for overriding row hover color
+// .datatable-body-row:hover .datatable-row-group
+// { 
+//    background: #cccccc !important;
+// }
