@@ -10,6 +10,7 @@ import { VehiclePoolResourceService } from './api/vehiclePoolResource.service';
 import { VehicleResourceService } from './api/vehicleResource.service';
 import { VehicleStateMappingResourceService } from './api/vehicleStateMappingResource.service';
 import { AuditResourceService } from './api/auditResource.service';
+import { TrackingService } from './api/tracking.service';
 
 @NgModule({
   imports:      [],
@@ -20,6 +21,7 @@ import { AuditResourceService } from './api/auditResource.service';
     AuditResourceService,
     UserResourceService,
     StateDefinerResourceService,
+    TrackingService,
     VehiclePoolResourceService,
     VehicleResourceService,
     VehicleStateMappingResourceService ]
