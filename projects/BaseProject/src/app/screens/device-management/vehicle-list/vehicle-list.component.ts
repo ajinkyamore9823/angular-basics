@@ -81,7 +81,7 @@ export class VehicleListComponent implements OnInit, OnDestroy {
 
   navigateToMaps(vehicleId: any) {
     const vehicleIds = JSON.stringify([vehicleId]);
-    this.router.navigate(['screens/device-management/device-list'], { queryParams: { vehicleIds } });
+    this.router.navigate(['screens/vehicle-tracking'], { queryParams: { vehicleIds } });
   }
 
   navigateToMapsOnCheckboxClick() {
@@ -94,14 +94,14 @@ export class VehicleListComponent implements OnInit, OnDestroy {
       selectedVehicleIds.push(element.vehicleId);
     });
     const vehicleIds = JSON.stringify(selectedVehicleIds);
-    this.router.navigate(['screens/device-management/device-list'], { queryParams: { vehicleIds } });
+    this.router.navigate(['screens/vehicle-tracking'], { queryParams: { vehicleIds } });
   }
 
   updateFilter(event) {
     const val = event.target.value.toLowerCase();
 
     // filter our data
-    const temp = this.temp.filter(function (d) {
+    const temp = this.temp.filter((d) => {
       return d.registrationNo.toLowerCase().indexOf(val) !== -1 || !val;
     });
 

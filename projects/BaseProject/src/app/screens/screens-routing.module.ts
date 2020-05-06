@@ -37,7 +37,11 @@ const routes: Routes = [
           permissions: {
             only: AccessControlService.rolesAccessForScreen('remoteDiagnostics')
           }
-        },
+        }
+      },
+      {
+          path: 'vehicle-tracking',
+          loadChildren: () => import('./location-tracking/location-tracking.module').then(m => m.LocationTrackingModule),
       },
       {
         path: '',

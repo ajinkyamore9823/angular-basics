@@ -20,3 +20,5 @@ export * from './auditEvent';
 export * from './tblAuthority';
 export * from './tblUser';
 export * from './tblUserAuthorityMapping';
+export * from './tracking';
+export * from './vehicleIdFromDeviceId';
