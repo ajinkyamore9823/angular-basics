@@ -22,6 +22,8 @@ export class VehicleListComponent implements OnInit, OnDestroy {
   vehicleListSubscription: Subscription;
   noVehiclesAvailable = false;
   isMultipleVehicleSelection = false;
+  currentSortProperty = '';
+  currentSortDirection = '';
   @ViewChild(DatatableComponent, { static: false }) table: DatatableComponent;
 
   constructor(private vehicleResourceService: VehicleResourceService, public snackBarService: SnackBarService,
@@ -40,9 +42,16 @@ export class VehicleListComponent implements OnInit, OnDestroy {
    */
   setPage(pageInfo) {
     this.page.page = pageInfo.offset;
-    this.isLoading = true;
+    if (this.currentSortProperty !== '' && this.currentSortDirection !== '') {
+      this.getVehicles([this.currentSortProperty, this.currentSortDirection]);
+    } else {
+      this.getVehicles(['asc']);
+    }
+  }
 
-    this.vehicleListSubscription = this.vehicleResourceService.getAllVehiclesUsingGET(this.page.page, this.page.size, ['asc'], 'body')
+  getVehicles(sort: string[]) {
+    this.isLoading = true;
+    this.vehicleListSubscription = this.vehicleResourceService.getAllVehiclesUsingGET(this.page.page, this.page.size, sort, 'body')
       .subscribe((responseData) => {
         if (responseData && (responseData.length > 0)) {
           // cache our list
@@ -67,9 +76,11 @@ export class VehicleListComponent implements OnInit, OnDestroy {
     }
   }
 
+  getId(row) {
+      return row.vehicleId;
+  }
   onSelect({ selected }) {
     // console.log('Select Event', selected, this.selected);
-
     this.selected.splice(0, this.selected.length);
     this.selected.push(...selected);
     if (this.selected.length > 0) {
@@ -111,4 +122,15 @@ export class VehicleListComponent implements OnInit, OnDestroy {
     this.table.offset = 0;
   }
 
+  onSort(event) {
+    // console.log('Sort Event', event);
+    const sort = event.sorts[0];
+    this.currentSortProperty = sort.prop;
+    this.currentSortDirection = sort.dir;
+    // to keep the current page selected after sorting
+    this.table.bodyComponent.updateOffsetY(this.page.page);
+    this.table.offset = this.page.page;
+
+    this.getVehicles([this.currentSortProperty, this.currentSortDirection]);
+  }
 }
