@@ -309,9 +309,10 @@ export class VehicleResourceService {
             queryParameters = queryParameters.set('size', <any>size);
         }
         if (sort) {
-            sort.forEach((element) => {
-                queryParameters = queryParameters.append('sort', <any>element);
-            })
+            // sort.forEach((element) => {
+            //     queryParameters = queryParameters.append('sort', <any>element);
+            // })
+            queryParameters = queryParameters.append('sort', sort.toString()); // Added this since api expects comma separated strings.
         }
 
         let headers = this.defaultHeaders;

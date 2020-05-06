@@ -67,7 +67,8 @@
     <ngx-datatable class="material" [rows]="rows" [columnMode]="ColumnMode.force" [headerHeight]="50"
         [footerHeight]="50" rowHeight="auto" [selected]="selected" [selectionType]="SelectionType.checkbox"
         [externalPaging]="true" [count]="page.totalElements" [offset]="page.page" [limit]="page.size"
-        (page)="setPage($event)" (select)="onSelect($event)" #table>
+        [externalSorting]="true" [loadingIndicator]="isLoading" [rowIdentity]="getId"
+        (sort)="onSort($event)" (page)="setPage($event)" (select)="onSelect($event)" #table>
 
         <ngx-datatable-column [width]="30" [sortable]="false" [canAutoResize]="false" [draggable]="false"
             [resizeable]="false">
