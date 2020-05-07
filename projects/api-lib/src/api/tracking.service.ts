@@ -230,7 +230,7 @@ export class TrackingService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.post<any>(`${this.basePath}/tracking/tracking/live`,
+        return this.httpClient.post<any>(`${this.basePath}/tracking/latest/live`,
             payload,
             {
                 withCredentials: this.configuration.withCredentials,
