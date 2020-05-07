@@ -1,0 +1,136 @@
+import { Component, OnInit, ViewChild, OnDestroy } from '@angular/core';
+import { ColumnMode, SelectionType, DatatableComponent } from '@swimlane/ngx-datatable';
+import { VehicleResourceService, TblVehicle } from 'api-lib';
+import { Subscription } from 'rxjs';
+import { ErrorHandlingService, SnackBarService } from 'common-lib';
+import { Router } from '@angular/router';
+import { Page } from '../models/page';
+
+@Component({
+  selector: 'app-vehicle-dtc-list',
+  templateUrl: './vehicle-dtc-list.component.html',
+  styleUrls: ['./vehicle-dtc-list.component.scss']
+})
+export class VehicleDtcListComponent implements OnInit, OnDestroy {
+  page = new Page();
+  temp = [];
+  rows: TblVehicle[] = [];
+  selected = [];
+  ColumnMode = ColumnMode;
+  SelectionType = SelectionType;
+  isLoading = false;
+  vehicleListSubscription: Subscription;
+  noVehiclesAvailable = false;
+  isMultipleVehicleSelection = false;
+  currentSortProperty = '';
+  currentSortDirection = '';
+  @ViewChild(DatatableComponent, { static: false }) table: DatatableComponent;
+
+  constructor(private vehicleResourceService: VehicleResourceService, public snackBarService: SnackBarService,
+              private errorHandlingService: ErrorHandlingService, private router: Router) {
+    this.page.page = 0;
+    this.page.size = 4;
+  }
+
+  ngOnInit() {
+    this.setPage({ offset: 0 });
+  }
+
+  /**
+   * Populate the table with new data based on the page number
+   * @param page The page to select
+   */
+  setPage(pageInfo) {
+    this.page.page = pageInfo.offset;
+    if (this.currentSortProperty !== '' && this.currentSortDirection !== '') {
+      this.getVehicles([this.currentSortProperty, this.currentSortDirection]);
+    } else {
+      this.getVehicles(['asc']);
+    }
+  }
+
+  getVehicles(sort: string[]) {
+    this.isLoading = true;
+    this.vehicleListSubscription = this.vehicleResourceService.getAllVehiclesUsingGET(this.page.page, this.page.size, sort, 'body')
+      .subscribe((responseData) => {
+        if (responseData && (responseData.length > 0)) {
+          // cache our list
+          this.temp = [...responseData];
+          this.rows = responseData;
+          this.page.totalElements = 50; // hardcoded this value for the time being since api doesn't return this value.
+        } else {
+          this.rows = [];
+          this.noVehiclesAvailable = true;
+        }
+        this.isLoading = false;
+      }, (error) => {
+        this.rows = [];
+        this.errorHandlingService.errorHandling(error.status, '', error.error ? error.error.message : null);
+        this.isLoading = false;
+      });
+  }
+
+  ngOnDestroy() {
+    if (this.vehicleListSubscription) {
+      this.vehicleListSubscription.unsubscribe();
+    }
+  }
+
+  getId(row) {
+      return row.vehicleId;
+  }
+  onSelect({ selected }) {
+    // console.log('Select Event', selected, this.selected);
+    this.selected.splice(0, this.selected.length);
+    this.selected.push(...selected);
+    if (this.selected.length > 0) {
+      this.isMultipleVehicleSelection = true;
+    } else {
+      this.isMultipleVehicleSelection = false;
+    }
+  }
+
+  navigateToMaps(vehicleId: any) {
+    const vehicleIds = JSON.stringify([vehicleId]);
+    this.router.navigate(['screens/vehicle-tracking'], { queryParams: { vehicleIds } });
+  }
+
+  navigateToMapsOnCheckboxClick() {
+    if (this.selected.length === 0) {
+      this.snackBarService.openSnackBar('Please select vehicles', 'error');
+      return;
+    }
+    const selectedVehicleIds = [];
+    this.selected.forEach((element) => {
+      selectedVehicleIds.push(element.vehicleId);
+    });
+    const vehicleIds = JSON.stringify(selectedVehicleIds);
+    this.router.navigate(['screens/vehicle-tracking'], { queryParams: { vehicleIds } });
+  }
+
+  updateFilter(event) {
+    const val = event.target.value.toLowerCase();
+
+    // filter our data
+    const temp = this.temp.filter((d) => {
+      return d.registrationNo.toLowerCase().indexOf(val) !== -1 || !val;
+    });
+
+    // update the rows
+    this.rows = temp;
+    // Whenever the filter changes, always go back to the first page
+    this.table.offset = 0;
+  }
+
+  onSort(event) {
+    // console.log('Sort Event', event);
+    const sort = event.sorts[0];
+    this.currentSortProperty = sort.prop;
+    this.currentSortDirection = sort.dir;
+    // to keep the current page selected after sorting
+    this.table.bodyComponent.updateOffsetY(this.page.page);
+    this.table.offset = this.page.page;
+
+    this.getVehicles([this.currentSortProperty, this.currentSortDirection]);
+  }
+}

@@ -117,8 +117,8 @@ export const ScreenAccess: Screens = {
     featurePermissions: [
       // Side Menu visibility permission
       { remoteDiagnosticsDrawer: [] },
-      { viewVehicleList: [] },
-      { viewDeviceList: [] }
+      { viewVehicleDtcList: [] },
+      { viewDtcList: [] }
     ]
   },
   vehicleManagement: { // Device Management Module
