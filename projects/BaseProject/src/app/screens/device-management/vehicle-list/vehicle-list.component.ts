@@ -91,7 +91,7 @@ export class VehicleListComponent implements OnInit, OnDestroy {
   }
 
   navigateToMaps(vehicleId: any) {
-    const vehicleIds = JSON.stringify([vehicleId]);
+    const vehicleIds = JSON.stringify([vehicleId.toString()]);
     this.router.navigate(['screens/vehicle-tracking'], { queryParams: { vehicleIds } });
   }
 
@@ -102,7 +102,7 @@ export class VehicleListComponent implements OnInit, OnDestroy {
     }
     const selectedVehicleIds = [];
     this.selected.forEach((element) => {
-      selectedVehicleIds.push(element.vehicleId);
+      selectedVehicleIds.push(element.vehicleId.toString());
     });
     const vehicleIds = JSON.stringify(selectedVehicleIds);
     this.router.navigate(['screens/vehicle-tracking'], { queryParams: { vehicleIds } });
