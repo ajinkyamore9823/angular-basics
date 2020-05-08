@@ -164,9 +164,12 @@ mat-toolbar-row {
 
 button.mat-menu-item{
   background-color: white;
+  outline: none;
 }
 
-button.mat-menu-item:hover {
-  background-color: #B91440;
-  color: #fff !important;
-}
+// button.mat-menu-item:hover {
+//   background-color: #B91440;
+//   color: #fff !important;
+// }
+
+.profile-button{ outline:none; }
