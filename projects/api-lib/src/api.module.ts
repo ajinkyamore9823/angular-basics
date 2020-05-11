@@ -2,7 +2,6 @@ import { NgModule, ModuleWithProviders, SkipSelf, Optional } from '@angular/core
 import { Configuration } from './configuration';
 import { HttpClient } from '@angular/common/http';
 
-
 import { AccountResourceService } from './api/accountResource.service';
 import { UserResourceService } from './api/userResource.service';
 import { StateDefinerResourceService } from './api/stateDefinerResource.service';
@@ -11,6 +10,8 @@ import { VehicleResourceService } from './api/vehicleResource.service';
 import { VehicleStateMappingResourceService } from './api/vehicleStateMappingResource.service';
 import { AuditResourceService } from './api/auditResource.service';
 import { TrackingService } from './api/tracking.service';
+import { DtcControllerService } from './api/dtcController.service';
+import { ParameterValueControllerService } from './api/parameterValueController.service';
 
 @NgModule({
   imports:      [],
@@ -24,7 +25,9 @@ import { TrackingService } from './api/tracking.service';
     TrackingService,
     VehiclePoolResourceService,
     VehicleResourceService,
-    VehicleStateMappingResourceService ]
+    VehicleStateMappingResourceService,
+    DtcControllerService,
+    ParameterValueControllerService ]
 })
 export class ApiModule {
     public static forRoot(configurationFactory: () => Configuration): ModuleWithProviders {

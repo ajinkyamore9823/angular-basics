@@ -1,10 +1,11 @@
 import { Component, OnInit, ViewChild, OnDestroy } from '@angular/core';
 import { ColumnMode, SelectionType, DatatableComponent } from '@swimlane/ngx-datatable';
-import { VehicleResourceService, TblVehicle } from 'api-lib';
+import { DtcControllerService, VehiclesDTO } from 'api-lib';
 import { Subscription } from 'rxjs';
 import { ErrorHandlingService, SnackBarService } from 'common-lib';
 import { Router } from '@angular/router';
 import { Page } from '../models/page';
+import { formatDate } from '@angular/common';
 
 @Component({
   selector: 'app-vehicle-dtc-list',
@@ -14,7 +15,7 @@ import { Page } from '../models/page';
 export class VehicleDtcListComponent implements OnInit, OnDestroy {
   page = new Page();
   temp = [];
-  rows: TblVehicle[] = [];
+  rows: VehiclesDTO[] = [];
   selected = [];
   ColumnMode = ColumnMode;
   SelectionType = SelectionType;
@@ -26,10 +27,16 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy {
   currentSortDirection = '';
   @ViewChild(DatatableComponent, { static: false }) table: DatatableComponent;
 
-  constructor(private vehicleResourceService: VehicleResourceService, public snackBarService: SnackBarService,
+  filterArray: any[] = [
+    {value: 'Vehicle', viewValue: 'Vehicle'},
+    {value: 'Fleet', viewValue: 'Fleet'},
+    {value: 'Region', viewValue: 'Region'}
+  ];
+
+  constructor(private dtcControllerService: DtcControllerService, public snackBarService: SnackBarService,
               private errorHandlingService: ErrorHandlingService, private router: Router) {
     this.page.page = 0;
-    this.page.size = 4;
+    this.page.size = 5;
   }
 
   ngOnInit() {
@@ -43,15 +50,15 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy {
   setPage(pageInfo) {
     this.page.page = pageInfo.offset;
     if (this.currentSortProperty !== '' && this.currentSortDirection !== '') {
-      this.getVehicles([this.currentSortProperty, this.currentSortDirection]);
+      this.getVehiclesWithActiveDTC([this.currentSortProperty, this.currentSortDirection]);
     } else {
-      this.getVehicles(['asc']);
+      this.getVehiclesWithActiveDTC(['asc']);
     }
   }
 
-  getVehicles(sort: string[]) {
+  getVehiclesWithActiveDTC(sort: string[]) {
     this.isLoading = true;
-    this.vehicleListSubscription = this.vehicleResourceService.getAllVehiclesUsingGET(this.page.page, this.page.size, sort, 'body')
+    this.vehicleListSubscription = this.dtcControllerService.getAllVehicleActiveDTCUsingGET(this.page.page, this.page.size, sort, 'body')
       .subscribe((responseData) => {
         if (responseData && (responseData.length > 0)) {
           // cache our list
@@ -131,6 +138,31 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy {
     this.table.bodyComponent.updateOffsetY(this.page.page);
     this.table.offset = this.page.page;
 
-    this.getVehicles([this.currentSortProperty, this.currentSortDirection]);
+    this.getVehiclesWithActiveDTC([this.currentSortProperty, this.currentSortDirection]);
+  }
+
+  toggleExpandRow(row) {
+    console.log('Toggled Expand Row!', row);
+
+    // row.dtcList.forEach( (obj) => {
+    //   for (const key in obj) {
+    //     if (key === 'createdAt' || key === 'updatedAt') {
+    //       console.log(key, obj[key]);
+    //       const value = obj[key];
+    //       obj[key] = this.convertTimestampToDate(value);
+    //     }
+    //   }
+    // });
+
+    this.table.rowDetail.toggleExpandRow(row);
+  }
+
+  onDetailToggle(event) {
+    console.log('Detail Toggled', event);
+  }
+
+  convertTimestampToDate(timestamp) {
+    const date = formatDate(new Date(timestamp), 'dd/MM/yyyy HH:mm:ss', 'en-US') ;
+    return date;
   }
 }
