@@ -2,7 +2,7 @@
 <span class="user-management-tab">
   <nav mat-tab-nav-bar class="margin-lr-24px mat-tab-nav-bar-top-margin">
     <div mat-tab-link *ngFor="let link of links" [routerLink]="link.path" routerLinkActive #rla="routerLinkActive"
-      [active]="rla.isActive">
+      [active]="rla.isActive" [disabled]="link.path === 'dtc-list'">
       {{link.label}}
     </div>
   </nav>

@@ -25,6 +25,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy {
   isMultipleVehicleSelection = false;
   currentSortProperty = '';
   currentSortDirection = '';
+  selectAllOnPage = [];
   @ViewChild(DatatableComponent, { static: false }) table: DatatableComponent;
 
   filterArray: any[] = [
@@ -87,6 +88,9 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy {
       return row.vehicleId;
   }
   onSelect({ selected }) {
+    // Make sure we are no longer selecting all
+    this.selectAllOnPage[this.page.page] = false;
+
     // console.log('Select Event', selected, this.selected);
     this.selected.splice(0, this.selected.length);
     this.selected.push(...selected);
@@ -130,7 +134,9 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy {
   }
 
   onSort(event) {
-    // console.log('Sort Event', event);
+    // Make sure we are no longer selecting all
+    this.selectAllOnPage[this.page.page] = false;
+
     const sort = event.sorts[0];
     this.currentSortProperty = sort.prop;
     this.currentSortDirection = sort.dir;
@@ -164,5 +170,36 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy {
   convertTimestampToDate(timestamp) {
     const date = formatDate(new Date(timestamp), 'dd/MM/yyyy HH:mm:ss', 'en-US') ;
     return date;
+  }
+
+  selectAll(event) {
+    if (!this.selectAllOnPage[this.page.page]) {
+      // Unselect all so we dont get duplicates.
+      if (this.selected.length > 0) {
+        this.rows.forEach((element) => {
+          this.selected = this.selected.filter((selected) => selected.vehicleId !== element.vehicleId);
+        });
+      }
+      // Select all again
+      this.selected.push(...this.rows);
+      this.rows = [...this.rows];
+      this.selectAllOnPage[this.page.page] = true;
+    } else {
+      // Unselect all
+      this.rows.forEach((element) => {
+        this.selected = this.selected.filter((selected) => selected.vehicleId !== element.vehicleId);
+      });
+      this.selectAllOnPage[this.page.page] = false;
+    }
+
+    if (this.selected.length > 0) {
+      this.isMultipleVehicleSelection = true;
+    } else {
+      this.isMultipleVehicleSelection = false;
+    }
+  }
+
+  resetDtc() {
+    console.log('reset DTC');
   }
 }

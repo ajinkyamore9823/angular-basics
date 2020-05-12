@@ -55,12 +55,12 @@
             </div>
         </div>
         <div fxLayout="row" fxFlex="80%" fxLayoutAlign="end center">
-            <div style="position: relative; margin-right: 25px;">
+            <!-- <div style="position: relative; margin-right: 25px;">
                 <input class="search-bar" type="text" style="padding:6px;" placeholder="Search by Vehicle No..."
                 (keyup)="updateFilter($event)" />
                 <span class="icon-search"
                     style="font-size: 20px; cursor: pointer; position: absolute; right:0; top:10px; right: 8px;"></span>
-            </div>
+            </div> -->
         </div>
     </div>
 
@@ -73,9 +73,8 @@
         <ngx-datatable-column [width]="30" [sortable]="false" [canAutoResize]="false" [draggable]="false"
             [resizeable]="false">
 
-            <ng-template ngx-datatable-header-template let-value="value" let-allRowsSelected="allRowsSelected"
-                let-selectFn="selectFn">
-                <mat-checkbox color="primary" [checked]="allRowsSelected" (change)="selectFn(!allRowsSelected)">
+            <ng-template ngx-datatable-header-template let-value="value">
+                <mat-checkbox color="primary" [checked]="selectAllOnPage[page.page]" (change)="selectAll($event)">
                 </mat-checkbox>
             </ng-template>
 
@@ -104,9 +103,9 @@
         <ngx-datatable-column prop="vehicleId" name="Action" [draggable]="false" [resizeable]="false" [sortable]="false">
             <ng-template let-value="value" ngx-datatable-cell-template>
                 <span class="icon-location" (click)="navigateToMaps(value)"
-                    style="font-size: 18px; margin-right: 10px; cursor: pointer;"></span>
-                <span class="icon-alert" style="font-size: 18px; margin-right: 10px; cursor: pointer;"></span>
-                <span class="icon-edit" style="font-size: 18px; cursor: pointer;"></span>
+                    style="font-size: 20px; margin-right: 10px; cursor: pointer;"></span>
+                <span class="icon-alert" style="font-size: 20px; margin-right: 10px; cursor: pointer;"></span>
+                <span class="icon-edit" style="font-size: 20px; cursor: pointer;"></span>
             </ng-template>
         </ngx-datatable-column>
 
