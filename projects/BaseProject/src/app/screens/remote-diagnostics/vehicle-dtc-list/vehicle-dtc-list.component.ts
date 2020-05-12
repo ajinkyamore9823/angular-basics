@@ -101,9 +101,10 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy {
     }
   }
 
-  navigateToMaps(vehicleId: any) {
-    const vehicleIds = JSON.stringify([vehicleId]);
-    this.router.navigate(['screens/vehicle-tracking'], { queryParams: { vehicleIds } });
+  navigateToMaps(row: any) {
+    const vehicleIds = JSON.stringify([row.vehicleId.toString()]);
+    const registrationNo = JSON.stringify([row.registrationNo.toString()]);
+    this.router.navigate(['screens/vehicle-tracking'], { queryParams: { vehicleIds, registrationNo } });
   }
 
   navigateToMapsOnCheckboxClick() {
@@ -112,11 +113,14 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy {
       return;
     }
     const selectedVehicleIds = [];
+    const selectedVehicleRegNos = [];
     this.selected.forEach((element) => {
-      selectedVehicleIds.push(element.vehicleId);
+      selectedVehicleIds.push(element.vehicleId.toString());
+      selectedVehicleRegNos.push(element.registrationNo.toString());
     });
     const vehicleIds = JSON.stringify(selectedVehicleIds);
-    this.router.navigate(['screens/vehicle-tracking'], { queryParams: { vehicleIds } });
+    const RegNos = JSON.stringify(selectedVehicleRegNos);
+    this.router.navigate(['screens/vehicle-tracking'], { queryParams: { vehicleIds, RegNos } });
   }
 
   updateFilter(event) {
