@@ -4,13 +4,9 @@
 
   <!-- <img [hidden]="!item.disabled && item.route && router.isActive(item.route, false)" src="assets/img/layout/{{item.iconName}}.svg" alt="icon" style="width: 20px">
   <img [hidden]="!item.disabled && !router.isActive(item.route, false)" src="assets/img/layout/{{item.iconName}}_active.svg"  alt="icon" style="width: 20px"> -->
-  <span [hidden]="!item.disabled && !router.isActive(item.route, false)" class="{{item.iconName}}" style="color: #FFFFFF;font-size: 22px;"></span>
+  <span class="{{item.iconName}}" style="color: #6D7986;font-size: 22px;"></span>
 
-  <!-- <object type="image/svg+xml" [data]="sanitizer.bypassSecurityTrustResourceUrl('assets/img/layout/'+item.iconName+'.svg')" class="icon">
-    Bike
-  </object> -->
-
-   <img *ngIf="item.disabled" src="assets/img/layout/{{item.iconName}}_disabled.svg" alt="icon" style="width: 20px">
+  <img *ngIf="item.disabled" src="assets/img/layout/{{item.iconName}}_disabled.svg" alt="icon" style="width: 20px">
   <span *ngIf="isExpanded" class="navlist-item">
     {{item.displayName}}
     <span fxFlex *ngIf="item.children && item.children.length">
