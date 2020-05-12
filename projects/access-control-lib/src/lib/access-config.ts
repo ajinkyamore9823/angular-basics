@@ -7,6 +7,7 @@ export interface Screens {
   dashboard?: Views;
   firmwareManagement?: Views;
   deviceManagement?: Views;
+  remoteDiagnostics?: Views;
   tripManagement?: Views;
   policyDecline?: Views;
   policyAcceptance?: Views;
@@ -109,6 +110,15 @@ export const ScreenAccess: Screens = {
       { deviceManagementDrawer: [] },
       { viewVehicleList: [] },
       { viewDeviceList: [] }
+    ]
+  },
+  remoteDiagnostics: { // Remote Diagnostics Module
+    routesAccess: [],
+    featurePermissions: [
+      // Side Menu visibility permission
+      { remoteDiagnosticsDrawer: [] },
+      { viewVehicleDtcList: [] },
+      { viewDtcList: [] }
     ]
   },
   vehicleManagement: { // Device Management Module

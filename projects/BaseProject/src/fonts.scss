@@ -41,6 +41,10 @@
     content: "\e910";
   }
 
+  .icon-remote-diagnostics:before {
+    content: "\e911";
+  }
+
   .icon-userprofile:before {
     content: "\e92c";
   }
@@ -63,6 +67,13 @@
 
   .icon-trash:before {
     content: "\e925";
+  }
+
+  .icon-add:before {
+    content: "\e901";
+  }
+  .icon-remove:before {
+    content: "\e91e";
   }
 
   // [class*=' datatable-icon-down']:before {

@@ -14,6 +14,10 @@ export * from './vehicleStateMappingResource.service';
 import { VehicleStateMappingResourceService } from './vehicleStateMappingResource.service';
 export * from './tracking.service';
 import { TrackingService } from './tracking.service';
+export * from './dtcController.service';
+import { DtcControllerService } from './dtcController.service';
+export * from './parameterValueController.service';
+import { ParameterValueControllerService } from './parameterValueController.service';
 
 export const APIS = [AccountResourceService,
                     AuditResourceService,
@@ -22,4 +26,6 @@ export const APIS = [AccountResourceService,
                     TrackingService,
                     VehiclePoolResourceService,
                     VehicleResourceService,
-                    VehicleStateMappingResourceService];
+                    VehicleStateMappingResourceService,
+                    DtcControllerService,
+                    ParameterValueControllerService];

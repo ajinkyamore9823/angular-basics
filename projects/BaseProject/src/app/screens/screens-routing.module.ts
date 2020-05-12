@@ -29,8 +29,19 @@ const routes: Routes = [
         },
       },
       {
-        path: 'vehicle-tracking',
-        loadChildren: () => import('./location-tracking/location-tracking.module').then(m => m.LocationTrackingModule),
+        path: 'remote-diagnostics',
+        loadChildren: () => import('./remote-diagnostics/remote-diagnostics.module').then(m => m.RemoteDiagnosticsModule),
+        data: {
+          breadcrumb : 'Remote Diagnostics',
+          subTitle: 'Remote Diagnostics',
+          permissions: {
+            only: AccessControlService.rolesAccessForScreen('remoteDiagnostics')
+          }
+        }
+      },
+      {
+          path: 'vehicle-tracking',
+          loadChildren: () => import('./location-tracking/location-tracking.module').then(m => m.LocationTrackingModule),
       },
       {
         path: '',

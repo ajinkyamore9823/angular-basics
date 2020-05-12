@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DeviceManagementRoutingModule } from './device-management-routing.module';
-import { DataTablesModule } from 'angular-datatables';
 import { SharedMaterialLibModule } from 'shared-material-lib';
 import { CommonLibModule } from 'common-lib';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
@@ -16,10 +15,9 @@ import { NgxDatatableModule } from '@swimlane/ngx-datatable';
     CommonModule,
     DeviceManagementRoutingModule,
     SharedMaterialLibModule,
-    DataTablesModule,
     CommonLibModule,
     ReactiveFormsModule,
-    FormsModule,
+    FormsModule
   ]
 })
 export class DeviceManagementModule { }

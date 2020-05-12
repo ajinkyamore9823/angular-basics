@@ -1,0 +1,166 @@
+<div class="margin-lr-24px">
+
+    <div fxLayout="row wrap" fxLayoutAlign="start center" class="header">
+
+        <div fxLayout="row" fxLayoutAlign="flex-start center" fxFlex.lt-sm="100%" fxFlex.lt-md="33.3%" fxFlex="0 0 auto"
+            ngClass.lt-md="margin-tb" style="margin-right: 10px;">
+            <div class="legend-icon legend-icon-vehicles"></div>
+            <div class="legend legend-text ">
+                VEHICLES
+                <div><strong>0</strong></div>
+            </div>
+        </div>
+
+        <div fxLayout="row" fxLayoutAlign=" flex-start center" fxFlex.lt-sm="100%" fxFlex.lt-md="33.4%"
+            fxFlex="0 0 auto" ngClass.lt-md="margin-tb" style="margin-right: 10px;">
+            <div class="legend-icon legend-icon-faults"></div>
+            <div class="legend legend-text ">
+                FAULTS
+                <div><strong>0</strong></div>
+            </div>
+        </div>
+        <div fxLayout="row" fxLayoutAlign=" flex-start center" fxFlex.lt-sm="100%" fxFlex.lt-md="33.4%"
+            fxFlex="0 0 auto" ngClass.lt-md="margin-tb">
+            <div class="legend-icon legend-icon-maintenance"></div>
+            <div class="legend legend-text ">
+                MAINTENANCE
+                <div><strong>0</strong></div>
+            </div>
+        </div>
+
+        <div fxFlex="auto"></div>
+
+        <div fxLayout="row-reverse wrap" fxLayoutAlign="start center">
+            <div fxLayoutAlign="flex-start center" fxLayout="row-reverse" fxFlex.lt-sm="100%" fxFlex.lt-md="0 0 auto"
+                id="vehicle-add-button">
+                <mat-form-field floatLabel='never' appearance="outline" style="margin-top: 15px;">
+                    <mat-select placeholder="Filter By" panelClass="panel-border">
+                        <mat-option *ngFor="let option of filterArray" [value]="option.value">
+                        {{option.viewValue}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+        </div>
+    </div>
+
+    <div fxLayout="row" fxLayoutAlign="start center" class="header-row-1" fxLayoutGap="60px">
+        <div fxLayout="row" fxFlex="20%">
+            <div style="margin-left: 20px; margin-right: 10px;" *ngIf="isMultipleVehicleSelection">
+                <span class="icon-location" (click)="navigateToMapsOnCheckboxClick()"
+                    style="font-size: 22px; cursor: pointer; color: #1A237E;"></span>
+            </div>
+            <div style="margin: 0px 10px;" *ngIf="isMultipleVehicleSelection">
+                <!-- <span class="icon-alert" style="font-size: 22px; cursor: pointer; color: #DE350B;"></span> -->
+                <img src="assets/img/icon/reset.svg" alt="Reset" (click)="resetDtc()" style="cursor: pointer; height: 22px; position: absolute;">
+            </div>
+        </div>
+        <div fxLayout="row" fxFlex="80%" fxLayoutAlign="end center">
+            <!-- <div style="position: relative; margin-right: 25px;">
+                <input class="search-bar" type="text" style="padding:6px;" placeholder="Search by Vehicle No..."
+                (keyup)="updateFilter($event)" />
+                <span class="icon-search"
+                    style="font-size: 20px; cursor: pointer; position: absolute; right:0; top:10px; right: 8px;"></span>
+            </div> -->
+        </div>
+    </div>
+
+    <ngx-datatable class="material" [rows]="rows" [columnMode]="ColumnMode.force" [headerHeight]="50"
+        [footerHeight]="50" rowHeight="auto" [selected]="selected" [selectionType]="SelectionType.checkbox"
+        [externalPaging]="true" [count]="page.totalElements" [offset]="page.page" [limit]="page.size"
+        [externalSorting]="true" [loadingIndicator]="isLoading" [rowIdentity]="getId"
+        (sort)="onSort($event)" (page)="setPage($event)" (select)="onSelect($event)" #table>
+
+        <ngx-datatable-row-detail [rowHeight]="auto" #myDetailRow (toggle)="onDetailToggle($event)">
+            <ng-template let-row="row" let-expanded="expanded" ngx-datatable-row-detail-template>
+                <div style="padding-left:35px;" *ngIf="row.dtcList.length > 0 ; else NoDtcData">
+                    <table style="width: 100%;">
+                        <tr>
+                            <th>DTC</th>
+                            <th>Description</th> 
+                            <th>Occurrence Date</th>
+                            <th>Last Updated</th>
+                            <th>Status</th>
+                        </tr>
+                        <tr *ngFor="let dtcDetail of row.dtcList">
+                            <td>{{ dtcDetail.troubleCode }}</td>
+                            <td>{{ dtcDetail.description }}</td>
+                            <td>{{ dtcDetail.createdAt === null ? ' - ' : convertTimestampToDate(dtcDetail.createdAt) }}</td>
+                            <td>{{ dtcDetail.updatedAt === null ? ' - ' : convertTimestampToDate(dtcDetail.updatedAt) }}</td>
+                            <td>
+                                <button *ngIf="dtcDetail.isActive" mat-flat-button color="primary">Reset DTC</button>
+                                <button *ngIf="!dtcDetail.isActive" mat-flat-button color="warn">Reset Failed</button>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <ng-template #NoDtcData>
+                    <div style="padding-left:35px; font-weight: bold;">
+                        Data not found
+                    </div>
+                </ng-template>
+            </ng-template>
+        </ngx-datatable-row-detail>
+
+        <ngx-datatable-column [width]="30" [sortable]="false" [canAutoResize]="false" [draggable]="false"
+            [resizeable]="false">
+
+            <ng-template ngx-datatable-header-template let-value="value">
+                <mat-checkbox color="primary" [checked]="selectAllOnPage[page.page]" (change)="selectAll($event)">
+                </mat-checkbox>
+            </ng-template>
+
+            <ng-template ngx-datatable-cell-template let-value="value" let-isSelected="isSelected"
+                let-onCheckboxChangeFn="onCheckboxChangeFn">
+                <mat-checkbox color="primary" [checked]="isSelected" (change)="onCheckboxChangeFn($event)">
+                </mat-checkbox>
+            </ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column
+          [width]="40"
+          [cellClass]="'table-expand'"
+          [resizeable]="false"
+          [sortable]="false"
+          [draggable]="false"
+          [canAutoResize]="false"
+        >
+          <ng-template let-row="row" let-expanded="expanded" ngx-datatable-cell-template>
+            <a
+              href="javascript:void(0)"
+              [class.icon-add]="!expanded"
+              [class.icon-remove]="expanded"
+              title="Expand/Collapse Row"
+              (click)="toggleExpandRow(row)"
+              style="text-decoration:none; color: inherit;"
+            >
+            </a>
+          </ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column prop="registrationNo" name="Vehicle No." [draggable]="false" [resizeable]="false">
+        </ngx-datatable-column>
+        <ngx-datatable-column prop="make" name="Make" [draggable]="false" [resizeable]="false" [sortable]="false"></ngx-datatable-column>
+        <ngx-datatable-column prop="model" name="Model" [draggable]="false" [resizeable]="false" [sortable]="false"></ngx-datatable-column>
+        <ngx-datatable-column prop="year" name="Year" [draggable]="false" [resizeable]="false" [sortable]="false"></ngx-datatable-column>
+        <ngx-datatable-column prop="activeDTOCount" name="No. of DTC" [draggable]="false" [resizeable]="false" [sortable]="false">
+        </ngx-datatable-column>
+
+        <ngx-datatable-column prop="isActive" name="Status" [draggable]="false" [resizeable]="false">
+            <ng-template let-value="value" ngx-datatable-cell-template>
+                <div *ngIf="value"><span class="dot-active"></span> Active</div>
+                <div *ngIf="!value"><span class="dot-inactive"></span> Inactive</div>
+            </ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column prop="vehicleId" name="Action" [draggable]="false" [resizeable]="false" [sortable]="false">
+            <ng-template let-value="value" ngx-datatable-cell-template style="position: relative;">
+                <span class="icon-location" (click)="navigateToMaps(value)"
+                    style="font-size: 22px; margin-right: 10px; cursor: pointer;"></span>
+                <!-- <span class="icon-alert" style="font-size: 22px; margin-right: 10px; cursor: pointer;"></span> -->
+                <img src="assets/img/icon/reset.svg" alt="Reset" (click)="resetDtc()" style="cursor: pointer; height: 22px; position: absolute;">
+            </ng-template>
+        </ngx-datatable-column>
+
+    </ngx-datatable>
+</div>
