@@ -11,17 +11,20 @@
  */
 /* tslint:disable:no-unused-variable member-ordering */
 
-import { Inject, Injectable, Optional }                      from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams,
-         HttpResponse, HttpEvent }                           from '@angular/common/http';
-import { CustomHttpUrlEncodingCodec }                        from '../encoder';
+import { Inject, Injectable, Optional } from '@angular/core';
+import {
+    HttpClient, HttpHeaders, HttpParams,
+    HttpResponse, HttpEvent
+} from '@angular/common/http';
+import { CustomHttpUrlEncodingCodec } from '../encoder';
 
-import { Observable }                                        from 'rxjs';
+import { Observable } from 'rxjs';
 
 import { UserDTO } from '../model/userDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
+import { Configuration } from '../configuration';
+import { CryptoServiceService, LocalStorageService } from 'common-lib';
 
 
 @Injectable()
@@ -31,7 +34,11 @@ export class UserResourceService {
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, private localStorageService: LocalStorageService,
+                private cryptoService: CryptoServiceService,
+                @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+        basePath = cryptoService.decryptData(localStorageService.getItem('config')).profileServiceBasePath;
+        console.log('bse path profile', basePath);
         if (basePath) {
             this.basePath = basePath;
         }
@@ -68,12 +75,12 @@ export class UserResourceService {
     public getAllUsersUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<Array<UserDTO>>;
     public getAllUsersUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<UserDTO>>>;
     public getAllUsersUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<UserDTO>>>;
-    public getAllUsersUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getAllUsersUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
 
 
 
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
         if (page !== undefined && page !== null) {
             queryParameters = queryParameters.set('page', <any>page);
         }
@@ -121,7 +128,7 @@ export class UserResourceService {
     public getAuthoritiesUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<string>>;
     public getAuthoritiesUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<string>>>;
     public getAuthoritiesUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<string>>>;
-    public getAuthoritiesUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getAuthoritiesUsingGET(observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         let headers = this.defaultHeaders;
 
@@ -158,7 +165,7 @@ export class UserResourceService {
     public getUserUsingGET(login: string, observe?: 'body', reportProgress?: boolean): Observable<UserDTO>;
     public getUserUsingGET(login: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<UserDTO>>;
     public getUserUsingGET(login: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<UserDTO>>;
-    public getUserUsingGET(login: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getUserUsingGET(login: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (login === null || login === undefined) {
             throw new Error('Required parameter login was null or undefined when calling getUserUsingGET.');
@@ -198,7 +205,7 @@ export class UserResourceService {
     public logoutAllUsingGET(observe?: 'body', reportProgress?: boolean): Observable<any>;
     public logoutAllUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
     public logoutAllUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
-    public logoutAllUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public logoutAllUsingGET(observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         let headers = this.defaultHeaders;
 
@@ -234,7 +241,7 @@ export class UserResourceService {
     public logoutCurrentUsingGET(observe?: 'body', reportProgress?: boolean): Observable<any>;
     public logoutCurrentUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
     public logoutCurrentUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
-    public logoutCurrentUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public logoutCurrentUsingGET(observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         let headers = this.defaultHeaders;
 
