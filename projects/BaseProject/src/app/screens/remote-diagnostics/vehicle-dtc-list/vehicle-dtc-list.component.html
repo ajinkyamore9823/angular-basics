@@ -71,7 +71,7 @@
         [externalSorting]="true" [loadingIndicator]="isLoading" [rowIdentity]="getId"
         (sort)="onSort($event)" (page)="setPage($event)" (select)="onSelect($event)" #table>
 
-        <ngx-datatable-row-detail [rowHeight]="auto" #myDetailRow (toggle)="onDetailToggle($event)">
+        <ngx-datatable-row-detail rowHeight="auto" #myDetailRow (toggle)="onDetailToggle($event)">
             <ng-template let-row="row" let-expanded="expanded" ngx-datatable-row-detail-template>
                 <div style="padding-left:35px;" *ngIf="row.dtcList.length > 0 ; else NoDtcData">
                     <table style="width: 100%;">

@@ -152,7 +152,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy {
   }
 
   toggleExpandRow(row) {
-    console.log('Toggled Expand Row!', row);
+    // console.log('Toggled Expand Row!', row);
 
     // row.dtcList.forEach( (obj) => {
     //   for (const key in obj) {
@@ -168,7 +168,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy {
   }
 
   onDetailToggle(event) {
-    console.log('Detail Toggled', event);
+    // console.log('Detail Toggled', event);
   }
 
   convertTimestampToDate(timestamp) {
