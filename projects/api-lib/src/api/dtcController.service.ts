@@ -432,4 +432,8 @@ export class DtcControllerService {
         );
     }
 
+    // Adding temporary function to get list of Regions. Later this will be removed
+    getReions() {
+        return this.httpClient.get('assets/data/regions.json');
+    }
 }

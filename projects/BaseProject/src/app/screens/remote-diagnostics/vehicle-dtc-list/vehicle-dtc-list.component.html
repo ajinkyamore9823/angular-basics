@@ -34,10 +34,11 @@
             <div fxLayoutAlign="flex-start center" fxLayout="row-reverse" fxFlex.lt-sm="100%" fxFlex.lt-md="0 0 auto"
                 id="vehicle-add-button">
                 <mat-form-field floatLabel='never' appearance="outline" style="margin-top: 15px;">
-                    <mat-select placeholder="Filter By" panelClass="panel-border">
-                        <mat-option *ngFor="let option of filterArray" [value]="option.value">
-                        {{option.viewValue}}
+                    <mat-select placeholder="Filter By" panelClass="panel-border" (selectionChange)="onRegionChange($event)">
+                        <mat-option *ngFor="let option of filterArray" [value]="option">
+                        {{option}}
                         </mat-option>
+                        <mat-option>NONE</mat-option>
                     </mat-select>
                 </mat-form-field>
             </div>

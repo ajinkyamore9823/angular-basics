@@ -21,18 +21,17 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy {
   SelectionType = SelectionType;
   isLoading = false;
   vehicleListSubscription: Subscription;
+  vehicleListByRegionSubscription: Subscription;
   noVehiclesAvailable = false;
   isMultipleVehicleSelection = false;
   currentSortProperty = '';
   currentSortDirection = '';
   selectAllOnPage = [];
+  regionsList: any = {};
+  filterArray: any[];
+  selectedRegionData: any = {};
+  isRegionSelected = false;
   @ViewChild(DatatableComponent, { static: false }) table: DatatableComponent;
-
-  filterArray: any[] = [
-    {value: 'Vehicle', viewValue: 'Vehicle'},
-    {value: 'Fleet', viewValue: 'Fleet'},
-    {value: 'Region', viewValue: 'Region'}
-  ];
 
   constructor(private dtcControllerService: DtcControllerService, public snackBarService: SnackBarService,
               private errorHandlingService: ErrorHandlingService, private router: Router) {
@@ -42,8 +41,18 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.setPage({ offset: 0 });
+    this.getReions();
   }
 
+  getReions() {
+    this.dtcControllerService.getReions()
+      .subscribe((responseData: any) => {
+        this.regionsList = responseData;
+        this.filterArray = Object.keys(this.regionsList);
+      }, (error) => {
+        console.log('Error in fetching regions');
+      });
+  }
   /**
    * Populate the table with new data based on the page number
    * @param page The page to select
@@ -51,9 +60,17 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy {
   setPage(pageInfo) {
     this.page.page = pageInfo.offset;
     if (this.currentSortProperty !== '' && this.currentSortDirection !== '') {
-      this.getVehiclesWithActiveDTC([this.currentSortProperty, this.currentSortDirection]);
+      if (this.isRegionSelected === true) {
+        this.getVehiclesWithActiveDTCByRegion([this.currentSortProperty, this.currentSortDirection]);
+      } else {
+        this.getVehiclesWithActiveDTC([this.currentSortProperty, this.currentSortDirection]);
+      }
     } else {
-      this.getVehiclesWithActiveDTC(['asc']);
+      if (this.isRegionSelected === true) {
+        this.getVehiclesWithActiveDTCByRegion(['asc']);
+      } else {
+        this.getVehiclesWithActiveDTC(['asc']);
+      }
     }
   }
 
@@ -78,14 +95,40 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy {
       });
   }
 
+  getVehiclesWithActiveDTCByRegion(sort: string[]) {
+    this.isLoading = true;
+    // TODO call new service and pass selected region data
+    this.vehicleListByRegionSubscription = this.dtcControllerService.
+                                          getAllVehicleActiveDTCUsingGET(this.page.page, this.page.size, sort, 'body')
+      .subscribe((responseData) => {
+        if (responseData && (responseData.length > 0)) {
+          // cache our list
+          this.temp = [...responseData];
+          this.rows = responseData;
+          this.page.totalElements = 50; // hardcoded this value for the time being since api doesn't return this value.
+        } else {
+          this.rows = [];
+          this.noVehiclesAvailable = true;
+        }
+        this.isLoading = false;
+      }, (error) => {
+        this.rows = [];
+        this.errorHandlingService.errorHandling(error.status, '', error.error ? error.error.message : null);
+        this.isLoading = false;
+      });
+  }
+
   ngOnDestroy() {
     if (this.vehicleListSubscription) {
       this.vehicleListSubscription.unsubscribe();
     }
+    if (this.vehicleListByRegionSubscription) {
+      this.vehicleListByRegionSubscription.unsubscribe();
+    }
   }
 
   getId(row) {
-      return row.vehicleId;
+    return row.vehicleId;
   }
   onSelect({ selected }) {
     // Make sure we are no longer selecting all
@@ -172,7 +215,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy {
   }
 
   convertTimestampToDate(timestamp) {
-    const date = formatDate(new Date(timestamp), 'dd/MM/yyyy HH:mm:ss', 'en-US') ;
+    const date = formatDate(new Date(timestamp), 'dd/MM/yyyy HH:mm:ss', 'en-US');
     return date;
   }
 
@@ -205,5 +248,15 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy {
 
   resetDtc() {
     console.log('reset DTC');
+  }
+
+  onRegionChange(event) {
+    if (event.value !== undefined) {
+      this.isRegionSelected = true;
+      this.selectedRegionData = this.regionsList[event.value];
+    } else {
+      this.isRegionSelected = false;
+    }
+    this.setPage({ offset: 0 }); // Reseting page to 0 since region is changed
   }
 }
