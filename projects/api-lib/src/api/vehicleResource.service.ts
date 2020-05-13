@@ -23,6 +23,7 @@ import { VehicleDTO } from '../model/vehicleDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
+import { LocalStorageService, CryptoServiceService } from 'common-lib';
 
 
 @Injectable()
@@ -32,9 +33,12 @@ export class VehicleResourceService {
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
+                private localStorageService: LocalStorageService,
+                private cryptoService: CryptoServiceService,) {
+        basePath = cryptoService.decryptData(localStorageService.getItem('config')).vehicleServiceBasePath;
+       
         if (basePath) {
-            basePath = 'http://52.140.99.42:8088'; // Temporary adding this as vehicle apis are hosted on different port
             this.basePath = basePath;
         }
         if (configuration) {

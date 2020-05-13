@@ -50,3 +50,4 @@ export * from './lib/services/trim-form-field.service';
 export * from './lib/data-table/data-table.component';
 export * from './lib/error-state-matchers/custom-error-state-matcher';
 export * from './lib/alert/alert.component';
+export * from './lib/services/crypto-service.service';
