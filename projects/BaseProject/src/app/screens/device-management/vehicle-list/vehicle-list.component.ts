@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, OnDestroy } from '@angular/core';
+import { Component, OnInit, ViewChild, OnDestroy, ElementRef, AfterViewChecked } from '@angular/core';
 import { ColumnMode, SelectionType, DatatableComponent } from '@swimlane/ngx-datatable';
 import { VehicleResourceService, TblVehicle } from 'api-lib';
 import { Subscription } from 'rxjs';
@@ -11,7 +11,7 @@ import { Page } from '../models/page';
   templateUrl: './vehicle-list.component.html',
   styleUrls: ['./vehicle-list.component.scss']
 })
-export class VehicleListComponent implements OnInit, OnDestroy {
+export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked {
   page = new Page();
   temp = [];
   rows: TblVehicle[] = [];
@@ -26,11 +26,22 @@ export class VehicleListComponent implements OnInit, OnDestroy {
   currentSortDirection = '';
   @ViewChild(DatatableComponent, { static: false }) table: DatatableComponent;
   selectAllOnPage = [];
+  @ViewChild('wrapper', { static: true }) wrapper: ElementRef;
+  lastWrapperWidth = 0;
+
+  ngAfterViewChecked() {
+    if (this.wrapper.nativeElement.clientWidth !== this.lastWrapperWidth) {
+      this.lastWrapperWidth = this.wrapper.nativeElement.clientWidth;
+      setTimeout(() => {
+        window.dispatchEvent(new Event('resize'));
+      });
+    }
+  }
 
   constructor(private vehicleResourceService: VehicleResourceService, public snackBarService: SnackBarService,
               private errorHandlingService: ErrorHandlingService, private router: Router) {
     this.page.page = 0;
-    this.page.size = 4;
+    this.page.size = 5;
   }
 
   ngOnInit() {
@@ -97,7 +108,7 @@ export class VehicleListComponent implements OnInit, OnDestroy {
   navigateToMaps(row: any) {
     const vehicleIds = JSON.stringify([row.vehicleId.toString()]);
     const regNos = JSON.stringify([row.registrationNo.toString()]);
-    this.router.navigate(['screens/vehicle-tracking'], { queryParams: { vehicleIds, regNos } });
+    this.router.navigate(['screens/device-management/vehicle-tracking'], { queryParams: { vehicleIds, regNos } });
   }
 
   navigateToMapsOnCheckboxClick() {
@@ -113,7 +124,7 @@ export class VehicleListComponent implements OnInit, OnDestroy {
     });
     const vehicleIds = JSON.stringify(selectedVehicleIds);
     const regNos = JSON.stringify(selectedVehicleRegNos);
-    this.router.navigate(['screens/vehicle-tracking'], { queryParams: { vehicleIds, regNos } });
+    this.router.navigate(['screens/device-management/vehicle-tracking'], { queryParams: { vehicleIds, regNos } });
   }
 
   updateFilter(event) {

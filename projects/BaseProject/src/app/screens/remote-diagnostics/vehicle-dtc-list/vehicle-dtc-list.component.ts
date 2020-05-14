@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, OnDestroy } from '@angular/core';
+import { Component, OnInit, ViewChild, OnDestroy, ElementRef, AfterViewChecked } from '@angular/core';
 import { ColumnMode, SelectionType, DatatableComponent } from '@swimlane/ngx-datatable';
 import { DtcControllerService, VehiclesDTO } from 'api-lib';
 import { Subscription } from 'rxjs';
@@ -12,7 +12,7 @@ import { formatDate } from '@angular/common';
   templateUrl: './vehicle-dtc-list.component.html',
   styleUrls: ['./vehicle-dtc-list.component.scss']
 })
-export class VehicleDtcListComponent implements OnInit, OnDestroy {
+export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChecked {
   page = new Page();
   temp = [];
   rows: VehiclesDTO[] = [];
@@ -32,6 +32,17 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy {
   selectedRegionData: any = {};
   isRegionSelected = false;
   @ViewChild(DatatableComponent, { static: false }) table: DatatableComponent;
+  @ViewChild('wrapper', { static: true }) wrapper: ElementRef;
+  lastWrapperWidth = 0;
+
+  ngAfterViewChecked() {
+    if (this.wrapper.nativeElement.clientWidth !== this.lastWrapperWidth) {
+      this.lastWrapperWidth = this.wrapper.nativeElement.clientWidth;
+      setTimeout(() => {
+        window.dispatchEvent(new Event('resize'));
+      });
+    }
+  }
 
   constructor(private dtcControllerService: DtcControllerService, public snackBarService: SnackBarService,
               private errorHandlingService: ErrorHandlingService, private router: Router) {
@@ -147,7 +158,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy {
   navigateToMaps(row: any) {
     const vehicleIds = JSON.stringify([row.vehicleId.toString()]);
     const regNos = JSON.stringify([row.registrationNo.toString()]);
-    this.router.navigate(['screens/vehicle-tracking'], { queryParams: { vehicleIds, regNos } });
+    this.router.navigate(['screens/remote-diagnostic/vehicle-tracking'], { queryParams: { vehicleIds, regNos } });
   }
 
   navigateToMapsOnCheckboxClick() {
@@ -163,7 +174,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy {
     });
     const vehicleIds = JSON.stringify(selectedVehicleIds);
     const regNos = JSON.stringify(selectedVehicleRegNos);
-    this.router.navigate(['screens/vehicle-tracking'], { queryParams: { vehicleIds, regNos } });
+    this.router.navigate(['screens/remote-diagnostic/vehicle-tracking'], { queryParams: { vehicleIds, regNos } });
   }
 
   updateFilter(event) {

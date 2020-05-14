@@ -64,6 +64,7 @@ export class LayoutComponent implements OnInit, OnDestroy {
    */
   expand() {
     this.isExpanded = !this.isExpanded;
+    window.dispatchEvent(new Event('resize')); // added to solve ngx datatable resize column width bug
     // this.setToolbarCss();
   }
 

@@ -24,6 +24,10 @@ const routes: Routes = [
         pathMatch: 'full'
       }
     ]
+  },
+  {
+      path: 'vehicle-tracking',
+      loadChildren: () => import('../location-tracking/location-tracking.module').then(m => m.LocationTrackingModule),
   }
 ];
 
