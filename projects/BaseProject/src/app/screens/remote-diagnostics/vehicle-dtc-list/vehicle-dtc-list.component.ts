@@ -110,7 +110,8 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     this.isLoading = true;
     // TODO call new service and pass selected region data
     this.vehicleListByRegionSubscription = this.dtcControllerService.
-                                          getAllVehicleActiveDTCUsingGET(this.page.page, this.page.size, sort, 'body')
+                getDtcByAreaUsingGET(this.selectedRegionData.latitude, this.selectedRegionData.longitude, this.selectedRegionData.radius,
+                                     this.page.page, this.page.size, sort, 'body')
       .subscribe((responseData) => {
         if (responseData && (responseData.length > 0)) {
           // cache our list
@@ -226,6 +227,9 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   }
 
   convertTimestampToDate(timestamp) {
+    if (timestamp === null) {
+      return '-';
+    }
     const date = formatDate(new Date(timestamp), 'dd/MM/yyyy HH:mm:ss', 'en-US');
     return date;
   }
@@ -269,5 +273,9 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
       this.isRegionSelected = false;
     }
     this.setPage({ offset: 0 }); // Reseting page to 0 since region is changed
+  }
+
+  onSelectDTC({ selected }) {
+    console.log('Select Event', selected);
   }
 }

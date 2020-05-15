@@ -76,7 +76,7 @@
             <ngx-datatable-row-detail rowHeight="auto" #myDetailRow (toggle)="onDetailToggle($event)">
                 <ng-template let-row="row" let-expanded="expanded" ngx-datatable-row-detail-template>
                     <div style="padding-left:35px;" *ngIf="row.dtcList.length > 0 ; else NoDtcData">
-                        <table style="width: 100%;">
+                        <!-- <table style="width: 100%;">
                             <tr>
                                 <th>DTC</th>
                                 <th>Description</th> 
@@ -94,7 +94,58 @@
                                     <button *ngIf="!dtcDetail.isActive" mat-flat-button color="warn">Reset Failed</button>
                                 </td>
                             </tr>
-                        </table>
+                        </table> -->
+
+                        <ngx-datatable
+                            [columnMode]="ColumnMode.force"
+                            [headerHeight]="40"
+                            [footerHeight]="0"
+                            [rowHeight]="45"
+                            [scrollbarV]="true"
+                            [scrollbarH]="true"
+                            [rows]="row.dtcList"
+                            [selectionType]="SelectionType.checkbox"
+                            (select)="onSelectDTC($event)"
+                            id="dtc-table"
+                        >
+
+                        <ngx-datatable-column
+                            [width]="30"
+                            [sortable]="false"
+                            [canAutoResize]="false"
+                            [draggable]="false"
+                            [resizeable]="false"
+                        >
+                        <ng-template
+                          ngx-datatable-cell-template
+                          let-value="value"
+                          let-isSelected="isSelected"
+                          let-onCheckboxChangeFn="onCheckboxChangeFn"
+                        >
+                          <mat-checkbox color="primary" [checked]="isSelected" (change)="onCheckboxChangeFn($event)"></mat-checkbox>
+                        </ng-template>
+                      </ngx-datatable-column>
+
+                            <ngx-datatable-column name="DTC" prop="troubleCode" [draggable]="false" [resizeable]="false" [sortable]="false"></ngx-datatable-column>
+                            <ngx-datatable-column name="Description" prop="description" [draggable]="false" [resizeable]="false" [sortable]="false"></ngx-datatable-column>
+                            <ngx-datatable-column name="Occurrence Date" prop="createdAt" [draggable]="false" [resizeable]="false" [sortable]="false">
+                                <ng-template let-value="value" ngx-datatable-cell-template>
+                                    {{convertTimestampToDate(value)}}
+                                </ng-template>
+                            </ngx-datatable-column>
+                            <ngx-datatable-column name="Last Updated" prop="updatedAt" [draggable]="false" [resizeable]="false" [sortable]="false">
+                                <ng-template let-value="value" ngx-datatable-cell-template>
+                                    {{convertTimestampToDate(value)}}
+                                </ng-template>
+                            </ngx-datatable-column>
+                            <ngx-datatable-column name="Status" prop="isActive" [draggable]="false" [resizeable]="false" [sortable]="false">
+                                <ng-template let-value="value" ngx-datatable-cell-template>
+                                    <button style="margin-top: -5px;" *ngIf="value" mat-flat-button color="primary">Reset DTC</button>
+                                    <button style="margin-top: -5px;" *ngIf="!value" mat-flat-button color="warn">Reset Failed</button>
+                                </ng-template>                                
+                            </ngx-datatable-column>
+                        </ngx-datatable>
+
                     </div>
                     <ng-template #NoDtcData>
                         <div style="padding-left:35px; font-weight: bold;">
