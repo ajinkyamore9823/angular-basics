@@ -40,6 +40,7 @@ import { DataTableComponent } from './data-table/data-table.component';
 import { DataTablesModule } from 'angular-datatables';
 import { MatSelectSearchModule } from './paginated-drop-down/mat-select-search/mat-select-search.module';
 import { AlertComponent } from './alert/alert.component';
+import { TimeZonePipePipe } from './pipes/time-zone-pipe.pipe';
 
 @NgModule({
   declarations: [
@@ -75,7 +76,8 @@ import { AlertComponent } from './alert/alert.component';
     //PaginatedFleetDropdownComponent,
     DataTableComponent,
     UploadFileComponent,
-    AlertComponent
+    AlertComponent,
+    TimeZonePipePipe
   ],
   imports: [
     ModalModule.forRoot(),
@@ -102,6 +104,7 @@ import { AlertComponent } from './alert/alert.component';
     CustomToolTipComponent,
     ToolTipRendererDirective,
     TimeConversionPipe,
+    TimeZonePipePipe,
     AddZeroForSingalDigitPipe,
     SpinnerComponent,
     ContactNumberDirective,
