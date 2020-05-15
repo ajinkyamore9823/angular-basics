@@ -1,5 +1,7 @@
 <div class="device-management">
-    <b style="cursor: pointer">Device Management</b> > Vehicle Details > Location
+    <strong *ngIf="router.url.includes('device-management')" style="cursor: pointer" (click)="breadcrumbRouting('device-management')">Device Management</strong>
+    <strong *ngIf="router.url.includes('remote-diagnostic')" style="cursor: pointer" (click)="breadcrumbRouting('remote-diagnostic')">Remote Diagnostic</strong>  
+    > Vehicle Details > Location
 </div>
 <br>
 <div class="map-container">

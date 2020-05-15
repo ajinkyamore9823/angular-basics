@@ -1,8 +1,9 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import * as Atlas from 'azure-maps-control';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TrackingService, VehicleIdFromDeviceId } from 'api-lib';
 import { of, Subscription } from 'rxjs';
+import { TimeZoneService } from 'common-lib';
 
 @Component({
   selector: 'app-location-tracking',
@@ -32,8 +33,10 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
   index1: number;
   vehicleRegNumbers: any;
   trackingApiSubscription: Subscription;
+  firstFlag = true;
 
-  constructor(private activatedRoute: ActivatedRoute, private trackingService: TrackingService) { }
+  constructor(private activatedRoute: ActivatedRoute, private router: Router,
+              private trackingService: TrackingService, private timeZoneService: TimeZoneService) { }
 
   ngOnInit() {
     this.activatedRoute.queryParams.subscribe(params => {
@@ -43,11 +46,12 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
       this.vehicleRegNumbers = params.regNos;
       this.vehicleRegNumbers = JSON.parse(this.vehicleRegNumbers);
     });
+
     // this.lat = 21.1451;
     // this.lng = 79.0881;
     this.map = new Atlas.Map('myMap', {
       center: [79.088, 21.145],
-      zoom: 8,
+      zoom: 5,
       language: 'en-US',
       view: 'Auto',
       keyboardInteraction: true,
@@ -70,7 +74,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
 
       // Add Map type toolbar on map
       this.map.controls.add(new Atlas.control.StyleControl({
-        mapStyles: 'all',
+        mapStyles: ['road', 'satellite', 'satellite_road_labels'],
         layout: 'list',
         style: Atlas.ControlStyle.auto
       }), {
@@ -327,11 +331,21 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
       });
 
     } else {
-      this.map.setCamera({
-        center: [this.lng[0], this.lat[0]],
-        duration: 200,
-        type: 'fly'
-      });
+      if (this.firstFlag) {
+        this.firstFlag = false;
+        this.map.setCamera({
+          center: [this.lng[0], this.lat[0]],
+          zoom: 11,
+          duration: 200,
+          type: 'fly'
+        });
+      } else {
+        this.map.setCamera({
+          center: [this.lng[0], this.lat[0]],
+          duration: 200,
+          type: 'fly'
+        });
+      }
     }
 
   }
@@ -367,16 +381,14 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
       return 4;
     } else if (maxDistance > 350) {
       return 5;
-    } else if (maxDistance > 270) {
+    } else if (maxDistance > 250) {
       return 6;
-    } else if (maxDistance > 200) {
+    } else if (maxDistance > 150) {
       return 7;
-    } else if (maxDistance > 120) {
+    } else if (maxDistance > 40) {
       return 8;
-    } else if (maxDistance > 80) {
-      return 9;
     } else {
-      return 10;
+      return 9;
     }
 
   }
@@ -425,12 +437,14 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
     let content;
     // let marker = e.target;
     let marker = e;
-   
+
     let index = e.shapes[0].getProperties().id;
 
     const longitude = JSON.parse(this.trackingResponse[index].location_coordinates).longitude;
     const latitude = JSON.parse(this.trackingResponse[index].location_coordinates).latitude;
-   
+
+    const time = this.trackingResponse[index].packet_generated_time.split('T');
+    const formattedTime = this.timeZoneService.UTCtoLocalTimeZone(time[0] + ' ' + time[1]);
     content = '<table class="map-popup">' +
     '  <tr>' +
     '    <td><b>Vehicle No.:</b></td>' +
@@ -460,6 +474,10 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
     '    <td><b>Device ID:</b></td>' +
     '    <td>' + this.trackingResponse[index].device_id + '</td>' +
     '  </tr>' +
+    '  <tr>' +
+    '    <td><b>Packet Time:</b></td>' +
+    '    <td>' + formattedTime + '</td>' +
+    '  </tr>' +
     // '  <tr>' +
     // '    <td><b>Alert 1:</b></td>' +
     // '    <td style="color:red;">Over Speeding</td>' +
@@ -473,7 +491,8 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
     // Update the content and position of the popup.
     this.popup.setOptions({
       content: '<div style="padding:10px;">' + content + '</div>',
-      position: marker.position
+      // position: marker.position
+      position: [longitude, latitude]
     });
 
     // Open the popup.
@@ -484,6 +503,13 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
     this.popup.close();
   }
 
+  breadcrumbRouting(path) {
+    if (path === 'device-management') {
+      this.router.navigate(['/screens/device-management/vehicle-list']);
+    } else if (path === 'remote-diagnostic') {
+      this.router.navigate(['/screens/remote-diagnostic/vehicle-dtc-list']);
+    }
+  }
   ngOnDestroy() {
     this.map.stop();
     if (this.trackingApiSubscription) {
