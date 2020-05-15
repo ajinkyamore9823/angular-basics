@@ -29,7 +29,7 @@ const routes: Routes = [
         },
       },
       {
-        path: 'remote-diagnostics',
+        path: 'remote-diagnostic',
         loadChildren: () => import('./remote-diagnostics/remote-diagnostics.module').then(m => m.RemoteDiagnosticsModule),
         data: {
           breadcrumb : 'Remote Diagnostics',
@@ -38,10 +38,6 @@ const routes: Routes = [
             only: AccessControlService.rolesAccessForScreen('remoteDiagnostics')
           }
         }
-      },
-      {
-          path: 'vehicle-tracking',
-          loadChildren: () => import('./location-tracking/location-tracking.module').then(m => m.LocationTrackingModule),
       },
       {
         path: '',

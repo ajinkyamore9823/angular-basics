@@ -72,3 +72,7 @@
 ::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline {
     color: var(--primary-dark);
 }
+
+::ng-deep .mat-select-panel {
+    margin-top: 22px;
+  }

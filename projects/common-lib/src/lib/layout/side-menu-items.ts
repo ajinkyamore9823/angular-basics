@@ -51,9 +51,9 @@ export const navItems: NavItem[] = [
     // permission: 'deviceManagementDrawer',
   },
   {
-    displayName: 'Remote Diagnostics',
+    displayName: 'Remote Diagnostic',
     iconName: 'icon-remote-diagnostics',
-    route: 'screens/remote-diagnostics',
+    route: 'screens/remote-diagnostic',
     // permission: 'remoteDiagnosticsDrawer',
   },
   {
