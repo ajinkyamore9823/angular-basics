@@ -324,22 +324,37 @@ table.dataTable {
 .datatable-header {
     border-bottom: none !important;
 }
+
+#dtc-table .datatable-header-cell {
+    background-color: inherit !important;
+}
+
 .datatable-header-cell {
     font-size: 14px !important;
     font-weight: bold !important;
 }
+
 .datatable-row-even {
     background-color: #F2F4F5;
 }
-// .datatable-row-odd {
-//     background-color: #FFFFFF;
-// }
+#dtc-table .datatable-row-even {
+    background-color: inherit;
+}
+
 .datatable-body-cell {
     border-right: 2px solid #FFFFFF;
 }
 
+#dtc-table .datatable-body-cell {
+    border-right: none;
+}
+
 .datatable-body-cell:first-child {
     padding-right: 25px !important;
+}
+
+#dtc-table .datatable-body-cell:first-child {
+    padding-right: 19px !important;
 }
 
 .datatable-body-row.active .datatable-row-group {

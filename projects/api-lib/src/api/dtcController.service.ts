@@ -316,13 +316,16 @@ export class DtcControllerService {
      * @param lat lat
      * @param longi longi
      * @param radius radius
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getDtcByAreaUsingGET(lat: string, longi: string, radius: string, observe?: 'body', reportProgress?: boolean): Observable<Array<DTCdto>>;
-    public getDtcByAreaUsingGET(lat: string, longi: string, radius: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<DTCdto>>>;
-    public getDtcByAreaUsingGET(lat: string, longi: string, radius: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<DTCdto>>>;
-    public getDtcByAreaUsingGET(lat: string, longi: string, radius: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getDtcByAreaUsingGET(lat: string, longi: string, radius: string, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<Array<VehiclesDTO>>;
+    public getDtcByAreaUsingGET(lat: string, longi: string, radius: string, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<VehiclesDTO>>>;
+    public getDtcByAreaUsingGET(lat: string, longi: string, radius: string, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<VehiclesDTO>>>;
+    public getDtcByAreaUsingGET(lat: string, longi: string, radius: string, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (lat === null || lat === undefined) {
             throw new Error('Required parameter lat was null or undefined when calling getDtcByAreaUsingGET.');
@@ -336,6 +339,9 @@ export class DtcControllerService {
             throw new Error('Required parameter radius was null or undefined when calling getDtcByAreaUsingGET.');
         }
 
+
+
+
         let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
         if (lat !== undefined && lat !== null) {
             queryParameters = queryParameters.set('lat', <any>lat);
@@ -343,8 +349,20 @@ export class DtcControllerService {
         if (longi !== undefined && longi !== null) {
             queryParameters = queryParameters.set('longi', <any>longi);
         }
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
         if (radius !== undefined && radius !== null) {
             queryParameters = queryParameters.set('radius', <any>radius);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            // sort.forEach((element) => {
+            //     queryParameters = queryParameters.append('sort', <any>element);
+            // })
+            queryParameters = queryParameters.append('sort', sort.toString()); // Added this since api expects comma separated strings.
         }
 
         let headers = this.defaultHeaders;
@@ -362,7 +380,7 @@ export class DtcControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<Array<DTCdto>>(`${this.basePath}/api/v1/diagnostics/getDTCByArea`,
+        return this.httpClient.get<Array<VehiclesDTO>>(`${this.basePath}/api/v1/diagnostics/getDTCByArea`,
             {
                 params: queryParameters,
                 withCredentials: this.configuration.withCredentials,

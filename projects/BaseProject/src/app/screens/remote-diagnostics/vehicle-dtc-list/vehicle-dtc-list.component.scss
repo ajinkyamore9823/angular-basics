@@ -4,17 +4,17 @@
 // }
 
 .header {
-    min-height: 52px;
-    background-color: #FFFFFF;
-    // box-shadow: 0 2px 4px 0 rgba(187,187,187,0.5);
-    border-bottom: 1px solid #CCC;
-    padding-top: 20px;
-    padding-bottom: 15px;
+  min-height: 52px;
+  background-color: #ffffff;
+  // box-shadow: 0 2px 4px 0 rgba(187,187,187,0.5);
+  border-bottom: 1px solid #ccc;
+  padding-top: 20px;
+  padding-bottom: 15px;
 }
 .header-row-1 {
-    height: 40px;
-    background-color: #FFFFFF;
-    border-bottom: 1px solid #CCC;
+  height: 40px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #ccc;
 }
 
 .margin-lr-24px {
@@ -23,56 +23,77 @@
 }
 
 .legend-icon {
-    height: 30px;
-    width: 30px;
-    margin-right: 0px;
-    margin-left: 16px;
-    border-radius: 2px;
+  height: 30px;
+  width: 30px;
+  margin-right: 0px;
+  margin-left: 16px;
+  border-radius: 2px;
 }
 
 .legend-icon-vehicles {
-    background-color: #5AAAFA;
+  background-color: #5aaafa;
 }
 
 .legend-icon-faults {
-    background-color: #DE350B;
+  background-color: #de350b;
 }
 
 .legend-icon-maintenance {
-    background-color: #FDBC26;
+  background-color: #fdbc26;
 }
 
 .legend-text {
   font-size: 12px;
-//   line-height: 30px;
+  //   line-height: 30px;
   margin-left: 2px;
   padding-left: 5px;
 }
 
 .margin-tb {
-   margin-top: 4px;
-   margin-right: 20px;
-   margin-bottom: 4px; 
+  margin-top: 4px;
+  margin-right: 20px;
+  margin-bottom: 4px;
 }
 
 #vehicle-add-button {
-    padding-right: 25px;
+  padding-right: 25px;
 }
 
 @media screen and (min-width: 1205px) {
-    .header {
-        height: 52px;
-    }
+  .header {
+    height: 52px;
+  }
 }
+
 // Filter by dropdown css
-::ng-deep .mat-form-field-flex > .mat-form-field-infix { padding: 0.4em 0px !important;}
-::ng-deep .mat-form-field-label-wrapper { top: -1.5em; }
+::ng-deep .mat-form-field-flex > .mat-form-field-infix {
+  padding: 2px 0 0.5em 0px !important;
+}
+::ng-deep .mat-form-field-label-wrapper {
+  top: -1.5em;
+}
 
 // input outline color
-::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline {
-    color: var(--primary-dark);
+::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline,
+::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline-end,
+::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline-start {
+  color: var(--primary-dark);
+  border-width: 1px !important;
 }
 
 ::ng-deep .mat-select-panel {
-    margin-top: 22px;
-  }
+  margin-top: 22px;
+}
+::ng-deep .mat-select-placeholder {
+  color: #172a3f !important;
+}
+
+::ng-deep .mat-select-arrow {
+  border-left: 15px solid transparent !important;
+  border-right: none !important;
+  border-top: 15px solid transparent !important;
+  border-image-source: url("/assets/img/icon/filter.svg") !important;
+  border-image-repeat: stretch !important;
+  margin-top: 5px !important;
+  transform: none !important;
+}
