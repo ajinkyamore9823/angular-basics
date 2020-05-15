@@ -29,15 +29,15 @@ import { LocalStorageService, CryptoServiceService } from 'common-lib';
 @Injectable()
 export class TrackingService {
 
-    protected basePath = 'https://localhost';
+    protected basePath = 'http://52.140.99.42:5001';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
     constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
-                private localStorageService: LocalStorageService,
-                private cryptoService: CryptoServiceService,) {
-        basePath = cryptoService.decryptData(localStorageService.getItem('config')).trackingServiceBasePath;
-        
+                private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
+        // basePath = cryptoService.decryptData(localStorageService.getItem('config')).trackingServiceBasePath;
+        basePath = 'http://52.140.99.42:5001';
+
         if (basePath) {
             this.basePath = basePath;
         }

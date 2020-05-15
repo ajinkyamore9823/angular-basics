@@ -33,15 +33,15 @@ import { LocalStorageService, CryptoServiceService } from 'common-lib';
 @Injectable()
 export class AccountResourceService {
 
-    protected basePath = 'https://13.71.2.88:8086';
+    protected basePath = 'http://52.140.99.42:8096';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
     constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
-                private localStorageService: LocalStorageService,
-                private cryptoService: CryptoServiceService,) {
-        basePath = cryptoService.decryptData(localStorageService.getItem('config')).profileServiceBasePath;
-        
+                private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
+        // basePath = cryptoService.decryptData(localStorageService.getItem('config')).profileServiceBasePath;
+        basePath = 'http://52.140.99.42:8096';
+
         if (basePath) {
             this.basePath = basePath;
         }

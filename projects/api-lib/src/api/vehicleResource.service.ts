@@ -29,15 +29,15 @@ import { LocalStorageService, CryptoServiceService } from 'common-lib';
 @Injectable()
 export class VehicleResourceService {
 
-    protected basePath = 'https://localhost:8085';
+    protected basePath = 'http://52.140.99.42:8088';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
     constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
-                private localStorageService: LocalStorageService,
-                private cryptoService: CryptoServiceService,) {
-        basePath = cryptoService.decryptData(localStorageService.getItem('config')).vehicleServiceBasePath;
-       
+                private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
+        // basePath = cryptoService.decryptData(localStorageService.getItem('config')).vehicleServiceBasePath;
+        basePath = 'http://52.140.99.42:8088';
+
         if (basePath) {
             this.basePath = basePath;
         }
