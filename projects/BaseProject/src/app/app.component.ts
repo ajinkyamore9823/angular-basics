@@ -1,9 +1,10 @@
-import { LocalStorageService, RouterEventsService } from 'common-lib';
+import { LocalStorageService, RouterEventsService, CryptoServiceService } from 'common-lib';
 
 import { Component } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { AuthState } from 'authentication-lib';
 import { AccessControlService } from 'access-control-lib';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-root',
@@ -16,9 +17,14 @@ export class AppComponent {
   user: AuthState;
 
   constructor(private localStorageService: LocalStorageService /*, private accessControlService: AccessControlService,
-              private transalteService: TranslateService,*/) {
+              private transalteService: TranslateService,*/,
+              private httpClient: HttpClient,
+              private cryptoService: CryptoServiceService) {
     // this.transalteService.setDefaultLang('en');
     // this.transalteService.use('en');
+    httpClient.get('assets/data/config.json').subscribe((data) => {
+      localStorageService.setItem('config', cryptoService.encryptData(data));
+    });
   }
 
 
