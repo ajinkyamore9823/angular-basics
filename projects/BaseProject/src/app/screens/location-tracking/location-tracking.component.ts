@@ -35,7 +35,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
   trackingApiSubscription: Subscription;
   firstFlag = true;
 
-  constructor(private activatedRoute: ActivatedRoute, private router: Router,
+  constructor(private activatedRoute: ActivatedRoute, public router: Router,
               private trackingService: TrackingService, private timeZoneService: TimeZoneService) { }
 
   ngOnInit() {
