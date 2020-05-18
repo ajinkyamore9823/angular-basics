@@ -76,25 +76,6 @@
             <ngx-datatable-row-detail rowHeight="auto" #myDetailRow (toggle)="onDetailToggle($event)">
                 <ng-template let-row="row" let-expanded="expanded" ngx-datatable-row-detail-template>
                     <div style="padding-left:35px;" *ngIf="row.dtcList.length > 0 ; else NoDtcData">
-                        <!-- <table style="width: 100%;">
-                            <tr>
-                                <th>DTC</th>
-                                <th>Description</th> 
-                                <th>Occurrence Date</th>
-                                <th>Last Updated</th>
-                                <th>Status</th>
-                            </tr>
-                            <tr *ngFor="let dtcDetail of row.dtcList">
-                                <td>{{ dtcDetail.troubleCode }}</td>
-                                <td>{{ dtcDetail.description }}</td>
-                                <td>{{ dtcDetail.createdAt === null ? ' - ' : convertTimestampToDate(dtcDetail.createdAt) }}</td>
-                                <td>{{ dtcDetail.updatedAt === null ? ' - ' : convertTimestampToDate(dtcDetail.updatedAt) }}</td>
-                                <td>
-                                    <button *ngIf="dtcDetail.isActive" mat-flat-button color="primary">Reset DTC</button>
-                                    <button *ngIf="!dtcDetail.isActive" mat-flat-button color="warn">Reset Failed</button>
-                                </td>
-                            </tr>
-                        </table> -->
 
                         <ngx-datatable
                             [columnMode]="ColumnMode.force"

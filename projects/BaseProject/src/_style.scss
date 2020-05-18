@@ -472,3 +472,17 @@ input:checked + .slider .off
 .custom-select {
   margin-top: 30px;
 }
+
+
+// FMP Custom CSS
+
+// CSS for dropdown panel border
+.panel-border {
+  border: 1px solid var(--primary-dark);
+}
+
+// CSS for custom checkbox
+.mat-checkbox-frame {
+  border: 1px solid #546271 !important;
+  border-radius: 0 !important;
+}

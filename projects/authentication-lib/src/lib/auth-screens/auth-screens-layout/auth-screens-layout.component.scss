@@ -61,7 +61,7 @@ video {
 }
 @media (max-width: 575px) {
     #left-container {
-        display: none;
+        display: none !important;
     }
 
     #right-container {

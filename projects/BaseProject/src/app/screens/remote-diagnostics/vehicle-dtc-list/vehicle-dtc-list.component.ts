@@ -146,7 +146,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     // Make sure we are no longer selecting all
     this.selectAllOnPage[this.page.page] = false;
 
-    // console.log('Select Event', selected, this.selected);
+    console.log('Select Event', selected, this.selected);
     this.selected.splice(0, this.selected.length);
     this.selected.push(...selected);
     if (this.selected.length > 0) {
@@ -276,6 +276,6 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   }
 
   onSelectDTC({ selected }) {
-    console.log('Select Event', selected);
+    console.log('DTC Select Event', selected);
   }
 }
