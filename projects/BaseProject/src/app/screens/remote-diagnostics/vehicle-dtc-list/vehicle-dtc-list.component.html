@@ -87,6 +87,7 @@
                             [rows]="row.dtcList"
                             [selectionType]="SelectionType.checkbox"
                             (select)="onSelectDTC($event)"
+                            [selected]="selectedDTC"
                             id="dtc-table"
                         >
 
@@ -192,7 +193,7 @@
                     <span class="icon-location" (click)="navigateToMaps(row)" title="location"
                         style="font-size: 22px; margin-right: 10px; cursor: pointer;"></span>
                     <!-- <span class="icon-alert" style="font-size: 22px; margin-right: 10px; cursor: pointer;"></span> -->
-                    <img src="assets/img/icon/reset.svg" alt="Reset" title="Reset DTC" (click)="resetDtc()" style="cursor: pointer; height: 22px; position: absolute;">
+                    <img src="assets/img/icon/reset.svg" alt="Reset" title="Reset DTC" (click)="resetDtc(row)" style="cursor: pointer; height: 22px; position: absolute;">
                 </ng-template>
             </ngx-datatable-column>
 

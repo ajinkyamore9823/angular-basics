@@ -17,6 +17,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   temp = [];
   rows: VehiclesDTO[] = [];
   selected = [];
+  selectedDTC = [];
   ColumnMode = ColumnMode;
   SelectionType = SelectionType;
   isLoading = false;
@@ -143,12 +144,16 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     return row.vehicleId;
   }
   onSelect({ selected }) {
+    // console.log('Select Event', selected);
     // Make sure we are no longer selecting all
     this.selectAllOnPage[this.page.page] = false;
 
-    console.log('Select Event', selected, this.selected);
     this.selected.splice(0, this.selected.length);
     this.selected.push(...selected);
+
+    // function call to select nested rows
+    this.selectDTCs();
+
     if (this.selected.length > 0) {
       this.isMultipleVehicleSelection = true;
     } else {
@@ -207,18 +212,6 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   }
 
   toggleExpandRow(row) {
-    // console.log('Toggled Expand Row!', row);
-
-    // row.dtcList.forEach( (obj) => {
-    //   for (const key in obj) {
-    //     if (key === 'createdAt' || key === 'updatedAt') {
-    //       console.log(key, obj[key]);
-    //       const value = obj[key];
-    //       obj[key] = this.convertTimestampToDate(value);
-    //     }
-    //   }
-    // });
-
     this.table.rowDetail.toggleExpandRow(row);
   }
 
@@ -230,8 +223,12 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     if (timestamp === null) {
       return '-';
     }
-    const date = formatDate(new Date(timestamp), 'dd/MM/yyyy HH:mm:ss', 'en-US');
-    return date;
+    try {
+      const date = formatDate(new Date(timestamp), 'dd/MM/yyyy HH:mm:ss', 'en-US');
+      return date;
+    } catch (ex) {
+      return timestamp;
+    }
   }
 
   selectAll(event) {
@@ -254,15 +251,14 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
       this.selectAllOnPage[this.page.page] = false;
     }
 
+    // function call to select nested rows
+    this.selectDTCs();
+
     if (this.selected.length > 0) {
       this.isMultipleVehicleSelection = true;
     } else {
       this.isMultipleVehicleSelection = false;
     }
-  }
-
-  resetDtc() {
-    console.log('reset DTC');
   }
 
   onRegionChange(event) {
@@ -276,6 +272,38 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   }
 
   onSelectDTC({ selected }) {
-    console.log('DTC Select Event', selected);
+    this.selectedDTC.splice(0, this.selectedDTC.length);
+    this.selectedDTC.push(...selected);
+    this.selectedDTC = [...this.selectedDTC];
+  }
+
+  selectDTCs() {
+    this.selectedDTC.splice(0, this.selectedDTC.length);
+    this.selectedDTC = [...this.selectedDTC];
+
+    this.selected.forEach((element) => {
+      element.dtcList.forEach((dtc) => {
+        this.selectedDTC.push(dtc);
+      });
+      this.selectedDTC = [...this.selectedDTC];
+    });
+  }
+
+  resetDtc(row?: any) {
+    if (this.selectedDTC.length === 0) {
+      this.snackBarService.openSnackBar('Please select DTC to reset', 'error');
+      return;
+    } else if (row !== undefined) {
+      const dtcListToReset = [];
+      this.selectedDTC.forEach((selected) => {
+        const filteredArray = row.dtcList.filter((dtc) => dtc.dtcId === selected.dtcId);
+        if (filteredArray.length > 0) {
+          dtcListToReset.push(filteredArray[0]);
+        }
+      });
+      console.log('dtcListToReset ', dtcListToReset);
+    } else {
+      console.log('dtcListToReset ', this.selectedDTC);
+    }
   }
 }
