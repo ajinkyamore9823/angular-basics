@@ -9,6 +9,7 @@ import { SharedMaterialLibModule } from 'shared-material-lib';
 import { CommonLibModule } from 'common-lib';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
+import { MatProgressButtonsModule } from 'mat-progress-buttons';
 
 @NgModule({
   declarations: [TabsLayoutComponent, VehicleDtcListComponent, DtcListComponent],
@@ -19,7 +20,8 @@ import { NgxDatatableModule } from '@swimlane/ngx-datatable';
     SharedMaterialLibModule,
     CommonLibModule,
     ReactiveFormsModule,
-    FormsModule
+    FormsModule,
+    MatProgressButtonsModule
   ]
 })
 export class RemoteDiagnosticsModule { }

@@ -1,11 +1,12 @@
 import { Component, OnInit, ViewChild, OnDestroy, ElementRef, AfterViewChecked } from '@angular/core';
 import { ColumnMode, SelectionType, DatatableComponent } from '@swimlane/ngx-datatable';
-import { DtcControllerService, VehiclesDTO } from 'api-lib';
+import { DtcControllerService, VehiclesDTO, ResetDtcDto } from 'api-lib';
 import { Subscription } from 'rxjs';
 import { ErrorHandlingService, SnackBarService } from 'common-lib';
 import { Router } from '@angular/router';
 import { Page } from '../models/page';
 import { formatDate } from '@angular/common';
+import { MatProgressButtonOptions } from 'mat-progress-buttons';
 
 @Component({
   selector: 'app-vehicle-dtc-list',
@@ -35,6 +36,27 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   @ViewChild(DatatableComponent, { static: false }) table: DatatableComponent;
   @ViewChild('wrapper', { static: true }) wrapper: ElementRef;
   lastWrapperWidth = 0;
+  resetDtcDto: ResetDtcDto;
+
+  spinnerButtonOptions: MatProgressButtonOptions = {
+    active: false,
+    text: '',
+    spinnerSize: 18,
+    flat: true,
+    stroked: false,
+    buttonColor: 'primary',
+    spinnerColor: 'accent',
+    fullWidth: false,
+    disabled: false,
+    mode: 'indeterminate',
+    customClass: 'spinner-btn',
+    buttonIcon: {
+      fontSet: 'icon-',
+      fontIcon: 'icon-activate',
+      inline: true,
+      customClass: 'custom-icon',
+    }
+  };
 
   ngAfterViewChecked() {
     if (this.wrapper.nativeElement.clientWidth !== this.lastWrapperWidth) {
@@ -126,6 +148,9 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
         this.isLoading = false;
       }, (error) => {
         this.rows = [];
+        if (error.error.message) {
+          error.error.message = 'No data found';
+        }
         this.errorHandlingService.errorHandling(error.status, '', error.error ? error.error.message : null);
         this.isLoading = false;
       });
@@ -293,17 +318,49 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     if (this.selectedDTC.length === 0) {
       this.snackBarService.openSnackBar('Please select DTC to reset', 'error');
       return;
-    } else if (row !== undefined) {
-      const dtcListToReset = [];
-      this.selectedDTC.forEach((selected) => {
-        const filteredArray = row.dtcList.filter((dtc) => dtc.dtcId === selected.dtcId);
-        if (filteredArray.length > 0) {
-          dtcListToReset.push(filteredArray[0]);
-        }
-      });
-      console.log('dtcListToReset ', dtcListToReset);
     } else {
-      console.log('dtcListToReset ', this.selectedDTC);
+      const dtcListToReset = [];
+      if (row !== undefined) {
+        this.selectedDTC.forEach((selected) => {
+          const filteredArray = row.dtcList.filter((dtc) => dtc.dtcId === selected.dtcId);
+          if (filteredArray.length > 0) {
+            dtcListToReset.push(filteredArray[0]['dtcId']);
+          }
+        });
+      } else {
+        this.selectedDTC.forEach((selected) => {
+          dtcListToReset.push(selected['dtcId']);
+        });
+      }
+      this.resetDtcApiCall(dtcListToReset);
     }
+  }
+
+  resetDtcApiCall(dtcIds: number[]): void {
+    // this.spinnerButtonOptions.active = true;
+    // setTimeout(() => {
+    //   this.spinnerButtonOptions.active = false;
+    // }, 3500);
+
+    this.resetDtcDto = { dtcIdList: dtcIds };
+
+    this.dtcControllerService.resetDTCbyDTCIdUsingPOST(this.resetDtcDto, 'body')
+      .subscribe((response) => {
+        if (response) {
+          this.snackBarService.openSnackBar('Reset Initiated Successfully', 'success');
+          // Unselect all rows
+          this.rows.forEach((element) => {
+            this.selected = this.selected.filter((selected) => selected.vehicleId !== element.vehicleId);
+          });
+          this.selectAllOnPage[this.page.page] = false;
+          // Unselect all DTCs
+          this.selectedDTC.splice(0, this.selectedDTC.length);
+          this.selectedDTC = [...this.selectedDTC];
+
+          this.setPage({ offset: this.page.page }); // Refreshing table to get updated status
+        }
+      }, (error) => {
+        this.errorHandlingService.errorHandling(error.status, '', error.error ? error.error.message : null);
+      });
   }
 }

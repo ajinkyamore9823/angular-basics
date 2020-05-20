@@ -97,3 +97,25 @@
   margin-top: 5px !important;
   transform: none !important;
 }
+
+.dtc-button {
+  width: 36px;
+  height: 36px;
+  color: white;
+  border: none;
+  border-radius: 1px;
+  font-size: 22px;
+  outline:none;
+}
+.reset-dtc-button {
+  background-color: #3F51B5;
+}
+.reset-dtc-pending-button {
+  background-color: #00B8D9;
+}
+.reset-dtc-success-button {
+  background-color: #00B87C;
+}
+.reset-dtc-failed-button {
+  background-color: #DE350B;
+}

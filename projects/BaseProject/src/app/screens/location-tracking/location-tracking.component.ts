@@ -73,13 +73,13 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
       console.log('mapo loaD');
 
       // Add Map type toolbar on map
-      this.map.controls.add(new Atlas.control.StyleControl({
-        mapStyles: ['road', 'satellite', 'satellite_road_labels'],
-        layout: 'list',
-        style: Atlas.ControlStyle.auto
-      }), {
-        position: Atlas.ControlPosition.TopLeft
-      });
+      // this.map.controls.add(new Atlas.control.StyleControl({
+      //   mapStyles: ['road', 'satellite', 'satellite_road_labels'],
+      //   layout: 'list',
+      //   style: Atlas.ControlStyle.auto
+      // }), {
+      //   position: Atlas.ControlPosition.TopLeft
+      // });
 
       // Construct a zoom control and add it to the map.
       this.map.controls.add(new Atlas.control.ZoomControl(), {
@@ -383,9 +383,9 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
       return 5;
     } else if (maxDistance > 250) {
       return 6;
-    } else if (maxDistance > 150) {
+    } else if (maxDistance > 140) {
       return 7;
-    } else if (maxDistance > 40) {
+    } else if (maxDistance > 35) {
       return 8;
     } else {
       return 9;

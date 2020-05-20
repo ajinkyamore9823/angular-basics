@@ -48,6 +48,7 @@
     "http-server": "^0.12.1",
     "install": "^0.13.0",
     "jquery": "^3.4.1",
+    "mat-progress-buttons": "^9.1.1",
     "moment": "^2.24.0",
     "ngx-avatar": "^3.7.0",
     "ngx-bootstrap": "^5.1.1",

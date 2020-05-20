@@ -27,6 +27,8 @@ import { VehiclesDTO } from '../model/vehiclesDTO';
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
 import { LocalStorageService, CryptoServiceService } from 'common-lib';
+import { ResetDtcDto } from '../model/resetDtcDto';
+import { ResetVehicleDtc } from '../model/resetVehicleDtc';
 
 
 @Injectable()
@@ -457,5 +459,101 @@ export class DtcControllerService {
     // Adding temporary function to get list of Regions. Later this will be removed
     getReions() {
         return this.httpClient.get('assets/data/regions.json');
+    }
+
+    /**
+     * resetDTCbyDTCId
+     * 
+     * @param resetDtcDto resetDtcDto
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public resetDTCbyDTCIdUsingPOST(resetDtcDto: ResetDtcDto, observe?: 'body', reportProgress?: boolean): Observable<string>;
+    public resetDTCbyDTCIdUsingPOST(resetDtcDto: ResetDtcDto, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<string>>;
+    public resetDTCbyDTCIdUsingPOST(resetDtcDto: ResetDtcDto, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<string>>;
+    public resetDTCbyDTCIdUsingPOST(resetDtcDto: ResetDtcDto, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (resetDtcDto === null || resetDtcDto === undefined) {
+            throw new Error('Required parameter resetDtcDto was null or undefined when calling resetDTCbyDTCIdUsingPOST.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post(`${this.basePath}/api/v1/diagnostics/resetDTCbyDTCId`,
+            resetDtcDto,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                responseType: 'text',
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * resetDTCbyVehicleId
+     * 
+     * @param resetVehicleDtcDto resetVehicleDtcDto
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public resetDTCbyVehicleIdUsingPOST(resetVehicleDtcDto: ResetVehicleDtc, observe?: 'body', reportProgress?: boolean): Observable<string>;
+    public resetDTCbyVehicleIdUsingPOST(resetVehicleDtcDto: ResetVehicleDtc, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<string>>;
+    public resetDTCbyVehicleIdUsingPOST(resetVehicleDtcDto: ResetVehicleDtc, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<string>>;
+    public resetDTCbyVehicleIdUsingPOST(resetVehicleDtcDto: ResetVehicleDtc, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (resetVehicleDtcDto === null || resetVehicleDtcDto === undefined) {
+            throw new Error('Required parameter resetVehicleDtcDto was null or undefined when calling resetDTCbyVehicleIdUsingPOST.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post(`${this.basePath}/api/v1/diagnostics/resetDTCbyVehicleId`,
+            resetVehicleDtcDto,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                responseType: 'text',
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
     }
 }

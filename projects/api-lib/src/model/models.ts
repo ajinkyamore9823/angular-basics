@@ -33,3 +33,5 @@ export * from './status';
 export * from './vehicle';
 export * from './vehicleListDTO';
 export * from './vehiclesDTO';
+export * from './resetDtcDto';
+export * from './resetVehicleDtc';

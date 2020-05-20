@@ -11,7 +11,6 @@
  */
 import { DTCdto } from './dTCdto';
 import { Timestamp } from './timestamp';
-import { Vehicle } from './vehicle';
 
 
 export interface VehiclesDTO { 
@@ -36,7 +35,6 @@ export interface VehiclesDTO {
     updatedAt?: Timestamp;
     updatedBy?: string;
     vehicleId?: number;
-    vehicleObj?: Vehicle;
     vehicleTypeId?: number;
     vin?: string;
     year?: number;
