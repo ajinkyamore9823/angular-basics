@@ -98,7 +98,7 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
     // console.log('Select Event', selected, this.selected);
     this.selected.splice(0, this.selected.length);
     this.selected.push(...selected);
-    if (this.selected.length > 0) {
+    if (this.selected.length > 1) {
       this.isMultipleVehicleSelection = true;
     } else {
       this.isMultipleVehicleSelection = false;
@@ -175,7 +175,7 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
       this.selectAllOnPage[this.page.page] = false;
     }
 
-    if (this.selected.length > 0) {
+    if (this.selected.length > 1) {
       this.isMultipleVehicleSelection = true;
     } else {
       this.isMultipleVehicleSelection = false;
