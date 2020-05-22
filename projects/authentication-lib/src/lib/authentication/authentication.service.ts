@@ -72,13 +72,36 @@ export class AuthenticationService {
     }
     const userId = user.id;
     const email = user.email;
-    const role = user.authorities[0];  // ask about muliple roles or single role
+    const role = this.getUserRole(user.userRoles);
     const fleetOperatorId = null;
     const lastname = user.lastName;
     const firstname = user.firstName;
     this.userDTO = user;
     this.currentAuthState = { isLoggedIn: true, userId, email, lastname, firstname, role, fleetOperatorId };
     this.authState.next(this.currentAuthState);
+  }
+
+  getUserRole(userRoles: string[]) {
+    let userRole = '';
+
+    if (userRoles.includes('ROLE_ADMIN')) {
+      userRole = 'Admin';
+    } else if (userRoles.includes('ROLE_OTA_ADMIN')) {
+      userRole = 'OTA Admin';
+    } else {
+      userRole = userRoles.find(role => role.includes('ROLE_'));
+      if (userRole !== undefined) {
+        let i;
+        const frags = userRole.toLowerCase().split('_');
+        frags.shift();
+
+        for ( i = 0; i < frags.length; i++) {
+          frags[i] = frags[i].charAt(0).toUpperCase() + frags[i].slice(1);
+        }
+        userRole = frags.join(' ');
+      }
+    }
+    return userRole;
   }
 
   /**

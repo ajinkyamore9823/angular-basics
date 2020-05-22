@@ -28,4 +28,5 @@ export interface UserDTO {
     login?: string;
     tenantId?: string;
     userDetails?: string;
+    userRoles?: Array<string>;
 }

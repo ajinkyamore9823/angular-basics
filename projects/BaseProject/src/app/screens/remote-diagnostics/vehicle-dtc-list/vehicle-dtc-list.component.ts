@@ -179,7 +179,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     // function call to select nested rows
     this.selectDTCs();
 
-    if (this.selected.length > 0) {
+    if (this.selected.length > 1) {
       this.isMultipleVehicleSelection = true;
     } else {
       this.isMultipleVehicleSelection = false;
@@ -233,7 +233,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     this.table.bodyComponent.updateOffsetY(this.page.page);
     this.table.offset = this.page.page;
 
-    this.getVehiclesWithActiveDTC([this.currentSortProperty, this.currentSortDirection]);
+    this.setPage({ offset: this.page.page });
   }
 
   toggleExpandRow(row) {
@@ -279,7 +279,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     // function call to select nested rows
     this.selectDTCs();
 
-    if (this.selected.length > 0) {
+    if (this.selected.length > 1) {
       this.isMultipleVehicleSelection = true;
     } else {
       this.isMultipleVehicleSelection = false;
@@ -315,23 +315,45 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   }
 
   resetDtc(row?: any) {
-    if (this.selectedDTC.length === 0) {
-      this.snackBarService.openSnackBar('Please select DTC to reset', 'error');
-      return;
-    } else {
-      const dtcListToReset = [];
-      if (row !== undefined) {
-        this.selectedDTC.forEach((selected) => {
-          const filteredArray = row.dtcList.filter((dtc) => dtc.dtcId === selected.dtcId);
-          if (filteredArray.length > 0) {
-            dtcListToReset.push(filteredArray[0]['dtcId']);
+    const dtcListToReset = [];
+    const status = 'status';
+    const dtcId = 'dtcId';
+
+    if (row !== undefined) {
+      if (this.selectedDTC.length === 0) {
+        row.dtcList.forEach((dtcObj) => {
+          if (dtcObj[status][status].toLowerCase() !== 'pending' && dtcObj[status][status].toLowerCase() !== 'failed'
+              && dtcObj[status][status].toLowerCase() !== 'clear') {
+                dtcListToReset.push(dtcObj[dtcId]);
           }
         });
       } else {
         this.selectedDTC.forEach((selected) => {
-          dtcListToReset.push(selected['dtcId']);
+          const filteredArray = row.dtcList.filter((dtc) => dtc.dtcId === selected.dtcId);
+          if (filteredArray.length > 0) {
+            const dtcObj = filteredArray[0];
+            if (dtcObj[status][status].toLowerCase() !== 'pending' && dtcObj[status][status].toLowerCase() !== 'failed'
+              && dtcObj[status][status].toLowerCase() !== 'clear') {
+                dtcListToReset.push(dtcObj[dtcId]);
+            }
+          }
         });
       }
+    } else {
+      if (this.selectedDTC.length === 0) {
+        this.snackBarService.openSnackBar('Please select DTC to reset', 'error');
+        return;
+      }
+      this.selectedDTC.forEach((dtcObj) => {
+        if (dtcObj[status][status].toLowerCase() !== 'pending' && dtcObj[status][status].toLowerCase() !== 'failed'
+              && dtcObj[status][status].toLowerCase() !== 'clear') {
+            dtcListToReset.push(dtcObj[dtcId]);
+        }
+      });
+    }
+    if (dtcListToReset.length === 0) {
+      this.snackBarService.openSnackBar('No Active DTC to reset', 'error');
+    } else {
       this.resetDtcApiCall(dtcListToReset);
     }
   }
