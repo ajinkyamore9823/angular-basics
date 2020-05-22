@@ -181,4 +181,13 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
       this.isMultipleVehicleSelection = false;
     }
   }
+
+  toggleExpandRow(row) {
+    // console.log('Toggled Expand Row!', row);
+    this.table.rowDetail.toggleExpandRow(row);
+  }
+
+  onDetailToggle(event) {
+    // console.log('Detail Toggled', event);
+  }
 }

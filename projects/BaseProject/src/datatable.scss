@@ -401,3 +401,28 @@ table.dataTable {
 datatable-scroller {
     width: 100% !important;
 }
+
+@media screen and (max-width: 800px) {
+    .desktop-hidden {
+        display: initial !important;
+    }
+    .mobile-hidden {
+        display: none !important;
+    }
+    .responsive-column-width {
+        width: auto !important;
+        border-right: none !important;
+    }
+}
+@media screen and (min-width: 800px) {
+    .desktop-hidden {
+      display: none !important;
+    }
+    .mobile-hidden {
+      display: initial !important;
+    }
+}
+
+.responsive-btn {
+    padding-left: 5px !important;
+}
