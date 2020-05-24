@@ -11,7 +11,7 @@ import { Subscription } from 'rxjs';
   styleUrls: ['./vehicle-ota-list.component.scss']
 })
 export class VehicleOtaListComponent implements OnInit, OnDestroy {
-
+  public vehicle: any;
   public popupVehicleIndex: number;
   public vehicleList: any;
   infoCardOpen = false;
