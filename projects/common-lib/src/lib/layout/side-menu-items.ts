@@ -57,6 +57,12 @@ export const navItems: NavItem[] = [
     // permission: 'remoteDiagnosticsDrawer',
   },
   {
+    displayName: 'Over The Air Updates',
+    iconName: 'icon-ota-updates',
+    route: 'screens/ota-updates',
+    // permission: 'otaUpdatesDrawer',
+  },
+  {
     displayName: 'FLEET MANAGEMENT',
     iconName: 'Fleet_Management',
     route: 'screens/fleetmanagement',

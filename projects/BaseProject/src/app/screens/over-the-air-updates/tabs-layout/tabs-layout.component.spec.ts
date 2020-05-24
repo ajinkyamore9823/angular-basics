@@ -1,20 +1,20 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { OverTheAirUpdatesComponent } from './over-the-air-updates.component';
+import { TabsLayoutComponent } from './tabs-layout.component';
 
-describe('OverTheAirUpdatesComponent', () => {
-  let component: OverTheAirUpdatesComponent;
-  let fixture: ComponentFixture<OverTheAirUpdatesComponent>;
+describe('TabsLayoutComponent', () => {
+  let component: TabsLayoutComponent;
+  let fixture: ComponentFixture<TabsLayoutComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ OverTheAirUpdatesComponent ]
+      declarations: [ TabsLayoutComponent ]
     })
     .compileComponents();
   }));
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(OverTheAirUpdatesComponent);
+    fixture = TestBed.createComponent(TabsLayoutComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

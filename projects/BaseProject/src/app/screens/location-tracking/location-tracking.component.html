@@ -1,6 +1,8 @@
 <div class="device-management">
     <strong *ngIf="router.url.includes('device-management')" style="cursor: pointer" (click)="breadcrumbRouting('device-management')">Device Management</strong>
-    <strong *ngIf="router.url.includes('remote-diagnostic')" style="cursor: pointer" (click)="breadcrumbRouting('remote-diagnostic')">Remote Diagnostic</strong>  
+    <strong *ngIf="router.url.includes('remote-diagnostic')" style="cursor: pointer" (click)="breadcrumbRouting('remote-diagnostic')">Remote Diagnostic</strong> 
+    <strong *ngIf="router.url.includes('ota-updates')" style="cursor: pointer" (click)="breadcrumbRouting('ota-updates')">OTA Updates</strong>  
+ 
     > Vehicle Details > Location
 </div>
 <br>

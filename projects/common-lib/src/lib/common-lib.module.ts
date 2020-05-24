@@ -41,6 +41,7 @@ import { DataTablesModule } from 'angular-datatables';
 import { MatSelectSearchModule } from './paginated-drop-down/mat-select-search/mat-select-search.module';
 import { AlertComponent } from './alert/alert.component';
 import { TimeZonePipePipe } from './pipes/time-zone-pipe.pipe';
+import { CustomPaginaterComponent } from './custom-paginater/custom-paginater.component';
 
 @NgModule({
   declarations: [
@@ -77,7 +78,8 @@ import { TimeZonePipePipe } from './pipes/time-zone-pipe.pipe';
     DataTableComponent,
     UploadFileComponent,
     AlertComponent,
-    TimeZonePipePipe
+    TimeZonePipePipe,
+    CustomPaginaterComponent
   ],
   imports: [
     ModalModule.forRoot(),
@@ -122,7 +124,8 @@ import { TimeZonePipePipe } from './pipes/time-zone-pipe.pipe';
     //PaginatedFleetDropdownComponent,
     DataTableComponent,
     UploadFileComponent,
-    AlertComponent
+    AlertComponent,
+    CustomPaginaterComponent
   ],
   entryComponents: [/*DefaultModalComponent,*/ DefaultModalDirectiveComponent, BulkUploadComponent, CustomToolTipComponent],
   providers: [BsModalRef]
