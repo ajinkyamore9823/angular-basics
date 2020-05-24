@@ -45,6 +45,10 @@
     content: "\e911";
   }
 
+  .icon-ota-updates:before {
+    content: "\e90b";
+  }
+
   .icon-userprofile:before {
     content: "\e92c";
   }
@@ -82,6 +86,25 @@
   }
   .icon-remove:before {
     content: "\e91e";
+  }
+  .icon-cross:before {
+    content: "\e90f";
+  }
+
+  .icon-first:before {
+    content: "\e913";
+  }
+
+  .icon-last:before {
+    content: "\e916";
+  }
+
+  .icon-arrowleft:before {
+    content: "\e904";
+  }
+
+  .icon-arrowright:before {
+    content: "\e905";
   }
 
   // [class*=' datatable-icon-down']:before {

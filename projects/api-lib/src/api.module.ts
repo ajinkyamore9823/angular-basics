@@ -12,6 +12,11 @@ import { AuditResourceService } from './api/auditResource.service';
 import { TrackingService } from './api/tracking.service';
 import { DtcControllerService } from './api/dtcController.service';
 import { ParameterValueControllerService } from './api/parameterValueController.service';
+import { VehiclesUpdateDataService } from './api/vehiclesUpdateData.service';
+import { TriggerUpdateServiceForVehicleService } from './api/triggerUpdateServiceForVehicle.service';
+import { PackageUpdateListServiceForVehicleService } from './api/packageUpdateListServiceForVehicle.service';
+import { CurrentStatusOfUpdateForVehicleService } from './api/currentStatusOfUpdateForVehicle.service';
+import { CheckPackageUpdateServiceForVehicleService } from './api/checkPackageUpdateServiceForVehicle.service';
 
 @NgModule({
   imports:      [],
@@ -27,6 +32,11 @@ import { ParameterValueControllerService } from './api/parameterValueController.
     VehicleResourceService,
     VehicleStateMappingResourceService,
     DtcControllerService,
+    VehiclesUpdateDataService,
+    TriggerUpdateServiceForVehicleService,
+    PackageUpdateListServiceForVehicleService,
+    CurrentStatusOfUpdateForVehicleService,
+    CheckPackageUpdateServiceForVehicleService,
     ParameterValueControllerService ]
 })
 export class ApiModule {

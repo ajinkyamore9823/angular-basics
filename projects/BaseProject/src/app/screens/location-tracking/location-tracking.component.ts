@@ -91,6 +91,10 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
     });
   }
 
+
+  /**
+   * Adds marker
+   */
   addMarker() {
     this.map.imageSprite.add('blue-vehicle-icon', 'assets/img/icon/bluevehicle.svg');
     this.map.imageSprite.add('red-vehicle-icon', 'assets/img/icon/redvehicle.svg');
@@ -186,7 +190,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
 
         this.popupControl(symbolLayer, index);
 
-        index ++;
+        index++;
         /* const marker = new Atlas.HtmlMarker({
           htmlContent: '<image src="assets/img/icon/truck-icon-blue.png" style="width:20px; transform: rotate(' + vehicle.heading + 'deg);"/>',
           color: 'Purple',
@@ -215,12 +219,16 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
     });
 
 
-
-
     this.updateMarker();
 
   }
 
+
+  /**
+   * controls popup
+   * @param symbolLayer symbol layer of marker
+   * @param index index representing the marker
+   */
   popupControl(symbolLayer, index) {
     let count = 0;
     this.symbolLayer.forEach((symbol) => {
@@ -237,6 +245,10 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
     });
   }
 
+
+  /**
+   * Updates marker
+   */
   updateMarker() {
     let count = 0;
     this.interval = setInterval(() => {
@@ -270,7 +282,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
         });
       });
 
-      if (count === 2 && this.trackingResponse.length < 2) {
+      if (count === 2 && this.trackingResponse && this.trackingResponse.length < 2) {
         this.updateMapCenter();
         count = 0;
       } else {
@@ -279,6 +291,12 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
       /*    }); */
     }, 5000);
   }
+
+
+  /**
+   * Gets tracking response
+   * @returns  observable with tracking response
+   */
   getTrackingResponse() {
     const payload: VehicleIdFromDeviceId = { vehicle_ids: this.selectedVehicleIds };
     return this.trackingService.getLiveLatitudelongitudeOfTheDevice_1(payload);
@@ -319,6 +337,10 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
     // }]);
   }
 
+
+  /**
+   * Updates map center
+   */
   updateMapCenter() {
     if (this.lng.length > 1) {
       const clusterCenter = this.calculateCenter();
@@ -350,6 +372,11 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
 
   }
 
+
+  /**
+   * Calculates center of map in case of multiple points
+   * @returns  center
+   */
   calculateCenter() {
     let lat = 0;
     let lng = 0;
@@ -362,6 +389,12 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
     return [lng / this.lng.length, lat / this.lat.length];
   }
 
+
+  /**
+   * Calculates zoom level
+   * @param center coordinates of center point
+   * @returns  zoom level of map
+   */
   calculateZoomLevel(center) {
     let maxDistance = 0;
     for (let i = 0; i < this.lat.length; i++) {
@@ -393,6 +426,15 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
 
   }
 
+
+  /**
+   * Gets distance between 2 points from lat lon in km
+   * @param lat1 latitude of point1
+   * @param lon1 longitude of point1
+   * @param lat2 latitude of point2
+   * @param lon2 longitude of point2
+   * @returns  distance in km
+   */
   getDistanceFromLatLonInKm(lat1, lon1, lat2, lon2) {
     const R = 6371; // Radius of the earth in km
     let dLat = this.deg2rad(lat2 - lat1);  // deg2rad below
@@ -407,10 +449,21 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
     return d;
   }
 
+
+  /**
+   * Deg2rads converts a number in degree to radian
+   * @param deg value in degree
+   * @returns  value in radian
+   */
   deg2rad(deg) {
     return deg * (Math.PI / 180);
   }
 
+
+  /**
+   * Moves marker smoothly along the coordinates
+   * @param index represents the marker which needs to be moved
+   */
   moveMarker(index) {
     this.lat[index] += this.deltaLat[index];
     this.lng[index] += this.deltaLng[index];
@@ -433,6 +486,11 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
 
   }
 
+
+  /**
+   * Methods initiates when mouse hovers on vehicle marker
+   * @param e hover event
+   */
   markerHovered(e) {
     let content;
     // let marker = e.target;
@@ -446,47 +504,47 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
     const time = this.trackingResponse[index].packet_generated_time.split('T');
     const formattedTime = this.timeZoneService.UTCtoLocalTimeZone(time[0] + ' ' + time[1]);
     content = '<table class="map-popup">' +
-    '  <tr>' +
-    '    <td><b>Vehicle No.:</b></td>' +
-    '    <td>' + this.vehicleRegNumbers[index] + '</td>' +
-    '  </tr>' +
-    '  <tr>' +
-    '    <td><b>Status:</b></td>' +
-    '    <td>Online</td>' +
-    '  </tr>' +
-    '  <tr>' +
-    '    <td><b>Ignition:</b></td>' +
-    '    <td>On</td>' +
-    '  </tr>' +
-    '  <tr>' +
-    '    <td><b>Car Owner:</b></td>' +
-    '    <td>KPIT</td>' +
-    '  </tr>' +
-    '  <tr>' +
-    '    <td><b>Speed:</b></td>' +
-    '    <td>' + this.trackingResponse[index].speed + '</td>' +
-    '  </tr>' +
-    '  <tr>' +
-    '    <td><b>Location:</b></td>' +
-    '    <td>' + longitude + ', ' + latitude + '</td>' +
-    '  </tr>' +
-    '  <tr>' +
-    '    <td><b>Device ID:</b></td>' +
-    '    <td>' + this.trackingResponse[index].device_id + '</td>' +
-    '  </tr>' +
-    '  <tr>' +
-    '    <td><b>Packet Time:</b></td>' +
-    '    <td>' + formattedTime + '</td>' +
-    '  </tr>' +
-    // '  <tr>' +
-    // '    <td><b>Alert 1:</b></td>' +
-    // '    <td style="color:red;">Over Speeding</td>' +
-    // '  </tr>' +
-    // '  <tr>' +
-    // '    <td><b>Alert 2:</b></td>' +
-    // '    <td style="color:red;">Harsh Breaking</td>' +
-    // '  </tr>' +
-    '</table>';
+      '  <tr>' +
+      '    <td><b>Vehicle No.:</b></td>' +
+      '    <td>' + this.vehicleRegNumbers[index] + '</td>' +
+      '  </tr>' +
+      '  <tr>' +
+      '    <td><b>Status:</b></td>' +
+      '    <td>Online</td>' +
+      '  </tr>' +
+      '  <tr>' +
+      '    <td><b>Ignition:</b></td>' +
+      '    <td>On</td>' +
+      '  </tr>' +
+      '  <tr>' +
+      '    <td><b>Car Owner:</b></td>' +
+      '    <td>KPIT</td>' +
+      '  </tr>' +
+      '  <tr>' +
+      '    <td><b>Speed:</b></td>' +
+      '    <td>' + this.trackingResponse[index].speed + '</td>' +
+      '  </tr>' +
+      '  <tr>' +
+      '    <td><b>Location:</b></td>' +
+      '    <td>' + longitude + ', ' + latitude + '</td>' +
+      '  </tr>' +
+      '  <tr>' +
+      '    <td><b>Device ID:</b></td>' +
+      '    <td>' + this.trackingResponse[index].device_id + '</td>' +
+      '  </tr>' +
+      '  <tr>' +
+      '    <td><b>Packet Time:</b></td>' +
+      '    <td>' + formattedTime + '</td>' +
+      '  </tr>' +
+      // '  <tr>' +
+      // '    <td><b>Alert 1:</b></td>' +
+      // '    <td style="color:red;">Over Speeding</td>' +
+      // '  </tr>' +
+      // '  <tr>' +
+      // '    <td><b>Alert 2:</b></td>' +
+      // '    <td style="color:red;">Harsh Breaking</td>' +
+      // '  </tr>' +
+      '</table>';
 
     // Update the content and position of the popup.
     this.popup.setOptions({
@@ -499,6 +557,10 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
     this.popup.open(this.map);
   }
 
+
+  /**
+   * Hides popup
+   */
   hidePopup() {
     this.popup.close();
   }
@@ -508,6 +570,8 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
       this.router.navigate(['/screens/device-management/vehicle-list']);
     } else if (path === 'remote-diagnostic') {
       this.router.navigate(['/screens/remote-diagnostic/vehicle-dtc-list']);
+    } else if (path === 'ota-updates') {
+      this.router.navigate(['/screens/ota-updates/vehicle-ota-list']);
     }
   }
   ngOnDestroy() {

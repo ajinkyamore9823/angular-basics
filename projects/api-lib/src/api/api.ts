@@ -18,6 +18,16 @@ export * from './dtcController.service';
 import { DtcControllerService } from './dtcController.service';
 export * from './parameterValueController.service';
 import { ParameterValueControllerService } from './parameterValueController.service';
+export * from './vehiclesUpdateData.service';
+import { VehiclesUpdateDataService } from './vehiclesUpdateData.service';
+export * from './checkPackageUpdateServiceForVehicle.service';
+import { CheckPackageUpdateServiceForVehicleService } from './checkPackageUpdateServiceForVehicle.service';
+export * from './currentStatusOfUpdateForVehicle.service';
+import { CurrentStatusOfUpdateForVehicleService } from './currentStatusOfUpdateForVehicle.service';
+export * from './packageUpdateListServiceForVehicle.service';
+import { PackageUpdateListServiceForVehicleService } from './packageUpdateListServiceForVehicle.service';
+export * from './triggerUpdateServiceForVehicle.service';
+import { TriggerUpdateServiceForVehicleService } from './triggerUpdateServiceForVehicle.service';
 
 export const APIS = [AccountResourceService,
                     AuditResourceService,
@@ -28,4 +38,9 @@ export const APIS = [AccountResourceService,
                     VehicleResourceService,
                     VehicleStateMappingResourceService,
                     DtcControllerService,
+                    VehiclesUpdateDataService,
+                    CheckPackageUpdateServiceForVehicleService,
+                    CurrentStatusOfUpdateForVehicleService,
+                    PackageUpdateListServiceForVehicleService,
+                    TriggerUpdateServiceForVehicleService,
                     ParameterValueControllerService];

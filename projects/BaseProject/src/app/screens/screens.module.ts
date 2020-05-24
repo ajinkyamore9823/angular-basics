@@ -1,10 +1,9 @@
 import { NgModule } from '@angular/core';
 import { ScreensRoutingModule } from './screens-routing.module';
 import { CommonModule } from '@angular/common';
-import { OverTheAirUpdatesComponent } from './over-the-air-updates/over-the-air-updates.component';
 
 @NgModule({
-  declarations: [OverTheAirUpdatesComponent],
+  declarations: [],
   imports: [
     ScreensRoutingModule,
     CommonModule

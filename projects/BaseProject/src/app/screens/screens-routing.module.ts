@@ -40,6 +40,17 @@ const routes: Routes = [
         }
       },
       {
+        path: 'ota-updates',
+        loadChildren: () => import('./over-the-air-updates/over-the-air-updates.module').then(m => m.OverTheAirUpdatesModule),
+        data: {
+          breadcrumb : 'Over The Air Updates',
+          subTitle: 'Over The Air Updates',
+          permissions: {
+            only: AccessControlService.rolesAccessForScreen('otaUpdates')
+          }
+        }
+      },
+      {
         path: '',
         redirectTo: 'device-management',
         pathMatch: 'full'
