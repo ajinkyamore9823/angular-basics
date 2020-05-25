@@ -11,7 +11,7 @@
             <option *ngFor="let option of pageSizeOptions" [value]="option">{{option}}</option>
         </select>
         <span style="padding: 15px;">
-            {{(pageSize * pageIndex) + 1}} - {{(pageSize * pageIndex) + pageSize}} of {{length}}
+            {{(pageSize * pageIndex) + 1}} - {{((pageSize * pageIndex) + pageSize) > length ? length : (pageSize * pageIndex) + pageSize}} of {{length}}
         </span>
     </div>
     <div style="display: flex;align-items: center; margin-left:10px;">
