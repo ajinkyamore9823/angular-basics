@@ -1,0 +1,50 @@
+:root {
+  /* Colors */
+  --foreground-default: #3A3B3F;
+  --primary-default-contrast: #ffffff;
+  // --foreground-tertiary: 
+  // --foreground-quaternary:
+  // --foreground-light:
+
+  --background-default: #EEE;
+  --background-error: #FDDBDA;
+  --background-success: #DCF6ED;
+  // --background-secondary:
+  // --background-tertiary:
+  // --background-light:
+
+  --primary-default: #3F51B5;
+  --primary-dark: #1A237E;
+  //--primary-light:  ;
+  --neutral-default: #081422;
+
+  --error-default: #DE350B;
+  // --error-dark:
+  // --error-light:
+  --success-default: #4EAF86;
+
+  /* Shadows */
+  //--background-tertiary-shadow:
+
+  /* font */
+  --font-family-default: 'Roboto', sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-light: 300;
+  --font-size-14: 14px;
+  --font-size-16: 16px;
+}
+
+body {
+  background: var(--background-default);
+  color: var(--foreground-default);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-14);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family-default);
+}
