@@ -9,7 +9,7 @@
     "lint": "ng lint",
     "e2e": "ng e2e",
     "build-libs": "ng build SharedMaterialLib &&  ng build CommonLib  && ng build ApiLib && ng build AuthenticationLib && ng build AccessControlLib",
-    "build-project": "ng build BaseProject --prod --aot --buildOptimizer"
+    "build-project": "ng build FleetManagementPortal --prod --aot --buildOptimizer"
   },
   "private": true,
   "dependencies": {
