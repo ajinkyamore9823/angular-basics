@@ -1,14 +1,14 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { TabsLayoutComponent } from './tabs-layout/tabs-layout.component';
 import { VehicleDtcListComponent } from './vehicle-dtc-list/vehicle-dtc-list.component';
 import { DtcListComponent } from './dtc-list/dtc-list.component';
+import { BaseLayoutComponent } from './base-layout/base-layout.component';
 
 
 const routes: Routes = [
   {
     path: '',
-    component: TabsLayoutComponent,
+    component: BaseLayoutComponent,
     children: [
       {
         path: 'vehicle-dtc-list',

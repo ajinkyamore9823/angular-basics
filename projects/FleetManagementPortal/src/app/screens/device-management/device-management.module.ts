@@ -5,11 +5,11 @@ import { SharedMaterialLibModule } from 'shared-material-lib';
 import { CommonLibModule } from 'common-lib';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { VehicleListComponent } from './vehicle-list/vehicle-list.component';
-import { TabsLayoutComponent } from './tabs-layout/tabs-layout.component';
 import { DeviceListComponent } from './device-list/device-list.component';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
+import { BaseLayoutComponent } from './base-layout/base-layout.component';
 @NgModule({
-  declarations: [TabsLayoutComponent, VehicleListComponent, DeviceListComponent],
+  declarations: [VehicleListComponent, DeviceListComponent, BaseLayoutComponent],
   imports: [
     NgxDatatableModule,
     CommonModule,

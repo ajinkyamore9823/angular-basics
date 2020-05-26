@@ -1,11 +1,8 @@
-<div style="margin-left: 24px; font-size: 20px;font-weight: 500;">Remote Diagnostic</div>
 <span class="user-management-tab">
   <nav mat-tab-nav-bar class="margin-lr-24px mat-tab-nav-bar-top-margin">
     <div mat-tab-link *ngFor="let link of links" [routerLink]="link.path" routerLinkActive #rla="routerLinkActive"
-      [active]="rla.isActive" [disabled]="link.path === 'dtc-list'">
+      [active]="rla.isActive" [disabled]="link.disabled">
       {{link.label}}
     </div>
   </nav>
 </span>
-
-<router-outlet></router-outlet>
