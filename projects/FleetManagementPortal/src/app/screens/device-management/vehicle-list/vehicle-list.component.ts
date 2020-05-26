@@ -28,6 +28,8 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
   selectAllOnPage = [];
   @ViewChild('wrapper', { static: true }) wrapper: ElementRef;
   lastWrapperWidth = 0;
+  // MatPaginator Inputs
+  pageSizeOptions: number[] = [5, 10, 25, 50];
 
   ngAfterViewChecked() {
     if (this.wrapper.nativeElement.clientWidth !== this.lastWrapperWidth) {
@@ -42,12 +44,19 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
               private errorHandlingService: ErrorHandlingService, private router: Router) {
     this.page.page = 0;
     this.page.size = 5;
+    this.page.totalElements = 10;
   }
 
   ngOnInit() {
     this.setPage({ offset: 0 });
   }
 
+  pageEvent(event) {
+    // console.log('event', event);
+    this.page.page = event.pageIndex;
+    this.page.size = event.pageSize;
+    this.setPage({ offset: this.page.page });
+  }
   /**
    * Populate the table with new data based on the page number
    * @param page The page to select
@@ -63,13 +72,18 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
 
   getVehicles(sort: string[]) {
     this.isLoading = true;
-    this.vehicleListSubscription = this.vehicleResourceService.getAllVehiclesUsingGET(this.page.page, this.page.size, sort, 'body')
-      .subscribe((responseData) => {
+    this.vehicleListSubscription = this.vehicleResourceService.getAllVehiclesUsingGET(this.page.page, this.page.size, sort, 'response')
+      .subscribe((response) => {
+        const responseData = response.body;
         if (responseData && (responseData.length > 0)) {
+          if (response.headers.get('X-Total-Count')) {
+            this.page.totalElements = +response.headers.get('X-Total-Count');
+          } else {
+            this.page.totalElements = 50; // hardcoded this value for the time being since api doesn't return this value.
+          }
           // cache our list
           this.temp = [...responseData];
           this.rows = responseData;
-          this.page.totalElements = 50; // hardcoded this value for the time being since api doesn't return this value.
         } else {
           this.rows = [];
           this.noVehiclesAvailable = true;

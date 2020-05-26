@@ -37,6 +37,8 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   @ViewChild('wrapper', { static: true }) wrapper: ElementRef;
   lastWrapperWidth = 0;
   resetDtcDto: ResetDtcDto;
+  // MatPaginator Inputs
+  pageSizeOptions: number[] = [5, 10, 25, 50];
 
   spinnerButtonOptions: MatProgressButtonOptions = {
     active: false,
@@ -71,11 +73,19 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
               private errorHandlingService: ErrorHandlingService, private router: Router) {
     this.page.page = 0;
     this.page.size = 5;
+    this.page.totalElements = 10;
   }
 
   ngOnInit() {
     this.setPage({ offset: 0 });
     this.getReions();
+  }
+
+  pageEvent(event) {
+    // console.log('event', event);
+    this.page.page = event.pageIndex;
+    this.page.size = event.pageSize;
+    this.setPage({ offset: this.page.page });
   }
 
   getReions() {
@@ -110,13 +120,18 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
 
   getVehiclesWithActiveDTC(sort: string[]) {
     this.isLoading = true;
-    this.vehicleListSubscription = this.dtcControllerService.getAllVehicleActiveDTCUsingGET(this.page.page, this.page.size, sort, 'body')
-      .subscribe((responseData) => {
+    this.vehicleListSubscription = this.dtcControllerService.getAllVehicleActiveDTCUsingGET
+    (this.page.page, this.page.size, sort, 'response').subscribe((response) => {
+        const responseData = response.body;
         if (responseData && (responseData.length > 0)) {
+          if (response.headers.get('X-Total-Count')) {
+            this.page.totalElements = +response.headers.get('X-Total-Count');
+          } else {
+            this.page.totalElements = 50; // hardcoded this value for the time being since api doesn't return this value.
+          }
           // cache our list
           this.temp = [...responseData];
           this.rows = responseData;
-          this.page.totalElements = 50; // hardcoded this value for the time being since api doesn't return this value.
         } else {
           this.rows = [];
           this.noVehiclesAvailable = true;
@@ -134,13 +149,18 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     // TODO call new service and pass selected region data
     this.vehicleListByRegionSubscription = this.dtcControllerService.
                 getDtcByAreaUsingGET(this.selectedRegionData.latitude, this.selectedRegionData.longitude, this.selectedRegionData.radius,
-                                     this.page.page, this.page.size, sort, 'body')
-      .subscribe((responseData) => {
+                                     this.page.page, this.page.size, sort, 'response')
+      .subscribe((response) => {
+        const responseData = response.body;
         if (responseData && (responseData.length > 0)) {
+          if (response.headers.get('X-Total-Count')) {
+            this.page.totalElements = +response.headers.get('X-Total-Count');
+          } else {
+            this.page.totalElements = 50; // hardcoded this value for the time being since api doesn't return this value.
+          }
           // cache our list
           this.temp = [...responseData];
           this.rows = responseData;
-          this.page.totalElements = 50; // hardcoded this value for the time being since api doesn't return this value.
         } else {
           this.rows = [];
           this.noVehiclesAvailable = true;

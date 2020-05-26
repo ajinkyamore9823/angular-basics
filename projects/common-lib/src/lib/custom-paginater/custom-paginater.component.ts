@@ -1,11 +1,11 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, OnChanges } from '@angular/core';
 
 @Component({
   selector: 'lib-custom-paginater',
   templateUrl: './custom-paginater.component.html',
   styleUrls: ['./custom-paginater.component.scss']
 })
-export class CustomPaginaterComponent implements OnInit {
+export class CustomPaginaterComponent implements OnInit, OnChanges {
 
 
   totalPages: number = 1;
@@ -26,6 +26,10 @@ export class CustomPaginaterComponent implements OnInit {
   @Output() page: EventEmitter<any> = new EventEmitter<any>();
 
   constructor() { }
+
+  ngOnChanges() {
+    this.totalPages = this.getNumberOfPages();
+  }
 
   ngOnInit() {
     this.totalPages = this.getNumberOfPages();
