@@ -114,6 +114,13 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
           // cache our list
           this.temp = [...responseData];
           this.rows = responseData;
+
+          this.rows.forEach((row) => {
+            row.dtcList.forEach((dtcObj) => {
+              this.setSpinnerButtonOptions(dtcObj.dtcId);
+            });
+          });
+
         } else {
           this.rows = [];
           this.noVehiclesAvailable = true;
@@ -239,9 +246,6 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   }
 
   toggleExpandRow(row) {
-    row.dtcList.forEach((dtcObj) => {
-      this.setSpinnerButtonOptions(dtcObj.dtcId);
-    });
     this.table.rowDetail.toggleExpandRow(row);
   }
 
