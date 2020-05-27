@@ -117,11 +117,11 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
       this.map.sources.add(dataSource);
       let index = 0;
       response.forEach((vehicle) => {
-        const longitude = JSON.parse(vehicle.location_coordinates).longitude;
-        const latitude = JSON.parse(vehicle.location_coordinates).latitude;
+        // const longitude = JSON.parse(vehicle.location_coordinates).longitude;
+        // const latitude = JSON.parse(vehicle.location_coordinates).latitude;
 
-        // const longitude = vehicle.location_coordinates[0].longitude;
-        // const latitude = vehicle.location_coordinates[0].latitude;
+        const longitude = vehicle.location_coordinates.longitude;
+        const latitude = vehicle.location_coordinates.latitude;
 
         this.lng.push(longitude);
         this.lat.push(latitude);
@@ -260,11 +260,11 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
         let index = 0;
         this.trackingResponse.forEach(vehicle => {
 
-          const longitude = JSON.parse(vehicle.location_coordinates).longitude;
-          const latitude = JSON.parse(vehicle.location_coordinates).latitude;
+          // const longitude = JSON.parse(vehicle.location_coordinates).longitude;
+          // const latitude = JSON.parse(vehicle.location_coordinates).latitude;
 
-          // const longitude = vehicle.location_coordinates[0].longitude;
-          // const latitude = vehicle.location_coordinates[0].latitude;
+          const longitude = vehicle.location_coordinates.longitude;
+          const latitude = vehicle.location_coordinates.latitude;
           // console.log('longitude ' + longitude + ', latitude ' + latitude);
 
           this.i[index] = 0;
@@ -498,8 +498,11 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
 
     let index = e.shapes[0].getProperties().id;
 
-    const longitude = JSON.parse(this.trackingResponse[index].location_coordinates).longitude;
-    const latitude = JSON.parse(this.trackingResponse[index].location_coordinates).latitude;
+    // const longitude = JSON.parse(this.trackingResponse[index].location_coordinates).longitude;
+    // const latitude = JSON.parse(this.trackingResponse[index].location_coordinates).latitude;
+
+    const longitude = this.trackingResponse[index].location_coordinates.longitude;
+    const latitude = this.trackingResponse[index].location_coordinates.latitude;
 
     const time = this.trackingResponse[index].packet_generated_time.split('T');
     const formattedTime = this.timeZoneService.UTCtoLocalTimeZoneCustomString(time[0] + ' ' + time[1]);
