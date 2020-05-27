@@ -184,10 +184,13 @@
     border-radius: 0 0 6px 0;
     background-color: #DADDE0;
     box-shadow: -4px 0 8px 0 rgba(0,0,0,0.2);
+
+    z-index: 999;
 }
 
 .info-card-header {
     height: 105px;
+    min-height: 95px;
     width: 100%;
     padding: 12px;
     color: #121313;
@@ -363,6 +366,13 @@
     transition: all 1000ms ease-in-out;
 }
 ul.tl li .item-title{
+    height: 16px;
+    color: #546271;
+//    font-family: Roboto;
+    font-size: 14px;
+    letter-spacing: 0;
+    line-height: 16px;
+    
 }
 ul.tl li .item-detail{
     color:rgba(0,0,0,0.5);
