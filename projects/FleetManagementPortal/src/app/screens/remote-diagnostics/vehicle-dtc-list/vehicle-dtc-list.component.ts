@@ -114,13 +114,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
           // cache our list
           this.temp = [...responseData];
           this.rows = responseData;
-
-          this.rows.forEach((row) => {
-            row.dtcList.forEach((dtcObj) => {
-              this.setSpinnerButtonOptions(dtcObj.dtcId);
-            });
-          });
-
+          this.registerSpinnerButton(this.rows);
         } else {
           this.rows = [];
           this.noVehiclesAvailable = true;
@@ -150,6 +144,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
           // cache our list
           this.temp = [...responseData];
           this.rows = responseData;
+          this.registerSpinnerButton(this.rows);
         } else {
           this.rows = [];
           this.noVehiclesAvailable = true;
@@ -398,6 +393,14 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
         });
         this.errorHandlingService.errorHandling(error.status, '', error.error ? error.error.message : null);
       });
+  }
+
+  registerSpinnerButton(rows) {
+    rows.forEach((row) => {
+      row.dtcList.forEach((dtcObj) => {
+        this.setSpinnerButtonOptions(dtcObj.dtcId);
+      });
+    });
   }
 
   setSpinnerButtonOptions(dtcId) {
