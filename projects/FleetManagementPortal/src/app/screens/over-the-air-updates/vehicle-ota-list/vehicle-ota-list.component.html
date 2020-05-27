@@ -58,7 +58,7 @@
 
             </div>
             <div style="margin: 0px 10px;">
-                <img src="assets/img/icon/tileview.svg" alt="Tiles View" title="List View"
+                <img src="assets/img/icon/tileview.svg" alt="Tiles View" title="Tile View"
                     style="width: 20px; cursor: pointer;" />
             </div>
 
@@ -99,7 +99,7 @@
                     (click)="updatePackage(vehicle); $event.stopPropagation()">
                     Update
                 </button>
-                <div *ngIf="vehicle.update_status!==initialStatus && !isLoading[vehicle.vehicle_id]"
+                <div *ngIf="vehicle.update_status!==initialStatus && !isLoading[vehicle.vehicle_id]" [ngStyle]="{'color': failedStates.includes(vehicle.update_status) ? '#DE350B' : (successStates.includes(vehicle.update_status) ? '#4EAF86' : '#00B8D9')}"
                     class="update-status">
                     {{vehicle.update_status}}
                 </div>
@@ -111,11 +111,11 @@
             <div class="version-details">
                 <div style="width: 52%; display: flex; flex-direction: column;">
                     <span>Current Version</span>
-                    <span>{{vehicle.current_version}}</span>
+                    <span>{{vehicle.current_version ? vehicle.current_version : 'N/A'}}</span>
                 </div>
                 <div style="width: 48%; display: flex; flex-direction: column;">
                     <span>Available Version</span>
-                    <span>{{vehicle.available_version}}</span>
+                    <span>{{vehicle.available_version ? vehicle.available_version : 'N/A'}}</span>
                 </div>
             </div>
         </div>
@@ -140,7 +140,7 @@
             <div style="width: 50%">
                 <span>Last Updated:</span>
                 <br>
-                <span>{{infocardVehicle.last_package.status_on}}</span>
+                <span>{{infocardVehicle.last_package.status_on | timeZonePipe}}</span>
             </div>
             <div style="width: 50%; font-weight: 500;; text-align: end;">
                 <span class="icon-location" (click)="navigateToMaps(infocardVehicle)" title="location"
@@ -173,20 +173,20 @@
     </mat-accordion>
     <div style="flex: 1"></div>
     <div class="info-card-footer">
-        <div *ngIf="vehicleupdating" style="    padding: 12px; background-color: #ffffff; width: 100%; height: 257px;">
+        <div *ngIf="vehicleupdating" style="    padding: 12px; background-color: #ffffff; width: 100%; min-height: 257px;">
             <span style="color: #546271;  font-size: 14px;font-weight: 500;">Software Update Details</span>
             <div class="history-tl-container">
                 <ul class="tl">
                     <li class="tl-item" *ngFor="let status of vehicleList[popupVehicleIndex].status_history">
 
-                        <div class="item-title">{{status}}</div>
+                        <div class="item-title" [ngStyle]="{'color': failedStates.includes(status.update_status) ? '#DE350B' : (successStates.includes(status.update_status) ? '#4EAF86' : '#546271')}">{{status.update_status}}</div>
                         <div class="item-detail"></div>
                     </li>
-                    <li class="tl-item">
+                 <!--    <li class="tl-item">
 
                         <div class="item-title">{{vehicleList[popupVehicleIndex].update_status}}</div>
                         <div class="item-detail"></div>
-                    </li>
+                    </li> -->
 
                 </ul>
 

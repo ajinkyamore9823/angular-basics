@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
 import * as Atlas from 'azure-maps-control';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TrackingService, VehicleIdFromDeviceId } from 'api-lib';
@@ -502,7 +502,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
     const latitude = JSON.parse(this.trackingResponse[index].location_coordinates).latitude;
 
     const time = this.trackingResponse[index].packet_generated_time.split('T');
-    const formattedTime = this.timeZoneService.UTCtoLocalTimeZone(time[0] + ' ' + time[1]);
+    const formattedTime = this.timeZoneService.UTCtoLocalTimeZoneCustomString(time[0] + ' ' + time[1]);
     content = '<table class="map-popup">' +
       '  <tr>' +
       '    <td><b>Vehicle No.:</b></td>' +
@@ -574,6 +574,12 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
       this.router.navigate(['/screens/ota-updates/vehicle-ota-list']);
     }
   }
+
+  onResized(event) {
+    this.map.resize();
+  }
+
+  @HostListener('window:beforeunload', ['$event'])
   ngOnDestroy() {
     this.map.stop();
     if (this.trackingApiSubscription) {

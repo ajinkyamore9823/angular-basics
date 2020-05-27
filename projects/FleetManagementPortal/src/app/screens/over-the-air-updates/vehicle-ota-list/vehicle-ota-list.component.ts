@@ -31,6 +31,14 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     'ECU Flashing Started',
     'ECU Flashing Completed'
   ];
+  public successStates = [
+    'Update Successful'
+  ];
+  public failedStates = [
+    'Update Failed',
+    'Update Cancelled',
+    'User Cancelled Update'
+  ]
   vehicleupdating: boolean;
   infocardVehicle: any;
   onCurrentPage = true;
@@ -62,10 +70,10 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
    * Get list of Vehicles for which Updates are Available
    */
   getVehiclesWithUpdatesAvailable() {
-    this.vehiclesUpdateDataService.getAllVehicleUpdates(this.pageIndex, this.pageSize).subscribe((response) => {
-      console.log('vehoicles', response);
-      // console.log('response headers', response.headers.get('X-Total-Count'));
-      this.vehicleList = response;
+    this.vehiclesUpdateDataService.getAllVehicleUpdates(this.pageIndex, this.pageSize, ['asc'], 'response').subscribe((response) => {
+      console.log('response headers', response.headers.get('X-Total-Count'));
+      this.length = Number(response.headers.get('X-Total-Count'));
+      this.vehicleList = response.body;
       this.checkUpdateStatus();
     },
       (error) => {
@@ -85,7 +93,6 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
 
     this.triggerUpdateServiceForVehicleService.changeUpdateStatus(body).subscribe((response: any) => {
       this.isLoading[vehicle.vehicle_id] = false;
-      console.log('response', response);
       if (response.otaUpdateStatus === true) {
         const index = this.vehicleList.findIndex(x => x.vehicle_id === vehicle.vehicle_id);
         this.isLoading[vehicle.vehicle_id] = true;
@@ -110,13 +117,13 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   }
 
   getVehicleUpdateStatus(index) {
-    console.log('index', index);
     setTimeout(() => {
       const vehicle = this.vehicleList[index];
       if (vehicle) {
         this.getVehicleStatusSubscription = this.currentStatusOfUpdateForVehicleService.getUpdateStatus(vehicle.vehicle_id, 'vehicle_id').subscribe((response: any) => {
-          console.log('update status', response);
           this.isLoading[this.vehicleList[index].vehicle_id] = false;
+          this.vehicleList[index].version = response.version;
+          this.vehicleList[index].status_history = response.status_history;
           this.vehicleList[index].update_status = response.update_status;
           if (this.intermediateState.includes(response.update_status) && this.onCurrentPage) {
             this.getVehicleUpdateStatus(index);
@@ -127,20 +134,21 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   }
 
   updateInfo(vehicle) {
-    console.log('popup card', vehicle);
-    if (vehicle.update_status === this.initialStatus) {
-      this.vehicleupdating = false;
-    } else {
-      this.vehicleupdating = true;
-    }
-    const index = this.vehicleList.findIndex(x => x.vehicle_id === vehicle.vehicle_id);
-    this.popupVehicleIndex = index;
-  
-    console.log('veghicle data ', this.vehicleList[index]);
-    this.checkPackageUpdateServiceForVehicleService.getAllUpdatePkg(vehicle.vehicle_id, 'vehicle_id').subscribe((response) => {
-      console.log('popup datra', response);
-      this.infocardVehicle = response;
+    console.log('history', this.vehicleList[this.popupVehicleIndex]);
+    this.checkPackageUpdateServiceForVehicleService.getAllUpdatePkg(vehicle.vehicle_id, 'vehicle_id').subscribe((response: any) => {
       if (response) {
+        const time = response.last_package.status_on.toString().split('T');
+        response.last_package.status_on = time[0] + ' ' + time[1].substring(0, time[1].length - 1);
+        this.infocardVehicle = response;
+
+        if (vehicle.update_status === this.initialStatus) {
+          this.vehicleupdating = false;
+        } else {
+          this.vehicleupdating = true;
+        }
+        const index = this.vehicleList.findIndex(x => x.vehicle_id === vehicle.vehicle_id);
+        this.popupVehicleIndex = index;
+
         this.infoCardOpen = true;
       } else {
         this.snackBarService.openSnackBar('No Data Available!', 'error');
@@ -164,7 +172,6 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   }
 
   pageEvent(event) {
-    console.log('event', event);
     this.pageIndex = event.pageIndex;
     this.pageSize = event.pageSize;
     this.getVehiclesWithUpdatesAvailable();

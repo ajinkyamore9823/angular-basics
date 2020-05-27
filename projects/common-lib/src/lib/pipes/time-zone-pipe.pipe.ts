@@ -1,4 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
+import { formatDate } from '@angular/common';
 
 @Pipe({
   name: 'timeZonePipe'
@@ -10,7 +11,10 @@ export class TimeZonePipePipe implements PipeTransform {
     if (value !== null && value !== undefined && value !== NaN && value !== '') {
 
       const DateUTC: number = new Date(value + ' UTC').getTime();
-      const finalFormatedTime = new Date(DateUTC);
+      const intermediateFormatedTime = new Date(DateUTC);
+
+      // const finalFormatedTime = intermediateFormatedTime.toDateString() + ' ' + intermediateFormatedTime.toLocaleTimeString();
+      const finalFormatedTime = formatDate(intermediateFormatedTime, 'dd/MM/yyyy HH:mm:ss', 'en-US');
 
       return finalFormatedTime;
     } else {

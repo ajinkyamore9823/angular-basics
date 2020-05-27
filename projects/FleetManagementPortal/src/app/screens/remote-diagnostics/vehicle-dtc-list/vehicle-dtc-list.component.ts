@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild, OnDestroy, ElementRef, AfterViewChecked }
 import { ColumnMode, SelectionType, DatatableComponent } from '@swimlane/ngx-datatable';
 import { DtcControllerService, VehiclesDTO, ResetDtcDto } from 'api-lib';
 import { Subscription } from 'rxjs';
-import { ErrorHandlingService, SnackBarService } from 'common-lib';
+import { ErrorHandlingService, SnackBarService, TimeZoneService } from 'common-lib';
 import { Router } from '@angular/router';
 import { Page } from '../models/page';
 import { formatDate } from '@angular/common';
@@ -52,7 +52,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   }
 
   constructor(private dtcControllerService: DtcControllerService, public snackBarService: SnackBarService,
-              private errorHandlingService: ErrorHandlingService, private router: Router) {
+              private timeZoneService: TimeZoneService, private errorHandlingService: ErrorHandlingService, private router: Router) {
     this.page.page = 0;
     this.page.size = 5;
     this.page.totalElements = 10;
@@ -254,11 +254,13 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   }
 
   convertTimestampToDate(timestamp) {
+
     if (timestamp === null) {
       return '-';
     }
     try {
-      const date = formatDate(new Date(timestamp), 'dd/MM/yyyy HH:mm:ss', 'en-US');
+      const time = timestamp.split('T');
+      const date = this.timeZoneService.UTCtoLocalTimeZoneCustomString(time[0] + ' ' + time[1]);
       return date;
     } catch (ex) {
       return timestamp;
