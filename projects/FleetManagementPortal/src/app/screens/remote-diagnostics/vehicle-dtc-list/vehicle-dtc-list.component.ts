@@ -40,25 +40,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   // MatPaginator Inputs
   pageSizeOptions: number[] = [5, 10, 25, 50];
 
-  spinnerButtonOptions: MatProgressButtonOptions = {
-    active: false,
-    text: '',
-    spinnerSize: 18,
-    flat: true,
-    stroked: false,
-    buttonColor: 'primary',
-    spinnerColor: 'accent',
-    fullWidth: false,
-    disabled: false,
-    mode: 'indeterminate',
-    customClass: 'spinner-btn',
-    buttonIcon: {
-      fontSet: 'icon-',
-      fontIcon: 'icon-activate',
-      inline: true,
-      customClass: 'custom-icon',
-    }
-  };
+  spinnerButtonOptionsList: MatProgressButtonOptions[] = [];
 
   ngAfterViewChecked() {
     if (this.wrapper.nativeElement.clientWidth !== this.lastWrapperWidth) {
@@ -257,6 +239,9 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   }
 
   toggleExpandRow(row) {
+    row.dtcList.forEach((dtcObj) => {
+      this.setSpinnerButtonOptions(dtcObj.dtcId);
+    });
     this.table.rowDetail.toggleExpandRow(row);
   }
 
@@ -379,16 +364,18 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   }
 
   resetDtcApiCall(dtcIds: number[]): void {
-    // this.spinnerButtonOptions.active = true;
-    // setTimeout(() => {
-    //   this.spinnerButtonOptions.active = false;
-    // }, 3500);
+    dtcIds.forEach((dtcId) => {
+      this.spinnerButtonOptionsList[dtcId].active = true;
+    });
 
     this.resetDtcDto = { dtcIdList: dtcIds };
 
     this.dtcControllerService.resetDTCbyDTCIdUsingPOST(this.resetDtcDto, 'body')
       .subscribe((response) => {
         if (response) {
+          dtcIds.forEach((dtcId) => {
+            this.spinnerButtonOptionsList[dtcId].active = false;
+          });
           this.snackBarService.openSnackBar('Reset Initiated Successfully', 'success');
           // Unselect all rows
           this.rows.forEach((element) => {
@@ -402,7 +389,30 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
           this.setPage({ offset: this.page.page }); // Refreshing table to get updated status
         }
       }, (error) => {
+        dtcIds.forEach((dtcId) => {
+          this.spinnerButtonOptionsList[dtcId].active = false;
+        });
         this.errorHandlingService.errorHandling(error.status, '', error.error ? error.error.message : null);
       });
+  }
+
+  setSpinnerButtonOptions(dtcId) {
+    this.spinnerButtonOptionsList[dtcId] = {
+      active: false,
+      text: '',
+      spinnerSize: 18,
+      flat: true,
+      stroked: false,
+      buttonColor: 'primary',
+      spinnerColor: 'accent',
+      fullWidth: false,
+      disabled: false,
+      mode: 'indeterminate',
+      customClass: 'spinner-btn-svg',
+      buttonIcon: {
+        svgIcon: 'resetIcon',
+        customClass: 'spinner-icon-svg'
+      }
+    };
   }
 }

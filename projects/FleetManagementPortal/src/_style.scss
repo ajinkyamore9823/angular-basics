@@ -499,7 +499,18 @@ input:checked + .slider .off
   padding-left: 20px !important;
   padding-bottom: 4px !important;
 }
-
-.custom-icon {
+.spinner-icon {
   font-size: 20px !important;
+}
+
+.spinner-btn-svg {
+  min-width: 36px !important;
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 1px !important;
+  padding: 0 !important;
+}
+.spinner-icon-svg {
+  top: -6px !important;
+  left: 2px !important;
 }

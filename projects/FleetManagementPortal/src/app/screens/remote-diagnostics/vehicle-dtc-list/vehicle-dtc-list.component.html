@@ -124,12 +124,18 @@
                             </ngx-datatable-column>
                             <ngx-datatable-column [cellClass]="'dtc-reset-cell'" name="Status" prop="status.status" [draggable]="false" [resizeable]="false" [sortable]="false">
                                 <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
-                                    <!-- <mat-spinner-button [options]="spinnerButtonOptions" (btnClick)="resetDtcApiCall([row.dtcId])"></mat-spinner-button> -->
-                                    
-                                    <button *ngIf="value.toLowerCase() !== 'pending' && value.toLowerCase() !== 'failed' && value.toLowerCase() !== 'clear'" 
+                                    <!-- <button *ngIf="value.toLowerCase() !== 'pending' && value.toLowerCase() !== 'failed' && value.toLowerCase() !== 'clear'" 
                                             class="dtc-button reset-dtc-button" title="Reset" (click)="resetDtcApiCall([row.dtcId])" style="padding-top: 0;">
                                         <img src="assets/img/icon/reset-white.svg" alt="Reset" style="width: 22px;">
-                                    </button>
+                                    </button> -->
+
+                                    <mat-spinner-button 
+                                        *ngIf="value.toLowerCase() !== 'pending' && value.toLowerCase() !== 'failed' && value.toLowerCase() !== 'clear'" 
+                                        [options]="spinnerButtonOptionsList[row.dtcId]" 
+                                        (btnClick)="resetDtcApiCall([row.dtcId])" 
+                                        title="Reset">
+                                    </mat-spinner-button>
+
                                     <button *ngIf="value.toLowerCase() === 'failed'" class="dtc-button reset-dtc-failed-button" title="Failed" style="cursor: default;">
                                         <span class="icon-alert"></span>
                                     </button>
