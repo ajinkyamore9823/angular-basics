@@ -24,7 +24,7 @@ export class AppComponent {
 
     this.matIconRegistry.addSvgIcon(
       'resetIcon',
-      this.domSanitizer.bypassSecurityTrustResourceUrl('../assets/img/icon/reset.svg')
+      this.domSanitizer.bypassSecurityTrustResourceUrl('../assets/img/icon/reset-white.svg')
     );
 
     httpClient.get('assets/data/config.json').subscribe((data) => {

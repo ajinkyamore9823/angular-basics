@@ -42,6 +42,7 @@ import { MatSelectSearchModule } from './paginated-drop-down/mat-select-search/m
 import { AlertComponent } from './alert/alert.component';
 import { TimeZonePipePipe } from './pipes/time-zone-pipe.pipe';
 import { CustomPaginaterComponent } from './custom-paginater/custom-paginater.component';
+import { TabsLayoutComponent } from './tabs-layout/tabs-layout.component';
 
 @NgModule({
   declarations: [
@@ -79,7 +80,8 @@ import { CustomPaginaterComponent } from './custom-paginater/custom-paginater.co
     UploadFileComponent,
     AlertComponent,
     TimeZonePipePipe,
-    CustomPaginaterComponent
+    CustomPaginaterComponent,
+    TabsLayoutComponent
   ],
   imports: [
     ModalModule.forRoot(),
@@ -125,7 +127,8 @@ import { CustomPaginaterComponent } from './custom-paginater/custom-paginater.co
     DataTableComponent,
     UploadFileComponent,
     AlertComponent,
-    CustomPaginaterComponent
+    CustomPaginaterComponent,
+    TabsLayoutComponent
   ],
   entryComponents: [/*DefaultModalComponent,*/ DefaultModalDirectiveComponent, BulkUploadComponent, CustomToolTipComponent],
   providers: [BsModalRef]

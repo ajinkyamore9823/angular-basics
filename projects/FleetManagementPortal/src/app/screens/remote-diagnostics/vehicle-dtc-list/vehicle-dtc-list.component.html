@@ -63,15 +63,17 @@
                 <span class="icon-search"
                     style="font-size: 20px; cursor: pointer; position: absolute; right:0; top:10px; right: 8px;"></span>
             </div> -->
+            <lib-custom-paginater [length]="page.totalElements" [pageSize]="page.size" [pageSizeOptions]="pageSizeOptions"
+                (page)="pageEvent($event)"></lib-custom-paginater>
         </div>
     </div>
 
     <div class="table-wrapper" #wrapper>
-        <ngx-datatable class="material" [rows]="rows" [columnMode]="ColumnMode.force" [headerHeight]="50"
+        <ngx-datatable class="material" [rows]="rows" [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="0"
             [footerHeight]="50" rowHeight="auto" [selected]="selected" [selectionType]="SelectionType.checkbox"
             [externalPaging]="true" [count]="page.totalElements" [offset]="page.page" [limit]="page.size"
             [externalSorting]="true" [loadingIndicator]="isLoading" [rowIdentity]="getId"
-            (sort)="onSort($event)" (page)="setPage($event)" (select)="onSelect($event)" #table>
+            (sort)="onSort($event)" (select)="onSelect($event)" #table>
 
             <ngx-datatable-row-detail rowHeight="auto" #myDetailRow (toggle)="onDetailToggle($event)">
                 <ng-template let-row="row" let-expanded="expanded" ngx-datatable-row-detail-template>
@@ -122,12 +124,18 @@
                             </ngx-datatable-column>
                             <ngx-datatable-column [cellClass]="'dtc-reset-cell'" name="Status" prop="status.status" [draggable]="false" [resizeable]="false" [sortable]="false">
                                 <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
-                                    <!-- <mat-spinner-button [options]="spinnerButtonOptions" (btnClick)="resetDtcApiCall([row.dtcId])"></mat-spinner-button> -->
-                                    
-                                    <button *ngIf="value.toLowerCase() !== 'pending' && value.toLowerCase() !== 'failed' && value.toLowerCase() !== 'clear'" 
+                                    <!-- <button *ngIf="value.toLowerCase() !== 'pending' && value.toLowerCase() !== 'failed' && value.toLowerCase() !== 'clear'" 
                                             class="dtc-button reset-dtc-button" title="Reset" (click)="resetDtcApiCall([row.dtcId])" style="padding-top: 0;">
                                         <img src="assets/img/icon/reset-white.svg" alt="Reset" style="width: 22px;">
-                                    </button>
+                                    </button> -->
+
+                                    <mat-spinner-button 
+                                        *ngIf="value.toLowerCase() !== 'pending' && value.toLowerCase() !== 'failed' && value.toLowerCase() !== 'clear'" 
+                                        [options]="spinnerButtonOptionsList[row.dtcId]" 
+                                        (btnClick)="resetDtcApiCall([row.dtcId])" 
+                                        title="Reset">
+                                    </mat-spinner-button>
+
                                     <button *ngIf="value.toLowerCase() === 'failed'" class="dtc-button reset-dtc-failed-button" title="Failed" style="cursor: default;">
                                         <span class="icon-alert"></span>
                                     </button>
@@ -210,7 +218,7 @@
                     <img *ngIf="row.activeDTOCount === 0" src="assets/img/icon/reset.svg" alt="Reset" title="Reset DTC" style="cursor: not-allowed; opacity: 0.5; height: 22px; position: absolute;">
                 </ng-template>
             </ngx-datatable-column>
-
+            <ngx-datatable-footer></ngx-datatable-footer>
         </ngx-datatable>
     </div>
 </div>

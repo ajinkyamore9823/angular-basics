@@ -1,13 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
+import { TabLink } from '../models/layout-model';
 
 @Component({
-  selector: 'app-tabs-layout',
+  selector: 'lib-tabs-layout',
   templateUrl: './tabs-layout.component.html',
   styleUrls: ['./tabs-layout.component.scss']
 })
 export class TabsLayoutComponent implements OnInit {
-  links = [
-    { label: 'Vehicles', path: 'vehicle-ota-list', permission: 'viewVehicleOtaList' }  ];
+
+  @Input() links: TabLink[];
 
   constructor() { }
 

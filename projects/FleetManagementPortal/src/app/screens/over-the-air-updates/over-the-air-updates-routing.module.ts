@@ -1,13 +1,13 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { TabsLayoutComponent } from './tabs-layout/tabs-layout.component';
 import { VehicleOtaListComponent } from './vehicle-ota-list/vehicle-ota-list.component';
+import { BaseLayoutComponent } from './base-layout/base-layout.component';
 
 
 const routes: Routes = [
   {
     path: '',
-    component: TabsLayoutComponent,
+    component: BaseLayoutComponent,
     children: [
       {
         path: 'vehicle-ota-list',

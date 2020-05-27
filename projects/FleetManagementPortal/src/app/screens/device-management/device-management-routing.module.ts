@@ -2,13 +2,13 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { DeviceListComponent } from './device-list/device-list.component';
 import { VehicleListComponent } from './vehicle-list/vehicle-list.component';
-import { TabsLayoutComponent } from './tabs-layout/tabs-layout.component';
 import { NgxPermissionsGuard } from 'ngx-permissions';
+import { BaseLayoutComponent } from './base-layout/base-layout.component';
 
 const routes: Routes = [
   {
     path: '',
-    component: TabsLayoutComponent,
+    component: BaseLayoutComponent,
     children: [
       {
         path: 'vehicle-list',
