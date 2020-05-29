@@ -121,7 +121,6 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
   }
   /**
    * Determines whether checkbox is checked
-   * @param { selected }
    */
   onSelect({ selected }) {
     // Make sure we are no longer selecting all

@@ -180,7 +180,6 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   }
   /**
    * Determines whether checkbox is checked
-   * @param { selected }
    */
   onSelect({ selected }) {
     // Make sure we are no longer selecting all
@@ -334,7 +333,6 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   }
   /**
    * Function called when dtc row is selected
-   * @param { selected }
    */
   onSelectDTC({ selected }) {
     this.selectedDTC.splice(0, this.selectedDTC.length);

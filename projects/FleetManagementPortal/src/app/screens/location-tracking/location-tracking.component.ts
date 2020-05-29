@@ -585,6 +585,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
   @HostListener('window:beforeunload')
   ngOnDestroy() {
     this.map.stop();
+    this.map.dispose();
     if (this.trackingApiSubscription) {
       this.trackingApiSubscription.unsubscribe();
     }
