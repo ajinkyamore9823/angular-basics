@@ -364,14 +364,20 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
       // when row reset button is clicked
       if (this.selectedDTC.length === 0) {
         row.dtcList.forEach((dtcObj) => {
-          dtcListToReset = this.createDtcIdList(dtcObj);
+          const dtcId = this.createDtcIdList(dtcObj);
+          if (dtcId !== null) {
+            dtcListToReset.push(dtcId);
+          }
         });
       } else {
         this.selectedDTC.forEach((selected) => {
           const filteredArray = row.dtcList.filter((dtc) => dtc.dtcId === selected.dtcId);
           if (filteredArray.length > 0) {
             const dtcObj = filteredArray[0];
-            dtcListToReset = this.createDtcIdList(dtcObj);
+            const dtcId = this.createDtcIdList(dtcObj);
+            if (dtcId !== null) {
+              dtcListToReset.push(dtcId);
+            }
           }
         });
       }
@@ -382,7 +388,10 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
         return;
       }
       this.selectedDTC.forEach((dtcObj) => {
-        dtcListToReset = this.createDtcIdList(dtcObj);
+        const dtcId = this.createDtcIdList(dtcObj);
+        if (dtcId !== null) {
+          dtcListToReset.push(dtcId);
+        }
       });
     }
     if (dtcListToReset.length === 0) {
@@ -399,13 +408,13 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   createDtcIdList(dtcObj: any) {
     const status = 'status';
     const dtcId = 'dtcId';
-    const dtcIdListToReset = [];
+    let dtcIdToReset = null;
 
     if (dtcObj[status][status].toLowerCase() !== 'pending' && dtcObj[status][status].toLowerCase() !== 'failed'
           && dtcObj[status][status].toLowerCase() !== 'clear') {
-          dtcIdListToReset.push(dtcObj[dtcId]);
+          dtcIdToReset = dtcObj[dtcId];
     }
-    return dtcIdListToReset;
+    return dtcIdToReset;
   }
   /**
    * Resets dtc api call function
