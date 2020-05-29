@@ -1,0 +1,482 @@
+import { Component, OnInit, ViewChild, OnDestroy, ElementRef, AfterViewChecked } from '@angular/core';
+import { ColumnMode, SelectionType, DatatableComponent } from '@swimlane/ngx-datatable';
+import { DtcControllerService, VehiclesDTO, ResetDtcDto } from 'api-lib';
+import { Subscription } from 'rxjs';
+import { ErrorHandlingService, SnackBarService, TimeZoneService, Page } from 'common-lib';
+import { Router } from '@angular/router';
+import { MatProgressButtonOptions } from 'mat-progress-buttons';
+
+@Component({
+  selector: 'app-vehicle-dtc-list',
+  templateUrl: './vehicle-dtc-list.component.html',
+  styleUrls: ['./vehicle-dtc-list.component.scss']
+})
+export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChecked {
+  page = new Page();
+  temp = [];
+  rows: VehiclesDTO[] = [];
+  selected = [];
+  selectedDTC = [];
+  ColumnMode = ColumnMode;
+  SelectionType = SelectionType;
+  isLoading = false;
+  vehicleListSubscription: Subscription;
+  vehicleListByRegionSubscription: Subscription;
+  noVehiclesAvailable = false;
+  isMultipleVehicleSelection = false;
+  currentSortProperty = '';
+  currentSortDirection = '';
+  selectAllOnPage = [];
+  regionsList: any = {};
+  filterArray: any[];
+  selectedRegionData: any = {};
+  isRegionSelected = false;
+  @ViewChild(DatatableComponent, { static: false }) table: DatatableComponent;
+  @ViewChild('wrapper', { static: true }) wrapper: ElementRef;
+  lastWrapperWidth = 0;
+  resetDtcDto: ResetDtcDto;
+  // Paginator Inputs
+  pageSizeOptions: number[] = [5, 10, 25, 50];
+  spinnerButtonOptionsList: MatProgressButtonOptions[] = [];
+
+  /**
+   * Triggered resize event to fill the empty space on right side of table. i.e. resize table to take available space on sidebar toggle.
+   */
+  ngAfterViewChecked() {
+    if (this.wrapper.nativeElement.clientWidth !== this.lastWrapperWidth) {
+      this.lastWrapperWidth = this.wrapper.nativeElement.clientWidth;
+      setTimeout(() => {
+        window.dispatchEvent(new Event('resize'));
+      });
+    }
+  }
+
+  constructor(private dtcControllerService: DtcControllerService, public snackBarService: SnackBarService,
+              private timeZoneService: TimeZoneService, private errorHandlingService: ErrorHandlingService, private router: Router) {
+    // initialized page parameters to some default values
+    this.page.page = 0;
+    this.page.size = 5;
+    this.page.totalElements = 10;
+  }
+
+  ngOnInit() {
+    this.setPage({ offset: 0 }); // function call to get the table data
+    this.getRegions(); // function call to get the region data
+  }
+  /**
+   * Pages event captured from lib-custom-paginater from common library
+   * @param event
+   */
+  pageEvent(event) {
+    this.page.page = event.pageIndex;
+    this.page.size = event.pageSize;
+    this.setPage({ offset: this.page.page });
+  }
+  /**
+   * Gets regions from resions.json file in assets folder
+   */
+  getRegions() {
+    this.dtcControllerService.getRegions()
+      .subscribe((responseData: any) => {
+        this.regionsList = responseData;
+        this.filterArray = Object.keys(this.regionsList);
+      }, (error) => {
+        console.log('Error in fetching regions');
+      });
+  }
+  /**
+   * Populate the table with new data based on the page number
+   * @param page The page to select
+   */
+  setPage(pageInfo) {
+    this.page.page = pageInfo.offset;
+    if (this.currentSortProperty !== '' && this.currentSortDirection !== '') {
+      if (this.isRegionSelected === true) {
+        this.getVehiclesWithActiveDTCByRegion([this.currentSortProperty, this.currentSortDirection]);
+      } else {
+        this.getVehiclesWithActiveDTC([this.currentSortProperty, this.currentSortDirection]);
+      }
+    } else {
+      if (this.isRegionSelected === true) {
+        this.getVehiclesWithActiveDTCByRegion(['asc']);
+      } else {
+        this.getVehiclesWithActiveDTC(['asc']);
+      }
+    }
+  }
+  /**
+   * Gets vehicles with active dtc
+   * @param sort 
+   */
+  getVehiclesWithActiveDTC(sort: string[]) {
+    this.isLoading = true;
+    this.vehicleListSubscription = this.dtcControllerService.getAllVehicleActiveDTCUsingGET
+    (this.page.page, this.page.size, sort, 'response').subscribe((response) => {
+        this.setTableData(response);
+      }, (error) => {
+        this.rows = [];
+        this.errorHandlingService.errorHandling(error.status, '', error.error ? error.error.message : null);
+        this.isLoading = false;
+      });
+  }
+  /**
+   * Gets vehicles with active dtc by region
+   * @param sort 
+   */
+  getVehiclesWithActiveDTCByRegion(sort: string[]) {
+    this.isLoading = true;
+    this.vehicleListByRegionSubscription = this.dtcControllerService.
+                getDtcByAreaUsingGET(this.selectedRegionData.latitude, this.selectedRegionData.longitude, this.selectedRegionData.radius,
+                                     this.page.page, this.page.size, sort, 'response')
+      .subscribe((response) => {
+        this.setTableData(response);
+      }, (error) => {
+        this.rows = [];
+        if (error.error.message) {
+          error.error.message = 'No data found';
+        }
+        this.errorHandlingService.errorHandling(error.status, '', error.error ? error.error.message : null);
+        this.isLoading = false;
+      });
+  }
+  /**
+   * Sets table data
+   * @param response 
+   */
+  setTableData(response) {
+    const responseData = response.body;
+    if (responseData && (responseData.length > 0)) {
+      // fetch the X-Total-Count header from response headers since we don't get this total record count in response body
+      if (response.headers.get('X-Total-Count')) {
+        this.page.totalElements = +response.headers.get('X-Total-Count');
+      } else {
+        this.page.totalElements = 50; // fallback count
+      }
+      // cache our list
+      this.temp = [...responseData]; // populated temp array for search functionality
+      this.rows = responseData;
+      this.registerSpinnerButton(this.rows); // register button animation for DTC reset buttons
+    } else {
+      this.rows = [];
+      this.noVehiclesAvailable = true;
+    }
+    this.isLoading = false;
+  }
+
+  ngOnDestroy() {
+    if (this.vehicleListSubscription) {
+      this.vehicleListSubscription.unsubscribe();
+    }
+    if (this.vehicleListByRegionSubscription) {
+      this.vehicleListByRegionSubscription.unsubscribe();
+    }
+  }
+  /**
+   * Gets id for rowIdentity
+   * @param row specifies each row in table
+   */
+  getId(row) {
+    return row.vehicleId;
+  }
+  /**
+   * Determines whether checkbox is checked
+   */
+  onSelect({ selected }) {
+    // Make sure we are no longer selecting all
+    this.selectAllOnPage[this.page.page] = false;
+    // empty the selected array and fill with new selection
+    this.selected.splice(0, this.selected.length);
+    this.selected.push(...selected);
+
+    // function call to select nested rows
+    this.selectDTCs();
+    // check whether more than 1 row is checked and enable the batch processing tasks
+    if (this.selected.length > 1) {
+      this.isMultipleVehicleSelection = true;
+    } else {
+      this.isMultipleVehicleSelection = false;
+    }
+  }
+  /**
+   * Navigates to location tracking page on click of specific location icon in particular row
+   * @param row 
+   */
+  navigateToMaps(row: any) {
+    const vehicleIds = JSON.stringify([row.vehicleId.toString()]);
+    const regNos = JSON.stringify([row.registrationNo.toString()]);
+    this.router.navigate(['screens/remote-diagnostic/vehicle-tracking'], { queryParams: { vehicleIds, regNos } });
+  }
+  /**
+   * Navigates to location tracking page when multiple checkboxes are clicked
+   */
+  navigateToMapsOnCheckboxClick() {
+    if (this.selected.length === 0) {
+      this.snackBarService.openSnackBar('Please select vehicles', 'error');
+      return;
+    }
+    const selectedVehicleIds = [];
+    const selectedVehicleRegNos = [];
+    this.selected.forEach((element) => {
+      selectedVehicleIds.push(element.vehicleId.toString());
+      selectedVehicleRegNos.push(element.registrationNo.toString());
+    });
+    const vehicleIds = JSON.stringify(selectedVehicleIds);
+    const regNos = JSON.stringify(selectedVehicleRegNos);
+    this.router.navigate(['screens/remote-diagnostic/vehicle-tracking'], { queryParams: { vehicleIds, regNos } });
+  }
+  /**
+   * Function for filtering the search value
+   */
+  updateFilter(event) {
+    const val = event.target.value.toLowerCase();
+
+    // filter our data
+    const temp = this.temp.filter((d) => {
+      return d.registrationNo.toLowerCase().indexOf(val) !== -1 || !val;
+    });
+
+    // update the rows
+    this.rows = temp;
+    // Whenever the filter changes, always go back to the first page
+    this.table.offset = 0;
+  }
+  /**
+   * Function called when sort button clicked
+   * @param event 
+   */
+  onSort(event) {
+    // Make sure we are no longer selecting all
+    this.selectAllOnPage[this.page.page] = false;
+
+    const sort = event.sorts[0];
+    this.currentSortProperty = sort.prop;
+    this.currentSortDirection = sort.dir;
+    // to keep the current page selected after sorting
+    this.table.bodyComponent.updateOffsetY(this.page.page);
+    this.table.offset = this.page.page;
+
+    this.setPage({ offset: this.page.page });
+  }
+  /**
+   * Toggles expand row
+   */
+  toggleExpandRow(row) {
+    this.table.rowDetail.toggleExpandRow(row);
+  }
+  /**
+   * Determines whether detail toggle on
+   */
+  onDetailToggle(event) {
+    // console.log('Detail Toggled', event);
+  }
+  /**
+   * Converts timestamp to readable date
+   * @param timestamp
+   * @returns  date
+   */
+  convertTimestampToDate(timestamp) {
+    if (timestamp === null) {
+      return '-';
+    }
+    try {
+      const time = timestamp.split('T');
+      const date = this.timeZoneService.UTCtoLocalTimeZoneCustomString(time[0] + ' ' + time[1]);
+      return date;
+    } catch (ex) {
+      return timestamp;
+    }
+  }
+  /**
+   * Function call when checkbox in the table header is selected i.e. selected all the records on current page
+   * @param event
+   */
+  selectAll(event) {
+    if (!this.selectAllOnPage[this.page.page]) {
+      // Unselect all so we dont get duplicates.
+      if (this.selected.length > 0) {
+        this.rows.forEach((element) => {
+          this.selected = this.selected.filter((selected) => selected.vehicleId !== element.vehicleId);
+        });
+      }
+      // Select all again
+      this.selected.push(...this.rows);
+      this.rows = [...this.rows];
+      this.selectAllOnPage[this.page.page] = true;
+    } else {
+      // Unselect all
+      this.rows.forEach((element) => {
+        this.selected = this.selected.filter((selected) => selected.vehicleId !== element.vehicleId);
+      });
+      this.selectAllOnPage[this.page.page] = false;
+    }
+
+    // function call to select nested rows
+    this.selectDTCs();
+
+    if (this.selected.length > 1) {
+      this.isMultipleVehicleSelection = true;
+    } else {
+      this.isMultipleVehicleSelection = false;
+    }
+  }
+  /**
+   * Function called on region change
+   */
+  onRegionChange(event) {
+    if (event.value !== undefined) {
+      this.isRegionSelected = true;
+      this.selectedRegionData = this.regionsList[event.value];
+    } else {
+      this.isRegionSelected = false;
+    }
+    this.setPage({ offset: 0 }); // Reseting page to 0 since region is changed
+  }
+  /**
+   * Function called when dtc row is selected
+   */
+  onSelectDTC({ selected }) {
+    this.selectedDTC.splice(0, this.selectedDTC.length);
+    this.selectedDTC.push(...selected);
+    this.selectedDTC = [...this.selectedDTC];
+  }
+  /**
+   * Function to Select dtc rows
+   */
+  selectDTCs() {
+    this.selectedDTC.splice(0, this.selectedDTC.length);
+    this.selectedDTC = [...this.selectedDTC];
+
+    this.selected.forEach((element) => {
+      element.dtcList.forEach((dtc) => {
+        this.selectedDTC.push(dtc);
+      });
+      this.selectedDTC = [...this.selectedDTC];
+    });
+  }
+  /**
+   * Function to create DTC Id List to Reset
+   * @param [row]
+   */
+  resetDtc(row?: any) {
+    let dtcListToReset = [];
+
+    if (row !== undefined) {
+      // when row reset button is clicked
+      if (this.selectedDTC.length === 0) {
+        row.dtcList.forEach((dtcObj) => {
+          dtcListToReset = this.createDtcIdList(dtcObj);
+        });
+      } else {
+        this.selectedDTC.forEach((selected) => {
+          const filteredArray = row.dtcList.filter((dtc) => dtc.dtcId === selected.dtcId);
+          if (filteredArray.length > 0) {
+            const dtcObj = filteredArray[0];
+            dtcListToReset = this.createDtcIdList(dtcObj);
+          }
+        });
+      }
+    } else {
+      // when header reset button is clicked
+      if (this.selectedDTC.length === 0) {
+        this.snackBarService.openSnackBar('Please select DTC to reset', 'error');
+        return;
+      }
+      this.selectedDTC.forEach((dtcObj) => {
+        dtcListToReset = this.createDtcIdList(dtcObj);
+      });
+    }
+    if (dtcListToReset.length === 0) {
+      this.snackBarService.openSnackBar('No Active DTC to reset', 'error');
+    } else {
+      this.resetDtcApiCall(dtcListToReset);
+    }
+  }
+  /**
+   * Creates dtc id list
+   * @param dtcObj
+   * @returns  dtc id array
+   */
+  createDtcIdList(dtcObj: any) {
+    const status = 'status';
+    const dtcId = 'dtcId';
+    const dtcIdListToReset = [];
+
+    if (dtcObj[status][status].toLowerCase() !== 'pending' && dtcObj[status][status].toLowerCase() !== 'failed'
+          && dtcObj[status][status].toLowerCase() !== 'clear') {
+          dtcIdListToReset.push(dtcObj[dtcId]);
+    }
+    return dtcIdListToReset;
+  }
+  /**
+   * Resets dtc api call function
+   * @param dtcIds
+   */
+  resetDtcApiCall(dtcIds: number[]): void {
+    // activate spinner on reset dtc buttons
+    dtcIds.forEach((dtcId) => {
+      this.spinnerButtonOptionsList[dtcId].active = true;
+    });
+
+    this.resetDtcDto = { dtcIdList: dtcIds };
+
+    this.dtcControllerService.resetDTCbyDTCIdUsingPOST(this.resetDtcDto, 'body')
+      .subscribe((response) => {
+        if (response) {
+          // Deactivate spinner on reset dtc buttons
+          dtcIds.forEach((dtcId) => {
+            this.spinnerButtonOptionsList[dtcId].active = false;
+          });
+          this.snackBarService.openSnackBar('Reset Initiated Successfully', 'success');
+          // Unselect all rows
+          this.rows.forEach((element) => {
+            this.selected = this.selected.filter((selected) => selected.vehicleId !== element.vehicleId);
+          });
+          this.selectAllOnPage[this.page.page] = false;
+          // Unselect all DTCs
+          this.selectedDTC.splice(0, this.selectedDTC.length);
+          this.selectedDTC = [...this.selectedDTC];
+
+          this.setPage({ offset: this.page.page }); // Refreshing table to get updated status
+        }
+      }, (error) => {
+        // Deactivate spinner on reset dtc buttons
+        dtcIds.forEach((dtcId) => {
+          this.spinnerButtonOptionsList[dtcId].active = false;
+        });
+        this.errorHandlingService.errorHandling(error.status, '', error.error ? error.error.message : null);
+      });
+  }
+  /**
+   * Registers spinner button
+   */
+  registerSpinnerButton(rows) {
+    rows.forEach((row) => {
+      row.dtcList.forEach((dtcObj) => {
+        this.setSpinnerButtonOptions(dtcObj.dtcId);
+      });
+    });
+  }
+  /**
+   * Sets spinner button options
+   * @param dtcId
+   */
+  setSpinnerButtonOptions(dtcId) {
+    this.spinnerButtonOptionsList[dtcId] = {
+      active: false,
+      text: '',
+      spinnerSize: 18,
+      flat: true,
+      stroked: false,
+      buttonColor: 'primary',
+      spinnerColor: 'accent',
+      fullWidth: false,
+      disabled: false,
+      mode: 'indeterminate',
+      customClass: 'spinner-btn-svg',
+      buttonIcon: {
+        svgIcon: 'resetIcon',
+        customClass: 'spinner-icon-svg'
+      }
+    };
+  }
+}
