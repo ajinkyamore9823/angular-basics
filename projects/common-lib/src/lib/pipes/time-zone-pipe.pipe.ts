@@ -19,7 +19,7 @@ export class TimeZonePipePipe implements PipeTransform {
       return finalFormatedTime;
     } else {
       console.error('invalid time zone pipe input');
-      return;
+      return 'N/A';
     }
 
   }

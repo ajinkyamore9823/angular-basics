@@ -29,7 +29,10 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     'ECU Inital Check Started',
     'ECU Inital Check Completed',
     'ECU Flashing Started',
-    'ECU Flashing Completed'
+    'ECU Flashing Completed',
+
+    'No Response From User on Download',
+    'Package Validation Failed'
   ];
   public successStates = [
     'Update Successful'
@@ -37,6 +40,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   public failedStates = [
     'Update Failed',
     'Update Cancelled',
+    'User Cancelled Download',
     'User Cancelled Update'
   ]
   vehicleupdating: boolean;
@@ -81,7 +85,17 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
       });
   }
 
-  updatePackage(vehicle) {
+
+  /**
+   * Updates package, triggers update for a vehicle
+   * @param vehicle vehicle for which update needs to be triggered
+   */
+  updatePackage(vehicle, throughPopup?) {
+    if (throughPopup) {
+      const i = this.vehicleList.findIndex(x => x.vehicle_id === vehicle.vehicle_id);
+      vehicle = this.vehicleList[i];
+    }
+
     this.isLoading[vehicle.vehicle_id] = true;
     const body: any = {
       package_id: vehicle.package_id,
@@ -90,7 +104,6 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
       vehicle_id: vehicle.vehicle_id,
       vin: vehicle.vin
     };
-
     this.triggerUpdateServiceForVehicleService.changeUpdateStatus(body).subscribe((response: any) => {
       this.isLoading[vehicle.vehicle_id] = false;
       if (response.otaUpdateStatus === true) {
@@ -108,6 +121,10 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
       });
   }
 
+
+  /**
+   * Checks update status for each vehicle
+   */
   checkUpdateStatus() {
     this.vehicleList.forEach((vehicle, index) => {
       if (vehicle.update_status !== this.initialStatus) {
@@ -120,14 +137,27 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     setTimeout(() => {
       const vehicle = this.vehicleList[index];
       if (vehicle) {
-        this.getVehicleStatusSubscription = this.currentStatusOfUpdateForVehicleService.getUpdateStatus(vehicle.vehicle_id, 'vehicle_id').subscribe((response: any) => {
+        this.getVehicleStatusSubscription = this.currentStatusOfUpdateForVehicleService.getUpdateStatus(vehicle.vehicle_id, 'vehicle_id')
+        .subscribe((response: any) => {
           this.isLoading[this.vehicleList[index].vehicle_id] = false;
           this.vehicleList[index].version = response.version;
           this.vehicleList[index].status_history = response.status_history;
           this.vehicleList[index].update_status = response.update_status;
-          if (this.intermediateState.includes(response.update_status) && this.onCurrentPage) {
+
+          if (this.infoCardOpen === true && this.vehicleList[this.popupVehicleIndex].update_status === this.initialStatus) {
+            this.vehicleupdating = false;
+          } else {
+            this.vehicleupdating = true;
+          }
+
+          if ((this.intermediateState.includes(response.update_status) || this.failedStates.includes(response.update_status) )
+              && this.onCurrentPage) {
             this.getVehicleUpdateStatus(index);
           }
+        },
+        (error) => {
+          console.log(error);
+          this.isLoading[this.vehicleList[index].vehicle_id] = false;
         });
       }
     }, 5000);
@@ -137,8 +167,12 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     console.log('history', this.vehicleList[this.popupVehicleIndex]);
     this.checkPackageUpdateServiceForVehicleService.getAllUpdatePkg(vehicle.vehicle_id, 'vehicle_id').subscribe((response: any) => {
       if (response) {
-        const time = response.last_package.status_on.toString().split('T');
-        response.last_package.status_on = time[0] + ' ' + time[1].substring(0, time[1].length - 1);
+        if (response.last_package) {
+          const time = response.last_package.status_on.toString().split('T');
+          response.last_package.status_on = time[0] + ' ' + time[1].substring(0, time[1].length - 1);
+        } else {
+          response.last_package = {status_on: ''};
+        }
         this.infocardVehicle = response;
 
         if (vehicle.update_status === this.initialStatus) {

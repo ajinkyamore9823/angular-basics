@@ -3,7 +3,7 @@ import * as Atlas from 'azure-maps-control';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TrackingService, VehicleIdFromDeviceId } from 'api-lib';
 import { of, Subscription } from 'rxjs';
-import { TimeZoneService } from 'common-lib';
+import { TimeZoneService, CryptoServiceService } from 'common-lib';
 
 @Component({
   selector: 'app-location-tracking',
@@ -34,9 +34,14 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
   vehicleRegNumbers: any;
   trackingApiSubscription: Subscription;
   firstFlag = true;
+  mapKey: string;
+  mapCenter: [];
 
-  constructor(private activatedRoute: ActivatedRoute, public router: Router,
-              private trackingService: TrackingService, private timeZoneService: TimeZoneService) { }
+  constructor(private activatedRoute: ActivatedRoute, public router: Router, private cryptoService: CryptoServiceService,
+              private trackingService: TrackingService, private timeZoneService: TimeZoneService) {
+                this.mapKey = cryptoService.decryptData(localStorage.getItem('config')).mapKey;
+                this.mapCenter = cryptoService.decryptData(localStorage.getItem('config')).mapCenter;
+              }
 
   ngOnInit() {
     this.activatedRoute.queryParams.subscribe(params => {
@@ -46,11 +51,10 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
       this.vehicleRegNumbers = params.regNos;
       this.vehicleRegNumbers = JSON.parse(this.vehicleRegNumbers);
     });
-
     // this.lat = 21.1451;
     // this.lng = 79.0881;
     this.map = new Atlas.Map('myMap', {
-      center: [79.088, 21.145],
+      center: this.mapCenter,
       zoom: 5,
       language: 'en-US',
       view: 'Auto',
@@ -59,7 +63,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
       autoResize: true,
       authOptions: {
         authType: Atlas.AuthenticationType.subscriptionKey,
-        subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
+        subscriptionKey: this.mapKey
       }
     });
 
@@ -240,7 +244,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
     this.map.events.add('mouseover', symbolLayer, (e) => {
       this.markerHovered(e);
     });
-    this.map.events.add('mouseout', symbolLayer, () => {
+    this.map.events.add('mouseleave', symbolLayer, () => {
       this.hidePopup();
     });
   }
