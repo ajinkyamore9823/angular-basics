@@ -469,6 +469,146 @@
           }
         }
       }
+    },
+    "DeviceManagementLib": {
+      "projectType": "library",
+      "root": "projects/device-management-lib",
+      "sourceRoot": "projects/device-management-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/device-management-lib/tsconfig.lib.json",
+            "project": "projects/device-management-lib/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/device-management-lib/src/test.ts",
+            "tsConfig": "projects/device-management-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/device-management-lib/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/device-management-lib/tsconfig.lib.json",
+              "projects/device-management-lib/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "RemoteDiagnosticLib": {
+      "projectType": "library",
+      "root": "projects/remote-diagnostic-lib",
+      "sourceRoot": "projects/remote-diagnostic-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/remote-diagnostic-lib/tsconfig.lib.json",
+            "project": "projects/remote-diagnostic-lib/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/remote-diagnostic-lib/src/test.ts",
+            "tsConfig": "projects/remote-diagnostic-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/remote-diagnostic-lib/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/remote-diagnostic-lib/tsconfig.lib.json",
+              "projects/remote-diagnostic-lib/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "LocationTrackingLib": {
+      "projectType": "library",
+      "root": "projects/location-tracking-lib",
+      "sourceRoot": "projects/location-tracking-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/location-tracking-lib/tsconfig.lib.json",
+            "project": "projects/location-tracking-lib/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/location-tracking-lib/src/test.ts",
+            "tsConfig": "projects/location-tracking-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/location-tracking-lib/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/location-tracking-lib/tsconfig.lib.json",
+              "projects/location-tracking-lib/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "OverTheAirUpdatesLib": {
+      "projectType": "library",
+      "root": "projects/over-the-air-updates-lib",
+      "sourceRoot": "projects/over-the-air-updates-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/over-the-air-updates-lib/tsconfig.lib.json",
+            "project": "projects/over-the-air-updates-lib/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/over-the-air-updates-lib/src/test.ts",
+            "tsConfig": "projects/over-the-air-updates-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/over-the-air-updates-lib/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/over-the-air-updates-lib/tsconfig.lib.json",
+              "projects/over-the-air-updates-lib/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
     }
   },
   "defaultProject": "FleetManagementPortal"

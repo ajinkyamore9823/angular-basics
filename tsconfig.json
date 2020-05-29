@@ -51,6 +51,30 @@
       ],
       "access-control-lib/*": [
         "dist/access-control-lib/*"
+      ],
+      "device-management-lib": [
+        "dist/device-management-lib"
+      ],
+      "device-management-lib/*": [
+        "dist/device-management-lib/*"
+      ],
+      "remote-diagnostic-lib": [
+        "dist/remote-diagnostic-lib"
+      ],
+      "remote-diagnostic-lib/*": [
+        "dist/remote-diagnostic-lib/*"
+      ],
+      "location-tracking-lib": [
+        "dist/location-tracking-lib"
+      ],
+      "location-tracking-lib/*": [
+        "dist/location-tracking-lib/*"
+      ],
+      "over-the-air-updates-lib": [
+        "dist/over-the-air-updates-lib"
+      ],
+      "over-the-air-updates-lib/*": [
+        "dist/over-the-air-updates-lib/*"
       ]
     }
   },
