@@ -36,11 +36,13 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
   firstFlag = true;
   mapKey: string;
   mapCenter: [];
+  trackingApiInterval: number;
 
   constructor(private activatedRoute: ActivatedRoute, public router: Router, private cryptoService: CryptoServiceService,
               private trackingService: TrackingService, private timeZoneService: TimeZoneService) {
                 this.mapKey = cryptoService.decryptData(localStorage.getItem('config')).mapKey;
                 this.mapCenter = cryptoService.decryptData(localStorage.getItem('config')).mapCenter;
+                this.trackingApiInterval = cryptoService.decryptData(localStorage.getItem('config')).trackingApiInterval;
               }
 
   ngOnInit() {
@@ -293,7 +295,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
         count++;
       }
       /*    }); */
-    }, 5000);
+    }, this.trackingApiInterval * 1000);
   }
 
 
