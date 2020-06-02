@@ -42,7 +42,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     'Update Cancelled',
     'User Cancelled Download',
     'User Cancelled Update'
-  ]
+  ];
   vehicleupdating: boolean;
   infocardVehicle: any;
   onCurrentPage = true;
@@ -55,7 +55,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   totalPages: number = 0;
   currentPage: any = 0;
   getVehicleStatusSubscription: Subscription;
- 
+
   constructor(
     public router: Router,
     private snackBarService: SnackBarService,
@@ -133,6 +133,11 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     });
   }
 
+
+  /**
+   * Gets vehicle update status
+   * @param index index of the vehicle for which update status is needed
+   */
   getVehicleUpdateStatus(index) {
     setTimeout(() => {
       const vehicle = this.vehicleList[index];
@@ -163,6 +168,11 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     }, 5000);
   }
 
+
+  /**
+   * Updates info
+   * @param vehicle vehicle for which info needed to be updated
+   */
   updateInfo(vehicle) {
     console.log('history', this.vehicleList[this.popupVehicleIndex]);
     this.checkPackageUpdateServiceForVehicleService.getAllUpdatePkg(vehicle.vehicle_id, 'vehicle_id').subscribe((response: any) => {
@@ -195,16 +205,30 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     });
   }
 
+
+  /**
+   * Navigates to maps
+   * @param vehicle for this vehicle
+   */
   navigateToMaps(vehicle) {
     const vehicleIds = JSON.stringify([vehicle.vehicle_id.toString()]);
     const regNos = JSON.stringify([vehicle.registration_no.toString()]);
     this.router.navigate(['screens/ota-updates/vehicle-tracking'], { queryParams: { vehicleIds, regNos } });
   }
 
+
+  /**
+   * Closes popup
+   */
   closePopup() {
     this.infoCardOpen = false;
   }
 
+
+  /**
+   * Pages event
+   * @param event event from pager component
+   */
   pageEvent(event) {
     this.pageIndex = event.pageIndex;
     this.pageSize = event.pageSize;
