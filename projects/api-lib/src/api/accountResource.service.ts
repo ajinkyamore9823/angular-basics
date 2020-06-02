@@ -39,8 +39,8 @@ export class AccountResourceService {
 
     constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
                 private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
-         basePath = cryptoService.decryptData(localStorageService.getItem('config')).profileServiceBasePath;
-        //basePath = 'http://52.140.99.42:8096';
+        basePath = cryptoService.decryptData(localStorageService.getItem('config')).profileServiceBasePath;
+        // basePath = 'http://52.140.99.42:8096';
 
         if (basePath) {
             this.basePath = basePath;

@@ -1,6 +1,6 @@
 import { Configuration, ConfigurationParameters, BASE_PATH } from 'api-lib';
 import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
+import { NgModule, APP_INITIALIZER } from '@angular/core';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { HttpClient, HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
@@ -21,6 +21,7 @@ import { NgxPermissionsModule } from 'ngx-permissions';
 import { AccessControlModule } from 'access-control-lib';
 
 import 'hammerjs';
+import { AppConfig, InitConfig } from './AppConfig';
 
 // export function translatePartialLoader(http: HttpClient) {
 //   return new TranslateHttpLoader(http, 'assets/i18n/', `.json`);
@@ -65,7 +66,14 @@ export function apiConfigFactory(): Configuration {
     NgxPermissionsModule.forRoot(),
     AccessControlModule
   ],
-  providers: [{ provide: LocationStrategy, useClass: HashLocationStrategy },
+  providers: [
+    {
+      provide: APP_INITIALIZER,
+      useFactory: InitConfig,
+      deps: [AppConfig],
+      multi: true
+    },
+    { provide: LocationStrategy, useClass: HashLocationStrategy },
     { provide: HTTP_INTERCEPTORS, useClass: ApplicationInterceptor, multi: true },
     { provide: BASE_PATH, useValue: environment.baseUrl},  //TODO: proper base path
       RouterEventsService
