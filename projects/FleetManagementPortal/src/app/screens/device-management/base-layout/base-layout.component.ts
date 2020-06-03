@@ -11,8 +11,8 @@ export class BaseLayoutComponent implements OnInit {
    * Tab Links for Device Management Screen
    */
   links: TabLink[] = [
-    { label: 'Vehicle Details', path: 'vehicle-list', permission: 'viewVehicleList', disabled: false },
-    { label: 'Device Details', path: 'device-list', permission: 'viewDeviceList', disabled: true }
+    { label: 'Vehicle Details', path: 'vehicle-list', permission: '', disabled: false },
+    { label: 'Device Details', path: 'device-list', permission: '', disabled: true }
   ];
 
   constructor() { }
