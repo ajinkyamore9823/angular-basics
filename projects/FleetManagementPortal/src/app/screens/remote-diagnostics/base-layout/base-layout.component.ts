@@ -11,8 +11,8 @@ export class BaseLayoutComponent implements OnInit {
    * Tab Links for Remote Diagnostic Screen
    */
   links: TabLink[] = [
-    { label: 'Vehicles', path: 'vehicle-dtc-list', permission: 'viewVehicleDtcList', disabled: false },
-    { label: 'DTC', path: 'dtc-list', permission: 'viewDtcList', disabled: true }
+    { label: 'Vehicles', path: 'vehicle-dtc-list', permission: '', disabled: false },
+    { label: 'DTC', path: 'dtc-list', permission: '', disabled: true }
   ];
 
   constructor() { }

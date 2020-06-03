@@ -55,7 +55,7 @@ export function apiConfigFactory(): Configuration {
     FlexLayoutModule,
     FormsModule,
     ReactiveFormsModule,
-    ApiModule.forRoot(apiConfigFactory),    //TODO: proper api initialisation
+    ApiModule.forRoot(apiConfigFactory),
     // TranslateModule.forRoot({
     //   loader: {
     //     provide: TranslateLoader,
@@ -75,7 +75,7 @@ export function apiConfigFactory(): Configuration {
     },
     { provide: LocationStrategy, useClass: HashLocationStrategy },
     { provide: HTTP_INTERCEPTORS, useClass: ApplicationInterceptor, multi: true },
-    { provide: BASE_PATH, useValue: environment.baseUrl},  //TODO: proper base path
+    { provide: BASE_PATH, useValue: environment.baseUrl},
       RouterEventsService
      ],
   bootstrap: [AppComponent]

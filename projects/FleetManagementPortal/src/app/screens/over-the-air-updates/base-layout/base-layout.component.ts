@@ -9,7 +9,7 @@ import { TabLink } from 'common-lib';
 export class BaseLayoutComponent implements OnInit {
 
   links: TabLink[] = [
-    { label: 'Vehicles', path: 'vehicle-ota-list', permission: 'viewVehicleOtaList' }
+    { label: 'Vehicles', path: 'vehicle-ota-list', permission: '' }
   ];
 
   constructor() { }

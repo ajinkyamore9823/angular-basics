@@ -11,7 +11,7 @@ const routes: Routes = [
     path: 'screens',
     component: LayoutComponent,
     canActivate: [AuthenticationGuard],
-    // canActivateChild: [NgxPermissionsGuard],
+    canActivateChild: [NgxPermissionsGuard],
     data: {
       breadcrumb: ''
     },
