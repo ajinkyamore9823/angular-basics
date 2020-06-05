@@ -124,19 +124,35 @@
                             </ngx-datatable-column>
                             <ngx-datatable-column [cellClass]="'dtc-reset-cell'" name="Status" prop="status.status" [draggable]="false" [resizeable]="false" [sortable]="false">
                                 <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
-                                    <!-- <button *ngIf="value.toLowerCase() !== 'pending' && value.toLowerCase() !== 'failed' && value.toLowerCase() !== 'clear'" 
-                                            class="dtc-button reset-dtc-button" title="Reset" (click)="resetDtcApiCall([row.dtcId])" style="padding-top: 0;">
-                                        <img src="assets/img/icon/reset-white.svg" alt="Reset" style="width: 22px;">
-                                    </button> -->
-
                                     <mat-spinner-button 
                                         *ngIf="value.toLowerCase() !== 'pending' && value.toLowerCase() !== 'failed' && value.toLowerCase() !== 'clear'" 
                                         [options]="spinnerButtonOptionsList[row.dtcId]" 
                                         (btnClick)="resetDtcApiCall([row.dtcId])" 
                                         title="Reset">
                                     </mat-spinner-button>
-
-                                    <button *ngIf="value.toLowerCase() === 'failed'" class="dtc-button reset-dtc-failed-button" title="Failed" style="cursor: default;">
+                                    <ng-template #tipContent let-dtcId="dtcId">
+                                        <div *ngIf="value.toLowerCase() === 'failed'">
+                                            Reset has failed. You can click on the link to run test and retry reset.
+                                            <div fxLayout="row" fxLayoutAlign="space-between center" style="margin: 15px 15px 0px 15px;">
+                                                <div>
+                                                    <button mat-flat-button color="primary" style="border-radius: 2px; width: 105px; outline: none;" (click)="resetDtcApiCall([dtcId])">Reset</button>
+                                                </div>
+                                                <div>
+                                                    <button mat-stroked-button disabled style="border-radius: 2px; border: 1px solid #3F51B5; width: 105px;">Diagnose</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </ng-template>
+                                    <button *ngIf="value.toLowerCase() === 'failed'" 
+                                            class="dtc-button reset-dtc-failed-button" 
+                                            title="Failed"
+                                            container="body"
+                                            placement="bottom" 
+                                            tooltipClass="tooltip-custom-class"
+                                            [ngbTooltip]="tipContent"
+                                            triggers="manual"
+                                            #tooltip="ngbTooltip"
+                                            (click)="toggleWithDtcId(tooltip, row.dtcId)">
                                         <span class="icon-alert"></span>
                                     </button>
                                     <button *ngIf="value.toLowerCase() === 'pending'" class="dtc-button reset-dtc-pending-button" title="Pending" style="padding-top: 0;cursor: default;">

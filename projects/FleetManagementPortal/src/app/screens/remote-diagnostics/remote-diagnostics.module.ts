@@ -10,10 +10,12 @@ import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { MatProgressButtonsModule } from 'mat-progress-buttons';
 import { BaseLayoutComponent } from './base-layout/base-layout.component';
+import {NgbModule} from '@ng-bootstrap/ng-bootstrap';
 
 @NgModule({
   declarations: [BaseLayoutComponent, VehicleDtcListComponent, DtcListComponent],
   imports: [
+    NgbModule,
     CommonModule,
     RemoteDiagnosticsRoutingModule,
     NgxDatatableModule,
