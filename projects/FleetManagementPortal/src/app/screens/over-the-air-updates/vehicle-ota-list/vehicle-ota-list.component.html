@@ -85,40 +85,44 @@
         </div>
     </div>
 
-    <div class="grid-container">
-        <div class="vehicle-card" *ngFor="let vehicle of vehicleList" (click)="updateInfo(vehicle)">
-            <!-- <mat-progress-spinner class="example-margin" [color]="primary" mode="determinate" [value]="10">
-            </mat-progress-spinner> -->
-            <div class="icon-container">
-                <img src="assets/img/icon/car2.png" alt="car-image" style="width: 100%;" />
-            </div>
-            <span class="card-text">{{vehicle.registration_no}}</span>
-            <div class="message-container">
-                <button *ngIf="vehicle.update_status===initialStatus && !isLoading[vehicle.vehicle_id]"
-                    class="update-button" mat-flat-button color="primary"
-                    (click)="updatePackage(vehicle); $event.stopPropagation()">
-                    Update
-                </button>
-                <div *ngIf="vehicle.update_status!==initialStatus && !isLoading[vehicle.vehicle_id]" [ngStyle]="{'color': failedStates.includes(vehicle.update_status) ? '#DE350B' : (successStates.includes(vehicle.update_status) ? '#4EAF86' : '#00B8D9')}"
-                    class="update-status">
-                    {{vehicle.update_status}}
-                </div>
-                <div class="update-status">
-                    <mat-spinner *ngIf="isLoading[vehicle.vehicle_id]" diameter=20></mat-spinner>
-                </div>
-            </div>
+    <div class="grid-container row" style="margin: 0">
+        <div class=" col-sm-6 col-md-4 col-xl-3 col-12" style="padding:0; max-width: 370px;" *ngFor="let vehicle of vehicleList">
 
-            <div class="version-details">
-                <div style="width: 52%; display: flex; flex-direction: column;">
-                    <span>Current Version</span>
-                    <span>{{vehicle.current_version ? vehicle.current_version : 'N/A'}}</span>
-                </div>
-                <div style="width: 48%; display: flex; flex-direction: column;">
-                    <span>Available Version</span>
-                    <span>{{vehicle.available_version ? vehicle.available_version : 'N/A'}}</span>
-                </div>
-            </div>
+                <div class="vehicle-card"  (click)="updateInfo(vehicle)">
+                        <!-- <mat-progress-spinner class="example-margin" [color]="primary" mode="determinate" [value]="10">
+                        </mat-progress-spinner> -->
+                        <div class="icon-container">
+                            <img src="assets/img/icon/car2.png" alt="car-image" style="width: 100%;" />
+                        </div>
+                        <span class="card-text">{{vehicle.registration_no}}</span>
+                        <div class="message-container">
+                            <button *ngIf="vehicle.update_status===initialStatus && !isLoading[vehicle.vehicle_id]"
+                                class="update-button" mat-flat-button color="primary"
+                                (click)="updatePackage(vehicle); $event.stopPropagation()">
+                                Update
+                            </button>
+                            <div *ngIf="vehicle.update_status!==initialStatus && !isLoading[vehicle.vehicle_id]" [ngStyle]="{'color': failedStates.includes(vehicle.update_status) ? '#DE350B' : (successStates.includes(vehicle.update_status) ? '#4EAF86' : '#00B8D9')}"
+                                class="update-status">
+                                {{vehicle.update_status}}
+                            </div>
+                            <div class="update-status">
+                                <mat-spinner *ngIf="isLoading[vehicle.vehicle_id]" diameter=20></mat-spinner>
+                            </div>
+                        </div>
+            
+                        <div class="version-details">
+                            <div style="width: 52%; display: flex; flex-direction: column;">
+                                <span>Current Version</span>
+                                <span>{{vehicle.current_version ? vehicle.current_version : 'N/A'}}</span>
+                            </div>
+                            <div style="width: 48%; display: flex; flex-direction: column;">
+                                <span>Available Version</span>
+                                <span>{{vehicle.available_version ? vehicle.available_version : 'N/A'}}</span>
+                            </div>
+                        </div>
+                    </div>
         </div>
+        
     </div>
 </div>
 
@@ -173,7 +177,7 @@
     </mat-accordion>
     <div style="flex: 1"></div>
     <div class="info-card-footer">
-        <div *ngIf="vehicleupdating" style="    padding: 12px; background-color: #ffffff; width: 100%; min-height: 257px;">
+        <div *ngIf="vehicleupdating" style="padding: 12px; background-color: #ffffff; width: 100%; min-height: 257px;">
             <span style="color: #546271;  font-size: 14px;font-weight: 500;">Software Update Details</span>
             <div class="history-tl-container">
                 <ul class="tl">

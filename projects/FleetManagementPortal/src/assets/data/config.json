@@ -4,8 +4,10 @@
     "vehicleServiceBasePath": "http://52.140.99.42:8088",
     "trackingServiceBasePath": "http://52.140.99.42:5001",
     "diagnosticServiceBasePath": "http://52.140.99.42:8089",
+    "otaServiceBasePath": "http://52.172.191.50:9503/api",
     "mapKey": "3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA",
     "mapCenter": [79.088, 21.145],
     "trackingApiInterval": 5,
+    "otaStatusCheckInterval": 5,
     "productionMode": false
 }

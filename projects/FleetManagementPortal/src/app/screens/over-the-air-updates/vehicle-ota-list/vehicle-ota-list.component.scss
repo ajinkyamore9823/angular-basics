@@ -67,17 +67,17 @@
     background-color: #FFFFFF;
     margin-bottom: 15px;
 
-    display: flex;
+/*     display: flex;
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: wrap; */
 }
 
 .vehicle-card {
     height: 256px;
     // width: 246px;
-    width: 23%;
-    min-width: 238px;
-    max-width: 310px;
+    // width: 23%;
+    // min-width: 238px;
+    // max-width: 310px;
     border-radius: 5px;
     background-color: #FFFFFF;
     box-shadow: 0 5px 15px 0 rgba(56,62,68,0.13);
@@ -386,4 +386,10 @@ ul.tl li .timestamp{
     left: -50%;
     text-align: right;
     font-size: 12px;
+}
+
+@media (max-width: 1280px) and (min-width: 1200px) {
+    .version-details {
+        font-size: 12.5px;
+    }
 }

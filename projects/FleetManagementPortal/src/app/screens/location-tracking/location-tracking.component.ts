@@ -46,6 +46,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
               }
 
   ngOnInit() {
+    this.topFunction();
     this.activatedRoute.queryParams.subscribe(params => {
       console.log('params', params);
       this.selectedVehicleIds = params.vehicleIds;
@@ -586,6 +587,11 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
 
   onResized(event) {
     this.map.resize();
+  }
+
+  topFunction() {
+    document.body.scrollTop = 0; // For Safari
+    document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
   }
 
   @HostListener('window:beforeunload')
