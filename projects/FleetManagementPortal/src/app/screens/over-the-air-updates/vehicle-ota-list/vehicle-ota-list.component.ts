@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { VehiclesUpdateDataService, TriggerUpdateServiceForVehicleService, StatusUpdateDTO, CurrentStatusOfUpdateForVehicleService, CheckPackageUpdateServiceForVehicleService } from 'api-lib';
-import { SnackBarService } from 'common-lib';
+import { SnackBarService, CryptoServiceService } from 'common-lib';
 import { Router } from '@angular/router';
 import { PageEvent } from '@angular/material';
 import { Subscription } from 'rxjs';
@@ -55,6 +55,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   totalPages: number = 0;
   currentPage: any = 0;
   getVehicleStatusSubscription: Subscription;
+  otaStatusCheckInterval: any;
 
   constructor(
     public router: Router,
@@ -62,8 +63,11 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     private vehiclesUpdateDataService: VehiclesUpdateDataService,
     private triggerUpdateServiceForVehicleService: TriggerUpdateServiceForVehicleService,
     private currentStatusOfUpdateForVehicleService: CurrentStatusOfUpdateForVehicleService,
-    private checkPackageUpdateServiceForVehicleService: CheckPackageUpdateServiceForVehicleService
-  ) { }
+    private checkPackageUpdateServiceForVehicleService: CheckPackageUpdateServiceForVehicleService,
+    private cryptoService: CryptoServiceService
+  ) {
+    this.otaStatusCheckInterval = cryptoService.decryptData(localStorage.getItem('config')).otaStatusCheckInterval;
+   }
 
   ngOnInit() {
     this.getVehiclesWithUpdatesAvailable();
@@ -165,7 +169,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
           this.isLoading[this.vehicleList[index].vehicle_id] = false;
         });
       }
-    }, 5000);
+    }, this.otaStatusCheckInterval * 1000);
   }
 
 

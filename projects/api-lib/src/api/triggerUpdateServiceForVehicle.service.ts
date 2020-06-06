@@ -22,6 +22,7 @@ import { VehicleUpdateDTO } from '../model/vehicleUpdateDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
+import { LocalStorageService, CryptoServiceService } from 'common-lib';
 
 
 @Injectable()
@@ -31,8 +32,11 @@ export class TriggerUpdateServiceForVehicleService {
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
-        basePath = 'http://52.172.191.50:9503/api';
+    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
+                private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
+        basePath = cryptoService.decryptData(localStorageService.getItem('config')).otaServiceBasePath;
+
+        // basePath = 'http://52.172.191.50:9503/api';
 
         if (basePath) {
             this.basePath = basePath;
