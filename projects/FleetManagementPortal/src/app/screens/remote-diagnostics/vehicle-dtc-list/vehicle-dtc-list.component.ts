@@ -5,6 +5,7 @@ import { Subscription } from 'rxjs';
 import { ErrorHandlingService, SnackBarService, TimeZoneService, Page } from 'common-lib';
 import { Router } from '@angular/router';
 import { MatProgressButtonOptions } from 'mat-progress-buttons';
+import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-vehicle-dtc-list',
@@ -33,6 +34,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   isRegionSelected = false;
   @ViewChild(DatatableComponent, { static: false }) table: DatatableComponent;
   @ViewChild('wrapper', { static: true }) wrapper: ElementRef;
+  @ViewChild('tooltip', { static: false }) tooltip: NgbTooltip;
   lastWrapperWidth = 0;
   resetDtcDto: ResetDtcDto;
   // Paginator Inputs
@@ -487,5 +489,9 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
         customClass: 'spinner-icon-svg'
       }
     };
+  }
+
+  toggleWithDtcId(tooltip, dtcId) {
+    tooltip.open({dtcId});
   }
 }
