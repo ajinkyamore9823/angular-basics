@@ -40,7 +40,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   // Paginator Inputs
   pageSizeOptions: number[] = [5, 10, 25, 50];
   spinnerButtonOptionsList: MatProgressButtonOptions[] = [];
-
+  dtcListByECUId: any = {};
   /**
    * Triggered resize event to fill the empty space on right side of table. i.e. resize table to take available space on sidebar toggle.
    */
@@ -158,6 +158,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
       this.temp = [...responseData]; // populated temp array for search functionality
       this.rows = responseData;
       this.registerSpinnerButton(this.rows); // register button animation for DTC reset buttons
+      console.log(this.dtcListByECUId);
     } else {
       this.rows = [];
       this.noVehiclesAvailable = true;
@@ -337,6 +338,18 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
    * Function called when dtc row is selected
    */
   onSelectDTC({ selected }) {
+    // console.log(selected);
+    // console.log(this.dtcListByECUId[selected[0].ecuId.ecuId]);
+    // this.selectedDTC = this.dtcListByECUId[selected[0].ecuId.ecuId];
+    selected.forEach((element, index) => {
+      if (element.ecuId.ecuId && this.dtcListByECUId[element.ecuId.ecuId]) {
+        // selected.splice(index, 1);
+        selected.push(...this.dtcListByECUId[element.ecuId.ecuId]);
+      }
+    });
+    selected = [...new Set(selected.map(a => a.dtcId))];
+    console.log(selected);
+
     this.selectedDTC.splice(0, this.selectedDTC.length);
     this.selectedDTC.push(...selected);
     this.selectedDTC = [...this.selectedDTC];
@@ -464,6 +477,14 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     rows.forEach((row) => {
       row.dtcList.forEach((dtcObj) => {
         this.setSpinnerButtonOptions(dtcObj.dtcId);
+        if (dtcObj.ecuId.ecuId) {
+          console.log(dtcObj.ecuId.ecuId);
+          if (dtcObj.ecuId.ecuId in this.dtcListByECUId) {
+            this.dtcListByECUId[dtcObj.ecuId.ecuId].push(dtcObj);
+          } else {
+            this.dtcListByECUId[dtcObj.ecuId.ecuId] = [dtcObj];
+          }
+        }
       });
     });
   }
