@@ -1,1 +1,37 @@
-<p>dashboard works!</p>
+<div fxLayout="row">
+    <div class="calendar-container">
+        <div class="calendar-header">
+            <span>Maintenance Forecast</span>
+        </div>
+        <div class="calendar-tabs">
+            <div class="tab-btns" [ngClass]="{'active-tab': selectedTab === 'day'}" (click)="tabChange('day')">
+                Day
+            </div>
+            <div class="tab-btns" [ngClass]="{'active-tab': selectedTab === 'week'}" (click)="tabChange('week')">
+                Week
+            </div>
+            <div class="tab-btns" [ngClass]="{'active-tab': selectedTab === 'month'}" (click)="tabChange('month')">
+                Month
+            </div>
+        </div>
+        <div id="my-calendar"></div>
+        <div class="calendar-legend">
+            <div class="legend-options">
+                <div class="legend-options-icon">
+                    <img src="assets/img/icon/maintenance.svg" alt="maintenance" style="width: 24px"/>
+                </div>
+                <div class="legend-options-text">Maintenance Due</div>
+                <div class="legend-options-count">
+                    <span class="count-circle">8</span>
+                </div>
+
+            </div>
+            <div class="legend-options">
+
+            </div>
+            <div class="legend-options">
+
+            </div>
+        </div>
+    </div>
+</div>
