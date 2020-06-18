@@ -171,7 +171,7 @@
         calendar_info_el.className = CLASS_CALENDAR_INFO;
 
         if (this.state.date_start) {
-            calendar_info_el.style.display = "block";
+            // calendar_info_el.style.display = "block";
         } else {
             calendar_info_el.style.display = "none";
         }
@@ -560,11 +560,11 @@
         this.elements.calendar_code.addEventListener('click',  function(ev){
             ev.preventDefault();
 
-            if (that.state.lock) {
+            /* if (that.state.lock) {
                 ev.stopImmediatePropagation();
 
                 that.removeLock();
-            }   
+            }  */  
         }, true);
     }
 
