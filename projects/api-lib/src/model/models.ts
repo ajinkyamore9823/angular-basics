@@ -45,3 +45,12 @@ export * from './statusUpdateDTO';
 export * from './updatePkgsDTO';
 export * from './resetDtcDto';
 export * from './resetVehicleDtc';
+export * from './componentServiceDTO';
+export * from './forecastCountDTO';
+export * from './forecastDTO';
+export * from './mapOfstringAndobject';
+export * from './servicerDTO';
+export * from './servicingInfoDTO';
+export * from './tblMaintenanceTypeMaster';
+export * from './tblServicing';
+

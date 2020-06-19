@@ -63,12 +63,14 @@
 
     margin-top: 15px;
 
+    overflow-y: auto;
+    max-height: 150px;
+
 }
 .legend-options {
     height: 40px;
     width: calc(50% - 10px);
     border-radius: 4px;
-    border-left: 10px solid #DE350B; 
     background-color: #F0F0F0;
 
     margin-right: 10px;
@@ -77,6 +79,15 @@
     display: flex;
     flex-direction: row;
     align-items: center;
+  }
+  .border-red {
+    border-left: 10px solid #DE350B; 
+  }
+  .border-yellow {
+    border-left: 10px solid #FBAD13; 
+  }
+  .border-blue {
+    border-left: 10px solid #3F51B5; 
   }
   .legend-options-icon {
     width: 25%;
@@ -90,6 +101,7 @@
     font-size: 13px;
     letter-spacing: 0;
     line-height: 14px;
+    overflow-wrap: anywhere;
   }
   .legend-options-count {
     width: 25%;

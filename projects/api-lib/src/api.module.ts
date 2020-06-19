@@ -17,6 +17,7 @@ import { TriggerUpdateServiceForVehicleService } from './api/triggerUpdateServic
 import { PackageUpdateListServiceForVehicleService } from './api/packageUpdateListServiceForVehicle.service';
 import { CurrentStatusOfUpdateForVehicleService } from './api/currentStatusOfUpdateForVehicle.service';
 import { CheckPackageUpdateServiceForVehicleService } from './api/checkPackageUpdateServiceForVehicle.service';
+import { MaintenanceForecastResourceService } from './api/maintenanceForecastResource.service';
 
 @NgModule({
   imports:      [],
@@ -37,7 +38,8 @@ import { CheckPackageUpdateServiceForVehicleService } from './api/checkPackageUp
     PackageUpdateListServiceForVehicleService,
     CurrentStatusOfUpdateForVehicleService,
     CheckPackageUpdateServiceForVehicleService,
-    ParameterValueControllerService ]
+    ParameterValueControllerService,
+    MaintenanceForecastResourceService ]
 })
 export class ApiModule {
     public static forRoot(configurationFactory: () => Configuration): ModuleWithProviders {

@@ -1,4 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { MaintenanceForecastResourceService } from 'api-lib';
 declare let TavoCalendar;
 @Component({
   selector: 'app-dashboard',
@@ -11,44 +12,88 @@ export class DashboardComponent implements OnInit {
   myCalendar: any;
   dateToday: any;
   dateTodayRaw: Date;
+  document: HTMLElement;
+  monthFocused: number;
+  yearFocused: number;
 
-  constructor() { }
+  maintenanceForecastData: any = {
+    componentsWithCount: {
 
-  // @ViewChild('myCalendar', {static: false}) calendarElement;
+    },
+    datesWIthCount: [
+      {
+        '2020-6-10': 2,
+        '2020-6-14': 1,
+        '2020-6-19': 1
+      }
+    ],
+    maintenanceDue: 0,
+    maintenanceOverDue: 0
+  };
+
+  demoData = {
+    "componentsWithCount": {
+      "oil_change": 2,
+      "tyre_inspection": 1,
+      "brake_repair": 2
+    },
+    "datesWIthCount": [
+      {
+        "2020-6-10": 2,
+        "2020-6-14": 1,
+        "2020-6-19": 1
+      }
+    ],
+    "maintenanceDue": 4,
+    "maintenanceOverDue": 1
+  };
+  componentKeys: any;
+  componentData = {
+    oil_change: {
+      name: 'Oil Change',
+      icon_name: 'oilChange'
+    },
+    tyre_inspection: {
+      name: 'Tyre Inspection',
+      icon_name: 'tyreInspection'
+    },
+    brake_repair: {
+      name: 'Brake Repair',
+      icon_name: 'brakeInspection'
+    }
+  };
+
+  constructor(private maintenanceForecastResourceService: MaintenanceForecastResourceService) { }
 
   ngOnInit() {
     this.dateTodayRaw = new Date();
     this.dateToday = this.changeToDateString(this.dateTodayRaw);
-    this.myCalendar = new TavoCalendar('#my-calendar', {
-      //date: "2020-06-15",
-      selected: ['2020-06-19', '2020-06-20'],
-      highlight: ['2020-06-16', '2020-06-17'],
-      blacklist: ['2020-06-22'],
-      past_select: true
-    });
+    this.monthFocused = this.dateTodayRaw.getMonth();
+    this.yearFocused = this.dateTodayRaw.getFullYear();
+
+    this.loadInitalCalendar();
+
     let calendar_el = document.querySelector('#my-calendar');
 
-    
     calendar_el.addEventListener('calendar-select', (ev) => {
-        // const range = my_calendar.getRange();
-      console.log('event', ev);
-      document.getElementById('my-calendar').innerHTML = '';
+      console.log('select event', this.myCalendar.getSelected());
+      const date = this.myCalendar.getSelected();
+      if (this.selectedTab === 'day') {
+        this.loadDayView(date);
+      }
+    });
+    calendar_el.addEventListener('calendar-range', (ev) => {
+      // const range = my_calendar.getRange();
+      console.log('range event', this.myCalendar.getStartDate());
+      const date = this.myCalendar.getStartDate();
+      this.loadWeekView(new Date(date));
 
-      console.log('selected', this.myCalendar.getSelected());
-      const dateSelected = this.myCalendar.getSelected();
-      const dateStart = this.getDateStart(new Date(dateSelected));
-      const dateEnd = this.getEndDate(new Date(dateSelected));
-      this.myCalendar = new TavoCalendar('#my-calendar', {
-        //date: "2020-06-15",
-       // selected: [this.dateToday],
-        date_start: dateStart,
-        date_end: dateEnd,
-        highlight: ['2020-06-16'],
-        past_select: true,
-        // range_select: true
-      });
-        // console.log('Start', range.start);
-        // console.log('End', range.end);
+    });
+    calendar_el.addEventListener('calendar-change', (ev) => {
+      console.log(this.myCalendar.getFocusMonth());
+      const month = this.myCalendar.getFocusMonth();
+      const year = this.myCalendar.getFocusYear();
+      this.loadMonthView(year, month - 1);
     });
 
   }
@@ -57,43 +102,143 @@ export class DashboardComponent implements OnInit {
     document.getElementById('my-calendar').innerHTML = '';
     this.selectedTab = selectedTab;
     if (selectedTab === 'day') {
-      console.log(this.dateToday);
-
-      // this.myCalendar.setSelected([this.dateToday]);
-      this.myCalendar = new TavoCalendar('#my-calendar', {
-        //date: "2020-06-15",
-        selected: [this.dateToday],
-        highlight: ['2020-06-16'],
-        blacklist: ['2020-06-23'],
-        past_select: true,
-        range_select: true
-      });
+      this.loadDayView(this.dateToday);
     } else if (selectedTab === 'week') {
-      const dateStart = this.getDateStart(this.dateTodayRaw);
-      const dateEnd = this.getEndDate(this.dateTodayRaw);
+      this.loadWeekView(this.dateTodayRaw);
+
+    } else if (selectedTab === 'month') {
+      const month = this.myCalendar.getFocusMonth();
+      const year = this.myCalendar.getFocusYear();
+      // this.loadMonthView(year, month - 1);
+      this.loadMonthView(this.yearFocused, this.monthFocused);
+      console.log('focus month', Number(this.myCalendar.getFocusMonth()));
+    }
+  }
+
+
+  /**
+   * Loads inital calendar
+   */
+  loadInitalCalendar() {
+    if (this.selectedTab === 'month') {
+      this.loadMonthView(this.yearFocused, this.monthFocused);
+    } else if (this.selectedTab === 'week') {
+      this.loadWeekView(this.dateTodayRaw);
+    } else if (this.selectedTab === 'day') {
+      this.loadDayView(this.dateToday);
+    }
+
+  }
+
+
+  /**
+   * Loads month view
+   * @param year year to be focussed
+   * @param month month to be focussed
+   */
+  loadMonthView(year, month) {
+    const monthStartDate = new Date(Number(year), Number(month), 1);
+    const monthEndDate = new Date(Number(year), Number(month) + 1, 0);
+    console.log('month start', monthStartDate);
+    console.log('month end', monthEndDate);
+    this.getForecastData(monthStartDate, monthEndDate).then((response) => {
+      document.getElementById('my-calendar').innerHTML = '';
+      console.log('response', response);
       this.myCalendar = new TavoCalendar('#my-calendar', {
-        //date: "2020-06-15",
-       // selected: [this.dateToday],
+        date: [this.changeToDateString(monthStartDate)],
+        selected: [this.dateToday],
+        highlight: ['2020-06-16', '2020-06-17'],
+        past_select: true,
+        highlight_sunday: false,
+        frozen: true
+      });
+    });
+  }
+
+
+  /**
+   * Loads week view
+   * @param dateToday date for which the week needs to be focussed
+   */
+  loadWeekView(dateToday) {
+    const dateStart = this.getDateStartWeek(dateToday);
+    const dateEnd = this.getEndDateWeek(dateToday);
+    this.getForecastData(dateStart, dateEnd).then((response) => {
+      document.getElementById('my-calendar').innerHTML = '';
+      console.log('response', response);
+      this.myCalendar = new TavoCalendar('#my-calendar', {
+        // date: "2020-06-15",
         date_start: dateStart,
         date_end: dateEnd,
         highlight: ['2020-06-16'],
         past_select: true,
-        // range_select: true
+        highlight_sunday: false,
+        week_view: true
       });
-    } else if (selectedTab === 'month') {
+    });
+
+  }
+
+
+  /**
+   * Loads day view
+   * @param dateSelected selected day
+   */
+  loadDayView(dateSelected) {
+
+    this.getForecastData(dateSelected, dateSelected).then((response) => {
+      document.getElementById('my-calendar').innerHTML = '';
+      console.log('response', response);
       this.myCalendar = new TavoCalendar('#my-calendar', {
-        //date: "2020-06-15",
-        selected: [this.dateToday],
-        highlight: ['2020-06-16', '2020-06-17'],
+        // date: "2020-06-15",
+        selected: [dateSelected],
+        highlight: ['2020-06-16'],
         past_select: true,
-        frozen: true
+        highlight_sunday: false,
+        range_select: false
       });
+    });
+  }
+
+  /**
+   * Gets forecast data
+   * @param fromDate start date
+   * @param toDate end date
+   */
+  getForecastData(fromDate, toDate) {
+    return new Promise(resolve => {
+      /*       this.maintenanceForecastResourceService.getForecastCountUsingGET(fromDate, toDate).subscribe((response) => {
+              console.log('response', response);
+              this.maintenanceForecastData = response;
+              resolve(response);
+            }); */
+      this.maintenanceForecastData = this.demoData;
+      this.setLegendsData();
+      resolve(this.demoData);
+    });
+  }
+
+  setLegendsData() {
+    this.componentKeys = Object.keys(this.maintenanceForecastData.componentsWithCount);
+    console.log('keys', this.componentKeys);
+  }
+
+  componentKeyNameMapper(key) {
+    if (this.componentData.hasOwnProperty(key)) {
+      return this.componentData[key];
+    } else {
+      return {name: key, icon_name: 'maintenance'};
     }
   }
 
-  getDateStart(dateToday: Date) {
+  /**
+   * Gets date start week
+   * @param dateToday date for which weekdays needs to be calculated
+   * @returns  first day of week
+   */
+  getDateStartWeek(dateToday: Date) {
     console.log(dateToday.getDate());
-    let d = dateToday;
+    const d = dateToday;
     const day = dateToday.getDay();
     let daysReduced = day;
     if (dateToday.getDate() < 7) {
@@ -104,10 +249,16 @@ export class DashboardComponent implements OnInit {
     return this.changeToDateString(d);
   }
 
-  getEndDate(dateToday: Date) {
-    let d = dateToday;
+
+  /**
+   * Gets end date week
+   * @param dateToday date for which weekdays needs to be calculated
+   * @returns  last day of week
+   */
+  getEndDateWeek(dateToday: Date) {
+    const d = dateToday;
     const day = dateToday.getDay();
-    let daysAdded = 6 - day;
+    const daysAdded = 6 - day;
 
     d.setDate(d.getDate() + daysAdded);
     console.log(d);
@@ -115,7 +266,7 @@ export class DashboardComponent implements OnInit {
   }
 
   changeToDateString(rawDate: Date) {
-    let mon = rawDate.getMonth() + 1;
+    const mon = rawDate.getMonth() + 1;
     let month = '';
     if (mon < 10) {
       month = '0' + mon;

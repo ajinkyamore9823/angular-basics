@@ -92,7 +92,8 @@
         past_select: false,
         frozen: false,
         highlight_sunday: true,
-        highlight_saturday: false
+        highlight_saturday: false,
+        week_view: false
     }
 
     var TavoCalendar = function(container_q, user_options) {
@@ -410,13 +411,57 @@
         this.elements.calendar_nav_next = calendar_nav_next_el;
     }
 
+
+    TavoCalendar.prototype.getDateStart = function(dateToday) {
+        let d = dateToday;
+        const day = dateToday.getDay();
+        let daysReduced = day;
+        if (dateToday.getDate() < 7) {
+          daysReduced = dateToday.getDate() - 1;
+        }
+        d.setDate(d.getDate() - daysReduced);
+        return this.changeToDateString(d);
+      }
+    
+      TavoCalendar.prototype.getDateEnd = function(dateToday) {
+        let d = dateToday;
+        const day = dateToday.getDay();
+        let daysAdded = 6 - day;
+    
+        d.setDate(d.getDate() + daysAdded);
+        return this.changeToDateString(d);
+      }
+    
+      TavoCalendar.prototype.changeToDateString = function(rawDate) {
+        let mon = rawDate.getMonth() + 1;
+        let month = '';
+        if (mon < 10) {
+          month = '0' + mon;
+        } else {
+          month = '' + mon;
+        }
+        return rawDate.getFullYear() + '-' + month + '-' + rawDate.getDate();
+      }
+
     TavoCalendar.prototype.dayClick = function(date, day_el) {
         if (this.config.frozen) return;
 
         //Day lock
         if (day_el.classList.contains(CLASS_CALENDAR_DAY_LOCK)) return;
 
-        if (this.config.range_select) {
+        if (this.config.week_view) {
+            this.state.date_start = null;
+            this.state.date_end = null;
+            const dateStart = this.getDateStart(new Date(date));
+            const dateEnd = this.getDateEnd(new Date(date));
+            this.state.date_start = dateStart;
+            this.state.date_end = dateEnd;
+
+            this.elements.wrapper.dispatchEvent(new Event('calendar-range'))
+
+
+        }
+        else if (this.config.range_select) {
             if ((!this.state.date_start && !this.state.date_end) || (this.state.date_start && this.state.date_end)) {
                 this.state.date_start = date;
                 this.state.date_end = null;

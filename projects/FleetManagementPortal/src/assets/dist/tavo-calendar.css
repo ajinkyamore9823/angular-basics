@@ -94,7 +94,8 @@
     .tavo-calendar__day span:hover {
       background-color: lightblue; }
   .tavo-calendar__day_highlight {
-    color: red !important; }
+    /* color: red !important;  */
+  }
     .tavo-calendar__day_highlight::after {
       content: '';
       background: #f00;
