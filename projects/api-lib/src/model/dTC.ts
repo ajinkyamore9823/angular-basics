@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 import { ECU } from './eCU';
+import { Status } from './status';
 import { Timestamp } from './timestamp';
 
 
@@ -27,6 +28,7 @@ export interface DTC {
     isDirty?: boolean;
     lastTimestamp?: Timestamp;
     ocuranceCount?: number;
+    statusId?: Status;
     tiMessage?: string;
     troubleCode?: string;
     updatedAt?: Timestamp;

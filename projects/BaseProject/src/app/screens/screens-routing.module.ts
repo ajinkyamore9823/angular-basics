@@ -18,30 +18,19 @@ const routes: Routes = [
 
     children: [
       {
-        path: 'device-management',
-        loadChildren: () => import('./device-management/device-management.module').then(m => m.DeviceManagementModule),
+        path: 'dashboard',
+        loadChildren: () => import('./dashboard/dashboard.module').then(m => m.DashboardModule),
         data: {
-          breadcrumb : 'Device Management',
-          subTitle: 'Device Management',
-          permissions: {
-            only: AccessControlService.rolesAccessForScreen('deviceManagement')
-          }
+          breadcrumb : 'Dashboard',
+          subTitle: 'Dashboard',
+          // permissions: {
+          //   only: AccessControlService.rolesAccessForScreen('deviceManagement')
+          // }
         },
       },
       {
-        path: 'remote-diagnostic',
-        loadChildren: () => import('./remote-diagnostics/remote-diagnostics.module').then(m => m.RemoteDiagnosticsModule),
-        data: {
-          breadcrumb : 'Remote Diagnostics',
-          subTitle: 'Remote Diagnostics',
-          permissions: {
-            only: AccessControlService.rolesAccessForScreen('remoteDiagnostics')
-          }
-        }
-      },
-      {
         path: '',
-        redirectTo: 'device-management',
+        redirectTo: 'dashboard',
         pathMatch: 'full'
       },
     ]
@@ -51,8 +40,6 @@ const routes: Routes = [
     redirectTo: 'screens',
     pathMatch: 'full'
   }
-
-
 ];
 
 @NgModule({

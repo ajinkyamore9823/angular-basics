@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { formatDate } from '@angular/common';
 
 @Injectable({
   providedIn: 'root'
@@ -29,7 +30,8 @@ export class TimeZoneService {
       const intermediateFormatedTime = new Date(DateUTC);
 
 
-      const finalFormatedTime = intermediateFormatedTime.getDate() + ' ' + intermediateFormatedTime.getMonth() + ' ' + intermediateFormatedTime.toLocaleTimeString();
+      const finalFormatedTime = formatDate(intermediateFormatedTime, 'dd/MM/yyyy HH:mm:ss', 'en-US');
+
 
       return finalFormatedTime;
     } else {

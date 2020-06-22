@@ -321,8 +321,31 @@ table.dataTable {
 
 // ngx datatable css starts here
 
+.ngx-datatable.material {
+    box-shadow: none !important;
+}
+
+.datatable-body-row, .datatable-row-center, .datatable-header-inner {
+    width: 100% !important;
+}
+
+.datatable-row-wrapper {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+}
+#dtc-table .datatable-row-wrapper {
+    padding-left: inherit !important;
+    padding-right: inherit !important;
+}
+
 .datatable-header {
     border-bottom: none !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+}
+#dtc-table .datatable-header {
+    padding-left: inherit !important;
+    padding-right: inherit !important;
 }
 
 #dtc-table .datatable-header-cell {
@@ -349,12 +372,14 @@ table.dataTable {
     border-right: none;
 }
 
-.datatable-body-cell:first-child {
+.datatable-body-cell:first-child, .datatable-header-cell:first-child {
     padding-right: 25px !important;
+    padding-left: 12px !important;
 }
 
-#dtc-table .datatable-body-cell:first-child {
+#dtc-table .datatable-body-cell:first-child, #dtc-table .datatable-header-cell:first-child {
     padding-right: 19px !important;
+    padding-left: 5px !important;
 }
 
 .datatable-body-row.active .datatable-row-group {
@@ -377,6 +402,27 @@ datatable-scroller {
     width: 100% !important;
 }
 
-.panel-border {
-    border: 1px solid var(--primary-dark);
+@media screen and (max-width: 800px) {
+    .desktop-hidden {
+        display: initial !important;
+    }
+    .mobile-hidden {
+        display: none !important;
+    }
+    .responsive-column-width {
+        width: auto !important;
+        border-right: none !important;
+    }
+}
+@media screen and (min-width: 800px) {
+    .desktop-hidden {
+      display: none !important;
+    }
+    .mobile-hidden {
+      display: initial !important;
+    }
+}
+
+.responsive-btn {
+    padding-left: 5px !important;
 }

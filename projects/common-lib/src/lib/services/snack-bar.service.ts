@@ -13,7 +13,7 @@ export class SnackBarService {
    * @param msg string containing message to be displayed
    * @param msgType string containing the type of message
    */
-  openSnackBar(msg, msgType) {
+  openSnackBar(msg, msgType: 'success' | 'warning' | 'error') {
     let panelClassValue = '';
     if (msgType === 'success') {
       panelClassValue = 'snackbar-success';

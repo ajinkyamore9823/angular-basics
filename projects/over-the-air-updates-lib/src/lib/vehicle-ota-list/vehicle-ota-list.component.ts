@@ -1,0 +1,189 @@
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { VehiclesUpdateDataService, TriggerUpdateServiceForVehicleService, StatusUpdateDTO, CurrentStatusOfUpdateForVehicleService, CheckPackageUpdateServiceForVehicleService } from 'api-lib';
+import { SnackBarService } from 'common-lib';
+import { Router } from '@angular/router';
+import { PageEvent } from '@angular/material';
+import { Subscription } from 'rxjs';
+
+@Component({
+  selector: 'app-vehicle-ota-list',
+  templateUrl: './vehicle-ota-list.component.html',
+  styleUrls: ['./vehicle-ota-list.component.scss']
+})
+export class VehicleOtaListComponent implements OnInit, OnDestroy {
+  public vehicle: any;
+  public popupVehicleIndex: number;
+  public vehicleList: any;
+  infoCardOpen = false;
+  panelOpenState;
+  public isLoading = [];
+  public initialStatus = 'Update Not Triggered';
+  public intermediateState = [
+    'Update Not Started',
+    'User Accepted Download',
+    'User Accepted Update',
+    'Invalid Update Package',
+    'Invalid Manifest',
+    'DD Schema Mismatch',
+    'Update Package Missing',
+    'ECU Inital Check Started',
+    'ECU Inital Check Completed',
+    'ECU Flashing Started',
+    'ECU Flashing Completed'
+  ];
+  public successStates = [
+    'Update Successful'
+  ];
+  public failedStates = [
+    'Update Failed',
+    'Update Cancelled',
+    'User Cancelled Update'
+  ]
+  vehicleupdating: boolean;
+  infocardVehicle: any;
+  onCurrentPage = true;
+
+   // MatPaginator Inputs
+   length = 10;
+   pageSize = 4;
+   pageSizeOptions: number[] = [4, 8, 12];
+  pageIndex = 0;
+  totalPages: number = 0;
+  currentPage: any = 0;
+  getVehicleStatusSubscription: Subscription;
+ 
+  constructor(
+    public router: Router,
+    private snackBarService: SnackBarService,
+    private vehiclesUpdateDataService: VehiclesUpdateDataService,
+    private triggerUpdateServiceForVehicleService: TriggerUpdateServiceForVehicleService,
+    private currentStatusOfUpdateForVehicleService: CurrentStatusOfUpdateForVehicleService,
+    private checkPackageUpdateServiceForVehicleService: CheckPackageUpdateServiceForVehicleService
+  ) { }
+
+  ngOnInit() {
+    this.getVehiclesWithUpdatesAvailable();
+  }
+
+
+  /**
+   * Get list of Vehicles for which Updates are Available
+   */
+  getVehiclesWithUpdatesAvailable() {
+    this.vehiclesUpdateDataService.getAllVehicleUpdates(this.pageIndex, this.pageSize, ['asc'], 'response').subscribe((response) => {
+      console.log('response headers', response.headers.get('X-Total-Count'));
+      this.length = Number(response.headers.get('X-Total-Count'));
+      this.vehicleList = response.body;
+      this.checkUpdateStatus();
+    },
+      (error) => {
+        console.log('error', error);
+      });
+  }
+
+  updatePackage(vehicle) {
+    this.isLoading[vehicle.vehicle_id] = true;
+    const body: any = {
+      package_id: vehicle.package_id,
+      registration_no: vehicle.registration_no,
+      status: 'UPDATE_NOT_STARTED',
+      vehicle_id: vehicle.vehicle_id,
+      vin: vehicle.vin
+    };
+
+    this.triggerUpdateServiceForVehicleService.changeUpdateStatus(body).subscribe((response: any) => {
+      this.isLoading[vehicle.vehicle_id] = false;
+      if (response.otaUpdateStatus === true) {
+        const index = this.vehicleList.findIndex(x => x.vehicle_id === vehicle.vehicle_id);
+        this.isLoading[vehicle.vehicle_id] = true;
+        this.getVehicleUpdateStatus(index);
+      } else {
+        this.snackBarService.openSnackBar('Unknown Error!', 'error');
+      }
+    },
+      (error) => {
+        console.log('error', error);
+        this.isLoading[vehicle.vehicle_id] = false;
+        this.snackBarService.openSnackBar('Unknown Error!', 'error');
+      });
+  }
+
+  checkUpdateStatus() {
+    this.vehicleList.forEach((vehicle, index) => {
+      if (vehicle.update_status !== this.initialStatus) {
+        this.getVehicleUpdateStatus(index);
+      }
+    });
+  }
+
+  getVehicleUpdateStatus(index) {
+    setTimeout(() => {
+      const vehicle = this.vehicleList[index];
+      if (vehicle) {
+        this.getVehicleStatusSubscription = this.currentStatusOfUpdateForVehicleService.getUpdateStatus(vehicle.vehicle_id, 'vehicle_id').subscribe((response: any) => {
+          this.isLoading[this.vehicleList[index].vehicle_id] = false;
+          this.vehicleList[index].version = response.version;
+          this.vehicleList[index].status_history = response.status_history;
+          this.vehicleList[index].update_status = response.update_status;
+          if (this.intermediateState.includes(response.update_status) && this.onCurrentPage) {
+            this.getVehicleUpdateStatus(index);
+          }
+        });
+      }
+    }, 5000);
+  }
+
+  updateInfo(vehicle) {
+    console.log('history', this.vehicleList[this.popupVehicleIndex]);
+    this.checkPackageUpdateServiceForVehicleService.getAllUpdatePkg(vehicle.vehicle_id, 'vehicle_id').subscribe((response: any) => {
+      if (response) {
+        const time = response.last_package.status_on.toString().split('T');
+        response.last_package.status_on = time[0] + ' ' + time[1].substring(0, time[1].length - 1);
+        this.infocardVehicle = response;
+
+        if (vehicle.update_status === this.initialStatus) {
+          this.vehicleupdating = false;
+        } else {
+          this.vehicleupdating = true;
+        }
+        const index = this.vehicleList.findIndex(x => x.vehicle_id === vehicle.vehicle_id);
+        this.popupVehicleIndex = index;
+
+        this.infoCardOpen = true;
+      } else {
+        this.snackBarService.openSnackBar('No Data Available!', 'error');
+      }
+
+    },
+    (error) => {
+      console.log('error', error);
+      this.snackBarService.openSnackBar('Unknown Error!', 'error');
+    });
+  }
+
+  navigateToMaps(vehicle) {
+    const vehicleIds = JSON.stringify([vehicle.vehicle_id.toString()]);
+    const regNos = JSON.stringify([vehicle.registration_no.toString()]);
+    this.router.navigate(['screens/ota-updates/vehicle-tracking'], { queryParams: { vehicleIds, regNos } });
+  }
+
+  closePopup() {
+    this.infoCardOpen = false;
+  }
+
+  pageEvent(event) {
+    this.pageIndex = event.pageIndex;
+    this.pageSize = event.pageSize;
+    this.getVehiclesWithUpdatesAvailable();
+    this.totalPages = event.length / event.pageSize;
+    this.currentPage = event.pageIndex + 1;
+  }
+
+  ngOnDestroy() {
+    this.onCurrentPage = false;
+    if (this.getVehicleStatusSubscription) {
+      this.getVehicleStatusSubscription.unsubscribe();
+    }
+  }
+
+}

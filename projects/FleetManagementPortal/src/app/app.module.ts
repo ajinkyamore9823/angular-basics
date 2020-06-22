@@ -1,0 +1,83 @@
+import { Configuration, ConfigurationParameters, BASE_PATH } from 'api-lib';
+import { BrowserModule } from '@angular/platform-browser';
+import { NgModule, APP_INITIALIZER } from '@angular/core';
+import { FlexLayoutModule } from '@angular/flex-layout';
+import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
+import { HttpClient, HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+import { LocationStrategy, HashLocationStrategy } from '@angular/common';
+import { AppRoutingModule } from './app-routing.module';
+import { AppComponent } from './app.component';
+import { LayoutModule } from './layout/layout.module';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { SharedMaterialLibModule } from 'shared-material-lib';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { AuthScreensModule } from 'authentication-lib';
+import { CommonLibModule, RouterEventsService } from 'common-lib';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ApiModule } from 'api-lib';
+import { environment } from '../environments/environment';
+import { ApplicationInterceptor } from './interceptors/application-interceptor.service';
+import { NgxPermissionsModule } from 'ngx-permissions';
+import { AccessControlModule } from 'access-control-lib';
+
+import 'hammerjs';
+import { AppConfig, InitConfig } from './AppConfig';
+
+// export function translatePartialLoader(http: HttpClient) {
+//   return new TranslateHttpLoader(http, 'assets/i18n/', `.json`);
+// }
+
+export function apiConfigFactory(): Configuration {
+   /*  setting authorization key's value null here as it will be set from interceptor while
+    making api calls */
+  const params: ConfigurationParameters = {
+    apiKeys: {
+      Authorization: null
+    }
+  };
+  return new Configuration(params);
+}
+
+
+@NgModule({
+  declarations: [
+    AppComponent
+  ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    AuthScreensModule,
+    LayoutModule,
+    BrowserAnimationsModule,
+    SharedMaterialLibModule,
+    HttpClientModule,
+    CommonLibModule,
+    FlexLayoutModule,
+    FormsModule,
+    ReactiveFormsModule,
+    ApiModule.forRoot(apiConfigFactory),
+    // TranslateModule.forRoot({
+    //   loader: {
+    //     provide: TranslateLoader,
+    //     useFactory: translatePartialLoader,
+    //     deps: [HttpClient]
+    //   }
+    // }),
+    NgxPermissionsModule.forRoot(),
+    AccessControlModule
+  ],
+  providers: [
+    {
+      provide: APP_INITIALIZER,
+      useFactory: InitConfig,
+      deps: [AppConfig],
+      multi: true
+    },
+    { provide: LocationStrategy, useClass: HashLocationStrategy },
+    { provide: HTTP_INTERCEPTORS, useClass: ApplicationInterceptor, multi: true },
+    { provide: BASE_PATH, useValue: environment.baseUrl},
+      RouterEventsService
+     ],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }
