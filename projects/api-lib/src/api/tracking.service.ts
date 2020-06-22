@@ -35,8 +35,8 @@ export class TrackingService {
 
     constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
                 private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
-        // basePath = cryptoService.decryptData(localStorageService.getItem('config')).trackingServiceBasePath;
-        basePath = 'http://52.140.99.42:5001';
+        basePath = cryptoService.decryptData(localStorageService.getItem('config')).trackingServiceBasePath;
+        // basePath = 'http://52.140.99.42:5001';
 
         if (basePath) {
             this.basePath = basePath;

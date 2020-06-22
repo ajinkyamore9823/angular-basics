@@ -20,7 +20,7 @@ export class ErrorHandlingService {
         this.snackBarService.openSnackBar('Invalid request ', 'error');
       }
     } else if (errorCode === 401) {
-      this.snackBarService.openSnackBar('The user is not logged in ', 'error');
+      // this.snackBarService.openSnackBar('The user is not logged in ', 'error');
     } else if (errorCode === 402) {
       this.snackBarService.openSnackBar('Error occured ', 'error');
     } else if (errorCode === 403) {

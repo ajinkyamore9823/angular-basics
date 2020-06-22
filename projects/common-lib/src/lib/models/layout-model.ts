@@ -11,3 +11,10 @@ export interface TopMenuItem {
     name: string;
     disabled: boolean;
 }
+
+export interface TabLink {
+    label: string;
+    path: string;
+    permission?: string;
+    disabled?: boolean;
+}

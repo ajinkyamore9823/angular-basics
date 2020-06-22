@@ -45,6 +45,10 @@
     content: "\e911";
   }
 
+  .icon-ota-updates:before {
+    content: "\e90b";
+  }
+
   .icon-userprofile:before {
     content: "\e92c";
   }
@@ -65,6 +69,14 @@
     content: "\e902";
   }
 
+  .icon-activate:before {
+    content: "\e900";
+  }
+
+  .icon-radio:before {
+    content: "\e91c";
+  }
+
   .icon-trash:before {
     content: "\e925";
   }
@@ -74,6 +86,25 @@
   }
   .icon-remove:before {
     content: "\e91e";
+  }
+  .icon-cross:before {
+    content: "\e90f";
+  }
+
+  .icon-first:before {
+    content: "\e913";
+  }
+
+  .icon-last:before {
+    content: "\e916";
+  }
+
+  .icon-arrowleft:before {
+    content: "\e904";
+  }
+
+  .icon-arrowright:before {
+    content: "\e905";
   }
 
   // [class*=' datatable-icon-down']:before {

@@ -9,7 +9,7 @@
     "lint": "ng lint",
     "e2e": "ng e2e",
     "build-libs": "ng build SharedMaterialLib &&  ng build CommonLib  && ng build ApiLib && ng build AuthenticationLib && ng build AccessControlLib",
-    "build-project": "ng build BaseProject --prod --aot --buildOptimizer"
+    "build-project": "ng build FleetManagementPortal --prod --aot --buildOptimizer"
   },
   "private": true,
   "dependencies": {
@@ -28,6 +28,7 @@
     "@angular/router": "~8.1.1",
     "@aws-amplify/auth": "^1.5.0",
     "@aws-amplify/core": "^1.2.4",
+    "@ng-bootstrap/ng-bootstrap": "^5.3.1",
     "@ngx-gallery/core": "^4.0.3",
     "@ngx-translate/core": "^11.0.1",
     "@ngx-translate/http-loader": "^4.0.0",
@@ -48,6 +49,7 @@
     "http-server": "^0.12.1",
     "install": "^0.13.0",
     "jquery": "^3.4.1",
+    "mat-progress-buttons": "^9.1.1",
     "moment": "^2.24.0",
     "ngx-avatar": "^3.7.0",
     "ngx-bootstrap": "^5.1.1",

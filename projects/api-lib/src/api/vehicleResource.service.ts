@@ -35,8 +35,8 @@ export class VehicleResourceService {
 
     constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
                 private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
-        // basePath = cryptoService.decryptData(localStorageService.getItem('config')).vehicleServiceBasePath;
-        basePath = 'http://52.140.99.42:8088';
+        basePath = cryptoService.decryptData(localStorageService.getItem('config')).vehicleServiceBasePath;
+        // basePath = 'http://52.140.99.42:8088';
 
         if (basePath) {
             this.basePath = basePath;

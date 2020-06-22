@@ -325,7 +325,291 @@
           }
         }
       }
+    },
+    "FleetManagementPortal": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "projects/FleetManagementPortal",
+      "sourceRoot": "projects/FleetManagementPortal/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "dist/FleetManagementPortal",
+            "index": "projects/FleetManagementPortal/src/index.html",
+            "main": "projects/FleetManagementPortal/src/main.ts",
+            "polyfills": "projects/FleetManagementPortal/src/polyfills.ts",
+            "tsConfig": "projects/FleetManagementPortal/tsconfig.app.json",
+            "aot": false,
+            "assets": [
+              "projects/FleetManagementPortal/src/favicon.ico",
+              "projects/FleetManagementPortal/src/assets"
+            ],
+            "styles": [
+              "projects/FleetManagementPortal/src/styles.scss",
+              "projects/FleetManagementPortal/src/theme.scss",
+              "node_modules/font-awesome/css/font-awesome.css",
+              "node_modules/bootstrap/dist/css/bootstrap.min.css",
+              "node_modules/datatables.net-dt/css/jquery.dataTables.min.css",
+              "node_modules/datatables.net-responsive-dt/css/responsive.dataTables.css",
+              "node_modules/azure-maps-control/dist/atlas.min.css"
+            ],
+            "scripts": [
+              "node_modules/jquery/dist/jquery.js",
+              "node_modules/datatables.net/js/jquery.dataTables.js",
+              "node_modules/datatables.net-responsive/js/dataTables.responsive.js",
+              "projects/FleetManagementPortal/src/assets/js/highstocks.js",
+              "node_modules/azure-maps-control/dist/atlas.min.js"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "fileReplacements": [
+                {
+                  "replace": "projects/FleetManagementPortal/src/environments/environment.ts",
+                  "with": "projects/FleetManagementPortal/src/environments/environment.prod.ts"
+                }
+              ],
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": false,
+              "aot": true,
+              "extractLicenses": true,
+              "vendorChunk": false,
+              "buildOptimizer": true,
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "2mb",
+                  "maximumError": "5mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "6kb",
+                  "maximumError": "10kb"
+                }
+              ]
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "FleetManagementPortal:build"
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "FleetManagementPortal:build:production"
+            }
+          }
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "browserTarget": "FleetManagementPortal:build"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/FleetManagementPortal/src/test.ts",
+            "polyfills": "projects/FleetManagementPortal/src/polyfills.ts",
+            "tsConfig": "projects/FleetManagementPortal/tsconfig.spec.json",
+            "karmaConfig": "projects/FleetManagementPortal/karma.conf.js",
+            "assets": [
+              "projects/FleetManagementPortal/src/favicon.ico",
+              "projects/FleetManagementPortal/src/assets"
+            ],
+            "styles": [
+              "projects/FleetManagementPortal/src/styles.scss",
+              "projects/FleetManagementPortal/src/theme.scss",
+              "node_modules/font-awesome/css/font-awesome.css",
+              "node_modules/bootstrap/dist/css/bootstrap.min.css",
+              "node_modules/datatables.net-dt/css/jquery.dataTables.min.css",
+              "node_modules/datatables.net-responsive-dt/css/responsive.dataTables.css"
+            ],
+            "scripts": [
+              "node_modules/jquery/dist/jquery.js",
+              "node_modules/datatables.net/js/jquery.dataTables.js",
+              "node_modules/datatables.net-responsive/js/dataTables.responsive.js",
+              "projects/FleetManagementPortal/src/assets/js/highstocks.js"
+            ]
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/FleetManagementPortal/tsconfig.app.json",
+              "projects/FleetManagementPortal/tsconfig.spec.json",
+              "projects/FleetManagementPortal/e2e/tsconfig.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        },
+        "e2e": {
+          "builder": "@angular-devkit/build-angular:protractor",
+          "options": {
+            "protractorConfig": "projects/FleetManagementPortal/e2e/protractor.conf.js",
+            "devServerTarget": "FleetManagementPortal:serve"
+          },
+          "configurations": {
+            "production": {
+              "devServerTarget": "FleetManagementPortal:serve:production"
+            }
+          }
+        }
+      }
+    },
+    "DeviceManagementLib": {
+      "projectType": "library",
+      "root": "projects/device-management-lib",
+      "sourceRoot": "projects/device-management-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/device-management-lib/tsconfig.lib.json",
+            "project": "projects/device-management-lib/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/device-management-lib/src/test.ts",
+            "tsConfig": "projects/device-management-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/device-management-lib/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/device-management-lib/tsconfig.lib.json",
+              "projects/device-management-lib/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "RemoteDiagnosticLib": {
+      "projectType": "library",
+      "root": "projects/remote-diagnostic-lib",
+      "sourceRoot": "projects/remote-diagnostic-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/remote-diagnostic-lib/tsconfig.lib.json",
+            "project": "projects/remote-diagnostic-lib/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/remote-diagnostic-lib/src/test.ts",
+            "tsConfig": "projects/remote-diagnostic-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/remote-diagnostic-lib/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/remote-diagnostic-lib/tsconfig.lib.json",
+              "projects/remote-diagnostic-lib/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "LocationTrackingLib": {
+      "projectType": "library",
+      "root": "projects/location-tracking-lib",
+      "sourceRoot": "projects/location-tracking-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/location-tracking-lib/tsconfig.lib.json",
+            "project": "projects/location-tracking-lib/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/location-tracking-lib/src/test.ts",
+            "tsConfig": "projects/location-tracking-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/location-tracking-lib/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/location-tracking-lib/tsconfig.lib.json",
+              "projects/location-tracking-lib/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "OverTheAirUpdatesLib": {
+      "projectType": "library",
+      "root": "projects/over-the-air-updates-lib",
+      "sourceRoot": "projects/over-the-air-updates-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/over-the-air-updates-lib/tsconfig.lib.json",
+            "project": "projects/over-the-air-updates-lib/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/over-the-air-updates-lib/src/test.ts",
+            "tsConfig": "projects/over-the-air-updates-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/over-the-air-updates-lib/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/over-the-air-updates-lib/tsconfig.lib.json",
+              "projects/over-the-air-updates-lib/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
     }
   },
-  "defaultProject": "BaseProject"
+  "defaultProject": "FleetManagementPortal"
 }

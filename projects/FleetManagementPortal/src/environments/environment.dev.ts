@@ -1,0 +1,22 @@
+// This file can be replaced during build by using the `fileReplacements` array.
+// `ng build --prod` replaces `environment.ts` with `environment.prod.ts`.
+// The list of file replacements can be found in `angular.json`.
+
+export const environment = {
+    production: true,
+    baseUrl: 'http://52.140.99.42:8096'// 'https://api.dev.pioneertelematics.com',
+    // aws_project_region: 'eu-west-1',
+    // aws_cognito_region: 'eu-west-1',
+    // aws_user_pools_id: 'eu-west-1_BohVY32wg',
+    // aws_user_pools_web_client_id: '4e01i1gc9un2pop25j09ggmec9'
+  };
+
+  /*
+   * For easier debugging in development mode, you can import the following file
+   * to ignore zone related error stack frames such as `zone.run`, `zoneDelegate.invokeTask`.
+   *
+   * This import should be commented out in production mode because it will have a negative impact
+   * on performance if an error is thrown.
+   */
+  // import 'zone.js/dist/zone-error';  // Included with Angular CLI.
+  

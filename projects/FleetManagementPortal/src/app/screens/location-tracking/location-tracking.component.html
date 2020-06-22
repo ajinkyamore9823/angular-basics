@@ -1,0 +1,17 @@
+<div class="device-management">
+    <span *ngIf="router.url.includes('device-management')"><strong style="cursor: pointer" (click)="breadcrumbRouting('device-management')">Device Management</strong> > Vehicle Details</span>
+    <span *ngIf="router.url.includes('remote-diagnostic')"><strong style="cursor: pointer" (click)="breadcrumbRouting('remote-diagnostic')">Remote Diagnostic</strong> > Vehicles </span>
+    <span *ngIf="router.url.includes('ota-updates')"><strong style="cursor: pointer" (click)="breadcrumbRouting('ota-updates')">OTA Updates</strong> > Vehicles  </span>
+ 
+     > Location
+</div>
+<br>
+<div class="map-container" (resized)="onResized($event)">
+    <div id="myMap"></div>
+</div>
+
+<div class="lower-panel">
+    <span class="legend-element"><img src="assets/img/icon/bluevehicle.svg" alt="Normal" style="margin-right:20px; transform: rotate(-90deg); width: 20px;" />Normal</span>
+    <span class="legend-element"><img src="assets/img/icon/redvehicle.svg" class="responsive-legend-margin" alt="SOS/Alert" style="transform: rotate(-90deg); width: 20px;" />SOS/Alert</span>
+    <span class="legend-element"><img src="assets/img/icon/greyvehicle.svg" class="responsive-legend-margin" alt="Offline" style="transform: rotate(-90deg); width: 20px;" />Offline</span>
+</div>

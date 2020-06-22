@@ -1,0 +1,13 @@
+{
+  "$schema": "../../node_modules/ng-packagr/ng-package.schema.json",
+  "dest": "../../dist/location-tracking-lib",
+  "lib": {
+    "entryFile": "src/projects.ts",
+    "umdModuleIds" : {
+      "common-lib" : "common-lib",
+      "api-lib" : "api-lib",
+      "authentication-lib" : "authentication-lib",
+      "shared-material-lib" : "shared-material-lib"
+    }
+  }
+}

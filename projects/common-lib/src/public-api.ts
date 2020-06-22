@@ -8,6 +8,8 @@ export * from './lib/common-lib.module';
 export * from './lib/default-modal-directive/default-modal-directive.component';
 export * from './lib/models/config-parameters.model';
 export * from './lib/models/error-config.model';
+export * from './lib/models/layout-model';
+export * from './lib/models/page';
 export * from './lib/error/error.component';
 export * from './lib/breadcrumb/breadcrumb.component';
 export * from './lib/services/local-storage.service';
