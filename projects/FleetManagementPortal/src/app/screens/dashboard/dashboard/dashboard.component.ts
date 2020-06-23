@@ -42,15 +42,15 @@ export class DashboardComponent implements OnInit {
 
   componentKeys: any;
   componentData = {
-    oil_change: {
+    Oil: {
       name: 'Oil Change',
       icon_name: 'oilChange'
     },
-    tyre_inspection: {
+    Tyre: {
       name: 'Tyre Inspection',
       icon_name: 'tyreInspection'
     },
-    brake_repair: {
+    Brake: {
       name: 'Brake Repair',
       icon_name: 'brakeInspection'
     }
@@ -213,6 +213,11 @@ export class DashboardComponent implements OnInit {
         this.maintenanceForecastData = response;
         this.setLegendsData();
         resolve(response);
+      },
+      (error) => {
+        console.log('error', error);
+        this.maintenanceForecastData = this.initialState;
+        resolve(this.maintenanceForecastData);
       });
     });
   }
