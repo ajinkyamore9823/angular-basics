@@ -2,6 +2,8 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { DashboardRoutingModule } from './dashboard-routing.module';
+import { SharedMaterialLibModule } from 'shared-material-lib';
+import { CommonLibModule } from 'common-lib';
 
 
 
@@ -9,7 +11,9 @@ import { DashboardRoutingModule } from './dashboard-routing.module';
   declarations: [DashboardComponent],
   imports: [
     CommonModule,
-    DashboardRoutingModule
+    DashboardRoutingModule,
+    CommonLibModule,
+    SharedMaterialLibModule
   ]
 })
 export class DashboardModule { }
