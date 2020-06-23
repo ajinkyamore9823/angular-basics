@@ -23,6 +23,8 @@ import { ForecastDTO } from '../model/forecastDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
+import { LocalStorageService, CryptoServiceService } from 'common-lib';
+
 
 
 @Injectable()
@@ -32,7 +34,10 @@ export class MaintenanceForecastResourceService {
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
+                private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
+        basePath = cryptoService.decryptData(localStorageService.getItem('config')).maintenanceServiceBasePath;
+
         if (basePath) {
             this.basePath = basePath;
         }

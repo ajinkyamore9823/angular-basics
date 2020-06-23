@@ -119,8 +119,17 @@
       display: inline-block;
     } */
   .tavo-calendar__day_abs-today {
-    background-color: lightgoldenrodyellow;
-    border-radius: unset; }
+    /* background-color: lightgoldenrodyellow;
+    border-radius: unset;  */
+
+  }
+  .tavo-calendar__day_abs-today span {
+    width: 26px !important;
+    background-color: #7986CB;
+    border-radius: 50%;
+    color: #FFFFFF;
+  }
+  
   .tavo-calendar__day_today:hover span {
     border-radius: 50%; }
   .tavo-calendar__day_off, .tavo-calendar__day_exp, .tavo-calendar__day_different-month, .tavo-calendar__day_lock {

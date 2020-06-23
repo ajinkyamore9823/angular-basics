@@ -16,37 +16,30 @@ export class DashboardComponent implements OnInit {
   monthFocused: number;
   yearFocused: number;
 
-  maintenanceForecastData: any = {
-    componentsWithCount: {
+  initialState: any = {
+    componentsCount: {
 
     },
     datesWIthCount: [
       {
-        '2020-6-10': 2,
-        '2020-6-14': 1,
-        '2020-6-19': 1
       }
     ],
     maintenanceDue: 0,
-    maintenanceOverDue: 0
+    maintenanceOvDue: 0
   };
 
-  demoData = {
-    "componentsWithCount": {
-      "oil_change": 2,
-      "tyre_inspection": 1,
-      "brake_repair": 2
+  maintenanceForecastData: any = {
+    componentsCount: {
+
     },
-    "datesWIthCount": [
+    datesWIthCount: [
       {
-        "2020-6-10": 2,
-        "2020-6-14": 1,
-        "2020-6-19": 1
       }
     ],
-    "maintenanceDue": 4,
-    "maintenanceOverDue": 1
+    maintenanceDue: 0,
+    maintenanceOvDue: 0
   };
+
   componentKeys: any;
   componentData = {
     oil_change: {
@@ -86,14 +79,17 @@ export class DashboardComponent implements OnInit {
       // const range = my_calendar.getRange();
       console.log('range event', this.myCalendar.getStartDate());
       const date = this.myCalendar.getStartDate();
-      this.loadWeekView(new Date(date));
-
+      if (this.selectedTab === 'week') {
+        this.loadWeekView(new Date(date));
+      }
     });
     calendar_el.addEventListener('calendar-change', (ev) => {
       console.log(this.myCalendar.getFocusMonth());
       const month = this.myCalendar.getFocusMonth();
       const year = this.myCalendar.getFocusYear();
-      this.loadMonthView(year, month - 1);
+      if (this.selectedTab === 'month') {
+        this.loadMonthView(year, month - 1);
+      }
     });
 
   }
@@ -141,13 +137,14 @@ export class DashboardComponent implements OnInit {
     const monthEndDate = new Date(Number(year), Number(month) + 1, 0);
     console.log('month start', monthStartDate);
     console.log('month end', monthEndDate);
-    this.getForecastData(monthStartDate, monthEndDate).then((response) => {
+    this.getForecastData(this.changeToDateString(monthStartDate), this.changeToDateString(monthEndDate)).then((response) => {
       document.getElementById('my-calendar').innerHTML = '';
-      console.log('response', response);
+      const highlightedDates = this.getDatesWithAlerts();
+      console.log('alerts', highlightedDates);
       this.myCalendar = new TavoCalendar('#my-calendar', {
         date: [this.changeToDateString(monthStartDate)],
-        selected: [this.dateToday],
-        highlight: ['2020-06-16', '2020-06-17'],
+        // selected: [this.dateToday],
+        highlight: highlightedDates,
         past_select: true,
         highlight_sunday: false,
         frozen: true
@@ -166,11 +163,12 @@ export class DashboardComponent implements OnInit {
     this.getForecastData(dateStart, dateEnd).then((response) => {
       document.getElementById('my-calendar').innerHTML = '';
       console.log('response', response);
+      const highlightedDates = this.getDatesWithAlerts();
       this.myCalendar = new TavoCalendar('#my-calendar', {
-        // date: "2020-06-15",
+        date: dateStart,
         date_start: dateStart,
         date_end: dateEnd,
-        highlight: ['2020-06-16'],
+        highlight: highlightedDates,
         past_select: true,
         highlight_sunday: false,
         week_view: true
@@ -189,10 +187,11 @@ export class DashboardComponent implements OnInit {
     this.getForecastData(dateSelected, dateSelected).then((response) => {
       document.getElementById('my-calendar').innerHTML = '';
       console.log('response', response);
+      const highlightedDates = this.getDatesWithAlerts();
       this.myCalendar = new TavoCalendar('#my-calendar', {
-        // date: "2020-06-15",
+        date: dateSelected,
         selected: [dateSelected],
-        highlight: ['2020-06-16'],
+        highlight: highlightedDates,
         past_select: true,
         highlight_sunday: false,
         range_select: false
@@ -206,21 +205,29 @@ export class DashboardComponent implements OnInit {
    * @param toDate end date
    */
   getForecastData(fromDate, toDate) {
+    fromDate = fromDate + ' 00:00:00.000';
+    toDate = toDate + ' 23:59:59.999';
     return new Promise(resolve => {
-      /*       this.maintenanceForecastResourceService.getForecastCountUsingGET(fromDate, toDate).subscribe((response) => {
-              console.log('response', response);
-              this.maintenanceForecastData = response;
-              resolve(response);
-            }); */
-      this.maintenanceForecastData = this.demoData;
-      this.setLegendsData();
-      resolve(this.demoData);
+      this.maintenanceForecastResourceService.getForecastCountUsingGET(fromDate, toDate).subscribe((response) => {
+        console.log('response', response);
+        this.maintenanceForecastData = response;
+        this.setLegendsData();
+        resolve(response);
+      });
     });
   }
 
   setLegendsData() {
-    this.componentKeys = Object.keys(this.maintenanceForecastData.componentsWithCount);
+    this.componentKeys = Object.keys(this.maintenanceForecastData.componentsCount);
     console.log('keys', this.componentKeys);
+  }
+
+  getDatesWithAlerts() {
+    const dates = [];
+    this.maintenanceForecastData.datesWIthCount.forEach(element => {
+      dates.push(element.date);
+    });
+    return dates;
   }
 
   componentKeyNameMapper(key) {
@@ -241,9 +248,11 @@ export class DashboardComponent implements OnInit {
     const d = dateToday;
     const day = dateToday.getDay();
     let daysReduced = day;
-    if (dateToday.getDate() < 7) {
+    console.log('day', day);
+/*     if (dateToday.getDate() < 7) {
       daysReduced = dateToday.getDate() - 1;
     }
+ */
     d.setDate(d.getDate() - daysReduced);
     console.log(d);
     return this.changeToDateString(d);

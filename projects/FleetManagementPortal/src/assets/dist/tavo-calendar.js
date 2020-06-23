@@ -416,9 +416,9 @@
         let d = dateToday;
         const day = dateToday.getDay();
         let daysReduced = day;
-        if (dateToday.getDate() < 7) {
-          daysReduced = dateToday.getDate() - 1;
-        }
+        // if (dateToday.getDate() < 7) {
+        //   daysReduced = dateToday.getDate() - 1;
+        // }
         d.setDate(d.getDate() - daysReduced);
         return this.changeToDateString(d);
       }
