@@ -279,6 +279,12 @@ export class DashboardComponent implements OnInit {
     return this.changeToDateString(d);
   }
 
+
+  /**
+   * Changes date to string in required format
+   * @param rawDate Date
+   * @returns  string in required date format
+   */
   changeToDateString(rawDate: Date) {
     const mon = rawDate.getMonth() + 1;
     let month = '';
