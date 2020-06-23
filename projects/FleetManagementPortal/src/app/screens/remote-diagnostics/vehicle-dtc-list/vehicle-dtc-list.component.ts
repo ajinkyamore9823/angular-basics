@@ -13,6 +13,8 @@ import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
   styleUrls: ['./vehicle-dtc-list.component.scss']
 })
 export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChecked {
+  selectedDTCLength = 0;
+  previousSelectedDTC = [];
   page = new Page();
   temp = [];
   rows: VehiclesDTO[] = [];
@@ -338,22 +340,46 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
    * Function called when dtc row is selected
    */
   onSelectDTC({ selected }) {
-    // console.log(selected);
-    // console.log(this.dtcListByECUId[selected[0].ecuId.ecuId]);
-    // this.selectedDTC = this.dtcListByECUId[selected[0].ecuId.ecuId];
-    selected.forEach((element, index) => {
-      if (element.ecuId.ecuId && this.dtcListByECUId[element.ecuId.ecuId]) {
-        // selected.splice(index, 1);
-        selected.push(...this.dtcListByECUId[element.ecuId.ecuId]);
-      }
+    if (this.selectedDTC.length < this.selectedDTCLength) {
+      console.log(this.selectedDTC);
+      console.log(this.previousSelectedDTC);
+      const diffArray = this.arrayDiffByKey('dtcId', this.selectedDTC, this.previousSelectedDTC);
+      this.selectedDTC = this.selectedDTC.filter((element) => element.ecuId.ecuId !== diffArray[0].ecuId.ecuId);
+    } else {
+      this.selectedDTC.forEach((element, index) => {
+        if (element.ecuId.ecuId && this.dtcListByECUId[element.ecuId.ecuId]) {
+          this.dtcListByECUId[element.ecuId.ecuId].forEach((obj) => {
+            const ind = this.selectedDTC.findIndex((e) => e.dtcId === obj.dtcId);
+            if (ind === -1) {
+              this.selectedDTC.push(obj);
+              this.snackBarService.openSnackBar('Multiple DTC has been selected', 'success');
+            }
+          });
+        }
+      });
+    }
+    this.selectedDTCLength = this.selectedDTC.length;
+    this.previousSelectedDTC.length = 0;
+    this.selectedDTC.forEach((element) => {
+      this.previousSelectedDTC.push(element);
     });
-    selected = [...new Set(selected.map(a => a.dtcId))];
-    console.log(selected);
-
-    this.selectedDTC.splice(0, this.selectedDTC.length);
-    this.selectedDTC.push(...selected);
-    this.selectedDTC = [...this.selectedDTC];
+    // this.selectedDTC.splice(0, this.selectedDTC.length);
+    // this.selectedDTC.push(...selected);
+    // this.selectedDTC = [...this.selectedDTC];
+    console.log(this.selectedDTC);
   }
+
+  arrayDiffByKey(key, ...arrays) {
+    return [].concat(...arrays.map( (arr, i) => {
+        const others = arrays.slice(0);
+        others.splice(i, 1);
+        const unique = [...new Set([].concat(...others))];
+        return arr.filter( x =>
+            !unique.some(y => x[key] === y[key])
+        );
+    }));
+  }
+
   /**
    * Function to Select dtc rows
    */
@@ -366,6 +392,12 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
         this.selectedDTC.push(dtc);
       });
       this.selectedDTC = [...this.selectedDTC];
+    });
+    console.log(this.selectedDTC);
+    this.selectedDTCLength = this.selectedDTC.length;
+    this.previousSelectedDTC.length = 0;
+    this.selectedDTC.forEach((element) => {
+      this.previousSelectedDTC.push(element);
     });
   }
   /**
@@ -435,7 +467,13 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
    * Resets dtc api call function
    * @param dtcIds
    */
-  resetDtcApiCall(dtcIds: number[]): void {
+  resetDtcApiCall(dtcIds: number[], ecuId?: number): void {
+    if (ecuId !== undefined) {
+      dtcIds = [];
+      this.dtcListByECUId[ecuId].forEach((obj) => {
+        dtcIds.push(obj.dtcId);
+      });
+    }
     // activate spinner on reset dtc buttons
     dtcIds.forEach((dtcId) => {
       this.spinnerButtonOptionsList[dtcId].active = true;
@@ -460,6 +498,9 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
           this.selectedDTC.splice(0, this.selectedDTC.length);
           this.selectedDTC = [...this.selectedDTC];
 
+          this.selectedDTCLength = 0;
+          this.previousSelectedDTC.length = 0;
+
           this.setPage({ offset: this.page.page }); // Refreshing table to get updated status
         }
       }, (error) => {
@@ -478,7 +519,6 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
       row.dtcList.forEach((dtcObj) => {
         this.setSpinnerButtonOptions(dtcObj.dtcId);
         if (dtcObj.ecuId.ecuId) {
-          console.log(dtcObj.ecuId.ecuId);
           if (dtcObj.ecuId.ecuId in this.dtcListByECUId) {
             this.dtcListByECUId[dtcObj.ecuId.ecuId].push(dtcObj);
           } else {
@@ -512,7 +552,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     };
   }
 
-  toggleWithDtcId(tooltip, dtcId) {
-    tooltip.open({dtcId});
+  toggleWithDtcId(tooltip, dtcId, ecuId) {
+    tooltip.open({dtcId, ecuId});
   }
 }
