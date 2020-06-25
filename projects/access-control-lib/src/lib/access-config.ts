@@ -179,7 +179,7 @@ export const ScreenAccess: Screens = {
     routesAccess: [],
     featurePermissions: [
       // Side Menu visibility permission
-      { dashboardDrawer: [Roles.FLEET_ADMIN, Roles.SYSTEM_ADMIN] },
+      { dashboardDrawer: [] },
     ]
   },
   settings: { // Settings Module
