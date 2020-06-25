@@ -501,7 +501,10 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
           this.selectedDTCLength = 0;
           this.previousSelectedDTC.length = 0;
 
-          this.setPage({ offset: this.page.page }); // Refreshing table to get updated status
+          this.router.navigateByUrl('screens/device-management', { skipLocationChange: true }).then(() => {
+            this.router.navigate(['screens/remote-diagnostic/vehicle-dtc-list']);
+          });
+          // this.setPage({ offset: this.page.page }); // Refreshing table to get updated status
         }
       }, (error) => {
         // Deactivate spinner on reset dtc buttons
