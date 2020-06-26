@@ -35,7 +35,7 @@
                 <div class="legend-options-text">Maintenance Overdue</div>
                 <div class="legend-options-count">
                     <span class="count-circle"
-                        style="background-color: #FBAD13;">{{maintenanceForecastData.maintenanceOvDue}}</span>
+                        [ngStyle]="{'background-color': maintenanceForecastData.maintenanceOvDue === 0 ? '#A8B0BC' : '#FBAD13'}">{{maintenanceForecastData.maintenanceOvDue}}</span>
                 </div>
             </div>
             <div class="legend-options border-blue"
@@ -50,5 +50,8 @@
                 </div>
             </div>
         </div>
+    </div>
+    <div class="map-container">
+        <app-dashboard-map></app-dashboard-map>
     </div>
 </div>

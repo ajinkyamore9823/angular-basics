@@ -17,31 +17,31 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   infoCardOpen = false;
   panelOpenState;
   public isLoading = [];
-  public initialStatus = 'Update available';
+  public initialStatus = 'Update Not Triggered';
   public intermediateState = [
-    'Awaiting for vehicle action ...',
-    'Downloading update package ...',
-    'Vehicle update initiated',
-    'Update package invalid',
-    'Update metadata invalid',
-    'Metadata schema mismatch',
-    'Update package missing in download',
-    'Checking ECU authenticity ...',
-    'ECU authenticated',
-    'ECU update initiated',
-    'ECU updated',
+    'Update Not Started',
+    'User Accepted Download',
+    'User Accepted Update',
+    'Invalid Update Package',
+    'Invalid Manifest',
+    'DD Schema Mismatch',
+    'Update Package Missing',
+    'ECU Inital Check Started',
+    'ECU Inital Check Completed',
+    'ECU Flashing Started',
+    'ECU Flashing Completed',
 
-    'Awaiting user response on download ...',
-    'Package validation failed'
+    'No Response From User on Download',
+    'Package Validation Failed'
   ];
   public successStates = [
-    'Vehicle updated'
+    'Update Successful'
   ];
   public failedStates = [
-    'Update failed',
-    'Update cancelled',
-    'Update package download cancelled',
-    'User cancelled update'
+    'Update Failed',
+    'Update Cancelled',
+    'User Cancelled Download',
+    'User Cancelled Update'
   ];
   vehicleupdating: boolean;
   infocardVehicle: any;
