@@ -1,8 +1,8 @@
 import { Component, OnInit, ViewChild, OnDestroy, ElementRef, AfterViewChecked } from '@angular/core';
 import { ColumnMode, SelectionType, DatatableComponent } from '@swimlane/ngx-datatable';
-import { DtcControllerService, VehiclesDTO, ResetDtcDto } from 'api-lib';
+import { DtcControllerService, VehiclesDTO, ResetDtcDto, TriggerUpdateServiceForVehicleService, CurrentStatusOfUpdateForVehicleService } from 'api-lib';
 import { Subscription } from 'rxjs';
-import { ErrorHandlingService, SnackBarService, TimeZoneService, Page } from 'common-lib';
+import { ErrorHandlingService, SnackBarService, TimeZoneService, Page, CryptoServiceService } from 'common-lib';
 import { Router } from '@angular/router';
 import { MatProgressButtonOptions } from 'mat-progress-buttons';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
@@ -40,6 +40,41 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   // Paginator Inputs
   pageSizeOptions: number[] = [5, 10, 25, 50];
   spinnerButtonOptionsList: MatProgressButtonOptions[] = [];
+  infoCardOpen = false;
+  public vehicleList: any;
+  vehicleupdating: boolean;
+  public initialStatus = 'Update available';
+  public intermediateState = [
+    'Awaiting for vehicle action ...',
+    'Downloading update package ...',
+    'Vehicle update initiated',
+    'Update package invalid',
+    'Update metadata invalid',
+    'Metadata schema mismatch',
+    'Update package missing in download',
+    'Checking ECU authenticity ...',
+    'ECU authenticated',
+    'ECU update initiated',
+    'ECU updated',
+
+    'Awaiting user response on download ...',
+    'Package validation failed'
+  ];
+  public successStates = [
+    'Vehicle updated'
+  ];
+  public failedStates = [
+    'Update failed',
+    'Update cancelled',
+    'Update package download cancelled',
+    'User cancelled update'
+  ];
+  getVehicleStatusSubscription: Subscription;
+  otaStatusCheckInterval: any;
+  onCurrentPage = true;
+  public popupVehicleIndex: number;
+  infocardVehicle = {};
+  vehicleDetailsByDTCId = {};
 
   /**
    * Triggered resize event to fill the empty space on right side of table. i.e. resize table to take available space on sidebar toggle.
@@ -54,11 +89,15 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   }
 
   constructor(private dtcControllerService: DtcControllerService, public snackBarService: SnackBarService,
+              private triggerUpdateServiceForVehicleService: TriggerUpdateServiceForVehicleService,
+              private currentStatusOfUpdateForVehicleService: CurrentStatusOfUpdateForVehicleService,
+              private cryptoService: CryptoServiceService,
               private timeZoneService: TimeZoneService, private errorHandlingService: ErrorHandlingService, private router: Router) {
     // initialized page parameters to some default values
     this.page.page = 0;
     this.page.size = 5;
     this.page.totalElements = 10;
+    this.otaStatusCheckInterval = cryptoService.decryptData(localStorage.getItem('config')).otaStatusCheckInterval;
   }
 
   ngOnInit() {
@@ -166,11 +205,15 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   }
 
   ngOnDestroy() {
+    this.onCurrentPage = false;
     if (this.vehicleListSubscription) {
       this.vehicleListSubscription.unsubscribe();
     }
     if (this.vehicleListByRegionSubscription) {
       this.vehicleListByRegionSubscription.unsubscribe();
+    }
+    if (this.getVehicleStatusSubscription) {
+      this.getVehicleStatusSubscription.unsubscribe();
     }
   }
   /**
@@ -463,6 +506,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   registerSpinnerButton(rows) {
     rows.forEach((row) => {
       row.dtcList.forEach((dtcObj) => {
+        this.vehicleDetailsByDTCId[dtcObj.dtcId] = {'vehicleId': row.vehicleId, 'registrationNo': row.registrationNo};
         this.setSpinnerButtonOptions(dtcObj.dtcId);
       });
     });
@@ -493,5 +537,94 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
 
   toggleWithDtcId(tooltip, dtcId) {
     tooltip.open({dtcId});
+  }
+
+  onActivate(event) {
+    if (event.type === 'click') {
+        console.log(event.row);
+        this.infocardVehicle['troubleCode'] = event.row.troubleCode;
+        this.infocardVehicle['description'] = event.row.description;
+        this.infocardVehicle['status'] = event.row.status.status;
+        this.infocardVehicle['lastTimestamp'] = event.row.lastTimestamp;
+        this.infocardVehicle['vehicleId'] = this.vehicleDetailsByDTCId[event.row.dtcId]['vehicleId'];
+        this.infocardVehicle['registrationNo'] = this.vehicleDetailsByDTCId[event.row.dtcId]['registrationNo'];
+        this.infoCardOpen = true;
+    }
+  }
+
+  /**
+   * Closes popup
+   */
+  closePopup() {
+    this.infoCardOpen = false;
+  }
+
+  /**
+   * Updates package, triggers update for a vehicle
+   * @param vehicle vehicle for which update needs to be triggered
+   */
+  updatePackage(vehicle, throughPopup?) {
+    if (throughPopup) {
+      const i = this.vehicleList.findIndex(x => x.vehicle_id === vehicle.vehicle_id);
+      vehicle = this.vehicleList[i];
+    }
+
+    this.isLoading[vehicle.vehicle_id] = true;
+    const body: any = {
+      package_id: vehicle.package_id,
+      registration_no: vehicle.registration_no,
+      status: 'UPDATE_NOT_STARTED',
+      vehicle_id: vehicle.vehicle_id,
+      vin: vehicle.vin
+    };
+    this.triggerUpdateServiceForVehicleService.changeUpdateStatus(body).subscribe((response: any) => {
+      this.isLoading[vehicle.vehicle_id] = false;
+      if (response.otaUpdateStatus === true) {
+        const index = this.vehicleList.findIndex(x => x.vehicle_id === vehicle.vehicle_id);
+        this.isLoading[vehicle.vehicle_id] = true;
+        this.getVehicleUpdateStatus(index);
+      } else {
+        this.snackBarService.openSnackBar('Unknown Error!', 'error');
+      }
+    },
+      (error) => {
+        console.log('error', error);
+        this.isLoading[vehicle.vehicle_id] = false;
+        this.snackBarService.openSnackBar('Unknown Error!', 'error');
+      });
+  }
+
+  /**
+   * Gets vehicle update status
+   * @param index index of the vehicle for which update status is needed
+   */
+  getVehicleUpdateStatus(index) {
+    setTimeout(() => {
+      const vehicle = this.vehicleList[index];
+      if (vehicle) {
+        this.getVehicleStatusSubscription = this.currentStatusOfUpdateForVehicleService.getUpdateStatus(vehicle.vehicle_id, 'vehicle_id')
+        .subscribe((response: any) => {
+          this.isLoading[this.vehicleList[index].vehicle_id] = false;
+          this.vehicleList[index].version = response.version;
+          this.vehicleList[index].status_history = response.status_history;
+          this.vehicleList[index].update_status = response.update_status;
+
+          if (this.infoCardOpen === true && this.vehicleList[this.popupVehicleIndex].update_status === this.initialStatus) {
+            this.vehicleupdating = false;
+          } else {
+            this.vehicleupdating = true;
+          }
+
+          if ((this.intermediateState.includes(response.update_status) || this.failedStates.includes(response.update_status) )
+              && this.onCurrentPage) {
+            this.getVehicleUpdateStatus(index);
+          }
+        },
+        (error) => {
+          console.log(error);
+          this.isLoading[this.vehicleList[index].vehicle_id] = false;
+        });
+      }
+    }, this.otaStatusCheckInterval * 1000);
   }
 }
