@@ -1,7 +1,7 @@
 stages:
   - build
 #  - test
-#  - deploy
+  - deploy
 
 before_script:
 #   - apt-get update -y && apt-get install -y libasound2 libx11-xcb1 libxss1 lsb-release libnss3 libxtst6 libgtk-3-0
