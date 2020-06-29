@@ -16,7 +16,7 @@ build:
     - npm run build-project
   artifacts:
     paths:
-      - dist/
+      - dist/FleetManagementPortal/
     expire_in: 30 days
 
 #test:
