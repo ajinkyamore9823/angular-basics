@@ -31,15 +31,16 @@ build:
 #      - target/jacoco/
 #    expire_in: 30 days
 
-#deploy:
-# tags:
-#   - shell_fmp_01
-# stage: deploy
-# script: 
-#   - bash ${CI_PROJECT_DIR}/replace.sh
-#   - az login --service-principal -u $AZ_CLI_STAGING_USER -p $AZ_CLI_STAGING_PASSWORD --tenant $AZ_CLI_STAGING_TENANT
-#   - az vm run-command invoke -g $AZ_STAGING_RG -n fmpdeployment --command-id RunShellScript --scripts '$1 > /tmp/docker-pull-image.sh && bash /tmp/docker-pull-image.sh' --parameters "$(cat ${CI_PROJECT_DIR}/docker-pull-image.sh)"
-# only:
-#   - dev
-#   - master
+deploy:
+tags:
+  - shell_fmp_01
+stage: deploy
+dependencies:
+  - dist/FleetManagementPortal/
+script: 
+  - az storage blob delete-batch -s "\$web" --connection-string $AZURE_STORAGE_CONNECTION_STRING
+  - az storage blob upload-batch -d "\$web" -s dist/FleetManagementPortal/ --connection-string $AZURE_STORAGE_CONNECTION_STRING
+only:
+  - dev
+  - master
   
