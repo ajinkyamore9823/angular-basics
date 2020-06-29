@@ -1,0 +1,45 @@
+stages:
+  - build
+#  - test
+#  - deploy
+
+before_script:
+#   - apt-get update -y && apt-get install -y libasound2 libx11-xcb1 libxss1 lsb-release libnss3 libxtst6 libgtk-3-0
+   - npm install
+
+build:
+  tags:
+    - shell_fmp_01
+  stage: build
+  script:
+    - npm run build-libs
+    - npm run build-project
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 30 days
+
+#test:
+#  tags:
+#    - shell_fmp_01
+#  stage: test
+#  script:
+#    - bash ${CI_PROJECT_DIR}/replace.sh
+#    - ./mvnw $MAVEN_CLI_OPTS clean verify -P all-tests
+#  artifacts:
+#    paths:
+#      - target/jacoco/
+#    expire_in: 30 days
+
+#deploy:
+# tags:
+#   - shell_fmp_01
+# stage: deploy
+# script: 
+#   - bash ${CI_PROJECT_DIR}/replace.sh
+#   - az login --service-principal -u $AZ_CLI_STAGING_USER -p $AZ_CLI_STAGING_PASSWORD --tenant $AZ_CLI_STAGING_TENANT
+#   - az vm run-command invoke -g $AZ_STAGING_RG -n fmpdeployment --command-id RunShellScript --scripts '$1 > /tmp/docker-pull-image.sh && bash /tmp/docker-pull-image.sh' --parameters "$(cat ${CI_PROJECT_DIR}/docker-pull-image.sh)"
+# only:
+#   - dev
+#   - master
+  
