@@ -36,7 +36,7 @@ tags:
   - shell_fmp_01
 stage: deploy
 dependencies:
-  - dist/FleetManagementPortal/
+  - build
 script: 
   - az storage blob delete-batch -s "\$web" --connection-string $AZURE_STORAGE_CONNECTION_STRING
   - az storage blob upload-batch -d "\$web" -s dist/FleetManagementPortal/ --connection-string $AZURE_STORAGE_CONNECTION_STRING
