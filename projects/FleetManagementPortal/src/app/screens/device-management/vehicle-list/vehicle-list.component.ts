@@ -141,10 +141,14 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
    * @param row 
    */
   navigateToMaps(row: any) {
-    const vehicleIds = JSON.stringify([row.vehicleId.toString()]);
-    const regNos = JSON.stringify([row.registrationNo.toString()]);
-    const vinNos = JSON.stringify([row.vin.toString()]);
-    this.router.navigate(['screens/device-management/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos } });
+    if (row.registrationNo !== null) {
+      const vehicleIds = JSON.stringify([row.vehicleId.toString()]);
+      const regNos = JSON.stringify([row.registrationNo.toString()]);
+      const vinNos = JSON.stringify([row.vin.toString()]);
+      this.router.navigate(['screens/device-management/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos } });
+    } else {
+      this.snackBarService.openSnackBar('Vehicle Registration Number not available', 'error');
+    }
   }
   /**
    * Navigates to location tracking page when multiple checkboxes are clicked
@@ -158,14 +162,20 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
     const selectedVehicleRegNos = [];
     const selectedVehicleVinNos = [];
     this.selected.forEach((element) => {
-      selectedVehicleIds.push(element.vehicleId.toString());
-      selectedVehicleRegNos.push(element.registrationNo.toString());
-      selectedVehicleVinNos.push(element.vin.toString());
+      if (element.registrationNo !== null) {
+        selectedVehicleIds.push(element.vehicleId.toString());
+        selectedVehicleRegNos.push(element.registrationNo.toString());
+        selectedVehicleVinNos.push(element.vin.toString());
+      }
     });
-    const vehicleIds = JSON.stringify(selectedVehicleIds);
-    const regNos = JSON.stringify(selectedVehicleRegNos);
-    const vinNos = JSON.stringify(selectedVehicleVinNos);
-    this.router.navigate(['screens/device-management/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos } });
+    if (selectedVehicleRegNos.length !== 0) {
+      const vehicleIds = JSON.stringify(selectedVehicleIds);
+      const regNos = JSON.stringify(selectedVehicleRegNos);
+      const vinNos = JSON.stringify(selectedVehicleVinNos);
+      this.router.navigate(['screens/device-management/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos } });
+    } else {
+      this.snackBarService.openSnackBar('Vehicle Registration Numbers not available', 'error');
+    }
   }
   /**
    * Function for filtering the search value
