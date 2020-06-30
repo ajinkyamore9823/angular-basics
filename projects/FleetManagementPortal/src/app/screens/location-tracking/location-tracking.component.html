@@ -15,3 +15,129 @@
     <span class="legend-element"><img src="assets/img/icon/redvehicle.svg" class="responsive-legend-margin" alt="SOS/Alert" style="transform: rotate(-90deg); width: 20px;" />SOS/Alert</span>
     <span class="legend-element"><img src="assets/img/icon/greyvehicle.svg" class="responsive-legend-margin" alt="Offline" style="transform: rotate(-90deg); width: 20px;" />Offline</span>
 </div>
+
+<!-- Info Popup card -->
+<div class="info-card" *ngIf="infoCardOpen === true">
+    <div class="info-card-header">
+        <div class="title-box">
+            <div style="line-height:10px;">
+                <span id="vehRegNo">Vehicle No. {{infocardVehicle.regNo}}
+                    <div *ngIf="infocardVehicle.is_active" style="font-size: 12px;"><span class="dot-active" style="width: 7px;height: 7px;"></span> Active</div>
+                    <div *ngIf="!infocardVehicle.is_active" style="font-size: 12px;"><span class="dot-active" style="width: 7px;height: 7px; background-color: #DE350B;"></span> Inactive</div>
+                </span>
+                <!-- <br> 
+                <div style="width: 6px; height: 6px; border-radius: 50%; background-color: #4EAF86;"></div><span style="font-size:12px">Active</span> 
+  -->
+            </div>
+            <span class="icon-cross" style="color: #DE350B; font-size: 12px; cursor: pointer;"
+                (click)="closePopup()"></span>
+        </div>
+        <div class="update-details">
+            <div style="width: 50%">
+                <span>Last Updated:</span>
+                <br>
+                <!-- <span>{{infocardVehicle.last_package.status_on | timeZonePipe}}</span> -->
+                <span>{{infocardVehicle.packet_received_time | timeZonePipe}}</span>
+            </div>
+            <div style="width: 50%; font-weight: 500;">
+                <span>Ignition:</span>
+                <br>
+                On
+            </div>
+        </div>
+    </div>
+    <mat-accordion multi>
+        <mat-expansion-panel class="expansion-panel-container"  [expanded]="true">
+            <mat-expansion-panel-header class="custom-expansion-panel-header">
+                <mat-panel-title>
+                    Vehicle Details
+                </mat-panel-title>
+            </mat-expansion-panel-header>
+
+            <div fxLayout="row">
+                <div fxFlex="50%">
+                    <span class="version-title">Car Owner</span>
+                    <p class="version-details-popup">
+                        {{carOwnerName}}
+                    </p>
+                </div>
+                <div fxFlex="50%">
+                    <span class="version-title">Driver Identity</span>
+                    <p class="version-details-popup">
+                        N/A
+                    </p>
+                </div>
+            </div>
+            <div fxLayout="row">
+                <div fxFlex="50%">
+                    <span class="version-title">Vehicle Identity</span>
+                    <p class="version-details-popup">
+                        {{infocardVehicle.vinNo}}
+                    </p>
+                </div>
+                <div fxFlex="50%">
+                    <span class="version-title">Maintanance Due</span>
+                    <p class="version-details-popup">
+                        {{infocardVehicle.maintenanceDue | timeZonePipe}}
+                    </p>
+                </div>
+            </div>
+            <div fxLayout="row">
+                <div fxFlex="50%">
+                    <span class="version-title">Odometer</span>
+                    <p class="version-details-popup">
+                        {{infocardVehicle.odometer}} kms
+                    </p>
+                </div>
+                <div fxFlex="50%">
+                    <span class="version-title">Vehicle Speed</span>
+                    <p class="version-details-popup">
+                        {{infocardVehicle.speed}} kmph
+                    </p>
+                </div>
+            </div>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel class="expansion-panel-container">
+            <mat-expansion-panel-header class="custom-expansion-panel-header">
+                <mat-panel-title>
+                    Alert Details
+                </mat-panel-title>
+            </mat-expansion-panel-header>
+            <div style="height: 80px;">No Data Available</div>
+        </mat-expansion-panel>
+    </mat-accordion>
+    <div style="flex: 1"></div>
+
+    <!-- <div class="info-card-footer">
+        <div *ngIf="vehicleupdating" style="padding: 12px; background-color: #ffffff; width: 100%; min-height: 257px;">
+            <span style="color: #546271;  font-size: 14px;font-weight: 500;">Software Update Details</span>
+            <div class="history-tl-container">
+                <ul class="tl">
+                    <li class="tl-item" *ngFor="let status of vehicleList[popupVehicleIndex].status_history">
+
+                        <div class="item-title" [ngStyle]="{'color': failedStates.includes(status.update_status) ? '#DE350B' : (successStates.includes(status.update_status) ? '#4EAF86' : '#546271')}">{{status.update_status}}</div>
+                        <div class="item-detail"></div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-button-container">
+            <div style="width: 50%; display: flex; justify-content: center; align-items: center;">
+                <button *ngIf="!isLoading[infocardVehicle.vehicle_id]" class="update-button-info-card" mat-flat-button color="primary" (click)="updatePackage(infocardVehicle, true)"
+                    [disabled]="vehicleupdating">
+                    Update
+                </button>
+                <div class="update-status">
+                    <mat-spinner *ngIf="isLoading[infocardVehicle.vehicle_id]" diameter=20></mat-spinner>
+                </div>
+            </div>
+            <div style="width: 50%; display: flex; justify-content: center; align-items: center;">
+                <button id="button-white" class="update-button-info-card" mat-flat-button color="primary"
+                    (click)="updatePackage(vehicle)" [disabled]="'true'">
+                    More Details
+                </button>
+            </div>
+        </div>
+    </div> -->
+</div>

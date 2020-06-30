@@ -217,7 +217,8 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   navigateToMaps(vehicle) {
     const vehicleIds = JSON.stringify([vehicle.vehicle_id.toString()]);
     const regNos = JSON.stringify([vehicle.registration_no.toString()]);
-    this.router.navigate(['screens/ota-updates/vehicle-tracking'], { queryParams: { vehicleIds, regNos } });
+    const vinNos = JSON.stringify([vehicle.vin.toString()]);
+    this.router.navigate(['screens/ota-updates/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos } });
   }
 
 

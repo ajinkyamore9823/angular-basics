@@ -143,7 +143,8 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
   navigateToMaps(row: any) {
     const vehicleIds = JSON.stringify([row.vehicleId.toString()]);
     const regNos = JSON.stringify([row.registrationNo.toString()]);
-    this.router.navigate(['screens/device-management/vehicle-tracking'], { queryParams: { vehicleIds, regNos } });
+    const vinNos = JSON.stringify([row.vin.toString()]);
+    this.router.navigate(['screens/device-management/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos } });
   }
   /**
    * Navigates to location tracking page when multiple checkboxes are clicked
@@ -155,13 +156,16 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
     }
     const selectedVehicleIds = [];
     const selectedVehicleRegNos = [];
+    const selectedVehicleVinNos = [];
     this.selected.forEach((element) => {
       selectedVehicleIds.push(element.vehicleId.toString());
       selectedVehicleRegNos.push(element.registrationNo.toString());
+      selectedVehicleVinNos.push(element.vin.toString());
     });
     const vehicleIds = JSON.stringify(selectedVehicleIds);
     const regNos = JSON.stringify(selectedVehicleRegNos);
-    this.router.navigate(['screens/device-management/vehicle-tracking'], { queryParams: { vehicleIds, regNos } });
+    const vinNos = JSON.stringify(selectedVehicleVinNos);
+    this.router.navigate(['screens/device-management/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos } });
   }
   /**
    * Function for filtering the search value

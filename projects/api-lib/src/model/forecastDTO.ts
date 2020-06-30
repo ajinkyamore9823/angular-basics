@@ -16,6 +16,6 @@ export interface ForecastDTO {
     assetId?: number;
     component?: Array<any>;
     lastServiceDate?: Timestamp;
-    maintenanceDueDays?: number;
+    maintenanceInDays?: number;
     nextSeviceDate?: Timestamp;
 }

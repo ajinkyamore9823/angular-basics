@@ -61,6 +61,49 @@ export class MaintenanceForecastResourceService {
         return false;
     }
 
+    /**
+     * Add Servicing Info of an Asset after servicing
+     * 
+     * @param assetIds assetIds
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getForecastByAssetUsingPOST(assetIds?: Array<number>, observe?: 'body', reportProgress?: boolean): Observable<Array<ForecastDTO>>;
+    public getForecastByAssetUsingPOST(assetIds?: Array<number>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<ForecastDTO>>>;
+    public getForecastByAssetUsingPOST(assetIds?: Array<number>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<ForecastDTO>>>;
+    public getForecastByAssetUsingPOST(assetIds?: Array<number>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<Array<ForecastDTO>>(`${this.basePath}/api/v1/maintenance/forecast/`,
+            assetIds,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
 
     /**
      * Get Servicing Forecast Count info based on date range
