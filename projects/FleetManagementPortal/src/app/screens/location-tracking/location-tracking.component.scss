@@ -164,7 +164,6 @@
       letter-spacing: 0;
       line-height: 20px;
       position: absolute;
-      color: #546271;
     }
     .mat-expansion-panel-header {
       padding: 0 12px;
@@ -180,7 +179,7 @@
       line-height: 19px;
     }
     :host::ng-deep .mat-expansion-panel-header-title {
-      color: #546271 !important;
+      // color: #546271 !important;
     }
     .expansion-panel-container {
       margin: 5px 0;

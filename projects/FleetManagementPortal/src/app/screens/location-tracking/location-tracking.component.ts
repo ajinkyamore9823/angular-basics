@@ -38,7 +38,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
   mapCenter: [];
   trackingApiInterval: number;
   infoCardOpen = false;
-  infocardVehicle = {};
+  infocardVehicle: any = {};
   vehicleVinNumbers: any;
   carOwnerName: any;
 
@@ -510,21 +510,14 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
   }
 
   openVehicleInfoCard(e) {
-    let index = e.shapes[0].getProperties().id;
-    // console.log('response data ', this.trackingResponse[index]);
-    // console.log('reg no ', this.vehicleRegNumbers[index]);
-
-    // this.infocardVehicle['packet_received_time'] = "2019-02-18T10:59:32.999999";
+    const index = e.shapes[0].getProperties().id;
+    this.infocardVehicle = this.trackingResponse[index];
 
     this.getVehicleMaintenanceDataByVehicleIds([this.infocardVehicle['vehicle_id']]).then((response) => {
-      this.infocardVehicle = this.trackingResponse[index];
       this.infocardVehicle['regNo'] = this.vehicleRegNumbers[index];
       this.infocardVehicle['vinNo'] = this.vehicleVinNumbers[index];
       this.infocardVehicle['maintenanceDue'] = response;
-      console.log('infocard sdfsdf', this.infocardVehicle);
       this.infoCardOpen = true;
-
-
     });
 
   }
