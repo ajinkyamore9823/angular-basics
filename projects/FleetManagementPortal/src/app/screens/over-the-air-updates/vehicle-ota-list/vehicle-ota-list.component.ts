@@ -17,9 +17,9 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   infoCardOpen = false;
   panelOpenState;
   public isLoading = [];
-  public initialStatus = 'Update Not Triggered';
+  public initialStatus = 'UPDATE_AVAILABLE';
   public intermediateState = [
-    'Update Not Started',
+    'UPDATE_INITIATED',
     'User Accepted Download',
     'User Accepted Update',
     'Invalid Update Package',
@@ -104,13 +104,12 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     const body: any = {
       package_id: vehicle.package_id,
       registration_no: vehicle.registration_no,
-      status: 'UPDATE_NOT_STARTED',
       vehicle_id: vehicle.vehicle_id,
       vin: vehicle.vin
     };
     this.triggerUpdateServiceForVehicleService.changeUpdateStatus(body).subscribe((response: any) => {
       this.isLoading[vehicle.vehicle_id] = false;
-      if (response.otaUpdateStatus === true) {
+      if (response.ota_status_update === true) {
         const index = this.vehicleList.findIndex(x => x.vehicle_id === vehicle.vehicle_id);
         this.isLoading[vehicle.vehicle_id] = true;
         this.getVehicleUpdateStatus(index);
