@@ -28,6 +28,8 @@ export * from './packageUpdateListServiceForVehicle.service';
 import { PackageUpdateListServiceForVehicleService } from './packageUpdateListServiceForVehicle.service';
 export * from './triggerUpdateServiceForVehicle.service';
 import { TriggerUpdateServiceForVehicleService } from './triggerUpdateServiceForVehicle.service';
+export * from './triggerUpdateServiceForListOfVehicle.service';
+import { TriggerUpdateServiceForListOfVehicleService } from './triggerUpdateServiceForListOfVehicle.service';
 export * from './maintenanceForecastResource.service';
 import { MaintenanceForecastResourceService } from './maintenanceForecastResource.service';
 
@@ -45,5 +47,6 @@ export const APIS = [AccountResourceService,
                     CurrentStatusOfUpdateForVehicleService,
                     PackageUpdateListServiceForVehicleService,
                     TriggerUpdateServiceForVehicleService,
+                    TriggerUpdateServiceForListOfVehicleService,
                     ParameterValueControllerService,
                     MaintenanceForecastResourceService];

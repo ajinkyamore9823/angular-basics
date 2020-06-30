@@ -17,8 +17,8 @@ import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
 import { Observable }                                        from 'rxjs';
 
+import { OTAUpdateStatusRespDTO } from '../model/oTAUpdateStatusRespDTO';
 import { StatusUpdateDTO } from '../model/statusUpdateDTO';
-import { VehicleUpdateDTO } from '../model/vehicleUpdateDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
@@ -35,9 +35,6 @@ export class TriggerUpdateServiceForVehicleService {
     constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
                 private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
         basePath = cryptoService.decryptData(localStorageService.getItem('config')).otaServiceBasePath;
-
-        // basePath = 'http://52.172.191.50:9503/api';
-
         if (basePath) {
             this.basePath = basePath;
         }
@@ -63,15 +60,15 @@ export class TriggerUpdateServiceForVehicleService {
 
 
     /**
-     * change status of vehicle from not triggered to not started
+     * change status of vehicle from update available to update initiated
      * 
      * @param body DTO for updaing Vehicle Update status
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public changeUpdateStatus(body: StatusUpdateDTO, observe?: 'body', reportProgress?: boolean): Observable<VehicleUpdateDTO>;
-    public changeUpdateStatus(body: StatusUpdateDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<VehicleUpdateDTO>>;
-    public changeUpdateStatus(body: StatusUpdateDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<VehicleUpdateDTO>>;
+    public changeUpdateStatus(body: StatusUpdateDTO, observe?: 'body', reportProgress?: boolean): Observable<OTAUpdateStatusRespDTO>;
+    public changeUpdateStatus(body: StatusUpdateDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<OTAUpdateStatusRespDTO>>;
+    public changeUpdateStatus(body: StatusUpdateDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<OTAUpdateStatusRespDTO>>;
     public changeUpdateStatus(body: StatusUpdateDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (body === null || body === undefined) {
@@ -106,7 +103,7 @@ export class TriggerUpdateServiceForVehicleService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.request<VehicleUpdateDTO>('post',`${this.basePath}/updates/vehicles/status`,
+        return this.httpClient.request<OTAUpdateStatusRespDTO>('post',`${this.basePath}/updates/vehicles/status/initiate`,
             {
                 body: body,
                 withCredentials: this.configuration.withCredentials,

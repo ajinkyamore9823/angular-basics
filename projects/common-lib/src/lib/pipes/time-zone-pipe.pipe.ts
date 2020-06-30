@@ -35,7 +35,7 @@ export class TimeZonePipePipe implements PipeTransform {
       
     } else {
       console.error('invalid time zone pipe input');
-      return 'N/A';
+      return '-';
     }
 
   }
