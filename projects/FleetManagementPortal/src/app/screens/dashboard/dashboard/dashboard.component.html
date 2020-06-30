@@ -24,7 +24,8 @@
                 </div>
                 <div class="legend-options-text">Maintenance Due</div>
                 <div class="legend-options-count">
-                    <span class="count-circle">{{maintenanceForecastData.maintenanceDue}}</span>
+                    <span class="count-circle"
+                    [ngStyle]="{'background-color': maintenanceForecastData.maintenanceDue === 0 ? '#A8B0BC' : '#DE350B'}">{{maintenanceForecastData.maintenanceDue}}</span>
                 </div>
 
             </div>

@@ -106,11 +106,11 @@ export class DashboardComponent implements OnInit {
   }
 
   tabChange(selectedTab) {
-    this.currentMonth = this.monthFocused + 1;
+/*     this.currentMonth = this.monthFocused + 1;
     if (this.currentMonth < 10) {
       this.currentMonth = '0' + this.currentMonth;
     }
-    this.currentYear = this.yearFocused;
+    this.currentYear = this.yearFocused; */
     // document.getElementById('my-calendar').innerHTML = '';
     this.selectedTab = selectedTab;
     if (selectedTab === 'day') {
@@ -143,6 +143,13 @@ export class DashboardComponent implements OnInit {
 
   }
 
+
+  /**
+   * Gets month data
+   * @param year year to be shown
+   * @param month month to be displayed
+   * @returns  a month's data of alerts
+   */
   getMonthData(year, month) {
     let timeDiff;
     if (this.maintenanceForecastDataForMonth[this.currentMonth + '-' + this.currentYear]) {
@@ -181,7 +188,8 @@ export class DashboardComponent implements OnInit {
       document.getElementById('my-calendar').innerHTML = '';
       const highlightedDates = this.getDatesWithAlerts();
       this.myCalendar = new TavoCalendar('#my-calendar', {
-        date: [this.changeToDateString(monthStartDate)],
+        // date: [this.changeToDateString(monthStartDate)],
+        date: this.currentYear + '-' + this.currentMonth + '-01',
         // selected: [this.dateToday],
         highlight: highlightedDates,
         past_select: true,
@@ -204,7 +212,8 @@ export class DashboardComponent implements OnInit {
       document.getElementById('my-calendar').innerHTML = '';
       const highlightedDates = this.getDatesWithAlerts();
       this.myCalendar = new TavoCalendar('#my-calendar', {
-        date: monthChange ? this.currentYear + '-' + this.currentMonth + '-01'  : dateStart,
+       // date: monthChange ? this.currentYear + '-' + this.currentMonth + '-01'  :  this.currentYear + '-' + this.currentMonth + '-01',
+        date: this.currentYear + '-' + this.currentMonth + '-01',
         date_start: dateStart,
         date_end: dateEnd,
         highlight: highlightedDates,
@@ -227,7 +236,8 @@ export class DashboardComponent implements OnInit {
       document.getElementById('my-calendar').innerHTML = '';
       const highlightedDates = this.getDatesWithAlerts();
       this.myCalendar = new TavoCalendar('#my-calendar', {
-        date: monthChange ? this.currentYear + '-' + this.currentMonth + '-01' : dateSelected,
+        // date: monthChange ? this.currentYear + '-' + this.currentMonth + '-01' : dateSelected,
+        date: this.currentYear + '-' + this.currentMonth + '-01',
         selected: [dateSelected],
         highlight: highlightedDates,
         past_select: true,
@@ -268,6 +278,11 @@ export class DashboardComponent implements OnInit {
     console.log('keys', this.componentKeys);
   }
 
+
+  /**
+   * Gets dates with alerts
+   * @returns  dates with alerts
+   */
   getDatesWithAlerts() {
     const dates = [];
     console.log('fdjskfj',  this.currentMonth + '-' + this.currentYear);
