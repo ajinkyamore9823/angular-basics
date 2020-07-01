@@ -11,8 +11,12 @@
  */
 
 export interface OTAUpdateStatusRespDTO { 
+    vehicleId: number;
+    vin?: string;
+    registrationNo?: string;
+    packageId: number;
     /**
      * default false
      */
-    otaUpdateStatus: boolean;
+    otaStatusUpdate: boolean;
 }

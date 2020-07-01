@@ -12,5 +12,6 @@
 
 export interface StatusDetailsDTO { 
     updateStatus?: string;
+    uiMessage?: string;
     statusOn?: Date;
 }

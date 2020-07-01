@@ -1,0 +1,46 @@
+<div class="wrapper">
+    <div class="map-toolbar">
+        <img src="assets/img/icon/menu.svg" alt="menu" class="toolbar-btn"/>
+        <div class="toolbar-legend-container">
+            <div class="toolbar-legend-item">
+                <img src="assets/img/icon/bluevehicle.svg" alt="all" style="width:24px"/>
+                <div style="display: flex; flex-direction: column; justify-content: center; margin-left: 7px;">
+                    <span class="toolbar-legend-text">All</span>
+                    <span class="toolbar-legend-text" style="color: #03A9F4; font-size: 13px;"><b>{{totalVehicleCount}}</b></span>
+                </div>
+            </div>
+            <div class="toolbar-legend-item">
+                <img src="assets/img/icon/greenvehicle.svg" alt="all" style="width:24px"/>
+                <div style="display: flex; flex-direction: column; justify-content: center; margin-left: 7px;">
+                    <span class="toolbar-legend-text">Healthy</span>
+                    <span class="toolbar-legend-text" style="color: #00B87C; font-size: 13px;"><b>0</b></span>
+                </div>
+            </div>
+            <div class="toolbar-legend-item">
+                <img src="assets/img/icon/yellowvehicle.svg" alt="all" style="width:24px"/>
+                <div style="display: flex; flex-direction: column; justify-content: center; margin-left: 7px;">
+                    <span class="toolbar-legend-text">Warning</span>
+                    <span class="toolbar-legend-text" style="color: #FBAD13; font-size: 13px;"><b>0</b></span>
+                </div>
+            </div>
+            <div class="toolbar-legend-item">
+                <img src="assets/img/icon/redvehicle.svg" alt="all" style="width:24px"/>
+                <div style="display: flex; flex-direction: column; justify-content: center; margin-left: 7px;">
+                    <span class="toolbar-legend-text">Faults</span>
+                    <span class="toolbar-legend-text" style="color: #DE350B; font-size: 13px;"><b>0</b></span>
+                </div>
+            </div>
+            <div class="toolbar-legend-item">
+                <img src="assets/img/icon/greyvehicle.svg" alt="all" style="width:24px"/>
+                <div style="display: flex; flex-direction: column; justify-content: center; margin-left: 7px;">
+                    <span class="toolbar-legend-text">Offline</span>
+                    <span class="toolbar-legend-text" style="color: #6D7986; font-size: 13px;"><b>0</b></span>
+                </div>
+            </div>
+        </div>
+        <img src="assets/img/icon/filter2.svg" alt="filter" class="toolbar-btn"/>
+    </div>
+    <div class="map-container-dashboard" (resized)="onResized($event)">
+        <div id="myMap"></div>
+    </div>
+</div>

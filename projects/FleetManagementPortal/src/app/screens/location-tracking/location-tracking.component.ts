@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
 import * as Atlas from 'azure-maps-control';
 import { ActivatedRoute, Router } from '@angular/router';
-import { TrackingService, VehicleIdFromDeviceId } from 'api-lib';
+import { TrackingService, VehicleIdFromDeviceId, MaintenanceForecastResourceService } from 'api-lib';
 import { of, Subscription } from 'rxjs';
 import { TimeZoneService, CryptoServiceService } from 'common-lib';
 
@@ -37,9 +37,14 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
   mapKey: string;
   mapCenter: [];
   trackingApiInterval: number;
+  infoCardOpen = false;
+  infocardVehicle: any = {};
+  vehicleVinNumbers: any;
+  carOwnerName: any;
 
   constructor(private activatedRoute: ActivatedRoute, public router: Router, private cryptoService: CryptoServiceService,
-              private trackingService: TrackingService, private timeZoneService: TimeZoneService) {
+              private trackingService: TrackingService, private timeZoneService: TimeZoneService,
+              private maintenanceForecastResourceService: MaintenanceForecastResourceService) {
                 this.mapKey = cryptoService.decryptData(localStorage.getItem('config')).mapKey;
                 this.mapCenter = cryptoService.decryptData(localStorage.getItem('config')).mapCenter;
                 this.trackingApiInterval = cryptoService.decryptData(localStorage.getItem('config')).trackingApiInterval;
@@ -47,12 +52,15 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.topFunction();
+    this.fetchOwnerName();
     this.activatedRoute.queryParams.subscribe(params => {
       console.log('params', params);
       this.selectedVehicleIds = params.vehicleIds;
       this.selectedVehicleIds = JSON.parse(this.selectedVehicleIds);
       this.vehicleRegNumbers = params.regNos;
       this.vehicleRegNumbers = JSON.parse(this.vehicleRegNumbers);
+      this.vehicleVinNumbers = params.vinNos;
+      this.vehicleVinNumbers = JSON.parse(this.vehicleVinNumbers);
     });
     // this.lat = 21.1451;
     // this.lng = 79.0881;
@@ -249,6 +257,10 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
     });
     this.map.events.add('mouseleave', symbolLayer, () => {
       this.hidePopup();
+    });
+    this.map.events.add('click', symbolLayer, (e) => {
+      this.openVehicleInfoCard(e);
+     // this.markerHovered(e);
     });
   }
 
@@ -493,6 +505,22 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
 
   }
 
+  fetchOwnerName() {
+    this.carOwnerName = JSON.parse(localStorage.getItem('userData')).firstName + ' ' + JSON.parse(localStorage.getItem('userData')).lastName;
+  }
+
+  openVehicleInfoCard(e) {
+    const index = e.shapes[0].getProperties().id;
+    this.infocardVehicle = this.trackingResponse[index];
+
+    this.getVehicleMaintenanceDataByVehicleIds([this.infocardVehicle['vehicle_id']]).then((response) => {
+      this.infocardVehicle['regNo'] = this.vehicleRegNumbers[index];
+      this.infocardVehicle['vinNo'] = this.vehicleVinNumbers[index];
+      this.infocardVehicle['maintenanceDue'] = response;
+      this.infoCardOpen = true;
+    });
+
+  }
 
   /**
    * Methods initiates when mouse hovers on vehicle marker
@@ -604,5 +632,32 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
     if (this.interval) {
       clearInterval(this.interval);
     }
+  }
+
+  /**
+   * Closes popup
+   */
+  closePopup() {
+    this.infoCardOpen = false;
+  }
+
+  /**
+   * Gets vehicle maintenance data by vehicle ids
+   * @param vehicleIds
+   */
+  getVehicleMaintenanceDataByVehicleIds(vehicleIds: [number]) {
+    return new Promise((resolve, reject) => {
+      this.maintenanceForecastResourceService.getForecastByAssetUsingPOST(vehicleIds).subscribe(response => {
+        if (response && response[0]) {
+          resolve(response[0].nextSeviceDate);
+        } else {
+          resolve('');
+        }
+      },
+      (error) => {
+        console.log('error', error);
+        reject(error);
+      });
+    });
   }
 }

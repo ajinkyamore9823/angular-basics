@@ -6,7 +6,19 @@
     margin-left: 20px;
     background-color: #ffffff;
     min-height: 300px;
-    width: 35%;
+    height: 505px;
+    //width: 35%;
+    width: 385px;
+}
+.map-container {
+  height: 505px;
+  //min-width: 65%;
+  width: calc(100% - 405px);
+  background-color: #FFFFFF;
+  margin-left: 10px;
+  margin-right: 10px;
+  box-shadow: 0 2px 4px 0 rgba(0,0,0,0.18);
+
 }
 .calendar-header {
     color: #172A3F;

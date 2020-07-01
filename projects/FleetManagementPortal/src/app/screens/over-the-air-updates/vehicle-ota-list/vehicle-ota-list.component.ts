@@ -17,31 +17,31 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   infoCardOpen = false;
   panelOpenState;
   public isLoading = [];
-  public initialStatus = 'Update available';
+  public initialStatus = 'UPDATE_AVAILABLE';
   public intermediateState = [
-    'Awaiting for vehicle action ...',
-    'Downloading update package ...',
-    'Vehicle update initiated',
-    'Update package invalid',
-    'Update metadata invalid',
-    'Metadata schema mismatch',
-    'Update package missing in download',
-    'Checking ECU authenticity ...',
-    'ECU authenticated',
-    'ECU update initiated',
-    'ECU updated',
+    'UPDATE_INITIATED',
+    'User Accepted Download',
+    'User Accepted Update',
+    'Invalid Update Package',
+    'Invalid Manifest',
+    'DD Schema Mismatch',
+    'Update Package Missing',
+    'ECU Inital Check Started',
+    'ECU Inital Check Completed',
+    'ECU Flashing Started',
+    'ECU Flashing Completed',
 
-    'Awaiting user response on download ...',
-    'Package validation failed'
+    'No Response From User on Download',
+    'Package Validation Failed'
   ];
   public successStates = [
-    'Vehicle updated'
+    'Update Successful'
   ];
   public failedStates = [
-    'Update failed',
-    'Update cancelled',
-    'Update package download cancelled',
-    'User cancelled update'
+    'Update Failed',
+    'Update Cancelled',
+    'User Cancelled Download',
+    'User Cancelled Update'
   ];
   vehicleupdating: boolean;
   infocardVehicle: any;
@@ -104,13 +104,12 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     const body: any = {
       package_id: vehicle.package_id,
       registration_no: vehicle.registration_no,
-      status: 'UPDATE_NOT_STARTED',
       vehicle_id: vehicle.vehicle_id,
       vin: vehicle.vin
     };
     this.triggerUpdateServiceForVehicleService.changeUpdateStatus(body).subscribe((response: any) => {
       this.isLoading[vehicle.vehicle_id] = false;
-      if (response.otaUpdateStatus === true) {
+      if (response.ota_status_update === true) {
         const index = this.vehicleList.findIndex(x => x.vehicle_id === vehicle.vehicle_id);
         this.isLoading[vehicle.vehicle_id] = true;
         this.getVehicleUpdateStatus(index);
@@ -215,9 +214,14 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
    * @param vehicle for this vehicle
    */
   navigateToMaps(vehicle) {
-    const vehicleIds = JSON.stringify([vehicle.vehicle_id.toString()]);
-    const regNos = JSON.stringify([vehicle.registration_no.toString()]);
-    this.router.navigate(['screens/ota-updates/vehicle-tracking'], { queryParams: { vehicleIds, regNos } });
+    if (vehicle.registration_no !== null) {
+      const vehicleIds = JSON.stringify([vehicle.vehicle_id.toString()]);
+      const regNos = JSON.stringify([vehicle.registration_no.toString()]);
+      const vinNos = JSON.stringify([vehicle.vin.toString()]);
+      this.router.navigate(['screens/ota-updates/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos } });
+    } else {
+      this.snackBarService.openSnackBar('Vehicle Registration Number not available', 'error');
+    }
   }
 
 
