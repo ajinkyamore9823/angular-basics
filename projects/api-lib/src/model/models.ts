@@ -53,4 +53,7 @@ export * from './servicerDTO';
 export * from './servicingInfoDTO';
 export * from './tblMaintenanceTypeMaster';
 export * from './tblServicing';
+export * from './tblStateType';
+export * from './vehicleStateDto';
+export * from './vehStateResponseDTO';
 

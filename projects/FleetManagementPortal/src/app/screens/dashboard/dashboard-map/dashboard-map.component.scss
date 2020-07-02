@@ -1,0 +1,43 @@
+.wrapper {
+    width: 100%;
+    height: 100%;
+}
+.map-toolbar {
+    width: 100%;
+    height: 46px;
+    background-color: #FFFFFF;
+    box-shadow: 0 2px 4px 0 rgba(0,0,0,0.3);
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+.toolbar-btn {
+    width: 24px;
+    margin:15px;
+    cursor: not-allowed;
+}
+.toolbar-legend-container {
+    display: flex;
+    flex-direction: row;
+}
+.toolbar-legend-item {
+    margin: 10px;
+
+    display: flex;
+    flex-direction: row;
+}
+.toolbar-legend-text {
+    font-size: 12px;
+    line-height: 16px;
+    color: #6D7986;
+}
+.map-container-dashboard {
+    width: 100%;
+    height: calc(100% - 46px);
+}
+#myMap {
+    height: 100%;
+    width: 100%;;
+}

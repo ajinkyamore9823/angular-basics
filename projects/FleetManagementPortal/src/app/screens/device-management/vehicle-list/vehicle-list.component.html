@@ -154,6 +154,10 @@
             </ngx-datatable-column>
 
             <ngx-datatable-column prop="registrationNo" name="Vehicle No." [draggable]="false" [resizeable]="false" [headerClass]="'responsive-column-width'" [cellClass]="'responsive-column-width'">
+                <ng-template let-value="value" ngx-datatable-cell-template>
+                    <div *ngIf="value">{{ value }}</div>
+                    <div *ngIf="!value">-</div>
+                </ng-template>
             </ngx-datatable-column>
 
             <ngx-datatable-column prop="make" name="Make" [draggable]="false" [resizeable]="false" [sortable]="false" [headerClass]="'mobile-hidden'" [cellClass]="'mobile-hidden'">
