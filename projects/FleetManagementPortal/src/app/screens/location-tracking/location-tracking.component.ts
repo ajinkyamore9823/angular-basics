@@ -1,7 +1,8 @@
 import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
 import * as Atlas from 'azure-maps-control';
 import { ActivatedRoute, Router } from '@angular/router';
-import { TrackingService, VehicleIdFromDeviceId, MaintenanceForecastResourceService } from 'api-lib';
+import { TrackingService, VehicleIdFromDeviceId, MaintenanceForecastResourceService,
+         VehicleStateControllerService, MutipleVehicleDTO } from 'api-lib';
 import { of, Subscription } from 'rxjs';
 import { TimeZoneService, CryptoServiceService } from 'common-lib';
 
@@ -44,6 +45,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
 
   constructor(private activatedRoute: ActivatedRoute, public router: Router, private cryptoService: CryptoServiceService,
               private trackingService: TrackingService, private timeZoneService: TimeZoneService,
+              private vehicleStateControllerService: VehicleStateControllerService,
               private maintenanceForecastResourceService: MaintenanceForecastResourceService) {
                 this.mapKey = cryptoService.decryptData(localStorage.getItem('config')).mapKey;
                 this.mapCenter = cryptoService.decryptData(localStorage.getItem('config')).mapCenter;
@@ -517,6 +519,26 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
       this.infocardVehicle['regNo'] = this.vehicleRegNumbers[index];
       this.infocardVehicle['vinNo'] = this.vehicleVinNumbers[index];
       this.infocardVehicle['maintenanceDue'] = response;
+      this.infocardVehicle['ignitionStatus'] = '-';
+      console.log('infocard sdfsdf', this.infocardVehicle);
+      this.infoCardOpen = true;
+      let reqParam: MutipleVehicleDTO;
+      reqParam = {
+        vehicleID: [this.infocardVehicle['vehicle_id']]
+      };
+      this.vehicleStateControllerService.getVehiclePoolByVehicleIdUsingPOST(reqParam).subscribe(response => {
+        console.log(response);
+        if (response[0].ignitionStatus === 'ignition_on') {
+          this.infocardVehicle['ignitionStatus'] = 'On';
+        } else {
+          this.infocardVehicle['ignitionStatus'] = 'Off';
+        }
+      },
+      error => {
+
+      });
+
+
       this.infoCardOpen = true;
     });
 
