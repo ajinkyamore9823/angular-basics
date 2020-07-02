@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild, OnDestroy, ElementRef, AfterViewChecked } from '@angular/core';
 import { ColumnMode, SelectionType, DatatableComponent } from '@swimlane/ngx-datatable';
-import { DtcControllerService, VehiclesDTO, ResetDtcDto, TriggerUpdateServiceForVehicleService, CurrentStatusOfUpdateForVehicleService } from 'api-lib';
+import { DtcControllerService, VehiclesDTO, ResetDtcDto, TriggerUpdateServiceForVehicleService, CurrentStatusOfUpdateForVehicleService, VehiclesUpdateDataService } from 'api-lib';
 import { Subscription } from 'rxjs';
 import { ErrorHandlingService, SnackBarService, TimeZoneService, Page, CryptoServiceService } from 'common-lib';
 import { Router } from '@angular/router';
@@ -40,7 +40,6 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   // Paginator Inputs
   pageSizeOptions: number[] = [5, 10, 25, 50];
   spinnerButtonOptionsList: MatProgressButtonOptions[] = [];
-  infoCardOpen = false;
   public vehicleList: any;
   vehicleupdating: boolean;
   public initialStatus = 'Update available';
@@ -73,8 +72,14 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   otaStatusCheckInterval: any;
   onCurrentPage = true;
   public popupVehicleIndex: number;
-  infocardVehicle = {};
   vehicleDetailsByDTCId = {};
+
+  isUpdateAvailable = false;
+  infoCardOpen = false;
+  infocardVehicle = {};
+  updateInProgress = {};
+  updateHistory = {};
+  updateHistoryInterval: NodeJS.Timer;
 
   /**
    * Triggered resize event to fill the empty space on right side of table. i.e. resize table to take available space on sidebar toggle.
@@ -91,7 +96,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   constructor(private dtcControllerService: DtcControllerService, public snackBarService: SnackBarService,
               private triggerUpdateServiceForVehicleService: TriggerUpdateServiceForVehicleService,
               private currentStatusOfUpdateForVehicleService: CurrentStatusOfUpdateForVehicleService,
-              private cryptoService: CryptoServiceService,
+              private cryptoService: CryptoServiceService, private vehiclesUpdateDataService: VehiclesUpdateDataService,
               private timeZoneService: TimeZoneService, private errorHandlingService: ErrorHandlingService, private router: Router) {
     // initialized page parameters to some default values
     this.page.page = 0;
@@ -103,6 +108,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   ngOnInit() {
     this.setPage({ offset: 0 }); // function call to get the table data
     this.getRegions(); // function call to get the region data
+    this.getUpdateHistory();
   }
   /**
    * Pages event captured from lib-custom-paginater from common library
@@ -215,6 +221,9 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     if (this.getVehicleStatusSubscription) {
       this.getVehicleStatusSubscription.unsubscribe();
     }
+    if (this.updateHistoryInterval) {
+      clearInterval(this.updateHistoryInterval);
+    }
   }
   /**
    * Gets id for rowIdentity
@@ -246,10 +255,21 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
    * Navigates to location tracking page on click of specific location icon in particular row
    * @param row 
    */
-  navigateToMaps(row: any) {
-    if (row.registrationNo !== null) {
-      const vehicleIds = JSON.stringify([row.vehicleId.toString()]);
-      const regNos = JSON.stringify([row.registrationNo.toString()]);
+  navigateToMaps(row: any, throughPopup?) {
+    let registrationNumber;
+    let vehicleId;
+
+    if (throughPopup) {
+      registrationNumber = row.registration_no;
+      vehicleId = row.vehicle_id;
+    } else {
+      registrationNumber = row.registrationNo;
+      vehicleId = row.vehicleId;
+    }
+
+    if (registrationNumber !== null) {
+      const vehicleIds = JSON.stringify([vehicleId.toString()]);
+      const regNos = JSON.stringify([registrationNumber.toString()]);
       const vinNos = JSON.stringify([row.vin.toString()]);
       this.router.navigate(['screens/remote-diagnostic/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos } });
     } else {
@@ -320,7 +340,22 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
    * Toggles expand row
    */
   toggleExpandRow(row) {
-    this.table.rowDetail.toggleExpandRow(row);
+    console.log(row);
+    this.vehiclesUpdateDataService.getVehicleUpdate(row.vehicleId).subscribe((response: any) => {
+      this.isUpdateAvailable = true;
+      this.infocardVehicle = response;
+      if (response.update_status === 'update-available') {
+        this.updateInProgress[row.vehicleId] = false;
+      } else {
+        this.updateInProgress[row.vehicleId] = true;
+      }
+      this.table.rowDetail.toggleExpandRow(row);
+    },
+    (error) => {
+      this.isUpdateAvailable = false;
+      console.log('error', error);
+      this.table.rowDetail.toggleExpandRow(row);
+    });
   }
   /**
    * Determines whether detail toggle on
@@ -520,7 +555,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   registerSpinnerButton(rows) {
     rows.forEach((row) => {
       row.dtcList.forEach((dtcObj) => {
-        this.vehicleDetailsByDTCId[dtcObj.dtcId] = {'vehicleId': row.vehicleId, 'registrationNo': row.registrationNo};
+        this.vehicleDetailsByDTCId[dtcObj.dtcId] = {'vehicleId': row.vehicleId, 'registrationNo': row.registrationNo, 'vin': row.vin};
         this.setSpinnerButtonOptions(dtcObj.dtcId);
       });
     });
@@ -556,12 +591,14 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   onActivate(event) {
     if (event.type === 'click') {
         console.log(event.row);
+        console.log(this.vehicleDetailsByDTCId[event.row.dtcId]);
         this.infocardVehicle['troubleCode'] = event.row.troubleCode;
         this.infocardVehicle['description'] = event.row.description;
         this.infocardVehicle['status'] = event.row.status.status;
         this.infocardVehicle['lastTimestamp'] = event.row.lastTimestamp;
-        this.infocardVehicle['vehicleId'] = this.vehicleDetailsByDTCId[event.row.dtcId]['vehicleId'];
-        this.infocardVehicle['registrationNo'] = this.vehicleDetailsByDTCId[event.row.dtcId]['registrationNo'];
+        // this.infocardVehicle['vehicleId'] = this.vehicleDetailsByDTCId[event.row.dtcId]['vehicleId'];
+        // this.infocardVehicle['registrationNo'] = this.vehicleDetailsByDTCId[event.row.dtcId]['registrationNo'];
+        // this.infocardVehicle['vin'] = this.vehicleDetailsByDTCId[event.row.dtcId]['vin'];
         this.infoCardOpen = true;
     }
   }
@@ -577,68 +614,47 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
    * Updates package, triggers update for a vehicle
    * @param vehicle vehicle for which update needs to be triggered
    */
-  updatePackage(vehicle, throughPopup?) {
-    if (throughPopup) {
-      const i = this.vehicleList.findIndex(x => x.vehicle_id === vehicle.vehicle_id);
-      vehicle = this.vehicleList[i];
-    }
-
-    this.isLoading[vehicle.vehicle_id] = true;
+  updatePackage(vehicle) {
+    // this.isLoading[vehicle.vehicle_id] = true;
     const body: any = {
       package_id: vehicle.package_id,
       registration_no: vehicle.registration_no,
-      status: 'UPDATE_NOT_STARTED',
       vehicle_id: vehicle.vehicle_id,
       vin: vehicle.vin
     };
     this.triggerUpdateServiceForVehicleService.changeUpdateStatus(body).subscribe((response: any) => {
-      this.isLoading[vehicle.vehicle_id] = false;
-      if (response.otaUpdateStatus === true) {
-        const index = this.vehicleList.findIndex(x => x.vehicle_id === vehicle.vehicle_id);
-        this.isLoading[vehicle.vehicle_id] = true;
-        this.getVehicleUpdateStatus(index);
-      } else {
-        this.snackBarService.openSnackBar('Unknown Error!', 'error');
-      }
+      this.updateInProgress[vehicle.vehicle_id] = true;
+      // this.isLoading[vehicle.vehicle_id] = false;
+      // if (response.ota_status_update === true) {
+      //   const index = this.vehicleList.findIndex(x => x.vehicle_id === vehicle.vehicle_id);
+      //   this.isLoading[vehicle.vehicle_id] = true;
+      //   this.getVehicleUpdateStatus(index);
+      // } else {
+      //   this.snackBarService.openSnackBar('Unknown Error!', 'error');
+      // }
     },
       (error) => {
+        this.updateInProgress[vehicle.vehicle_id] = false;
         console.log('error', error);
-        this.isLoading[vehicle.vehicle_id] = false;
+        // this.isLoading[vehicle.vehicle_id] = false;
         this.snackBarService.openSnackBar('Unknown Error!', 'error');
       });
   }
 
-  /**
-   * Gets vehicle update status
-   * @param index index of the vehicle for which update status is needed
-   */
-  getVehicleUpdateStatus(index) {
-    setTimeout(() => {
-      const vehicle = this.vehicleList[index];
-      if (vehicle) {
-        this.getVehicleStatusSubscription = this.currentStatusOfUpdateForVehicleService.getUpdateStatus(vehicle.vehicle_id, 'vehicle_id')
-        .subscribe((response: any) => {
-          this.isLoading[this.vehicleList[index].vehicle_id] = false;
-          this.vehicleList[index].version = response.version;
-          this.vehicleList[index].status_history = response.status_history;
-          this.vehicleList[index].update_status = response.update_status;
+  getUpdateHistory() {
+    this.updateHistoryInterval = setInterval(() => {
+      if (this.infoCardOpen && this.updateInProgress[this.infocardVehicle['vehicle_id']]) {
 
-          if (this.infoCardOpen === true && this.vehicleList[this.popupVehicleIndex].update_status === this.initialStatus) {
-            this.vehicleupdating = false;
-          } else {
-            this.vehicleupdating = true;
-          }
+        this.getVehicleStatusSubscription = this.currentStatusOfUpdateForVehicleService.getUpdateStatus
+        (this.infocardVehicle['vehicle_id'], 'vehicle_id').subscribe((response: any) => {
 
-          if ((this.intermediateState.includes(response.update_status) || this.failedStates.includes(response.update_status) )
-              && this.onCurrentPage) {
-            this.getVehicleUpdateStatus(index);
-          }
+          this.updateHistory[this.infocardVehicle['vehicle_id']] = response.status_history;
+
         },
         (error) => {
           console.log(error);
-          this.isLoading[this.vehicleList[index].vehicle_id] = false;
         });
       }
-    }, this.otaStatusCheckInterval * 1000);
+    }, 3000);
   }
 }
