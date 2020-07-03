@@ -96,7 +96,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
 
   isUpdateAvailable = false;
   infoCardOpen = false;
-  infocardVehicle = {};
+  infocardVehicle: any = {};
   updateInProgress = {};
   updateHistory = {};
   updateHistoryInterval: NodeJS.Timer;
