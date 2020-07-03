@@ -20,6 +20,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   public initialStatus = 'UPDATE_AVAILABLE';
   public intermediateState = [
     'UPDATE_INITIATED',
+    'update-initiated',
     'User Accepted Download',
     'User Accepted Update',
     'Invalid Update Package',
