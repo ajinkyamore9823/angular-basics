@@ -426,8 +426,8 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     const dtcId = 'dtcId';
     let dtcIdToReset = null;
 
-    if (dtcObj[status][status].toLowerCase() !== 'pending' && dtcObj[status][status].toLowerCase() !== 'failed'
-          && dtcObj[status][status].toLowerCase() !== 'clear') {
+    if (dtcObj[status]['statusData'].toLowerCase() !== 'pending' && dtcObj[status]['statusData'].toLowerCase() !== 'failed'
+          && dtcObj[status]['statusData'].toLowerCase() !== 'clear') {
           dtcIdToReset = dtcObj[dtcId];
     }
     return dtcIdToReset;
