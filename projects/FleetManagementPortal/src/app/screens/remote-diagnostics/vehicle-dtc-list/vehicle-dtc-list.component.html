@@ -92,6 +92,7 @@
                                 [selected]="selectedDTC"
                                 id="dtc-table"
                                 style="padding-left:35px;"
+                                (activate)="onActivate($event)"
                             >
 
                                 <ngx-datatable-column
@@ -283,4 +284,116 @@
             <ngx-datatable-footer></ngx-datatable-footer>
         </ngx-datatable>
     </div>
+</div>
+
+<!-- Info Popup card -->
+<div class="info-card" *ngIf="infoCardOpen === true">
+    <div class="info-card-header">
+        <div class="title-box">
+            <div style="line-height:10px;">
+                <button *ngIf="infocardVehicle.status.toLowerCase() !== 'pending' && infocardVehicle.status.toLowerCase() !== 'failed' && infocardVehicle.status.toLowerCase() !== 'clear'" 
+                        class="dtc-button reset-dtc-button" title="Reset" style="cursor: default;">
+                    <img src="assets/img/icon/reset-white.svg" alt="Reset" style="width: 22px;">
+                </button>
+                <button *ngIf="infocardVehicle.status.toLowerCase() === 'failed'" class="dtc-button reset-dtc-failed-button" title="Failed" style="cursor: default;">
+                    <span class="icon-alert"></span>
+                </button>
+                <button *ngIf="infocardVehicle.status.toLowerCase() === 'pending'" class="dtc-button reset-dtc-pending-button" title="Pending" style="padding-top: 0;cursor: default;">
+                    <img src="assets/img/icon/progress.svg" alt="Progress" style="width: 22px;">
+                </button>
+                <button *ngIf="infocardVehicle.status.toLowerCase() === 'clear'" class="dtc-button reset-dtc-success-button" title="Success" style="cursor: default;">
+                    <span class="icon-activate"></span>
+                </button>
+
+                <span id="vehRegNo">DTC {{infocardVehicle.troubleCode}} - {{infocardVehicle.description}}
+                    <div style="font-size: 12px;"><span class="dot-active" style="width: 7px;height: 7px;"></span> {{infocardVehicle.status}}</div>
+                </span>
+            </div>
+            <span class="icon-cross" style="color: #DE350B; font-size: 12px; cursor: pointer;"
+                (click)="closePopup()"></span>
+        </div>
+        <div class="update-details">
+            <div style="width: 50%">
+                <span>Last Updated:</span>
+                <br>
+                <!-- <span>{{infocardVehicle.last_package.status_on | timeZonePipe}}</span> -->
+                <span>{{convertTimestampToDate(infocardVehicle.lastTimestamp)}}</span>
+            </div>
+            <div style="width: 50%; font-weight: 500;; text-align: end;">
+                <span class="icon-location" (click)="navigateToMaps(infocardVehicle, true)" title="location"
+                    style="font-size: 22px; cursor: pointer; color: #1A237E;"></span>
+            </div>
+        </div>
+    </div>
+    <!-- <mat-accordion>
+        <mat-expansion-panel class="expansion-panel-container" (opened)="panelOpenState = true"
+            (closed)="panelOpenState = false" [expanded]="!vehicleupdating">
+            <mat-expansion-panel-header class="custom-expansion-panel-header">
+                <mat-panel-title>
+                    Software Details
+                </mat-panel-title>
+            </mat-expansion-panel-header>
+            <div>
+                <span class="version-title">Current Version: {{infocardVehicle.last_package.version}}</span>
+                <p class="version-details-popup">
+                    {{infocardVehicle.last_package.description ? infocardVehicle.last_package.description : 'Description is not Available'}}
+                </p>
+
+                <span class="version-title">Available Version: {{infocardVehicle.update_package.version}}</span>
+                <p class="version-details-popup">
+                    {{infocardVehicle.update_package.description ? infocardVehicle.update_package.description : 'Description is not Available'}}
+                </p>
+            </div>
+        </mat-expansion-panel>
+    </mat-accordion> -->
+    <!-- <div style="flex: 1"></div> -->
+
+    <div fxLayout="row" style="padding:12px;background-color: #FFFFFF;margin-top: 2px;" *ngIf="isUpdateAvailable">
+        <div fxFlex="70%">Update Required to resolve DTC</div>
+        <div fxFlex="30%">
+            <button class="update-button-info-card" mat-flat-button color="primary" (click)="updatePackage(infocardVehicle)"
+                [disabled]="updateInProgress[infocardVehicle['vehicle_id']]">
+                Update
+            </button>
+            <!-- <button *ngIf="!isLoading[infocardVehicle.vehicle_id]" class="update-button-info-card" mat-flat-button color="primary" (click)="updatePackage(infocardVehicle, true)"
+                [disabled]="vehicleupdating">
+                Update
+            </button>
+            <div class="update-status">
+                <mat-spinner *ngIf="isLoading[infocardVehicle.vehicle_id]" diameter=20></mat-spinner>
+            </div> -->
+        </div>
+    </div>
+    <div class="info-card-footer" *ngIf="isUpdateAvailable">
+        <div *ngIf="updateInProgress[infocardVehicle['vehicle_id']]" style="padding: 12px; background-color: #ffffff; width: 100%; min-height: 257px;">
+            <span style="color: #546271;  font-size: 14px;font-weight: 500;">Software Update Details</span>
+            <div class="history-tl-container">
+                <ul class="tl">
+                    <li class="tl-item" *ngFor="let status of updateHistory[this.infocardVehicle['vehicle_id']]">
+
+                        <div class="item-title" [ngStyle]="{'color': failedStates.includes(status.update_status) ? '#DE350B' : (successStates.includes(status.update_status) ? '#4EAF86' : '#546271')}">{{status.ui_message}}</div>
+                        <div class="item-detail"></div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <!-- <div class="footer-button-container">
+            <div style="width: 50%; display: flex; justify-content: center; align-items: center;">
+                <button *ngIf="!isLoading[infocardVehicle.vehicle_id]" class="update-button-info-card" mat-flat-button color="primary" (click)="updatePackage(infocardVehicle, true)"
+                    [disabled]="vehicleupdating">
+                    Update
+                </button>
+                <div class="update-status">
+                    <mat-spinner *ngIf="isLoading[infocardVehicle.vehicle_id]" diameter=20></mat-spinner>
+                </div>
+            </div>
+            <div style="width: 50%; display: flex; justify-content: center; align-items: center;">
+                <button id="button-white" class="update-button-info-card" mat-flat-button color="primary"
+                    (click)="updatePackage(vehicle)" [disabled]="'true'">
+                    More Details
+                </button>
+            </div>
+        </div> -->
+    </div>
+
 </div>
