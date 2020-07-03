@@ -371,7 +371,7 @@
                 <ul class="tl">
                     <li class="tl-item" *ngFor="let status of updateHistory[this.infocardVehicle['vehicle_id']]">
 
-                        <div class="item-title" [ngStyle]="{'color': failedStates.includes(status.update_status) ? '#DE350B' : (successStates.includes(status.update_status) ? '#4EAF86' : '#546271')}">{{status.update_status}}</div>
+                        <div class="item-title" [ngStyle]="{'color': failedStates.includes(status.update_status) ? '#DE350B' : (successStates.includes(status.update_status) ? '#4EAF86' : '#546271')}">{{status.ui_message}}</div>
                         <div class="item-detail"></div>
                     </li>
                 </ul>

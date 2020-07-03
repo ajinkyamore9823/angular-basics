@@ -655,8 +655,8 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     this.updateHistoryInterval = setInterval(() => {
       if (this.infoCardOpen && this.updateInProgress[this.infocardVehicle['vehicle_id']]) {
 
-        this.getVehicleStatusSubscription = this.currentStatusOfUpdateForVehicleService.getUpdateStatus
-        (this.infocardVehicle['vehicle_id'], 'vehicle_id').subscribe((response: any) => {
+        this.getVehicleStatusSubscription = this.currentStatusOfUpdateForVehicleService.getUpdateStatusByPkgId
+        (this.infocardVehicle['vehicle_id'], this.infocardVehicle['package_id'], 'vehicle_id').subscribe((response: any) => {
 
           this.updateHistory[this.infocardVehicle['vehicle_id']] = response.status_history;
 
