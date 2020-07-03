@@ -230,7 +230,7 @@ export class VehicleStateControllerService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.post<Array<VehStateResponseDTO>>(`${this.basePath}/api/v1/vehiclestate/findVehicleState`,
+        return this.httpClient.post<Array<VehStateResponseDTO>>(`${this.basePath}/api/v1/vehiclestate/find`,
             mpDTO,
             {
                 withCredentials: this.configuration.withCredentials,

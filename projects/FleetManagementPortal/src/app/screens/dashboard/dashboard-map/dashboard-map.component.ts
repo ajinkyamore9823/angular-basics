@@ -22,6 +22,7 @@ export class DashboardMapComponent implements OnInit {
   lat: any = [];
   point = [];
   symbolLayer: any = [];
+  infoCardOpen = false;
 
   constructor(private cryptoService: CryptoServiceService, private vehicleResourceService: VehicleResourceService,
               private trackingService: TrackingService) {

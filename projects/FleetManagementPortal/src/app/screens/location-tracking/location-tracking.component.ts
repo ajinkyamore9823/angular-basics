@@ -520,18 +520,18 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
       this.infocardVehicle['vinNo'] = this.vehicleVinNumbers[index];
       this.infocardVehicle['maintenanceDue'] = response;
       this.infocardVehicle['ignitionStatus'] = '-';
-      console.log('infocard sdfsdf', this.infocardVehicle);
       this.infoCardOpen = true;
       let reqParam: MutipleVehicleDTO;
       reqParam = {
         vehicleID: [this.infocardVehicle['vehicle_id']]
       };
       this.vehicleStateControllerService.getVehiclePoolByVehicleIdUsingPOST(reqParam).subscribe(response => {
-        console.log(response);
-        if (response[0].ignitionStatus === 'ignition_on') {
-          this.infocardVehicle['ignitionStatus'] = 'On';
-        } else {
-          this.infocardVehicle['ignitionStatus'] = 'Off';
+        if (response[0]) {
+          if (response[0].ignitionStatus === 'ignition_on') {
+            this.infocardVehicle['ignitionStatus'] = 'On';
+          } else {
+            this.infocardVehicle['ignitionStatus'] = 'Off';
+          }
         }
       },
       error => {
