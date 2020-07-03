@@ -42,31 +42,51 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   spinnerButtonOptionsList: MatProgressButtonOptions[] = [];
   public vehicleUpdateList: any = {};
   vehicleupdating: boolean;
-  public initialStatus = 'Update available';
+  public initialStatus = 'UPDATE_AVAILABLE';
   public intermediateState = [
-    'Awaiting for vehicle action ...',
-    'Downloading update package ...',
-    'Vehicle update initiated',
-    'Update package invalid',
-    'Update metadata invalid',
-    'Metadata schema mismatch',
-    'Update package missing in download',
-    'Checking ECU authenticity ...',
-    'ECU authenticated',
-    'ECU update initiated',
-    'ECU updated',
+    'UPDATE_INITIATED',
+    'KDMC_ALERT_USER_ACCEPT_DOWNLOAD',
+    'KDMC_ALERT_USER_NO_RESPONSE_ON_DOWNLOAD',
+    'KDMC_ALERT_INVALID_UPDATE_PACKAGE',
+    'KDMC_ALERT_INVALID_MANIFEST',
+    'KDMC_ALERT_DD_SCHEMA_MISMATCH',
+    'KDMC_ALERT_UPDATE_PACKAGE_MISSING',
+    'KDMC_ALERT_FAILED_PACKAGE_VALIDATION',
+    'KDMC_ALERT_USER_ACCEPT_UPDATE',
+    'KDMC_ALERT_ECU_QUERY_STARTED',
+    'KDMC_ALERT_ECU_QUERY_SUCCEEDED',
+    'KDMC_ALERT_ECU_FLASH_STARTED',
+    'KDMC_ALERT_ECU_FLASH_SUCCEEDED',
 
-    'Awaiting user response on download ...',
-    'Package validation failed'
+    'update-initiated',
+    'User Accepted Download',
+    'User Accepted Update',
+    'Invalid Update Package',
+    'Invalid Manifest',
+    'DD Schema Mismatch',
+    'Update Package Missing',
+    'ECU Inital Check Started',
+    'ECU Inital Check Completed',
+    'ECU Flashing Started',
+    'ECU Flashing Completed',
+
+    'No Response From User on Download',
+    'Package Validation Failed'
   ];
   public successStates = [
-    'Vehicle updated'
+    'Update Successful',
+    'KDMC_ALERT_HOST_MODULE_FLASH_SUCCEEDED'
   ];
   public failedStates = [
-    'Update failed',
-    'Update cancelled',
-    'Update package download cancelled',
-    'User cancelled update'
+    'Update Failed',
+    'Update Cancelled',
+    'User Cancelled Download',
+    'User Cancelled Update',
+
+    'KDMC_ALERT_USER_CANCEL_DOWNLOAD',
+    'KDMC_ALERT_USER_CANCEL_OPERATION',
+    'KDMC_ALERT_FIRMWARE_UPDATE_FAILED',
+    'UPDATE_CANCELLED'
   ];
   getVehicleStatusSubscription: Subscription;
   otaStatusCheckInterval: any;
@@ -578,7 +598,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
       this.isUpdateAvailable = true;
       this.vehicleUpdateList[row.vehicleId] = response;
       this.infocardVehicle = response;
-      if (response.update_status === 'UPDATE_AVAILABLE') {
+      if (response.update_status === this.initialStatus) {
         this.updateInProgress[row.vehicleId] = false;
       } else {
         this.updateInProgress[row.vehicleId] = true;
