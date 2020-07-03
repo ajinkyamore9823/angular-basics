@@ -34,7 +34,6 @@ export class CurrentStatusOfUpdateForVehicleService {
     constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
                 private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
         basePath = cryptoService.decryptData(localStorageService.getItem('config')).otaServiceBasePath;
-        //basePath = 'http://52.172.191.50:9503/api';
         if (basePath) {
             this.basePath = basePath;
         }
@@ -109,6 +108,74 @@ export class CurrentStatusOfUpdateForVehicleService {
         ];
 
         return this.httpClient.request<VehicleUpdateStatusDTO>('get',`${this.basePath}/updates/vehicles/${encodeURIComponent(String(vehicleAttribute))}/status`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Find Status of Update for Vehicle by Package Id
+     * 
+     * @param vehicleAttribute vehicle attribute value
+     * @param packageId PackageData id to get Update Status
+     * @param vehicleAttributeType vehicle attribute type
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getUpdateStatusByPkgId(vehicleAttribute: string, packageId: number, vehicleAttributeType: string, observe?: 'body', reportProgress?: boolean): Observable<VehicleUpdateStatusDTO>;
+    public getUpdateStatusByPkgId(vehicleAttribute: string, packageId: number, vehicleAttributeType: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<VehicleUpdateStatusDTO>>;
+    public getUpdateStatusByPkgId(vehicleAttribute: string, packageId: number, vehicleAttributeType: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<VehicleUpdateStatusDTO>>;
+    public getUpdateStatusByPkgId(vehicleAttribute: string, packageId: number, vehicleAttributeType: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (vehicleAttribute === null || vehicleAttribute === undefined) {
+            throw new Error('Required parameter vehicleAttribute was null or undefined when calling getUpdateStatusByPkgId.');
+        }
+
+        if (packageId === null || packageId === undefined) {
+            throw new Error('Required parameter packageId was null or undefined when calling getUpdateStatusByPkgId.');
+        }
+
+        if (vehicleAttributeType === null || vehicleAttributeType === undefined) {
+            throw new Error('Required parameter vehicleAttributeType was null or undefined when calling getUpdateStatusByPkgId.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (packageId !== undefined && packageId !== null) {
+            queryParameters = queryParameters.set('package_id', <any>packageId);
+        }
+        if (vehicleAttributeType !== undefined && vehicleAttributeType !== null) {
+            queryParameters = queryParameters.set('vehicle_attribute_type', <any>vehicleAttributeType);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // authentication (oauthAccessToken) required
+        if (this.configuration.accessToken) {
+            const accessToken = typeof this.configuration.accessToken === 'function'
+                ? this.configuration.accessToken()
+                : this.configuration.accessToken;
+            headers = headers.set('Authorization', 'Bearer ' + accessToken);
+        }
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            'application/json'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.request<VehicleUpdateStatusDTO>('get',`${this.basePath}/v1.1/updates/vehicles/${encodeURIComponent(String(vehicleAttribute))}/status`,
             {
                 params: queryParameters,
                 withCredentials: this.configuration.withCredentials,

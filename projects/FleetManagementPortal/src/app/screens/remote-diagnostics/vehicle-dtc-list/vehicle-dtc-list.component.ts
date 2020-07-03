@@ -1,8 +1,8 @@
 import { Component, OnInit, ViewChild, OnDestroy, ElementRef, AfterViewChecked } from '@angular/core';
 import { ColumnMode, SelectionType, DatatableComponent } from '@swimlane/ngx-datatable';
-import { DtcControllerService, VehiclesDTO, ResetDtcDto } from 'api-lib';
+import { DtcControllerService, VehiclesDTO, ResetDtcDto, TriggerUpdateServiceForVehicleService, CurrentStatusOfUpdateForVehicleService, VehiclesUpdateDataService } from 'api-lib';
 import { Subscription } from 'rxjs';
-import { ErrorHandlingService, SnackBarService, TimeZoneService, Page } from 'common-lib';
+import { ErrorHandlingService, SnackBarService, TimeZoneService, Page, CryptoServiceService } from 'common-lib';
 import { Router } from '@angular/router';
 import { MatProgressButtonOptions } from 'mat-progress-buttons';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
@@ -43,6 +43,67 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   pageSizeOptions: number[] = [5, 10, 25, 50];
   spinnerButtonOptionsList: MatProgressButtonOptions[] = [];
   dtcListByECUId: any = {};
+  public vehicleUpdateList: any = {};
+  vehicleupdating: boolean;
+  public initialStatus = 'UPDATE_AVAILABLE';
+  public intermediateState = [
+    'UPDATE_INITIATED',
+    'KDMC_ALERT_USER_ACCEPT_DOWNLOAD',
+    'KDMC_ALERT_USER_NO_RESPONSE_ON_DOWNLOAD',
+    'KDMC_ALERT_INVALID_UPDATE_PACKAGE',
+    'KDMC_ALERT_INVALID_MANIFEST',
+    'KDMC_ALERT_DD_SCHEMA_MISMATCH',
+    'KDMC_ALERT_UPDATE_PACKAGE_MISSING',
+    'KDMC_ALERT_FAILED_PACKAGE_VALIDATION',
+    'KDMC_ALERT_USER_ACCEPT_UPDATE',
+    'KDMC_ALERT_ECU_QUERY_STARTED',
+    'KDMC_ALERT_ECU_QUERY_SUCCEEDED',
+    'KDMC_ALERT_ECU_FLASH_STARTED',
+    'KDMC_ALERT_ECU_FLASH_SUCCEEDED',
+
+    'update-initiated',
+    'User Accepted Download',
+    'User Accepted Update',
+    'Invalid Update Package',
+    'Invalid Manifest',
+    'DD Schema Mismatch',
+    'Update Package Missing',
+    'ECU Inital Check Started',
+    'ECU Inital Check Completed',
+    'ECU Flashing Started',
+    'ECU Flashing Completed',
+
+    'No Response From User on Download',
+    'Package Validation Failed'
+  ];
+  public successStates = [
+    'Update Successful',
+    'KDMC_ALERT_HOST_MODULE_FLASH_SUCCEEDED'
+  ];
+  public failedStates = [
+    'Update Failed',
+    'Update Cancelled',
+    'User Cancelled Download',
+    'User Cancelled Update',
+
+    'KDMC_ALERT_USER_CANCEL_DOWNLOAD',
+    'KDMC_ALERT_USER_CANCEL_OPERATION',
+    'KDMC_ALERT_FIRMWARE_UPDATE_FAILED',
+    'UPDATE_CANCELLED'
+  ];
+  getVehicleStatusSubscription: Subscription;
+  otaStatusCheckInterval: any;
+  onCurrentPage = true;
+  public popupVehicleIndex: number;
+  vehicleDetailsByDTCId = {};
+
+  isUpdateAvailable = false;
+  infoCardOpen = false;
+  infocardVehicle = {};
+  updateInProgress = {};
+  updateHistory = {};
+  updateHistoryInterval: NodeJS.Timer;
+
   /**
    * Triggered resize event to fill the empty space on right side of table. i.e. resize table to take available space on sidebar toggle.
    */
@@ -56,16 +117,21 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   }
 
   constructor(private dtcControllerService: DtcControllerService, public snackBarService: SnackBarService,
+              private triggerUpdateServiceForVehicleService: TriggerUpdateServiceForVehicleService,
+              private currentStatusOfUpdateForVehicleService: CurrentStatusOfUpdateForVehicleService,
+              private cryptoService: CryptoServiceService, private vehiclesUpdateDataService: VehiclesUpdateDataService,
               private timeZoneService: TimeZoneService, private errorHandlingService: ErrorHandlingService, private router: Router) {
     // initialized page parameters to some default values
     this.page.page = 0;
     this.page.size = 5;
     this.page.totalElements = 10;
+    this.otaStatusCheckInterval = cryptoService.decryptData(localStorage.getItem('config')).otaStatusCheckInterval;
   }
 
   ngOnInit() {
     this.setPage({ offset: 0 }); // function call to get the table data
     this.getRegions(); // function call to get the region data
+    this.getUpdateHistory();
   }
   /**
    * Pages event captured from lib-custom-paginater from common library
@@ -169,11 +235,18 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   }
 
   ngOnDestroy() {
+    this.onCurrentPage = false;
     if (this.vehicleListSubscription) {
       this.vehicleListSubscription.unsubscribe();
     }
     if (this.vehicleListByRegionSubscription) {
       this.vehicleListByRegionSubscription.unsubscribe();
+    }
+    if (this.getVehicleStatusSubscription) {
+      this.getVehicleStatusSubscription.unsubscribe();
+    }
+    if (this.updateHistoryInterval) {
+      clearInterval(this.updateHistoryInterval);
     }
   }
   /**
@@ -206,10 +279,21 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
    * Navigates to location tracking page on click of specific location icon in particular row
    * @param row 
    */
-  navigateToMaps(row: any) {
-    if (row.registrationNo !== null) {
-      const vehicleIds = JSON.stringify([row.vehicleId.toString()]);
-      const regNos = JSON.stringify([row.registrationNo.toString()]);
+  navigateToMaps(row: any, throughPopup?) {
+    let registrationNumber;
+    let vehicleId;
+
+    if (throughPopup) {
+      registrationNumber = row.registration_no;
+      vehicleId = row.vehicle_id;
+    } else {
+      registrationNumber = row.registrationNo;
+      vehicleId = row.vehicleId;
+    }
+
+    if (registrationNumber !== null) {
+      const vehicleIds = JSON.stringify([vehicleId.toString()]);
+      const regNos = JSON.stringify([registrationNumber.toString()]);
       const vinNos = JSON.stringify([row.vin.toString()]);
       this.router.navigate(['screens/remote-diagnostic/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos } });
     } else {
@@ -276,12 +360,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
 
     this.setPage({ offset: this.page.page });
   }
-  /**
-   * Toggles expand row
-   */
-  toggleExpandRow(row) {
-    this.table.rowDetail.toggleExpandRow(row);
-  }
+  
   /**
    * Determines whether detail toggle on
    */
@@ -534,6 +613,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   registerSpinnerButton(rows) {
     rows.forEach((row) => {
       row.dtcList.forEach((dtcObj) => {
+        this.vehicleDetailsByDTCId[dtcObj.dtcId] = {'vehicleId': row.vehicleId, 'registrationNo': row.registrationNo, 'vin': row.vin};
         this.setSpinnerButtonOptions(dtcObj.dtcId);
         if (dtcObj.ecuId.ecuId) {
           if (dtcObj.ecuId.ecuId in this.dtcListByECUId) {
@@ -571,5 +651,105 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
 
   toggleWithDtcId(tooltip, dtcId, ecuId) {
     tooltip.open({dtcId, ecuId});
+  }
+
+  /**
+   * Toggles expand row
+   */
+  toggleExpandRow(row) {
+    this.infoCardOpen = false;
+    this.vehiclesUpdateDataService.getAllVehicleUpdatesWithFilter(row.vehicleId).subscribe((response: any) => {
+      console.log(response);
+      this.isUpdateAvailable = true;
+      this.vehicleUpdateList[row.vehicleId] = response;
+      this.infocardVehicle = response;
+      if (response.update_status === this.initialStatus) {
+        this.updateInProgress[row.vehicleId] = false;
+      } else {
+        this.updateInProgress[row.vehicleId] = true;
+      }
+      this.table.rowDetail.toggleExpandRow(row);
+    },
+    (error) => {
+      this.isUpdateAvailable = false;
+      console.log('error', error);
+      this.table.rowDetail.toggleExpandRow(row);
+    });
+  }
+
+  onActivate(event) {
+    if (event.type === 'click') {
+
+        if (this.vehicleUpdateList[this.vehicleDetailsByDTCId[event.row.dtcId]['vehicleId']] !== undefined) {
+          console.log('update exists ', this.vehicleDetailsByDTCId[event.row.dtcId]['vehicleId']);
+          this.infocardVehicle = this.vehicleUpdateList[this.vehicleDetailsByDTCId[event.row.dtcId]['vehicleId']];
+          this.isUpdateAvailable = true;
+        } else {
+          console.log('no update');
+          this.infocardVehicle = {};
+          this.isUpdateAvailable = false;
+        }
+
+        this.infocardVehicle['troubleCode'] = event.row.troubleCode;
+        this.infocardVehicle['description'] = event.row.description;
+        this.infocardVehicle['status'] = event.row.status.statusData;
+        this.infocardVehicle['lastTimestamp'] = event.row.lastTimestamp;
+        this.infoCardOpen = true;
+    }
+  }
+
+  /**
+   * Closes popup
+   */
+  closePopup() {
+    this.infoCardOpen = false;
+  }
+
+  /**
+   * Updates package, triggers update for a vehicle
+   * @param vehicle vehicle for which update needs to be triggered
+   */
+  updatePackage(vehicle) {
+    // this.isLoading[vehicle.vehicle_id] = true;
+    const body: any = {
+      package_id: vehicle.package_id,
+      registration_no: vehicle.registration_no,
+      vehicle_id: vehicle.vehicle_id,
+      vin: vehicle.vin
+    };
+    this.triggerUpdateServiceForVehicleService.changeUpdateStatus(body).subscribe((response: any) => {
+      this.updateInProgress[vehicle.vehicle_id] = true;
+      // this.isLoading[vehicle.vehicle_id] = false;
+      // if (response.ota_status_update === true) {
+      //   const index = this.vehicleList.findIndex(x => x.vehicle_id === vehicle.vehicle_id);
+      //   this.isLoading[vehicle.vehicle_id] = true;
+      //   this.getVehicleUpdateStatus(index);
+      // } else {
+      //   this.snackBarService.openSnackBar('Unknown Error!', 'error');
+      // }
+    },
+      (error) => {
+        this.updateInProgress[vehicle.vehicle_id] = false;
+        console.log('error', error);
+        // this.isLoading[vehicle.vehicle_id] = false;
+        this.snackBarService.openSnackBar('Unknown Error!', 'error');
+      });
+  }
+
+  getUpdateHistory() {
+    this.updateHistoryInterval = setInterval(() => {
+      if (this.infoCardOpen && this.updateInProgress[this.infocardVehicle['vehicle_id']]) {
+
+        this.getVehicleStatusSubscription = this.currentStatusOfUpdateForVehicleService.getUpdateStatusByPkgId
+        (this.infocardVehicle['vehicle_id'], this.infocardVehicle['package_id'], 'vehicle_id').subscribe((response: any) => {
+
+          this.updateHistory[this.infocardVehicle['vehicle_id']] = response.status_history;
+
+        },
+        (error) => {
+          // console.log(error);
+        });
+      }
+    }, 5000);
   }
 }
