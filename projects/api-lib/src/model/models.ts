@@ -56,4 +56,22 @@ export * from './tblServicing';
 export * from './tblStateType';
 export * from './vehicleStateDto';
 export * from './vehStateResponseDTO';
+export * from './activeVehicleUpdateDTO';
+export * from './createUpdateDTO';
+export * from './deviceDetails';
+export * from './devicesListDTO';
+export * from './updateStatusRespDTO';
+export * from './updateVehicleStatusDTO';
+export * from './validationRespDTO';
+export * from './vehicleDetails';
+export * from './vehStateResponseDTO';
+
+
+
+
+
+
+
+
+
 

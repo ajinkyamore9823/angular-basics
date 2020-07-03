@@ -22,5 +22,5 @@ export interface VehiclePkgUpdateRespDTO {
     vehicleYear?: string;
     vehicleMfrName?: string;
     lastPackage: VehiclePkgUpdatesRespDTOLastPackage;
-    updatePackage?: UpdatePkgsDTO;
+    updatePackages: UpdatePkgsDTO;
 }
