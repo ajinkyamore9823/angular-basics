@@ -40,7 +40,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   // Paginator Inputs
   pageSizeOptions: number[] = [5, 10, 25, 50];
   spinnerButtonOptionsList: MatProgressButtonOptions[] = [];
-  public vehicleList: any;
+  public vehicleUpdateList: any = {};
   vehicleupdating: boolean;
   public initialStatus = 'Update available';
   public intermediateState = [
@@ -336,27 +336,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
 
     this.setPage({ offset: this.page.page });
   }
-  /**
-   * Toggles expand row
-   */
-  toggleExpandRow(row) {
-    console.log(row);
-    this.vehiclesUpdateDataService.getVehicleUpdate(row.vehicleId).subscribe((response: any) => {
-      this.isUpdateAvailable = true;
-      this.infocardVehicle = response;
-      if (response.update_status === 'update-available') {
-        this.updateInProgress[row.vehicleId] = false;
-      } else {
-        this.updateInProgress[row.vehicleId] = true;
-      }
-      this.table.rowDetail.toggleExpandRow(row);
-    },
-    (error) => {
-      this.isUpdateAvailable = false;
-      console.log('error', error);
-      this.table.rowDetail.toggleExpandRow(row);
-    });
-  }
+  
   /**
    * Determines whether detail toggle on
    */
@@ -588,17 +568,47 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     tooltip.open({dtcId});
   }
 
+  /**
+   * Toggles expand row
+   */
+  toggleExpandRow(row) {
+    this.infoCardOpen = false;
+    this.vehiclesUpdateDataService.getAllVehicleUpdatesWithFilter(row.vehicleId).subscribe((response: any) => {
+      console.log(response);
+      this.isUpdateAvailable = true;
+      this.vehicleUpdateList[row.vehicleId] = response;
+      this.infocardVehicle = response;
+      if (response.update_status === 'UPDATE_AVAILABLE') {
+        this.updateInProgress[row.vehicleId] = false;
+      } else {
+        this.updateInProgress[row.vehicleId] = true;
+      }
+      this.table.rowDetail.toggleExpandRow(row);
+    },
+    (error) => {
+      this.isUpdateAvailable = false;
+      console.log('error', error);
+      this.table.rowDetail.toggleExpandRow(row);
+    });
+  }
+
   onActivate(event) {
     if (event.type === 'click') {
-        console.log(event.row);
-        console.log(this.vehicleDetailsByDTCId[event.row.dtcId]);
+
+        if (this.vehicleUpdateList[this.vehicleDetailsByDTCId[event.row.dtcId]['vehicleId']] !== undefined) {
+          console.log('update exists ', this.vehicleDetailsByDTCId[event.row.dtcId]['vehicleId']);
+          this.infocardVehicle = this.vehicleUpdateList[this.vehicleDetailsByDTCId[event.row.dtcId]['vehicleId']];
+          this.isUpdateAvailable = true;
+        } else {
+          console.log('no update');
+          this.infocardVehicle = {};
+          this.isUpdateAvailable = false;
+        }
+
         this.infocardVehicle['troubleCode'] = event.row.troubleCode;
         this.infocardVehicle['description'] = event.row.description;
-        this.infocardVehicle['status'] = event.row.status.status;
+        this.infocardVehicle['status'] = event.row.status.statusData;
         this.infocardVehicle['lastTimestamp'] = event.row.lastTimestamp;
-        // this.infocardVehicle['vehicleId'] = this.vehicleDetailsByDTCId[event.row.dtcId]['vehicleId'];
-        // this.infocardVehicle['registrationNo'] = this.vehicleDetailsByDTCId[event.row.dtcId]['registrationNo'];
-        // this.infocardVehicle['vin'] = this.vehicleDetailsByDTCId[event.row.dtcId]['vin'];
         this.infoCardOpen = true;
     }
   }
@@ -652,7 +662,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
 
         },
         (error) => {
-          console.log(error);
+          // console.log(error);
         });
       }
     }, 3000);

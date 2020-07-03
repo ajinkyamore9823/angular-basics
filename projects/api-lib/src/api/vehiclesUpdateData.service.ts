@@ -120,23 +120,31 @@ export class VehiclesUpdateDataService {
     }
 
     /**
-     * Find Distinct Vehicles for which Updates are Available
-     * Returns Vehicle Update Summary list
+     * Find Vehicle for which Update is Available
+     * Returns Vehicle Update Summary
+     * @param vehicleId vehicle_id
+     * @param page Page number of the requested page
+     * @param searchCriteria searchCriteria
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getVehicleUpdate(vehicleId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<Array<VehicleUpdateDTO>>;
-    public getVehicleUpdate(vehicleId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<VehicleUpdateDTO>>>;
-    public getVehicleUpdate(vehicleId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<VehicleUpdateDTO>>>;
-    public getVehicleUpdate(vehicleId: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
-
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+    public getAllVehicleUpdatesWithFilter(vehicleId: number, page?: number, searchCriteria?: string, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<VehicleUpdateDTO>;
+    public getAllVehicleUpdatesWithFilter(vehicleId: number, page?: number, searchCriteria?: string, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<VehicleUpdateDTO>>;
+    public getAllVehicleUpdatesWithFilter(vehicleId: number, page?: number, searchCriteria?: string, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<VehicleUpdateDTO>>;
+    public getAllVehicleUpdatesWithFilter(vehicleId: number, page?: number, searchCriteria?: string, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (vehicleId === null || vehicleId === undefined) {
-            throw new Error('Required parameter vehicleId was null or undefined when calling getVehicleUpdate.');
+            throw new Error('Required parameter vehicleId was null or undefined when calling getAllVehicleUpdatesWithFilter.');
         }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
         if (page !== undefined && page !== null) {
             queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (searchCriteria !== undefined && searchCriteria !== null) {
+            queryParameters = queryParameters.set('searchCriteria', <any>searchCriteria);
         }
         if (size !== undefined && size !== null) {
             queryParameters = queryParameters.set('size', <any>size);
@@ -146,6 +154,7 @@ export class VehiclesUpdateDataService {
                 queryParameters = queryParameters.append('sort', <any>element);
             })
         }
+
         let headers = this.defaultHeaders;
 
         // authentication (oauthAccessToken) required
@@ -169,7 +178,72 @@ export class VehiclesUpdateDataService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.request<Array<VehicleUpdateDTO>>('get',`${this.basePath}/updates/vehicle/${encodeURIComponent(String(vehicleId))}`,
+        return this.httpClient.request<VehicleUpdateDTO>('get',`${this.basePath}/updates/vehicle/${encodeURIComponent(String(vehicleId))}`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Find Distinct Vehicles for which Updates are Available
+     * Returns Vehicle Update Summary list
+     * @param page Page number of the requested page
+     * @param searchCriteria searchCriteria
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllVehicleUpdatesWithFilter1(page?: number, searchCriteria?: string, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<Array<VehicleUpdateDTO>>;
+    public getAllVehicleUpdatesWithFilter1(page?: number, searchCriteria?: string, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<VehicleUpdateDTO>>>;
+    public getAllVehicleUpdatesWithFilter1(page?: number, searchCriteria?: string, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<VehicleUpdateDTO>>>;
+    public getAllVehicleUpdatesWithFilter1(page?: number, searchCriteria?: string, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (searchCriteria !== undefined && searchCriteria !== null) {
+            queryParameters = queryParameters.set('searchCriteria', <any>searchCriteria);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // authentication (oauthAccessToken) required
+        if (this.configuration.accessToken) {
+            const accessToken = typeof this.configuration.accessToken === 'function'
+                ? this.configuration.accessToken()
+                : this.configuration.accessToken;
+            headers = headers.set('Authorization', 'Bearer ' + accessToken);
+        }
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            'application/json'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.request<Array<VehicleUpdateDTO>>('get',`${this.basePath}/updates/vehicles`,
             {
                 params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
