@@ -665,6 +665,6 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
           // console.log(error);
         });
       }
-    }, 3000);
+    }, 5000);
   }
 }
