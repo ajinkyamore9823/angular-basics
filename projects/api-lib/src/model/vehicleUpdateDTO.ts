@@ -27,4 +27,5 @@ export interface VehicleUpdateDTO {
     updateStatus: string;
     statusOn?: Date;
     expiryOn: Date;
+    metadata?: { [key: string]: any; };
 }
