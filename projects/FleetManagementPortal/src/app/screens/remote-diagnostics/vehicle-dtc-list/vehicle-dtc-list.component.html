@@ -124,20 +124,26 @@
                                         {{convertTimestampToDate(value)}}
                                     </ng-template>
                                 </ngx-datatable-column>
+                                <ngx-datatable-column name="Component" prop="ecuId.name" [draggable]="false" [resizeable]="false" [sortable]="false" [width]="60"></ngx-datatable-column>
+                                <ngx-datatable-column name="Reset Level" [draggable]="false" [resizeable]="false" [sortable]="false" [width]="60">
+                                    <ng-template ngx-datatable-cell-template>
+                                        Group
+                                    </ng-template>
+                                </ngx-datatable-column>
                                 <ngx-datatable-column [cellClass]="'dtc-reset-cell'" name="Status" prop="status.statusData" [draggable]="false" [resizeable]="false" [sortable]="false">
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template #dtcStatusTemplate>
                                         <mat-spinner-button 
                                             *ngIf="value.toLowerCase() !== 'pending' && value.toLowerCase() !== 'failed' && value.toLowerCase() !== 'clear'" 
                                             [options]="spinnerButtonOptionsList[row.dtcId]" 
-                                            (btnClick)="resetDtcApiCall([row.dtcId])" 
+                                            (btnClick)="resetDtcApiCall([row.dtcId], row.ecuId.ecuId)" 
                                             title="Reset">
                                         </mat-spinner-button>
-                                        <ng-template #tipContent let-dtcId="dtcId">
+                                        <ng-template #tipContent let-dtcId="dtcId" let-ecuId="ecuId">
                                             <div *ngIf="value.toLowerCase() === 'failed'">
                                                 Reset has failed. You can click on the link to run test and retry reset.
                                                 <div fxLayout="row" fxLayoutAlign="space-between center" style="margin: 15px 15px 0px 15px;">
                                                     <div>
-                                                        <button mat-flat-button color="primary" style="border-radius: 2px; width: 105px; outline: none;" (click)="resetDtcApiCall([dtcId])">Reset</button>
+                                                        <button mat-flat-button color="primary" style="border-radius: 2px; width: 105px; outline: none;" (click)="resetDtcApiCall([dtcId], ecuId)">Reset</button>
                                                     </div>
                                                     <div>
                                                         <button mat-stroked-button disabled style="border-radius: 2px; border: 1px solid #3F51B5; width: 105px;">Diagnose</button>
@@ -154,7 +160,7 @@
                                                 [ngbTooltip]="tipContent"
                                                 triggers="manual"
                                                 #tooltip="ngbTooltip"
-                                                (click)="toggleWithDtcId(tooltip, row.dtcId)">
+                                                (click)="toggleWithDtcId(tooltip, row.dtcId, row.ecuId.ecuId)">
                                             <span class="icon-alert"></span>
                                         </button>
                                         <button *ngIf="value.toLowerCase() === 'pending'" class="dtc-button reset-dtc-pending-button" title="Pending" style="padding-top: 0;cursor: default;">
