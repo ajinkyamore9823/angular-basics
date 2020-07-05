@@ -225,8 +225,9 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
       // cache our list
       this.temp = [...responseData]; // populated temp array for search functionality
       this.rows = responseData;
+      this.dtcListByECUId = [];
+      this.closePopup();
       this.registerSpinnerButton(this.rows); // register button animation for DTC reset buttons
-      console.log(this.dtcListByECUId);
     } else {
       this.rows = [];
       this.noVehiclesAvailable = true;
@@ -433,9 +434,8 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
    * Function called when dtc row is selected
    */
   onSelectDTC({ selected }) {
+    this.closePopup();
     if (this.selectedDTC.length < this.selectedDTCLength) {
-      console.log(this.selectedDTC);
-      console.log(this.previousSelectedDTC);
       const diffArray = this.arrayDiffByKey('dtcId', this.selectedDTC, this.previousSelectedDTC);
       this.selectedDTC = this.selectedDTC.filter((element) => element.ecuId.ecuId !== diffArray[0].ecuId.ecuId);
     } else {
@@ -459,7 +459,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     // this.selectedDTC.splice(0, this.selectedDTC.length);
     // this.selectedDTC.push(...selected);
     // this.selectedDTC = [...this.selectedDTC];
-    console.log(this.selectedDTC);
+    // console.log(this.selectedDTC);
   }
 
   arrayDiffByKey(key, ...arrays) {
@@ -486,7 +486,6 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
       });
       this.selectedDTC = [...this.selectedDTC];
     });
-    console.log(this.selectedDTC);
     this.selectedDTCLength = this.selectedDTC.length;
     this.previousSelectedDTC.length = 0;
     this.selectedDTC.forEach((element) => {
@@ -561,6 +560,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
    * @param dtcIds
    */
   resetDtcApiCall(dtcIds: number[], ecuId?: number): void {
+    this.closePopup();
     if (ecuId !== undefined) {
       dtcIds = [];
       this.dtcListByECUId[ecuId].forEach((obj) => {
@@ -594,10 +594,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
           this.selectedDTCLength = 0;
           this.previousSelectedDTC.length = 0;
 
-          this.router.navigateByUrl('screens/device-management', { skipLocationChange: true }).then(() => {
-            this.router.navigate(['screens/remote-diagnostic/vehicle-dtc-list']);
-          });
-          // this.setPage({ offset: this.page.page }); // Refreshing table to get updated status
+          this.setPage({ offset: this.page.page }); // Refreshing table to get updated status
         }
       }, (error) => {
         // Deactivate spinner on reset dtc buttons
@@ -657,9 +654,8 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
    * Toggles expand row
    */
   toggleExpandRow(row) {
-    this.infoCardOpen = false;
+    this.closePopup();
     this.vehiclesUpdateDataService.getAllVehicleUpdatesWithFilter(row.vehicleId).subscribe((response: any) => {
-      console.log(response);
       this.isUpdateAvailable = true;
       this.vehicleUpdateList[row.vehicleId] = response;
       this.infocardVehicle = response;
@@ -681,11 +677,9 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     if (event.type === 'click') {
 
         if (this.vehicleUpdateList[this.vehicleDetailsByDTCId[event.row.dtcId]['vehicleId']] !== undefined) {
-          console.log('update exists ', this.vehicleDetailsByDTCId[event.row.dtcId]['vehicleId']);
           this.infocardVehicle = this.vehicleUpdateList[this.vehicleDetailsByDTCId[event.row.dtcId]['vehicleId']];
           this.isUpdateAvailable = true;
         } else {
-          console.log('no update');
           this.infocardVehicle = {};
           this.isUpdateAvailable = false;
         }
