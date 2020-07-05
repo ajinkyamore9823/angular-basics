@@ -16,7 +16,7 @@ let debugEl: DebugElement;
 let authService: AuthenticationService;
 const user = {username: 'sandeep', password: 'Qwert@1234'};
 
-describe('LoginComponent', () => {
+fdescribe('LoginComponent', () => {
   beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [ LoginComponent ],
@@ -99,7 +99,7 @@ describe('LoginComponent', () => {
     const mockSignIn = {username: user.username};
     const form = debugEl.query(By.css('.login-form'));
     spyOn(component.router, 'navigate').and.returnValue(Promise.resolve(true));
-    const submitSpy = spyOn(authService, 'signIn').and.returnValue(Promise.resolve(mockSignIn));
+    const submitSpy = spyOn(authService, 'signIn').and.returnValue(Promise.resolve());
 
     form.triggerEventHandler('ngSubmit', null);
     fixture.detectChanges();
@@ -107,7 +107,7 @@ describe('LoginComponent', () => {
     expect(submitSpy).toHaveBeenCalled();
     fixture.whenStable().then(() => {
       expect(component.router.navigate).not.toHaveBeenCalledWith(['auth/reset-password']);
-      expect(component.errorMessage).toBe('');
+      expect(component.message).toBe('');
     });
   });
 
@@ -123,7 +123,7 @@ describe('LoginComponent', () => {
 
     expect(submitSpy).toHaveBeenCalled();
     fixture.whenStable().catch((err) => {
-      expect(component.errorMessage).toBe(err);
+      expect(component.message).toBe(err);
     });
   });
 
@@ -175,6 +175,6 @@ describe('LoginComponent Session Expired case', () => {
   });
 
   it('display Session Expired when refresh token expired', () => {
-    expect(component.errorMessage).toBe('Session expired. Please sign in again.');
+    expect(component.message).toBe('Session expired. Please sign in again.');
   });
 });
