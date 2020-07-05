@@ -226,6 +226,10 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
       this.temp = [...responseData]; // populated temp array for search functionality
       this.rows = responseData;
       this.dtcListByECUId = [];
+      this.selectedDTC.splice(0, this.selectedDTC.length);
+      this.selectedDTC = [...this.selectedDTC];
+      this.selectedDTCLength = 0;
+      this.previousSelectedDTC.length = 0;
       this.closePopup();
       this.registerSpinnerButton(this.rows); // register button animation for DTC reset buttons
     } else {
