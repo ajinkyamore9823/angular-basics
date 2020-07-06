@@ -1,6 +1,6 @@
 {
     "basePath": "http://52.140.99.42:8096",
-    "profileServiceBasePath": "http://52.140.99.42:8096",
+    "profileServiceBasePath": "http://52.140.99.42:8086",
     "vehicleServiceBasePath": "http://52.140.99.42:8088",
     "trackingServiceBasePath": "http://52.140.99.42:5001",
     "diagnosticServiceBasePath": "http://52.140.99.42:8089",
