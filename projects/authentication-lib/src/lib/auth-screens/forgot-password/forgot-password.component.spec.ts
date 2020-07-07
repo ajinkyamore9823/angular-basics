@@ -131,8 +131,7 @@ describe('ForgotPasswordComponent', () => {
     component.isLoading = false;
     component.usernameSubmitForm.patchValue({username});
     const form = debugEl.query(By.css('.username-submit-form'));
-    const forgotpasswordSpy = spyOn(authService, 'forgotPassword').and.returnValue(Promise.resolve({
-                                  CodeDeliveryDetails: { Destination: 'sd'}}));
+    const forgotpasswordSpy = spyOn(authService, 'forgotPassword').and.returnValue(Promise.resolve());
     form.triggerEventHandler('ngSubmit', null);
     fixture.detectChanges();
     fixture.whenStable().then(() => {
@@ -203,7 +202,7 @@ describe('ForgotPasswordComponent', () => {
 
     const form = debugEl.query(By.css('.forgot-password-form'));
     spyOn(component.router, 'navigate').and.returnValue(Promise.resolve(true));
-    const forgotpasswordSpy = spyOn(authService, 'forgotPasswordSubmit').and.returnValue(Promise.resolve({}));
+    const forgotpasswordSpy = spyOn(authService, 'forgotPasswordSubmit').and.returnValue(Promise.resolve());
 
     form.triggerEventHandler('ngSubmit', null);
     fixture.detectChanges();
