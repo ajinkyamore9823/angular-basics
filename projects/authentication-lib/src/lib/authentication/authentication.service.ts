@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { AccountResourceService, UserDTO, AccessTokenResponse, LoginUserDTO, UserResourceService } from 'api-lib';
 import { HttpErrorResponse } from '@angular/common/http';
 import { LocalStorageService } from 'common-lib';
+import { ReTokenDTO } from 'api-lib/model/reTokenDTO';
 
 /**
  * Auth state
@@ -16,6 +17,7 @@ export interface AuthState {
   firstname: string | null;
   role: string;
   fleetOperatorId: string | null;
+  tenantId?: number | null;
 }
 
 @Injectable({
@@ -40,7 +42,8 @@ export class AuthenticationService {
     lastname: null,
     firstname: null,
     role: null,
-    fleetOperatorId: null
+    fleetOperatorId: null,
+    tenantId: null
   };
 
   // Auth State Observable
@@ -51,6 +54,7 @@ export class AuthenticationService {
   userDTO: UserDTO = null;
   authTokens: AccessTokenResponse = {};
   resetPasswordRequired = false;
+  tenantId = 1;
 
   constructor(public router: Router, private accountResourceService: AccountResourceService,
               private userResourceService: UserResourceService, private localStorageService: LocalStorageService) {
@@ -58,15 +62,28 @@ export class AuthenticationService {
       this.authTokens = JSON.parse(this.localStorageService.getItem('authTokens'));
       this.setUser(JSON.parse(this.localStorageService.getItem('userData')));
     }
+    // this.getAllTenant();
   }
 
-
+  getAllTenant() {
+    this.accountResourceService.getAllTenantUsingGET().subscribe(response => {
+      if (response.content) {
+        response.content.forEach(element => {
+          if (element.name === 'jhipster') {
+            this.tenantId = element.tenantId;
+            return;
+          }
+        });
+      }
+    }, (error) => {
+      console.log(error);
+    });
+  }
   /**
    * setting user and updating AuthState Observable
    * @param user set use details in observable.
    */
   setUser(user: UserDTO): void {
-    // TODO:
     if (!user) {
       return;
     }
@@ -76,8 +93,9 @@ export class AuthenticationService {
     const fleetOperatorId = null;
     const lastname = user.lastName;
     const firstname = user.firstName;
+    const tenantId = this.tenantId;
     this.userDTO = user;
-    this.currentAuthState = { isLoggedIn: true, userId, email, lastname, firstname, role, fleetOperatorId };
+    this.currentAuthState = { isLoggedIn: true, userId, email, lastname, firstname, role, fleetOperatorId, tenantId };
     this.authState.next(this.currentAuthState);
   }
 
@@ -133,8 +151,8 @@ export class AuthenticationService {
     const loginUserDTO: LoginUserDTO = {
       login: username,
       password,
-      refreshToken: null
-    }
+      tenantId: this.tenantId
+    };
     return new Promise((resolve, reject) => {
       this.accountResourceService.userLoginUsingPOST(loginUserDTO).subscribe(tokens => {
         this.authTokens = tokens;
@@ -221,11 +239,9 @@ export class AuthenticationService {
   }
 
   getAccessTokenByRefreshToken(refreshToken: string): Observable<AccessTokenResponse> {
-    const loginUserDTO: LoginUserDTO = {
-      login: null,
-      password: null,
+    const reToken: ReTokenDTO = {
       refreshToken
     };
-    return this.accountResourceService.getTokenByRefreshTokenUsingPOST(loginUserDTO);
+    return this.accountResourceService.getTokenByRefreshTokenUsingPOST(reToken);
   }
 }

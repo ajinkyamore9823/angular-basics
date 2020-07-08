@@ -65,13 +65,7 @@ export * from './updateVehicleStatusDTO';
 export * from './validationRespDTO';
 export * from './vehicleDetails';
 export * from './vehStateResponseDTO';
-
-
-
-
-
-
-
-
-
-
+export * from './pageOfTblTenant';
+export * from './tblTenant';
+export * from './reTokenDTO';
+export * from './sort';
