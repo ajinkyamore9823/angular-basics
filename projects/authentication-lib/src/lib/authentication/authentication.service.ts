@@ -151,7 +151,7 @@ export class AuthenticationService {
     const loginUserDTO: LoginUserDTO = {
       login: username,
       password,
-      tenantId: this.tenantId
+      tenant_id: this.tenantId
     };
     return new Promise((resolve, reject) => {
       this.accountResourceService.userLoginUsingPOST(loginUserDTO).subscribe(tokens => {
@@ -240,7 +240,7 @@ export class AuthenticationService {
 
   getAccessTokenByRefreshToken(refreshToken: string): Observable<AccessTokenResponse> {
     const reToken: ReTokenDTO = {
-      refreshToken
+      refresh_token: refreshToken
     };
     return this.accountResourceService.getTokenByRefreshTokenUsingPOST(reToken);
   }
