@@ -217,7 +217,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     const responseData = response.body;
     if (responseData && (responseData.length > 0)) {
       // fetch the X-Total-Count header from response headers since we don't get this total record count in response body
-      if (response.headers.get('X-Total-Count')) {
+      if (response.headers && response.headers.get('X-Total-Count')) {
         this.page.totalElements = +response.headers.get('X-Total-Count');
       } else {
         this.page.totalElements = 50; // fallback count
@@ -300,7 +300,11 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
       const vehicleIds = JSON.stringify([vehicleId.toString()]);
       const regNos = JSON.stringify([registrationNumber.toString()]);
       const vinNos = JSON.stringify([row.vin.toString()]);
-      this.router.navigate(['screens/remote-diagnostic/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos } });
+      // this.router.navigate(['screens/remote-diagnostic/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos } });
+      const url = this.router.serializeUrl(this.router.createUrlTree(['screens/remote-diagnostic/vehicle-tracking'],
+                  { queryParams: { vehicleIds, regNos, vinNos } }));
+      const baseUrl = window.location.href.replace(this.router.url, '');
+      window.open(baseUrl + url, '_blank');
     } else {
       this.snackBarService.openSnackBar('Vehicle Registration Number not available', 'error');
     }
@@ -614,7 +618,8 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   registerSpinnerButton(rows) {
     rows.forEach((row) => {
       row.dtcList.forEach((dtcObj) => {
-        this.vehicleDetailsByDTCId[dtcObj.dtcId] = {'vehicleId': row.vehicleId, 'registrationNo': row.registrationNo, 'vin': row.vin};
+        this.vehicleDetailsByDTCId[dtcObj.dtcId] = {'vehicleId': row.vehicleId, 'registrationNo': row.registrationNo,
+                                                    'vin': row.vin, 'status': row.isActive};
         this.setSpinnerButtonOptions(dtcObj.dtcId);
         if (dtcObj.ecuId.ecuId) {
           if (dtcObj.ecuId.ecuId in this.dtcListByECUId) {
@@ -690,7 +695,8 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
 
         this.infocardVehicle['troubleCode'] = event.row.troubleCode;
         this.infocardVehicle['description'] = event.row.description;
-        this.infocardVehicle['status'] = event.row.status.statusData;
+        this.infocardVehicle['dtcStatus'] = event.row.status.statusData;
+        this.infocardVehicle['vehicleStatus'] = this.vehicleDetailsByDTCId[event.row.dtcId]['status'];
         this.infocardVehicle['lastTimestamp'] = event.row.lastTimestamp;
         this.infoCardOpen = true;
     }

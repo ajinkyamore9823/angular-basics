@@ -70,7 +70,7 @@
 
     <div class="table-wrapper" #wrapper>
         <ngx-datatable class="material" [rows]="rows" [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="0"
-            [footerHeight]="50" rowHeight="auto" [selected]="selected" [selectionType]="SelectionType.checkbox"
+            [rowHeight]="50" [scrollbarV]="true"  [virtualization]="false" style="height: 400px;" [selected]="selected" [selectionType]="SelectionType.checkbox"
             [externalPaging]="true" [count]="page.totalElements" [offset]="page.page" [limit]="page.size"
             [externalSorting]="true" [loadingIndicator]="isLoading" [rowIdentity]="getId"
             (sort)="onSort($event)" (select)="onSelect($event)" #table>
@@ -297,25 +297,25 @@
     <div class="info-card-header">
         <div class="title-box">
             <div style="line-height:10px;">
-                <button *ngIf="infocardVehicle.status.toLowerCase() !== 'pending' && infocardVehicle.status.toLowerCase() !== 'failed' && infocardVehicle.status.toLowerCase() !== 'clear'" 
+                <button *ngIf="infocardVehicle.dtcStatus.toLowerCase() !== 'pending' && infocardVehicle.dtcStatus.toLowerCase() !== 'failed' && infocardVehicle.dtcStatus.toLowerCase() !== 'clear'" 
                         class="dtc-button reset-dtc-button" title="Reset" style="cursor: default;">
                     <img src="assets/img/icon/reset-white.svg" alt="Reset" style="width: 22px;">
                 </button>
-                <button *ngIf="infocardVehicle.status.toLowerCase() === 'failed'" class="dtc-button reset-dtc-failed-button" title="Failed" style="cursor: default;">
+                <button *ngIf="infocardVehicle.dtcStatus.toLowerCase() === 'failed'" class="dtc-button reset-dtc-failed-button" title="Failed" style="cursor: default;">
                     <span class="icon-alert"></span>
                 </button>
-                <button *ngIf="infocardVehicle.status.toLowerCase() === 'pending'" class="dtc-button reset-dtc-pending-button" title="Pending" style="padding-top: 0;cursor: default;">
+                <button *ngIf="infocardVehicle.dtcStatus.toLowerCase() === 'pending'" class="dtc-button reset-dtc-pending-button" title="Pending" style="padding-top: 0;cursor: default;">
                     <img src="assets/img/icon/progress.svg" alt="Progress" style="width: 22px;">
                 </button>
-                <button *ngIf="infocardVehicle.status.toLowerCase() === 'clear'" class="dtc-button reset-dtc-success-button" title="Success" style="cursor: default;">
+                <button *ngIf="infocardVehicle.dtcStatus.toLowerCase() === 'clear'" class="dtc-button reset-dtc-success-button" title="Success" style="cursor: default;">
                     <span class="icon-activate"></span>
                 </button>
 
                 <span id="vehRegNo">DTC {{infocardVehicle.troubleCode}} - {{infocardVehicle.description}}
-                    <div style="font-size: 12px;"><span class="dot-active" style="width: 7px;height: 7px;"></span> {{infocardVehicle.status}}</div>
+                    <div style="font-size: 12px;"><span class="dot-active" style="width: 7px;height: 7px;"></span> {{infocardVehicle.vehicleStatus ? 'Active' : 'Inactive'}}</div>
                 </span>
             </div>
-            <span class="icon-cross" style="color: #DE350B; font-size: 12px; cursor: pointer;"
+            <span class="icon-cross" style="color: #DE350B; font-size: 12px; cursor: pointer; z-index: 1;"
                 (click)="closePopup()"></span>
         </div>
         <div class="update-details">
