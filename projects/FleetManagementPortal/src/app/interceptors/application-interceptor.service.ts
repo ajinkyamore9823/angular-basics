@@ -41,7 +41,7 @@ export class ApplicationInterceptor implements HttpInterceptor {
       });
       // set authorization (id-token) in header only for urls pointing to aws domain.
       // if (req.url.includes(environment.baseUrl) && !req.url.includes(loginUrlPart) && !req.url.includes(forgetUrlPart)) {
-      if (!req.url.includes(loginUrlPart) && !req.url.includes(forgetUrlPart) &&
+      if (!req.url.includes(loginUrlPart) && !req.url.includes(forgetUrlPart) && !req.url.includes('https://otalab.azurewebsites.net/') &&
           !req.url.includes(getAllTenantPart) && !req.url.includes(refreshLoginPart)) {
 
         const accessToken = this.authService.authTokens.accessToken;
