@@ -6,6 +6,7 @@ import { SharedMaterialLibModule } from 'shared-material-lib';
 import { CommonLibModule } from 'common-lib';
 import { DashboardMapComponent } from './dashboard-map/dashboard-map.component';
 import { AngularResizedEventModule } from 'angular-resize-event';
+import { FormsModule } from '@angular/forms';
 
 
 
@@ -16,7 +17,8 @@ import { AngularResizedEventModule } from 'angular-resize-event';
     DashboardRoutingModule,
     AngularResizedEventModule,
     CommonLibModule,
-    SharedMaterialLibModule
+    SharedMaterialLibModule,
+    FormsModule
   ]
 })
 export class DashboardModule { }

@@ -41,3 +41,30 @@
     height: 100%;
     width: 100%;;
 }
+
+::ng-deep .popup-content-container {
+    box-shadow: none !important;
+}
+::ng-deep .map-popup {
+  margin: 10px 10px !important;
+}
+::ng-deep .map-popup td:first-child {
+  padding-right: 15px !important;
+}
+
+.filter-card {
+  position: absolute;
+  top: 30px;
+  right: 10px;
+  padding: 10px;
+  height: 225px;
+  width: 235px;
+  background-color: #FFFFFF;
+  box-shadow: 0 2px 4px 0 rgba(0,0,0,0.3);
+}
+.mycheckbox-label {
+    font-size: 14px;
+    color: #172A3F;
+    letter-spacing: 0;
+    margin-left: 5px;
+}
