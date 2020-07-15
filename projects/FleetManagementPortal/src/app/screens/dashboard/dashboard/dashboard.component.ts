@@ -59,6 +59,8 @@ export class DashboardComponent implements OnInit {
   currentMonth: any;
   selectedDate: any;
   currentYear: any;
+  previousTabView: number;
+  tabView: number;
 
   constructor(private maintenanceForecastResourceService: MaintenanceForecastResourceService) { }
 
@@ -112,13 +114,26 @@ export class DashboardComponent implements OnInit {
     }
     this.currentYear = this.yearFocused; */
     // document.getElementById('my-calendar').innerHTML = '';
+
     this.selectedTab = selectedTab;
     if (selectedTab === 'day') {
+      if (this.tabView !== 0) {
+        this.previousTabView = this.tabView;
+        this.tabView = 0;
+      }
       this.loadDayView(this.dateToday);
     } else if (selectedTab === 'week') {
+      if (this.tabView !== 1) {
+        this.previousTabView = this.tabView;
+        this.tabView = 1;
+      }
       this.loadWeekView(this.dateTodayRaw);
 
     } else if (selectedTab === 'month') {
+      if (this.tabView !== 2) {
+        this.previousTabView = this.tabView;
+        this.tabView = 2;
+      }
       this.loadMonthView(this.yearFocused, this.monthFocused);
     }
   }
@@ -134,10 +149,16 @@ export class DashboardComponent implements OnInit {
     }
     this.currentYear = this.yearFocused;
     if (this.selectedTab === 'month') {
+      this.previousTabView = 2;
+      this.tabView = 2;
       this.loadMonthView(this.yearFocused, this.monthFocused);
     } else if (this.selectedTab === 'week') {
+      this.previousTabView = 1;
+      this.tabView = 1;
       this.loadWeekView(this.dateTodayRaw);
     } else if (this.selectedTab === 'day') {
+      this.previousTabView = 0;
+      this.tabView = 0;
       this.loadDayView(this.dateToday);
     }
 

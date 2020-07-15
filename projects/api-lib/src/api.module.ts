@@ -19,6 +19,7 @@ import { CurrentStatusOfUpdateForVehicleService } from './api/currentStatusOfUpd
 import { CheckPackageUpdateServiceForVehicleService } from './api/checkPackageUpdateServiceForVehicle.service';
 import { MaintenanceForecastResourceService } from './api/maintenanceForecastResource.service';
 import { VehicleStateControllerService } from './api/vehicleStateController.service';
+import { AssetSummaryResourceService } from './api/assetSummaryResource.service';
 
 @NgModule({
   imports:      [],
@@ -41,6 +42,7 @@ import { VehicleStateControllerService } from './api/vehicleStateController.serv
     CheckPackageUpdateServiceForVehicleService,
     ParameterValueControllerService,
     MaintenanceForecastResourceService,
+    AssetSummaryResourceService,
     VehicleStateControllerService ]
 })
 export class ApiModule {
