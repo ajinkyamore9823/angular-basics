@@ -10,7 +10,7 @@ export class SignalRService {
 
   public startConnection = () => {
     this.hubConnection = new signalR.HubConnectionBuilder()
-      .withUrl('https://otalab.azurewebsites.net/')
+      .withUrl('https://otalab.azurewebsites.net/hubs/gridevents')
       .build();
 
     this.hubConnection
@@ -20,7 +20,7 @@ export class SignalRService {
   }
 
   public addTransferChartDataListener = () => {
-    this.hubConnection.on('VehicleUpdateStatus', (data) => {
+    this.hubConnection.on('gridupdate', (id, eventType, subject, eventTime, data) => {
       this.data = data;
       console.log(data);
     });

@@ -29,14 +29,6 @@ export class AppComponent implements OnInit {
   ngOnInit() {
     this.signalRService.startConnection();
     this.signalRService.addTransferChartDataListener();
-    this.startHttpRequest();
-  }
-
-  private startHttpRequest = () => {
-    this.http.get('https://otalab.azurewebsites.net/api/updates')
-      .subscribe(res => {
-        console.log(res);
-      });
   }
 
 }
