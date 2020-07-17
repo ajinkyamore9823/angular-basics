@@ -312,7 +312,10 @@
                 </button>
 
                 <span id="vehRegNo">DTC {{infocardVehicle.troubleCode}} - {{infocardVehicle.description}}
-                    <div style="font-size: 12px;"><span class="dot-active" style="width: 7px;height: 7px;"></span> {{infocardVehicle.vehicleStatus ? 'Active' : 'Inactive'}}</div>
+                    <div style="font-size: 12px;">
+                        <span [ngClass]="{'dot-active': infocardVehicle.vehicleStatus, 'dot-inactive': !infocardVehicle.vehicleStatus}" style="width: 7px;height: 7px;"></span> 
+                        {{infocardVehicle.vehicleStatus ? 'Active' : 'Inactive'}}
+                    </div>                    
                 </span>
             </div>
             <span class="icon-cross" style="color: #DE350B; font-size: 12px; cursor: pointer; z-index: 1;"
