@@ -25,14 +25,14 @@ export class TimeZonePipePipe implements PipeTransform {
         value = temp1[0] + ' ' + temp1[1];
         const DateUTC: number = new Date(value + ' UTC').getTime();
         const intermediateFormatedTime = new Date(DateUTC);
-
+  
         // const finalFormatedTime = intermediateFormatedTime.toDateString() + ' ' + intermediateFormatedTime.toLocaleTimeString();
         const finalFormatedTime = formatDate(intermediateFormatedTime, 'dd/MM/yyyy HH:mm:ss', 'en-US');
-
+  
         return finalFormatedTime;
       }
 
-
+      
     } else {
       console.error('invalid time zone pipe input');
       return '-';
