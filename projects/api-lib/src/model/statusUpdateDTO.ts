@@ -14,14 +14,5 @@ export interface StatusUpdateDTO {
     vehicleId: number;
     vin?: string;
     registrationNo?: string;
-    status: StatusUpdateDTO.StatusEnum;
-}
-export namespace StatusUpdateDTO {
-    export type StatusEnum = 'not-triggered' | 'not-started' | 'active' | 'finished';
-    export const StatusEnum = {
-        NotTriggered: 'not-triggered' as StatusEnum,
-        NotStarted: 'not-started' as StatusEnum,
-        Active: 'active' as StatusEnum,
-        Finished: 'finished' as StatusEnum
-    };
+    packageId: number;
 }

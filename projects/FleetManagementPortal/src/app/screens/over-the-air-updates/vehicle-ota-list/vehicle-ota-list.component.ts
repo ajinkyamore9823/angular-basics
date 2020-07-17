@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { VehiclesUpdateDataService, TriggerUpdateServiceForVehicleService, StatusUpdateDTO, CurrentStatusOfUpdateForVehicleService, CheckPackageUpdateServiceForVehicleService } from 'api-lib';
+import { VehiclesUpdateDataService, TriggerUpdateServiceForVehicleService, StatusUpdateDTO, CurrentStatusOfUpdateForVehicleService, CheckPackageUpdateServiceForVehicleService, PackageUpdateListServiceForVehicleService } from 'api-lib';
 import { SnackBarService, CryptoServiceService } from 'common-lib';
 import { Router } from '@angular/router';
 import { PageEvent } from '@angular/material';
@@ -17,9 +17,23 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   infoCardOpen = false;
   panelOpenState;
   public isLoading = [];
-  public initialStatus = 'Update Not Triggered';
+  public initialStatus = 'UPDATE_AVAILABLE';
   public intermediateState = [
-    'Update Not Started',
+    'UPDATE_INITIATED',
+    'KDMC_ALERT_USER_ACCEPT_DOWNLOAD',
+    'KDMC_ALERT_USER_NO_RESPONSE_ON_DOWNLOAD',
+    'KDMC_ALERT_INVALID_UPDATE_PACKAGE',
+    'KDMC_ALERT_INVALID_MANIFEST',
+    'KDMC_ALERT_DD_SCHEMA_MISMATCH',
+    'KDMC_ALERT_UPDATE_PACKAGE_MISSING',
+    'KDMC_ALERT_FAILED_PACKAGE_VALIDATION',
+    'KDMC_ALERT_USER_ACCEPT_UPDATE',
+    'KDMC_ALERT_ECU_QUERY_STARTED',
+    'KDMC_ALERT_ECU_QUERY_SUCCEEDED',
+    'KDMC_ALERT_ECU_FLASH_STARTED',
+    'KDMC_ALERT_ECU_FLASH_SUCCEEDED',
+
+    'update-initiated',
     'User Accepted Download',
     'User Accepted Update',
     'Invalid Update Package',
@@ -35,13 +49,19 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     'Package Validation Failed'
   ];
   public successStates = [
-    'Update Successful'
+    'Update Successful',
+    'KDMC_ALERT_HOST_MODULE_FLASH_SUCCEEDED'
   ];
   public failedStates = [
     'Update Failed',
     'Update Cancelled',
     'User Cancelled Download',
-    'User Cancelled Update'
+    'User Cancelled Update',
+
+    'KDMC_ALERT_USER_CANCEL_DOWNLOAD',
+    'KDMC_ALERT_USER_CANCEL_OPERATION',
+    'KDMC_ALERT_FIRMWARE_UPDATE_FAILED',
+    'UPDATE_CANCELLED'
   ];
   vehicleupdating: boolean;
   infocardVehicle: any;
@@ -63,7 +83,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     private vehiclesUpdateDataService: VehiclesUpdateDataService,
     private triggerUpdateServiceForVehicleService: TriggerUpdateServiceForVehicleService,
     private currentStatusOfUpdateForVehicleService: CurrentStatusOfUpdateForVehicleService,
-    private checkPackageUpdateServiceForVehicleService: CheckPackageUpdateServiceForVehicleService,
+    private packageUpdateListServiceForVehicleService: PackageUpdateListServiceForVehicleService,
     private cryptoService: CryptoServiceService
   ) {
     this.otaStatusCheckInterval = cryptoService.decryptData(localStorage.getItem('config')).otaStatusCheckInterval;
@@ -78,9 +98,11 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
    * Get list of Vehicles for which Updates are Available
    */
   getVehiclesWithUpdatesAvailable() {
-    this.vehiclesUpdateDataService.getAllVehicleUpdates(this.pageIndex, this.pageSize, ['asc'], 'response').subscribe((response) => {
+    this.vehiclesUpdateDataService.getAllVehicleUpdatesWithFilter1(this.pageIndex, null, this.pageSize, ['asc'], 'response')
+      .subscribe((response) => {
       console.log('response headers', response.headers.get('X-Total-Count'));
       this.length = Number(response.headers.get('X-Total-Count'));
+      console.log('response body', response.body);
       this.vehicleList = response.body;
       this.checkUpdateStatus();
     },
@@ -104,13 +126,12 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     const body: any = {
       package_id: vehicle.package_id,
       registration_no: vehicle.registration_no,
-      status: 'UPDATE_NOT_STARTED',
       vehicle_id: vehicle.vehicle_id,
       vin: vehicle.vin
     };
     this.triggerUpdateServiceForVehicleService.changeUpdateStatus(body).subscribe((response: any) => {
       this.isLoading[vehicle.vehicle_id] = false;
-      if (response.otaUpdateStatus === true) {
+      if (response.ota_status_update === true) {
         const index = this.vehicleList.findIndex(x => x.vehicle_id === vehicle.vehicle_id);
         this.isLoading[vehicle.vehicle_id] = true;
         this.getVehicleUpdateStatus(index);
@@ -146,12 +167,13 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     setTimeout(() => {
       const vehicle = this.vehicleList[index];
       if (vehicle) {
-        this.getVehicleStatusSubscription = this.currentStatusOfUpdateForVehicleService.getUpdateStatus(vehicle.vehicle_id, 'vehicle_id')
-        .subscribe((response: any) => {
+        this.getVehicleStatusSubscription = this.currentStatusOfUpdateForVehicleService.
+        getUpdateStatusByPkgId(vehicle.vehicle_id, vehicle.package_id, 'vehicle_id').subscribe((response: any) => {
           this.isLoading[this.vehicleList[index].vehicle_id] = false;
           this.vehicleList[index].version = response.version;
           this.vehicleList[index].status_history = response.status_history;
           this.vehicleList[index].update_status = response.update_status;
+          this.vehicleList[index].ui_message = response.status_history[response.status_history.length - 1].ui_message;
 
           if (this.infoCardOpen === true && this.vehicleList[this.popupVehicleIndex].update_status === this.initialStatus) {
             this.vehicleupdating = false;
@@ -174,12 +196,13 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
 
 
   /**
-   * Updates info
+   * Updates info and opens info card
    * @param vehicle vehicle for which info needed to be updated
    */
   updateInfo(vehicle) {
     console.log('history', this.vehicleList[this.popupVehicleIndex]);
-    this.checkPackageUpdateServiceForVehicleService.getAllUpdatePkg(vehicle.vehicle_id, 'vehicle_id').subscribe((response: any) => {
+    this.packageUpdateListServiceForVehicleService.getUpdatePkgByPkgId(vehicle.vehicle_id, vehicle.package_id,'vehicle_id')
+    .subscribe((response: any) => {
       if (response) {
         if (response.last_package) {
           const time = response.last_package.status_on.toString().split('T');
@@ -215,9 +238,14 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
    * @param vehicle for this vehicle
    */
   navigateToMaps(vehicle) {
-    const vehicleIds = JSON.stringify([vehicle.vehicle_id.toString()]);
-    const regNos = JSON.stringify([vehicle.registration_no.toString()]);
-    this.router.navigate(['screens/ota-updates/vehicle-tracking'], { queryParams: { vehicleIds, regNos } });
+    if (vehicle.registration_no !== null) {
+      const vehicleIds = JSON.stringify([vehicle.vehicle_id.toString()]);
+      const regNos = JSON.stringify([vehicle.registration_no.toString()]);
+      const vinNos = JSON.stringify([vehicle.vin.toString()]);
+      this.router.navigate(['screens/ota-updates/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos } });
+    } else {
+      this.snackBarService.openSnackBar('Vehicle Registration Number not available', 'error');
+    }
   }
 
 

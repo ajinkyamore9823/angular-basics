@@ -1,0 +1,138 @@
+.calendar-container {
+    display: flex;
+    flex-direction: column;
+
+    padding: 10px;
+    margin-left: 20px;
+    background-color: #ffffff;
+    min-height: 300px;
+    height: 505px;
+    //width: 35%;
+    width: 385px;
+}
+.map-container {
+  height: 505px;
+  //min-width: 65%;
+  width: calc(100% - 405px);
+  background-color: #FFFFFF;
+  margin-left: 10px;
+  margin-right: 10px;
+  box-shadow: 0 2px 4px 0 rgba(0,0,0,0.18);
+
+}
+.calendar-header {
+    color: #172A3F;
+    font-size: 17px;
+    letter-spacing: 0;
+    line-height: 21px; 
+    height: 30px; 
+}
+.calendar-tabs {
+    box-sizing: border-box;
+    height: 37.9px;
+    width: 100%;
+    margin-bottom: 10px;
+    border: 1px solid #A8B0BC;
+    border-radius: 40px;
+    background-color: #FFFFFF;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+}
+.tab-btns {
+    flex-basis: 32.5%;
+    height: 31.91px;
+    // width: 110.7px;
+    border-radius: 40px;
+    background-color: #ffffff;
+
+    color: #546271;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 16px;
+    cursor: pointer;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+.tab-btns:hover{
+    color: #FFFFFF;
+    background-color: #3F51B5;
+}
+.active-tab {
+    color: #FFFFFF;
+    background-color: #3F51B5;   
+}
+.calendar-legend {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    margin-top: 15px;
+
+    overflow-y: auto;
+    max-height: 150px;
+
+}
+.legend-options {
+    height: 40px;
+    width: calc(50% - 10px);
+    border-radius: 4px;
+    background-color: #F0F0F0;
+
+    margin-right: 10px;
+    margin-bottom: 10px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+  }
+  .border-red {
+    border-left: 10px solid #DE350B; 
+  }
+  .border-yellow {
+    border-left: 10px solid #FBAD13; 
+  }
+  .border-blue {
+    border-left: 10px solid #3F51B5; 
+  }
+  .legend-options-icon {
+    width: 25%;
+
+    margin-left: 8px;
+  }
+  .legend-options-text {
+    width: 50%;
+
+    color: #172A3F;
+    font-size: 13px;
+    letter-spacing: 0;
+    line-height: 14px;
+    overflow-wrap: anywhere;
+  }
+  .legend-options-count {
+    width: 25%;
+    display: flex;
+    justify-content: center;
+  }
+  .count-circle {
+    height: 24px;
+    width: 24px;
+    border-radius: 13px;
+    background-color: #DE350B;
+
+    color: #FFFFFF;
+    font-size: 13px;
+    letter-spacing: 0px;
+    line-height: 16px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+  }

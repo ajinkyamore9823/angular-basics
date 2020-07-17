@@ -357,14 +357,17 @@
               "node_modules/bootstrap/dist/css/bootstrap.min.css",
               "node_modules/datatables.net-dt/css/jquery.dataTables.min.css",
               "node_modules/datatables.net-responsive-dt/css/responsive.dataTables.css",
-              "node_modules/azure-maps-control/dist/atlas.min.css"
+              "node_modules/azure-maps-control/dist/atlas.min.css",
+              "projects/FleetManagementPortal/src/assets/dist/tavo-calendar.css"
             ],
             "scripts": [
               "node_modules/jquery/dist/jquery.js",
               "node_modules/datatables.net/js/jquery.dataTables.js",
               "node_modules/datatables.net-responsive/js/dataTables.responsive.js",
               "projects/FleetManagementPortal/src/assets/js/highstocks.js",
-              "node_modules/azure-maps-control/dist/atlas.min.js"
+              "node_modules/azure-maps-control/dist/atlas.min.js",
+              "node_modules/moment/moment.js",
+              "projects/FleetManagementPortal/src/assets/dist/tavo-calendar.js"
             ]
           },
           "configurations": {

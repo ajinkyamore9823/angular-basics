@@ -10,16 +10,32 @@ export class TimeZonePipePipe implements PipeTransform {
 
     if (value !== null && value !== undefined && value !== NaN && value !== '') {
 
-      const DateUTC: number = new Date(value + ' UTC').getTime();
-      const intermediateFormatedTime = new Date(DateUTC);
+      if (value.indexOf('T') < 0){
+        const DateUTC: number = new Date(value + ' UTC').getTime();
+        const intermediateFormatedTime = new Date(DateUTC);
+  
+        // const finalFormatedTime = intermediateFormatedTime.toDateString() + ' ' + intermediateFormatedTime.toLocaleTimeString();
+        const finalFormatedTime = formatDate(intermediateFormatedTime, 'dd/MM/yyyy HH:mm:ss', 'en-US');
+  
+        return finalFormatedTime;
+      } else {
+        //const temp = value.split('+');
+        const temp1 = value.split('T');
 
-      // const finalFormatedTime = intermediateFormatedTime.toDateString() + ' ' + intermediateFormatedTime.toLocaleTimeString();
-      const finalFormatedTime = formatDate(intermediateFormatedTime, 'dd/MM/yyyy HH:mm:ss', 'en-US');
+        value = temp1[0] + ' ' + temp1[1];
+        const DateUTC: number = new Date(value + ' UTC').getTime();
+        const intermediateFormatedTime = new Date(DateUTC);
 
-      return finalFormatedTime;
+        // const finalFormatedTime = intermediateFormatedTime.toDateString() + ' ' + intermediateFormatedTime.toLocaleTimeString();
+        const finalFormatedTime = formatDate(intermediateFormatedTime, 'dd/MM/yyyy HH:mm:ss', 'en-US');
+
+        return finalFormatedTime;
+      }
+
+
     } else {
       console.error('invalid time zone pipe input');
-      return 'N/A';
+      return '-';
     }
 
   }

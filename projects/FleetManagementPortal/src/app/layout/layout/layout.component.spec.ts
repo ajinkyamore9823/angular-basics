@@ -6,7 +6,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { RouterEventsService, CommonLibModule, LocalStorageService } from 'common-lib';
 import { NgxPermissionsModule, NgxPermissionsStore, NgxRolesStore, NgxPermissionsConfigurationStore } from 'ngx-permissions';
 import { DebugElement } from '@angular/core';
-import { PolicyLibModule, PoliciesService } from 'policy-lib';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AuthState, AuthenticationService } from 'authentication-lib';
 import { of } from 'rxjs';
@@ -27,45 +26,6 @@ const mockRouter = {
     url: '/screens/policy-decline'
 };
 
-class MockPoliciesService {
-    logoutChange = of({ success: 's' });
-    toggleChange = of(true);
-    fetchLanguage() {
-        return of({
-            languages: [{
-                countryName: 'United Kingdom',
-                countryCode: 'GB',
-                iconCode: 'flag-icon-gb',
-                language: 'English'
-              }]});
-    }
-    getJSONPolices() {
-        return of({
-            policies: [
-              {
-                policyId: 3434,
-                policySet: false,
-                policyHeader: 'EULA Privacy Policy',
-                policyBody: 'KPIT values the privacy and security',
-                policyCheckTitle: ' I am accepting Terms & Conditions: '
-              }],
-              cookies: {
-                id: 11,
-                cookiesHeader: 'COOKIES POLICY',
-                cookiePolicySet: false,
-                cookiesType: [{
-                    cookiesTitle: 'ESSENTIAL COOKIES',
-                    subCookies: [{
-                        subCookiesId: 11123,
-                        subCookiesTitle: 'Strictly Necessary Cookie One',
-                        description: ' There are many variations',
-                        subCookiesChecked: true
-                      }, ]}]}});
-    }
-
-    showPolicy() {}
-}
-
 describe('LayoutComponent', () => {
 
     let http: HttpTestingController;
@@ -80,14 +40,12 @@ describe('LayoutComponent', () => {
             RouterTestingModule,
             HttpClientTestingModule,
             NgxPermissionsModule.forRoot(),
-            PolicyLibModule,
             CommonLibModule,
             BrowserAnimationsModule
         ],
         providers: [TranslateService, NgxPermissionsStore, NgxRolesStore, NgxPermissionsConfigurationStore, RouterEventsService,
             { provide: AuthenticationService, useClass: MockAuthService },
-            { provide: Router, useValue: mockRouter },
-            { provide: PoliciesService, useClass: MockPoliciesService}
+            { provide: Router, useValue: mockRouter }
         ],
         declarations: [
             LayoutComponent
@@ -106,21 +64,11 @@ describe('LayoutComponent', () => {
         expect(component).toBeTruthy();
     });
 
-    it('should navigateToMyProfile', () => {
-        component.userRole = 'FLEET ADMIN';
-        component.navigateToMyProfile();
-        expect(mockRouter.navigate).toHaveBeenCalled();
-    });
-
-    it('should acceptEvent', () => {
-        component.acceptEvent('e');
-        expect(mockRouter.navigate).toHaveBeenCalledWith(['/screens']);
-    });
-
-    it('should declineEvent', () => {
-        component.declineEvent();
-        expect(mockRouter.navigate).toHaveBeenCalledWith(['/screens/policy-decline']);
-    });
+    // it('should navigateToMyProfile', () => {
+    //     component.userRole = 'FLEET ADMIN';
+    //     component.navigateToMyProfile();
+    //     expect(mockRouter.navigate).toHaveBeenCalled();
+    // });
 
     it('should disableSidenav', () => {
         component.disableSidenav('/screens/policy-acceptance');
@@ -135,8 +83,8 @@ describe('LayoutComponent', () => {
         spyOn(component, 'logout');
         component.clickTopMenuButton('sign_out');
         expect(component.logout).toHaveBeenCalled();
-        spyOn(component, 'navigateToMyProfile');
+        // spyOn(component, 'navigateToMyProfile');
         component.clickTopMenuButton('profile');
-        expect(component.navigateToMyProfile).toHaveBeenCalled();
+        // expect(component.navigateToMyProfile).toHaveBeenCalled();
     });
 });

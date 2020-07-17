@@ -28,6 +28,8 @@ import { UserDTO } from '../model/userDTO';
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
 import { LocalStorageService, CryptoServiceService } from 'common-lib';
+import { ReTokenDTO } from '../model/reTokenDTO';
+import { PageOfTblTenant } from '../model/pageOfTblTenant';
 
 
 @Injectable()
@@ -374,17 +376,17 @@ export class AccountResourceService {
     /**
      * getTokenByRefreshToken
      * 
-     * @param userLogin userLogin
+     * @param reToken reToken
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getTokenByRefreshTokenUsingPOST(userLogin: LoginUserDTO, observe?: 'body', reportProgress?: boolean): Observable<AccessTokenResponse>;
-    public getTokenByRefreshTokenUsingPOST(userLogin: LoginUserDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<AccessTokenResponse>>;
-    public getTokenByRefreshTokenUsingPOST(userLogin: LoginUserDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<AccessTokenResponse>>;
-    public getTokenByRefreshTokenUsingPOST(userLogin: LoginUserDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getTokenByRefreshTokenUsingPOST(reToken: ReTokenDTO, observe?: 'body', reportProgress?: boolean): Observable<AccessTokenResponse>;
+    public getTokenByRefreshTokenUsingPOST(reToken: ReTokenDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<AccessTokenResponse>>;
+    public getTokenByRefreshTokenUsingPOST(reToken: ReTokenDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<AccessTokenResponse>>;
+    public getTokenByRefreshTokenUsingPOST(reToken: ReTokenDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
-        if (userLogin === null || userLogin === undefined) {
-            throw new Error('Required parameter userLogin was null or undefined when calling getTokenByRefreshTokenUsingPOST.');
+        if (reToken === null || reToken === undefined) {
+            throw new Error('Required parameter reToken was null or undefined when calling getTokenByRefreshTokenUsingPOST.');
         }
 
         let headers = this.defaultHeaders;
@@ -408,7 +410,7 @@ export class AccountResourceService {
         }
 
         return this.httpClient.post<AccessTokenResponse>(`${this.basePath}/api/v1/profile/account/user/refresh-login`,
-            userLogin,
+            reToken,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -418,6 +420,62 @@ export class AccountResourceService {
         );
     }
 
+    /**
+     * getAllTenant
+     * 
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllTenantUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfTblTenant>;
+    public getAllTenantUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfTblTenant>>;
+    public getAllTenantUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfTblTenant>>;
+    public getAllTenantUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfTblTenant>(`${this.basePath}/api/v1/profile/tenants`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+    
     /**
      * registerAccount
      * 

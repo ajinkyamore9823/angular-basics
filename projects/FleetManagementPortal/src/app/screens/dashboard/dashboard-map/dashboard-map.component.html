@@ -1,0 +1,72 @@
+<div class="wrapper">
+    <div class="map-toolbar">
+        <img src="assets/img/icon/menu.svg" alt="menu" class="toolbar-btn"/>
+        <div class="toolbar-legend-container">
+            <div class="toolbar-legend-item">
+                <img src="assets/img/icon/bluevehicle.svg" alt="all" style="width:24px"/>
+                <div style="display: flex; flex-direction: column; justify-content: center; margin-left: 7px;">
+                    <span class="toolbar-legend-text">All</span>
+                    <span class="toolbar-legend-text" style="color: #03A9F4; font-size: 13px;"><b>{{totalVehicleCount}}</b></span>
+                </div>
+            </div>
+            <div class="toolbar-legend-item">
+                <img src="assets/img/icon/greenvehicle.svg" alt="all" style="width:24px"/>
+                <div style="display: flex; flex-direction: column; justify-content: center; margin-left: 7px;">
+                    <span class="toolbar-legend-text">Healthy</span>
+                    <span class="toolbar-legend-text" style="color: #00B87C; font-size: 13px;"><b>{{healthyVehicleCount}}</b></span>
+                </div>
+            </div>
+            <div class="toolbar-legend-item">
+                <img src="assets/img/icon/yellowvehicle.svg" alt="all" style="width:24px"/>
+                <div style="display: flex; flex-direction: column; justify-content: center; margin-left: 7px;">
+                    <span class="toolbar-legend-text">Warning</span>
+                    <span class="toolbar-legend-text" style="color: #FBAD13; font-size: 13px;"><b>{{warningVehicleCount}}</b></span>
+                </div>
+            </div>
+            <div class="toolbar-legend-item">
+                <img src="assets/img/icon/redvehicle.svg" alt="all" style="width:24px"/>
+                <div style="display: flex; flex-direction: column; justify-content: center; margin-left: 7px;">
+                    <span class="toolbar-legend-text">Faults</span>
+                    <span class="toolbar-legend-text" style="color: #DE350B; font-size: 13px;"><b>{{faultsVehicleCount}}</b></span>
+                </div>
+            </div>
+            <div class="toolbar-legend-item">
+                <img src="assets/img/icon/greyvehicle.svg" alt="all" style="width:24px"/>
+                <div style="display: flex; flex-direction: column; justify-content: center; margin-left: 7px;">
+                    <span class="toolbar-legend-text">Offline</span>
+                    <span class="toolbar-legend-text" style="color: #6D7986; font-size: 13px;"><b>{{offlineVehicleCount}}</b></span>
+                </div>
+            </div>
+        </div>
+        <img src="assets/img/icon/filter2.svg" alt="filter" class="toolbar-btn" style="cursor: pointer;" (click)="filterCardOpen = true"/>
+    </div>
+    <div class="map-container-dashboard" (resized)="onResized($event)">
+        <div id="myMap"></div>
+    </div>
+
+    <div class="filter-card" fxLayout="column" *ngIf="filterCardOpen === true">
+        <div fxLayout="row" fxLayoutAlign="space-between center" style="height: 30px;">
+            <span style="color: #000000; font-size: 14px;font-weight: 500;letter-spacing: 0;">Locate Vehicles by</span> 
+            <span class="icon-cross" style="color: #000000; font-size: 18px; cursor: pointer;"
+                (click)="closeFilterPopup()"></span>
+        </div>
+
+        <div fxLayout="column" style="padding-top: 10px;">
+            <mat-checkbox class="example-margin" color="primary" [(ngModel)]="allChecked" (change)="setAll($event.checked)">
+                <img src="assets/img/icon/bluevehicle.svg" alt="all" style="width: 22px;"> <span class="mycheckbox-label">{{totalVehicleCount < 10 ? '0' + totalVehicleCount : totalVehicleCount}} All Vehicles</span>
+            </mat-checkbox>
+            <mat-checkbox class="example-margin" color="primary" [(ngModel)]="healthyChecked" (ngModelChange)="updateAllComplete()">
+                <img src="assets/img/icon/greenvehicle.svg" alt="healthy" style="width: 22px;"> <span class="mycheckbox-label">{{healthyVehicleCount < 10 ? '0' + healthyVehicleCount : healthyVehicleCount}} Vehicles in condition</span>
+            </mat-checkbox>
+            <mat-checkbox class="example-margin" color="primary" [(ngModel)]="warningChecked" (ngModelChange)="updateAllComplete()">
+                <img src="assets/img/icon/yellowvehicle.svg" alt="all" style="width: 22px;"> <span class="mycheckbox-label">{{warningVehicleCount < 10 ? '0' + warningVehicleCount : warningVehicleCount}} Vehicles with warning</span>
+            </mat-checkbox>
+            <mat-checkbox class="example-margin" color="primary" [(ngModel)]="faultsChecked" (ngModelChange)="updateAllComplete()">
+                <img src="assets/img/icon/redvehicle.svg" alt="all" style="width: 22px;"> <span class="mycheckbox-label">{{faultsVehicleCount < 10 ? '0' + faultsVehicleCount : faultsVehicleCount}} Vehicles with Faults</span>
+            </mat-checkbox>
+            <mat-checkbox class="example-margin" color="primary" [(ngModel)]="offlineChecked" (ngModelChange)="updateAllComplete()">
+                <img src="assets/img/icon/greyvehicle.svg" alt="all" style="width: 22px;"> <span class="mycheckbox-label">{{offlineVehicleCount < 10 ? '0' + offlineVehicleCount : offlineVehicleCount}} Vehicles Offline</span>
+            </mat-checkbox>
+        </div>
+    </div>
+</div>

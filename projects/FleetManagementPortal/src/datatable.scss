@@ -426,3 +426,8 @@ datatable-scroller {
 .responsive-btn {
     padding-left: 5px !important;
 }
+
+#dtc-table .datatable-body-row:hover, #dtc-table .datatable-body-row:hover .datatable-row-group
+{ 
+   cursor: pointer !important;
+}
