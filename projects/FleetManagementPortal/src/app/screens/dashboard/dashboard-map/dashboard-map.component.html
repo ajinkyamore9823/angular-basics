@@ -52,19 +52,19 @@
         </div>
 
         <div fxLayout="column" style="padding-top: 10px;">
-            <mat-checkbox class="example-margin" [(ngModel)]="allChecked" (change)="checkboxChanged($event)">
+            <mat-checkbox class="example-margin" color="primary" [(ngModel)]="allChecked" (change)="setAll($event.checked)">
                 <img src="assets/img/icon/bluevehicle.svg" alt="all" style="width: 22px;"> <span class="mycheckbox-label">{{totalVehicleCount < 10 ? '0' + totalVehicleCount : totalVehicleCount}} All Vehicles</span>
             </mat-checkbox>
-            <mat-checkbox class="example-margin" [(ngModel)]="healthyChecked" (change)="checkboxChanged($event)">
+            <mat-checkbox class="example-margin" color="primary" [(ngModel)]="healthyChecked" (ngModelChange)="updateAllComplete()">
                 <img src="assets/img/icon/greenvehicle.svg" alt="healthy" style="width: 22px;"> <span class="mycheckbox-label">{{healthyVehicleCount < 10 ? '0' + healthyVehicleCount : healthyVehicleCount}} Vehicles in condition</span>
             </mat-checkbox>
-            <mat-checkbox class="example-margin" [(ngModel)]="warningChecked" (change)="checkboxChanged($event)">
+            <mat-checkbox class="example-margin" color="primary" [(ngModel)]="warningChecked" (ngModelChange)="updateAllComplete()">
                 <img src="assets/img/icon/yellowvehicle.svg" alt="all" style="width: 22px;"> <span class="mycheckbox-label">{{warningVehicleCount < 10 ? '0' + warningVehicleCount : warningVehicleCount}} Vehicles with warning</span>
             </mat-checkbox>
-            <mat-checkbox class="example-margin" [(ngModel)]="faultsChecked" (change)="checkboxChanged($event)">
+            <mat-checkbox class="example-margin" color="primary" [(ngModel)]="faultsChecked" (ngModelChange)="updateAllComplete()">
                 <img src="assets/img/icon/redvehicle.svg" alt="all" style="width: 22px;"> <span class="mycheckbox-label">{{faultsVehicleCount < 10 ? '0' + faultsVehicleCount : faultsVehicleCount}} Vehicles with Faults</span>
             </mat-checkbox>
-            <mat-checkbox class="example-margin" [(ngModel)]="offlineChecked" (change)="checkboxChanged($event)">
+            <mat-checkbox class="example-margin" color="primary" [(ngModel)]="offlineChecked" (ngModelChange)="updateAllComplete()">
                 <img src="assets/img/icon/greyvehicle.svg" alt="all" style="width: 22px;"> <span class="mycheckbox-label">{{offlineVehicleCount < 10 ? '0' + offlineVehicleCount : offlineVehicleCount}} Vehicles Offline</span>
             </mat-checkbox>
         </div>
