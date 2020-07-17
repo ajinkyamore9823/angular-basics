@@ -12,7 +12,16 @@
 
 
 export interface LoginUserDTO { 
-    login?: string;
-    password?: string;
-    refreshToken?: string;
+    /**
+     * login username
+     */
+    login: string;
+    /**
+     * login password
+     */
+    password: string;
+    /**
+     * tenant where user belongs
+     */
+    tenant_id?: number;
 }

@@ -1,1 +1,58 @@
-<p>dashboard works!</p>
+<div fxLayout="row">
+    <div class="calendar-container">
+
+        <div class="calendar-header">
+            <span>Maintenance Forecast</span>
+        </div>
+        <div class="calendar-tabs">
+            <div class="tab-btns" [ngClass]="{'active-tab': selectedTab === 'day'}" (click)="tabChange('day')">
+                Day
+            </div>
+            <div class="tab-btns" [ngClass]="{'active-tab': selectedTab === 'week'}" (click)="tabChange('week')">
+                Week
+            </div>
+            <div class="tab-btns" [ngClass]="{'active-tab': selectedTab === 'month'}" (click)="tabChange('month')">
+                Month
+            </div>
+        </div>
+
+        <div #myCalendar id="my-calendar"></div>
+        <div class="calendar-legend">
+            <div class="legend-options border-red">
+                <div class="legend-options-icon">
+                    <img src="assets/img/icon/maintenance.svg" alt="maintenance" style="width: 24px" />
+                </div>
+                <div class="legend-options-text">Maintenance Due</div>
+                <div class="legend-options-count">
+                    <span class="count-circle"
+                    [ngStyle]="{'background-color': maintenanceForecastData.maintenanceDue === 0 ? '#A8B0BC' : '#DE350B'}">{{maintenanceForecastData.maintenanceDue}}</span>
+                </div>
+
+            </div>
+            <div class="legend-options border-yellow">
+                <div class="legend-options-icon">
+                    <img src="assets/img/icon/maintenance.svg" alt="maintenance" style="width: 24px" />
+                </div>
+                <div class="legend-options-text">Maintenance Overdue</div>
+                <div class="legend-options-count">
+                    <span class="count-circle"
+                        [ngStyle]="{'background-color': maintenanceForecastData.maintenanceOvDue === 0 ? '#A8B0BC' : '#FBAD13'}">{{maintenanceForecastData.maintenanceOvDue}}</span>
+                </div>
+            </div>
+            <div class="legend-options border-blue"
+                *ngFor="let component of componentKeys">
+                <div class="legend-options-icon">
+                    <img src="assets/img/icon/{{componentKeyNameMapper(component).icon_name}}.svg" alt="maintenance" style="width: 24px" />
+                </div>
+                <div class="legend-options-text">{{componentKeyNameMapper(component).name}}</div>
+                <div class="legend-options-count">
+                    <span class="count-circle"
+                        style="background-color: #3F51B5;">{{maintenanceForecastData.componentsCount[component]}}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="map-container">
+        <app-dashboard-map></app-dashboard-map>
+    </div>
+</div>

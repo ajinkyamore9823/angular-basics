@@ -103,7 +103,7 @@
                             </button>
                             <div *ngIf="vehicle.update_status!==initialStatus && !isLoading[vehicle.vehicle_id]" [ngStyle]="{'color': failedStates.includes(vehicle.update_status) ? '#DE350B' : (successStates.includes(vehicle.update_status) ? '#4EAF86' : '#00B8D9')}"
                                 class="update-status">
-                                {{vehicle.update_status}}
+                                {{vehicle.ui_message || vehicle.update_status}}
                             </div>
                             <div class="update-status">
                                 <mat-spinner *ngIf="isLoading[vehicle.vehicle_id]" diameter=20></mat-spinner>
@@ -137,7 +137,7 @@
                 <div style="width: 6px; height: 6px; border-radius: 50%; background-color: #4EAF86;"></div><span style="font-size:12px">Active</span> 
   -->
             </div>
-            <span class="icon-cross" style="color: #DE350B; font-size: 12px; cursor: pointer;"
+            <span class="icon-cross" style="color: #DE350B; font-size: 12px; cursor: pointer; z-index: 1;"
                 (click)="closePopup()"></span>
         </div>
         <div class="update-details">
@@ -183,7 +183,7 @@
                 <ul class="tl">
                     <li class="tl-item" *ngFor="let status of vehicleList[popupVehicleIndex].status_history">
 
-                        <div class="item-title" [ngStyle]="{'color': failedStates.includes(status.update_status) ? '#DE350B' : (successStates.includes(status.update_status) ? '#4EAF86' : '#546271')}">{{status.update_status}}</div>
+                        <div class="item-title" [ngStyle]="{'color': failedStates.includes(status.update_status) ? '#DE350B' : (successStates.includes(status.update_status) ? '#4EAF86' : '#546271')}">{{status.ui_message}}</div>
                         <div class="item-detail"></div>
                     </li>
                  <!--    <li class="tl-item">
