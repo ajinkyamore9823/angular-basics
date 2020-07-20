@@ -1,0 +1,132 @@
+.margin-lr-24px {
+  margin-left: 24px;
+  margin-right: 24px;
+}
+.vehicle-details {
+  height: 126px;
+  border-radius: 4px;
+  background-color: #ffffff;
+  box-shadow: 1px 2px 4px 0 rgba(0, 0, 0, 0.2);
+}
+.current-trip {
+  height: 126px;
+  border-radius: 4px;
+  background-color: #ffffff;
+  box-shadow: 1px 2px 4px 0 rgba(0, 0, 0, 0.2);
+}
+.previous-trips {
+  height: 500px;
+  overflow-y: scroll;
+  border-radius: 4px;
+  background-color: #ffffff;
+  box-shadow: 1px 2px 4px 0 rgba(0, 0, 0, 0.2);
+}
+.asset-image {
+  margin-left: 15px;
+}
+
+.map-container {
+  height: 500px;
+  border-radius: 4px;
+  background-color: #ffffff;
+  box-shadow: 1px 2px 4px 0 rgba(0, 0, 0, 0.2);
+  width: 100%;
+}
+
+.map-container-inner {
+  height: 100%;
+  width: 100%;
+}
+#myMap {
+  height: 100%;
+  width: 100%;;
+}
+
+h4 {
+  width: 100%; 
+  text-align: center; 
+  border-bottom: 2px dashed #000; 
+  line-height: 0.1em;
+  margin: 10px 0 20px; 
+} 
+
+h4 img { 
+   background:#fff; 
+   padding:0 10px; 
+}
+
+::ng-deep {
+  .trip-start-stop-container:after {
+    content: "";
+    position: absolute;
+    top: 40px;
+    height: 23px;
+    bottom: 0;
+    left: 18px;
+    border-left: 1px dashed #3F51B5;
+  }
+  .trip-start-stop-container-1:after {
+    content: "";
+    position: absolute;
+    top: 40px;
+    height: 35px;
+    bottom: 0;
+    left: 18px;
+    border-left: 1px dashed #3F51B5;
+  }
+  .accordion-group-container {
+    position: relative;
+  }
+  .trip-checkbox {
+    position: absolute;
+    z-index: 1;
+    top: 44%;
+    left: 0;
+  }
+  .customPanelClass {
+    border: 1px solid #3F51B5;
+    margin-bottom: 15px;
+    border-radius: 2px;
+    margin-left: 25px;
+  }
+  .card-header {
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 8px;
+    padding-right: 8px;
+    background-color: #ffffff;
+  }
+
+  .customPanelClass-1 {
+    border: 1px solid #00B87C;
+  }
+  .customPanelClass-1 .card-header {
+    border-right: 7px solid #4EAF86;
+  }
+  .customPanelClass-2 .card-header {
+    border-right: 7px solid #F56113;
+  }
+  .customPanelClass-3 .card-header {
+    border-right: 7px solid #7EF4B9;
+  } 
+
+  .panel-body {
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+  .more-details-label {
+    color: #222222;
+  }
+  .more-details-text {
+    float: right;
+  }
+  .trip-status-live {
+    color: #4EAF86;
+  }
+  .trip-status-completed {
+    color: #00B8D9;
+  }
+  .trip-status-failed {
+    color: #DE350B;
+  }
+}

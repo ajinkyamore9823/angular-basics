@@ -103,6 +103,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   updateInProgress = {};
   updateHistory = {};
   updateHistoryInterval: NodeJS.Timer;
+  isResetInitiated = false;
 
   /**
    * Triggered resize event to fill the empty space on right side of table. i.e. resize table to take available space on sidebar toggle.
@@ -568,6 +569,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
    * @param dtcIds
    */
   resetDtcApiCall(dtcIds: number[], ecuId?: number): void {
+    this.isResetInitiated = true;
     this.closePopup();
     if (ecuId !== undefined) {
       dtcIds = [];
@@ -601,10 +603,12 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
 
           this.selectedDTCLength = 0;
           this.previousSelectedDTC.length = 0;
+          this.isResetInitiated = false;
 
           this.setPage({ offset: this.page.page }); // Refreshing table to get updated status
         }
       }, (error) => {
+        this.isResetInitiated = false;
         // Deactivate spinner on reset dtc buttons
         dtcIds.forEach((dtcId) => {
           this.spinnerButtonOptionsList[dtcId].active = false;
@@ -684,7 +688,9 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
 
   onActivate(event) {
     if (event.type === 'click') {
-
+        if (this.isResetInitiated) {
+          return;
+        }
         if (this.vehicleUpdateList[this.vehicleDetailsByDTCId[event.row.dtcId]['vehicleId']] !== undefined) {
           this.infocardVehicle = this.vehicleUpdateList[this.vehicleDetailsByDTCId[event.row.dtcId]['vehicleId']];
           this.isUpdateAvailable = true;
