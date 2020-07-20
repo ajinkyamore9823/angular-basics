@@ -691,4 +691,8 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
         });
     });
   }
+
+  navigateToVehicleProfile(vehicleId) {
+    this.router.navigate(['screens/ota-updates/vehicle-profile/' + vehicleId]);
+  }
 }

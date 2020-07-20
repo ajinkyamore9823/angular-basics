@@ -247,7 +247,9 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
       this.snackBarService.openSnackBar('Vehicle Registration Number not available', 'error');
     }
   }
-
+  navigateToVehicleProfile(vehicleId) {
+    this.router.navigate(['screens/ota-updates/vehicle-profile/' + vehicleId]);
+  }
 
   /**
    * Closes popup
