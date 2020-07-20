@@ -1,0 +1,248 @@
+<div class="margin-lr-24px">
+    <div fxLayout="row" fxLayoutAlign="start center" style="margin-top: 10px;" fxLayoutGap="10px">
+        <div fxFlex="40%">
+            <div class="vehicle-details" fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="15px">
+                <img src="assets/img/icon/truck-circle.svg" alt="asset" class="asset-image" />
+                <div>
+                    <div style="margin-bottom: 10px;">
+                        <span class="dot-active"></span>&nbsp;Vehicle Type
+                    </div>
+                    <span>Vin No. 12345678</span>
+                    <span style="margin-left: 20px;">Reg No. KAZ - 813</span>
+                </div>
+            </div>
+        </div>
+        <div fxFlex="60%">
+            <div class="current-trip" style="padding: 10px;">
+                <div fxLayout="row">
+                    <div fxFlex="50%">
+                        <span style="font-weight: 500;">Trip</span>
+                        <span style="margin-left: 10px; color: #00B87C;">LIVE</span>
+                    </div>
+                    <div fxFlex="50%" fxLayoutAlign="end start">
+                        <span style="font-weight: 500; margin-right: 5px;">Distance Covered</span>100 kms
+                    </div>
+                </div>
+                <div style="position: relative; margin: 3px 40px 0px 40px;min-height: 45px;">
+                    <img src="assets/img/icon/destinantion_live.svg" alt="asset" style="position: absolute;left: -17px;top: 2px;" />
+                    <div style="position: absolute; left: 50%; font-size: 12px; color: #727375;">821.45 kms</div>
+                    <div style="width: 80%;border-bottom: 2px dashed #cccccc;top: 30px;position: absolute; right:0;"></div>
+                    <div style="width: 20%;border-bottom: 2px dashed #00B87C;top: 30px;position: absolute;"></div>
+                    <img src="assets/img/icon/bluevehicle.svg" alt="asset" style="position: absolute;left: 20%;top: 13px;background: white;" />
+                    <img src="assets/img/icon/destinantion_end.svg" alt="asset" style="position: absolute;top: 2px;right: -16px;" />
+                </div>
+                <div fxLayout="row" style="font-size: 14px; width: 100%;">
+                    <div fxFlex="50%">
+                        <div style="width: fit-content;">
+                            Galncaster Rd Mount Hope
+                            <div style="font-size: 12px;text-align: center; color: #727375;">18 June 20:20</div>
+                        </div>
+                    </div>
+                    <div fxFlex="50%" fxLayoutAlign="end start">
+                        <div style="width: fit-content;">
+                            Dickins Close Fort McMurray
+                            <div style="font-size: 12px;text-align: center; display: none;">18 June 20:20</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div fxLayout="row" fxLayoutAlign="start center" style="margin-top: 10px;" fxLayoutGap="10px">
+        <div fxFlex="40%">
+            <div class="previous-trips" style="padding: 15px; font-size: 14px;">
+                <div style="font-weight: 500; color: #546271; margin-bottom: 10px; font-size: 16px;">Trips</div>
+
+                <accordion>
+                    <div class="accordion-group-container">
+                        <mat-checkbox color="primary" class="trip-checkbox"></mat-checkbox>
+                        <accordion-group [panelClass]="'customPanelClass customPanelClass-1'">
+                            <div accordion-heading>
+                                <div fxLayout="row" style="margin-top: 10px; margin-bottom: 5px;">
+                                    <div fxFlex="60%">
+                                        <div class="trip-start-stop-container">
+                                            <div fxLayout="row">
+                                                <img src="assets/img/icon/start-trip.svg" alt="" style="width: 20px;" class="start-trip-image" />
+                                                <div style="margin-left: 8px;">
+                                                    <div style="font-weight: 500;">18 June 20:20</div>
+                                                    Galncaster Rd Mount Hope
+                                                </div>
+                                            </div>
+                                            <div fxLayout="row" style="margin-top: 10px;">
+                                                <img src="assets/img/icon/destinantion_card.svg" alt="" style="width: 20px;" class="end-trip-image" />
+                                                <div style="margin-left: 8px;">
+                                                    Dickins Close Fort McMurray
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div fxLayout="column" fxFlex="40%" fxLayoutAlign="space-between end">
+                                        <div class="trip-status-live">
+                                            LIVE
+                                        </div>
+                                        <div>
+                                            <span class="icon-route-management"
+                                                style="font-size: 24px; margin-right: 10px;"></span>
+                                            100 kms
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <table style="width: 100%;">
+                                <tr>
+                                    <td class="more-details-label">Driver</td>
+                                    <td class="more-details-text">Richard</td>
+                                </tr>
+                                <tr>
+                                    <td class="more-details-label">Engine hours</td>
+                                    <td class="more-details-text">23:10:40</td>
+                                </tr>
+                                <tr>
+                                    <td class="more-details-label">Stop Count</td>
+                                    <td class="more-details-text">10</td>
+                                </tr>
+                                <tr>
+                                    <td class="more-details-label">Stops Duration</td>
+                                    <td class="more-details-text">7:00:45</td>
+                                </tr>
+                                <tr>
+                                    <td class="more-details-label">Harsh Breaking</td>
+                                    <td class="more-details-text">10</td>
+                                </tr>
+                            </table>
+                        </accordion-group>
+                    </div>
+
+                    <div class="accordion-group-container">
+                        <mat-checkbox color="primary" class="trip-checkbox"></mat-checkbox>
+                        <accordion-group [panelClass]="'customPanelClass customPanelClass-2'">
+                            <div accordion-heading>
+                                <div fxLayout="row" style="margin-top: 10px; margin-bottom: 5px;">
+                                    <div fxFlex="60%">
+                                        <div class="trip-start-stop-container-1">
+                                            <div fxLayout="row">
+                                                <img src="assets/img/icon/start-trip.svg" alt="" style="width: 20px;" class="start-trip-image" />
+                                                <div style="margin-left: 8px;">
+                                                    <div style="font-weight: 500;">12 June 12:20</div>
+                                                    Galncaster Rd Mount Hope
+                                                </div>
+                                            </div>
+                                            <div fxLayout="row" style="margin-top: 10px;">
+                                                <img src="assets/img/icon/destinantion_card.svg" alt="" style="width: 20px;" class="end-trip-image" />
+                                                <div style="margin-left: 8px;">
+                                                    <div style="font-weight: 500;">17 June 03:00</div>
+                                                    Dickins Close Fort McMurray
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div fxLayout="column" fxFlex="40%" fxLayoutAlign="space-between end">
+                                        <div class="trip-status-completed">
+                                            COMPLETED
+                                        </div>
+                                        <div>
+                                            <span class="icon-route-management"
+                                                style="font-size: 24px; margin-right: 10px;"></span>
+                                            100 kms
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <table style="width: 100%;">
+                                <tr>
+                                    <td class="more-details-label">Driver</td>
+                                    <td class="more-details-text">Richard</td>
+                                </tr>
+                                <tr>
+                                    <td class="more-details-label">Engine hours</td>
+                                    <td class="more-details-text">23:10:40</td>
+                                </tr>
+                                <tr>
+                                    <td class="more-details-label">Stop Count</td>
+                                    <td class="more-details-text">10</td>
+                                </tr>
+                                <tr>
+                                    <td class="more-details-label">Stops Duration</td>
+                                    <td class="more-details-text">7:00:45</td>
+                                </tr>
+                                <tr>
+                                    <td class="more-details-label">Harsh Breaking</td>
+                                    <td class="more-details-text">10</td>
+                                </tr>
+                            </table>
+                        </accordion-group>
+                    </div>
+
+                    <div class="accordion-group-container">
+                        <mat-checkbox color="primary" class="trip-checkbox"></mat-checkbox>
+                        <accordion-group [panelClass]="'customPanelClass customPanelClass-3'">
+                            <div accordion-heading>
+                                <div fxLayout="row" style="margin-top: 10px; margin-bottom: 5px;">
+                                    <div fxFlex="60%">
+                                        <div class="trip-start-stop-container-1">
+                                            <div fxLayout="row">
+                                                <img src="assets/img/icon/start-trip.svg" alt="" style="width: 20px;" class="start-trip-image" />
+                                                <div style="margin-left: 8px;">
+                                                    <div style="font-weight: 500;">12 June 12:20</div>
+                                                    Galncaster Rd Mount Hope
+                                                </div>
+                                            </div>
+                                            <div fxLayout="row" style="margin-top: 10px;">
+                                                <img src="assets/img/icon/destinantion_card.svg" alt="" style="width: 20px;" class="end-trip-image" />
+                                                <div style="margin-left: 8px;">
+                                                    <div style="font-weight: 500;">17 June 03:00</div>
+                                                    Dickins Close Fort McMurray
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div fxLayout="column" fxFlex="40%" fxLayoutAlign="space-between end">
+                                        <div class="trip-status-failed">
+                                            FAILED
+                                        </div>
+                                        <div>
+                                            <span class="icon-route-management"
+                                                style="font-size: 24px; margin-right: 10px;"></span>
+                                            100 kms
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <table style="width: 100%;">
+                                <tr>
+                                    <td class="more-details-label">Driver</td>
+                                    <td class="more-details-text">Richard</td>
+                                </tr>
+                                <tr>
+                                    <td class="more-details-label">Engine hours</td>
+                                    <td class="more-details-text">23:10:40</td>
+                                </tr>
+                                <tr>
+                                    <td class="more-details-label">Stop Count</td>
+                                    <td class="more-details-text">10</td>
+                                </tr>
+                                <tr>
+                                    <td class="more-details-label">Stops Duration</td>
+                                    <td class="more-details-text">7:00:45</td>
+                                </tr>
+                                <tr>
+                                    <td class="more-details-label">Harsh Breaking</td>
+                                    <td class="more-details-text">10</td>
+                                </tr>
+                            </table>
+                        </accordion-group>
+                    </div>
+                </accordion>
+
+            </div>
+        </div>
+        <div fxFlex="60%">
+            <div class="map-container">
+                <div class="map-container-inner" (resized)="onResized($event)">
+                    <div id="myMap"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
