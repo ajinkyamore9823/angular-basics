@@ -69,3 +69,6 @@ export * from './pageOfTblTenant';
 export * from './tblTenant';
 export * from './reTokenDTO';
 export * from './sort';
+export * from './assetSummaryResponseDTO';
+export * from './trackingDTO';
+export * from './vehicleResponseDTO';

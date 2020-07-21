@@ -168,14 +168,14 @@
   // background-color: #FFFFFF;
   // box-shadow: 0 0 5px 0 rgba(215,215,215,0.76);
   border-radius: 0 0 6px 0;
-  background-color: #DADDE0;
+  background-color: #F2F4F5;
   box-shadow: -4px 0 8px 0 rgba(0,0,0,0.2);
 
   z-index: 999;
 }
 
 .info-card-header {
-  height: 112px;
+  height: 122px;
   min-height: 95px;
   width: 100%;
   padding: 12px;
@@ -212,6 +212,7 @@
   margin-left: 10px;
   position: absolute;
   color: #546271;
+  width: 80%;
 }
 .mat-expansion-panel-header {
   padding: 0 12px;
