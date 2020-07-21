@@ -8,7 +8,7 @@ import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { VehicleOtaListComponent } from './vehicle-ota-list/vehicle-ota-list.component';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { BaseLayoutComponent } from './base-layout/base-layout.component';
-
+import { TypeaheadModule } from 'ngx-bootstrap/typeahead';
 
 @NgModule({
   declarations: [BaseLayoutComponent, VehicleOtaListComponent],
@@ -19,7 +19,8 @@ import { BaseLayoutComponent } from './base-layout/base-layout.component';
     SharedMaterialLibModule,
     CommonLibModule,
     ReactiveFormsModule,
-    FormsModule
+    FormsModule,
+    TypeaheadModule.forRoot()
   ]
 })
 export class OverTheAirUpdatesModule { }

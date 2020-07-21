@@ -1,9 +1,10 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { VehiclesUpdateDataService, TriggerUpdateServiceForVehicleService, StatusUpdateDTO, CurrentStatusOfUpdateForVehicleService, CheckPackageUpdateServiceForVehicleService, PackageUpdateListServiceForVehicleService } from 'api-lib';
+import { VehicleUpdateResourceService, VehiclesUpdateDataService, TriggerUpdateServiceForVehicleService, StatusUpdateDTO, CurrentStatusOfUpdateForVehicleService, CheckPackageUpdateServiceForVehicleService, PackageUpdateListServiceForVehicleService } from 'api-lib';
 import { SnackBarService, CryptoServiceService } from 'common-lib';
 import { Router } from '@angular/router';
 import { PageEvent } from '@angular/material';
 import { Subscription } from 'rxjs';
+import { TypeaheadMatch } from 'ngx-bootstrap/typeahead/typeahead-match.class';
 
 @Component({
   selector: 'app-vehicle-ota-list',
@@ -11,6 +12,10 @@ import { Subscription } from 'rxjs';
   styleUrls: ['./vehicle-ota-list.component.scss']
 })
 export class VehicleOtaListComponent implements OnInit, OnDestroy {
+  toggleSearch = false;
+  selectedValue: string;
+  selectedOption: any;
+  searchData: any[];
   public vehicle: any;
   public popupVehicleIndex: number;
   public vehicleList: any;
@@ -76,10 +81,14 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   currentPage: any = 0;
   getVehicleStatusSubscription: Subscription;
   otaStatusCheckInterval: any;
+  searchCriteria = null;
+  searchType = 'KV_SEARCH';
+  isLoadingVehicleUpdate = false;
 
   constructor(
     public router: Router,
     private snackBarService: SnackBarService,
+    private vehicleUpdateResourceService: VehicleUpdateResourceService,
     private vehiclesUpdateDataService: VehiclesUpdateDataService,
     private triggerUpdateServiceForVehicleService: TriggerUpdateServiceForVehicleService,
     private currentStatusOfUpdateForVehicleService: CurrentStatusOfUpdateForVehicleService,
@@ -91,24 +100,58 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.getVehiclesWithUpdatesAvailable();
+    this.getTagsOfVehicleUpdates();
   }
 
+  getTagsOfVehicleUpdates() {
+    this.vehicleUpdateResourceService.getTagsOfVehicleUpdatesUsingGET('VEHICLE_UPDATES')
+      .subscribe((response) => {
+      this.searchData = response;
+    },
+    (error) => {
+      console.log('error', error);
+    });
+  }
+
+  onSelect(event: TypeaheadMatch): void {
+    this.selectedOption = event.item;
+    this.searchCriteria = JSON.stringify([{"key": event.value, "operation":"EQUALITY"}]);
+    this.searchType = 'TAG_SEARCH';
+    this.getVehiclesWithUpdatesAvailable();
+  }
+
+  updateFilter(event) {
+    if (event.target.value === '') {
+      this.searchCriteria = null;
+      this.searchType = 'KV_SEARCH';
+      this.getVehiclesWithUpdatesAvailable();
+    }
+  }
+
+  focusOutFunction(event) {
+    if (event.target.value === '') {
+      this.toggleSearch = false;
+    }
+  }
 
   /**
    * Get list of Vehicles for which Updates are Available
    */
   getVehiclesWithUpdatesAvailable() {
-    this.vehiclesUpdateDataService.getAllVehicleUpdatesWithFilter1(this.pageIndex, null, this.pageSize, ['asc'], 'response')
+    this.isLoadingVehicleUpdate = true;
+    this.vehiclesUpdateDataService.getAllVehicleUpdatesWithFilter1(this.pageIndex, this.searchCriteria, this.searchType,
+      this.pageSize, ['asc'], 'response')
       .subscribe((response) => {
-      console.log('response headers', response.headers.get('X-Total-Count'));
+      // console.log('response headers', response.headers.get('X-Total-Count'));
       this.length = Number(response.headers.get('X-Total-Count'));
-      console.log('response body', response.body);
       this.vehicleList = response.body;
+      this.isLoadingVehicleUpdate = false;
       this.checkUpdateStatus();
     },
-      (error) => {
-        console.log('error', error);
-      });
+    (error) => {
+      console.log('error', error);
+      this.isLoadingVehicleUpdate = false;
+    });
   }
 
 
