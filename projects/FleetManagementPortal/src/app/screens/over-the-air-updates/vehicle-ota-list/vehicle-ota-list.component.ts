@@ -1,11 +1,9 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { VehiclesUpdateDataService, TriggerUpdateServiceForVehicleService, StatusUpdateDTO, CurrentStatusOfUpdateForVehicleService, CheckPackageUpdateServiceForVehicleService, PackageUpdateListServiceForVehicleService } from 'api-lib';
-import { SnackBarService, CryptoServiceService } from 'common-lib';
+import { SnackBarService, CryptoServiceService, SignalRService } from 'common-lib';
 import { Router } from '@angular/router';
 import { PageEvent } from '@angular/material';
 import { Subscription } from 'rxjs';
-import { SignalRService } from '../signal-r.service';
-
 
 @Component({
   selector: 'app-vehicle-ota-list',
@@ -95,7 +93,6 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     this.getVehiclesWithUpdatesAvailable();
 
     this.signalRService.statusChange.subscribe((data) => {
-      console.log('observable', data);
       this.setVehicleUpdateStatusWebhook();
     });
 
@@ -116,7 +113,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
       this.length = Number(response.headers.get('X-Total-Count'));
       console.log('response body', response.body);
       this.vehicleList = response.body;
-      // this.checkUpdateStatus();
+      this.checkUpdateStatus();
     },
       (error) => {
         console.log('error', error);
@@ -169,7 +166,8 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   checkUpdateStatus() {
     this.vehicleList.forEach((vehicle, index) => {
       if (vehicle.update_status !== this.initialStatus) {
-        this.getVehicleUpdateStatus(index);
+        // this.getVehicleUpdateStatus(index);
+        this.getVehicleUpdateStatusWithoutRecursion(index);
       }
     });
   }
@@ -237,8 +235,6 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   setVehicleUpdateStatusWebhook() {
     const index = this.vehicleList.findIndex(x => x.vehicle_id === this.signalRService.data.vehicle_id);
     if (this.vehicleList[index].package_id === this.signalRService.data.package_id) {
-      console.log('vehicle list', this.vehicleList);
-      console.log('index', index);
       const data = this.signalRService.data;
       console.log('webhook in component', data);
       this.isLoading[this.vehicleList[index].vehicle_id] = false;
