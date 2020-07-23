@@ -143,7 +143,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
       if (response.ota_status_update === true) {
         const index = this.vehicleList.findIndex(x => x.vehicle_id === vehicle.vehicle_id);
         this.isLoading[vehicle.vehicle_id] = true;
-        this.getVehicleUpdateStatusWithoutRecursion(index);
+        // this.getVehicleUpdateStatusWithoutRecursion(index);
       } else {
         this.snackBarService.openSnackBar('Unknown Error!', 'error');
       }
