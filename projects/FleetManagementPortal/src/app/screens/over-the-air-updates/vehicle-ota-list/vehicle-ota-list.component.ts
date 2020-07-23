@@ -4,6 +4,8 @@ import { SnackBarService, CryptoServiceService } from 'common-lib';
 import { Router } from '@angular/router';
 import { PageEvent } from '@angular/material';
 import { Subscription } from 'rxjs';
+import { SignalRService } from '../signal-r.service';
+
 
 @Component({
   selector: 'app-vehicle-ota-list',
@@ -84,13 +86,23 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     private triggerUpdateServiceForVehicleService: TriggerUpdateServiceForVehicleService,
     private currentStatusOfUpdateForVehicleService: CurrentStatusOfUpdateForVehicleService,
     private packageUpdateListServiceForVehicleService: PackageUpdateListServiceForVehicleService,
-    private cryptoService: CryptoServiceService
+    private cryptoService: CryptoServiceService, public signalRService: SignalRService
   ) {
     this.otaStatusCheckInterval = cryptoService.decryptData(localStorage.getItem('config')).otaStatusCheckInterval;
    }
 
   ngOnInit() {
     this.getVehiclesWithUpdatesAvailable();
+
+    this.signalRService.statusChange.subscribe((data) => {
+      console.log('observable', data);
+      this.setVehicleUpdateStatusWebhook();
+    });
+
+    this.signalRService.startConnection();
+    this.signalRService.addTransferChartDataListener();
+
+
   }
 
 
@@ -104,7 +116,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
       this.length = Number(response.headers.get('X-Total-Count'));
       console.log('response body', response.body);
       this.vehicleList = response.body;
-      this.checkUpdateStatus();
+      // this.checkUpdateStatus();
     },
       (error) => {
         console.log('error', error);
@@ -134,7 +146,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
       if (response.ota_status_update === true) {
         const index = this.vehicleList.findIndex(x => x.vehicle_id === vehicle.vehicle_id);
         this.isLoading[vehicle.vehicle_id] = true;
-        this.getVehicleUpdateStatus(index);
+        this.getVehicleUpdateStatusWithoutRecursion(index);
       } else {
         this.snackBarService.openSnackBar('Unknown Error!', 'error');
       }
@@ -142,7 +154,11 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
       (error) => {
         console.log('error', error);
         this.isLoading[vehicle.vehicle_id] = false;
-        this.snackBarService.openSnackBar('Unknown Error!', 'error');
+        if (error.status === 400) {
+          this.snackBarService.openSnackBar(error.error.detail, 'error');
+        } else {
+          this.snackBarService.openSnackBar('Unknown Error!', 'error');
+        }
       });
   }
 
@@ -158,6 +174,30 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     });
   }
 
+  getVehicleUpdateStatusWithoutRecursion(index) {
+    const vehicle = this.vehicleList[index];
+    if (vehicle) {
+      this.getVehicleStatusSubscription = this.currentStatusOfUpdateForVehicleService.
+      getUpdateStatusByPkgId(vehicle.vehicle_id, vehicle.package_id, 'vehicle_id').subscribe((response: any) => {
+        this.isLoading[this.vehicleList[index].vehicle_id] = false;
+        this.vehicleList[index].version = response.version;
+        this.vehicleList[index].status_history = response.status_history;
+        this.vehicleList[index].update_status = response.update_status;
+        this.vehicleList[index].ui_message = response.status_history[response.status_history.length - 1].ui_message;
+
+        if (this.infoCardOpen === true && this.vehicleList[this.popupVehicleIndex].update_status === this.initialStatus) {
+          this.vehicleupdating = false;
+        } else {
+          this.vehicleupdating = true;
+        }
+
+      },
+      (error) => {
+        console.log(error);
+        this.isLoading[this.vehicleList[index].vehicle_id] = false;
+      });
+    }
+  }
 
   /**
    * Gets vehicle update status
@@ -192,6 +232,27 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
         });
       }
     }, this.otaStatusCheckInterval * 1000);
+  }
+
+  setVehicleUpdateStatusWebhook() {
+    const index = this.vehicleList.findIndex(x => x.vehicle_id === this.signalRService.data.vehicle_id);
+    if (this.vehicleList[index].package_id === this.signalRService.data.package_id) {
+      console.log('vehicle list', this.vehicleList);
+      console.log('index', index);
+      const data = this.signalRService.data;
+      console.log('webhook in component', data);
+      this.isLoading[this.vehicleList[index].vehicle_id] = false;
+      this.vehicleList[index].version = data.version;
+      this.vehicleList[index].status_history = data.status_history;
+      this.vehicleList[index].update_status = data.update_status;
+      this.vehicleList[index].ui_message = data.status_history[data.status_history.length - 1].ui_message;
+
+      if (this.infoCardOpen === true && this.vehicleList[this.popupVehicleIndex].update_status === this.initialStatus) {
+        this.vehicleupdating = false;
+      } else {
+        this.vehicleupdating = true;
+      }
+    }
   }
 
 
@@ -276,6 +337,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     if (this.getVehicleStatusSubscription) {
       this.getVehicleStatusSubscription.unsubscribe();
     }
+    this.signalRService.stopConnection();
   }
 
 }

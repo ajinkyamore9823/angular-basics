@@ -3,7 +3,6 @@ import { AuthState } from 'authentication-lib';
 import { MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
 import { AccessControlService } from 'access-control-lib';
-import { SignalRService } from './signal-r.service';
 import { HttpClient } from '@angular/common/http';
 
 @Component({
@@ -12,13 +11,12 @@ import { HttpClient } from '@angular/common/http';
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent implements OnInit {
-  title = 'BaseProject';
+  title = 'FleetManagementPortal';
 
   user: AuthState;
 
   constructor(private matIconRegistry: MatIconRegistry, private domSanitizer: DomSanitizer,
-              private accessControlService: AccessControlService,
-              public signalRService: SignalRService, private http: HttpClient) {
+              private accessControlService: AccessControlService, private http: HttpClient) {
 
     this.matIconRegistry.addSvgIcon(
       'resetIcon',
@@ -27,8 +25,7 @@ export class AppComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.signalRService.startConnection();
-    this.signalRService.addTransferChartDataListener();
+
   }
 
 }
