@@ -82,7 +82,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   getVehicleStatusSubscription: Subscription;
   otaStatusCheckInterval: any;
   searchCriteria = null;
-  searchType = 'KV_SEARCH';
+  searchType = null;
   isLoadingVehicleUpdate = false;
 
   constructor(
@@ -139,7 +139,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   updateFilter(event) {
     if (event.target.value === '') {
       this.searchCriteria = null;
-      this.searchType = 'KV_SEARCH';
+      this.searchType = null;
       this.getVehiclesWithUpdatesAvailable();
     }
   }
@@ -284,6 +284,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
 
   setVehicleUpdateStatusWebhook() {
     const index = this.vehicleList.findIndex(x => x.vehicle_id === this.signalRService.data.vehicle_id);
+    this.isLoading[this.signalRService.data.vehicle_id] = false;
     if (this.vehicleList[index].package_id === this.signalRService.data.package_id) {
       const data = this.signalRService.data;
       console.log('webhook in component', data);
