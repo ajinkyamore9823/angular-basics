@@ -394,3 +394,43 @@ ul.tl li .timestamp{
         font-size: 12.5px;
     }
 }
+
+#search-input {
+    height: 40px;
+    width: 350px;
+    border: 1px solid #3F51B5;
+    padding-left: 10px;
+    padding-right: 35px;
+}
+#search-input:focus {
+    outline: 2px solid #3F51B5;;
+}
+.input-search-icon {
+    font-size: 20px;
+    position: absolute;
+    right: 8px;
+    top: 9px;
+}
+
+::ng-deep {
+    .dropdown-menu {
+        margin: 0;
+        padding: 0;
+        border:none;
+        border-radius: 0;
+        width: 100%;
+        border-left: 2px solid #3F51B5;
+        border-right: 2px solid #3F51B5;
+        border-bottom: 2px solid #3F51B5;
+        background: #FFFFFF;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+    .dropdown-item:focus {
+        outline: none;
+    }
+    .dropdown-item.active {
+        background-color: #DADDE0;
+        color: inherit;
+    }
+}

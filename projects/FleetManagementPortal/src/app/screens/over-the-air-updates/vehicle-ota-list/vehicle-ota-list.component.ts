@@ -1,9 +1,10 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { VehiclesUpdateDataService, TriggerUpdateServiceForVehicleService, StatusUpdateDTO, CurrentStatusOfUpdateForVehicleService, CheckPackageUpdateServiceForVehicleService, PackageUpdateListServiceForVehicleService } from 'api-lib';
 import { SnackBarService, CryptoServiceService, SignalRService } from 'common-lib';
+import { VehiclesUpdateDataService, TriggerUpdateServiceForVehicleService, StatusUpdateDTO, CurrentStatusOfUpdateForVehicleService, CheckPackageUpdateServiceForVehicleService, PackageUpdateListServiceForVehicleService } from 'api-lib';
 import { Router } from '@angular/router';
-import { PageEvent } from '@angular/material';
-import { Subscription } from 'rxjs';
+import { TypeaheadMatch } from 'ngx-bootstrap/typeahead/typeahead-match.class';
+import { Subscription, noop, Observable, Observer, of } from 'rxjs';
+import { map, switchMap, tap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-vehicle-ota-list',
@@ -11,9 +12,13 @@ import { Subscription } from 'rxjs';
   styleUrls: ['./vehicle-ota-list.component.scss']
 })
 export class VehicleOtaListComponent implements OnInit, OnDestroy {
+  toggleSearch = false;
+  search: string;
+  suggestions$: any;
+  selectedOption: any;
   public vehicle: any;
   public popupVehicleIndex: number;
-  public vehicleList: any;
+  public vehicleList: any[];
   infoCardOpen = false;
   panelOpenState;
   public isLoading = [];
@@ -76,6 +81,9 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   currentPage: any = 0;
   getVehicleStatusSubscription: Subscription;
   otaStatusCheckInterval: any;
+  searchCriteria = null;
+  searchType = 'KV_SEARCH';
+  isLoadingVehicleUpdate = false;
 
   constructor(
     public router: Router,
@@ -100,24 +108,66 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     this.signalRService.addTransferChartDataListener();
 
 
+    this.suggestions$ = new Observable((observer: Observer<string>) => {
+      observer.next(this.search);
+    }).pipe(
+      switchMap((query: string) => {
+        if (query) {
+          return this.vehiclesUpdateDataService.getTagsOfVehicleUpdatesUsingGET('VEHICLE_UPDATES', query)
+          .pipe(
+            map((data: any) => data || []),
+            tap(() => noop, err => {
+              // in case of http error
+              if (err) {
+                this.snackBarService.openSnackBar('Unknown Error!', 'error');
+              }
+            })
+          );
+        }
+        return of([]);
+      })
+    );
   }
 
+  onSelect(event: TypeaheadMatch): void {
+    this.selectedOption = event.item;
+    this.searchCriteria = JSON.stringify([{"key": event.value, "operation":"EQUALITY"}]);
+    this.searchType = 'TAG_SEARCH';
+    this.getVehiclesWithUpdatesAvailable();
+  }
+
+  updateFilter(event) {
+    if (event.target.value === '') {
+      this.searchCriteria = null;
+      this.searchType = 'KV_SEARCH';
+      this.getVehiclesWithUpdatesAvailable();
+    }
+  }
+
+  focusOutFunction(event) {
+    if (event.target.value === '') {
+      this.toggleSearch = false;
+    }
+  }
 
   /**
    * Get list of Vehicles for which Updates are Available
    */
   getVehiclesWithUpdatesAvailable() {
-    this.vehiclesUpdateDataService.getAllVehicleUpdatesWithFilter1(this.pageIndex, null, this.pageSize, ['asc'], 'response')
+    this.isLoadingVehicleUpdate = true;
+    this.vehiclesUpdateDataService.getAllVehicleUpdatesWithFilter1(this.pageIndex, this.searchCriteria, this.searchType,
+      this.pageSize, ['asc'], 'response')
       .subscribe((response) => {
-      console.log('response headers', response.headers.get('X-Total-Count'));
+      // console.log('response headers', response.headers.get('X-Total-Count'));
       this.length = Number(response.headers.get('X-Total-Count'));
-      console.log('response body', response.body);
       this.vehicleList = response.body;
+      this.isLoadingVehicleUpdate = false;
       this.checkUpdateStatus();
     },
-      (error) => {
-        console.log('error', error);
-      });
+    (error) => {
+      console.log('error', error);
+      this.isLoadingVehicleUpdate = false;
+    });
   }
 
 
