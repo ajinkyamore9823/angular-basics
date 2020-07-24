@@ -262,6 +262,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     if (this.updateHistoryInterval) {
       clearInterval(this.updateHistoryInterval);
     }
+    this.signalRService.stopConnection();
   }
   /**
    * Gets id for rowIdentity
@@ -684,7 +685,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
         this.updateInProgress[row.vehicleId] = false;
       } else {
         this.updateInProgress[row.vehicleId] = true;
-        this.getUpdateHistoryWithoutInterval(row.vehicleId, row.package_id);
+        this.getUpdateHistoryWithoutInterval(row.vehicleId, response.package_id);
       }
       this.table.rowDetail.toggleExpandRow(row);
     },
@@ -738,20 +739,15 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     };
     this.triggerUpdateServiceForVehicleService.changeUpdateStatus(body).subscribe((response: any) => {
       this.updateInProgress[vehicle.vehicle_id] = true;
-      // this.isLoading[vehicle.vehicle_id] = false;
-      // if (response.ota_status_update === true) {
-      //   const index = this.vehicleList.findIndex(x => x.vehicle_id === vehicle.vehicle_id);
-      //   this.isLoading[vehicle.vehicle_id] = true;
-      //   this.getVehicleUpdateStatus(index);
-      // } else {
-      //   this.snackBarService.openSnackBar('Unknown Error!', 'error');
-      // }
     },
       (error) => {
         this.updateInProgress[vehicle.vehicle_id] = false;
         console.log('error', error);
-        // this.isLoading[vehicle.vehicle_id] = false;
-        this.snackBarService.openSnackBar('Unknown Error!', 'error');
+        if (error.status === 400) {
+          this.snackBarService.openSnackBar(error.error.detail, 'error');
+        } else {
+          this.snackBarService.openSnackBar('Unknown Error!', 'error');
+        }
       });
   }
 
@@ -789,22 +785,5 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
 
   setVehicleUpdateStatusWebhook() {
     this.updateHistory[this.signalRService.data.vehicle_id] = this.signalRService.data.status_history;
-
- /*    const index = this.vehicleList.findIndex(x => x.vehicle_id === this.signalRService.data.vehicle_id);
-    if (this.vehicleList[index].package_id === this.signalRService.data.package_id) {
-      const data = this.signalRService.data;
-      console.log('webhook in component', data);
-      this.isLoading[this.vehicleList[index].vehicle_id] = false;
-      this.vehicleList[index].version = data.version;
-      this.vehicleList[index].status_history = data.status_history;
-      this.vehicleList[index].update_status = data.update_status;
-      this.vehicleList[index].ui_message = data.status_history[data.status_history.length - 1].ui_message;
-
-      if (this.infoCardOpen === true && this.vehicleList[this.popupVehicleIndex].update_status === this.initialStatus) {
-        this.vehicleupdating = false;
-      } else {
-        this.vehicleupdating = true;
-      }
-    } */
   }
 }
