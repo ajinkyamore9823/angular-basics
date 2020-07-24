@@ -2,9 +2,9 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { VehicleUpdateResourceService, VehiclesUpdateDataService, TriggerUpdateServiceForVehicleService, StatusUpdateDTO, CurrentStatusOfUpdateForVehicleService, CheckPackageUpdateServiceForVehicleService, PackageUpdateListServiceForVehicleService } from 'api-lib';
 import { SnackBarService, CryptoServiceService } from 'common-lib';
 import { Router } from '@angular/router';
-import { PageEvent } from '@angular/material';
-import { Subscription } from 'rxjs';
 import { TypeaheadMatch } from 'ngx-bootstrap/typeahead/typeahead-match.class';
+import { Subscription, noop, Observable, Observer, of } from 'rxjs';
+import { map, switchMap, tap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-vehicle-ota-list',
@@ -13,12 +13,12 @@ import { TypeaheadMatch } from 'ngx-bootstrap/typeahead/typeahead-match.class';
 })
 export class VehicleOtaListComponent implements OnInit, OnDestroy {
   toggleSearch = false;
-  selectedValue: string;
+  search: string;
+  suggestions$: any;
   selectedOption: any;
-  searchData: any[];
   public vehicle: any;
   public popupVehicleIndex: number;
-  public vehicleList: any;
+  public vehicleList: any[];
   infoCardOpen = false;
   panelOpenState;
   public isLoading = [];
@@ -100,17 +100,26 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.getVehiclesWithUpdatesAvailable();
-    this.getTagsOfVehicleUpdates();
-  }
 
-  getTagsOfVehicleUpdates() {
-    this.vehicleUpdateResourceService.getTagsOfVehicleUpdatesUsingGET('VEHICLE_UPDATES')
-      .subscribe((response) => {
-      this.searchData = response;
-    },
-    (error) => {
-      console.log('error', error);
-    });
+    this.suggestions$ = new Observable((observer: Observer<string>) => {
+      observer.next(this.search);
+    }).pipe(
+      switchMap((query: string) => {
+        if (query) {
+          return this.vehiclesUpdateDataService.getTagsOfVehicleUpdatesUsingGET('VEHICLE_UPDATES', query)
+          .pipe(
+            map((data: any) => data || []),
+            tap(() => noop, err => {
+              // in case of http error
+              if (err) {
+                this.snackBarService.openSnackBar('Unknown Error!', 'error');
+              }
+            })
+          );
+        }
+        return of([]);
+      })
+    );
   }
 
   onSelect(event: TypeaheadMatch): void {

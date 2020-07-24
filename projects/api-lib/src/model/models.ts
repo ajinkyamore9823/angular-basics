@@ -73,3 +73,4 @@ export * from './assetSummaryResponseDTO';
 export * from './trackingDTO';
 export * from './vehicleResponseDTO';
 export * from './tagsResponseDTO';
+export * from './iTagsMaster';

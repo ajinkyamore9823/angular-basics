@@ -71,8 +71,9 @@
                     placeholder="Search" 
                     (keyup)="updateFilter($event)"
                     (focusout)="focusOutFunction($event)"
-                    [(ngModel)]="selectedValue" 
-                    [typeahead]="searchData"
+                    [(ngModel)]="search" 
+                    [typeahead]="suggestions$"
+                    [typeaheadAsync]="true"
                     typeaheadOptionField="tag"
                     [typeaheadScrollable]="true"
                     [typeaheadOptionsInScrollableView]="10"
@@ -128,7 +129,7 @@
                         </div>
                     </div>
         </div>
-        
+        <div *ngIf="vehicleList.length === 0" style="font-weight: 500;">No data found</div>
     </div>
 </div>
 

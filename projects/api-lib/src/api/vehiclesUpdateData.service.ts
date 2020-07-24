@@ -22,7 +22,7 @@
  import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
  import { Configuration }                                     from '../configuration';
  import { LocalStorageService, CryptoServiceService } from 'common-lib';
- 
+ import { ITagsMaster } from '../model/iTagsMaster';
  
  @Injectable()
  export class VehiclesUpdateDataService {
@@ -201,4 +201,66 @@
         );
     }
 
+    /**
+     * getTagsOfVehicleUpdates
+     * 
+     * @param tagsType tagsType
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param tag tag
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getTagsOfVehicleUpdatesUsingGET(tagsType: string, tag?: string, observe?: 'body', reportProgress?: boolean): Observable<Array<ITagsMaster>>;
+    public getTagsOfVehicleUpdatesUsingGET(tagsType: string, tag?: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<ITagsMaster>>>;
+    public getTagsOfVehicleUpdatesUsingGET(tagsType: string, tag?: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<ITagsMaster>>>;
+    public getTagsOfVehicleUpdatesUsingGET(tagsType: string, tag?: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (tagsType === null || tagsType === undefined) {
+            throw new Error('Required parameter tagsType was null or undefined when calling getTagsOfVehicleUpdatesUsingGET.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+
+        if (tagsType !== undefined && tagsType !== null) {
+            queryParameters = queryParameters.set('tagsType', <any>tagsType);
+        }
+        if (tag !== undefined && tag !== null) {
+            queryParameters = queryParameters.set('tag', <any>tag);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // authentication (oauthAccessToken) required
+        if (this.configuration.accessToken) {
+            const accessToken = typeof this.configuration.accessToken === 'function'
+                ? this.configuration.accessToken()
+                : this.configuration.accessToken;
+            headers = headers.set('Authorization', 'Bearer ' + accessToken);
+        }
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.request<Array<ITagsMaster>>('get',`${this.basePath}/updates/vehicles/tags`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
  }
