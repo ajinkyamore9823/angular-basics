@@ -1,0 +1,46 @@
+stages:
+  - build
+#  - test
+  - deploy
+
+before_script:
+#   - apt-get update -y && apt-get install -y libasound2 libx11-xcb1 libxss1 lsb-release libnss3 libxtst6 libgtk-3-0
+  - npm install
+
+build:
+  tags:
+    - shell_fmp_01
+  stage: build
+  script:
+    - npm run build-libs
+    - npm run build-project
+  artifacts:
+    paths:
+      - dist/FleetManagementPortal/
+    expire_in: 30 days
+
+#test:
+#  tags:
+#    - shell_fmp_01
+#  stage: test
+#  script:
+#    - bash ${CI_PROJECT_DIR}/replace.sh
+#    - ./mvnw $MAVEN_CLI_OPTS clean verify -P all-tests
+#  artifacts:
+#    paths:
+#      - target/jacoco/
+#    expire_in: 30 days
+
+deploy:
+  tags:
+    - shell_fmp_01
+  stage: deploy
+  dependencies:
+    - build
+  script: 
+    - az storage blob delete-batch -s "\$web" --connection-string $AZURE_STORAGE_CONNECTION_STRING
+    - az storage blob upload-batch -d "\$web" -s dist/FleetManagementPortal/ --connection-string $AZURE_STORAGE_CONNECTION_STRING
+  only:
+    - dev
+    - master
+  
