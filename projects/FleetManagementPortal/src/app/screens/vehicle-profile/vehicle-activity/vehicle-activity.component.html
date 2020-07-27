@@ -56,20 +56,20 @@
 
                 <accordion>
                     <div class="accordion-group-container">
-                        <accordion-group [panelClass]="'customPanelClass customPanelClass-1'">
+                        <accordion-group [panelClass]="'customPanelClass customPanelClass-live-trip'">
                             <div accordion-heading>
                                 <div fxLayout="row" style="margin-top: 10px; margin-bottom: 5px;">
                                     <div fxFlex="60%">
-                                        <div class="trip-start-stop-container">
-                                            <div fxLayout="row">
+                                        <div class="live-trip-start-stop-container">
+                                            <div fxLayout="row" fxLayoutAlign="start start">
                                                 <img src="assets/img/icon/start-trip.svg" alt="" style="width: 20px;" class="start-trip-image" />
                                                 <div style="margin-left: 8px;">
                                                     <div style="font-weight: 500;">18 June 20:20</div>
                                                     Galncaster Rd Mount Hope
                                                 </div>
                                             </div>
-                                            <div fxLayout="row" style="margin-top: 10px;">
-                                                <img src="assets/img/icon/destinantion_card.svg" alt="" style="width: 20px;" class="end-trip-image" />
+                                            <div fxLayout="row" style="margin-top: 10px;" fxLayoutAlign="start end">
+                                                <img src="assets/img/icon/destinantion_card.svg" alt="" class="live-trip-destination-image" />
                                                 <div style="margin-left: 8px;">
                                                     Dickins Close Fort McMurray
                                                 </div>
@@ -80,54 +80,60 @@
                                         <div class="trip-status-live">
                                             LIVE
                                         </div>
-                                        <div>
-                                            <span class="icon-route-management"
-                                                style="font-size: 24px; margin-right: 10px;"></span>
-                                            100 kms
+                                        <div style="position: relative;">
+                                            <span class="icon-route-management trip-status-live" style="font-size: 24px; position: absolute;right: 66px;top: -4px;"></span>
+                                            <span class="live-trip-kms">100 kms</span>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <table style="width: 100%;">
-                                <tr>
-                                    <td class="more-details-label">Driver</td>
-                                    <td class="more-details-text">Richard</td>
-                                </tr>
-                                <tr>
-                                    <td class="more-details-label">Engine hours</td>
-                                    <td class="more-details-text">23:10:40</td>
-                                </tr>
-                                <tr>
-                                    <td class="more-details-label">Stop Count</td>
-                                    <td class="more-details-text">10</td>
-                                </tr>
-                                <tr>
-                                    <td class="more-details-label">Stops Duration</td>
-                                    <td class="more-details-text">7:00:45</td>
-                                </tr>
-                                <tr>
-                                    <td class="more-details-label">Harsh Braking</td>
-                                    <td class="more-details-text">10</td>
-                                </tr>
-                            </table>
+
+                            <div fxLayout="row" fxLayoutGap="25px" style="padding: 0px 12px 5px 15px;">
+                                <div fxFlex="50%" fxLayoutAlign="space-between center">
+                                    <div style="color: #222222; font-weight: 500;">Driver</div>
+                                    <div style="color: #222222;">Richard</div>
+                                </div>
+                                <div fxFlex="50%" fxLayoutAlign="space-between center">
+                                    <div style="color: #222222; font-weight: 500;">Stops Duration</div>
+                                    <div style="color: #222222;">7:00:45</div>
+                                </div>
+                            </div>
+                            <div style="border-bottom: 1px solid #DADDE0;"></div>
+                            <div fxLayout="row" fxLayoutGap="25px" style="padding: 5px 12px 5px 15px;">
+                                <div fxFlex="50%" fxLayoutAlign="space-between center">
+                                    <div style="color: #222222; font-weight: 500;">Engine hours</div>
+                                    <div style="color: #222222;">23:10:40</div>
+                                </div>
+                                <div fxFlex="50%" fxLayoutAlign="space-between center">
+                                    <div style="color: #222222; font-weight: 500;">Harsh Braking</div>
+                                    <div style="color: #222222;">10</div>
+                                </div>
+                            </div>
+                            <div style="border-bottom: 1px solid #DADDE0;"></div>
+                            <div fxLayout="row" style="padding: 5px 12px 5px 15px;">
+                                <div fxFlex="50%" fxLayoutAlign="space-between center" style="padding-right: 12px;">
+                                    <div style="color: #222222; font-weight: 500;">Stop Count</div>
+                                    <div style="color: #222222;">10</div>
+                                </div>
+                            </div>
                         </accordion-group>
                     </div>
 
                     <div class="accordion-group-container">
-                        <accordion-group [panelClass]="'customPanelClass customPanelClass-2'">
+                        <accordion-group [panelClass]="'customPanelClass'">
                             <div accordion-heading>
                                 <div fxLayout="row" style="margin-top: 10px; margin-bottom: 5px;">
                                     <div fxFlex="60%">
-                                        <div class="trip-start-stop-container-1">
-                                            <div fxLayout="row">
+                                        <div class="trip-start-stop-container">
+                                            <div fxLayout="row" fxLayoutAlign="start start">
                                                 <img src="assets/img/icon/start-trip.svg" alt="" style="width: 20px;" class="start-trip-image" />
                                                 <div style="margin-left: 8px;">
                                                     <div style="font-weight: 500;">12 June 12:20</div>
                                                     Galncaster Rd Mount Hope
                                                 </div>
                                             </div>
-                                            <div fxLayout="row" style="margin-top: 10px;">
-                                                <img src="assets/img/icon/destinantion_card.svg" alt="" style="width: 20px;" class="end-trip-image" />
+                                            <div fxLayout="row" style="margin-top: 10px;" fxLayoutAlign="start end">
+                                                <img src="assets/img/icon/destinantion_card.svg" alt="" class="trip-destination-image" />
                                                 <div style="margin-left: 8px;">
                                                     <div style="font-weight: 500;">17 June 03:00</div>
                                                     Dickins Close Fort McMurray
@@ -139,9 +145,8 @@
                                         <div class="trip-status-completed">
                                             COMPLETED
                                         </div>
-                                        <div>
-                                            <span class="icon-route-management"
-                                                style="font-size: 24px; margin-right: 10px;"></span>
+                                        <div style="position: relative;">
+                                            <span class="icon-route-management" style="font-size: 24px; position: absolute;right: 66px;top: -4px;"></span>
                                             100 kms
                                         </div>
                                     </div>
@@ -173,20 +178,20 @@
                     </div>
 
                     <div class="accordion-group-container">
-                        <accordion-group [panelClass]="'customPanelClass customPanelClass-3'">
+                        <accordion-group [panelClass]="'customPanelClass'">
                             <div accordion-heading>
                                 <div fxLayout="row" style="margin-top: 10px; margin-bottom: 5px;">
                                     <div fxFlex="60%">
-                                        <div class="trip-start-stop-container-1">
-                                            <div fxLayout="row">
+                                        <div class="trip-start-stop-container">
+                                            <div fxLayout="row" fxLayoutAlign="start start">
                                                 <img src="assets/img/icon/start-trip.svg" alt="" style="width: 20px;" class="start-trip-image" />
                                                 <div style="margin-left: 8px;">
                                                     <div style="font-weight: 500;">12 June 12:20</div>
                                                     Galncaster Rd Mount Hope
                                                 </div>
                                             </div>
-                                            <div fxLayout="row" style="margin-top: 10px;">
-                                                <img src="assets/img/icon/destinantion_card.svg" alt="" style="width: 20px;" class="end-trip-image" />
+                                            <div fxLayout="row" style="margin-top: 10px;" fxLayoutAlign="start end">
+                                                <img src="assets/img/icon/destinantion_card.svg" alt="" class="trip-destination-image" />
                                                 <div style="margin-left: 8px;">
                                                     <div style="font-weight: 500;">17 June 03:00</div>
                                                     Dickins Close Fort McMurray
@@ -198,9 +203,8 @@
                                         <div class="trip-status-failed">
                                             FAILED
                                         </div>
-                                        <div>
-                                            <span class="icon-route-management"
-                                                style="font-size: 24px; margin-right: 10px;"></span>
+                                        <div style="position: relative;">
+                                            <span class="icon-route-management" style="font-size: 24px; position: absolute;right: 66px;top: -4px;"></span>
                                             100 kms
                                         </div>
                                     </div>
