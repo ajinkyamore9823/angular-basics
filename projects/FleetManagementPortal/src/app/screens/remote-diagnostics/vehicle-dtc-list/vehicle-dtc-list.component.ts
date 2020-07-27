@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild, OnDestroy, ElementRef, AfterViewChecked }
 import { ColumnMode, SelectionType, DatatableComponent } from '@swimlane/ngx-datatable';
 import { DtcControllerService, VehiclesDTO, ResetDtcDto, TriggerUpdateServiceForVehicleService, CurrentStatusOfUpdateForVehicleService, VehiclesUpdateDataService } from 'api-lib';
 import { Subscription } from 'rxjs';
-import { ErrorHandlingService, SnackBarService, TimeZoneService, Page, CryptoServiceService } from 'common-lib';
+import { ErrorHandlingService, SnackBarService, TimeZoneService, Page, CryptoServiceService, SignalRService } from 'common-lib';
 import { Router } from '@angular/router';
 import { MatProgressButtonOptions } from 'mat-progress-buttons';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
@@ -118,7 +118,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   }
 
   constructor(private dtcControllerService: DtcControllerService, public snackBarService: SnackBarService,
-              private triggerUpdateServiceForVehicleService: TriggerUpdateServiceForVehicleService,
+              private triggerUpdateServiceForVehicleService: TriggerUpdateServiceForVehicleService, public signalRService: SignalRService,
               private currentStatusOfUpdateForVehicleService: CurrentStatusOfUpdateForVehicleService,
               private cryptoService: CryptoServiceService, private vehiclesUpdateDataService: VehiclesUpdateDataService,
               private timeZoneService: TimeZoneService, private errorHandlingService: ErrorHandlingService, private router: Router) {
@@ -132,7 +132,15 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   ngOnInit() {
     this.setPage({ offset: 0 }); // function call to get the table data
     this.getRegions(); // function call to get the region data
-    this.getUpdateHistory();
+    // this.getUpdateHistory();
+
+    this.signalRService.statusChange.subscribe((data) => {
+      console.log('observable', data);
+      this.setVehicleUpdateStatusWebhook();
+    });
+
+    this.signalRService.startConnection();
+    this.signalRService.addTransferChartDataListener();
   }
   /**
    * Pages event captured from lib-custom-paginater from common library
@@ -254,6 +262,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     if (this.updateHistoryInterval) {
       clearInterval(this.updateHistoryInterval);
     }
+    this.signalRService.stopConnection();
   }
   /**
    * Gets id for rowIdentity
@@ -676,6 +685,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
         this.updateInProgress[row.vehicleId] = false;
       } else {
         this.updateInProgress[row.vehicleId] = true;
+        this.getUpdateHistoryWithoutInterval(row.vehicleId, response.package_id);
       }
       this.table.rowDetail.toggleExpandRow(row);
     },
@@ -729,20 +739,15 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     };
     this.triggerUpdateServiceForVehicleService.changeUpdateStatus(body).subscribe((response: any) => {
       this.updateInProgress[vehicle.vehicle_id] = true;
-      // this.isLoading[vehicle.vehicle_id] = false;
-      // if (response.ota_status_update === true) {
-      //   const index = this.vehicleList.findIndex(x => x.vehicle_id === vehicle.vehicle_id);
-      //   this.isLoading[vehicle.vehicle_id] = true;
-      //   this.getVehicleUpdateStatus(index);
-      // } else {
-      //   this.snackBarService.openSnackBar('Unknown Error!', 'error');
-      // }
     },
       (error) => {
         this.updateInProgress[vehicle.vehicle_id] = false;
         console.log('error', error);
-        // this.isLoading[vehicle.vehicle_id] = false;
-        this.snackBarService.openSnackBar('Unknown Error!', 'error');
+        if (error.status === 400) {
+          this.snackBarService.openSnackBar(error.error.detail, 'error');
+        } else {
+          this.snackBarService.openSnackBar('Unknown Error!', 'error');
+        }
       });
   }
 
@@ -761,5 +766,24 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
         });
       }
     }, 5000);
+  }
+
+  getUpdateHistoryWithoutInterval(vehicleId, packageId) {
+    if (this.updateHistory[vehicleId] === undefined || this.updateHistory[vehicleId] === null ) {
+
+      this.getVehicleStatusSubscription = this.currentStatusOfUpdateForVehicleService.getUpdateStatusByPkgId
+      (vehicleId, packageId, 'vehicle_id').subscribe((response: any) => {
+
+        this.updateHistory[vehicleId] = response.status_history;
+
+      },
+      (error) => {
+        // console.log(error);
+      });
+    }
+  }
+
+  setVehicleUpdateStatusWebhook() {
+    this.updateHistory[this.signalRService.data.vehicle_id] = this.signalRService.data.status_history;
   }
 }

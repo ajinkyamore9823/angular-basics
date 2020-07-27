@@ -36,6 +36,8 @@ export * from './vehicleStateController.service';
 import { VehicleStateControllerService } from './vehicleStateController.service';
 export * from './assetSummaryResource.service';
 import { AssetSummaryResourceService } from './assetSummaryResource.service';
+export * from './vehicleUpdateResource.service';
+import { VehicleUpdateResourceService } from './vehicleUpdateResource.service';
 
 export const APIS = [AccountResourceService,
                     AuditResourceService,
@@ -55,4 +57,5 @@ export const APIS = [AccountResourceService,
                     ParameterValueControllerService,
                     VehicleStateControllerService,
                     AssetSummaryResourceService,
-                    MaintenanceForecastResourceService];
+                    MaintenanceForecastResourceService,
+                    VehicleUpdateResourceService];

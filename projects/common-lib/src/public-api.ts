@@ -55,3 +55,4 @@ export * from './lib/error-state-matchers/custom-error-state-matcher';
 export * from './lib/alert/alert.component';
 export * from './lib/services/crypto-service.service';
 export * from './lib/services/time-zone.service';
+export * from './lib/services/signal-r.service';
