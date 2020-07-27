@@ -104,6 +104,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   updateHistory = {};
   updateHistoryInterval: NodeJS.Timer;
   isResetInitiated = false;
+  isUpdateInitiated = {};
 
   /**
    * Triggered resize event to fill the empty space on right side of table. i.e. resize table to take available space on sidebar toggle.
@@ -681,6 +682,9 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
       this.isUpdateAvailable = true;
       this.vehicleUpdateList[row.vehicleId] = response;
       this.infocardVehicle = response;
+      if (this.isUpdateInitiated[row.vehicleId] === undefined) {
+        this.isUpdateInitiated[row.vehicleId] = false;
+      }
       if (response.update_status === this.initialStatus) {
         this.updateInProgress[row.vehicleId] = false;
       } else {
@@ -730,7 +734,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
    * @param vehicle vehicle for which update needs to be triggered
    */
   updatePackage(vehicle) {
-    // this.isLoading[vehicle.vehicle_id] = true;
+    this.isUpdateInitiated[vehicle.vehicle_id] = true;
     const body: any = {
       package_id: vehicle.package_id,
       registration_no: vehicle.registration_no,
@@ -739,16 +743,17 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     };
     this.triggerUpdateServiceForVehicleService.changeUpdateStatus(body).subscribe((response: any) => {
       this.updateInProgress[vehicle.vehicle_id] = true;
+      this.isUpdateInitiated[vehicle.vehicle_id] = false;
     },
-      (error) => {
-        this.updateInProgress[vehicle.vehicle_id] = false;
-        console.log('error', error);
-        if (error.status === 400) {
-          this.snackBarService.openSnackBar(error.error.detail, 'error');
-        } else {
-          this.snackBarService.openSnackBar('Unknown Error!', 'error');
-        }
-      });
+    (error) => {
+      this.updateInProgress[vehicle.vehicle_id] = false;
+      this.isUpdateInitiated[vehicle.vehicle_id] = false;
+      if (error.status === 400) {
+        this.snackBarService.openSnackBar(error.error.detail, 'error');
+      } else {
+        this.snackBarService.openSnackBar('Unknown Error!', 'error');
+      }
+    });
   }
 
   getUpdateHistory() {
