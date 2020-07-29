@@ -39,6 +39,38 @@ export class TimeZoneService {
     }
   }
 
+  UTCtoLocalTimeZoneOTAFormatString(value: any): any {
+    if (value !== null && value !== undefined && value !== NaN && value !== '') {
+      const valueList = value.split('T');
+      value = valueList[0] + ' ' + valueList[1];
+      const DateUTC: number = new Date(value + ' UTC').getTime();
+
+      const intermediateFormatedTime = new Date(DateUTC);
+
+
+      const finalFormatedTime = formatDate(intermediateFormatedTime, 'dd.MM.yyyy, hh:mm a', 'en-US');
+
+
+      return finalFormatedTime;
+    } else {
+      return 'NA';
+    }
+  }
+
+  UTCtoLocalTimeZoneOTAFormatStringFromSeconds(value: any): any {
+    if (value !== null && value !== undefined && value !== NaN && value !== '') {
+      // const DateUTC: number = new Date(value + ' UTC');
+
+      const intermediateFormatedTime = new Date(Date.UTC(1970, 0, 1)); // Epoch
+      intermediateFormatedTime.setSeconds(value);
+
+      const finalFormatedTime = formatDate(intermediateFormatedTime, 'dd.MM.yyyy, hh:mm a', 'en-US');
+
+      return finalFormatedTime;
+    } else {
+      return 'NA';
+    }
+  }
 
   localTimeZoneToUTCTimeString(value: number): string {
     const inputTime: number = value;

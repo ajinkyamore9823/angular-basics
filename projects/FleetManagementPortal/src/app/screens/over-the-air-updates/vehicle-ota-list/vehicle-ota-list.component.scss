@@ -3,6 +3,18 @@
 //     background-color: blue;
 // }
 
+::-webkit-input-placeholder { /* Edge */
+    font-style: italic;
+  }
+  
+  :-ms-input-placeholder { /* Internet Explorer 10-11 */
+    font-style: italic;
+  }
+  
+  ::placeholder {
+    font-style: italic;
+  }
+
 .header {
     min-height: 52px;
     background-color: #FFFFFF;
@@ -432,5 +444,9 @@ ul.tl li .timestamp{
     .dropdown-item.active {
         background-color: #DADDE0;
         color: inherit;
+    }
+    .dropdown-item {
+        padding-left: 10px;
+        padding-top: 6px;
     }
 }

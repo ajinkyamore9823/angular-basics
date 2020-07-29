@@ -84,6 +84,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   searchCriteria = null;
   searchType = null;
   isLoadingVehicleUpdate = false;
+  keyCodes = [13, 16, 17, 18, 19, 20, 27, 33, 34, 35, 36, 37, 38, 39, 40, 45, 46];
 
   constructor(
     public router: Router,
@@ -137,7 +138,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   }
 
   updateFilter(event) {
-    if (event.target.value === '') {
+    if (event.target.value === '' && !this.keyCodes.includes(event.keyCode)) {
       this.searchCriteria = null;
       this.searchType = null;
       this.getVehiclesWithUpdatesAvailable();

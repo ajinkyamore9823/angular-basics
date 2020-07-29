@@ -105,6 +105,8 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   updateHistoryInterval: NodeJS.Timer;
   isResetInitiated = false;
   isUpdateInitiated = {};
+  updateStartDate = {};
+  updateEndDate = {};
 
   /**
    * Triggered resize event to fill the empty space on right side of table. i.e. resize table to take available space on sidebar toggle.
@@ -781,6 +783,14 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
 
         this.updateHistory[vehicleId] = response.status_history;
 
+        response.status_history.forEach(element => {
+          if (element.update_status === 'UPDATE_INITIATED') {
+            this.updateStartDate[vehicleId] = this.timeZoneService.UTCtoLocalTimeZoneOTAFormatString(element.status_on);
+          }
+          if (this.successStates.includes(element.update_status) || this.failedStates.includes(element.update_status)) {
+            this.updateEndDate[vehicleId] = this.timeZoneService.UTCtoLocalTimeZoneOTAFormatString(element.status_on);
+          }
+        });
       },
       (error) => {
         // console.log(error);
@@ -790,5 +800,16 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
 
   setVehicleUpdateStatusWebhook() {
     this.updateHistory[this.signalRService.data.vehicle_id] = this.signalRService.data.status_history;
+
+    this.signalRService.data.status_history.forEach(element => {
+      if (element.update_status === 'UPDATE_INITIATED') {
+        this.updateStartDate[this.signalRService.data.vehicle_id] =
+        this.timeZoneService.UTCtoLocalTimeZoneOTAFormatStringFromSeconds(element.status_on.seconds);
+      }
+      if (this.successStates.includes(element.update_status) || this.failedStates.includes(element.update_status)) {
+        this.updateEndDate[this.signalRService.data.vehicle_id] =
+        this.timeZoneService.UTCtoLocalTimeZoneOTAFormatStringFromSeconds(element.status_on.seconds);
+      }
+    });
   }
 }
