@@ -84,6 +84,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   searchCriteria = null;
   searchType = null;
   isLoadingVehicleUpdate = false;
+  keyCodes = [13, 16, 17, 18, 19, 20, 27, 33, 34, 35, 36, 37, 38, 39, 40, 45, 46];
 
   constructor(
     public router: Router,
@@ -137,7 +138,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   }
 
   updateFilter(event) {
-    if (event.target.value === '') {
+    if (event.target.value === '' && !this.keyCodes.includes(event.keyCode)) {
       this.searchCriteria = null;
       this.searchType = null;
       this.getVehiclesWithUpdatesAvailable();
@@ -189,12 +190,13 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
       vin: vehicle.vin
     };
     this.triggerUpdateServiceForVehicleService.changeUpdateStatus(body).subscribe((response: any) => {
-      this.isLoading[vehicle.vehicle_id] = false;
+      // this.isLoading[vehicle.vehicle_id] = false;
       if (response.ota_status_update === true) {
         const index = this.vehicleList.findIndex(x => x.vehicle_id === vehicle.vehicle_id);
-        this.isLoading[vehicle.vehicle_id] = true;
+        // this.isLoading[vehicle.vehicle_id] = true;
         // this.getVehicleUpdateStatusWithoutRecursion(index);
       } else {
+        this.isLoading[vehicle.vehicle_id] = false;
         this.snackBarService.openSnackBar('Unknown Error!', 'error');
       }
     },

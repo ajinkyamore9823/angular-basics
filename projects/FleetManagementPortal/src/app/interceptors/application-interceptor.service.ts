@@ -5,15 +5,15 @@ import { map, mergeMap, catchError, timeout } from 'rxjs/operators';
 import { CognitoUserSession } from 'amazon-cognito-identity-js';
 import Auth from '@aws-amplify/auth';
 import { environment } from '../../environments/environment';
-import { ErrorHandlingService, ErrorType, LocalStorageService } from 'common-lib';
+import { ErrorHandlingService, ErrorType, LocalStorageService, CryptoServiceService } from 'common-lib';
 import { AuthenticationService } from 'authentication-lib';
 import { Router } from '@angular/router';
 
 @Injectable()
 export class ApplicationInterceptor implements HttpInterceptor {
 
-  constructor(private errorHandlingService: ErrorHandlingService, private authService: AuthenticationService, 
-              private router: Router, private localStorageService: LocalStorageService) { }
+  constructor(private errorHandlingService: ErrorHandlingService, private authService: AuthenticationService,
+              private router: Router, private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) { }
   error401Count = 0;
   /*
   Application interceptor to add jwt token in aws APIs and handle error scenarios
@@ -23,6 +23,7 @@ export class ApplicationInterceptor implements HttpInterceptor {
     const forgetUrlPart = 'profile/resetpassword';
     const getAllTenantPart = 'profile/tenants';
     const refreshLoginPart = 'profile/account/user/refresh-login';
+    const webhookEndpoint = this.cryptoService.decryptData(this.localStorageService.getItem('config')).webhookEndpoint;
     // const logoutUrlPart = 'profile/users/logoutCurrent';
 
     // check to see if there's internet
@@ -41,7 +42,7 @@ export class ApplicationInterceptor implements HttpInterceptor {
       });
       // set authorization (id-token) in header only for urls pointing to aws domain.
       // if (req.url.includes(environment.baseUrl) && !req.url.includes(loginUrlPart) && !req.url.includes(forgetUrlPart)) {
-      if (!req.url.includes(loginUrlPart) && !req.url.includes(forgetUrlPart) && !req.url.includes('https://otalab.azurewebsites.net/') &&
+      if (!req.url.includes(loginUrlPart) && !req.url.includes(forgetUrlPart) && !req.url.includes(webhookEndpoint) &&
           !req.url.includes(getAllTenantPart) && !req.url.includes(refreshLoginPart)) {
 
         const accessToken = this.authService.authTokens.accessToken;
