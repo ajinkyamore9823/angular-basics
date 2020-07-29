@@ -145,7 +145,8 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
       const vehicleIds = JSON.stringify([row.vehicleId.toString()]);
       const regNos = JSON.stringify([row.registrationNo.toString()]);
       const vinNos = JSON.stringify([row.vin.toString()]);
-      this.router.navigate(['screens/device-management/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos } });
+      const vehicleTypes = JSON.stringify([row.tblVehicleType.vehicleType.toString()]);
+      this.router.navigate(['screens/device-management/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos, vehicleTypes } });
     } else {
       this.snackBarService.openSnackBar('Vehicle Registration Number not available', 'error');
     }
@@ -161,18 +162,21 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
     const selectedVehicleIds = [];
     const selectedVehicleRegNos = [];
     const selectedVehicleVinNos = [];
+    const selectedVehicleTypes = [];
     this.selected.forEach((element) => {
       if (element.registrationNo !== null) {
         selectedVehicleIds.push(element.vehicleId.toString());
         selectedVehicleRegNos.push(element.registrationNo.toString());
         selectedVehicleVinNos.push(element.vin.toString());
+        selectedVehicleTypes.push(element.tblVehicleType.vehicleType.toString());
       }
     });
     if (selectedVehicleRegNos.length !== 0) {
       const vehicleIds = JSON.stringify(selectedVehicleIds);
       const regNos = JSON.stringify(selectedVehicleRegNos);
       const vinNos = JSON.stringify(selectedVehicleVinNos);
-      this.router.navigate(['screens/device-management/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos } });
+      const vehicleTypes = JSON.stringify(selectedVehicleTypes);
+      this.router.navigate(['screens/device-management/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos, vehicleTypes } });
     } else {
       this.snackBarService.openSnackBar('Vehicle Registration Numbers not available', 'error');
     }

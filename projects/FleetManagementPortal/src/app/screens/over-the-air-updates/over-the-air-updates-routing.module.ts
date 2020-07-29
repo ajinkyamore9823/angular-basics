@@ -25,7 +25,7 @@ const routes: Routes = [
       loadChildren: () => import('../location-tracking/location-tracking.module').then(m => m.LocationTrackingModule),
   },
   {
-      path: 'vehicle-profile/:id',
+      path: 'vehicle-profile',
       loadChildren: () => import('../vehicle-profile/vehicle-profile.module').then(m => m.VehicleProfileModule),
   }
 ];

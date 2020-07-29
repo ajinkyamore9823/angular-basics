@@ -2,13 +2,14 @@
     <div fxLayout="row" fxLayoutAlign="start center" style="margin-top: 10px;" fxLayoutGap="10px">
         <div fxFlex="40%">
             <div class="vehicle-details" fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="15px">
-                <img src="assets/img/icon/truck-circle.svg" alt="asset" class="asset-image" />
+                <img *ngIf="vehicleType.toLowerCase() === 'car'" src="assets/img/icon/car.svg" alt="asset" class="asset-image" />
+                <img *ngIf="vehicleType.toLowerCase() !== 'car'" src="assets/img/icon/truck-circle.svg" alt="asset" class="asset-image" />
                 <div>
                     <div style="margin-bottom: 10px;">
-                        <span class="dot-active"></span>&nbsp;Vehicle Type
+                        <span class="dot-active"></span>&nbsp;{{ vehicleType }}
                     </div>
-                    <span>Vin No. 12345678</span>
-                    <span style="margin-left: 20px;">Reg No. KAZ - 813</span>
+                    <span>Vin No. <span style="font-weight: 500;">{{ vehicleVin }}</span></span>
+                    <span style="margin-left: 12px;">Reg No. <span style="font-weight: 500;">{{ vehicleRegNumber }}</span></span>
                 </div>
             </div>
         </div>

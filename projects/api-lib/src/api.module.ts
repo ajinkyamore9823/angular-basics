@@ -21,6 +21,7 @@ import { MaintenanceForecastResourceService } from './api/maintenanceForecastRes
 import { VehicleStateControllerService } from './api/vehicleStateController.service';
 import { AssetSummaryResourceService } from './api/assetSummaryResource.service';
 import { VehicleUpdateResourceService } from './api/vehicleUpdateResource.service';
+import { ActivityInfoResourceService } from './api/activityInfoResource.service';
 
 @NgModule({
   imports:      [],
@@ -45,7 +46,8 @@ import { VehicleUpdateResourceService } from './api/vehicleUpdateResource.servic
     MaintenanceForecastResourceService,
     AssetSummaryResourceService,
     VehicleUpdateResourceService,
-    VehicleStateControllerService ]
+    VehicleStateControllerService,
+    ActivityInfoResourceService ]
 })
 export class ApiModule {
     public static forRoot(configurationFactory: () => Configuration): ModuleWithProviders {
