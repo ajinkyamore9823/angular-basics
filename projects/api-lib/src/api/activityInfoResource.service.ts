@@ -16,7 +16,7 @@ import { HttpClient, HttpHeaders, HttpParams,
          HttpResponse, HttpEvent }                           from '@angular/common/http';
 import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
-import { Observable }                                        from 'rxjs';
+import { Observable, of }                                        from 'rxjs';
 
 import { ActivityDetailsDTO } from '../model/activityDetailsDTO';
 
@@ -108,6 +108,7 @@ export class ActivityInfoResourceService {
                 reportProgress: reportProgress
             }
         );
+        // return this.httpClient.get('assets/data/vehicle-profile.json');
     }
 
 }

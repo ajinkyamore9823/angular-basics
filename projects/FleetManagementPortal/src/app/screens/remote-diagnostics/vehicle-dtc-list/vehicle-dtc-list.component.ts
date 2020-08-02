@@ -792,10 +792,12 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
 
         response.status_history.forEach(element => {
           if (element.update_status === 'UPDATE_INITIATED') {
-            this.updateStartDate[vehicleId] = this.timeZoneService.UTCtoLocalTimeZoneOTAFormatString(element.status_on);
+            this.updateStartDate[vehicleId] = this.timeZoneService.UTCtoLocalTimeZoneCustomFormatString(element.status_on,
+                                              'dd.MM.yyyy, hh:mm a');
           }
           if (this.successStates.includes(element.update_status) || this.failedStates.includes(element.update_status)) {
-            this.updateEndDate[vehicleId] = this.timeZoneService.UTCtoLocalTimeZoneOTAFormatString(element.status_on);
+            this.updateEndDate[vehicleId] = this.timeZoneService.UTCtoLocalTimeZoneCustomFormatString(element.status_on,
+                                            'dd.MM.yyyy, hh:mm a');
           }
         });
       },
