@@ -39,8 +39,8 @@
 }
 
 .side-nav-drawer{
-    background-color: #2E2E2E;
-    color: white;
+    background-color: #ffffff;
+    color: #6D7986;
 }
 
 .sidebar-top {
@@ -94,7 +94,7 @@
 }
 
 .margin-top-div {
-  height: 30px;
+  height: 12px;
 }
 .kpit-breadcrumb{
     height: 56px; //9vh;
@@ -108,7 +108,8 @@
     position: fixed;
     z-index: 666;
     height: 48px;
-    background-color: var(--primary-default);
+    // background-color: var(--primary-default);
+    background-color: #081422;
     width: 100%;
 
     // background-color: #B8193F;
@@ -156,9 +157,10 @@ mat-toolbar-row {
 
 .loggedin-user-name {
   text-overflow: ellipsis;
-  font-size: 16px;
+  font-size: 15px;
   overflow: hidden;
   max-width: 305px;
+  line-height: 38px;
 }
 
 .drawer-content-is-mobile {

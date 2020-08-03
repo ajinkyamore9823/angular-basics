@@ -3,7 +3,7 @@
     //border: 1px solid #DE350B;
     border-radius: 5px;
     //background-color: #FDDBDA;
-    font-size: 14px;
+    font-size: 13px;
     letter-spacing: 0;
     line-height: 16px;
     padding: 12px 15px;
@@ -12,7 +12,8 @@
 .error {
     color: var(--error-default);
     background-color: var(--background-error);
-    border: 1px solid var(--error-default);
+    border: 1px solid #E78F8D;
+    height: 32px;
 
     .icon {
         fill: var(--error-default);
