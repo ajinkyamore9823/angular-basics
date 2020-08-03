@@ -103,6 +103,8 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
   }
 
   plotRoute(routeData: any) {
+    this.map.imageSprite.add('trip-start-icon', 'assets/img/icon/reset.svg');
+    this.map.imageSprite.add('trip-end-icon', 'assets/img/icon/truck.svg');
     // Wait until the map resources are ready.
     this.map.events.add('ready', () => {
       if (this.dataSource) {
@@ -128,40 +130,42 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
       // console.log(geoJSONData);
 
       // Load the custom image icon into the map resources.
-      this.map.imageSprite.add('trip-start-icon', 'assets/img/icon/reset.svg').then(() => {
 
-        // Create a point feature and add it to the data source.
-        this.dataSource.add(new Atlas.data.Feature(new Atlas.data.Point(geoJSONData[0])));
-
-        // Add a layer for rendering point data as symbols.
-        this.map.layers.add(new Atlas.layer.SymbolLayer(this.dataSource, null, {
-            iconOptions: {
-                // Pass in the id of the custom icon that was loaded into the map resources.
-                image: 'trip-start-icon',
-
-                // Optionally scale the size of the icon.
-                size: 0.5
-            }
-        }));
+      // Create a point feature and add it to the data source.
+      const startPoint = new Atlas.data.Feature(new Atlas.data.Point(geoJSONData[0]), {
+        icon: 'trip-start-icon'
       });
+      this.dataSource.add(startPoint);
 
+      // Add a layer for rendering point data as symbols.
+      this.map.layers.add(new Atlas.layer.SymbolLayer(this.dataSource, null, {
+          iconOptions: {
+              // Pass in the id of the custom icon that was loaded into the map resources.
+              image: ['get', 'icon'],
+
+              // Optionally scale the size of the icon.
+              size: 0.5
+          }
+      }));
       // Load the custom image icon into the map resources.
-      this.map.imageSprite.add('trip-end-icon', 'assets/img/icon/truck.svg').then(() => {
 
-        // Create a point feature and add it to the data source.
-        this.dataSource.add(new Atlas.data.Feature(new Atlas.data.Point(geoJSONData[geoJSONData.length - 1])));
-
-        // Add a layer for rendering point data as symbols.
-        this.map.layers.add(new Atlas.layer.SymbolLayer(this.dataSource, null, {
-            iconOptions: {
-                // Pass in the id of the custom icon that was loaded into the map resources.
-                image: 'trip-end-icon',
-
-                // Optionally scale the size of the icon.
-                size: 0.5
-            }
-        }));
+      const endPoint = new Atlas.data.Feature(new Atlas.data.Point(geoJSONData[geoJSONData.length - 1]), {
+        icon: 'trip-end-icon'
       });
+      // Create a point feature and add it to the data source.
+      this.dataSource.add(endPoint);
+
+      // Add a layer for rendering point data as symbols.
+      this.map.layers.add(new Atlas.layer.SymbolLayer(this.dataSource, null, {
+          iconOptions: {
+              // Pass in the id of the custom icon that was loaded into the map resources.
+              image: ['get', 'icon'],
+
+              // Optionally scale the size of the icon.
+              size: 0.5
+          }
+      }));
+
 
     });
   }
