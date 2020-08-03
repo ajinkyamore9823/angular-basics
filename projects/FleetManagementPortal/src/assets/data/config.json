@@ -14,5 +14,6 @@
     "mapCenter": [79.088, 21.145],
     "trackingApiInterval": 5,
     "otaStatusCheckInterval": 5,
+    "dashboardMapRefreshRate": 10,
     "productionMode": false
 }
