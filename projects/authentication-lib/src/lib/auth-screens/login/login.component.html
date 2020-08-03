@@ -1,7 +1,13 @@
 <div fxLayoutAlign.gt-xs="center center">
     <div class="login">
-        <div *ngIf="message" class="mb-5 center">
-            <alert [alertMsg]="message" [type]="msgType"></alert>
+        <div class="kpit-logo">
+            <img src="assets/img/icon/KPIT-logo-black.svg" style="width: 95px;" alt="kamp-logo">
+            <div *ngIf="message" class="mb-5 center" style="display: contents;">
+                <alert [alertMsg]="message" [type]="msgType"></alert>
+            </div>
+        </div>
+        <div class="kamp-logo">
+            <img src="assets/img/icon/KAMP-logo.svg" style="width: 189px;" alt="kamp-logo">
         </div>
 
         <div class="center">

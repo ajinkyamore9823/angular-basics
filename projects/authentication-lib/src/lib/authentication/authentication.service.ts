@@ -162,7 +162,11 @@ export class AuthenticationService {
         console.log(error);
         this.authTokens = {};
         // TODO: error handing of 400 error. send proper message not whole error object
-        reject(error.error.errorDescription);
+        if (error.error.errorDescription) {
+          reject(error.error.errorDescription);
+        } else {
+          reject(error.error.title);
+        }
       });
     });
   }

@@ -17,8 +17,9 @@
   }
   .mat-list-item.active {
     // background-color: #B8193F;
-    border-radius: 0 100px 100px 0;
-    width: 95%;
+    background-color: #23036A;
+    // border-radius: 0 100px 100px 0;
+    width: 100%;
     .navlist-item {
       font-weight: 400;
       color: #FFFFFF;
@@ -32,8 +33,16 @@
     >.mat-list-item:not(.expanded) {
 
       // background-color: #B8193F;
-      border-radius: 0 100px 100px 0;
-      width: 95%;
+      background-color: #23036A;
+      .navlist-item {
+        font-weight: 400;
+        color: #FFFFFF;
+      }
+      span {
+        color: #FFFFFF !important;
+      }
+      // border-radius: 0 100px 100px 0;
+      width: 100%;
      // margin-right: 10px;
 
     }
@@ -42,7 +51,9 @@
       border-radius: 0 0 0 0;
       width: 100%;
       cursor: not-allowed;
-      background-color: #2E2E2E;
+//      background-color: #2E2E2E;
+      //background-color: #23036A;
+
 
     }
   }
@@ -71,7 +82,7 @@
 
   color: #6D7986;
   font-size: 14px;
-  font-weight: 300;
+  // font-weight: 300;
   letter-spacing: 0.44px;
   line-height: 16px;
 }
