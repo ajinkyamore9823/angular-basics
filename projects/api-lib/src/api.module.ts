@@ -22,6 +22,7 @@ import { VehicleStateControllerService } from './api/vehicleStateController.serv
 import { AssetSummaryResourceService } from './api/assetSummaryResource.service';
 import { VehicleUpdateResourceService } from './api/vehicleUpdateResource.service';
 import { ActivityInfoResourceService } from './api/activityInfoResource.service';
+import { TelemetryResourceService } from './api/telemetryResource.service';
 
 @NgModule({
   imports:      [],
@@ -47,6 +48,7 @@ import { ActivityInfoResourceService } from './api/activityInfoResource.service'
     AssetSummaryResourceService,
     VehicleUpdateResourceService,
     VehicleStateControllerService,
+    TelemetryResourceService,
     ActivityInfoResourceService ]
 })
 export class ApiModule {

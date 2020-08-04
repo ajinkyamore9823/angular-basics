@@ -40,6 +40,8 @@ export * from './vehicleUpdateResource.service';
 import { VehicleUpdateResourceService } from './vehicleUpdateResource.service';
 export * from './activityInfoResource.service';
 import { ActivityInfoResourceService } from './activityInfoResource.service';
+export * from './telemetryResource.service';
+import { TelemetryResourceService } from './telemetryResource.service';
 
 export const APIS = [ActivityInfoResourceService,
                     AccountResourceService,
@@ -61,4 +63,5 @@ export const APIS = [ActivityInfoResourceService,
                     VehicleStateControllerService,
                     AssetSummaryResourceService,
                     MaintenanceForecastResourceService,
+                    TelemetryResourceService,
                     VehicleUpdateResourceService];

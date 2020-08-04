@@ -80,3 +80,5 @@ export * from './courseInfoDTO';
 export * from './eventDTO';
 export * from './utilizationPlannedDTO';
 export * from './pOIResponseDTO';
+export * from './geofenceDTO';
+export * from './tblTelemetry';

@@ -113,8 +113,8 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
   }
 
   plotRoute(routeData: any) {
-    this.map.imageSprite.add('trip-start-icon', 'assets/img/icon/reset.svg');
-    this.map.imageSprite.add('trip-end-icon', 'assets/img/icon/truck.svg');
+    this.map.imageSprite.add('trip-start-icon', 'assets/img/icon/destination_live.svg');
+    this.map.imageSprite.add('trip-end-icon', 'assets/img/icon/destinantion_completed_green.svg');
     this.map.imageSprite.add('blue-vehicle-icon', 'assets/img/icon/bluevehicle.svg');
 
     // Wait until the map resources are ready.
@@ -155,9 +155,11 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
         iconOptions: {
           // Pass in the id of the custom icon that was loaded into the map resources.
           image: ['get', 'icon'],
+          anchor: 'center',
 
           // Optionally scale the size of the icon.
-          size: 0.5
+          size: 1,
+          offset: [0, 0]
         }
       }));
       // Load the custom image icon into the map resources.
@@ -173,9 +175,11 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
         iconOptions: {
           // Pass in the id of the custom icon that was loaded into the map resources.
           image: ['get', 'icon'],
+          anchor: 'center',
 
           // Optionally scale the size of the icon.
-          size: 0.5
+          size: 1,
+          offset: [0, 0]
         }
       }));
       this.showLiveTracking();
