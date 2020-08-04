@@ -4,7 +4,7 @@ import * as Atlas from 'azure-maps-control';
 import { CryptoServiceService, ErrorHandlingService, TimeZoneService } from 'common-lib';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { ActivityInfoResourceService } from 'api-lib';
+import { ActivityInfoResourceService, TrackingService, VehicleIdFromDeviceId } from 'api-lib';
 import { element } from 'protractor';
 declare let FullscreenControl;
 
@@ -36,12 +36,22 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
   activityResponse = [];
   expandedTripDetails = {};
   dataSource: any;
+  trackingResponse: any;
+  symbolLayer: Atlas.layer.SymbolLayer;
+  liveVehicle: Atlas.Shape;
+  interval: NodeJS.Timer;
+  trackingApiSubscription: Subscription;
+  lng: any;
+  lat: any;
+  i: number;
+  deltaLat: number;
+  deltaLng: number;
 
   constructor(private cryptoService: CryptoServiceService,
-              private activatedRoute: ActivatedRoute,
-              private activityInfoResourceService: ActivityInfoResourceService,
-              private timeZoneService: TimeZoneService,
-              private errorHandlingService: ErrorHandlingService) {
+    private activatedRoute: ActivatedRoute, private trackingService: TrackingService,
+    private activityInfoResourceService: ActivityInfoResourceService,
+    private timeZoneService: TimeZoneService,
+    private errorHandlingService: ErrorHandlingService) {
     this.mapKey = cryptoService.decryptData(localStorage.getItem('config')).mapKey;
     this.mapCenter = cryptoService.decryptData(localStorage.getItem('config')).mapCenter;
   }
@@ -105,6 +115,8 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
   plotRoute(routeData: any) {
     this.map.imageSprite.add('trip-start-icon', 'assets/img/icon/reset.svg');
     this.map.imageSprite.add('trip-end-icon', 'assets/img/icon/truck.svg');
+    this.map.imageSprite.add('blue-vehicle-icon', 'assets/img/icon/bluevehicle.svg');
+
     // Wait until the map resources are ready.
     this.map.events.add('ready', () => {
       if (this.dataSource) {
@@ -117,6 +129,7 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
       const wkbBuffer = new Buffer(routeData, 'hex');
       const geometry = wkx.Geometry.parse(wkbBuffer);
       const geoJSONData = geometry.toGeoJSON().coordinates[0];
+      console.log('geometry', geometry.toGeoJSON());
       // Create a line and add it to the data source.
       this.dataSource.add(new Atlas.data.LineString(geoJSONData));
 
@@ -139,13 +152,13 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
 
       // Add a layer for rendering point data as symbols.
       this.map.layers.add(new Atlas.layer.SymbolLayer(this.dataSource, null, {
-          iconOptions: {
-              // Pass in the id of the custom icon that was loaded into the map resources.
-              image: ['get', 'icon'],
+        iconOptions: {
+          // Pass in the id of the custom icon that was loaded into the map resources.
+          image: ['get', 'icon'],
 
-              // Optionally scale the size of the icon.
-              size: 0.5
-          }
+          // Optionally scale the size of the icon.
+          size: 0.5
+        }
       }));
       // Load the custom image icon into the map resources.
 
@@ -157,15 +170,15 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
 
       // Add a layer for rendering point data as symbols.
       this.map.layers.add(new Atlas.layer.SymbolLayer(this.dataSource, null, {
-          iconOptions: {
-              // Pass in the id of the custom icon that was loaded into the map resources.
-              image: ['get', 'icon'],
+        iconOptions: {
+          // Pass in the id of the custom icon that was loaded into the map resources.
+          image: ['get', 'icon'],
 
-              // Optionally scale the size of the icon.
-              size: 0.5
-          }
+          // Optionally scale the size of the icon.
+          size: 0.5
+        }
       }));
-
+      this.showLiveTracking();
 
     });
   }
@@ -180,6 +193,112 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
 
   onResized(event) {
     this.map.resize();
+  }
+
+  showLiveTracking() {
+    this.getTrackingResponse().subscribe(response => {
+      console.log('tracking response', response);
+      this.trackingResponse = response[0];
+      const longitude = this.trackingResponse.location_coordinates.longitude;
+      const latitude = this.trackingResponse.location_coordinates.latitude;
+
+      this.lng = longitude;
+      this.lat = latitude;
+
+      const dataSource = new Atlas.source.DataSource(null, {
+        cluster: false,
+
+        // The radius in pixels to cluster points together.
+        // clusterRadius: 50,
+      });
+      this.map.sources.add(dataSource);
+
+      this.liveVehicle = new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Point([longitude, latitude]), {
+        icon: 'blue-vehicle-icon'
+      }));
+
+      dataSource.add([this.liveVehicle]);
+
+      this.symbolLayer = new Atlas.layer.SymbolLayer(dataSource, null, {
+        iconOptions: {
+          image: ['get', 'icon'],
+          anchor: 'center',
+          ignorePlacement: true,
+          // For smoother animation, allow symbol to overlap all other symbols on the map.
+          allowOverlap: true,
+          size: 1
+        }, textOptions: {
+          // For smoother animation, ignore the placement of the text. This skips the label collision calculations.
+          ignorePlacement: true,
+
+          // For smoother animation, allow text to overlap all other symbols on the map.
+          allowOverlap: true
+        },
+        fadeDuration: 0,
+        // filter: ['!', ['has', 'point_count']] // Filter out clustered points from this layer.
+
+      });
+      this.map.layers.add([
+        this.symbolLayer
+      ]);
+      this.updateMarker();
+    });
+  }
+
+  /**
+   * Updates marker
+   */
+  updateMarker() {
+    let count = 0;
+    this.interval = setInterval(() => {
+
+      this.trackingApiSubscription = this.getTrackingResponse().subscribe((response) => {
+        this.trackingResponse = response[0];
+        console.log('tracking response', this.trackingResponse);
+        let index = 0;
+
+
+        const longitude = this.trackingResponse.location_coordinates.longitude;
+        const latitude = this.trackingResponse.location_coordinates.latitude;
+
+        this.i = 0;
+        const numDeltas = 100;
+        this.deltaLat = (latitude - this.lat) / numDeltas;
+        this.deltaLng = (longitude - this.lng) / numDeltas;
+
+
+        this.moveMarker();
+        index++;
+      });
+
+/*       if (count === 2 && this.trackingResponse && this.trackingResponse.length < 2) {
+        this.updateMapCenter();
+        count = 0;
+      } else {
+        count++;
+      } */
+ 
+    }, 5 * 1000);
+  }
+
+  moveMarker() {
+    this.lat += this.deltaLat;
+    this.lng += this.deltaLng;
+
+    this.liveVehicle.setCoordinates([this.lng, this.lat]);
+
+
+    if (this.i !== 100) {
+      this.i++;
+      setTimeout(() => {
+        this.moveMarker();
+      }, 50);
+    }
+
+  }
+  getTrackingResponse() {
+    const payload: VehicleIdFromDeviceId = { vehicle_ids: [this.vehicleId] };
+    return this.trackingService.getLiveLatitudelongitudeOfTheDevice_1(payload);
   }
 
   getConvertedDateTime(dateTime: any) {
