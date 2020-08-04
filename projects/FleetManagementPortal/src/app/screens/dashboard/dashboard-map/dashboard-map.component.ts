@@ -41,12 +41,14 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
   firstFlag: boolean;
   apiSubscription: any;
   interval: NodeJS.Timer;
+  mapRefreshInterval: any;
 
   constructor(private cryptoService: CryptoServiceService, private vehicleResourceService: VehicleResourceService, 
               private timeZoneService: TimeZoneService,
               private trackingService: TrackingService, private assetSummaryResourceService: AssetSummaryResourceService) {
     this.mapKey = cryptoService.decryptData(localStorage.getItem('config')).mapKey;
     this.mapCenter = cryptoService.decryptData(localStorage.getItem('config')).mapCenter;
+    this.mapRefreshInterval = cryptoService.decryptData(localStorage.getItem('config')).dashboardMapRefreshRate;
    }
 
   ngOnInit() {
@@ -234,7 +236,7 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
         this.vehiclesData = response;
         this.checkboxChanged('event');
       });
-    }, 10000);
+    }, this.mapRefreshInterval * 1000);
   }
 
   /**
@@ -309,6 +311,10 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
         const time = vehicle[0].trackingInfo.receivedTime.split('T');
         const formattedTime = this.timeZoneService.UTCtoLocalTimeZoneCustomString(time[0] + ' ' + time[1]);
         let activeStatus;
+        let vehicleType = '-';
+        if (vehicle[0].vehicleInfo && vehicle[0].vehicleInfo.tblVehicleType) {
+          vehicleType = vehicle[0].vehicleInfo.tblVehicleType.vehicleType;
+        }
         if (vehicle[0].vehicleInfo && vehicle[0].vehicleInfo.isActive === true) {
           activeStatus = '<span class="dot-active" style="margin-top:6px; width:6px; height:6px;"></span>';
         } else {
@@ -318,7 +324,7 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
         '<div style="display:inline-flex;">' + activeStatus +
         '<div style="color: #172A3F;font-size: 12px;font-weight: 500;letter-spacing: 0; margin-left:5px;"><b>'
         + vehicle[0].vehicleInfo.registrationNo +
-        '</b><br>Car' +
+        '</b><br>' + vehicleType +
         '</div></div>' +
         '<div style="border-bottom: 1px solid #ccc; margin:5px 0px;"></div>' +
         '<table>' +
@@ -354,7 +360,8 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
             '<div style="color:red;">' +
             '<div style="display:flex; flex-direction:row; font-size: 12px; line-height: 18px;">' +
             '<span class="icon-alert" style="font-size: 30px; margin-right: 5px; margin-top: 3px;"></span>' +
-            '<span><b>' + vehicle[0].dtcInfo[0].troubleCode + '</b> <br>' + vehicle[0].dtcInfo[0].description + '</span>' +
+            '<span style="white-space: normal;"><b>' + vehicle[0].dtcInfo[0].troubleCode + '</b> <br>' +
+            vehicle[0].dtcInfo[0].description + '</span>' +
             '</div>' +
             '</div></div>';
           } else if (vehicle[0].dtcInfo && vehicle[0].dtcInfo.length > 1) {
@@ -362,13 +369,15 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
             '<div style="color:red;">' +
             '<div style="display:flex; flex-direction:row; font-size: 12px; line-height: 18px;">' +
             '<span class="icon-alert" style="font-size: 30px; margin-right: 5px; margin-top: 3px;"></span>' +
-            '<span><b>' + vehicle[0].dtcInfo[0].troubleCode + '</b> <br>' + vehicle[0].dtcInfo[0].description + '</span>' +
+            '<span style="white-space: normal;"><b>' + vehicle[0].dtcInfo[0].troubleCode + '</b> <br>' +
+            vehicle[0].dtcInfo[0].description + '</span>' +
             '</div>' +
             '</div> <br>' +
             '<div style="color:red;">' +
             '<div style="display:flex; flex-direction:row; font-size: 12px; line-height: 18px;">' +
             '<span class="icon-alert" style="font-size: 30px; margin-right: 5px; margin-top: 3px;"></span>' +
-            '<span><b>' + vehicle[0].dtcInfo[1].troubleCode + '</b> <br>' + vehicle[0].dtcInfo[1].description + '</span>' +
+            '<span style="white-space: normal;"><b>' + vehicle[0].dtcInfo[1].troubleCode + '</b> <br>' +
+            vehicle[0].dtcInfo[1].description + '</span>' +
             '</div>' +
             '</div>' +
             '</div>';
@@ -411,7 +420,6 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
     } else if (this.allChecked === true) {
       this.selectedVehicles = this.vehiclesData;
     } else {
-      let checkedItems = [];
       this.selectedVehicles = [];
       console.log('in else', this.selectedVehicles);
       this.vehiclesData.forEach(vehicle => {
@@ -438,22 +446,7 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
           console.log('healthy', this.selectedVehicles);
         }
       });
-     /*  if (this.offlineChecked === true) {
-        checkedItems.push('offline');
-        this.selectedVehicles = this.vehiclesData.filter(item => item.offline === true);
-      }
-      if (this.faultsChecked === true) {
-        checkedItems.push('faults');
-        this.selectedVehicles = this.vehiclesData.filter(item => item.faults === true);
-      }
-      if (this.warningChecked === true) {
-        checkedItems.push('warning');
-        this.selectedVehicles = this.vehiclesData.filter(item => item.warning === true);
-      }
-      if (this.healthyChecked === true) {
-        checkedItems.push('healthy');
-        this.selectedVehicles = this.vehiclesData.filter(item => item.healthy === true);
-      } */
+
     }
 
     this.hidePopup();

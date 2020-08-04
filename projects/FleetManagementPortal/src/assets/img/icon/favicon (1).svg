@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>favicon</title>
+    <g id="favicon" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Final-(1)-(1)" fill-rule="nonzero">
+            <rect id="Rectangle" fill="#8FDB00" x="0" y="0" width="16" height="16"></rect>
+            <polygon id="KA" stroke="#0F0E0E" stroke-width="0.5" fill="#0F0E0E" points="2 14.0365854 14 13.9756098 8.02439024 8.02439024 14 2 2 2"></polygon>
+        </g>
+        <path d="M5.4193985,12.06 L5.4193985,11.8043609 C5.31914787,11.7943359 5.15122807,11.7943359 4.9156391,11.8043609 C4.68005013,11.8143859 4.50210526,11.8143859 4.38180451,11.8043609 C4.19132832,11.7843108 4.03092732,11.739198 3.9006015,11.6690226 L3.9006015,11.6690226 L3.9006015,8.06 L3.66,8.06 L3.72015038,12.06 L5.4193985,12.06 Z" id="Path" stroke="#8FDB00" stroke-width="0.5" fill="#8FDB00" fill-rule="nonzero"></path>
+        <path d="M7.54736597,5.75263403 L9.58,3.72 L5.58,3.72 L5.58,3.88783217 L9.14177156,3.9158042 L7.575338,5.48223776 C7.50074592,5.53196581 7.46344988,5.59101787 7.46344988,5.65939394 C7.46344988,5.70290598 7.49142191,5.73398601 7.54736597,5.75263403 L7.54736597,5.75263403 Z" id="Path" stroke="#8FDB00" stroke-width="0.5" fill="#8FDB00" fill-rule="nonzero"></path>
+    </g>
+</svg>
