@@ -204,10 +204,37 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
 
   convertLatLongToLongLat(geoJSONData: any) {
     const result = [];
+    let north = geoJSONData[0][0];
+    let south = geoJSONData[0][0];
+    let east = geoJSONData[0][1];
+    let west = geoJSONData[0][1];
+
     geoJSONData.forEach(element => {
       result.push([element[1], element[0]]);
+
+      if (element[0] > north) {
+        north = element[0];
+      }
+      if (element[0] < south) {
+        south = element[0];
+      }
+      if (element[1] > east) {
+        east = element[1];
+      }
+      if (element[1] < west) {
+        west = element[1];
+      }
     });
+    this.setMapBounds([west, south, east, north]);
     return result;
+  }
+
+  setMapBounds(mapBounds) {
+    this.map.setCamera({
+      bounds: mapBounds,
+      padding: 100,
+      type: 'fly'
+    });
   }
 
   log(event: boolean, activity: any) {
