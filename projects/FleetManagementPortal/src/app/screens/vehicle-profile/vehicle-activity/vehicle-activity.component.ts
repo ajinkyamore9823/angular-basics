@@ -131,7 +131,9 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
       const geoJSONData = geometry.toGeoJSON().coordinates[0];
       console.log('geometry', geometry.toGeoJSON());
       // Create a line and add it to the data source.
+
       this.dataSource.add(new Atlas.data.LineString(geoJSONData));
+
 
       // Create a line layer to render the line to the map.
       this.map.layers.add(new Atlas.layer.LineLayer(this.dataSource, null, {
@@ -146,7 +148,8 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
 
       // Create a point feature and add it to the data source.
       const startPoint = new Atlas.data.Feature(new Atlas.data.Point(geoJSONData[0]), {
-        icon: 'trip-start-icon'
+        icon: 'trip-start-icon',
+        anchor: 'center'
       });
       this.dataSource.add(startPoint);
 
@@ -155,7 +158,7 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
         iconOptions: {
           // Pass in the id of the custom icon that was loaded into the map resources.
           image: ['get', 'icon'],
-          anchor: 'center',
+          anchor: ['get', 'anchor'],
 
           // Optionally scale the size of the icon.
           size: 1,
@@ -165,7 +168,9 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
       // Load the custom image icon into the map resources.
 
       const endPoint = new Atlas.data.Feature(new Atlas.data.Point(geoJSONData[geoJSONData.length - 1]), {
-        icon: 'trip-end-icon'
+        icon: 'trip-end-icon',
+        anchor: 'bottom'
+
       });
       // Create a point feature and add it to the data source.
       this.dataSource.add(endPoint);
@@ -175,7 +180,7 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
         iconOptions: {
           // Pass in the id of the custom icon that was loaded into the map resources.
           image: ['get', 'icon'],
-          anchor: 'center',
+          anchor: ['get', 'anchor'],
 
           // Optionally scale the size of the icon.
           size: 1,
@@ -218,7 +223,7 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
       this.map.sources.add(dataSource);
 
       this.liveVehicle = new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Point([longitude, latitude]), {
-        icon: 'blue-vehicle-icon'
+        icon: 'blue-vehicle-icon',
       }));
 
       dataSource.add([this.liveVehicle]);
