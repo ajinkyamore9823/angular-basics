@@ -9,6 +9,7 @@ import { SharedMaterialLibModule } from 'shared-material-lib';
 import { CommonLibModule } from 'common-lib';
 import { AccordionModule } from 'ngx-bootstrap/accordion';
 import { FormsModule } from '@angular/forms';
+import { AngularResizedEventModule } from 'angular-resize-event';
 
 @NgModule({
   declarations: [BaseLayoutComponent, VehicleActivityComponent, VehicleOverviewComponent],
@@ -18,7 +19,8 @@ import { FormsModule } from '@angular/forms';
     VehicleProfileRoutingModule,
     SharedMaterialLibModule,
     CommonLibModule,
-    FormsModule
+    FormsModule,
+    AngularResizedEventModule
   ]
 })
 export class VehicleProfileModule { }

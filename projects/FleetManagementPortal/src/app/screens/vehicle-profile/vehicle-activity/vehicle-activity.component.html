@@ -31,7 +31,7 @@
                     </div>
 
                     <div *ngIf="expandedTripDetails['status'].toLowerCase() === 'live'" style="position: relative; margin: 3px 60px 0px 60px;min-height: 45px;">
-                        <img src="assets/img/icon/destination_live.svg" alt="asset" style="position: absolute;left: -23px;top: 17px;" />
+                        <img src="assets/img/icon/live-trip-start-icon.svg" alt="asset" style="position: absolute;left: -23px;top: 17px;" />
                         <div style="position: absolute; left: 50%; font-size: 12px; color: #727375;">{{ expandedTripDetails['totalDistance'] }} kms</div>
                         <div [ngStyle]="{'width': expandedTripDetails['distanceRemainingInPercent'] + '%'}" style="border-bottom: 2px dashed #A8B0BC;top: 30px;position: absolute; right:0;"></div>
                         <div [ngStyle]="{'width': expandedTripDetails['distanceCoveredInPercent'] + '%'}"  style="border-bottom: 2px dashed #00B87C;top: 30px;position: absolute;"></div>
@@ -40,13 +40,13 @@
                     </div>
 
                     <div *ngIf="expandedTripDetails['status'].toLowerCase() === 'completed'" style="position: relative; margin: 3px 60px 0px 60px;min-height: 45px;">
-                        <img src="assets/img/icon/destination_start.svg" alt="asset" style="position: absolute;left: -23px;top: 17px;" />
+                        <img src="assets/img/icon/complete-trip-start-icon.svg" alt="asset" style="position: absolute;left: -23px;top: 17px;" />
                         <div style="width:100%; border-bottom: 2px dashed #23036A;top: 30px;position: absolute; right:0;"></div>
-                        <img src="assets/img/icon/destinantion_completed.svg" alt="asset" style="position: absolute;top: 6px;right: -15px;width: 28px;" />
+                        <img src="assets/img/icon/complete-trip-end-icon.svg" alt="asset" style="position: absolute;top: 6px;right: -15px;width: 28px;" />
                     </div>
 
                     <div *ngIf="expandedTripDetails['status'].toLowerCase() === 'failed'" style="position: relative; margin: 3px 60px 0px 60px;min-height: 45px;">
-                        <img src="assets/img/icon/destination_start.svg" alt="asset" style="position: absolute;left: -23px;top: 17px;" />
+                        <img src="assets/img/icon/complete-trip-start-icon.svg" alt="asset" style="position: absolute;left: -23px;top: 17px;" />
                         <div style="position: absolute; left: 50%; font-size: 12px; color: #727375; top: -8px;">{{ expandedTripDetails['totalDistance'] }} kms</div>
                         <div [ngStyle]="{'width': expandedTripDetails['distanceRemainingInPercent'] + '%'}" style="border-bottom: 2px dashed #A8B0BC;top: 30px;position: absolute; right:0;"></div>
                         <div [ngStyle]="{'width': expandedTripDetails['distanceCoveredInPercent'] + '%'}"  style="border-bottom: 2px dashed #DE350B;top: 30px;position: absolute;"></div>
