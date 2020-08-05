@@ -33,12 +33,12 @@
         <div fxLayout="row-reverse wrap" fxLayoutAlign="start center">
             <div fxLayoutAlign="flex-start center" fxLayout="row-reverse" fxFlex.lt-sm="100%" fxFlex.lt-md="0 0 auto"
                 id="vehicle-add-button">
-                <mat-form-field floatLabel='never' appearance="outline" style="margin-top: 15px;">
+                <mat-form-field floatLabel='never' appearance="outline" style="margin-top: 15px; padding-left:10px">
                     <mat-select placeholder="Filter By" panelClass="panel-border" (selectionChange)="onRegionChange($event)" [disableOptionCentering]="true">
-                        <mat-option *ngFor="let option of filterArray" [value]="option">
+                        <mat-option *ngFor="let option of filterArray" [value]="option" style="color:#546271">
                         {{option}}
                         </mat-option>
-                        <mat-option>NONE</mat-option>
+                        <mat-option style="color:#546271">NONE</mat-option>
                     </mat-select>
                 </mat-form-field>
             </div>
@@ -53,7 +53,7 @@
             </div>
             <div style="margin: 0px 10px;" *ngIf="isMultipleVehicleSelection">
                 <!-- <span class="icon-alert" style="font-size: 22px; cursor: pointer; color: #DE350B;"></span> -->
-                <img src="assets/img/icon/reset.svg" alt="Reset" title="Reset DTC" (click)="resetDtc()" style="cursor: pointer; height: 22px; position: absolute;">
+                <img src="assets/img/icon/reset-table.svg" alt="Reset" title="Reset DTC" (click)="resetDtc()" style="cursor: pointer; height: 22px; position: absolute;">
             </div>
         </div>
         <div fxLayout="row" fxFlex="80%" fxLayoutAlign="end center">
@@ -283,8 +283,8 @@
                 <ng-template let-row="row" ngx-datatable-cell-template style="position: relative;" #dtcActionTemplate>
                     <span class="icon-location" (click)="navigateToMaps(row)" title="location"
                         style="font-size: 22px; margin-right: 10px; cursor: pointer;"></span>
-                    <img *ngIf="row.activeDTOCount > 0" src="assets/img/icon/reset.svg" alt="Reset" title="Reset DTC" (click)="resetDtc(row)" style="cursor: pointer; height: 22px; position: absolute;">
-                    <img *ngIf="row.activeDTOCount === 0" src="assets/img/icon/reset.svg" alt="Reset" title="Reset DTC" style="cursor: not-allowed; opacity: 0.5; height: 22px; position: absolute;">
+                    <img *ngIf="row.activeDTOCount > 0" src="assets/img/icon/reset-table.svg" alt="Reset" title="Reset DTC" (click)="resetDtc(row)" style="cursor: pointer; height: 22px; position: absolute;">
+                    <img *ngIf="row.activeDTOCount === 0" src="assets/img/icon/reset-table.svg" alt="Reset" title="Reset DTC" style="cursor: not-allowed; opacity: 0.5; height: 22px; position: absolute;">
                 </ng-template>
             </ngx-datatable-column>
             <ngx-datatable-footer></ngx-datatable-footer>
@@ -360,22 +360,21 @@
     <div fxLayout="row" style="padding:12px;background-color: #FFFFFF;margin-top: 2px;" *ngIf="isUpdateAvailable">
         <div fxFlex="70%">Update Required to resolve DTC</div>
         <div fxFlex="30%">
-            <button class="update-button-info-card" mat-flat-button color="primary" (click)="updatePackage(infocardVehicle)"
+            <button *ngIf="!isUpdateInitiated[infocardVehicle['vehicle_id']]" class="update-button-info-card" mat-flat-button color="primary" (click)="updatePackage(infocardVehicle)"
                 [disabled]="updateInProgress[infocardVehicle['vehicle_id']]">
                 Update
             </button>
-            <!-- <button *ngIf="!isLoading[infocardVehicle.vehicle_id]" class="update-button-info-card" mat-flat-button color="primary" (click)="updatePackage(infocardVehicle, true)"
-                [disabled]="vehicleupdating">
-                Update
-            </button>
             <div class="update-status">
-                <mat-spinner *ngIf="isLoading[infocardVehicle.vehicle_id]" diameter=20></mat-spinner>
-            </div> -->
+                <mat-spinner *ngIf="isUpdateInitiated[infocardVehicle['vehicle_id']]" diameter=20></mat-spinner>
+            </div>
         </div>
     </div>
     <div class="info-card-footer" *ngIf="isUpdateAvailable">
-        <div *ngIf="updateInProgress[infocardVehicle['vehicle_id']]" style="padding: 12px; background-color: #ffffff; width: 100%; min-height: 257px;">
-            <span style="color: #546271;  font-size: 14px;font-weight: 500;">Software Update Details</span>
+        <div *ngIf="updateInProgress[infocardVehicle['vehicle_id']]" style="padding: 12px; background-color: #ffffff; width: 100%; min-height: 257px;position: relative;padding-top: 0;">
+            <div fxLayout="column" style="color: #6D7986; font-size: 12px;font-style: italic;position: absolute;right: 26px;top: 10px;">
+                <div *ngIf="updateStartDate[this.infocardVehicle['vehicle_id']]">Start {{ updateStartDate[this.infocardVehicle['vehicle_id']] }}</div>
+                <div *ngIf="updateEndDate[this.infocardVehicle['vehicle_id']]">End {{ updateEndDate[this.infocardVehicle['vehicle_id']] }}</div>
+            </div>
             <div class="history-tl-container">
                 <ul class="tl">
                     <li class="tl-item" *ngFor="let status of updateHistory[this.infocardVehicle['vehicle_id']]">

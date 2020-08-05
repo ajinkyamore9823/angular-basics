@@ -62,11 +62,11 @@
 }
 .tab-btns:hover{
     color: #FFFFFF;
-    background-color: #3F51B5;
+    background-color: #23036A;
 }
 .active-tab {
     color: #FFFFFF;
-    background-color: #3F51B5;   
+    background-color: #23036A;   
 }
 .calendar-legend {
     display: flex;
@@ -81,12 +81,16 @@
 }
 .legend-options {
     height: 40px;
-    width: calc(50% - 10px);
-    border-radius: 4px;
-    background-color: #F0F0F0;
+    // width: calc(50% - 5px);
+    width: 50%;
 
-    margin-right: 10px;
-    margin-bottom: 10px;
+    background-color: #FFFFFF;
+
+    border: 1px solid #EAEDEF;
+    border-radius: 4px 4px 0 0;
+
+    margin-right: 0px;
+    margin-bottom: 0px;
 
     display: flex;
     flex-direction: row;
@@ -124,7 +128,7 @@
     height: 24px;
     width: 24px;
     border-radius: 13px;
-    background-color: #DE350B;
+    background-color: #FFFFFF;
 
     color: #FFFFFF;
     font-size: 13px;

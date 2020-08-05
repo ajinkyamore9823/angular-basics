@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { TabLink } from 'common-lib';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-base-layout',
@@ -15,9 +16,17 @@ export class BaseLayoutComponent implements OnInit {
     { label: 'Activities', path: 'vehicle-activity', permission: '', disabled: false }
   ];
 
-  constructor() { }
+  constructor(public router: Router) { }
 
   ngOnInit() {
+  }
+
+  breadcrumbRouting(path) {
+    if (path === 'device-management') {
+      this.router.navigate(['/screens/device-management/vehicle-list']);
+    } else if (path === 'ota-updates') {
+      this.router.navigate(['/screens/ota-updates/vehicle-ota-list']);
+    }
   }
 
 }

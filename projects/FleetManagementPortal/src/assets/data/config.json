@@ -1,5 +1,6 @@
 {
     "basePath": "http://52.140.99.42:8096",
+    "activityServiceBasePath": "http://52.140.99.42:5005",
     "profileServiceBasePath": "http://52.140.99.42:8086",
     "vehicleServiceBasePath": "http://52.140.99.42:8088",
     "trackingServiceBasePath": "http://52.140.99.42:5001",
@@ -14,5 +15,6 @@
     "mapCenter": [79.088, 21.145],
     "trackingApiInterval": 5,
     "otaStatusCheckInterval": 5,
+    "dashboardMapRefreshRate": 10,
     "productionMode": false
 }

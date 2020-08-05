@@ -76,7 +76,7 @@
                     [typeaheadAsync]="true"
                     typeaheadOptionField="tag"
                     [typeaheadScrollable]="true"
-                    [typeaheadOptionsInScrollableView]="10"
+                    [typeaheadOptionsInScrollableView]="5"
                     (typeaheadOnSelect)="onSelect($event)"
                     >
                     <span class="icon-search input-search-icon"></span>
@@ -215,7 +215,7 @@
             </div>
             <div style="width: 50%; display: flex; justify-content: center; align-items: center;">
                 <button id="button-white" class="update-button-info-card" mat-flat-button color="primary"
-                    (click)="navigateToVehicleProfile(infocardVehicle.vehicle_id)" [disabled]="'false'">
+                    (click)="navigateToVehicleProfile(infocardVehicle.vehicle_id, infocardVehicle.vehicle_type, infocardVehicle.vin, infocardVehicle.registration_no)" [disabled]="'false'">
                     More Details
                 </button>
             </div>

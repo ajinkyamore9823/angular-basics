@@ -3,6 +3,18 @@
 //     background-color: blue;
 // }
 
+::-webkit-input-placeholder { /* Edge */
+    font-style: italic;
+  }
+  
+  :-ms-input-placeholder { /* Internet Explorer 10-11 */
+    font-style: italic;
+  }
+  
+  ::placeholder {
+    font-style: italic;
+  }
+
 .header {
     min-height: 52px;
     background-color: #FFFFFF;
@@ -124,8 +136,8 @@
 .update-button {
     height: 40px;
     width: 125px;
-    border-radius: 2px;
-    background-color: #3F51B5;
+    border-radius: 4px;
+    background-color: #5600E8;
 
     color: #FFFFFF;
     // font-family: Roboto;
@@ -295,12 +307,10 @@
   }
 
 #button-white {
-    border: 1.5px solid #3F51B5;
+    border: 1.5px solid #23036A;
     border-radius: 2px;
     background-color: #FFFFFF;
-
-    color: #3F51B5;
-
+    color: #23036A;
 }
 #button-white:disabled {
 
@@ -432,5 +442,9 @@ ul.tl li .timestamp{
     .dropdown-item.active {
         background-color: #DADDE0;
         color: inherit;
+    }
+    .dropdown-item {
+        padding-left: 10px;
+        padding-top: 6px;
     }
 }

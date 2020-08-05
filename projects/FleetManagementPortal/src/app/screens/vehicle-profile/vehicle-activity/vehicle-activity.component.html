@@ -2,48 +2,82 @@
     <div fxLayout="row" fxLayoutAlign="start center" style="margin-top: 10px;" fxLayoutGap="10px">
         <div fxFlex="40%">
             <div class="vehicle-details" fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="15px">
-                <img src="assets/img/icon/truck-circle.svg" alt="asset" class="asset-image" />
+                <img *ngIf="vehicleType.toLowerCase() === 'car'" src="assets/img/icon/car.svg" alt="asset" class="asset-image" />
+                <img *ngIf="vehicleType.toLowerCase() !== 'car'" src="assets/img/icon/truck-circle.svg" alt="asset" class="asset-image" />
                 <div>
                     <div style="margin-bottom: 10px;">
-                        <span class="dot-active"></span>&nbsp;Vehicle Type
+                        <span class="dot-active"></span>&nbsp;{{ vehicleType }}
                     </div>
-                    <span>Vin No. 12345678</span>
-                    <span style="margin-left: 20px;">Reg No. KAZ - 813</span>
+                    <span>Vin No. <span style="font-weight: 500;">{{ vehicleVin }}</span></span>
+                    <span style="margin-left: 12px;">Reg No. <span style="font-weight: 500;">{{ vehicleRegNumber }}</span></span>
                 </div>
             </div>
         </div>
         <div fxFlex="60%">
             <div class="current-trip" style="padding: 10px;">
-                <div fxLayout="row">
-                    <div fxFlex="50%">
-                        <span style="font-weight: 500;">Trip</span>
-                        <span style="margin-left: 10px; color: #00B87C;">LIVE</span>
-                    </div>
-                    <div fxFlex="50%" fxLayoutAlign="end start">
-                        <span style="font-weight: 500; margin-right: 5px;">Distance Covered</span>100 kms
-                    </div>
-                </div>
-                <div style="position: relative; margin: 3px 40px 0px 40px;min-height: 45px;">
-                    <img src="assets/img/icon/destinantion_live.svg" alt="asset" style="position: absolute;left: -17px;top: 2px;" />
-                    <div style="position: absolute; left: 50%; font-size: 12px; color: #727375;">821.45 kms</div>
-                    <div style="width: 80%;border-bottom: 2px dashed #cccccc;top: 30px;position: absolute; right:0;"></div>
-                    <div style="width: 20%;border-bottom: 2px dashed #00B87C;top: 30px;position: absolute;"></div>
-                    <img src="assets/img/icon/bluevehicle.svg" alt="asset" style="position: absolute;left: 20%;top: 13px;background: white;" />
-                    <img src="assets/img/icon/destinantion_end.svg" alt="asset" style="position: absolute;top: 2px;right: -16px;" />
-                </div>
-                <div fxLayout="row" style="font-size: 14px; width: 100%;">
-                    <div fxFlex="50%">
-                        <div style="width: fit-content;">
-                            Galncaster Rd Mount Hope
-                            <div style="font-size: 12px;text-align: center; color: #727375;">18 June 20:20</div>
+                <div *ngIf="expandedTripDetails['status']">
+                    <div fxLayout="row">
+                        <div fxFlex="50%">
+                            <span style="font-weight: 500;">Trip</span>
+                            <span *ngIf="expandedTripDetails['status']" 
+                            [ngClass]="{'trip-status-live': expandedTripDetails['status'].toLowerCase() === 'live',
+                                        'trip-status-completed': expandedTripDetails['status'].toLowerCase() === 'completed',
+                                        'trip-status-failed': expandedTripDetails['status'].toLowerCase() === 'failed'}" 
+                            style="margin-left: 10px; font-size: 14px;">{{ expandedTripDetails['status'] }}</span>
+                        </div>
+                        <div fxFlex="50%" fxLayoutAlign="end start">
+                            <span style="font-weight: 500; margin-right: 5px;">Distance Covered</span>{{ expandedTripDetails['distanceCovered'] }} kms
                         </div>
                     </div>
-                    <div fxFlex="50%" fxLayoutAlign="end start">
-                        <div style="width: fit-content;">
-                            Dickins Close Fort McMurray
-                            <div style="font-size: 12px;text-align: center; display: none;">18 June 20:20</div>
+
+                    <div *ngIf="expandedTripDetails['status'].toLowerCase() === 'live'" style="position: relative; margin: 3px 60px 0px 60px;min-height: 45px;">
+                        <img src="assets/img/icon/live-trip-start-icon.svg" alt="asset" style="position: absolute;left: -23px;top: 17px;" />
+                        <div style="position: absolute; left: 50%; font-size: 12px; color: #727375;">{{ expandedTripDetails['totalDistance'] }} kms</div>
+                        <div [ngStyle]="{'width': expandedTripDetails['distanceRemainingInPercent'] + '%'}" style="border-bottom: 2px dashed #A8B0BC;top: 30px;position: absolute; right:0;"></div>
+                        <div [ngStyle]="{'width': expandedTripDetails['distanceCoveredInPercent'] + '%'}"  style="border-bottom: 2px dashed #00B87C;top: 30px;position: absolute;"></div>
+                        <img [ngStyle]="{'left': calculateLeft(expandedTripDetails['distanceCoveredInPercent']) }" src="assets/img/icon/bluevehicle.svg" alt="asset" style="position: absolute;top: 18px; width: 24px;" />
+                        <img src="assets/img/icon/destination_end.svg" alt="asset" style="position: absolute;top: 6px;right: -15px;width: 28px;" />
+                    </div>
+
+                    <div *ngIf="expandedTripDetails['status'].toLowerCase() === 'completed'" style="position: relative; margin: 3px 60px 0px 60px;min-height: 45px;">
+                        <img src="assets/img/icon/complete-trip-start-icon.svg" alt="asset" style="position: absolute;left: -23px;top: 17px;" />
+                        <div style="width:100%; border-bottom: 2px dashed #23036A;top: 30px;position: absolute; right:0;"></div>
+                        <img src="assets/img/icon/complete-trip-end-icon.svg" alt="asset" style="position: absolute;top: 6px;right: -15px;width: 28px;" />
+                    </div>
+
+                    <div *ngIf="expandedTripDetails['status'].toLowerCase() === 'failed'" style="position: relative; margin: 3px 60px 0px 60px;min-height: 45px;">
+                        <img src="assets/img/icon/complete-trip-start-icon.svg" alt="asset" style="position: absolute;left: -23px;top: 17px;" />
+                        <div style="position: absolute; left: 50%; font-size: 12px; color: #727375; top: -8px;">{{ expandedTripDetails['totalDistance'] }} kms</div>
+                        <div [ngStyle]="{'width': expandedTripDetails['distanceRemainingInPercent'] + '%'}" style="border-bottom: 2px dashed #A8B0BC;top: 30px;position: absolute; right:0;"></div>
+                        <div [ngStyle]="{'width': expandedTripDetails['distanceCoveredInPercent'] + '%'}"  style="border-bottom: 2px dashed #DE350B;top: 30px;position: absolute;"></div>
+                        <img [ngStyle]="{'left': calculateLeft(expandedTripDetails['distanceCoveredInPercent']) }" src="assets/img/icon/destination_failed.svg" alt="asset" style="position: absolute;top: 8px; width: 24px;" />
+                        <img src="assets/img/icon/destination_end.svg" alt="asset" style="position: absolute;top: 6px;right: -15px;width: 28px;" />
+                        <div [ngStyle]="{'left': calculateLeft(expandedTripDetails['distanceCoveredInPercent']) }" style="position: absolute;top: 47px;font-size: 12px;">
+                            Trip end
+                            <div style="text-align: center; color: #727375;">{{ expandedTripDetails['endTime'] }}</div>
                         </div>
                     </div>
+
+                    <div fxLayout="row" style="font-size: 14px; width: 100%;">
+                        <div fxFlex="50%">
+                            <div style="width: fit-content; text-align: center;">
+                                {{ expandedTripDetails['startLocation'] }}
+                                <div style="font-size: 12px;text-align: center; color: #727375;">{{ expandedTripDetails['startTime'] }}</div>
+                            </div>
+                        </div>
+                        <div fxFlex="50%" fxLayoutAlign="end start">
+                            <div style="width: fit-content; padding-right: 30px; text-align: center;">
+                                {{ expandedTripDetails['endLocation'] }}
+                                <div *ngIf="expandedTripDetails['status'].toLowerCase() !== 'failed'"
+                                    style="font-size: 12px;text-align: center; color: #727375;">{{ expandedTripDetails['endTime'] }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div *ngIf="!expandedTripDetails['status']" style="font-size: 14px;">
+                    <div style="font-weight: 500; margin-bottom: 5px;">Trip</div>
+                    No Data Found
                 </div>
             </div>
         </div>
@@ -51,186 +85,76 @@
 
     <div fxLayout="row" fxLayoutAlign="start center" style="margin-top: 10px;" fxLayoutGap="10px">
         <div fxFlex="40%">
-            <div class="previous-trips" style="padding: 15px; font-size: 14px;">
+            <div class="previous-trips" style="padding: 15px; padding-right: 10px; font-size: 14px;">
                 <div style="font-weight: 500; color: #546271; margin-bottom: 10px; font-size: 16px;">Trips</div>
+                <div *ngIf="activityResponse.length === 0">No Data Found</div>
 
                 <accordion>
-                    <div class="accordion-group-container">
-                        <mat-checkbox color="primary" class="trip-checkbox"></mat-checkbox>
-                        <accordion-group [panelClass]="'customPanelClass customPanelClass-1'">
+                    <div *ngFor="let activity of activityResponse; index as i" class="accordion-group-container">
+                        <accordion-group 
+                        [panelClass]="(activity.status.toLowerCase() === 'live') ? 'customPanelClass customPanelClass-live-trip' : 'customPanelClass'" 
+                        (isOpenChange)="log($event, activity)"
+                        [isOpen]="i === 0">
                             <div accordion-heading>
                                 <div fxLayout="row" style="margin-top: 10px; margin-bottom: 5px;">
                                     <div fxFlex="60%">
-                                        <div class="trip-start-stop-container">
-                                            <div fxLayout="row">
+                                        <div [ngClass]="(activity.status.toLowerCase() === 'live') ? 'live-trip-start-stop-container' : 'trip-start-stop-container'">
+                                            <div fxLayout="row" fxLayoutAlign="start start">
                                                 <img src="assets/img/icon/start-trip.svg" alt="" style="width: 20px;" class="start-trip-image" />
                                                 <div style="margin-left: 8px;">
-                                                    <div style="font-weight: 500;">18 June 20:20</div>
-                                                    Galncaster Rd Mount Hope
+                                                    <div style="font-weight: 500;">{{ getConvertedDateTime(activity.startTime) }}</div>
+                                                    {{ activity.courseInfo.startLocation.name }}
                                                 </div>
                                             </div>
-                                            <div fxLayout="row" style="margin-top: 10px;">
-                                                <img src="assets/img/icon/destinantion_card.svg" alt="" style="width: 20px;" class="end-trip-image" />
+                                            <div fxLayout="row" style="margin-top: 10px;" fxLayoutAlign="start end">
+                                                <img src="assets/img/icon/destinantion_card.svg" alt="" class="trip-destination-image" />
                                                 <div style="margin-left: 8px;">
-                                                    Dickins Close Fort McMurray
+                                                    <div style="font-weight: 500;">{{ getConvertedDateTime(activity.endTime) }}</div>
+                                                    {{ activity.courseInfo.endLocation.name }}
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                     <div fxLayout="column" fxFlex="40%" fxLayoutAlign="space-between end">
-                                        <div class="trip-status-live">
-                                            LIVE
+                                        <div style="font-size: 14px;" 
+                                        [ngClass]="{'trip-status-live': activity.status.toLowerCase() === 'live',
+                                                   'trip-status-completed': activity.status.toLowerCase() === 'completed',
+                                                   'trip-status-failed': activity.status.toLowerCase() === 'failed'}" 
+                                        >
+                                            {{ activity.status.toUpperCase() }}
                                         </div>
-                                        <div>
-                                            <span class="icon-route-management"
-                                                style="font-size: 24px; margin-right: 10px;"></span>
-                                            100 kms
+                                        <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="10px">
+                                            <div>
+                                                <span 
+                                                [ngClass]="(activity.status.toLowerCase() === 'live') ? 'icon-route-management trip-status-live' : 'icon-route-management'"
+                                                style="font-size: 24px;"></span>
+                                            </div>
+                                            <div [ngClass]="{'live-trip-kms': activity.status.toLowerCase() === 'live'}">{{ activity.estimatedUsage }} kms</div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <table style="width: 100%;">
-                                <tr>
-                                    <td class="more-details-label">Driver</td>
-                                    <td class="more-details-text">Richard</td>
-                                </tr>
-                                <tr>
-                                    <td class="more-details-label">Engine hours</td>
-                                    <td class="more-details-text">23:10:40</td>
-                                </tr>
-                                <tr>
-                                    <td class="more-details-label">Stop Count</td>
-                                    <td class="more-details-text">10</td>
-                                </tr>
-                                <tr>
-                                    <td class="more-details-label">Stops Duration</td>
-                                    <td class="more-details-text">7:00:45</td>
-                                </tr>
-                                <tr>
-                                    <td class="more-details-label">Harsh Braking</td>
-                                    <td class="more-details-text">10</td>
-                                </tr>
-                            </table>
-                        </accordion-group>
-                    </div>
-
-                    <div class="accordion-group-container">
-                        <mat-checkbox color="primary" class="trip-checkbox"></mat-checkbox>
-                        <accordion-group [panelClass]="'customPanelClass customPanelClass-2'">
-                            <div accordion-heading>
-                                <div fxLayout="row" style="margin-top: 10px; margin-bottom: 5px;">
-                                    <div fxFlex="60%">
-                                        <div class="trip-start-stop-container-1">
-                                            <div fxLayout="row">
-                                                <img src="assets/img/icon/start-trip.svg" alt="" style="width: 20px;" class="start-trip-image" />
-                                                <div style="margin-left: 8px;">
-                                                    <div style="font-weight: 500;">12 June 12:20</div>
-                                                    Galncaster Rd Mount Hope
-                                                </div>
-                                            </div>
-                                            <div fxLayout="row" style="margin-top: 10px;">
-                                                <img src="assets/img/icon/destinantion_card.svg" alt="" style="width: 20px;" class="end-trip-image" />
-                                                <div style="margin-left: 8px;">
-                                                    <div style="font-weight: 500;">17 June 03:00</div>
-                                                    Dickins Close Fort McMurray
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div fxLayout="column" fxFlex="40%" fxLayoutAlign="space-between end">
-                                        <div class="trip-status-completed">
-                                            COMPLETED
-                                        </div>
-                                        <div>
-                                            <span class="icon-route-management"
-                                                style="font-size: 24px; margin-right: 10px;"></span>
-                                            100 kms
-                                        </div>
-                                    </div>
+                            <div fxLayout="row" fxLayoutGap="25px" style="padding: 0px 12px 5px 15px;">
+                                <div fxFlex="50%" fxLayoutAlign="space-between center">
+                                    <div style="color: #222222; font-weight: 500;">Driver</div>
+                                    <div style="color: #222222;">{{ activity.driver }}</div>
+                                </div>
+                                <div fxFlex="50%" fxLayoutAlign="space-between center">
+                                    <div style="color: #222222; font-weight: 500;">Stops Duration</div>
+                                    <div style="color: #222222;">{{ getStopsDuration(activity.eventInfo) }}</div>
                                 </div>
                             </div>
-                            <table style="width: 100%;">
-                                <tr>
-                                    <td class="more-details-label">Driver</td>
-                                    <td class="more-details-text">Richard</td>
-                                </tr>
-                                <tr>
-                                    <td class="more-details-label">Engine hours</td>
-                                    <td class="more-details-text">23:10:40</td>
-                                </tr>
-                                <tr>
-                                    <td class="more-details-label">Stop Count</td>
-                                    <td class="more-details-text">10</td>
-                                </tr>
-                                <tr>
-                                    <td class="more-details-label">Stops Duration</td>
-                                    <td class="more-details-text">7:00:45</td>
-                                </tr>
-                                <tr>
-                                    <td class="more-details-label">Harsh Braking</td>
-                                    <td class="more-details-text">10</td>
-                                </tr>
-                            </table>
-                        </accordion-group>
-                    </div>
-
-                    <div class="accordion-group-container">
-                        <mat-checkbox color="primary" class="trip-checkbox"></mat-checkbox>
-                        <accordion-group [panelClass]="'customPanelClass customPanelClass-3'">
-                            <div accordion-heading>
-                                <div fxLayout="row" style="margin-top: 10px; margin-bottom: 5px;">
-                                    <div fxFlex="60%">
-                                        <div class="trip-start-stop-container-1">
-                                            <div fxLayout="row">
-                                                <img src="assets/img/icon/start-trip.svg" alt="" style="width: 20px;" class="start-trip-image" />
-                                                <div style="margin-left: 8px;">
-                                                    <div style="font-weight: 500;">12 June 12:20</div>
-                                                    Galncaster Rd Mount Hope
-                                                </div>
-                                            </div>
-                                            <div fxLayout="row" style="margin-top: 10px;">
-                                                <img src="assets/img/icon/destinantion_card.svg" alt="" style="width: 20px;" class="end-trip-image" />
-                                                <div style="margin-left: 8px;">
-                                                    <div style="font-weight: 500;">17 June 03:00</div>
-                                                    Dickins Close Fort McMurray
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div fxLayout="column" fxFlex="40%" fxLayoutAlign="space-between end">
-                                        <div class="trip-status-failed">
-                                            FAILED
-                                        </div>
-                                        <div>
-                                            <span class="icon-route-management"
-                                                style="font-size: 24px; margin-right: 10px;"></span>
-                                            100 kms
-                                        </div>
-                                    </div>
+                            <div style="border-bottom: 1px solid #DADDE0;"></div>
+                            <div fxLayout="row" fxLayoutGap="25px" style="padding: 5px 12px 5px 15px;">
+                                <div fxFlex="50%" fxLayoutAlign="space-between center">
+                                    <div style="color: #222222; font-weight: 500;">Stop Count</div>
+                                    <div style="color: #222222;">{{ getEventCount(activity.eventInfo, 'stop') }}</div>
+                                </div>
+                                <div fxFlex="50%" fxLayoutAlign="space-between center">
+                                    <div style="color: #222222; font-weight: 500;">Harsh Braking</div>
+                                    <div style="color: #222222;">{{ getEventCount(activity.eventInfo, 'harsh braking') }}</div>
                                 </div>
                             </div>
-                            <table style="width: 100%;">
-                                <tr>
-                                    <td class="more-details-label">Driver</td>
-                                    <td class="more-details-text">Richard</td>
-                                </tr>
-                                <tr>
-                                    <td class="more-details-label">Engine hours</td>
-                                    <td class="more-details-text">23:10:40</td>
-                                </tr>
-                                <tr>
-                                    <td class="more-details-label">Stop Count</td>
-                                    <td class="more-details-text">10</td>
-                                </tr>
-                                <tr>
-                                    <td class="more-details-label">Stops Duration</td>
-                                    <td class="more-details-text">7:00:45</td>
-                                </tr>
-                                <tr>
-                                    <td class="more-details-label">Harsh Braking</td>
-                                    <td class="more-details-text">10</td>
-                                </tr>
-                            </table>
                         </accordion-group>
                     </div>
                 </accordion>

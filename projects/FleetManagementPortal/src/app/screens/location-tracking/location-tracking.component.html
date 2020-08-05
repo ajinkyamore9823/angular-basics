@@ -1,6 +1,6 @@
 <div class="device-management">
     <span *ngIf="router.url.includes('device-management')"><strong style="cursor: pointer" (click)="breadcrumbRouting('device-management')">Device Management</strong> > Vehicle Details</span>
-    <span *ngIf="router.url.includes('remote-diagnostic')"><strong style="cursor: pointer" (click)="breadcrumbRouting('remote-diagnostic')">Remote Diagnostic</strong> > Vehicles </span>
+    <span *ngIf="router.url.includes('remote-diagnostic')"><strong style="cursor: pointer" (click)="breadcrumbRouting('remote-diagnostic')">Remote Diagnostics</strong> > Vehicles </span>
     <span *ngIf="router.url.includes('ota-updates')"><strong style="cursor: pointer" (click)="breadcrumbRouting('ota-updates')">OTA Updates</strong> > Vehicles  </span>
  
      > Location
@@ -22,8 +22,8 @@
         <div class="title-box">
             <div style="line-height:10px;">
                 <span id="vehRegNo">Vehicle No. {{infocardVehicle.regNo}}
-                    <div *ngIf="infocardVehicle.is_active" style="font-size: 12px; font-weight: normal;"><span class="dot-active" style="width: 7px;height: 7px;"></span> Active</div>
-                    <div *ngIf="!infocardVehicle.is_active" style="font-size: 12px; font-weight: normal;"><span class="dot-active" style="width: 7px;height: 7px; background-color: #DE350B;"></span> Inactive</div>
+                    <div *ngIf="infocardVehicle.is_active" class="vehicle-status-text"><span class="dot-active vehicle-status-dot"></span> Active</div>
+                    <div *ngIf="!infocardVehicle.is_active" class="vehicle-status-text"><span class="dot-inactive vehicle-status-dot"></span> Inactive</div>
                 </span>
                 <!-- <br> 
                 <div style="width: 6px; height: 6px; border-radius: 50%; background-color: #4EAF86;"></div><span style="font-size:12px">Active</span> 
@@ -104,13 +104,13 @@
                     Alert Details
                 </mat-panel-title>
             </mat-expansion-panel-header>
-            <div style="height: 80px;">No Data Available</div>
-            <!-- <div style="margin-top: 10px; text-align: right;">
+            <div>No Data Available</div>
+            <div style="margin-top: 10px; margin-bottom: 18px; text-align: right;">
                 <button id="button-white" class="update-button-info-card" mat-flat-button color="primary"
-                    (click)="navigateToVehicleProfile(infocardVehicle.vehicle_id)" [disabled]="'false'">
+                    (click)="navigateToVehicleProfile(infocardVehicle.vehicle_id, infocardVehicle['vehicleType'], infocardVehicle['vinNo'], infocardVehicle['regNo'])" [disabled]="'false'">
                     More Details
                 </button>
-            </div> -->
+            </div>
         </mat-expansion-panel>
     </mat-accordion>
     <div style="flex: 1"></div>
