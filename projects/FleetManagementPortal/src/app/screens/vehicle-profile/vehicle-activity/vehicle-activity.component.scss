@@ -56,77 +56,67 @@ h4 img {
 }
 
 ::ng-deep {
-  .trip-start-stop-container:after {
-    content: "";
-    position: absolute;
-    top: 40px;
-    height: 23px;
-    bottom: 0;
-    left: 18px;
-    border-left: 1px dashed #3F51B5;
-  }
-  .trip-start-stop-container-1:after {
-    content: "";
-    position: absolute;
-    top: 40px;
-    height: 35px;
-    bottom: 0;
-    left: 18px;
-    border-left: 1px dashed #3F51B5;
-  }
   .accordion-group-container {
     position: relative;
   }
-  .trip-checkbox {
+  .live-trip-start-stop-container:after {
+    content: "";
     position: absolute;
-    z-index: 1;
-    top: 44%;
-    left: 0;
+    top: 28px;
+    height: 35px;
+    bottom: 0;
+    left: 19px;
+    border-left: 1px dashed #3F51B5;
+  }
+  .trip-start-stop-container:after {
+    content: "";
+    position: absolute;
+    top: 28px;
+    height: 52px;
+    bottom: 0;
+    left: 19px;
+    border-left: 1px dashed #3F51B5;
+  }
+  .live-trip-destination-image {
+    width: 20px;
+    padding-bottom: 2px;
+  }
+  .trip-destination-image {
+    width: 20px;
+    padding-bottom: 5px;
   }
   .customPanelClass {
-    border: 1px solid #3F51B5;
     margin-bottom: 15px;
     border-radius: 2px;
-    margin-left: 25px;
+    border: 1px solid #23036A;
+  }
+  .customPanelClass-live-trip {
+    border: 1px solid #4EAF86;
   }
   .card-header {
     padding-top: 0;
     padding-bottom: 0;
-    padding-left: 8px;
-    padding-right: 8px;
+    padding-left: 10px;
+    padding-right: 12px;
     background-color: #ffffff;
-  }
-
-  .customPanelClass-1 {
-    border: 1px solid #00B87C;
-  }
-  .customPanelClass-1 .card-header {
-    border-right: 7px solid #4EAF86;
-  }
-  .customPanelClass-2 .card-header {
-    border-right: 7px solid #F56113;
-  }
-  .customPanelClass-3 .card-header {
-    border-right: 7px solid #7EF4B9;
   } 
-
   .panel-body {
-    padding-top: 5px;
-    padding-bottom: 5px;
+    padding: 5px 0px;
   }
+  .trip-status-live {
+    color: #4EAF86;
+  }
+  .trip-status-completed, .live-trip-kms {
+    color: #00B8D9;
+  }
+  .trip-status-failed {
+    color: #DE350B;
+  }
+
   .more-details-label {
     color: #222222;
   }
   .more-details-text {
     float: right;
-  }
-  .trip-status-live {
-    color: #4EAF86;
-  }
-  .trip-status-completed {
-    color: #00B8D9;
-  }
-  .trip-status-failed {
-    color: #DE350B;
   }
 }

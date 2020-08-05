@@ -38,8 +38,13 @@ export * from './assetSummaryResource.service';
 import { AssetSummaryResourceService } from './assetSummaryResource.service';
 export * from './vehicleUpdateResource.service';
 import { VehicleUpdateResourceService } from './vehicleUpdateResource.service';
+export * from './activityInfoResource.service';
+import { ActivityInfoResourceService } from './activityInfoResource.service';
+export * from './telemetryResource.service';
+import { TelemetryResourceService } from './telemetryResource.service';
 
-export const APIS = [AccountResourceService,
+export const APIS = [ActivityInfoResourceService,
+                    AccountResourceService,
                     AuditResourceService,
                     UserResourceService,
                     StateDefinerResourceService,
@@ -58,4 +63,5 @@ export const APIS = [AccountResourceService,
                     VehicleStateControllerService,
                     AssetSummaryResourceService,
                     MaintenanceForecastResourceService,
+                    TelemetryResourceService,
                     VehicleUpdateResourceService];

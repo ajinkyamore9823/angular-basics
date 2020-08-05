@@ -300,22 +300,26 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   navigateToMaps(row: any, throughPopup?) {
     let registrationNumber;
     let vehicleId;
+    let vehicleType;
 
     if (throughPopup) {
       registrationNumber = row.registration_no;
       vehicleId = row.vehicle_id;
+      vehicleType = row.vehicle_type;
     } else {
       registrationNumber = row.registrationNo;
       vehicleId = row.vehicleId;
+      vehicleType = row.tblVehicleType.vehicleType;
     }
 
     if (registrationNumber !== null) {
       const vehicleIds = JSON.stringify([vehicleId.toString()]);
       const regNos = JSON.stringify([registrationNumber.toString()]);
       const vinNos = JSON.stringify([row.vin.toString()]);
+      const vehicleTypes = JSON.stringify([vehicleType.toString()]);
       // this.router.navigate(['screens/remote-diagnostic/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos } });
       const url = this.router.serializeUrl(this.router.createUrlTree(['screens/remote-diagnostic/vehicle-tracking'],
-                  { queryParams: { vehicleIds, regNos, vinNos } }));
+                  { queryParams: { vehicleIds, regNos, vinNos, vehicleTypes } }));
       const baseUrl = window.location.href.replace(this.router.url, '');
       window.open(baseUrl + url, '_blank');
     } else {
@@ -333,18 +337,21 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     const selectedVehicleIds = [];
     const selectedVehicleRegNos = [];
     const selectedVehicleVinNos = [];
+    const selectedVehicleTypes = [];
     this.selected.forEach((element) => {
       if (element.registrationNo !== null) {
         selectedVehicleIds.push(element.vehicleId.toString());
         selectedVehicleRegNos.push(element.registrationNo.toString());
         selectedVehicleVinNos.push(element.vin.toString());
+        selectedVehicleTypes.push(element.tblVehicleType.vehicleType.toString());
       }
     });
     if (selectedVehicleRegNos.length !== 0) {
       const vehicleIds = JSON.stringify(selectedVehicleIds);
       const regNos = JSON.stringify(selectedVehicleRegNos);
       const vinNos = JSON.stringify(selectedVehicleVinNos);
-      this.router.navigate(['screens/remote-diagnostic/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos } });
+      const vehicleTypes = JSON.stringify(selectedVehicleTypes);
+      this.router.navigate(['screens/remote-diagnostic/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos, vehicleTypes } });
     } else {
       this.snackBarService.openSnackBar('Vehicle Registration Numbers not available', 'error');
     }
@@ -785,10 +792,12 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
 
         response.status_history.forEach(element => {
           if (element.update_status === 'UPDATE_INITIATED') {
-            this.updateStartDate[vehicleId] = this.timeZoneService.UTCtoLocalTimeZoneOTAFormatString(element.status_on);
+            this.updateStartDate[vehicleId] = this.timeZoneService.UTCtoLocalTimeZoneCustomFormatString(element.status_on,
+                                              'dd.MM.yyyy, hh:mm a');
           }
           if (this.successStates.includes(element.update_status) || this.failedStates.includes(element.update_status)) {
-            this.updateEndDate[vehicleId] = this.timeZoneService.UTCtoLocalTimeZoneOTAFormatString(element.status_on);
+            this.updateEndDate[vehicleId] = this.timeZoneService.UTCtoLocalTimeZoneCustomFormatString(element.status_on,
+                                            'dd.MM.yyyy, hh:mm a');
           }
         });
       },
