@@ -108,7 +108,6 @@ export class ActivityInfoResourceService {
                 reportProgress: reportProgress
             }
         );
-        // return this.httpClient.get('assets/data/vehicle-profile.json');
     }
 
 }
