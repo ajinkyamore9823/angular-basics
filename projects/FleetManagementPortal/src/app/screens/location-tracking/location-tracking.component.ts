@@ -697,6 +697,6 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
   }
 
   navigateToVehicleProfile(vehicleId, vehicleType, vinNo, regNo) {
-    this.router.navigate(['screens/ota-updates/vehicle-profile/'], { queryParams: { vehicleId, vehicleType, vinNo, regNo } });
+    this.router.navigate(['screens/device-management/vehicle-profile/'], { queryParams: { vehicleId, vehicleType, vinNo, regNo } });
   }
 }

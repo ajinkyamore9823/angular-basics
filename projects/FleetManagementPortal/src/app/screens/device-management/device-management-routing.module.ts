@@ -28,6 +28,10 @@ const routes: Routes = [
   {
       path: 'vehicle-tracking',
       loadChildren: () => import('../location-tracking/location-tracking.module').then(m => m.LocationTrackingModule),
+  },
+  {
+      path: 'vehicle-profile',
+      loadChildren: () => import('../vehicle-profile/vehicle-profile.module').then(m => m.VehicleProfileModule),
   }
 ];
 

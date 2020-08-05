@@ -1,6 +1,6 @@
 <div class="device-management">
     <span *ngIf="router.url.includes('device-management')"><strong style="cursor: pointer" (click)="breadcrumbRouting('device-management')">Device Management</strong> > Vehicle Details</span>
-    <span *ngIf="router.url.includes('remote-diagnostic')"><strong style="cursor: pointer" (click)="breadcrumbRouting('remote-diagnostic')">Remote Diagnostic</strong> > Vehicles </span>
+    <span *ngIf="router.url.includes('remote-diagnostic')"><strong style="cursor: pointer" (click)="breadcrumbRouting('remote-diagnostic')">Remote Diagnostics</strong> > Vehicles </span>
     <span *ngIf="router.url.includes('ota-updates')"><strong style="cursor: pointer" (click)="breadcrumbRouting('ota-updates')">OTA Updates</strong> > Vehicles  </span>
  
      > Location
@@ -23,7 +23,7 @@
             <div style="line-height:10px;">
                 <span id="vehRegNo">Vehicle No. {{infocardVehicle.regNo}}
                     <div *ngIf="infocardVehicle.is_active" style="font-size: 12px; font-weight: normal;"><span class="dot-active" style="width: 7px;height: 7px;"></span> Active</div>
-                    <div *ngIf="!infocardVehicle.is_active" style="font-size: 12px; font-weight: normal;"><span class="dot-active" style="width: 7px;height: 7px; background-color: #DE350B;"></span> Inactive</div>
+                    <div *ngIf="!infocardVehicle.is_active" style="font-size: 12px; font-weight: normal;"><span class="dot-inactive" style="width: 7px;height: 7px;"></span> Inactive</div>
                 </span>
                 <!-- <br> 
                 <div style="width: 6px; height: 6px; border-radius: 50%; background-color: #4EAF86;"></div><span style="font-size:12px">Active</span> 
