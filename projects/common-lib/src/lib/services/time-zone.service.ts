@@ -39,18 +39,13 @@ export class TimeZoneService {
     }
   }
 
-  UTCtoLocalTimeZoneOTAFormatString(value: any): any {
+  UTCtoLocalTimeZoneCustomFormatString(value: any, format: string): any {
     if (value !== null && value !== undefined && value !== NaN && value !== '') {
       const valueList = value.split('T');
       value = valueList[0] + ' ' + valueList[1];
       const DateUTC: number = new Date(value + ' UTC').getTime();
-
       const intermediateFormatedTime = new Date(DateUTC);
-
-
-      const finalFormatedTime = formatDate(intermediateFormatedTime, 'dd.MM.yyyy, hh:mm a', 'en-US');
-
-
+      const finalFormatedTime = formatDate(intermediateFormatedTime, format, 'en-US');
       return finalFormatedTime;
     } else {
       return 'NA';
