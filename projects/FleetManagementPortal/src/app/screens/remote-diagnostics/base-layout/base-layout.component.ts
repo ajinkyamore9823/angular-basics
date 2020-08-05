@@ -8,7 +8,7 @@ import { TabLink } from 'common-lib';
 })
 export class BaseLayoutComponent implements OnInit {
   /**
-   * Tab Links for Remote Diagnostic Screen
+   * Tab Links for Remote Diagnostics Screen
    */
   links: TabLink[] = [
     { label: 'Vehicles', path: 'vehicle-dtc-list', permission: '', disabled: false },

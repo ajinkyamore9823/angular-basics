@@ -60,13 +60,13 @@
 
                     <div fxLayout="row" style="font-size: 14px; width: 100%;">
                         <div fxFlex="50%">
-                            <div style="width: fit-content;">
+                            <div style="width: fit-content; text-align: center;">
                                 {{ expandedTripDetails['startLocation'] }}
                                 <div style="font-size: 12px;text-align: center; color: #727375;">{{ expandedTripDetails['startTime'] }}</div>
                             </div>
                         </div>
                         <div fxFlex="50%" fxLayoutAlign="end start">
-                            <div style="width: fit-content;">
+                            <div style="width: fit-content; padding-right: 30px; text-align: center;">
                                 {{ expandedTripDetails['endLocation'] }}
                                 <div *ngIf="expandedTripDetails['status'].toLowerCase() !== 'failed'"
                                     style="font-size: 12px;text-align: center; color: #727375;">{{ expandedTripDetails['endTime'] }}

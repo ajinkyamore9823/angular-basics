@@ -1,4 +1,8 @@
-<div style="margin-left: 24px; font-size: 20px;font-weight: 500;">Over the Air updates > Vehicle Profile > Activities</div>
+<div style="margin-left: 24px; font-size: 20px;font-weight: 500;">
+    <span *ngIf="router.url.includes('device-management')" style="cursor: pointer" (click)="breadcrumbRouting('device-management')">Device Management</span>
+    <span *ngIf="router.url.includes('ota-updates')" style="cursor: pointer" (click)="breadcrumbRouting('ota-updates')">Over the Air updates</span>
+    > Vehicle Profile > Activities
+</div>
 
 <lib-tabs-layout [links]="links"></lib-tabs-layout>
 
