@@ -301,6 +301,11 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
       } else {
         this.vehicleupdating = true;
       }
+
+      if (this.infoCardOpen === true && this.vehicleList[this.popupVehicleIndex].update_status === this.successStates) {
+        this.updateInfo(this.vehicleList[this.popupVehicleIndex]);
+      }
+
     }
   }
 
@@ -310,7 +315,6 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
    * @param vehicle vehicle for which info needed to be updated
    */
   updateInfo(vehicle) {
-    console.log('history', this.vehicleList[this.popupVehicleIndex]);
     this.packageUpdateListServiceForVehicleService.getUpdatePkgByPkgId(vehicle.vehicle_id, vehicle.package_id,'vehicle_id')
     .subscribe((response: any) => {
       if (response) {
@@ -329,6 +333,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
         }
         const index = this.vehicleList.findIndex(x => x.vehicle_id === vehicle.vehicle_id);
         this.popupVehicleIndex = index;
+        console.log('history', this.vehicleList[this.popupVehicleIndex]);
 
         this.infoCardOpen = true;
       } else {

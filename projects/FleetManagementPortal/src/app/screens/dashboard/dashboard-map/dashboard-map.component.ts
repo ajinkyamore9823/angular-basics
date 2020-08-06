@@ -407,7 +407,9 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
    * Hides popup
    */
   hidePopup() {
-    this.popup.close();
+    if (this.popup) {
+      this.popup.close();
+    }
   }
 
   closeFilterPopup() {
