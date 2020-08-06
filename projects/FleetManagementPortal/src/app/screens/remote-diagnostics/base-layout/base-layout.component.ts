@@ -12,7 +12,7 @@ export class BaseLayoutComponent implements OnInit {
    */
   links: TabLink[] = [
     { label: 'Vehicles', path: 'vehicle-dtc-list', permission: '', disabled: false },
-    { label: 'DTC', path: 'dtc-list', permission: '', disabled: true }
+    { label: 'Faults', path: 'dtc-list', permission: '', disabled: true }
   ];
 
   constructor() { }

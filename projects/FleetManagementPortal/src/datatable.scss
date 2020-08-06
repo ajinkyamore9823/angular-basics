@@ -350,6 +350,7 @@ table.dataTable {
 
 #dtc-table .datatable-header-cell {
     background-color: inherit !important;
+    color: #546271 !important;
 }
 
 .datatable-header-cell {
@@ -432,4 +433,9 @@ datatable-scroller {
 #dtc-table .datatable-body-row:hover, #dtc-table .datatable-body-row:hover .datatable-row-group
 { 
    cursor: pointer !important;
+}
+#dtc-table .overflow-cell .datatable-body-cell-label
+{
+    text-overflow: ellipsis !important;
+    overflow: hidden !important;
 }
