@@ -179,7 +179,10 @@
       padding: 0 12px;
     }
     ::ng-deep .mat-accordion>.mat-expansion-panel-spacing:first-child {
-      margin-top: 5px !important;
+      margin: 5px 0px !important;
+    }
+    ::ng-deep .mat-accordion>.mat-expansion-panel-spacing:last-child {
+      margin-bottom: 5px !important;
     }
     .custom-expansion-panel-header {
       color: #546271 !important;
