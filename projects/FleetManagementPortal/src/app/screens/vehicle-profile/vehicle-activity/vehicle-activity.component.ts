@@ -4,7 +4,7 @@ import * as Atlas from 'azure-maps-control';
 import { CryptoServiceService, ErrorHandlingService, TimeZoneService } from 'common-lib';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { ActivityInfoResourceService, TrackingService, VehicleIdFromDeviceId } from 'api-lib';
+import { ActivityInfoResourceService, TrackingService, VehicleIdFromDeviceId, VehicleResourceService } from 'api-lib';
 import { element } from 'protractor';
 declare let FullscreenControl;
 
@@ -29,10 +29,9 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
   mapKey: string;
   mapCenter: [];
   vehicleId: string;
-  vehicleType: string;
-  vehicleVin: string;
-  vehicleRegNumber: string;
+  vehicleSubscription: Subscription;
   vehicleActivitySubscription: Subscription;
+  vehicleResponse: any = {};
   activityResponse = [];
   expandedTripDetails = {};
   dataSource: any;
@@ -48,8 +47,10 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
   deltaLng: number;
 
   constructor(private cryptoService: CryptoServiceService,
-              private activatedRoute: ActivatedRoute, private trackingService: TrackingService,
+              private activatedRoute: ActivatedRoute,
+              private trackingService: TrackingService,
               private activityInfoResourceService: ActivityInfoResourceService,
+              private vehicleResourceService: VehicleResourceService,
               private timeZoneService: TimeZoneService,
               private errorHandlingService: ErrorHandlingService) {
     this.mapKey = cryptoService.decryptData(localStorage.getItem('config')).mapKey;
@@ -60,10 +61,18 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
     this.loadMap();
     this.activatedRoute.queryParams.subscribe(params => {
       this.vehicleId = params.vehicleId;
-      this.vehicleType = params.vehicleType;
-      this.vehicleVin = params.vinNo;
-      this.vehicleRegNumber = params.regNo;
       this.getActivityDetailsByVehicleId(this.vehicleId);
+      this.getVehicleDetailsByVehicleId(this.vehicleId);
+    });
+  }
+
+  getVehicleDetailsByVehicleId(vehicleId) {
+    this.vehicleSubscription = this.vehicleResourceService.getActiveVehiclesByVehicleIdListUsingGET(vehicleId).
+    subscribe((response) => {
+      this.vehicleResponse = response[0];
+    }, (error) => {
+      console.log(error);
+      this.errorHandlingService.errorHandling(error.status, '', error.error ? error.error.message : null);
     });
   }
 
@@ -380,6 +389,7 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
     this.expandedTripDetails['status'] = tripData.status;
     this.expandedTripDetails['totalDistance'] = tripData.estimatedUsage;
     this.expandedTripDetails['distanceCovered'] = tripData.usage;
+    this.expandedTripDetails['usageUnit'] = tripData.usageUnit;
     this.expandedTripDetails['startLocation'] = tripData.courseInfo.startLocation.name;
     this.expandedTripDetails['startTime'] = this.getConvertedDateTime(tripData.startTime);
     this.expandedTripDetails['endLocation'] = tripData.courseInfo.endLocation.name;
@@ -393,6 +403,9 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    if (this.vehicleSubscription) {
+      this.vehicleSubscription.unsubscribe();
+    }
     if (this.vehicleActivitySubscription) {
       this.vehicleActivitySubscription.unsubscribe();
     }

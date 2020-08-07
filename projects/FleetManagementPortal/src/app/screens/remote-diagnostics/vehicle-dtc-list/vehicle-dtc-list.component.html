@@ -70,7 +70,7 @@
 
     <div class="table-wrapper" #wrapper>
         <ngx-datatable class="material" [rows]="rows" [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="0"
-            [rowHeight]="50" [scrollbarV]="true"  [virtualization]="false" style="height: 400px;" [selected]="selected" [selectionType]="SelectionType.checkbox"
+            [rowHeight]="50" [scrollbarV]="true"  [virtualization]="false" style="height: calc(100vh - 242px);" [selected]="selected" [selectionType]="SelectionType.checkbox"
             [externalPaging]="true" [count]="page.totalElements" [offset]="page.page" [limit]="page.size"
             [externalSorting]="true" [loadingIndicator]="isLoading" [rowIdentity]="getId"
             (sort)="onSort($event)" (select)="onSelect($event)" #table>
@@ -318,7 +318,7 @@
                     </div>                    
                 </span>
             </div>
-            <span class="icon-cross" style="color: #DE350B; font-size: 12px; cursor: pointer; z-index: 1;"
+            <span class="icon-cross" style="color: #DE350B; font-size: 14px; cursor: pointer; z-index: 1;"
                 (click)="closePopup()"></span>
         </div>
         <div class="update-details">

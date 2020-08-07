@@ -1,6 +1,7 @@
 .map-container {
     padding: 10px;
-    height: 90%;
+    padding-bottom: 1px;
+    height: 94%;
 }
 
 #myMap {
@@ -35,13 +36,14 @@
 
   .lower-panel {
     height: 36px;
-    width: 97%;
-    margin-left: 10px;
+    width: calc(100% - 28px);
+    // width: 97.5%;
+    // margin-left: 10px;
     border-radius: 2px 2px 0 0;
     background-color: rgba(192,192,192,0.67);
 
     position: absolute;
-    bottom: 0px;
+    // bottom: 0px;
     text-align: center;
     padding-top: 6px;
     // padding: 10px;
@@ -117,16 +119,17 @@
       min-width: 300px;
       max-width: 450px;
       width: 35%;
-      height: 500px;
+      // height: 542px;
+      height: calc(100vh - 127px);
       position: absolute;
-      top: 85px;
+      top: 43px;
       right: 20px;
-      margin-bottom: 10px;
+      // margin-bottom: 10px;
       overflow-y: auto;
     
       // background-color: #FFFFFF;
       // box-shadow: 0 0 5px 0 rgba(215,215,215,0.76);
-      border-radius: 0 0 6px 0;
+      // border-radius: 0 0 6px 0;
       background-color: #F2F4F5;
       box-shadow: -4px 0 8px 0 rgba(0,0,0,0.2);
     
@@ -174,6 +177,9 @@
     }
     :host::ng-deep .mat-expansion-panel-body {
       padding: 0 12px;
+    }
+    ::ng-deep .mat-accordion>.mat-expansion-panel-spacing:first-child {
+      margin-top: 5px !important;
     }
     .custom-expansion-panel-header {
       color: #546271 !important;

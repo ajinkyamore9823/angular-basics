@@ -24,7 +24,7 @@ import { VehicleDTO } from '../model/vehicleDTO';
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
 import { LocalStorageService, CryptoServiceService } from 'common-lib';
-
+import { VehicleResponseDTO } from '../model/vehicleResponseDTO';
 
 @Injectable()
 export class VehicleResourceService {
@@ -393,4 +393,61 @@ export class VehicleResourceService {
         );
     }
 
+    /**
+     * getActiveVehiclesByVehicleIdList
+     * 
+     * @param vehicleIdList vehicleIdList
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getActiveVehiclesByVehicleIdListUsingGET(vehicleIdList: string, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<Array<VehicleResponseDTO>>;
+    public getActiveVehiclesByVehicleIdListUsingGET(vehicleIdList: string, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<VehicleResponseDTO>>>;
+    public getActiveVehiclesByVehicleIdListUsingGET(vehicleIdList: string, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<VehicleResponseDTO>>>;
+    public getActiveVehiclesByVehicleIdListUsingGET(vehicleIdList: string, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (vehicleIdList === null || vehicleIdList === undefined) {
+            throw new Error('Required parameter vehicleIdList was null or undefined when calling getActiveVehiclesByVehicleIdListUsingGET.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<Array<VehicleResponseDTO>>(`${this.basePath}/api/v1/vehicle/vehicleIdList/${encodeURIComponent(String(vehicleIdList))}`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
 }

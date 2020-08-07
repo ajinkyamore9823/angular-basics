@@ -144,7 +144,7 @@
                 <div style="width: 6px; height: 6px; border-radius: 50%; background-color: #4EAF86;"></div><span style="font-size:12px">Active</span> 
   -->
             </div>
-            <span class="icon-cross" style="color: #DE350B; font-size: 12px; cursor: pointer; z-index: 1;"
+            <span class="icon-cross" style="color: #DE350B; font-size: 14px; cursor: pointer; z-index: 1;"
                 (click)="closePopup()"></span>
         </div>
         <div class="update-details">
@@ -215,7 +215,7 @@
             </div>
             <div style="width: 50%; display: flex; justify-content: center; align-items: center;">
                 <button id="button-white" class="update-button-info-card" mat-flat-button color="primary"
-                    (click)="navigateToVehicleProfile(infocardVehicle.vehicle_id, infocardVehicle.vehicle_type, infocardVehicle.vin, infocardVehicle.registration_no)" [disabled]="'false'">
+                    (click)="navigateToVehicleProfile(infocardVehicle.vehicle_id)" [disabled]="'false'">
                     More Details
                 </button>
             </div>

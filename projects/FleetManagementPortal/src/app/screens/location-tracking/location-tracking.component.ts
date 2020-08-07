@@ -44,7 +44,6 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
   infocardVehicle: any = {};
   vehicleVinNumbers: any;
   carOwnerName: any;
-  vehicleTypes: any;
 
   constructor(private activatedRoute: ActivatedRoute, public router: Router, private cryptoService: CryptoServiceService,
     private trackingService: TrackingService, private timeZoneService: TimeZoneService,
@@ -66,8 +65,6 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
       this.vehicleRegNumbers = JSON.parse(this.vehicleRegNumbers);
       this.vehicleVinNumbers = params.vinNos;
       this.vehicleVinNumbers = JSON.parse(this.vehicleVinNumbers);
-      this.vehicleTypes = params.vehicleTypes;
-      this.vehicleTypes = JSON.parse(this.vehicleTypes);
     });
     // this.lat = 21.1451;
     // this.lng = 79.0881;
@@ -523,7 +520,6 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
     this.getVehicleMaintenanceDataByVehicleIds([this.infocardVehicle['vehicle_id']]).then((response) => {
       this.infocardVehicle['regNo'] = this.vehicleRegNumbers[index];
       this.infocardVehicle['vinNo'] = this.vehicleVinNumbers[index];
-      this.infocardVehicle['vehicleType'] = this.vehicleTypes[index];
       this.infocardVehicle['maintenanceDue'] = response;
       this.infocardVehicle['ignitionStatus'] = '-';
       this.infoCardOpen = true;
@@ -696,7 +692,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
     });
   }
 
-  navigateToVehicleProfile(vehicleId, vehicleType, vinNo, regNo) {
-    this.router.navigate(['screens/device-management/vehicle-profile/'], { queryParams: { vehicleId, vehicleType, vinNo, regNo } });
+  navigateToVehicleProfile(vehicleId) {
+    this.router.navigate(['screens/device-management/vehicle-profile/'], { queryParams: { vehicleId } });
   }
 }

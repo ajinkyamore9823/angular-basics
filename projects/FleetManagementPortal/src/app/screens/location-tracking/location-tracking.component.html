@@ -5,16 +5,16 @@
  
      > Location
 </div>
-<br>
 <div class="map-container" (resized)="onResized($event)">
     <div id="myMap"></div>
+    <div class="lower-panel">
+        <span class="legend-element"><img src="assets/img/icon/bluevehicle.svg" alt="Normal" style="margin-right:20px; transform: rotate(-90deg); width: 20px;" />Normal</span>
+        <span class="legend-element"><img src="assets/img/icon/redvehicle.svg" class="responsive-legend-margin" alt="SOS/Alert" style="transform: rotate(-90deg); width: 20px;" />SOS/Alert</span>
+        <span class="legend-element"><img src="assets/img/icon/greyvehicle.svg" class="responsive-legend-margin" alt="Offline" style="transform: rotate(-90deg); width: 20px;" />Offline</span>
+    </div>
+    
 </div>
 
-<div class="lower-panel">
-    <span class="legend-element"><img src="assets/img/icon/bluevehicle.svg" alt="Normal" style="margin-right:20px; transform: rotate(-90deg); width: 20px;" />Normal</span>
-    <span class="legend-element"><img src="assets/img/icon/redvehicle.svg" class="responsive-legend-margin" alt="SOS/Alert" style="transform: rotate(-90deg); width: 20px;" />SOS/Alert</span>
-    <span class="legend-element"><img src="assets/img/icon/greyvehicle.svg" class="responsive-legend-margin" alt="Offline" style="transform: rotate(-90deg); width: 20px;" />Offline</span>
-</div>
 
 <!-- Info Popup card -->
 <div class="info-card" *ngIf="infoCardOpen === true">
@@ -29,7 +29,7 @@
                 <div style="width: 6px; height: 6px; border-radius: 50%; background-color: #4EAF86;"></div><span style="font-size:12px">Active</span> 
   -->
             </div>
-            <span class="icon-cross" style="color: #DE350B; font-size: 12px; cursor: pointer; z-index: 1;"
+            <span class="icon-cross" style="color: #DE350B; font-size: 14px; cursor: pointer; z-index: 1;"
                 (click)="closePopup()"></span>
         </div>
         <div class="update-details">
@@ -104,17 +104,18 @@
                     Alert Details
                 </mat-panel-title>
             </mat-expansion-panel-header>
-            <div>No Data Available</div>
-            <div style="margin-top: 10px; margin-bottom: 18px; text-align: right;">
-                <button id="button-white" class="update-button-info-card" mat-flat-button color="primary"
-                    (click)="navigateToVehicleProfile(infocardVehicle.vehicle_id, infocardVehicle['vehicleType'], infocardVehicle['vinNo'], infocardVehicle['regNo'])" [disabled]="'false'">
-                    More Details
-                </button>
-            </div>
+            <div style="height: 56px;">No Data Available</div>
         </mat-expansion-panel>
     </mat-accordion>
     <div style="flex: 1"></div>
-
+    <div class="info-card-footer">
+    <div style="margin-top: 15px; margin-bottom: 14px; text-align: right; margin-right: 15px;">
+        <button id="button-white" class="update-button-info-card" mat-flat-button color="primary"
+            (click)="navigateToVehicleProfile(infocardVehicle.vehicle_id)" [disabled]="'false'">
+            More Details
+        </button>
+    </div>
+    </div>
     <!-- <div class="info-card-footer">
         <div *ngIf="vehicleupdating" style="padding: 12px; background-color: #ffffff; width: 100%; min-height: 257px;">
             <span style="color: #546271;  font-size: 14px;font-weight: 500;">Software Update Details</span>
