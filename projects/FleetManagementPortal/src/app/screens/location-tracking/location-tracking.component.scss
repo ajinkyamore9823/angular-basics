@@ -7,6 +7,10 @@
     height: calc(100% - 30px);
     width: calc(100% - 10px);
 }
+// Removing map border on hover
+.atlas-map {
+  overflow: hidden;
+}
 
 .device-management {
     // height: 24px;

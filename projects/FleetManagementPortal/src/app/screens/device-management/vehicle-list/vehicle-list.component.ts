@@ -1,8 +1,8 @@
 import { Component, OnInit, ViewChild, OnDestroy, ElementRef, AfterViewChecked } from '@angular/core';
 import { ColumnMode, SelectionType, DatatableComponent } from '@swimlane/ngx-datatable';
-import { VehicleResourceService, TblVehicle } from 'api-lib';
+import { VehicleResourceService, TblVehicle, AssetSummaryResourceService } from 'api-lib';
 import { Subscription } from 'rxjs';
-import { ErrorHandlingService, SnackBarService, Page } from 'common-lib';
+import { ErrorHandlingService, SnackBarService, Page, CryptoServiceService } from 'common-lib';
 import { Router } from '@angular/router';
 
 @Component({
@@ -29,6 +29,9 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
   lastWrapperWidth = 0;
   // Paginator Input
   pageSizeOptions: number[] = [5, 10, 25, 50];
+  activeVehiclesCount: any = 0;
+  inactiveVehiclesCount: any = 0;
+  offlineVehiclesCount: any = 0;
 
   /**
    * Triggered resize event to fill the empty space on right side of table. i.e. resize table to take available space on sidebar toggle.
@@ -43,7 +46,8 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
   }
 
   constructor(private vehicleResourceService: VehicleResourceService, public snackBarService: SnackBarService,
-              private errorHandlingService: ErrorHandlingService, private router: Router) {
+              private errorHandlingService: ErrorHandlingService, private router: Router,
+              private cryptoService: CryptoServiceService, private assetSummaryResourceService: AssetSummaryResourceService) {
     // initialized page parameters to some default values
     this.page.page = 0;
     this.page.size = 5;
@@ -52,6 +56,7 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
 
   ngOnInit() {
     this.setPage({ offset: 0 }); // function call to get the table data
+    this.getVehicleStatesCount();
   }
 
   /**
@@ -257,5 +262,21 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
    */
   onDetailToggle(event) {
     // console.log('Detail Toggled', event);
+  }
+
+  getVehicleStatesCount() {
+    this.getVehicleStatesCountFromApi();
+    const vehicleStatesCount = this.cryptoService.decryptData(localStorage.getItem('vehicleStatesCount'));
+    this.activeVehiclesCount = vehicleStatesCount.activeCount;
+    this.inactiveVehiclesCount = vehicleStatesCount.inactiveCount;
+    this.offlineVehiclesCount = vehicleStatesCount.offlineCount;
+  }
+
+  getVehicleStatesCountFromApi() {
+    this.assetSummaryResourceService.getAssetSummaryUsingGET().subscribe((data) => {
+      this.offlineVehiclesCount = data.filter(item => item.offline === true).length;
+      this.activeVehiclesCount = data.filter(item => item.vehicleInfo.isActive === true).length;
+      this.inactiveVehiclesCount = data.filter(item => item.vehicleInfo.isActive === false).length;
+    });
   }
 }

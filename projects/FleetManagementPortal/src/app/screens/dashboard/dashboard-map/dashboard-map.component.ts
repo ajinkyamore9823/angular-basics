@@ -42,8 +42,10 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
   apiSubscription: any;
   interval: NodeJS.Timer;
   mapRefreshInterval: any;
+  activeVehicleCount: any;
+  inactiveVehicleCount: any;
 
-  constructor(private cryptoService: CryptoServiceService, private vehicleResourceService: VehicleResourceService, 
+  constructor(private cryptoService: CryptoServiceService, private vehicleResourceService: VehicleResourceService,
               private timeZoneService: TimeZoneService,
               private trackingService: TrackingService, private assetSummaryResourceService: AssetSummaryResourceService) {
     this.mapKey = cryptoService.decryptData(localStorage.getItem('config')).mapKey;
@@ -76,6 +78,7 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
       keyboardInteraction: true,
       showFeedbackLink: false,
       autoResize: true,
+      // style: 'grayscale_light',
       authOptions: {
         authType: Atlas.AuthenticationType.subscriptionKey,
         subscriptionKey: this.mapKey
@@ -150,7 +153,7 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
         // Create a bubble layer for rendering clustered data points.
         const clusterBubbleLayer = new Atlas.layer.BubbleLayer(dataSource, 'cluster-bubble', {
           radius: 20,
-          color: 'purple',
+          color: '#23036A',
           strokeWidth: 0,
           filter: ['has', 'point_count'] // Only rendered data points which have a point_count property, which clusters do.
         });
@@ -287,6 +290,23 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
     this.warningVehicleCount = data.filter(item => item.warning === true).length;
     this.faultsVehicleCount = data.filter(item => item.faults === true).length;
     this.offlineVehicleCount = data.filter(item => item.offline === true).length;
+    this.activeVehicleCount = data.filter(item => item.vehicleInfo.isActive === true).length;
+    this.inactiveVehicleCount = data.filter(item => item.vehicleInfo.isActive === false).length;
+
+    this.setCountsInLocalStorage();
+  }
+
+  setCountsInLocalStorage() {
+    const countsObject = {
+      allVehicleCount: this.totalVehicleCount,
+      healthyCount: this.healthyVehicleCount,
+      maintenanceCount: this.warningVehicleCount,
+      faultsCount: this.faultsVehicleCount,
+      offlineCount: this.offlineVehicleCount,
+      activeCount: this.activeVehicleCount,
+      inactiveCount: this.inactiveVehicleCount
+    };
+    localStorage.setItem('vehicleStatesCount', this.cryptoService.encryptData(countsObject));
   }
 
   /**

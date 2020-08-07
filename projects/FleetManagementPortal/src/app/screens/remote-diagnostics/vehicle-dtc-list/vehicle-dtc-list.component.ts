@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild, OnDestroy, ElementRef, AfterViewChecked } from '@angular/core';
 import { ColumnMode, SelectionType, DatatableComponent } from '@swimlane/ngx-datatable';
-import { DtcControllerService, VehiclesDTO, ResetDtcDto, TriggerUpdateServiceForVehicleService, CurrentStatusOfUpdateForVehicleService, VehiclesUpdateDataService } from 'api-lib';
+import { DtcControllerService, VehiclesDTO, ResetDtcDto, TriggerUpdateServiceForVehicleService, CurrentStatusOfUpdateForVehicleService, VehiclesUpdateDataService, AssetSummaryResourceService } from 'api-lib';
 import { Subscription } from 'rxjs';
 import { ErrorHandlingService, SnackBarService, TimeZoneService, Page, CryptoServiceService, SignalRService } from 'common-lib';
 import { Router } from '@angular/router';
@@ -107,6 +107,9 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   isUpdateInitiated = {};
   updateStartDate = {};
   updateEndDate = {};
+  allVehiclesCount: any = 0;
+  faultVehiclesCount: any = 0;
+  maintenanceVehiclesCount: any = 0;
 
   /**
    * Triggered resize event to fill the empty space on right side of table. i.e. resize table to take available space on sidebar toggle.
@@ -123,6 +126,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   constructor(private dtcControllerService: DtcControllerService, public snackBarService: SnackBarService,
               private triggerUpdateServiceForVehicleService: TriggerUpdateServiceForVehicleService, public signalRService: SignalRService,
               private currentStatusOfUpdateForVehicleService: CurrentStatusOfUpdateForVehicleService,
+              private assetSummaryResourceService: AssetSummaryResourceService,
               private cryptoService: CryptoServiceService, private vehiclesUpdateDataService: VehiclesUpdateDataService,
               private timeZoneService: TimeZoneService, private errorHandlingService: ErrorHandlingService, private router: Router) {
     // initialized page parameters to some default values
@@ -144,6 +148,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
 
     this.signalRService.startConnection();
     this.signalRService.addTransferChartDataListener();
+    this.getVehicleStatesCount();
   }
   /**
    * Pages event captured from lib-custom-paginater from common library
@@ -820,5 +825,22 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
         this.timeZoneService.UTCtoLocalTimeZoneOTAFormatStringFromSeconds(element.status_on.seconds);
       }
     });
+  }
+
+  getVehicleStatesCount() {
+    this.getVehicleStatesCountFromApi();
+
+    const vehicleStatesCount = this.cryptoService.decryptData(localStorage.getItem('vehicleStatesCount'));
+    this.allVehiclesCount = vehicleStatesCount.allVehicleCount;
+    this.faultVehiclesCount = vehicleStatesCount.faultsCount;
+    this.maintenanceVehiclesCount = vehicleStatesCount.maintenanceCount;
+
+  }
+  getVehicleStatesCountFromApi() {
+    this.assetSummaryResourceService.getAssetSummaryUsingGET().subscribe((data) => {
+      this.allVehiclesCount = data.length;
+      this.maintenanceVehiclesCount = data.filter(item => item.warning === true).length;
+      this.faultVehiclesCount = data.filter(item => item.faults === true).length;
+      });
   }
 }

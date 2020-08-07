@@ -125,7 +125,7 @@
   }
   .tavo-calendar__day_abs-today span {
     width: 26px !important;
-    background-color: #7986CB;
+    background-color: #9296FF;
     border-radius: 50%;
     color: #FFFFFF;
   }
@@ -145,7 +145,7 @@
   .tavo-calendar__day_select span {
    /*  background-color: lightblue;
     border-radius: unset; */
-    background-color: #3F51B5;
+    background-color: #777BED;
     border-radius: 50%;
     color: #ffffff;
    }
