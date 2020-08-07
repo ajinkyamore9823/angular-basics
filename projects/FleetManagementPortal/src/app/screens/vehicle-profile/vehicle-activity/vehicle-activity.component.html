@@ -2,14 +2,16 @@
     <div fxLayout="row" fxLayoutAlign="start center" style="margin-top: 10px;" fxLayoutGap="10px">
         <div fxFlex="40%">
             <div class="vehicle-details" fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="15px">
-                <img *ngIf="vehicleType.toLowerCase() === 'car'" src="assets/img/icon/car.svg" alt="asset" class="asset-image" />
-                <img *ngIf="vehicleType.toLowerCase() !== 'car'" src="assets/img/icon/truck-circle.svg" alt="asset" class="asset-image" />
-                <div>
+                <img *ngIf="vehicleResponse.tblVehicleType && vehicleResponse.tblVehicleType.vehicleType.toLowerCase() === 'car'" src="assets/img/icon/car.svg" alt="asset" class="asset-image" />
+                <img *ngIf="vehicleResponse.tblVehicleType && vehicleResponse.tblVehicleType.vehicleType.toLowerCase() !== 'car'" src="assets/img/icon/truck-circle.svg" alt="asset" class="asset-image" />
+                <div *ngIf="vehicleResponse.registrationNo">
                     <div style="margin-bottom: 10px;">
-                        <span class="dot-active"></span>&nbsp;{{ vehicleType }}
+                        <span *ngIf="vehicleResponse.isActive" class="dot-active"></span>
+                        <span *ngIf="!vehicleResponse.isActive" class="dot-inactive"></span>
+                        &nbsp;{{ vehicleResponse.tblVehicleType.vehicleType }}
                     </div>
-                    <span>Vin No. <span style="font-weight: 500;">{{ vehicleVin }}</span></span>
-                    <span style="margin-left: 12px;">Reg No. <span style="font-weight: 500;">{{ vehicleRegNumber }}</span></span>
+                    <span>Vin No. <span style="font-weight: 500;">{{ vehicleResponse.vin }}</span></span>
+                    <span style="margin-left: 12px;">Reg No. <span style="font-weight: 500;">{{ vehicleResponse.registrationNo }}</span></span>
                 </div>
             </div>
         </div>
@@ -26,13 +28,13 @@
                             style="margin-left: 10px; font-size: 14px;">{{ expandedTripDetails['status'] }}</span>
                         </div>
                         <div fxFlex="50%" fxLayoutAlign="end start">
-                            <span style="font-weight: 500; margin-right: 5px;">Distance Covered</span>{{ expandedTripDetails['distanceCovered'] }} kms
+                            <span style="font-weight: 500; margin-right: 5px;">Distance Covered</span>{{ expandedTripDetails['distanceCovered'] }} {{ expandedTripDetails['usageUnit'] }}
                         </div>
                     </div>
 
                     <div *ngIf="expandedTripDetails['status'].toLowerCase() === 'live'" style="position: relative; margin: 3px 60px 0px 60px;min-height: 45px;">
                         <img src="assets/img/icon/live-trip-start-icon.svg" alt="asset" style="position: absolute;left: -23px;top: 17px;" />
-                        <div style="position: absolute; left: 50%; font-size: 12px; color: #727375;">{{ expandedTripDetails['totalDistance'] }} kms</div>
+                        <div style="position: absolute; left: 50%; font-size: 12px; color: #727375;">{{ expandedTripDetails['totalDistance'] }} {{ expandedTripDetails['usageUnit'] }}</div>
                         <div [ngStyle]="{'width': expandedTripDetails['distanceRemainingInPercent'] + '%'}" style="border-bottom: 2px dashed #A8B0BC;top: 30px;position: absolute; right:0;"></div>
                         <div [ngStyle]="{'width': expandedTripDetails['distanceCoveredInPercent'] + '%'}"  style="border-bottom: 2px dashed #00B87C;top: 30px;position: absolute;"></div>
                         <img [ngStyle]="{'left': calculateLeft(expandedTripDetails['distanceCoveredInPercent']) }" src="assets/img/icon/bluevehicle.svg" alt="asset" style="position: absolute;top: 18px; width: 24px;" />
@@ -47,7 +49,7 @@
 
                     <div *ngIf="expandedTripDetails['status'].toLowerCase() === 'failed'" style="position: relative; margin: 3px 60px 0px 60px;min-height: 45px;">
                         <img src="assets/img/icon/complete-trip-start-icon.svg" alt="asset" style="position: absolute;left: -23px;top: 17px;" />
-                        <div style="position: absolute; left: 50%; font-size: 12px; color: #727375; top: -8px;">{{ expandedTripDetails['totalDistance'] }} kms</div>
+                        <div style="position: absolute; left: 50%; font-size: 12px; color: #727375; top: -8px;">{{ expandedTripDetails['totalDistance'] }} {{ expandedTripDetails['usageUnit'] }}</div>
                         <div [ngStyle]="{'width': expandedTripDetails['distanceRemainingInPercent'] + '%'}" style="border-bottom: 2px dashed #A8B0BC;top: 30px;position: absolute; right:0;"></div>
                         <div [ngStyle]="{'width': expandedTripDetails['distanceCoveredInPercent'] + '%'}"  style="border-bottom: 2px dashed #DE350B;top: 30px;position: absolute;"></div>
                         <img [ngStyle]="{'left': calculateLeft(expandedTripDetails['distanceCoveredInPercent']) }" src="assets/img/icon/destination_failed.svg" alt="asset" style="position: absolute;top: 8px; width: 24px;" />
@@ -98,7 +100,7 @@
                             <div accordion-heading>
                                 <div fxLayout="row" style="margin-top: 10px; margin-bottom: 5px;">
                                     <div fxFlex="60%">
-                                        <div [ngClass]="(activity.status.toLowerCase() === 'live') ? 'live-trip-start-stop-container' : 'trip-start-stop-container'">
+                                        <div [ngClass]="(activity.status.toLowerCase() === 'live' || activity.status.toLowerCase() === 'failed') ? 'live-trip-start-stop-container' : 'trip-start-stop-container'">
                                             <div fxLayout="row" fxLayoutAlign="start start">
                                                 <img src="assets/img/icon/start-trip.svg" alt="" style="width: 20px;" class="start-trip-image" />
                                                 <div style="margin-left: 8px;">
@@ -109,7 +111,7 @@
                                             <div fxLayout="row" style="margin-top: 10px;" fxLayoutAlign="start end">
                                                 <img src="assets/img/icon/destinantion_card.svg" alt="" class="trip-destination-image" />
                                                 <div style="margin-left: 8px;">
-                                                    <div style="font-weight: 500;">{{ getConvertedDateTime(activity.endTime) }}</div>
+                                                    <div *ngIf="activity.status.toLowerCase() !== 'failed'" style="font-weight: 500;">{{ getConvertedDateTime(activity.endTime) }}</div>
                                                     {{ activity.courseInfo.endLocation.name }}
                                                 </div>
                                             </div>
@@ -129,7 +131,7 @@
                                                 [ngClass]="(activity.status.toLowerCase() === 'live') ? 'icon-route-management trip-status-live' : 'icon-route-management'"
                                                 style="font-size: 24px;"></span>
                                             </div>
-                                            <div [ngClass]="{'live-trip-kms': activity.status.toLowerCase() === 'live'}">{{ activity.estimatedUsage }} kms</div>
+                                            <div [ngClass]="{'live-trip-kms': activity.status.toLowerCase() === 'live'}">{{ activity.usage }} {{ activity.usageUnit }}</div>
                                         </div>
                                     </div>
                                 </div>
