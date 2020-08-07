@@ -4,7 +4,8 @@ import * as Atlas from 'azure-maps-control';
 import { CryptoServiceService, ErrorHandlingService, TimeZoneService } from 'common-lib';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { ActivityInfoResourceService, TrackingService, VehicleIdFromDeviceId, VehicleResourceService } from 'api-lib';
+import { ActivityInfoResourceService, TrackingService,
+         VehicleIdFromDeviceId, VehicleResourceService, TelemetryResourceService } from 'api-lib';
 import { element } from 'protractor';
 declare let FullscreenControl;
 
@@ -52,6 +53,7 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
               private activityInfoResourceService: ActivityInfoResourceService,
               private vehicleResourceService: VehicleResourceService,
               private timeZoneService: TimeZoneService,
+              private telemetryResourceService: TelemetryResourceService,
               private errorHandlingService: ErrorHandlingService) {
     this.mapKey = cryptoService.decryptData(localStorage.getItem('config')).mapKey;
     this.mapCenter = cryptoService.decryptData(localStorage.getItem('config')).mapCenter;
@@ -262,8 +264,8 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
     this.getTrackingResponse().subscribe(response => {
       // console.log('tracking response', response);
       this.trackingResponse = response[0];
-      const longitude = this.trackingResponse.location_coordinates.longitude;
-      const latitude = this.trackingResponse.location_coordinates.latitude;
+      const longitude = JSON.parse(this.trackingResponse.location).longitude;
+      const latitude = JSON.parse(this.trackingResponse.location).latitude;
 
       this.lng = longitude;
       this.lat = latitude;
@@ -319,8 +321,8 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
         // console.log('tracking response', this.trackingResponse);
         let index = 0;
 
-        const longitude = this.trackingResponse.location_coordinates.longitude;
-        const latitude = this.trackingResponse.location_coordinates.latitude;
+        const longitude = JSON.parse(this.trackingResponse.location).longitude;
+        const latitude = JSON.parse(this.trackingResponse.location).latitude;
 
         this.i = 0;
         const numDeltas = 100;
@@ -347,8 +349,11 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
   }
 
   getTrackingResponse() {
-    const payload: VehicleIdFromDeviceId = { vehicle_ids: [this.vehicleId] };
-    return this.trackingService.getLiveLatitudelongitudeOfTheDevice_1(payload);
+    // const payload: VehicleIdFromDeviceId = { vehicle_ids: [this.vehicleId] };
+    // return this.trackingService.getLiveLatitudelongitudeOfTheDevice_1(payload);
+    console.log('tracking api');
+    const payload: Array<number> = [Number(this.vehicleId)];
+    return this.telemetryResourceService.trackUsingPOST(payload);
   }
 
   getConvertedDateTime(dateTime: any) {
