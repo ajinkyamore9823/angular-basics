@@ -32,6 +32,8 @@
     font-size: 12px;
     line-height: 16px;
     color: #6D7986;
+    text-align: center;
+
 }
 .map-container-dashboard {
     width: 100%;
@@ -41,13 +43,18 @@
     height: 100%;
     width: 100%;;
 }
+// Removing map border on hover
+.atlas-map {
+    overflow: hidden;
+}
 
 ::ng-deep .popup-content-container {
-    box-shadow: none !important;
+    // box-shadow: none !important;
+    box-shadow: 0 2px 4px 1px rgba(0,0,0,0.4) !important;
 }
 ::ng-deep .map-popup {
-  margin: 10px 10px !important;
-  width: 250px;
+  margin: 5px 5px !important;
+  width: 225px;
 }
 ::ng-deep .map-popup td:first-child {
   padding-right: 15px !important;
@@ -55,7 +62,7 @@
 
 .filter-card {
   position: absolute;
-  top: 30px;
+  top: 12px;
   right: 10px;
   padding: 10px;
   height: 225px;

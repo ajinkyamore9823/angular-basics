@@ -61,6 +61,7 @@ export class DashboardComponent implements OnInit {
   currentYear: any;
   previousTabView: number;
   tabView: number;
+  showInitialMonth: boolean;
 
   constructor(private maintenanceForecastResourceService: MaintenanceForecastResourceService) { }
 
@@ -117,23 +118,21 @@ export class DashboardComponent implements OnInit {
 
     this.selectedTab = selectedTab;
     if (selectedTab === 'day') {
-      if (this.tabView !== 0) {
-        this.previousTabView = this.tabView;
-        this.tabView = 0;
-      }
+      this.tabView = 0;
       this.loadDayView(this.dateToday);
     } else if (selectedTab === 'week') {
-      if (this.tabView !== 1) {
-        this.previousTabView = this.tabView;
-        this.tabView = 1;
+      if (this.tabView === 2) {
+        console.log('show initial month true');
+        this.showInitialMonth = true;
+      } else {
+        console.log('show initial month false');
+        this.showInitialMonth = false;
       }
+      this.tabView = 1;
       this.loadWeekView(this.dateTodayRaw);
 
     } else if (selectedTab === 'month') {
-      if (this.tabView !== 2) {
-        this.previousTabView = this.tabView;
-        this.tabView = 2;
-      }
+      this.tabView = 2;
       this.loadMonthView(this.yearFocused, this.monthFocused);
     }
   }
@@ -149,15 +148,12 @@ export class DashboardComponent implements OnInit {
     }
     this.currentYear = this.yearFocused;
     if (this.selectedTab === 'month') {
-      this.previousTabView = 2;
       this.tabView = 2;
       this.loadMonthView(this.yearFocused, this.monthFocused);
     } else if (this.selectedTab === 'week') {
-      this.previousTabView = 1;
       this.tabView = 1;
       this.loadWeekView(this.dateTodayRaw);
     } else if (this.selectedTab === 'day') {
-      this.previousTabView = 0;
       this.tabView = 0;
       this.loadDayView(this.dateToday);
     }
@@ -232,16 +228,29 @@ export class DashboardComponent implements OnInit {
     this.getForecastData(dateStart, dateEnd, monthChange).then((response) => {
       document.getElementById('my-calendar').innerHTML = '';
       const highlightedDates = this.getDatesWithAlerts();
-      this.myCalendar = new TavoCalendar('#my-calendar', {
-       // date: monthChange ? this.currentYear + '-' + this.currentMonth + '-01'  :  this.currentYear + '-' + this.currentMonth + '-01',
-        date: this.currentYear + '-' + this.currentMonth + '-01',
-        date_start: dateStart,
-        date_end: dateEnd,
-        highlight: highlightedDates,
-        past_select: true,
-        highlight_sunday: false,
-        week_view: true
-      });
+      if (this.showInitialMonth === true) {
+        this.myCalendar = new TavoCalendar('#my-calendar', {
+           date: monthChange ? this.currentYear + '-' + this.currentMonth + '-01'  :  this.changeToDateString(dateToday),
+           date_start: dateStart,
+           date_end: dateEnd,
+           highlight: highlightedDates,
+           past_select: true,
+           highlight_sunday: false,
+           week_view: true
+         });
+      } else {
+        this.myCalendar = new TavoCalendar('#my-calendar', {
+          // date: monthChange ? this.currentYear + '-' + this.currentMonth + '-01'  :  this.currentYear + '-' + this.currentMonth + '-01',
+           date: this.currentYear + '-' + this.currentMonth + '-01',
+           date_start: dateStart,
+           date_end: dateEnd,
+           highlight: highlightedDates,
+           past_select: true,
+           highlight_sunday: false,
+           week_view: true
+         });
+      }
+
     });
 
   }
@@ -253,12 +262,13 @@ export class DashboardComponent implements OnInit {
    */
   loadDayView(dateSelected, monthChange?) {
     this.selectedDate = dateSelected;
+    console.log('selected date', dateSelected);
     this.getForecastData(dateSelected, dateSelected, monthChange).then((response) => {
       document.getElementById('my-calendar').innerHTML = '';
       const highlightedDates = this.getDatesWithAlerts();
       this.myCalendar = new TavoCalendar('#my-calendar', {
-        // date: monthChange ? this.currentYear + '-' + this.currentMonth + '-01' : dateSelected,
-        date: this.currentYear + '-' + this.currentMonth + '-01',
+        date: monthChange ? this.currentYear + '-' + this.currentMonth + '-01' : dateSelected,
+        // date: this.currentYear + '-' + this.currentMonth + '-01',
         selected: [dateSelected],
         highlight: highlightedDates,
         past_select: true,

@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { SnackBarService, CryptoServiceService, SignalRService } from 'common-lib';
-import { VehiclesUpdateDataService, TriggerUpdateServiceForVehicleService, StatusUpdateDTO, CurrentStatusOfUpdateForVehicleService, CheckPackageUpdateServiceForVehicleService, PackageUpdateListServiceForVehicleService } from 'api-lib';
+import { VehiclesUpdateDataService, TriggerUpdateServiceForVehicleService, StatusUpdateDTO, CurrentStatusOfUpdateForVehicleService, CheckPackageUpdateServiceForVehicleService, PackageUpdateListServiceForVehicleService, AssetSummaryResourceService } from 'api-lib';
 import { Router } from '@angular/router';
 import { TypeaheadMatch } from 'ngx-bootstrap/typeahead/typeahead-match.class';
 import { Subscription, noop, Observable, Observer, of } from 'rxjs';
@@ -85,10 +85,15 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   searchType = null;
   isLoadingVehicleUpdate = false;
   keyCodes = [13, 16, 17, 18, 19, 20, 27, 33, 34, 35, 36, 37, 38, 39, 40, 45, 46];
+  allVehiclesCount: any = 0;
+  activeVehiclesCount: any = 0;
+  inactiveVehiclesCount: any = 0;
+  offlineVehiclesCount: any = 0;
 
   constructor(
     public router: Router,
     private snackBarService: SnackBarService,
+    private assetSummaryResourceService: AssetSummaryResourceService,
     private vehiclesUpdateDataService: VehiclesUpdateDataService,
     private triggerUpdateServiceForVehicleService: TriggerUpdateServiceForVehicleService,
     private currentStatusOfUpdateForVehicleService: CurrentStatusOfUpdateForVehicleService,
@@ -100,6 +105,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.getVehiclesWithUpdatesAvailable();
+    this.getVehicleStatesCount();
 
     this.signalRService.statusChange.subscribe((data) => {
       this.setVehicleUpdateStatusWebhook();
@@ -302,13 +308,37 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
         this.vehicleupdating = true;
       }
 
-      if (this.infoCardOpen === true && this.vehicleList[this.popupVehicleIndex].update_status === this.successStates) {
-        this.updateInfo(this.vehicleList[this.popupVehicleIndex]);
+      if (this.vehicleList[this.popupVehicleIndex].update_status === this.successStates) {
+        this.updateVersions(index);
       }
 
     }
   }
 
+  updateVersions(index) {
+    this.packageUpdateListServiceForVehicleService.
+    getUpdatePkgByPkgId(this.vehicleList[index].vehicle_id, this.vehicleList[index].package_id, 'vehicle_id')
+    .subscribe((response: any) => {
+      if (response) {
+        if (response.last_package) {
+          this.vehicleList[index].current_version = response.last_package.version;
+        }
+        if (response.update_package) {
+          this.vehicleList[index].available_version = response.update_package.version;
+        }
+
+        if (this.infoCardOpen === true && this.popupVehicleIndex === index) {
+          if (response.last_package) {
+            const time = response.last_package.status_on.toString().split('T');
+            response.last_package.status_on = time[0] + ' ' + time[1].substring(0, time[1].length - 1);
+          } else {
+            response.last_package = {status_on: ''};
+          }
+          this.infocardVehicle = response;
+        }
+      }
+    });
+  }
 
   /**
    * Updates info and opens info card
@@ -334,6 +364,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
         const index = this.vehicleList.findIndex(x => x.vehicle_id === vehicle.vehicle_id);
         this.popupVehicleIndex = index;
         console.log('history', this.vehicleList[this.popupVehicleIndex]);
+     
 
         this.infoCardOpen = true;
       } else {
@@ -385,6 +416,24 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     this.getVehiclesWithUpdatesAvailable();
     this.totalPages = event.length / event.pageSize;
     this.currentPage = event.pageIndex + 1;
+  }
+
+  getVehicleStatesCount() {
+    this.getVehicleStatesCountFromApi();
+    const vehicleStatesCount = this.cryptoService.decryptData(localStorage.getItem('vehicleStatesCount'));
+    this.allVehiclesCount = vehicleStatesCount.allVehicleCount;
+    this.activeVehiclesCount = vehicleStatesCount.activeCount;
+    this.inactiveVehiclesCount = vehicleStatesCount.inactiveCount;
+    this.offlineVehiclesCount = vehicleStatesCount.offlineCount;
+  }
+
+  getVehicleStatesCountFromApi() {
+    this.assetSummaryResourceService.getAssetSummaryUsingGET().subscribe((data) => {
+      this.allVehiclesCount = data.length;
+      this.offlineVehiclesCount = data.filter(item => item.offline === true).length;
+      this.activeVehiclesCount = data.filter(item => item.vehicleInfo.isActive === true).length;
+      this.inactiveVehiclesCount = data.filter(item => item.vehicleInfo.isActive === false).length;
+    });
   }
 
   ngOnDestroy() {
