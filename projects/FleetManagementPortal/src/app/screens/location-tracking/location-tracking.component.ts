@@ -3,7 +3,7 @@ import * as Atlas from 'azure-maps-control';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
   TrackingService, VehicleIdFromDeviceId, MaintenanceForecastResourceService,
-  VehicleStateControllerService, MutipleVehicleDTO
+  VehicleStateControllerService, MutipleVehicleDTO, TelemetryResourceService
 } from 'api-lib';
 import { of, Subscription } from 'rxjs';
 import { TimeZoneService, CryptoServiceService } from 'common-lib';
@@ -46,12 +46,13 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
   carOwnerName: any;
 
   constructor(private activatedRoute: ActivatedRoute, public router: Router, private cryptoService: CryptoServiceService,
-    private trackingService: TrackingService, private timeZoneService: TimeZoneService,
-    private vehicleStateControllerService: VehicleStateControllerService,
-    private maintenanceForecastResourceService: MaintenanceForecastResourceService) {
-    this.mapKey = cryptoService.decryptData(localStorage.getItem('config')).mapKey;
-    this.mapCenter = cryptoService.decryptData(localStorage.getItem('config')).mapCenter;
-    this.trackingApiInterval = cryptoService.decryptData(localStorage.getItem('config')).trackingApiInterval;
+              private trackingService: TrackingService, private timeZoneService: TimeZoneService,
+              private vehicleStateControllerService: VehicleStateControllerService,
+              private telemetryResourceService: TelemetryResourceService,
+              private maintenanceForecastResourceService: MaintenanceForecastResourceService) {
+      this.mapKey = cryptoService.decryptData(localStorage.getItem('config')).mapKey;
+      this.mapCenter = cryptoService.decryptData(localStorage.getItem('config')).mapCenter;
+      this.trackingApiInterval = cryptoService.decryptData(localStorage.getItem('config')).trackingApiInterval;
   }
 
   ngOnInit() {
@@ -122,7 +123,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
     this.getTrackingResponse().subscribe(response => {
       console.log('response', response);
       this.trackingResponse = response;
-
+      console.log('tracking response', this.trackingResponse);
       this.marker = [];
       this.noOfVehicles = response.length;
 
@@ -136,8 +137,8 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
       this.map.sources.add(dataSource);
       let index = 0;
       response.forEach((vehicle) => {
-        // const longitude = JSON.parse(vehicle.location_coordinates).longitude;
-        // const latitude = JSON.parse(vehicle.location_coordinates).latitude;
+        // const longitude = JSON.parse(vehicle.location).longitude;
+        // const latitude = JSON.parse(vehicle.location).latitude;
 
         const longitude = vehicle.location_coordinates.longitude;
         const latitude = vehicle.location_coordinates.latitude;
@@ -172,7 +173,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
         let symbolLayer = new Atlas.layer.SymbolLayer(dataSource, null, {
           iconOptions: {
             image: 'blue-vehicle-icon',
-            rotation: vehicle.heading,
+            // rotation: vehicle.heading,
             anchor: 'center',
             ignorePlacement: true,
             // For smoother animation, allow symbol to overlap all other symbols on the map.
@@ -210,30 +211,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
         this.popupControl(symbolLayer, index);
 
         index++;
-        /* const marker = new Atlas.HtmlMarker({
-          htmlContent: '<image src="assets/img/icon/truck-icon-blue.png" style="width:20px; transform: rotate(' + vehicle.heading + 'deg);"/>',
-          color: 'Purple',
-          text: '2',
-          offset: [0, 0],
-          position: [longitude, latitude],
-          popup: new Atlas.Popup({
-            content: popup,
-            pixelOffset: [0, -30]
-          }),
-          filter: ['!', ['has', 'point_count']] //Filter out clustered points from this layer.
-        });
 
-        this.marker.push(marker);
-
-        // Create a HTML marker and add it to the map.
-        this.map.markers.add(marker); */
-        /*
-              this.map.events.add('mouseover', marker, () => {
-                marker.togglePopup();
-              });
-              this.map.events.add('mouseleave', marker, () => {
-                marker.togglePopup();
-              }); */
       });
     });
 
@@ -283,8 +261,8 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
         let index = 0;
         this.trackingResponse.forEach(vehicle => {
 
-          // const longitude = JSON.parse(vehicle.location_coordinates).longitude;
-          // const latitude = JSON.parse(vehicle.location_coordinates).latitude;
+          // const longitude = JSON.parse(vehicle.location).longitude;
+          // const latitude = JSON.parse(vehicle.location).latitude;
 
           const longitude = vehicle.location_coordinates.longitude;
           const latitude = vehicle.location_coordinates.latitude;
@@ -323,6 +301,13 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
   getTrackingResponse() {
     const payload: VehicleIdFromDeviceId = { vehicle_ids: this.selectedVehicleIds };
     return this.trackingService.getLiveLatitudelongitudeOfTheDevice_1(payload);
+    // const vehicleIds = [];
+    // this.selectedVehicleIds.forEach(selectedVehicleId => {
+    //   vehicleIds.push(Number(selectedVehicleId));
+    // });
+    // const payload: Array<number> = vehicleIds;
+    // return this.telemetryResourceService.trackUsingPOST(payload);
+
     // return of([{
     //   created_by: null,
     //   created_on: null,
