@@ -93,11 +93,12 @@
     // max-width: 310px;
     border-radius: 5px;
     background-color: #FFFFFF;
+    border: 1px solid #5600E8;
     box-shadow: 0 5px 15px 0 rgba(56,62,68,0.13);
 
     border-bottom: 8px solid #4EAF86;
     
-    margin: 6px;
+    margin: 10px;
     // margin-bottom: 10px;
     // margin-left: 6px;
     // margin-right: 6px;
@@ -179,7 +180,7 @@
     padding-right: 25px;
 }
 ::ng-deep .mat-accordion>.mat-expansion-panel-spacing:first-child {
-    margin-top: 5px !important;
+    margin: 5px 0px !important;
 }
 .info-card {
     display: flex;

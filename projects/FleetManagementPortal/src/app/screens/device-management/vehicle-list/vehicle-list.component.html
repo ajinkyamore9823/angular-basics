@@ -77,13 +77,13 @@
                 [resizeable]="false">
 
                 <ng-template ngx-datatable-header-template let-value="value">
-                    <mat-checkbox color="primary" [checked]="selectAllOnPage[page.page]" (change)="selectAll($event)">
+                    <mat-checkbox color="accent" [checked]="selectAllOnPage[page.page]" (change)="selectAll($event)">
                     </mat-checkbox>
                 </ng-template>
 
                 <ng-template ngx-datatable-cell-template let-value="value" let-isSelected="isSelected"
                     let-onCheckboxChangeFn="onCheckboxChangeFn">
-                    <mat-checkbox color="primary" [checked]="isSelected" (change)="onCheckboxChangeFn($event)">
+                    <mat-checkbox color="accent" [checked]="isSelected" (change)="onCheckboxChangeFn($event)">
                     </mat-checkbox>
                 </ng-template>
             </ngx-datatable-column>

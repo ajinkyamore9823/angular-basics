@@ -176,7 +176,7 @@
 }
 
 .info-card-header {
-  height: 122px;
+  // height: 122px;
   min-height: 95px;
   width: 100%;
   padding: 12px;
@@ -204,6 +204,7 @@
   letter-spacing: 0;
   line-height: 18px;
   margin: 0 47px;
+  margin-top: 10px;
 }
 #vehRegNo {
   font-size: 15px;
@@ -211,9 +212,10 @@
   letter-spacing: 0;
   line-height: 20px;
   margin-left: 10px;
-  position: absolute;
+  margin-top: -2px;
+  // position: absolute;
   color: #546271;
-  width: 79%;
+  width: 85%;
 }
 .mat-expansion-panel-header {
   padding: 0 12px;

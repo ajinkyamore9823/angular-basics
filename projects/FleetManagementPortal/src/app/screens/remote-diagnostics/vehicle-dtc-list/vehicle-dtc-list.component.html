@@ -108,7 +108,7 @@
                                     let-isSelected="isSelected"
                                     let-onCheckboxChangeFn="onCheckboxChangeFn"
                                     >
-                                    <mat-checkbox color="primary" [checked]="isSelected" (change)="onCheckboxChangeFn($event)"></mat-checkbox>
+                                    <mat-checkbox color="accent" [checked]="isSelected" (change)="onCheckboxChangeFn($event)"></mat-checkbox>
                                     </ng-template>
                                 </ngx-datatable-column>
 
@@ -228,13 +228,13 @@
                 [resizeable]="false">
 
                 <ng-template ngx-datatable-header-template let-value="value">
-                    <mat-checkbox color="primary" [checked]="selectAllOnPage[page.page]" (change)="selectAll($event)">
+                    <mat-checkbox color="accent" [checked]="selectAllOnPage[page.page]" (change)="selectAll($event)">
                     </mat-checkbox>
                 </ng-template>
 
                 <ng-template ngx-datatable-cell-template let-value="value" let-isSelected="isSelected"
                     let-onCheckboxChangeFn="onCheckboxChangeFn">
-                    <mat-checkbox color="primary" [checked]="isSelected" (change)="onCheckboxChangeFn($event)">
+                    <mat-checkbox color="accent" [checked]="isSelected" (change)="onCheckboxChangeFn($event)">
                     </mat-checkbox>
                 </ng-template>
             </ngx-datatable-column>
@@ -296,7 +296,7 @@
 <div class="info-card" *ngIf="infoCardOpen === true">
     <div class="info-card-header">
         <div class="title-box">
-            <div style="line-height:10px;">
+            <div fxLayoutAlign="start start">
                 <button *ngIf="infocardVehicle.dtcStatus.toLowerCase() !== 'pending' && infocardVehicle.dtcStatus.toLowerCase() !== 'failed' && infocardVehicle.dtcStatus.toLowerCase() !== 'clear'" 
                         class="dtc-button reset-dtc-button" title="Reset" style="cursor: default;">
                     <img src="assets/img/icon/reset-white.svg" alt="Reset" style="width: 22px;">
@@ -322,13 +322,13 @@
                 (click)="closePopup()"></span>
         </div>
         <div class="update-details">
-            <div style="width: 50%">
+            <div style="width: 80%">
                 <span>Last Updated:</span>
                 <br>
                 <!-- <span>{{infocardVehicle.last_package.status_on | timeZonePipe}}</span> -->
                 <span>{{convertTimestampToDate(infocardVehicle.lastTimestamp)}}</span>
             </div>
-            <div style="width: 50%; font-weight: 500;; text-align: end;">
+            <div fxLayoutAlign="end end" style="width: 20%; font-weight: 500;; text-align: end;">
                 <span class="icon-location" (click)="navigateToMaps(infocardVehicle, true)" title="location"
                     style="font-size: 22px; cursor: pointer; color: #1A237E;"></span>
             </div>
