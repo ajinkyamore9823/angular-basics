@@ -37,7 +37,7 @@
                 <span style="font-weight: 500; color: #546271;">Last Updated:</span>
                 <br>
                 <!-- <span>{{infocardVehicle.last_package.status_on | timeZonePipe}}</span> -->
-                <span>{{infocardVehicle.packet_received_time | timeZonePipe}}</span>
+                <span>{{infocardVehicle.packetReceivedTime | timeZonePipe}}</span>
             </div>
             <div style="width: 50%;">
                 <span style="font-weight: 500; color: #546271;">Ignition:</span>
@@ -86,13 +86,13 @@
                 <div fxFlex="50%">
                     <span class="version-title">Odometer</span>
                     <p class="version-details-popup">
-                        {{infocardVehicle.odometer}} kms
+                        {{infocardVehicle.odometer ? infocardVehicle.odometer + ' kms' : '-'}}
                     </p>
                 </div>
                 <div fxFlex="50%">
                     <span class="version-title">Vehicle Speed</span>
                     <p class="version-details-popup">
-                        {{infocardVehicle.speed}} kmph
+                        {{infocardVehicle.velocity ? infocardVehicle.velocity + ' kmph' : '-'}}
                     </p>
                 </div>
             </div>

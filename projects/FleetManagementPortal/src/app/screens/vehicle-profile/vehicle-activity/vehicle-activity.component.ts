@@ -152,7 +152,7 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
     this.map.events.add('ready', () => {
       if (this.map.layers.getLayerById('liveVehicleSymbol')) {
         this.map.layers.remove('liveVehicleSymbol');
-      }
+      } 
       if (this.dataSource) {
         this.dataSource.clear();
       }
