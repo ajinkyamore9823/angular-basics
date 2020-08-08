@@ -318,9 +318,10 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
       const vehicleIds = JSON.stringify([vehicleId.toString()]);
       const regNos = JSON.stringify([registrationNumber.toString()]);
       const vinNos = JSON.stringify([row.vin.toString()]);
+      const isActive = JSON.stringify([row.isActive]);
       // this.router.navigate(['screens/remote-diagnostic/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos } });
       const url = this.router.serializeUrl(this.router.createUrlTree(['screens/remote-diagnostic/vehicle-tracking'],
-                  { queryParams: { vehicleIds, regNos, vinNos } }));
+                  { queryParams: { vehicleIds, regNos, vinNos, isActive } }));
       const baseUrl = window.location.href.replace(this.router.url, '');
       window.open(baseUrl + url, '_blank');
     } else {
@@ -338,18 +339,21 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     const selectedVehicleIds = [];
     const selectedVehicleRegNos = [];
     const selectedVehicleVinNos = [];
+    const selectedIsActiveStatus = [];
     this.selected.forEach((element) => {
       if (element.registrationNo !== null) {
         selectedVehicleIds.push(element.vehicleId.toString());
         selectedVehicleRegNos.push(element.registrationNo.toString());
         selectedVehicleVinNos.push(element.vin.toString());
+        selectedIsActiveStatus.push(element.isActive);
       }
     });
     if (selectedVehicleRegNos.length !== 0) {
       const vehicleIds = JSON.stringify(selectedVehicleIds);
       const regNos = JSON.stringify(selectedVehicleRegNos);
       const vinNos = JSON.stringify(selectedVehicleVinNos);
-      this.router.navigate(['screens/remote-diagnostic/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos } });
+      const isActive = JSON.stringify(selectedIsActiveStatus);
+      this.router.navigate(['screens/remote-diagnostic/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos, isActive } });
     } else {
       this.snackBarService.openSnackBar('Vehicle Registration Numbers not available', 'error');
     }

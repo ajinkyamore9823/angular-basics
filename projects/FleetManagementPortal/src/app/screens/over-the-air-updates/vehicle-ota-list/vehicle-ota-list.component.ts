@@ -414,7 +414,9 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
       const vehicleIds = JSON.stringify([vehicle.vehicle_id.toString()]);
       const regNos = JSON.stringify([vehicle.registration_no.toString()]);
       const vinNos = JSON.stringify([vehicle.vin.toString()]);
-      this.router.navigate(['screens/ota-updates/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos } });
+      const isActive = JSON.stringify([vehicle.isActive]);
+
+      this.router.navigate(['screens/ota-updates/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos, isActive } });
     } else {
       this.snackBarService.openSnackBar('Vehicle Registration Number not available', 'error');
     }
