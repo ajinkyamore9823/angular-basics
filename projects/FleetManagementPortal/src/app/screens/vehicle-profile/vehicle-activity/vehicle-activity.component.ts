@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
 import { AccordionConfig } from 'ngx-bootstrap/accordion';
 import * as Atlas from 'azure-maps-control';
 import { CryptoServiceService, ErrorHandlingService, TimeZoneService } from 'common-lib';
@@ -144,7 +144,7 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
     this.map.events.add('ready', () => {
       if (this.map.layers.getLayerById('liveVehicleSymbol')) {
         this.map.layers.remove('liveVehicleSymbol');
-      }
+      } 
       if (this.dataSource) {
         this.dataSource.clear();
       }
@@ -251,8 +251,18 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
   log(event: boolean, activity: any) {
     if (event === true) {
       console.log(activity);
-      this.plotRoute(activity.courseInfo.routeGeometry, activity.status.toLocaleLowerCase());
+      this.plotRoute(activity.courseInfo.routeGeometry, activity.status.toLowerCase());
       this.setExpandedTripDetails(activity);
+
+      if (activity.status.toLowerCase() !== 'live') {
+        if (this.interval) {
+          clearInterval(this.interval);
+        }
+        if (this.trackingApiSubscription) {
+          this.trackingApiSubscription.unsubscribe();
+        }
+      }
+
     }
   }
 
@@ -261,11 +271,11 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
   }
 
   showLiveTracking() {
-    this.getTrackingResponse().subscribe(response => {
+    this.trackingApiSubscription = this.getTrackingResponse().subscribe(response => {
       // console.log('tracking response', response);
       this.trackingResponse = response[0];
-      const longitude = JSON.parse(this.trackingResponse.location).longitude;
-      const latitude = JSON.parse(this.trackingResponse.location).latitude;
+      const longitude = Number(JSON.parse(this.trackingResponse.location).longitude);
+      const latitude = Number(JSON.parse(this.trackingResponse.location).latitude);
 
       this.lng = longitude;
       this.lat = latitude;
@@ -321,8 +331,8 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
         // console.log('tracking response', this.trackingResponse);
         let index = 0;
 
-        const longitude = JSON.parse(this.trackingResponse.location).longitude;
-        const latitude = JSON.parse(this.trackingResponse.location).latitude;
+        const longitude = Number(JSON.parse(this.trackingResponse.location).longitude);
+        const latitude = Number(JSON.parse(this.trackingResponse.location).latitude);
 
         this.i = 0;
         const numDeltas = 100;
@@ -338,6 +348,7 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
   moveMarker() {
     this.lat += this.deltaLat;
     this.lng += this.deltaLng;
+    console.log('lng, lat ' + this.lng + ' ' + this.lat);
     this.liveVehicle.setCoordinates([this.lng, this.lat]);
 
     if (this.i !== 100) {
@@ -407,12 +418,20 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
     return 'calc(' + distanceCoveredInPercent + '% - 12px)';
   }
 
+  @HostListener('window:beforeunload')
   ngOnDestroy() {
     if (this.vehicleSubscription) {
       this.vehicleSubscription.unsubscribe();
     }
     if (this.vehicleActivitySubscription) {
       this.vehicleActivitySubscription.unsubscribe();
+    }
+
+    if (this.interval) {
+      clearInterval(this.interval);
+    }
+    if (this.trackingApiSubscription) {
+      this.trackingApiSubscription.unsubscribe();
     }
   }
 }
