@@ -305,20 +305,23 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   navigateToMaps(row: any, throughPopup?) {
     let registrationNumber;
     let vehicleId;
+    let vehicleStatus;
 
     if (throughPopup) {
       registrationNumber = row.registration_no;
       vehicleId = row.vehicle_id;
+      vehicleStatus = row.vehicleStatus;
     } else {
       registrationNumber = row.registrationNo;
       vehicleId = row.vehicleId;
+      vehicleStatus = row.isActive;
     }
 
     if (registrationNumber !== null) {
       const vehicleIds = JSON.stringify([vehicleId.toString()]);
       const regNos = JSON.stringify([registrationNumber.toString()]);
       const vinNos = JSON.stringify([row.vin.toString()]);
-      const isActive = JSON.stringify([row.isActive]);
+      const isActive = JSON.stringify([vehicleStatus]);
       // this.router.navigate(['screens/remote-diagnostic/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos } });
       const url = this.router.serializeUrl(this.router.createUrlTree(['screens/remote-diagnostic/vehicle-tracking'],
                   { queryParams: { vehicleIds, regNos, vinNos, isActive } }));
