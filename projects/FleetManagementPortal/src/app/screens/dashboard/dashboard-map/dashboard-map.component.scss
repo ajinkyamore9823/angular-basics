@@ -48,15 +48,15 @@
     overflow: hidden;
 }
 
-::ng-deep .popup-content-container {
+:host::ng-deep .popup-content-container {
     // box-shadow: none !important;
     box-shadow: 0 2px 4px 1px rgba(0,0,0,0.4) !important;
 }
-::ng-deep .map-popup {
+:host::ng-deep .map-popup {
   margin: 5px 5px !important;
   width: 225px;
 }
-::ng-deep .map-popup td:first-child {
+:host::ng-deep .map-popup td:first-child {
   padding-right: 15px !important;
 }
 

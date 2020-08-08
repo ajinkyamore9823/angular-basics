@@ -76,7 +76,7 @@
                     </p>
                 </div>
                 <div fxFlex="50%">
-                    <span class="version-title">Maintanance Due</span>
+                    <span class="version-title">Maintenance Due</span>
                     <p class="version-details-popup">
                         {{infocardVehicle.maintenanceDue | timeZonePipe}}
                     </p>
@@ -98,13 +98,13 @@
             </div>
         </mat-expansion-panel>
 
-        <mat-expansion-panel class="expansion-panel-container" [expanded]="true">
+        <mat-expansion-panel class="expansion-panel-container" [expanded]="false">
             <mat-expansion-panel-header class="custom-expansion-panel-header">
                 <mat-panel-title>
                     Alert Details
                 </mat-panel-title>
             </mat-expansion-panel-header>
-            <div style="height: 56px;">No Data Available</div>
+            <div>No Data Available</div>
         </mat-expansion-panel>
     </mat-accordion>
     <div style="flex: 1"></div>

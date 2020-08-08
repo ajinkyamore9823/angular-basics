@@ -192,6 +192,11 @@
     <div style="flex: 1"></div>
     <div class="info-card-footer">
         <div *ngIf="vehicleupdating" style="padding: 12px; background-color: #ffffff; width: 100%; min-height: 257px;">
+
+            <div fxLayout="column" style="color: #6D7986; font-size: 12px;font-style: italic;position: absolute;right: 26px;top: 10px;">
+                <div *ngIf="updateStartDate[infocardVehicle.vehicle_id]">Start {{ updateStartDate[infocardVehicle.vehicle_id] }}</div>
+                <div *ngIf="updateEndDate[infocardVehicle.vehicle_id]">End {{ updateEndDate[infocardVehicle.vehicle_id] }}</div>
+            </div>
             <span style="color: #546271;  font-size: 14px;font-weight: 500;">Software Update Details</span>
             <div class="history-tl-container">
                 <ul class="tl">
