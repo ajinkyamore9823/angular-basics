@@ -89,6 +89,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   activeVehiclesCount: any = 0;
   inactiveVehiclesCount: any = 0;
   offlineVehiclesCount: any = 0;
+  assetInfoData: any;
 
   constructor(
     public router: Router,
@@ -170,6 +171,8 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
       this.vehicleList = response.body;
       this.isLoadingVehicleUpdate = false;
       this.checkUpdateStatus();
+      this.setActiveStatusForAllVehicles();
+
     },
     (error) => {
       console.log('error', error);
@@ -363,8 +366,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
         }
         const index = this.vehicleList.findIndex(x => x.vehicle_id === vehicle.vehicle_id);
         this.popupVehicleIndex = index;
-        console.log('history', this.vehicleList[this.popupVehicleIndex]);
-     
+        this.infocardVehicle.isActive = this.vehicleList[index].isActive;
 
         this.infoCardOpen = true;
       } else {
@@ -429,10 +431,28 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
 
   getVehicleStatesCountFromApi() {
     this.assetSummaryResourceService.getAssetSummaryUsingGET().subscribe((data) => {
+      this.assetInfoData = data;
+      this.setActiveStatusForAllVehicles();
       this.allVehiclesCount = data.length;
       this.offlineVehiclesCount = data.filter(item => item.offline === true).length;
       this.activeVehiclesCount = data.filter(item => item.vehicleInfo.isActive === true).length;
       this.inactiveVehiclesCount = data.filter(item => item.vehicleInfo.isActive === false).length;
+    });
+  }
+
+  setActiveStatusForAllVehicles() {
+    this.vehicleList.forEach((vehicle) => {
+      if (this.assetInfoData) {
+        const tempData = this.assetInfoData.filter(item => item.assetId === vehicle.vehicle_id);
+        if (tempData) {
+          vehicle.isActive = tempData[0].vehicleInfo.isActive;
+        } else {
+          vehicle.isActive = true;
+        }
+      } else {
+        vehicle.isActive = true;
+      }
+
     });
   }
 

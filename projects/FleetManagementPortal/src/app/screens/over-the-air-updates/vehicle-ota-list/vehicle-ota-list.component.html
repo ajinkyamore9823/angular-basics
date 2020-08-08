@@ -95,13 +95,15 @@
     <div class="grid-container row" style="margin: 0" *ngIf="!isLoadingVehicleUpdate">
         <div class=" col-sm-6 col-md-4 col-xl-3 col-12" style="padding:0; max-width: 370px;" *ngFor="let vehicle of vehicleList">
 
-                <div class="vehicle-card"  (click)="updateInfo(vehicle)">
+                <div class="vehicle-card" (click)="updateInfo(vehicle)" 
+                [ngStyle] = "{'border-bottom': vehicle.isActive ? '8px solid #4EAF86;' : '8px solid #FDBC26;'}">
                         <!-- <mat-progress-spinner class="example-margin" [color]="primary" mode="determinate" [value]="10">
                         </mat-progress-spinner> -->
                         <div class="icon-container">
                             <img src="assets/img/icon/car2.png" alt="car-image" style="width: 100%;" />
                         </div>
-                        <span class="card-text">{{vehicle.registration_no}}</span>
+                        <span class="card-text">{{vehicle.registration_no}}
+                        </span>
                         <div class="message-container">
                             <button *ngIf="vehicle.update_status===initialStatus && !isLoading[vehicle.vehicle_id]"
                                 class="update-button" mat-flat-button color="primary"
@@ -139,7 +141,12 @@
     <div class="info-card-header">
         <div class="title-box">
             <div style="line-height:10px;">
-                <span id="vehRegNo">Vehicle No. {{infocardVehicle.registration_no}}</span>
+                <span id="vehRegNo">Vehicle No. {{infocardVehicle.registration_no}}
+                    <div style="font-size: 12px;">
+                        <span [ngClass]="{'dot-active': infocardVehicle.isActive, 'dot-inactive': !infocardVehicle.isActive}" style="width: 7px;height: 7px;"></span> 
+                        {{infocardVehicle.isActive ? 'Active' : 'Inactive'}}
+                    </div>  
+                </span>
                 <!-- <br> 
                 <div style="width: 6px; height: 6px; border-radius: 50%; background-color: #4EAF86;"></div><span style="font-size:12px">Active</span> 
   -->
