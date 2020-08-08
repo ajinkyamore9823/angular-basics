@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { SnackBarService, CryptoServiceService, SignalRService } from 'common-lib';
+import { SnackBarService, CryptoServiceService, SignalRService, TimeZoneService } from 'common-lib';
 import { VehiclesUpdateDataService, TriggerUpdateServiceForVehicleService, StatusUpdateDTO, CurrentStatusOfUpdateForVehicleService, CheckPackageUpdateServiceForVehicleService, PackageUpdateListServiceForVehicleService, AssetSummaryResourceService } from 'api-lib';
 import { Router } from '@angular/router';
 import { TypeaheadMatch } from 'ngx-bootstrap/typeahead/typeahead-match.class';
@@ -90,6 +90,8 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   inactiveVehiclesCount: any = 0;
   offlineVehiclesCount: any = 0;
   assetInfoData: any;
+  updateStartDate = {};
+  updateEndDate = {};
 
   constructor(
     public router: Router,
@@ -99,7 +101,8 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     private triggerUpdateServiceForVehicleService: TriggerUpdateServiceForVehicleService,
     private currentStatusOfUpdateForVehicleService: CurrentStatusOfUpdateForVehicleService,
     private packageUpdateListServiceForVehicleService: PackageUpdateListServiceForVehicleService,
-    private cryptoService: CryptoServiceService, public signalRService: SignalRService
+    private cryptoService: CryptoServiceService, public signalRService: SignalRService,
+    private timeZoneService: TimeZoneService
   ) {
     this.otaStatusCheckInterval = cryptoService.decryptData(localStorage.getItem('config')).otaStatusCheckInterval;
    }
@@ -250,6 +253,16 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
           this.vehicleupdating = true;
         }
 
+        response.status_history.forEach(element => {
+          if (element.update_status === 'UPDATE_INITIATED') {
+            this.updateStartDate[vehicle.vehicle_id] = this.timeZoneService.UTCtoLocalTimeZoneCustomFormatString(element.status_on,
+              'dd.MM.yyyy, hh:mm a');
+          }
+          if (this.successStates.includes(element.update_status) || this.failedStates.includes(element.update_status)) {
+            this.updateEndDate[vehicle.vehicle_id] = this.timeZoneService.UTCtoLocalTimeZoneCustomFormatString(element.status_on,
+              'dd.MM.yyyy, hh:mm a');
+          }
+        });
       },
       (error) => {
         console.log(error);
@@ -305,13 +318,24 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
       this.vehicleList[index].update_status = data.update_status;
       this.vehicleList[index].ui_message = data.status_history[data.status_history.length - 1].ui_message;
 
+      data.status_history.forEach(element => {
+        if (element.update_status === 'UPDATE_INITIATED') {
+          this.updateStartDate[data.vehicle_id] =
+          this.timeZoneService.UTCtoLocalTimeZoneOTAFormatStringFromSeconds(element.status_on.seconds);
+        }
+        if (this.successStates.includes(element.update_status) || this.failedStates.includes(element.update_status)) {
+          this.updateEndDate[data.vehicle_id] =
+          this.timeZoneService.UTCtoLocalTimeZoneOTAFormatStringFromSeconds(element.status_on.seconds);
+        }
+      });
+
       if (this.infoCardOpen === true && this.vehicleList[this.popupVehicleIndex].update_status === this.initialStatus) {
         this.vehicleupdating = false;
       } else {
         this.vehicleupdating = true;
       }
 
-      if (this.vehicleList[this.popupVehicleIndex].update_status === this.successStates) {
+      if (this.successStates.includes(this.vehicleList[this.popupVehicleIndex].update_status)) {
         this.updateVersions(index);
       }
 

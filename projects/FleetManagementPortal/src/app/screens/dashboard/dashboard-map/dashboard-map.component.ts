@@ -328,7 +328,7 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
         } else {
           maintenanceDate = '-';
         }
-        const time = vehicle[0].trackingInfo.receivedTime.split('T');
+        const time = vehicle[0].trackingInfo.receivedTime.split(' ');
         const formattedTime = this.timeZoneService.UTCtoLocalTimeZoneCustomString(time[0] + ' ' + time[1]);
         let activeStatus;
         let vehicleType = '-';

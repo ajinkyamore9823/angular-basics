@@ -59,7 +59,11 @@ h4 img {
    padding:0 10px; 
 }
 
-::ng-deep {
+:host::ng-deep {
+  .popup-content-container {
+    border-radius: 0;
+    box-shadow: none;
+  }
   .accordion-group-container {
     position: relative;
   }
