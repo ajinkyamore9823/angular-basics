@@ -340,6 +340,7 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
         } else {
           activeStatus = '<span class="dot-inactive" style="margin-top:6px; width:6px; height:6px;"></span>';
         }
+        const speed = vehicle[0].trackingInfo.speed ? vehicle[0].trackingInfo.speed + ' kmph' : '-';
         content = '<div class="map-popup">' +
         '<div style="display:inline-flex;">' + activeStatus +
         '<div style="color: #172A3F;font-size: 12px;font-weight: 500;letter-spacing: 0; margin-left:5px;"><b>'
@@ -362,7 +363,7 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
         '  <tr class="table-row">' +
         '    <td style="color: #172A3F;font-size: 11px;font-weight: 500;letter-spacing: 0;">' +
         '    	<b>Average Speed</b>' +
-        '    	<br>' + vehicle[0].trackingInfo.speed +
+        '    	<br>' + speed +
         '    </td>' +
         '    <td style="color: #172A3F;font-size: 11px;font-weight: 500;letter-spacing: 0;">' +
         '    	<b>Last Updated</b>' +
@@ -395,7 +396,8 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
             '</div> <br>' +
             '<div style="color:red;">' +
             '<div style="display:flex; flex-direction:row; font-size: 12px; line-height: 18px;">' +
-            '<span class="icon-alert" style="font-size: 30px; margin-right: 5px; margin-top: 3px;"></span>' +
+            /* '<span class="icon-alert" style="font-size: 30px; margin-right: 5px; margin-top: 3px;"></span>' + */ 
+            '<span style="width: 40px;"></span>' +
             '<span style="white-space: normal;"><b>' + vehicle[0].dtcInfo[1].troubleCode + '</b> <br>' +
             vehicle[0].dtcInfo[1].description + '</span>' +
             '</div>' +
