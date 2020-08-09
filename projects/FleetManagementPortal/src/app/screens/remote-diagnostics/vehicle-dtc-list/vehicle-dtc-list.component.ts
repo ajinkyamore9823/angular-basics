@@ -356,7 +356,11 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
       const regNos = JSON.stringify(selectedVehicleRegNos);
       const vinNos = JSON.stringify(selectedVehicleVinNos);
       const isActive = JSON.stringify(selectedIsActiveStatus);
-      this.router.navigate(['screens/remote-diagnostic/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos, isActive } });
+      // this.router.navigate(['screens/remote-diagnostic/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos, isActive } });
+      const url = this.router.serializeUrl(this.router.createUrlTree(['screens/remote-diagnostic/vehicle-tracking'],
+                  { queryParams: { vehicleIds, regNos, vinNos, isActive } }));
+      const baseUrl = window.location.href.replace(this.router.url, '');
+      window.open(baseUrl + url, '_blank');
     } else {
       this.snackBarService.openSnackBar('Vehicle Registration Numbers not available', 'error');
     }

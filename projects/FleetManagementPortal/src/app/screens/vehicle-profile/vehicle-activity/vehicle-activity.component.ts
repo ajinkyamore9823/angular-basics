@@ -504,8 +504,12 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
     this.expandedTripDetails['distanceRemainingInPercent'] = 100 - this.expandedTripDetails['distanceCoveredInPercent'];
   }
 
-  calculateLeft(distanceCoveredInPercent) {
-    return 'calc(' + distanceCoveredInPercent + '% - 12px)';
+  calculateLeft(distanceCoveredInPercent, extraPadding?: number) {
+    if (extraPadding === undefined) {
+      return 'calc(' + distanceCoveredInPercent + '% - 12px)';
+    } else {
+      return 'calc(' + distanceCoveredInPercent + '% - ' + extraPadding + 'px)';
+    }
   }
 
   @HostListener('window:beforeunload')
