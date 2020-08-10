@@ -362,6 +362,8 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
             response.last_package = {status_on: ''};
           }
           this.infocardVehicle = response;
+          this.infocardVehicle.isActive = this.vehicleList[index].isActive;
+
         }
       }
     });

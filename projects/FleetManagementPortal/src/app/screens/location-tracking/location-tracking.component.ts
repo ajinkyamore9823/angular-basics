@@ -246,12 +246,12 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
       }
       count++;
     });
-    this.map.events.add('mouseover', symbolLayer, (e) => {
+    /* this.map.events.add('mouseover', symbolLayer, (e) => {
       this.markerHovered(e);
     });
     this.map.events.add('mouseleave', symbolLayer, () => {
       this.hidePopup();
-    });
+    }); */
     this.map.events.add('click', symbolLayer, (e) => {
       this.openVehicleInfoCard(e);
       // this.markerHovered(e);
