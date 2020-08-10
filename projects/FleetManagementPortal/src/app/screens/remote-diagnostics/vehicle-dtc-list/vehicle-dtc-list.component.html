@@ -357,7 +357,7 @@
     </mat-accordion> -->
     <!-- <div style="flex: 1"></div> -->
 
-    <div fxLayout="row" style="padding:12px;background-color: #FFFFFF;margin-top: 2px;" *ngIf="isUpdateAvailable">
+    <div fxLayout="row" style="padding:12px;background-color: #FFFFFF;margin-top: 5px;" *ngIf="isUpdateAvailable">
         <div fxFlex="70%">Update required to resolve Fault</div>
         <div fxFlex="30%">
             <button *ngIf="!isUpdateInitiated[infocardVehicle['vehicle_id']]" class="update-button-info-card" mat-flat-button color="primary" (click)="updatePackage(infocardVehicle)"

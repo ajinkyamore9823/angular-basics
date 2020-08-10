@@ -54,7 +54,7 @@
                         <div [ngStyle]="{'width': expandedTripDetails['distanceCoveredInPercent'] + '%'}"  style="border-bottom: 2px dashed #DE350B;top: 30px;position: absolute;"></div>
                         <img [ngStyle]="{'left': calculateLeft(expandedTripDetails['distanceCoveredInPercent']) }" src="assets/img/icon/destination_failed.svg" alt="asset" style="position: absolute;top: 8px; width: 24px;" />
                         <img src="assets/img/icon/destination_end.svg" alt="asset" style="position: absolute;top: 6px;right: -15px;width: 28px;" />
-                        <div [ngStyle]="{'left': calculateLeft(expandedTripDetails['distanceCoveredInPercent'], 20) }" style="position: absolute;top: 47px;font-size: 12px;">
+                        <div [ngStyle]="{'left': calculateLeft(expandedTripDetails['distanceCoveredInPercent'], 35) }" style="position: absolute;top: 47px;font-size: 12px;text-align: center;">
                             Trip end
                             <div style="text-align: center; color: #727375;">{{ expandedTripDetails['endTime'] }}</div>
                         </div>
