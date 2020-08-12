@@ -3,7 +3,7 @@ import * as Atlas from 'azure-maps-control';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
   TrackingService, VehicleIdFromDeviceId, MaintenanceForecastResourceService,
-  VehicleStateControllerService, MutipleVehicleDTO
+  VehicleStateControllerService, MutipleVehicleDTO, TelemetryResourceService
 } from 'api-lib';
 import { of, Subscription } from 'rxjs';
 import { TimeZoneService, CryptoServiceService } from 'common-lib';
@@ -44,15 +44,18 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
   infocardVehicle: any = {};
   vehicleVinNumbers: any;
   carOwnerName: any;
-  vehicleTypes: any;
+  isActiveStatus: any;
+  connectionStatus = [];
+  ignitionStatus = [];
 
   constructor(private activatedRoute: ActivatedRoute, public router: Router, private cryptoService: CryptoServiceService,
-    private trackingService: TrackingService, private timeZoneService: TimeZoneService,
-    private vehicleStateControllerService: VehicleStateControllerService,
-    private maintenanceForecastResourceService: MaintenanceForecastResourceService) {
-    this.mapKey = cryptoService.decryptData(localStorage.getItem('config')).mapKey;
-    this.mapCenter = cryptoService.decryptData(localStorage.getItem('config')).mapCenter;
-    this.trackingApiInterval = cryptoService.decryptData(localStorage.getItem('config')).trackingApiInterval;
+              private trackingService: TrackingService, private timeZoneService: TimeZoneService,
+              private vehicleStateControllerService: VehicleStateControllerService,
+              private telemetryResourceService: TelemetryResourceService,
+              private maintenanceForecastResourceService: MaintenanceForecastResourceService) {
+      this.mapKey = cryptoService.decryptData(localStorage.getItem('config')).mapKey;
+      this.mapCenter = cryptoService.decryptData(localStorage.getItem('config')).mapCenter;
+      this.trackingApiInterval = cryptoService.decryptData(localStorage.getItem('config')).trackingApiInterval;
   }
 
   ngOnInit() {
@@ -66,8 +69,10 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
       this.vehicleRegNumbers = JSON.parse(this.vehicleRegNumbers);
       this.vehicleVinNumbers = params.vinNos;
       this.vehicleVinNumbers = JSON.parse(this.vehicleVinNumbers);
-      this.vehicleTypes = params.vehicleTypes;
-      this.vehicleTypes = JSON.parse(this.vehicleTypes);
+      this.isActiveStatus = params.isActive;
+      this.isActiveStatus = JSON.parse(this.isActiveStatus);
+
+      this.fetchVehicleStatus();
     });
     // this.lat = 21.1451;
     // this.lng = 79.0881;
@@ -125,7 +130,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
     this.getTrackingResponse().subscribe(response => {
       console.log('response', response);
       this.trackingResponse = response;
-
+      console.log('tracking response', this.trackingResponse);
       this.marker = [];
       this.noOfVehicles = response.length;
 
@@ -139,11 +144,11 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
       this.map.sources.add(dataSource);
       let index = 0;
       response.forEach((vehicle) => {
-        // const longitude = JSON.parse(vehicle.location_coordinates).longitude;
-        // const latitude = JSON.parse(vehicle.location_coordinates).latitude;
+        const longitude = Number(JSON.parse(vehicle.location).longitude);
+        const latitude = Number(JSON.parse(vehicle.location).latitude);
 
-        const longitude = vehicle.location_coordinates.longitude;
-        const latitude = vehicle.location_coordinates.latitude;
+        // const longitude = vehicle.location_coordinates.longitude;
+        // const latitude = vehicle.location_coordinates.latitude;
 
         this.lng.push(longitude);
         this.lat.push(latitude);
@@ -165,8 +170,13 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
           filter: ['has', 'point_count'] //Only rendered data points which have a point_count property, which clusters do.
         });
 
+        let iconImage = 'blue-vehicle-icon';
+        if (this.connectionStatus[index] === "offline") {
+          iconImage = 'gray-vehicle-icon';
+        }
         let point = new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Point([longitude, latitude]), {
-          id: index
+          id: index,
+          icon: iconImage
         }));
         this.point.push(point);
         // Add the symbol to the data source.
@@ -174,8 +184,8 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
 
         let symbolLayer = new Atlas.layer.SymbolLayer(dataSource, null, {
           iconOptions: {
-            image: 'blue-vehicle-icon',
-            rotation: vehicle.heading,
+            image: ['get', 'icon'],
+            // rotation: vehicle.heading,
             anchor: 'center',
             ignorePlacement: true,
             // For smoother animation, allow symbol to overlap all other symbols on the map.
@@ -213,30 +223,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
         this.popupControl(symbolLayer, index);
 
         index++;
-        /* const marker = new Atlas.HtmlMarker({
-          htmlContent: '<image src="assets/img/icon/truck-icon-blue.png" style="width:20px; transform: rotate(' + vehicle.heading + 'deg);"/>',
-          color: 'Purple',
-          text: '2',
-          offset: [0, 0],
-          position: [longitude, latitude],
-          popup: new Atlas.Popup({
-            content: popup,
-            pixelOffset: [0, -30]
-          }),
-          filter: ['!', ['has', 'point_count']] //Filter out clustered points from this layer.
-        });
 
-        this.marker.push(marker);
-
-        // Create a HTML marker and add it to the map.
-        this.map.markers.add(marker); */
-        /*
-              this.map.events.add('mouseover', marker, () => {
-                marker.togglePopup();
-              });
-              this.map.events.add('mouseleave', marker, () => {
-                marker.togglePopup();
-              }); */
       });
     });
 
@@ -259,12 +246,12 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
       }
       count++;
     });
-    this.map.events.add('mouseover', symbolLayer, (e) => {
+    /* this.map.events.add('mouseover', symbolLayer, (e) => {
       this.markerHovered(e);
     });
     this.map.events.add('mouseleave', symbolLayer, () => {
       this.hidePopup();
-    });
+    }); */
     this.map.events.add('click', symbolLayer, (e) => {
       this.openVehicleInfoCard(e);
       // this.markerHovered(e);
@@ -286,22 +273,17 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
         let index = 0;
         this.trackingResponse.forEach(vehicle => {
 
-          // const longitude = JSON.parse(vehicle.location_coordinates).longitude;
-          // const latitude = JSON.parse(vehicle.location_coordinates).latitude;
+          const longitude = Number(JSON.parse(vehicle.location).longitude);
+          const latitude = Number(JSON.parse(vehicle.location).latitude);
 
-          const longitude = vehicle.location_coordinates.longitude;
-          const latitude = vehicle.location_coordinates.latitude;
+          // const longitude = vehicle.location_coordinates.longitude;
+          // const latitude = vehicle.location_coordinates.latitude;
           // console.log('longitude ' + longitude + ', latitude ' + latitude);
 
           this.i[index] = 0;
-          let numDeltas = 100;
+          const numDeltas = 100;
           this.deltaLat[index] = (latitude - this.lat[index]) / numDeltas;
           this.deltaLng[index] = (longitude - this.lng[index]) / numDeltas;
-
-          /*         this.lat = lat;
-                  this.lng = lng; */
-
-          // atlas.animations.setCoordinates(this.point[index], [longitude, latitude], { duration: 5000, easing: 'easeInElastic', autoPlay: true });
 
           this.moveMarker(index);
           index++;
@@ -324,8 +306,15 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
    * @returns  observable with tracking response
    */
   getTrackingResponse() {
-    const payload: VehicleIdFromDeviceId = { vehicle_ids: this.selectedVehicleIds };
-    return this.trackingService.getLiveLatitudelongitudeOfTheDevice_1(payload);
+    // const payload: VehicleIdFromDeviceId = { vehicle_ids: this.selectedVehicleIds };
+    // return this.trackingService.getLiveLatitudelongitudeOfTheDevice_1(payload);
+    const vehicleIds = [];
+    this.selectedVehicleIds.forEach(selectedVehicleId => {
+      vehicleIds.push(Number(selectedVehicleId));
+    });
+    const payload: Array<number> = vehicleIds;
+    return this.telemetryResourceService.trackUsingPOST(payload);
+
     // return of([{
     //   created_by: null,
     //   created_on: null,
@@ -497,12 +486,6 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
     this.point[index].setCoordinates([this.lng[index], this.lat[index]]);
 
 
-    /* this.marker[index].setOptions({
-      htmlContent: '<image src="assets/img/icon/truck-icon-blue.png" style="width:20px; transform: rotate(' + this.trackingResponse[index].heading + 'deg);"/>',
-      position: [this.lng[index], this.lat[index]]
-    }); */
-
-
     if (this.i[index] !== 100) {
       this.i[index]++;
       setTimeout(() => {
@@ -519,35 +502,66 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
   openVehicleInfoCard(e) {
     const index = e.shapes[0].getProperties().id;
     this.infocardVehicle = this.trackingResponse[index];
+    this.infocardVehicle.odometer = JSON.parse(this.infocardVehicle.parameters).deviceParam.odometer;
+    this.infocardVehicle.is_active = this.isActiveStatus[index];
 
-    this.getVehicleMaintenanceDataByVehicleIds([this.infocardVehicle['vehicle_id']]).then((response) => {
+    this.getVehicleMaintenanceDataByVehicleIds([this.infocardVehicle.assetId]).then((response) => {
       this.infocardVehicle['regNo'] = this.vehicleRegNumbers[index];
       this.infocardVehicle['vinNo'] = this.vehicleVinNumbers[index];
-      this.infocardVehicle['vehicleType'] = this.vehicleTypes[index];
       this.infocardVehicle['maintenanceDue'] = response;
       this.infocardVehicle['ignitionStatus'] = '-';
+
+      if (this.ignitionStatus[index] === 'ignition_on') {
+        this.infocardVehicle['ignitionStatus'] = 'On';
+      } else if (this.ignitionStatus[index] === 'ignition_off') {
+        this.infocardVehicle['ignitionStatus'] = 'Off';
+      } else {
+        this.infocardVehicle['ignitionStatus'] = '-';
+      }
+
       this.infoCardOpen = true;
       let reqParam: MutipleVehicleDTO;
       reqParam = {
-        vehicleID: [this.infocardVehicle['vehicle_id']]
+        vehicleID: [this.infocardVehicle.assetId]
       };
-      this.vehicleStateControllerService.getVehiclePoolByVehicleIdUsingPOST(reqParam).subscribe(response => {
-        if (response[0]) {
-          if (response[0].ignitionStatus === 'ignition_on') {
-            this.infocardVehicle['ignitionStatus'] = 'On';
-          } else {
-            this.infocardVehicle['ignitionStatus'] = 'Off';
-          }
-        }
-      },
-        error => {
+      // this.vehicleStateControllerService.getVehiclePoolByVehicleIdUsingPOST(reqParam).subscribe(response => {
+      //   if (response[0]) {
+      //     if (response[0].ignitionStatus === 'ignition_on') {
+      //       this.infocardVehicle['ignitionStatus'] = 'On';
+      //     } else {
+      //       this.infocardVehicle['ignitionStatus'] = 'Off';
+      //     }
+      //   }
+      // },
+      //   error => {
 
-        });
+      //   });
 
 
       this.infoCardOpen = true;
     });
 
+  }
+
+  fetchVehicleStatus() {
+    let reqParam: MutipleVehicleDTO;
+    reqParam = {
+      vehicleID: this.selectedVehicleIds
+    };
+    this.vehicleStateControllerService.getVehiclePoolByVehicleIdUsingPOST(reqParam).subscribe(response => {
+      console.log('sstasd', response);
+      response.forEach((data) => {
+        const index = this.selectedVehicleIds.findIndex(item => Number(item) === data.vehicleID);
+        // console.log('veh id', data.vehicleID);
+        // console.log('index', index);
+        this.connectionStatus[index] = data.connectionStatus;
+        this.ignitionStatus[index] = data.ignitionStatus;
+      });
+
+    },
+      error => {
+
+      });
   }
 
   /**
@@ -559,18 +573,30 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
       if (!this.popup.isOpen()) {
         let content;
         // let marker = e.target;
-        let marker = e;
+        const marker = e;
 
-        let index = e.shapes[0].getProperties().id;
+        const index = e.shapes[0].getProperties().id;
 
-        // const longitude = JSON.parse(this.trackingResponse[index].location_coordinates).longitude;
-        // const latitude = JSON.parse(this.trackingResponse[index].location_coordinates).latitude;
+        console.log('popup open', index);
 
-        const longitude = this.trackingResponse[index].location_coordinates.longitude;
-        const latitude = this.trackingResponse[index].location_coordinates.latitude;
+        const longitude = Number(JSON.parse(this.trackingResponse[index].location).longitude);
+        const latitude = Number(JSON.parse(this.trackingResponse[index].location).latitude);
 
-        const time = this.trackingResponse[index].packet_generated_time.split('T');
+        // const longitude = this.trackingResponse[index].location_coordinates.longitude;
+        // const latitude = this.trackingResponse[index].location_coordinates.latitude;
+
+        const time = this.trackingResponse[index].packetGeneratedTime.split('T');
         const formattedTime = this.timeZoneService.UTCtoLocalTimeZoneCustomString(time[0] + ' ' + time[1]);
+        const speed = this.trackingResponse[index].velocity ? this.trackingResponse[index].velocity + ' kmph' : '-';
+        let ignitionStatus;
+        if (this.ignitionStatus[index] === 'ignition_on') {
+          ignitionStatus = 'On';
+        } else if (this.ignitionStatus[index] === 'ignition_off') {
+          ignitionStatus = 'Off';
+        } else {
+          ignitionStatus = '-';
+        }
+        const connectionStatus = this.connectionStatus[index] ? this.connectionStatus[index] : '-';
         content = '<table class="map-popup">' +
           '  <tr>' +
           '    <td><b>Vehicle No.:</b></td>' +
@@ -578,11 +604,11 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
           '  </tr>' +
           '  <tr>' +
           '    <td><b>Status:</b></td>' +
-          '    <td>Online</td>' +
+          '    <td>' + connectionStatus + '</td>' +
           '  </tr>' +
           '  <tr>' +
           '    <td><b>Ignition:</b></td>' +
-          '    <td>On</td>' +
+          '    <td>' + ignitionStatus + '</td>' +
           '  </tr>' +
           '  <tr>' +
           '    <td><b>Car Owner:</b></td>' +
@@ -590,7 +616,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
           '  </tr>' +
           '  <tr>' +
           '    <td><b>Speed:</b></td>' +
-          '    <td>' + this.trackingResponse[index].speed + '</td>' +
+          '    <td>' + speed + '</td>' +
           '  </tr>' +
           '  <tr>' +
           '    <td><b>Location:</b></td>' +
@@ -598,7 +624,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
           '  </tr>' +
           '  <tr>' +
           '    <td><b>Device ID:</b></td>' +
-          '    <td>' + this.trackingResponse[index].device_id + '</td>' +
+          '    <td>' + this.trackingResponse[index].deviceId + '</td>' +
           '  </tr>' +
           '  <tr>' +
           '    <td><b>Packet Time:</b></td>' +
@@ -696,7 +722,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
     });
   }
 
-  navigateToVehicleProfile(vehicleId, vehicleType, vinNo, regNo) {
-    this.router.navigate(['screens/device-management/vehicle-profile/'], { queryParams: { vehicleId, vehicleType, vinNo, regNo } });
+  navigateToVehicleProfile(vehicleId) {
+    this.router.navigate(['screens/device-management/vehicle-profile/'], { queryParams: { vehicleId } });
   }
 }

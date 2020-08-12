@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild, OnDestroy, ElementRef, AfterViewChecked } from '@angular/core';
 import { ColumnMode, SelectionType, DatatableComponent } from '@swimlane/ngx-datatable';
-import { DtcControllerService, VehiclesDTO, ResetDtcDto, TriggerUpdateServiceForVehicleService, CurrentStatusOfUpdateForVehicleService, VehiclesUpdateDataService } from 'api-lib';
+import { DtcControllerService, VehiclesDTO, ResetDtcDto, TriggerUpdateServiceForVehicleService, CurrentStatusOfUpdateForVehicleService, VehiclesUpdateDataService, AssetSummaryResourceService } from 'api-lib';
 import { Subscription } from 'rxjs';
 import { ErrorHandlingService, SnackBarService, TimeZoneService, Page, CryptoServiceService, SignalRService } from 'common-lib';
 import { Router } from '@angular/router';
@@ -107,6 +107,9 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   isUpdateInitiated = {};
   updateStartDate = {};
   updateEndDate = {};
+  allVehiclesCount: any = 0;
+  faultVehiclesCount: any = 0;
+  maintenanceVehiclesCount: any = 0;
 
   /**
    * Triggered resize event to fill the empty space on right side of table. i.e. resize table to take available space on sidebar toggle.
@@ -123,6 +126,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   constructor(private dtcControllerService: DtcControllerService, public snackBarService: SnackBarService,
               private triggerUpdateServiceForVehicleService: TriggerUpdateServiceForVehicleService, public signalRService: SignalRService,
               private currentStatusOfUpdateForVehicleService: CurrentStatusOfUpdateForVehicleService,
+              private assetSummaryResourceService: AssetSummaryResourceService,
               private cryptoService: CryptoServiceService, private vehiclesUpdateDataService: VehiclesUpdateDataService,
               private timeZoneService: TimeZoneService, private errorHandlingService: ErrorHandlingService, private router: Router) {
     // initialized page parameters to some default values
@@ -144,6 +148,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
 
     this.signalRService.startConnection();
     this.signalRService.addTransferChartDataListener();
+    this.getVehicleStatesCount();
   }
   /**
    * Pages event captured from lib-custom-paginater from common library
@@ -300,26 +305,26 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   navigateToMaps(row: any, throughPopup?) {
     let registrationNumber;
     let vehicleId;
-    let vehicleType;
+    let vehicleStatus;
 
     if (throughPopup) {
       registrationNumber = row.registration_no;
       vehicleId = row.vehicle_id;
-      vehicleType = row.vehicle_type;
+      vehicleStatus = row.vehicleStatus;
     } else {
       registrationNumber = row.registrationNo;
       vehicleId = row.vehicleId;
-      vehicleType = row.tblVehicleType.vehicleType;
+      vehicleStatus = row.isActive;
     }
 
     if (registrationNumber !== null) {
       const vehicleIds = JSON.stringify([vehicleId.toString()]);
       const regNos = JSON.stringify([registrationNumber.toString()]);
       const vinNos = JSON.stringify([row.vin.toString()]);
-      const vehicleTypes = JSON.stringify([vehicleType.toString()]);
+      const isActive = JSON.stringify([vehicleStatus]);
       // this.router.navigate(['screens/remote-diagnostic/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos } });
       const url = this.router.serializeUrl(this.router.createUrlTree(['screens/remote-diagnostic/vehicle-tracking'],
-                  { queryParams: { vehicleIds, regNos, vinNos, vehicleTypes } }));
+                  { queryParams: { vehicleIds, regNos, vinNos, isActive } }));
       const baseUrl = window.location.href.replace(this.router.url, '');
       window.open(baseUrl + url, '_blank');
     } else {
@@ -337,21 +342,25 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     const selectedVehicleIds = [];
     const selectedVehicleRegNos = [];
     const selectedVehicleVinNos = [];
-    const selectedVehicleTypes = [];
+    const selectedIsActiveStatus = [];
     this.selected.forEach((element) => {
       if (element.registrationNo !== null) {
         selectedVehicleIds.push(element.vehicleId.toString());
         selectedVehicleRegNos.push(element.registrationNo.toString());
         selectedVehicleVinNos.push(element.vin.toString());
-        selectedVehicleTypes.push(element.tblVehicleType.vehicleType.toString());
+        selectedIsActiveStatus.push(element.isActive);
       }
     });
     if (selectedVehicleRegNos.length !== 0) {
       const vehicleIds = JSON.stringify(selectedVehicleIds);
       const regNos = JSON.stringify(selectedVehicleRegNos);
       const vinNos = JSON.stringify(selectedVehicleVinNos);
-      const vehicleTypes = JSON.stringify(selectedVehicleTypes);
-      this.router.navigate(['screens/remote-diagnostic/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos, vehicleTypes } });
+      const isActive = JSON.stringify(selectedIsActiveStatus);
+      // this.router.navigate(['screens/remote-diagnostic/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos, isActive } });
+      const url = this.router.serializeUrl(this.router.createUrlTree(['screens/remote-diagnostic/vehicle-tracking'],
+                  { queryParams: { vehicleIds, regNos, vinNos, isActive } }));
+      const baseUrl = window.location.href.replace(this.router.url, '');
+      window.open(baseUrl + url, '_blank');
     } else {
       this.snackBarService.openSnackBar('Vehicle Registration Numbers not available', 'error');
     }
@@ -820,5 +829,22 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
         this.timeZoneService.UTCtoLocalTimeZoneOTAFormatStringFromSeconds(element.status_on.seconds);
       }
     });
+  }
+
+  getVehicleStatesCount() {
+    this.getVehicleStatesCountFromApi();
+
+    const vehicleStatesCount = this.cryptoService.decryptData(localStorage.getItem('vehicleStatesCount'));
+    this.allVehiclesCount = vehicleStatesCount.allVehicleCount;
+    this.faultVehiclesCount = vehicleStatesCount.faultsCount;
+    this.maintenanceVehiclesCount = vehicleStatesCount.maintenanceCount;
+
+  }
+  getVehicleStatesCountFromApi() {
+    this.assetSummaryResourceService.getAssetSummaryUsingGET().subscribe((data) => {
+      this.allVehiclesCount = data.length;
+      this.maintenanceVehiclesCount = data.filter(item => item.warning === true).length;
+      this.faultVehiclesCount = data.filter(item => item.faults === true).length;
+      });
   }
 }

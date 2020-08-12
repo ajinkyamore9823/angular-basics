@@ -42,8 +42,10 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
   apiSubscription: any;
   interval: NodeJS.Timer;
   mapRefreshInterval: any;
+  activeVehicleCount: any;
+  inactiveVehicleCount: any;
 
-  constructor(private cryptoService: CryptoServiceService, private vehicleResourceService: VehicleResourceService, 
+  constructor(private cryptoService: CryptoServiceService, private vehicleResourceService: VehicleResourceService,
               private timeZoneService: TimeZoneService,
               private trackingService: TrackingService, private assetSummaryResourceService: AssetSummaryResourceService) {
     this.mapKey = cryptoService.decryptData(localStorage.getItem('config')).mapKey;
@@ -76,6 +78,7 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
       keyboardInteraction: true,
       showFeedbackLink: false,
       autoResize: true,
+      // style: 'grayscale_light',
       authOptions: {
         authType: Atlas.AuthenticationType.subscriptionKey,
         subscriptionKey: this.mapKey
@@ -150,7 +153,7 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
         // Create a bubble layer for rendering clustered data points.
         const clusterBubbleLayer = new Atlas.layer.BubbleLayer(dataSource, 'cluster-bubble', {
           radius: 20,
-          color: 'purple',
+          color: '#23036A',
           strokeWidth: 0,
           filter: ['has', 'point_count'] // Only rendered data points which have a point_count property, which clusters do.
         });
@@ -287,6 +290,23 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
     this.warningVehicleCount = data.filter(item => item.warning === true).length;
     this.faultsVehicleCount = data.filter(item => item.faults === true).length;
     this.offlineVehicleCount = data.filter(item => item.offline === true).length;
+    this.activeVehicleCount = data.filter(item => item.vehicleInfo.isActive === true).length;
+    this.inactiveVehicleCount = data.filter(item => item.vehicleInfo.isActive === false).length;
+
+    this.setCountsInLocalStorage();
+  }
+
+  setCountsInLocalStorage() {
+    const countsObject = {
+      allVehicleCount: this.totalVehicleCount,
+      healthyCount: this.healthyVehicleCount,
+      maintenanceCount: this.warningVehicleCount,
+      faultsCount: this.faultsVehicleCount,
+      offlineCount: this.offlineVehicleCount,
+      activeCount: this.activeVehicleCount,
+      inactiveCount: this.inactiveVehicleCount
+    };
+    localStorage.setItem('vehicleStatesCount', this.cryptoService.encryptData(countsObject));
   }
 
   /**
@@ -308,7 +328,7 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
         } else {
           maintenanceDate = '-';
         }
-        const time = vehicle[0].trackingInfo.receivedTime.split('T');
+        const time = vehicle[0].trackingInfo.receivedTime.split(' ');
         const formattedTime = this.timeZoneService.UTCtoLocalTimeZoneCustomString(time[0] + ' ' + time[1]);
         let activeStatus;
         let vehicleType = '-';
@@ -320,6 +340,7 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
         } else {
           activeStatus = '<span class="dot-inactive" style="margin-top:6px; width:6px; height:6px;"></span>';
         }
+        const speed = vehicle[0].trackingInfo.speed ? vehicle[0].trackingInfo.speed + ' kmph' : '-';
         content = '<div class="map-popup">' +
         '<div style="display:inline-flex;">' + activeStatus +
         '<div style="color: #172A3F;font-size: 12px;font-weight: 500;letter-spacing: 0; margin-left:5px;"><b>'
@@ -342,7 +363,7 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
         '  <tr class="table-row">' +
         '    <td style="color: #172A3F;font-size: 11px;font-weight: 500;letter-spacing: 0;">' +
         '    	<b>Average Speed</b>' +
-        '    	<br>' + vehicle[0].trackingInfo.speed +
+        '    	<br>' + speed +
         '    </td>' +
         '    <td style="color: #172A3F;font-size: 11px;font-weight: 500;letter-spacing: 0;">' +
         '    	<b>Last Updated</b>' +
@@ -375,7 +396,8 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
             '</div> <br>' +
             '<div style="color:red;">' +
             '<div style="display:flex; flex-direction:row; font-size: 12px; line-height: 18px;">' +
-            '<span class="icon-alert" style="font-size: 30px; margin-right: 5px; margin-top: 3px;"></span>' +
+            /* '<span class="icon-alert" style="font-size: 30px; margin-right: 5px; margin-top: 3px;"></span>' + */ 
+            '<span style="width: 40px;"></span>' +
             '<span style="white-space: normal;"><b>' + vehicle[0].dtcInfo[1].troubleCode + '</b> <br>' +
             vehicle[0].dtcInfo[1].description + '</span>' +
             '</div>' +
@@ -407,7 +429,9 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
    * Hides popup
    */
   hidePopup() {
-    this.popup.close();
+    if (this.popup) {
+      this.popup.close();
+    }
   }
 
   closeFilterPopup() {

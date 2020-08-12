@@ -7,7 +7,7 @@
             <div class="legend-icon legend-icon-vehicles"></div>
             <div class="legend legend-text ">
                 VEHICLES
-                <div><strong>0</strong></div>
+                <div><strong>{{allVehiclesCount}}</strong></div>
             </div>
         </div>
 
@@ -16,7 +16,7 @@
             <div class="legend-icon legend-icon-active"></div>
             <div class="legend legend-text ">
                 ACTIVE
-                <div><strong>0</strong></div>
+                <div><strong>{{activeVehiclesCount}}</strong></div>
             </div>
         </div>
 
@@ -25,7 +25,7 @@
             <div class="legend-icon legend-icon-inactive"></div>
             <div class="legend legend-text ">
                 INACTIVE
-                <div><strong>0</strong></div>
+                <div><strong>{{inactiveVehiclesCount}}</strong></div>
             </div>
         </div>
         <div fxLayout="row" fxLayoutAlign=" flex-start center" fxFlex.lt-sm="100%" fxFlex.lt-md="33.4%"
@@ -33,7 +33,7 @@
             <div class="legend-icon legend-icon-offline"></div>
             <div class="legend legend-text ">
                 OFFLINE
-                <div><strong>0</strong></div>
+                <div><strong>{{offlineVehiclesCount}}</strong></div>
             </div>
         </div>
 
@@ -95,13 +95,15 @@
     <div class="grid-container row" style="margin: 0" *ngIf="!isLoadingVehicleUpdate">
         <div class=" col-sm-6 col-md-4 col-xl-3 col-12" style="padding:0; max-width: 370px;" *ngFor="let vehicle of vehicleList">
 
-                <div class="vehicle-card"  (click)="updateInfo(vehicle)">
+                <div class="vehicle-card" (click)="updateInfo(vehicle)" 
+                [ngStyle] = "{'border-bottom': vehicle.isActive ? '8px solid #4EAF86;' : '8px solid #FDBC26;'}">
                         <!-- <mat-progress-spinner class="example-margin" [color]="primary" mode="determinate" [value]="10">
                         </mat-progress-spinner> -->
                         <div class="icon-container">
                             <img src="assets/img/icon/car2.png" alt="car-image" style="width: 100%;" />
                         </div>
-                        <span class="card-text">{{vehicle.registration_no}}</span>
+                        <span class="card-text">{{vehicle.registration_no}}
+                        </span>
                         <div class="message-container">
                             <button *ngIf="vehicle.update_status===initialStatus && !isLoading[vehicle.vehicle_id]"
                                 class="update-button" mat-flat-button color="primary"
@@ -120,11 +122,11 @@
                         <div class="version-details">
                             <div style="width: 52%; display: flex; flex-direction: column;">
                                 <span>Current Version</span>
-                                <span>{{vehicle.current_version ? vehicle.current_version : 'N/A'}}</span>
+                                <span>{{vehicle.current_version ? vehicle.current_version : '-'}}</span>
                             </div>
                             <div style="width: 48%; display: flex; flex-direction: column;">
                                 <span>Available Version</span>
-                                <span>{{vehicle.available_version ? vehicle.available_version : 'N/A'}}</span>
+                                <span>{{vehicle.available_version ? vehicle.available_version : '-'}}</span>
                             </div>
                         </div>
                     </div>
@@ -139,21 +141,26 @@
     <div class="info-card-header">
         <div class="title-box">
             <div style="line-height:10px;">
-                <span id="vehRegNo">Vehicle No. {{infocardVehicle.registration_no}}</span>
+                <span id="vehRegNo">Vehicle No. {{infocardVehicle.registration_no}}
+                    <div style="font-size: 12px;">
+                        <span [ngClass]="{'dot-active': infocardVehicle.isActive, 'dot-inactive': !infocardVehicle.isActive}" style="width: 7px;height: 7px;"></span> 
+                        {{infocardVehicle.isActive ? 'Active' : 'Inactive'}}
+                    </div>  
+                </span>
                 <!-- <br> 
                 <div style="width: 6px; height: 6px; border-radius: 50%; background-color: #4EAF86;"></div><span style="font-size:12px">Active</span> 
   -->
             </div>
-            <span class="icon-cross" style="color: #DE350B; font-size: 12px; cursor: pointer; z-index: 1;"
+            <span class="icon-cross" style="color: #DE350B; font-size: 14px; cursor: pointer; z-index: 1;"
                 (click)="closePopup()"></span>
         </div>
         <div class="update-details">
-            <div style="width: 50%">
+            <div style="width: 80%">
                 <span>Last Updated:</span>
                 <br>
                 <span>{{infocardVehicle.last_package.status_on | timeZonePipe}}</span>
             </div>
-            <div style="width: 50%; font-weight: 500;; text-align: end;">
+            <div fxLayoutAlign="end end" style="width: 20%; font-weight: 500;; text-align: end;">
                 <span class="icon-location" (click)="navigateToMaps(infocardVehicle)" title="location"
                     style="font-size: 22px; cursor: pointer; color: #1A237E;"></span>
             </div>
@@ -185,6 +192,11 @@
     <div style="flex: 1"></div>
     <div class="info-card-footer">
         <div *ngIf="vehicleupdating" style="padding: 12px; background-color: #ffffff; width: 100%; min-height: 257px;">
+
+            <div fxLayout="column" style="color: #6D7986; font-size: 12px;font-style: italic;position: absolute;right: 26px;top: 10px;">
+                <div *ngIf="updateStartDate[infocardVehicle.vehicle_id]">Start {{ updateStartDate[infocardVehicle.vehicle_id] }}</div>
+                <div *ngIf="updateEndDate[infocardVehicle.vehicle_id]">End {{ updateEndDate[infocardVehicle.vehicle_id] }}</div>
+            </div>
             <span style="color: #546271;  font-size: 14px;font-weight: 500;">Software Update Details</span>
             <div class="history-tl-container">
                 <ul class="tl">
@@ -215,7 +227,7 @@
             </div>
             <div style="width: 50%; display: flex; justify-content: center; align-items: center;">
                 <button id="button-white" class="update-button-info-card" mat-flat-button color="primary"
-                    (click)="navigateToVehicleProfile(infocardVehicle.vehicle_id, infocardVehicle.vehicle_type, infocardVehicle.vin, infocardVehicle.registration_no)" [disabled]="'false'">
+                    (click)="navigateToVehicleProfile(infocardVehicle.vehicle_id)" [disabled]="'false'">
                     More Details
                 </button>
             </div>

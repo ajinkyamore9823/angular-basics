@@ -3,12 +3,14 @@
     flex-direction: column;
 
     padding: 10px;
-    margin-left: 20px;
+    margin-left: 12px;
     background-color: #ffffff;
     min-height: 300px;
     height: 505px;
     //width: 35%;
     width: 385px;
+
+    box-shadow: 1px 2px 4px 0 rgba(0,0,0,0.2);
 }
 .map-container {
   height: 505px;
@@ -74,9 +76,10 @@
     flex-wrap: wrap;
 
     margin-top: 15px;
+    align-content: flex-start;
 
     overflow-y: auto;
-    max-height: 150px;
+    height: 150px;
 
 }
 .legend-options {
@@ -88,6 +91,7 @@
 
     border: 1px solid #EAEDEF;
     border-radius: 4px 4px 0 0;
+    box-shadow: 0 2px 3px 0 rgba(83,83,83,0.29);
 
     margin-right: 0px;
     margin-bottom: 0px;

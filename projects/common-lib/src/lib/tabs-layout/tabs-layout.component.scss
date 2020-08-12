@@ -18,14 +18,14 @@
 }
 
 .mat-tab-nav-bar-top-margin{
-    margin-top: 20px;
+    margin-top: 10px;
 }
 
 :host::ng-deep .user-management-tab .mat-tab-link-active,
 :host::ng-deep .user-management-tab .mat-tab-label-active,
 :host::ng-deep .user-management-tab .mat-tab-link-active:hover {
     height: 40px;
-    width: 240px;
+    // width: 240px;
     // border-radius: 4px 4px 0 0;
     background-color: #23036A;
     // box-shadow: 0 2px 4px 0 #BBBBBB;
@@ -38,7 +38,8 @@
 :host::ng-deep .user-management-tab .mat-tab-link,
 :host::ng-deep .user-management-tab .mat-tab-label {
     height: 40px !important;
-    width: 240px !important;
+    min-width: auto !important;
+    // width: 240px !important;
     font-size: 14px;
     // font-weight: bold;
 }
