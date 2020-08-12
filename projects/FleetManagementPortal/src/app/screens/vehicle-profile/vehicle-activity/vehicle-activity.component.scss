@@ -41,6 +41,10 @@
   height: 100%;
   width: 100%;;
 }
+// Removing map border on hover
+.atlas-map {
+  overflow: hidden;
+}
 
 h4 {
   width: 100%; 
@@ -55,7 +59,11 @@ h4 img {
    padding:0 10px; 
 }
 
-::ng-deep {
+:host::ng-deep {
+  .popup-content-container {
+    border-radius: 0;
+    box-shadow: none;
+  }
   .accordion-group-container {
     position: relative;
   }
