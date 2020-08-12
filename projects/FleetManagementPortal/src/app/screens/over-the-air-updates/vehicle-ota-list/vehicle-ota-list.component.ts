@@ -335,7 +335,8 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
         this.vehicleupdating = true;
       }
 
-      if (this.successStates.includes(this.vehicleList[this.popupVehicleIndex].update_status)) {
+      if (this.vehicleList[this.popupVehicleIndex] &&
+         (this.successStates.includes(this.vehicleList[this.popupVehicleIndex].update_status))) {
         this.updateVersions(index);
       }
 
