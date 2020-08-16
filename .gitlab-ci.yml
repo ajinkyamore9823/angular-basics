@@ -38,8 +38,8 @@ deploy:
   dependencies:
     - build
   script: 
-    - az storage blob delete-batch -s "\$web" --connection-string $AZURE_STORAGE_CONNECTION_STRING
-    - az storage blob upload-batch -d "\$web" -s dist/FleetManagementPortal/ --connection-string $AZURE_STORAGE_CONNECTION_STRING
+    - az storage blob delete-batch -s "\$web" --connection-string $R1_AZURE_STORAGE_CONNECTION_STRING
+    - az storage blob upload-batch -d "\$web" -s dist/FleetManagementPortal/ --connection-string $R1_AZURE_STORAGE_CONNECTION_STRING
   only:
     - dev
     - master
