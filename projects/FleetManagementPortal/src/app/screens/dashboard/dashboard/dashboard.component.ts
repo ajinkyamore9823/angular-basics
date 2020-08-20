@@ -329,7 +329,6 @@ export class DashboardComponent implements OnInit {
     loadDayView(dateSelected, monthChange ?) {
       this.selectedDate = dateSelected;
       this.getForecastData(dateSelected, dateSelected, monthChange).then((response) => {
-
         if (!monthChange) {
           this.currentMonth = this.monthFocused + 1;
           if (this.currentMonth < 10) {
