@@ -766,6 +766,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
       vin: vehicle.vin
     };
     this.triggerUpdateServiceForVehicleService.changeUpdateStatus(body).subscribe((response: any) => {
+      this.isFirstExpansionPanelOpened = true;
       this.updateInProgress[vehicle.vehicle_id] = true;
       this.isUpdateInitiated[vehicle.vehicle_id] = false;
     },
