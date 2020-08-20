@@ -463,10 +463,12 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   getVehicleStatesCount() {
     this.getVehicleStatesCountFromApi();
     const vehicleStatesCount = this.cryptoService.decryptData(localStorage.getItem('vehicleStatesCount'));
-    this.allVehiclesCount = vehicleStatesCount.allVehicleCount;
-    this.activeVehiclesCount = vehicleStatesCount.activeCount;
-    this.inactiveVehiclesCount = vehicleStatesCount.inactiveCount;
-    this.offlineVehiclesCount = vehicleStatesCount.offlineCount;
+    if (vehicleStatesCount) {
+      this.allVehiclesCount = vehicleStatesCount.allVehicleCount;
+      this.activeVehiclesCount = vehicleStatesCount.activeCount;
+      this.inactiveVehiclesCount = vehicleStatesCount.inactiveCount;
+      this.offlineVehiclesCount = vehicleStatesCount.offlineCount;
+    }
   }
 
   getVehicleStatesCountFromApi() {

@@ -267,9 +267,11 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
   getVehicleStatesCount() {
     this.getVehicleStatesCountFromApi();
     const vehicleStatesCount = this.cryptoService.decryptData(localStorage.getItem('vehicleStatesCount'));
-    this.activeVehiclesCount = vehicleStatesCount.activeCount;
-    this.inactiveVehiclesCount = vehicleStatesCount.inactiveCount;
-    this.offlineVehiclesCount = vehicleStatesCount.offlineCount;
+    if (vehicleStatesCount) {
+      this.activeVehiclesCount = vehicleStatesCount.activeCount;
+      this.inactiveVehiclesCount = vehicleStatesCount.inactiveCount;
+      this.offlineVehiclesCount = vehicleStatesCount.offlineCount;
+    }
   }
 
   getVehicleStatesCountFromApi() {
