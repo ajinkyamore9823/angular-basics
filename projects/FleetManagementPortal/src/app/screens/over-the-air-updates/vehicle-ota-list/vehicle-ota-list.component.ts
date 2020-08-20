@@ -486,7 +486,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     this.vehicleList.forEach((vehicle) => {
       if (this.assetInfoData) {
         const tempData = this.assetInfoData.filter(item => item.assetId === vehicle.vehicle_id);
-        if (tempData) {
+        if (tempData[0]) {
           vehicle.isActive = tempData[0].vehicleInfo.isActive;
         } else {
           vehicle.isActive = true;
