@@ -9,6 +9,7 @@ import { VehicleOtaListComponent } from './vehicle-ota-list/vehicle-ota-list.com
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { BaseLayoutComponent } from './base-layout/base-layout.component';
 import { TypeaheadModule } from 'ngx-bootstrap/typeahead';
+import { AccordionModule } from 'ngx-bootstrap/accordion';
 
 @NgModule({
   declarations: [BaseLayoutComponent, VehicleOtaListComponent],
@@ -20,7 +21,9 @@ import { TypeaheadModule } from 'ngx-bootstrap/typeahead';
     CommonLibModule,
     ReactiveFormsModule,
     FormsModule,
-    TypeaheadModule.forRoot()
+    TypeaheadModule.forRoot(),
+    AccordionModule.forRoot(),
+
   ]
 })
 export class OverTheAirUpdatesModule { }

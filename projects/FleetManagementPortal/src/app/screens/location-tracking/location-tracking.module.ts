@@ -5,7 +5,7 @@ import { LocationTrackingRoutingModule } from './location-tracking-routing.modul
 import { AngularResizedEventModule } from 'angular-resize-event';
 import { SharedMaterialLibModule } from 'shared-material-lib';
 import { CommonLibModule } from 'common-lib';
-
+import { AccordionModule } from 'ngx-bootstrap/accordion';
 
 @NgModule({
   declarations: [LocationTrackingComponent],
@@ -14,7 +14,8 @@ import { CommonLibModule } from 'common-lib';
     LocationTrackingRoutingModule,
     AngularResizedEventModule,
     SharedMaterialLibModule,
-    CommonLibModule
+    CommonLibModule,
+    AccordionModule.forRoot(),
   ]
 })
 export class LocationTrackingModule { }
