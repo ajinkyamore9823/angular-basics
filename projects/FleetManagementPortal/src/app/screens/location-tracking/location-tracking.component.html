@@ -46,8 +46,11 @@
             </div>
         </div>
     </div>
-    <mat-accordion multi>
-        <mat-expansion-panel class="expansion-panel-container"  [expanded]="true">
+    <!-- <mat-accordion multi style="height: calc(100% - 160px);">
+        <mat-expansion-panel class="expansion-panel-container"  [expanded]="true" 
+        (opened)="isFirstExpansionPanelOpened = true" (closed)="isFirstExpansionPanelOpened = false"
+        [ngClass]="{'expansion-panel-1': isFirstExpansionPanelOpened}"
+        >
             <mat-expansion-panel-header class="custom-expansion-panel-header">
                 <mat-panel-title>
                     Vehicle Details
@@ -98,18 +101,97 @@
             </div>
         </mat-expansion-panel>
 
-        <mat-expansion-panel class="expansion-panel-container" [expanded]="false">
+        <mat-expansion-panel class="expansion-panel-container" [expanded]="true"
+        (opened)="isSecondExpansionPanelOpened = true" (closed)="isSecondExpansionPanelOpened = false"
+        [ngClass]="{'expansion-panel-2-short': isSecondExpansionPanelOpened && isFirstExpansionPanelOpened,
+                    'expansion-panel-2-long': isSecondExpansionPanelOpened && !isFirstExpansionPanelOpened }"
+        >
             <mat-expansion-panel-header class="custom-expansion-panel-header">
                 <mat-panel-title>
                     Alert Details
                 </mat-panel-title>
             </mat-expansion-panel-header>
             <div>No Data Available</div>
+            <div>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</div>
         </mat-expansion-panel>
-    </mat-accordion>
-    <div style="flex: 1"></div>
+    </mat-accordion> -->
+
+    <accordion style="height: calc(100% - 160px);">
+        <accordion-group (isOpenChange)="$event ? isFirstExpansionPanelOpened = true : isFirstExpansionPanelOpened = false "
+        [ngClass]="{'expansion-panel-1': isFirstExpansionPanelOpened}"
+        [isOpen]="true"
+        >
+            <div accordion-heading>
+                <div fxLayout="row" fxLayoutAlign="space-between center">
+                    Vehicle Details
+                    <span class="icon-arrowup" *ngIf="isFirstExpansionPanelOpened"></span>
+                    <span class="icon-arrowdown" *ngIf="!isFirstExpansionPanelOpened"></span>
+                </div>
+            </div>
+            <div fxLayout="row">
+                <div fxFlex="50%">
+                    <span class="version-title">Car Owner</span>
+                    <p class="version-details-popup">
+                        {{carOwnerName}}
+                    </p>
+                </div>
+                <div fxFlex="50%">
+                    <span class="version-title">Driver Identity</span>
+                    <p class="version-details-popup">
+                        N/A
+                    </p>
+                </div>
+            </div>
+            <div fxLayout="row">
+                <div fxFlex="50%">
+                    <span class="version-title">Vehicle Identity</span>
+                    <p class="version-details-popup">
+                        {{infocardVehicle.vinNo}}
+                    </p>
+                </div>
+                <div fxFlex="50%">
+                    <span class="version-title">Maintenance Due</span>
+                    <p class="version-details-popup">
+                        {{infocardVehicle.maintenanceDue | timeZonePipe}}
+                    </p>
+                </div>
+            </div>
+            <div fxLayout="row">
+                <div fxFlex="50%">
+                    <span class="version-title">Odometer</span>
+                    <p class="version-details-popup">
+                        {{infocardVehicle.odometer ? infocardVehicle.odometer + ' kms' : '-'}}
+                    </p>
+                </div>
+                <div fxFlex="50%">
+                    <span class="version-title">Vehicle Speed</span>
+                    <p class="version-details-popup">
+                        {{infocardVehicle.velocity ? infocardVehicle.velocity + ' kmph' : '-'}}
+                    </p>
+                </div>
+            </div>
+        </accordion-group>
+
+        <accordion-group (isOpenChange)="$event ? isSecondExpansionPanelOpened = true : isSecondExpansionPanelOpened = false"
+        [ngClass]="{'expansion-panel-2-short': isSecondExpansionPanelOpened && isFirstExpansionPanelOpened,
+        'expansion-panel-2-long': isSecondExpansionPanelOpened && !isFirstExpansionPanelOpened }"
+        [isOpen]="true"
+        >
+            <div accordion-heading>
+                <div fxLayout="row" fxLayoutAlign="space-between center">
+                    Alert Details
+                    <span class="icon-arrowup" *ngIf="isSecondExpansionPanelOpened"></span>
+                    <span class="icon-arrowdown" *ngIf="!isSecondExpansionPanelOpened"></span>
+                </div>
+            </div>
+            <div>No Data Available</div>
+            <!-- <div>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</div> -->
+        </accordion-group>
+    </accordion>
+
+    <!-- <div style="flex: 1"></div> -->
     <div class="info-card-footer">
-        <div style="margin-top: 15px; margin-bottom: 14px; text-align: right; margin-right: 15px;">
+        <div style="margin-top: 10px; text-align: right; margin-right: 15px;">
             <button id="button-white" class="update-button-info-card" mat-flat-button color="primary"
                 (click)="navigateToVehicleProfile(infocardVehicle.assetId)" [disabled]="'false'">
                 More Details

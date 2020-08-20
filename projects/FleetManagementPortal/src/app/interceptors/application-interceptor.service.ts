@@ -72,7 +72,7 @@ export class ApplicationInterceptor implements HttpInterceptor {
 
   error401Handler(Error401Count: number, next: HttpHandler, request: HttpRequest<any>, error: HttpErrorResponse): 
                   Observable<HttpEvent<any>> {
-    // if (Error401Count <= 1) {
+    if (Error401Count <= 5) {
       return this.authService.getAccessTokenByRefreshToken(this.authService.authTokens.refreshToken).pipe(catchError((err) => {
         this.error401Count = 0;
         this.router.navigate(['auth/login'], { state: { errorMessage: 'Session Expired'}});
@@ -93,17 +93,17 @@ export class ApplicationInterceptor implements HttpInterceptor {
             { headers: request.headers.set('Authorization', `Bearer ${accessToken}`) }
           )).pipe(catchError(this.handleError(next, request)));
         }));
-    // } else {
-    //   this.error401Count = 0;
-    //   this.router.navigate(['auth/login'], { state: { errorMessage: 'Session Expired'}});
-    //   this.authService.currentAuthState = {
-    //     isLoggedIn: false, userId: null, email: null, lastname: null,
-    //     firstname: null, role: null, fleetOperatorId: null
-    //   };
-    //   this.authService.authTokens = {};
-    //   this.localStorageService.removeItem('authTokens');
-    //   this.localStorageService.removeItem('userData');
-    //   return throwError(error);
-    // }
+    } else {
+      this.error401Count = 0;
+      this.router.navigate(['auth/login'], { state: { errorMessage: 'Session Expired'}});
+      this.authService.currentAuthState = {
+        isLoggedIn: false, userId: null, email: null, lastname: null,
+        firstname: null, role: null, fleetOperatorId: null
+      };
+      this.authService.authTokens = {};
+      this.localStorageService.removeItem('authTokens');
+      this.localStorageService.removeItem('userData');
+      return throwError(error);
+    }
   }
 }

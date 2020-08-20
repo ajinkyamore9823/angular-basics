@@ -166,21 +166,17 @@
             </div>
         </div>
     </div>
-    <mat-accordion>
+    <!-- <mat-accordion>
         <mat-expansion-panel class="expansion-panel-container" (opened)="panelOpenState = true"
             (closed)="panelOpenState = false" [expanded]="!vehicleupdating">
             <mat-expansion-panel-header class="custom-expansion-panel-header">
                 <mat-panel-title>
                     Software Details
                 </mat-panel-title>
-                <!-- <mat-panel-description>
-                </mat-panel-description> -->
+                
             </mat-expansion-panel-header>
             <div>
-                <span class="version-title">Current Version: {{infocardVehicle.last_package.version}}</span>
-                <p class="version-details-popup">
-                    {{infocardVehicle.last_package.description ? infocardVehicle.last_package.description : 'Description is not Available'}}
-                </p>
+                /p>
 
                 <span class="version-title">Available Version: {{infocardVehicle.update_package.version}}</span>
                 <p class="version-details-popup">
@@ -188,10 +184,75 @@
                 </p>
             </div>
         </mat-expansion-panel>
-    </mat-accordion>
-    <div style="flex: 1"></div>
+    </mat-accordion> -->
+    <accordion style="height: calc(100% - 165px);">
+        <accordion-group 
+        (isOpenChange)="toggleFirstExpansionPanel($event)"
+        [ngClass]="{'expansion-panel-1': isFirstExpansionPanelOpened, 
+                    'expansion-panel-1-default': isFirstExpansionPanelOpened && !vehicleupdating}"
+        [isOpen]= "isFirstExpansionPanelOpened"
+        >
+            <div accordion-heading>
+                <div fxLayout="row" fxLayoutAlign="space-between center">
+                    <div style="color: #546271;  font-size: 15px;font-weight: 500;"> Software Details </div>
+                    <span class="icon-arrowup" *ngIf="isFirstExpansionPanelOpened"></span>
+                    <span class="icon-arrowdown" *ngIf="!isFirstExpansionPanelOpened"></span>
+                </div>                
+            </div>
+            
+            <div>
+                <span class="version-title">Current Version: {{infocardVehicle.last_package.version}}</span>
+                <p class="version-details-popup">
+                {{infocardVehicle.last_package.description ? infocardVehicle.last_package.description : 'Description is not Available'}}
+                </p>
+                
+                <span class="version-title">Available Version: {{infocardVehicle.update_package.version}}</span>
+                <p class="version-details-popup">
+                {{infocardVehicle.update_package.description ? infocardVehicle.update_package.description : 'Description is not Available'}}
+                </p>
+            </div>
+        </accordion-group>
+
+        <accordion-group
+        *ngIf="vehicleupdating"
+        [isOpen]="isSecondExpansionPanelOpened" 
+        (isOpenChange)="toggleSecondExpansionPanel($event)"
+        [ngClass]="{'expansion-panel-2': isSecondExpansionPanelOpened }"
+        >
+            <div accordion-heading>
+                <div fxLayout="row" fxLayoutAlign="space-between center">
+                    <span style="color: #546271;  font-size: 15px;font-weight: 500;">Software Update Details</span>
+                </div>
+            </div>
+            <div style="margin-top: 10px; width: 100%;">
+
+                <div fxLayout="column" style="color: #6D7986; font-size: 12px;font-style: italic;position: absolute;right: 24px;top: 10px;">
+                    <div *ngIf="updateStartDate[infocardVehicle.vehicle_id]">Start {{ updateStartDate[infocardVehicle.vehicle_id] }}</div>
+                    <div *ngIf="updateEndDate[infocardVehicle.vehicle_id]">End {{ updateEndDate[infocardVehicle.vehicle_id] }}</div>
+                </div>
+<!--                 <span style="color: #546271;  font-size: 14px;font-weight: 500;">Software Update Details</span>
+ -->            <div class="history-tl-container">
+                    <ul class="tl">
+                        <li class="tl-item" *ngFor="let status of vehicleList[popupVehicleIndex].status_history">
+    
+                            <div class="item-title" [ngStyle]="{'color': failedStates.includes(status.update_status) ? '#DE350B' : (successStates.includes(status.update_status) ? '#4EAF86' : '#546271')}">{{status.ui_message}}</div>
+                            <div class="item-detail"></div>
+                        </li>
+                     <!--    <li class="tl-item">
+    
+                            <div class="item-title">{{vehicleList[popupVehicleIndex].update_status}}</div>
+                            <div class="item-detail"></div>
+                        </li> -->
+    
+                    </ul>
+    
+                </div>
+            </div>
+        </accordion-group>
+
+    </accordion>
     <div class="info-card-footer">
-        <div *ngIf="vehicleupdating" style="padding: 12px; background-color: #ffffff; width: 100%; min-height: 257px;">
+        <!-- <div *ngIf="vehicleupdating" style="padding: 12px; background-color: #ffffff; width: 100%; min-height: 257px;">
 
             <div fxLayout="column" style="color: #6D7986; font-size: 12px;font-style: italic;position: absolute;right: 26px;top: 10px;">
                 <div *ngIf="updateStartDate[infocardVehicle.vehicle_id]">Start {{ updateStartDate[infocardVehicle.vehicle_id] }}</div>
@@ -205,16 +266,11 @@
                         <div class="item-title" [ngStyle]="{'color': failedStates.includes(status.update_status) ? '#DE350B' : (successStates.includes(status.update_status) ? '#4EAF86' : '#546271')}">{{status.ui_message}}</div>
                         <div class="item-detail"></div>
                     </li>
-                 <!--    <li class="tl-item">
-
-                        <div class="item-title">{{vehicleList[popupVehicleIndex].update_status}}</div>
-                        <div class="item-detail"></div>
-                    </li> -->
 
                 </ul>
 
             </div>
-        </div>
+        </div> -->
         <div class="footer-button-container">
             <div style="width: 50%; display: flex; justify-content: center; align-items: center;">
                 <button *ngIf="!isLoading[infocardVehicle.vehicle_id]" class="update-button-info-card" mat-flat-button color="primary" (click)="updatePackage(infocardVehicle, true)"

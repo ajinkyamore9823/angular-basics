@@ -195,7 +195,7 @@
     top: 93px;
     right: 24px;
     margin-bottom: 10px;
-    overflow-y: auto;
+    // overflow-y: auto;
 
     // background-color: #FFFFFF;
     // box-shadow: 0 0 5px 0 rgba(215,215,215,0.76);
@@ -208,9 +208,9 @@
 
 .info-card-header {
     height: 105px;
-    min-height: 95px;
+    // min-height: 95px;
     width: 100%;
-    padding: 12px;
+    padding: 12px 15px;
     color: #121313;
 
     background-color: #FFFFFF;
@@ -292,7 +292,7 @@
   }
 
 .footer-button-container {
-    height: 80px;
+    height: 60px;
     display: flex;
     flex-direction: row;
 }
@@ -454,3 +454,41 @@ ul.tl li .timestamp{
         padding-top: 6px;
     }
 }
+
+
+// Info card accordian CSS
+.expansion-panel-1 {
+    height: calc(100% - 60px);
+    overflow-y: auto;
+  }
+  .expansion-panel-1-default {
+    height: calc(100% - 10px);
+    overflow-y: auto;
+  }
+  .expansion-panel-2 {
+    height: calc(100% - 61px);
+    overflow-y: auto;
+  }
+  
+  
+  // ngx-bootstrap accordian css overwrite
+  :host::ng-deep .panel {
+    margin-top: 5px;
+    background-color: #FFFFFF;
+  }
+  :host::ng-deep .card {
+    border: none;
+  }
+  :host::ng-deep .card-header {
+    padding-left: 15px;
+    padding-right: 15px;
+    background-color: white;
+    border-bottom: none;
+    color: #121313;
+    font-weight: 500;
+  }
+  :host::ng-deep .card-body {
+    padding-top: 0px;
+    padding-bottom: 0px;
+    padding-left: 15px;
+  }
