@@ -148,11 +148,20 @@ export class AuthenticationService {
    *
    */
   signIn(username: string, password: string, refreshToken?: string): Promise<void> {
-    const loginUserDTO: LoginUserDTO = {
-      login: username,
-      password,
-      tenant_id: this.tenantId
-    };
+    let loginUserDTO: LoginUserDTO;
+    if (username.toLowerCase() === 'admin') {
+      loginUserDTO = {
+        login: username,
+        password,
+        tenant_id: this.tenantId
+      };
+    } else {
+      loginUserDTO = {
+        login: username,
+        password
+      };
+    }
+
     return new Promise((resolve, reject) => {
       this.accountResourceService.userLoginUsingPOST(loginUserDTO).subscribe(tokens => {
         this.authTokens = tokens;

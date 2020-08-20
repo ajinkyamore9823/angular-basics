@@ -12,6 +12,8 @@
     "mapKey": "3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA",
     "webhookEndpoint": "https://otalab.azurewebsites.net/hubs/gridevents",
     "webhookEvent": "gridupdate",
+    "webhookReconnectionTimeoutInSeconds": "300",
+    "webhookReconnectionRetryDelayInSeconds": "5",
     "mapCenter": [79.088, 21.145],
     "trackingApiInterval": 5,
     "otaStatusCheckInterval": 5,
