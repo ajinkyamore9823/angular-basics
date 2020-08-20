@@ -110,6 +110,9 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   allVehiclesCount: any = 0;
   faultVehiclesCount: any = 0;
   maintenanceVehiclesCount: any = 0;
+  isFirstExpansionPanelOpened = true;
+  isSecondExpansionPanelOpened = false;
+  isThirdExpansionPanelOpened = false;
 
   /**
    * Triggered resize event to fill the empty space on right side of table. i.e. resize table to take available space on sidebar toggle.
@@ -736,6 +739,9 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
         this.infocardVehicle['dtcStatus'] = event.row.status.statusData;
         this.infocardVehicle['vehicleStatus'] = this.vehicleDetailsByDTCId[event.row.dtcId]['status'];
         this.infocardVehicle['lastTimestamp'] = event.row.lastTimestamp;
+        if (this.isUpdateAvailable === true) {
+          this.isFirstExpansionPanelOpened = true;
+        }
         this.infoCardOpen = true;
     }
   }
@@ -819,6 +825,12 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   setVehicleUpdateStatusWebhook() {
     this.updateHistory[this.signalRService.data.vehicle_id] = this.signalRService.data.status_history;
 
+    if (this.signalRService.data.update_status !== this.initialStatus) {
+      this.updateInProgress[this.signalRService.data.vehicle_id] = true;
+    } else {
+      this.updateInProgress[this.signalRService.data.vehicle_id] = false;
+    }
+
     this.signalRService.data.status_history.forEach(element => {
       if (element.update_status === 'UPDATE_INITIATED') {
         this.updateStartDate[this.signalRService.data.vehicle_id] =
@@ -846,5 +858,35 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
       this.maintenanceVehiclesCount = data.filter(item => item.warning === true).length;
       this.faultVehiclesCount = data.filter(item => item.faults === true).length;
       });
+  }
+
+  toggleFirstExpansionPanel(event: boolean) {
+    if (event === true) {
+      this.isFirstExpansionPanelOpened = true;
+      this.isSecondExpansionPanelOpened = false;
+      this.isThirdExpansionPanelOpened = false;
+    } else {
+      this.isFirstExpansionPanelOpened = false;
+    }
+  }
+
+  toggleSecondExpansionPanel(event: boolean) {
+    if (event === true) {
+      this.isSecondExpansionPanelOpened = true;
+      this.isFirstExpansionPanelOpened = false;
+      this.isThirdExpansionPanelOpened = false;
+    } else {
+      this.isSecondExpansionPanelOpened = false;
+    }
+  }
+
+  toggleThirdExpansionPanel(event: boolean) {
+    if (event === true) {
+      this.isThirdExpansionPanelOpened = true;
+      this.isFirstExpansionPanelOpened = false;
+      this.isSecondExpansionPanelOpened = false;
+    } else {
+      this.isThirdExpansionPanelOpened = false;
+    }
   }
 }

@@ -152,7 +152,7 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
     this.map.events.add('ready', () => {
       if (this.map.layers.getLayerById('liveVehicleSymbol')) {
         this.map.layers.remove('liveVehicleSymbol');
-      } 
+      }
       if (this.dataSource) {
         this.dataSource.clear();
       }
@@ -454,7 +454,7 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
 
   getConvertedDateTime(dateTime: any) {
     if (dateTime !== null) {
-      return this.timeZoneService.UTCtoLocalTimeZoneCustomFormatString(dateTime, 'dd MMMM hh:mm');
+      return this.timeZoneService.UTCtoLocalTimeZoneCustomFormatString(dateTime, 'dd MMMM HH:mm');
     } else {
       return '';
     }

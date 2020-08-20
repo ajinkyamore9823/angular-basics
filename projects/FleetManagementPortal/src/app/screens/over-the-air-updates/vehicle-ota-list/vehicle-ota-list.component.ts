@@ -92,6 +92,9 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   assetInfoData: any;
   updateStartDate = {};
   updateEndDate = {};
+  isExpansionPanelOpened: boolean;
+  isFirstExpansionPanelOpened: boolean;
+  isSecondExpansionPanelOpened: boolean;
 
   constructor(
     public router: Router,
@@ -207,6 +210,8 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
         const index = this.vehicleList.findIndex(x => x.vehicle_id === vehicle.vehicle_id);
         // this.isLoading[vehicle.vehicle_id] = true;
         // this.getVehicleUpdateStatusWithoutRecursion(index);
+        this.isFirstExpansionPanelOpened = false;
+        this.isSecondExpansionPanelOpened = true;
       } else {
         this.isLoading[vehicle.vehicle_id] = false;
         this.snackBarService.openSnackBar('Unknown Error!', 'error');
@@ -395,6 +400,12 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
         this.popupVehicleIndex = index;
         this.infocardVehicle.isActive = this.vehicleList[index].isActive;
 
+        if (this.vehicleupdating === true) {
+          this.isFirstExpansionPanelOpened = false;
+          this.isSecondExpansionPanelOpened = true;
+        } else {
+          this.isFirstExpansionPanelOpened = true;
+        }
         this.infoCardOpen = true;
       } else {
         this.snackBarService.openSnackBar('No Data Available!', 'error');
@@ -483,6 +494,24 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
       }
 
     });
+  }
+
+  toggleFirstExpansionPanel(event: boolean) {
+    if (event === true) {
+      this.isFirstExpansionPanelOpened = true;
+      this.isSecondExpansionPanelOpened = false;
+    } else {
+      this.isFirstExpansionPanelOpened = false;
+    }
+  }
+
+  toggleSecondExpansionPanel(event: boolean) {
+    if (event === true) {
+      this.isSecondExpansionPanelOpened = true;
+      this.isFirstExpansionPanelOpened = false;
+    } else {
+      this.isSecondExpansionPanelOpened = false;
+    }
   }
 
   ngOnDestroy() {

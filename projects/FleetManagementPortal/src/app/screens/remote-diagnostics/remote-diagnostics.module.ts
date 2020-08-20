@@ -11,6 +11,7 @@ import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { MatProgressButtonsModule } from 'mat-progress-buttons';
 import { BaseLayoutComponent } from './base-layout/base-layout.component';
 import {NgbModule} from '@ng-bootstrap/ng-bootstrap';
+import { AccordionModule } from 'ngx-bootstrap/accordion';
 
 @NgModule({
   declarations: [BaseLayoutComponent, VehicleDtcListComponent, DtcListComponent],
@@ -23,7 +24,8 @@ import {NgbModule} from '@ng-bootstrap/ng-bootstrap';
     CommonLibModule,
     ReactiveFormsModule,
     FormsModule,
-    MatProgressButtonsModule
+    MatProgressButtonsModule,
+    AccordionModule.forRoot()
   ]
 })
 export class RemoteDiagnosticsModule { }
