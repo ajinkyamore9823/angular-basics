@@ -835,10 +835,11 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     this.getVehicleStatesCountFromApi();
 
     const vehicleStatesCount = this.cryptoService.decryptData(localStorage.getItem('vehicleStatesCount'));
-    this.allVehiclesCount = vehicleStatesCount.allVehicleCount;
-    this.faultVehiclesCount = vehicleStatesCount.faultsCount;
-    this.maintenanceVehiclesCount = vehicleStatesCount.maintenanceCount;
-
+    if (vehicleStatesCount) {
+      this.allVehiclesCount = vehicleStatesCount.allVehicleCount;
+      this.faultVehiclesCount = vehicleStatesCount.faultsCount;
+      this.maintenanceVehiclesCount = vehicleStatesCount.maintenanceCount;
+    }
   }
   getVehicleStatesCountFromApi() {
     this.assetSummaryResourceService.getAssetSummaryUsingGET().subscribe((data) => {
