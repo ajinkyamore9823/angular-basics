@@ -204,17 +204,20 @@ export class DashboardComponent implements OnInit {
       this.getForecastData(this.changeToDateString(monthStartDate), this.changeToDateString(monthEndDate)).then((response) => {
         this.maintenanceForecastDataForMonth[this.currentMonth + '-' + this.currentYear] = response;
         this.maintenanceForecastDataForMonth[this.currentMonth + '-' + this.currentYear].timestamp = new Date();
-        document.getElementById('my-calendar').innerHTML = '';
-        const highlightedDates = this.getDatesWithAlerts();
-        this.myCalendar = new TavoCalendar('#my-calendar', {
-          // date: [this.changeToDateString(monthStartDate)],
-          date: this.currentYear + '-' + this.currentMonth + '-01',
-          // selected: [this.dateToday],
-          highlight: highlightedDates,
-          past_select: true,
-          highlight_sunday: false,
-          frozen: true
+        this.getDatesWithAlerts().then((highlightedDates) => {
+          document.getElementById('my-calendar').innerHTML = '';
+
+          this.myCalendar = new TavoCalendar('#my-calendar', {
+            // date: [this.changeToDateString(monthStartDate)],
+            date: this.currentYear + '-' + this.currentMonth + '-01',
+            // selected: [this.dateToday],
+            highlight: highlightedDates,
+            past_select: true,
+            highlight_sunday: false,
+            frozen: true
+          });
         });
+
       });
     } else {
       const dates = this.selectedDate.split('-');
@@ -223,21 +226,24 @@ export class DashboardComponent implements OnInit {
       this.getForecastData(this.changeToDateString(monthStartDate), this.changeToDateString(monthEndDate)).then((response) => {
         this.maintenanceForecastDataForMonth[this.currentMonth + '-' + this.currentYear] = response;
         this.maintenanceForecastDataForMonth[this.currentMonth + '-' + this.currentYear].timestamp = new Date();
-        document.getElementById('my-calendar').innerHTML = '';
         const selDate = this.selectedDate.split('-');
         console.log('ss', selDate);
         this.currentMonth = selDate[1];
         this.currentYear = selDate[0];
-        const highlightedDates = this.getDatesWithAlerts();
-        this.myCalendar = new TavoCalendar('#my-calendar', {
-          // date: [this.changeToDateString(monthStartDate)],
-          date: this.selectedDate,
-          // selected: [this.dateToday],
-          highlight: highlightedDates,
-          past_select: true,
-          highlight_sunday: false,
-          frozen: true
+        this.getDatesWithAlerts().then((highlightedDates) => {
+          document.getElementById('my-calendar').innerHTML = '';
+
+          this.myCalendar = new TavoCalendar('#my-calendar', {
+            // date: [this.changeToDateString(monthStartDate)],
+            date: this.selectedDate,
+            // selected: [this.dateToday],
+            highlight: highlightedDates,
+            past_select: true,
+            highlight_sunday: false,
+            frozen: true
+          });
         });
+
       });
     }
   }
@@ -262,7 +268,6 @@ export class DashboardComponent implements OnInit {
       }
 
       this.getForecastData(dateStart, dateEnd, monthChange).then((response) => {
-        document.getElementById('my-calendar').innerHTML = '';
 
         if (!monthChange) {
           this.currentMonth = this.monthFocused + 1;
@@ -275,16 +280,17 @@ export class DashboardComponent implements OnInit {
           this.currentMonth = selDate[1];
           this.currentYear = selDate[0];
         }
-        const highlightedDates = this.getDatesWithAlerts();
-
-        this.myCalendar = new TavoCalendar('#my-calendar', {
-          date: monthChange ? this.currentYear + '-' + this.currentMonth + '-01' : this.changeToDateString(dateToday),
-          date_start: dateStart,
-          date_end: dateEnd,
-          highlight: highlightedDates,
-          past_select: true,
-          highlight_sunday: false,
-          week_view: true
+        this.getDatesWithAlerts().then((highlightedDates) => {
+          document.getElementById('my-calendar').innerHTML = '';
+          this.myCalendar = new TavoCalendar('#my-calendar', {
+            date: monthChange ? this.currentYear + '-' + this.currentMonth + '-01' : this.changeToDateString(dateToday),
+            date_start: dateStart,
+            date_end: dateEnd,
+            highlight: highlightedDates,
+            past_select: true,
+            highlight_sunday: false,
+            week_view: true
+          });
         });
       });
      } else {
@@ -292,21 +298,22 @@ export class DashboardComponent implements OnInit {
         const dateEnd = this.getEndDateWeek(new Date(this.selectedDate));
 
         this.getForecastData(dateStart, dateEnd, monthChange).then((response) => {
-          document.getElementById('my-calendar').innerHTML = '';
           const selDate = this.selectedDate.split('-');
           console.log('sss', selDate);
           this.currentMonth = selDate[1];
           this.currentYear = selDate[0];
-          const highlightedDates = this.getDatesWithAlerts();
-          this.myCalendar = new TavoCalendar('#my-calendar', {
-            // date: monthChange ? this.currentYear + '-' + this.currentMonth + '-01'  :  this.currentYear + '-' + this.currentMonth + '-01',
-            date: this.selectedDate,
-            date_start: dateStart,
-            date_end: dateEnd,
-            highlight: highlightedDates,
-            past_select: true,
-            highlight_sunday: false,
-            week_view: true
+          this.getDatesWithAlerts().then((highlightedDates) => {
+            document.getElementById('my-calendar').innerHTML = '';
+            this.myCalendar = new TavoCalendar('#my-calendar', {
+              // date: monthChange ? this.currentYear + '-' + this.currentMonth + '-01'  :  this.currentYear + '-' + this.currentMonth + '-01',
+              date: this.selectedDate,
+              date_start: dateStart,
+              date_end: dateEnd,
+              highlight: highlightedDates,
+              past_select: true,
+              highlight_sunday: false,
+              week_view: true
+            });
           });
         });
 
@@ -322,8 +329,6 @@ export class DashboardComponent implements OnInit {
     loadDayView(dateSelected, monthChange ?) {
       this.selectedDate = dateSelected;
       this.getForecastData(dateSelected, dateSelected, monthChange).then((response) => {
-        document.getElementById('my-calendar').innerHTML = '';
-        
         if (!monthChange) {
           this.currentMonth = this.monthFocused + 1;
           if (this.currentMonth < 10) {
@@ -334,16 +339,19 @@ export class DashboardComponent implements OnInit {
           this.currentMonth = selDate[1];
           this.currentYear = selDate[0];
         }
-        const highlightedDates = this.getDatesWithAlerts();
 
-        this.myCalendar = new TavoCalendar('#my-calendar', {
-          date: monthChange ? this.currentYear + '-' + this.currentMonth + '-01' : dateSelected,
-          // date: this.currentYear + '-' + this.currentMonth + '-01',
-          selected: [dateSelected],
-          highlight: highlightedDates,
-          past_select: true,
-          highlight_sunday: false,
-          range_select: false
+        this.getDatesWithAlerts().then((highlightedDates) => {
+          document.getElementById('my-calendar').innerHTML = '';
+          this.myCalendar = new TavoCalendar('#my-calendar', {
+            date: monthChange ? this.currentYear + '-' + this.currentMonth + '-01' : dateSelected,
+            // date: this.currentYear + '-' + this.currentMonth + '-01',
+            selected: [dateSelected],
+            highlight: highlightedDates,
+            past_select: true,
+            highlight_sunday: false,
+            range_select: false
+          });
+
         });
       });
     }
@@ -387,10 +395,23 @@ export class DashboardComponent implements OnInit {
     getDatesWithAlerts() {
       const dates = [];
       console.log('fdjskfj', this.currentMonth + '-' + this.currentYear);
-      this.maintenanceForecastDataForMonth[this.currentMonth + '-' + this.currentYear].datesWIthCount.forEach(element => {
-        dates.push(element.date);
+      return new Promise((resolve) => {
+        if (this.maintenanceForecastDataForMonth[this.currentMonth + '-' + this.currentYear]) {
+          this.maintenanceForecastDataForMonth[this.currentMonth + '-' + this.currentYear].datesWIthCount.forEach(element => {
+            dates.push(element.date);
+          });
+          resolve(dates);
+        } else {
+          this.getMonthData(this.currentYear, this.currentMonth - 1).then((response) => {
+            this.maintenanceForecastDataForMonth[this.currentMonth + '-' + this.currentYear].datesWIthCount.forEach(element => {
+              dates.push(element.date);
+            });
+            console.log('fdj dates', dates);
+            resolve(dates);
+          });
+        }
       });
-      return dates;
+
     }
 
     componentKeyNameMapper(key) {

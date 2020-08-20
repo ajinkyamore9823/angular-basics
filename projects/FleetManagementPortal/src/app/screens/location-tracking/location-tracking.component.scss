@@ -1,11 +1,14 @@
 .map-container {
     padding: 10px;
-    padding-bottom: 1px;
-    height: 94%;
+    // padding-bottom: 1px;
+    // height: 94%;
+    padding-bottom: 0px;
+    height: calc(100vh - 81px);
 }
 
 #myMap {
-    height: calc(100% - 30px);
+    // height: calc(100% - 30px);
+    height: 100%;
     width: calc(100% - 10px);
 }
 // Removing map border on hover
@@ -34,16 +37,20 @@
     padding-right: 15px !important;
   }
 
+  :host::ng-deep .bottom-left.subcontrol-container {
+    bottom: 40px;
+  }
+
   .lower-panel {
     height: 36px;
-    width: calc(100% - 28px);
+    width: calc(100% - 30px);
     // width: 97.5%;
     // margin-left: 10px;
     border-radius: 2px 2px 0 0;
     background-color: rgba(192,192,192,0.67);
 
     position: absolute;
-    // bottom: 0px;
+    bottom: 0;
     text-align: center;
     padding-top: 6px;
     // padding: 10px;
@@ -125,7 +132,7 @@
       top: 43px;
       right: 20px;
       // margin-bottom: 10px;
-      overflow-y: auto;
+      // overflow-y: auto;
     
       // background-color: #FFFFFF;
       // box-shadow: 0 0 5px 0 rgba(215,215,215,0.76);
@@ -137,10 +144,12 @@
     }
     
     .info-card-header {
-      height: 112px;
-      min-height: 95px;
+      // height: 112px;
+      // min-height: 95px;
+      height: 105px;
+      overflow-y: auto;
       width: 100%;
-      padding: 12px;
+      padding: 12px 15px;
       color: #121313;
     
       background-color: #FFFFFF;
@@ -148,7 +157,7 @@
     
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      // justify-content: space-between;
     }
     
     .info-card-header .title-box {
@@ -179,28 +188,65 @@
     :host::ng-deep .mat-expansion-panel-body {
       padding: 0 12px;
     }
-    ::ng-deep .mat-accordion>.mat-expansion-panel-spacing:first-child {
-      margin: 5px 0px !important;
-    }
-    ::ng-deep .mat-accordion>.mat-expansion-panel-spacing:last-child {
-      margin-bottom: 5px !important;
-    }
+    // ::ng-deep .mat-accordion>.mat-expansion-panel-spacing:first-child {
+    //   margin: 5px 0px !important;
+    // }
+    // ::ng-deep .mat-accordion>.mat-expansion-panel-spacing:last-child {
+    //   margin-bottom: 5px !important;
+    // }
     .custom-expansion-panel-header {
       color: #546271 !important;
       font-size: 15px;
       font-weight: 500;
       letter-spacing: 0;
       line-height: 19px;
+      height: auto !important;
+      padding: 12px !important;
     }
     :host::ng-deep .mat-expansion-panel-header-title {
       // color: #546271 !important;
     }
     .expansion-panel-container {
-      margin: 5px 0;
+      margin: 5px 0 !important;
       box-shadow: 0 0 5px 0 rgba(215,215,215,0.76);
       background-color: #FFFFFF;
       border-radius: 0;
     }
+
+    .expansion-panel-1 {
+      height: 230px;
+      overflow-y: auto;
+    }
+    .expansion-panel-2-short {
+      height: calc(100% - 245px); overflow-y: auto;
+    }
+    .expansion-panel-2-long {
+      height: calc(100% - 63px); overflow-y: auto;
+    }
+
+    // accordian css
+    :host::ng-deep .panel {
+      margin-top: 5px;
+      background-color: #FFFFFF;
+    }
+    :host::ng-deep .card {
+      border: none;
+    }
+    :host::ng-deep .card-header {
+      padding-left: 15px;
+      padding-right: 15px;
+      background-color: white;
+      border-bottom: none;
+      color: #121313;
+      font-weight: 500;
+    }
+    :host::ng-deep .card-body {
+      padding-top: 0px;
+      padding-bottom: 0px;
+      padding-left: 15px;
+    }
+
+
     .version-title {
       color: #546271;
       font-size: 14px;
@@ -218,6 +264,8 @@
     }
     .info-card-footer {
       // height: 80px;
+      height: 55px;
+      overflow-y: auto;
       width: 100%;
       background-color: #FFFFFF;
       box-shadow: 0 0 5px 0 rgba(215,215,215,0.76);

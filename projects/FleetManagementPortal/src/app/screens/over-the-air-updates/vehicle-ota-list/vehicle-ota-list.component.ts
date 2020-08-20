@@ -92,6 +92,9 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   assetInfoData: any;
   updateStartDate = {};
   updateEndDate = {};
+  isExpansionPanelOpened: boolean;
+  isFirstExpansionPanelOpened: boolean;
+  isSecondExpansionPanelOpened: boolean;
 
   constructor(
     public router: Router,
@@ -207,6 +210,8 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
         const index = this.vehicleList.findIndex(x => x.vehicle_id === vehicle.vehicle_id);
         // this.isLoading[vehicle.vehicle_id] = true;
         // this.getVehicleUpdateStatusWithoutRecursion(index);
+        this.isFirstExpansionPanelOpened = false;
+        this.isSecondExpansionPanelOpened = true;
       } else {
         this.isLoading[vehicle.vehicle_id] = false;
         this.snackBarService.openSnackBar('Unknown Error!', 'error');
@@ -395,6 +400,12 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
         this.popupVehicleIndex = index;
         this.infocardVehicle.isActive = this.vehicleList[index].isActive;
 
+        if (this.vehicleupdating === true) {
+          this.isFirstExpansionPanelOpened = false;
+          this.isSecondExpansionPanelOpened = true;
+        } else {
+          this.isFirstExpansionPanelOpened = true;
+        }
         this.infoCardOpen = true;
       } else {
         this.snackBarService.openSnackBar('No Data Available!', 'error');
@@ -452,10 +463,12 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   getVehicleStatesCount() {
     this.getVehicleStatesCountFromApi();
     const vehicleStatesCount = this.cryptoService.decryptData(localStorage.getItem('vehicleStatesCount'));
-    this.allVehiclesCount = vehicleStatesCount.allVehicleCount;
-    this.activeVehiclesCount = vehicleStatesCount.activeCount;
-    this.inactiveVehiclesCount = vehicleStatesCount.inactiveCount;
-    this.offlineVehiclesCount = vehicleStatesCount.offlineCount;
+    if (vehicleStatesCount) {
+      this.allVehiclesCount = vehicleStatesCount.allVehicleCount;
+      this.activeVehiclesCount = vehicleStatesCount.activeCount;
+      this.inactiveVehiclesCount = vehicleStatesCount.inactiveCount;
+      this.offlineVehiclesCount = vehicleStatesCount.offlineCount;
+    }
   }
 
   getVehicleStatesCountFromApi() {
@@ -473,7 +486,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     this.vehicleList.forEach((vehicle) => {
       if (this.assetInfoData) {
         const tempData = this.assetInfoData.filter(item => item.assetId === vehicle.vehicle_id);
-        if (tempData) {
+        if (tempData[0]) {
           vehicle.isActive = tempData[0].vehicleInfo.isActive;
         } else {
           vehicle.isActive = true;
@@ -483,6 +496,24 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
       }
 
     });
+  }
+
+  toggleFirstExpansionPanel(event: boolean) {
+    if (event === true) {
+      this.isFirstExpansionPanelOpened = true;
+      this.isSecondExpansionPanelOpened = false;
+    } else {
+      this.isFirstExpansionPanelOpened = false;
+    }
+  }
+
+  toggleSecondExpansionPanel(event: boolean) {
+    if (event === true) {
+      this.isSecondExpansionPanelOpened = true;
+      this.isFirstExpansionPanelOpened = false;
+    } else {
+      this.isSecondExpansionPanelOpened = false;
+    }
   }
 
   ngOnDestroy() {

@@ -47,6 +47,8 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
   isActiveStatus: any;
   connectionStatus = [];
   ignitionStatus = [];
+  isFirstExpansionPanelOpened = false;
+  isSecondExpansionPanelOpened = false;
 
   constructor(private activatedRoute: ActivatedRoute, public router: Router, private cryptoService: CryptoServiceService,
               private trackingService: TrackingService, private timeZoneService: TimeZoneService,

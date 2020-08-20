@@ -125,9 +125,9 @@
   }
   .tavo-calendar__day_abs-today span {
     width: 26px !important;
-    background-color: #9296FF;
+    background-color: #9296FF !important;
     border-radius: 50%;
-    color: #FFFFFF;
+    color: #FFFFFF !important;
   }
   
   .tavo-calendar__day_today:hover span {
@@ -152,7 +152,32 @@
   .tavo-calendar__day_select day:hover {
     background-color: lightblue; }
   .tavo-calendar__day_range-select {
-    background-color: lightblue; }
+    background-color: rgba(146,150,255,0.43);
+  }
   .tavo-calendar__day_select-lock {
     pointer-events: none;
     color: grey; }
+
+  .tavo-calendar__day_range-select.tavo-calendar__day_select span {
+    background-color: unset;
+    color: black;
+  }
+
+  .tavo-calendar__day_range-start span {
+    background-color: #777BED !important;
+    border-radius: 50%;
+    color: #ffffff;
+  }
+  .tavo-calendar__day_range-end span {
+    background-color: #777BED !important;
+    border-radius: 50%;
+    color: #ffffff;
+  }
+
+  .tavo-calendar__day_range-start.tavo-calendar__day_range-select {
+    background: linear-gradient(90deg, transparent 50%, rgba(146,150,255,0.43) 50%);
+  }
+  .tavo-calendar__day_range-end.tavo-calendar__day_range-select {
+    background: linear-gradient(270deg, transparent 50%, rgba(146,150,255,0.43) 50%);
+
+  }

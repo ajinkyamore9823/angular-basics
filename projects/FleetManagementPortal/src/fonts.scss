@@ -111,6 +111,13 @@
     content: "\e91f";
   }
 
+  .icon-arrowdown:before {
+    content: "\e903";
+  }
+  .icon-arrowup:before {
+    content: "\e906";
+  }
+
   // [class*=' datatable-icon-down']:before {
   //   font-family: 'icomoon' !important;
   //   content: "\e921";
