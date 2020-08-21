@@ -23,6 +23,7 @@ export class LoginComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.authService.getAllTenant();
     if (history.state.errorMessage === 'Session Expired') {
       this.msgType = 'error';
       this.message = 'Session expired. Please sign in again.';
