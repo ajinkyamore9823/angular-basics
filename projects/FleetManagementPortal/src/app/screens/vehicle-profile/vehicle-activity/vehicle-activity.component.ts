@@ -48,6 +48,8 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
   deltaLng: number;
   startTripPopup: Atlas.Popup;
   endTripPopup: Atlas.Popup;
+  dataNotFound = false;
+  isLoading = false;
 
   constructor(private cryptoService: CryptoServiceService,
               private activatedRoute: ActivatedRoute,
@@ -81,13 +83,18 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
   }
 
   getActivityDetailsByVehicleId(vehicleId) {
+    this.isLoading = true;
     this.vehicleActivitySubscription = this.activityInfoResourceService.getActivityInfoUsingGET(vehicleId).subscribe((response) => {
-      // console.log(response);
       this.activityResponse = response;
       if (this.activityResponse.length > 0) {
         this.setExpandedTripDetails(this.activityResponse[0]);
+      } else {
+        this.dataNotFound = true;
       }
+      this.isLoading = false;
     }, (error) => {
+      this.isLoading = false;
+      this.dataNotFound = true;
       console.log(error);
       this.errorHandlingService.errorHandling(error.status, '', error.error ? error.error.message : null);
     });

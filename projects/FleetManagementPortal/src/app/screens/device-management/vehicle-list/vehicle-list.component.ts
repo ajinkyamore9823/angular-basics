@@ -281,4 +281,13 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
       this.inactiveVehiclesCount = data.filter(item => item.vehicleInfo.isActive === false).length;
     });
   }
+
+  onActivate(event) {
+    if (event.type === 'click' && event.cellIndex !== 0 && event.cellIndex !== 8) {
+      if (event.row.vehicleId) {
+        const vehicleId = event.row.vehicleId;
+        this.router.navigate(['screens/device-management/vehicle-profile/'], { queryParams: { vehicleId } });
+      }
+    }
+  }
 }

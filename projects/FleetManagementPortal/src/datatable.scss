@@ -369,6 +369,9 @@ table.dataTable {
 .datatable-body-cell {
     border-right: 2px solid #FFFFFF;
 }
+.datatable-body-cell:last-child {
+    border-right: none;
+}
 
 #dtc-table .datatable-body-cell {
     border-right: none;
@@ -430,10 +433,17 @@ datatable-scroller {
     padding-left: 5px !important;
 }
 
-#dtc-table .datatable-body-row:hover, #dtc-table .datatable-body-row:hover .datatable-row-group
+#dtc-table .datatable-body-row:hover, #dtc-table .datatable-body-row:hover .datatable-row-group,
+#vehicle-list-table .datatable-body-row:hover
 { 
    cursor: pointer !important;
 }
+
+#vehicle-list-table .datatable-body-cell:first-child:hover, #vehicle-list-table .datatable-body-cell:last-child:hover 
+{ 
+   cursor: auto !important;
+}
+
 #dtc-table .overflow-cell .datatable-body-cell-label
 {
     text-overflow: ellipsis !important;

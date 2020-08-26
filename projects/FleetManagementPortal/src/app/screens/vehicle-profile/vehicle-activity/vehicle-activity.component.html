@@ -10,13 +10,13 @@
                         <span *ngIf="!vehicleResponse.isActive" class="dot-inactive"></span>
                         &nbsp;{{ vehicleResponse.tblVehicleType.vehicleType }}
                     </div>
-                    <span>Vin No. <span style="font-weight: 500;">{{ vehicleResponse.vin }}</span></span>
-                    <span style="margin-left: 12px;">Reg No. <span style="font-weight: 500;">{{ vehicleResponse.registrationNo }}</span></span>
+                    <span>Vin No. &nbsp;<span style="font-weight: 500;">{{ vehicleResponse.vin }}</span></span>
+                    <div>Reg No. <span style="font-weight: 500;">{{ vehicleResponse.registrationNo }}</span></div>
                 </div>
             </div>
         </div>
         <div fxFlex="60%">
-            <div class="current-trip" style="padding: 10px;">
+            <div class="current-trip" style="padding: 10px; position: relative;">
                 <div *ngIf="expandedTripDetails['status']">
                     <div fxLayout="row">
                         <div fxFlex="50%">
@@ -77,9 +77,10 @@
                         </div>
                     </div>
                 </div>
-                <div *ngIf="!expandedTripDetails['status']" style="font-size: 14px;">
+                <mat-spinner *ngIf="isLoading" diameter=40 style="position: absolute;top: 31%;left: 48%;"></mat-spinner>
+                <div *ngIf="!expandedTripDetails['status'] && dataNotFound" style="font-size: 14px;">
                     <div style="font-weight: 500; margin-bottom: 5px;">Trip</div>
-                    No Data Found
+                    Trip Not Found
                 </div>
             </div>
         </div>
@@ -87,10 +88,10 @@
 
     <div fxLayout="row" fxLayoutAlign="start center" style="margin-top: 10px;" fxLayoutGap="10px">
         <div fxFlex="40%">
-            <div class="previous-trips" style="padding: 15px; padding-right: 10px; font-size: 14px;">
+            <div class="previous-trips" style="padding: 15px; padding-right: 10px; font-size: 14px; position: relative;">
                 <div style="font-weight: 500; color: #546271; margin-bottom: 10px; font-size: 16px;">Trips</div>
-                <div *ngIf="activityResponse.length === 0">No Data Found</div>
-
+                <div *ngIf="activityResponse.length === 0 && dataNotFound">Trips Not Found</div>
+                <mat-spinner *ngIf="isLoading" diameter=40 style="position: absolute;top: 35%;left: 45%;"></mat-spinner>
                 <accordion>
                     <div *ngFor="let activity of activityResponse; index as i" class="accordion-group-container">
                         <accordion-group 
