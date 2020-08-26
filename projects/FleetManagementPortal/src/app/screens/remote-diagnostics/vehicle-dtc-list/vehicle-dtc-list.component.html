@@ -282,7 +282,7 @@
             <ngx-datatable-column prop="vehicleId" name="Action" [draggable]="false" [resizeable]="false" [sortable]="false" [headerClass]="'mobile-hidden'" [cellClass]="'mobile-hidden'">
                 <ng-template let-row="row" ngx-datatable-cell-template style="position: relative;" #dtcActionTemplate>
                     <span class="icon-location" (click)="navigateToMaps(row)" title="location"
-                        style="font-size: 22px; margin-right: 10px; cursor: pointer;"></span>
+                        style="font-size: 22px; margin-right: 10px; cursor: pointer;border-right: 2px solid #FFFFFF;padding: 16px 10px 16px 0;"></span>
                     <img *ngIf="row.activeDTOCount > 0" src="assets/img/icon/reset-table.svg" alt="Reset" title="Reset Fault" (click)="resetDtc(row)" style="cursor: pointer; height: 22px; position: absolute;">
                     <img *ngIf="row.activeDTOCount === 0" src="assets/img/icon/reset-table.svg" alt="Reset" title="Reset Fault" style="cursor: not-allowed; opacity: 0.5; height: 22px; position: absolute;">
                 </ng-template>
