@@ -5,6 +5,7 @@
     "vehicleServiceBasePath": "http://52.172.178.215:8079/services/vehicles-services",
     "trackingServiceBasePath": "http://52.140.99.42:5001",
     "diagnosticServiceBasePath": "http://52.172.178.215:8079/services/diagnostics-services",
+    "healthMonitoringServiceBasePath": "http://52.172.178.215:8079/services/healthmonitoring-management",
     "maintenanceServiceBasePath": "http://52.172.178.215:8079/services/maintenance-management",
     "dashboardMapServiceBasePath": "http://52.172.178.215:8079/services/asset-management-service",
     "vehicleStateServiceBasePath": "http://52.172.178.215:8079/services/vehiclestate-services",

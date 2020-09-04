@@ -1,6 +1,8 @@
 import { Component, OnInit, ViewChild, OnDestroy, ElementRef, AfterViewChecked } from '@angular/core';
 import { ColumnMode, SelectionType, DatatableComponent } from '@swimlane/ngx-datatable';
-import { DtcControllerService, VehiclesDTO, ResetDtcDto, TriggerUpdateServiceForVehicleService, CurrentStatusOfUpdateForVehicleService, VehiclesUpdateDataService, AssetSummaryResourceService } from 'api-lib';
+import { AssetFaultDto, TriggerUpdateServiceForVehicleService,
+         CurrentStatusOfUpdateForVehicleService, VehiclesUpdateDataService, AssetSummaryResourceService,
+         TblFaultResourceService, ResetFaultResourceService} from 'api-lib';
 import { Subscription } from 'rxjs';
 import { ErrorHandlingService, SnackBarService, TimeZoneService, Page, CryptoServiceService, SignalRService } from 'common-lib';
 import { Router } from '@angular/router';
@@ -17,7 +19,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   previousSelectedDTC = [];
   page = new Page();
   temp = [];
-  rows: VehiclesDTO[] = [];
+  rows: AssetFaultDto[] = [];
   selected = [];
   selectedDTC = [];
   ColumnMode = ColumnMode;
@@ -38,11 +40,10 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   @ViewChild('wrapper', { static: true }) wrapper: ElementRef;
   @ViewChild('tooltip', { static: false }) tooltip: NgbTooltip;
   lastWrapperWidth = 0;
-  resetDtcDto: ResetDtcDto;
   // Paginator Inputs
   pageSizeOptions: number[] = [5, 10, 25, 50];
   spinnerButtonOptionsList: MatProgressButtonOptions[] = [];
-  dtcListByECUId: any = {};
+  faultListByComponent: any = {};
   public vehicleUpdateList: any = {};
   vehicleupdating: boolean;
   public initialStatus = 'UPDATE_AVAILABLE';
@@ -126,8 +127,12 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     }
   }
 
-  constructor(private dtcControllerService: DtcControllerService, public snackBarService: SnackBarService,
-              private triggerUpdateServiceForVehicleService: TriggerUpdateServiceForVehicleService, public signalRService: SignalRService,
+  constructor(
+              private tblFaultResourceService: TblFaultResourceService,
+              private resetFaultResourceService: ResetFaultResourceService,
+              public snackBarService: SnackBarService,
+              private triggerUpdateServiceForVehicleService: TriggerUpdateServiceForVehicleService,
+              public signalRService: SignalRService,
               private currentStatusOfUpdateForVehicleService: CurrentStatusOfUpdateForVehicleService,
               private assetSummaryResourceService: AssetSummaryResourceService,
               private cryptoService: CryptoServiceService, private vehiclesUpdateDataService: VehiclesUpdateDataService,
@@ -166,7 +171,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
    * Gets regions from resions.json file in assets folder
    */
   getRegions() {
-    this.dtcControllerService.getRegions()
+    this.tblFaultResourceService.getRegions()
       .subscribe((responseData: any) => {
         this.regionsList = responseData;
         this.filterArray = Object.keys(this.regionsList);
@@ -200,8 +205,8 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
    */
   getVehiclesWithActiveDTC(sort: string[]) {
     this.isLoading = true;
-    this.vehicleListSubscription = this.dtcControllerService.getAllVehicleActiveDTCUsingGET
-    (this.page.page, this.page.size, sort, 'response').subscribe((response) => {
+    this.vehicleListSubscription = this.tblFaultResourceService.getAllActiveFaultByAssetUsingGET
+    (this.page.page, this.page.size, sort, null, 'response').subscribe((response) => {
         this.setTableData(response);
       }, (error) => {
         this.rows = [];
@@ -215,8 +220,8 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
    */
   getVehiclesWithActiveDTCByRegion(sort: string[]) {
     this.isLoading = true;
-    this.vehicleListByRegionSubscription = this.dtcControllerService.
-                getDtcByAreaUsingGET(this.selectedRegionData.latitude, this.selectedRegionData.longitude, this.selectedRegionData.radius,
+    this.vehicleListByRegionSubscription = this.tblFaultResourceService.
+        getFaultByAreaUsingGET(this.selectedRegionData.latitude, this.selectedRegionData.longitude, this.selectedRegionData.radius,
                                      this.page.page, this.page.size, sort, 'response')
       .subscribe((response) => {
         this.setTableData(response);
@@ -245,7 +250,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
       // cache our list
       this.temp = [...responseData]; // populated temp array for search functionality
       this.rows = responseData;
-      this.dtcListByECUId = [];
+      this.faultListByComponent = {};
       this.selectedDTC.splice(0, this.selectedDTC.length);
       this.selectedDTC = [...this.selectedDTC];
       this.selectedDTCLength = 0;
@@ -280,7 +285,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
    * @param row specifies each row in table
    */
   getId(row) {
-    return row.vehicleId;
+    return row.assetId;
   }
   /**
    * Determines whether checkbox is checked
@@ -316,7 +321,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
       vehicleStatus = row.vehicleStatus;
     } else {
       registrationNumber = row.registrationNo;
-      vehicleId = row.vehicleId;
+      vehicleId = row.assetId;
       vehicleStatus = row.isActive;
     }
 
@@ -348,7 +353,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     const selectedIsActiveStatus = [];
     this.selected.forEach((element) => {
       if (element.registrationNo !== null) {
-        selectedVehicleIds.push(element.vehicleId.toString());
+        selectedVehicleIds.push(element.assetId.toString());
         selectedVehicleRegNos.push(element.registrationNo.toString());
         selectedVehicleVinNos.push(element.vin.toString());
         selectedIsActiveStatus.push(element.isActive);
@@ -434,7 +439,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
       // Unselect all so we dont get duplicates.
       if (this.selected.length > 0) {
         this.rows.forEach((element) => {
-          this.selected = this.selected.filter((selected) => selected.vehicleId !== element.vehicleId);
+          this.selected = this.selected.filter((selected) => selected.assetId !== element.assetId);
         });
       }
       // Select all again
@@ -444,7 +449,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     } else {
       // Unselect all
       this.rows.forEach((element) => {
-        this.selected = this.selected.filter((selected) => selected.vehicleId !== element.vehicleId);
+        this.selected = this.selected.filter((selected) => selected.assetId !== element.assetId);
       });
       this.selectAllOnPage[this.page.page] = false;
     }
@@ -462,13 +467,18 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
    * Function called on region change
    */
   onRegionChange(event) {
-    if (event.value !== undefined) {
-      this.isRegionSelected = true;
-      this.selectedRegionData = this.regionsList[event.value];
-    } else {
-      this.isRegionSelected = false;
+    if (event.isUserInput) {
+      if (this.vehicleListByRegionSubscription) {
+        this.vehicleListByRegionSubscription.unsubscribe();
+      }
+      if (event.source.value !== undefined) {
+        this.isRegionSelected = true;
+        this.selectedRegionData = this.regionsList[event.source.value];
+      } else {
+        this.isRegionSelected = false;
+      }
+      this.setPage({ offset: 0 }); // Reseting page to 0 since region is changed
     }
-    this.setPage({ offset: 0 }); // Reseting page to 0 since region is changed
   }
   /**
    * Function called when dtc row is selected
@@ -476,16 +486,19 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   onSelectDTC({ selected }) {
     this.closePopup();
     if (this.selectedDTC.length < this.selectedDTCLength) {
-      const diffArray = this.arrayDiffByKey('dtcId', this.selectedDTC, this.previousSelectedDTC);
-      this.selectedDTC = this.selectedDTC.filter((element) => element.ecuId.ecuId !== diffArray[0].ecuId.ecuId);
+      const diffArray = this.arrayDiffByKey('faultId', this.selectedDTC, this.previousSelectedDTC);
+      this.selectedDTC = this.selectedDTC.filter((element) => element.component !== diffArray[0].component ||
+      this.vehicleDetailsByDTCId[element.faultId]['vehicleId'] !== this.vehicleDetailsByDTCId[diffArray[0].faultId]['vehicleId']);
     } else {
       this.selectedDTC.forEach((element, index) => {
-        if (element.ecuId.ecuId && this.dtcListByECUId[element.ecuId.ecuId]) {
-          this.dtcListByECUId[element.ecuId.ecuId].forEach((obj) => {
-            const ind = this.selectedDTC.findIndex((e) => e.dtcId === obj.dtcId);
+        const vehicleId = this.vehicleDetailsByDTCId[element.faultId]['vehicleId'];
+
+        if (element.component && this.faultListByComponent[vehicleId][element.component]) {
+          this.faultListByComponent[vehicleId][element.component].forEach((obj) => {
+            const ind = this.selectedDTC.findIndex((e) => e.faultId === obj.faultId);
             if (ind === -1) {
               this.selectedDTC.push(obj);
-              this.snackBarService.openSnackBar('Multiple DTC has been selected', 'success');
+              this.snackBarService.openSnackBar('Multiple faults has been selected', 'success');
             }
           });
         }
@@ -521,7 +534,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     this.selectedDTC = [...this.selectedDTC];
 
     this.selected.forEach((element) => {
-      element.dtcList.forEach((dtc) => {
+      element.faultList.forEach((dtc) => {
         this.selectedDTC.push(dtc);
       });
       this.selectedDTC = [...this.selectedDTC];
@@ -542,7 +555,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     if (row !== undefined) {
       // when row reset button is clicked
       if (this.selectedDTC.length === 0) {
-        row.dtcList.forEach((dtcObj) => {
+        row.faultList.forEach((dtcObj) => {
           const dtcId = this.createDtcIdList(dtcObj);
           if (dtcId !== null) {
             dtcListToReset.push(dtcId);
@@ -550,7 +563,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
         });
       } else {
         this.selectedDTC.forEach((selected) => {
-          const filteredArray = row.dtcList.filter((dtc) => dtc.dtcId === selected.dtcId);
+          const filteredArray = row.faultList.filter((dtc) => dtc.faultId === selected.faultId);
           if (filteredArray.length > 0) {
             const dtcObj = filteredArray[0];
             const dtcId = this.createDtcIdList(dtcObj);
@@ -585,13 +598,9 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
    * @returns  dtc id array
    */
   createDtcIdList(dtcObj: any) {
-    const status = 'status';
-    const dtcId = 'dtcId';
     let dtcIdToReset = null;
-
-    if (dtcObj[status]['statusData'].toLowerCase() !== 'pending' && dtcObj[status]['statusData'].toLowerCase() !== 'failed'
-          && dtcObj[status]['statusData'].toLowerCase() !== 'clear') {
-          dtcIdToReset = dtcObj[dtcId];
+    if (dtcObj['status'].toLowerCase() === 'active') {
+      dtcIdToReset = dtcObj['faultId'];
     }
     return dtcIdToReset;
   }
@@ -599,23 +608,25 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
    * Resets dtc api call function
    * @param dtcIds
    */
-  resetDtcApiCall(dtcIds: number[], ecuId?: number): void {
+  resetDtcApiCall(dtcIds: number[], component?: string): void {
     this.isResetInitiated = true;
     this.closePopup();
-    if (ecuId !== undefined) {
-      dtcIds = [];
-      this.dtcListByECUId[ecuId].forEach((obj) => {
-        dtcIds.push(obj.dtcId);
-      });
+    if (component !== undefined) {
+      const vehicleId = this.vehicleDetailsByDTCId[dtcIds[0]]['vehicleId'];
+
+      if (this.faultListByComponent[vehicleId][component]) {
+        dtcIds = [];
+        this.faultListByComponent[vehicleId][component].forEach((obj) => {
+          dtcIds.push(obj.faultId);
+        });
+      }
     }
     // activate spinner on reset dtc buttons
     dtcIds.forEach((dtcId) => {
       this.spinnerButtonOptionsList[dtcId].active = true;
     });
 
-    this.resetDtcDto = { dtcIdList: dtcIds };
-
-    this.dtcControllerService.resetDTCbyDTCIdUsingPOST(this.resetDtcDto, 'body')
+    this.resetFaultResourceService.resetFaultsByLevelUsingPUT(dtcIds, 'fault')
       .subscribe((response) => {
         if (response) {
           // Deactivate spinner on reset dtc buttons
@@ -625,7 +636,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
           this.snackBarService.openSnackBar('Reset Initiated Successfully', 'success');
           // Unselect all rows
           this.rows.forEach((element) => {
-            this.selected = this.selected.filter((selected) => selected.vehicleId !== element.vehicleId);
+            this.selected = this.selected.filter((selected) => selected.assetId !== element.assetId);
           });
           this.selectAllOnPage[this.page.page] = false;
           // Unselect all DTCs
@@ -652,19 +663,24 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
    */
   registerSpinnerButton(rows) {
     rows.forEach((row) => {
-      row.dtcList.forEach((dtcObj) => {
-        this.vehicleDetailsByDTCId[dtcObj.dtcId] = {'vehicleId': row.vehicleId, 'registrationNo': row.registrationNo,
-                                                    'vin': row.vin, 'status': row.isActive};
-        this.setSpinnerButtonOptions(dtcObj.dtcId);
-        if (dtcObj.ecuId.ecuId) {
-          if (dtcObj.ecuId.ecuId in this.dtcListByECUId) {
-            this.dtcListByECUId[dtcObj.ecuId.ecuId].push(dtcObj);
+      row.faultList.forEach((dtcObj) => {
+        this.vehicleDetailsByDTCId[dtcObj.faultId] = {'vehicleId': row.assetId, 'registrationNo': row.registrationNo,
+                                                      'vin': row.vin, 'status': row.isActive};
+        this.setSpinnerButtonOptions(dtcObj.faultId);
+
+        if (dtcObj.component && dtcObj.component.toLowerCase() !== 'system') {
+          if (this.faultListByComponent[row.assetId] === undefined) {
+            this.faultListByComponent[row.assetId] = {};
+          }
+          if (dtcObj.component in this.faultListByComponent[row.assetId]) {
+            this.faultListByComponent[row.assetId][dtcObj.component].push(dtcObj);
           } else {
-            this.dtcListByECUId[dtcObj.ecuId.ecuId] = [dtcObj];
+            this.faultListByComponent[row.assetId][dtcObj.component] = [dtcObj];
           }
         }
       });
     });
+    console.log(this.faultListByComponent);
   }
   /**
    * Sets spinner button options
@@ -690,8 +706,8 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     };
   }
 
-  toggleWithDtcId(tooltip, dtcId, ecuId) {
-    tooltip.open({dtcId, ecuId});
+  toggleWithDtcId(tooltip, faultId, component) {
+    tooltip.open({faultId, component});
   }
 
   /**
@@ -699,18 +715,18 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
    */
   toggleExpandRow(row) {
     this.closePopup();
-    this.vehiclesUpdateDataService.getAllVehicleUpdatesWithFilter(row.vehicleId).subscribe((response: any) => {
+    this.vehiclesUpdateDataService.getAllVehicleUpdatesWithFilter(row.assetId).subscribe((response: any) => {
       this.isUpdateAvailable = true;
-      this.vehicleUpdateList[row.vehicleId] = response;
+      this.vehicleUpdateList[row.assetId] = response;
       this.infocardVehicle = response;
-      if (this.isUpdateInitiated[row.vehicleId] === undefined) {
-        this.isUpdateInitiated[row.vehicleId] = false;
+      if (this.isUpdateInitiated[row.assetId] === undefined) {
+        this.isUpdateInitiated[row.assetId] = false;
       }
       if (response.update_status === this.initialStatus) {
-        this.updateInProgress[row.vehicleId] = false;
+        this.updateInProgress[row.assetId] = false;
       } else {
-        this.updateInProgress[row.vehicleId] = true;
-        this.getUpdateHistoryWithoutInterval(row.vehicleId, response.package_id);
+        this.updateInProgress[row.assetId] = true;
+        this.getUpdateHistoryWithoutInterval(row.assetId, response.package_id);
       }
       this.table.rowDetail.toggleExpandRow(row);
     },
@@ -726,19 +742,19 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
         if (this.isResetInitiated) {
           return;
         }
-        if (this.vehicleUpdateList[this.vehicleDetailsByDTCId[event.row.dtcId]['vehicleId']] !== undefined) {
-          this.infocardVehicle = this.vehicleUpdateList[this.vehicleDetailsByDTCId[event.row.dtcId]['vehicleId']];
+        if (this.vehicleUpdateList[this.vehicleDetailsByDTCId[event.row.faultId]['vehicleId']] !== undefined) {
+          this.infocardVehicle = this.vehicleUpdateList[this.vehicleDetailsByDTCId[event.row.faultId]['vehicleId']];
           this.isUpdateAvailable = true;
         } else {
           this.infocardVehicle = {};
           this.isUpdateAvailable = false;
         }
 
-        this.infocardVehicle['troubleCode'] = event.row.troubleCode;
+        this.infocardVehicle['faultCode'] = event.row.faultCode;
         this.infocardVehicle['description'] = event.row.description;
-        this.infocardVehicle['dtcStatus'] = event.row.status.statusData;
-        this.infocardVehicle['vehicleStatus'] = this.vehicleDetailsByDTCId[event.row.dtcId]['status'];
-        this.infocardVehicle['lastTimestamp'] = event.row.lastTimestamp;
+        this.infocardVehicle['dtcStatus'] = event.row.status;
+        this.infocardVehicle['vehicleStatus'] = this.vehicleDetailsByDTCId[event.row.faultId]['status'];
+        this.infocardVehicle['lastTimestamp'] = event.row.updatedAt;
         if (this.isUpdateAvailable === true) {
           this.isFirstExpansionPanelOpened = true;
         }
