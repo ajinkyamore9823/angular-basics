@@ -34,11 +34,11 @@
             <div fxLayoutAlign="flex-start center" fxLayout="row-reverse" fxFlex.lt-sm="100%" fxFlex.lt-md="0 0 auto"
                 id="vehicle-add-button">
                 <mat-form-field floatLabel='never' appearance="outline" style="margin-top: 15px; padding-left:10px">
-                    <mat-select placeholder="Filter By" panelClass="panel-border" (selectionChange)="onRegionChange($event)" [disableOptionCentering]="true">
-                        <mat-option *ngFor="let option of filterArray" [value]="option" style="color:#546271">
+                    <mat-select placeholder="Filter By" panelClass="panel-border" [disableOptionCentering]="true">
+                        <mat-option (onSelectionChange)="onRegionChange($event)" *ngFor="let option of filterArray" [value]="option" style="color:#546271">
                         {{option}}
                         </mat-option>
-                        <mat-option style="color:#546271">NONE</mat-option>
+                        <mat-option (onSelectionChange)="onRegionChange($event)" style="color:#546271">None</mat-option>
                     </mat-select>
                 </mat-form-field>
             </div>
@@ -77,7 +77,7 @@
 
             <ngx-datatable-row-detail rowHeight="auto" #myDetailRow (toggle)="onDetailToggle($event)">
                 <ng-template let-row="row" let-expanded="expanded" ngx-datatable-row-detail-template>
-                    <div *ngIf="row.dtcList.length > 0 ; else NoDtcData">
+                    <div *ngIf="row.faultList.length > 0 ; else NoDtcData">
                         <div class="mobile-hidden">
                             <ngx-datatable
                                 [columnMode]="ColumnMode.force"
@@ -86,7 +86,7 @@
                                 [rowHeight]="45"
                                 [scrollbarV]="true"
                                 [scrollbarH]="true"
-                                [rows]="row.dtcList"
+                                [rows]="row.faultList"
                                 [selectionType]="SelectionType.checkbox"
                                 (select)="onSelectDTC($event)"
                                 [selected]="selectedDTC"
@@ -112,38 +112,34 @@
                                     </ng-template>
                                 </ngx-datatable-column>
 
-                                <ngx-datatable-column name="Faults" prop="troubleCode" [draggable]="false" [resizeable]="false" [sortable]="false" [width]="70"></ngx-datatable-column>
+                                <ngx-datatable-column name="Faults" prop="faultCode" [draggable]="false" [resizeable]="false" [sortable]="false" [width]="70"></ngx-datatable-column>
                                 <ngx-datatable-column [cellClass]="'overflow-cell'" name="Description" prop="description" [draggable]="false" [resizeable]="false" [sortable]="false"></ngx-datatable-column>
-                                <ngx-datatable-column name="Occurrence Date" prop="createdAt" [draggable]="false" [resizeable]="false" [sortable]="false">
+                                <ngx-datatable-column name="Occurrence Date" prop="firstOccurrenceAt" [draggable]="false" [resizeable]="false" [sortable]="false">
                                     <ng-template let-value="value" ngx-datatable-cell-template>
                                         {{convertTimestampToDate(value)}}
                                     </ng-template>
                                 </ngx-datatable-column>
-                                <ngx-datatable-column name="Last Updated" prop="lastTimestamp" [draggable]="false" [resizeable]="false" [sortable]="false">
+                                <ngx-datatable-column name="Last Updated" prop="updatedAt" [draggable]="false" [resizeable]="false" [sortable]="false">
                                     <ng-template let-value="value" ngx-datatable-cell-template>
                                         {{convertTimestampToDate(value)}}
                                     </ng-template>
                                 </ngx-datatable-column>
-                                <ngx-datatable-column [cellClass]="'overflow-cell'" name="Component" prop="ecuId.name" [draggable]="false" [resizeable]="false" [sortable]="false"></ngx-datatable-column>
-                                <!-- <ngx-datatable-column name="Reset Level" [draggable]="false" [resizeable]="false" [sortable]="false" [width]="60">
-                                    <ng-template ngx-datatable-cell-template>
-                                        Group
-                                    </ng-template>
-                                </ngx-datatable-column> -->
-                                <ngx-datatable-column [cellClass]="'dtc-reset-cell'" name="Status" prop="status.statusData" [draggable]="false" [resizeable]="false" [sortable]="false">
+                                <ngx-datatable-column [cellClass]="'overflow-cell'" name="Component" prop="component" [draggable]="false" [resizeable]="false" [sortable]="false"></ngx-datatable-column>
+                                
+                                <ngx-datatable-column [cellClass]="'dtc-reset-cell'" name="Status" prop="status" [draggable]="false" [resizeable]="false" [sortable]="false">
                                     <ng-template let-row="row" let-value="value" ngx-datatable-cell-template #dtcStatusTemplate>
                                         <mat-spinner-button 
-                                            *ngIf="value.toLowerCase() !== 'pending' && value.toLowerCase() !== 'failed' && value.toLowerCase() !== 'clear'" 
-                                            [options]="spinnerButtonOptionsList[row.dtcId]" 
-                                            (btnClick)="resetDtcApiCall([row.dtcId], row.ecuId.ecuId)" 
+                                            *ngIf="value.toLowerCase() === 'active'" 
+                                            [options]="spinnerButtonOptionsList[row.faultId]" 
+                                            (btnClick)="resetDtcApiCall([row.faultId], row.component)" 
                                             title="Reset">
                                         </mat-spinner-button>
-                                        <ng-template #tipContent let-dtcId="dtcId" let-ecuId="ecuId">
+                                        <ng-template #tipContent let-faultId="faultId" let-component="component">
                                             <div *ngIf="value.toLowerCase() === 'failed'">
                                                 Reset has failed. You can click on the link to run test and retry reset.
                                                 <div fxLayout="row" fxLayoutAlign="space-between center" style="margin: 15px 15px 0px 15px;">
                                                     <div>
-                                                        <button mat-flat-button color="primary" style="border-radius: 2px; width: 105px; outline: none;" (click)="resetDtcApiCall([dtcId], ecuId)">Reset</button>
+                                                        <button mat-flat-button color="primary" style="border-radius: 2px; width: 105px; outline: none;" (click)="resetDtcApiCall([faultId], component)">Reset</button>
                                                     </div>
                                                     <div>
                                                         <button mat-stroked-button disabled style="border-radius: 2px; border: 1px solid #3F51B5; width: 105px;">Diagnose</button>
@@ -160,10 +156,10 @@
                                                 [ngbTooltip]="tipContent"
                                                 triggers="manual"
                                                 #tooltip="ngbTooltip"
-                                                (click)="toggleWithDtcId(tooltip, row.dtcId, row.ecuId.ecuId)">
+                                                (click)="toggleWithDtcId(tooltip, row.faultId, row.component)">
                                             <span class="icon-alert"></span>
                                         </button>
-                                        <button *ngIf="value.toLowerCase() === 'pending'" class="dtc-button reset-dtc-pending-button" title="Pending" style="padding-top: 0;cursor: default;">
+                                        <button *ngIf="value.toLowerCase() !== 'active' && value.toLowerCase() !== 'failed' && value.toLowerCase() !== 'clear'" class="dtc-button reset-dtc-pending-button" title="Pending" style="padding-top: 0;cursor: default;">
                                             <img src="assets/img/icon/progress.svg" alt="Progress" style="width: 22px;">
                                         </button>
                                         <button *ngIf="value.toLowerCase() === 'clear'" class="dtc-button reset-dtc-success-button" title="Success" style="cursor: default;">
@@ -179,7 +175,7 @@
                             <table style="width: 100%;">
                                 <tr style="font-weight: bold;">
                                     <td>Faults</td>
-                                    <td style="padding-left: 5px;">{{row.activeDTOCount}}</td>
+                                    <td style="padding-left: 5px;">{{row.faultCount}}</td>
                                 </tr>
                                 <tr>
                                     <td style="width: 42%; font-weight: bold;">Action</td>
@@ -189,10 +185,10 @@
                                     </td>
                                 </tr>
                             </table>
-                            <table *ngFor="let dtcObj of row.dtcList" style="width: 100%; border-bottom: 1px solid #cccccc; margin: 10px 0; font-size: 14px;">
+                            <table *ngFor="let dtcObj of row.faultList" style="width: 100%; border-bottom: 1px solid #cccccc; margin: 10px 0; font-size: 14px;">
                                 <tr>
                                     <td>Fault</td>
-                                    <td>{{ dtcObj.troubleCode }}</td>
+                                    <td>{{ dtcObj.faultCode }}</td>
                                 </tr>
                                 <tr>
                                     <td>Description</td>
@@ -200,16 +196,16 @@
                                 </tr>
                                 <tr>
                                     <td>Occurrence Date</td>
-                                    <td>{{ convertTimestampToDate(dtcObj.createdAt) }}</td>
+                                    <td>{{ convertTimestampToDate(dtcObj.firstOccurrenceAt) }}</td>
                                 </tr>
                                 <tr>
                                     <td>Last Updated</td>
-                                    <td>{{ convertTimestampToDate(dtcObj.lastTimestamp) }}</td>
+                                    <td>{{ convertTimestampToDate(dtcObj.updatedAt) }}</td>
                                 </tr>
                                 <tr>
                                     <td>Status</td>
                                     <td style="padding-bottom: 10px;">
-                                        <ng-container *ngTemplateOutlet="dtcStatusTemplate; context: {row: dtcObj, value: dtcObj.status.statusData}">
+                                        <ng-container *ngTemplateOutlet="dtcStatusTemplate; context: {row: dtcObj, value: dtcObj.status}">
                                         </ng-container>
                                     </td>
                                 </tr>
@@ -269,7 +265,7 @@
             <ngx-datatable-column prop="make" name="Make" [draggable]="false" [resizeable]="false" [sortable]="false" [headerClass]="'mobile-hidden'" [cellClass]="'mobile-hidden'"></ngx-datatable-column>
             <ngx-datatable-column prop="model" name="Model" [draggable]="false" [resizeable]="false" [sortable]="false" [headerClass]="'mobile-hidden'" [cellClass]="'mobile-hidden'"></ngx-datatable-column>
             <ngx-datatable-column prop="year" name="Year" [draggable]="false" [resizeable]="false" [sortable]="false" [headerClass]="'mobile-hidden'" [cellClass]="'mobile-hidden'"></ngx-datatable-column>
-            <ngx-datatable-column prop="activeDTOCount" name="Faults" [draggable]="false" [resizeable]="false" [sortable]="false" [headerClass]="'mobile-hidden'" [cellClass]="'mobile-hidden'">
+            <ngx-datatable-column prop="faultCount" name="Faults" [draggable]="false" [resizeable]="false" [sortable]="false" [headerClass]="'mobile-hidden'" [cellClass]="'mobile-hidden'">
             </ngx-datatable-column>
 
             <ngx-datatable-column prop="isActive" name="Status" [draggable]="false" [resizeable]="false" [headerClass]="'mobile-hidden'" [cellClass]="'mobile-hidden'">
@@ -279,12 +275,12 @@
                 </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column prop="vehicleId" name="Action" [draggable]="false" [resizeable]="false" [sortable]="false" [headerClass]="'mobile-hidden'" [cellClass]="'mobile-hidden'">
+            <ngx-datatable-column prop="assetId" name="Action" [draggable]="false" [resizeable]="false" [sortable]="false" [headerClass]="'mobile-hidden'" [cellClass]="'mobile-hidden'">
                 <ng-template let-row="row" ngx-datatable-cell-template style="position: relative;" #dtcActionTemplate>
                     <span class="icon-location" (click)="navigateToMaps(row)" title="location"
                         style="font-size: 22px; margin-right: 10px; cursor: pointer;border-right: 2px solid #FFFFFF;padding: 16px 10px 16px 0;"></span>
-                    <img *ngIf="row.activeDTOCount > 0" src="assets/img/icon/reset-table.svg" alt="Reset" title="Reset Fault" (click)="resetDtc(row)" style="cursor: pointer; height: 22px; position: absolute;">
-                    <img *ngIf="row.activeDTOCount === 0" src="assets/img/icon/reset-table.svg" alt="Reset" title="Reset Fault" style="cursor: not-allowed; opacity: 0.5; height: 22px; position: absolute;">
+                    <img *ngIf="row.faultCount > 0" src="assets/img/icon/reset-table.svg" alt="Reset" title="Reset Fault" (click)="resetDtc(row)" style="cursor: pointer; height: 22px; position: absolute;">
+                    <img *ngIf="row.faultCount === 0" src="assets/img/icon/reset-table.svg" alt="Reset" title="Reset Fault" style="cursor: not-allowed; opacity: 0.5; height: 22px; position: absolute;">
                 </ng-template>
             </ngx-datatable-column>
             <ngx-datatable-footer></ngx-datatable-footer>
@@ -297,21 +293,21 @@
     <div class="info-card-header">
         <div class="title-box">
             <div fxLayoutAlign="start start">
-                <button *ngIf="infocardVehicle.dtcStatus.toLowerCase() !== 'pending' && infocardVehicle.dtcStatus.toLowerCase() !== 'failed' && infocardVehicle.dtcStatus.toLowerCase() !== 'clear'" 
+                <button *ngIf="infocardVehicle.dtcStatus.toLowerCase() === 'active'" 
                         class="dtc-button reset-dtc-button" title="Reset" style="cursor: default;">
                     <img src="assets/img/icon/reset-white.svg" alt="Reset" style="width: 22px;">
                 </button>
                 <button *ngIf="infocardVehicle.dtcStatus.toLowerCase() === 'failed'" class="dtc-button reset-dtc-failed-button" title="Failed" style="cursor: default;">
                     <span class="icon-alert"></span>
                 </button>
-                <button *ngIf="infocardVehicle.dtcStatus.toLowerCase() === 'pending'" class="dtc-button reset-dtc-pending-button" title="Pending" style="padding-top: 0;cursor: default;">
+                <button *ngIf="infocardVehicle.dtcStatus.toLowerCase() !== 'active' && infocardVehicle.dtcStatus.toLowerCase() !== 'failed' && infocardVehicle.dtcStatus.toLowerCase() !== 'clear'" class="dtc-button reset-dtc-pending-button" title="Pending" style="padding-top: 0;cursor: default;">
                     <img src="assets/img/icon/progress.svg" alt="Progress" style="width: 22px;">
                 </button>
                 <button *ngIf="infocardVehicle.dtcStatus.toLowerCase() === 'clear'" class="dtc-button reset-dtc-success-button" title="Success" style="cursor: default;">
                     <span class="icon-activate"></span>
                 </button>
 
-                <span id="vehRegNo">Fault {{infocardVehicle.troubleCode}} - {{infocardVehicle.description}}
+                <span id="vehRegNo">Fault {{infocardVehicle.faultCode}} - {{infocardVehicle.description}}
                     <div style="font-size: 12px;">
                         <span [ngClass]="{'dot-active': infocardVehicle.vehicleStatus, 'dot-inactive': !infocardVehicle.vehicleStatus}" style="width: 7px;height: 7px;"></span> 
                         {{infocardVehicle.vehicleStatus ? 'Active' : 'Inactive'}}
@@ -343,8 +339,8 @@
         [isOpen]= "isFirstExpansionPanelOpened"
         >
             <div accordion-heading>
-                <div fxLayout="row" fxLayoutAlign="space-between center">
-                    <div>Update required to resolve Fault</div>
+                <div fxLayout="row" fxLayoutAlign="space-between start">
+                    <div>Please update the software to resolve this fault</div>
                     <div>
                         <button *ngIf="!isUpdateInitiated[infocardVehicle['vehicle_id']]" 
                             class="update-button-info-card" mat-flat-button color="primary" (click)="updatePackage(infocardVehicle)"
