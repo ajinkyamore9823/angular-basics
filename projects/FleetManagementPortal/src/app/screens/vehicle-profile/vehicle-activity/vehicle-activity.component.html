@@ -78,8 +78,9 @@
                     </div>
                 </div>
                 <mat-spinner *ngIf="isLoading" diameter=40 style="position: absolute;top: 31%;left: 48%;"></mat-spinner>
+                <div *ngIf="isLoading" style="font-weight: 500;">Trip</div>
                 <div *ngIf="!expandedTripDetails['status'] && dataNotFound" style="font-size: 14px;">
-                    <div style="font-weight: 500; margin-bottom: 5px;">Trip</div>
+                    <div style="font-weight: 500; margin-bottom: 5px; font-size: 16px;">Trip</div>
                     Trip Not Found
                 </div>
             </div>

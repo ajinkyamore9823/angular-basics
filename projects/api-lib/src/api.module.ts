@@ -23,6 +23,8 @@ import { AssetSummaryResourceService } from './api/assetSummaryResource.service'
 import { VehicleUpdateResourceService } from './api/vehicleUpdateResource.service';
 import { ActivityInfoResourceService } from './api/activityInfoResource.service';
 import { TelemetryResourceService } from './api/telemetryResource.service';
+import { ResetFaultResourceService } from './api/resetFaultResource.service';
+import { TblFaultResourceService } from './api/tblFaultResource.service';
 
 @NgModule({
   imports:      [],
@@ -49,7 +51,9 @@ import { TelemetryResourceService } from './api/telemetryResource.service';
     VehicleUpdateResourceService,
     VehicleStateControllerService,
     TelemetryResourceService,
-    ActivityInfoResourceService ]
+    ActivityInfoResourceService,
+    ResetFaultResourceService,
+    TblFaultResourceService ]
 })
 export class ApiModule {
     public static forRoot(configurationFactory: () => Configuration): ModuleWithProviders {
