@@ -42,6 +42,11 @@ export * from './activityInfoResource.service';
 import { ActivityInfoResourceService } from './activityInfoResource.service';
 export * from './telemetryResource.service';
 import { TelemetryResourceService } from './telemetryResource.service';
+export * from './resetFaultResource.service';
+import { ResetFaultResourceService } from './resetFaultResource.service';
+export * from './tblFaultResource.service';
+import { TblFaultResourceService } from './tblFaultResource.service';
+
 
 export const APIS = [ActivityInfoResourceService,
                     AccountResourceService,
@@ -64,4 +69,7 @@ export const APIS = [ActivityInfoResourceService,
                     AssetSummaryResourceService,
                     MaintenanceForecastResourceService,
                     TelemetryResourceService,
-                    VehicleUpdateResourceService];
+                    VehicleUpdateResourceService,
+                    ResetFaultResourceService,
+                    TblFaultResourceService
+                    ];
