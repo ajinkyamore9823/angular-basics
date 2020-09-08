@@ -53,7 +53,8 @@
             </div>
             <div style="margin: 0px 10px;" *ngIf="isMultipleVehicleSelection">
                 <!-- <span class="icon-alert" style="font-size: 22px; cursor: pointer; color: #DE350B;"></span> -->
-                <img src="assets/img/icon/reset-table.svg" alt="Reset" title="Reset Fault" (click)="resetDtc()" style="cursor: pointer; height: 22px; position: absolute;">
+                <img src="assets/img/icon/reset-table.svg" alt="Reset" title="Reset Fault" (click)="resetDtc()"
+                    style="cursor: pointer; height: 22px; position: absolute;">
             </div>
         </div>
         <div fxLayout="row" fxFlex="80%" fxLayoutAlign="end center">
@@ -63,17 +64,18 @@
                 <span class="icon-search"
                     style="font-size: 20px; cursor: pointer; position: absolute; right:0; top:10px; right: 8px;"></span>
             </div> -->
-            <lib-custom-paginater [length]="page.totalElements" [pageSize]="page.size" [pageSizeOptions]="pageSizeOptions"
-                (page)="pageEvent($event)"></lib-custom-paginater>
+            <lib-custom-paginater [length]="page.totalElements" [pageSize]="page.size"
+                [pageSizeOptions]="pageSizeOptions" (page)="pageEvent($event)"></lib-custom-paginater>
         </div>
     </div>
 
     <div class="table-wrapper" #wrapper>
-        <ngx-datatable class="material" [rows]="rows" [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="0"
-            [rowHeight]="50" [scrollbarV]="true"  [virtualization]="false" style="height: calc(100vh - 242px);" [selected]="selected" [selectionType]="SelectionType.checkbox"
+        <ngx-datatable class="material" [rows]="rows" [columnMode]="ColumnMode.force" [headerHeight]="50"
+            [footerHeight]="0" [rowHeight]="50" [scrollbarV]="true" [virtualization]="false"
+            style="height: calc(100vh - 242px);" [selected]="selected" [selectionType]="SelectionType.checkbox"
             [externalPaging]="true" [count]="page.totalElements" [offset]="page.page" [limit]="page.size"
-            [externalSorting]="true" [loadingIndicator]="isLoading" [rowIdentity]="getId"
-            (sort)="onSort($event)" (select)="onSelect($event)" #table>
+            [externalSorting]="true" [loadingIndicator]="isLoading" [rowIdentity]="getId" (sort)="onSort($event)"
+            (select)="onSelect($event)" #table>
 
             <ngx-datatable-row-detail rowHeight="auto" #myDetailRow (toggle)="onDetailToggle($event)">
                 <ng-template let-row="row" let-expanded="expanded" ngx-datatable-row-detail-template>
@@ -95,20 +97,15 @@
                                 (activate)="onActivate($event)"
                             >
 
-                                <ngx-datatable-column
-                                    [width]="30"
-                                    [sortable]="false"
-                                    [canAutoResize]="false"
-                                    [draggable]="false"
-                                    [resizeable]="false"
-                                >
-                                    <ng-template
-                                    ngx-datatable-cell-template
-                                    let-value="value"
-                                    let-isSelected="isSelected"
-                                    let-onCheckboxChangeFn="onCheckboxChangeFn"
-                                    >
-                                    <mat-checkbox color="accent" [checked]="isSelected" (change)="onCheckboxChangeFn($event)"></mat-checkbox>
+                                <ngx-datatable-column [width]="30" [sortable]="false" [canAutoResize]="false"
+                                    [draggable]="false" [resizeable]="false">
+                                    <ng-template ngx-datatable-cell-template let-value="value"
+                                        let-isSelected="isSelected" let-onCheckboxChangeFn="onCheckboxChangeFn">
+                                        <div [class.old-theme]="theme === 'old'">
+
+                                            <mat-checkbox color="accent" [checked]="isSelected"
+                                                (change)="onCheckboxChangeFn($event)"></mat-checkbox>
+                                        </div>
                                     </ng-template>
                                 </ngx-datatable-column>
 
@@ -137,12 +134,14 @@
                                         <ng-template #tipContent let-faultId="faultId" let-component="component">
                                             <div *ngIf="value.toLowerCase() === 'failed'">
                                                 Reset has failed. You can click on the link to run test and retry reset.
-                                                <div fxLayout="row" fxLayoutAlign="space-between center" style="margin: 15px 15px 0px 15px;">
+                                                <div fxLayout="row" fxLayoutAlign="space-between center"
+                                                    style="margin: 15px 15px 0px 15px;">
                                                     <div>
                                                         <button mat-flat-button color="primary" style="border-radius: 2px; width: 105px; outline: none;" (click)="resetDtcApiCall([faultId], component)">Reset</button>
                                                     </div>
                                                     <div>
-                                                        <button mat-stroked-button disabled style="border-radius: 2px; border: 1px solid #3F51B5; width: 105px;">Diagnose</button>
+                                                        <button mat-stroked-button disabled
+                                                            style="border-radius: 2px; border: 1px solid #3F51B5; width: 105px;">Diagnose</button>
                                                     </div>
                                                 </div>
                                             </div>
@@ -162,13 +161,15 @@
                                         <button *ngIf="value.toLowerCase() !== 'active' && value.toLowerCase() !== 'failed' && value.toLowerCase() !== 'clear'" class="dtc-button reset-dtc-pending-button" title="Pending" style="padding-top: 0;cursor: default;">
                                             <img src="assets/img/icon/progress.svg" alt="Progress" style="width: 22px;">
                                         </button>
-                                        <button *ngIf="value.toLowerCase() === 'clear'" class="dtc-button reset-dtc-success-button" title="Success" style="cursor: default;">
+                                        <button *ngIf="value.toLowerCase() === 'clear'"
+                                            class="dtc-button reset-dtc-success-button" title="Success"
+                                            style="cursor: default;">
                                             <span class="icon-activate"></span>
                                         </button>
 
-                                    </ng-template>                                
+                                    </ng-template>
                                 </ngx-datatable-column>
-                            
+
                             </ngx-datatable>
                         </div>
                         <div class="desktop-hidden">
@@ -224,14 +225,21 @@
                 [resizeable]="false">
 
                 <ng-template ngx-datatable-header-template let-value="value">
-                    <mat-checkbox color="accent" [checked]="selectAllOnPage[page.page]" (change)="selectAll($event)">
-                    </mat-checkbox>
+                    <div [class.old-theme]="theme === 'old'">
+
+                        <mat-checkbox color="accent" [checked]="selectAllOnPage[page.page]"
+                            (change)="selectAll($event)">
+                        </mat-checkbox>
+                    </div>
                 </ng-template>
 
                 <ng-template ngx-datatable-cell-template let-value="value" let-isSelected="isSelected"
                     let-onCheckboxChangeFn="onCheckboxChangeFn">
-                    <mat-checkbox color="accent" [checked]="isSelected" (change)="onCheckboxChangeFn($event)">
-                    </mat-checkbox>
+                    <div [class.old-theme]="theme === 'old'">
+
+                        <mat-checkbox color="accent" [checked]="isSelected" (change)="onCheckboxChangeFn($event)">
+                        </mat-checkbox>
+                    </div>
                 </ng-template>
             </ngx-datatable-column>
 
@@ -256,11 +264,12 @@
             </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column prop="registrationNo" name="Vehicle No." [draggable]="false" [resizeable]="false" [headerClass]="'responsive-column-width'" [cellClass]="'responsive-column-width'">
+            <ngx-datatable-column prop="registrationNo" name="Vehicle No." [draggable]="false" [resizeable]="false"
+                [headerClass]="'responsive-column-width'" [cellClass]="'responsive-column-width'">
                 <ng-template let-value="value" ngx-datatable-cell-template>
                     <div *ngIf="value">{{ value }}</div>
                     <div *ngIf="!value">-</div>
-                </ng-template>                
+                </ng-template>
             </ngx-datatable-column>
             <ngx-datatable-column prop="make" name="Make" [draggable]="false" [resizeable]="false" [sortable]="false" [headerClass]="'mobile-hidden'" [cellClass]="'mobile-hidden'"></ngx-datatable-column>
             <ngx-datatable-column prop="model" name="Model" [draggable]="false" [resizeable]="false" [sortable]="false" [headerClass]="'mobile-hidden'" [cellClass]="'mobile-hidden'"></ngx-datatable-column>
@@ -268,7 +277,8 @@
             <ngx-datatable-column prop="faultCount" name="Faults" [draggable]="false" [resizeable]="false" [sortable]="false" [headerClass]="'mobile-hidden'" [cellClass]="'mobile-hidden'">
             </ngx-datatable-column>
 
-            <ngx-datatable-column prop="isActive" name="Status" [draggable]="false" [resizeable]="false" [headerClass]="'mobile-hidden'" [cellClass]="'mobile-hidden'">
+            <ngx-datatable-column prop="isActive" name="Status" [draggable]="false" [resizeable]="false"
+                [headerClass]="'mobile-hidden'" [cellClass]="'mobile-hidden'">
                 <ng-template let-value="value" ngx-datatable-cell-template>
                     <div *ngIf="value"><span class="dot-active"></span> Active</div>
                     <div *ngIf="!value"><span class="dot-inactive"></span> Inactive</div>
@@ -297,21 +307,25 @@
                         class="dtc-button reset-dtc-button" title="Reset" style="cursor: default;">
                     <img src="assets/img/icon/reset-white.svg" alt="Reset" style="width: 22px;">
                 </button>
-                <button *ngIf="infocardVehicle.dtcStatus.toLowerCase() === 'failed'" class="dtc-button reset-dtc-failed-button" title="Failed" style="cursor: default;">
+                <button *ngIf="infocardVehicle.dtcStatus.toLowerCase() === 'failed'"
+                    class="dtc-button reset-dtc-failed-button" title="Failed" style="cursor: default;">
                     <span class="icon-alert"></span>
                 </button>
                 <button *ngIf="infocardVehicle.dtcStatus.toLowerCase() !== 'active' && infocardVehicle.dtcStatus.toLowerCase() !== 'failed' && infocardVehicle.dtcStatus.toLowerCase() !== 'clear'" class="dtc-button reset-dtc-pending-button" title="Pending" style="padding-top: 0;cursor: default;">
                     <img src="assets/img/icon/progress.svg" alt="Progress" style="width: 22px;">
                 </button>
-                <button *ngIf="infocardVehicle.dtcStatus.toLowerCase() === 'clear'" class="dtc-button reset-dtc-success-button" title="Success" style="cursor: default;">
+                <button *ngIf="infocardVehicle.dtcStatus.toLowerCase() === 'clear'"
+                    class="dtc-button reset-dtc-success-button" title="Success" style="cursor: default;">
                     <span class="icon-activate"></span>
                 </button>
 
                 <span id="vehRegNo">Fault {{infocardVehicle.faultCode}} - {{infocardVehicle.description}}
                     <div style="font-size: 12px;">
-                        <span [ngClass]="{'dot-active': infocardVehicle.vehicleStatus, 'dot-inactive': !infocardVehicle.vehicleStatus}" style="width: 7px;height: 7px;"></span> 
+                        <span
+                            [ngClass]="{'dot-active': infocardVehicle.vehicleStatus, 'dot-inactive': !infocardVehicle.vehicleStatus}"
+                            style="width: 7px;height: 7px;"></span>
                         {{infocardVehicle.vehicleStatus ? 'Active' : 'Inactive'}}
-                    </div>                    
+                    </div>
                 </span>
             </div>
             <span class="icon-cross" style="color: #DE350B; font-size: 14px; cursor: pointer; z-index: 1;"
@@ -332,38 +346,41 @@
     </div>
 
     <accordion style="height: calc(100% - 122px);">
-        <accordion-group 
-        *ngIf="isUpdateAvailable"
-        (isOpenChange)="toggleFirstExpansionPanel($event)"
-        [ngClass]="{'expansion-panel-1': isFirstExpansionPanelOpened}"
-        [isOpen]= "isFirstExpansionPanelOpened"
-        >
+        <accordion-group *ngIf="isUpdateAvailable" (isOpenChange)="toggleFirstExpansionPanel($event)"
+            [ngClass]="{'expansion-panel-1': isFirstExpansionPanelOpened}" [isOpen]="isFirstExpansionPanelOpened">
             <div accordion-heading>
                 <div fxLayout="row" fxLayoutAlign="space-between start">
                     <div>Please update the software to resolve this fault</div>
-                    <div>
+                    <div [class.old-theme]="theme === 'old'">
                         <button *ngIf="!isUpdateInitiated[infocardVehicle['vehicle_id']]" 
                             class="update-button-info-card" mat-flat-button color="primary" (click)="updatePackage(infocardVehicle)"
                             [disabled]="updateInProgress[infocardVehicle['vehicle_id']]">
                             Update
                         </button>
                         <div class="update-status">
-                            <mat-spinner *ngIf="isUpdateInitiated[infocardVehicle['vehicle_id']]" diameter=20></mat-spinner>
+                            <mat-spinner *ngIf="isUpdateInitiated[infocardVehicle['vehicle_id']]" diameter=20>
+                            </mat-spinner>
                         </div>
                     </div>
-                </div>                
+                </div>
             </div>
-            
-            <div *ngIf="updateInProgress[infocardVehicle['vehicle_id']]" style="margin-top: 10px; width: 100%; position: relative;">
-                <div fxLayout="column" style="color: #6D7986; font-size: 12px;font-style: italic;position: absolute;right: 26px;top: 10px;">
-                    <div *ngIf="updateStartDate[this.infocardVehicle['vehicle_id']]">Start {{ updateStartDate[this.infocardVehicle['vehicle_id']] }}</div>
-                    <div *ngIf="updateEndDate[this.infocardVehicle['vehicle_id']]">End {{ updateEndDate[this.infocardVehicle['vehicle_id']] }}</div>
+
+            <div *ngIf="updateInProgress[infocardVehicle['vehicle_id']]"
+                style="margin-top: 10px; width: 100%; position: relative;">
+                <div fxLayout="column"
+                    style="color: #6D7986; font-size: 12px;font-style: italic;position: absolute;right: 26px;top: 10px;">
+                    <div *ngIf="updateStartDate[this.infocardVehicle['vehicle_id']]">Start
+                        {{ updateStartDate[this.infocardVehicle['vehicle_id']] }}</div>
+                    <div *ngIf="updateEndDate[this.infocardVehicle['vehicle_id']]">End
+                        {{ updateEndDate[this.infocardVehicle['vehicle_id']] }}</div>
                 </div>
                 <div class="history-tl-container">
                     <ul class="tl">
                         <li class="tl-item" *ngFor="let status of updateHistory[this.infocardVehicle['vehicle_id']]">
-    
-                            <div class="item-title" [ngStyle]="{'color': failedStates.includes(status.update_status) ? '#DE350B' : (successStates.includes(status.update_status) ? '#4EAF86' : '#546271')}">{{status.ui_message}}</div>
+
+                            <div class="item-title"
+                                [ngStyle]="{'color': failedStates.includes(status.update_status) ? '#DE350B' : (successStates.includes(status.update_status) ? '#4EAF86' : '#546271')}">
+                                {{status.ui_message}}</div>
                             <div class="item-detail"></div>
                         </li>
                     </ul>
@@ -371,12 +388,9 @@
             </div>
         </accordion-group>
 
-        <accordion-group
-        [isOpen]="isSecondExpansionPanelOpened" 
-        (isOpenChange)="toggleSecondExpansionPanel($event)"
-        [ngClass]="{'expansion-panel-2': isSecondExpansionPanelOpened && isUpdateAvailable, 
-                    'expansion-panel-2-default': isSecondExpansionPanelOpened && !isUpdateAvailable}"
-        >
+        <accordion-group [isOpen]="isSecondExpansionPanelOpened" (isOpenChange)="toggleSecondExpansionPanel($event)"
+            [ngClass]="{'expansion-panel-2': isSecondExpansionPanelOpened && isUpdateAvailable, 
+                    'expansion-panel-2-default': isSecondExpansionPanelOpened && !isUpdateAvailable}">
             <div accordion-heading>
                 <div fxLayout="row" fxLayoutAlign="space-between center">
                     Test List
@@ -387,12 +401,9 @@
             <div>No Data Available</div>
         </accordion-group>
 
-        <accordion-group
-        [isOpen]="isThirdExpansionPanelOpened"
-        (isOpenChange)="toggleThirdExpansionPanel($event)"
-        [ngClass]="{'expansion-panel-3': isThirdExpansionPanelOpened && isUpdateAvailable,
-                    'expansion-panel-3-default': isThirdExpansionPanelOpened && !isUpdateAvailable}"
-        >
+        <accordion-group [isOpen]="isThirdExpansionPanelOpened" (isOpenChange)="toggleThirdExpansionPanel($event)"
+            [ngClass]="{'expansion-panel-3': isThirdExpansionPanelOpened && isUpdateAvailable,
+                    'expansion-panel-3-default': isThirdExpansionPanelOpened && !isUpdateAvailable}">
             <div accordion-heading>
                 <div fxLayout="row" fxLayoutAlign="space-between center">
                     Audit Trail

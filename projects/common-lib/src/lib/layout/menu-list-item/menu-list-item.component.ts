@@ -26,6 +26,7 @@ export class MenuListItemComponent implements OnInit {
   @Input() item: NavItem;
   @Input() depth: number;
   @Input() isExpanded: boolean;
+  @Input() theme: string;
 
   constructor(public router: Router, public sanitizer: DomSanitizer) { }
 

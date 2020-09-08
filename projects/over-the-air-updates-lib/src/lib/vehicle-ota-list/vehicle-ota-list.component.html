@@ -86,7 +86,7 @@
     </div>
 
     <div class="grid-container">
-        <div class="vehicle-card" *ngFor="let vehicle of vehicleList" (click)="updateInfo(vehicle)">
+        <div class="vehicle-card" [ngClass]='{"vehicle-card-new" : theme === "new", "vehicle-card-old" : theme === "old"}' *ngFor="let vehicle of vehicleList" (click)="updateInfo(vehicle)">
             <!-- <mat-progress-spinner class="example-margin" [color]="primary" mode="determinate" [value]="10">
             </mat-progress-spinner> -->
             <div class="icon-container">

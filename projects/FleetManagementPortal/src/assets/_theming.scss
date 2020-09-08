@@ -1235,6 +1235,39 @@ $mat-custom-primary: (
   )
 );
 
+$mat-custom-old-primary: (
+  50: #E8EAF6,
+  100: #C5CBE9,
+  200: #9FA8DA,
+  300: #7985CB,
+  400: #5C6BC0,
+  500: #3F51B5,
+  600: #394AAE,
+  700: #3140A5,
+  800: #29379D,
+  900: #1B278D,
+  A100:#C6CBFF,
+  A200:#939DFF,
+  A400:#606EFF,
+  A700:#4757FF,
+  contrast: (
+    50: $dark-primary-text,
+    100: $dark-primary-text,
+    200: $dark-primary-text,
+    300: $dark-primary-text,
+    400: $light-primary-text,
+    500: $light-primary-text,
+    600: $light-primary-text,
+    700: $light-primary-text,
+    800: $light-primary-text,
+    900: $light-primary-text,
+    A100: $dark-primary-text,
+    A200: $dark-primary-text,
+    A400: $light-primary-text,
+    A700: $light-primary-text,
+  )
+);
+
 $mat-custom-secondary: (
   50: #F6F6F6,
   100: #F6F6F6,

@@ -19,5 +19,6 @@
     "trackingApiInterval": 5,
     "otaStatusCheckInterval": 5,
     "dashboardMapRefreshRate": 10,
+    "theme": "old",
     "productionMode": false
 }

@@ -114,6 +114,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   isFirstExpansionPanelOpened = true;
   isSecondExpansionPanelOpened = false;
   isThirdExpansionPanelOpened = false;
+  theme: any;
 
   /**
    * Triggered resize event to fill the empty space on right side of table. i.e. resize table to take available space on sidebar toggle.
@@ -137,6 +138,8 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
               private assetSummaryResourceService: AssetSummaryResourceService,
               private cryptoService: CryptoServiceService, private vehiclesUpdateDataService: VehiclesUpdateDataService,
               private timeZoneService: TimeZoneService, private errorHandlingService: ErrorHandlingService, private router: Router) {
+    this.theme = cryptoService.decryptData(localStorage.getItem('config')).theme;
+
     // initialized page parameters to some default values
     this.page.page = 0;
     this.page.size = 5;
