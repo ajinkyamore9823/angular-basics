@@ -151,7 +151,13 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
 
     this.signalRService.statusChange.subscribe((data) => {
       console.log('observable', data);
-      this.setVehicleUpdateStatusWebhook();
+      if (data === 'reconnected') {
+        if (this.infocardVehicle['vehicle_id'] && this.infocardVehicle['package_id']) {
+          this.getUpdateHistoryWithoutInterval(this.infocardVehicle['vehicle_id'], this.infocardVehicle['package_id']);
+        }
+      } else {
+        this.setVehicleUpdateStatusWebhook();
+      }
     });
 
     this.signalRService.startConnection();
@@ -680,7 +686,6 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
         }
       });
     });
-    console.log(this.faultListByComponent);
   }
   /**
    * Sets spinner button options
@@ -713,28 +718,32 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   /**
    * Toggles expand row
    */
-  toggleExpandRow(row) {
+  toggleExpandRow(row, expanded) {
     this.closePopup();
-    this.vehiclesUpdateDataService.getAllVehicleUpdatesWithFilter(row.assetId).subscribe((response: any) => {
-      this.isUpdateAvailable = true;
-      this.vehicleUpdateList[row.assetId] = response;
-      this.infocardVehicle = response;
-      if (this.isUpdateInitiated[row.assetId] === undefined) {
-        this.isUpdateInitiated[row.assetId] = false;
-      }
-      if (response.update_status === this.initialStatus) {
-        this.updateInProgress[row.assetId] = false;
-      } else {
-        this.updateInProgress[row.assetId] = true;
-        this.getUpdateHistoryWithoutInterval(row.assetId, response.package_id);
-      }
+    if (expanded === false) {
+      this.vehiclesUpdateDataService.getAllVehicleUpdatesWithFilter(row.assetId).subscribe((response: any) => {
+        this.isUpdateAvailable = true;
+        this.vehicleUpdateList[row.assetId] = response;
+        this.infocardVehicle = response;
+        if (this.isUpdateInitiated[row.assetId] === undefined) {
+          this.isUpdateInitiated[row.assetId] = false;
+        }
+        if (response.update_status === this.initialStatus) {
+          this.updateInProgress[row.assetId] = false;
+        } else {
+          this.updateInProgress[row.assetId] = true;
+          this.getUpdateHistoryWithoutInterval(row.assetId, response.package_id);
+        }
+        this.table.rowDetail.toggleExpandRow(row);
+      },
+      (error) => {
+        this.isUpdateAvailable = false;
+        console.log('error', error);
+        this.table.rowDetail.toggleExpandRow(row);
+      });
+    } else {
       this.table.rowDetail.toggleExpandRow(row);
-    },
-    (error) => {
-      this.isUpdateAvailable = false;
-      console.log('error', error);
-      this.table.rowDetail.toggleExpandRow(row);
-    });
+    }
   }
 
   onActivate(event) {
@@ -815,7 +824,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   }
 
   getUpdateHistoryWithoutInterval(vehicleId, packageId) {
-    if (this.updateHistory[vehicleId] === undefined || this.updateHistory[vehicleId] === null ) {
+    // if (this.updateHistory[vehicleId] === undefined || this.updateHistory[vehicleId] === null ) {
 
       this.getVehicleStatusSubscription = this.currentStatusOfUpdateForVehicleService.getUpdateStatusByPkgId
       (vehicleId, packageId, 'vehicle_id').subscribe((response: any) => {
@@ -836,7 +845,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
       (error) => {
         // console.log(error);
       });
-    }
+    // }
   }
 
   setVehicleUpdateStatusWebhook() {

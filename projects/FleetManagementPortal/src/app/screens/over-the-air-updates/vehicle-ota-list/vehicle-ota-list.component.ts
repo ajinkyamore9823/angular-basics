@@ -115,7 +115,12 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     this.getVehicleStatesCount();
 
     this.signalRService.statusChange.subscribe((data) => {
-      this.setVehicleUpdateStatusWebhook();
+      console.log('observable', data);
+      if (data === 'reconnected') {
+        this.checkUpdateStatus();
+      } else {
+        this.setVehicleUpdateStatusWebhook();
+      }
     });
 
     this.signalRService.startConnection();
