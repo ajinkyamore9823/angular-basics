@@ -357,10 +357,10 @@ position:relative;
   transition: all 500ms ease-in-out;
 
 }
-.history-tl-container ul.tl li:hover::before{
-  border-color:  #3F51B5;
-  transition: all 1000ms ease-in-out;
-}
+// .history-tl-container ul.tl li:hover::before{
+//   border-color:  #3F51B5;
+//   transition: all 1000ms ease-in-out;
+// }
 ul.tl li .item-title{
   height: 16px;
   color: #546271;
