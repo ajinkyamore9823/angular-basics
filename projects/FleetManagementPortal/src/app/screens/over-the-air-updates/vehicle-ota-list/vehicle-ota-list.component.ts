@@ -95,6 +95,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   isExpansionPanelOpened: boolean;
   isFirstExpansionPanelOpened: boolean;
   isSecondExpansionPanelOpened: boolean;
+  theme: any;
 
   constructor(
     public router: Router,
@@ -107,6 +108,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     private cryptoService: CryptoServiceService, public signalRService: SignalRService,
     private timeZoneService: TimeZoneService
   ) {
+    this.theme = cryptoService.decryptData(localStorage.getItem('config')).theme;
     this.otaStatusCheckInterval = cryptoService.decryptData(localStorage.getItem('config')).otaStatusCheckInterval;
    }
 

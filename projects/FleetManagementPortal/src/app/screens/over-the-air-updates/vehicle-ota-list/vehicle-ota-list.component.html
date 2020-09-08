@@ -95,7 +95,7 @@
     <div class="grid-container row" style="margin: 0" *ngIf="!isLoadingVehicleUpdate">
         <div class=" col-sm-6 col-md-4 col-xl-3 col-12" style="padding:0; max-width: 370px;" *ngFor="let vehicle of vehicleList">
 
-                <div class="vehicle-card" (click)="updateInfo(vehicle)" 
+                <div class="vehicle-card" (click)="updateInfo(vehicle)" [ngClass]='{"vehicle-card-new" : theme === "new", "vehicle-card-old" : theme === "old"}'
                 [ngStyle] = "{'border-bottom': vehicle.isActive ? '8px solid #4EAF86;' : '8px solid #FDBC26;'}">
                         <!-- <mat-progress-spinner class="example-margin" [color]="primary" mode="determinate" [value]="10">
                         </mat-progress-spinner> -->
@@ -104,7 +104,7 @@
                         </div>
                         <span class="card-text">{{vehicle.registration_no}}
                         </span>
-                        <div class="message-container">
+                        <div class="message-container" [class.old-theme]="theme === 'old'">
                             <button *ngIf="vehicle.update_status===initialStatus && !isLoading[vehicle.vehicle_id]"
                                 class="update-button" mat-flat-button color="primary"
                                 (click)="updatePackage(vehicle); $event.stopPropagation()">
@@ -273,7 +273,7 @@
             </div>
         </div> -->
         <div class="footer-button-container">
-            <div style="width: 50%; display: flex; justify-content: center; align-items: center;">
+            <div style="width: 50%; display: flex; justify-content: center; align-items: center;" [class.old-theme]="theme === 'old'">
                 <button *ngIf="!isLoading[infocardVehicle.vehicle_id]" class="update-button-info-card" mat-flat-button color="primary" (click)="updatePackage(infocardVehicle, true)"
                     [disabled]="vehicleupdating">
                     Update

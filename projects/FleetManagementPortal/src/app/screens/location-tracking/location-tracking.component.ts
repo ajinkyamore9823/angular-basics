@@ -49,12 +49,14 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
   ignitionStatus = [];
   isFirstExpansionPanelOpened = false;
   isSecondExpansionPanelOpened = false;
+  theme: any;
 
   constructor(private activatedRoute: ActivatedRoute, public router: Router, private cryptoService: CryptoServiceService,
               private trackingService: TrackingService, private timeZoneService: TimeZoneService,
               private vehicleStateControllerService: VehicleStateControllerService,
               private telemetryResourceService: TelemetryResourceService,
               private maintenanceForecastResourceService: MaintenanceForecastResourceService) {
+      this.theme = cryptoService.decryptData(localStorage.getItem('config')).theme;
       this.mapKey = cryptoService.decryptData(localStorage.getItem('config')).mapKey;
       this.mapCenter = cryptoService.decryptData(localStorage.getItem('config')).mapCenter;
       this.trackingApiInterval = cryptoService.decryptData(localStorage.getItem('config')).trackingApiInterval;
@@ -172,11 +174,16 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
           closeButton: false
         });
 
-
+        let clusterColor;
+        if (this.theme === 'old') {
+          clusterColor = '#3F51B5';
+        } else {
+          clusterColor = '#23036A';
+        }
         // Create a bubble layer for rendering clustered data points.
         const clusterBubbleLayer = new Atlas.layer.BubbleLayer(dataSource, null, {
           radius: 20,
-          color: 'purple',
+          color: clusterColor,
           strokeWidth: 0,
           filter: ['has', 'point_count'] // Only rendered data points which have a point_count property, which clusters do.
         });

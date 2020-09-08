@@ -5,13 +5,13 @@
             <span>Maintenance Forecast</span>
         </div>
         <div class="calendar-tabs">
-            <div class="tab-btns" [ngClass]="{'active-tab': selectedTab === 'day'}" (click)="tabChange('day')">
+            <div class="tab-btns" [ngClass]='{"active-tab": selectedTab === "day", "tab-new" : theme === "new", "tab-old" : theme === "old"}' (click)="tabChange('day')">
                 Day
             </div>
-            <div class="tab-btns" [ngClass]="{'active-tab': selectedTab === 'week'}" (click)="tabChange('week')">
+            <div class="tab-btns" [ngClass]='{"active-tab": selectedTab === "week", "tab-new" : theme === "new", "tab-old" : theme === "old"}' (click)="tabChange('week')">
                 Week
             </div>
-            <div class="tab-btns" [ngClass]="{'active-tab': selectedTab === 'month'}" (click)="tabChange('month')">
+            <div class="tab-btns" [ngClass]='{"active-tab": selectedTab === "month", "tab-new" : theme === "new", "tab-old" : theme === "old"}' (click)="tabChange('month')">
                 Month
             </div>
         </div>

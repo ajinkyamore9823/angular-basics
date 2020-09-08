@@ -15,6 +15,14 @@ $app-warn: mat-palette($mat-red);
 $app-theme: mat-light-theme($app-primary, $app-accent, $app-warn);
 @include angular-material-theme($app-theme);
 
+$app-old-primary: mat-palette($mat-custom-old-primary);
+
+$app-old-theme: mat-light-theme($app-old-primary, $app-old-primary, $app-warn);
+.old-theme {
+  @include angular-material-theme($app-old-theme);
+
+}
+
 
 $custom-typography: mat-typography-config(
   $font-family: 'Roboto, sans-serif'

@@ -64,11 +64,20 @@
 }
 .tab-btns:hover{
     color: #FFFFFF;
-    background-color: #23036A;
 }
-.active-tab {
+.tab-new:hover {
+  background-color: #23036A;
+}
+.tab-old:hover{
+  background-color: #3F51B5;
+}
+.active-tab.tab-new {
     color: #FFFFFF;
     background-color: #23036A;   
+}
+.active-tab.tab-old{
+  color: #FFFFFF;
+  background-color: #3F51B5;   
 }
 .calendar-legend {
     display: flex;

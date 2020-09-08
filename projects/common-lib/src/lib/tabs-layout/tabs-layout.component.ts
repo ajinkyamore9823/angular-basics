@@ -1,5 +1,6 @@
 import { Component, OnInit, Input } from '@angular/core';
 import { TabLink } from '../models/layout-model';
+import { CryptoServiceService } from '../services/crypto-service.service';
 
 @Component({
   selector: 'lib-tabs-layout',
@@ -9,8 +10,11 @@ import { TabLink } from '../models/layout-model';
 export class TabsLayoutComponent implements OnInit {
 
   @Input() links: TabLink[];
+  theme: any;
 
-  constructor() { }
+  constructor(private cryptoService: CryptoServiceService) {
+    this.theme = cryptoService.decryptData(localStorage.getItem('config')).theme;
+   }
 
   ngOnInit() {
   }

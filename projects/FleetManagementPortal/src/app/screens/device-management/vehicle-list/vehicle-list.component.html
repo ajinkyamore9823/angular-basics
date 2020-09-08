@@ -32,7 +32,7 @@
 
         <div fxLayout="row-reverse wrap" fxLayoutAlign="start center">
             <div fxLayoutAlign="flex-start center" fxLayout="row-reverse" fxFlex.lt-sm="100%" fxFlex.lt-md="0 0 auto"
-                id="vehicle-add-button">
+                id="vehicle-add-button" [class.old-theme]="theme === 'old'">
                 <button style="color: #ffffff;font-weight: 600;letter-spacing: 1px;" mat-flat-button color="primary"
                     routerLink="../add">
                     Add New
@@ -71,20 +71,24 @@
             [rowHeight]="50" [scrollbarV]="true"  [virtualization]="false" style="height: calc(100vh - 242px);" [selected]="selected" [selectionType]="SelectionType.checkbox"
             [externalPaging]="true" [count]="page.totalElements" [offset]="page.page" [limit]="page.size"
             [externalSorting]="true" [loadingIndicator]="isLoading" [rowIdentity]="getId"
-            (sort)="onSort($event)" (select)="onSelect($event)" (activate)="onActivate($event)" id="vehicle-list-table" #table>
+            (sort)="onSort($event)" (select)="onSelect($event)" [ngClass]='{"table-new" : theme === "new", "table-old" : theme === "old"}' (activate)="onActivate($event)" id="vehicle-list-table" #table>
 
             <ngx-datatable-column [width]="30" [sortable]="false" [canAutoResize]="false" [draggable]="false"
-                [resizeable]="false">
+                [resizeable]="false" >
 
                 <ng-template ngx-datatable-header-template let-value="value">
+                    <div [class.old-theme]="theme === 'old'">
                     <mat-checkbox color="accent" [checked]="selectAllOnPage[page.page]" (change)="selectAll($event)">
                     </mat-checkbox>
+                    </div>
                 </ng-template>
 
                 <ng-template ngx-datatable-cell-template let-value="value" let-isSelected="isSelected"
                     let-onCheckboxChangeFn="onCheckboxChangeFn">
+                    <div [class.old-theme]="theme === 'old'">
                     <mat-checkbox color="accent" [checked]="isSelected" (change)="onCheckboxChangeFn($event)">
                     </mat-checkbox>
+                    </div>
                 </ng-template>
             </ngx-datatable-column>
 
