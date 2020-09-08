@@ -1,5 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MaintenanceForecastResourceService } from 'api-lib';
+import { CryptoServiceService } from 'common-lib';
 declare let TavoCalendar;
 @Component({
   selector: 'app-dashboard',
@@ -62,8 +63,11 @@ export class DashboardComponent implements OnInit {
   previousTabView: number;
   tabView: number;
   showInitialMonth = true;
+  theme: any;
 
-  constructor(private maintenanceForecastResourceService: MaintenanceForecastResourceService) { }
+  constructor(private maintenanceForecastResourceService: MaintenanceForecastResourceService, private cryptoService: CryptoServiceService) {
+    this.theme = cryptoService.decryptData(localStorage.getItem('config')).theme;
+   }
 
   ngOnInit() {
     this.dateTodayRaw = new Date();

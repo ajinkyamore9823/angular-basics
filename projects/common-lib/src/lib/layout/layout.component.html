@@ -1,4 +1,4 @@
-<div class="nav-header-row">
+<div class="nav-header-row" [ngClass]='{"nav-header-new" : theme === "new", "nav-header-old" : theme === "old"}'>
 <!--   <div color="primary" class="nav-header-row">
  -->
 
@@ -7,7 +7,7 @@
       <div fxLayout="row" fxLayout.lt-sm="column">
         <div ngStyle.gt-xs="flex: 0 0 204px;">
           <!-- <h1 class="app-title-name" ngStyle.lt-sm="margin-top: 10px;">{{pageTitle}}</h1> -->
-          <img class="app-title-name" src="assets/img/icon/KAMP-KPIT-logo.png" alt="{{pageTitle}}" routerLink="/screens/dashboard">
+          <img class="app-title-name" src="assets/img/icon/KAMP-KPIT-logo.png" alt="{{pageTitle}}">
         </div>
 
         <div id="vertical-line"  fxHide fxShow.gt-xs *ngIf="pageTitle2">
@@ -55,21 +55,22 @@
   </div>
 
 <mat-drawer-container class="application-container" [hasBackdrop]="'false'" autosize>
-  <mat-drawer id="drawer" class="side-nav-drawer" #drawer [mode]="mobileQuery.matches ? 'over' : 'side'" disableClose="true" [opened]="sideNavEnable" (resized)="onResized($event)">
+  <mat-drawer id="drawer" class="side-nav-drawer" [ngClass]='{"side-nav-new" : theme === "new", "side-nav-old" : theme === "old"}'
+   #drawer [mode]="mobileQuery.matches ? 'over' : 'side'" disableClose="true" [opened]="sideNavEnable" (resized)="onResized($event)">
     <div class="dark-theme">
       <div *ngIf="!isExpanded" class="sidebar-cross">
-        <button *ngIf="!isExpanded" mat-icon-button (click)="expand()" style="margin: 10px;">
+        <button *ngIf="!isExpanded" mat-icon-button (click)="expand()" style="margin: 10px; outline: none;">
           <span class="icon-longarrow-right" style="font-size: 20px;"></span>
         </button>
       </div>
 
       <div *ngIf="isExpanded" class="sidebar-top" (click)="expand()">
         <span class="icon-longarrow-left" style="font-size: 20px;"></span>
-        <span style="margin-left: 15px; color: #6D7986; cursor: pointer">Hide Menu</span>
+        <span style="margin-left: 16px; color: #6D7986; cursor: pointer; font-size: 14px;">Hide Menu</span>
       </div>
 
       <mat-nav-list>
-        <kpit-app-menu-list-item *ngFor="let item of navItems" [item]="item" [isExpanded]="isExpanded">
+        <kpit-app-menu-list-item *ngFor="let item of navItems" [item]="item" [isExpanded]="isExpanded" [theme]="theme">
         </kpit-app-menu-list-item>
       </mat-nav-list>
     </div>

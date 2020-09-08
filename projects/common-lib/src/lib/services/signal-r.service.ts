@@ -78,6 +78,9 @@ export class SignalRService {
     //     this.start();
     //   }
     // });
+    this.hubConnection.onreconnected(connectionId => {
+      this.statusChange.next('reconnected');
+    });
   }
 
   public stopConnection = () => {

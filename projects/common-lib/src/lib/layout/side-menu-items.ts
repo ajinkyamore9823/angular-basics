@@ -18,12 +18,10 @@ export interface TopMenuItem {
 
 export const navItems: NavItem[] = [
   {
-    displayName: 'DASHBOARD',
-    iconName: 'dashboard',
-    disabled: true,
-    // route: 'screens/dashboard'
-    permission: 'dashboardDrawer',
-    route: ''
+    displayName: 'Dashboard',
+    iconName: 'icon-dashboard',
+    route: 'screens/dashboard'
+    // permission: 'dashboardDrawer',
   },
   {
     displayName: 'USER MANAGEMENT',

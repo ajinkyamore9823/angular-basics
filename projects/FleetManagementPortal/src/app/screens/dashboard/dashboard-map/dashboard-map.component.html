@@ -51,7 +51,7 @@
                 (click)="closeFilterPopup()"></span>
         </div>
 
-        <div fxLayout="column" style="padding-top: 10px;">
+        <div fxLayout="column" style="padding-top: 10px;" [class.old-theme]="theme === 'old'">
             <mat-checkbox class="example-margin" color="accent" [(ngModel)]="allChecked" (change)="setAll($event.checked)">
                 <img src="assets/img/icon/bluevehicle.svg" alt="all" style="width: 22px;"> <span class="mycheckbox-label">{{totalVehicleCount < 10 ? '0' + totalVehicleCount : totalVehicleCount}} All Vehicles</span>
             </mat-checkbox>

@@ -2,6 +2,7 @@ import { Component, OnInit, Input, Output, EventEmitter, ChangeDetectorRef, OnDe
 import {navItems, topMenuItems, NavItem, TopMenuItem} from './side-menu-items';
 import {MediaMatcher} from '@angular/cdk/layout';
 import { ResizedEvent } from 'angular-resize-event';
+import { CryptoServiceService } from '../services/crypto-service.service';
 
 
 @Component({
@@ -31,8 +32,10 @@ export class LayoutComponent implements OnInit, OnDestroy {
   private _mobileQueryListener: () => void;
   toolbarLeft: number;
   toolbarWidth: any;
+  theme: any;
 
-  constructor(changeDetectorRef: ChangeDetectorRef, media: MediaMatcher) {
+  constructor(changeDetectorRef: ChangeDetectorRef, media: MediaMatcher, private cryptoService: CryptoServiceService) {
+    this.theme = cryptoService.decryptData(localStorage.getItem('config')).theme;
     this.mobileQuery = media.matchMedia('(max-width: 600px)');
     this._mobileQueryListener = () => changeDetectorRef.detectChanges();
     this.mobileQuery.addListener(this._mobileQueryListener);

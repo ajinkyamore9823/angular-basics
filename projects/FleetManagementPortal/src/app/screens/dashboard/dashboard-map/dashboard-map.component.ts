@@ -44,10 +44,13 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
   mapRefreshInterval: any;
   activeVehicleCount: any;
   inactiveVehicleCount: any;
+  theme: any;
 
   constructor(private cryptoService: CryptoServiceService, private vehicleResourceService: VehicleResourceService,
               private timeZoneService: TimeZoneService,
               private trackingService: TrackingService, private assetSummaryResourceService: AssetSummaryResourceService) {
+    this.theme = cryptoService.decryptData(localStorage.getItem('config')).theme;
+
     this.mapKey = cryptoService.decryptData(localStorage.getItem('config')).mapKey;
     this.mapCenter = cryptoService.decryptData(localStorage.getItem('config')).mapCenter;
     this.mapRefreshInterval = cryptoService.decryptData(localStorage.getItem('config')).dashboardMapRefreshRate;
@@ -149,11 +152,16 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
           closeButton: false
         });
 
-
+        let clusterColor;
+        if (this.theme === 'old') {
+          clusterColor = '#3F51B5';
+        } else {
+          clusterColor = '#23036A';
+        }
         // Create a bubble layer for rendering clustered data points.
         const clusterBubbleLayer = new Atlas.layer.BubbleLayer(dataSource, 'cluster-bubble', {
           radius: 20,
-          color: '#23036A',
+          color: clusterColor,
           strokeWidth: 0,
           filter: ['has', 'point_count'] // Only rendered data points which have a point_count property, which clusters do.
         });
