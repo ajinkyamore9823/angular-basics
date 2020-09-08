@@ -1,4 +1,4 @@
-<div class="nav-header-row">
+<div class="nav-header-row" [ngClass]='{"nav-header-new" : theme === "new", "nav-header-old" : theme === "old"}'>
 <!--   <div color="primary" class="nav-header-row">
  -->
 
@@ -55,7 +55,8 @@
   </div>
 
 <mat-drawer-container class="application-container" [hasBackdrop]="'false'" autosize>
-  <mat-drawer id="drawer" class="side-nav-drawer" #drawer [mode]="mobileQuery.matches ? 'over' : 'side'" disableClose="true" [opened]="sideNavEnable" (resized)="onResized($event)">
+  <mat-drawer id="drawer" class="side-nav-drawer" [ngClass]='{"side-nav-new" : theme === "new", "side-nav-old" : theme === "old"}'
+   #drawer [mode]="mobileQuery.matches ? 'over' : 'side'" disableClose="true" [opened]="sideNavEnable" (resized)="onResized($event)">
     <div class="dark-theme">
       <div *ngIf="!isExpanded" class="sidebar-cross">
         <button *ngIf="!isExpanded" mat-icon-button (click)="expand()" style="margin: 10px;">
@@ -69,7 +70,7 @@
       </div>
 
       <mat-nav-list>
-        <kpit-app-menu-list-item *ngFor="let item of navItems" [item]="item" [isExpanded]="isExpanded">
+        <kpit-app-menu-list-item *ngFor="let item of navItems" [item]="item" [isExpanded]="isExpanded" [theme]="theme">
         </kpit-app-menu-list-item>
       </mat-nav-list>
     </div>

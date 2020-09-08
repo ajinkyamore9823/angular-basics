@@ -32,6 +32,7 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
   activeVehiclesCount: any = 0;
   inactiveVehiclesCount: any = 0;
   offlineVehiclesCount: any = 0;
+  theme: any;
 
   /**
    * Triggered resize event to fill the empty space on right side of table. i.e. resize table to take available space on sidebar toggle.
@@ -48,6 +49,8 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
   constructor(private vehicleResourceService: VehicleResourceService, public snackBarService: SnackBarService,
               private errorHandlingService: ErrorHandlingService, private router: Router,
               private cryptoService: CryptoServiceService, private assetSummaryResourceService: AssetSummaryResourceService) {
+    this.theme = cryptoService.decryptData(localStorage.getItem('config')).theme;
+
     // initialized page parameters to some default values
     this.page.page = 0;
     this.page.size = 5;

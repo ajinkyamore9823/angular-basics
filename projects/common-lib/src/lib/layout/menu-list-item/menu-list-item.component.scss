@@ -16,8 +16,7 @@
     }
   }
   .mat-list-item.active {
-    // background-color: #B8193F;
-    background-color: #23036A;
+    // background-color: #23036A;
     // border-radius: 0 100px 100px 0;
     width: 100%;
     .navlist-item {
@@ -32,8 +31,7 @@
   &:focus {
     >.mat-list-item:not(.expanded) {
 
-      // background-color: #B8193F;
-      background-color: #23036A;
+//      background-color: #23036A;
       .navlist-item {
         font-weight: 400;
         color: #FFFFFF;
@@ -54,6 +52,30 @@
 //      background-color: #2E2E2E;
       //background-color: #23036A;
 
+
+    }
+  }
+
+  .menu-list-item-new.active {
+    background-color: #23036A !important;
+  }
+  &:hover,
+  &:focus {
+    >.menu-list-item-new:not(.expanded) {
+
+      background-color: #23036A;
+
+    }
+  }
+
+  .menu-list-item-old.active {
+    // background-color: #23036A;
+  }
+  &:hover,
+  &:focus {
+    >.menu-list-item-old:not(.expanded) {
+
+      // background-color: #23036A;
 
     }
   }

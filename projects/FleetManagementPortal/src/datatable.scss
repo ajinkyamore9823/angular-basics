@@ -356,9 +356,13 @@ table.dataTable {
 .datatable-header-cell {
     font-size: 14px !important;
     font-weight: bold !important;
+}
+.table-old .datatable-header-cell{
+    color: #546271 !important;
+}
+.table-new .datatable-header-cell{
     color: #23036A !important;
 }
-
 .datatable-row-even {
     background-color: #F2F4F5;
 }

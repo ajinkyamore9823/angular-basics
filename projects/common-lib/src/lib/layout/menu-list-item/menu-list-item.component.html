@@ -1,6 +1,6 @@
 <a mat-list-item [ngStyle]="{'padding-left': (depth * 12) + 'px'}" (click)="onItemSelected(item)"
-  [ngClass]="{'active': item.route ? router.isActive(item.route, false): false, 'expanded': expanded, 'disabled': item.disabled}"
-  class="menu-list-item" *ngxPermissionsOnly="item.permission">
+  [ngClass]="{'active': item.route ? router.isActive(item.route, false): false, 'expanded': expanded, 'disabled': item.disabled, 'menu-list-item-new' : theme === 'new', 'menu-list-item-old' : theme === 'old'}"
+  class="menu-list-item" [ngClass]='{}' *ngxPermissionsOnly="item.permission">
 
   <!-- <img [hidden]="!item.disabled && item.route && router.isActive(item.route, false)" src="assets/img/layout/{{item.iconName}}.svg" alt="icon" style="width: 20px">
   <img [hidden]="!item.disabled && !router.isActive(item.route, false)" src="assets/img/layout/{{item.iconName}}_active.svg"  alt="icon" style="width: 20px"> -->

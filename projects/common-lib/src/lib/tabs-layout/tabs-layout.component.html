@@ -1,4 +1,4 @@
-<span class="user-management-tab">
+<span class="user-management-tab" [ngClass]='{"user-management-tab-new" : theme === "new", "user-management-tab-old" : theme === "old"}'>
   <nav mat-tab-nav-bar class="margin-lr-24px mat-tab-nav-bar-top-margin">
     <ng-template *ngFor="let link of links" [ngxPermissionsOnly]="link.permission">
       <div mat-tab-link [routerLink]="link.path" routerLinkActive #rla="routerLinkActive"

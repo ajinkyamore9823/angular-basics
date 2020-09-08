@@ -42,6 +42,14 @@
     background-color: #ffffff;
     color: #6D7986;
 }
+.side-nav-new {
+  background-color: #ffffff;
+  color: #6D7986;
+}
+.side-nav-old {
+  background-color: #081422;
+  color: #6D7986;
+}
 
 
 .sidebar-top {
@@ -118,6 +126,12 @@
     // box-shadow: 0 2px 4px 0 rgba(160,160,160,0.31);
 }
 
+.nav-header-new {
+  background-color: #081422;
+}
+.nav-header-old {
+  background-color: #3F51B5;
+}
 .page-breadcrumb-row {
     height: 72px;
 }
