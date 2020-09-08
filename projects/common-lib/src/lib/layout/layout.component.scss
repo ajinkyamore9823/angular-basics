@@ -54,8 +54,9 @@
 
 .sidebar-top {
     // border-bottom: 1px solid rgba(238, 238, 238, 0.2);
-    height: 64px;
-    line-height: 64px;
+    height: 48px;
+    display: flex;
+    align-items: center;
     padding-left: 20px;
 }
 
@@ -74,7 +75,7 @@
     // font-size: 24px;
     // font-weight: bold;
     // letter-spacing: 0.6px;
-    cursor: pointer;
+    // cursor: pointer;
     text-decoration: none;
     outline: none;
 }
