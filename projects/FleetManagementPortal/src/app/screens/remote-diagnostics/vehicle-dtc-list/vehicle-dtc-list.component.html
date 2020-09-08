@@ -75,7 +75,7 @@
             style="height: calc(100vh - 242px);" [selected]="selected" [selectionType]="SelectionType.checkbox"
             [externalPaging]="true" [count]="page.totalElements" [offset]="page.page" [limit]="page.size"
             [externalSorting]="true" [loadingIndicator]="isLoading" [rowIdentity]="getId" (sort)="onSort($event)"
-            (select)="onSelect($event)" #table>
+            (select)="onSelect($event)" #table [ngClass]='{"table-new" : theme === "new", "table-old" : theme === "old"}'>
 
             <ngx-datatable-row-detail rowHeight="auto" #myDetailRow (toggle)="onDetailToggle($event)">
                 <ng-template let-row="row" let-expanded="expanded" ngx-datatable-row-detail-template>
