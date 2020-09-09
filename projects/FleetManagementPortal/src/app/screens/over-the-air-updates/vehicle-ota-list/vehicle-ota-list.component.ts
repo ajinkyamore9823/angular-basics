@@ -432,12 +432,13 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
    */
   navigateToMaps(vehicle) {
     if (vehicle.registration_no !== null) {
-      const vehicleIds = JSON.stringify([vehicle.vehicle_id.toString()]);
-      const regNos = JSON.stringify([vehicle.registration_no.toString()]);
-      const vinNos = JSON.stringify([vehicle.vin.toString()]);
-      const isActive = JSON.stringify([vehicle.isActive]);
+      const vehicleIds = [vehicle.vehicle_id.toString()];
+      const regNos = [vehicle.registration_no.toString()];
+      const vinNos = [vehicle.vin.toString()];
+      const isActive = [vehicle.isActive];
 
-      this.router.navigate(['screens/ota-updates/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos, isActive } });
+      // this.router.navigate(['screens/ota-updates/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos, isActive } });
+      this.router.navigate(['screens/ota-updates/vehicle-tracking'], { state: {data : { vehicleIds, regNos, vinNos, isActive } }});
     } else {
       this.snackBarService.openSnackBar('Vehicle Registration Number not available', 'error');
     }

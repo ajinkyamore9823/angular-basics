@@ -205,6 +205,8 @@ export class AuthenticationService {
         this.authTokens = {};
         this.localStorageService.removeItem('authTokens');
         this.localStorageService.removeItem('userData');
+        this.localStorageService.removeItem('vehicleStatesCount');
+        this.localStorageService.removeItem('historyStateData');
         resolve();
       }, error => {
         console.log(error);

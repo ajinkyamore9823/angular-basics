@@ -150,11 +150,12 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
    */
   navigateToMaps(row: any) {
     if (row.registrationNo !== null) {
-      const vehicleIds = JSON.stringify([row.vehicleId.toString()]);
-      const regNos = JSON.stringify([row.registrationNo.toString()]);
-      const vinNos = JSON.stringify([row.vin.toString()]);
-      const isActive = JSON.stringify([row.isActive]);
-      this.router.navigate(['screens/device-management/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos, isActive } });
+      const vehicleIds = [row.vehicleId.toString()];
+      const regNos = [row.registrationNo.toString()];
+      const vinNos = [row.vin.toString()];
+      const isActive = [row.isActive];
+      // this.router.navigate(['screens/device-management/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos, isActive } });
+      this.router.navigate(['screens/device-management/vehicle-tracking'], { state: {data : { vehicleIds, regNos, vinNos, isActive } }});
     } else {
       this.snackBarService.openSnackBar('Vehicle Registration Number not available', 'error');
     }
@@ -180,11 +181,12 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
       }
     });
     if (selectedVehicleRegNos.length !== 0) {
-      const vehicleIds = JSON.stringify(selectedVehicleIds);
-      const regNos = JSON.stringify(selectedVehicleRegNos);
-      const vinNos = JSON.stringify(selectedVehicleVinNos);
-      const isActive = JSON.stringify(selectedIsActiveStatus);
-      this.router.navigate(['screens/device-management/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos, isActive } });
+      const vehicleIds = selectedVehicleIds;
+      const regNos = selectedVehicleRegNos;
+      const vinNos = selectedVehicleVinNos;
+      const isActive = selectedIsActiveStatus;
+      // this.router.navigate(['screens/device-management/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos, isActive } });
+      this.router.navigate(['screens/device-management/vehicle-tracking'], { state: {data : { vehicleIds, regNos, vinNos, isActive } }});
     } else {
       this.snackBarService.openSnackBar('Vehicle Registration Numbers not available', 'error');
     }
