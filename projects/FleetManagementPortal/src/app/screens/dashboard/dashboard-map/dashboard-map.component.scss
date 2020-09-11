@@ -53,11 +53,19 @@
     box-shadow: 0 2px 4px 1px rgba(0,0,0,0.4) !important;
 }
 :host::ng-deep .map-popup {
-  margin: 5px 5px !important;
+  margin: 0px 5px !important;
   width: 225px;
 }
 :host::ng-deep .map-popup td:first-child {
   padding-right: 15px !important;
+}
+
+:host::ng-deep .popup-close {
+  color: #DE350B !important;
+  font-family: initial !important;
+  font-size: 30px !important;
+  width: 30px !important;
+  height: 30px !important;
 }
 
 .filter-card {

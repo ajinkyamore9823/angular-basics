@@ -1,4 +1,5 @@
 <div style="margin-left: 24px; font-size: 18px;">
+    <span *ngIf="router.url.includes('dashboard')" style="cursor: pointer; font-weight: 500;" (click)="breadcrumbRouting('dashboard')">Dashboard</span>
     <span *ngIf="router.url.includes('device-management')" style="cursor: pointer; font-weight: 500;" (click)="breadcrumbRouting('device-management')">Device Management</span>
     <span *ngIf="router.url.includes('ota-updates')" style="cursor: pointer; font-weight: 500;" (click)="breadcrumbRouting('ota-updates')">Over the Air updates</span>
     > Vehicle Profile > Activities

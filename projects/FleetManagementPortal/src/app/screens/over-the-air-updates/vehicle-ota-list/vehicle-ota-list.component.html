@@ -222,12 +222,13 @@
             <div accordion-heading>
                 <div fxLayout="row" fxLayoutAlign="space-between center">
                     <span style="color: #546271;  font-size: 15px;font-weight: 500;">Software Update Details</span>
+                    <span class="icon-arrowup" *ngIf="isSecondExpansionPanelOpened"></span>
                     <span class="icon-arrowdown" *ngIf="!isSecondExpansionPanelOpened"></span>
                 </div>
             </div>
             <div style="margin-top: 10px; width: 100%;">
 
-                <div fxLayout="column" style="color: #6D7986; font-size: 12px;font-style: italic;position: absolute;right: 24px;top: 10px;">
+                <div fxLayout="column" style="color: #6D7986; font-size: 12px;font-style: italic;position: absolute;right: 45px;top: 15px;">
                     <div *ngIf="updateStartDate[infocardVehicle.vehicle_id]">Start {{ updateStartDate[infocardVehicle.vehicle_id] }}</div>
                     <div *ngIf="updateEndDate[infocardVehicle.vehicle_id]">End {{ updateEndDate[infocardVehicle.vehicle_id] }}</div>
                 </div>
