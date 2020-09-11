@@ -741,6 +741,8 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
         }
         if (response.update_status === this.initialStatus) {
           this.updateInProgress[row.assetId] = false;
+          delete this.updateStartDate[row.assetId];
+          delete this.updateEndDate[row.assetId];
         } else {
           this.updateInProgress[row.assetId] = true;
           this.getUpdateHistoryWithoutInterval(row.assetId, response.package_id);
