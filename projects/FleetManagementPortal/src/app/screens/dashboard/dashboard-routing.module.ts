@@ -4,12 +4,14 @@ import { DashboardComponent } from  './dashboard/dashboard.component';
 
 
 const routes: Routes = [
-
   {
     path: '',
     component: DashboardComponent
+  },
+  {
+      path: 'vehicle-profile',
+      loadChildren: () => import('../vehicle-profile/vehicle-profile.module').then(m => m.VehicleProfileModule),
   }
- 
 ];
 
 @NgModule({
