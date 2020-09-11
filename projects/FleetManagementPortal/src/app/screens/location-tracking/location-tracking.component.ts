@@ -50,6 +50,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
   isFirstExpansionPanelOpened = false;
   isSecondExpansionPanelOpened = false;
   theme: any;
+  historyStateData: any;
 
   constructor(private activatedRoute: ActivatedRoute, public router: Router, private cryptoService: CryptoServiceService,
               private trackingService: TrackingService, private timeZoneService: TimeZoneService,
@@ -65,28 +66,54 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.topFunction();
     this.fetchOwnerName();
-    this.activatedRoute.queryParams.subscribe(params => {
-      console.log('params', params);
-      this.selectedVehicleIds = params.vehicleIds;
-      this.selectedVehicleIds = JSON.parse(this.selectedVehicleIds);
-      let vehicleRegNumbers = params.regNos;
-      vehicleRegNumbers = JSON.parse(vehicleRegNumbers);
-      vehicleRegNumbers.forEach((regNo, index) => {
+
+    if (history.state.data) {
+      this.historyStateData = history.state.data;
+      localStorage.setItem('historyStateData', this.cryptoService.encryptData(this.historyStateData));
+    } else if (localStorage.getItem('historyStateData')) {
+      this.historyStateData = this.cryptoService.decryptData(localStorage.getItem('historyStateData'));
+    }
+
+    if (this.historyStateData !== undefined) {
+      this.selectedVehicleIds = this.historyStateData.vehicleIds;
+
+      this.historyStateData.regNos.forEach((regNo, index) => {
         this.vehicleRegNumbers[this.selectedVehicleIds[index]] = regNo;
       });
-      let vehicleVinNumbers = params.vinNos;
-      vehicleVinNumbers = JSON.parse(vehicleVinNumbers);
-      vehicleVinNumbers.forEach((vinNo, index) => {
+
+      this.historyStateData.vinNos.forEach((vinNo, index) => {
         this.vehicleVinNumbers[this.selectedVehicleIds[index]] = vinNo;
       });
-      let isActiveStatus = params.isActive;
-      isActiveStatus = JSON.parse(isActiveStatus);
-      isActiveStatus.forEach((status, index) => {
+
+      this.historyStateData.isActive.forEach((status, index) => {
         this.isActiveStatus[this.selectedVehicleIds[index]] = status;
       });
-
       this.fetchVehicleStatus();
-    });
+    }
+
+    // this.activatedRoute.queryParams.subscribe(params => {
+    //   console.log('params', params);
+    //   this.selectedVehicleIds = params.vehicleIds;
+    //   this.selectedVehicleIds = JSON.parse(this.selectedVehicleIds);
+    //   let vehicleRegNumbers = params.regNos;
+    //   vehicleRegNumbers = JSON.parse(vehicleRegNumbers);
+    //   vehicleRegNumbers.forEach((regNo, index) => {
+    //     this.vehicleRegNumbers[this.selectedVehicleIds[index]] = regNo;
+    //   });
+    //   let vehicleVinNumbers = params.vinNos;
+    //   vehicleVinNumbers = JSON.parse(vehicleVinNumbers);
+    //   vehicleVinNumbers.forEach((vinNo, index) => {
+    //     this.vehicleVinNumbers[this.selectedVehicleIds[index]] = vinNo;
+    //   });
+    //   let isActiveStatus = params.isActive;
+    //   isActiveStatus = JSON.parse(isActiveStatus);
+    //   isActiveStatus.forEach((status, index) => {
+    //     this.isActiveStatus[this.selectedVehicleIds[index]] = status;
+    //   });
+
+    //   this.fetchVehicleStatus();
+    // });
+
     // this.lat = 21.1451;
     // this.lng = 79.0881;
     this.map = new Atlas.Map('myMap', {

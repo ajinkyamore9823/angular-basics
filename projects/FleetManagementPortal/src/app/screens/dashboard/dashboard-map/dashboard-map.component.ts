@@ -149,7 +149,7 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
 
         this.popup = new Atlas.Popup({
           pixelOffset: [0, 0],
-          closeButton: false
+          closeButton: true
         });
 
         let clusterColor;
@@ -261,13 +261,17 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
       this.markerHovered(e);
     });
  */
-    this.map.events.add('mouseover', symbolLayer, (e) => {
+    this.map.events.add('click', symbolLayer, (e) => {
       this.markerHovered(e);
     });
 
-    this.map.events.add('mouseleave', symbolLayer, () => {
-      this.hidePopup();
-    });
+    // this.map.events.add('mouseover', symbolLayer, (e) => {
+    //   this.markerHovered(e);
+    // });
+
+    // this.map.events.add('mouseleave', symbolLayer, () => {
+    //   this.hidePopup();
+    // });
 
   }
 
@@ -322,14 +326,15 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
    * @param e hover event
    */
   markerHovered(e) {
+    // console.log('markerHovered');
     try {
-      if (!this.popup.isOpen()) {
+      // if (!this.popup.isOpen()) {
         let content;
         // let marker = e.target;
         const index = e.shapes[0].getProperties().id;
 
         const vehicle = this.vehiclesData.filter(item => item.assetId === index);
-        console.log('vehicle', vehicle);
+        // console.log('vehicle', vehicle);
         let maintenanceDate;
         if (vehicle[0].maintenanceInfo !== null) {
           maintenanceDate = this.calcMaintenanceDate(vehicle[0].maintenanceInfo.nextSeviceDate);
@@ -354,8 +359,9 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
         '<div style="color: #172A3F;font-size: 12px;font-weight: 500;letter-spacing: 0; margin-left:5px;"><b>'
         + vehicle[0].vehicleInfo.registrationNo +
         '</b><br>' + vehicleType +
+        // '<span class="icon-cross" style="color: #DE350B; font-size: 14px; cursor: pointer; z-index: 1;"></span>' +
         '</div></div>' +
-        '<div style="border-bottom: 1px solid #ccc; margin:5px 0px;"></div>' +
+        '<div style="border-bottom: 1px solid #ccc; margin:5px -15px;"></div>' +
         '<table>' +
         '  ' +
         '  <tr class="table-row">' +
@@ -382,42 +388,52 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
 
         let additionalText;
         if (vehicle[0].healthy === true) {
-          additionalText = '</div>';
+          additionalText = '';
         } else {
           if (vehicle[0].dtcInfo && vehicle[0].dtcInfo.length === 1) {
-            additionalText =     '<div style="border-bottom: 1px solid #ccc; margin:5px 0px;"></div>' +
+            additionalText =     '<div style="border-bottom: 1px solid #ccc; margin:5px -15px;"></div>' +
             '<div style="color:red;">' +
             '<div style="display:flex; flex-direction:row; font-size: 12px; line-height: 18px;">' +
             '<span class="icon-alert" style="font-size: 30px; margin-right: 5px; margin-top: 3px;"></span>' +
-            '<span style="white-space: normal;"><b>' + vehicle[0].dtcInfo[0].troubleCode + '</b> <br>' +
+            '<span style="white-space: normal;"><b>' + vehicle[0].dtcInfo[0].faultCode + '</b> <br>' +
             vehicle[0].dtcInfo[0].description + '</span>' +
             '</div>' +
-            '</div></div>';
+            '</div>';
           } else if (vehicle[0].dtcInfo && vehicle[0].dtcInfo.length > 1) {
-            additionalText =     '<div style="border-bottom: 1px solid #ccc; margin:5px 0px;"></div>' +
+            additionalText =     '<div style="border-bottom: 1px solid #ccc; margin:5px -15px;"></div>' +
             '<div style="color:red;">' +
             '<div style="display:flex; flex-direction:row; font-size: 12px; line-height: 18px;">' +
-            '<span class="icon-alert" style="font-size: 30px; margin-right: 5px; margin-top: 3px;"></span>' +
-            '<span style="white-space: normal;"><b>' + vehicle[0].dtcInfo[0].troubleCode + '</b> <br>' +
+            '<span class="icon-alert" style="font-size: 30px; margin-right: 10px; margin-top: 3px;"></span>' +
+            '<span style="white-space: normal;"><b>' + vehicle[0].dtcInfo[0].faultCode + '</b> <br>' +
             vehicle[0].dtcInfo[0].description + '</span>' +
             '</div>' +
-            '</div> <br>' +
-            '<div style="color:red;">' +
+            '</div>' +
+            '<div style="color:red; margin-top:10px;">' +
             '<div style="display:flex; flex-direction:row; font-size: 12px; line-height: 18px;">' +
             /* '<span class="icon-alert" style="font-size: 30px; margin-right: 5px; margin-top: 3px;"></span>' + */ 
-            '<span style="width: 40px;"></span>' +
-            '<span style="white-space: normal;"><b>' + vehicle[0].dtcInfo[1].troubleCode + '</b> <br>' +
+            '<span style="white-space: normal; padding-left: 40px;"><b>' + vehicle[0].dtcInfo[1].faultCode + '</b> <br>' +
             vehicle[0].dtcInfo[1].description + '</span>' +
-            '</div>' +
             '</div>' +
             '</div>';
           } else {
-            additionalText = '</div>';
+            additionalText = '';
           }
-
         }
-        content = content + additionalText;
 
+        let warningText = '';
+        if (vehicle[0].warning === true) {
+          warningText = '<div style="border-bottom: 1px solid #ccc; margin:5px -15px;"></div>' +
+                        '<div style="display: flex; align-items: center; color:#FFAB00; padding: 3px 0px 5px 0px;">' +
+                        '<span class="icon-alert" style="font-size: 30px; margin-right: 5px;"></span>' +
+                        '<span> Maintenance Overdue</span>' +
+                        '</div>';
+        }
+
+        const viewProfileButton = '<div style="border-bottom: 1px solid #ccc; margin:5px -10px;"></div>' +
+              '<div style="text-align:center;"><a href="#/screens/dashboard/vehicle-profile/vehicle-activity?vehicleId='+ vehicle[0].assetId + '"><button style="height: 38px;width: 107px;border: 1.5px solid #23036A;border-radius: 4px;background-color: #FFFFFF; color:#23036A; margin-top:5px;">View Profile</button></a></div>';
+
+        content = content + additionalText + warningText + '</div>' + viewProfileButton;
+        // $('.icon-cross').on('click', () => {this.popup.close();});
         // Update the content and position of the popup.
         this.popup.setOptions({
           content: '<div style="padding:10px;">' + content + '</div>',
@@ -427,7 +443,7 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
 
         // Open the popup.
         this.popup.open(this.map);
-      }
+      // }
     } catch (e) {
       console.log(e);
     }
@@ -453,7 +469,7 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
       this.selectedVehicles = this.vehiclesData;
     } else {
       this.selectedVehicles = [];
-      console.log('in else', this.selectedVehicles);
+      // console.log('in else', this.selectedVehicles);
       this.vehiclesData.forEach(vehicle => {
         if (this.offlineChecked === true && vehicle.offline === true) {
           this.selectedVehicles.push(vehicle);
@@ -481,9 +497,9 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
 
     }
 
-    this.hidePopup();
+    // this.hidePopup();
     console.log('selected vehicles ', this.selectedVehicles);
-    console.log('layers', this.map.layers.getLayers());
+    // console.log('layers', this.map.layers.getLayers());
     if (this.selectedVehicles.length === 0) {
       if (this.map.layers.getLayerById('cluster-bubble')) {
         this.map.layers.remove('cluster-bubble');
@@ -515,8 +531,8 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
 
   updateAllComplete() {
     this.allChecked = this.healthyChecked && this.warningChecked && this.faultsChecked && this.offlineChecked;
+    this.hidePopup();
     this.checkboxChanged('');
-
   }
 
   setAll(completed: boolean) {
@@ -526,7 +542,7 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
     this.warningChecked = completed;
     this.faultsChecked = completed;
     this.offlineChecked = completed;
-
+    this.hidePopup();
     this.checkboxChanged('');
   }
 }

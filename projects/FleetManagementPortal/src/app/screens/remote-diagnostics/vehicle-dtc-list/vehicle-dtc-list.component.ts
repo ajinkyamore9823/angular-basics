@@ -335,13 +335,17 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     }
 
     if (registrationNumber !== null) {
-      const vehicleIds = JSON.stringify([vehicleId.toString()]);
-      const regNos = JSON.stringify([registrationNumber.toString()]);
-      const vinNos = JSON.stringify([row.vin.toString()]);
-      const isActive = JSON.stringify([vehicleStatus]);
+      const vehicleIds = [vehicleId.toString()];
+      const regNos = [registrationNumber.toString()];
+      const vinNos = [row.vin.toString()];
+      const isActive = [vehicleStatus];
       // this.router.navigate(['screens/remote-diagnostic/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos } });
-      const url = this.router.serializeUrl(this.router.createUrlTree(['screens/remote-diagnostic/vehicle-tracking'],
-                  { queryParams: { vehicleIds, regNos, vinNos, isActive } }));
+      // const url = this.router.serializeUrl(this.router.createUrlTree(['screens/remote-diagnostic/vehicle-tracking'],
+      //             { queryParams: { vehicleIds, regNos, vinNos, isActive } }));
+
+      // storing queryParams data in local storage here only since page is opening in new tab
+      localStorage.setItem('historyStateData', this.cryptoService.encryptData({ vehicleIds, regNos, vinNos, isActive }));
+      const url = this.router.serializeUrl(this.router.createUrlTree(['screens/remote-diagnostic/vehicle-tracking']));
       const baseUrl = window.location.href.replace(this.router.url, '');
       window.open(baseUrl + url, '_blank');
     } else {
@@ -369,13 +373,17 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
       }
     });
     if (selectedVehicleRegNos.length !== 0) {
-      const vehicleIds = JSON.stringify(selectedVehicleIds);
-      const regNos = JSON.stringify(selectedVehicleRegNos);
-      const vinNos = JSON.stringify(selectedVehicleVinNos);
-      const isActive = JSON.stringify(selectedIsActiveStatus);
+      const vehicleIds = selectedVehicleIds;
+      const regNos = selectedVehicleRegNos;
+      const vinNos = selectedVehicleVinNos;
+      const isActive = selectedIsActiveStatus;
       // this.router.navigate(['screens/remote-diagnostic/vehicle-tracking'], { queryParams: { vehicleIds, regNos, vinNos, isActive } });
-      const url = this.router.serializeUrl(this.router.createUrlTree(['screens/remote-diagnostic/vehicle-tracking'],
-                  { queryParams: { vehicleIds, regNos, vinNos, isActive } }));
+      // const url = this.router.serializeUrl(this.router.createUrlTree(['screens/remote-diagnostic/vehicle-tracking'],
+      //             { queryParams: { vehicleIds, regNos, vinNos, isActive } }));
+
+      // storing queryParams data in local storage here only since page is opening in new tab
+      localStorage.setItem('historyStateData', this.cryptoService.encryptData({ vehicleIds, regNos, vinNos, isActive }));
+      const url = this.router.serializeUrl(this.router.createUrlTree(['screens/remote-diagnostic/vehicle-tracking']));
       const baseUrl = window.location.href.replace(this.router.url, '');
       window.open(baseUrl + url, '_blank');
     } else {
@@ -734,6 +742,8 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
         }
         if (response.update_status === this.initialStatus) {
           this.updateInProgress[row.assetId] = false;
+          delete this.updateStartDate[row.assetId];
+          delete this.updateEndDate[row.assetId];
         } else {
           this.updateInProgress[row.assetId] = true;
           this.getUpdateHistoryWithoutInterval(row.assetId, response.package_id);

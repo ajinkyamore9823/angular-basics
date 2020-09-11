@@ -38,7 +38,7 @@
                 </div>
             </div>
         </div>
-        <img src="assets/img/icon/filter2.svg" alt="filter" class="toolbar-btn" style="cursor: pointer;" (click)="filterCardOpen = true"/>
+        <img src="assets/img/icon/filter2.svg" alt="filter" class="toolbar-btn" style="cursor: pointer;" (click)="filterCardOpen = true; hidePopup();"/>
     </div>
     <div class="map-container-dashboard" (resized)="onResized($event)">
         <div id="myMap"></div>
