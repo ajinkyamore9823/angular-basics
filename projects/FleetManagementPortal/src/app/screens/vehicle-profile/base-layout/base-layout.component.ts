@@ -26,6 +26,8 @@ export class BaseLayoutComponent implements OnInit {
       this.router.navigate(['/screens/device-management/vehicle-list']);
     } else if (path === 'ota-updates') {
       this.router.navigate(['/screens/ota-updates/vehicle-ota-list']);
+    } else if (path === 'dashboard') {
+      this.router.navigate(['/screens/dashboard']);
     }
   }
 
