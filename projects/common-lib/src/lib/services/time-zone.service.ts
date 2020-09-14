@@ -24,14 +24,24 @@ export class TimeZoneService {
   }
   UTCtoLocalTimeZoneCustomString(value: any): any {
     if (value !== null && value !== undefined && value !== NaN && value !== '') {
-
-      const DateUTC: number = new Date(value + ' UTC').getTime();
-
-      const intermediateFormatedTime = new Date(DateUTC);
-
-
-      const finalFormatedTime = formatDate(intermediateFormatedTime, 'dd/MM/yyyy HH:mm:ss', 'en-US');
-
+      let DateUTC: number;
+      let intermediateFormatedTime;
+      let finalFormatedTime;
+      try {
+        DateUTC = new Date(value + ' UTC').getTime();
+        intermediateFormatedTime = new Date(DateUTC);
+        finalFormatedTime = formatDate(intermediateFormatedTime, 'dd/MM/yyyy HH:mm:ss', 'en-US');
+      } catch (e) {
+        console.log('catch', e);
+        console.log('value ', value);
+        if (value.includes('+00')) {
+          DateUTC = new Date(value).getTime();
+        } else {
+          DateUTC = new Date(value + 'Z').getTime();
+        }
+        intermediateFormatedTime = new Date(DateUTC);
+        finalFormatedTime = formatDate(intermediateFormatedTime, 'dd/MM/yyyy HH:mm:ss', 'en-US');
+      }
 
       return finalFormatedTime;
     } else {
@@ -43,9 +53,24 @@ export class TimeZoneService {
     if (value !== null && value !== undefined && value !== NaN && value !== '') {
       const valueList = value.split('T');
       value = valueList[0] + ' ' + valueList[1];
-      const DateUTC: number = new Date(value + ' UTC').getTime();
-      const intermediateFormatedTime = new Date(DateUTC);
-      const finalFormatedTime = formatDate(intermediateFormatedTime, format, 'en-US');
+      let DateUTC: number;
+      let intermediateFormatedTime;
+      let finalFormatedTime;
+      try {
+        DateUTC = new Date(value + ' UTC').getTime();
+        intermediateFormatedTime = new Date(DateUTC);
+        finalFormatedTime = formatDate(intermediateFormatedTime, format, 'en-US');
+      } catch (e) {
+        console.log('catch', e);
+        console.log('value ', value);
+        if (value.includes('+00')) {
+          DateUTC = new Date(value).getTime();
+        } else {
+          DateUTC = new Date(value + 'Z').getTime();
+        }
+        intermediateFormatedTime = new Date(DateUTC);
+        finalFormatedTime = formatDate(intermediateFormatedTime, format, 'en-US');
+      }
       return finalFormatedTime;
     } else {
       return 'NA';
