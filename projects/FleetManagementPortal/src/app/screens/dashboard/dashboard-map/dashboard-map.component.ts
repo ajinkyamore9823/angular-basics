@@ -48,6 +48,7 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
   theme: any;
   isMapCenterUpdated = false;
   regionsData: any;
+  isComponentDestroying = false;
 
   constructor(private cryptoService: CryptoServiceService, private vehicleResourceService: VehicleResourceService,
               private timeZoneService: TimeZoneService, private authService: AuthenticationService,
@@ -314,13 +315,15 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
   }
 
   setIntervalForApiCall() {
-    this.interval = setInterval(() => {
-      this.getMapVehicles().then((response: any) => {
-        this.calculateLegendCounts(response);
-        this.vehiclesData = response;
-        this.checkboxChanged('event');
-      });
-    }, this.mapRefreshInterval * 1000);
+    if (this.isComponentDestroying === false) {
+      this.interval = setInterval(() => {
+        this.getMapVehicles().then((response: any) => {
+          this.calculateLegendCounts(response);
+          this.vehiclesData = response;
+          this.checkboxChanged('event');
+        });
+      }, this.mapRefreshInterval * 1000);
+    }
   }
 
   /**
@@ -594,6 +597,7 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    this.isComponentDestroying = true;
     if (this.apiSubscription) {
       this.apiSubscription.unsubscribe();
     }
