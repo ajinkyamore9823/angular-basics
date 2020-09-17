@@ -24,6 +24,8 @@ export class BaseLayoutComponent implements OnInit {
   breadcrumbRouting(path) {
     if (path === 'device-management') {
       this.router.navigate(['/screens/device-management/vehicle-list']);
+    } else if (path === 'remote-diagnostic') {
+      this.router.navigate(['/screens/remote-diagnostic/vehicle-dtc-list']);
     } else if (path === 'ota-updates') {
       this.router.navigate(['/screens/ota-updates/vehicle-ota-list']);
     } else if (path === 'dashboard') {

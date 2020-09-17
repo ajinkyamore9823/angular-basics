@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { Router } from '@angular/router';
 import { AccountResourceService, UserDTO, AccessTokenResponse, LoginUserDTO, UserResourceService } from 'api-lib';
-import { HttpErrorResponse } from '@angular/common/http';
+import { HttpErrorResponse, HttpClient } from '@angular/common/http';
 import { LocalStorageService } from 'common-lib';
 import { ReTokenDTO } from 'api-lib/model/reTokenDTO';
 
@@ -56,7 +56,7 @@ export class AuthenticationService {
   resetPasswordRequired = false;
   tenantId = 1;
 
-  constructor(public router: Router, private accountResourceService: AccountResourceService,
+  constructor(private httpClient: HttpClient, public router: Router, private accountResourceService: AccountResourceService,
               private userResourceService: UserResourceService, private localStorageService: LocalStorageService) {
     if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
       this.authTokens = JSON.parse(this.localStorageService.getItem('authTokens'));
@@ -87,6 +87,7 @@ export class AuthenticationService {
     if (!user) {
       return;
     }
+    console.log('langKey', user.langKey);
     const userId = user.id;
     const email = user.email;
     const role = this.getUserRole(user.userRoles);
@@ -97,6 +98,11 @@ export class AuthenticationService {
     this.userDTO = user;
     this.currentAuthState = { isLoggedIn: true, userId, email, lastname, firstname, role, fleetOperatorId, tenantId };
     this.authState.next(this.currentAuthState);
+  }
+
+  getUserRegions(langKey: string) {
+    const langKeyArray = langKey.split('-');
+    return this.httpClient.get('assets/data/regions_' + langKeyArray[0] + '.json');
   }
 
   getUserRole(userRoles: string[]) {
@@ -207,6 +213,7 @@ export class AuthenticationService {
         this.localStorageService.removeItem('userData');
         this.localStorageService.removeItem('vehicleStatesCount');
         this.localStorageService.removeItem('historyStateData');
+        this.localStorageService.removeItem('regionsData');
         resolve();
       }, error => {
         console.log(error);

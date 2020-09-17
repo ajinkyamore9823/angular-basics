@@ -16,8 +16,8 @@ import { TimeZoneService, CryptoServiceService } from 'common-lib';
 export class LocationTrackingComponent implements OnInit, OnDestroy {
 
   public mapReady = false;
-  lat: number[] = [];
-  lng: number[] = [];
+  lat = {};
+  lng = {};
   selectedVehicleIds: any;
   map: Atlas.Map;
   trackingResponse: any;
@@ -28,7 +28,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
   index = 0;
   noOfVehicles: number;
   interval: NodeJS.Timer;
-  point = [];
+  point = {};
   symbolLayer = [];
   count = 0;
   movementInteral: NodeJS.Timer[] = [];
@@ -192,9 +192,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
 
         this.lng[vehicle.assetId] = longitude;
         this.lat[vehicle.assetId] = latitude;
-        this.updateMapCenter();
-
-        console.log('longitude ' + longitude + ', latitude ' + latitude);
+        // this.updateMapCenter();
 
         this.popup = new Atlas.Popup({
           pixelOffset: [0, 0],
@@ -270,6 +268,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
         index++;
 
       });
+      this.updateMapCenter();
     });
 
 
@@ -400,7 +399,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
    * Updates map center
    */
   updateMapCenter() {
-    if (this.lng.length > 1) {
+    if (Object.keys(this.lng).length > 1) {
       // const clusterCenter = this.calculateCenter();
       // const zoomLevel = this.calculateZoomLevel(clusterCenter);
       // this.map.setCamera({
@@ -422,14 +421,14 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
       if (this.firstFlag) {
         this.firstFlag = false;
         this.map.setCamera({
-          center: [this.lng[0], this.lat[0]],
+          center: [this.lng[this.selectedVehicleIds[0]], this.lat[this.selectedVehicleIds[0]]],
           zoom: 11,
           duration: 200,
           type: 'fly'
         });
       } else {
         this.map.setCamera({
-          center: [this.lng[0], this.lat[0]],
+          center: [this.lng[this.selectedVehicleIds[0]], this.lat[this.selectedVehicleIds[0]]],
           duration: 200,
           type: 'fly'
         });
@@ -467,17 +466,17 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
    * Calculates center of map in case of multiple points
    * @returns  center
    */
-  calculateCenter() {
-    let lat = 0;
-    let lng = 0;
-    this.lat.forEach((latitude) => {
-      lat = lat + latitude;
-    });
-    this.lng.forEach((longitude) => {
-      lng = lng + longitude;
-    });
-    return [lng / this.lng.length, lat / this.lat.length];
-  }
+  // calculateCenter() {
+  //   let lat = 0;
+  //   let lng = 0;
+  //   this.lat.forEach((latitude) => {
+  //     lat = lat + latitude;
+  //   });
+  //   this.lng.forEach((longitude) => {
+  //     lng = lng + longitude;
+  //   });
+  //   return [lng / this.lng.length, lat / this.lat.length];
+  // }
 
 
   /**
@@ -485,36 +484,35 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
    * @param center coordinates of center point
    * @returns  zoom level of map
    */
-  calculateZoomLevel(center) {
-    let maxDistance = 0;
-    for (let i = 0; i < this.lat.length; i++) {
-      const distance = this.getDistanceFromLatLonInKm(this.lat[i], this.lng[i], center[1], center[0]);
-      if (distance > maxDistance) {
-        maxDistance = distance;
-      }
-    }
-    console.log('distance', maxDistance);
-    if (maxDistance > 900) {
-      return 1;
-    } else if (maxDistance > 700) {
-      return 2;
-    } else if (maxDistance > 560) {
-      return 3;
-    } else if (maxDistance > 450) {
-      return 4;
-    } else if (maxDistance > 350) {
-      return 5;
-    } else if (maxDistance > 250) {
-      return 6;
-    } else if (maxDistance > 140) {
-      return 7;
-    } else if (maxDistance > 35) {
-      return 8;
-    } else {
-      return 9;
-    }
-
-  }
+  // calculateZoomLevel(center) {
+  //   let maxDistance = 0;
+  //   for (let i = 0; i < this.lat.length; i++) {
+  //     const distance = this.getDistanceFromLatLonInKm(this.lat[i], this.lng[i], center[1], center[0]);
+  //     if (distance > maxDistance) {
+  //       maxDistance = distance;
+  //     }
+  //   }
+  //   console.log('distance', maxDistance);
+  //   if (maxDistance > 900) {
+  //     return 1;
+  //   } else if (maxDistance > 700) {
+  //     return 2;
+  //   } else if (maxDistance > 560) {
+  //     return 3;
+  //   } else if (maxDistance > 450) {
+  //     return 4;
+  //   } else if (maxDistance > 350) {
+  //     return 5;
+  //   } else if (maxDistance > 250) {
+  //     return 6;
+  //   } else if (maxDistance > 140) {
+  //     return 7;
+  //   } else if (maxDistance > 35) {
+  //     return 8;
+  //   } else {
+  //     return 9;
+  //   }
+  // }
 
 
   /**

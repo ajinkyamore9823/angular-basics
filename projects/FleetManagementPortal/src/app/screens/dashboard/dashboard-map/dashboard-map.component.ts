@@ -3,6 +3,7 @@ import * as Atlas from 'azure-maps-control';
 import { CryptoServiceService, TimeZoneService } from 'common-lib';
 import { VehicleResourceService, TrackingService, VehicleIdFromDeviceId, AssetSummaryResourceService } from 'api-lib';
 import { element } from 'protractor';
+import { AuthenticationService } from 'authentication-lib';
 
 declare let FullscreenControl;
 
@@ -14,7 +15,7 @@ declare let FullscreenControl;
 export class DashboardMapComponent implements OnInit, OnDestroy {
   map: Atlas.Map;
   mapKey: string;
-  mapCenter: [];
+  mapCenter: any;
   vehicleListSubscription: any;
   totalVehicleCount = 0;
   selectedVehicleIds: any[];
@@ -45,9 +46,11 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
   activeVehicleCount: any;
   inactiveVehicleCount: any;
   theme: any;
+  isMapCenterUpdated = false;
+  regionsData: any;
 
   constructor(private cryptoService: CryptoServiceService, private vehicleResourceService: VehicleResourceService,
-              private timeZoneService: TimeZoneService,
+              private timeZoneService: TimeZoneService, private authService: AuthenticationService,
               private trackingService: TrackingService, private assetSummaryResourceService: AssetSummaryResourceService) {
     this.theme = cryptoService.decryptData(localStorage.getItem('config')).theme;
 
@@ -57,8 +60,30 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
    }
 
   ngOnInit() {
-    this.firstFlag = false;
-    this.loadMap();
+    if (localStorage.getItem('regionsData') !== null) {
+      this.regionsData = this.cryptoService.decryptData(localStorage.getItem('regionsData'));
+      console.log('regionsData from local storage', this.regionsData);
+
+      this.mapCenter = [Number(this.regionsData.centroids.longitude), Number(this.regionsData.centroids.latitude)];
+      this.firstFlag = false;
+      this.loadMap();
+    } else {
+      // const langKey = this.authService.userDTO.langKey;
+      const langKey = 'IN-EN'; // Temporarily hard coded this value
+      this.authService.getUserRegions(langKey).subscribe(data => {
+        this.regionsData = data;
+        console.log('regionsData from service', this.regionsData);
+        localStorage.setItem('regionsData', this.cryptoService.encryptData(data));
+
+        this.mapCenter = [Number(this.regionsData.centroids.longitude), Number(this.regionsData.centroids.latitude)];
+        this.firstFlag = false;
+        this.loadMap();
+      }, (error) => {
+        console.log(error);
+        this.firstFlag = false;
+        this.loadMap();
+      });
+    }
 
     this.getMapVehicles().then((response: any) => {
       this.calculateLegendCounts(response);
@@ -145,7 +170,6 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
 
         this.lng.push(longitude);
         this.lat.push(latitude);
-        // this.updateMapCenter();
 
         this.popup = new Atlas.Popup({
           pixelOffset: [0, 0],
@@ -235,9 +259,58 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
 
       }
     });
-  /*   for (let  i = 0; i < this.point.length; i ++ ) {
-      this.point[i].setCoordinates([this.lng[i], this.lat[i]]);
-    } */
+    if (this.isMapCenterUpdated === false) {
+      this.updateMapCenter();
+    }
+  }
+
+  /**
+   * Updates map center
+   */
+  updateMapCenter() {
+    this.isMapCenterUpdated = true;
+    if (this.lng.length > 1) {
+      const mapBounds = this.calculateBounds();
+      this.map.setCamera({
+        bounds: mapBounds,
+        padding: 125,
+        duration: 200,
+        type: 'fly'
+      });
+    } else if (this.lng.length === 1) {
+      this.map.setCamera({
+        center: [this.lng[0], this.lat[0]],
+        zoom: 10,
+        duration: 200,
+        type: 'fly'
+      });
+    }
+  }
+
+  calculateBounds() {
+    const vehiclesWithTrackingInfo = this.vehiclesData.filter(item => item.trackingInfo !== null);
+
+    let north = vehiclesWithTrackingInfo[0].trackingInfo.latitude;
+    let south = vehiclesWithTrackingInfo[0].trackingInfo.latitude;
+    let east = vehiclesWithTrackingInfo[0].trackingInfo.longitude;
+    let west = vehiclesWithTrackingInfo[0].trackingInfo.longitude;
+
+    vehiclesWithTrackingInfo.forEach(element => {
+      if (element.trackingInfo.latitude > north) {
+        north = element.trackingInfo.latitude;
+      }
+      if (element.trackingInfo.latitude < south) {
+        south = element.trackingInfo.latitude;
+      }
+      if (element.trackingInfo.longitude > east) {
+        east = element.trackingInfo.longitude;
+      }
+      if (element.trackingInfo.longitude < west) {
+        west = element.trackingInfo.longitude;
+      }
+    });
+
+    return [west, south, east, north];
   }
 
   setIntervalForApiCall() {
@@ -370,7 +443,7 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
         '    	<br>' + vehicle[0].dtcInfo.length +
         '    </td>' +
         '    <td style="color: #172A3F;font-size: 11px;font-weight: 500;letter-spacing: 0;">' +
-        '    	<b>Maintenance Due</b>' +
+        '    	<b>Maintenance Date</b>' +
         '    	<br>' + maintenanceDate +
         '    </td>' +
         '  </tr>' +

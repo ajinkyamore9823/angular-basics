@@ -1,0 +1,18 @@
+{
+    "centroids": {
+        "latitude": "60.128161",
+        "longitude": "18.643501"
+    },
+    "regions": {
+        "Central Sweden": {
+            "latitude": "50.8404",
+            "longitude": "4.3665",
+            "radius": "500"
+        },
+        "Finland": {
+            "latitude": "61.9241",
+            "longitude": "25.7482",
+            "radius": "500"
+        }
+    }
+}

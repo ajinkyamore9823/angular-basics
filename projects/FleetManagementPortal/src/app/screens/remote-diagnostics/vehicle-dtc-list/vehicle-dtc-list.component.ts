@@ -8,6 +8,7 @@ import { ErrorHandlingService, SnackBarService, TimeZoneService, Page, CryptoSer
 import { Router } from '@angular/router';
 import { MatProgressButtonOptions } from 'mat-progress-buttons';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
+import { AuthenticationService } from 'authentication-lib';
 
 @Component({
   selector: 'app-vehicle-dtc-list',
@@ -115,6 +116,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   isSecondExpansionPanelOpened = false;
   isThirdExpansionPanelOpened = false;
   theme: any;
+  regionsData: any;
 
   /**
    * Triggered resize event to fill the empty space on right side of table. i.e. resize table to take available space on sidebar toggle.
@@ -134,6 +136,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
               public snackBarService: SnackBarService,
               private triggerUpdateServiceForVehicleService: TriggerUpdateServiceForVehicleService,
               public signalRService: SignalRService,
+              private authService: AuthenticationService,
               private currentStatusOfUpdateForVehicleService: CurrentStatusOfUpdateForVehicleService,
               private assetSummaryResourceService: AssetSummaryResourceService,
               private cryptoService: CryptoServiceService, private vehiclesUpdateDataService: VehiclesUpdateDataService,
@@ -180,13 +183,24 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
    * Gets regions from resions.json file in assets folder
    */
   getRegions() {
-    this.tblFaultResourceService.getRegions()
-      .subscribe((responseData: any) => {
-        this.regionsList = responseData;
-        this.filterArray = Object.keys(this.regionsList);
+    if (localStorage.getItem('regionsData') !== null) {
+      this.regionsData = this.cryptoService.decryptData(localStorage.getItem('regionsData'));
+      console.log('regionsData from local storage', this.regionsData);
+    } else {
+      // const langKey = this.authService.userDTO.langKey;
+      const langKey = 'US-EN'; // Temporarily hard coded this value
+      this.authService.getUserRegions(langKey).subscribe(data => {
+        this.regionsData = data;
+        console.log('regionsData from service', this.regionsData);
+        localStorage.setItem('regionsData', this.cryptoService.encryptData(data));
       }, (error) => {
-        console.log('Error in fetching regions');
+        console.log(error);
       });
+    }
+    if (this.regionsData) {
+        this.regionsList = this.regionsData.regions;
+        this.filterArray = Object.keys(this.regionsList);
+    }
   }
   /**
    * Populate the table with new data based on the page number
@@ -784,6 +798,14 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     }
   }
 
+  onRowClick(event) {
+    if (event.type === 'click' && event.cellIndex !== 0 && event.cellIndex !== 1 && event.cellIndex !== 8) {
+      if (event.row.assetId) {
+        const vehicleId = event.row.assetId;
+        this.router.navigate(['screens/remote-diagnostic/vehicle-profile/'], { queryParams: { vehicleId } });
+      }
+    }
+  }
   /**
    * Closes popup
    */

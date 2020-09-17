@@ -23,6 +23,7 @@ export class ApplicationInterceptor implements HttpInterceptor {
     const forgetUrlPart = 'profile/resetpassword';
     const getAllTenantPart = 'profile/tenants';
     const refreshLoginPart = 'profile/account/user/refresh-login';
+    const regionsPart = 'assets/data/regions';
     const webhookEndpoint = this.cryptoService.decryptData(this.localStorageService.getItem('config')).webhookEndpoint;
     // const logoutUrlPart = 'profile/users/logoutCurrent';
 
@@ -43,7 +44,7 @@ export class ApplicationInterceptor implements HttpInterceptor {
       // set authorization (id-token) in header only for urls pointing to aws domain.
       // if (req.url.includes(environment.baseUrl) && !req.url.includes(loginUrlPart) && !req.url.includes(forgetUrlPart)) {
       if (!req.url.includes(loginUrlPart) && !req.url.includes(forgetUrlPart) && !req.url.includes(webhookEndpoint) &&
-          !req.url.includes(getAllTenantPart) && !req.url.includes(refreshLoginPart)) {
+          !req.url.includes(getAllTenantPart) && !req.url.includes(refreshLoginPart) && !req.url.includes(regionsPart)) {
 
         const accessToken = this.authService.authTokens.accessToken;
         return next.handle(request.clone(
@@ -85,6 +86,7 @@ export class ApplicationInterceptor implements HttpInterceptor {
         this.localStorageService.removeItem('userData');
         this.localStorageService.removeItem('vehicleStatesCount');
         this.localStorageService.removeItem('historyStateData');
+        this.localStorageService.removeItem('regionsData');
         return throwError(err);
       }),
         mergeMap(authTokens => {
@@ -107,6 +109,7 @@ export class ApplicationInterceptor implements HttpInterceptor {
       this.localStorageService.removeItem('userData');
       this.localStorageService.removeItem('vehicleStatesCount');
       this.localStorageService.removeItem('historyStateData');
+      this.localStorageService.removeItem('regionsData');
       return throwError(error);
     }
   }
