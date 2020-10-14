@@ -48,6 +48,10 @@
     overflow: hidden;
 }
 
+:host::ng-deep .mapboxgl-canvas {
+    outline: none;
+}
+
 :host::ng-deep .popup-content-container {
     // box-shadow: none !important;
     box-shadow: 0 2px 4px 1px rgba(0,0,0,0.4) !important;

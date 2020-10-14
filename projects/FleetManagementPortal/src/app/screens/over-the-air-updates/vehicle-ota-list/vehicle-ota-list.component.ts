@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { SnackBarService, CryptoServiceService, SignalRService, TimeZoneService } from 'common-lib';
-import { VehiclesUpdateDataService, TriggerUpdateServiceForVehicleService, StatusUpdateDTO, CurrentStatusOfUpdateForVehicleService, CheckPackageUpdateServiceForVehicleService, PackageUpdateListServiceForVehicleService, AssetSummaryResourceService } from 'api-lib';
+import { VehiclesUpdateDataService, TriggerUpdateServiceForVehicleService, StatusUpdateDTO, CurrentStatusOfUpdateForVehicleService, CheckPackageUpdateServiceForVehicleService, PackageUpdateListServiceForVehicleService, AssetSummaryResourceService, VehicleResourceService } from 'api-lib';
 import { Router } from '@angular/router';
 import { TypeaheadMatch } from 'ngx-bootstrap/typeahead/typeahead-match.class';
 import { Subscription, noop, Observable, Observer, of } from 'rxjs';
@@ -96,6 +96,8 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   isFirstExpansionPanelOpened: boolean;
   isSecondExpansionPanelOpened: boolean;
   theme: any;
+  assetImageSubscription: Subscription;
+  assetImageByAssetId = {};
 
   constructor(
     public router: Router,
@@ -106,7 +108,8 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     private currentStatusOfUpdateForVehicleService: CurrentStatusOfUpdateForVehicleService,
     private packageUpdateListServiceForVehicleService: PackageUpdateListServiceForVehicleService,
     private cryptoService: CryptoServiceService, public signalRService: SignalRService,
-    private timeZoneService: TimeZoneService
+    private timeZoneService: TimeZoneService,
+    private vehicleResourceService: VehicleResourceService
   ) {
     this.theme = cryptoService.decryptData(localStorage.getItem('config')).theme;
     this.otaStatusCheckInterval = cryptoService.decryptData(localStorage.getItem('config')).otaStatusCheckInterval;
@@ -185,7 +188,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
       this.isLoadingVehicleUpdate = false;
       this.checkUpdateStatus();
       this.setActiveStatusForAllVehicles();
-
+      this.getAssetImages();
     },
     (error) => {
       console.log('error', error);
@@ -193,7 +196,30 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     });
   }
 
+  getAssetImages() {
+    const assetIds = [];
+    this.vehicleList.forEach((vehicle) => {
+      assetIds.push(vehicle.vehicle_id);
+    });
 
+    this.assetImageSubscription = this.vehicleResourceService.getVehicleUsingGET(assetIds.toString()).
+    subscribe((response) => {
+      console.log(response);
+      response.forEach((asset: any) => {
+        if (asset.tags && asset.tags.images.length > 0) {
+          this.assetImageByAssetId[asset.vehicleId] = asset.tags.images;
+        }
+      });
+      console.log(this.assetImageByAssetId);
+    }, (error) => {
+      console.log(error);
+    });
+  }
+
+  updateImgUrl(assetId: any) {
+    console.log('img error event', assetId);
+    delete this.assetImageByAssetId[assetId];
+  }
   /**
    * Updates package, triggers update for a vehicle
    * @param vehicle vehicle for which update needs to be triggered
@@ -528,6 +554,9 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
     this.onCurrentPage = false;
     if (this.getVehicleStatusSubscription) {
       this.getVehicleStatusSubscription.unsubscribe();
+    }
+    if (this.assetImageSubscription) {
+      this.assetImageSubscription.unsubscribe();
     }
     this.signalRService.stopConnection();
   }

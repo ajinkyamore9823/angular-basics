@@ -99,8 +99,11 @@
                 [ngStyle] = "{'border-bottom': vehicle.isActive ? '8px solid #4EAF86;' : '8px solid #FDBC26;'}">
                         <!-- <mat-progress-spinner class="example-margin" [color]="primary" mode="determinate" [value]="10">
                         </mat-progress-spinner> -->
-                        <div class="icon-container">
+                        <div *ngIf="assetImageByAssetId[vehicle.vehicle_id] === undefined" class="icon-container">
                             <img src="assets/img/icon/car2.png" alt="car-image" style="width: 100%;" />
+                        </div>
+                        <div *ngIf="assetImageByAssetId[vehicle.vehicle_id]" style="margin-top: 20px;">
+                            <img [src]="assetImageByAssetId[vehicle.vehicle_id][1]" alt="asset" style="height: 100px;" (error)="updateImgUrl(vehicle.vehicle_id)"/>
                         </div>
                         <span class="card-text">{{vehicle.registration_no}}
                         </span>
@@ -131,7 +134,7 @@
                         </div>
                     </div>
         </div>
-        <div *ngIf="vehicleList.length === 0" style="font-weight: 500;">No data found</div>
+        <div *ngIf="vehicleList && vehicleList.length === 0" style="font-weight: 500;">No data found</div>
     </div>
 </div>
 
