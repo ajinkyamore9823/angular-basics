@@ -232,7 +232,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
 
     this.isLoading[vehicle.vehicle_id] = true;
     const body: any = {
-      package_id: vehicle.package_id,
+      package_id: vehicle.package_id.toString(),
       registration_no: vehicle.registration_no,
       vehicle_id: vehicle.vehicle_id,
       vin: vehicle.vin
@@ -267,6 +267,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
    */
   checkUpdateStatus() {
     this.vehicleList.forEach((vehicle, index) => {
+      vehicle.package_id = BigInt(vehicle.package_id);
       if (vehicle.update_status !== this.initialStatus) {
         // this.getVehicleUpdateStatus(index);
         this.getVehicleUpdateStatusWithoutRecursion(index);
@@ -347,7 +348,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   setVehicleUpdateStatusWebhook() {
     const index = this.vehicleList.findIndex(x => x.vehicle_id === this.signalRService.data.vehicle_id);
     this.isLoading[this.signalRService.data.vehicle_id] = false;
-    if (this.vehicleList[index].package_id === this.signalRService.data.package_id) {
+    if (this.vehicleList[index].package_id === BigInt(this.signalRService.data.package_id)) {
       const data = this.signalRService.data;
       console.log('webhook in component', data);
       this.isLoading[this.vehicleList[index].vehicle_id] = false;
