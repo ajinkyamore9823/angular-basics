@@ -102,27 +102,32 @@ export class AuthenticationService {
 
   getUserRegions(langKey: string) {
     const langKeyArray = langKey.split('-');
-    return this.httpClient.get('assets/data/regions_' + langKeyArray[0] + '.json');
+    return this.httpClient.get('assets/data/regions_' + langKeyArray[0].toUpperCase() + '.json');
+  }
+
+  getDefaultUserRegions() {
+    return this.httpClient.get('assets/data/regions_IN.json');
   }
 
   getUserRole(userRoles: string[]) {
-    let userRole = '';
+    let userRole = 'NA';
+    if (userRoles !== null) {
+      if (userRoles.includes('ROLE_ADMIN')) {
+        userRole = 'Admin';
+      } else if (userRoles.includes('ROLE_OTA_ADMIN')) {
+        userRole = 'OTA Admin';
+      } else {
+        userRole = userRoles.find(role => role.includes('ROLE_'));
+        if (userRole !== undefined) {
+          let i;
+          const frags = userRole.toLowerCase().split('_');
+          frags.shift();
 
-    if (userRoles.includes('ROLE_ADMIN')) {
-      userRole = 'Admin';
-    } else if (userRoles.includes('ROLE_OTA_ADMIN')) {
-      userRole = 'OTA Admin';
-    } else {
-      userRole = userRoles.find(role => role.includes('ROLE_'));
-      if (userRole !== undefined) {
-        let i;
-        const frags = userRole.toLowerCase().split('_');
-        frags.shift();
-
-        for ( i = 0; i < frags.length; i++) {
-          frags[i] = frags[i].charAt(0).toUpperCase() + frags[i].slice(1);
+          for ( i = 0; i < frags.length; i++) {
+            frags[i] = frags[i].charAt(0).toUpperCase() + frags[i].slice(1);
+          }
+          userRole = frags.join(' ');
         }
-        userRole = frags.join(' ');
       }
     }
     return userRole;

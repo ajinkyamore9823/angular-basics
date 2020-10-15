@@ -186,17 +186,28 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     if (localStorage.getItem('regionsData') !== null) {
       this.regionsData = this.cryptoService.decryptData(localStorage.getItem('regionsData'));
       console.log('regionsData from local storage', this.regionsData);
+      this.setRegions();
     } else {
-      // const langKey = this.authService.userDTO.langKey;
-      const langKey = 'US-EN'; // Temporarily hard coded this value
+      const langKey = this.authService.userDTO.langKey;
+      // const langKey = 'IN-EN'; // Temporarily hard coded this value
       this.authService.getUserRegions(langKey).subscribe(data => {
         this.regionsData = data;
         console.log('regionsData from service', this.regionsData);
         localStorage.setItem('regionsData', this.cryptoService.encryptData(data));
+        this.setRegions();
       }, (error) => {
         console.log(error);
+        this.authService.getDefaultUserRegions().subscribe(data => {
+          this.regionsData = data;
+          console.log('regionsData from service', this.regionsData);
+          localStorage.setItem('regionsData', this.cryptoService.encryptData(data));
+          this.setRegions();
+        });
       });
     }
+  }
+
+  setRegions() {
     if (this.regionsData) {
         this.regionsList = this.regionsData.regions;
         this.filterArray = Object.keys(this.regionsList);

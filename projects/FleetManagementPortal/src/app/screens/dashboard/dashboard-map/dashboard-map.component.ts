@@ -69,8 +69,8 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
       this.firstFlag = false;
       this.loadMap();
     } else {
-      // const langKey = this.authService.userDTO.langKey;
-      const langKey = 'IN-EN'; // Temporarily hard coded this value
+      const langKey = this.authService.userDTO.langKey;
+      // const langKey = 'IN-EN'; // Temporarily hard coded this value
       this.authService.getUserRegions(langKey).subscribe(data => {
         this.regionsData = data;
         console.log('regionsData from service', this.regionsData);
