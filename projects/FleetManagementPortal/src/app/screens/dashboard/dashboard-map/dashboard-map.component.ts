@@ -115,7 +115,17 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
     });
 
     this.map.events.add('load', () => {
-      console.log('mapo loaD');
+
+      this.map.imageSprite.add('blue-vehicle-icon', 'assets/img/icon/bluevehicle.svg');
+      this.map.imageSprite.add('green-vehicle-icon', 'assets/img/icon/greenvehicle.svg');
+      this.map.imageSprite.add('yellow-vehicle-icon', 'assets/img/icon/yellowvehicle.svg');
+      this.map.imageSprite.add('red-vehicle-icon', 'assets/img/icon/redvehicle.svg');
+      this.map.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/greyvehicle.svg');
+
+      this.popup = new Atlas.Popup({
+        pixelOffset: [0, 0],
+        closeButton: true
+      });
 
       // Add Map type toolbar on map
       // this.map.controls.add(new Atlas.control.StyleControl({
@@ -147,14 +157,6 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
   }
 
   addMarker() {
-    this.map.imageSprite.add('blue-vehicle-icon', 'assets/img/icon/bluevehicle.svg');
-    this.map.imageSprite.add('green-vehicle-icon', 'assets/img/icon/greenvehicle.svg');
-    this.map.imageSprite.add('yellow-vehicle-icon', 'assets/img/icon/yellowvehicle.svg');
-    this.map.imageSprite.add('red-vehicle-icon', 'assets/img/icon/redvehicle.svg');
-    this.map.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/greyvehicle.svg');
-
-    this.marker = [];
-
     /*Create a data source and add it to the map*/
     const dataSource = new Atlas.source.DataSource(null, {
       cluster: true,
@@ -171,25 +173,6 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
 
         this.lng.push(longitude);
         this.lat.push(latitude);
-
-        this.popup = new Atlas.Popup({
-          pixelOffset: [0, 0],
-          closeButton: true
-        });
-
-        let clusterColor;
-        if (this.theme === 'old') {
-          clusterColor = '#3F51B5';
-        } else {
-          clusterColor = '#23036A';
-        }
-        // Create a bubble layer for rendering clustered data points.
-        const clusterBubbleLayer = new Atlas.layer.BubbleLayer(dataSource, 'cluster-bubble', {
-          radius: 20,
-          color: clusterColor,
-          strokeWidth: 0,
-          filter: ['has', 'point_count'] // Only rendered data points which have a point_count property, which clusters do.
-        });
 
         let iconName = 'blue-vehicle-icon';
         if (vehicle.offline === true) {
@@ -215,51 +198,75 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
           id: vehicle.assetId,
           icon: iconName
         }));
-        this.point.push(point);
-        // Add the symbol to the d
+        // Add the point to the dataSource
         dataSource.add([point]);
-
-        const symbolLayer = new Atlas.layer.SymbolLayer(dataSource, 'icon-marker', {
-          iconOptions: {
-            image: ['get', 'icon'],
-            rotation: vehicle.heading,
-            anchor: 'center',
-            ignorePlacement: true,
-            // For smoother animation, allow symbol to overlap all other symbols on the map.
-            allowOverlap: true,
-            size: 1
-          }, textOptions: {
-            // For smoother animation, ignore the placement of the text. This skips the label collision calculations.
-            ignorePlacement: true,
-
-            // For smoother animation, allow text to overlap all other symbols on the map.
-            allowOverlap: true
-          },
-          fadeDuration: 0,
-          filter: ['!', ['has', 'point_count']] // Filter out clustered points from this layer.
-
-        });
-        this.symbolLayer.push(symbolLayer);
-        // Add a layer for rendering point data as symbols.
-        this.map.layers.add([
-          clusterBubbleLayer,
-          // Create a symbol layer to render the count of locations in a cluster.
-          new Atlas.layer.SymbolLayer(dataSource, 'symbol-layer', {
-            iconOptions: {
-              image: 'none' // Hide the icon image.
-            },
-            textOptions: {
-              textField: ['get', 'point_count_abbreviated'],
-              offset: [0, 0.4],
-              color: 'white'
-            }
-          }),
-          symbolLayer
-        ]);
-        this.popupControl(symbolLayer);
-
       }
     });
+
+    let clusterColor;
+    if (this.theme === 'old') {
+      clusterColor = '#3F51B5';
+    } else {
+      clusterColor = '#23036A';
+    }
+    // Create a bubble layer for rendering clustered data points.
+    const clusterBubbleLayer = new Atlas.layer.BubbleLayer(dataSource, 'cluster-bubble', {
+      radius: 20,
+      color: clusterColor,
+      strokeWidth: 0,
+      filter: ['has', 'point_count'] // Only rendered data points which have a point_count property, which clusters do.
+    });
+
+    const symbolLayer = new Atlas.layer.SymbolLayer(dataSource, 'icon-marker', {
+      iconOptions: {
+        image: ['get', 'icon'],
+        // rotation: vehicle.heading,
+        anchor: 'center',
+        ignorePlacement: true,
+        // For smoother animation, allow symbol to overlap all other symbols on the map.
+        allowOverlap: true,
+        size: 1
+      }, textOptions: {
+        // For smoother animation, ignore the placement of the text. This skips the label collision calculations.
+        ignorePlacement: true,
+
+        // For smoother animation, allow text to overlap all other symbols on the map.
+        allowOverlap: true
+      },
+      fadeDuration: 0,
+      filter: ['!', ['has', 'point_count']] // Filter out clustered points from this layer.
+
+    });
+
+    if (this.map.layers.getLayerById('icon-marker')) {
+      this.map.layers.remove('icon-marker');
+    }
+    if (this.map.layers.getLayerById('symbol-layer')) {
+      this.map.layers.remove('symbol-layer');
+    }
+    if (this.map.layers.getLayerById('cluster-bubble')) {
+      this.map.layers.remove('cluster-bubble');
+    }
+
+    // Add a layer for rendering point data as symbols.
+    this.map.layers.add([
+      clusterBubbleLayer,
+      // Create a symbol layer to render the count of locations in a cluster.
+      new Atlas.layer.SymbolLayer(dataSource, 'symbol-layer', {
+        iconOptions: {
+          image: 'none' // Hide the icon image.
+        },
+        textOptions: {
+          textField: ['get', 'point_count_abbreviated'],
+          offset: [0, 0.4],
+          color: 'white'
+        }
+      }),
+      symbolLayer
+    ]);
+
+    this.popupControl(symbolLayer);
+
     if (this.isMapCenterUpdated === false) {
       this.updateMapCenter();
     }
@@ -333,22 +340,19 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
    */
   popupControl(symbolLayer) {
 
- /*    this.map.events.add('mouseenter', symbolLayer, (e) => {
-      this.markerHovered(e);
-    });
- */
     this.map.events.add('click', symbolLayer, (e) => {
       this.markerHovered(e);
     });
 
+    // this.map.events.add('mouseenter', symbolLayer, (e) => {
+    //   this.markerHovered(e);
+    // });
     // this.map.events.add('mouseover', symbolLayer, (e) => {
     //   this.markerHovered(e);
     // });
-
     // this.map.events.add('mouseleave', symbolLayer, () => {
     //   this.hidePopup();
     // });
-
   }
 
 
@@ -362,7 +366,7 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
     }
     return new Promise((resolve, reject) => {
       this.apiSubscription = this.assetSummaryResourceService.getAssetSummaryUsingGET().subscribe((data) => {
-        console.log('map data', data);
+        // console.log('map data', data);
         resolve(data);
       },
       (error) => {
@@ -402,7 +406,8 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
    * @param e hover event
    */
   markerHovered(e) {
-    // console.log('markerHovered');
+    this.hidePopup();
+    console.log('markerHovered');
     try {
       // if (!this.popup.isOpen()) {
         let content;
@@ -574,7 +579,7 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
     }
 
     // this.hidePopup();
-    console.log('selected vehicles ', this.selectedVehicles);
+    // console.log('selected vehicles ', this.selectedVehicles);
     // console.log('layers', this.map.layers.getLayers());
     if (this.selectedVehicles.length === 0) {
       if (this.map.layers.getLayerById('cluster-bubble')) {
