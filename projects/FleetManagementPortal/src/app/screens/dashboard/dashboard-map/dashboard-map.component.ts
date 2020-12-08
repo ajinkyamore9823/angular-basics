@@ -3,6 +3,7 @@ import * as Atlas from 'azure-maps-control';
 import { CryptoServiceService, TimeZoneService } from 'common-lib';
 import { VehicleResourceService, TrackingService, VehicleIdFromDeviceId, AssetSummaryResourceService } from 'api-lib';
 import { element } from 'protractor';
+import { AuthenticationService } from 'authentication-lib';
 
 declare let FullscreenControl;
 
@@ -14,7 +15,7 @@ declare let FullscreenControl;
 export class DashboardMapComponent implements OnInit, OnDestroy {
   map: Atlas.Map;
   mapKey: string;
-  mapCenter: [];
+  mapCenter: any;
   vehicleListSubscription: any;
   totalVehicleCount = 0;
   selectedVehicleIds: any[];
@@ -45,9 +46,12 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
   activeVehicleCount: any;
   inactiveVehicleCount: any;
   theme: any;
+  isMapCenterUpdated = false;
+  regionsData: any;
+  isComponentDestroying = false;
 
   constructor(private cryptoService: CryptoServiceService, private vehicleResourceService: VehicleResourceService,
-              private timeZoneService: TimeZoneService,
+              private timeZoneService: TimeZoneService, private authService: AuthenticationService,
               private trackingService: TrackingService, private assetSummaryResourceService: AssetSummaryResourceService) {
     this.theme = cryptoService.decryptData(localStorage.getItem('config')).theme;
 
@@ -57,8 +61,30 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
    }
 
   ngOnInit() {
-    this.firstFlag = false;
-    this.loadMap();
+    if (localStorage.getItem('regionsData') !== null) {
+      this.regionsData = this.cryptoService.decryptData(localStorage.getItem('regionsData'));
+      console.log('regionsData from local storage', this.regionsData);
+
+      this.mapCenter = [Number(this.regionsData.centroids.longitude), Number(this.regionsData.centroids.latitude)];
+      this.firstFlag = false;
+      this.loadMap();
+    } else {
+      const langKey = this.authService.userDTO.langKey;
+      // const langKey = 'IN-EN'; // Temporarily hard coded this value
+      this.authService.getUserRegions(langKey).subscribe(data => {
+        this.regionsData = data;
+        console.log('regionsData from service', this.regionsData);
+        localStorage.setItem('regionsData', this.cryptoService.encryptData(data));
+
+        this.mapCenter = [Number(this.regionsData.centroids.longitude), Number(this.regionsData.centroids.latitude)];
+        this.firstFlag = false;
+        this.loadMap();
+      }, (error) => {
+        console.log(error);
+        this.firstFlag = false;
+        this.loadMap();
+      });
+    }
 
     this.getMapVehicles().then((response: any) => {
       this.calculateLegendCounts(response);
@@ -89,7 +115,17 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
     });
 
     this.map.events.add('load', () => {
-      console.log('mapo loaD');
+
+      this.map.imageSprite.add('blue-vehicle-icon', 'assets/img/icon/bluevehicle.svg');
+      this.map.imageSprite.add('green-vehicle-icon', 'assets/img/icon/greenvehicle.svg');
+      this.map.imageSprite.add('yellow-vehicle-icon', 'assets/img/icon/yellowvehicle.svg');
+      this.map.imageSprite.add('red-vehicle-icon', 'assets/img/icon/redvehicle.svg');
+      this.map.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/greyvehicle.svg');
+
+      this.popup = new Atlas.Popup({
+        pixelOffset: [0, 0],
+        closeButton: true
+      });
 
       // Add Map type toolbar on map
       // this.map.controls.add(new Atlas.control.StyleControl({
@@ -121,14 +157,6 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
   }
 
   addMarker() {
-    this.map.imageSprite.add('blue-vehicle-icon', 'assets/img/icon/bluevehicle.svg');
-    this.map.imageSprite.add('green-vehicle-icon', 'assets/img/icon/greenvehicle.svg');
-    this.map.imageSprite.add('yellow-vehicle-icon', 'assets/img/icon/yellowvehicle.svg');
-    this.map.imageSprite.add('red-vehicle-icon', 'assets/img/icon/redvehicle.svg');
-    this.map.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/greyvehicle.svg');
-
-    this.marker = [];
-
     /*Create a data source and add it to the map*/
     const dataSource = new Atlas.source.DataSource(null, {
       cluster: true,
@@ -145,26 +173,6 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
 
         this.lng.push(longitude);
         this.lat.push(latitude);
-        // this.updateMapCenter();
-
-        this.popup = new Atlas.Popup({
-          pixelOffset: [0, 0],
-          closeButton: true
-        });
-
-        let clusterColor;
-        if (this.theme === 'old') {
-          clusterColor = '#3F51B5';
-        } else {
-          clusterColor = '#23036A';
-        }
-        // Create a bubble layer for rendering clustered data points.
-        const clusterBubbleLayer = new Atlas.layer.BubbleLayer(dataSource, 'cluster-bubble', {
-          radius: 20,
-          color: clusterColor,
-          strokeWidth: 0,
-          filter: ['has', 'point_count'] // Only rendered data points which have a point_count property, which clusters do.
-        });
 
         let iconName = 'blue-vehicle-icon';
         if (vehicle.offline === true) {
@@ -190,64 +198,139 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
           id: vehicle.assetId,
           icon: iconName
         }));
-        this.point.push(point);
-        // Add the symbol to the d
+        // Add the point to the dataSource
         dataSource.add([point]);
-
-        const symbolLayer = new Atlas.layer.SymbolLayer(dataSource, 'icon-marker', {
-          iconOptions: {
-            image: ['get', 'icon'],
-            rotation: vehicle.heading,
-            anchor: 'center',
-            ignorePlacement: true,
-            // For smoother animation, allow symbol to overlap all other symbols on the map.
-            allowOverlap: true,
-            size: 1
-          }, textOptions: {
-            // For smoother animation, ignore the placement of the text. This skips the label collision calculations.
-            ignorePlacement: true,
-
-            // For smoother animation, allow text to overlap all other symbols on the map.
-            allowOverlap: true
-          },
-          fadeDuration: 0,
-          filter: ['!', ['has', 'point_count']] // Filter out clustered points from this layer.
-
-        });
-        this.symbolLayer.push(symbolLayer);
-        // Add a layer for rendering point data as symbols.
-        this.map.layers.add([
-          clusterBubbleLayer,
-          // Create a symbol layer to render the count of locations in a cluster.
-          new Atlas.layer.SymbolLayer(dataSource, 'symbol-layer', {
-            iconOptions: {
-              image: 'none' // Hide the icon image.
-            },
-            textOptions: {
-              textField: ['get', 'point_count_abbreviated'],
-              offset: [0, 0.4],
-              color: 'white'
-            }
-          }),
-          symbolLayer
-        ]);
-        this.popupControl(symbolLayer);
-
       }
     });
-  /*   for (let  i = 0; i < this.point.length; i ++ ) {
-      this.point[i].setCoordinates([this.lng[i], this.lat[i]]);
-    } */
+
+    let clusterColor;
+    if (this.theme === 'old') {
+      clusterColor = '#3F51B5';
+    } else {
+      clusterColor = '#23036A';
+    }
+    // Create a bubble layer for rendering clustered data points.
+    const clusterBubbleLayer = new Atlas.layer.BubbleLayer(dataSource, 'cluster-bubble', {
+      radius: 20,
+      color: clusterColor,
+      strokeWidth: 0,
+      filter: ['has', 'point_count'] // Only rendered data points which have a point_count property, which clusters do.
+    });
+
+    const symbolLayer = new Atlas.layer.SymbolLayer(dataSource, 'icon-marker', {
+      iconOptions: {
+        image: ['get', 'icon'],
+        // rotation: vehicle.heading,
+        anchor: 'center',
+        ignorePlacement: true,
+        // For smoother animation, allow symbol to overlap all other symbols on the map.
+        allowOverlap: true,
+        size: 1
+      }, textOptions: {
+        // For smoother animation, ignore the placement of the text. This skips the label collision calculations.
+        ignorePlacement: true,
+
+        // For smoother animation, allow text to overlap all other symbols on the map.
+        allowOverlap: true
+      },
+      fadeDuration: 0,
+      filter: ['!', ['has', 'point_count']] // Filter out clustered points from this layer.
+
+    });
+
+    if (this.map.layers.getLayerById('icon-marker')) {
+      this.map.layers.remove('icon-marker');
+    }
+    if (this.map.layers.getLayerById('symbol-layer')) {
+      this.map.layers.remove('symbol-layer');
+    }
+    if (this.map.layers.getLayerById('cluster-bubble')) {
+      this.map.layers.remove('cluster-bubble');
+    }
+
+    // Add a layer for rendering point data as symbols.
+    this.map.layers.add([
+      clusterBubbleLayer,
+      // Create a symbol layer to render the count of locations in a cluster.
+      new Atlas.layer.SymbolLayer(dataSource, 'symbol-layer', {
+        iconOptions: {
+          image: 'none' // Hide the icon image.
+        },
+        textOptions: {
+          textField: ['get', 'point_count_abbreviated'],
+          offset: [0, 0.4],
+          color: 'white'
+        }
+      }),
+      symbolLayer
+    ]);
+
+    this.popupControl(symbolLayer);
+
+    if (this.isMapCenterUpdated === false) {
+      this.updateMapCenter();
+    }
+  }
+
+  /**
+   * Updates map center
+   */
+  updateMapCenter() {
+    this.isMapCenterUpdated = true;
+    if (this.lng.length > 1) {
+      const mapBounds = this.calculateBounds();
+      this.map.setCamera({
+        bounds: mapBounds,
+        padding: 125,
+        duration: 200,
+        type: 'fly'
+      });
+    } else if (this.lng.length === 1) {
+      this.map.setCamera({
+        center: [this.lng[0], this.lat[0]],
+        zoom: 10,
+        duration: 200,
+        type: 'fly'
+      });
+    }
+  }
+
+  calculateBounds() {
+    const vehiclesWithTrackingInfo = this.vehiclesData.filter(item => item.trackingInfo !== null);
+
+    let north = vehiclesWithTrackingInfo[0].trackingInfo.latitude;
+    let south = vehiclesWithTrackingInfo[0].trackingInfo.latitude;
+    let east = vehiclesWithTrackingInfo[0].trackingInfo.longitude;
+    let west = vehiclesWithTrackingInfo[0].trackingInfo.longitude;
+
+    vehiclesWithTrackingInfo.forEach(element => {
+      if (element.trackingInfo.latitude > north) {
+        north = element.trackingInfo.latitude;
+      }
+      if (element.trackingInfo.latitude < south) {
+        south = element.trackingInfo.latitude;
+      }
+      if (element.trackingInfo.longitude > east) {
+        east = element.trackingInfo.longitude;
+      }
+      if (element.trackingInfo.longitude < west) {
+        west = element.trackingInfo.longitude;
+      }
+    });
+
+    return [west, south, east, north];
   }
 
   setIntervalForApiCall() {
-    this.interval = setInterval(() => {
-      this.getMapVehicles().then((response: any) => {
-        this.calculateLegendCounts(response);
-        this.vehiclesData = response;
-        this.checkboxChanged('event');
-      });
-    }, this.mapRefreshInterval * 1000);
+    if (this.isComponentDestroying === false) {
+      this.interval = setInterval(() => {
+        this.getMapVehicles().then((response: any) => {
+          this.calculateLegendCounts(response);
+          this.vehiclesData = response;
+          this.checkboxChanged('event');
+        });
+      }, this.mapRefreshInterval * 1000);
+    }
   }
 
   /**
@@ -257,22 +340,19 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
    */
   popupControl(symbolLayer) {
 
- /*    this.map.events.add('mouseenter', symbolLayer, (e) => {
-      this.markerHovered(e);
-    });
- */
     this.map.events.add('click', symbolLayer, (e) => {
       this.markerHovered(e);
     });
 
+    // this.map.events.add('mouseenter', symbolLayer, (e) => {
+    //   this.markerHovered(e);
+    // });
     // this.map.events.add('mouseover', symbolLayer, (e) => {
     //   this.markerHovered(e);
     // });
-
     // this.map.events.add('mouseleave', symbolLayer, () => {
     //   this.hidePopup();
     // });
-
   }
 
 
@@ -286,7 +366,7 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
     }
     return new Promise((resolve, reject) => {
       this.apiSubscription = this.assetSummaryResourceService.getAssetSummaryUsingGET().subscribe((data) => {
-        console.log('map data', data);
+        // console.log('map data', data);
         resolve(data);
       },
       (error) => {
@@ -326,7 +406,8 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
    * @param e hover event
    */
   markerHovered(e) {
-    // console.log('markerHovered');
+    this.hidePopup();
+    console.log('markerHovered');
     try {
       // if (!this.popup.isOpen()) {
         let content;
@@ -370,7 +451,7 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
         '    	<br>' + vehicle[0].dtcInfo.length +
         '    </td>' +
         '    <td style="color: #172A3F;font-size: 11px;font-weight: 500;letter-spacing: 0;">' +
-        '    	<b>Maintenance Due</b>' +
+        '    	<b>Maintenance Date</b>' +
         '    	<br>' + maintenanceDate +
         '    </td>' +
         '  </tr>' +
@@ -498,7 +579,7 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
     }
 
     // this.hidePopup();
-    console.log('selected vehicles ', this.selectedVehicles);
+    // console.log('selected vehicles ', this.selectedVehicles);
     // console.log('layers', this.map.layers.getLayers());
     if (this.selectedVehicles.length === 0) {
       if (this.map.layers.getLayerById('cluster-bubble')) {
@@ -521,6 +602,7 @@ export class DashboardMapComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    this.isComponentDestroying = true;
     if (this.apiSubscription) {
       this.apiSubscription.unsubscribe();
     }

@@ -2,8 +2,10 @@
     <div fxLayout="row" fxLayoutAlign="start center" style="margin-top: 10px;" fxLayoutGap="10px">
         <div fxFlex="40%">
             <div class="vehicle-details" fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="15px">
-                <img *ngIf="vehicleResponse.tblVehicleType && vehicleResponse.tblVehicleType.vehicleType.toLowerCase() === 'car'" src="assets/img/icon/car.svg" alt="asset" class="asset-image" />
-                <img *ngIf="vehicleResponse.tblVehicleType && vehicleResponse.tblVehicleType.vehicleType.toLowerCase() !== 'car'" src="assets/img/icon/truck-circle.svg" alt="asset" class="asset-image" />
+                <!-- <img *ngIf="vehicleResponse.tblVehicleType && vehicleResponse.tblVehicleType.vehicleType.toLowerCase() === 'car'" src="assets/img/icon/car.svg" alt="asset" class="asset-image" />
+                <img *ngIf="vehicleResponse.tblVehicleType && vehicleResponse.tblVehicleType.vehicleType.toLowerCase() !== 'car'" src="assets/img/icon/truck-circle.svg" alt="asset" class="asset-image" /> -->
+                <img *ngIf="assetIconUrl" [src]="assetIconUrl" alt="asset" class="asset-image" (error)="updateImgUrl($event)"
+                     [ngStyle]="assetIconUrl === 'assets/img/icon/truck-circle.svg' ? {'width': 'auto'} : {'width': '130px'}"/>
                 <div *ngIf="vehicleResponse.registrationNo">
                     <div style="margin-bottom: 10px;">
                         <span *ngIf="vehicleResponse.isActive" class="dot-active"></span>
@@ -62,7 +64,7 @@
 
                     <div fxLayout="row" style="font-size: 14px; width: 100%;">
                         <div fxFlex="50%">
-                            <div style="width: fit-content; text-align: center;">
+                            <div style="width: -moz-fit-content; width: fit-content; text-align: center;">
                                 {{ expandedTripDetails['startLocation'] }}
                                 <div style="font-size: 12px;text-align: center; color: #727375;">{{ expandedTripDetails['startTime'] }}</div>
                             </div>

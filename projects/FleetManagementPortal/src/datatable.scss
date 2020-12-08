@@ -438,12 +438,15 @@ datatable-scroller {
 }
 
 #dtc-table .datatable-body-row:hover, #dtc-table .datatable-body-row:hover .datatable-row-group,
-#vehicle-list-table .datatable-body-row:hover
+#vehicle-list-table .datatable-body-row:hover,
+#rd-table .datatable-body-row:hover
 { 
    cursor: pointer !important;
 }
 
-#vehicle-list-table .datatable-body-cell:first-child:hover, #vehicle-list-table .datatable-body-cell:last-child:hover 
+#vehicle-list-table .datatable-body-cell:first-child:hover, #vehicle-list-table .datatable-body-cell:last-child:hover, 
+#rd-table .datatable-body-cell:first-child:hover, #rd-table .datatable-body-cell:last-child:hover,
+#rd-table .datatable-body-cell:nth-child(2):hover 
 { 
    cursor: auto !important;
 }

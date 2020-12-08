@@ -80,7 +80,7 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
     if (this.currentSortProperty !== '' && this.currentSortDirection !== '') {
       this.getVehicles([this.currentSortProperty, this.currentSortDirection]); // function call with sorting parameters
     } else {
-      this.getVehicles(['asc']);
+      this.getVehicles(null);
     }
   }
 
@@ -88,7 +88,7 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
    * Gets vehicle list
    * @param sort 
    */
-  getVehicles(sort: string[]) {
+  getVehicles(sort: any) {
     this.isLoading = true;
     this.vehicleListSubscription = this.vehicleResourceService.getAllVehiclesUsingGET(this.page.page, this.page.size, sort, 'response')
       .subscribe((response) => {

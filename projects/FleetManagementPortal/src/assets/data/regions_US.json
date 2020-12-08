@@ -1,0 +1,28 @@
+{
+    "centroids": {
+        "latitude": "37.09024",
+        "longitude": "-95.712891"
+    },
+    "regions": {
+        "California": {
+            "latitude": "36.7783",
+            "longitude": "119.4179",
+            "radius": "10000"
+        },
+        "Texas": {
+            "latitude": "31.9686",
+            "longitude": "99.9018",
+            "radius": "10000"
+        },
+        "Florida": {
+            "latitude": "27.6648",
+            "longitude": "81.5158",
+            "radius": "10000"
+        },
+        "Washington": {
+            "latitude": "47.7511",
+            "longitude": "120.7401",
+            "radius": "10000"
+        }
+    }
+}

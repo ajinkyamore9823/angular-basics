@@ -216,9 +216,10 @@ export class TblFaultResourceService {
             queryParameters = queryParameters.set('size', <any>size);
         }
         if (sort) {
-            sort.forEach((element) => {
-                queryParameters = queryParameters.append('sort', <any>element);
-            })
+            // sort.forEach((element) => {
+            //     queryParameters = queryParameters.append('sort', <any>element);
+            // })
+            queryParameters = queryParameters.append('sort', sort.toString()); // Added this since api expects comma separated strings.
         }
         if (status !== undefined && status !== null) {
             queryParameters = queryParameters.set('status', <any>status);

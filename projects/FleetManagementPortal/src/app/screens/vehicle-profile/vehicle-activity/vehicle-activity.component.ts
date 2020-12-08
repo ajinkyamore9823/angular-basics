@@ -28,9 +28,10 @@ export function getAccordionConfig(): AccordionConfig {
 export class VehicleActivityComponent implements OnInit, OnDestroy {
   map: Atlas.Map;
   mapKey: string;
-  mapCenter: [];
+  mapCenter: any;
   vehicleId: string;
   vehicleSubscription: Subscription;
+  assetIconSubscription: Subscription;
   vehicleActivitySubscription: Subscription;
   vehicleResponse: any = {};
   activityResponse = [];
@@ -50,6 +51,8 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
   endTripPopup: Atlas.Popup;
   dataNotFound = false;
   isLoading = false;
+  assetIconUrl;
+  regionsData: any;
 
   constructor(private cryptoService: CryptoServiceService,
               private activatedRoute: ActivatedRoute,
@@ -69,6 +72,7 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
       this.vehicleId = params.vehicleId;
       this.getActivityDetailsByVehicleId(this.vehicleId);
       this.getVehicleDetailsByVehicleId(this.vehicleId);
+      this.getAssetIconByAssetId(this.vehicleId);
     });
   }
 
@@ -101,6 +105,11 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
   }
 
   loadMap() {
+    if (localStorage.getItem('regionsData') !== null) {
+      this.regionsData = this.cryptoService.decryptData(localStorage.getItem('regionsData'));
+      this.mapCenter = [Number(this.regionsData.centroids.longitude), Number(this.regionsData.centroids.latitude)];
+    }
+
     this.map = new Atlas.Map('myMap', {
       center: this.mapCenter,
       zoom: 4,
@@ -519,6 +528,28 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
     }
   }
 
+  getAssetIconByAssetId(vehicleId) {
+    this.assetIconSubscription = this.vehicleResourceService.getVehicleUsingGET(vehicleId).
+    subscribe((response) => {
+      const assetIconResponse: any = response[0];
+      console.log(assetIconResponse);
+      if (assetIconResponse.tags && assetIconResponse.tags.images.length > 0) {
+        console.log(assetIconResponse.tags.images[0]);
+        this.assetIconUrl = assetIconResponse.tags.images[0];
+      } else {
+        this.assetIconUrl = 'assets/img/icon/truck-circle.svg';
+      }
+    }, (error) => {
+      console.log(error);
+      this.assetIconUrl = 'assets/img/icon/truck-circle.svg';
+    });
+  }
+
+  updateImgUrl(event: any) {
+    console.log('img error event');
+    this.assetIconUrl = 'assets/img/icon/truck-circle.svg';
+  }
+
   @HostListener('window:beforeunload')
   ngOnDestroy() {
     if (this.vehicleSubscription) {
@@ -527,7 +558,9 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
     if (this.vehicleActivitySubscription) {
       this.vehicleActivitySubscription.unsubscribe();
     }
-
+    if (this.assetIconSubscription) {
+      this.assetIconSubscription.unsubscribe();
+    }
     if (this.interval) {
       clearInterval(this.interval);
     }
