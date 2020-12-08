@@ -28,7 +28,7 @@ export function getAccordionConfig(): AccordionConfig {
 export class VehicleActivityComponent implements OnInit, OnDestroy {
   map: Atlas.Map;
   mapKey: string;
-  mapCenter: [];
+  mapCenter: any;
   vehicleId: string;
   vehicleSubscription: Subscription;
   assetIconSubscription: Subscription;
@@ -52,6 +52,7 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
   dataNotFound = false;
   isLoading = false;
   assetIconUrl;
+  regionsData: any;
 
   constructor(private cryptoService: CryptoServiceService,
               private activatedRoute: ActivatedRoute,
@@ -104,6 +105,11 @@ export class VehicleActivityComponent implements OnInit, OnDestroy {
   }
 
   loadMap() {
+    if (localStorage.getItem('regionsData') !== null) {
+      this.regionsData = this.cryptoService.decryptData(localStorage.getItem('regionsData'));
+      this.mapCenter = [Number(this.regionsData.centroids.longitude), Number(this.regionsData.centroids.latitude)];
+    }
+
     this.map = new Atlas.Map('myMap', {
       center: this.mapCenter,
       zoom: 4,

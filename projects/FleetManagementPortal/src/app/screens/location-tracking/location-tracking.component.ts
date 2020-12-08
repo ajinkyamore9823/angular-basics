@@ -38,7 +38,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
   trackingApiSubscription: Subscription;
   firstFlag = true;
   mapKey: string;
-  mapCenter: [];
+  mapCenter: any;
   trackingApiInterval: number;
   infoCardOpen = false;
   infocardVehicle: any = {};
@@ -51,6 +51,7 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
   isSecondExpansionPanelOpened = false;
   theme: any;
   historyStateData: any;
+  regionsData: any;
 
   constructor(private activatedRoute: ActivatedRoute, public router: Router, private cryptoService: CryptoServiceService,
               private trackingService: TrackingService, private timeZoneService: TimeZoneService,
@@ -116,6 +117,12 @@ export class LocationTrackingComponent implements OnInit, OnDestroy {
 
     // this.lat = 21.1451;
     // this.lng = 79.0881;
+
+    if (localStorage.getItem('regionsData') !== null) {
+      this.regionsData = this.cryptoService.decryptData(localStorage.getItem('regionsData'));
+      this.mapCenter = [Number(this.regionsData.centroids.longitude), Number(this.regionsData.centroids.latitude)];
+    }
+
     this.map = new Atlas.Map('myMap', {
       center: this.mapCenter,
       zoom: 5,

@@ -180,7 +180,7 @@ export class VehicleOtaListComponent implements OnInit, OnDestroy {
   getVehiclesWithUpdatesAvailable() {
     this.isLoadingVehicleUpdate = true;
     this.vehiclesUpdateDataService.getAllVehicleUpdatesWithFilter1(this.pageIndex, this.searchCriteria, this.searchType,
-      this.pageSize, ['asc'], 'response')
+      this.pageSize, null, 'response')
       .subscribe((response) => {
       // console.log('response headers', response.headers.get('X-Total-Count'));
       this.length = Number(response.headers.get('X-Total-Count'));

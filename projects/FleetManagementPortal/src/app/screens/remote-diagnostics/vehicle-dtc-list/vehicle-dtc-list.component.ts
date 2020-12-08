@@ -227,9 +227,9 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
       }
     } else {
       if (this.isRegionSelected === true) {
-        this.getVehiclesWithActiveDTCByRegion(['asc']);
+        this.getVehiclesWithActiveDTCByRegion(null);
       } else {
-        this.getVehiclesWithActiveDTC(['asc']);
+        this.getVehiclesWithActiveDTC(null);
       }
     }
   }
@@ -237,7 +237,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
    * Gets vehicles with active dtc
    * @param sort 
    */
-  getVehiclesWithActiveDTC(sort: string[]) {
+  getVehiclesWithActiveDTC(sort: any) {
     this.isLoading = true;
     this.vehicleListSubscription = this.tblFaultResourceService.getAllActiveFaultByAssetUsingGET
     (this.page.page, this.page.size, sort, null, 'response').subscribe((response) => {
@@ -759,6 +759,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
     if (expanded === false) {
       this.vehiclesUpdateDataService.getAllVehicleUpdatesWithFilter(row.assetId).subscribe((response: any) => {
         this.isUpdateAvailable = true;
+        response.package_id = BigInt(response.package_id);
         this.vehicleUpdateList[row.assetId] = response;
         this.infocardVehicle = response;
         if (this.isUpdateInitiated[row.assetId] === undefined) {
@@ -831,7 +832,7 @@ export class VehicleDtcListComponent implements OnInit, OnDestroy, AfterViewChec
   updatePackage(vehicle) {
     this.isUpdateInitiated[vehicle.vehicle_id] = true;
     const body: any = {
-      package_id: vehicle.package_id,
+      package_id: vehicle.package_id.toString(),
       registration_no: vehicle.registration_no,
       vehicle_id: vehicle.vehicle_id,
       vin: vehicle.vin
