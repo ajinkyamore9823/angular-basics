@@ -1,6 +1,6 @@
 {
     "basePath": "http://52.172.178.215:8079",
-    "activityServiceBasePath": "http://52.172.178.215:8079/services/activity-service",
+    "activityServiceBasePath": "http://52.172.178.215:8079/services/activity-service-r1v1",
     "profileServiceBasePath": "http://52.172.178.215:8079/services/profileservice",
     "vehicleServiceBasePath": "http://52.172.178.215:8079/services/vehicles-services",
     "trackingServiceBasePath": "http://52.140.99.42:5001",
