@@ -21,6 +21,7 @@ import { NgxPermissionsModule } from 'ngx-permissions';
 import { BrowserModule } from '@angular/platform-browser';
 import { APP_INITIALIZER, NgModule } from '@angular/core';
 import { HashLocationStrategy, LocationStrategy } from '@angular/common';
+import { ScreensModule } from './screens/screens.module';
 
 // export function translatePartialLoader(http: HttpClient) {
 //   return new TranslateHttpLoader(http, 'assets/i18n/', `.json`);
@@ -53,8 +54,8 @@ export function apiConfigFactory(): Configuration {
     FormsModule,
     ReactiveFormsModule,
     ApiModule.forRoot(apiConfigFactory),
-
-    NgxPermissionsModule.forRoot(),
+    ScreensModule,
+     NgxPermissionsModule.forRoot(),
     AccessControlModule
   ],
   providers: [
