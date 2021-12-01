@@ -11,30 +11,32 @@
  */
 /* tslint:disable:no-unused-variable member-ordering */
 
-import { Inject, Injectable, Optional }                      from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams,
-         HttpResponse, HttpEvent }                           from '@angular/common/http';
-import { CustomHttpUrlEncodingCodec }                        from '../encoder';
+import { Inject, Injectable, Optional } from '@angular/core';
+import {
+    HttpClient, HttpHeaders, HttpParams,
+    HttpResponse, HttpEvent
+} from '@angular/common/http';
+import { CustomHttpUrlEncodingCodec } from '../encoder';
 
-import { Observable }                                        from 'rxjs';
+import { Observable } from 'rxjs';
 
 import { Tracking } from '../model/tracking';
 import { VehicleIdFromDeviceId } from '../model/vehicleIdFromDeviceId';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
+import { Configuration } from '../configuration';
 import { LocalStorageService, CryptoServiceService } from 'common-lib';
 
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class TrackingService {
 
     protected basePath = 'http://52.140.99.42:5001';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
-                private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
+    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
+        private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
         basePath = cryptoService.decryptData(localStorageService.getItem('config')).trackingServiceBasePath;
         // basePath = 'http://52.140.99.42:5001';
 
@@ -72,7 +74,7 @@ export class TrackingService {
     public getAUser(deviceId: string, observe?: 'body', reportProgress?: boolean): Observable<any>;
     public getAUser(deviceId: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
     public getAUser(deviceId: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
-    public getAUser(deviceId: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getAUser(deviceId: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (deviceId === null || deviceId === undefined) {
             throw new Error('Required parameter deviceId was null or undefined when calling getAUser.');
@@ -115,7 +117,7 @@ export class TrackingService {
     public getAVehicleTracing(payload: Tracking, authorization: string, observe?: 'body', reportProgress?: boolean): Observable<any>;
     public getAVehicleTracing(payload: Tracking, authorization: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
     public getAVehicleTracing(payload: Tracking, authorization: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
-    public getAVehicleTracing(payload: Tracking, authorization: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getAVehicleTracing(payload: Tracking, authorization: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (payload === null || payload === undefined) {
             throw new Error('Required parameter payload was null or undefined when calling getAVehicleTracing.');
@@ -168,7 +170,7 @@ export class TrackingService {
     public getLiveLatitudelongitudeOfTheDevice(observe?: 'body', reportProgress?: boolean): Observable<any>;
     public getLiveLatitudelongitudeOfTheDevice(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
     public getLiveLatitudelongitudeOfTheDevice(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
-    public getLiveLatitudelongitudeOfTheDevice(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getLiveLatitudelongitudeOfTheDevice(observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         let headers = this.defaultHeaders;
 
@@ -207,7 +209,7 @@ export class TrackingService {
     public getLiveLatitudelongitudeOfTheDevice_1(payload: VehicleIdFromDeviceId, observe?: 'body', reportProgress?: boolean): Observable<any>;
     public getLiveLatitudelongitudeOfTheDevice_1(payload: VehicleIdFromDeviceId, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
     public getLiveLatitudelongitudeOfTheDevice_1(payload: VehicleIdFromDeviceId, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
-    public getLiveLatitudelongitudeOfTheDevice_1(payload: VehicleIdFromDeviceId, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getLiveLatitudelongitudeOfTheDevice_1(payload: VehicleIdFromDeviceId, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (payload === null || payload === undefined) {
             throw new Error('Required parameter payload was null or undefined when calling getLiveLatitudelongitudeOfTheDevice_1.');
@@ -253,7 +255,7 @@ export class TrackingService {
     public getTheUserAuthentication(observe?: 'body', reportProgress?: boolean): Observable<any>;
     public getTheUserAuthentication(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
     public getTheUserAuthentication(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
-    public getTheUserAuthentication(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getTheUserAuthentication(observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         let headers = this.defaultHeaders;
 

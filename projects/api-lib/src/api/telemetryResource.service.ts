@@ -11,30 +11,32 @@
  */
 /* tslint:disable:no-unused-variable member-ordering */
 
-import { Inject, Injectable, Optional }                      from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams,
-         HttpResponse, HttpEvent }                           from '@angular/common/http';
-import { CustomHttpUrlEncodingCodec }                        from '../encoder';
+import { Inject, Injectable, Optional } from '@angular/core';
+import {
+    HttpClient, HttpHeaders, HttpParams,
+    HttpResponse, HttpEvent
+} from '@angular/common/http';
+import { CustomHttpUrlEncodingCodec } from '../encoder';
 
-import { Observable }                                        from 'rxjs';
+import { Observable } from 'rxjs';
 
 import { GeofenceDTO } from '../model/geofenceDTO';
 import { TblTelemetry } from '../model/tblTelemetry';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
+import { Configuration } from '../configuration';
 import { LocalStorageService, CryptoServiceService } from 'common-lib';
 
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class TelemetryResourceService {
 
     protected basePath = 'https://52.172.178.215:8079/services/activity-service';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
-                private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
+    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
+        private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
 
         basePath = cryptoService.decryptData(localStorageService.getItem('config')).activityServiceBasePath;
 
@@ -72,7 +74,7 @@ export class TelemetryResourceService {
     public createTblTelemetryUsingPOST(tblTelemetry: TblTelemetry, observe?: 'body', reportProgress?: boolean): Observable<TblTelemetry>;
     public createTblTelemetryUsingPOST(tblTelemetry: TblTelemetry, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblTelemetry>>;
     public createTblTelemetryUsingPOST(tblTelemetry: TblTelemetry, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblTelemetry>>;
-    public createTblTelemetryUsingPOST(tblTelemetry: TblTelemetry, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public createTblTelemetryUsingPOST(tblTelemetry: TblTelemetry, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (tblTelemetry === null || tblTelemetry === undefined) {
             throw new Error('Required parameter tblTelemetry was null or undefined when calling createTblTelemetryUsingPOST.');
@@ -119,7 +121,7 @@ export class TelemetryResourceService {
     public deleteTblTelemetryUsingDELETE(id: number, observe?: 'body', reportProgress?: boolean): Observable<any>;
     public deleteTblTelemetryUsingDELETE(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
     public deleteTblTelemetryUsingDELETE(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
-    public deleteTblTelemetryUsingDELETE(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public deleteTblTelemetryUsingDELETE(id: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling deleteTblTelemetryUsingDELETE.');
@@ -162,12 +164,12 @@ export class TelemetryResourceService {
     public getAllTblTelemetriesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<Array<TblTelemetry>>;
     public getAllTblTelemetriesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<TblTelemetry>>>;
     public getAllTblTelemetriesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<TblTelemetry>>>;
-    public getAllTblTelemetriesUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getAllTblTelemetriesUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
 
 
 
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
         if (page !== undefined && page !== null) {
             queryParameters = queryParameters.set('page', <any>page);
         }
@@ -216,7 +218,7 @@ export class TelemetryResourceService {
     public getTblTelemetryUsingGET(id: number, observe?: 'body', reportProgress?: boolean): Observable<TblTelemetry>;
     public getTblTelemetryUsingGET(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblTelemetry>>;
     public getTblTelemetryUsingGET(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblTelemetry>>;
-    public getTblTelemetryUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getTblTelemetryUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling getTblTelemetryUsingGET.');
@@ -257,7 +259,7 @@ export class TelemetryResourceService {
     public locateAssetsInGeofenceUsingPOST(geofence: GeofenceDTO, observe?: 'body', reportProgress?: boolean): Observable<Array<number>>;
     public locateAssetsInGeofenceUsingPOST(geofence: GeofenceDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<number>>>;
     public locateAssetsInGeofenceUsingPOST(geofence: GeofenceDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<number>>>;
-    public locateAssetsInGeofenceUsingPOST(geofence: GeofenceDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public locateAssetsInGeofenceUsingPOST(geofence: GeofenceDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (geofence === null || geofence === undefined) {
             throw new Error('Required parameter geofence was null or undefined when calling locateAssetsInGeofenceUsingPOST.');
@@ -304,7 +306,7 @@ export class TelemetryResourceService {
     public trackUsingPOST(assetIds: Array<number>, observe?: 'body', reportProgress?: boolean): Observable<Array<TblTelemetry>>;
     public trackUsingPOST(assetIds: Array<number>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<TblTelemetry>>>;
     public trackUsingPOST(assetIds: Array<number>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<TblTelemetry>>>;
-    public trackUsingPOST(assetIds: Array<number>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public trackUsingPOST(assetIds: Array<number>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (assetIds === null || assetIds === undefined) {
             throw new Error('Required parameter assetIds was null or undefined when calling trackUsingPOST.');
@@ -342,6 +344,53 @@ export class TelemetryResourceService {
     }
 
     /**
+     * trackTillCurrentTimestamp
+     * 
+     * @param assetIds assetIds
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public trackTillCurrentTimestampUsingPOST(assetIds: Array<number>, observe?: 'body', reportProgress?: boolean): Observable<Array<TblTelemetry>>;
+    public trackTillCurrentTimestampUsingPOST(assetIds: Array<number>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<TblTelemetry>>>;
+    public trackTillCurrentTimestampUsingPOST(assetIds: Array<number>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<TblTelemetry>>>;
+    public trackTillCurrentTimestampUsingPOST(assetIds: Array<number>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+
+        if (assetIds === null || assetIds === undefined) {
+            throw new Error('Required parameter assetIds was null or undefined when calling trackTillCurrentTimestampUsingPOST.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<Array<TblTelemetry>>(`${this.basePath}/api/v1/activity/telemetries/track/current`,
+            assetIds,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * updateTblTelemetry
      * 
      * @param tblTelemetry tblTelemetry
@@ -351,7 +400,7 @@ export class TelemetryResourceService {
     public updateTblTelemetryUsingPUT(tblTelemetry: TblTelemetry, observe?: 'body', reportProgress?: boolean): Observable<TblTelemetry>;
     public updateTblTelemetryUsingPUT(tblTelemetry: TblTelemetry, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblTelemetry>>;
     public updateTblTelemetryUsingPUT(tblTelemetry: TblTelemetry, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblTelemetry>>;
-    public updateTblTelemetryUsingPUT(tblTelemetry: TblTelemetry, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public updateTblTelemetryUsingPUT(tblTelemetry: TblTelemetry, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (tblTelemetry === null || tblTelemetry === undefined) {
             throw new Error('Required parameter tblTelemetry was null or undefined when calling updateTblTelemetryUsingPUT.');

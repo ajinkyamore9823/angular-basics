@@ -10,30 +10,32 @@
  * Do not edit the class manually.
  *//* tslint:disable:no-unused-variable member-ordering */
 
-import { Inject, Injectable, Optional }                      from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams,
-         HttpResponse, HttpEvent }                           from '@angular/common/http';
-import { CustomHttpUrlEncodingCodec }                        from '../encoder';
+import { Inject, Injectable, Optional } from '@angular/core';
+import {
+    HttpClient, HttpHeaders, HttpParams,
+    HttpResponse, HttpEvent
+} from '@angular/common/http';
+import { CustomHttpUrlEncodingCodec } from '../encoder';
 
-import { Observable }                                        from 'rxjs';
+import { Observable } from 'rxjs';
 
 import { OTAUpdateStatusRespDTO } from '../model/oTAUpdateStatusRespDTO';
 import { StatusUpdateDTO } from '../model/statusUpdateDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
+import { Configuration } from '../configuration';
 import { LocalStorageService, CryptoServiceService } from 'common-lib';
 
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class TriggerUpdateServiceForListOfVehicleService {
 
     protected basePath = 'http://localhost:8090/api';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
-                private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
+    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
+        private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
         basePath = cryptoService.decryptData(localStorageService.getItem('config')).otaServiceBasePath;
         if (basePath) {
             this.basePath = basePath;
@@ -69,7 +71,7 @@ export class TriggerUpdateServiceForListOfVehicleService {
     public updateVehiclesOTAStatus(body: Array<StatusUpdateDTO>, observe?: 'body', reportProgress?: boolean): Observable<Array<OTAUpdateStatusRespDTO>>;
     public updateVehiclesOTAStatus(body: Array<StatusUpdateDTO>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<OTAUpdateStatusRespDTO>>>;
     public updateVehiclesOTAStatus(body: Array<StatusUpdateDTO>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<OTAUpdateStatusRespDTO>>>;
-    public updateVehiclesOTAStatus(body: Array<StatusUpdateDTO>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public updateVehiclesOTAStatus(body: Array<StatusUpdateDTO>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (body === null || body === undefined) {
             throw new Error('Required parameter body was null or undefined when calling updateVehiclesOTAStatus.');
@@ -103,7 +105,7 @@ export class TriggerUpdateServiceForListOfVehicleService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.request<Array<OTAUpdateStatusRespDTO>>('post',`${this.basePath}/updates/vehicles/status/initiate/list`,
+        return this.httpClient.request<Array<OTAUpdateStatusRespDTO>>('post', `${this.basePath}/updates/vehicles/status/initiate/list`,
             {
                 body: body,
                 withCredentials: this.configuration.withCredentials,

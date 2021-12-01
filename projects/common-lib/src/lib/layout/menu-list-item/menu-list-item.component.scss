@@ -57,14 +57,12 @@
   }
 
   .menu-list-item-new.active {
-    background-color: #23036A !important;
+    background-color: #5600E8 !important;
   }
   &:hover,
   &:focus {
     >.menu-list-item-new:not(.expanded) {
-
-      background-color: #23036A;
-
+      background-color: #5600E8;
     }
   }
 
@@ -115,4 +113,21 @@
   height: 20px;
   background-size: cover;
   stroke: #CACACA;
+}
+
+@media screen and (min-width: 960px) {
+  :host {
+    .menu-list-item-new.active {
+      background-color: #F9F7FC !important;
+    }
+    &:hover,
+    &:focus {
+      >.menu-list-item-new:not(.expanded) {
+        // background-color: #F9F7FC !important;
+      }
+    }
+  } 
+  .mat-list-item {
+    border-radius: 40px 0px 0px 40px;
+  }
 }

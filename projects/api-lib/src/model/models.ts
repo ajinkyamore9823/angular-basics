@@ -91,3 +91,7 @@ export * from './faultResponseDto';
 export * from './associationSnapshot';
 export * from './tblFaultMaster';
 export * from './tblStatusMaster';
+export * from './assetDto';
+export * from './componentLifeTrendDTO';
+export * from './componentServiceDTO';
+export * from './tblServicingDto';

@@ -56,3 +56,15 @@ export * from './lib/alert/alert.component';
 export * from './lib/services/crypto-service.service';
 export * from './lib/services/time-zone.service';
 export * from './lib/services/signal-r.service';
+
+
+//###ang12fix###
+export * from './lib/pipes/time-difference.pipe'
+export * from './lib/tabs-layout-old/tabs-layout.component'
+export * from './lib/tabs-layout/tabs-layout.component'
+export * from './lib/custom-paginater/custom-paginater.component'
+export * from './lib/paginated-drop-down/paginated-dropdown.component'
+export * from './lib/custom-directives/focus.directive'
+export * from './lib/custom-directives/text-only.directive'
+export * from './lib/services/snack-bar.service'
+export * from './lib/spinner/spinner.component'

@@ -1,34 +1,25 @@
+<input matInput class="mat-select-search-input mat-select-search-hidden" autocomplete="off" />
 
-<input matInput class="mat-select-search-input mat-select-search-hidden" autocomplete="off"/>
-
-<div class="mat-select-search-inner" [ngStyle]="{'width': trueVar ? customWidth : '110%'}" >
-  <input matInput
-         class="mat-select-search-input"
-         autocomplete="off"
-         #searchSelectInput
-         (keydown)="_handleKeydown($event)"
-         (input)="onInputChange($event.target.value)"
-         (blur)="onBlur($event.target.value)"
-         [placeholder]="placeholderLabel"
-  />
-  <button mat-button *ngIf="value && !isLoadingData"
-          mat-icon-button
-          aria-label="Clear"
-          (click)="_reset(true)"
-          class="mat-select-search-clear">
+<div class="mat-select-search-inner" [ngStyle]="{'width': trueVar ? customWidth : '110%'}">
+  <input matInput class="mat-select-search-input" autocomplete="off" #searchSelectInput
+    (keydown)="_handleKeydown($event)" (input)="onInputChange($any($event.target).value)"
+    (blur)="onBlur($any($event.target).value)" [placeholder]="placeholderLabel" />
+  <button mat-button *ngIf="value && !isLoadingData" mat-icon-button aria-label="Clear" (click)="_reset(true)"
+    class="mat-select-search-clear">
     <mat-icon>close</mat-icon>
   </button>
-<!--   <button mat-button *ngIf="!value && !isLoadingData"
+  <!--   <button mat-button *ngIf="!value && !isLoadingData"
           mat-icon-button
           aria-label="Clear"
           class="mat-select-search-clear">
     <mat-icon>search</mat-icon>
   </button> -->
-  <mat-spinner *ngIf="isLoadingData" [diameter]="20" style="top:15px; right: 10px;" class="mat-select-search-clear"></mat-spinner>
+  <mat-spinner *ngIf="isLoadingData" [diameter]="20" style="top:15px; right: 10px;" class="mat-select-search-clear">
+  </mat-spinner>
 
 </div>
 
 <div *ngIf="noEntriesFoundLabel && value && _options?.length === 0 && !isLoadingData"
-     class="mat-select-search-no-entries-found">
+  class="mat-select-search-no-entries-found">
   {{noEntriesFoundLabel}}
 </div>

@@ -43,15 +43,15 @@ export class TrimFormFieldDirective implements ControlValueAccessor {
   /**
    * Updates the value on the blur event.
    */
-  @HostListener('blur', ['$event.type', '$event.target.value'])
+  @HostListener('blur', ['$event.type', '$event.target["value"]'])
   onBlur(event: string, value: string): void {
     this.updateValue(event, value.trim());
     this.onTouched();
   }
 
-  onChange = (_: any) => {};
+  onChange = (_: any) => { };
 
-  onTouched = () => {};
+  onTouched = () => { };
 
   constructor(
     @Inject(Renderer2) renderer: Renderer2,

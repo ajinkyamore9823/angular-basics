@@ -11,27 +11,29 @@
  */
 /* tslint:disable:no-unused-variable member-ordering */
 
-import { Inject, Injectable, Optional }                      from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams,
-         HttpResponse, HttpEvent }                           from '@angular/common/http';
-import { CustomHttpUrlEncodingCodec }                        from '../encoder';
+import { Inject, Injectable, Optional } from '@angular/core';
+import {
+    HttpClient, HttpHeaders, HttpParams,
+    HttpResponse, HttpEvent
+} from '@angular/common/http';
+import { CustomHttpUrlEncodingCodec } from '../encoder';
 
-import { Observable }                                        from 'rxjs';
+import { Observable } from 'rxjs';
 
 import { Parameter } from '../model/parameter';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
+import { Configuration } from '../configuration';
 
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class ParameterValueControllerService {
 
     protected basePath = 'https://52.140.99.42:8089';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
         if (basePath) {
             this.basePath = basePath;
         }
@@ -66,13 +68,13 @@ export class ParameterValueControllerService {
     public getLatestParamValuesOnVehicleUsingGET(registrationNo: string, observe?: 'body', reportProgress?: boolean): Observable<Array<Parameter>>;
     public getLatestParamValuesOnVehicleUsingGET(registrationNo: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<Parameter>>>;
     public getLatestParamValuesOnVehicleUsingGET(registrationNo: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<Parameter>>>;
-    public getLatestParamValuesOnVehicleUsingGET(registrationNo: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getLatestParamValuesOnVehicleUsingGET(registrationNo: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (registrationNo === null || registrationNo === undefined) {
             throw new Error('Required parameter registrationNo was null or undefined when calling getLatestParamValuesOnVehicleUsingGET.');
         }
 
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
         if (registrationNo !== undefined && registrationNo !== null) {
             queryParameters = queryParameters.set('registrationNo', <any>registrationNo);
         }
@@ -115,7 +117,7 @@ export class ParameterValueControllerService {
     public getParamValuesOnVehicleByTimerangeUsingGET(fromDate: string, registrationNo: string, toDate: string, observe?: 'body', reportProgress?: boolean): Observable<Array<Parameter>>;
     public getParamValuesOnVehicleByTimerangeUsingGET(fromDate: string, registrationNo: string, toDate: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<Parameter>>>;
     public getParamValuesOnVehicleByTimerangeUsingGET(fromDate: string, registrationNo: string, toDate: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<Parameter>>>;
-    public getParamValuesOnVehicleByTimerangeUsingGET(fromDate: string, registrationNo: string, toDate: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getParamValuesOnVehicleByTimerangeUsingGET(fromDate: string, registrationNo: string, toDate: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (fromDate === null || fromDate === undefined) {
             throw new Error('Required parameter fromDate was null or undefined when calling getParamValuesOnVehicleByTimerangeUsingGET.');
@@ -129,7 +131,7 @@ export class ParameterValueControllerService {
             throw new Error('Required parameter toDate was null or undefined when calling getParamValuesOnVehicleByTimerangeUsingGET.');
         }
 
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
         if (fromDate !== undefined && fromDate !== null) {
             queryParameters = queryParameters.set('fromDate', <any>fromDate);
         }

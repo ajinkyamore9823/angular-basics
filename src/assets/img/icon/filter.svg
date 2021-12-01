@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="32px" height="32px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 64 (93537) - https://sketch.com -->
+    <title>filter</title>
+    <desc>Created with Sketch.</desc>
+    <g id="filter" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M28.9036017,2 C29.5091257,2 30,2.4513204 30,3.00805232 C30,3.24824463 29.9067185,3.48054357 29.7369564,3.66310987 L19.2230432,14.9700277 L19.2230432,27.1594763 L13.575366,30 L13.575366,14.8792152 L2.29250361,3.69352091 C1.88075143,3.28531474 1.90687844,2.64750352 2.35085992,2.26892967 C2.55359992,2.09605746 2.81989629,2 3.0964032,2 L28.9036017,2 Z M27.7135519,3.51140922 L4.35149609,3.51140922 L15.2199635,14.285982 L15.2189964,27.4496276 L17.5784457,26.2631501 L17.5784457,14.4117666 L27.7135519,3.51140922 Z" fill="#0F0E0E" fill-rule="nonzero"></path>
+    </g>
+</svg>

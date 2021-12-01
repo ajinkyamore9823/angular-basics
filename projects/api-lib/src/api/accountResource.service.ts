@@ -11,12 +11,14 @@
  */
 /* tslint:disable:no-unused-variable member-ordering */
 
-import { Inject, Injectable, Optional }                      from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams,
-         HttpResponse, HttpEvent }                           from '@angular/common/http';
-import { CustomHttpUrlEncodingCodec }                        from '../encoder';
+import { Inject, Injectable, Optional } from '@angular/core';
+import {
+    HttpClient, HttpHeaders, HttpParams,
+    HttpResponse, HttpEvent
+} from '@angular/common/http';
+import { CustomHttpUrlEncodingCodec } from '../encoder';
 
-import { Observable }                                        from 'rxjs';
+import { Observable } from 'rxjs';
 
 import { AccessTokenResponse } from '../model/accessTokenResponse';
 import { AuthenticationVM } from '../model/authenticationVM';
@@ -25,22 +27,22 @@ import { RegisterRespVM } from '../model/registerRespVM';
 import { TblUser } from '../model/tblUser';
 import { UserDTO } from '../model/userDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
+import { Configuration } from '../configuration';
 import { LocalStorageService, CryptoServiceService } from 'common-lib';
 import { ReTokenDTO } from '../model/reTokenDTO';
 import { PageOfTblTenant } from '../model/pageOfTblTenant';
 
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class AccountResourceService {
 
     protected basePath = 'http://52.140.99.42:8096';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
-                private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
+    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
+        private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
         basePath = cryptoService.decryptData(localStorageService.getItem('config')).profileServiceBasePath;
         // basePath = 'http://52.140.99.42:8096';
 
@@ -79,7 +81,7 @@ export class AccountResourceService {
     public assignRoleForUserUsingGET(login: string, roleName: string, observe?: 'body', reportProgress?: boolean): Observable<any>;
     public assignRoleForUserUsingGET(login: string, roleName: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
     public assignRoleForUserUsingGET(login: string, roleName: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
-    public assignRoleForUserUsingGET(login: string, roleName: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public assignRoleForUserUsingGET(login: string, roleName: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (login === null || login === undefined) {
             throw new Error('Required parameter login was null or undefined when calling assignRoleForUserUsingGET.');
@@ -125,7 +127,7 @@ export class AccountResourceService {
     public assignScopeForRoleUsingGET(roleName: string, scopeName: string, observe?: 'body', reportProgress?: boolean): Observable<any>;
     public assignScopeForRoleUsingGET(roleName: string, scopeName: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
     public assignScopeForRoleUsingGET(roleName: string, scopeName: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
-    public assignScopeForRoleUsingGET(roleName: string, scopeName: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public assignScopeForRoleUsingGET(roleName: string, scopeName: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (roleName === null || roleName === undefined) {
             throw new Error('Required parameter roleName was null or undefined when calling assignScopeForRoleUsingGET.');
@@ -170,7 +172,7 @@ export class AccountResourceService {
     public createRoleUsingGET(roleName: string, observe?: 'body', reportProgress?: boolean): Observable<any>;
     public createRoleUsingGET(roleName: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
     public createRoleUsingGET(roleName: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
-    public createRoleUsingGET(roleName: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public createRoleUsingGET(roleName: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (roleName === null || roleName === undefined) {
             throw new Error('Required parameter roleName was null or undefined when calling createRoleUsingGET.');
@@ -211,7 +213,7 @@ export class AccountResourceService {
     public createScopeForRoleUsingGET(scopeName: string, observe?: 'body', reportProgress?: boolean): Observable<any>;
     public createScopeForRoleUsingGET(scopeName: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
     public createScopeForRoleUsingGET(scopeName: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
-    public createScopeForRoleUsingGET(scopeName: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public createScopeForRoleUsingGET(scopeName: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (scopeName === null || scopeName === undefined) {
             throw new Error('Required parameter scopeName was null or undefined when calling createScopeForRoleUsingGET.');
@@ -253,7 +255,7 @@ export class AccountResourceService {
     public createUserUsingGET(password: string, useremail: string, observe?: 'body', reportProgress?: boolean): Observable<any>;
     public createUserUsingGET(password: string, useremail: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
     public createUserUsingGET(password: string, useremail: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
-    public createUserUsingGET(password: string, useremail: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public createUserUsingGET(password: string, useremail: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (password === null || password === undefined) {
             throw new Error('Required parameter password was null or undefined when calling createUserUsingGET.');
@@ -298,7 +300,7 @@ export class AccountResourceService {
     public deleteUserUsingDELETE(userName: string, observe?: 'body', reportProgress?: boolean): Observable<string>;
     public deleteUserUsingDELETE(userName: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<string>>;
     public deleteUserUsingDELETE(userName: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<string>>;
-    public deleteUserUsingDELETE(userName: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public deleteUserUsingDELETE(userName: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (userName === null || userName === undefined) {
             throw new Error('Required parameter userName was null or undefined when calling deleteUserUsingDELETE.');
@@ -339,10 +341,10 @@ export class AccountResourceService {
     public getAccountUsingGET(name?: string, observe?: 'body', reportProgress?: boolean): Observable<UserDTO>;
     public getAccountUsingGET(name?: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<UserDTO>>;
     public getAccountUsingGET(name?: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<UserDTO>>;
-    public getAccountUsingGET(name?: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getAccountUsingGET(name?: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
 
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
         if (name !== undefined && name !== null) {
             queryParameters = queryParameters.set('name', <any>name);
         }
@@ -383,7 +385,7 @@ export class AccountResourceService {
     public getTokenByRefreshTokenUsingPOST(reToken: ReTokenDTO, observe?: 'body', reportProgress?: boolean): Observable<AccessTokenResponse>;
     public getTokenByRefreshTokenUsingPOST(reToken: ReTokenDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<AccessTokenResponse>>;
     public getTokenByRefreshTokenUsingPOST(reToken: ReTokenDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<AccessTokenResponse>>;
-    public getTokenByRefreshTokenUsingPOST(reToken: ReTokenDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getTokenByRefreshTokenUsingPOST(reToken: ReTokenDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (reToken === null || reToken === undefined) {
             throw new Error('Required parameter reToken was null or undefined when calling getTokenByRefreshTokenUsingPOST.');
@@ -432,12 +434,12 @@ export class AccountResourceService {
     public getAllTenantUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfTblTenant>;
     public getAllTenantUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfTblTenant>>;
     public getAllTenantUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfTblTenant>>;
-    public getAllTenantUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getAllTenantUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
 
 
 
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
         if (page !== undefined && page !== null) {
             queryParameters = queryParameters.set('page', <any>page);
         }
@@ -475,7 +477,7 @@ export class AccountResourceService {
             }
         );
     }
-    
+
     /**
      * registerAccount
      * 
@@ -486,7 +488,7 @@ export class AccountResourceService {
     public registerAccountUsingPOST(authenticationVM: AuthenticationVM, observe?: 'body', reportProgress?: boolean): Observable<RegisterRespVM>;
     public registerAccountUsingPOST(authenticationVM: AuthenticationVM, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<RegisterRespVM>>;
     public registerAccountUsingPOST(authenticationVM: AuthenticationVM, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<RegisterRespVM>>;
-    public registerAccountUsingPOST(authenticationVM: AuthenticationVM, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public registerAccountUsingPOST(authenticationVM: AuthenticationVM, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (authenticationVM === null || authenticationVM === undefined) {
             throw new Error('Required parameter authenticationVM was null or undefined when calling registerAccountUsingPOST.');
@@ -534,7 +536,7 @@ export class AccountResourceService {
     public removeRoleForUserUsingGET(login: string, roleName: string, observe?: 'body', reportProgress?: boolean): Observable<any>;
     public removeRoleForUserUsingGET(login: string, roleName: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
     public removeRoleForUserUsingGET(login: string, roleName: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
-    public removeRoleForUserUsingGET(login: string, roleName: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public removeRoleForUserUsingGET(login: string, roleName: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (login === null || login === undefined) {
             throw new Error('Required parameter login was null or undefined when calling removeRoleForUserUsingGET.');
@@ -580,7 +582,7 @@ export class AccountResourceService {
     public removeScopeForRoleUsingGET(roleName: string, scopeName: string, observe?: 'body', reportProgress?: boolean): Observable<any>;
     public removeScopeForRoleUsingGET(roleName: string, scopeName: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
     public removeScopeForRoleUsingGET(roleName: string, scopeName: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
-    public removeScopeForRoleUsingGET(roleName: string, scopeName: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public removeScopeForRoleUsingGET(roleName: string, scopeName: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (roleName === null || roleName === undefined) {
             throw new Error('Required parameter roleName was null or undefined when calling removeScopeForRoleUsingGET.');
@@ -625,7 +627,7 @@ export class AccountResourceService {
     public resetPasswordEmailUsingPOST(user: TblUser, observe?: 'body', reportProgress?: boolean): Observable<any>;
     public resetPasswordEmailUsingPOST(user: TblUser, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
     public resetPasswordEmailUsingPOST(user: TblUser, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
-    public resetPasswordEmailUsingPOST(user: TblUser, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public resetPasswordEmailUsingPOST(user: TblUser, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (user === null || user === undefined) {
             throw new Error('Required parameter user was null or undefined when calling resetPasswordEmailUsingPOST.');
@@ -672,7 +674,7 @@ export class AccountResourceService {
     public updateAccountUsingPOST(user: UserDTO, observe?: 'body', reportProgress?: boolean): Observable<any>;
     public updateAccountUsingPOST(user: UserDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
     public updateAccountUsingPOST(user: UserDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
-    public updateAccountUsingPOST(user: UserDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public updateAccountUsingPOST(user: UserDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (user === null || user === undefined) {
             throw new Error('Required parameter user was null or undefined when calling updateAccountUsingPOST.');
@@ -719,7 +721,7 @@ export class AccountResourceService {
     public userLoginUsingPOST(userLogin: LoginUserDTO, observe?: 'body', reportProgress?: boolean): Observable<AccessTokenResponse>;
     public userLoginUsingPOST(userLogin: LoginUserDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<AccessTokenResponse>>;
     public userLoginUsingPOST(userLogin: LoginUserDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<AccessTokenResponse>>;
-    public userLoginUsingPOST(userLogin: LoginUserDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public userLoginUsingPOST(userLogin: LoginUserDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (userLogin === null || userLogin === undefined) {
             throw new Error('Required parameter userLogin was null or undefined when calling userLoginUsingPOST.');

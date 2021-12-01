@@ -2,7 +2,7 @@
   <nav mat-tab-nav-bar class="margin-lr-24px mat-tab-nav-bar-top-margin">
     <ng-template *ngFor="let link of links" [ngxPermissionsOnly]="link.permission">
       <div mat-tab-link [routerLink]="link.path" routerLinkActive #rla="routerLinkActive"
-        [active]="rla.isActive" [disabled]="link.disabled">
+        [active]="rla.isActive" [disabled]="link.disabled" queryParamsHandling="merge">
         {{link.label}}
       </div>
     </ng-template>

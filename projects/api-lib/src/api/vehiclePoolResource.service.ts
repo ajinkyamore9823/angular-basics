@@ -11,12 +11,14 @@
  */
 /* tslint:disable:no-unused-variable member-ordering */
 
-import { Inject, Injectable, Optional }                      from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams,
-         HttpResponse, HttpEvent }                           from '@angular/common/http';
-import { CustomHttpUrlEncodingCodec }                        from '../encoder';
+import { Inject, Injectable, Optional } from '@angular/core';
+import {
+    HttpClient, HttpHeaders, HttpParams,
+    HttpResponse, HttpEvent
+} from '@angular/common/http';
+import { CustomHttpUrlEncodingCodec } from '../encoder';
 
-import { Observable }                                        from 'rxjs';
+import { Observable } from 'rxjs';
 
 import { MultipleVehiclePoolDTO } from '../model/multipleVehiclePoolDTO';
 import { MutipleVehicleDTO } from '../model/mutipleVehicleDTO';
@@ -24,18 +26,18 @@ import { TblVehicle } from '../model/tblVehicle';
 import { TblVehiclePool } from '../model/tblVehiclePool';
 import { VehiclePoolMappingDTO } from '../model/vehiclePoolMappingDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
+import { Configuration } from '../configuration';
 
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class VehiclePoolResourceService {
 
     protected basePath = 'https://localhost:8085';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
         if (basePath) {
             this.basePath = basePath;
         }
@@ -70,7 +72,7 @@ export class VehiclePoolResourceService {
     public assignVehiclesToPoolUsingPOST(vpmDto: VehiclePoolMappingDTO, observe?: 'body', reportProgress?: boolean): Observable<TblVehiclePool>;
     public assignVehiclesToPoolUsingPOST(vpmDto: VehiclePoolMappingDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblVehiclePool>>;
     public assignVehiclesToPoolUsingPOST(vpmDto: VehiclePoolMappingDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblVehiclePool>>;
-    public assignVehiclesToPoolUsingPOST(vpmDto: VehiclePoolMappingDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public assignVehiclesToPoolUsingPOST(vpmDto: VehiclePoolMappingDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (vpmDto === null || vpmDto === undefined) {
             throw new Error('Required parameter vpmDto was null or undefined when calling assignVehiclesToPoolUsingPOST.');
@@ -117,7 +119,7 @@ export class VehiclePoolResourceService {
     public createVehiclePoolUsingPOST(vehiclePool: TblVehiclePool, observe?: 'body', reportProgress?: boolean): Observable<TblVehiclePool>;
     public createVehiclePoolUsingPOST(vehiclePool: TblVehiclePool, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblVehiclePool>>;
     public createVehiclePoolUsingPOST(vehiclePool: TblVehiclePool, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblVehiclePool>>;
-    public createVehiclePoolUsingPOST(vehiclePool: TblVehiclePool, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public createVehiclePoolUsingPOST(vehiclePool: TblVehiclePool, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (vehiclePool === null || vehiclePool === undefined) {
             throw new Error('Required parameter vehiclePool was null or undefined when calling createVehiclePoolUsingPOST.');
@@ -164,7 +166,7 @@ export class VehiclePoolResourceService {
     public getVehiclePoolByIdUserUsingGET(vehiclePoolId: number, observe?: 'body', reportProgress?: boolean): Observable<TblVehiclePool>;
     public getVehiclePoolByIdUserUsingGET(vehiclePoolId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblVehiclePool>>;
     public getVehiclePoolByIdUserUsingGET(vehiclePoolId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblVehiclePool>>;
-    public getVehiclePoolByIdUserUsingGET(vehiclePoolId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getVehiclePoolByIdUserUsingGET(vehiclePoolId: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (vehiclePoolId === null || vehiclePoolId === undefined) {
             throw new Error('Required parameter vehiclePoolId was null or undefined when calling getVehiclePoolByIdUserUsingGET.');
@@ -205,7 +207,7 @@ export class VehiclePoolResourceService {
     public getVehiclePoolByIdUsingGET(vehiclePoolId: number, observe?: 'body', reportProgress?: boolean): Observable<TblVehiclePool>;
     public getVehiclePoolByIdUsingGET(vehiclePoolId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblVehiclePool>>;
     public getVehiclePoolByIdUsingGET(vehiclePoolId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblVehiclePool>>;
-    public getVehiclePoolByIdUsingGET(vehiclePoolId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getVehiclePoolByIdUsingGET(vehiclePoolId: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (vehiclePoolId === null || vehiclePoolId === undefined) {
             throw new Error('Required parameter vehiclePoolId was null or undefined when calling getVehiclePoolByIdUsingGET.');
@@ -246,7 +248,7 @@ export class VehiclePoolResourceService {
     public getVehiclePoolByVehicleIdUsingPOST(mpDTO: MutipleVehicleDTO, observe?: 'body', reportProgress?: boolean): Observable<Array<TblVehiclePool>>;
     public getVehiclePoolByVehicleIdUsingPOST(mpDTO: MutipleVehicleDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<TblVehiclePool>>>;
     public getVehiclePoolByVehicleIdUsingPOST(mpDTO: MutipleVehicleDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<TblVehiclePool>>>;
-    public getVehiclePoolByVehicleIdUsingPOST(mpDTO: MutipleVehicleDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getVehiclePoolByVehicleIdUsingPOST(mpDTO: MutipleVehicleDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (mpDTO === null || mpDTO === undefined) {
             throw new Error('Required parameter mpDTO was null or undefined when calling getVehiclePoolByVehicleIdUsingPOST.');
@@ -293,7 +295,7 @@ export class VehiclePoolResourceService {
     public getvehiclebyVehiclePoolIDUsingPOST(mvpDTO: MultipleVehiclePoolDTO, observe?: 'body', reportProgress?: boolean): Observable<Array<TblVehicle>>;
     public getvehiclebyVehiclePoolIDUsingPOST(mvpDTO: MultipleVehiclePoolDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<TblVehicle>>>;
     public getvehiclebyVehiclePoolIDUsingPOST(mvpDTO: MultipleVehiclePoolDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<TblVehicle>>>;
-    public getvehiclebyVehiclePoolIDUsingPOST(mvpDTO: MultipleVehiclePoolDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getvehiclebyVehiclePoolIDUsingPOST(mvpDTO: MultipleVehiclePoolDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (mvpDTO === null || mvpDTO === undefined) {
             throw new Error('Required parameter mvpDTO was null or undefined when calling getvehiclebyVehiclePoolIDUsingPOST.');
@@ -340,7 +342,7 @@ export class VehiclePoolResourceService {
     public unAssignVehiclesToPoolUsingPOST(vpmDto: VehiclePoolMappingDTO, observe?: 'body', reportProgress?: boolean): Observable<TblVehiclePool>;
     public unAssignVehiclesToPoolUsingPOST(vpmDto: VehiclePoolMappingDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblVehiclePool>>;
     public unAssignVehiclesToPoolUsingPOST(vpmDto: VehiclePoolMappingDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblVehiclePool>>;
-    public unAssignVehiclesToPoolUsingPOST(vpmDto: VehiclePoolMappingDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public unAssignVehiclesToPoolUsingPOST(vpmDto: VehiclePoolMappingDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (vpmDto === null || vpmDto === undefined) {
             throw new Error('Required parameter vpmDto was null or undefined when calling unAssignVehiclesToPoolUsingPOST.');
@@ -387,7 +389,7 @@ export class VehiclePoolResourceService {
     public updateVehiclePoolUsingPOST(vehiclePool: TblVehiclePool, observe?: 'body', reportProgress?: boolean): Observable<TblVehiclePool>;
     public updateVehiclePoolUsingPOST(vehiclePool: TblVehiclePool, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblVehiclePool>>;
     public updateVehiclePoolUsingPOST(vehiclePool: TblVehiclePool, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblVehiclePool>>;
-    public updateVehiclePoolUsingPOST(vehiclePool: TblVehiclePool, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public updateVehiclePoolUsingPOST(vehiclePool: TblVehiclePool, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (vehiclePool === null || vehiclePool === undefined) {
             throw new Error('Required parameter vehiclePool was null or undefined when calling updateVehiclePoolUsingPOST.');

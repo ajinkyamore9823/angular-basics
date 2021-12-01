@@ -9,11 +9,11 @@ import { ErrorHandlingService, ErrorType, LocalStorageService } from 'common-lib
 import { AuthenticationService } from 'authentication-lib';
 import { Router } from '@angular/router';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class ApplicationInterceptor implements HttpInterceptor {
 
-  constructor(private errorHandlingService: ErrorHandlingService, private authService: AuthenticationService, 
-              private router: Router, private localStorageService: LocalStorageService) { }
+  constructor(private errorHandlingService: ErrorHandlingService, private authService: AuthenticationService,
+    private router: Router, private localStorageService: LocalStorageService) { }
   error401Count = 0;
   /*
   Application interceptor to add jwt token in aws APIs and handle error scenarios
@@ -66,8 +66,8 @@ export class ApplicationInterceptor implements HttpInterceptor {
     };
   }
 
-  error401Handler(Error401Count: number, next: HttpHandler, request: HttpRequest<any>, error: HttpErrorResponse): 
-                  Observable<HttpEvent<any>> {
+  error401Handler(Error401Count: number, next: HttpHandler, request: HttpRequest<any>, error: HttpErrorResponse):
+    Observable<HttpEvent<any>> {
     if (Error401Count <= 1) {
       return this.authService.getAccessTokenByRefreshToken(this.authService.authTokens.refreshToken).pipe(catchError((err) => {
         // this.authService.signOut().then(() => {
@@ -77,7 +77,7 @@ export class ApplicationInterceptor implements HttpInterceptor {
         //   console.log(err);
         // });
         this.error401Count = 0;
-        this.router.navigate(['auth/login'], { state: { errorMessage: 'Session Expired'}});
+        this.router.navigate(['auth/login'], { state: { errorMessage: 'Session Expired' } });
         this.authService.currentAuthState = {
           isLoggedIn: false, userId: null, email: null, lastname: null,
           firstname: null, role: null, fleetOperatorId: null
@@ -103,7 +103,7 @@ export class ApplicationInterceptor implements HttpInterceptor {
       //   console.log(err);
       // });
       this.error401Count = 0;
-      this.router.navigate(['auth/login'], { state: { errorMessage: 'Session Expired'}});
+      this.router.navigate(['auth/login'], { state: { errorMessage: 'Session Expired' } });
       this.authService.currentAuthState = {
         isLoggedIn: false, userId: null, email: null, lastname: null,
         firstname: null, role: null, fleetOperatorId: null

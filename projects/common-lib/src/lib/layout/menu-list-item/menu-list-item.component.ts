@@ -1,8 +1,9 @@
-import { Component, OnInit, Input, HostBinding } from '@angular/core';
-import { NavItem, TopMenuItem} from '../side-menu-items';
+import { Component, OnInit, Input, HostBinding, EventEmitter, Output, ChangeDetectorRef } from '@angular/core';
+import { NavItem, TopMenuItem } from '../side-menu-items';
 import { trigger, state, style, transition, animate } from '@angular/animations';
 import { Router } from '@angular/router';
 import { DomSanitizer } from '@angular/platform-browser';
+import { MediaMatcher } from '@angular/cdk/layout';
 
 @Component({
   selector: 'kpit-app-menu-list-item',
@@ -21,24 +22,46 @@ import { DomSanitizer } from '@angular/platform-browser';
 
 export class MenuListItemComponent implements OnInit {
 
-  expanded: boolean;
-  @HostBinding('attr.aria-expanded') ariaExpanded = this.expanded;
+
+  @HostBinding('attr.aria-expanded') ariaExpanded;
   @Input() item: NavItem;
   @Input() depth: number;
   @Input() isExpanded: boolean;
   @Input() theme: string;
+  @Output() clickEvent = new EventEmitter<boolean>();
+  expanded: boolean;
+  private _mobileQueryListener: () => void;
+  mobileQuery: MediaQueryList;
+  isMobileView = false;
 
-  constructor(public router: Router, public sanitizer: DomSanitizer) { }
+  constructor(public router: Router, public sanitizer: DomSanitizer,
+    changeDetectorRef: ChangeDetectorRef, media: MediaMatcher) {
+    this.ariaExpanded = this.expanded;
+    this.mobileQuery = media.matchMedia('(max-width: 959px)');
+    this._mobileQueryListener = () => changeDetectorRef.detectChanges();
+    // this.mobileQuery.addEventListener('change', this._mobileQueryListener);
+    this.mobileQuery.addListener(this._mobileQueryListener);
+  }
 
   ngOnInit() {
+    if (this.mobileQuery.matches) {
+      this.isMobileView = true;
+    } else {
+      this.isMobileView = false;
+    }
   }
 
   onItemSelected(item: NavItem) {
-    if ((!item.children || !item.children.length ) && !item.disabled) {
-      this.router.navigate([item.route]);
-    }
-    if (item.children && item.children.length) {
-      this.expanded = !this.expanded;
+    this.clickEvent.emit(true);
+    if (item.route === 'screens/ota-groups') {
+      window.open('/ota-groups/', "_blank");
+    } else {
+      if ((!item.children || !item.children.length) && !item.disabled) {
+        this.router.navigate([item.route]);
+      }
+      if (item.children && item.children.length) {
+        this.expanded = !this.expanded;
+      }
     }
   }
 

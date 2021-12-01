@@ -5,7 +5,8 @@ import {
   ViewChild
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { MatOption, MatSelect } from '@angular/material';
+import { MatSelect } from '@angular/material/select';
+import { MatOption } from '@angular/material/core';
 import { Subject } from 'rxjs';
 import { take, takeUntil } from 'rxjs/operators';
 
@@ -225,13 +226,13 @@ export class MatSelectSearchComponent implements OnInit, OnDestroy, AfterViewIni
       return;
     }
     const overlayClass = 'cdk-overlay-pane-select-search';
-
-    this.matSelect.overlayDir.attach
-      .pipe(takeUntil(this._onDestroy))
-      .subscribe(() => {
-        this.searchSelectInput.nativeElement.parentElement.parentElement
-          .parentElement.parentElement.parentElement.classList.add(overlayClass);
-      });
+    //###ang12fixes### commented
+    // this.matSelect.overlayDir.attach
+    //   .pipe(takeUntil(this._onDestroy))
+    //   .subscribe(() => {
+    //     this.searchSelectInput.nativeElement.parentElement.parentElement
+    //       .parentElement.parentElement.parentElement.classList.add(overlayClass);
+    //   });
 
     this.overlayClassSet = true;
   }
@@ -281,7 +282,7 @@ export class MatSelectSearchComponent implements OnInit, OnDestroy, AfterViewIni
     const outer = document.createElement('div');
     outer.style.visibility = 'hidden';
     outer.style.overflow = 'scroll'; // forcing scrollbar to appear
-    outer.style.msOverflowStyle = 'scrollbar'; // needed for WinJS apps
+    outer.style['msOverflowStyle'] = 'scrollbar'; // needed for WinJS apps
     document.body.appendChild(outer);
 
     // Creating inner element and placing it in the container

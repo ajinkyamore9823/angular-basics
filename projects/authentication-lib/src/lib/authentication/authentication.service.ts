@@ -57,7 +57,7 @@ export class AuthenticationService {
   tenantId = 1;
 
   constructor(private httpClient: HttpClient, public router: Router, private accountResourceService: AccountResourceService,
-              private userResourceService: UserResourceService, private localStorageService: LocalStorageService) {
+    private userResourceService: UserResourceService, private localStorageService: LocalStorageService) {
     if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
       this.authTokens = JSON.parse(this.localStorageService.getItem('authTokens'));
       this.setUser(JSON.parse(this.localStorageService.getItem('userData')));
@@ -123,7 +123,7 @@ export class AuthenticationService {
           const frags = userRole.toLowerCase().split('_');
           frags.shift();
 
-          for ( i = 0; i < frags.length; i++) {
+          for (i = 0; i < frags.length; i++) {
             frags[i] = frags[i].charAt(0).toUpperCase() + frags[i].slice(1);
           }
           userRole = frags.join(' ');
@@ -219,7 +219,7 @@ export class AuthenticationService {
         this.localStorageService.removeItem('vehicleStatesCount');
         this.localStorageService.removeItem('historyStateData');
         this.localStorageService.removeItem('regionsData');
-        resolve();
+        resolve(true);
       }, error => {
         console.log(error);
         reject('problems in signing out');

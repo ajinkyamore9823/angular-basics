@@ -1,17 +1,8 @@
-<mat-form-field #matFormField [floatLabel]="isFormField ? 'auto': 'never'" style="width: 100%;" class="mat-form-label" hideRequiredMarker>
+<mat-form-field #matFormField [floatLabel]="isFormField ? 'auto': 'never'" style="width: 100%;" class="mat-form-label"
+  hideRequiredMarker>
   <mat-label *ngIf="isFormField">{{placeHolder + ' *' | uppercase}}</mat-label>
-  <mat-select [compareWith]="compareWith" [formControl]="dropdownCtrl"
-    #singleSelect placeholder="Select {{placeHolder}}" disableOptionCentering required [disabled]="isDisabled">
-    <mat-select-search [formControl]="filterCtrl" [isLoadingData]="isLoadingDropdown"[noEntriesFoundLabel]="'No ' + placeHolder + ' Matched'" #matSelectSearch>
-    </mat-select-search>
-    <mat-option [title]="item[nameOfItem]"  *ngFor="let item of filteredItems | async" [value]="item">
-      {{item[nameOfItem]}}
-    </mat-option>
-    <!-- <mat-option *ngIf="isLoadingDropdown" style="text-align: center; padding-left: 40%;">
-      <mat-spinner [diameter]="25"></mat-spinner>
-    </mat-option> -->
-  </mat-select>
+
   <mat-error *ngIf="error" color="warn">
-      Can not be left blank
+    Can not be left blank
   </mat-error>
 </mat-form-field>

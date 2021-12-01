@@ -25,52 +25,59 @@ import { ActivityInfoResourceService } from './api/activityInfoResource.service'
 import { TelemetryResourceService } from './api/telemetryResource.service';
 import { ResetFaultResourceService } from './api/resetFaultResource.service';
 import { TblFaultResourceService } from './api/tblFaultResource.service';
-
+import { ComponentAssetTrendsResourceService } from './api/componentAssetTrendsResource.service';
+import { PerformanceResourceService } from './api/performanceResource.service';
+import { ServicingResourceService } from './api/servicingResource.service';
+import { RulStatisticsResourceService } from './api/rulStatisticsResource.service';
 @NgModule({
-  imports:      [],
-  declarations: [],
-  exports:      [],
-  providers: [
-    AccountResourceService,
-    AuditResourceService,
-    UserResourceService,
-    StateDefinerResourceService,
-    TrackingService,
-    VehiclePoolResourceService,
-    VehicleResourceService,
-    VehicleStateMappingResourceService,
-    DtcControllerService,
-    VehiclesUpdateDataService,
-    TriggerUpdateServiceForVehicleService,
-    PackageUpdateListServiceForVehicleService,
-    CurrentStatusOfUpdateForVehicleService,
-    CheckPackageUpdateServiceForVehicleService,
-    ParameterValueControllerService,
-    MaintenanceForecastResourceService,
-    AssetSummaryResourceService,
-    VehicleUpdateResourceService,
-    VehicleStateControllerService,
-    TelemetryResourceService,
-    ActivityInfoResourceService,
-    ResetFaultResourceService,
-    TblFaultResourceService ]
+    imports: [],
+    declarations: [],
+    exports: [],
+    providers: [
+        AccountResourceService,
+        AuditResourceService,
+        UserResourceService,
+        StateDefinerResourceService,
+        TrackingService,
+        VehiclePoolResourceService,
+        VehicleResourceService,
+        VehicleStateMappingResourceService,
+        DtcControllerService,
+        VehiclesUpdateDataService,
+        TriggerUpdateServiceForVehicleService,
+        PackageUpdateListServiceForVehicleService,
+        CurrentStatusOfUpdateForVehicleService,
+        CheckPackageUpdateServiceForVehicleService,
+        ParameterValueControllerService,
+        MaintenanceForecastResourceService,
+        AssetSummaryResourceService,
+        VehicleUpdateResourceService,
+        VehicleStateControllerService,
+        TelemetryResourceService,
+        ActivityInfoResourceService,
+        ResetFaultResourceService,
+        TblFaultResourceService,
+        ComponentAssetTrendsResourceService,
+        PerformanceResourceService,
+        ServicingResourceService,
+        RulStatisticsResourceService]
 })
 export class ApiModule {
-    public static forRoot(configurationFactory: () => Configuration): ModuleWithProviders {
+    public static forRoot(configurationFactory: () => Configuration): ModuleWithProviders<ApiModule> {
         return {
             ngModule: ApiModule,
-            providers: [ { provide: Configuration, useFactory: configurationFactory } ]
+            providers: [{ provide: Configuration, useFactory: configurationFactory }]
         };
     }
 
-    constructor( @Optional() @SkipSelf() parentModule: ApiModule,
-                 @Optional() http: HttpClient) {
+    constructor(@Optional() @SkipSelf() parentModule: ApiModule,
+        @Optional() http: HttpClient) {
         if (parentModule) {
             throw new Error('ApiModule is already loaded. Import in your base AppModule only.');
         }
         if (!http) {
             throw new Error('You need to import the HttpClientModule in your AppModule! \n' +
-            'See also https://github.com/angular/angular/issues/20575');
+                'See also https://github.com/angular/angular/issues/20575');
         }
     }
 }

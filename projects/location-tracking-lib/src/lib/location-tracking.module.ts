@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LocationTrackingComponent } from './location-tracking.component';
 import { LocationTrackingRoutingModule } from './location-tracking-routing.module';
-import { AngularResizedEventModule } from 'angular-resize-event';
+import { AngularResizeEventModule } from 'angular-resize-event';
 
 
 
@@ -11,7 +11,7 @@ import { AngularResizedEventModule } from 'angular-resize-event';
   imports: [
     CommonModule,
     LocationTrackingRoutingModule,
-    AngularResizedEventModule
+    AngularResizeEventModule
   ]
 })
 export class LocationTrackingModule { }

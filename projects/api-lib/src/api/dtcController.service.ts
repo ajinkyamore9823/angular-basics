@@ -11,12 +11,14 @@
  */
 /* tslint:disable:no-unused-variable member-ordering */
 
-import { Inject, Injectable, Optional }                      from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams,
-         HttpResponse, HttpEvent }                           from '@angular/common/http';
-import { CustomHttpUrlEncodingCodec }                        from '../encoder';
+import { Inject, Injectable, Optional } from '@angular/core';
+import {
+    HttpClient, HttpHeaders, HttpParams,
+    HttpResponse, HttpEvent
+} from '@angular/common/http';
+import { CustomHttpUrlEncodingCodec } from '../encoder';
 
-import { Observable }                                        from 'rxjs';
+import { Observable } from 'rxjs';
 
 import { DTC } from '../model/dTC';
 import { DTCdto } from '../model/dTCdto';
@@ -24,22 +26,22 @@ import { FleetIdListDTO } from '../model/fleetIdListDTO';
 import { VehicleListDTO } from '../model/vehicleListDTO';
 import { VehiclesDTO } from '../model/vehiclesDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
+import { Configuration } from '../configuration';
 import { LocalStorageService, CryptoServiceService } from 'common-lib';
 import { ResetDtcDto } from '../model/resetDtcDto';
 import { ResetVehicleDtc } from '../model/resetVehicleDtc';
 
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class DtcControllerService {
 
     protected basePath = 'http://52.140.99.42:8089';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
-                private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
+    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
+        private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
         basePath = cryptoService.decryptData(localStorageService.getItem('config')).diagnosticServiceBasePath;
         // basePath = 'http://52.140.99.42:8089';
 
@@ -77,13 +79,13 @@ export class DtcControllerService {
     public getActiveDTCFleetUsingGET(fleetPoolId: string, observe?: 'body', reportProgress?: boolean): Observable<Array<DTCdto>>;
     public getActiveDTCFleetUsingGET(fleetPoolId: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<DTCdto>>>;
     public getActiveDTCFleetUsingGET(fleetPoolId: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<DTCdto>>>;
-    public getActiveDTCFleetUsingGET(fleetPoolId: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getActiveDTCFleetUsingGET(fleetPoolId: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (fleetPoolId === null || fleetPoolId === undefined) {
             throw new Error('Required parameter fleetPoolId was null or undefined when calling getActiveDTCFleetUsingGET.');
         }
 
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
         if (fleetPoolId !== undefined && fleetPoolId !== null) {
             queryParameters = queryParameters.set('fleetPoolId', <any>fleetPoolId);
         }
@@ -124,7 +126,7 @@ export class DtcControllerService {
     public getActiveDTCFleetUsingPOST(fleetPoolIds: FleetIdListDTO, observe?: 'body', reportProgress?: boolean): Observable<Array<DTCdto>>;
     public getActiveDTCFleetUsingPOST(fleetPoolIds: FleetIdListDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<DTCdto>>>;
     public getActiveDTCFleetUsingPOST(fleetPoolIds: FleetIdListDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<DTCdto>>>;
-    public getActiveDTCFleetUsingPOST(fleetPoolIds: FleetIdListDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getActiveDTCFleetUsingPOST(fleetPoolIds: FleetIdListDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (fleetPoolIds === null || fleetPoolIds === undefined) {
             throw new Error('Required parameter fleetPoolIds was null or undefined when calling getActiveDTCFleetUsingPOST.');
@@ -171,7 +173,7 @@ export class DtcControllerService {
     public getActiveDTCOnVehicleListUsingPOST(vehicleRegNoList: VehicleListDTO, observe?: 'body', reportProgress?: boolean): Observable<Array<DTCdto>>;
     public getActiveDTCOnVehicleListUsingPOST(vehicleRegNoList: VehicleListDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<DTCdto>>>;
     public getActiveDTCOnVehicleListUsingPOST(vehicleRegNoList: VehicleListDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<DTCdto>>>;
-    public getActiveDTCOnVehicleListUsingPOST(vehicleRegNoList: VehicleListDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getActiveDTCOnVehicleListUsingPOST(vehicleRegNoList: VehicleListDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (vehicleRegNoList === null || vehicleRegNoList === undefined) {
             throw new Error('Required parameter vehicleRegNoList was null or undefined when calling getActiveDTCOnVehicleListUsingPOST.');
@@ -218,13 +220,13 @@ export class DtcControllerService {
     public getActiveDTCOnVehicleUsingGET(registrationNo: string, observe?: 'body', reportProgress?: boolean): Observable<Array<DTC>>;
     public getActiveDTCOnVehicleUsingGET(registrationNo: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<DTC>>>;
     public getActiveDTCOnVehicleUsingGET(registrationNo: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<DTC>>>;
-    public getActiveDTCOnVehicleUsingGET(registrationNo: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getActiveDTCOnVehicleUsingGET(registrationNo: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (registrationNo === null || registrationNo === undefined) {
             throw new Error('Required parameter registrationNo was null or undefined when calling getActiveDTCOnVehicleUsingGET.');
         }
 
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
         if (registrationNo !== undefined && registrationNo !== null) {
             queryParameters = queryParameters.set('registrationNo', <any>registrationNo);
         }
@@ -267,12 +269,12 @@ export class DtcControllerService {
     public getAllVehicleActiveDTCUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<Array<VehiclesDTO>>;
     public getAllVehicleActiveDTCUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<VehiclesDTO>>>;
     public getAllVehicleActiveDTCUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<VehiclesDTO>>>;
-    public getAllVehicleActiveDTCUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getAllVehicleActiveDTCUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
 
 
 
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
         if (page !== undefined && page !== null) {
             queryParameters = queryParameters.set('page', <any>page);
         }
@@ -327,7 +329,7 @@ export class DtcControllerService {
     public getDtcByAreaUsingGET(lat: string, longi: string, radius: string, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<Array<VehiclesDTO>>;
     public getDtcByAreaUsingGET(lat: string, longi: string, radius: string, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<VehiclesDTO>>>;
     public getDtcByAreaUsingGET(lat: string, longi: string, radius: string, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<VehiclesDTO>>>;
-    public getDtcByAreaUsingGET(lat: string, longi: string, radius: string, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getDtcByAreaUsingGET(lat: string, longi: string, radius: string, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (lat === null || lat === undefined) {
             throw new Error('Required parameter lat was null or undefined when calling getDtcByAreaUsingGET.');
@@ -344,7 +346,7 @@ export class DtcControllerService {
 
 
 
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
         if (lat !== undefined && lat !== null) {
             queryParameters = queryParameters.set('lat', <any>lat);
         }
@@ -405,7 +407,7 @@ export class DtcControllerService {
     public getHistoricDTCOnVehicleByTimerangeUsingGET(fromDate: string, registrationNo: string, toDate: string, observe?: 'body', reportProgress?: boolean): Observable<Array<DTC>>;
     public getHistoricDTCOnVehicleByTimerangeUsingGET(fromDate: string, registrationNo: string, toDate: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<DTC>>>;
     public getHistoricDTCOnVehicleByTimerangeUsingGET(fromDate: string, registrationNo: string, toDate: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<DTC>>>;
-    public getHistoricDTCOnVehicleByTimerangeUsingGET(fromDate: string, registrationNo: string, toDate: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getHistoricDTCOnVehicleByTimerangeUsingGET(fromDate: string, registrationNo: string, toDate: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (fromDate === null || fromDate === undefined) {
             throw new Error('Required parameter fromDate was null or undefined when calling getHistoricDTCOnVehicleByTimerangeUsingGET.');
@@ -419,7 +421,7 @@ export class DtcControllerService {
             throw new Error('Required parameter toDate was null or undefined when calling getHistoricDTCOnVehicleByTimerangeUsingGET.');
         }
 
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
         if (fromDate !== undefined && fromDate !== null) {
             queryParameters = queryParameters.set('fromDate', <any>fromDate);
         }
@@ -471,7 +473,7 @@ export class DtcControllerService {
     public resetDTCbyDTCIdUsingPOST(resetDtcDto: ResetDtcDto, observe?: 'body', reportProgress?: boolean): Observable<string>;
     public resetDTCbyDTCIdUsingPOST(resetDtcDto: ResetDtcDto, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<string>>;
     public resetDTCbyDTCIdUsingPOST(resetDtcDto: ResetDtcDto, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<string>>;
-    public resetDTCbyDTCIdUsingPOST(resetDtcDto: ResetDtcDto, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public resetDTCbyDTCIdUsingPOST(resetDtcDto: ResetDtcDto, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (resetDtcDto === null || resetDtcDto === undefined) {
             throw new Error('Required parameter resetDtcDto was null or undefined when calling resetDTCbyDTCIdUsingPOST.');
@@ -519,7 +521,7 @@ export class DtcControllerService {
     public resetDTCbyVehicleIdUsingPOST(resetVehicleDtcDto: ResetVehicleDtc, observe?: 'body', reportProgress?: boolean): Observable<string>;
     public resetDTCbyVehicleIdUsingPOST(resetVehicleDtcDto: ResetVehicleDtc, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<string>>;
     public resetDTCbyVehicleIdUsingPOST(resetVehicleDtcDto: ResetVehicleDtc, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<string>>;
-    public resetDTCbyVehicleIdUsingPOST(resetVehicleDtcDto: ResetVehicleDtc, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public resetDTCbyVehicleIdUsingPOST(resetVehicleDtcDto: ResetVehicleDtc, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (resetVehicleDtcDto === null || resetVehicleDtcDto === undefined) {
             throw new Error('Required parameter resetVehicleDtcDto was null or undefined when calling resetDTCbyVehicleIdUsingPOST.');

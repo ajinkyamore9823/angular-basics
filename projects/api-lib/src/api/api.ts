@@ -46,7 +46,14 @@ export * from './resetFaultResource.service';
 import { ResetFaultResourceService } from './resetFaultResource.service';
 export * from './tblFaultResource.service';
 import { TblFaultResourceService } from './tblFaultResource.service';
-
+export * from './componentAssetTrendsResource.service';
+import { ComponentAssetTrendsResourceService } from './componentAssetTrendsResource.service';
+export * from './performanceResource.service';
+import { PerformanceResourceService } from './performanceResource.service';
+export * from './servicingResource.service';
+import { ServicingResourceService } from './servicingResource.service';
+export * from './rulStatisticsResource.service';
+import { RulStatisticsResourceService } from './rulStatisticsResource.service';
 
 export const APIS = [ActivityInfoResourceService,
                     AccountResourceService,
@@ -71,5 +78,9 @@ export const APIS = [ActivityInfoResourceService,
                     TelemetryResourceService,
                     VehicleUpdateResourceService,
                     ResetFaultResourceService,
-                    TblFaultResourceService
+                    TblFaultResourceService,
+                    ComponentAssetTrendsResourceService,
+                    PerformanceResourceService,
+                    ServicingResourceService,
+                    RulStatisticsResourceService
                     ];

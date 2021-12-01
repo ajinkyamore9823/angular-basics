@@ -1,5 +1,5 @@
 import { FormGroup, ValidationErrors, FormControl, FormGroupDirective, NgForm } from '@angular/forms';
-import { ErrorStateMatcher } from '@angular/material';
+import { ErrorStateMatcher } from '@angular/material/core';
 
 export class PasswordMatchValidator {
     /* Password Match for Formgroup Validator */

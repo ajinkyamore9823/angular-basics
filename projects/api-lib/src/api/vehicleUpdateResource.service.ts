@@ -10,29 +10,31 @@
  * Do not edit the class manually.
  *//* tslint:disable:no-unused-variable member-ordering */
 
-import { Inject, Injectable, Optional }                      from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams,
-         HttpResponse, HttpEvent }                           from '@angular/common/http';
-import { CustomHttpUrlEncodingCodec }                        from '../encoder';
+import { Inject, Injectable, Optional } from '@angular/core';
+import {
+    HttpClient, HttpHeaders, HttpParams,
+    HttpResponse, HttpEvent
+} from '@angular/common/http';
+import { CustomHttpUrlEncodingCodec } from '../encoder';
 
-import { Observable }                                        from 'rxjs';
+import { Observable } from 'rxjs';
 
 import { TagsResponseDTO } from '../model/tagsResponseDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
+import { Configuration } from '../configuration';
 import { LocalStorageService, CryptoServiceService } from 'common-lib';
 
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class VehicleUpdateResourceService {
 
     protected basePath = 'http://localhost:8090/api';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
-                private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
+    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
+        private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
 
         basePath = cryptoService.decryptData(localStorageService.getItem('config')).otaServiceBasePath;
         if (basePath) {
@@ -72,7 +74,7 @@ export class VehicleUpdateResourceService {
     public getTagsOfVehicleUpdatesUsingGET(tagsType: string, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<Array<TagsResponseDTO>>;
     public getTagsOfVehicleUpdatesUsingGET(tagsType: string, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<TagsResponseDTO>>>;
     public getTagsOfVehicleUpdatesUsingGET(tagsType: string, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<TagsResponseDTO>>>;
-    public getTagsOfVehicleUpdatesUsingGET(tagsType: string, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getTagsOfVehicleUpdatesUsingGET(tagsType: string, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (tagsType === null || tagsType === undefined) {
             throw new Error('Required parameter tagsType was null or undefined when calling getTagsOfVehicleUpdatesUsingGET.');
@@ -81,7 +83,7 @@ export class VehicleUpdateResourceService {
 
 
 
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
         if (page !== undefined && page !== null) {
             queryParameters = queryParameters.set('page', <any>page);
         }
@@ -120,7 +122,7 @@ export class VehicleUpdateResourceService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.request<Array<TagsResponseDTO>>('get',`${this.basePath}/updates/vehicles/tags`,
+        return this.httpClient.request<Array<TagsResponseDTO>>('get', `${this.basePath}/updates/vehicles/tags`,
             {
                 params: queryParameters,
                 withCredentials: this.configuration.withCredentials,

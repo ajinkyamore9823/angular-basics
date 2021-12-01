@@ -27,7 +27,7 @@ import { Configuration } from '../configuration';
 import { CryptoServiceService, LocalStorageService } from 'common-lib';
 
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class UserResourceService {
 
     protected basePath = 'http://52.140.99.42:8096';
@@ -35,7 +35,7 @@ export class UserResourceService {
     public configuration = new Configuration();
 
     constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
-                private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
+        private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
         basePath = cryptoService.decryptData(localStorageService.getItem('config')).profileServiceBasePath;
         // basePath = 'http://52.140.99.42:8096';
 

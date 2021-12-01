@@ -11,29 +11,31 @@
  */
 /* tslint:disable:no-unused-variable member-ordering */
 
-import { Inject, Injectable, Optional }                      from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams,
-         HttpResponse, HttpEvent }                           from '@angular/common/http';
-import { CustomHttpUrlEncodingCodec }                        from '../encoder';
+import { Inject, Injectable, Optional } from '@angular/core';
+import {
+    HttpClient, HttpHeaders, HttpParams,
+    HttpResponse, HttpEvent
+} from '@angular/common/http';
+import { CustomHttpUrlEncodingCodec } from '../encoder';
 
-import { Observable }                                        from 'rxjs';
+import { Observable } from 'rxjs';
 
 import { AssetSummaryResponseDTO } from '../model/assetSummaryResponseDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
+import { Configuration } from '../configuration';
 import { LocalStorageService, CryptoServiceService } from 'common-lib';
 
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class AssetSummaryResourceService {
 
     protected basePath = 'https://localhost:8086';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
-                private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
+    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
+        private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
         basePath = cryptoService.decryptData(localStorageService.getItem('config')).dashboardMapServiceBasePath;
 
         if (basePath) {
@@ -69,7 +71,7 @@ export class AssetSummaryResourceService {
     public getAssetSummaryUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<AssetSummaryResponseDTO>>;
     public getAssetSummaryUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<AssetSummaryResponseDTO>>>;
     public getAssetSummaryUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<AssetSummaryResponseDTO>>>;
-    public getAssetSummaryUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getAssetSummaryUsingGET(observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         let headers = this.defaultHeaders;
 

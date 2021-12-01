@@ -10,31 +10,33 @@
  * Do not edit the class manually.
  *//* tslint:disable:no-unused-variable member-ordering */
 
-import { Inject, Injectable, Optional }                      from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams,
-         HttpResponse, HttpEvent }                           from '@angular/common/http';
-import { CustomHttpUrlEncodingCodec }                        from '../encoder';
+import { Inject, Injectable, Optional } from '@angular/core';
+import {
+    HttpClient, HttpHeaders, HttpParams,
+    HttpResponse, HttpEvent
+} from '@angular/common/http';
+import { CustomHttpUrlEncodingCodec } from '../encoder';
 
-import { Observable }                                        from 'rxjs';
+import { Observable } from 'rxjs';
 
 import { VehiclePkgUpdateRespDTO } from '../model/vehiclePkgUpdateRespDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
+import { Configuration } from '../configuration';
 import { CryptoServiceService, LocalStorageService } from 'common-lib';
 
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class CheckPackageUpdateServiceForVehicleService {
 
     protected basePath = 'http://localhost:8090/api';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
-                private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
+    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
+        private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
         basePath = cryptoService.decryptData(localStorageService.getItem('config')).otaServiceBasePath;
-       // basePath = 'http://52.172.191.50:9503/api';
+        // basePath = 'http://52.172.191.50:9503/api';
         if (basePath) {
             this.basePath = basePath;
         }
@@ -70,7 +72,7 @@ export class CheckPackageUpdateServiceForVehicleService {
     public getAllUpdatePkg(vehicleAttribute: string, vehicleAttributeType: string, observe?: 'body', reportProgress?: boolean): Observable<VehiclePkgUpdateRespDTO>;
     public getAllUpdatePkg(vehicleAttribute: string, vehicleAttributeType: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<VehiclePkgUpdateRespDTO>>;
     public getAllUpdatePkg(vehicleAttribute: string, vehicleAttributeType: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<VehiclePkgUpdateRespDTO>>;
-    public getAllUpdatePkg(vehicleAttribute: string, vehicleAttributeType: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getAllUpdatePkg(vehicleAttribute: string, vehicleAttributeType: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (vehicleAttribute === null || vehicleAttribute === undefined) {
             throw new Error('Required parameter vehicleAttribute was null or undefined when calling getAllUpdatePkg.');
@@ -80,7 +82,7 @@ export class CheckPackageUpdateServiceForVehicleService {
             throw new Error('Required parameter vehicleAttributeType was null or undefined when calling getAllUpdatePkg.');
         }
 
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
         if (vehicleAttributeType !== undefined && vehicleAttributeType !== null) {
             queryParameters = queryParameters.set('vehicle_attribute_type', <any>vehicleAttributeType);
         }
@@ -108,7 +110,7 @@ export class CheckPackageUpdateServiceForVehicleService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.request<VehiclePkgUpdateRespDTO>('get',`${this.basePath}/updates/vehicles/${encodeURIComponent(String(vehicleAttribute))}/check`,
+        return this.httpClient.request<VehiclePkgUpdateRespDTO>('get', `${this.basePath}/updates/vehicles/${encodeURIComponent(String(vehicleAttribute))}/check`,
             {
                 params: queryParameters,
                 withCredentials: this.configuration.withCredentials,

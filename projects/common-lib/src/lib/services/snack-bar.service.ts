@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { MatSnackBar } from '@angular/material';
+import { MatSnackBar, MatSnackBarHorizontalPosition, MatSnackBarVerticalPosition } from '@angular/material/snack-bar';
 
 @Injectable({
   providedIn: 'root'
@@ -13,7 +13,8 @@ export class SnackBarService {
    * @param msg string containing message to be displayed
    * @param msgType string containing the type of message
    */
-  openSnackBar(msg, msgType: 'success' | 'warning' | 'error') {
+  openSnackBar(msg, msgType: 'success' | 'warning' | 'error',
+    hPosition?: MatSnackBarHorizontalPosition, vPosition?: MatSnackBarVerticalPosition) {
     let panelClassValue = '';
     if (msgType === 'success') {
       panelClassValue = 'snackbar-success';
@@ -24,8 +25,8 @@ export class SnackBarService {
     }
     this.snackBar.open(msg, '', {
       duration: 3000,
-      verticalPosition: 'top',
-      horizontalPosition: 'right',
+      verticalPosition: vPosition ? vPosition : 'top',
+      horizontalPosition: hPosition ? hPosition : 'right',
       panelClass: panelClassValue
     });
   }

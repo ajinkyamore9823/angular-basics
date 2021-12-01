@@ -11,32 +11,36 @@
  */
 /* tslint:disable:no-unused-variable member-ordering */
 
-import { Inject, Injectable, Optional }                      from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams,
-         HttpResponse, HttpEvent }                           from '@angular/common/http';
-import { CustomHttpUrlEncodingCodec }                        from '../encoder';
+import { Inject, Injectable, Optional } from '@angular/core';
+import {
+    HttpClient, HttpHeaders, HttpParams,
+    HttpResponse, HttpEvent
+} from '@angular/common/http';
+import { CustomHttpUrlEncodingCodec } from '../encoder';
 
-import { Observable }                                        from 'rxjs';
+import { Observable } from 'rxjs';
 
 import { MutipleVehicleDTO } from '../model/mutipleVehicleDTO';
 import { TblStateType } from '../model/tblStateType';
 import { VehStateResponseDTO } from '../model/vehStateResponseDTO';
 import { VehicleStateDto } from '../model/vehicleStateDto';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
+import { Configuration } from '../configuration';
 import { LocalStorageService, CryptoServiceService } from 'common-lib';
+import { AssetDto } from '../model/assetDto';
+import { HashMapOflongAndobject } from '../model/hashMapOflongAndobject';
 
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class VehicleStateControllerService {
 
     protected basePath = 'https://52.140.99.42:8098';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
-                private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
+    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
+        private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
         basePath = cryptoService.decryptData(localStorageService.getItem('config')).vehicleStateServiceBasePath;
         if (basePath) {
             this.basePath = basePath;
@@ -72,7 +76,7 @@ export class VehicleStateControllerService {
     public addVehicleStateUsingPOST(vhDTO: VehicleStateDto, observe?: 'body', reportProgress?: boolean): Observable<string>;
     public addVehicleStateUsingPOST(vhDTO: VehicleStateDto, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<string>>;
     public addVehicleStateUsingPOST(vhDTO: VehicleStateDto, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<string>>;
-    public addVehicleStateUsingPOST(vhDTO: VehicleStateDto, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public addVehicleStateUsingPOST(vhDTO: VehicleStateDto, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (vhDTO === null || vhDTO === undefined) {
             throw new Error('Required parameter vhDTO was null or undefined when calling addVehicleStateUsingPOST.');
@@ -119,7 +123,7 @@ export class VehicleStateControllerService {
     public averageVehicleUsageUsingPOST(mvDTO?: MutipleVehicleDTO, observe?: 'body', reportProgress?: boolean): Observable<{ [key: string]: Array<number>; }>;
     public averageVehicleUsageUsingPOST(mvDTO?: MutipleVehicleDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<{ [key: string]: Array<number>; }>>;
     public averageVehicleUsageUsingPOST(mvDTO?: MutipleVehicleDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<{ [key: string]: Array<number>; }>>;
-    public averageVehicleUsageUsingPOST(mvDTO?: MutipleVehicleDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public averageVehicleUsageUsingPOST(mvDTO?: MutipleVehicleDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
 
         let headers = this.defaultHeaders;
@@ -163,7 +167,7 @@ export class VehicleStateControllerService {
     public getVehiclePoolByIdUsingGET(stateid: number, observe?: 'body', reportProgress?: boolean): Observable<TblStateType>;
     public getVehiclePoolByIdUsingGET(stateid: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblStateType>>;
     public getVehiclePoolByIdUsingGET(stateid: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblStateType>>;
-    public getVehiclePoolByIdUsingGET(stateid: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getVehiclePoolByIdUsingGET(stateid: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (stateid === null || stateid === undefined) {
             throw new Error('Required parameter stateid was null or undefined when calling getVehiclePoolByIdUsingGET.');
@@ -204,7 +208,7 @@ export class VehicleStateControllerService {
     public getVehiclePoolByVehicleIdUsingPOST(mpDTO: MutipleVehicleDTO, observe?: 'body', reportProgress?: boolean): Observable<Array<VehStateResponseDTO>>;
     public getVehiclePoolByVehicleIdUsingPOST(mpDTO: MutipleVehicleDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<VehStateResponseDTO>>>;
     public getVehiclePoolByVehicleIdUsingPOST(mpDTO: MutipleVehicleDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<VehStateResponseDTO>>>;
-    public getVehiclePoolByVehicleIdUsingPOST(mpDTO: MutipleVehicleDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getVehiclePoolByVehicleIdUsingPOST(mpDTO: MutipleVehicleDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (mpDTO === null || mpDTO === undefined) {
             throw new Error('Required parameter mpDTO was null or undefined when calling getVehiclePoolByVehicleIdUsingPOST.');
@@ -241,4 +245,177 @@ export class VehicleStateControllerService {
         );
     }
 
+    /**
+     * getUsageDetails
+     * 
+     * @param assetId assetId
+     * @param fromDate fromDate
+     * @param toDate toDate
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getUsageDetailsUsingGET(assetId: number, fromDate: string, toDate: string, observe?: 'body', reportProgress?: boolean): Observable<{ [key: string]: any; }>;
+    public getUsageDetailsUsingGET(assetId: number, fromDate: string, toDate: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<{ [key: string]: any; }>>;
+    public getUsageDetailsUsingGET(assetId: number, fromDate: string, toDate: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<{ [key: string]: any; }>>;
+    public getUsageDetailsUsingGET(assetId: number, fromDate: string, toDate: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+
+        if (assetId === null || assetId === undefined) {
+            throw new Error('Required parameter assetId was null or undefined when calling getUsageDetailsUsingGET.');
+        }
+
+        if (fromDate === null || fromDate === undefined) {
+            throw new Error('Required parameter fromDate was null or undefined when calling getUsageDetailsUsingGET.');
+        }
+
+        if (toDate === null || toDate === undefined) {
+            throw new Error('Required parameter toDate was null or undefined when calling getUsageDetailsUsingGET.');
+        }
+
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
+        if (fromDate !== undefined && fromDate !== null) {
+            queryParameters = queryParameters.set('fromDate', <any>fromDate);
+        }
+        if (toDate !== undefined && toDate !== null) {
+            queryParameters = queryParameters.set('toDate', <any>toDate);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<{ [key: string]: any; }>(`${this.basePath}/api/v1/vehiclestate/asset/${encodeURIComponent(String(assetId))}/usage/details`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getStateTypeByVehicleId
+     * 
+     * @param mpDTO mpDTO
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getStateTypeByVehicleIdUsingPOST(mpDTO: MutipleVehicleDTO, observe?: 'body', reportProgress?: boolean): Observable<Array<VehStateResponseDTO>>;
+    public getStateTypeByVehicleIdUsingPOST(mpDTO: MutipleVehicleDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<VehStateResponseDTO>>>;
+    public getStateTypeByVehicleIdUsingPOST(mpDTO: MutipleVehicleDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<VehStateResponseDTO>>>;
+    public getStateTypeByVehicleIdUsingPOST(mpDTO: MutipleVehicleDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+
+        if (mpDTO === null || mpDTO === undefined) {
+            throw new Error('Required parameter mpDTO was null or undefined when calling getStateTypeByVehicleIdUsingPOST.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<Array<VehStateResponseDTO>>(`${this.basePath}/api/v1/vehiclestate/find`,
+            mpDTO,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getTotalUsage
+     * 
+     * @param assetDTO assetDTO
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getTotalUsageUsingPOST(assetDTO: AssetDto, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<Array<HashMapOflongAndobject>>;
+    public getTotalUsageUsingPOST(assetDTO: AssetDto, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<HashMapOflongAndobject>>>;
+    public getTotalUsageUsingPOST(assetDTO: AssetDto, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<HashMapOflongAndobject>>>;
+    public getTotalUsageUsingPOST(assetDTO: AssetDto, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+
+        if (assetDTO === null || assetDTO === undefined) {
+            throw new Error('Required parameter assetDTO was null or undefined when calling getTotalUsageUsingPOST.');
+        }
+
+
+
+
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<Array<HashMapOflongAndobject>>(`${this.basePath}/api/v1/vehiclestate/usage/summary`,
+            assetDTO,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
 }

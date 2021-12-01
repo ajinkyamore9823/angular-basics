@@ -11,30 +11,32 @@
  */
 /* tslint:disable:no-unused-variable member-ordering */
 
-import { Inject, Injectable, Optional }                      from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams,
-         HttpResponse, HttpEvent }                           from '@angular/common/http';
-import { CustomHttpUrlEncodingCodec }                        from '../encoder';
+import { Inject, Injectable, Optional } from '@angular/core';
+import {
+    HttpClient, HttpHeaders, HttpParams,
+    HttpResponse, HttpEvent
+} from '@angular/common/http';
+import { CustomHttpUrlEncodingCodec } from '../encoder';
 
-import { Observable, of }                                        from 'rxjs';
+import { Observable, of } from 'rxjs';
 
 import { TblVehicle } from '../model/tblVehicle';
 import { VehicleDTO } from '../model/vehicleDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
+import { Configuration } from '../configuration';
 import { LocalStorageService, CryptoServiceService } from 'common-lib';
 import { VehicleResponseDTO } from '../model/vehicleResponseDTO';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class VehicleResourceService {
 
     protected basePath = 'http://52.140.99.42:8088';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
-                private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
+    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
+        private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
         basePath = cryptoService.decryptData(localStorageService.getItem('config')).vehicleServiceBasePath;
         // basePath = 'http://52.140.99.42:8088';
 
@@ -72,7 +74,7 @@ export class VehicleResourceService {
     public createVehicleUsingPOST(vehicleDTO: VehicleDTO, observe?: 'body', reportProgress?: boolean): Observable<TblVehicle>;
     public createVehicleUsingPOST(vehicleDTO: VehicleDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblVehicle>>;
     public createVehicleUsingPOST(vehicleDTO: VehicleDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblVehicle>>;
-    public createVehicleUsingPOST(vehicleDTO: VehicleDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public createVehicleUsingPOST(vehicleDTO: VehicleDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (vehicleDTO === null || vehicleDTO === undefined) {
             throw new Error('Required parameter vehicleDTO was null or undefined when calling createVehicleUsingPOST.');
@@ -119,7 +121,7 @@ export class VehicleResourceService {
     public deleteUsingDELETE(registrationNo: string, observe?: 'body', reportProgress?: boolean): Observable<TblVehicle>;
     public deleteUsingDELETE(registrationNo: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblVehicle>>;
     public deleteUsingDELETE(registrationNo: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblVehicle>>;
-    public deleteUsingDELETE(registrationNo: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public deleteUsingDELETE(registrationNo: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (registrationNo === null || registrationNo === undefined) {
             throw new Error('Required parameter registrationNo was null or undefined when calling deleteUsingDELETE.');
@@ -160,7 +162,7 @@ export class VehicleResourceService {
     public getActiveVehicleIdByRegNumberUsingGET(registrationNo: string, observe?: 'body', reportProgress?: boolean): Observable<number>;
     public getActiveVehicleIdByRegNumberUsingGET(registrationNo: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<number>>;
     public getActiveVehicleIdByRegNumberUsingGET(registrationNo: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<number>>;
-    public getActiveVehicleIdByRegNumberUsingGET(registrationNo: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getActiveVehicleIdByRegNumberUsingGET(registrationNo: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (registrationNo === null || registrationNo === undefined) {
             throw new Error('Required parameter registrationNo was null or undefined when calling getActiveVehicleIdByRegNumberUsingGET.');
@@ -201,7 +203,7 @@ export class VehicleResourceService {
     public getActiveVehiclesByRegNumberUsingGET(registrationNo: string, observe?: 'body', reportProgress?: boolean): Observable<TblVehicle>;
     public getActiveVehiclesByRegNumberUsingGET(registrationNo: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblVehicle>>;
     public getActiveVehiclesByRegNumberUsingGET(registrationNo: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblVehicle>>;
-    public getActiveVehiclesByRegNumberUsingGET(registrationNo: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getActiveVehiclesByRegNumberUsingGET(registrationNo: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (registrationNo === null || registrationNo === undefined) {
             throw new Error('Required parameter registrationNo was null or undefined when calling getActiveVehiclesByRegNumberUsingGET.');
@@ -244,12 +246,12 @@ export class VehicleResourceService {
     public getAllActiveVehiclesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<Array<TblVehicle>>;
     public getAllActiveVehiclesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<TblVehicle>>>;
     public getAllActiveVehiclesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<TblVehicle>>>;
-    public getAllActiveVehiclesUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getAllActiveVehiclesUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
 
 
 
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
         if (page !== undefined && page !== null) {
             queryParameters = queryParameters.set('page', <any>page);
         }
@@ -300,12 +302,12 @@ export class VehicleResourceService {
     public getAllVehiclesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<Array<TblVehicle>>;
     public getAllVehiclesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<TblVehicle>>>;
     public getAllVehiclesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<TblVehicle>>>;
-    public getAllVehiclesUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getAllVehiclesUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
 
 
 
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
         if (page !== undefined && page !== null) {
             queryParameters = queryParameters.set('page', <any>page);
         }
@@ -356,7 +358,7 @@ export class VehicleResourceService {
     public updateVehicleUsingPUT(vehicleDTO: VehicleDTO, observe?: 'body', reportProgress?: boolean): Observable<TblVehicle>;
     public updateVehicleUsingPUT(vehicleDTO: VehicleDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblVehicle>>;
     public updateVehicleUsingPUT(vehicleDTO: VehicleDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblVehicle>>;
-    public updateVehicleUsingPUT(vehicleDTO: VehicleDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public updateVehicleUsingPUT(vehicleDTO: VehicleDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (vehicleDTO === null || vehicleDTO === undefined) {
             throw new Error('Required parameter vehicleDTO was null or undefined when calling updateVehicleUsingPUT.');
@@ -406,13 +408,13 @@ export class VehicleResourceService {
     public getActiveVehiclesByVehicleIdListUsingGET(vehicleIdList: string, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<Array<VehicleResponseDTO>>;
     public getActiveVehiclesByVehicleIdListUsingGET(vehicleIdList: string, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<VehicleResponseDTO>>>;
     public getActiveVehiclesByVehicleIdListUsingGET(vehicleIdList: string, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<VehicleResponseDTO>>>;
-    public getActiveVehiclesByVehicleIdListUsingGET(vehicleIdList: string, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getActiveVehiclesByVehicleIdListUsingGET(vehicleIdList: string, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (vehicleIdList === null || vehicleIdList === undefined) {
             throw new Error('Required parameter vehicleIdList was null or undefined when calling getActiveVehiclesByVehicleIdListUsingGET.');
         }
 
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
         if (page !== undefined && page !== null) {
             queryParameters = queryParameters.set('page', <any>page);
         }
@@ -464,9 +466,9 @@ export class VehicleResourceService {
     public getVehicleUsingGET(assetIdList?: string, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<Array<TblVehicle>>;
     public getVehicleUsingGET(assetIdList?: string, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<TblVehicle>>>;
     public getVehicleUsingGET(assetIdList?: string, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<TblVehicle>>>;
-    public getVehicleUsingGET(assetIdList?: string, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getVehicleUsingGET(assetIdList?: string, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
         if (assetIdList !== undefined && assetIdList !== null) {
             queryParameters = queryParameters.set('assetIdList', <any>assetIdList);
         }

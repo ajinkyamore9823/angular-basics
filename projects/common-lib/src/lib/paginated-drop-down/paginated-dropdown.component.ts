@@ -1,8 +1,9 @@
-import { Component, OnInit, ViewChild, Input, AfterViewInit, OnDestroy, Output, EventEmitter,
-        } from '@angular/core';
+import {
+  Component, OnInit, ViewChild, Input, AfterViewInit, OnDestroy, Output, EventEmitter,
+} from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { ReplaySubject, Subject } from 'rxjs';
-import { MatSelect } from '@angular/material';
+import { MatSelect } from '@angular/material/select';
 import { takeUntil } from 'rxjs/operators';
 
 @Component({
@@ -64,10 +65,10 @@ export class PaginatedDropdownComponent implements OnInit, AfterViewInit, OnDest
     this.dropdownCtrl.valueChanges.subscribe((value) => this.onItemChange(value));
     // listen for search field value changes
     this.filterCtrl.valueChanges
-    .pipe(takeUntil(this._onDestroy))
-    .subscribe(() => {
-      this.filterItems();
-    });
+      .pipe(takeUntil(this._onDestroy))
+      .subscribe(() => {
+        this.filterItems();
+      });
   }
 
   parseResponse(responseData) {
@@ -108,8 +109,8 @@ export class PaginatedDropdownComponent implements OnInit, AfterViewInit, OnDest
    */
   searchDropdown() {
 
-  // load the initial fleet list
-  this.filteredItems.next(this.listitems.slice());
+    // load the initial fleet list
+    this.filteredItems.next(this.listitems.slice());
   }
 
   ngAfterViewInit() {

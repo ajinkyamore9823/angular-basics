@@ -19,109 +19,44 @@ export interface TopMenuItem {
 export const navItems: NavItem[] = [
   {
     displayName: 'Dashboard',
-    iconName: 'icon-dashboard',
-    route: 'screens/dashboard'
+    iconName: 'dashboard',
+    route: 'screens/dashboard',
+    disabled: false
     // permission: 'dashboardDrawer',
   },
   {
-    displayName: 'USER MANAGEMENT',
-    iconName: 'user_management',
-    route: 'screens/users',
-    permission: 'userManagementDrawer',
-    // route: 'screens/user-profile'
+    displayName: 'All Assets',
+    iconName: 'asset_list',
+    route: 'screens/asset-list'
+    // permission: 'dashboardDrawer',
   },
   {
-    displayName: 'TRIP MANAGEMENT',
-    iconName: 'trip',
-    route: 'screens/triplist',
-    permission: 'tripManagementDrawer',
-  },
-  {
-    displayName: 'VEHICLE MANAGEMENT',
-    iconName: 'vehicle_management',
-    route: 'screens/vehiclemanagement',
-    permission: 'vehicleManagementDrawer',
-  },
-  {
-    displayName: 'Device Management',
-    iconName: 'icon-device-management',
-    route: 'screens/device-management',
-    // permission: 'deviceManagementDrawer',
-  },
-  {
-    displayName: 'Remote Diagnostics',
-    iconName: 'icon-remote-diagnostics',
-    route: 'screens/remote-diagnostic',
-    // permission: 'remoteDiagnosticsDrawer',
-  },
-  {
-    displayName: 'Over The Air Updates',
-    iconName: 'icon-ota-updates',
-    route: 'screens/ota-updates',
+    displayName: 'OTA Groups',
+    iconName: 'icon-fleet-config',
+    route: 'screens/ota-groups',
+    disabled: false
     // permission: 'otaUpdatesDrawer',
   },
   {
-    displayName: 'FLEET MANAGEMENT',
-    iconName: 'Fleet_Management',
-    route: 'screens/fleetmanagement',
-    permission: 'fleetManagementDrawer'
-  },
-  /* {
-    displayName: 'FLEET MANAGEMENT',
-    iconName: 'Fleet_Management',
-    route: 'screens/fleetmanagement/depotlist',
-    permission: 'fleetManagementDepotDrawer'
-  }, */
-  {
-    displayName: 'FIRMWARE MANAGEMENT',
-    iconName: 'firmware',
-    route: 'screens/firmware',
-    permission: 'firmwareManagementDrawer'
+    displayName: 'Remote Diagnostics',
+    iconName: 'remote_diagnostic',
+    route: 'screens/remote-diagnostic',
+    disabled: true
+    // permission: 'remoteDiagnosticsDrawer',
   },
   {
-    displayName: 'CONFIGURATION MANAGEMENT',
-    iconName: 'configuration_management',
-    route: 'screens/configurationmanagement',
-    disabled: true,
-    permission: 'configurationManagementDrawer'
+    displayName: 'Over the air updates',
+    iconName: 'OTA',
+    route: 'screens/ota-updates',
+    disabled: true
+    // permission: 'otaUpdatesDrawer',
   },
   {
-    displayName: 'CONTRACT MANAGEMENT',
-    iconName: 'contract_management',
-    route: 'screens/contract-management',
-    permission: 'contractManagementDrawer'
-  },
-  {
-    displayName: 'DOCUMENTS UPLOAD',
-    iconName: 'documents_upload',
-    route: 'screens/documents-upload',
-    permission: 'documentsUploadDrawer'
-  },
-  {
-    displayName: 'SOFTWARE MANAGEMENT',
-    iconName: 'software_management',
-    route: 'screens/software-management',
-    permission: 'softwareManagementDrawer'
-  },
-  {
-    displayName: 'TEMPLATE CONFIGURATIONS',
-    iconName: 'template_configurations',
-    route: 'screens/template-configurations',
-    permission: 'templateConfigurationsDrawer'
-  },
-  {
-    displayName: 'FAQs',
-    iconName: 'FAQs',
-    disabled: true,
-    route: '',
-    permission: 'dashboardDrawer'
-  },
-  {
-    displayName: 'SETTINGS',
-    iconName: 'settings',
-    disabled: true,
-    route: '',
-    permission: 'settingsDrawer'
+    displayName: 'Location Based Services',
+    iconName: 'location_based_service',
+    route: 'screens/location',
+    disabled: true
+    // permission: 'otaUpdatesDrawer',
   }
 ];
 

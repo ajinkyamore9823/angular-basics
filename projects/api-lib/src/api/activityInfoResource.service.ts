@@ -11,28 +11,30 @@
  */
 /* tslint:disable:no-unused-variable member-ordering */
 
-import { Inject, Injectable, Optional }                      from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams,
-         HttpResponse, HttpEvent }                           from '@angular/common/http';
-import { CustomHttpUrlEncodingCodec }                        from '../encoder';
+import { Inject, Injectable, Optional } from '@angular/core';
+import {
+    HttpClient, HttpHeaders, HttpParams,
+    HttpResponse, HttpEvent
+} from '@angular/common/http';
+import { CustomHttpUrlEncodingCodec } from '../encoder';
 
-import { Observable, of }                                        from 'rxjs';
+import { Observable, of } from 'rxjs';
 
 import { ActivityDetailsDTO } from '../model/activityDetailsDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
+import { Configuration } from '../configuration';
 import { LocalStorageService, CryptoServiceService } from 'common-lib';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class ActivityInfoResourceService {
 
     protected basePath = 'https://52.140.99.42:5005';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
-                private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
+    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
+        private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
         basePath = cryptoService.decryptData(localStorageService.getItem('config')).activityServiceBasePath;
         if (basePath) {
             this.basePath = basePath;
@@ -70,13 +72,13 @@ export class ActivityInfoResourceService {
     public getActivityInfoUsingGET(assetId: number, page?: number, size?: number, observe?: 'body', reportProgress?: boolean): Observable<Array<ActivityDetailsDTO>>;
     public getActivityInfoUsingGET(assetId: number, page?: number, size?: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<ActivityDetailsDTO>>>;
     public getActivityInfoUsingGET(assetId: number, page?: number, size?: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<ActivityDetailsDTO>>>;
-    public getActivityInfoUsingGET(assetId: number, page?: number, size?: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getActivityInfoUsingGET(assetId: number, page?: number, size?: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (assetId === null || assetId === undefined) {
             throw new Error('Required parameter assetId was null or undefined when calling getActivityInfoUsingGET.');
         }
 
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
         if (page !== undefined && page !== null) {
             queryParameters = queryParameters.set('page', <any>page);
         }

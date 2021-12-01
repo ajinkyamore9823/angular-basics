@@ -11,31 +11,33 @@
  */
 /* tslint:disable:no-unused-variable member-ordering */
 
-import { Inject, Injectable, Optional }                      from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams,
-         HttpResponse, HttpEvent }                           from '@angular/common/http';
-import { CustomHttpUrlEncodingCodec }                        from '../encoder';
+import { Inject, Injectable, Optional } from '@angular/core';
+import {
+    HttpClient, HttpHeaders, HttpParams,
+    HttpResponse, HttpEvent
+} from '@angular/common/http';
+import { CustomHttpUrlEncodingCodec } from '../encoder';
 
-import { Observable }                                        from 'rxjs';
+import { Observable } from 'rxjs';
 
 import { ForecastCountDTO } from '../model/forecastCountDTO';
 import { ForecastDTO } from '../model/forecastDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
+import { Configuration } from '../configuration';
 import { LocalStorageService, CryptoServiceService } from 'common-lib';
 
 
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class MaintenanceForecastResourceService {
 
     protected basePath = 'https://localhost:8087';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
-                private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
+    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
+        private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
         basePath = cryptoService.decryptData(localStorageService.getItem('config')).maintenanceServiceBasePath;
 
         if (basePath) {
@@ -71,7 +73,7 @@ export class MaintenanceForecastResourceService {
     public getForecastByAssetUsingPOST(assetIds?: Array<number>, observe?: 'body', reportProgress?: boolean): Observable<Array<ForecastDTO>>;
     public getForecastByAssetUsingPOST(assetIds?: Array<number>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<ForecastDTO>>>;
     public getForecastByAssetUsingPOST(assetIds?: Array<number>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<ForecastDTO>>>;
-    public getForecastByAssetUsingPOST(assetIds?: Array<number>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getForecastByAssetUsingPOST(assetIds?: Array<number>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
 
         let headers = this.defaultHeaders;
@@ -116,7 +118,7 @@ export class MaintenanceForecastResourceService {
     public getForecastCountUsingGET(fromDate: string, toDate: string, observe?: 'body', reportProgress?: boolean): Observable<ForecastCountDTO>;
     public getForecastCountUsingGET(fromDate: string, toDate: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ForecastCountDTO>>;
     public getForecastCountUsingGET(fromDate: string, toDate: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ForecastCountDTO>>;
-    public getForecastCountUsingGET(fromDate: string, toDate: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getForecastCountUsingGET(fromDate: string, toDate: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (fromDate === null || fromDate === undefined) {
             throw new Error('Required parameter fromDate was null or undefined when calling getForecastCountUsingGET.');
@@ -126,7 +128,7 @@ export class MaintenanceForecastResourceService {
             throw new Error('Required parameter toDate was null or undefined when calling getForecastCountUsingGET.');
         }
 
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
         if (fromDate !== undefined && fromDate !== null) {
             queryParameters = queryParameters.set('fromDate', <any>fromDate);
         }
@@ -173,7 +175,7 @@ export class MaintenanceForecastResourceService {
     public getForecastUsingGET(fromDate: string, toDate: string, components?: string, dueStatus?: string, observe?: 'body', reportProgress?: boolean): Observable<Array<ForecastDTO>>;
     public getForecastUsingGET(fromDate: string, toDate: string, components?: string, dueStatus?: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<ForecastDTO>>>;
     public getForecastUsingGET(fromDate: string, toDate: string, components?: string, dueStatus?: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<ForecastDTO>>>;
-    public getForecastUsingGET(fromDate: string, toDate: string, components?: string, dueStatus?: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getForecastUsingGET(fromDate: string, toDate: string, components?: string, dueStatus?: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (fromDate === null || fromDate === undefined) {
             throw new Error('Required parameter fromDate was null or undefined when calling getForecastUsingGET.');
@@ -185,7 +187,7 @@ export class MaintenanceForecastResourceService {
 
 
 
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
         if (components !== undefined && components !== null) {
             queryParameters = queryParameters.set('components', <any>components);
         }

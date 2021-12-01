@@ -33,9 +33,9 @@ export class BulkUploadComponent {
   onButtonClick(buttonPressed, way) {
     this.modalTitle = 'bulkUpload';
     // Calling function of DefaultModalService to emit the event on buttom pressed
-    if ( way === 'openBulkUpload' && buttonPressed === 'wrong_file_format') {
+    if (way === 'openBulkUpload' && buttonPressed === 'wrong_file_format') {
       this.modalTitle = 'bulkUpload';
-    } else if ( way === 'close' && (buttonPressed === 'bulkUpload' || buttonPressed === 'wrong_file_format')) {
+    } else if (way === 'close' && (buttonPressed === 'bulkUpload' || buttonPressed === 'wrong_file_format')) {
       this.closeModal();
     } else {
       if (buttonPressed === 'wrong_file_format' && way === 'file_handling') {
@@ -66,11 +66,11 @@ export class BulkUploadComponent {
     const reader = new FileReader();
     reader.onload = (event) => {
       const fileName = file.name.split('.');
-      const extension = fileName[fileName.length - 1 ];
-      if (extension !== 'json' ) {
+      const extension = fileName[fileName.length - 1];
+      if (extension !== 'json') {
         this.onButtonClick('wrong_file_format', 'file_handling');
         this.files = [];
-        return ;
+        return;
       } else {
         const data: any = reader.result;
         if (this.isJSON(data)) {
@@ -117,11 +117,11 @@ export class BulkUploadComponent {
     this.files = files;
   }
 
-  filterImportedDevices(devices: {status: string}[]) {
+  filterImportedDevices(devices: { status: string }[]): any {
     return devices.filter((device) => device.status === 'IMPORTED');
   }
 
-  filterIgnoredDevices(devices: {status: string}[]) {
+  filterIgnoredDevices(devices: { status: string }[]): any {
     return devices.filter((device) => device.status === 'IGNORED');
   }
 }

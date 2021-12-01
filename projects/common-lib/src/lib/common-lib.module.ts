@@ -35,7 +35,7 @@ import { NumberOnlyDirective } from './custom-directives/number-only.directive';
 import { PaginatedDropdownComponent } from './paginated-drop-down/paginated-dropdown.component';
 import { TrimFormFieldDirective } from './custom-directives/trim-form-field.directive';
 import { UploadFileComponent } from './upload-file/upload-file.component';
-import { AngularResizedEventModule } from 'angular-resize-event';
+import { AngularResizeEventModule } from 'angular-resize-event';
 import { DataTableComponent } from './data-table/data-table.component';
 import { DataTablesModule } from 'angular-datatables';
 import { MatSelectSearchModule } from './paginated-drop-down/mat-select-search/mat-select-search.module';
@@ -43,7 +43,8 @@ import { AlertComponent } from './alert/alert.component';
 import { TimeZonePipePipe } from './pipes/time-zone-pipe.pipe';
 import { CustomPaginaterComponent } from './custom-paginater/custom-paginater.component';
 import { TabsLayoutComponent } from './tabs-layout/tabs-layout.component';
-
+import { TabsLayoutComponentOld } from './tabs-layout-old/tabs-layout.component';
+import { TimeDifferencePipe } from './pipes/time-difference.pipe';
 @NgModule({
   declarations: [
     //DefaultModalComponent,
@@ -81,7 +82,9 @@ import { TabsLayoutComponent } from './tabs-layout/tabs-layout.component';
     AlertComponent,
     TimeZonePipePipe,
     CustomPaginaterComponent,
-    TabsLayoutComponent
+    TabsLayoutComponent,
+    TabsLayoutComponentOld,
+    TimeDifferencePipe
   ],
   imports: [
     ModalModule.forRoot(),
@@ -93,7 +96,7 @@ import { TabsLayoutComponent } from './tabs-layout/tabs-layout.component';
     MatSelectSearchModule,
     ReactiveFormsModule,
     NgxPermissionsModule.forChild(),
-    AngularResizedEventModule
+    AngularResizeEventModule
   ],
   exports: [
     //DefaultModalComponent,
@@ -128,7 +131,9 @@ import { TabsLayoutComponent } from './tabs-layout/tabs-layout.component';
     UploadFileComponent,
     AlertComponent,
     CustomPaginaterComponent,
-    TabsLayoutComponent
+    TabsLayoutComponent,
+    TabsLayoutComponentOld,
+    TimeDifferencePipe
   ],
   entryComponents: [/*DefaultModalComponent,*/ DefaultModalDirectiveComponent, BulkUploadComponent, CustomToolTipComponent],
   providers: [BsModalRef]

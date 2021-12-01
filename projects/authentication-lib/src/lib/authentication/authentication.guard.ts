@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { ErrorHandlingService } from 'common-lib';
 import { AuthenticationService } from './authentication.service';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class AuthenticationGuard implements CanActivate {
 
   constructor(public router: Router, private authService: AuthenticationService) { }

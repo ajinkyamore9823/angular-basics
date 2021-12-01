@@ -11,27 +11,29 @@
  */
 /* tslint:disable:no-unused-variable member-ordering */
 
-import { Inject, Injectable, Optional }                      from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams,
-         HttpResponse, HttpEvent }                           from '@angular/common/http';
-import { CustomHttpUrlEncodingCodec }                        from '../encoder';
+import { Inject, Injectable, Optional } from '@angular/core';
+import {
+    HttpClient, HttpHeaders, HttpParams,
+    HttpResponse, HttpEvent
+} from '@angular/common/http';
+import { CustomHttpUrlEncodingCodec } from '../encoder';
 
-import { Observable }                                        from 'rxjs';
+import { Observable } from 'rxjs';
 
 import { TblVehicleStateMapping } from '../model/tblVehicleStateMapping';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
+import { Configuration } from '../configuration';
 
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class VehicleStateMappingResourceService {
 
     protected basePath = 'https://localhost:8085';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
         if (basePath) {
             this.basePath = basePath;
         }
@@ -66,7 +68,7 @@ export class VehicleStateMappingResourceService {
     public getAllByStateUsingGET(stateName: string, observe?: 'body', reportProgress?: boolean): Observable<Array<TblVehicleStateMapping>>;
     public getAllByStateUsingGET(stateName: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<TblVehicleStateMapping>>>;
     public getAllByStateUsingGET(stateName: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<TblVehicleStateMapping>>>;
-    public getAllByStateUsingGET(stateName: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getAllByStateUsingGET(stateName: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (stateName === null || stateName === undefined) {
             throw new Error('Required parameter stateName was null or undefined when calling getAllByStateUsingGET.');
@@ -107,7 +109,7 @@ export class VehicleStateMappingResourceService {
     public getAllByVehicleUsingGET(vehicleRegNo: string, observe?: 'body', reportProgress?: boolean): Observable<Array<TblVehicleStateMapping>>;
     public getAllByVehicleUsingGET(vehicleRegNo: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<TblVehicleStateMapping>>>;
     public getAllByVehicleUsingGET(vehicleRegNo: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<TblVehicleStateMapping>>>;
-    public getAllByVehicleUsingGET(vehicleRegNo: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getAllByVehicleUsingGET(vehicleRegNo: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (vehicleRegNo === null || vehicleRegNo === undefined) {
             throw new Error('Required parameter vehicleRegNo was null or undefined when calling getAllByVehicleUsingGET.');
@@ -149,7 +151,7 @@ export class VehicleStateMappingResourceService {
     public getByVehicleAndStateUsingGET(stateName: string, vehicleRegNo: string, observe?: 'body', reportProgress?: boolean): Observable<TblVehicleStateMapping>;
     public getByVehicleAndStateUsingGET(stateName: string, vehicleRegNo: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblVehicleStateMapping>>;
     public getByVehicleAndStateUsingGET(stateName: string, vehicleRegNo: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblVehicleStateMapping>>;
-    public getByVehicleAndStateUsingGET(stateName: string, vehicleRegNo: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getByVehicleAndStateUsingGET(stateName: string, vehicleRegNo: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (stateName === null || stateName === undefined) {
             throw new Error('Required parameter stateName was null or undefined when calling getByVehicleAndStateUsingGET.');
@@ -196,7 +198,7 @@ export class VehicleStateMappingResourceService {
     public mapVehicleStateUsingPOST(stateName: string, value: boolean, vehicleRegNo: string, observe?: 'body', reportProgress?: boolean): Observable<TblVehicleStateMapping>;
     public mapVehicleStateUsingPOST(stateName: string, value: boolean, vehicleRegNo: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblVehicleStateMapping>>;
     public mapVehicleStateUsingPOST(stateName: string, value: boolean, vehicleRegNo: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblVehicleStateMapping>>;
-    public mapVehicleStateUsingPOST(stateName: string, value: boolean, vehicleRegNo: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public mapVehicleStateUsingPOST(stateName: string, value: boolean, vehicleRegNo: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (stateName === null || stateName === undefined) {
             throw new Error('Required parameter stateName was null or undefined when calling mapVehicleStateUsingPOST.');
@@ -249,7 +251,7 @@ export class VehicleStateMappingResourceService {
     public updateVehicleStateUsingPUT(stateName: string, value: boolean, vehicleRegNo: string, observe?: 'body', reportProgress?: boolean): Observable<TblVehicleStateMapping>;
     public updateVehicleStateUsingPUT(stateName: string, value: boolean, vehicleRegNo: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblVehicleStateMapping>>;
     public updateVehicleStateUsingPUT(stateName: string, value: boolean, vehicleRegNo: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblVehicleStateMapping>>;
-    public updateVehicleStateUsingPUT(stateName: string, value: boolean, vehicleRegNo: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public updateVehicleStateUsingPUT(stateName: string, value: boolean, vehicleRegNo: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (stateName === null || stateName === undefined) {
             throw new Error('Required parameter stateName was null or undefined when calling updateVehicleStateUsingPUT.');

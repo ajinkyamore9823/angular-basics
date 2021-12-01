@@ -36,20 +36,30 @@ export class LayoutComponent implements OnInit, OnDestroy {
 
   constructor(changeDetectorRef: ChangeDetectorRef, media: MediaMatcher, private cryptoService: CryptoServiceService) {
     this.theme = cryptoService.decryptData(localStorage.getItem('config')).theme;
-    this.mobileQuery = media.matchMedia('(max-width: 600px)');
+    this.mobileQuery = media.matchMedia('(max-width: 959px)');
     this._mobileQueryListener = () => changeDetectorRef.detectChanges();
     this.mobileQuery.addListener(this._mobileQueryListener);
+    // this.mobileQuery.addEventListener('change', this._mobileQueryListener);
    }
 
   ngOnInit() {
     this.navItems = navItems;
     this.topMenuItems = topMenuItems;
     if (this.mobileQuery.matches) {
-      this.isExpanded = false;
+      this.isExpanded = true;
+      this.sideNavEnable = false;
+
+      // Disabling Remote Diagnostics and OTA screens on Mobile devices since mobile UX for these screen is not ready
+      this.navItems[2]['disabled'] = true;
+      this.navItems[3]['disabled'] = true;
+      
+    } else {
+      this.isExpanded = false; // adding temporarily since expanded left menu ui is not in scope
     }
   }
   ngOnDestroy(): void {
     this.mobileQuery.removeListener(this._mobileQueryListener);
+    // this.mobileQuery.removeEventListener('change', this._mobileQueryListener);
   }
 
 
@@ -66,11 +76,20 @@ export class LayoutComponent implements OnInit, OnDestroy {
    * Toggles side nav in layout component
    */
   expand() {
-    this.isExpanded = !this.isExpanded;
+    if (this.mobileQuery.matches) {
+      this.sideNavEnable = !this.sideNavEnable;
+    } else {
+      this.isExpanded = !this.isExpanded;
+    }
     window.dispatchEvent(new Event('resize')); // added to solve ngx datatable resize column width bug
     // this.setToolbarCss();
   }
 
+  toggleSidebar() {
+    if (this.mobileQuery.matches) {
+      this.expand();
+    }
+  }
 
   /**
    * Sets top toolbar css to fit in mat-content-body

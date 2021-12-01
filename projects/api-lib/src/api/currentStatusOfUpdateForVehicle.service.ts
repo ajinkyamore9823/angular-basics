@@ -10,29 +10,31 @@
  * Do not edit the class manually.
  *//* tslint:disable:no-unused-variable member-ordering */
 
-import { Inject, Injectable, Optional }                      from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams,
-         HttpResponse, HttpEvent }                           from '@angular/common/http';
-import { CustomHttpUrlEncodingCodec }                        from '../encoder';
+import { Inject, Injectable, Optional } from '@angular/core';
+import {
+    HttpClient, HttpHeaders, HttpParams,
+    HttpResponse, HttpEvent
+} from '@angular/common/http';
+import { CustomHttpUrlEncodingCodec } from '../encoder';
 
-import { Observable }                                        from 'rxjs';
+import { Observable } from 'rxjs';
 
 import { VehicleUpdateStatusDTO } from '../model/vehicleUpdateStatusDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
+import { Configuration } from '../configuration';
 import { LocalStorageService, CryptoServiceService } from 'common-lib';
 
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class CurrentStatusOfUpdateForVehicleService {
 
     protected basePath = 'http://localhost:8090/api';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
-                private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
+    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
+        private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
         basePath = cryptoService.decryptData(localStorageService.getItem('config')).otaServiceBasePath;
         if (basePath) {
             this.basePath = basePath;
@@ -69,7 +71,7 @@ export class CurrentStatusOfUpdateForVehicleService {
     public getUpdateStatus(vehicleAttribute: string, vehicleAttributeType: string, observe?: 'body', reportProgress?: boolean): Observable<VehicleUpdateStatusDTO>;
     public getUpdateStatus(vehicleAttribute: string, vehicleAttributeType: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<VehicleUpdateStatusDTO>>;
     public getUpdateStatus(vehicleAttribute: string, vehicleAttributeType: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<VehicleUpdateStatusDTO>>;
-    public getUpdateStatus(vehicleAttribute: string, vehicleAttributeType: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getUpdateStatus(vehicleAttribute: string, vehicleAttributeType: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (vehicleAttribute === null || vehicleAttribute === undefined) {
             throw new Error('Required parameter vehicleAttribute was null or undefined when calling getUpdateStatus.');
@@ -79,7 +81,7 @@ export class CurrentStatusOfUpdateForVehicleService {
             throw new Error('Required parameter vehicleAttributeType was null or undefined when calling getUpdateStatus.');
         }
 
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
         if (vehicleAttributeType !== undefined && vehicleAttributeType !== null) {
             queryParameters = queryParameters.set('vehicle_attribute_type', <any>vehicleAttributeType);
         }
@@ -107,7 +109,7 @@ export class CurrentStatusOfUpdateForVehicleService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.request<VehicleUpdateStatusDTO>('get',`${this.basePath}/updates/vehicles/${encodeURIComponent(String(vehicleAttribute))}/status`,
+        return this.httpClient.request<VehicleUpdateStatusDTO>('get', `${this.basePath}/updates/vehicles/${encodeURIComponent(String(vehicleAttribute))}/status`,
             {
                 params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
@@ -130,7 +132,7 @@ export class CurrentStatusOfUpdateForVehicleService {
     public getUpdateStatusByPkgId(vehicleAttribute: string, packageId: number, vehicleAttributeType: string, observe?: 'body', reportProgress?: boolean): Observable<VehicleUpdateStatusDTO>;
     public getUpdateStatusByPkgId(vehicleAttribute: string, packageId: number, vehicleAttributeType: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<VehicleUpdateStatusDTO>>;
     public getUpdateStatusByPkgId(vehicleAttribute: string, packageId: number, vehicleAttributeType: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<VehicleUpdateStatusDTO>>;
-    public getUpdateStatusByPkgId(vehicleAttribute: string, packageId: number, vehicleAttributeType: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getUpdateStatusByPkgId(vehicleAttribute: string, packageId: number, vehicleAttributeType: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (vehicleAttribute === null || vehicleAttribute === undefined) {
             throw new Error('Required parameter vehicleAttribute was null or undefined when calling getUpdateStatusByPkgId.');
@@ -144,7 +146,7 @@ export class CurrentStatusOfUpdateForVehicleService {
             throw new Error('Required parameter vehicleAttributeType was null or undefined when calling getUpdateStatusByPkgId.');
         }
 
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
         if (packageId !== undefined && packageId !== null) {
             queryParameters = queryParameters.set('package_id', <any>packageId);
         }
@@ -175,7 +177,7 @@ export class CurrentStatusOfUpdateForVehicleService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.request<VehicleUpdateStatusDTO>('get',`${this.basePath}/v1.1/updates/vehicles/${encodeURIComponent(String(vehicleAttribute))}/status`,
+        return this.httpClient.request<VehicleUpdateStatusDTO>('get', `${this.basePath}/v1.1/updates/vehicles/${encodeURIComponent(String(vehicleAttribute))}/status`,
             {
                 params: queryParameters,
                 withCredentials: this.configuration.withCredentials,

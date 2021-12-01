@@ -11,28 +11,30 @@
  */
 /* tslint:disable:no-unused-variable member-ordering */
 
-import { Inject, Injectable, Optional }                      from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams,
-         HttpResponse, HttpEvent }                           from '@angular/common/http';
-import { CustomHttpUrlEncodingCodec }                        from '../encoder';
+import { Inject, Injectable, Optional } from '@angular/core';
+import {
+    HttpClient, HttpHeaders, HttpParams,
+    HttpResponse, HttpEvent
+} from '@angular/common/http';
+import { CustomHttpUrlEncodingCodec } from '../encoder';
 
-import { Observable }                                        from 'rxjs';
+import { Observable } from 'rxjs';
 
 import { StateDefinerDTO } from '../model/stateDefinerDTO';
 import { TblStateDefiner } from '../model/tblStateDefiner';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
+import { Configuration } from '../configuration';
 
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class StateDefinerResourceService {
 
     protected basePath = 'https://localhost:8085';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
         if (basePath) {
             this.basePath = basePath;
         }
@@ -67,7 +69,7 @@ export class StateDefinerResourceService {
     public createStateUsingPOST(stateDefinerDTO: StateDefinerDTO, observe?: 'body', reportProgress?: boolean): Observable<TblStateDefiner>;
     public createStateUsingPOST(stateDefinerDTO: StateDefinerDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblStateDefiner>>;
     public createStateUsingPOST(stateDefinerDTO: StateDefinerDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblStateDefiner>>;
-    public createStateUsingPOST(stateDefinerDTO: StateDefinerDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public createStateUsingPOST(stateDefinerDTO: StateDefinerDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (stateDefinerDTO === null || stateDefinerDTO === undefined) {
             throw new Error('Required parameter stateDefinerDTO was null or undefined when calling createStateUsingPOST.');
@@ -114,7 +116,7 @@ export class StateDefinerResourceService {
     public getActiveStateByIdUsingGET(stateDefinerId: number, observe?: 'body', reportProgress?: boolean): Observable<TblStateDefiner>;
     public getActiveStateByIdUsingGET(stateDefinerId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblStateDefiner>>;
     public getActiveStateByIdUsingGET(stateDefinerId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblStateDefiner>>;
-    public getActiveStateByIdUsingGET(stateDefinerId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getActiveStateByIdUsingGET(stateDefinerId: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (stateDefinerId === null || stateDefinerId === undefined) {
             throw new Error('Required parameter stateDefinerId was null or undefined when calling getActiveStateByIdUsingGET.');
@@ -154,7 +156,7 @@ export class StateDefinerResourceService {
     public getAllStatesUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<TblStateDefiner>>;
     public getAllStatesUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<TblStateDefiner>>>;
     public getAllStatesUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<TblStateDefiner>>>;
-    public getAllStatesUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getAllStatesUsingGET(observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         let headers = this.defaultHeaders;
 
@@ -191,7 +193,7 @@ export class StateDefinerResourceService {
     public updateStateDefinerUsingPUT(stateDefinerDTO: StateDefinerDTO, observe?: 'body', reportProgress?: boolean): Observable<TblStateDefiner>;
     public updateStateDefinerUsingPUT(stateDefinerDTO: StateDefinerDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblStateDefiner>>;
     public updateStateDefinerUsingPUT(stateDefinerDTO: StateDefinerDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblStateDefiner>>;
-    public updateStateDefinerUsingPUT(stateDefinerDTO: StateDefinerDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public updateStateDefinerUsingPUT(stateDefinerDTO: StateDefinerDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (stateDefinerDTO === null || stateDefinerDTO === undefined) {
             throw new Error('Required parameter stateDefinerDTO was null or undefined when calling updateStateDefinerUsingPUT.');

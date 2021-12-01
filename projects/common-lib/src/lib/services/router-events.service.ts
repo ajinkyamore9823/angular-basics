@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
 
 /** A router wrapper, adding extra functions. */
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class RouterEventsService {
     private previousUrl: string = undefined;
     private currentUrl: string = undefined;
