@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>healthy_asset_selected</title>
+    <g id="healthy_asset_selected" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="user-pulse">
+            <circle id="third" fill="#146FD1" opacity="0.100000001" cx="24" cy="24" r="24"></circle>
+            <circle id="second" fill="#146FD1" opacity="0.200000003" cx="24" cy="24" r="12.9230769"></circle>
+            <circle id="top" fill="#4EAF86" cx="24" cy="24" r="6.15384615"></circle>
+        </g>
+    </g>
+</svg>

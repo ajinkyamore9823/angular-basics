@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>icon_route</title>
+    <defs>
+        <filter id="filter-1">
+            <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0.463825 0 0 0 0 0.434562 0 0 0 0 0.434562 0 0 0 1.000000 0"></feColorMatrix>
+        </filter>
+    </defs>
+    <g id="icon_route" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Group" transform="translate(10.000000, 2.000000)">
+            <g id="Group" transform="translate(14.000000, 22.000000) rotate(90.000000) translate(-14.000000, -22.000000) " filter="url(#filter-1)">
+                <g>
+                    <path d="M7.56115539,43.7475345 L13.9756584,28.7136426 L20.3781528,43.7195337 L13.946773,40.7794481 L7.56115539,43.7475345 Z M13.93801,38.0789605 L15.5922663,38.8353007 L13.9756584,35.0459631 L12.3707344,38.8072999 L13.93801,38.0789605 Z" id="Shape" fill="#FFFFFF" fill-rule="nonzero"></path>
+                    <polygon id="Path" fill="#FFFFFF" fill-rule="nonzero" points="23.7986369 0.578574993 27.9879915 43.0062305 25.5236461 43.578575 21.3342916 1.15091964"></polygon>
+                    <polygon id="Path" fill="#FFFFFF" fill-rule="nonzero" points="12.7264466 12.578575 15.2190282 12.578575 15.2190282 16.578575 12.7264466 16.578575"></polygon>
+                    <polygon id="Path" fill="#FFFFFF" fill-rule="nonzero" points="12.7264466 5.57857499 15.2190282 5.57857499 15.2190282 9.57857499 12.7264466 9.57857499"></polygon>
+                    <polygon id="Path" fill="#FFFFFF" fill-rule="nonzero" points="12.7264466 19.578575 15.2190282 19.578575 15.2190282 23.578575 12.7264466 23.578575"></polygon>
+                    <polygon id="Path" fill="#FFFFFF" fill-rule="nonzero" points="4.20006489 0.578574993 6.66441028 1.15042186 2.4750556 43.578575 0.0107102908 43.0062303"></polygon>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

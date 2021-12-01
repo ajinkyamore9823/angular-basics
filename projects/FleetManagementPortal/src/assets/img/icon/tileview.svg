@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg width="32px" height="32px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-    <title>tileview</title>
-    <g id="tileview" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-        <path d="M14,18 L14,30 L2,30 L2,18 L14,18 Z M30,18 L30,30 L18,30 L18,18 L30,18 Z M12.5,19.5 L3.5,19.5 L3.5,28.5 L12.5,28.5 L12.5,19.5 Z M28.5,19.5 L19.5,19.5 L19.5,28.5 L28.5,28.5 L28.5,19.5 Z M14,2 L14,14 L2,14 L2,2 L14,2 Z M30,2 L30,14 L18,14 L18,2 L30,2 Z M12.5,3.5 L3.5,3.5 L3.5,12.5 L12.5,12.5 L12.5,3.5 Z M28.5,3.5 L19.5,3.5 L19.5,12.5 L28.5,12.5 L28.5,3.5 Z" fill="#070606" fill-rule="nonzero"></path>
-    </g>
-</svg>

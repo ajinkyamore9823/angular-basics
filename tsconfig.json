@@ -1,31 +1,28 @@
-/* To learn more about this file see: https://angular.io/config/tsconfig. */
 {
   "compileOnSave": true,
   "compilerOptions": {
     "baseUrl": "./",
     "outDir": "./dist/out-tsc",
-    "forceConsistentCasingInFileNames": true,
-    "strict": false,
-    "noImplicitReturns": false,
-    "noFallthroughCasesInSwitch": true,
     "sourceMap": true,
     "declaration": false,
     "downlevelIteration": true,
     "experimentalDecorators": true,
+    "module": "esnext",
     "moduleResolution": "node",
     "importHelpers": true,
-    "target": "es2017",
-    "module": "es2020",
-    "lib": [
-      "es2018",
-      "dom"
-    ],
+    "target": "es2015",
+    "skipLibCheck": true,
     "typeRoots": [
       "node_modules/@types"
     ],
+    "lib": [
+      "es2018",
+      "dom",
+      "esnext.bigint"
+    ],
     "paths": {
       "@angular/*": [
-        "./node_modules/@angular/*"
+        "../node_modules/@angular/*"
       ],
       "shared-material-lib": [
         "dist/shared-material-lib"
@@ -63,18 +60,6 @@
       "device-management-lib/*": [
         "dist/device-management-lib/*"
       ],
-      "remote-diagnostic-lib": [
-        "dist/remote-diagnostic-lib"
-      ],
-      "remote-diagnostic-lib/*": [
-        "dist/remote-diagnostic-lib/*"
-      ],
-      "location-tracking-lib": [
-        "dist/location-tracking-lib"
-      ],
-      "location-tracking-lib/*": [
-        "dist/location-tracking-lib/*"
-      ],
       "over-the-air-updates-lib": [
         "dist/over-the-air-updates-lib"
       ],
@@ -84,10 +69,7 @@
     }
   },
   "angularCompilerOptions": {
-    "enableI18nLegacyMessageIdFormat": false,
-    "strictInjectionParameters": true,
-    "strictInputAccessModifiers": true,
-    "strictTemplates": true
-  },
-  "skipLibCheck": true
+    "fullTemplateTypeCheck": true,
+    "strictInjectionParameters": true
+  }
 }

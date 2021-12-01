@@ -1,14 +1,14 @@
 {
-  "name": "ang-test",
-  "version": "0.0.0",
+  "name": "cubic-dms",
+  "version": "0.0.1",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "build-libs": "ng build SharedMaterialLib &&  ng build CommonLib  && ng build ApiLib && ng build AuthenticationLib && ng build AccessControlLib",
-    "build-project": "ng build FleetManagementPortal --prod --aot --buildOptimizer",
-    "sonarall": "sonar-scanner -D projectName=AuthenticationLib -D projectPath=authentication-lib && sonar-scanner -D projectName=CommonLib -D projectPath=common-lib && sonar-scanner -D projectName=AccessControlLib -D projectPath=access-control-lib && sonar-scanner -D projectName=FleetManagementPortal -D projectPath=FleetManagementPortal",
+    "build-project": "ng build CubicDMSPortal --configuration production --aot --build-optimizer",
+    "sonarall": "sonar-scanner -D projectName=AuthenticationLib -D projectPath=authentication-lib && sonar-scanner -D projectName=CommonLib -D projectPath=common-lib && sonar-scanner -D projectName=AccessControlLib -D projectPath=access-control-lib && sonar-scanner -D projectName=CubicDMSPortal -D projectPath=CubicDMSPortal",
     "test": "ng test"
   },
   "private": true,

@@ -1,0 +1,27 @@
+{
+    "basePath": "http://52.172.229.43:8080",
+    "activityServiceBasePath": "http://52.172.178.215:8079/services/activity-service-r1v1",
+    "profileServiceBasePath": "http://52.172.229.43:8080/services/profileservice",
+    "vehicleServiceBasePath": "http://52.172.178.215:8079/services/vehicles-services",
+    "trackingServiceBasePath": "http://52.140.99.42:5001",
+    "diagnosticServiceBasePath": "http://52.172.178.215:8079/services/diagnostics-services",
+    "healthMonitoringServiceBasePath": "http://52.172.178.215:8079/services/healthmonitoring-management",
+    "maintenanceServiceBasePath": "http://52.172.178.215:8079/services/maintenance-management",
+    "dashboardMapServiceBasePath": "http://52.172.178.215:8079/services/asset-management-service",
+    "vehicleStateServiceBasePath": "http://52.172.178.215:8079/services/vehiclestate-services",
+    "otaServiceBasePath": "http://52.172.178.215:8079/services/updatemgmt-v1/api",
+    "mapKey": "",
+    "webhookEndpoint": "https://otalab.azurewebsites.net/hubs/gridevents",
+    "webhookEvent": "gridupdate",
+    "webhookReconnectionTimeoutInSeconds": "300",
+    "webhookReconnectionRetryDelayInSeconds": "5",
+    "mapCenter": [
+        79.088,
+        21.145
+    ],
+    "trackingApiInterval": 5,
+    "otaStatusCheckInterval": 5,
+    "dashboardMapRefreshRate": 10,
+    "theme": "new",
+    "productionMode": false
+}

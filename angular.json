@@ -3,40 +3,73 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "ang-test": {
+    "AuthenticationLib": {
+      "projectType": "library",
+      "root": "projects/authentication-lib",
+      "sourceRoot": "projects/authentication-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/authentication-lib/tsconfig.lib.json",
+            "project": "projects/authentication-lib/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/authentication-lib/src/test.ts",
+            "tsConfig": "projects/authentication-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/authentication-lib/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/authentication-lib/tsconfig.lib.json",
+              "projects/authentication-lib/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "BaseProject": {
       "projectType": "application",
       "schematics": {
-        "@schematics/angular:application": {
-          "strict": true,
+        "@schematics/angular:component": {
           "style": "scss"
         }
       },
-      "root": "",
-      "sourceRoot": "src",
+      "root": "projects/BaseProject",
+      "sourceRoot": "projects/BaseProject/src",
       "prefix": "app",
       "architect": {
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
-            "outputPath": "dist/ang-test",
-            "index": "src/index.html",
-            "main": "src/main.ts",
-            "polyfills": "src/polyfills.ts",
-            "tsConfig": "tsconfig.app.json",
+            "outputPath": "dist/BaseProject",
+            "index": "projects/BaseProject/src/index.html",
+            "main": "projects/BaseProject/src/main.ts",
+            "polyfills": "projects/BaseProject/src/polyfills.ts",
+            "tsConfig": "projects/BaseProject/tsconfig.app.json",
+            "aot": true,
             "assets": [
-              "src/favicon.ico",
-              "src/assets"
+              "projects/BaseProject/src/favicon.ico",
+              "projects/BaseProject/src/assets"
             ],
             "styles": [
-              "src/styles.scss",
-              "src/theme.scss",
+              "projects/BaseProject/src/styles.scss",
+              "projects/BaseProject/src/theme.scss",
               "node_modules/font-awesome/css/font-awesome.css",
               "node_modules/bootstrap/dist/css/bootstrap.min.css",
               "node_modules/datatables.net-dt/css/jquery.dataTables.min.css",
               "node_modules/datatables.net-responsive-dt/css/responsive.dataTables.css",
-              "node_modules/azure-maps-control/dist/atlas.min.css",
-              "src/styles.css"
-
+              "node_modules/azure-maps-control/dist/atlas.min.css"
             ],
             "scripts": [
               "node_modules/jquery/dist/jquery.js",
@@ -44,75 +77,107 @@
               "node_modules/datatables.net-responsive/js/dataTables.responsive.js",
               "projects/BaseProject/src/assets/js/highstocks.js",
               "node_modules/azure-maps-control/dist/atlas.min.js"
-
             ]
           },
           "configurations": {
             "production": {
+              "fileReplacements": [
+                {
+                  "replace": "projects/BaseProject/src/environments/environment.ts",
+                  "with": "projects/BaseProject/src/environments/environment.prod.ts"
+                }
+              ],
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": false,
+              "extractLicenses": true,
+              "vendorChunk": false,
+              "buildOptimizer": true,
+              "aot": true,
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kb",
-                  "maximumError": "1mb"
+                  "maximumWarning": "2mb",
+                  "maximumError": "5mb"
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "2kb",
-                  "maximumError": "4kb"
+                  "maximumWarning": "6kb",
+                  "maximumError": "10kb"
                 }
-              ],
-              "fileReplacements": [
-                {
-                  "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.prod.ts"
-                }
-              ],
-              "outputHashing": "all"
-            },
-            "development": {
-              "buildOptimizer": false,
-              "optimization": false,
-              "vendorChunk": true,
-              "extractLicenses": false,
-              "sourceMap": true,
-              "namedChunks": true
+              ]
             }
-          },
-          "defaultConfiguration": "production"
+          }
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "BaseProject:build"
+          },
           "configurations": {
             "production": {
-              "browserTarget": "ang-test:build:production"
-            },
-            "development": {
-              "browserTarget": "ang-test:build:development"
+              "browserTarget": "BaseProject:build:production"
             }
-          },
-          "defaultConfiguration": "development"
+          }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "ang-test:build"
+            "browserTarget": "BaseProject:build"
           }
         },
         "test": {
           "builder": "@angular-devkit/build-angular:karma",
           "options": {
-            "main": "src/test.ts",
-            "polyfills": "src/polyfills.ts",
-            "tsConfig": "tsconfig.spec.json",
-            "karmaConfig": "karma.conf.js",
+            "main": "projects/BaseProject/src/test.ts",
+            "polyfills": "projects/BaseProject/src/polyfills.ts",
+            "tsConfig": "projects/BaseProject/tsconfig.spec.json",
+            "karmaConfig": "projects/BaseProject/karma.conf.js",
             "assets": [
-              "src/favicon.ico",
-              "src/assets"
+              "projects/BaseProject/src/favicon.ico",
+              "projects/BaseProject/src/assets"
             ],
             "styles": [
-              "src/styles.css"
+              "projects/BaseProject/src/styles.scss",
+              "projects/BaseProject/src/theme.scss",
+              "node_modules/font-awesome/css/font-awesome.css",
+              "node_modules/bootstrap/dist/css/bootstrap.min.css",
+              "node_modules/datatables.net-dt/css/jquery.dataTables.min.css",
+              "node_modules/datatables.net-responsive-dt/css/responsive.dataTables.css"
             ],
-            "scripts": []
+            "scripts": [
+              "node_modules/jquery/dist/jquery.js",
+              "node_modules/datatables.net/js/jquery.dataTables.js",
+              "node_modules/datatables.net-responsive/js/dataTables.responsive.js",
+              "projects/BaseProject/src/assets/js/highstocks.js"
+            ]
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/BaseProject/tsconfig.app.json",
+              "projects/BaseProject/tsconfig.spec.json",
+              "projects/BaseProject/e2e/tsconfig.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        },
+        "e2e": {
+          "builder": "@angular-devkit/build-angular:protractor",
+          "options": {
+            "protractorConfig": "projects/BaseProject/e2e/protractor.conf.js",
+            "devServerTarget": "BaseProject:serve"
+          },
+          "configurations": {
+            "production": {
+              "devServerTarget": "BaseProject:serve:production"
+            }
           }
         }
       }
@@ -148,41 +213,6 @@
             "tsConfig": [
               "projects/common-lib/tsconfig.lib.json",
               "projects/common-lib/tsconfig.spec.json"
-            ],
-            "exclude": [
-              "**/node_modules/**"
-            ]
-          }
-        }
-      }
-    },
-    "AuthenticationLib": {
-      "projectType": "library",
-      "root": "projects/authentication-lib",
-      "sourceRoot": "projects/authentication-lib/src",
-      "prefix": "lib",
-      "architect": {
-        "build": {
-          "builder": "@angular-devkit/build-ng-packagr:build",
-          "options": {
-            "tsConfig": "projects/authentication-lib/tsconfig.lib.json",
-            "project": "projects/authentication-lib/ng-package.json"
-          }
-        },
-        "test": {
-          "builder": "@angular-devkit/build-angular:karma",
-          "options": {
-            "main": "projects/authentication-lib/src/test.ts",
-            "tsConfig": "projects/authentication-lib/tsconfig.spec.json",
-            "karmaConfig": "projects/authentication-lib/karma.conf.js"
-          }
-        },
-        "lint": {
-          "builder": "@angular-devkit/build-angular:tslint",
-          "options": {
-            "tsConfig": [
-              "projects/authentication-lib/tsconfig.lib.json",
-              "projects/authentication-lib/tsconfig.spec.json"
             ],
             "exclude": [
               "**/node_modules/**"
@@ -296,6 +326,151 @@
         }
       }
     },
+    "CubicDMSPortal": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "projects/CubicDMSPortal",
+      "sourceRoot": "projects/CubicDMSPortal/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "dist/CubicDMSPortal",
+            "index": "projects/CubicDMSPortal/src/index.html",
+            "main": "projects/CubicDMSPortal/src/main.ts",
+            "polyfills": "projects/CubicDMSPortal/src/polyfills.ts",
+            "tsConfig": "projects/CubicDMSPortal/tsconfig.app.json",
+            "aot": true,
+            "assets": [
+              "projects/CubicDMSPortal/src/favicon.ico",
+              "projects/CubicDMSPortal/src/assets"
+            ],
+            "styles": [
+              "projects/CubicDMSPortal/src/styles.scss",
+              "projects/CubicDMSPortal/src/theme.scss",
+              "node_modules/font-awesome/css/font-awesome.css",
+              "node_modules/bootstrap/dist/css/bootstrap.min.css",
+              "node_modules/datatables.net-dt/css/jquery.dataTables.min.css",
+              "node_modules/datatables.net-responsive-dt/css/responsive.dataTables.css",
+              "projects/CubicDMSPortal/src/assets/dist/tavo-calendar.css"
+            ],
+            "scripts": [
+              "node_modules/jquery/dist/jquery.js",
+              "node_modules/datatables.net/js/jquery.dataTables.js",
+              "node_modules/datatables.net-responsive/js/dataTables.responsive.js",
+              "projects/CubicDMSPortal/src/assets/js/highstocks.js",
+              "node_modules/moment/moment.js",
+              "projects/CubicDMSPortal/src/assets/dist/tavo-calendar.js"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "fileReplacements": [
+                {
+                  "replace": "projects/CubicDMSPortal/src/environments/environment.ts",
+                  "with": "projects/CubicDMSPortal/src/environments/environment.prod.ts"
+                }
+              ],
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": false,
+              "extractLicenses": true,
+              "vendorChunk": false,
+              "buildOptimizer": true,
+              "aot": true,
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "2mb",
+                  "maximumError": "5mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "6kb",
+                  "maximumError": "10kb"
+                }
+              ]
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "CubicDMSPortal:build"
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "CubicDMSPortal:build:production"
+            }
+          }
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "browserTarget": "CubicDMSPortal:build"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/CubicDMSPortal/src/test.ts",
+            "polyfills": "projects/CubicDMSPortal/src/polyfills.ts",
+            "tsConfig": "projects/CubicDMSPortal/tsconfig.spec.json",
+            "karmaConfig": "projects/CubicDMSPortal/karma.conf.js",
+            "assets": [
+              "projects/CubicDMSPortal/src/favicon.ico",
+              "projects/CubicDMSPortal/src/assets"
+            ],
+            "styles": [
+              "projects/CubicDMSPortal/src/styles.scss",
+              "projects/CubicDMSPortal/src/theme.scss",
+              "node_modules/font-awesome/css/font-awesome.css",
+              "node_modules/bootstrap/dist/css/bootstrap.min.css",
+              "node_modules/datatables.net-dt/css/jquery.dataTables.min.css",
+              "node_modules/datatables.net-responsive-dt/css/responsive.dataTables.css"
+            ],
+            "scripts": [
+              "node_modules/jquery/dist/jquery.js",
+              "node_modules/datatables.net/js/jquery.dataTables.js",
+              "node_modules/datatables.net-responsive/js/dataTables.responsive.js",
+              "projects/CubicDMSPortal/src/assets/js/highstocks.js"
+            ]
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/CubicDMSPortal/tsconfig.app.json",
+              "projects/CubicDMSPortal/tsconfig.spec.json",
+              "projects/CubicDMSPortal/e2e/tsconfig.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        },
+        "e2e": {
+          "builder": "@angular-devkit/build-angular:protractor",
+          "options": {
+            "protractorConfig": "projects/CubicDMSPortal/e2e/protractor.conf.js",
+            "devServerTarget": "CubicDMSPortal:serve"
+          },
+          "configurations": {
+            "production": {
+              "devServerTarget": "CubicDMSPortal:serve:production"
+            }
+          }
+        }
+      }
+    },
     "DeviceManagementLib": {
       "projectType": "library",
       "root": "projects/device-management-lib",
@@ -323,76 +498,6 @@
             "tsConfig": [
               "projects/device-management-lib/tsconfig.lib.json",
               "projects/device-management-lib/tsconfig.spec.json"
-            ],
-            "exclude": [
-              "**/node_modules/**"
-            ]
-          }
-        }
-      }
-    },
-    "RemoteDiagnosticLib": {
-      "projectType": "library",
-      "root": "projects/remote-diagnostic-lib",
-      "sourceRoot": "projects/remote-diagnostic-lib/src",
-      "prefix": "lib",
-      "architect": {
-        "build": {
-          "builder": "@angular-devkit/build-ng-packagr:build",
-          "options": {
-            "tsConfig": "projects/remote-diagnostic-lib/tsconfig.lib.json",
-            "project": "projects/remote-diagnostic-lib/ng-package.json"
-          }
-        },
-        "test": {
-          "builder": "@angular-devkit/build-angular:karma",
-          "options": {
-            "main": "projects/remote-diagnostic-lib/src/test.ts",
-            "tsConfig": "projects/remote-diagnostic-lib/tsconfig.spec.json",
-            "karmaConfig": "projects/remote-diagnostic-lib/karma.conf.js"
-          }
-        },
-        "lint": {
-          "builder": "@angular-devkit/build-angular:tslint",
-          "options": {
-            "tsConfig": [
-              "projects/remote-diagnostic-lib/tsconfig.lib.json",
-              "projects/remote-diagnostic-lib/tsconfig.spec.json"
-            ],
-            "exclude": [
-              "**/node_modules/**"
-            ]
-          }
-        }
-      }
-    },
-    "LocationTrackingLib": {
-      "projectType": "library",
-      "root": "projects/location-tracking-lib",
-      "sourceRoot": "projects/location-tracking-lib/src",
-      "prefix": "lib",
-      "architect": {
-        "build": {
-          "builder": "@angular-devkit/build-ng-packagr:build",
-          "options": {
-            "tsConfig": "projects/location-tracking-lib/tsconfig.lib.json",
-            "project": "projects/location-tracking-lib/ng-package.json"
-          }
-        },
-        "test": {
-          "builder": "@angular-devkit/build-angular:karma",
-          "options": {
-            "main": "projects/location-tracking-lib/src/test.ts",
-            "tsConfig": "projects/location-tracking-lib/tsconfig.spec.json",
-            "karmaConfig": "projects/location-tracking-lib/karma.conf.js"
-          }
-        },
-        "lint": {
-          "builder": "@angular-devkit/build-angular:tslint",
-          "options": {
-            "tsConfig": [
-              "projects/location-tracking-lib/tsconfig.lib.json",
-              "projects/location-tracking-lib/tsconfig.spec.json"
             ],
             "exclude": [
               "**/node_modules/**"
@@ -437,5 +542,5 @@
       }
     }
   },
-  "defaultProject": "ang-test"
+  "defaultProject": "CubicDMSPortal"
 }
