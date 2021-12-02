@@ -54,7 +54,7 @@ export class AuthenticationService {
   userDTO: UserDTO = null;
   authTokens: AccessTokenResponse = {};
   resetPasswordRequired = false;
-  tenantId = 1;
+  tenantId = 4;
 
   constructor(private httpClient: HttpClient, public router: Router, private accountResourceService: AccountResourceService,
     private userResourceService: UserResourceService, private localStorageService: LocalStorageService) {
