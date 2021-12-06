@@ -9,6 +9,7 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
+import { TblUserResourcePermissionMapping } from './tblUserResourcePermissionMapping';
 import { Timestamp } from './timestamp';
 
 
@@ -18,6 +19,7 @@ export interface TblTenant {
     isActive?: boolean;
     issuerUri?: string;
     name?: string;
+    tblUserResourcePermissionMappings?: Array<TblUserResourcePermissionMapping>;
     tenantId?: number;
     type?: string;
     updatedAt?: Timestamp;

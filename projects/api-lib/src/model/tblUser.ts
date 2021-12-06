@@ -9,7 +9,9 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
-import { TblUserAuthorityMapping } from './tblUserAuthorityMapping';
+import { TblTenant } from './tblTenant';
+import { TblUserCustomerMapping } from './tblUserCustomerMapping';
+import { TblUserResourcePermissionMapping } from './tblUserResourcePermissionMapping';
 import { Timestamp } from './timestamp';
 
 
@@ -23,8 +25,9 @@ export interface TblUser {
     langKey?: string;
     lastName?: string;
     login?: string;
-    tblUserAuthorityMappings?: Array<TblUserAuthorityMapping>;
-    tenantId?: string;
+    tblTenant?: TblTenant;
+    tblUserCustomerMappings?: Array<TblUserCustomerMapping>;
+    tblUserResourcePermissionMappings?: Array<TblUserResourcePermissionMapping>;
     updatedBy?: string;
     updatedOn?: Timestamp;
     userDetails?: string;

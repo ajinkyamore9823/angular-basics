@@ -25,8 +25,8 @@ export interface UserDTO {
     lastModifiedBy?: string;
     lastModifiedDate?: Timestamp;
     lastName?: string;
-    login?: string;
-    tenantId?: string;
+    login: string;
+    tenantId?: number;
     userDetails?: string;
     userRoles?: Array<string>;
 }

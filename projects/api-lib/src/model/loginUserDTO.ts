@@ -23,5 +23,5 @@ export interface LoginUserDTO {
     /**
      * tenant where user belongs
      */
-    tenant_id?: number;
+    tenantId?: number;
 }

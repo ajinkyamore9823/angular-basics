@@ -11,34 +11,42 @@
  */
 /* tslint:disable:no-unused-variable member-ordering */
 
-import { Inject, Injectable, Optional } from '@angular/core';
-import {
-    HttpClient, HttpHeaders, HttpParams,
-    HttpResponse, HttpEvent
-} from '@angular/common/http';
-import { CustomHttpUrlEncodingCodec } from '../encoder';
+import { Inject, Injectable, Optional }                      from '@angular/core';
+import { HttpClient, HttpHeaders, HttpParams,
+         HttpResponse, HttpEvent }                           from '@angular/common/http';
+import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
-import { Observable } from 'rxjs';
+import { Observable }                                        from 'rxjs/Observable';
 
+import { AssignCustomerDTO } from '../model/assignCustomerDTO';
+import { AssignRoleDTO } from '../model/assignRoleDTO';
+import { CustomerDTO } from '../model/customerDTO';
+import { CustomerInfoDTO } from '../model/customerInfoDTO';
+import { CustomerUpdateDTO } from '../model/customerUpdateDTO';
+import { CustomersForUserDTO } from '../model/customersForUserDTO';
+import { LoggedInUserDTO } from '../model/loggedInUserDTO';
+import { PageOfUserDTO } from '../model/pageOfUserDTO';
+import { RoleGroupAuthoritiesDTO } from '../model/roleGroupAuthoritiesDTO';
+import { RoleUsersDTO } from '../model/roleUsersDTO';
+import { TblCustomer } from '../model/tblCustomer';
+import { TblUser } from '../model/tblUser';
 import { UserDTO } from '../model/userDTO';
+import { UserDetailDTO } from '../model/userDetailDTO';
+import { UserUpdateDTO } from '../model/userUpdateDTO';
+import { UsersCustomerDTO } from '../model/usersCustomerDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
-import { Configuration } from '../configuration';
-import { CryptoServiceService, LocalStorageService } from 'common-lib';
+import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
+import { Configuration }                                     from '../configuration';
 
 
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class UserResourceService {
 
-    protected basePath = 'http://52.140.99.42:8096';
+    protected basePath = 'https://52.172.229.43:8080/services/profileservice';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
-        private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
-        basePath = cryptoService.decryptData(localStorageService.getItem('config')).profileServiceBasePath;
-        // basePath = 'http://52.140.99.42:8096';
-
+    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
         if (basePath) {
             this.basePath = basePath;
         }
@@ -64,7 +72,136 @@ export class UserResourceService {
 
 
     /**
-     * getAllUsers
+     * To get role details with all authorities by authority groups
+     * 
+     * @param name name
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public authorityGroupsByRoleUsingGET(name: string, observe?: 'body', reportProgress?: boolean): Observable<RoleGroupAuthoritiesDTO>;
+    public authorityGroupsByRoleUsingGET(name: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<RoleGroupAuthoritiesDTO>>;
+    public authorityGroupsByRoleUsingGET(name: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<RoleGroupAuthoritiesDTO>>;
+    public authorityGroupsByRoleUsingGET(name: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (name === null || name === undefined) {
+            throw new Error('Required parameter name was null or undefined when calling authorityGroupsByRoleUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<RoleGroupAuthoritiesDTO>(`${this.basePath}/api/v1/profile/roles/${encodeURIComponent(String(name))}/authorities`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To create a new Customer
+     * 
+     * @param customerDTO customerDTO
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public createCustomerUsingPOST(customerDTO: CustomerDTO, observe?: 'body', reportProgress?: boolean): Observable<TblCustomer>;
+    public createCustomerUsingPOST(customerDTO: CustomerDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblCustomer>>;
+    public createCustomerUsingPOST(customerDTO: CustomerDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblCustomer>>;
+    public createCustomerUsingPOST(customerDTO: CustomerDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (customerDTO === null || customerDTO === undefined) {
+            throw new Error('Required parameter customerDTO was null or undefined when calling createCustomerUsingPOST.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<TblCustomer>(`${this.basePath}/api/v1/profile/customers`,
+            customerDTO,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To get all customers for user by authority groups
+     * 
+     * @param login login
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public customersByUserUsingGET(login: string, observe?: 'body', reportProgress?: boolean): Observable<CustomersForUserDTO>;
+    public customersByUserUsingGET(login: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<CustomersForUserDTO>>;
+    public customersByUserUsingGET(login: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<CustomersForUserDTO>>;
+    public customersByUserUsingGET(login: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (login === null || login === undefined) {
+            throw new Error('Required parameter login was null or undefined when calling customersByUserUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<CustomersForUserDTO>(`${this.basePath}/api/v1/profile/users/${encodeURIComponent(String(login))}/customers`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To get all users
      * 
      * @param page Page number of the requested page
      * @param size Size of a page
@@ -72,15 +209,15 @@ export class UserResourceService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getAllUsersUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<Array<UserDTO>>;
-    public getAllUsersUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<UserDTO>>>;
-    public getAllUsersUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<UserDTO>>>;
-    public getAllUsersUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getAllUsersUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfUserDTO>;
+    public getAllUsersUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfUserDTO>>;
+    public getAllUsersUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfUserDTO>>;
+    public getAllUsersUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
 
 
 
-        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
         if (page !== undefined && page !== null) {
             queryParameters = queryParameters.set('page', <any>page);
         }
@@ -108,7 +245,7 @@ export class UserResourceService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<Array<UserDTO>>(`${this.basePath}/api/v1/profile/users`,
+        return this.httpClient.get<PageOfUserDTO>(`${this.basePath}/api/v1/profile/users`,
             {
                 params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
@@ -120,7 +257,7 @@ export class UserResourceService {
     }
 
     /**
-     * getAuthorities
+     * To get users authorities
      * 
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -128,7 +265,7 @@ export class UserResourceService {
     public getAuthoritiesUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<string>>;
     public getAuthoritiesUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<string>>>;
     public getAuthoritiesUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<string>>>;
-    public getAuthoritiesUsingGET(observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getAuthoritiesUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         let headers = this.defaultHeaders;
 
@@ -156,7 +293,84 @@ export class UserResourceService {
     }
 
     /**
-     * getUser
+     * To get Customer Details by id
+     * 
+     * @param id id
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getCustomersByIdUsingGET(id: number, observe?: 'body', reportProgress?: boolean): Observable<CustomerInfoDTO>;
+    public getCustomersByIdUsingGET(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<CustomerInfoDTO>>;
+    public getCustomersByIdUsingGET(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<CustomerInfoDTO>>;
+    public getCustomersByIdUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling getCustomersByIdUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<CustomerInfoDTO>(`${this.basePath}/api/v1/profile/customers/${encodeURIComponent(String(id))}`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To get Customer Details
+     * 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getCustomersUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<CustomerInfoDTO>>;
+    public getCustomersUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<CustomerInfoDTO>>>;
+    public getCustomersUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<CustomerInfoDTO>>>;
+    public getCustomersUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<Array<CustomerInfoDTO>>(`${this.basePath}/api/v1/profile/customers`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To get the login user
      * 
      * @param login login
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
@@ -165,7 +379,7 @@ export class UserResourceService {
     public getUserUsingGET(login: string, observe?: 'body', reportProgress?: boolean): Observable<UserDTO>;
     public getUserUsingGET(login: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<UserDTO>>;
     public getUserUsingGET(login: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<UserDTO>>;
-    public getUserUsingGET(login: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getUserUsingGET(login: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (login === null || login === undefined) {
             throw new Error('Required parameter login was null or undefined when calling getUserUsingGET.');
@@ -197,7 +411,7 @@ export class UserResourceService {
     }
 
     /**
-     * logoutAll
+     * To get logout user from all sessions using Keycloak SDK
      * 
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -205,7 +419,7 @@ export class UserResourceService {
     public logoutAllUsingGET(observe?: 'body', reportProgress?: boolean): Observable<any>;
     public logoutAllUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
     public logoutAllUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
-    public logoutAllUsingGET(observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public logoutAllUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         let headers = this.defaultHeaders;
 
@@ -233,7 +447,7 @@ export class UserResourceService {
     }
 
     /**
-     * logoutCurrent
+     * To get logout user from current sessions using OIDC logout endpoint
      * 
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -241,7 +455,7 @@ export class UserResourceService {
     public logoutCurrentUsingGET(observe?: 'body', reportProgress?: boolean): Observable<any>;
     public logoutCurrentUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
     public logoutCurrentUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
-    public logoutCurrentUsingGET(observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public logoutCurrentUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         let headers = this.defaultHeaders;
 
@@ -258,12 +472,477 @@ export class UserResourceService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get(`${this.basePath}/api/v1/profile/users/logoutCurrent`,
+        return this.httpClient.get<any>(`${this.basePath}/api/v1/profile/users/logoutCurrent`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,
-                responseType: 'text',
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To partially update user details for login
+     * 
+     * @param login login
+     * @param userUpdateDTO userUpdateDTO
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public partiallyupdateUserUsingPATCH(login: string, userUpdateDTO: UserUpdateDTO, observe?: 'body', reportProgress?: boolean): Observable<TblUser>;
+    public partiallyupdateUserUsingPATCH(login: string, userUpdateDTO: UserUpdateDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblUser>>;
+    public partiallyupdateUserUsingPATCH(login: string, userUpdateDTO: UserUpdateDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblUser>>;
+    public partiallyupdateUserUsingPATCH(login: string, userUpdateDTO: UserUpdateDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (login === null || login === undefined) {
+            throw new Error('Required parameter login was null or undefined when calling partiallyupdateUserUsingPATCH.');
+        }
+
+        if (userUpdateDTO === null || userUpdateDTO === undefined) {
+            throw new Error('Required parameter userUpdateDTO was null or undefined when calling partiallyupdateUserUsingPATCH.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json',
+            'application/merge-patch+json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.patch<TblUser>(`${this.basePath}/api/v1/profile/users/${encodeURIComponent(String(login))}`,
+            userUpdateDTO,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To get all roles and permissions of current logged in user
+     * 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public rolesAndPermissionUsingGET(observe?: 'body', reportProgress?: boolean): Observable<UserDetailDTO>;
+    public rolesAndPermissionUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<UserDetailDTO>>;
+    public rolesAndPermissionUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<UserDetailDTO>>;
+    public rolesAndPermissionUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<UserDetailDTO>(`${this.basePath}/api/v1/profile/users/loggedin-auth-details`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To get all roles details with all authorities by authority groups
+     * 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public rolesWithAuthorityGroupsUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<RoleGroupAuthoritiesDTO>>;
+    public rolesWithAuthorityGroupsUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<RoleGroupAuthoritiesDTO>>>;
+    public rolesWithAuthorityGroupsUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<RoleGroupAuthoritiesDTO>>>;
+    public rolesWithAuthorityGroupsUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<Array<RoleGroupAuthoritiesDTO>>(`${this.basePath}/api/v1/profile/roles/authorities`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To update Customer Details
+     * 
+     * @param customerUpdateDTO customerUpdateDTO
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public updateCustomerUsingPUT(customerUpdateDTO: CustomerUpdateDTO, observe?: 'body', reportProgress?: boolean): Observable<TblCustomer>;
+    public updateCustomerUsingPUT(customerUpdateDTO: CustomerUpdateDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblCustomer>>;
+    public updateCustomerUsingPUT(customerUpdateDTO: CustomerUpdateDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblCustomer>>;
+    public updateCustomerUsingPUT(customerUpdateDTO: CustomerUpdateDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (customerUpdateDTO === null || customerUpdateDTO === undefined) {
+            throw new Error('Required parameter customerUpdateDTO was null or undefined when calling updateCustomerUsingPUT.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.put<TblCustomer>(`${this.basePath}/api/v1/profile/customers`,
+            customerUpdateDTO,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To give access of specified customers to perform DMS functionality
+     * 
+     * @param customerNames Details to assign customers to user
+     * @param login login
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public updateUserCustomerUsingPUT(customerNames: AssignCustomerDTO, login: string, observe?: 'body', reportProgress?: boolean): Observable<string>;
+    public updateUserCustomerUsingPUT(customerNames: AssignCustomerDTO, login: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<string>>;
+    public updateUserCustomerUsingPUT(customerNames: AssignCustomerDTO, login: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<string>>;
+    public updateUserCustomerUsingPUT(customerNames: AssignCustomerDTO, login: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (customerNames === null || customerNames === undefined) {
+            throw new Error('Required parameter customerNames was null or undefined when calling updateUserCustomerUsingPUT.');
+        }
+
+        if (login === null || login === undefined) {
+            throw new Error('Required parameter login was null or undefined when calling updateUserCustomerUsingPUT.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.put<string>(`${this.basePath}/api/v1/profile/users/${encodeURIComponent(String(login))}/customers`,
+            customerNames,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To update user roles for login
+     * 
+     * @param login login
+     * @param userRoles userRoles
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public updateUserRoleUsingPUT(login: string, userRoles: AssignRoleDTO, observe?: 'body', reportProgress?: boolean): Observable<TblUser>;
+    public updateUserRoleUsingPUT(login: string, userRoles: AssignRoleDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblUser>>;
+    public updateUserRoleUsingPUT(login: string, userRoles: AssignRoleDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblUser>>;
+    public updateUserRoleUsingPUT(login: string, userRoles: AssignRoleDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (login === null || login === undefined) {
+            throw new Error('Required parameter login was null or undefined when calling updateUserRoleUsingPUT.');
+        }
+
+        if (userRoles === null || userRoles === undefined) {
+            throw new Error('Required parameter userRoles was null or undefined when calling updateUserRoleUsingPUT.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.put<TblUser>(`${this.basePath}/api/v1/profile/users/${encodeURIComponent(String(login))}/roles`,
+            userRoles,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To update user details for login
+     * 
+     * @param login login
+     * @param userUpdateDTO userUpdateDTO
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public updateUserUsingPUT(login: string, userUpdateDTO: UserUpdateDTO, observe?: 'body', reportProgress?: boolean): Observable<TblUser>;
+    public updateUserUsingPUT(login: string, userUpdateDTO: UserUpdateDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblUser>>;
+    public updateUserUsingPUT(login: string, userUpdateDTO: UserUpdateDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblUser>>;
+    public updateUserUsingPUT(login: string, userUpdateDTO: UserUpdateDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (login === null || login === undefined) {
+            throw new Error('Required parameter login was null or undefined when calling updateUserUsingPUT.');
+        }
+
+        if (userUpdateDTO === null || userUpdateDTO === undefined) {
+            throw new Error('Required parameter userUpdateDTO was null or undefined when calling updateUserUsingPUT.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.put<TblUser>(`${this.basePath}/api/v1/profile/users/${encodeURIComponent(String(login))}`,
+            userUpdateDTO,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To get Logged in User&#39;s Roles and Permissions
+     * 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public userRolePermissionUsingGET(observe?: 'body', reportProgress?: boolean): Observable<LoggedInUserDTO>;
+    public userRolePermissionUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<LoggedInUserDTO>>;
+    public userRolePermissionUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<LoggedInUserDTO>>;
+    public userRolePermissionUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<LoggedInUserDTO>(`${this.basePath}/api/v1/profile/users/loggedin`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To get role detail with all users having the role
+     * 
+     * @param name name
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public usersByRoleUsingGET(name: string, observe?: 'body', reportProgress?: boolean): Observable<RoleUsersDTO>;
+    public usersByRoleUsingGET(name: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<RoleUsersDTO>>;
+    public usersByRoleUsingGET(name: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<RoleUsersDTO>>;
+    public usersByRoleUsingGET(name: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (name === null || name === undefined) {
+            throw new Error('Required parameter name was null or undefined when calling usersByRoleUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<RoleUsersDTO>(`${this.basePath}/api/v1/profile/roles/${encodeURIComponent(String(name))}/users`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To get list of users having access to perform DMS functionality for specified customer
+     * 
+     * @param id id
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public usersWithCustomerIdUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<Array<UsersCustomerDTO>>;
+    public usersWithCustomerIdUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<UsersCustomerDTO>>>;
+    public usersWithCustomerIdUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<UsersCustomerDTO>>>;
+    public usersWithCustomerIdUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling usersWithCustomerIdUsingGET.');
+        }
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<Array<UsersCustomerDTO>>(`${this.basePath}/api/v1/profile/customers/${encodeURIComponent(String(id))}/users`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
                 reportProgress: reportProgress
             }
         );

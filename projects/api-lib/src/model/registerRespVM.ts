@@ -12,8 +12,6 @@
 
 
 export interface RegisterRespVM { 
-    authMethod?: string;
-    id?: number;
     message?: string;
     status?: RegisterRespVM.StatusEnum;
 }
