@@ -3,9 +3,7 @@ import { Component, OnInit } from '@angular/core';
 @Component({
   selector: 'lib-user-management-lib',
   template: `
-    <p>
-      user-management-lib works!
-    </p>
+    <lib-base-layout></lib-base-layout>
   `,
   styles: [
   ]

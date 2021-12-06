@@ -17,9 +17,9 @@ export class LayoutComponent implements OnInit {
   public sidebarMinimized = true;
   public element: HTMLElement;  // No use
   public isExpanded = true;
-  public sideNavEnable = true;
-  public breadcrumbEnable = true;
-  public breadcrumbPathEnable = true;
+  public sideNavEnable = false;
+  public breadcrumbEnable = false;
+  public breadcrumbPathEnable = false;
   public pageTitle = 'KPIT';
   public userRole = '';
   navItems: NavItem[] = navItems;
@@ -28,8 +28,8 @@ export class LayoutComponent implements OnInit {
   loggedInUserId: number;
 
   constructor(private authService: AuthenticationService, public router: Router, private portalNameService: PortalNameService,
-              private localStorageService: LocalStorageService,
-              @Inject(DOCUMENT) _document?: any) { }
+    private localStorageService: LocalStorageService,
+    @Inject(DOCUMENT) _document?: any) { }
 
 
   ngOnInit() {
@@ -60,7 +60,7 @@ export class LayoutComponent implements OnInit {
   disableSidenav(currentPath) {
     // TODO: manage the situation when there is no policy accept and decline
     if (currentPath.includes('/screens/policy-decline') || currentPath.includes('/screens/policy-acceptance')
-        || (currentPath.includes('/screens/documents-upload') && (this.localStorageService.getItem('policySet') === 'false'))) {
+      || (currentPath.includes('/screens/documents-upload') && (this.localStorageService.getItem('policySet') === 'false'))) {
       this.sideNavEnable = false;
     } else {
       this.sideNavEnable = true;

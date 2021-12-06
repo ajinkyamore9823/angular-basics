@@ -7,3 +7,44 @@
 @import '~@swimlane/ngx-datatable/index.css';
 @import '~@swimlane/ngx-datatable/themes/material.scss';
 @import '~@swimlane/ngx-datatable/assets/icons.css';
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+.mat-flat-button.mat-primary,
+.mat-raised-button.mat-primary,
+.mat-fab.mat-primary,
+.mat-mini-fab.mat-primary {
+  background-color: #2695DF;
+}
+
+.row-sb {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.row-sb-full {
+  @extend .row-sb;
+  flex: 1;
+}
+
+.vcenter {
+  align-items: center;
+}
+
+.hcenter {
+  justify-content: center;
+}
+
+.ccenter {
+  @extend .vcenter;
+  @extend .hcenter;
+}

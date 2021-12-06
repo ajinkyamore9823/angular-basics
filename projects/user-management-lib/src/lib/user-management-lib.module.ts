@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { UserManagementLibComponent } from './user-management-lib.component';
 import { BaseLayoutComponent } from './base-layout/base-layout.component';
 import { UserListSidebarComponent } from './user-list-sidebar/user-list-sidebar.component';
@@ -14,6 +14,16 @@ import { RolesSelectionPopupComponent } from './popups/roles-selection-popup/rol
 import { CustomerSelectionScreenComponent } from './screens/customer-selection-screen/customer-selection-screen.component';
 import { UserDetailsScreenComponent } from './screens/user-details-screen/user-details-screen.component';
 import { UserManagementRoutingModule } from './user-management-lib.routing';
+import { MatTabsModule } from '@angular/material/tabs';
+import { FormsModule } from '@angular/forms';
+import { SearchBarComponent } from './components/search-bar/search-bar.component';
+import { MainContentComponent } from './components/shared/main-content/main-content.component';
+import { SidebarComponent } from './components/shared/sidebar/sidebar.component';
+import { HeaderComponent } from './components/shared/header/header.component';
+import { CommonModule } from '@angular/common';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatFormFieldModule } from '@angular/material/form-field';
 
 
 
@@ -32,13 +42,25 @@ import { UserManagementRoutingModule } from './user-management-lib.routing';
     CustomerSelectionPopupComponent,
     RolesSelectionPopupComponent,
     CustomerSelectionScreenComponent,
-    UserDetailsScreenComponent
+    UserDetailsScreenComponent,
+    SearchBarComponent,
+    MainContentComponent,
+    SidebarComponent,
+    HeaderComponent,
+    
   ],
   imports: [
-    UserManagementRoutingModule
+    CommonModule,
+    UserManagementRoutingModule,
+    MatTabsModule,
+    MatButtonModule,
+    MatIconModule,
+    MatFormFieldModule,
+    FormsModule
   ],
   exports: [
     UserManagementLibComponent
-  ]
+  ],
+  schemas:[CUSTOM_ELEMENTS_SCHEMA]
 })
 export class UserManagementLibModule { }

@@ -1,0 +1,26 @@
+// @import './customization';
+
+.row-sb {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.row-sb-full {
+  @extend .row-sb;
+  flex: 1;
+}
+
+.vcenter {
+  align-items: center;
+}
+
+.hcenter {
+  justify-content: center;
+}
+
+.ccenter {
+  @extend .vcenter;
+  @extend .hcenter;
+}
+
