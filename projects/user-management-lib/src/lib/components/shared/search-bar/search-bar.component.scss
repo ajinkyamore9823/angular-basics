@@ -18,4 +18,50 @@
     color: var(--text);
     width: 100%;
   }
+  .customer {
+    height: 79px;
+    width: 286px;
+    .nb {
+      height: 16px;
+      width: 19px;
+      color: #293746;
+      font-family: Roboto;
+      font-size: 14px;
+      letter-spacing: 0;
+      line-height: 16px;
+    }
+    .group-12 {
+      height: 44px;
+      width: 196px;
+    }
+    .ny-bus-transport {
+      height: 21px;
+      width: 126px;
+      color: #FFFFFF;
+      font-family: Futura;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0;
+      line-height: 21px;
+    }
+    .user-100 {
+      height: 16px;
+      width: 59px;
+      color: #FFFFFF;
+      font-family: Roboto;
+      font-size: 14px;
+      letter-spacing: 0;
+      line-height: 16px;
+    }
+    .device-1000 {
+      height: 16px;
+      width: 80px;
+      color: #FFFFFF;
+      font-family: Roboto;
+      font-size: 14px;
+      letter-spacing: 0;
+      line-height: 16px;
+    }
+  }
+  
 }

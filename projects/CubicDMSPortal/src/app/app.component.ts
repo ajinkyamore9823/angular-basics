@@ -17,14 +17,14 @@ export class AppComponent {
   user: AuthState;
 
   constructor(private localStorageService: LocalStorageService, private httpClient: HttpClient,
-              private cryptoService: CryptoServiceService,
-              private matIconRegistry: MatIconRegistry, private domSanitizer: DomSanitizer) {
+    private cryptoService: CryptoServiceService,
+    private matIconRegistry: MatIconRegistry, private domSanitizer: DomSanitizer) {
 
     this.matIconRegistry.addSvgIcon(
       'resetIcon',
       this.domSanitizer.bypassSecurityTrustResourceUrl('../assets/img/icon/reset.svg')
     );
-    
+
   }
 
   ngOnInit() {

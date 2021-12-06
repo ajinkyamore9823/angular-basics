@@ -29,8 +29,8 @@ import { AppConfig, InitConfig } from './AppConfig';
 // }
 
 export function apiConfigFactory(): Configuration {
-   /*  setting authorization key's value null here as it will be set from interceptor while
-    making api calls */
+  /*  setting authorization key's value null here as it will be set from interceptor while
+   making api calls */
   const params: ConfigurationParameters = {
     apiKeys: {
       Authorization: null
@@ -72,11 +72,11 @@ export function apiConfigFactory(): Configuration {
     useFactory: InitConfig,
     deps: [AppConfig],
     multi: true
-  },{ provide: LocationStrategy, useClass: HashLocationStrategy },
-    { provide: HTTP_INTERCEPTORS, useClass: ApplicationInterceptor, multi: true },
-    { provide: BASE_PATH, useValue: environment.baseUrl},  //TODO: proper base path
-      RouterEventsService
-     ],
+  }, { provide: LocationStrategy, useClass: HashLocationStrategy },
+  { provide: HTTP_INTERCEPTORS, useClass: ApplicationInterceptor, multi: true },
+  { provide: BASE_PATH, useValue: environment.baseUrl },  //TODO: proper base path
+    RouterEventsService
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

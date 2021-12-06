@@ -45,7 +45,7 @@ import { Configuration } from '../configuration';
 @Injectable()
 export class AccountResourceService {
 
-    protected basePath = 'https://52.172.229.43:8080/services/profileservice';
+    protected basePath = 'http://52.172.229.43:8080/services/profileservice';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -791,7 +791,7 @@ export class AccountResourceService {
         if (httpContentTypeSelected != undefined) {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
-
+        console.log(`${this.basePath}/api/v1/profile/account/user/login`)
         return this.httpClient.post<AccessTokenResponse>(`${this.basePath}/api/v1/profile/account/user/login`,
             userLogin,
             {

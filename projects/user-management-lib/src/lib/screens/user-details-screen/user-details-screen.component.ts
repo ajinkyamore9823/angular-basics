@@ -6,10 +6,14 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./user-details-screen.component.scss']
 })
 export class UserDetailsScreenComponent implements OnInit {
-  searchModel : string = "";
+  searchModel: string = "";
+  selectedUser;
   constructor() { }
 
   ngOnInit(): void {
+  }
+  setSelectedUser(user) {
+    this.selectedUser = user;
   }
 
 }

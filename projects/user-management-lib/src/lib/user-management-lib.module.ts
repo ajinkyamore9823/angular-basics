@@ -16,7 +16,7 @@ import { UserDetailsScreenComponent } from './screens/user-details-screen/user-d
 import { UserManagementRoutingModule } from './user-management-lib.routing';
 import { MatTabsModule } from '@angular/material/tabs';
 import { FormsModule } from '@angular/forms';
-import { SearchBarComponent } from './components/search-bar/search-bar.component';
+
 import { MainContentComponent } from './components/shared/main-content/main-content.component';
 import { SidebarComponent } from './components/shared/sidebar/sidebar.component';
 import { HeaderComponent } from './components/shared/header/header.component';
@@ -25,7 +25,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 
-
+import { NgxOrgChartModule } from 'ngx-org-chart';
+import { SearchBarComponent } from './components/shared/search-bar/search-bar.component';
 
 @NgModule({
   declarations: [
@@ -47,7 +48,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
     MainContentComponent,
     SidebarComponent,
     HeaderComponent,
-    
+
   ],
   imports: [
     CommonModule,
@@ -56,11 +57,13 @@ import { MatFormFieldModule } from '@angular/material/form-field';
     MatButtonModule,
     MatIconModule,
     MatFormFieldModule,
-    FormsModule
+    FormsModule,
+
+    NgxOrgChartModule
   ],
   exports: [
     UserManagementLibComponent
   ],
-  schemas:[CUSTOM_ELEMENTS_SCHEMA]
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class UserManagementLibModule { }
