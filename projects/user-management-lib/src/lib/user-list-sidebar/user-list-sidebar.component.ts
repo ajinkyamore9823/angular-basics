@@ -18,7 +18,7 @@ export class UserListSidebarComponent implements OnInit {
     this.r.getAllUsersUsingGET().subscribe((d: PageOfUserDTO) => {
       console.log(d)
       this.userListPage = d;
-
+      this.selectUser(this.userListPage.content[0])
     })
   }
   selectUser(user) {
