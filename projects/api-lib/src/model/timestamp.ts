@@ -1,6 +1,6 @@
 /**
- * diagnostics service API
- * diagnostics service API documentation
+ * profileservice API
+ * profileservice API documentation
  *
  * OpenAPI spec version: 0.0.1
  * 
