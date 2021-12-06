@@ -3,8 +3,8 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-    production: true,
-    baseUrl: 'http://52.140.99.42:8096'// 'https://api.dev.pioneertelematics.com',
+    production: false,
+    baseUrl: 'http://52.172.229.43:8080'// 'https://api.dev.pioneertelematics.com',
     // aws_project_region: 'eu-west-1',
     // aws_cognito_region: 'eu-west-1',
     // aws_user_pools_id: 'eu-west-1_BohVY32wg',
