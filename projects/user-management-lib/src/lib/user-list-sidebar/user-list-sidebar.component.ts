@@ -1,5 +1,6 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { PageOfUserDTO, UserResourceService } from 'api-lib';
+import { IntercomService } from '../services/intercom.service';
 
 @Component({
   selector: 'lib-user-list-sidebar',
@@ -10,9 +11,7 @@ export class UserListSidebarComponent implements OnInit {
   searchModel: string;
   userListPage: PageOfUserDTO;
   filteredContents;
-
-  @Output() onUserSelected: EventEmitter<any> = new EventEmitter();
-  constructor(private r: UserResourceService) { }
+  constructor(private r: UserResourceService, private intercom: IntercomService) { }
 
   ngOnInit(): void {
     this.r.getAllUsersUsingGET().subscribe((d: PageOfUserDTO) => {
@@ -22,7 +21,7 @@ export class UserListSidebarComponent implements OnInit {
     })
   }
   selectUser(user) {
-    this.onUserSelected.next(user);
+    this.intercom.setSelectedUser(user)
     console.log('next', user)
   }
   updateSearchModel($event) {

@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { IntercomService } from '../../services/intercom.service';
 
 @Component({
   selector: 'lib-user-details-screen',
@@ -8,12 +9,12 @@ import { Component, OnInit } from '@angular/core';
 export class UserDetailsScreenComponent implements OnInit {
   searchModel: string = "";
   selectedUser;
-  constructor() { }
+  constructor(private intercom: IntercomService) { }
 
   ngOnInit(): void {
-  }
-  setSelectedUser(user) {
-    this.selectedUser = user;
+    this.intercom.getIntercomSubscriptionOnModelKey('selectedUser').subscribe((user) => {
+      this.selectedUser = user;
+    })
   }
 
 }

@@ -19,11 +19,9 @@
     width: 100%;
   }
   .customer {
-    height: 79px;
-    width: 286px;
+    display: flex;
     .nb {
-      height: 16px;
-      width: 19px;
+      flex: 1;
       color: #293746;
       font-family: Roboto;
       font-size: 14px;
