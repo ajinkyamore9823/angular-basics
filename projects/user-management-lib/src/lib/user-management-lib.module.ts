@@ -27,6 +27,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 
 import { NgxOrgChartModule } from 'ngx-org-chart';
 import { SearchBarComponent } from './components/shared/search-bar/search-bar.component';
+import { NewUserScreenComponent } from './screens/new-user-screen/new-user-screen.component';
+import { EditUserScreenComponent } from './screens/edit-user-screen/edit-user-screen.component';
 
 @NgModule({
   declarations: [
@@ -49,6 +51,8 @@ import { SearchBarComponent } from './components/shared/search-bar/search-bar.co
     SidebarComponent,
     HeaderComponent,
 
+    NewUserScreenComponent,
+    EditUserScreenComponent,
   ],
   imports: [
     CommonModule,

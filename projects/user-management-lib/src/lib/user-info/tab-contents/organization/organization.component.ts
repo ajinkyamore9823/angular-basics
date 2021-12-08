@@ -8,7 +8,7 @@ import { Component, OnInit } from '@angular/core';
 export class OrganizationComponent implements OnInit {
   nodes: any = [
     {
-      name: 'Sundar Pichai',
+      name: 'AB',
       cssClass: 'ngx-org-ceo',
       image: '',
       title: 'Chief Executive Officer',
