@@ -1,57 +1,115 @@
 @import '../mat-input.scss';
 
+:host{
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .login {
     display: flex;
     flex-direction: column;
-    flex: 0 0 425px;
-    margin: 16px auto;
-    //padding: 75px 0px;
-    padding: auto 0px;
-    color: var(--primary-dark);
-
-    border: 1px solid #DFE5F9;
+    color: var(--white);
     border-radius: 5px;
-    background-color: var(--primary-default-contrast);
-    box-shadow: 0 0 50px 0 rgba(0,0,0,0.1);
-    height: 516px;
-}
-.kamp-logo {
-    text-align: center;
-}
-.kpit-logo {
+    background-color: var(--bg-dark);
     padding: 20px;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
 }
 
-.center {
-    margin: auto;
-    position: relative;
-    width: 312px;
-    max-width: 312px;
+.cubic-logo{
+    margin-bottom: 2em;
+    display: flex;
+ 
+    div{
+        margin-left: 1em;
+        display: flex;
+        flex-direction: column;
+
+        img {
+            width: 260px;
+        }
+
+        h6 {
+            letter-spacing: 0.05em;
+            word-spacing: 1.5px;
+            margin: 0.5em 0 0 0;
+            height: 25px;
+            width: 289px;
+            color: var(--primary-dark);
+            font-family: Futura;
+            font-size: 19px;
+            font-weight: bold;
+            line-height: 26px;
+        }
+    }
 }
 
 .login-header {
-    //font-weight: 300;
     text-align: left;
     margin-bottom: 0px;
     font-size: 32px;
     letter-spacing: 0;
     line-height: 50px;
-
+    color: var(--yellow);
 }
 
 #login-header-subtitle {
     font-size: 14px;
     letter-spacing: 0;
     line-height: 16px;
+    color: var(--white);
 }
 
-mat-form-field {
+// .form-group{
+//     label{
+//         font-size: 12px;
+//     }
+// }
+
+::ng-deep alert > div{
+    align-items: center !important;
+    font-size: 12px !important;
+    color: orangered !important;
+    border: none !important;
+    padding: 0 !important;
+    height: auto !important;
+}
+
+::ng-deep .form-control{
+    background-color: transparent;
+    color: #FFF;
+    border: 1px solid #7B7B7B;
+
+    &:focus{
+        background-color: transparent;
+        color: #FFF;
+        border: 1px solid #7B7B7B;
+    }
+}
+
+::ng-deep .input-group-append{
+    border: 1px solid #7B7B7B;
+    border-left: none;
+    border-radius: 0 4px 4px 0;
+}
+
+::ng-deep .mat-form-field-appearance-outline .mat-form-field-infix{
+    padding: 0.5em 0 !important;
+}
+
+::ng-deep mat-error {
+    font-size: 12px !important;
+    color: orangered !important;
+}
+
+::ng-deep .mat-form-field-wrapper{
+    padding: 10px 0;
+}
+
+::ng-deep mat-form-field {
     width: 100%;
     line-height: 20px;
+    color: #7B7B7B;
 }
 
 mat-error {
@@ -92,7 +150,7 @@ a#forgot {
     cursor: pointer;
 
     font-size: 13px;
-    // font-style: italic;
+    font-style: italic;
     letter-spacing: 0;
     line-height: 16px;
 }

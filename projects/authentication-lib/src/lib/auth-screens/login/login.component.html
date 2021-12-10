@@ -1,60 +1,81 @@
-<div fxLayoutAlign.gt-xs="center center">
-    <div class="login">
-        <div class="kpit-logo">
-            <img src="assets/img/icon/KPIT-logo-black.svg" style="width: 95px;" alt="kpit-logo">
-            <div *ngIf="message" class="mb-5 center" style="display: contents;">
-                <alert [alertMsg]="message" [type]="msgType"></alert>
-            </div>
-        </div>
-        <div class="kamp-logo">
-            <img src="assets/img/icon/KAMP-logo.svg" style="width: 193px;" alt="kamp-logo">
-        </div>
+<div style="width: 30vw; margin: 0px auto;" fxLayoutAlign.gt-xs="center center">
+  <div class="login" style="width: 100%; padding-top: 7vw;">
 
-        <div class="center">
-            <div class="login-header">SIGN IN</div>
-
-            <div id="login-header-subtitle">Please enter your credentials to proceed</div>
-            <div style="height: 40px;"></div>
-
-            <form [formGroup]="loginForm" class="login-form" (ngSubmit)="login()" [class.old-theme]="theme === 'old'">
-                <mat-form-field>
-                    <input matInput type="text" placeholder="Username" formControlName="username" autocomplete="on"
-                        name="username">
-                    <mat-icon [inline]="true"
-                        *ngIf="errorHandlingService.getErrorMsgsForFields(loginForm.get('username')).hasError" matSuffix
-                        color="warn">error_outline</mat-icon>
-                    <mat-error *ngIf="errorHandlingService.getErrorMsgsForFields(loginForm.get('username')).hasError"
-                        color="warn">
-                        {{ errorHandlingService.getErrorMsgsForFields(loginForm.get('username')).getErrorMsg }}
-                    </mat-error>
-                </mat-form-field>
-
-                <mat-form-field>
-                    <input matInput type="password" placeholder="Password" formControlName="password"
-                        [type]="hide ? 'password' : 'text'">
-                    <button class="mr-2" type="button" mat-icon-button matSuffix (click)="hide = !hide"
-                        [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
-                        <mat-icon class="eye-grey">{{hide ? 'visibility' : 'visibility_off'}}</mat-icon>
-                    </button>
-                    <mat-error *ngIf="errorHandlingService.getErrorMsgsForFields(loginForm.get('password')).hasError"
-                        color="warn">
-                        {{ errorHandlingService.getErrorMsgsForFields(loginForm.get('password')).getErrorMsg }}
-                    </mat-error>
-
-                </mat-form-field>
-                <br><br>
-                <p [class.old-theme]="theme === 'old'">
-                    <button id="login-submit" mat-raised-button class="submit-button" type="submit" color="primary"
-                        [disabled]="isLoading"><span id="signin-span">SIGN
-                            IN </span><span id="loader-signin">
-                            <mat-spinner *ngIf="isLoading" diameter=20></mat-spinner>
-                        </span></button>
-                </p>
-
-
-                <a id="forgot" (click)="forgotPassword()" [ngClass]="{'disabled': isLoading}">Forgot Password?</a>
-            </form>
-        </div>
+    <div class="cubic-logo">
+      <img class="mr-2" src="assets/authentication-assets/img/Bitmap.png" alt="bitmap-logo">
+      <div>
+        <img src="assets/authentication-assets/img/cubic-logo.png" alt="cubic-logo">
+        <h6>Device Management System</h6>
+      </div>
     </div>
 
+    <div class="center">
+      <div class="login-header">SIGN IN</div>
+
+      <div id="login-header-subtitle">Enter your credentials to proceed</div>
+      <div style="height: 40px;"></div>
+      <div style="display: flex;">
+        <div *ngIf="message">
+          <alert [alertMsg]="message" [type]="msgType"></alert>
+        </div>
+      </div>
+      <form [formGroup]="loginForm" class="login-form" (ngSubmit)="login()" [class.old-theme]="theme === 'old'">
+
+        <div style="display: flex;">
+          <img src="assets/authentication-assets/img/user-icon.svg" alt="" srcset="">
+          <div style="margin-left: 10px;" class="form-group w-100 mb-3">
+            <label for="user_input" class="mb-1">Username</label>
+            <input type="text" id="username" placeholder="Enter Username" formControlName="username"
+              autocomplete="on" name="username" class="form-control">
+            <small style="font-size: 12px;" class="form-text text-danger"
+              *ngIf="errorHandlingService.getErrorMsgsForFields(loginForm.get('username')).hasError">
+              {{ errorHandlingService.getErrorMsgsForFields(loginForm.get('username')).getErrorMsg }}
+            </small>
+          </div>
+        </div>
+
+
+        <div style="display: flex;">
+          <img src="assets/authentication-assets/img/Password Icon.svg" alt="" srcset="">
+          <div style="margin-left: 10px;" class="form-group w-100">
+            <label for="password_input" class="mb-1">Password</label>
+            <div class="input-group mb-2">
+              <input id="password_input" style="border-right: none;" class="form-control" type="password"
+                placeholder="Enter Password" formControlName="password" [type]="hide ? 'password' : 'text'">
+              <div class="input-group-append">
+                <button class="mr-2" type="button" mat-icon-button matSuffix (click)="hide = !hide"
+                  [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
+                  <mat-icon class="eye-grey">{{hide ? 'visibility' : 'visibility_off'}}</mat-icon>
+                </button>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <!-- <div *ngIf="message">
+                <alert [alertMsg]="message" [type]="msgType"></alert>
+              </div> -->
+              <small style="font-size: 12px;" class="text-danger"
+                *ngIf="errorHandlingService.getErrorMsgsForFields(loginForm.get('password')).hasError">
+                {{ errorHandlingService.getErrorMsgsForFields(loginForm.get('password')).getErrorMsg }}
+              </small>
+              <!-- <a id="forgot" style="flex: 1;" (click)="forgotPassword()" [ngClass]="{'disabled': isLoading}">Forgot
+                Password?</a> -->
+            </div>
+            <div>
+              <a id="forgot" style="flex: 1;" (click)="forgotPassword()" [ngClass]="{'disabled': isLoading}">Forgot
+                Password?</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="mt-5" [class.old-theme]="theme === 'old'">
+          <button id="login-submit" mat-raised-button class="submit-button" type="submit" color="primary"
+            [disabled]="isLoading"><span id="signin-span">SIGN
+              IN </span><span id="loader-signin">
+              <mat-spinner *ngIf="isLoading" diameter=20></mat-spinner>
+            </span></button>
+        </p>
+
+      </form>
+    </div>
+  </div>
 </div>

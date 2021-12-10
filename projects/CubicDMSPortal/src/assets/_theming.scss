@@ -1,73 +1,76 @@
+/*
 // Import all the theming functionality.
 // We can use relative imports for imports from the cdk because we bundle everything
 // up into a single flat scss file for material.
 // We want overlays to always appear over user content, so set a baseline
 // very high z-index for the overlay container, which is where we create the new
 // stacking context for all overlays.
+*/
 $cdk-z-index-overlay-container: 1000 !default;
 $cdk-z-index-overlay: 1000 !default;
 $cdk-z-index-overlay-backdrop: 1000 !default;
 
-// Background color for all of the backdrops
+/* Background color for all of the backdrops*/
 $cdk-overlay-dark-backdrop-background: rgba(0, 0, 0, 0.32) !default;
 
-// Default backdrop animation is based on the Material Design swift-ease-out.
+/* Default backdrop animation is based on the Material Design swift-ease-out.*/
 $backdrop-animation-duration: 400ms !default;
 $backdrop-animation-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1) !default;
 
 
 @mixin cdk-overlay() {
   .cdk-overlay-container, .cdk-global-overlay-wrapper {
-    // Disable events from being captured on the overlay container.
+    /* Disable events from being captured on the overlay container.*/
     pointer-events: none;
 
-    // The container should be the size of the viewport.
+    /* The container should be the size of the viewport.*/
     top: 0;
     left: 0;
     height: 100%;
     width: 100%;
   }
 
-  // The overlay-container is an invisible element which contains all individual overlays.
+  /* The overlay-container is an invisible element which contains all individual overlays.*/
   .cdk-overlay-container {
     position: fixed;
     z-index: $cdk-z-index-overlay-container;
 
     &:empty {
-      // Hide the element when it doesn't have any child nodes. This doesn't
-      // include overlays that have been detached, rather than disposed.
+      /* Hide the element when it doesn't have any child nodes. This doesn't
+       include overlays that have been detached, rather than disposed.*/
       display: none;
     }
   }
 
-  // We use an extra wrapper element in order to use make the overlay itself a flex item.
+  /*// We use an extra wrapper element in order to use make the overlay itself a flex item.
   // This makes centering the overlay easy without running into the subpixel rendering
   // problems tied to using `transform` and without interfering with the other position
-  // strategies.
+  // strategies.*/
   .cdk-global-overlay-wrapper {
     display: flex;
     position: absolute;
     z-index: $cdk-z-index-overlay;
   }
 
-  // A single overlay pane.
+  /*A single overlay pane.*/
   .cdk-overlay-pane {
-    // Note: it's important for this one to start off `absolute`,
+    /*// Note: it's important for this one to start off `absolute`,
     // in order for us to be able to measure it correctly.
+    */
     position: absolute;
     pointer-events: auto;
     box-sizing: border-box;
     z-index: $cdk-z-index-overlay;
 
-    // For connected-position overlays, we set `display: flex` in
-    // order to force `max-width` and `max-height` to take effect.
+    /* For connected-position overlays, we set `display: flex` in
+    // order to force `max-width` and `max-height` to take effect.*/
     display: flex;
     max-width: 100%;
     max-height: 100%;
   }
 
   .cdk-overlay-backdrop {
-    // TODO(jelbourn): reuse sidenav fullscreen mixin.
+    /*// TODO(jelbourn): reuse sidenav fullscreen mixin.*/
     position: absolute;
     top: 0;
     bottom: 0;
@@ -83,10 +86,12 @@ $backdrop-animation-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1) !default;
     &.cdk-overlay-backdrop-showing {
       opacity: 1;
 
+      /*
       // In high contrast mode the rgba background will become solid so we need to fall back
       // to making it opaque using `opacity`. Note that we can't use the `cdk-high-contrast`
       // mixin, because we can't normalize the import path to the _a11y.scss both for the
       // source and when this file is distributed. See #10908.
+      */
       @media screen and (-ms-high-contrast: active) {
         opacity: 0.6;
       }
@@ -98,47 +103,56 @@ $backdrop-animation-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1) !default;
   }
 
   .cdk-overlay-transparent-backdrop {
+    /*
     // Note: as of Firefox 57, having the backdrop be `background: none` will prevent it from
     // capturing the user's mouse scroll events. Since we also can't use something like
     // `rgba(0, 0, 0, 0)`, we work around the inconsistency by not setting the background at
     // all and using `opacity` to make the element transparent.
+    */
     &, &.cdk-overlay-backdrop-showing {
       opacity: 0;
     }
   }
 
+  /*
   // Overlay parent element used with the connected position strategy. Used to constrain the
   // overlay element's size to fit within the viewport.
+  */
   .cdk-overlay-connected-position-bounding-box {
     position: absolute;
     z-index: $cdk-z-index-overlay;
 
+    /*
     // We use `display: flex` on this element exclusively for centering connected overlays.
     // When *not* centering, a top/left/bottom/right will be set which overrides the normal
-    // flex layout.
+    // flex layout.*/
     display: flex;
 
+    /*
     // We use the `column` direction here to avoid some flexbox issues in Edge
-    // when using the "grow after open" options.
+    // when using the "grow after open" options.*/
     flex-direction: column;
 
-    // Add some dimensions so the element has an `innerText` which some people depend on in tests.
+    /* Add some dimensions so the element has an `innerText` which some people depend on in tests.*/
     min-width: 1px;
     min-height: 1px;
   }
 
-  // Used when disabling global scrolling.
+  /* Used when disabling global scrolling.*/
   .cdk-global-scrollblock {
     position: fixed;
 
+    /*
     // Necessary for the content not to lose its width. Note that we're using 100%, instead of
     // 100vw, because 100vw includes the width plus the scrollbar, whereas 100% is the width
-    // that the element had before we made it `fixed`.
+    // that the element had before we made it `fixed`.*/
+
     width: 100%;
 
+    /*
     // Note: this will always add a scrollbar to whatever element it is on, which can
     // potentially result in double scrollbars. It shouldn't be an issue, because we won't
-    // block scrolling on a page that doesn't have a scrollbar in the first place.
+    // block scrolling on a page that doesn't have a scrollbar in the first place.*/
     overflow-y: scroll;
   }
 }
@@ -154,33 +168,36 @@ $backdrop-animation-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1) !default;
     position: absolute;
     width: 1px;
 
-    // Avoid browsers rendering the focus ring in some cases.
+    /* Avoid browsers rendering the focus ring in some cases.*/
     outline: 0;
 
-    // Avoid some cases where the browser will still render the native controls (see #9049).
+    /* Avoid some cases where the browser will still render the native controls (see #9049).*/
     -webkit-appearance: none;
     -moz-appearance: none;
   }
 }
 
+/*
 // Applies styles for users in high contrast mode. Note that this only applies
 // to Microsoft browsers. Chrome can be included by checking for the `html[hc]`
 // attribute, however Chrome handles high contrast differently.
 //
 // @param target Which kind of high contrast setting to target. Defaults to `active`, can be
 //    `white-on-black` or `black-on-white`.
+*/
 @mixin cdk-high-contrast($target: active) {
   @media (-ms-high-contrast: $target) {
     @content;
   }
 }
 
-// Core styles that enable monitoring autofill state of text fields.
+/* Core styles that enable monitoring autofill state of text fields.*/
 @mixin cdk-text-field {
+  /*
   // Keyframes that apply no styles, but allow us to monitor when an text field becomes autofilled
-  // by watching for the animation events that are fired when they start. Note: the /*!*/ comment is
-  // needed to prevent LibSass from stripping the keyframes out.
-  // Based on: https://medium.com/@brunn/detecting-autofilled-fields-in-javascript-aed598d25da7
+  // by watching for the animation events that are fired when they start. Note: the /*!*/ /*comment is*/
+  /* needed to prevent LibSass from stripping the keyframes out.
+  // Based on: https://medium.com/@brunn/detecting-autofilled-fields-in-javascript-aed598d25da7*/
   @keyframes cdk-text-field-autofill-start {/*!*/}
   @keyframes cdk-text-field-autofill-end {/*!*/}
 
@@ -192,31 +209,34 @@ $backdrop-animation-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1) !default;
     animation-name: cdk-text-field-autofill-end;
   }
 
+  /*
   // Remove the resize handle on autosizing textareas, because whatever height
-  // the user resized to will be overwritten once they start typing again.
+  // the user resized to will be overwritten once they start typing again.*/
   textarea.cdk-textarea-autosize {
     resize: none;
   }
 
+  /*
   // This class is temporarily applied to the textarea when it is being measured. It is immediately
   // removed when measuring is complete. We use `!important` rules here to make sure user-specified
-  // rules do not interfere with the measurement.
+  // rules do not interfere with the measurement.*/
   textarea.cdk-textarea-autosize-measuring {
     height: auto !important;
     overflow: hidden !important;
-    // Having 2px top and bottom padding seems to fix a bug where Chrome gets an incorrect
-    // measurement. We just have to account for it later and subtract it off the final result.
+    /*// Having 2px top and bottom padding seems to fix a bug where Chrome gets an incorrect
+    // measurement. We just have to account for it later and subtract it off the final result.*/
     padding: 2px 0 !important;
     box-sizing: content-box !important;
   }
 }
 
-// Used to generate UIDs for keyframes used to change the text field autofill styles.
+/* Used to generate UIDs for keyframes used to change the text field autofill styles.*/
 $cdk-text-field-autofill-color-frame-count: 0;
 
+/*
 // Mixin used to apply custom background and foreground colors to an autofilled text field.
 // Based on: https://stackoverflow.com/questions/2781549/
-// removing-input-background-colour-for-chrome-autocomplete#answer-37432260
+// removing-input-background-colour-for-chrome-autocomplete#answer-37432260*/
 @mixin cdk-text-field-autofill-color($background, $foreground:'') {
   @keyframes cdk-text-field-autofill-color-#{$cdk-text-field-autofill-color-frame-count} {
     to {
@@ -239,31 +259,32 @@ $cdk-text-field-autofill-color-frame-count: 0;
       $cdk-text-field-autofill-color-frame-count + 1 !global;
 }
 
-
+/*
 // Core styles that can be used to apply material design treatments to any element.
 // Media queries
-// TODO(josephperrott): Change $mat-xsmall and $mat-small usages to rely on BreakpointObserver,
+// TODO(josephperrott): Change $mat-xsmall and $mat-small usages to rely on BreakpointObserver,*/
 $mat-xsmall: 'max-width: 599px';
 $mat-small: 'max-width: 959px';
 
+/*
 // TODO: Revisit all z-indices before beta
 // z-index master list
-
+*/
 $z-index-fab: 20 !default;
 $z-index-drawer: 100 !default;
 
-// Global constants
+/* Global constants*/
 $pi: 3.14159265;
 
-// Padding between input toggles and their labels
+/* Padding between input toggles and their labels*/
 $mat-toggle-padding: 8px !default;
-// Width and height of input toggles
+/* Width and height of input toggles*/
 $mat-toggle-size: 20px !default;
 
-// Easing Curves
+/* Easing Curves
 // TODO(jelbourn): all of these need to be revisited
 
-// The default animation curves used by material design.
+// The default animation curves used by material design.*/
 $mat-linear-out-slow-in-timing-function: cubic-bezier(0, 0, 0.2, 0.1) !default;
 $mat-fast-out-slow-in-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !default;
 $mat-fast-out-linear-in-timing-function: cubic-bezier(0.4, 0, 1, 1) !default;
@@ -287,7 +308,7 @@ $swift-linear-timing-function: linear !default;
 $swift-linear: all $swift-linear-duration $swift-linear-timing-function !default;
 
 
-
+/*
 // A collection of mixins and CSS classes that can be used to apply elevation to a material
 // element.
 // See: https://material.io/design/environment/elevation.html
@@ -317,7 +338,7 @@ $swift-linear: all $swift-linear-duration $swift-linear-timing-function !default
 // Maps for the different shadow sets and their values within each z-space. These values were
 // created by taking a few reference shadow sets created by Google's Designers and interpolating
 // all of the values between them.
-
+*/
 @function _get-umbra-map($color, $opacity) {
   $shadow-color: if(type-of($color) == color, rgba($color, $opacity * 0.2), $color);
 
@@ -414,23 +435,24 @@ $swift-linear: all $swift-linear-duration $swift-linear-timing-function !default
   );
 }
 
-// The default duration value for elevation transitions.
+/* The default duration value for elevation transitions.*/
 $mat-elevation-transition-duration: 280ms !default;
 
-// The default easing value for elevation transitions.
+/* The default easing value for elevation transitions.*/
 $mat-elevation-transition-timing-function: $mat-fast-out-slow-in-timing-function;
 
-// The default color for elevation shadows.
+/* The default color for elevation shadows.*/
 $mat-elevation-color: black !default;
 
-// The default opacity scaling value for elevation shadows.
+/* The default opacity scaling value for elevation shadows.*/
 $mat-elevation-opacity: 1 !default;
 
-// Prefix for elevation-related selectors.
+/* Prefix for elevation-related selectors.*/
 $_mat-elevation-prefix: 'mat-elevation-z';
 
+/*
 // Applies the correct css rules to an element to give it the elevation specified by $zValue.
-// The $zValue must be between 0 and 24.
+// The $zValue must be between 0 and 24.*/
 @mixin mat-elevation($zValue, $color: $mat-elevation-color, $opacity: $mat-elevation-opacity) {
   @if type-of($zValue) != number or not unitless($zValue) {
     @error '$zValue must be a unitless number';
@@ -452,8 +474,9 @@ $_mat-elevation-prefix: 'mat-elevation-z';
   @include mat-elevation($zValue, $elevation-color-or-default, $opacity);
 }
 
+/*
 // Applies the elevation to an element in a manner that allows
-// consumers to override it via the Material elevation classes.
+// consumers to override it via the Material elevation classes.*/
 @mixin mat-overridable-elevation(
     $zValue,
     $color: $mat-elevation-color,
@@ -471,31 +494,34 @@ $_mat-elevation-prefix: 'mat-elevation-z';
   @include mat-overridable-elevation($zValue, $elevation-color-or-default, $opacity);
 }
 
+/*
 // Returns a string that can be used as the value for a transition property for elevation.
 // Calling this function directly is useful in situations where a component needs to transition
 // more than one property.
 //
 // .foo {
 //   transition: mat-elevation-transition-property-value(), opacity 100ms ease;
-// }
+// }*/
 @function mat-elevation-transition-property-value(
     $duration: $mat-elevation-transition-duration,
     $easing: $mat-elevation-transition-timing-function) {
   @return box-shadow #{$duration} #{$easing};
 }
 
+/*
 // Applies the correct css rules needed to have an element transition between elevations.
 // This mixin should be applied to elements whose elevation values will change depending on their
 // context (e.g. when active or disabled).
 //
 // NOTE(traviskaufman): Both this mixin and the above function use default parameters so they can
-// be used in the same way by clients.
+// be used in the same way by clients.*/
 @mixin mat-elevation-transition(
     $duration: $mat-elevation-transition-duration,
     $easing: $mat-elevation-transition-timing-function) {
   transition: mat-elevation-transition-property-value($duration, $easing);
 }
 
+/*
 // Color palettes from the Material Design spec.
 // See https://material.io/design/color/
 //
@@ -506,21 +532,23 @@ $_mat-elevation-prefix: 'mat-elevation-z';
 
 // @deprecated renamed to $dark-primary-text.
 // @breaking-change 8.0.0
+*/
 $black-87-opacity: rgba(black, 0.87);
+/*
 // @deprecated renamed to $light-primary-text.
-// @breaking-change 8.0.0
+// @breaking-change 8.0.0*/
 $white-87-opacity: rgba(white, 0.87);
-// @deprecated use $dark-[secondary-text,disabled-text,dividers,focused] instead.
-// @breaking-change 8.0.0
+/* @deprecated use $dark-[secondary-text,disabled-text,dividers,focused] instead.
+// @breaking-change 8.0.0*/
 $black-12-opacity: rgba(black, 0.12);
-// @deprecated use $light-[secondary-text,disabled-text,dividers,focused] instead.
-// @breaking-change 8.0.0
+/* @deprecated use $light-[secondary-text,disabled-text,dividers,focused] instead.
+// @breaking-change 8.0.0*/
 $white-12-opacity: rgba(white, 0.12);
-// @deprecated use $dark-[secondary-text,disabled-text,dividers,focused] instead.
-// @breaking-change 8.0.0
+/* @deprecated use $dark-[secondary-text,disabled-text,dividers,focused] instead.
+// @breaking-change 8.0.0*/
 $black-6-opacity: rgba(black, 0.06);
-// @deprecated use $light-[secondary-text,disabled-text,dividers,focused] instead.
-// @breaking-change 8.0.0
+/* @deprecated use $light-[secondary-text,disabled-text,dividers,focused] instead.
+// @breaking-change 8.0.0*/
 $white-6-opacity: rgba(white, 0.06);
 
 $dark-primary-text: rgba(black, 0.87);
@@ -1160,7 +1188,7 @@ $mat-grey: (
   )
 );
 
-// Alias for alternate spelling.
+/* Alias for alternate spelling.*/
 $mat-gray: $mat-grey;
 
 $mat-blue-grey: (
@@ -1196,11 +1224,11 @@ $mat-blue-grey: (
   )
 );
 
-// Alias for alternate spelling.
+/* Alias for alternate spelling.*/
 $mat-blue-gray: $mat-blue-grey;
 
-////////////////////////////
-// Custom Palletes
+/*////////////////////////////*/
+/* Custom Palletes*/
 
 $mat-custom-primary: (
   50: #EBE0FC,
@@ -1432,12 +1460,12 @@ $mat-custom-error: (
     )
 );
 
-// Background palette for light themes.
+/* Background palette for light themes.*/
 $mat-light-theme-background: (
   status-bar: map_get($mat-grey, 300),
   app-bar:    map_get($mat-grey, 100),
   background: map_get($mat-grey, 50),
-  hover:      rgba(black, 0.04), // TODO(kara): check style with Material Design UX
+  hover:      rgba(black, 0.04), /* TODO(kara): check style with Material Design UX*/
   card:       white,
   dialog:     white,
   disabled-button: rgba(black, 0.12),
@@ -1450,12 +1478,12 @@ $mat-light-theme-background: (
   disabled-list-option: map_get($mat-grey, 200),
 );
 
-// Background palette for dark themes.
+/* Background palette for dark themes.*/
 $mat-dark-theme-background: (
   status-bar: black,
   app-bar:    map_get($mat-grey, 900),
   background: #303030,
-  hover:      rgba(white, 0.04), // TODO(kara): check style with Material Design UX
+  hover:      rgba(white, 0.04), /* TODO(kara): check style with Material Design UX*/
   card:       map_get($mat-grey, 800),
   dialog:     map_get($mat-grey, 800),
   disabled-button: rgba(white, 0.12),
@@ -1468,12 +1496,12 @@ $mat-dark-theme-background: (
   disabled-list-option: black,
 );
 
-// Background palette for custom themes.
+/* Background palette for custom themes.*/
 $mat-custom-theme-background: (
   status-bar: map_get($mat-grey, 300),
   app-bar:    map_get($mat-grey, 100),
   background: map_get($mat-grey, 50),
-  hover:      rgba(black, 0.04), // TODO(kara): check style with Material Design UX
+  hover:      rgba(black, 0.04), /* TODO(kara): check style with Material Design UX*/
   card:       white,
   dialog:     white,
   disabled-button: rgba(black, 0.12),
@@ -1486,7 +1514,7 @@ $mat-custom-theme-background: (
   disabled-list-option: map_get($mat-grey, 200),
 );
 
-// Foreground palette for light themes.
+/* Foreground palette for light themes.*/
 $mat-light-theme-foreground: (
   base:              black,
   divider:           $dark-dividers,
@@ -1505,7 +1533,7 @@ $mat-light-theme-foreground: (
   slider-off-active: rgba(black, 0.38),
 );
 
-// Foreground palette for dark themes.
+/* Foreground palette for dark themes.*/
 $mat-dark-theme-foreground: (
   base:              white,
   divider:           $light-dividers,
@@ -1523,7 +1551,7 @@ $mat-dark-theme-foreground: (
   slider-off:        rgba(white, 0.3),
   slider-off-active: rgba(white, 0.3),
 );
-// Foreground palette for light themes.
+/* Foreground palette for light themes.*/
 $mat-custom-theme-foreground: (
   base:              black,
   divider:           $dark-dividers,
@@ -1560,19 +1588,23 @@ $mat-tabs-theme-foreground: (
   slider-off-active: rgba(black, 0.38),
 );
 
+/*
 // For a given hue in a palette, return the contrast color from the map of contrast palettes.
 // @param $color-map
 // @param $hue
+*/
 @function mat-contrast($palette, $hue) {
   @return map-get(map-get($palette, contrast), $hue);
 }
 
 
+/*
 // Creates a map of hues to colors for a theme. This is used to define a theme palette in terms
 // of the Material Design hues.
 // @param $color-map
 // @param $primary
 // @param $lighter
+*/
 @function mat-palette($base-palette, $default: 500, $lighter: 100, $darker: 700, $text: $default) {
   $result: map_merge($base-palette, (
     default: map-get($base-palette, $default),
@@ -1585,7 +1617,7 @@ $mat-tabs-theme-foreground: (
     darker-contrast: mat-contrast($base-palette, $darker)
   ));
 
-  // For each hue in the palette, add a "-contrast" color to the map.
+  /* For each hue in the palette, add a "-contrast" color to the map.*/
   @each $hue, $color in $base-palette {
     $result: map_merge($result, (
       '#{$hue}-contrast': mat-contrast($base-palette, $hue)
@@ -1595,7 +1627,7 @@ $mat-tabs-theme-foreground: (
   @return $result;
 }
 
-
+/*
 // Gets a color from a theme palette (the output of mat-palette).
 // The hue can be one of the standard values (500, A400, etc.), one of the three preconfigured
 // hues (default, lighter, darker), or any of the aforementioned prefixed with "-contrast".
@@ -1604,9 +1636,11 @@ $mat-tabs-theme-foreground: (
 // @param $hue The hue from the palette to use. If this is a value between 0 and 1, it will
 //     be treated as opacity.
 // @param $opacity The alpha channel value for the color.
+*/
 @function mat-color($palette, $hue: default, $opacity: null) {
-  // If hueKey is a number between zero and one, then it actually contains an
+  /* If hueKey is a number between zero and one, then it actually contains an
   // opacity value, so recall this function with the default hue and that given opacity.
+  */
   @if type-of($hue) == number and $hue >= 0 and $hue <= 1 {
     @return mat-color($palette, default, $hue);
   }
@@ -1614,9 +1648,11 @@ $mat-tabs-theme-foreground: (
   $color: map-get($palette, $hue);
 
   @if (type-of($color) != color) {
+    /*
     // If the $color resolved to something different from a color (e.g. a CSS variable),
     // we can't apply the opacity anyway so we return the value as is, otherwise Sass can
     // throw an error or output something invalid.
+    */
     @return $color;
   }
 
@@ -1624,7 +1660,7 @@ $mat-tabs-theme-foreground: (
 }
 
 
-// Creates a container object for a light theme to be given to individual component theme mixins.
+/* Creates a container object for a light theme to be given to individual component theme mixins.*/
 @function mat-light-theme($primary, $accent, $warn: mat-palette($mat-red)) {
   @return (
     primary: $primary,
@@ -1637,7 +1673,7 @@ $mat-tabs-theme-foreground: (
 }
 
 
-// Creates a container object for a dark theme to be given to individual component theme mixins.
+/* Creates a container object for a dark theme to be given to individual component theme mixins.*/
 @function mat-dark-theme($primary, $accent, $warn: mat-palette($mat-red)) {
   @return (
     primary: $primary,
@@ -1649,7 +1685,7 @@ $mat-tabs-theme-foreground: (
   );
 }
 
-// Creates a container object for a custom theme to be given to individual component theme mixins.
+/* Creates a container object for a custom theme to be given to individual component theme mixins.*/
 
 @function mat-custom-theme($primary, $accent, $warn: mat-palette($mat-red), $success: mat-palette($mat-green), $error: mat-palette($mat-pink)) {
   @return (
@@ -1664,19 +1700,20 @@ $mat-tabs-theme-foreground: (
   );
 }
 
-
-
 $mat-ripple-color-opacity: 0.1;
 
 @mixin mat-ripple() {
 
+  /*
   // The host element of an mat-ripple directive should always have a position of "absolute" or
   // "relative" so that the ripples inside are correctly positioned relatively to the container.
+  */
   .mat-ripple {
     overflow: hidden;
-
+    /*
     // By default, every ripple container should have position: relative in favor of creating an
     // easy API for developers using the MatRipple directive.
+    */
     position: relative;
   }
 
@@ -1692,7 +1729,7 @@ $mat-ripple-color-opacity: 0.1;
     transition: opacity, transform 0ms cubic-bezier(0, 0, 0.2, 1);
     transform: scale(0);
 
-    // In high contrast mode the ripple is opaque, causing it to obstruct the content.
+    /* In high contrast mode the ripple is opaque, causing it to obstruct the content.*/
     @include cdk-high-contrast {
       display: none;
     }
@@ -1705,8 +1742,10 @@ $mat-ripple-color-opacity: 0.1;
   $foreground-base: map_get($foreground, base);
 
   .mat-ripple-element {
+    /*
     // If the ripple color is resolves to a color *type*, we can use it directly, otherwise
     // (e.g. it resolves to a CSS variable) we fall back to using the color and setting an opacity.
+    */
     @if (type-of($foreground-base) == color) {
       background-color: rgba($foreground-base, $mat-ripple-color-opacity);
     }
@@ -1719,32 +1758,32 @@ $mat-ripple-color-opacity: 0.1;
 
 
 
-// Utility for fetching a nested value from a typography config.
+/* Utility for fetching a nested value from a typography config.*/
 @function _mat-get-type-value($config, $level, $name) {
   @return map-get(map-get($config, $level), $name);
 }
 
-// Gets the font size for a level inside a typography config.
+/* Gets the font size for a level inside a typography config.*/
 @function mat-font-size($config, $level) {
   @return _mat-get-type-value($config, $level, font-size);
 }
 
-// Gets the line height for a level inside a typography config.
+/* Gets the line height for a level inside a typography config.*/
 @function mat-line-height($config, $level) {
   @return _mat-get-type-value($config, $level, line-height);
 }
 
-// Gets the font weight for a level inside a typography config.
+/* Gets the font weight for a level inside a typography config.*/
 @function mat-font-weight($config, $level) {
   @return _mat-get-type-value($config, $level, font-weight);
 }
 
-// Gets the letter spacing for a level inside a typography config.
+/* Gets the letter spacing for a level inside a typography config.*/
 @function mat-letter-spacing($config, $level) {
   @return _mat-get-type-value($config, $level, letter-spacing);
 }
 
-// Gets the font-family from a typography config and removes the quotes around it.
+/* Gets the font-family from a typography config and removes the quotes around it.*/
 @function mat-font-family($config, $level: null) {
   $font-family: map-get($config, font-family);
 
@@ -1752,15 +1791,18 @@ $mat-ripple-color-opacity: 0.1;
     $font-family: _mat-get-type-value($config, $level, font-family);
   }
 
-  // Guard against unquoting non-string values, because it's deprecated.
+  /* Guard against unquoting non-string values, because it's deprecated.*/
   @return if(type-of($font-family) == string, unquote($font-family), $font-family);
 }
 
+/*
 // Outputs the shorthand `font` CSS property, based on a set of typography values. Falls back to
 // the individual properties if a value that isn't allowed in the shorthand is passed in.
+*/
 @mixin mat-typography-font-shorthand($font-size, $font-weight, $line-height, $font-family) {
-  // If any of the values are set to `inherit`, we can't use the shorthand
+  /* If any of the values are set to `inherit`, we can't use the shorthand
   // so we fall back to passing in the individual properties.
+  */
   @if ($font-size == inherit or
        $font-weight == inherit or
        $line-height == inherit or
@@ -1776,14 +1818,14 @@ $mat-ripple-color-opacity: 0.1;
     font-family: $font-family;
   }
   @else {
-    // Otherwise use the shorthand `font`, because it's the least amount of bytes. Note
+    /* Otherwise use the shorthand `font`, because it's the least amount of bytes. Note
     // that we need to use interpolation for `font-size/line-height` in order to prevent
-    // Sass from dividing the two values.
+    // Sass from dividing the two values.*/
     font: $font-weight #{$font-size}/#{$line-height} $font-family;
   }
 }
 
-// Converts a typography level into CSS styles.
+/* Converts a typography level into CSS styles.*/
 @mixin mat-typography-level-to-styles($config, $level) {
   $font-size: mat-font-size($config, $level);
   $font-weight: mat-font-weight($config, $level);
@@ -1810,7 +1852,7 @@ $mat-ripple-color-opacity: 0.1;
       background: mat-color($background, hover);
     }
 
-    // In multiple mode there is a checkbox to show that the option is selected.
+    /* In multiple mode there is a checkbox to show that the option is selected.*/
     &.mat-selected:not(.mat-option-multiple):not(.mat-option-disabled) {
       background: mat-color($background, hover);
     }
@@ -1847,10 +1889,6 @@ $mat-ripple-color-opacity: 0.1;
   }
 }
 
-
-
-
-
 @mixin mat-optgroup-theme($theme) {
   $foreground: map-get($theme, foreground);
 
@@ -1869,8 +1907,6 @@ $mat-ripple-color-opacity: 0.1;
   }
 }
 
-
-
 @mixin mat-pseudo-checkbox-theme($theme) {
   $is-dark-theme: map-get($theme, is-dark);
   $primary: map-get($theme, primary);
@@ -1878,9 +1914,11 @@ $mat-ripple-color-opacity: 0.1;
   $warn: map-get($theme, warn);
   $background: map-get($theme, background);
 
+  /*
   // NOTE(traviskaufman): While the spec calls for translucent blacks/whites for disabled colors,
   // this does not work well with elements layered on top of one another. To get around this we
   // blend the colors together based on the base color and the theme background.
+  */
   $white-30pct-opacity-on-dark: #686868;
   $black-26pct-opacity-on-light: #b0b0b0;
   $disabled-color: if($is-dark-theme, $white-30pct-opacity-on-dark, $black-26pct-opacity-on-light);
@@ -1898,9 +1936,11 @@ $mat-ripple-color-opacity: 0.1;
     color: $disabled-color;
   }
 
+  /*
   // Default to the accent color. Note that the pseudo checkboxes are meant to inherit the
   // theme from their parent, rather than implementing their own theming, which is why we
   // don't attach to the `mat-*` classes.
+  */
   .mat-pseudo-checkbox-checked,
   .mat-pseudo-checkbox-indeterminate,
   .mat-accent .mat-pseudo-checkbox-checked,
@@ -1928,7 +1968,7 @@ $mat-ripple-color-opacity: 0.1;
 
 
 
-// Represents a typography level from the Material design spec.
+/* Represents a typography level from the Material design spec.*/
 @function mat-typography-level(
   $font-size,
   $line-height: $font-size,
@@ -1945,10 +1985,11 @@ $mat-ripple-color-opacity: 0.1;
   );
 }
 
-// Represents a collection of typography levels.
+/* Represents a collection of typography levels.
 // Defaults come from https://material.io/guidelines/style/typography.html
 // Note: The spec doesn't mention letter spacing. The values here come from
 // eyeballing it until it looked exactly like the spec examples.
+*/
 @function mat-typography-config(
   $font-family:   'Open Sans',
   $display-4:     mat-typography-level(112px, 112px, 300, $letter-spacing: -0.05em),
@@ -1963,11 +2004,11 @@ $mat-ripple-color-opacity: 0.1;
   $body-1:        mat-typography-level(14px, 20px, 400),
   $caption:       mat-typography-level(12px, 20px, 400),
   $button:        mat-typography-level(14px, 14px, 500),
-  // Line-height must be unit-less fraction of the font-size.
+  /* Line-height must be unit-less fraction of the font-size.*/
   $input:         mat-typography-level(inherit, 1.125, 400)
 ) {
 
-  // Declare an initial map with all of the levels.
+  /* Declare an initial map with all of the levels.*/
   $config: (
     display-4:      $display-4,
     display-3:      $display-3,
@@ -1984,8 +2025,10 @@ $mat-ripple-color-opacity: 0.1;
     input:          $input,
   );
 
+  /*
   // Loop through the levels and set the `font-family` of the ones that don't have one to the base.
   // Note that Sass can't modify maps in place, which means that we need to merge and re-assign.
+  */
   @each $key, $level in $config {
     @if map-get($level, font-family) == null {
       $new-level: map-merge($level, (font-family: $font-family));
@@ -1993,11 +2036,11 @@ $mat-ripple-color-opacity: 0.1;
     }
   }
 
-  // Add the base font family to the config.
+  /* Add the base font family to the config.*/
   @return map-merge($config, (font-family: $font-family));
 }
 
-// Adds the base typography styles, based on a config.
+/* Adds the base typography styles, based on a config.*/
 @mixin mat-base-typography($config, $selector: '.mat-typography') {
   .mat-h1, .mat-headline, #{$selector} h1 {
     @include mat-typography-level-to-styles($config, headline);
@@ -2019,12 +2062,14 @@ $mat-ripple-color-opacity: 0.1;
     margin: 0 0 16px;
   }
 
+  /*
   // Note: the spec doesn't have anything that would correspond to h5 and h6, but we add these for
   // consistency. The font sizes come from the Chrome user agent styles which have h5 at 0.83em
   // and h6 at 0.67em.
+  */
   .mat-h5, #{$selector} h5 {
     @include mat-typography-font-shorthand(
-       // calc is used here to support css variables
+       /* calc is used here to support css variables*/
       calc(#{mat-font-size($config, body-1)} * 0.83),
       mat-font-weight($config, body-1),
       mat-line-height($config, body-1),
@@ -2036,7 +2081,7 @@ $mat-ripple-color-opacity: 0.1;
 
   .mat-h6, #{$selector} h6 {
     @include mat-typography-font-shorthand(
-       // calc is used here to support css variables
+       /* calc is used here to support css variables*/
       calc(#{mat-font-size($config, body-1)} * 0.67),
       mat-font-weight($config, body-1),
       mat-line-height($config, body-1),
@@ -2083,9 +2128,6 @@ $mat-ripple-color-opacity: 0.1;
   }
 }
 
-
-
-
 @mixin mat-autocomplete-theme($theme) {
   $foreground: map-get($theme, foreground);
   $background: map-get($theme, background);
@@ -2095,11 +2137,13 @@ $mat-ripple-color-opacity: 0.1;
     background: mat-color($background, card);
     color: mat-color($foreground, text);
 
+    /*
     // Selected options in autocompletes should not be gray, but we
     // only want to override the background for selected options if
     // they are *not* in hover or focus state. This change has to be
     // made here because base option styles are shared between the
     // autocomplete and the select.
+    */
     .mat-option.mat-selected:not(.mat-active):not(:hover) {
       background: mat-color($background, card);
 
@@ -2112,22 +2156,18 @@ $mat-ripple-color-opacity: 0.1;
 }
 
 @mixin mat-autocomplete-typography($config) { }
-
+/*
 // This contains all of the styles for the badge
 // rather than just the color/theme because of
 // no style sheet support for directives.
-
-
-
-
-
+*/
 $mat-badge-font-size: 12px;
 $mat-badge-font-weight: 600;
 $mat-badge-default-size: 22px !default;
 $mat-badge-small-size: $mat-badge-default-size - 6;
 $mat-badge-large-size: $mat-badge-default-size + 6;
 
-// Mixin for building offset given different sizes
+/* Mixin for building offset given different sizes*/
 @mixin _mat-badge-size($size) {
   .mat-badge-content {
     width: $size;
@@ -2248,11 +2288,13 @@ $mat-badge-large-size: $mat-badge-default-size + 6;
       $app-background: mat-color($background, 'background');
       $badge-color: mat-color($foreground, disabled-button);
 
+      /*
       // The disabled color usually has some kind of opacity, but because the badge is overlayed
       // on top of something else, it won't look good if it's opaque. If it is a color *type*,
       // we convert it into a solid color by taking the opacity from the rgba value and using
       // the value to determine the percentage of the background to put into foreground when
       // mixing the colors together.
+      */
       @if (type-of($badge-color) == color and type-of($app-background) == color) {
         $badge-opacity: opacity($badge-color);
         background: mix($app-background, rgba($badge-color, 1), (1 - $badge-opacity) * 100%);
@@ -2283,10 +2325,12 @@ $mat-badge-large-size: $mat-badge-default-size + 6;
     transition: none;
   }
 
+  /*
   // The active class is added after the element is added
   // so it can animate scale to default
+  */
   .mat-badge-content.mat-badge-active {
-    // Scale to `none` instead of `1` to avoid blurry text in some browsers.
+    /* Scale to `none` instead of `1` to avoid blurry text in some browsers.*/
     transform: none;
   }
 
@@ -2309,7 +2353,7 @@ $mat-badge-large-size: $mat-badge-default-size + 6;
   }
 
   .mat-badge-small .mat-badge-content {
-    // Set the font size to 75% of the original.
+    /* Set the font size to 75% of the original.*/
     font-size: $mat-badge-font-size * 0.75;
   }
 
@@ -2317,10 +2361,6 @@ $mat-badge-large-size: $mat-badge-default-size + 6;
     font-size: $mat-badge-font-size * 2;
   }
 }
-
-
-
-
 
 @mixin mat-bottom-sheet-theme($theme) {
   $background: map-get($theme, background);
@@ -2339,13 +2379,9 @@ $mat-badge-large-size: $mat-badge-default-size + 6;
   }
 }
 
-
-
-
-
 $_mat-button-ripple-opacity: 0.1;
 
-// Applies a focus style to an mat-button element for each of the supported palettes.
+/* Applies a focus style to an mat-button element for each of the supported palettes.*/
 @mixin _mat-button-focus-overlay-color($theme) {
   $primary: map-get($theme, primary);
   $accent: map-get($theme, accent);
@@ -2368,9 +2404,11 @@ $_mat-button-ripple-opacity: 0.1;
   }
 }
 
+/*
 // Applies the background color for a ripple. If the value provided is not a Sass color,
 // we assume that we've been given a CSS variable. Since we can't perform alpha-blending
 // on a CSS variable, we instead add the opacity directly to the ripple element.
+*/
 @mixin _mat-button-ripple-background($palette, $hue, $opacity) {
   $background-color: mat-color($palette, $hue, $opacity);
   background-color: $background-color;
@@ -2397,7 +2435,7 @@ $_mat-button-ripple-opacity: 0.1;
   }
 }
 
-// Applies a property to an mat-button element for each of the supported palettes.
+/* Applies a property to an mat-button element for each of the supported palettes.*/
 @mixin _mat-button-theme-property($theme, $property, $hue) {
   $primary: map-get($theme, primary);
   $accent: map-get($theme, accent);
@@ -2431,19 +2469,23 @@ $_mat-button-ripple-opacity: 0.1;
   $foreground: map-get($theme, foreground);
 
   .mat-button, .mat-icon-button, .mat-stroked-button {
+    /*
     // Buttons without a background color should inherit the font color. This is necessary to
     // ensure that the button is readable on custom background colors. It's wrong to always assume
     // that those buttons are always placed inside of containers with the default background
     // color of the theme (e.g. themed toolbars).
+    */
     color: inherit;
     background: transparent;
 
     @include _mat-button-theme-property($theme, 'color', text);
     @include _mat-button-focus-overlay-color($theme);
 
+    /*
     // Setup the ripple color to be based on the text color. This ensures that the ripples
     // are matching with the current theme palette and are in contrast to the background color
     // (e.g in themed toolbars).
+    */
     .mat-ripple-element {
       opacity: $_mat-button-ripple-opacity;
       background-color: currentColor;
@@ -2454,14 +2496,16 @@ $_mat-button-ripple-opacity: 0.1;
     background: map_get($foreground, base);
   }
 
+  /*
   // Note: this needs a bit extra specificity, because we're not guaranteed the inclusion
   // order of the theme styles and the button reset may end up resetting this as well.
+  */
   .mat-stroked-button:not([disabled]) {
     border-color: mat-color($foreground, divider);
   }
 
   .mat-flat-button, .mat-raised-button, .mat-fab, .mat-mini-fab {
-    // Default font and background color when not using any color palette.
+    /* Default font and background color when not using any color palette.*/
     color: mat-color($foreground, text);
     background-color: mat-color($background, raised-button);
 
@@ -2509,11 +2553,6 @@ $_mat-button-ripple-opacity: 0.1;
     }
   }
 }
-
-
-
-
-
 
 @mixin mat-button-toggle-theme($theme) {
   $foreground: map-get($theme, foreground);
@@ -2598,12 +2637,6 @@ $_mat-button-ripple-opacity: 0.1;
   }
 }
 
-
-
-
-
-
-
 @mixin mat-card-theme($theme) {
   $background: map-get($theme, background);
   $foreground: map-get($theme, foreground);
@@ -2613,7 +2646,7 @@ $_mat-button-ripple-opacity: 0.1;
     background: mat-color($background, card);
     color: mat-color($foreground, text);
 
-    // Needs extra specificity to be able to override the elevation selectors.
+    /* Needs extra specificity to be able to override the elevation selectors.*/
     &.mat-card-flat {
       @include _mat-theme-overridable-elevation(0, $theme);
     }
@@ -2646,11 +2679,6 @@ $_mat-button-ripple-opacity: 0.1;
   }
 }
 
-
-
-
-
-
 @mixin mat-checkbox-theme($theme) {
   $is-dark-theme: map-get($theme, is-dark);
   $primary: map-get($theme, primary);
@@ -2660,12 +2688,14 @@ $_mat-button-ripple-opacity: 0.1;
   $foreground: map-get($theme, foreground);
 
 
-  // The color of the checkbox's checkmark / mixedmark.
+  /* The color of the checkbox's checkmark / mixedmark.*/
   $checkbox-mark-color: mat-color($background, background);
 
+  /*
   // NOTE(traviskaufman): While the spec calls for translucent blacks/whites for disabled colors,
   // this does not work well with elements layered on top of one another. To get around this we
   // blend the colors together based on the base color and the theme background.
+  */
   $white-30pct-opacity-on-dark: #686868;
   $black-26pct-opacity-on-light: #b0b0b0;
   $disabled-color: if($is-dark-theme, $white-30pct-opacity-on-dark, $black-26pct-opacity-on-light);
@@ -2679,13 +2709,17 @@ $_mat-button-ripple-opacity: 0.1;
   }
 
   .mat-checkbox-checkmark-path {
+    /*
     // !important is needed here because a stroke must be set as an
     // attribute on the SVG in order for line animation to work properly.
+    */
     stroke: $checkbox-mark-color !important;
 
     @include cdk-high-contrast(black-on-white) {
+      /*
       // Having the one above be !important ends up overriding the browser's automatic
       // color inversion so we need to re-invert it ourselves for black-on-white.
+      */
       stroke: #000 !important;
     }
   }
@@ -2731,17 +2765,21 @@ $_mat-button-ripple-opacity: 0.1;
     }
   }
 
+  /*
   // This one is moved down here so it can target both
   // the theme colors and the disabled state.
+  */
   @include cdk-high-contrast {
     .mat-checkbox-background {
-      // Needs to be removed because it hides the checkbox outline.
+      /* Needs to be removed because it hides the checkbox outline.*/
       background: none;
     }
   }
 
+  /*
   // Switch this to a solid color since we're using `opacity`
   // to control how opaque the ripple should be.
+  */
   .mat-checkbox .mat-ripple-element {
     background-color: map_get(map-get($theme, foreground), base);
   }
@@ -2767,16 +2805,11 @@ $_mat-button-ripple-opacity: 0.1;
     font-family: mat-font-family($config);
   }
 
-  // TODO(kara): Remove this style when fixing vertical baseline
+  /* TODO(kara): Remove this style when fixing vertical baseline*/
   .mat-checkbox-layout .mat-checkbox-label {
     line-height: mat-line-height($config, body-2);
   }
 }
-
-
-
-
-
 
 $mat-chip-remove-font-size: 18px;
 
@@ -2858,10 +2891,6 @@ $mat-chip-remove-font-size: 18px;
   }
 }
 
-
-
-
-
 @mixin mat-table-theme($theme) {
   $background: map-get($theme, background);
   $foreground: map-get($theme, foreground);
@@ -2906,12 +2935,6 @@ $mat-chip-remove-font-size: 18px;
   }
 }
 
-
-
-
-
-
-
 $mat-datepicker-selected-today-box-shadow-width: 1px;
 $mat-datepicker-selected-fade-amount: 0.6;
 $mat-datepicker-today-fade-amount: 0.2;
@@ -2931,8 +2954,8 @@ $mat-calendar-weekday-table-font-size: 11px !default;
       background-color: fade-out($background, $mat-datepicker-selected-fade-amount);
     }
     @else {
-      // If we couldn't resolve to background to a color (e.g. it's a CSS variable),
-      // fall back to fading the content out via `opacity`.
+      /*// If we couldn't resolve to background to a color (e.g. it's a CSS variable),
+      // fall back to fading the content out via `opacity`.*/
       opacity: $mat-datepicker-today-fade-amount;
     }
   }
@@ -2951,8 +2974,8 @@ $mat-calendar-weekday-table-font-size: 11px !default;
     border-top-color: mat-color($foreground, icon);
   }
 
-  // The prev/next buttons need a bit more specificity to
-  // avoid being overwritten by the .mat-icon-button.
+  /*// The prev/next buttons need a bit more specificity to
+  // avoid being overwritten by the .mat-icon-button.*/
   .mat-datepicker-toggle,
   .mat-datepicker-content .mat-calendar-next-button,
   .mat-datepicker-content .mat-calendar-previous-button {
@@ -2989,8 +3012,9 @@ $mat-calendar-weekday-table-font-size: 11px !default;
   }
 
   .mat-calendar-body-today:not(.mat-calendar-body-selected) {
+    /*
     // Note: though it's not text, the border is a hint about the fact that this is today's date,
-    // so we use the hint color.
+    // so we use the hint color.*/
     border-color: mat-color($foreground, hint-text);
   }
 
@@ -3001,10 +3025,12 @@ $mat-calendar-weekday-table-font-size: 11px !default;
       border-color: fade-out($color, $mat-datepicker-today-fade-amount);
     }
     @else {
+      /*
       // If the color didn't resolve to a color value, but something like a CSS variable, we can't
       // fade it out so we fall back to reducing the element opacity. Note that we don't use the
       // $mat-datepicker-today-fade-amount, because hint text usually has some opacity applied
       // to it already and we don't want them to stack on top of each other.
+      */
       opacity: 0.5;
     }
   }
@@ -3067,12 +3093,6 @@ $mat-calendar-weekday-table-font-size: 11px !default;
   }
 }
 
-
-
-
-
-
-
 @mixin mat-dialog-theme($theme) {
   $background: map-get($theme, background);
   $foreground: map-get($theme, foreground);
@@ -3089,11 +3109,6 @@ $mat-calendar-weekday-table-font-size: 11px !default;
     @include mat-typography-level-to-styles($config, title);
   }
 }
-
-
-
-
-
 
 @mixin mat-expansion-panel-theme($theme) {
   $background: map-get($theme, background);
@@ -3119,8 +3134,8 @@ $mat-calendar-weekday-table-font-size: 11px !default;
     }
   }
 
-  // Disable the hover on touch devices since it can appear like it is stuck. We can't use
-  // `@media (hover)` above, because the desktop support browser support isn't great.
+  /* Disable the hover on touch devices since it can appear like it is stuck. We can't use
+  // `@media (hover)` above, because the desktop support browser support isn't great.*/
   @media (hover: none) {
     .mat-expansion-panel:not(.mat-expanded):not([aria-disabled='true'])
       .mat-expansion-panel-header:hover {
@@ -3161,33 +3176,30 @@ $mat-calendar-weekday-table-font-size: 11px !default;
   }
 }
 
-
-
-
-// This mixin will ensure that lines that overflow the container will hide the overflow and
-// truncate neatly with an ellipsis.
+/* This mixin will ensure that lines that overflow the container will hide the overflow and
+// truncate neatly with an ellipsis.*/
 @mixin mat-truncate-line() {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-// Mixin to provide all mat-line styles, changing secondary font size based on whether the list
-// is in dense mode.
+/* Mixin to provide all mat-line styles, changing secondary font size based on whether the list
+// is in dense mode.*/
 @mixin mat-line-base($secondary-font-size) {
   .mat-line {
     @include mat-truncate-line();
     display: block;
     box-sizing: border-box;
 
-    // all lines but the top line should have smaller text
+    /* all lines but the top line should have smaller text*/
     &:nth-child(n+2) {
       font-size: $secondary-font-size;
     }
   }
 }
 
-// This mixin normalizes default element styles, e.g. font weight for heading text.
+/* This mixin normalizes default element styles, e.g. font weight for heading text.*/
 @mixin mat-normalize-text() {
   & > * {
     margin: 0;
@@ -3197,7 +3209,7 @@ $mat-calendar-weekday-table-font-size: 11px !default;
   }
 }
 
-// This mixin provides base styles for the wrapper around mat-line elements in a list.
+/* This mixin provides base styles for the wrapper around mat-line elements in a list.*/
 @mixin mat-line-wrapper-base() {
   @include mat-normalize-text();
 
@@ -3207,16 +3219,14 @@ $mat-calendar-weekday-table-font-size: 11px !default;
   box-sizing: border-box;
   overflow: hidden;
 
-  // Must remove wrapper when lines are empty or it takes up horizontal
-  // space and pushes other elements to the right.
+  /* Must remove wrapper when lines are empty or it takes up horizontal
+  // space and pushes other elements to the right.*/
   &:empty {
     display: none;
   }
 }
 
-
-
-// Include this empty mixin for consistency with the other components.
+/* Include this empty mixin for consistency with the other components.*/
 @mixin mat-grid-list-theme($theme) { }
 
 @mixin mat-grid-list-typography($config) {
@@ -3227,10 +3237,7 @@ $mat-calendar-weekday-table-font-size: 11px !default;
   }
 }
 
-
-
-
-// Include this empty mixin for consistency with the other components.
+/* Include this empty mixin for consistency with the other components.*/
 @mixin mat-icon-theme($theme) {
   $primary: map-get($theme, primary);
   $accent: map-get($theme, accent);
@@ -3255,22 +3262,22 @@ $mat-calendar-weekday-table-font-size: 11px !default;
 
 @mixin mat-icon-typography($config) { }
 
-
-
-
-
+/*
 // Renders a gradient for showing the dashed line when the input is disabled.
 // Unlike using a border, a gradient allows us to adjust the spacing of the dotted line
 // to match the Material Design spec.
+*/
 @mixin mat-control-disabled-underline($color) {
   background-image: linear-gradient(to right, $color 0%, $color 33%, transparent 0%);
   background-size: 4px 100%;
   background-repeat: repeat-x;
 }
 
+/*
 // Figures out the color of the placeholder for a form control.
 // Used primarily to prevent the various form controls from
 // becoming out of sync since these colors aren't in a palette.
+*/
 @function _mat-control-placeholder-color($theme) {
   $foreground: map-get($theme, foreground);
   $is-dark-theme: map-get($theme, is-dark);
@@ -3320,8 +3327,6 @@ $mat-calendar-weekday-table-font-size: 11px !default;
 }
 /* stylelint-enable */
 
-
-
 @mixin mat-input-theme($theme) {
   $primary: map-get($theme, primary);
   $accent: map-get($theme, accent);
@@ -3344,11 +3349,13 @@ $mat-calendar-weekday-table-font-size: 11px !default;
       color: _mat-control-placeholder-color($theme);
     }
 
+    /*
     // On dark themes we set the native `select` color to some shade of white,
     // however the color propagates to all of the `option` elements, which are
     // always on a white background inside the dropdown, causing them to blend in.
     // Since we can't change background of the dropdown, we need to explicitly
     // reset the color of the options to something dark.
+    */
     @if (map-get($theme, is-dark)) {
       option {
         color: $dark-primary-text;
@@ -3375,25 +3382,20 @@ $mat-calendar-weekday-table-font-size: 11px !default;
 }
 
 @mixin mat-input-typography($config) {
-  // The unit-less line-height from the font config.
+  /* The unit-less line-height from the font config.*/
   $line-height: mat-line-height($config, input);
 
-  // The amount of space between the top of the line and the top of the actual text
-  // (as a fraction of the font-size).
+  /* The amount of space between the top of the line and the top of the actual text
+  // (as a fraction of the font-size).*/
   $line-spacing: ($line-height - 1) / 2;
 
-  // <input> elements seem to have their height set slightly too large on Safari causing the text to
+  /* <input> elements seem to have their height set slightly too large on Safari causing the text to
   // be misaligned w.r.t. the placeholder. Adding this margin corrects it.
+  */
   input.mat-input-element {
     margin-top: -$line-spacing * 1em;
   }
 }
-
-
-
-
-
-
 
 @mixin mat-list-theme($theme) {
   $background: map-get($theme, background);
@@ -3437,7 +3439,7 @@ $mat-calendar-weekday-table-font-size: 11px !default;
     font-family: $font-family;
   }
 
-  // Default list
+  /* Default list*/
   .mat-list-base {
     .mat-list-item {
       font-size: mat-font-size($config, subheading-2);
@@ -3456,7 +3458,7 @@ $mat-calendar-weekday-table-font-size: 11px !default;
     }
   }
 
-  // Dense list
+  /* Dense list*/
   .mat-list-base[dense] {
     .mat-list-item {
       font-size: mat-font-size($config, caption);
@@ -3475,12 +3477,6 @@ $mat-calendar-weekday-table-font-size: 11px !default;
     }
   }
 }
-
-
-
-
-
-
 
 @mixin mat-menu-theme($theme) {
   $background: map-get($theme, background);
@@ -3526,11 +3522,6 @@ $mat-calendar-weekday-table-font-size: 11px !default;
     }
   }
 }
-
-
-
-
-
 
 @mixin mat-paginator-theme($theme) {
   $foreground: map-get($theme, foreground);
@@ -3628,11 +3619,6 @@ $pink: mat-palette($mat-custom-pink);
 
 @mixin mat-progress-bar-typography($config) { }
 
-
-
-
-
-
 @mixin mat-progress-spinner-theme($theme) {
   $primary: map-get($theme, primary);
   $accent: map-get($theme, accent);
@@ -3654,10 +3640,6 @@ $pink: mat-palette($mat-custom-pink);
 }
 
 @mixin mat-progress-spinner-typography($config) { }
-
-
-
-
 
 @mixin _mat-radio-color($palette) {
   &.mat-radio-checked .mat-radio-outer-circle {
@@ -3696,9 +3678,11 @@ $pink: mat-palette($mat-custom-pink);
       @include _mat-radio-color($warn);
     }
 
+    /*
     // This needs extra specificity, because the classes above are combined
     // (e.g. `.mat-radio-button.mat-accent`) which increases their specificity a lot.
     // TODO: consider making the selectors into descendants (`.mat-primary .mat-radio-button`).
+    */
     &.mat-radio-disabled {
       &.mat-radio-checked .mat-radio-outer-circle,
       .mat-radio-outer-circle {
@@ -3715,8 +3699,10 @@ $pink: mat-palette($mat-custom-pink);
       }
     }
 
+    /*
     // Switch this to a solid color since we're using `opacity`
     // to control how opaque the ripple should be.
+    */
     .mat-ripple-element {
       background-color: map_get($foreground, base);
     }
@@ -3728,13 +3714,6 @@ $pink: mat-palette($mat-custom-pink);
     font-family: mat-font-family($config);
   }
 }
-
-
-
-
-
-
-
 
 @mixin mat-select-theme($theme) {
   $foreground: map-get($theme, foreground);
@@ -3794,7 +3773,7 @@ $pink: mat-palette($mat-custom-pink);
 }
 
 @mixin mat-select-typography($config) {
-  // The unit-less line-height from the font config.
+  /* The unit-less line-height from the font config.*/
   $line-height: mat-line-height($config, input);
 
   .mat-select {
@@ -3805,11 +3784,6 @@ $pink: mat-palette($mat-custom-pink);
     height: $line-height * 1em;
   }
 }
-
-
-
-
-
 
 @mixin mat-sidenav-theme($theme) {
   $primary: map-get($theme, primary);
@@ -3837,8 +3811,10 @@ $pink: mat-palette($mat-custom-pink);
     }
 
     &:not(.mat-drawer-side) {
+      /*
       // The elevation of z-16 is noted in the design specifications.
       // See https://material.io/design/components/navigation-drawer.html
+      */
       @include _mat-theme-elevation(16, $theme);
     }
   }
@@ -3867,14 +3843,17 @@ $pink: mat-palette($mat-custom-pink);
     $backdrop-color: mat-color($background, card, $opacity);
 
     @if (type-of($backdrop-color) == color) {
+      /*
       // We use invert() here to have the darken the background color expected to be used. If the
       // background is light, we use a dark backdrop. If the background is dark,
       // we use a light backdrop.
+      */
       background-color: invert($backdrop-color);
     }
     @else {
-      // If we couldn't resolve the backdrop color to a color value, fall back to using
+      /* If we couldn't resolve the backdrop color to a color value, fall back to using
       // `opacity` to make it opaque since its end value could be a solid color.
+      */
       background-color: $backdrop-color;
       opacity: $opacity;
     }
@@ -3883,11 +3862,6 @@ $pink: mat-palette($mat-custom-pink);
 
 @mixin mat-sidenav-typography($config) { }
 
-
-
-
-
-
 @mixin _mat-slide-toggle-checked($palette, $thumb-checked-hue) {
   &.mat-checked {
     .mat-slide-toggle-thumb {
@@ -3895,14 +3869,14 @@ $pink: mat-palette($mat-custom-pink);
     }
 
     .mat-slide-toggle-bar {
-      // Opacity is determined from the specs for the selection controls.
-      // See: https://material.io/design/components/selection-controls.html#specs
+      /* Opacity is determined from the specs for the selection controls.
+      // See: https://material.io/design/components/selection-controls.html#specs*/
       background-color: mat-color($palette, $thumb-checked-hue, 0.54);
     }
 
     .mat-ripple-element {
-      // Set no opacity for the ripples because the ripple opacity will be adjusted dynamically
-      // based on the type of interaction with the slide-toggle (e.g. for hover, focus)
+      /* Set no opacity for the ripples because the ripple opacity will be adjusted dynamically
+      // based on the type of interaction with the slide-toggle (e.g. for hover, focus)*/
       background-color: mat-color($palette, $thumb-checked-hue);
     }
   }
@@ -3916,12 +3890,14 @@ $pink: mat-palette($mat-custom-pink);
   $background: map-get($theme, background);
   $foreground: map-get($theme, foreground);
 
+  /*
   // Color hues are based on the specs which briefly show the hues that are applied to a switch.
   // The 2018 specs no longer describe how dark switches should look like. Due to the lack of
   // information for dark themed switches, we partially keep the old behavior that is based on
   // the previous specifications. For the checked color we always use the `default` hue because
   // that follows MDC and also makes it easier for people to create a custom theme without needing
   // to specify each hue individually.
+  */
   $thumb-unchecked-hue: if($is-dark, 400, 50);
   $thumb-checked-hue: default;
 
@@ -3940,8 +3916,10 @@ $pink: mat-palette($mat-custom-pink);
     }
 
     &:not(.mat-checked) .mat-ripple-element {
+      /*
       // Set no opacity for the ripples because the ripple opacity will be adjusted dynamically
       // based on the type of interaction with the slide-toggle (e.g. for hover, focus)
+      */
       background-color: $ripple-unchecked-color;
     }
   }
@@ -3961,10 +3939,6 @@ $pink: mat-palette($mat-custom-pink);
     font-family: mat-font-family($config);
   }
 }
-
-
-
-
 
 @mixin _mat-slider-inner-content-theme($palette) {
   .mat-slider-track-fill,
@@ -4081,8 +4055,8 @@ $pink: mat-palette($mat-custom-pink);
   .mat-slider-horizontal .mat-slider-ticks {
     background-image: repeating-linear-gradient(to right, $mat-slider-tick-color,
         $mat-slider-tick-color $mat-slider-tick-size, transparent 0, transparent);
-    // Firefox doesn't draw the gradient correctly with 'to right'
-    // (see https://bugzilla.mozilla.org/show_bug.cgi?id=1314319).
+    /* Firefox doesn't draw the gradient correctly with 'to right'
+    // (see https://bugzilla.mozilla.org/show_bug.cgi?id=1314319).*/
     background-image: -moz-repeating-linear-gradient(0.0001deg, $mat-slider-tick-color,
         $mat-slider-tick-color $mat-slider-tick-size, transparent 0, transparent);
   }
@@ -4103,10 +4077,6 @@ $pink: mat-palette($mat-custom-pink);
   }
 }
 
-
-
-
-
 @mixin mat-stepper-theme($theme) {
   $foreground: map-get($theme, foreground);
   $background: map-get($theme, background);
@@ -4120,9 +4090,11 @@ $pink: mat-palette($mat-custom-pink);
       background-color: mat-color($background, hover);
     }
 
+    /*
     // On touch devices the :hover state will linger on the element after a tap.
     // Reset it via `@media` after the declaration, because the media query isn't
     // supported by all browsers yet.
+    */
     @media (hover: none) {
       &:hover {
         background: none;
@@ -4131,14 +4103,18 @@ $pink: mat-palette($mat-custom-pink);
 
     .mat-step-label,
     .mat-step-optional {
+      /*
       // TODO(josephperrott): Update to using a corrected disabled-text contrast
       // instead of secondary-text.
+      */
       color: mat-color($foreground, secondary-text);
     }
 
     .mat-step-icon {
+      /*
       // TODO(josephperrott): Update to using a corrected disabled-text contrast
       // instead of secondary-text.
+      */
       background-color: mat-color($foreground, secondary-text);
       color: mat-color($primary, default-contrast);
     }
@@ -4215,12 +4191,14 @@ $pink: mat-palette($mat-custom-pink);
     $table-background: mat-color($background, 'card');
     $text-color: mat-color($foreground, secondary-text);
 
+    /*
     // Because the arrow is made up of multiple elements that are stacked on top of each other,
     // we can't use the semi-trasparent color from the theme directly. If the value is a color
     // *type*, we convert it into a solid color by taking the opacity from the rgba value and
     // using the value to determine the percentage of the background to put into foreground
     // when mixing the colors together. Otherwise, if it resolves to something different
     // (e.g. it resolves to a CSS variable), we use the color directly.
+    */
     @if (type-of($table-background) == color and type-of($text-color) == color) {
       $text-opacity: opacity($text-color);
       color: mix($table-background, rgba($text-color, 1), (1 - $text-opacity) * 100%);
@@ -4233,16 +4211,12 @@ $pink: mat-palette($mat-custom-pink);
 
 @mixin mat-sort-typography($config) { }
 
-
-
-
-
 @mixin mat-tabs-theme($theme) {
   $primary: map-get($theme, primary);
   $accent: map-get($theme, accent);
   $warn: map-get($theme, warn);
   $background: map-get($theme, background);
-  $foreground: map-get($theme, foreground);//$mat-tabs-theme-foreground;
+  $foreground: map-get($theme, foreground);/*$mat-tabs-theme-foreground;*/
   $header-border: 2px solid mat-color($foreground, divider);
 
   .mat-tab-nav-bar,
@@ -4274,7 +4248,7 @@ $pink: mat-palette($mat-custom-pink);
     border-color: mat-color($foreground, disabled-text);
   }
 
-  // Remove header border when there is a background color
+  /* Remove header border when there is a background color*/
   .mat-tab-group[class*='mat-background-'] .mat-tab-header,
   .mat-tab-nav-bar[class*='mat-background-'] {
     border-bottom: none;
@@ -4289,12 +4263,12 @@ $pink: mat-palette($mat-custom-pink);
     );
 
     @each $name, $color in $theme-colors {
-      // Set the foreground color of the tabs
+      /* Set the foreground color of the tabs*/
       &.mat-#{$name} {
         @include _mat-tab-label-focus($color);
         @include _mat-ink-bar($color);
 
-        // Override ink bar when background color is the same
+        /* Override ink bar when background color is the same*/
         &.mat-background-#{$name} {
           @include _mat-ink-bar($color, default-contrast);
         }
@@ -4302,7 +4276,7 @@ $pink: mat-palette($mat-custom-pink);
     }
 
     @each $name, $color in $theme-colors {
-      // Set background color of the tabs and override focus color
+      /* Set background color of the tabs and override focus color*/
       &.mat-background-#{$name} {
         @include _mat-tab-label-focus($color);
         @include _mat-tabs-background($color);
@@ -4330,12 +4304,12 @@ $pink: mat-palette($mat-custom-pink);
 }
 
 @mixin _mat-tabs-background($background-color) {
-  // Set background color for the tab group
+  /* Set background color for the tab group*/
   .mat-tab-header, .mat-tab-links, .mat-tab-header-pagination {
     background-color: mat-color($background-color);
   }
 
-  // Set labels to contrast against background
+  /* Set labels to contrast against background*/
   .mat-tab-label, .mat-tab-link {
     color: mat-color($background-color, default-contrast);
 
@@ -4344,7 +4318,7 @@ $pink: mat-palette($mat-custom-pink);
     }
   }
 
-  // Set pagination chevrons to contrast background
+  /* Set pagination chevrons to contrast background*/
   .mat-tab-header-pagination-chevron {
     border-color: mat-color($background-color, default-contrast);
   }
@@ -4353,8 +4327,9 @@ $pink: mat-palette($mat-custom-pink);
     border-color: mat-color($background-color, default-contrast, 0.4);
   }
 
-  // Set ripples color to be the contrast color of the new background. Otherwise the ripple
+  /* Set ripples color to be the contrast color of the new background. Otherwise the ripple
   // color will be based on the app background color.
+  */
   .mat-ripple-element {
     background-color: mat-color($background-color, default-contrast, 0.12);
   }
@@ -4373,11 +4348,6 @@ $pink: mat-palette($mat-custom-pink);
     }
   }
 }
-
-
-
-
-
 
 @mixin _mat-toolbar-color($palette) {
   background: mat-color($palette);
@@ -4444,10 +4414,6 @@ $pink: mat-palette($mat-custom-pink);
   }
 }
 
-
-
-
-
 $mat-tooltip-target-height: 22px;
 $mat-tooltip-font-size: 10px;
 $mat-tooltip-vertical-padding: ($mat-tooltip-target-height - $mat-tooltip-font-size) / 2;
@@ -4478,17 +4444,13 @@ $mat-tooltip-handset-vertical-padding:
   }
 }
 
-
-
-
-
 @mixin mat-snack-bar-theme($theme) {
   $is-dark-theme: map-get($theme, is-dark);
   $accent: map-get($theme, accent);
 
   .mat-snack-bar-container {
-    // Use the primary text on the dark theme, even though the lighter one uses
-    // a secondary, because the contrast on the light primary text is poor.
+    /* Use the primary text on the dark theme, even though the lighter one uses
+    // a secondary, because the contrast on the light primary text is poor.*/
     color: if($is-dark-theme, $dark-primary-text, $light-secondary-text);
     background: if($is-dark-theme, map-get($mat-grey, 50), #323232);
 
@@ -4518,20 +4480,7 @@ $mat-tooltip-handset-vertical-padding:
   }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-// Theme styles that only apply to the fill appearance of the form-field.
+/* Theme styles that only apply to the fill appearance of the form-field.*/
 
 @mixin mat-form-field-fill-theme($theme) {
   $foreground: map-get($theme, foreground);
@@ -4567,13 +4516,16 @@ $mat-tooltip-handset-vertical-padding:
   }
 }
 
+
+/*
 // Used to make instances of the _mat-form-field-label-floating mixin negligibly different,
 // and prevent Google's CSS Optimizer from collapsing the declarations. This is needed because some
 // of the selectors contain pseudo-classes not recognized in all browsers. If a browser encounters
 // an unknown pseudo-class it will discard the entire rule set.
+*/
 $mat-form-field-fill-dedupe: 0;
 
-// Applies a floating label above the form field control itself.
+/* Applies a floating label above the form field control itself.*/
 @mixin _mat-form-field-fill-label-floating($font-scale, $infix-padding, $infix-margin-top) {
   transform: translateY(-$infix-margin-top - $infix-padding + $mat-form-field-fill-dedupe)
              scale($font-scale);
@@ -4583,17 +4535,17 @@ $mat-form-field-fill-dedupe: 0;
 }
 
 @mixin mat-form-field-fill-typography($config) {
-  // The unit-less line-height from the font config.
+  /* The unit-less line-height from the font config.*/
   $line-height: mat-line-height($config, input);
-  // The amount to scale the font for the floating label and subscript.
+  /* The amount to scale the font for the floating label and subscript.*/
   $subscript-font-scale: 0.75;
-  // The padding on top of the infix.
+  /* The padding on top of the infix.*/
   $infix-padding-top: 0.25em;
-  // The padding below the infix.
+  /* The padding below the infix.*/
   $infix-padding-bottom: 0.75em;
-  // The margin applied to the form-field-infix to reserve space for the floating label.
+  /* The margin applied to the form-field-infix to reserve space for the floating label.*/
   $infix-margin-top: 1em * $line-height * $subscript-font-scale;
-  // The amount we offset the label from the input text in the fill appearance.
+  /* The amount we offset the label from the input text in the fill appearance.*/
   $fill-appearance-label-offset: -0.5em;
 
   .mat-form-field-appearance-fill {
@@ -4614,8 +4566,9 @@ $mat-form-field-fill-dedupe: 0;
                 $infix-margin-top);
       }
 
-      // Server-side rendered matInput with a label attribute but label not shown
+      /* Server-side rendered matInput with a label attribute but label not shown
       // (used as a pure CSS stand-in for mat-form-field-should-float).
+      */
       .mat-input-server[label]:not(:label-shown) + .mat-form-field-label-wrapper
       .mat-form-field-label {
         @include _mat-form-field-fill-label-floating(
@@ -4626,13 +4579,7 @@ $mat-form-field-fill-dedupe: 0;
   }
 }
 
-
-
-
-
-
-
-// Theme styles that only apply to the legacy appearance of the form-field.
+/* Theme styles that only apply to the legacy appearance of the form-field.*/
 
 @mixin mat-form-field-legacy-theme($theme) {
   $foreground: map-get($theme, foreground);
@@ -4660,22 +4607,28 @@ $mat-form-field-fill-dedupe: 0;
   }
 }
 
+/*
 // Used to make instances of the _mat-form-field-label-floating mixin negligibly different,
 // and prevent Google's CSS Optimizer from collapsing the declarations. This is needed because some
 // of the selectors contain pseudo-classes not recognized in all browsers. If a browser encounters
 // an unknown pseudo-class it will discard the entire rule set.
+*/
 $mat-form-field-legacy-dedupe: 0;
 
-// Applies a floating label above the form field control itself.
+/* Applies a floating label above the form field control itself.*/
 @mixin _mat-form-field-legacy-label-floating($font-scale, $infix-padding, $infix-margin-top) {
+  /*
   // We use perspective to fix the text blurriness as described here:
   // http://www.useragentman.com/blog/2014/05/04/fixing-typography-inside-of-2-d-css-transforms/
   // This results in a small jitter after the label floats on Firefox, which the
   // translateZ fixes.
+  */
   transform: translateY(-$infix-margin-top - $infix-padding) scale($font-scale) perspective(100px)
   translateZ(0.001px + $mat-form-field-legacy-dedupe);
+  /*
   // The tricks above used to smooth out the animation on chrome and firefox actually make things
   // worse on IE, so we don't include them in the IE version.
+  */
   -ms-transform: translateY(-$infix-margin-top - $infix-padding + $mat-form-field-legacy-dedupe)
                   scale($font-scale);
 
@@ -4684,39 +4637,44 @@ $mat-form-field-legacy-dedupe: 0;
   $mat-form-field-legacy-dedupe: $mat-form-field-legacy-dedupe + 0.00001 !global;
 }
 
-// Same as mixin above, but omits the translateZ for printing purposes.
+/* Same as mixin above, but omits the translateZ for printing purposes.*/
 @mixin _mat-form-field-legacy-label-floating-print($font-scale, $infix-padding, $infix-margin-top) {
-  // This results in a small jitter after the label floats on Firefox, which the
-  // translateZ fixes.
+  /* This results in a small jitter after the label floats on Firefox, which the
+  // translateZ fixes.*/
   transform: translateY(-$infix-margin-top - $infix-padding + $mat-form-field-legacy-dedupe)
                   scale($font-scale);
-  // The tricks above used to smooth out the animation on chrome and firefox actually make things
-  // worse on IE, so we don't include them in the IE version.
+  /* The tricks above used to smooth out the animation on chrome and firefox actually make things
+  // worse on IE, so we don't include them in the IE version.*/
   $mat-form-field-legacy-dedupe: $mat-form-field-legacy-dedupe + 0.00001 !global;
 }
 
 @mixin mat-form-field-legacy-typography($config) {
-  // The unit-less line-height from the font config.
+  /* The unit-less line-height from the font config.*/
   $line-height: mat-line-height($config, input);
-  // The amount to scale the font for the floating label and subscript.
+  /* The amount to scale the font for the floating label and subscript.*/
   $subscript-font-scale: 0.75;
-  // The amount of space between the top of the line and the top of the actual text
-  // (as a fraction of the font-size).
+  /* The amount of space between the top of the line and the top of the actual text
+  // (as a fraction of the font-size).*/
   $line-spacing: ($line-height - 1) / 2;
-  // The padding on the infix. Mocks show half of the text size, but seem to measure from the edge
+  /* The padding on the infix. Mocks show half of the text size, but seem to measure from the edge
   // of the text itself, not the edge of the line; therefore we subtract off the line spacing.
+  */
   $infix-padding: 0.5em - $line-spacing;
-  // The margin applied to the form-field-infix to reserve space for the floating label.
+  /* The margin applied to the form-field-infix to reserve space for the floating label.*/
   $infix-margin-top: 1em * $line-height * $subscript-font-scale;
+  /*
   // The space between the bottom of the .mat-form-field-flex area and the subscript wrapper.
   // Mocks show half of the text size, but this margin is applied to an element with the subscript
   // text font size, so we need to divide by the scale factor to make it half of the original text
   // size. We again need to subtract off the line spacing since the mocks measure to the edge of the
   // text, not the  edge of the line.
+  */
   $subscript-margin-top: 0.5em / $subscript-font-scale - ($line-spacing * 2);
+  /*
   // The padding applied to the form-field-wrapper to reserve space for the subscript, since it's
   // absolutely positioned. This is a combination of the subscript's margin and line-height, but we
   // need to multiply by the subscript font scale factor since the wrapper has a larger font size.
+  */
   $wrapper-padding-bottom: ($subscript-margin-top + $line-height) * $subscript-font-scale;
 
   .mat-form-field-appearance-legacy {
@@ -4735,15 +4693,16 @@ $mat-form-field-legacy-dedupe: 0;
                 $subscript-font-scale, $infix-padding, $infix-margin-top);
       }
 
-      // @breaking-change 8.0.0 will rely on AutofillMonitor instead.
+      /* @breaking-change 8.0.0 will rely on AutofillMonitor instead.*/
       .mat-form-field-autofill-control:-webkit-autofill + .mat-form-field-label-wrapper
       .mat-form-field-label {
         @include _mat-form-field-legacy-label-floating(
                 $subscript-font-scale, $infix-padding, $infix-margin-top);
       }
 
-      // Server-side rendered matInput with a label attribute but label not shown
+      /* Server-side rendered matInput with a label attribute but label not shown
       // (used as a pure CSS stand-in for mat-form-field-should-float).
+      */
       .mat-input-server[label]:not(:label-shown) + .mat-form-field-label-wrapper
       .mat-form-field-label {
         @include _mat-form-field-legacy-label-floating(
@@ -4756,22 +4715,22 @@ $mat-form-field-legacy-dedupe: 0;
     }
 
     .mat-form-field-underline {
-      // We want the underline to start at the end of the content box, not the padding box,
-      // so we move it up by the padding amount.
+      /* We want the underline to start at the end of the content box, not the padding box,
+      // so we move it up by the padding amount.*/
       bottom: $wrapper-padding-bottom;
     }
 
     .mat-form-field-subscript-wrapper {
       margin-top: $subscript-margin-top;
 
-      // We want the subscript to start at the end of the content box, not the padding box,
-      // so we move it up by the padding amount (adjusted for the smaller font size);
+      /* We want the subscript to start at the end of the content box, not the padding box,
+      // so we move it up by the padding amount (adjusted for the smaller font size);*/
       top: calc(100% - #{$wrapper-padding-bottom / $subscript-font-scale});
     }
   }
 
-  // translateZ causes the label to not appear while printing, so we override it to not
-  // apply translateZ while printing
+  /* translateZ causes the label to not appear while printing, so we override it to not
+  // apply translateZ while printing*/
   @media print {
     .mat-form-field-appearance-legacy {
       &.mat-form-field-can-float {
@@ -4781,15 +4740,15 @@ $mat-form-field-legacy-dedupe: 0;
                   $subscript-font-scale, $infix-padding, $infix-margin-top);
         }
 
-        // @breaking-change 8.0.0 will rely on AutofillMonitor instead.
+        /* @breaking-change 8.0.0 will rely on AutofillMonitor instead.*/
         .mat-form-field-autofill-control:-webkit-autofill + .mat-form-field-label-wrapper
         .mat-form-field-label {
           @include _mat-form-field-legacy-label-floating-print(
                   $subscript-font-scale, $infix-padding, $infix-margin-top);
         }
 
-        // Server-side rendered matInput with a label attribute but label not shown
-        // (used as a pure CSS stand-in for mat-form-field-should-float).
+        /* Server-side rendered matInput with a label attribute but label not shown
+        // (used as a pure CSS stand-in for mat-form-field-should-float).*/
         .mat-input-server[label]:not(:label-shown) + .mat-form-field-label-wrapper
         .mat-form-field-label {
           @include _mat-form-field-legacy-label-floating-print(
@@ -4800,13 +4759,7 @@ $mat-form-field-legacy-dedupe: 0;
   }
 }
 
-
-
-
-
-
-
-// Theme styles that only apply to the outline appearance of the form-field.
+/* Theme styles that only apply to the outline appearance of the form-field.*/
 
 @mixin mat-form-field-outline-theme($theme) {
   $primary: map-get($theme, primary);
@@ -4846,7 +4799,7 @@ $mat-form-field-legacy-dedupe: 0;
       }
     }
 
-    // Class repeated so that rule is specific enough to override focused accent color case.
+    /* Class repeated so that rule is specific enough to override focused accent color case.*/
     &.mat-form-field-invalid.mat-form-field-invalid {
       .mat-form-field-outline-thick {
         color: $outline-color-warn;
@@ -4865,13 +4818,15 @@ $mat-form-field-legacy-dedupe: 0;
   }
 }
 
+/*
 // Used to make instances of the _mat-form-field-label-floating mixin negligibly different,
 // and prevent Google's CSS Optimizer from collapsing the declarations. This is needed because some
 // of the selectors contain pseudo-classes not recognized in all browsers. If a browser encounters
 // an unknown pseudo-class it will discard the entire rule set.
+*/
 $mat-form-field-outline-dedupe: 0;
 
-// Applies a floating label above the form field control itself.
+/* Applies a floating label above the form field control itself.*/
 @mixin _mat-form-field-outline-label-floating($font-scale, $infix-padding, $infix-margin-top) {
   transform: translateY(-$infix-margin-top - $infix-padding + $mat-form-field-outline-dedupe)
   scale($font-scale);
@@ -4881,24 +4836,26 @@ $mat-form-field-outline-dedupe: 0;
 }
 
 @mixin mat-form-field-outline-typography($config) {
-  // The unit-less line-height from the font config.
+  /* The unit-less line-height from the font config.*/
   $line-height: mat-line-height($config, input);
-  // The amount to scale the font for the floating label and subscript.
+  /* The amount to scale the font for the floating label and subscript.*/
   $subscript-font-scale: 0.75;
-  // The padding above and below the infix.
+  /* The padding above and below the infix.*/
   $infix-padding: 1em;
-  // The margin applied to the form-field-infix to reserve space for the floating label.
+  /* The margin applied to the form-field-infix to reserve space for the floating label.*/
   $infix-margin-top: 1em * $line-height * $subscript-font-scale;
-  // The space between the bottom of the .mat-form-field-flex area and the subscript wrapper.
+  /* The space between the bottom of the .mat-form-field-flex area and the subscript wrapper.
   // Mocks show half of the text size, but this margin is applied to an element with the subscript
   // text font size, so we need to divide by the scale factor to make it half of the original text
   // size.
+  */
   $subscript-margin-top: 0.5em / $subscript-font-scale;
-  // The padding applied to the form-field-wrapper to reserve space for the subscript, since it's
+  /* The padding applied to the form-field-wrapper to reserve space for the subscript, since it's
   // absolutely positioned. This is a combination of the subscript's margin and line-height, but we
   // need to multiply by the subscript font scale factor since the wrapper has a larger font size.
+  */
   $wrapper-padding-bottom: ($subscript-margin-top + $line-height) * $subscript-font-scale;
-  // The amount we offset the label from the input text in the outline appearance.
+  /* The amount we offset the label from the input text in the outline appearance.*/
   $outline-appearance-label-offset: -0.25em;
 
   .mat-form-field-appearance-outline {
@@ -4919,8 +4876,8 @@ $mat-form-field-outline-dedupe: 0;
                 $infix-margin-top);
       }
 
-      // Server-side rendered matInput with a label attribute but label not shown
-      // (used as a pure CSS stand-in for mat-form-field-should-float).
+      /* Server-side rendered matInput with a label attribute but label not shown
+      // (used as a pure CSS stand-in for mat-form-field-should-float).*/
       .mat-input-server[label]:not(:label-shown) + .mat-form-field-label-wrapper
       .mat-form-field-label {
         @include _mat-form-field-outline-label-floating(
@@ -4931,13 +4888,7 @@ $mat-form-field-outline-dedupe: 0;
   }
 }
 
-
-
-
-
-
-
-// Theme styles that only apply to the standard appearance of the form-field.
+/* Theme styles that only apply to the standard appearance of the form-field.*/
 
 @mixin mat-form-field-standard-theme($theme) {
   $foreground: map-get($theme, foreground);
@@ -4959,7 +4910,7 @@ $mat-form-field-outline-dedupe: 0;
 @mixin mat-form-field-standard-typography($config) {}
 
 
-// Theme styles that apply to all appearances of the form-field.
+/* Theme styles that apply to all appearances of the form-field.*/
 @mixin mat-form-field-theme($theme) {
   $primary: map-get($theme, primary);
   $accent: map-get($theme, accent);
@@ -4968,12 +4919,12 @@ $mat-form-field-outline-dedupe: 0;
   $foreground: map-get($theme, foreground);
   $is-dark-theme: map-get($theme, is-dark);
 
-  // Label colors. Required is used for the `*` star shown in the label.
+  /* Label colors. Required is used for the `*` star shown in the label.*/
   $label-color: mat-color($foreground, secondary-text, if($is-dark-theme, 0.7, 0.6));
   $focused-label-color: mat-color($primary, text);
   $required-label-color: mat-color($accent, text);
 
-  // Underline colors.
+  /* Underline colors.*/
   $underline-color-base: mat-color($foreground, divider, if($is-dark-theme, 1, 0.87));
   $underline-color-accent: mat-color($accent, text);
   $underline-color-warn: mat-color($warn, text);
@@ -5035,9 +4986,11 @@ $mat-form-field-outline-dedupe: 0;
     }
   }
 
+  /*
   // Styling for the error state of the form field. Note that while the same can be
   // achieved with the ng-* classes, we use this approach in order to ensure that the same
   // logic is used to style the error state and to show the error messages.
+  */
   .mat-form-field.mat-form-field-invalid {
     .mat-form-field-label {
       color: $underline-color-warn;
@@ -5064,13 +5017,15 @@ $mat-form-field-outline-dedupe: 0;
   @include mat-form-field-outline-theme($theme);
 }
 
+/*
 // Used to make instances of the _mat-form-field-label-floating mixin negligibly different,
 // and prevent Google's CSS Optimizer from collapsing the declarations. This is needed because some
 // of the selectors contain pseudo-classes not recognized in all browsers. If a browser encounters
 // an unknown pseudo-class it will discard the entire rule set.
+*/
 $mat-form-field-dedupe: 0;
 
-// Applies a floating label above the form field control itself.
+/* Applies a floating label above the form field control itself.*/
 @mixin _mat-form-field-label-floating($font-scale, $infix-padding, $infix-margin-top) {
   transform: translateY(-$infix-margin-top - $infix-padding + $mat-form-field-dedupe)
              scale($font-scale);
@@ -5080,30 +5035,32 @@ $mat-form-field-dedupe: 0;
 }
 
 @mixin mat-form-field-typography($config) {
-  // The unit-less line-height from the font config.
+  /* The unit-less line-height from the font config.*/
   $line-height: mat-line-height($config, input);
 
-  // The amount to scale the font for the floating label and subscript.
+  /* The amount to scale the font for the floating label and subscript.*/
   $subscript-font-scale: 0.75;
-  // The amount to scale the font for the prefix and suffix icons.
+  /* The amount to scale the font for the prefix and suffix icons.*/
   $prefix-suffix-icon-font-scale: 1.5;
 
-  // The padding on the infix. Mocks show half of the text size.
+  /* The padding on the infix. Mocks show half of the text size.*/
   $infix-padding: 0.5em;
-  // The margin applied to the form-field-infix to reserve space for the floating label.
+  /* The margin applied to the form-field-infix to reserve space for the floating label.*/
   $infix-margin-top: 1em * $line-height * $subscript-font-scale;
-  // Font size to use for the label and subscript text.
+  /* Font size to use for the label and subscript text.*/
   $subscript-font-size: $subscript-font-scale * 100%;
-  // Font size to use for the for the prefix and suffix icons.
+  /* Font size to use for the for the prefix and suffix icons.*/
   $prefix-suffix-icon-font-size: $prefix-suffix-icon-font-scale * 100%;
-  // The space between the bottom of the .mat-form-field-flex area and the subscript wrapper.
+  /* The space between the bottom of the .mat-form-field-flex area and the subscript wrapper.
   // Mocks show half of the text size, but this margin is applied to an element with the subscript
   // text font size, so we need to divide by the scale factor to make it half of the original text
   // size.
+  */
   $subscript-margin-top: 0.5em / $subscript-font-scale;
-  // The padding applied to the form-field-wrapper to reserve space for the subscript, since it's
+  /* The padding applied to the form-field-wrapper to reserve space for the subscript, since it's
   // absolutely positioned. This is a combination of the subscript's margin and line-height, but we
   // need to multiply by the subscript font scale factor since the wrapper has a larger font size.
+  */
   $wrapper-padding-bottom: ($subscript-margin-top + $line-height) * $subscript-font-scale;
 
   .mat-form-field {
@@ -5116,13 +5073,13 @@ $mat-form-field-dedupe: 0;
 
   .mat-form-field-prefix,
   .mat-form-field-suffix {
-    // Allow icons in a prefix or suffix to adapt to the correct size.
+    /* Allow icons in a prefix or suffix to adapt to the correct size.*/
     .mat-icon {
       font-size: $prefix-suffix-icon-font-size;
       line-height: $line-height;
     }
 
-    // Allow icon buttons in a prefix or suffix to adapt to the correct size.
+    /* Allow icon buttons in a prefix or suffix to adapt to the correct size.*/
     .mat-icon-button {
       height: $prefix-suffix-icon-font-scale * 1em;
       width: $prefix-suffix-icon-font-scale * 1em;
@@ -5136,7 +5093,7 @@ $mat-form-field-dedupe: 0;
 
   .mat-form-field-infix {
     padding: $infix-padding 0;
-    // Throws off the baseline if we do it as a real margin, so we do it as a border instead.
+    /* Throws off the baseline if we do it as a real margin, so we do it as a border instead.*/
     border-top: $infix-margin-top solid transparent;
   }
 
@@ -5147,8 +5104,8 @@ $mat-form-field-dedupe: 0;
               $subscript-font-scale, $infix-padding, $infix-margin-top);
     }
 
-    // Server-side rendered matInput with a label attribute but label not shown
-    // (used as a pure CSS stand-in for mat-form-field-should-float).
+    /* Server-side rendered matInput with a label attribute but label not shown
+    // (used as a pure CSS stand-in for mat-form-field-should-float).*/
     .mat-input-server[label]:not(:label-shown) + .mat-form-field-label-wrapper
         .mat-form-field-label {
       @include _mat-form-field-label-floating(
@@ -5166,8 +5123,8 @@ $mat-form-field-dedupe: 0;
   }
 
   .mat-form-field-underline {
-    // We want the underline to start at the end of the content box, not the padding box,
-    // so we move it up by the padding amount.
+    /* We want the underline to start at the end of the content box, not the padding box,
+    // so we move it up by the padding amount.*/
     bottom: $wrapper-padding-bottom;
   }
 
@@ -5175,8 +5132,8 @@ $mat-form-field-dedupe: 0;
     font-size: $subscript-font-size;
     margin-top: $subscript-margin-top;
 
-    // We want the subscript to start at the end of the content box, not the padding box,
-    // so we move it up by the padding amount (adjusted for the smaller font size);
+    /* We want the subscript to start at the end of the content box, not the padding box,
+    // so we move it up by the padding amount (adjusted for the smaller font size);*/
     top: calc(100% - #{$wrapper-padding-bottom / $subscript-font-scale});
   }
 
@@ -5185,10 +5142,6 @@ $mat-form-field-dedupe: 0;
   @include mat-form-field-fill-typography($config);
   @include mat-form-field-outline-typography($config);
 }
-
-
-
-
 
 @mixin mat-tree-theme($theme) {
   $background: map-get($theme, background);
@@ -5216,9 +5169,7 @@ $mat-form-field-dedupe: 0;
   }
 }
 
-
-
-// Includes all of the typographic styles.
+/* Includes all of the typographic styles.*/
 @mixin angular-material-typography($config: null) {
   @if $config == null {
     $config: mat-typography-config();
@@ -5262,8 +5213,7 @@ $mat-form-field-dedupe: 0;
   @include mat-tree-typography($config);
 }
 
-
-// Mixin that renders all of the core styles that are not theme-dependent.
+/* Mixin that renders all of the core styles that are not theme-dependent.*/
 @mixin mat-core($typography-config: null) {
   @include angular-material-typography($typography-config);
   @include mat-ripple();
@@ -5272,25 +5222,25 @@ $mat-form-field-dedupe: 0;
   @include cdk-text-field();
 }
 
-// Mixin that renders all of the core styles that depend on the theme.
+/* Mixin that renders all of the core styles that depend on the theme.*/
 @mixin mat-core-theme($theme) {
   @include mat-ripple-theme($theme);
   @include mat-option-theme($theme);
   @include mat-optgroup-theme($theme);
   @include mat-pseudo-checkbox-theme($theme);
 
-  // Provides external CSS classes for each elevation value. Each CSS class is formatted as
+  /* Provides external CSS classes for each elevation value. Each CSS class is formatted as
   // `mat-elevation-z$zValue` where `$zValue` corresponds to the z-space to which the element is
-  // elevated.
+  // elevated.*/
   @for $zValue from 0 through 24 {
     .#{$_mat-elevation-prefix}#{$zValue} {
       @include _mat-theme-elevation($zValue, $theme);
     }
   }
 
-  // Wrapper element that provides the theme background when the user's content isn't
+  /* Wrapper element that provides the theme background when the user's content isn't
   // inside of a `mat-sidenav-container`. Note that we need to exclude the ampersand
-  // selector in case the mixin is included at the top level.
+  // selector in case the mixin is included at the top level.*/
   .mat-app-background#{if(&, ', &.mat-app-background', '')} {
     $background: map-get($theme, background);
     $foreground: map-get($theme, foreground);
@@ -5299,28 +5249,13 @@ $mat-form-field-dedupe: 0;
     color: mat-color($foreground, text);
   }
 
-  // Marker that is used to determine whether the user has added a theme to their page.
+  /* Marker that is used to determine whether the user has added a theme to their page.*/
   @at-root {
     .mat-theme-loaded-marker {
       display: none;
     }
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 @mixin mat-divider-theme($theme) {
   $foreground: map-get($theme, foreground);
@@ -5334,31 +5269,7 @@ $mat-form-field-dedupe: 0;
   }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// Create a theme.
+/* Create a theme.*/
 @mixin angular-material-theme($theme) {
   @include mat-core-theme($theme);
   @include mat-autocomplete-theme($theme);

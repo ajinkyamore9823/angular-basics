@@ -23,6 +23,7 @@ import { AccessControlModule } from 'access-control-lib';
 import 'hammerjs';
 
 import { AppConfig, InitConfig } from './AppConfig';
+import { NgOtpInputModule } from 'ng-otp-input';
 
 // export function translatePartialLoader(http: HttpClient) {
 //   return new TranslateHttpLoader(http, 'assets/i18n/', `.json`);
@@ -65,7 +66,8 @@ export function apiConfigFactory(): Configuration {
     //   }
     // }),
     NgxPermissionsModule.forRoot(),
-    AccessControlModule
+    AccessControlModule,
+    NgOtpInputModule
   ],
   providers: [{
     provide: APP_INITIALIZER,

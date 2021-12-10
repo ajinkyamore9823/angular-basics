@@ -1,12 +1,15 @@
 import { NgModule } from '@angular/core';
 import { AuthScreensModule } from './auth-screens/auth-screens.module';
+import { NgOtpInputModule } from 'ng-otp-input';
 
 @NgModule({
   declarations: [],
   providers: [
   ],
   imports: [
-    AuthScreensModule
+    AuthScreensModule,
+    NgOtpInputModule
+
   ],
   exports: []
 })

@@ -49,3 +49,39 @@
 
 // Utilities
 @import "~bootstrap/scss/utilities/api";
+
+.accordion-button:focus{
+  box-shadow: none;
+}
+.btn:focus, a:focus, button:focus {
+  outline: none;
+}
+
+.nav-link{
+  background: $brand-dark !important;
+  margin: 0 5px;
+  padding: 5px 60px;
+  color: $white;
+
+  &.active {
+    background: $brand-lightest !important;
+    border: none;
+    color: $white !important;
+  }
+
+  &:hover{
+    color: $white !important;
+    border: none !important;
+  }
+
+}
+
+.nav-tabs{
+  border: none;
+}
+
+.tab-content{
+  background-color: $brand-regular;
+  border: none;
+  padding: 6px 10px;
+}

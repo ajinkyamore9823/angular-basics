@@ -19,6 +19,8 @@ export class ForgotPasswordComponent implements OnDestroy {
   forgotPasswordForm: FormGroup;
   passwordFormGroup: FormGroup;
   isUsernameSubmitted = false;
+  isOTPRequested = false;
+  isOTPVerified = false;
   isLoading = false;
   errMessage = '';
   email = null;
@@ -28,8 +30,24 @@ export class ForgotPasswordComponent implements OnDestroy {
   confirmValidPasswordMatcher = new ConfirmValidPasswordMatcher();
   locationSubscription;
 
-  constructor(private authService: AuthenticationService, public router: Router , location: Location,
-              public errorHandlingService: ErrorHandlingService) {
+  otp: string;
+  // showOtpComponent = true;
+  // @ViewChild('ngOtpInput', { static: false}) ngOtpInput: any;
+
+  // config: Config ={
+  //   allowNumbersOnly: true,
+  //   length: 6,
+  //   isPasswordInput: false,
+  //   disableAutoFocus: false,
+  //   placeHolder: '',
+  //   inputStyles: {
+  //     'width': '50px',
+  //     'height': '50px'
+  //   }
+  // }
+
+  constructor(private authService: AuthenticationService, public router: Router, location: Location,
+    public errorHandlingService: ErrorHandlingService) {
     this.initForm();
     // TODO: donot understand, do we need this
     this.locationSubscription = location.subscribe(() => {
@@ -57,7 +75,7 @@ export class ForgotPasswordComponent implements OnDestroy {
       validators: [PasswordMatchValidator.validate.bind(this)]
     });
     this.usernameSubmitForm = new FormGroup({
-      username: new FormControl(null, [Validators.required, Validators.maxLength(128)]),
+      username: new FormControl(null, [Validators.required, Validators.maxLength(128), Validators.email]),
     });
     this.forgotPasswordForm = new FormGroup({
       verificationCode: new FormControl(null, [Validators.required]),
@@ -82,6 +100,9 @@ export class ForgotPasswordComponent implements OnDestroy {
     }
     this.isLoading = true;
     // TODO: 
+    this.isUsernameSubmitted = false;
+    this.isOTPRequested = true;
+    this.email = this.usernameSubmitFormControls.username.value;
     this.authService.forgotPassword(this.usernameSubmitFormControls.username.value.replace(/ /g, ''))
       .then((response: any) => {
         if (response.CodeDeliveryDetails && response.CodeDeliveryDetails.Destination) {
@@ -107,6 +128,9 @@ export class ForgotPasswordComponent implements OnDestroy {
   }
 
   forgotPasswordSubmit() { // forgotPasswordSubmit called after submitting forgot password form
+    this.isOTPRequested = false;
+    this.isOTPVerified = true;
+    this.isUsernameSubmitted = true;
     if (this.forgotPasswordForm.invalid) {
       return;
     }
@@ -139,4 +163,20 @@ export class ForgotPasswordComponent implements OnDestroy {
     this.router.navigate(['auth/login']);
   }
 
+  onOtpChange(otp) {
+    this.otp = otp;
+    console.log('OTP enter is ', otp);
+  }
+
+  // setVal(val) {
+  //   this.ngOtpInput.setValue(val);
+  // }
+
+  // onConfigChange() {
+  //   this.showOtpComponent = false;
+  //   this.otp = null;
+  //   setTimeout(() => {
+  //     this.showOtpComponent = true;
+  //   }, 0);
+  // }
 }

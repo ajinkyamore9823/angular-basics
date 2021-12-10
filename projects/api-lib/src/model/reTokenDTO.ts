@@ -15,5 +15,5 @@ export interface ReTokenDTO {
     /**
      * Provide refresh token to get the access token
      */
-    refreshToken: string;
+     refresh_token: string;
 }

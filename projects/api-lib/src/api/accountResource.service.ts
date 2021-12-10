@@ -38,18 +38,22 @@ import { UserAccountDTO } from '../model/userAccountDTO';
 import { UserDTO } from '../model/userDTO';
 import { UserRegisterDTO } from '../model/userRegisterDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
-import { Configuration } from '../configuration';
+import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
+import { Configuration }                                     from '../configuration';
+import { CryptoServiceService, LocalStorageService } from 'common-lib';
 
 
 @Injectable()
 export class AccountResourceService {
 
-    protected basePath = 'http://52.172.229.43:8080/services/profileservice';
+    protected basePath = 'https://52.172.229.43:8080';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
+        private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
+        basePath = cryptoService.decryptData(localStorageService.getItem('config')).profileServiceBasePath;        
+
         if (basePath) {
             this.basePath = basePath;
         }

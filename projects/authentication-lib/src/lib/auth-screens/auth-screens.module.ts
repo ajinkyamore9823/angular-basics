@@ -11,6 +11,7 @@ import { TooltipModule } from 'ngx-bootstrap/tooltip';
 import { SharedMaterialLibModule } from 'shared-material-lib';
 import { AuthScreensLayoutComponent } from './auth-screens-layout/auth-screens-layout.component';
 import { CommonLibModule } from 'common-lib';
+import { NgOtpInputModule } from 'ng-otp-input';
 
 @NgModule({
   declarations: [LoginComponent, ResetPasswordComponent, ForgotPasswordComponent, AuthScreensLayoutComponent],
@@ -21,7 +22,8 @@ import { CommonLibModule } from 'common-lib';
     CommonLibModule,
     BrowserAnimationsModule,
     SharedMaterialLibModule,
-    TooltipModule.forRoot()
+    TooltipModule.forRoot(),
+    NgOtpInputModule
   ],
   // entryComponents: [CustomToolTipComponent]
 })

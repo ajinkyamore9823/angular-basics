@@ -37,18 +37,23 @@ import { UserDetailDTO } from '../model/userDetailDTO';
 import { UserUpdateDTO } from '../model/userUpdateDTO';
 import { UsersCustomerDTO } from '../model/usersCustomerDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
-import { Configuration } from '../configuration';
+import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
+import { Configuration }                                     from '../configuration';
+import { CryptoServiceService, LocalStorageService } from 'common-lib';
 
 
 @Injectable()
 export class UserResourceService {
 
-    protected basePath = 'https://52.172.229.43:8080/services/profileservice';
+    protected basePath = 'https://52.172.229.43:8080';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
+        private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
+        basePath = cryptoService.decryptData(localStorageService.getItem('config')).profileServiceBasePath;
+        // basePath = 'http://52.140.99.42:8096';
+
         if (basePath) {
             this.basePath = basePath;
         }
@@ -474,11 +479,12 @@ export class UserResourceService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<any>(`${this.basePath}/api/v1/profile/users/logoutCurrent`,
+        return this.httpClient.get(`${this.basePath}/api/v1/profile/users/logoutCurrent`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,
+		responseType: 'text',
                 reportProgress: reportProgress
             }
         );

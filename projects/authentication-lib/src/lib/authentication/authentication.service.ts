@@ -54,7 +54,7 @@ export class AuthenticationService {
   userDTO: UserDTO = null;
   authTokens: AccessTokenResponse = {};
   resetPasswordRequired = false;
-  tenantId = 4;
+  tenantId =4;
 
   constructor(private httpClient: HttpClient, public router: Router, private accountResourceService: AccountResourceService,
     private userResourceService: UserResourceService, private localStorageService: LocalStorageService) {
@@ -174,7 +174,9 @@ export class AuthenticationService {
     }
 
     return new Promise((resolve, reject) => {
+      console.log('login dto', loginUserDTO);
       this.accountResourceService.userLoginUsingPOST(loginUserDTO).subscribe(tokens => {
+        console.log('auth token', tokens);
         this.authTokens = tokens;
         this.localStorageService.setItem('authTokens', JSON.stringify(tokens));
         this.getUser(resolve, reject);
@@ -236,7 +238,7 @@ export class AuthenticationService {
    */
   forgotPassword(username: string) {
     // TODO:
-    return Promise.resolve();
+    return Promise.resolve(true);
   }
 
 
@@ -251,7 +253,7 @@ export class AuthenticationService {
    */
   forgotPasswordSubmit(username: string, code: string, newPassword: string) {
     // TODO:
-    return Promise.resolve();
+    return Promise.resolve(true);
   }
 
 
