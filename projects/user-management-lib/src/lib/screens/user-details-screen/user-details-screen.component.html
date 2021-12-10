@@ -1,0 +1,114 @@
+<div class="row" style="height: 100%;width: 100%;">
+    <div class="col-3">
+        <lib-user-list-sidebar></lib-user-list-sidebar>
+    </div>
+    <div class="col-9">
+        <div class="mt-4">
+            <mat-tab-group mat-align-tabs="start">
+                <mat-tab label="User Details">
+                    <div
+                        style="display: flex;background-color: rgba(41,61,74,0.46); border-radius: 8px; margin: 1em 0;flex-direction: column;">
+
+                        <!-- 1st row -->
+                        <div style="display: flex;">
+
+                            <!-- 1st cell -->
+                            <div class="cell-lg">
+                                <div class="d-flex ccenter">
+                                    <div class="user-fab fab-lg">AB</div>
+                                    <div>
+                                        <label style="font-size: 12px;color: #DADDE0;">{{selectedUser?.login}}</label>
+                                        <h1 class="mb-0">{{selectedUser?.firstName}} {{selectedUser?.lastName}}</h1>
+                                        <mat-icon routerLink="/screens/user-mgmt/edit-user" matSuffix color="warn">edit
+                                        </mat-icon>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 2nd cell -->
+                            <div
+                                style="flex: 1;display: flex;align-items: center;justify-content: center;flex-direction: column;">
+                                <div class="cell-wrapper">
+                                    <div class="cell-i" style="justify-content: center;">
+                                        <img style="height: 25px;width: 25px;" src="{{selectedUser?.imageUrl}}" alt="">
+                                        <div>
+                                            <label>Customer</label>
+                                            <h4>NY Bus Transport</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="cell-wrapper">
+                                    <div class="cell-i" style="justify-content: center;">
+                                        <img style="height: 25px;width: 25px;" src="../../../assets/img/role-icon.svg"
+                                            alt="">
+                                        <div>
+                                            <label>Role</label>
+                                            <h4>{{selectedUser?.userRoles}}</h4>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- 2nd row -->
+                        <div style="display: flex;">
+                            <div class="cell-wrapper">
+                                <div class="cell-i">
+                                    <img style="height: 25px;width: 25px;" src="../../../assets/img/email-icon.svg"
+                                        alt="">
+                                    <div>
+                                        <label>Email</label>
+                                        <h4>{{selectedUser?.email}}</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="cell-wrapper">
+                                <div class="cell-i">
+                                    <img style="height: 25px;width: 25px;" src="../../../assets/img/phone-icon.svg"
+                                        alt="">
+                                    <div>
+                                        <label>Phone</label>
+                                        <h4>+1 7877229900</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3rd row -->
+                        <div style="display: flex;">
+                            <div class="cell-wrapper" style="border-bottom: none;">
+                                <div class="cell-i">
+                                    <img style="height: 25px;width: 25px;" src="../../../assets/img/setting-icon.svg"
+                                        alt="">
+                                    <div>
+                                        <label>Account Status:</label>
+                                        <h4>{{selectedUser?.activated ? 'Activated' : 'Not Active'}}</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="cell-wrapper" style="border-bottom: none;">
+                                <div class="cell-i">
+                                    <img style="height: 25px;width: 25px;"
+                                        src="../../../assets/img/date-of-creation-icon.svg" alt="">
+                                    <div>
+                                        <label>Date of Creation</label>
+                                        <h4>05 Aug 2021</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </mat-tab>
+                <mat-tab label="Organization">
+                    <lib-organization></lib-organization>
+                </mat-tab>
+                <mat-tab label="Customer Account">
+                    <lib-customer-account></lib-customer-account>
+                </mat-tab>
+
+            </mat-tab-group>
+        </div>
+    </div>
+</div>

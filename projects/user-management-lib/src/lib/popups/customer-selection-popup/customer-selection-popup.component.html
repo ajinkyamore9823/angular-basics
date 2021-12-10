@@ -1,0 +1,30 @@
+<div class="customer-select-wrapper" *ngIf="show">
+    <div class="customer-select-header">
+      <div>
+        <img src="assets/img/user-icon.svg" alt="">
+        <label style="margin-left: 8px;font-weight: bolder;">CUSTOMERS</label>
+      </div>
+      <div style="display: flex;">
+        <div class="x-icon-wrapper" (click)="onCancleClicked()">
+          <mat-icon>close</mat-icon>
+        </div>
+        <div class="p-1"></div>
+        <div class="y-icon-wrapper" (click)="onCancleClicked()">
+          <mat-icon>done</mat-icon>
+        </div>
+      </div>
+    </div>
+    <div class="customer-select-body">
+      <div style="display: flex;">
+        <div> 
+          <!-- Selection Part -->
+          <mat-checkbox [(ngModel)]="item.selected" *ngFor="let item of selectionList" (click)="onSelection(item)" >{{ item.label }}</mat-checkbox>
+        </div>
+        <div>
+          <!-- Selected Part -->
+          <mat-checkbox [(ngModel)]="item.selected" *ngFor="let item of selectedCustomers" (click)="onSelection(item)" >{{ item.label }}</mat-checkbox>
+        </div>
+      </div>
+    </div>
+  </div>
+  

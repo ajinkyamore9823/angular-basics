@@ -159,7 +159,7 @@ export class AuthenticationService {
    *
    */
   signIn(username: string, password: string, refreshToken?: string): Promise<void> {
-    let loginUserDTO: LoginUserDTO;
+    let loginUserDTO: LoginUserDTO | any;
     if (username.toLowerCase() === 'admin') {
       loginUserDTO = {
         login: username,

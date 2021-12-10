@@ -1,0 +1,21 @@
+.notification-bar{
+    background-color: var(--brand-light);
+    padding: 0.5em 1em;
+    color: #FFF;
+    font-size: 12px;
+    width: 100%;
+}
+
+.content-area{
+    display: flex;
+    height: 100%;
+    width: 100%;
+}
+
+.sidebar-wrapper{
+    flex: 1;
+}
+
+.main-wrapper{
+    flex: 19;
+}

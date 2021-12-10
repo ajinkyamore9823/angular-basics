@@ -65,6 +65,9 @@
       ],
       "over-the-air-updates-lib/*": [
         "dist/over-the-air-updates-lib/*"
+      ],
+      "user-management-lib": [
+         "dist/user-management-lib"
       ]
     }
   },

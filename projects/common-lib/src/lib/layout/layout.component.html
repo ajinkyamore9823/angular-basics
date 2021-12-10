@@ -1,4 +1,4 @@
-<div class="nav-header-row" fxHide fxShow.lt-md [ngClass]='{"nav-header-new" : theme === "new", "nav-header-old" : theme === "old"}'>
+<!-- <div class="nav-header-row" fxHide fxShow.lt-md [ngClass]='{"nav-header-new" : theme === "new", "nav-header-old" : theme === "old"}'>
 
     <div fxLayout="row" fxLayoutAlign="space-between center" style="margin: 0 15px;">
       <div>
@@ -39,7 +39,7 @@
       <div *ngIf="!isExpanded" class="sidebar-cross">
         <!-- <button *ngIf="!isExpanded" mat-icon-button (click)="expand()" style="margin: 10px; outline: none;">
           <span class="icon-longarrow-right" style="font-size: 20px;"></span>
-        </button> -->
+        </button> --
         <button *ngIf="!isExpanded" mat-icon-button style="margin: 10px; outline: none; cursor: not-allowed;">
           <img src="assets/img/icon/menuleftbar.svg" alt="left-menu" style="width: 24px;">
         </button>
@@ -94,9 +94,9 @@
 
     <div *ngIf="breadcrumbEnable" class="kpit-breadcrumb" id="breadcrumbElement" (resized)="onResized($event)">
       <app-breadcrumb [breadcrumbPathEnable]="breadcrumbPathEnable" style="width:100%;"></app-breadcrumb>
-    </div>
+    </div> -->
 
-    <router-outlet></router-outlet>
+<router-outlet></router-outlet>
 
-  </mat-drawer-content>
-</mat-drawer-container>
+<!-- </mat-drawer-content>
+</mat-drawer-container> -->

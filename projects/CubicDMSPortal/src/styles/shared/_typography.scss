@@ -1,0 +1,23 @@
+.font-default{
+  color: $white;
+}
+
+.f-s{
+  font-size: 12px;
+  @extend .font-default;
+}
+
+.f-m{
+  font-size: 14px;
+  @extend .font-default;
+}
+
+.f-l{
+  font-size: 16px;
+  @extend .font-default;
+}
+
+.f-xl{
+  font-size: 18px;
+  @extend .font-default;
+}

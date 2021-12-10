@@ -1,0 +1,23 @@
+.header-wrapper{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--brand-regular);
+    color: var(--white);
+    padding: 8px 20px;
+
+    h3{
+        margin: 0;
+    }
+
+    .profile-round{
+        background-color: var(--brand-light);
+        color: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 35px;
+        width: 35px;
+        border-radius: 1000px;
+    }
+}

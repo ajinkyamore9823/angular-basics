@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { LayoutComponent } from '../layout/layout/layout.component';
-import { AuthenticationGuard} from 'authentication-lib';
+import { AuthenticationGuard } from 'authentication-lib';
 import { NgxPermissionsGuard } from 'ngx-permissions';
 import { AccessControlService } from 'access-control-lib';
 
@@ -21,7 +21,18 @@ const routes: Routes = [
         path: 'dashboard',
         loadChildren: () => import('./dashboard/dashboard.module').then(m => m.DashboardModule),
         data: {
-          breadcrumb : 'Dashboard',
+          breadcrumb: 'Dashboard',
+          subTitle: 'Dashboard',
+          // permissions: {
+          //   only: AccessControlService.rolesAccessForScreen('deviceManagement')
+          // }
+        },
+      },
+      {
+        path: 'user-mgmt',
+        loadChildren: () => import('../user-management/user-management.module').then(m => m.UserManagementModule),
+        data: {
+          breadcrumb: 'Dashboard',
           subTitle: 'Dashboard',
           // permissions: {
           //   only: AccessControlService.rolesAccessForScreen('deviceManagement')
@@ -30,7 +41,7 @@ const routes: Routes = [
       },
       {
         path: '',
-        redirectTo: 'dashboard',
+        redirectTo: 'user-mgmt',
         pathMatch: 'full'
       },
     ]

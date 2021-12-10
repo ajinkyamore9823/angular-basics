@@ -6,7 +6,7 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "build-libs": "ng build SharedMaterialLib &&  ng build CommonLib  && ng build ApiLib && ng build AuthenticationLib && ng build AccessControlLib",
+    "build-libs": "ng build SharedMaterialLib &&  ng build CommonLib  && ng build ApiLib && ng build AuthenticationLib && ng build AccessControlLib && ng build UserManagementLib",
     "build-project": "ng build CubicDMSPortal --configuration production --aot --build-optimizer",
     "sonarall": "sonar-scanner -D projectName=AuthenticationLib -D projectPath=authentication-lib && sonar-scanner -D projectName=CommonLib -D projectPath=common-lib && sonar-scanner -D projectName=AccessControlLib -D projectPath=access-control-lib && sonar-scanner -D projectName=CubicDMSPortal -D projectPath=CubicDMSPortal",
     "test": "ng test"
@@ -61,6 +61,7 @@
     "ngx-bootstrap": "^7.1.0",
     "ngx-infinite-scroll": "^10.0.1",
     "ngx-markdown": "^13.0.0",
+    "ngx-org-chart": "^1.1.1",
     "ngx-permissions": "^13.0.1",
     "process": "^0.11.10",
     "rxjs": "^7.4.0",
