@@ -50,7 +50,6 @@ import { EditUserScreenComponent } from './screens/edit-user-screen/edit-user-sc
     MainContentComponent,
     SidebarComponent,
     HeaderComponent,
-
     NewUserScreenComponent,
     EditUserScreenComponent,
   ],
@@ -62,7 +61,6 @@ import { EditUserScreenComponent } from './screens/edit-user-screen/edit-user-sc
     MatIconModule,
     MatFormFieldModule,
     FormsModule,
-
     NgxOrgChartModule
   ],
   exports: [
