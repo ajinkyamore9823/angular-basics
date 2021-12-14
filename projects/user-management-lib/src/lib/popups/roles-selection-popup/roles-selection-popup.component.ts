@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { UserResourceService } from 'api-lib';
 
 @Component({
   selector: 'lib-roles-selection-popup',
@@ -6,14 +7,18 @@ import { Component, Input, OnInit } from '@angular/core';
   styleUrls: ['./roles-selection-popup.component.scss']
 })
 export class RolesSelectionPopupComponent implements OnInit {
-
+  roles
   @Input() show: boolean;
 
-  constructor() {}
+  constructor(private userResourceService: UserResourceService) { }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.userResourceService.rolesWithAuthorityGroupsUsingGET().subscribe(roles => {
+      this.roles = roles;
+    })
+  }
 
-  onCancleClicked(){
+  onCancleClicked() {
     this.show = false
   }
 

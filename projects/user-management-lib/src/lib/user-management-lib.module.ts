@@ -15,7 +15,7 @@ import { CustomerSelectionScreenComponent } from './screens/customer-selection-s
 import { UserDetailsScreenComponent } from './screens/user-details-screen/user-details-screen.component';
 import { UserManagementRoutingModule } from './user-management-lib.routing';
 import { MatTabsModule } from '@angular/material/tabs';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { MainContentComponent } from './components/shared/main-content/main-content.component';
 import { SidebarComponent } from './components/shared/sidebar/sidebar.component';
@@ -62,7 +62,7 @@ import { EditUserScreenComponent } from './screens/edit-user-screen/edit-user-sc
     MatIconModule,
     MatFormFieldModule,
     FormsModule,
-
+    ReactiveFormsModule,
     NgxOrgChartModule
   ],
   exports: [

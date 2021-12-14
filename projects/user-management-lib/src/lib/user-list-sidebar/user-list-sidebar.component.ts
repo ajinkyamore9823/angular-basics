@@ -14,10 +14,21 @@ export class UserListSidebarComponent implements OnInit {
   constructor(private r: UserResourceService, private intercom: IntercomService) { }
 
   ngOnInit(): void {
+    this.intercom.getIntercomSubscriptionOnModelKey('selectedCustomer').subscribe((d) => {
+      if (d)
+        this.r.usersWithCustomerIdUsingGET(d.customerId).subscribe((c) => {
+          console.log(c)
+          this.userListPage = d;
+          if (this.userListPage.totalElements > 0) { this.selectUser(this.userListPage.content[0]) } else {
+            this.selectUser({})
+          }
+        })
+    })
     this.r.getAllUsersUsingGET().subscribe((d: PageOfUserDTO) => {
       console.log(d)
       this.userListPage = d;
-      this.selectUser(this.userListPage.content[0])
+      if (this.userListPage.totalElements > 0)
+        this.selectUser(this.userListPage.content[0])
     })
   }
   selectUser(user) {

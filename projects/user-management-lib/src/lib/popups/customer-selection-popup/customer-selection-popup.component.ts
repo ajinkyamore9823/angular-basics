@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { UserResourceService } from 'api-lib';
 
 
 const item = {
@@ -15,13 +16,18 @@ export class CustomerSelectionPopupComponent implements OnInit {
 
   @Input() show: boolean;
 
-  selectedCustomers: Array < any > = [];
+  selectedCustomers: Array<any> = [];
 
-  selectionList = [item, item, item, item, item, item, item, item, item, item, item, item, item, item, item, item, item, item, item, item, item, item, item, item, item, item];
+  selectionList = [];
 
-  constructor() {}
+  constructor(private userResourceService: UserResourceService) { }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.userResourceService.getCustomersUsingGET().subscribe(c => {
+      console.log(c)
+      this.selectionList = c;
+    })
+  }
 
   onCancleClicked() {
     this.show = false

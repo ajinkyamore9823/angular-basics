@@ -10,9 +10,10 @@ export class IntercomService {
   private intercom: Map<string, BehaviorSubject<any>> = new Map()
   constructor() { }
 
-  private publish(key, val) {
+  publish(key, val) {
     this.assertMap(key);
     this.intercom.get(key).next(val)
+    this.model[key] = val;
   }
   private assertMap(key) {
     if (!this.intercom.has(key)) {
@@ -21,12 +22,10 @@ export class IntercomService {
   }
 
   setSelectedCustomer(customer) {
-    this.model.selectedCustomer = customer;
-    this.publish('selectedCustomer', this.model.selectedUser)
+    this.publish('selectedCustomer', customer)
   }
   setSelectedUser(user) {
-    this.model.selectedUser = user;
-    this.publish('selectedUser', this.model.selectedUser)
+    this.publish('selectedUser', user)
   }
 
   getIntercomSubscriptionOnModelKey(key) {

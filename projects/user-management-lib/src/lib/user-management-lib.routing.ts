@@ -15,10 +15,11 @@ const routes = [
             { path: 'customer-selection', component: CustomerSelectionScreenComponent },
             {
                 path: 'user-details', component: UserDetailsScreenComponent,
+
                 children: [
-                    { path: 'profile', component: UserDetailsComponent },
-                    { path: 'organization', component: OrganizationComponent },
-                    { path: 'customer-account', component: CustomerAccountComponent },
+                    { path: 'profile', component: UserDetailsComponent, data: { breadcrumb: 'User Details > Profile' } },
+                    { path: 'organization', component: OrganizationComponent, data: { breadcrumb: 'User Details > Organization' } },
+                    { path: 'customer-account', component: CustomerAccountComponent, data: { breadcrumb: 'User Details > Customer Account' } },
                     {
                         path: '**',
                         redirectTo: 'user-details/profile'
@@ -28,18 +29,18 @@ const routes = [
             },
             {
                 path: "new-user",
-                component: NewUserScreenComponent
+                component: NewUserScreenComponent, data: { breadcrumb: 'New User' }
             },
             {
                 path: "edit-user",
-                component: EditUserScreenComponent
+                component: EditUserScreenComponent, data: { breadcrumb: 'Edit User' }
             }
         ],
 
     },
     {
         path: '**',
-        redirectTo: '/screens/user-mgmt/profile'
+        redirectTo: '/screens/user-mgmt/user-details'
 
     },
 ]

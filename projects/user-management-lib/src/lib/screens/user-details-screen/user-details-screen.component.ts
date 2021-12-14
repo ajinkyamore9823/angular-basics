@@ -14,7 +14,14 @@ export class UserDetailsScreenComponent implements OnInit {
   ngOnInit(): void {
     this.intercom.getIntercomSubscriptionOnModelKey('selectedUser').subscribe((user) => {
       this.selectedUser = user;
+
     })
+    this.intercom.publish('breadcrumb', 'User > Details');
+
+  }
+  changeBreadcrumb(breadcrumb) {
+    console.log(breadcrumb.tab)
+    this.intercom.publish('breadcrumb', 'User > ' + breadcrumb.tab.textLabel);
   }
 
 }
