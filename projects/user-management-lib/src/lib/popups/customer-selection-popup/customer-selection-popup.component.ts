@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { UserResourceService } from 'api-lib';
+import { AuthenticationService } from 'authentication-lib';
 
 
 const item = {
@@ -20,12 +21,13 @@ export class CustomerSelectionPopupComponent implements OnInit {
 
   selectionList = [];
 
-  constructor(private userResourceService: UserResourceService) { }
+  constructor(private userResourceService: UserResourceService, private authService: AuthenticationService) { }
 
   ngOnInit(): void {
-    this.userResourceService.getCustomersUsingGET().subscribe(c => {
+
+    this.userResourceService.customersByUserUsingGET(this.authService.userDTO.login).subscribe(c => {
       console.log(c)
-      this.selectionList = c;
+      this.selectionList = c.customers;
     })
   }
 

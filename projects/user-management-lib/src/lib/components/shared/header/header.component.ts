@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UserResourceService } from 'api-lib';
+import { AuthenticationService } from 'authentication-lib';
 import { IntercomService } from '../../../services/intercom.service';
 
 @Component({
@@ -10,11 +11,12 @@ import { IntercomService } from '../../../services/intercom.service';
 export class HeaderComponent implements OnInit {
   allCustomers = []
   filteredCustomers = []
-  constructor(private userResourceService: UserResourceService, private intercom: IntercomService) { }
+  constructor(private userResourceService: UserResourceService, private intercom: IntercomService, private authService: AuthenticationService) { }
 
   ngOnInit(): void {
-    this.userResourceService.getCustomersUsingGET().subscribe((d) => {
-      this.allCustomers = d
+    this.userResourceService.customersByUserUsingGET(this.authService.userDTO.login).subscribe(c => {
+      console.log(c)
+      this.allCustomers = c.customers;
     })
   }
   changeCustomer($event) {
