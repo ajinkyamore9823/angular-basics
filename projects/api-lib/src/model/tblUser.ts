@@ -25,6 +25,9 @@ export interface TblUser {
     langKey?: string;
     lastName?: string;
     login?: string;
+    otp?: number;
+    otpValidity?: Timestamp;
+    phoneNo?: string;
     tblTenant?: TblTenant;
     tblUserCustomerMappings?: Array<TblUserCustomerMapping>;
     tblUserResourcePermissionMappings?: Array<TblUserResourcePermissionMapping>;

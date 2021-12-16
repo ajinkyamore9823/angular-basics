@@ -11,14 +11,12 @@
  */
 /* tslint:disable:no-unused-variable member-ordering */
 
-import { Inject, Injectable, Optional } from '@angular/core';
-import {
-    HttpClient, HttpHeaders, HttpParams,
-    HttpResponse, HttpEvent
-} from '@angular/common/http';
-import { CustomHttpUrlEncodingCodec } from '../encoder';
+import { Inject, Injectable, Optional }                      from '@angular/core';
+import { HttpClient, HttpHeaders, HttpParams,
+         HttpResponse, HttpEvent }                           from '@angular/common/http';
+import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
-import { Observable } from 'rxjs';
+import { Observable }                                        from 'rxjs/Observable';
 
 import { AccessTokenResponse } from '../model/accessTokenResponse';
 import { AuthorityGroupDTO } from '../model/authorityGroupDTO';
@@ -36,24 +34,22 @@ import { TenantUpdateDTO } from '../model/tenantUpdateDTO';
 import { UpdateRoleRequestDTO } from '../model/updateRoleRequestDTO';
 import { UserAccountDTO } from '../model/userAccountDTO';
 import { UserDTO } from '../model/userDTO';
+import { UserPasswordResetDto } from '../model/userPasswordResetDto';
 import { UserRegisterDTO } from '../model/userRegisterDTO';
+import { VerifyUserOtp } from '../model/verifyUserOtp';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
-import { CryptoServiceService, LocalStorageService } from 'common-lib';
 
 
 @Injectable()
 export class AccountResourceService {
 
-    protected basePath = 'https://52.172.229.43:8080';
+    protected basePath = 'https://52.172.229.43:8080/services/profileservice';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
-        private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
-        basePath = cryptoService.decryptData(localStorageService.getItem('config')).profileServiceBasePath;        
-
+    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
         if (basePath) {
             this.basePath = basePath;
         }
@@ -88,7 +84,7 @@ export class AccountResourceService {
     public createNewRoleUsingPOST(newRoleDetails: CreateRoleDTO, observe?: 'body', reportProgress?: boolean): Observable<TblRole>;
     public createNewRoleUsingPOST(newRoleDetails: CreateRoleDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblRole>>;
     public createNewRoleUsingPOST(newRoleDetails: CreateRoleDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblRole>>;
-    public createNewRoleUsingPOST(newRoleDetails: CreateRoleDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public createNewRoleUsingPOST(newRoleDetails: CreateRoleDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (newRoleDetails === null || newRoleDetails === undefined) {
             throw new Error('Required parameter newRoleDetails was null or undefined when calling createNewRoleUsingPOST.');
@@ -135,7 +131,7 @@ export class AccountResourceService {
     public createTenantUsingPOST(tenantDTO: TenantDTO, observe?: 'body', reportProgress?: boolean): Observable<TblTenant>;
     public createTenantUsingPOST(tenantDTO: TenantDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblTenant>>;
     public createTenantUsingPOST(tenantDTO: TenantDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblTenant>>;
-    public createTenantUsingPOST(tenantDTO: TenantDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public createTenantUsingPOST(tenantDTO: TenantDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (tenantDTO === null || tenantDTO === undefined) {
             throw new Error('Required parameter tenantDTO was null or undefined when calling createTenantUsingPOST.');
@@ -182,7 +178,7 @@ export class AccountResourceService {
     public deleteUserUsingDELETE(userName: string, observe?: 'body', reportProgress?: boolean): Observable<string>;
     public deleteUserUsingDELETE(userName: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<string>>;
     public deleteUserUsingDELETE(userName: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<string>>;
-    public deleteUserUsingDELETE(userName: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public deleteUserUsingDELETE(userName: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (userName === null || userName === undefined) {
             throw new Error('Required parameter userName was null or undefined when calling deleteUserUsingDELETE.');
@@ -222,7 +218,7 @@ export class AccountResourceService {
     public getAccountUsingGET(observe?: 'body', reportProgress?: boolean): Observable<UserDTO>;
     public getAccountUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<UserDTO>>;
     public getAccountUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<UserDTO>>;
-    public getAccountUsingGET(observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getAccountUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         let headers = this.defaultHeaders;
 
@@ -261,12 +257,12 @@ export class AccountResourceService {
     public getAllTenantUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfTblTenant>;
     public getAllTenantUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfTblTenant>>;
     public getAllTenantUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfTblTenant>>;
-    public getAllTenantUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getAllTenantUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
 
 
 
-        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
         if (page !== undefined && page !== null) {
             queryParameters = queryParameters.set('page', <any>page);
         }
@@ -314,7 +310,7 @@ export class AccountResourceService {
     public getAuthorityGroupsUsingGET(observe?: 'body', reportProgress?: boolean): Observable<AuthorityGroupDTO>;
     public getAuthorityGroupsUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<AuthorityGroupDTO>>;
     public getAuthorityGroupsUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<AuthorityGroupDTO>>;
-    public getAuthorityGroupsUsingGET(observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getAuthorityGroupsUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         let headers = this.defaultHeaders;
 
@@ -351,7 +347,7 @@ export class AccountResourceService {
     public getTenantByIdUsingGET(id: number, observe?: 'body', reportProgress?: boolean): Observable<TblTenant>;
     public getTenantByIdUsingGET(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblTenant>>;
     public getTenantByIdUsingGET(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblTenant>>;
-    public getTenantByIdUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getTenantByIdUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling getTenantByIdUsingGET.');
@@ -392,7 +388,7 @@ export class AccountResourceService {
     public getTokenByRefreshTokenUsingPOST(reToken: ReTokenDTO, observe?: 'body', reportProgress?: boolean): Observable<AccessTokenResponse>;
     public getTokenByRefreshTokenUsingPOST(reToken: ReTokenDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<AccessTokenResponse>>;
     public getTokenByRefreshTokenUsingPOST(reToken: ReTokenDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<AccessTokenResponse>>;
-    public getTokenByRefreshTokenUsingPOST(reToken: ReTokenDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getTokenByRefreshTokenUsingPOST(reToken: ReTokenDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (reToken === null || reToken === undefined) {
             throw new Error('Required parameter reToken was null or undefined when calling getTokenByRefreshTokenUsingPOST.');
@@ -439,7 +435,7 @@ export class AccountResourceService {
     public partialupdateLoggedInUserProfileDetailsUsingPATCH(userAccountDTO: UserAccountDTO, observe?: 'body', reportProgress?: boolean): Observable<TblUser>;
     public partialupdateLoggedInUserProfileDetailsUsingPATCH(userAccountDTO: UserAccountDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblUser>>;
     public partialupdateLoggedInUserProfileDetailsUsingPATCH(userAccountDTO: UserAccountDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblUser>>;
-    public partialupdateLoggedInUserProfileDetailsUsingPATCH(userAccountDTO: UserAccountDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public partialupdateLoggedInUserProfileDetailsUsingPATCH(userAccountDTO: UserAccountDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (userAccountDTO === null || userAccountDTO === undefined) {
             throw new Error('Required parameter userAccountDTO was null or undefined when calling partialupdateLoggedInUserProfileDetailsUsingPATCH.');
@@ -487,7 +483,7 @@ export class AccountResourceService {
     public partialupdateTenantUsingPATCH(tenantUpdateDTO: TenantUpdateDTO, observe?: 'body', reportProgress?: boolean): Observable<TblTenant>;
     public partialupdateTenantUsingPATCH(tenantUpdateDTO: TenantUpdateDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblTenant>>;
     public partialupdateTenantUsingPATCH(tenantUpdateDTO: TenantUpdateDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblTenant>>;
-    public partialupdateTenantUsingPATCH(tenantUpdateDTO: TenantUpdateDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public partialupdateTenantUsingPATCH(tenantUpdateDTO: TenantUpdateDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (tenantUpdateDTO === null || tenantUpdateDTO === undefined) {
             throw new Error('Required parameter tenantUpdateDTO was null or undefined when calling partialupdateTenantUsingPATCH.');
@@ -535,7 +531,7 @@ export class AccountResourceService {
     public registerAccountUsingPOST(userDTO: UserRegisterDTO, observe?: 'body', reportProgress?: boolean): Observable<RegisterRespVM>;
     public registerAccountUsingPOST(userDTO: UserRegisterDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<RegisterRespVM>>;
     public registerAccountUsingPOST(userDTO: UserRegisterDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<RegisterRespVM>>;
-    public registerAccountUsingPOST(userDTO: UserRegisterDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public registerAccountUsingPOST(userDTO: UserRegisterDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (userDTO === null || userDTO === undefined) {
             throw new Error('Required parameter userDTO was null or undefined when calling registerAccountUsingPOST.');
@@ -582,7 +578,7 @@ export class AccountResourceService {
     public resetPasswordEmailUsingPOST(user: ResetEmailDTO, observe?: 'body', reportProgress?: boolean): Observable<any>;
     public resetPasswordEmailUsingPOST(user: ResetEmailDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
     public resetPasswordEmailUsingPOST(user: ResetEmailDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
-    public resetPasswordEmailUsingPOST(user: ResetEmailDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public resetPasswordEmailUsingPOST(user: ResetEmailDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (user === null || user === undefined) {
             throw new Error('Required parameter user was null or undefined when calling resetPasswordEmailUsingPOST.');
@@ -620,6 +616,42 @@ export class AccountResourceService {
     }
 
     /**
+     * To send email to 
+     * 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public sendEmailUsingGET(observe?: 'body', reportProgress?: boolean): Observable<boolean>;
+    public sendEmailUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<boolean>>;
+    public sendEmailUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<boolean>>;
+    public sendEmailUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<boolean>(`${this.basePath}/api/v1/profile/sendmail`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * To update Logged In user Profile Details
      * 
      * @param userAccountDTO userAccountDTO
@@ -629,7 +661,7 @@ export class AccountResourceService {
     public updateLoggedInUserProfileDetailsUsingPUT(userAccountDTO: UserAccountDTO, observe?: 'body', reportProgress?: boolean): Observable<TblUser>;
     public updateLoggedInUserProfileDetailsUsingPUT(userAccountDTO: UserAccountDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblUser>>;
     public updateLoggedInUserProfileDetailsUsingPUT(userAccountDTO: UserAccountDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblUser>>;
-    public updateLoggedInUserProfileDetailsUsingPUT(userAccountDTO: UserAccountDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public updateLoggedInUserProfileDetailsUsingPUT(userAccountDTO: UserAccountDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (userAccountDTO === null || userAccountDTO === undefined) {
             throw new Error('Required parameter userAccountDTO was null or undefined when calling updateLoggedInUserProfileDetailsUsingPUT.');
@@ -667,6 +699,53 @@ export class AccountResourceService {
     }
 
     /**
+     * to update password
+     * 
+     * @param uResetDto uResetDto
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public updatePasswordUsingPOST(uResetDto: UserPasswordResetDto, observe?: 'body', reportProgress?: boolean): Observable<boolean>;
+    public updatePasswordUsingPOST(uResetDto: UserPasswordResetDto, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<boolean>>;
+    public updatePasswordUsingPOST(uResetDto: UserPasswordResetDto, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<boolean>>;
+    public updatePasswordUsingPOST(uResetDto: UserPasswordResetDto, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (uResetDto === null || uResetDto === undefined) {
+            throw new Error('Required parameter uResetDto was null or undefined when calling updatePasswordUsingPOST.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<boolean>(`${this.basePath}/api/v1/profile/update-password`,
+            uResetDto,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * To update role with given details and authorities
      * 
      * @param roleDetails Details to update Role
@@ -676,7 +755,7 @@ export class AccountResourceService {
     public updateRoleUsingPUT(roleDetails: UpdateRoleRequestDTO, observe?: 'body', reportProgress?: boolean): Observable<TblRole>;
     public updateRoleUsingPUT(roleDetails: UpdateRoleRequestDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblRole>>;
     public updateRoleUsingPUT(roleDetails: UpdateRoleRequestDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblRole>>;
-    public updateRoleUsingPUT(roleDetails: UpdateRoleRequestDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public updateRoleUsingPUT(roleDetails: UpdateRoleRequestDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (roleDetails === null || roleDetails === undefined) {
             throw new Error('Required parameter roleDetails was null or undefined when calling updateRoleUsingPUT.');
@@ -723,7 +802,7 @@ export class AccountResourceService {
     public updateTenantUsingPUT(tenantUpdateDTO: TenantUpdateDTO, observe?: 'body', reportProgress?: boolean): Observable<TblTenant>;
     public updateTenantUsingPUT(tenantUpdateDTO: TenantUpdateDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblTenant>>;
     public updateTenantUsingPUT(tenantUpdateDTO: TenantUpdateDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblTenant>>;
-    public updateTenantUsingPUT(tenantUpdateDTO: TenantUpdateDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public updateTenantUsingPUT(tenantUpdateDTO: TenantUpdateDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (tenantUpdateDTO === null || tenantUpdateDTO === undefined) {
             throw new Error('Required parameter tenantUpdateDTO was null or undefined when calling updateTenantUsingPUT.');
@@ -770,7 +849,7 @@ export class AccountResourceService {
     public userLoginUsingPOST(userLogin: LoginUserDTO, observe?: 'body', reportProgress?: boolean): Observable<AccessTokenResponse>;
     public userLoginUsingPOST(userLogin: LoginUserDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<AccessTokenResponse>>;
     public userLoginUsingPOST(userLogin: LoginUserDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<AccessTokenResponse>>;
-    public userLoginUsingPOST(userLogin: LoginUserDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public userLoginUsingPOST(userLogin: LoginUserDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (userLogin === null || userLogin === undefined) {
             throw new Error('Required parameter userLogin was null or undefined when calling userLoginUsingPOST.');
@@ -795,9 +874,56 @@ export class AccountResourceService {
         if (httpContentTypeSelected != undefined) {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
-        console.log(`${this.basePath}/api/v1/profile/account/user/login`)
+
         return this.httpClient.post<AccessTokenResponse>(`${this.basePath}/api/v1/profile/account/user/login`,
             userLogin,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * to update password
+     * 
+     * @param verifyUserOtp verifyUserOtp
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public verifyOtpUsingPOST(verifyUserOtp: VerifyUserOtp, observe?: 'body', reportProgress?: boolean): Observable<boolean>;
+    public verifyOtpUsingPOST(verifyUserOtp: VerifyUserOtp, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<boolean>>;
+    public verifyOtpUsingPOST(verifyUserOtp: VerifyUserOtp, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<boolean>>;
+    public verifyOtpUsingPOST(verifyUserOtp: VerifyUserOtp, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (verifyUserOtp === null || verifyUserOtp === undefined) {
+            throw new Error('Required parameter verifyUserOtp was null or undefined when calling verifyOtpUsingPOST.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<boolean>(`${this.basePath}/api/v1/profile/verify-otp`,
+            verifyUserOtp,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
