@@ -95,8 +95,8 @@
           <div class="w-100">
             <label for="first_name">Role</label>
             <div class="input-group mb-2" (click)="onRolesClicked()">
-              <input readonly id="password_input" style="border-right: none;" formControlName="userRoles"
-                class="form-control" type="password" placeholder="Select User Role">
+              <input disabled="true" id="password_input" style="border-right: none;" formControlName="userRoles"
+                class="form-control" type="text" placeholder="Select User Role">
               <div class="input-group-append">
                 <button class="mr-2" type="button" mat-icon-button matSuffix>
                   <mat-icon class="eye-grey">menu</mat-icon>
@@ -115,7 +115,7 @@
           <div class="w-100">
             <label for="customers">Customers</label>
             <div class="input-group mb-2" (click)="onCustomerClicked()">
-              <input readonly id="customers" style="border-right: none;" class="form-control" type="password"
+              <input disabled="true" id="customers" style="border-right: none;" class="form-control" type="password"
                 placeholder="Select User Role">
               <div class="input-group-append">
                 <button class="mr-2" type="button" mat-icon-button matSuffix>
@@ -135,7 +135,7 @@
       </form>
     </mat-tab>
   </mat-tab-group>
-  <lib-roles-selection-popup (onSelection)="onRolesSelection($event)" [show]='showRoles'></lib-roles-selection-popup>
-  <lib-customer-selection-popup (onSelection)="onCustomersSelection($event)" [show]="showCustomers">
-  </lib-customer-selection-popup>
+
+  <!-- <lib-customer-selection-popup (onSelection)="onCustomersSelection($event)" [show]="showCustomers">
+  </lib-customer-selection-popup> -->
 </div>

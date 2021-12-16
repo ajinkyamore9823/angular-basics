@@ -8,7 +8,9 @@ import { UserManagementModel } from '../models/uml.model';
 export class IntercomService {
   private model: UserManagementModel = UserManagementModel.getInstance()
   private intercom: Map<string, BehaviorSubject<any>> = new Map()
-  constructor() { }
+  constructor() {
+    this.toasterHook()
+  }
 
   publish(key, val) {
     this.assertMap(key);
@@ -33,5 +35,12 @@ export class IntercomService {
     return this.intercom.get(key)
   }
 
+  toasterHook() {
+    this.getIntercomSubscriptionOnModelKey('toaster').subscribe((msg) => {
+      if (msg && msg.title) {
+        alert(msg.title + '\n' + msg.description)
+      }
+    })
+  }
 
 }

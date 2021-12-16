@@ -29,6 +29,9 @@ import { NgxOrgChartModule } from 'ngx-org-chart';
 import { SearchBarComponent } from './components/shared/search-bar/search-bar.component';
 import { NewUserScreenComponent } from './screens/new-user-screen/new-user-screen.component';
 import { EditUserScreenComponent } from './screens/edit-user-screen/edit-user-screen.component';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatRadioModule } from '@angular/material/radio';
 
 @NgModule({
   declarations: [
@@ -63,7 +66,10 @@ import { EditUserScreenComponent } from './screens/edit-user-screen/edit-user-sc
     MatFormFieldModule,
     FormsModule,
     ReactiveFormsModule,
-    NgxOrgChartModule
+    NgxOrgChartModule,
+    MatDialogModule,
+    MatCheckboxModule,
+    MatRadioModule
   ],
   exports: [
     UserManagementLibComponent

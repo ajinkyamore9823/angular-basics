@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { MatDialogRef } from '@angular/material/dialog';
 import { UserResourceService } from 'api-lib';
 
 @Component({
@@ -9,10 +10,10 @@ import { UserResourceService } from 'api-lib';
 export class RolesSelectionPopupComponent implements OnInit {
   roles
   @Input() show: boolean;
-  @Output() onSelection: EventEmitter<any> = new EventEmitter()
+
   selectedRoles = []
   radioOptions: any;
-  constructor(private userResourceService: UserResourceService) { }
+  constructor(private userResourceService: UserResourceService, public dialogRef: MatDialogRef<RolesSelectionPopupComponent>) { }
 
   ngOnInit(): void {
     this.selectedRoles = []
@@ -25,6 +26,7 @@ export class RolesSelectionPopupComponent implements OnInit {
     this.show = false
   }
   onDone() {
-    this.onSelection.next(this.selectedRoles)
+    console.log(this.radioOptions)
+    this.dialogRef.close(this.radioOptions)
   }
 }

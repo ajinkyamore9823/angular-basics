@@ -1,8 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
 import { AccountResourceService } from 'api-lib';
 import { AuthenticationService } from 'authentication-lib';
 import { ErrorHandlingService } from 'common-lib';
+import { CustomerSelectionPopupComponent } from '../../popups/customer-selection-popup/customer-selection-popup.component';
+import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
 import { IntercomService } from '../../services/intercom.service';
 
 @Component({
@@ -16,7 +19,11 @@ export class NewUserScreenComponent implements OnInit {
   showCustomers: boolean = false;
   newUserForm: FormGroup;
 
-  constructor(private intercom: IntercomService, private authenticationService: AuthenticationService, private accountService: AccountResourceService, public errorHandlingService: ErrorHandlingService) { }
+  constructor(private intercom: IntercomService,
+    private authenticationService: AuthenticationService,
+    private accountService: AccountResourceService,
+    private dialog: MatDialog,
+    public errorHandlingService: ErrorHandlingService) { }
 
 
   saveUser() {
@@ -51,11 +58,21 @@ export class NewUserScreenComponent implements OnInit {
   }
   get formControls() { return this.newUserForm.controls; }
   onRolesClicked() {
+    let dialogRef = this.dialog.open(RolesSelectionPopupComponent, {});
     this.showRoles = !this.showRoles
+    dialogRef.afterClosed().subscribe(result => {
+      console.log('The dialog was closed', result);
+      this.newUserForm.patchValue({ userRoles: result.roleId })
+    });
   }
 
   onCustomerClicked() {
-    this.showCustomers = !this.showCustomers
+    let dialogRef = this.dialog.open(CustomerSelectionPopupComponent, {});
+    this.showRoles = !this.showRoles
+    dialogRef.afterClosed().subscribe(result => {
+      console.log('The dialog was closed', result);
+      this.newUserForm.patchValue({ selectedCustomers: result })
+    });
   }
   onRolesSelection($event) {
     console.log($event)

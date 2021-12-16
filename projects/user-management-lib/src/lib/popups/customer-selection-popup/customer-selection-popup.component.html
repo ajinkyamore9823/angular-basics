@@ -1,15 +1,15 @@
-<div class="customer-select-wrapper" *ngIf="show">
+<div style="color: white;" class="customer-select-wrapper">
   <div class="customer-select-header">
     <div>
       <img src="assets/img/user-icon.svg" alt="">
       <label style="margin-left: 8px;font-weight: bolder;">CUSTOMERS</label>
     </div>
     <div style="display: flex;">
-      <div class="x-icon-wrapper" (click)="onCancleClicked()">
+      <div class="x-icon-wrapper" (click)="onClose()">
         <mat-icon>close</mat-icon>
       </div>
       <div class="p-1"></div>
-      <div class="y-icon-wrapper" (click)="onCancleClicked()">
+      <div class="y-icon-wrapper" (click)="onDone()">
         <mat-icon>done</mat-icon>
       </div>
     </div>

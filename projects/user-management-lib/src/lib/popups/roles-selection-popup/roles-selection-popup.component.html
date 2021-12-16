@@ -1,4 +1,4 @@
-<div class="roles-select-wrapper" *ngIf="show">
+<div style="color: white;" class="roles-select-wrapper">
   <div class="roles-select-header">
     <div>
       <img src="assets/img/role-icon.svg" alt="">
@@ -14,9 +14,9 @@
       </div>
     </div>
   </div>
-  <div class="roles-select-body">
+  <div style="color: white;" class="roles-select-body">
     <mat-radio-group [(ngModel)]="radioOptions" aria-label="Select an option">
-      <mat-radio-button *ngFor="let r of roles" [value]="r.roleId">{{r.name}}</mat-radio-button>
+      <mat-radio-button *ngFor="let r of roles" [value]="r">{{r.name}}</mat-radio-button>
 
     </mat-radio-group>
   </div>

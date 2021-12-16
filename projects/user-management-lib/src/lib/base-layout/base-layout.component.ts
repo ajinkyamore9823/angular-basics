@@ -17,10 +17,12 @@ export class BaseLayoutComponent implements OnInit {
       .subscribe(v => { this.intercom.publish('breadcrumb', v.breadcrumb); console.log(v) });
     this.intercom.getIntercomSubscriptionOnModelKey('breadcrumb').subscribe((v) => {
       console.log(v)
-      this.breadcrumb = v;
-      if (v.toLowerCase() === 'dashboard') {
-        this.router.navigateByUrl('/screens/user-mgmt/user-details')
-      }
+      setTimeout(() => {
+        this.breadcrumb = v;
+        if (v.toLowerCase() === 'dashboard') {
+          this.router.navigateByUrl('/screens/user-mgmt/user-details')
+        }
+      }, 100);
     })
   }
 
