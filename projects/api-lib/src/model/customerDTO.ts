@@ -12,7 +12,7 @@
 
 
 export interface CustomerDTO { 
-    contactNo: string;
+    contactNo?: string;
     email: string;
     isActive: boolean;
     location: string;

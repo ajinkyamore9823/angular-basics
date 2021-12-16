@@ -12,7 +12,7 @@
 
 
 export interface CustomerInfoDTO { 
-    contactNo: string;
+    contactNo?: string;
     customerId: number;
     email: string;
     isActive: boolean;
