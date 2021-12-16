@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { UserResourceService } from 'api-lib';
 
 @Component({
@@ -9,10 +9,13 @@ import { UserResourceService } from 'api-lib';
 export class RolesSelectionPopupComponent implements OnInit {
   roles
   @Input() show: boolean;
-
+  @Output() onSelection: EventEmitter<any> = new EventEmitter()
+  selectedRoles = []
+  radioOptions: any;
   constructor(private userResourceService: UserResourceService) { }
 
   ngOnInit(): void {
+    this.selectedRoles = []
     this.userResourceService.rolesWithAuthorityGroupsUsingGET().subscribe(roles => {
       this.roles = roles;
     })
@@ -21,5 +24,7 @@ export class RolesSelectionPopupComponent implements OnInit {
   onCancleClicked() {
     this.show = false
   }
-
+  onDone() {
+    this.onSelection.next(this.selectedRoles)
+  }
 }

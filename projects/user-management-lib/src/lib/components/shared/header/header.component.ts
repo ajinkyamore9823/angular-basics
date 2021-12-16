@@ -14,9 +14,9 @@ export class HeaderComponent implements OnInit {
   constructor(private userResourceService: UserResourceService, private intercom: IntercomService, private authService: AuthenticationService) { }
 
   ngOnInit(): void {
-    this.userResourceService.customersByUserUsingGET(this.authService.userDTO.login).subscribe(c => {
+    this.userResourceService.customersByUserUsingGET(this.authService.userDTO.id).subscribe((c: any) => {
       console.log(c)
-      this.allCustomers = c.customers;
+      this.allCustomers = c.content;
     })
   }
   changeCustomer($event) {

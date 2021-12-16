@@ -9,13 +9,13 @@
         <mat-icon>close</mat-icon>
       </div>
       <div class="p-1"></div>
-      <div class="y-icon-wrapper" (click)="onCancleClicked()">
+      <div class="y-icon-wrapper" (click)="onDone()">
         <mat-icon>done</mat-icon>
       </div>
     </div>
   </div>
   <div class="roles-select-body">
-    <mat-radio-group aria-label="Select an option">
+    <mat-radio-group [(ngModel)]="radioOptions" aria-label="Select an option">
       <mat-radio-button *ngFor="let r of roles" [value]="r.roleId">{{r.name}}</mat-radio-button>
 
     </mat-radio-group>

@@ -19,7 +19,7 @@ export class SearchBarComponent {
     if (userData) {
       userData = JSON.parse(userData) as any
       // expected- NOT WORKING
-      // this.profileService.customersByUserUsingGET(userData.login).subscribe((customerDTO) => {
+      // this.profileService.customersByUserUsingGET(this.authService.userDTO.id as any).subscribe((customerDTO) => {
       //   console.log(customerDTO)
       // })
 

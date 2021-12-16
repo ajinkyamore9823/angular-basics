@@ -65,13 +65,29 @@
           <div class="p-2"></div>
           <div class="w-100">
             <label for="phone">Phone</label>
-            <input placeholder="+1 7877229900" formControlName="phone" id="phone" class="form-control" type="text">
+            <input placeholder="+1 7877229900" formControlName="phoneNumber" id="phone" class="form-control"
+              type="text">
             <small style="font-size: 12px;" class="form-text text-danger"
-              *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('phone')).hasError">
-              {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('phone')).getErrorMsg }}
+              *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('phoneNumber')).hasError">
+              {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('phoneNumber')).getErrorMsg }}
             </small>
           </div>
         </div>
+
+        <div class="form-group form-flat">
+          <img src="assets/img/phone-icon.svg" alt="user-icon" style="margin-top: 1em;">
+          <div class="p-2"></div>
+          <div class="w-100">
+            <label for="userDetails">User Details</label>
+            <input placeholder="+1 7877229900" formControlName="userDetails" id="userDetails" class="form-control"
+              type="text">
+            <small style="font-size: 12px;" class="form-text text-danger"
+              *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('userDetails')).hasError">
+              {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('userDetails')).getErrorMsg }}
+            </small>
+          </div>
+        </div>
+
 
         <div class="form-group form-flat">
           <img src="assets/img/role-icon.svg" alt="user-icon" style="margin-top: 1em;">
@@ -79,7 +95,7 @@
           <div class="w-100">
             <label for="first_name">Role</label>
             <div class="input-group mb-2" (click)="onRolesClicked()">
-              <input disabled id="password_input" style="border-right: none;" formControlName="userRoles"
+              <input readonly id="password_input" style="border-right: none;" formControlName="userRoles"
                 class="form-control" type="password" placeholder="Select User Role">
               <div class="input-group-append">
                 <button class="mr-2" type="button" mat-icon-button matSuffix>
@@ -94,13 +110,13 @@
           </div>
         </div>
         <div class="form-group form-flat">
-          <img src="assets/img/role-icon.svg" alt="user-icon" style="margin-top: 1em;">
+          <img src="assets/img/customer-icon.svg" alt="user-icon" style="margin-top: 1em;">
           <div class="p-2"></div>
           <div class="w-100">
             <label for="customers">Customers</label>
             <div class="input-group mb-2" (click)="onCustomerClicked()">
-              <input disabled id="customers" style="border-right: none;" formControlName="selectedCustomers"
-                class="form-control" type="password" placeholder="Select User Role">
+              <input readonly id="customers" style="border-right: none;" class="form-control" type="password"
+                placeholder="Select User Role">
               <div class="input-group-append">
                 <button class="mr-2" type="button" mat-icon-button matSuffix>
                   <mat-icon class="eye-grey">menu</mat-icon>
@@ -115,9 +131,11 @@
         </div>
 
 
+
       </form>
     </mat-tab>
   </mat-tab-group>
-  <lib-roles-selection-popup [show]='showRoles'></lib-roles-selection-popup>
-  <lib-customer-selection-popup [show]="showCustomers"></lib-customer-selection-popup>
+  <lib-roles-selection-popup (onSelection)="onRolesSelection($event)" [show]='showRoles'></lib-roles-selection-popup>
+  <lib-customer-selection-popup (onSelection)="onCustomersSelection($event)" [show]="showCustomers">
+  </lib-customer-selection-popup>
 </div>

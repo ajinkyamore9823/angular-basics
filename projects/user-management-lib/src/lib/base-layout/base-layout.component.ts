@@ -9,7 +9,7 @@ import { IntercomService } from '../services/intercom.service';
 })
 export class BaseLayoutComponent implements OnInit {
   breadcrumb = ''
-  constructor(private route: ActivatedRoute, private intercom: IntercomService) { }
+  constructor(private route: ActivatedRoute, private intercom: IntercomService, private router: Router) { }
 
   ngOnInit(): void {
     this.route
@@ -18,6 +18,9 @@ export class BaseLayoutComponent implements OnInit {
     this.intercom.getIntercomSubscriptionOnModelKey('breadcrumb').subscribe((v) => {
       console.log(v)
       this.breadcrumb = v;
+      if (v.toLowerCase() === 'dashboard') {
+        this.router.navigateByUrl('/screens/user-mgmt/user-details')
+      }
     })
   }
 

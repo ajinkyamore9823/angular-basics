@@ -25,9 +25,9 @@ export class CustomerSelectionPopupComponent implements OnInit {
 
   ngOnInit(): void {
 
-    this.userResourceService.customersByUserUsingGET(this.authService.userDTO.login).subscribe(c => {
+    this.userResourceService.customersByUserUsingGET(this.authService.userDTO.id).subscribe((c: any) => {
       console.log(c)
-      this.selectionList = c.customers;
+      this.selectionList = c.content;
     })
   }
 
