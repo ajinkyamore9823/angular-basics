@@ -14,20 +14,17 @@ import { Timestamp } from './timestamp';
 
 export interface UserRegisterDTO { 
     activated?: boolean;
-    authorities?: Array<string>;
     createdBy?: string;
     createdDate?: Timestamp;
     email: string;
     firstName: string;
-    id?: number;
     imageUrl?: string;
     langKey?: string;
     lastModifiedBy?: string;
     lastModifiedDate?: Timestamp;
     lastName: string;
     login: string;
-    password: string;
+    phoneNumber?: string;
     tenantId: number;
     userDetails: string;
-    userRoles?: Array<string>;
 }

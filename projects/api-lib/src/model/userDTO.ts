@@ -17,7 +17,7 @@ export interface UserDTO {
     authorities?: Array<string>;
     createdBy?: string;
     createdDate?: Timestamp;
-    email?: string;
+    email: string;
     firstName?: string;
     id?: number;
     imageUrl?: string;
@@ -26,6 +26,7 @@ export interface UserDTO {
     lastModifiedDate?: Timestamp;
     lastName?: string;
     login: string;
+    phoneNumber?: string;
     tenantId?: number;
     userDetails?: string;
     userRoles?: Array<string>;
