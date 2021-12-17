@@ -1,6 +1,7 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { PageOfUserDTO, UserResourceService } from 'api-lib';
 import { IntercomService } from '../services/intercom.service';
+import { Utility } from '../utility';
 
 @Component({
   selector: 'lib-user-list-sidebar',
@@ -14,11 +15,31 @@ export class UserListSidebarComponent implements OnInit {
   constructor(private r: UserResourceService, private intercom: IntercomService) { }
 
   ngOnInit(): void {
-    this.r.getAllUsersUsingGET().subscribe((d: PageOfUserDTO) => {
-      console.log(d)
-      this.userListPage = d;
-      this.selectUser(this.userListPage.content[0])
+    this.intercom.getIntercomSubscriptionOnModelKey('selectedCustomer').subscribe((d) => {
+      if (d)
+        this.r.usersWithCustomerIdUsingGET(d.customerId).subscribe((c: any) => {
+          console.log(c)
+          this.userListPage = { content: c, totalElements: c.length };
+          if (this.userListPage.totalElements > 0) {
+            this.selectUser(this.userListPage.content[0])
+            this.userListPage.content.map((u) => {
+              console.log(u.imageUrl)
+              if (!u.imageUrl) {
+                u.imageUrl = Utility.getProfileLetters(u.firstName, u.lastName)
+              }
+            })
+          } else {
+            this.selectUser({})
+          }
+        })
     })
+    // Not required to pull all the users now (below), header should trigger the selected customer and then above block will be triggered.
+    // this.r.getAllUsersUsingGET().subscribe((d: PageOfUserDTO) => {
+    //   console.log(d)
+    //   this.userListPage = d;
+    //   if (this.userListPage.totalElements > 0)
+    //     this.selectUser(this.userListPage.content[0])
+    // })
   }
   selectUser(user) {
     this.intercom.setSelectedUser(user)

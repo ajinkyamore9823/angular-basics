@@ -4,6 +4,7 @@ export class UserManagementModel {
     private static instance;
     selectedCustomer: CustomerInfoDTO
     selectedUser: UserDetailDTO
+    breadcrumb: string = '';
     private constructor() { }
     static getInstance() {
         if (!UserManagementModel.instance) {

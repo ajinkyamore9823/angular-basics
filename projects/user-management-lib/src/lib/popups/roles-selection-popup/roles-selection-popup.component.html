@@ -1,39 +1,23 @@
-<div class="roles-select-wrapper" *ngIf="show">
-    <div class="roles-select-header">
-      <div>
-        <img src="assets/img/role-icon.svg" alt="">
-        <label style="margin-left: 8px;font-weight: bolder;">ROLES</label>
-      </div>
-      <div style="display: flex;">
-        <div class="x-icon-wrapper" (click)="onCancleClicked()">
-          <mat-icon>close</mat-icon>
-        </div>
-        <div class="p-1"></div>
-        <div class="y-icon-wrapper" (click)="onCancleClicked()">
-          <mat-icon>done</mat-icon>
-        </div>
-      </div>
+<div style="color: white;" class="roles-select-wrapper">
+  <div class="roles-select-header">
+    <div>
+      <img src="assets/img/role-icon.svg" alt="">
+      <label style="margin-left: 8px;font-weight: bolder;">ROLES</label>
     </div>
-    <div class="roles-select-body">
-      <mat-radio-group aria-label="Select an option">
-        <mat-radio-button value="1">Option 1</mat-radio-button>
-        <mat-radio-button value="2">Option 2</mat-radio-button>
-        <mat-radio-button value="2">Option 2</mat-radio-button>
-        <mat-radio-button value="2">Option 2</mat-radio-button>
-        <mat-radio-button value="2">Option 2</mat-radio-button>
-        <mat-radio-button value="2">Option 2</mat-radio-button>
-        <mat-radio-button value="2">Option 2</mat-radio-button>
-        <mat-radio-button value="2">Option 2</mat-radio-button>
-        <mat-radio-button value="2">Option 2</mat-radio-button>
-        <mat-radio-button value="2">Option 2</mat-radio-button>
-        <mat-radio-button value="2">Option 2</mat-radio-button>
-        <mat-radio-button value="2">Option 2</mat-radio-button>
-        <mat-radio-button value="2">Option 2</mat-radio-button>
-        <mat-radio-button value="2">Option 2</mat-radio-button>
-        <mat-radio-button value="2">Option 2</mat-radio-button>
-        <mat-radio-button value="2">Option 2</mat-radio-button>
-        <mat-radio-button value="2">Option 2</mat-radio-button>
-      </mat-radio-group>
+    <div style="display: flex;">
+      <div class="x-icon-wrapper" (click)="onCancleClicked()">
+        <mat-icon>close</mat-icon>
+      </div>
+      <div class="p-1"></div>
+      <div class="y-icon-wrapper" (click)="onDone()">
+        <mat-icon>done</mat-icon>
+      </div>
     </div>
   </div>
-  
+  <div style="color: white;" class="roles-select-body">
+    <mat-radio-group [(ngModel)]="radioOptions" aria-label="Select an option">
+      <mat-radio-button *ngFor="let r of roles" [value]="r">{{r.name}}</mat-radio-button>
+
+    </mat-radio-group>
+  </div>
+</div>

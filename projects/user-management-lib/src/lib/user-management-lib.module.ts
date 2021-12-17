@@ -8,14 +8,14 @@ import { OrganizationComponent } from './user-info/tab-contents/organization/org
 import { CustomerAccountComponent } from './user-info/tab-contents/customer-account/customer-account.component';
 import { CustomerCardComponent } from './cards/customer-card/customer-card.component';
 import { CustomerAutosuggestMiniCardComponent } from './cards/customer-autosuggest-mini-card/customer-autosuggest-mini-card.component';
-import { NewUserComponent } from './forms/new-user/new-user.component';
+
 import { CustomerSelectionPopupComponent } from './popups/customer-selection-popup/customer-selection-popup.component';
 import { RolesSelectionPopupComponent } from './popups/roles-selection-popup/roles-selection-popup.component';
 import { CustomerSelectionScreenComponent } from './screens/customer-selection-screen/customer-selection-screen.component';
 import { UserDetailsScreenComponent } from './screens/user-details-screen/user-details-screen.component';
 import { UserManagementRoutingModule } from './user-management-lib.routing';
 import { MatTabsModule } from '@angular/material/tabs';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { MainContentComponent } from './components/shared/main-content/main-content.component';
 import { SidebarComponent } from './components/shared/sidebar/sidebar.component';
@@ -29,6 +29,13 @@ import { NgxOrgChartModule } from 'ngx-org-chart';
 import { SearchBarComponent } from './components/shared/search-bar/search-bar.component';
 import { NewUserScreenComponent } from './screens/new-user-screen/new-user-screen.component';
 import { EditUserScreenComponent } from './screens/edit-user-screen/edit-user-screen.component';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatMenuModule } from '@angular/material/menu';
+import { RolePrivilegesScreenComponent } from './screens/role-privileges-screen/role-privileges-screen.component';
+import { NewRoleScreenComponent } from './screens/new-role-screen/new-role-screen.component';
+import { EditPrivilegesScreenComponent } from './screens/edit-privileges-screen/edit-privileges-screen.component';
 
 @NgModule({
   declarations: [
@@ -41,7 +48,7 @@ import { EditUserScreenComponent } from './screens/edit-user-screen/edit-user-sc
     CustomerAccountComponent,
     CustomerCardComponent,
     CustomerAutosuggestMiniCardComponent,
-    NewUserComponent,
+
     CustomerSelectionPopupComponent,
     RolesSelectionPopupComponent,
     CustomerSelectionScreenComponent,
@@ -52,6 +59,9 @@ import { EditUserScreenComponent } from './screens/edit-user-screen/edit-user-sc
     HeaderComponent,
     NewUserScreenComponent,
     EditUserScreenComponent,
+    RolePrivilegesScreenComponent,
+    NewRoleScreenComponent,
+    EditPrivilegesScreenComponent,
   ],
   imports: [
     CommonModule,
@@ -60,8 +70,13 @@ import { EditUserScreenComponent } from './screens/edit-user-screen/edit-user-sc
     MatButtonModule,
     MatIconModule,
     MatFormFieldModule,
-    FormsModule,
-    NgxOrgChartModule
+    FormsModule,    
+    ReactiveFormsModule,
+    NgxOrgChartModule,
+    MatDialogModule,
+    MatCheckboxModule,
+    MatRadioModule,
+    MatMenuModule
   ],
   exports: [
     UserManagementLibComponent

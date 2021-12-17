@@ -1,11 +1,13 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { Router } from '@angular/router';
-import { AccountResourceService, UserDTO, AccessTokenResponse, LoginUserDTO, UserResourceService, ResetEmailDTO, VerifyUserOtp, UserPasswordResetDto } from 'api-lib';
 import { HttpErrorResponse, HttpClient } from '@angular/common/http';
 import { LocalStorageService } from 'common-lib';
 import { ReTokenDTO } from 'api-lib/model/reTokenDTO';
 import { AnyRecord } from 'dns';
+import { AccountResourceService, UserDTO, AccessTokenResponse, LoginUserDTO, UserResourceService, ReTokenDTO, ResetEmailDTO, VerifyUserOtp, UserPasswordResetDto } from 'api-lib';
+
+
 
 /**
  * Auth state
@@ -55,7 +57,7 @@ export class AuthenticationService {
   userDTO: UserDTO = null;
   authTokens: AccessTokenResponse = {};
   resetPasswordRequired = false;
-  tenantId =4;
+  tenantId = 4;
 
   constructor(private httpClient: HttpClient, public router: Router, private accountResourceService: AccountResourceService,
     private userResourceService: UserResourceService, private localStorageService: LocalStorageService) {

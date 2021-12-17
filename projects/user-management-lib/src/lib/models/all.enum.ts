@@ -1,0 +1,3 @@
+export enum TOASTER_TYPES {
+    SUCCESS = "SUCCESS", ERROR = "ERROR", WARNING = "WARNING"
+}

@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, ActivatedRouteSnapshot, Router } from '@angular/router';
+import { IntercomService } from '../services/intercom.service';
 
 @Component({
   selector: 'lib-base-layout',
@@ -6,10 +8,21 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./base-layout.component.scss']
 })
 export class BaseLayoutComponent implements OnInit {
-
-  constructor() { }
+  breadcrumb = ''
+  constructor(private route: ActivatedRoute, private intercom: IntercomService, private router: Router) { }
 
   ngOnInit(): void {
+    this.route
+      .data
+      .subscribe(v => { this.intercom.publish('breadcrumb', v.breadcrumb); console.log(v) });
+    this.intercom.getIntercomSubscriptionOnModelKey('breadcrumb').subscribe((v) => {
+      console.log(v)
+      this.breadcrumb = v;
+      if (v.toLowerCase() === 'dashboard') {
+        this.router.navigateByUrl('/screens/user-mgmt/customer-selection')
+      }
+    })
   }
+
 
 }

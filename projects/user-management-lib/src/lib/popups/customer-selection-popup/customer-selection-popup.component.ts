@@ -1,4 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { MatDialogRef } from '@angular/material/dialog';
+import { UserResourceService } from 'api-lib';
+import { AuthenticationService } from 'authentication-lib';
 
 
 const item = {
@@ -13,24 +16,32 @@ const item = {
 })
 export class CustomerSelectionPopupComponent implements OnInit {
 
-  @Input() show: boolean;
+  selectedCustomers: Array<any> = [];
+  selectionList = [];
 
-  selectedCustomers: Array < any > = [];
+  constructor(private userResourceService: UserResourceService, private authService: AuthenticationService, public dialogRef: MatDialogRef<CustomerSelectionPopupComponent>) { }
 
-  selectionList = [item, item, item, item, item, item, item, item, item, item, item, item, item, item, item, item, item, item, item, item, item, item, item, item, item, item];
+  ngOnInit(): void {
 
-  constructor() {}
-
-  ngOnInit(): void {}
-
-  onCancleClicked() {
-    this.show = false
+    this.userResourceService.customersByUserUsingGET(this.authService.userDTO.id).subscribe((c: any) => {
+      console.log(c)
+      this.selectionList = c.content;
+    })
   }
-
+  onDone() {
+    this.dialogRef.close(this.selectedCustomers)
+  }
   onSelection(item) {
-    console.log(item)
-    this.selectedCustomers.push(item)
+    const ind = this.selectedCustomers.findIndex(c => c.onSelection === item.onSelection)
+    if (!item.selected) {
+      if (ind === -1)
+        this.selectedCustomers.push(item)
+    } else {
+
+      this.selectedCustomers.splice(ind, 1)
+    }
   }
+  onClose() { }
 
 
 }

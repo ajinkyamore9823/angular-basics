@@ -8,11 +8,14 @@ import { UserManagementModel } from '../models/uml.model';
 export class IntercomService {
   private model: UserManagementModel = UserManagementModel.getInstance()
   private intercom: Map<string, BehaviorSubject<any>> = new Map()
-  constructor() { }
+  constructor() {
+    this.toasterHook()
+  }
 
-  private publish(key, val) {
+  publish(key, val) {
     this.assertMap(key);
     this.intercom.get(key).next(val)
+    this.model[key] = val;
   }
   private assertMap(key) {
     if (!this.intercom.has(key)) {
@@ -21,12 +24,10 @@ export class IntercomService {
   }
 
   setSelectedCustomer(customer) {
-    this.model.selectedCustomer = customer;
-    this.publish('selectedCustomer', this.model.selectedUser)
+    this.publish('selectedCustomer', customer)
   }
   setSelectedUser(user) {
-    this.model.selectedUser = user;
-    this.publish('selectedUser', this.model.selectedUser)
+    this.publish('selectedUser', user)
   }
 
   getIntercomSubscriptionOnModelKey(key) {
@@ -34,5 +35,12 @@ export class IntercomService {
     return this.intercom.get(key)
   }
 
+  toasterHook() {
+    this.getIntercomSubscriptionOnModelKey('toaster').subscribe((msg) => {
+      if (msg && msg.title) {
+        alert(msg.title + '\n' + msg.description)
+      }
+    })
+  }
 
 }
