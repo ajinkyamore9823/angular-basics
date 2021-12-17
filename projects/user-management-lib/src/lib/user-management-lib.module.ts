@@ -32,6 +32,7 @@ import { EditUserScreenComponent } from './screens/edit-user-screen/edit-user-sc
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatRadioModule } from '@angular/material/radio';
+import { MatMenuModule } from '@angular/material/menu';
 import { RolePrivilegesScreenComponent } from './screens/role-privileges-screen/role-privileges-screen.component';
 import { NewRoleScreenComponent } from './screens/new-role-screen/new-role-screen.component';
 import { EditPrivilegesScreenComponent } from './screens/edit-privileges-screen/edit-privileges-screen.component';
@@ -75,7 +76,8 @@ import { EditPrivilegesScreenComponent } from './screens/edit-privileges-screen/
     NgxOrgChartModule,
     MatDialogModule,
     MatCheckboxModule,
-    MatRadioModule
+    MatRadioModule,
+    MatMenuModule
   ],
   exports: [
     UserManagementLibComponent
