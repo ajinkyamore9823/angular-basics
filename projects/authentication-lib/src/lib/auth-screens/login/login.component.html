@@ -3,8 +3,8 @@
 
     <div class="cubic-logo">
       <img class="mr-2" src="assets/authentication-assets/img/Bitmap.png" alt="bitmap-logo">
-      <div>
-        <img src="assets/authentication-assets/img/cubic-logo.png" alt="cubic-logo">
+      <div style="width: 289px;">
+        <img src="assets/authentication-assets/img/cubic-logo.png" style="width:289px" alt="cubic-logo">
         <h6>Device Management System</h6>
       </div>
     </div>
@@ -15,18 +15,18 @@
       <div id="login-header-subtitle">Enter your credentials to proceed</div>
       <div style="height: 40px;"></div>
       <div style="display: flex;">
-        <div *ngIf="message">
+        <div *ngIf="message" class="login-error-msg">
           <alert [alertMsg]="message" [type]="msgType"></alert>
         </div>
       </div>
       <form [formGroup]="loginForm" class="login-form" (ngSubmit)="login()" [class.old-theme]="theme === 'old'">
 
         <div style="display: flex; margin-left: -30px;">
-          <img style="margin-top: 8px;" src="assets/authentication-assets/img/user-icon.svg" alt="" srcset="">
+          <img style="margin-top: 5px;" src="assets/authentication-assets/img/user-icon.svg" alt="" srcset="">
           <div style="margin-left: 10px;" class="form-group w-100 mb-3">
             <label for="user_input" class="mb-1">Username</label>
             <input type="text" id="username" placeholder="Enter Username" formControlName="username"
-              autocomplete="on" name="username" class="form-control">
+              autocomplete="off" name="username" class="form-control">
             <small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(loginForm.get('username')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(loginForm.get('username')).getErrorMsg }}
@@ -36,29 +36,24 @@
 
 
         <div class="mt-3" style="display: flex; margin-left: -30px;">
-          <img style="margin-top: 8px;" src="assets/authentication-assets/img/Password Icon.svg" alt="" srcset="">
+          <img style="margin-top: 1px;" src="assets/authentication-assets/img/Password Icon.svg" alt="" srcset="">
           <div style="margin-left: 10px;" class="form-group w-100">
             <label for="password_input" class="mb-1">Password</label>
             <div class="input-group mb-2">
-              <input id="password_input" style="border-right: none;" class="form-control" type="password"
+              <input id="password_input" style="border-right: none; size: 270px;" class="form-control" type="password"
                 placeholder="Enter Password" formControlName="password" [type]="hide ? 'password' : 'text'">
               <div class="input-group-append">
                 <button class="mr-2" type="button" mat-icon-button matSuffix (click)="hide = !hide"
                   [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
-                  <mat-icon class="eye-grey">{{hide ? 'visibility' : 'visibility_off'}}</mat-icon>
+                  <img style="height: 10px; width: 21px;" src="assets/authentication-assets/img/Password check Icon.svg" alt="" srcset="">
                 </button>
               </div>
             </div>
             <div style="display: flex; align-items: center; justify-content: space-between;">
-              <!-- <div *ngIf="message">
-                <alert [alertMsg]="message" [type]="msgType"></alert>
-              </div> -->
               <small style="font-size: 12px;" class="text-danger"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(loginForm.get('password')).hasError">
                 {{ errorHandlingService.getErrorMsgsForFields(loginForm.get('password')).getErrorMsg }}
               </small>
-              <!-- <a id="forgot" style="flex: 1;" (click)="forgotPassword()" [ngClass]="{'disabled': isLoading}">Forgot
-                Password?</a> -->
             </div>
             <div>
               <a id="forgot" style="flex: 1;" (click)="forgotPassword()" [ngClass]="{'disabled': isLoading}">Forgot

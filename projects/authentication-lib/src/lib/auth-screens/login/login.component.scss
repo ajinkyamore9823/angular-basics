@@ -32,9 +32,8 @@
         h6 {
             margin: 0.5em 0 0 0;
             height: 25px;
-            width: 289px;
+            width: 329px;
             color: var(--primary-dark);
-            font-family: Futura;
             font-size: 19px;
             font-weight: bold;
             line-height: 26px;
@@ -44,26 +43,27 @@
 }
 
 .login-header {
-    text-align: left;
-    margin-bottom: 0px;
-    font-size: 32px;
-    letter-spacing: 0;
-    line-height: 50px;
-    color: var(--yellow);
+    height: 51px;
+    width: 157px;
+    color: #F7A700;
+    font-family: 'Futura Medium';
+    font-size: 39px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    line-height: 52px;
 }
 
 #login-header-subtitle {
+
+    height: 16px;
+    width: 206px;
+    color: #FFFFFF;
+    font-family: Roboto;
     font-size: 14px;
     letter-spacing: 0;
     line-height: 16px;
-    color: var(--white);
 }
 
-// .form-group{
-//     label{
-//         font-size: 12px;
-//     }
-// }
 
 ::ng-deep alert > div{
     align-items: center !important;
@@ -78,7 +78,25 @@
     background-color: transparent;
     color: #FFF;
     border: 1px solid #7B7B7B;
+    height: 41px;
+    width: 481px;
+    border-radius: 8px;
 
+    &:focus{
+        background-color: transparent;
+        color: #FFF;
+        border: 1px solid #7B7B7B;
+        box-shadow: none !important;
+    }
+    &:invalid{
+        border: 1px solid red;
+    }
+}
+
+::ng-deep .input-group-append{
+    border: 1px solid #7B7B7B;
+    border-left: none;
+    border-radius: 0 8px 8px 0;
     &:focus{
         background-color: transparent;
         color: #FFF;
@@ -86,12 +104,9 @@
     }
 }
 
-::ng-deep .input-group-append{
-    border: 1px solid #7B7B7B;
-    border-left: none;
-    border-radius: 0 4px 4px 0;
+::ng-deep .mat-icon-button {
+    height: 39px !important;
 }
-
 ::ng-deep .mat-form-field-appearance-outline .mat-form-field-infix{
     padding: 0.5em 0 !important;
 }
@@ -141,6 +156,7 @@ mat-spinner {
     letter-spacing: 1px;
     line-height: 16px;
     opacity: 0.75;
+    font-family: Roboto;
 }
 
 a#forgot {
@@ -164,10 +180,6 @@ a#forgot {
     outline: none;
 }
 
-.eye-grey {
-    color: var(--primary-default);
-}
-
 .disabled {
     color:gray;
     cursor: not-allowed;
@@ -180,6 +192,7 @@ span#signin-span {
     display: inline-flex;
     justify-content: center;
     flex-basis: 100%;
+    font-family: 'Futura Medium';
 }
 
 span#loader-signin {
@@ -188,17 +201,35 @@ span#loader-signin {
     flex-basis: 5%;
 }
 
-//TODO: lagacy code for responsiveness. changes when needed
+.login-error-msg {
+height: 14px;
+color: #DE350B;
+font-family: Roboto;
+font-size: 12px;
+letter-spacing: 0;
+line-height: 14px;
+}
+
 @media (max-width:575px) {
     .login-header {
 
-        font-size: 6vw;
-        line-height: 32px;
+        height: 51px;
+        width: 157px;
+        color: #F7A700;
+        font-family: 'Futura Medium';
+        font-size: 39px;
+        font-weight: 500;
+        letter-spacing: 0;
+        line-height: 52px;
     }
 
     #login-header-subtitle {
-        font-size: 2.9vw;
-        line-height: 22px;
+        height: 16px;
+        width: 206px;
+        color: #FFFFFF;
+        font-family: Roboto;
+        font-size: 14px;
+        letter-spacing: 0;
+        line-height: 16px;        
     }
 }
-
