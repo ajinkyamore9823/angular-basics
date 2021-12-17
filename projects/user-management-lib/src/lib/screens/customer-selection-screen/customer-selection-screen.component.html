@@ -1,1 +1,58 @@
-<p>customer-selection-screen works!</p>
+<div style="height: 100%;" class="flex-container">
+    <div class=" text-center pt-3 row">
+        <h2>Select a customer</h2>
+    </div>
+
+    <div class="pt-3">
+        <!-- Search Bar -->
+        <div class="row">
+            <div class="col-md-10">
+                <div class="search-wrapper">
+                    <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel"
+                        (ngModelChange)="updateSearchModel($event)">
+                    <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+                </div>
+
+            </div>
+            <div class="col-md-1" style="width: 7.333333% !important"><button class="sort-button" mat-button><img
+                        src="assets/img/sort-icon.svg"></button>
+            </div>
+            <div class="col-md-1">
+                <span style="font-size: 11px;">Customer Count:</span>
+                <br>
+                <h3>300</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div *ngFor="let one of customerList" class="col-md-3 customer-card p-3 m-4">
+            <mat-card>
+                <h3 style="font-size: 18px;color:#DADDE0;">{{one.name}}</h3>
+                <mat-card-subtitle style="font-size: 16px; color: #9DA0A3;">Test Decsription</mat-card-subtitle>
+                <br>
+                <br>
+                <div>
+                    <div class="user-fab fab-lg">AB</div>
+                </div>
+                <hr>
+                <mat-card-content>
+                    <p>{{one.location}}</p>
+                </mat-card-content>
+                <hr>
+                <div class="row">
+                    <div class="col-md-6">User:100</div>
+                    <div class="col-md-6">Device:1000</div>
+
+                </div>
+                <hr>
+                <mat-card-actions>
+                    <button color="primary" (click)="selectCustomer(one)" mat-button>SELECT CUSTOMER</button>
+                </mat-card-actions>
+            </mat-card>
+        </div>
+    </div>
+
+
+
+</div>
