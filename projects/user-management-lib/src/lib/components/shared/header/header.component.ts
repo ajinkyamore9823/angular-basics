@@ -11,6 +11,7 @@ import { IntercomService } from '../../../services/intercom.service';
 export class HeaderComponent implements OnInit {
   allCustomers = []
   filteredCustomers = []
+  selectedCustomerId = null;
   constructor(private userResourceService: UserResourceService, private intercom: IntercomService, private authService: AuthenticationService) { }
 
   ngOnInit(): void {
@@ -18,6 +19,10 @@ export class HeaderComponent implements OnInit {
       console.log(c)
       this.allCustomers = c.content;
       this.intercom.setSelectedCustomer(c.content[0])
+    })
+    this.intercom.getIntercomSubscriptionOnModelKey('selectedCustomer').subscribe((customer) => {
+      if (customer)
+        this.selectedCustomerId = customer.customerId;
     })
   }
   changeCustomer($event) {

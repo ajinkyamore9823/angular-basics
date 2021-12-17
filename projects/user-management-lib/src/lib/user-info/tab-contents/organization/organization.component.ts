@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { UserResourceService } from 'api-lib';
+import { IntercomService } from '../../../services/intercom.service';
 
 @Component({
   selector: 'lib-organization',
@@ -11,65 +13,38 @@ export class OrganizationComponent implements OnInit {
       name: 'AB',
       cssClass: 'ngx-org-ceo',
       image: '',
-      title: 'Chief Executive Officer',
+
       childs: [
         {
           name: 'Thomas Kurian',
           cssClass: 'ngx-org-ceo',
-          image: 'assets/node.svg',
-          title: 'CEO, Google Cloud',
-        },
-        {
-          name: 'Susan Wojcicki',
-          cssClass: 'ngx-org-ceo',
-          image: 'assets/node.svg',
-          title: 'CEO, YouTube',
-          childs: [
-            {
-              name: 'Beau Avril',
-              cssClass: 'ngx-org-head',
-              image: 'assets/node.svg',
-              title: 'Global Head of Business Operations',
-              childs: []
-            },
-            {
-              name: 'Tara Walpert Levy',
-              cssClass: 'ngx-org-vp',
-              image: 'assets/node.svg',
-              title: 'VP, Agency and Brand Solutions',
-              childs: []
-            },
-            {
-              name: 'Ariel Bardin',
-              cssClass: 'ngx-org-vp',
-              image: 'assets/node.svg',
-              title: 'VP, Product Management',
-              childs: []
-            }
-          ]
-        },
-        {
-          name: 'Jeff Dean',
-          cssClass: 'ngx-org-head',
-          image: 'assets/node.svg',
-          title: 'Head of Artificial Intelligence',
-          childs: [
-            {
-              name: 'David Feinberg',
-              cssClass: 'ngx-org-ceo',
-              image: 'assets/node.svg',
-              title: 'CEO, Google Health',
-              childs: []
-            }
-          ]
+          image: 'assets/node.svg'
+
         }
+
       ]
     }
   ];
 
-  constructor() { }
+  constructor(private userResourceService: UserResourceService, private intercom: IntercomService) { }
 
   ngOnInit(): void {
+    this.intercom.getIntercomSubscriptionOnModelKey('selectedUser').subscribe((user) => {
+      console.log(user)
+      if (user) {
+        this.nodes = [{
+          name: `${user.firstName} ${user.lastName}`,
+          cssClass: 'ngx-org-ceo',
+          image: '',
+          childs: []
+        }]
+        this.userResourceService.getOrganizationUsingGET(user.userId).subscribe((d) => {
+          console.log(d)
+          this.nodes[0].childs = d.roleUserCountDTOs.map(u => { return { name: u.roleName, cssClass: '', title: u.usercount + ' users' } })
+        })
+      }
+    })
+
   }
   test($event) { }
 }

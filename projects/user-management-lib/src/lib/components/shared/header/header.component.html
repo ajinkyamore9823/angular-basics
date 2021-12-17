@@ -25,7 +25,7 @@
 
     </mat-select> -->
     <!-- Profile -->
-    <select (change)="changeCustomer($event)">
+    <select [(ngModel)]="selectedCustomerId" (change)="changeCustomer($event)">
         <option [value]="c.customerId" *ngFor="let c of allCustomers" [text]="c.name"></option>
     </select>
     <div class="profile-round">
