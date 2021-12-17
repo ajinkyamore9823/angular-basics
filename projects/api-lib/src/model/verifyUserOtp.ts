@@ -13,5 +13,5 @@
 
 export interface VerifyUserOtp { 
     email: string;
-    otp: number;
+    otp: string;
 }

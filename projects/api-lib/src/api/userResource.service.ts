@@ -27,11 +27,11 @@ import { CustomerInfoDTO } from '../model/customerInfoDTO';
 import { CustomerSummaryDTO } from '../model/customerSummaryDTO';
 import { CustomerUpdateDTO } from '../model/customerUpdateDTO';
 import { CustomerUserCountDTO } from '../model/customerUserCountDTO';
-import { CustomersForUserDTO } from '../model/customersForUserDTO';
 import { LoggedInUserDTO } from '../model/loggedInUserDTO';
 import { PageOfCustomerSummaryDTO } from '../model/pageOfCustomerSummaryDTO';
 import { PageOfCustomerUserCountDTO } from '../model/pageOfCustomerUserCountDTO';
 import { PageOfUserDTO } from '../model/pageOfUserDTO';
+import { RoleDTO } from '../model/roleDTO';
 import { RoleGroupAuthoritiesDTO } from '../model/roleGroupAuthoritiesDTO';
 import { RoleUsersDTO } from '../model/roleUsersDTO';
 import { TblCustomer } from '../model/tblCustomer';
@@ -167,47 +167,6 @@ export class UserResourceService {
     }
 
     /**
-     * To get all customers for user by authority groups
-     * 
-     * @param userId userId
-     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
-     * @param reportProgress flag to report request and response progress.
-     */
-    public customersByUserUsingGET(userId: number, observe?: 'body', reportProgress?: boolean): Observable<CustomersForUserDTO>;
-    public customersByUserUsingGET(userId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<CustomersForUserDTO>>;
-    public customersByUserUsingGET(userId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<CustomersForUserDTO>>;
-    public customersByUserUsingGET(userId: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
-
-        if (userId === null || userId === undefined) {
-            throw new Error('Required parameter userId was null or undefined when calling customersByUserUsingGET.');
-        }
-
-        let headers = this.defaultHeaders;
-
-        // to determine the Accept header
-        let httpHeaderAccepts: string[] = [
-            '*/*'
-        ];
-        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
-        if (httpHeaderAcceptSelected != undefined) {
-            headers = headers.set('Accept', httpHeaderAcceptSelected);
-        }
-
-        // to determine the Content-Type header
-        const consumes: string[] = [
-        ];
-
-        return this.httpClient.get<CustomersForUserDTO>(`${this.basePath}/api/v1/profile/users/${encodeURIComponent(String(userId))}/customers`,
-            {
-                withCredentials: this.configuration.withCredentials,
-                headers: headers,
-                observe: observe,
-                reportProgress: reportProgress
-            }
-        );
-    }
-
-    /**
      * To get User Count for all customers
      * 
      * @param page Page number of the requested page
@@ -255,6 +214,42 @@ export class UserResourceService {
         return this.httpClient.get<PageOfCustomerUserCountDTO>(`${this.basePath}/api/v1/profile/customers/user-count`,
             {
                 params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To get all exisitng roles in system
+     * 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllRolesUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<RoleDTO>>;
+    public getAllRolesUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<RoleDTO>>>;
+    public getAllRolesUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<RoleDTO>>>;
+    public getAllRolesUsingGET(observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<Array<RoleDTO>>(`${this.basePath}/api/v1/profile/users/roles`,
+            {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,
