@@ -11,7 +11,8 @@ import { IntercomService } from '../../services/intercom.service';
 export class CustomerSelectionScreenComponent implements OnInit {
   customerList: CustomerInfoDTO[];
   searchModel: string;
-
+  filteredContents: any;
+  checked: boolean = false;
   constructor(private profileService: UserResourceService, private interCom: IntercomService, private router: Router) { }
 
   ngOnInit(): void {
@@ -23,6 +24,15 @@ export class CustomerSelectionScreenComponent implements OnInit {
 
   updateSearchModel($event) {
     console.log("search text", $event)
+    const text = $event.toLowerCase();
+    if (text) {
+
+      this.filteredContents = this.customerList.filter(user => {
+        return user.name.toLowerCase().includes(text)
+      });
+    } else {
+      this.filteredContents = null;
+    }
   }
 
 
