@@ -1,9 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { UserDetailDTO, UserResourceService } from 'api-lib';
 import { ErrorHandlingService } from 'common-lib';
 import { TOASTER_TYPES } from '../../models/all.enum';
+import { CustomerSelectionPopupComponent } from '../../popups/customer-selection-popup/customer-selection-popup.component';
+import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
 import { IntercomService } from '../../services/intercom.service';
 
 @Component({
@@ -16,7 +19,7 @@ export class EditUserScreenComponent implements OnInit {
   showCustomers: boolean = false;
   userModel: UserDetailDTO;
   updateUserForm: FormGroup;
-  constructor(private intercom: IntercomService, private router: Router, private userResourceService: UserResourceService, public errorHandlingService: ErrorHandlingService) { }
+  constructor(private intercom: IntercomService, private dialog: MatDialog, private router: Router, private userResourceService: UserResourceService, public errorHandlingService: ErrorHandlingService) { }
 
   ngOnInit(): void {
 
@@ -41,11 +44,19 @@ export class EditUserScreenComponent implements OnInit {
   }
 
   onRolesClicked() {
-    this.showRoles = !this.showRoles
+    let dialogRef = this.dialog.open(RolesSelectionPopupComponent, {});
+    dialogRef.afterClosed().subscribe(result => {
+      console.log('The dialog was closed', result);
+      this.updateUserForm.patchValue({ userRoles: result.roleId })
+    });
   }
 
   onCustomerClicked() {
-    this.showCustomers = !this.showCustomers
+    let dialogRef = this.dialog.open(CustomerSelectionPopupComponent, {});
+    dialogRef.afterClosed().subscribe(result => {
+      console.log('The dialog was closed', result);
+      this.updateUserForm.patchValue({ selectedCustomers: result })
+    });
   }
 
   updateUser() {

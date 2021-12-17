@@ -99,7 +99,7 @@
                 <label for="first_name">Role</label>
                 <div class="input-group mb-2" (click)="onRolesClicked()">
                   <input readonly id="password_input" style="border-right: none;" formControlName="userRoles"
-                    class="form-control" type="password" placeholder="Select User Role">
+                    class="form-control" type="text" placeholder="Select User Role">
                   <div class="input-group-append">
                     <button class="mr-2" type="button" mat-icon-button matSuffix>
                       <mat-icon class="eye-grey">menu</mat-icon>
@@ -169,6 +169,4 @@
       </div>
     </mat-tab>
   </mat-tab-group>
-  <lib-roles-selection-popup [show]='showRoles'></lib-roles-selection-popup>
-  <lib-customer-selection-popup [show]="showCustomers"></lib-customer-selection-popup>
 </div>

@@ -17,6 +17,7 @@ export class HeaderComponent implements OnInit {
     this.userResourceService.customersByUserUsingGET(this.authService.userDTO.id).subscribe((c: any) => {
       console.log(c)
       this.allCustomers = c.content;
+      this.intercom.setSelectedCustomer(c.content[0])
     })
   }
   changeCustomer($event) {

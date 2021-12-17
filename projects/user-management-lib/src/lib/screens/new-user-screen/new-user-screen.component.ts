@@ -59,7 +59,6 @@ export class NewUserScreenComponent implements OnInit {
   get formControls() { return this.newUserForm.controls; }
   onRolesClicked() {
     let dialogRef = this.dialog.open(RolesSelectionPopupComponent, {});
-    this.showRoles = !this.showRoles
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed', result);
       this.newUserForm.patchValue({ userRoles: result.roleId })
@@ -68,7 +67,6 @@ export class NewUserScreenComponent implements OnInit {
 
   onCustomerClicked() {
     let dialogRef = this.dialog.open(CustomerSelectionPopupComponent, {});
-    this.showRoles = !this.showRoles
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed', result);
       this.newUserForm.patchValue({ selectedCustomers: result })

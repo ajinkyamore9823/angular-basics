@@ -8,7 +8,7 @@ import { OrganizationComponent } from './user-info/tab-contents/organization/org
 import { CustomerAccountComponent } from './user-info/tab-contents/customer-account/customer-account.component';
 import { CustomerCardComponent } from './cards/customer-card/customer-card.component';
 import { CustomerAutosuggestMiniCardComponent } from './cards/customer-autosuggest-mini-card/customer-autosuggest-mini-card.component';
-import { NewUserComponent } from './forms/new-user/new-user.component';
+
 import { CustomerSelectionPopupComponent } from './popups/customer-selection-popup/customer-selection-popup.component';
 import { RolesSelectionPopupComponent } from './popups/roles-selection-popup/roles-selection-popup.component';
 import { CustomerSelectionScreenComponent } from './screens/customer-selection-screen/customer-selection-screen.component';
@@ -44,7 +44,7 @@ import { MatRadioModule } from '@angular/material/radio';
     CustomerAccountComponent,
     CustomerCardComponent,
     CustomerAutosuggestMiniCardComponent,
-    NewUserComponent,
+
     CustomerSelectionPopupComponent,
     RolesSelectionPopupComponent,
     CustomerSelectionScreenComponent,

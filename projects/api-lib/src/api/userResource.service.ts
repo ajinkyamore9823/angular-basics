@@ -44,6 +44,7 @@ import { UsersCustomerDTO } from '../model/usersCustomerDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
 import { Configuration } from '../configuration';
+import { CustomersForUserDTO } from '../model/customersForUserDTO';
 
 
 @Injectable()
@@ -157,6 +158,39 @@ export class UserResourceService {
 
         return this.httpClient.post<TblCustomer>(`${this.basePath}/api/v1/profile/customers`,
             customerDTO,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+    public customersByUserUsingGET(userId: number, observe?: 'body', reportProgress?: boolean): Observable<CustomersForUserDTO>;
+    public customersByUserUsingGET(userId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<CustomersForUserDTO>>;
+    public customersByUserUsingGET(userId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<CustomersForUserDTO>>;
+    public customersByUserUsingGET(userId: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+
+        if (userId === null || userId === undefined) {
+            throw new Error('Required parameter userId was null or undefined when calling customersByUserUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<CustomersForUserDTO>(`${this.basePath}/api/v1/profile/users/${encodeURIComponent(String(userId))}/customers`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
