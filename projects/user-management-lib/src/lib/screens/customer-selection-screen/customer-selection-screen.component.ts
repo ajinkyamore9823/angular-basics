@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CustomerInfoDTO, UserResourceService } from 'api-lib';
+import { AuthenticationService } from 'authentication-lib';
 import { IntercomService } from '../../services/intercom.service';
 
 @Component({
@@ -13,12 +14,12 @@ export class CustomerSelectionScreenComponent implements OnInit {
   searchModel: string;
   filteredContents: any;
   checked: boolean = false;
-  constructor(private profileService: UserResourceService, private interCom: IntercomService, private router: Router) { }
+  constructor(private userResourceService: UserResourceService, private authService: AuthenticationService, private interCom: IntercomService, private router: Router) { }
 
   ngOnInit(): void {
-    this.profileService.getCustomersUsingGET().subscribe((customerDTO) => {
+    this.userResourceService.customersByUserUsingGET(this.authService.userDTO.id).subscribe((customerDTO: any) => {
       console.log(customerDTO);
-      this.customerList = customerDTO;
+      this.customerList = customerDTO.content;
     })
   }
 
@@ -37,8 +38,14 @@ export class CustomerSelectionScreenComponent implements OnInit {
 
 
   selectCustomer(customer: any) {
-    this.interCom.setSelectedCustomer(customer);
-    this.router.navigateByUrl("/screens/user-mgmt/user-details")
+    this.userResourceService.getCustomersByIdUsingGET(customer.customerId).subscribe((d) => {
+      console.log(d)
+      this.interCom.setSelectedCustomer(d)
+      this.interCom.setSelectedCustomer(customer);
+      this.router.navigateByUrl("/screens/user-mgmt/user-details")
+    })
+
+
     console.log("selected customer", customer)
   }
 
