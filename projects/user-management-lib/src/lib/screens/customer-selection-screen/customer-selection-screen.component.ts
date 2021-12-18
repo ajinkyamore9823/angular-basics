@@ -9,16 +9,26 @@ import { IntercomService } from '../../services/intercom.service';
   styleUrls: ['./customer-selection-screen.component.scss']
 })
 export class CustomerSelectionScreenComponent implements OnInit {
+  alphabets = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'];
   customerList: CustomerInfoDTO[];
   searchModel: string;
   filteredContents: any;
   checked: boolean = false;
+  aplhabeticallySortedCustomerList = [];
+  filteredAplhabeticallySortedCustomerList: any;
+
   constructor(private profileService: UserResourceService, private interCom: IntercomService, private router: Router) { }
 
   ngOnInit(): void {
     this.profileService.getCustomersUsingGET().subscribe((customerDTO) => {
-      console.log(customerDTO);
       this.customerList = customerDTO;
+      this.alphabets.forEach(el => {
+        if (this.sortByKey(this.customerList, el).length) {
+          this.aplhabeticallySortedCustomerList.push(this.sortByKey(this.customerList, el))
+        }
+      })
+      console.log("aplhabeticallySortedCustomerList", this.aplhabeticallySortedCustomerList);
+
     })
   }
 
@@ -26,12 +36,21 @@ export class CustomerSelectionScreenComponent implements OnInit {
     console.log("search text", $event)
     const text = $event.toLowerCase();
     if (text) {
-
       this.filteredContents = this.customerList.filter(user => {
         return user.name.toLowerCase().includes(text)
       });
+      this.filteredAplhabeticallySortedCustomerList = []
+      this.alphabets.forEach(el => {
+        if (this.sortByKey(this.filteredContents, el).length) {
+          this.filteredAplhabeticallySortedCustomerList.push(this.sortByKey(this.filteredContents, el))
+        }
+      })
+      console.log("filteredAplhabeticallySortedCustomerList", this.filteredAplhabeticallySortedCustomerList);
+
+
     } else {
       this.filteredContents = null;
+      this.filteredAplhabeticallySortedCustomerList = null;
     }
   }
 
@@ -40,6 +59,15 @@ export class CustomerSelectionScreenComponent implements OnInit {
     this.interCom.setSelectedCustomer(customer);
     this.router.navigateByUrl("/screens/user-mgmt/user-details")
     console.log("selected customer", customer)
+  }
+
+
+  sortByKey(array, key) {
+    return array.filter((x) => {
+      if (x.name.charAt(0).toLowerCase() === key) {
+        return x
+      }
+    });
   }
 
 }
