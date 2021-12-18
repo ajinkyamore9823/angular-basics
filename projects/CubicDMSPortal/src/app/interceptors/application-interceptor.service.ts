@@ -21,6 +21,8 @@ export class ApplicationInterceptor implements HttpInterceptor {
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     const loginUrlPart = 'profile/account/user/login';
     const forgetUrlPart = 'profile/resetpassword';
+    const verifyOtpUrlPart = 'profile/verify-otp';
+    const updatePasswordUrlPart = 'profile/update-password';
     // const logoutUrlPart = 'profile/users/logoutCurrent';
 
     // check to see if there's internet
@@ -39,7 +41,7 @@ export class ApplicationInterceptor implements HttpInterceptor {
       });
       // set authorization (id-token) in header only for urls pointing to aws domain.
       // if (req.url.includes(environment.baseUrl) && !req.url.includes(loginUrlPart) && !req.url.includes(forgetUrlPart)) {
-      if (!req.url.includes(loginUrlPart) && !req.url.includes(forgetUrlPart)) {
+      if (!req.url.includes(loginUrlPart) && !req.url.includes(verifyOtpUrlPart) && !req.url.includes(forgetUrlPart) && !req.url.includes(updatePasswordUrlPart)) {
 
         const accessToken = this.authService.authTokens.accessToken;
         return next.handle(request.clone(

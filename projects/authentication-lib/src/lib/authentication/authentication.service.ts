@@ -3,7 +3,6 @@ import { BehaviorSubject, Observable } from 'rxjs';
 import { Router } from '@angular/router';
 import { HttpErrorResponse, HttpClient } from '@angular/common/http';
 import { LocalStorageService } from 'common-lib';
-import { ReTokenDTO } from 'api-lib/model/reTokenDTO';
 import { AnyRecord } from 'dns';
 import { AccountResourceService, UserDTO, AccessTokenResponse, LoginUserDTO, UserResourceService, ReTokenDTO, ResetEmailDTO, VerifyUserOtp, UserPasswordResetDto } from 'api-lib';
 
@@ -273,11 +272,11 @@ export class AuthenticationService {
    * @param newPassword accept new password
    *
    */
-  forgotPasswordSubmit(username: string, code: string, newPassword: string) {
+  forgotPasswordSubmit(email: string, code: string, newPassword: string) {
 
     let userPasswordResetDto: UserPasswordResetDto | any;
     userPasswordResetDto = {
-      username: username,
+      email,
       otp: code,
       password: newPassword
     };

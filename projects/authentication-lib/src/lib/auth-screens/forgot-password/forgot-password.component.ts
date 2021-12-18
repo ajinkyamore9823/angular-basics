@@ -31,6 +31,9 @@ export class ForgotPasswordComponent implements OnDestroy {
   matcher = new CustomErrorStateMatcher();
   confirmValidPasswordMatcher = new ConfirmValidPasswordMatcher();
   locationSubscription;
+  verifyOtpErrorMsg = "";
+  updatePasswordErrorMsg = "";
+  verifyEmailErrorMsg = "";
 
   otp: string;
   // showOtpComponent = true;
@@ -97,7 +100,10 @@ export class ForgotPasswordComponent implements OnDestroy {
 
   get passwordFormControls() { return (this.forgotPasswordForm.controls.passwordFormGroup as FormGroup).controls; }
 
-  eraseErrorMsg() {
+  eraseErrorMsg() {    
+    this.verifyEmailErrorMsg = "";
+    this.verifyOtpErrorMsg = "";
+    this.updatePasswordErrorMsg = "";
     this.errMessage = '';
   }
 
@@ -118,6 +124,7 @@ export class ForgotPasswordComponent implements OnDestroy {
         this.isUsernameSubmitted = true;
         this.isLoading = false;
         this.errMessage = '';
+        this.verifyEmailErrorMsg = "";
         this.forgotPasswordForm.markAsUntouched();
       }).catch((err) => {
         this.isLoading = false;
@@ -127,8 +134,9 @@ export class ForgotPasswordComponent implements OnDestroy {
           this.errMessage = err;
         } else if (err === 'Cannot reset password for the user as there is no registered/verified email') {
           this.errMessage = err;
-        } else {
+        } else {          
           this.errMessage = 'Invalid Email Address';
+          this.verifyEmailErrorMsg =  err;
         }
 
       });
@@ -146,6 +154,7 @@ export class ForgotPasswordComponent implements OnDestroy {
         this.isOTPVerified = true;
         this.isUsernameSubmitted = true;    
         this.errMessage = '';
+        this.updatePasswordErrorMsg = "";
         this.router.navigate(['auth/login']);
         this.isLoading = false;
       }).catch((errMessage) => {
@@ -153,7 +162,8 @@ export class ForgotPasswordComponent implements OnDestroy {
         if (errMessage === 'Invalid verification code provided, please try again.') {
           this.errMessage = errMessage;
         } else {
-          this.errMessage = 'Failed! Could not reset Password.';
+          this.updatePasswordErrorMsg = errMessage;
+          this.errMessage = 'Failed! Could not reset Password.';          
         }
       });
   }
@@ -164,6 +174,7 @@ export class ForgotPasswordComponent implements OnDestroy {
     this.authService.forgotPasswordVerifyOTP(this.email, this.otp)
       .then((resp) => {
         this.errMessage = '';
+        this.verifyOtpErrorMsg = "";
         this.isLoading = false;
         this.isOTPRequested = false;
         this.isOTPVerified = true;
@@ -171,8 +182,9 @@ export class ForgotPasswordComponent implements OnDestroy {
       }).catch((errMessage) => {
         this.isLoading = false;
         if (errMessage === 'Invalid verification code provided, please try again.') {
-          this.errMessage = errMessage;
+          this.errMessage = errMessage;          
         } else {
+          this.verifyOtpErrorMsg = errMessage;
           this.errMessage = 'Failed! Could not reset Password.';
         }
       });
@@ -191,6 +203,7 @@ export class ForgotPasswordComponent implements OnDestroy {
 
   onOtpChange(otp: any) {
     this.otp = otp;
+    this.verifyOtpErrorMsg = "";
   }
 
 }
