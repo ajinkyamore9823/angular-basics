@@ -1,0 +1,34 @@
+
+<div class="sidebar">
+
+    <!-- New User Button -->
+    <div class="new-user-wrapper">
+        <button  mat-raised-button color="primary">NEW USER</button>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-wrapper">
+        <input class="search-input" placeholder="Search" type="search" 
+            >
+        <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+    </div>
+
+
+
+    <div
+        style="padding: 0 2em; font-size: 12px; margin-top: 0.5em; padding-bottom: 5px;display: flex; border-bottom: 1px solid rgba(224,223,223,0.29);">
+       
+        <div style="flex: 1;">
+            Role
+        </div>
+    </div>
+
+    <div class="user-list-wrapper">
+        <div (click)="selectRole(role,i)" *ngFor="let role of roleContents,let i =index" 
+        [ngClass]="selectedSessionIndex === i ? 'onclick-active' : 'user-item'"
+        >
+            {{role.displayName}}
+        </div>
+    </div>
+
+</div>
