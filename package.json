@@ -6,6 +6,7 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
+    "build-auth": "ng build AuthenticationLib --watch",
     "build-user": "ng build UserManagementLib --watch",
     "build-libs": "ng build SharedMaterialLib &&  ng build CommonLib  && ng build ApiLib && ng build AuthenticationLib && ng build AccessControlLib && ng build UserManagementLib",
     "build-project": "ng build CubicDMSPortal --configuration production --aot --build-optimizer",

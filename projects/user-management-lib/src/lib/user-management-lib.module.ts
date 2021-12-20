@@ -58,7 +58,6 @@ import { ScrollabelTabsComponent } from './components/shared/scrollabel-tabs/scr
     MainContentComponent,
     SidebarComponent,
     HeaderComponent,
-
     NewUserScreenComponent,
     EditUserScreenComponent,
     RolePrivilegesScreenComponent,
@@ -73,7 +72,7 @@ import { ScrollabelTabsComponent } from './components/shared/scrollabel-tabs/scr
     MatButtonModule,
     MatIconModule,
     MatFormFieldModule,
-    FormsModule,
+    FormsModule,    
     ReactiveFormsModule,
     NgxOrgChartModule,
     MatDialogModule,
