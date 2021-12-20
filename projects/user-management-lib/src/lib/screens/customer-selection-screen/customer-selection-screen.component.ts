@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CustomerInfoDTO, UserResourceService } from 'api-lib';
+import { AuthenticationService } from 'authentication-lib';
 import { IntercomService } from '../../services/intercom.service';
 
 @Component({
@@ -13,7 +14,7 @@ export class CustomerSelectionScreenComponent implements OnInit {
   customerList: CustomerInfoDTO[];
   searchModel: string;
   filteredContents: any;
-  checked: boolean = false;
+  checked = false;
   aplhabeticallySortedCustomerList = [];
   filteredAplhabeticallySortedCustomerList: any;
 
@@ -24,28 +25,28 @@ export class CustomerSelectionScreenComponent implements OnInit {
       this.customerList = customerDTO;
       this.alphabets.forEach(el => {
         if (this.sortByKey(this.customerList, el).length) {
-          this.aplhabeticallySortedCustomerList.push(this.sortByKey(this.customerList, el))
+          this.aplhabeticallySortedCustomerList.push(this.sortByKey(this.customerList, el));
         }
-      })
-      console.log("aplhabeticallySortedCustomerList", this.aplhabeticallySortedCustomerList);
+      });
+      console.log('aplhabeticallySortedCustomerList', this.aplhabeticallySortedCustomerList);
 
-    })
+    });
   }
 
   updateSearchModel($event) {
-    console.log("search text", $event)
+    console.log('search text', $event);
     const text = $event.toLowerCase();
     if (text) {
       this.filteredContents = this.customerList.filter(user => {
-        return user.name.toLowerCase().includes(text)
+        return user.name.toLowerCase().includes(text);
       });
-      this.filteredAplhabeticallySortedCustomerList = []
+      this.filteredAplhabeticallySortedCustomerList = [];
       this.alphabets.forEach(el => {
         if (this.sortByKey(this.filteredContents, el).length) {
-          this.filteredAplhabeticallySortedCustomerList.push(this.sortByKey(this.filteredContents, el))
+          this.filteredAplhabeticallySortedCustomerList.push(this.sortByKey(this.filteredContents, el));
         }
-      })
-      console.log("filteredAplhabeticallySortedCustomerList", this.filteredAplhabeticallySortedCustomerList);
+      });
+      console.log('filteredAplhabeticallySortedCustomerList', this.filteredAplhabeticallySortedCustomerList);
 
 
     } else {
@@ -56,16 +57,22 @@ export class CustomerSelectionScreenComponent implements OnInit {
 
 
   selectCustomer(customer: any) {
-    this.interCom.setSelectedCustomer(customer);
-    this.router.navigateByUrl("/screens/user-mgmt/user-details")
-    console.log("selected customer", customer)
+    this.profileService.getCustomersByIdUsingGET(customer.customerId).subscribe((d) => {
+      console.log(d);
+      this.interCom.setSelectedCustomer(d);
+      this.interCom.setSelectedCustomer(customer);
+      this.router.navigateByUrl('/screens/user-mgmt/user-details');
+    });
+
+
+    console.log('selected customer', customer);
   }
 
 
   sortByKey(array, key) {
     return array.filter((x) => {
       if (x.name.charAt(0).toLowerCase() === key) {
-        return x
+        return x;
       }
     });
   }

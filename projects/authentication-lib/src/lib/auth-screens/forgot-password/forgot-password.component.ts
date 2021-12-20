@@ -1,10 +1,12 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, ViewChild } from '@angular/core';
 import { FormGroup, Validators, FormControl } from '@angular/forms';
 import { AuthenticationService } from '../../authentication/authentication.service';
 import { Router } from '@angular/router';
 import { PasswordMatchValidator, ConfirmValidPasswordMatcher } from '../passwordMatch.validator';
 import { Location } from '@angular/common';
 import { CustomErrorStateMatcher, ErrorHandlingService } from 'common-lib';
+import { Config } from 'ng-otp-input/lib/models/config';
+import { AnyARecord } from 'dns';
 
 @Component({
   selector: 'app-forgot-password',
@@ -29,22 +31,30 @@ export class ForgotPasswordComponent implements OnDestroy {
   matcher = new CustomErrorStateMatcher();
   confirmValidPasswordMatcher = new ConfirmValidPasswordMatcher();
   locationSubscription;
+  verifyOtpErrorMsg = "";
+  updatePasswordErrorMsg = "";
+  verifyEmailErrorMsg = "";
 
   otp: string;
   // showOtpComponent = true;
-  // @ViewChild('ngOtpInput', { static: false}) ngOtpInput: any;
+  @ViewChild('ngOtpInput', { static: false}) ngOtpInput: any;
 
-  // config: Config ={
-  //   allowNumbersOnly: true,
-  //   length: 6,
-  //   isPasswordInput: false,
-  //   disableAutoFocus: false,
-  //   placeHolder: '',
-  //   inputStyles: {
-  //     'width': '50px',
-  //     'height': '50px'
-  //   }
-  // }
+  config: Config ={
+    allowNumbersOnly: true,
+    length: 6,
+    isPasswordInput: false,
+    disableAutoFocus: false,
+    inputStyles: {
+      'width': '50px',
+      'height': '50px',
+      'border-radius': '8px',
+      'color': '#FFFFFF',
+      'font-family': 'Roboto',
+      'font-size': '14px',
+      'letter-spacing': '0',
+      'line-height': '16px'
+    }
+  }
 
   constructor(private authService: AuthenticationService, public router: Router, location: Location,
     public errorHandlingService: ErrorHandlingService) {
@@ -65,8 +75,8 @@ export class ForgotPasswordComponent implements OnDestroy {
     this.passwordFormGroup = new FormGroup({
       password: new FormControl(null, [
         Validators.required,
-        Validators.minLength(5),
-        Validators.maxLength(10),
+        Validators.minLength(8),
+        Validators.maxLength(18),
         Validators.pattern('(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[$@$!%*?&])[A-Za-z\d$@$!%*?&].{0,99}')
       ]),
       confirmPassword: new FormControl(null, [Validators.required/*,
@@ -78,7 +88,8 @@ export class ForgotPasswordComponent implements OnDestroy {
       username: new FormControl(null, [Validators.required, Validators.maxLength(128), Validators.email]),
     });
     this.forgotPasswordForm = new FormGroup({
-      verificationCode: new FormControl(null, [Validators.required]),
+      // verificationCode: new FormControl(null, [Validators.required]),
+      otp: new FormControl(null, [Validators.required, Validators.minLength(6)]),
       passwordFormGroup: this.passwordFormGroup
     });
   }
@@ -89,7 +100,10 @@ export class ForgotPasswordComponent implements OnDestroy {
 
   get passwordFormControls() { return (this.forgotPasswordForm.controls.passwordFormGroup as FormGroup).controls; }
 
-  eraseErrorMsg() {
+  eraseErrorMsg() {    
+    this.verifyEmailErrorMsg = "";
+    this.verifyOtpErrorMsg = "";
+    this.updatePasswordErrorMsg = "";
     this.errMessage = '';
   }
 
@@ -99,7 +113,6 @@ export class ForgotPasswordComponent implements OnDestroy {
       return;
     }
     this.isLoading = true;
-    // TODO: 
     this.isUsernameSubmitted = false;
     this.isOTPRequested = true;
     this.email = this.usernameSubmitFormControls.username.value;
@@ -111,6 +124,7 @@ export class ForgotPasswordComponent implements OnDestroy {
         this.isUsernameSubmitted = true;
         this.isLoading = false;
         this.errMessage = '';
+        this.verifyEmailErrorMsg = "";
         this.forgotPasswordForm.markAsUntouched();
       }).catch((err) => {
         this.isLoading = false;
@@ -118,29 +132,29 @@ export class ForgotPasswordComponent implements OnDestroy {
 
         if (err === 'Attempt limit exceeded, please try after some time.') {
           this.errMessage = err;
-        } else if (err === 'Cannot reset password for the user as there is no registered/verified email or phone_number') {
+        } else if (err === 'Cannot reset password for the user as there is no registered/verified email') {
           this.errMessage = err;
-        } else {
-          this.errMessage = 'Invalid username';
+        } else {          
+          this.errMessage = 'Invalid Email Address';
+          this.verifyEmailErrorMsg =  err;
         }
 
       });
   }
 
-  forgotPasswordSubmit() { // forgotPasswordSubmit called after submitting forgot password form
-    this.isOTPRequested = false;
-    this.isOTPVerified = true;
-    this.isUsernameSubmitted = true;
-    if (this.forgotPasswordForm.invalid) {
+  forgotPasswordSubmitFinal() { // forgotPasswordSubmit called after submitting forgot password form
+    if (this.passwordFormGroup.invalid) {
       return;
     }
     this.isLoading = true;
-    // TODO:
-    this.authService.forgotPasswordSubmit(this.usernameSubmitFormControls.username.value.replace(/ /g, ''),
-      this.formControls.verificationCode.value,
+    this.authService.forgotPasswordSubmit(this.email, this.otp,
       this.passwordFormControls.password.value)
       .then(() => {
+        this.isOTPRequested = false;
+        this.isOTPVerified = true;
+        this.isUsernameSubmitted = true;    
         this.errMessage = '';
+        this.updatePasswordErrorMsg = "";
         this.router.navigate(['auth/login']);
         this.isLoading = false;
       }).catch((errMessage) => {
@@ -148,9 +162,33 @@ export class ForgotPasswordComponent implements OnDestroy {
         if (errMessage === 'Invalid verification code provided, please try again.') {
           this.errMessage = errMessage;
         } else {
+          this.updatePasswordErrorMsg = errMessage;
+          this.errMessage = 'Failed! Could not reset Password.';          
+        }
+      });
+  }
+
+  forgotPasswordVerifyOTP() {
+    this.isLoading = true;
+
+    this.authService.forgotPasswordVerifyOTP(this.email, this.otp)
+      .then((resp) => {
+        this.errMessage = '';
+        this.verifyOtpErrorMsg = "";
+        this.isLoading = false;
+        this.isOTPRequested = false;
+        this.isOTPVerified = true;
+        this.isUsernameSubmitted = true;
+      }).catch((errMessage) => {
+        this.isLoading = false;
+        if (errMessage === 'Invalid verification code provided, please try again.') {
+          this.errMessage = errMessage;          
+        } else {
+          this.verifyOtpErrorMsg = errMessage;
           this.errMessage = 'Failed! Could not reset Password.';
         }
       });
+
   }
 
   backToForgotPassword() {
@@ -163,20 +201,9 @@ export class ForgotPasswordComponent implements OnDestroy {
     this.router.navigate(['auth/login']);
   }
 
-  onOtpChange(otp) {
+  onOtpChange(otp: any) {
     this.otp = otp;
-    console.log('OTP enter is ', otp);
+    this.verifyOtpErrorMsg = "";
   }
 
-  // setVal(val) {
-  //   this.ngOtpInput.setValue(val);
-  // }
-
-  // onConfigChange() {
-  //   this.showOtpComponent = false;
-  //   this.otp = null;
-  //   setTimeout(() => {
-  //     this.showOtpComponent = true;
-  //   }, 0);
-  // }
 }
