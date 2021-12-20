@@ -358,6 +358,11 @@ export class NewRoleScreenComponent implements OnInit {
       roleInput: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
       selectedRoleInput: new FormControl(null)
     });
+
+    // rolesPrivilages - this is to fetch all master roles
+    // this.newRoleForm.value - this contains all required details to create new role
+    // this.newRoleForm.value
+
     this.intercom.publish('breadcrumb', 'New User');
     this.tabs = [];
     this.rolesPrivilages.authorityGroups.forEach(roleGroup => {
