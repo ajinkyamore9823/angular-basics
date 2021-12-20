@@ -26,9 +26,9 @@
                   <ul class="tabs" [ngStyle]="{ transform: abc }">
                     <ng-container *ngFor="let tabData of tab.authorities; let i = index">
                       <span class="tab" [class.active]="selectedIndex === i" (click)="selectTab(i, tabData)">
-                        {{ tabData.name}}
+                        {{ tabData.name.split('-').join(' ') | titlecase }}
                       </span>
-                      <span>|</span>
+                      <span style="border-right: 1px solid #404040;height: 28px;margin-top: 18px;"></span>
                     </ng-container>
                   </ul>
                   <span class="change-btn next" [class.hide]="atEnd" (click)="scrollTab(1)">
@@ -39,12 +39,16 @@
               </div>
 
               <!-- 3rd row -->
-              <div class="row" *ngFor="let one of privileges" style="display: flex;padding-left: 10%;
+              <div class="row" *ngFor="let one of privileges" style="display: flex;
               margin-top: 2%;
                         margin-bottom: 2%;">
-                <div class="col-md-12" style="font-size: 16px; font-weight: 500;margin-bottom: 0.5%;">{{
-                  one.authorityName }}</div>
-                <div class="col-md-12" style="font-size: 14px;">{{ one.description }}</div>
+                <div class="col-md-2">
+                  <img style="float: right;" src="../../../../../CubicDMSPortal/src/assets/img/group-icon.svg"> 
+                </div>
+                <div class="col-md-10" style="font-size: 16px; font-weight: 500;margin-bottom: 0.5%;">{{
+                  one.authorityName }}
+                  <div style="font-size: 14px;margin-top: 1%;">{{ one.description }}</div>
+                </div>
               </div>
             </div>
           </div>
