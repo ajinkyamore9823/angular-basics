@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { UserResourceService } from 'api-lib';
+import { IntercomService } from '../../../services/intercom.service';
 
 @Component({
   selector: 'lib-customer-account',
@@ -6,10 +8,18 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./customer-account.component.css']
 })
 export class CustomerAccountComponent implements OnInit {
-
-  constructor() { }
+  customers = []
+  constructor(private userResourceService: UserResourceService, private intercom: IntercomService) { }
 
   ngOnInit(): void {
+    this.intercom.getIntercomSubscriptionOnModelKey('selectedUser').subscribe((user) => {
+      if (user)
+        this.userResourceService.customersByUserUsingGET(user.userId).subscribe(d => {
+          this.customers = d.customers
+          console.log(d)
+        })
+    })
+
   }
 
 }

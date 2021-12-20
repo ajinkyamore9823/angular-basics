@@ -1,9 +1,11 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { Router } from '@angular/router';
-import { AccountResourceService, UserDTO, AccessTokenResponse, LoginUserDTO, UserResourceService, ReTokenDTO } from 'api-lib';
 import { HttpErrorResponse, HttpClient } from '@angular/common/http';
 import { LocalStorageService } from 'common-lib';
+import { AnyRecord } from 'dns';
+import { AccountResourceService, UserDTO, AccessTokenResponse, LoginUserDTO, UserResourceService, ReTokenDTO, ResetEmailDTO, VerifyUserOtp, UserPasswordResetDto } from 'api-lib';
+
 
 
 /**
@@ -174,9 +176,9 @@ export class AuthenticationService {
     }
 
     return new Promise((resolve, reject) => {
-      console.log('login dto', loginUserDTO);
+
       this.accountResourceService.userLoginUsingPOST(loginUserDTO).subscribe(tokens => {
-        console.log('auth token', tokens);
+
         this.authTokens = tokens;
         this.localStorageService.setItem('authTokens', JSON.stringify(tokens));
         this.getUser(resolve, reject);
@@ -237,8 +239,27 @@ export class AuthenticationService {
    *
    */
   forgotPassword(username: string) {
-    // TODO:
-    return Promise.resolve(true);
+    // return Promise.resolve(true);
+    let resetEmailDTO: ResetEmailDTO | any;
+    resetEmailDTO = {
+      email: username,
+    };
+
+    return new Promise((resolve, reject) => {
+      this.accountResourceService.resetPasswordEmailUsingPOST(resetEmailDTO).subscribe(resp => {
+        resolve(resp);
+      }, (error: HttpErrorResponse) => {
+        console.log(error);
+        this.authTokens = {};
+        // TODO: error handing of 400 error. send proper message not whole error object
+        if (error.error.errorDescription) {
+          reject(error.error.errorDescription);
+        } else {
+          reject(error.error.title);
+        }
+      });
+    });
+
   }
 
 
@@ -251,9 +272,29 @@ export class AuthenticationService {
    * @param newPassword accept new password
    *
    */
-  forgotPasswordSubmit(username: string, code: string, newPassword: string) {
-    // TODO:
-    return Promise.resolve(true);
+  forgotPasswordSubmit(email: string, code: string, newPassword: string) {
+
+    let userPasswordResetDto: UserPasswordResetDto | any;
+    userPasswordResetDto = {
+      email,
+      otp: code,
+      password: newPassword
+    };
+
+    return new Promise((resolve, reject) => {
+      this.accountResourceService.updatePasswordUsingPOST(userPasswordResetDto).subscribe(resp => {
+       resolve(resp);
+      }, (error: HttpErrorResponse) => {
+        console.log(error);
+        this.authTokens = {};
+        // TODO: error handing of 400 error. send proper message not whole error object
+        if (error.error.errorDescription) {
+          reject(error.error.errorDescription);
+        } else {
+          reject(error.error.title);
+        }
+      });
+    });
   }
 
 
@@ -262,9 +303,27 @@ export class AuthenticationService {
    * @param oldPassword accept old password
    * @param newPassword accept new password
    */
-  changePassword(oldPassword: string, newPassword: string) {
-    // TODO:
-    return Promise.resolve();
+   forgotPasswordVerifyOTP(email: string, otp: string) {
+    let verifyUserOtp: VerifyUserOtp | any;
+    verifyUserOtp = {
+      email: email,
+      otp: otp
+    };
+
+    return new Promise((resolve, reject) => {
+      this.accountResourceService.verifyOtpUsingPOST(verifyUserOtp).subscribe(resp => {
+        resolve(resp);
+      }, (error: HttpErrorResponse) => {
+        console.log(error);
+        this.authTokens = {};
+        // TODO: error handing of 400 error. send proper message not whole error object
+        if (error.error.errorDescription) {
+          reject(error.error.errorDescription);
+        } else {
+          reject(error.error.title);
+        }
+      });
+    });
   }
 
   getAccessTokenByRefreshToken(refreshToken: string): Observable<AccessTokenResponse> {

@@ -1,5 +1,5 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { MatDialogRef } from '@angular/material/dialog';
+import { Component, EventEmitter, Inject, Input, OnInit, Output } from '@angular/core';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { UserResourceService } from 'api-lib';
 
 @Component({
@@ -8,25 +8,36 @@ import { UserResourceService } from 'api-lib';
   styleUrls: ['./roles-selection-popup.component.scss']
 })
 export class RolesSelectionPopupComponent implements OnInit {
-  roles
+  @Input() roles;
   @Input() show: boolean;
+  @Output() OnSelectionDone: EventEmitter<any> = new EventEmitter();
 
-  selectedRoles = []
+  selectedRoles = [];
   radioOptions: any;
-  constructor(private userResourceService: UserResourceService, public dialogRef: MatDialogRef<RolesSelectionPopupComponent>) { }
+
+  constructor(
+    public dialogRef: MatDialogRef<RolesSelectionPopupComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any,
+  ) {
+    this.roles = data.roles;
+    this.show = data.show || false;
+  }
 
   ngOnInit(): void {
-    this.selectedRoles = []
-    this.userResourceService.rolesWithAuthorityGroupsUsingGET().subscribe(roles => {
-      this.roles = roles;
-    })
+    this.selectedRoles = [];
+    // this.userResourceService.rolesWithAuthorityGroupsUsingGET().subscribe(roles => {
+    //   this.roles = roles;
+    // })
   }
 
   onCancleClicked() {
-    this.show = false
+    this.show = false;
+    this.dialogRef.close(this.radioOptions);
   }
+
   onDone() {
-    console.log(this.radioOptions)
-    this.dialogRef.close(this.radioOptions)
+    console.log(this.radioOptions);
+    this.dialogRef.close(this.radioOptions);
+    this.OnSelectionDone.emit();
   }
 }

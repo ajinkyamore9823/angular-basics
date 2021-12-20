@@ -4,6 +4,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { AccountResourceService } from 'api-lib';
 import { AuthenticationService } from 'authentication-lib';
 import { ErrorHandlingService } from 'common-lib';
+import { UserResourceService } from 'api-lib';
 import { CustomerSelectionPopupComponent } from '../../popups/customer-selection-popup/customer-selection-popup.component';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
 import { IntercomService } from '../../services/intercom.service';
@@ -18,10 +19,12 @@ export class NewUserScreenComponent implements OnInit {
   showRoles: boolean = false;
   showCustomers: boolean = false;
   newUserForm: FormGroup;
-
+  selectedCustomers;
+  selectedRoles;
   constructor(private intercom: IntercomService,
     private authenticationService: AuthenticationService,
     private accountService: AccountResourceService,
+    private userResourceService: UserResourceService,
     private dialog: MatDialog,
     public errorHandlingService: ErrorHandlingService) { }
 
@@ -40,6 +43,8 @@ export class NewUserScreenComponent implements OnInit {
       }, ...this.newUserForm.value
     }).subscribe((r) => {
       console.log(r)
+      this.patchCustomers()
+      this.patchRoles()
     })
   }
   ngOnInit(): void {
@@ -62,6 +67,7 @@ export class NewUserScreenComponent implements OnInit {
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed', result);
       this.newUserForm.patchValue({ userRoles: result.roleId })
+      this.selectedRoles = result;
     });
   }
 
@@ -69,6 +75,7 @@ export class NewUserScreenComponent implements OnInit {
     let dialogRef = this.dialog.open(CustomerSelectionPopupComponent, {});
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed', result);
+      this.selectedCustomers = result
       this.newUserForm.patchValue({ selectedCustomers: result })
     });
   }
@@ -78,5 +85,17 @@ export class NewUserScreenComponent implements OnInit {
 
   onCustomersSelection($event) {
     console.log($event)
+  }
+
+  patchCustomers(userId = 3207) {
+
+    this.userResourceService.updateUserCustomerUsingPUT({ customers: this.selectedCustomers.map(c => c.name) }, userId).subscribe((d) => {
+      console.log(d)
+    })
+  }
+  patchRoles(userId = 3207) {
+    this.userResourceService.updateUserRoleUsingPUT(userId, { roles: this.selectedRoles.map(r => r.name) }).subscribe((d) => {
+      console.log(d)
+    })
   }
 }
