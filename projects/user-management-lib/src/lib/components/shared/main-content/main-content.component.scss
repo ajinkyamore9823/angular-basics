@@ -1,6 +1,6 @@
 .main-content-wrapper{
     background-color: var(--brand-regular);
-    height: 95vh;
+    height: calc(100% - 30px);
     width: 100%;
     color: var(--white);
 }
