@@ -41,7 +41,7 @@ export class LoginComponent implements OnInit {
   initForm() {
     this.loginForm  =  new FormGroup({
       username: new FormControl(null, [Validators.required, Validators.maxLength(50)]),
-      password: new FormControl(null, [Validators.required, Validators.maxLength(18), Validators.minLength(8)])
+      password: new FormControl(null, [Validators.required, Validators.maxLength(18)])
     });
   }
 
