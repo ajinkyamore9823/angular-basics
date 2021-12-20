@@ -1,4 +1,5 @@
 import { Component, OnInit,Input } from '@angular/core';
+import { RoleGroupAuthoritiesDTO, UserResourceService } from 'api-lib';
 import { IntercomService } from '../../services/intercom.service';
 
 var roleData=
@@ -95,38 +96,39 @@ var roleData=
 })
 export class RolePrivilegesScreenComponent implements OnInit {
 
-  constructor(private intercom: IntercomService) { }
+  constructor(private intercom: IntercomService,private userService: UserResourceService) { }
   tabs = [];
   selectedIndex = 0;
   abc: string;
   leftTabIdx = 0;
   atStart = true;
   atEnd = false;
-  roleInfo:any;
-roleName:string;
+  roleInfo: RoleGroupAuthoritiesDTO| any;
+  roleName:string;
   selectedRole:any;
-privileges : any;
+  privileges : any;
   ngOnInit(): void {
-    this.roleInfo=roleData
+    
+
+    // this.roleInfo = roleData;
     this.intercom.getIntercomSubscriptionOnModelKey('selectedRole').subscribe((role) => {
-      console.log(role)
       this.roleName=role.displayName
       this.selectedRole = role.name;
-    })
+    });
+   setTimeout(()=>{
+      this.userService.authorityGroupsByRoleUsingGET(this.selectedRole).subscribe((userAuthorityGroups) => {
+        this.roleInfo=userAuthorityGroups;
+        this.privileges=this.roleInfo.authorities[0].authorities
+        console.log('Role info from API...1', this.privileges);
+        return this.tabs.push(userAuthorityGroups);
+      });
+      },500)
 
-    this.tabs=this.roleInfo.map(x=>{
-      this.privileges=x.authorities[0].authorities
-      if(x.name === this.selectedRole){
-        return x;
-      }
-    })
-    // console.log('tab',this.tabs[0].authorities[0].authorities)
   }
 
   
   selectTab(index, tabData:any) {
     this.privileges = tabData.authorities;
-    console.log(tabData)
     this.selectedIndex = index;
    
     // this.emitSelectedTab.emit(this.tabs[index]);
