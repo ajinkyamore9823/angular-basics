@@ -37,6 +37,7 @@ import { RolePrivilegesScreenComponent } from './screens/role-privileges-screen/
 import { NewRoleScreenComponent } from './screens/new-role-screen/new-role-screen.component';
 import { EditPrivilegesScreenComponent } from './screens/edit-privileges-screen/edit-privileges-screen.component';
 import { RoleListSidebarComponent } from './screens/role-list-sidebar/role-list-sidebar.component';
+import { CustomerDetailsScreenComponent } from './screens/customer-details-screen/customer-details-screen.component';
 
 @NgModule({
   declarations: [
@@ -65,6 +66,7 @@ import { RoleListSidebarComponent } from './screens/role-list-sidebar/role-list-
     NewRoleScreenComponent,
     EditPrivilegesScreenComponent,
     RoleListSidebarComponent,
+    CustomerDetailsScreenComponent,
   ],
   imports: [
     CommonModule,
