@@ -1,1 +1,57 @@
-<p>role-privileges-screen works!</p>
+<div class="row" style="height: 100%;width: 100%;">
+  <div class="col-3">
+    <lib-role-list-sidebar></lib-role-list-sidebar>
+  </div>
+  <div class="col-9">
+    <div class="mt-4">
+      <mat-tab-group mat-align-tabs="start">
+        <mat-tab label="Privileges">
+
+          <div
+            style="display: flex;background-color: rgba(41,61,74,0.46); border-radius: 8px; margin: 1em 0;flex-direction: column;">
+            <div *ngFor="let tab of tabs">
+
+              <!-- 1st row -->
+              <div style="display: flex; background-color:rgba(97,151,187,0.5);padding-left: 5%;padding: 2%;">
+                {{roleName}}
+              </div>
+
+              <!-- 2nd row -->
+              <div style="display: flex;padding: 5%;border-bottom: 1px solid #7B7B7B;">
+                <section class="tabs-container">
+                  <span class="change-btn prev" (click)="scrollTab(-1)" [class.hide]="atStart">
+                    <mat-icon style="padding-left: 20%;"> arrow_back_ios</mat-icon>
+                  </span>
+
+                  <ul class="tabs" [ngStyle]="{ transform: abc }">
+                    <ng-container *ngFor="let tabData of tab.authorities; let i = index">
+                      <span class="tab" [class.active]="selectedIndex === i" (click)="selectTab(i, tabData)">
+                        {{ tabData.name}}
+                      </span>
+                      <span>|</span>
+                    </ng-container>
+                  </ul>
+                  <span class="change-btn next" [class.hide]="atEnd" (click)="scrollTab(1)">
+                    <mat-icon>arrow_forward_ios</mat-icon>
+                  </span>
+                </section>
+
+              </div>
+
+              <!-- 3rd row -->
+              <div class="row" *ngFor="let one of privileges" style="display: flex;padding-left: 10%;
+              margin-top: 2%;
+                        margin-bottom: 2%;">
+                <div class="col-md-12" style="font-size: 16px; font-weight: 500;margin-bottom: 0.5%;">{{
+                  one.authorityName }}</div>
+                <div class="col-md-12" style="font-size: 14px;">{{ one.description }}</div>
+              </div>
+            </div>
+          </div>
+        </mat-tab>
+
+
+      </mat-tab-group>
+    </div>
+  </div>
+</div>

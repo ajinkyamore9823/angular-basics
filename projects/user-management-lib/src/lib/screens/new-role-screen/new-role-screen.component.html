@@ -22,18 +22,21 @@
 
   <mat-tab-group mat-align-tabs="start">
     <mat-tab label="New User">
-      <form>
+      <form class="needs-validation" [formGroup]="newRoleForm" (ngSubmit)='createUser()'>
 
         <div class="form-group form-flat" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;">
           <img src="assets/img/customer-icon.svg" alt="user-icon" style="margin-top: 1em;">
           <div class="p-2"></div>
           <div class="w-100">
-            <label for="first_name">Role Name</label>
-            <input placeholder="Enter New Role Name" id="first_name" class="form-control" type="text">
-            <!-- <small style="font-size: 12px;" class="form-text text-danger"
-                *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('firstName')).hasError">
-                {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('firstName')).getErrorMsg }}
-              </small> -->
+            <label for="role_name">Role Name</label>
+            <input formControlName="roleInput" placeholder="Enter New Role Name" id="role_name" class="form-control" type="text" >
+            <!-- <small class="invalid-feedback">
+              Field can not be empty.
+            </small> -->
+            <small style="font-size: 12px;" class="form-text text-danger"
+                *ngIf="errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError">
+                {{ errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).getErrorMsg }}
+              </small>
           </div>
         </div>
         <div class="ribbon-wrapper my-4">
@@ -46,17 +49,13 @@
             <label for="first_name">Duplicate privileges from existing roles
             </label>
             <div class="input-group mb-2" (click)="onRolesClicked()">
-              <input disabled="true" id="password_input" style="border-right: none;" class="form-control" type="text"
+              <input disabled="true" formControlName="selectedRoleInput" id="password_input" style="border-right: none;" class="form-control" type="text"
                 placeholder="Existing Roles">
               <div class="input-group-append">
                 <button class="mr-2" type="button" mat-icon-button matSuffix>
                   <mat-icon class="eye-grey">menu</mat-icon>
                 </button>
               </div>
-              <!-- <small style="font-size: 12px;" class="form-text text-danger"
-                  *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('userRoles')).hasError">
-                  {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('userRoles')).getErrorMsg }}
-                </small> -->
             </div>
           </div>
         </div>
@@ -87,6 +86,4 @@
   </div>
 
   <div class="m-3 p-3"></div>
-  <!-- <lib-roles-selection-popup (OnSelectionDone)="onRoleSelection()" [roles]='roles' [show]="true"> -->
-    <!-- </lib-roles-selection-popup> -->
 </div>

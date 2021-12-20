@@ -1,10 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { AccountResourceService } from 'api-lib';
+import { ErrorHandlingService } from 'common-lib';
 // import { AuthenticationService } from 'projects/authentication-lib/src/public-api';
 // import { ErrorHandlingService } from 'projects/common-lib/src/public-api';
-import { CustomerSelectionPopupComponent } from '../../popups/customer-selection-popup/customer-selection-popup.component';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
 import { IntercomService } from '../../services/intercom.service';
 
@@ -21,6 +20,7 @@ export class NewRoleScreenComponent implements OnInit {
   ];
 
   public tab = null;
+  public newRoleForm: FormGroup;
 
   public roles = [{
     name: 'dms-admin',
@@ -343,7 +343,7 @@ export class NewRoleScreenComponent implements OnInit {
     ]
   };
 
-  constructor(private intercom: IntercomService, private dialog: MatDialog) {}
+  constructor(private intercom: IntercomService, private dialog: MatDialog, public errorHandlingService: ErrorHandlingService) {}
 
   selectedTab(e) {
     this.tab = e;
@@ -354,6 +354,10 @@ export class NewRoleScreenComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.newRoleForm = new FormGroup({
+      roleInput: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
+      selectedRoleInput: new FormControl(null)
+    });
     this.intercom.publish('breadcrumb', 'New User');
     this.tabs = [];
     this.rolesPrivilages.authorityGroups.forEach(roleGroup => {
@@ -364,9 +368,9 @@ export class NewRoleScreenComponent implements OnInit {
         const z: any = a;
         z.authorityName = a.authorityName.split(':')[1].split('-').join(' ');
         d.push(z);
-      })
+      });
       this.privilegesOptions[label] = d;
-    })
+    });
     console.log('', this.rolesPrivilages);
   }
 
@@ -376,8 +380,9 @@ export class NewRoleScreenComponent implements OnInit {
         roles: this.roles
       }
     });
-    dialogRef.afterClosed().subscribe(result => {
-      console.log('The dialog was closed', result);
+    dialogRef.afterClosed().subscribe(selected => {
+      console.log('The dialog was closed', selected);
+      this.newRoleForm.get('selectedRoleInput').setValue(selected.displayName)
     });
   }
 

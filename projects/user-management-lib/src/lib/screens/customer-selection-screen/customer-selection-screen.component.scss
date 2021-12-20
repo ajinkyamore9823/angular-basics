@@ -44,7 +44,7 @@
   height: 120px;
   width: 120px;
   font-size: 38px;
-  margin-right: 0.8em;
+  // margin-right: 0.8em;
 }
 
 .mat-button{
@@ -67,4 +67,11 @@
 .menu-btn{
   background-color: #202E38 !important;
     color: white;
+    font-size: small;
+}
+
+::ng-deep .mat-menu-content{
+  background-color: #202e38 !important;
+      color: white;
+font-size: small;
 }

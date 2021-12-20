@@ -30,6 +30,10 @@ export class IntercomService {
     this.publish('selectedUser', user)
   }
 
+  setSelectedRole(role) {
+    this.publish('selectedRole', role)
+  }
+
   getIntercomSubscriptionOnModelKey(key) {
     this.assertMap(key);
     return this.intercom.get(key)
