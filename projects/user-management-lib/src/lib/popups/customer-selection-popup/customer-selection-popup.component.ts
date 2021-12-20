@@ -32,12 +32,11 @@ export class CustomerSelectionPopupComponent implements OnInit {
     this.dialogRef.close(this.selectedCustomers)
   }
   onSelection(item) {
-    const ind = this.selectedCustomers.findIndex(c => c.onSelection === item.onSelection)
+    const ind = this.selectedCustomers.findIndex(c => c.name === item.name)
     if (!item.selected) {
       if (ind === -1)
         this.selectedCustomers.push(item)
     } else {
-
       this.selectedCustomers.splice(ind, 1)
     }
   }
