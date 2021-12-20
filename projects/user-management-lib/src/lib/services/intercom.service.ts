@@ -35,7 +35,7 @@ export class IntercomService {
     return this.intercom.get(key)
   }
 
-  toasterHook() {
+  private toasterHook() {
     this.getIntercomSubscriptionOnModelKey('toaster').subscribe((msg) => {
       if (msg && msg.title) {
         alert(msg.title + '\n' + msg.description)

@@ -47,7 +47,7 @@ export class EditUserScreenComponent implements OnInit {
     let dialogRef = this.dialog.open(RolesSelectionPopupComponent, {});
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed', result);
-      this.updateUserForm.patchValue({ userRoles: result.roleId })
+      this.updateUserForm.patchValue({ userRoles: result.name })
     });
   }
 
@@ -55,7 +55,7 @@ export class EditUserScreenComponent implements OnInit {
     let dialogRef = this.dialog.open(CustomerSelectionPopupComponent, {});
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed', result);
-      this.updateUserForm.patchValue({ selectedCustomers: result })
+      this.updateUserForm.patchValue({ selectedCustomers: result.map((c) => c.name) })
     });
   }
 
