@@ -1,7 +1,7 @@
 import { NgModule } from "@angular/core";
 import { RouterModule } from "@angular/router";
 import { BaseLayoutComponent } from "./base-layout/base-layout.component";
-import { CustomerDetailsScreenComponent } from "./screens/customer-details-screen/customer-details-screen.component";
+// import { CustomerDetailsScreenComponent } from "./screens/customer-details-screen/customer-details-screen.component";
 import { CustomerSelectionScreenComponent } from "./screens/customer-selection-screen/customer-selection-screen.component";
 import { EditPrivilegesScreenComponent } from "./screens/edit-privileges-screen/edit-privileges-screen.component";
 import { EditUserScreenComponent } from "./screens/edit-user-screen/edit-user-screen.component";
@@ -18,7 +18,7 @@ const routes = [
         path: '', component: BaseLayoutComponent,
         children: [
             { path: 'customer-selection', component: CustomerSelectionScreenComponent },
-            { path: 'customer-details', component: CustomerDetailsScreenComponent },
+        
             {
                 path: 'user-details', component: UserDetailsScreenComponent
             },

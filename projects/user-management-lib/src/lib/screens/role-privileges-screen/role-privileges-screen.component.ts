@@ -118,9 +118,9 @@ export class RolePrivilegesScreenComponent implements OnInit {
    setTimeout(()=>{
       this.userService.authorityGroupsByRoleUsingGET(this.selectedRole).subscribe((userAuthorityGroups) => {
         this.roleInfo=userAuthorityGroups;
-        console.log('Role info from API...1', this.roleInfo);
+        this.privileges=this.roleInfo.authorities[0].authorities
+        console.log('Role info from API...1', this.privileges);
         return this.tabs.push(userAuthorityGroups);
-        // console.log('Tab info from API....2', this.tabs);
       });
       },500)
 
@@ -129,7 +129,6 @@ export class RolePrivilegesScreenComponent implements OnInit {
   
   selectTab(index, tabData:any) {
     this.privileges = tabData.authorities;
-    console.log(tabData)
     this.selectedIndex = index;
    
     // this.emitSelectedTab.emit(this.tabs[index]);
