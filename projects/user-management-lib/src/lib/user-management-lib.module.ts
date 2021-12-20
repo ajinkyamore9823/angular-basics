@@ -36,6 +36,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { RolePrivilegesScreenComponent } from './screens/role-privileges-screen/role-privileges-screen.component';
 import { NewRoleScreenComponent } from './screens/new-role-screen/new-role-screen.component';
 import { EditPrivilegesScreenComponent } from './screens/edit-privileges-screen/edit-privileges-screen.component';
+import { ScrollabelTabsComponent } from './components/shared/scrollabel-tabs/scrollabel-tabs.component';
 
 @NgModule({
   declarations: [
@@ -63,6 +64,7 @@ import { EditPrivilegesScreenComponent } from './screens/edit-privileges-screen/
     RolePrivilegesScreenComponent,
     NewRoleScreenComponent,
     EditPrivilegesScreenComponent,
+    ScrollabelTabsComponent,
   ],
   imports: [
     CommonModule,
