@@ -3,7 +3,9 @@
 
   <ul class="tabs" [ngStyle]="{'transform': abc }">
     <li class="tab" *ngFor="let tab of tabs; let i=index" [class.active]="selectedIndex===i" (click)="selectTab(i)">
-      {{ tab | titlecase }}
+      <div style="padding: 0.5em 2em;border-right: 1px solid #404040;">
+        {{ tab | titlecase }}
+      </div>
     </li>
   </ul>
   <span class="change-btn next" [class.hide]="atEnd" (click)="scrollTab(1)">&rsaquo;</span>

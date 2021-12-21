@@ -707,6 +707,7 @@ export class NewRoleScreenComponent implements OnInit {
   }
 
   createRole() {
+    console.log("object");
     const authorities = [];
     Object.values(this.privilegesOptions).forEach((privilegeGroup: any) => {
       authorities.concat(privilegeGroup.filter((privilege: any) => privilege.selected));
