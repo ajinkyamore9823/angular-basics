@@ -85,7 +85,8 @@ export class ForgotPasswordComponent implements OnDestroy {
       validators: [PasswordMatchValidator.validate.bind(this)]
     });
     this.usernameSubmitForm = new FormGroup({
-      username: new FormControl(null, [Validators.required, Validators.maxLength(128), Validators.email]),
+      username: new FormControl(null, [Validators.required, Validators.maxLength(128), Validators.email,
+        ]),
     });
     this.forgotPasswordForm = new FormGroup({
       // verificationCode: new FormControl(null, [Validators.required]),
@@ -181,6 +182,9 @@ export class ForgotPasswordComponent implements OnDestroy {
         this.isUsernameSubmitted = true;
       }).catch((errMessage) => {
         this.isLoading = false;
+        this.isOTPRequested = true;
+        this.isOTPVerified = false;
+        this.isUsernameSubmitted = true;
         if (errMessage === 'Invalid verification code provided, please try again.') {
           this.errMessage = errMessage;          
         } else {
