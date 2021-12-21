@@ -22,11 +22,11 @@ export class RolesSelectionPopupComponent implements OnInit {
     })
   }
 
-  onCancelClicked() {
-    this.show = false
-  }
   onDone() {
     console.log(this.radioOptions)
     this.dialogRef.close(this.radioOptions)
+  }
+  onClose() {
+    this.dialogRef.close({})
   }
 }

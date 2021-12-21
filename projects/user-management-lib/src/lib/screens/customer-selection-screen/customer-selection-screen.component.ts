@@ -13,7 +13,8 @@ export class CustomerSelectionScreenComponent implements OnInit {
   customerList: CustomerInfoDTO[];
   searchModel: string;
   filteredContents: any;
-  checked: boolean = false;
+  sortAscending: boolean = false;
+
   constructor(private userResourceService: UserResourceService, private authService: AuthenticationService, private interCom: IntercomService, private router: Router) { }
 
   ngOnInit(): void {

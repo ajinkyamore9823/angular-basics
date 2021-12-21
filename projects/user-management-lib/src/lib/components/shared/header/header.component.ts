@@ -25,6 +25,11 @@ export class HeaderComponent implements OnInit {
         this.selectedCustomerId = customer.customerId;
     })
   }
+  logout() {
+    this.authService.signOut().then((r) => {
+      console.log(r)
+    })
+  }
   changeCustomer($event) {
     const id = $event.target.value
     this.userResourceService.getCustomersByIdUsingGET(id).subscribe((d) => {

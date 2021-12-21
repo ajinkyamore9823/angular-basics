@@ -35,6 +35,9 @@
             </span>
             <div>{{user.userRoles }}</div>
         </div>
+        <div *ngIf="filteredContents?.length === 0">
+            No matches found, please change your search query
+        </div>
     </div>
 
 </div>

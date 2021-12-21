@@ -17,13 +17,19 @@
             <div class="col-md-1" style="width: 7.333333% !important"><button [matMenuTriggerFor]="beforeMenu"
                     class="sort-button" mat-button><img src="assets/img/sort-icon.svg"></button>
                 <mat-menu #beforeMenu="matMenu" xPosition="before">
+
                     <button class="menu-btn" mat-menu-item>
-                        <mat-checkbox class="example-margin" [(ngModel)]="checked">Sort Ascending</mat-checkbox>
+                        <mat-radio-button [checked]="sortAscending==true" (click)="sortAscending=true"
+                            class="example-margin" value="asc">Sort Ascending
+                        </mat-radio-button>
 
                     </button>
                     <button class="menu-btn" mat-menu-item>
-                        <mat-checkbox class="example-margin" [(ngModel)]="checked">Sort Decending</mat-checkbox>
+                        <mat-radio-button class="example-margin" [checked]="sortAscending==false"
+                            (click)="sortAscending=false" value="desc">Sort Decending
+                        </mat-radio-button>
                     </button>
+
                 </mat-menu>
             </div>
             <div class="col-md-1">
@@ -38,7 +44,7 @@
         <div *ngFor="let one of filteredContents || customerList" class="col-md-3 customer-card p-3 m-4">
             <mat-card>
                 <h3 style="font-size: 18px;color:#DADDE0;">{{one.name}}</h3>
-                <mat-card-subtitle style="font-size: 16px; color: #9DA0A3;">Test Decsription</mat-card-subtitle>
+                <mat-card-subtitle style="font-size: 16px; color: #9DA0A3;">Test Description</mat-card-subtitle>
                 <br>
                 <br>
                 <div>

@@ -52,9 +52,9 @@ export class NewUserScreenComponent implements OnInit {
     this.intercom.publish('breadcrumb', 'New User')
     this.newUserForm = new FormGroup({
       firstName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
-      lastName: new FormControl(null, [Validators.required, Validators.pattern(/^[a-zA-Z]+$/), Validators.maxLength(50), Validators.minLength(3)]),
-      email: new FormControl(null, [Validators.email, Validators.required, Validators.pattern(/^(?:(?:[\w`~!#$%^&*\-=+;:{}'|,?\/]+(?:(?:\.(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)*"|[\w`~!#$%^&*\-=+;:{}'|,?\/]+))*\.[\w`~!#$%^&*\-=+;:{}'|,?\/]+)?)|(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)+"))@(?:[a-zA-Z\d\-]+(?:\.\w[a-zA-Z\d\-]+)*|\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\])$/gm), Validators.maxLength(50), Validators.minLength(3)]),
-      phoneNumber: new FormControl(null, [Validators.required, Validators.maxLength(10), Validators.minLength(3)]),
+      lastName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
+      email: new FormControl(null, [Validators.email, Validators.required, Validators.pattern(new RegExp(/[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?/)), Validators.maxLength(50), Validators.minLength(3)]),
+      phoneNumber: new FormControl(null, [Validators.required, Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
       imageUrl: new FormControl('https://cdn-icons-png.flaticon.com/512/147/147144.png', [Validators.required, Validators.maxLength(10), Validators.minLength(3)]),
       userDetails: new FormControl('userDetails', [Validators.maxLength(100)]),
       userRoles: new FormControl(''),
@@ -62,7 +62,7 @@ export class NewUserScreenComponent implements OnInit {
       tenantId: new FormControl(4)
     });
     setInterval(() => {
-      console.log(this.errorHandlingService.getErrorMsgsForFields(this.newUserForm.get('firstName')))
+      console.log(this.newUserForm.get('email').errors)
     }, 5000)
 
   }
