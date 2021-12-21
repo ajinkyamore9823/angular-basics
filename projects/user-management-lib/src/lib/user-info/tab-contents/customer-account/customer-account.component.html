@@ -1,32 +1,41 @@
-<div
-    style="display: flex;background-color: rgba(41,61,74,0.46); border-radius: 8px; margin: 1em 0;flex-direction: column;">
+<div style="display: flex; border-radius: 8px; margin: 1em 0;flex-direction: column;">
 
     <div class="flex-container">
-        <h3 *ngIf="customers?.length === 0">There are no customers for this user.</h3>
-        <div *ngFor="let c of customers" class="row">
-            <div class="col-md-8">
-                <div class="row">
-                    <div class="col-md-2">
-                        <div class="user-fab fab-md">AB</div>
+        <h3 *ngIf="customers?.content.length === 0">There are no customers for this user.</h3>
+        <div *ngFor="let c of customers?.content" style="background-color: rgba(41,61,74,0.46);
+    margin: 21px;
+    border-radius: 4px;
+    padding: 18px;" class="row">
 
-                        <div class="col-md-10">
-                            <div>
-                                {{c.name}}
-                            </div>
-                            <div>
-                                Long Desc
-                            </div>
+            <div class="col-md-9">
+                <div class="row">
+                    <div class="col-sm-2">
+                        <div class="user-fab fab-md">AB</div>
+                    </div>
+                    <div class="col-sm-8">
+                        <div style="color:#DADDE0;font-size: 18px;">
+                            {{c.name | titlecase}}
                         </div>
+                        <br>
+                        <p style="color: #9DA0A3;">Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do
+                            eiusmod tempor.</p>
                     </div>
                 </div>
 
-            </div>
-            <div class="col-md-2">
 
             </div>
             <div class="col-md-2">
-
+                <p>Users : 200</p>
+                <br>
+                <p>Device : 100</p>
             </div>
+
+
+
+            <div class="col-md-1">
+                <p>Chicago, IL</p>
+            </div>
+
         </div>
     </div>
 </div>

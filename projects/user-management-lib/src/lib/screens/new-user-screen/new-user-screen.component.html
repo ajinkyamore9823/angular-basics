@@ -54,11 +54,12 @@
           <div class="p-2"></div>
           <div class="w-100">
             <label for="email">Email ID:</label>
-            <input placeholder="xyz@abcd.com" formControlName="email" id="email" class="form-control" type="text">
+            <input placeholder="xyz@abcd.com" formControlName="email" id="email" class="form-control" type="email">
             <small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('email')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('email')).getErrorMsg }}
             </small>
+
           </div>
         </div>
 

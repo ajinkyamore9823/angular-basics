@@ -1,5 +1,5 @@
 <div class="row" style="height: 100%;width: 100%;">
-    <div class="col-3">
+    <div class="col-3" style="background-color: #222f37;">
         <lib-user-list-sidebar></lib-user-list-sidebar>
     </div>
     <div class="col-9">
@@ -30,7 +30,8 @@
                                 style="flex: 1;display: flex;align-items: center;justify-content: center;flex-direction: column;">
                                 <div class="cell-wrapper">
                                     <div class="cell-i" style="justify-content: center;">
-                                        <img style="height: 25px;width: 25px;" src="{{selectedUser?.imageUrl}}" alt="">
+                                        <img style="height: 25px;width: 25px;" src="../../../assets/img/tenant-icon.svg"
+                                            alt="">
                                         <div>
                                             <label>Customer</label>
                                             <h4>NY Bus Transport</h4>
@@ -60,7 +61,7 @@
                                         alt="">
                                     <div>
                                         <label>Email</label>
-                                        <h4>{{selectedUser?.email}}</h4>
+                                        <h4>{{selectedUser?.email || "NA"}}</h4>
                                     </div>
                                 </div>
                             </div>
