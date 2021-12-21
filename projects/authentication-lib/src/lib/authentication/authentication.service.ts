@@ -223,6 +223,7 @@ export class AuthenticationService {
         this.localStorageService.removeItem('vehicleStatesCount');
         this.localStorageService.removeItem('historyStateData');
         this.localStorageService.removeItem('regionsData');
+        this.router.navigate(['auth/login']);
         resolve(true);
       }, error => {
         console.log(error);
@@ -237,6 +238,7 @@ export class AuthenticationService {
         this.localStorageService.removeItem('vehicleStatesCount');
         this.localStorageService.removeItem('historyStateData');
         this.localStorageService.removeItem('regionsData');
+        this.router.navigate(['auth/login']);
         resolve(true);
       });
     });
