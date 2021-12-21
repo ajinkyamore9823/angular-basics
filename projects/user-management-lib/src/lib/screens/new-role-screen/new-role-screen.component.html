@@ -74,7 +74,7 @@
       <div class="" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;">
         <div>
           <div *ngFor="let item of privilegesOptions[tab]">
-            <mat-checkbox [(ngModel)]="item.selected">
+            <mat-checkbox [(ngModel)]="item.enabled">
               <div>
                 <div style="font-size: 14px; font-weight: 500;">{{ item.authorityName | titlecase }}</div>
                 <div style="font-size: 12px;line-height: 16px;white-space: pre-wrap;">{{ item.description }}</div>

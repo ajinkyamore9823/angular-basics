@@ -3,8 +3,6 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { AccountResourceService, AuthorityGroupDTO, RoleDTO, UserResourceService } from 'api-lib';
 import { ErrorHandlingService } from 'common-lib';
-// import { AuthenticationService } from 'projects/authentication-lib/src/public-api';
-// import { ErrorHandlingService } from 'projects/common-lib/src/public-api';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
 import { IntercomService } from '../../services/intercom.service';
 
@@ -746,22 +744,26 @@ export class NewRoleScreenComponent implements OnInit {
     this.accountService.getAuthorityGroupsUsingGET().subscribe((masterRoles) => {
       console.log('master roles fetched..', masterRoles);
       this.allRolesPrivilages = masterRoles;
+      
+      this.rolesPrivilages = this.allRolesPrivilages;
+  
+      this.newRoleForm = new FormGroup({
+        roleInput: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
+        selectedRoleInput: new FormControl(null)
+      });
+      console.log(this.newRoleForm);
+      this.intercom.publish('breadcrumb', 'Roles Management > New Role');
+      this.processOnData(this.allRolesPrivilages.authorityGroups);
     });
 
-    this.rolesPrivilages = this.allRolesPrivilages;
+  }
 
-    this.newRoleForm = new FormGroup({
-      roleInput: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
-      selectedRoleInput: new FormControl(null)
-    });
-    console.log(this.newRoleForm);
-    this.intercom.publish('breadcrumb', 'Roles Management > New Role');
+  processOnData(authoritiesList: any){
     this.tabs = [];
-    this.rolesPrivilages.authorityGroups.forEach(roleGroup => {
+    authoritiesList.forEach(roleGroup => {
       this.tabs.push(roleGroup.name);
       this.privilegesOptions[roleGroup.name] = roleGroup.authorities;
     });
-    console.log('', this.rolesPrivilages);
   }
 
   onRolesClicked() {
@@ -779,6 +781,8 @@ export class NewRoleScreenComponent implements OnInit {
         this.rolesPrivilages=userAuthorityGroups;
       });
       // this.rolesPrivilages = this.privilegesByDMSRole;
+      // call an api here according to role selected
+      this.processOnData(this.rolesPrivilages.authorities);
     });
   }
 
