@@ -1,5 +1,5 @@
 <div class="container-fluid">
-  <div style="float: right; position: absolute; right: 100px; margin-top: 1em;">
+  <div style="float: right; position: absolute; right: 50px; margin-top: 1.5em;">
 
     <!-- save & close wrapper -->
     <div style="display: flex; align-items: flex-end;">
@@ -8,7 +8,7 @@
           <mat-icon>close</mat-icon>
         </div>
         <div class="p-1"></div>
-        <div>CANCEL</div>
+        <div style="font-family: 'Futura Medium';"  >CANCEL</div>
       </div>
       <div style="padding: 1em;"></div>
       <div (click)="updateUser()" style="display: flex;align-items: center;">
@@ -16,7 +16,7 @@
           <img src="assets/img/user-icon.svg" alt="user-icon">
         </div>
         <div class="p-1"></div>
-        <div>SAVE</div>
+        <div style="font-family: 'Futura Medium';"   >SAVE</div>
       </div>
     </div>
   </div>
@@ -26,7 +26,7 @@
     <mat-tab label="Edit User">
       <div style="border-bottom: 1px solid #7b7b7b; padding-bottom: 1em;">
         <div style="max-width: 60%;flex: 1;margin: 0 auto;">
-          <form [formGroup]="updateUserForm" (ngSubmit)="updateUser()" style="max-width: 60%;flex: 1;margin: 0 auto;">
+          <form [formGroup]="updateUserForm" (ngSubmit)="updateUser()" style="flex: 1;margin: 0 auto;">
 
             <div class="form-group form-flat">
               <img src="assets/img/user-icon.svg" alt="user-icon" style="margin-top: 1em;">

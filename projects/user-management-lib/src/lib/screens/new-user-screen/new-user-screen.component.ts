@@ -16,86 +16,108 @@ import { IntercomService } from '../../services/intercom.service';
 })
 export class NewUserScreenComponent implements OnInit {
 
-  showRoles: boolean = false;
-  showCustomers: boolean = false;
+  showRoles = false;
+  showCustomers = false;
   newUserForm: FormGroup;
   selectedCustomers;
   selectedRoles;
+  roles;
   constructor(private intercom: IntercomService,
-    private authenticationService: AuthenticationService,
-    private accountService: AccountResourceService,
-    private userResourceService: UserResourceService,
-    private dialog: MatDialog,
-    public errorHandlingService: ErrorHandlingService) { }
+              private authenticationService: AuthenticationService,
+              private accountService: AccountResourceService,
+              private userResourceService: UserResourceService,
+              private dialog: MatDialog,
+              public errorHandlingService: ErrorHandlingService) {}
+
 
 
   saveUser() {
 
     this.accountService.registerAccountUsingPOST({
-      ... {
-        "activated": true,
-        "createdBy": this.authenticationService.userDTO.login,
-        "login": this.newUserForm.get('email').value,
-        "langKey": this.authenticationService.userDTO.langKey,
-        "lastModifiedBy": this.authenticationService.userDTO.login,
-        "tenantId": 4,
-        "userDetails": "test user details"
-      }, ...this.newUserForm.value
+      ...{
+        activated: true,
+        createdBy: this.authenticationService.userDTO.login,
+        login: this.newUserForm.get('email').value,
+        langKey: this.authenticationService.userDTO.langKey,
+        lastModifiedBy: this.authenticationService.userDTO.login,
+        tenantId: 4,
+        userDetails: 'test user details'
+      },
+      ...this.newUserForm.value
     }).subscribe((r) => {
-      console.log(r)
-      this.patchCustomers()
-      this.patchRoles()
-    })
+      console.log(r);
+      this.patchCustomers();
+      this.patchRoles();
+    });
   }
+
   ngOnInit(): void {
-    this.intercom.publish('breadcrumb', 'New User')
+    this.intercom.publish('breadcrumb', 'New User');
     this.newUserForm = new FormGroup({
       firstName: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
       lastName: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
       email: new FormControl(null, [Validators.email, Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
       phoneNumber: new FormControl(null, [Validators.required, Validators.maxLength(10), Validators.minLength(3)]),
-      imageUrl: new FormControl('https://cdn-icons-png.flaticon.com/512/147/147144.png', [Validators.required, Validators.maxLength(10), Validators.minLength(3)]),
+      imageUrl: new FormControl('https://cdn-icons-png.flaticon.com/512/147/147144.png',
+                                [Validators.required, Validators.maxLength(10), Validators.minLength(3)]),
       userDetails: new FormControl(null, [Validators.required, Validators.maxLength(100), Validators.minLength(3)]),
       userRoles: new FormControl(''),
       selectedCustomers: new FormControl(null, [Validators.required]),
       tenantId: new FormControl(4)
     });
+    this.userResourceService.rolesWithAuthorityGroupsUsingGET().subscribe(roles => {
+      this.roles = roles;
+    });
   }
-  get formControls() { return this.newUserForm.controls; }
+
+  get formControls() {
+    return this.newUserForm.controls;
+  }
+
+
   onRolesClicked() {
-    let dialogRef = this.dialog.open(RolesSelectionPopupComponent, {});
+    const dialogRef = this.dialog.open(RolesSelectionPopupComponent, { data: { roles: this.roles } });
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed', result);
-      this.newUserForm.patchValue({ userRoles: result.roleId })
+      this.newUserForm.patchValue({
+        userRoles: result.name
+      });
       this.selectedRoles = result;
     });
   }
 
   onCustomerClicked() {
-    let dialogRef = this.dialog.open(CustomerSelectionPopupComponent, {});
+    const dialogRef = this.dialog.open(CustomerSelectionPopupComponent, {});
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed', result);
-      this.selectedCustomers = result
-      this.newUserForm.patchValue({ selectedCustomers: result })
+      this.selectedCustomers = result;
+      this.newUserForm.patchValue({
+        selectedCustomers: result
+      });
     });
   }
+
   onRolesSelection($event) {
-    console.log($event)
+    console.log($event);
   }
 
   onCustomersSelection($event) {
-    console.log($event)
+    console.log($event);
   }
 
   patchCustomers(userId = 3207) {
-
-    this.userResourceService.updateUserCustomerUsingPUT({ customers: this.selectedCustomers.map(c => c.name) }, userId).subscribe((d) => {
-      console.log(d)
-    })
+    this.userResourceService.updateUserCustomerUsingPUT({
+      customers: this.selectedCustomers.map(c => c.name)
+    }, userId).subscribe((d) => {
+      console.log(d);
+    });
   }
+
   patchRoles(userId = 3207) {
-    this.userResourceService.updateUserRoleUsingPUT(userId, { roles: this.selectedRoles.map(r => r.name) }).subscribe((d) => {
-      console.log(d)
-    })
+    this.userResourceService.updateUserRoleUsingPUT(userId, {
+      roles: this.selectedRoles.map(r => r.name)
+    }).subscribe((d) => {
+      console.log(d);
+    });
   }
 }
