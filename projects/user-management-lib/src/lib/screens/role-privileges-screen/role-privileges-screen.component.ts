@@ -97,7 +97,7 @@ var roleData=
 export class RolePrivilegesScreenComponent implements OnInit {
 
   constructor(private intercom: IntercomService,private userService: UserResourceService) { }
-  tabs = [];
+  public tabs = [];
   selectedIndex = 0;
   abc: string;
   leftTabIdx = 0;
@@ -118,8 +118,12 @@ export class RolePrivilegesScreenComponent implements OnInit {
       if(this.selectedRole){
         
         this.userService.authorityGroupsByRoleUsingGET(this.selectedRole).subscribe((userAuthorityGroups) => {
-          
+        
           this.roleInfo=userAuthorityGroups;
+          this.tabs=[]
+          userAuthorityGroups.authorities?.forEach(roleGroup => {
+            this.tabs.push(roleGroup.name);
+          })
           this.privileges=this.roleInfo.authorities[0]?.authorities 
         
       
