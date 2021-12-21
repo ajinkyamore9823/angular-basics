@@ -6,8 +6,9 @@
       display: flex;
       padding: 1.5em 1em;
       border-bottom: 1px solid rgba(224, 223, 223, 0.29);
-  
+     
       button {
+        
         width: 100%;
       }
     }
@@ -40,11 +41,11 @@
         display: flex;
         background-color: #293746;
         justify-content: space-between;
-        padding: 8px 10px;
+        padding: 11px;
         border-radius: 8px;
         align-items: center;
         margin-bottom: 0.8em;
-  
+        font-family:Roboto normal ;
         div {
           flex: 1;
         }
@@ -106,7 +107,8 @@
     border-radius: 8px;
     align-items: center;
     margin-bottom: 0.8em;
-
+    font-size: 16px;
+    font-family:Roboto Medium ;
     div {
       flex: 1;
     }

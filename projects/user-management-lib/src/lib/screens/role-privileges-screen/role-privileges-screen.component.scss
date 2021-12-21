@@ -7,15 +7,15 @@
 
 
 ::ng-deep .mat-tab-label .mat-tab-label-content {
-  color: #DADDE0 !important;
+  color:
+  #F7A700
+   !important;
 }
 
-::ng-deep .mat-tab-label-active>.mat-tab-label-content {
-  color: var(--yellow) !important;
-}
+
 
 ::ng-deep .mat-tab-header {
-  border-bottom: 1px solid var(--border) !important;
+  border-bottom: 1px solid #7B7B7B !important;
 }
 
 ::ng-deep .mat-tab-group.mat-primary .mat-ink-bar,
@@ -51,6 +51,7 @@
   margin: 0;
   position: absolute;
   left: 0;
+  padding: 1%;
 }
 
 .tab {
@@ -63,6 +64,7 @@
   display: flex !important;
   align-items: center;
   justify-content: center;
+  font-family:Futura Normal;
   background-color: #04304c;
   font-size: 14px;
 }
@@ -113,7 +115,16 @@
   display: flex;
    background-color:rgba(97,151,187,0.5);
    padding-left: 5%;
-   padding: 2%;    
+   padding: 1.5%;    
    border-top-left-radius: 8px;
    border-top-right-radius: 8px;
+}
+.dot {
+  height: 40px;
+  width: 40px;
+  background-color:#1EA5FF ;
+  border-radius: 90%;
+  display: inline-block;
+  text-align: center;
+  float: right;
 }
