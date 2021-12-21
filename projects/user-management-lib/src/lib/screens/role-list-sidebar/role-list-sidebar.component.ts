@@ -22,22 +22,23 @@ const Role=[
 export class RoleListSidebarComponent implements OnInit {
 
   constructor(private intercom : IntercomService,private userService: UserResourceService) { }
-  roleContents:Array<RoleDTO> | any;
+  roleContents:Array<RoleDTO>;
   selectedSessionIndex:number=0;
 
   ngOnInit(): void {
     // this.roleContents=Role
     this.userService.getAllRolesUsingGET().subscribe((userRoles) => {
+    
       this.roleContents=userRoles;
       this.intercom.setSelectedRole(this.roleContents[0]);
     });
-    console.log(this.roleContents,'sidebarcom')
+
    
   }
 
   selectRole(role:any,i:any) {
     this.selectedSessionIndex=i
     this.intercom.setSelectedRole(role)
-    console.log('next',role)
+ 
   }
 }

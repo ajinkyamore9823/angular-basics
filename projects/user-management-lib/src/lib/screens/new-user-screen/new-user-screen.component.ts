@@ -16,31 +16,34 @@ import { IntercomService } from '../../services/intercom.service';
 })
 export class NewUserScreenComponent implements OnInit {
 
-  showRoles: boolean = false;
-  showCustomers: boolean = false;
+  showRoles = false;
+  showCustomers = false;
   newUserForm: FormGroup;
   selectedCustomers;
   selectedRoles;
+  roles;
   constructor(private intercom: IntercomService,
-    private authenticationService: AuthenticationService,
-    private accountService: AccountResourceService,
-    private userResourceService: UserResourceService,
-    private dialog: MatDialog,
-    public errorHandlingService: ErrorHandlingService) { }
+              private authenticationService: AuthenticationService,
+              private accountService: AccountResourceService,
+              private userResourceService: UserResourceService,
+              private dialog: MatDialog,
+              public errorHandlingService: ErrorHandlingService) {}
+
 
 
   saveUser() {
 
     this.accountService.registerAccountUsingPOST({
-      ... {
-        "activated": true,
-        "createdBy": this.authenticationService.userDTO.login,
-        "login": this.newUserForm.get('email').value,
-        "langKey": this.authenticationService.userDTO.langKey,
-        "lastModifiedBy": this.authenticationService.userDTO.login,
-        "tenantId": 4,
-        "userDetails": "test user details"
-      }, ...this.newUserForm.value
+      ...{
+        activated: true,
+        createdBy: this.authenticationService.userDTO.login,
+        login: this.newUserForm.get('email').value,
+        langKey: this.authenticationService.userDTO.langKey,
+        lastModifiedBy: this.authenticationService.userDTO.login,
+        tenantId: 4,
+        userDetails: 'test user details'
+      },
+      ...this.newUserForm.value
     }).subscribe((r) => {
       console.log(r)
       this.patchCustomers(r['id'])
@@ -48,8 +51,9 @@ export class NewUserScreenComponent implements OnInit {
       this.intercom.publish('toaster', { title: 'New user is created' })
     })
   }
+
   ngOnInit(): void {
-    this.intercom.publish('breadcrumb', 'New User')
+    this.intercom.publish('breadcrumb', 'New User');
     this.newUserForm = new FormGroup({
       firstName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
       lastName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
@@ -61,43 +65,52 @@ export class NewUserScreenComponent implements OnInit {
       selectedCustomers: new FormControl(null, [Validators.required]),
       tenantId: new FormControl(4)
     });
-    setInterval(() => {
-      console.log(this.newUserForm.get('email').errors)
-    }, 5000)
-
+    this.userResourceService.rolesWithAuthorityGroupsUsingGET().subscribe(roles => {
+      this.roles = roles;
+    });
   }
-  get formControls() { return this.newUserForm.controls; }
+
+  get formControls() {
+    return this.newUserForm.controls;
+  }
+
+
   onRolesClicked() {
-    let dialogRef = this.dialog.open(RolesSelectionPopupComponent, {});
+    const dialogRef = this.dialog.open(RolesSelectionPopupComponent, { data: { roles: this.roles } });
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed', result);
-      this.newUserForm.patchValue({ userRoles: result.name })
+      this.newUserForm.patchValue({
+        userRoles: result.name
+      });
       this.selectedRoles = result;
     });
   }
 
   onCustomerClicked() {
-    let dialogRef = this.dialog.open(CustomerSelectionPopupComponent, {});
+    const dialogRef = this.dialog.open(CustomerSelectionPopupComponent, {});
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed', result);
       this.selectedCustomers = result
       this.newUserForm.patchValue({ selectedCustomers: result.map(r => r.name).join(', ') })
     });
   }
+
   onRolesSelection($event) {
-    console.log($event)
+    console.log($event);
   }
 
   onCustomersSelection($event) {
-    console.log($event)
+    console.log($event);
   }
 
   patchCustomers(userId = 3207) {
-
-    this.userResourceService.updateUserCustomerUsingPUT({ customers: this.selectedCustomers.map(c => c.name) }, userId).subscribe((d) => {
-      console.log(d)
-    })
+    this.userResourceService.updateUserCustomerUsingPUT({
+      customers: this.selectedCustomers.map(c => c.name)
+    }, userId).subscribe((d) => {
+      console.log(d);
+    });
   }
+
   patchRoles(userId = 3207) {
     this.userResourceService.updateUserRoleUsingPUT(userId, { roles: [this.selectedRoles].map(r => r.name) }).subscribe((d) => {
       console.log(d)

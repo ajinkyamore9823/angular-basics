@@ -3,7 +3,8 @@
 
     <!-- New User Button -->
     <div class="new-user-wrapper">
-        <button  mat-raised-button color="primary" [routerLink]="'/screens/user-mgmt/new-role'" >NEW ROLES</button>
+        <button  mat-raised-button color="primary" [routerLink]="'/screens/user-mgmt/new-role'" >
+            <span style=" font-family: 'Futura Medium' "> NEW ROLES</span></button>
     </div>
 
     <!-- Search Bar -->
@@ -27,7 +28,7 @@
         <div (click)="selectRole(role,i)" *ngFor="let role of roleContents,let i =index" 
         [ngClass]="selectedSessionIndex === i ? 'onclick-active' : 'user-item'"
         >
-            {{role.displayName}}
+            {{role.name}}
         </div>
     </div>
 

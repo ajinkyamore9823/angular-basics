@@ -4,13 +4,13 @@
   </div>
   <div class="col-9">
     <div class="mt-4">
-      <mat-tab-group mat-align-tabs="start">
-        <mat-tab label="Privileges">
+     
+      <mat-tab-group mat-align-tabs="start" *ngIf="roleInfo.authorities.length">
+        <mat-tab label="Privileges" >
 
           <div
             style="display: flex;background-color: rgba(41,61,74,0.46); border-radius: 8px; margin: 1em 0;flex-direction: column;">
-            <div *ngFor="let tab of tabs" style="border: 1px solid #979797;
-            border-radius: 8px;">
+            <div>
 
               <!-- 1st row -->
               <div class="dispalye-role-name">
@@ -18,12 +18,12 @@
               </div>
 
               <!-- 2nd row -->
-              <div style="display: flex;padding: 5%;border-bottom: 1px solid #7B7B7B;">
+              <div style="display: flex;padding: 3%;justify-content: center;border-bottom: 1px solid #7B7B7B;">
                 <section class="tabs-container">
                   <span class="change-btn prev" (click)="scrollTab(-1)" [class.hide]="atStart">&lsaquo;</span>
                 
                   <ul class="tabs" [ngStyle]="{'transform': abc }">
-                    <ng-container *ngFor="let tabData of tab.authorities; let i = index">
+                    <ng-container *ngFor="let tabData of roleInfo.authorities; let i = index">
                       <span class="tab" [class.active]="selectedIndex === i" (click)="selectTab(i, tabData)">
                         {{ tabData.name | titlecase }}
                       </span>
@@ -55,5 +55,6 @@
 
       </mat-tab-group>
     </div>
+    
   </div>
 </div>

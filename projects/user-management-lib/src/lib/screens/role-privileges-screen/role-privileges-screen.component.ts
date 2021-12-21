@@ -97,7 +97,7 @@ var roleData=
 export class RolePrivilegesScreenComponent implements OnInit {
 
   constructor(private intercom: IntercomService,private userService: UserResourceService) { }
-  tabs = [];
+  public tabs = [];
   selectedIndex = 0;
   abc: string;
   leftTabIdx = 0;
@@ -110,28 +110,39 @@ export class RolePrivilegesScreenComponent implements OnInit {
   ngOnInit(): void {
     
     this.abc = `translateX(0px)`;
-    // this.roleInfo = roleData;
+    
     this.intercom.getIntercomSubscriptionOnModelKey('selectedRole').subscribe((role) => {
+  
       this.roleName=role.displayName
-      this.selectedRole = role.name;
+      this.selectedRole = role.name
+      if(this.selectedRole){
+        
+        this.userService.authorityGroupsByRoleUsingGET(this.selectedRole).subscribe((userAuthorityGroups) => {
+        
+          this.roleInfo=userAuthorityGroups;
+          this.tabs=[]
+          userAuthorityGroups.authorities?.forEach(roleGroup => {
+            this.tabs.push(roleGroup.name);
+          })
+          this.privileges=this.roleInfo.authorities[0]?.authorities 
+        
+      
+          
+        });
+      }
     });
-   setTimeout(()=>{
-      this.userService.authorityGroupsByRoleUsingGET(this.selectedRole).subscribe((userAuthorityGroups) => {
-        this.roleInfo=userAuthorityGroups;
-        this.privileges=this.roleInfo.authorities[0].authorities
-        console.log('Role info from API...1', this.privileges);
-        return this.tabs.push(userAuthorityGroups);
-      });
-      },500)
+     this.intercom.publish('breadcrumb', 'Roles Management > Privileges');
+   
 
   }
 
   
   selectTab(index, tabData:any) {
     this.privileges = tabData.authorities;
+   
     this.selectedIndex = index;
     this.scrollTab(index - this.leftTabIdx-1);
-    // this.emit(this.tabs[index]);
+    
    
   }
   scrollTab(x) {
