@@ -28,7 +28,12 @@
     <select [(ngModel)]="selectedCustomerId" (change)="changeCustomer($event)">
         <option [value]="c.customerId" *ngFor="let c of allCustomers" [text]="c.name"></option>
     </select>
-    <div class="profile-round">
-        <img src="assets/img/user-profile-placeholder.svg" height="100%" width="100%" alt="User Profile">
+    <div>
+        <div class="profile-round">
+
+            <img src="assets/img/user-profile-placeholder.svg" height="100%" width="100%" alt="User Profile">
+
+        </div>
+        <a style="cursor: pointer;" (click)="logout()">Logout</a>
     </div>
 </div>
