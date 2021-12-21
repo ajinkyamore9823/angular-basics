@@ -18,7 +18,7 @@ export class EditUserScreenComponent implements OnInit {
   showRoles: boolean = false;
   showCustomers: boolean = false;
   userModel: UserDetailDTO;
-  updateUserForm: FormGroup;
+  updateUserForm: FormGroup; selectedCustomers; selectedRoles;
   constructor(private intercom: IntercomService, private dialog: MatDialog, private router: Router, private userResourceService: UserResourceService, public errorHandlingService: ErrorHandlingService) { }
 
   ngOnInit(): void {
@@ -48,6 +48,7 @@ export class EditUserScreenComponent implements OnInit {
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed', result);
       this.updateUserForm.patchValue({ userRoles: result.name })
+      this.selectedRoles = result;
     });
   }
 
@@ -55,7 +56,8 @@ export class EditUserScreenComponent implements OnInit {
     let dialogRef = this.dialog.open(CustomerSelectionPopupComponent, {});
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed', result);
-      this.updateUserForm.patchValue({ selectedCustomers: result.map((c) => c.name) })
+      this.selectedCustomers = result
+      this.updateUserForm.patchValue({ selectedCustomers: result.map(r => r.name).join(', ') })
     });
   }
 

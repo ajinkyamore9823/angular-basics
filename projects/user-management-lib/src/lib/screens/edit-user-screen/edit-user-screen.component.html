@@ -98,7 +98,7 @@
               <div class="w-100">
                 <label for="first_name">Role</label>
                 <div class="input-group mb-2" (click)="onRolesClicked()">
-                  <input readonly id="password_input" style="border-right: none;" formControlName="userRoles"
+                  <input disabled="true" id="password_input" style="border-right: none;" formControlName="userRoles"
                     class="form-control" type="text" placeholder="Select User Role">
                   <div class="input-group-append">
                     <button class="mr-2" type="button" mat-icon-button matSuffix>
@@ -106,8 +106,8 @@
                     </button>
                   </div>
                   <small style="font-size: 12px;" class="form-text text-danger"
-                    *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('userRoles')).hasError">
-                    {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('userRoles')).getErrorMsg }}
+                    *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('userRoles')).hasError">
+                    {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('userRoles')).getErrorMsg }}
                   </small>
                 </div>
               </div>
@@ -116,24 +116,22 @@
               <img src="assets/img/customer-icon.svg" alt="user-icon" style="margin-top: 1em;">
               <div class="p-2"></div>
               <div class="w-100">
-                <label for="customers">Customers</label>
+                <label for="selectedCustomers">Customers</label>
                 <div class="input-group mb-2" (click)="onCustomerClicked()">
-                  <input readonly id="customers" style="border-right: none;" class="form-control" type="password"
-                    placeholder="Select User Role">
+                  <input disabled="true" id="selectedCustomers" style="border-right: none;"
+                    formControlName="selectedCustomers" class="form-control" type="text" placeholder="Select Customers">
                   <div class="input-group-append">
                     <button class="mr-2" type="button" mat-icon-button matSuffix>
                       <mat-icon class="eye-grey">menu</mat-icon>
                     </button>
                   </div>
                   <small style="font-size: 12px;" class="form-text text-danger"
-                    *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('selectedCustomers')).hasError">
-                    {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('selectedCustomers')).getErrorMsg
-                    }}
+                    *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('selectedCustomers')).hasError">
+                    {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('selectedCustomers')).getErrorMsg }}
                   </small>
                 </div>
               </div>
             </div>
-
 
 
           </form>
