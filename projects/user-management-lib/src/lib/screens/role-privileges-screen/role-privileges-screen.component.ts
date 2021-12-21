@@ -109,7 +109,7 @@ export class RolePrivilegesScreenComponent implements OnInit {
   privileges : any;
   ngOnInit(): void {
     
-
+    this.abc = `translateX(0px)`;
     // this.roleInfo = roleData;
     this.intercom.getIntercomSubscriptionOnModelKey('selectedRole').subscribe((role) => {
       this.roleName=role.displayName
@@ -130,18 +130,18 @@ export class RolePrivilegesScreenComponent implements OnInit {
   selectTab(index, tabData:any) {
     this.privileges = tabData.authorities;
     this.selectedIndex = index;
+    this.scrollTab(index - this.leftTabIdx-1);
+    // this.emit(this.tabs[index]);
    
-    // this.emitSelectedTab.emit(this.tabs[index]);
-    this.scrollTab(index - this.leftTabIdx - 1);
   }
   scrollTab(x) {
     if ((this.atStart && x < 0) || (this.atEnd && x > 0)) {
       return;
     }
     this.leftTabIdx = this.leftTabIdx + x;
-    this.abc = `translateX(${this.leftTabIdx * -140}px)`;
+    this.abc = `translateX(${this.leftTabIdx * -160}px)`;
     this.atStart = this.leftTabIdx === 0;
-    this.atEnd = this.leftTabIdx === this.tabs.length - 1;
+    this.atEnd = this.leftTabIdx === this.tabs.length - 2;
   }
  
 
