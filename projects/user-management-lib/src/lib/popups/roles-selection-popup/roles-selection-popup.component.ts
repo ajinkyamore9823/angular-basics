@@ -30,6 +30,11 @@ export class RolesSelectionPopupComponent implements OnInit {
     // })
   }
 
+  onCancleClicked() {
+    this.show = false;
+    this.dialogRef.close(null);
+  }
+
   onDone() {
     console.log(this.radioOptions);
     this.dialogRef.close(this.radioOptions);

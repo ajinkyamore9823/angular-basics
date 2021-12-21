@@ -1,42 +1,46 @@
 <div class="container-fluid">
-
-  <div style="float: right; position: absolute; right: 100px; margin-top: 1em;">
-    <div style="display: flex; align-items: flex-end;">
-      <div style="display: flex;align-items: center;">
-        <div class="x-icon-wrapper">
-          <mat-icon>close</mat-icon>
+  <form class="needs-validation" [formGroup]="newRoleForm" (ngSubmit)='createRole()'>
+    <div style="float: right; position: absolute; right: 50px; margin-top: 1.5em;">
+      <div style="display: flex; align-items: flex-end;">
+        <div style="display: flex;align-items: center;z-index: 1000;">
+          <div class="x-icon-wrapper">
+            <mat-icon>close</mat-icon>
+          </div>
+          <div class="p-1"></div>
+          <div style="font-family: 'Futura Medium';" >CANCLE</div>
         </div>
-        <div class="p-1"></div>
-        <div>CANCLE</div>
-      </div>
-      <div style="padding: 1em;"></div>
-      <div (click)="createUser()" style="display: flex;align-items: center;">
-        <div class="user-icon-wrapper">
-          <img src="assets/img/role-icon.svg" alt="role-icon">
+        <div style="padding: 1em;"></div>
+        <div (click)="createRole()" style="display: flex;align-items: center;z-index: 1000;">
+          <div class="user-icon-wrapper">
+            <img src="assets/img/role-icon.svg" alt="role-icon">
+          </div>
+          <div class="p-1"></div>
+          <div style="font-family: 'Futura Medium';" >CREATE ROLE</div>
         </div>
-        <div class="p-1"></div>
-        <div>CREATE USER</div>
       </div>
     </div>
-  </div>
 
-  <mat-tab-group mat-align-tabs="start">
-    <mat-tab label="New User">
-      <form class="needs-validation" [formGroup]="newRoleForm" (ngSubmit)='createUser()'>
+    <mat-tab-group mat-align-tabs="start">
+      <mat-tab label="New Role">
+
 
         <div class="form-group form-flat" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;">
           <img src="assets/img/customer-icon.svg" alt="user-icon" style="margin-top: 1em;">
           <div class="p-2"></div>
           <div class="w-100">
             <label for="role_name">Role Name</label>
-            <input formControlName="roleInput" placeholder="Enter New Role Name" id="role_name" class="form-control" type="text" >
-            <!-- <small class="invalid-feedback">
-              Field can not be empty.
-            </small> -->
+            <input
+              [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError}"
+              formControlName="roleInput" placeholder="Enter New Role Name" id="role_name" class="form-control"
+              type="text">
             <small style="font-size: 12px;" class="form-text text-danger"
-                *ngIf="errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError">
-                {{ errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).getErrorMsg }}
-              </small>
+              *ngIf="newRoleError">
+              Unable to create new role
+            </small>              
+            <small style="font-size: 12px;" class="form-text text-danger"
+              *ngIf="errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError">
+              {{ errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).getErrorMsg }}
+            </small>
           </div>
         </div>
         <div class="ribbon-wrapper my-4">
@@ -49,8 +53,8 @@
             <label for="first_name">Duplicate privileges from existing roles
             </label>
             <div class="input-group mb-2" (click)="onRolesClicked()">
-              <input disabled="true" formControlName="selectedRoleInput" id="password_input" style="border-right: none;" class="form-control" type="text"
-                placeholder="Existing Roles">
+              <input disabled="true" formControlName="selectedRoleInput" id="password_input" style="border-right: none;"
+                class="form-control" type="text" placeholder="Existing Roles">
               <div class="input-group-append">
                 <button class="mr-2" type="button" mat-icon-button matSuffix>
                   <mat-icon class="eye-grey">menu</mat-icon>
@@ -59,9 +63,9 @@
             </div>
           </div>
         </div>
-      </form>
-    </mat-tab>
-  </mat-tab-group>
+      </mat-tab>
+    </mat-tab-group>
+  </form>
 
   <div class="my-2 alt-content">
     <div style="border-bottom: 1px solid #7B7B7B;">
@@ -72,8 +76,8 @@
     <div>
       <div class="" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;">
         <div>
-          <div *ngFor="let item of privilegesOptions[tab]">
-            <mat-checkbox [(ngModel)]="item.selected">
+          <div *ngFor="let item of privilegesOptions[tab]" style="margin-bottom: 1em;">
+            <mat-checkbox [(ngModel)]="item.enabled">
               <div>
                 <div style="font-size: 14px; font-weight: 500;">{{ item.authorityName | titlecase }}</div>
                 <div style="font-size: 12px;line-height: 16px;white-space: pre-wrap;">{{ item.description }}</div>

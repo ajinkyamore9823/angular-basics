@@ -1,4 +1,5 @@
 import { Component, OnInit,Input } from '@angular/core';
+import { RoleGroupAuthoritiesDTO, UserResourceService } from 'api-lib';
 import { IntercomService } from '../../services/intercom.service';
 
 var roleData=
@@ -95,51 +96,52 @@ var roleData=
 })
 export class RolePrivilegesScreenComponent implements OnInit {
 
-  constructor(private intercom: IntercomService) { }
+  constructor(private intercom: IntercomService,private userService: UserResourceService) { }
   tabs = [];
   selectedIndex = 0;
   abc: string;
   leftTabIdx = 0;
   atStart = true;
   atEnd = false;
-  roleInfo:any;
-roleName:string;
+  roleInfo: RoleGroupAuthoritiesDTO| any;
+  roleName:string;
   selectedRole:any;
-privileges : any;
+  privileges : any;
   ngOnInit(): void {
-    this.roleInfo=roleData
+    
+    this.abc = `translateX(0px)`;
+    // this.roleInfo = roleData;
     this.intercom.getIntercomSubscriptionOnModelKey('selectedRole').subscribe((role) => {
-      console.log(role)
       this.roleName=role.displayName
       this.selectedRole = role.name;
-    })
+    });
+   setTimeout(()=>{
+      this.userService.authorityGroupsByRoleUsingGET(this.selectedRole).subscribe((userAuthorityGroups) => {
+        this.roleInfo=userAuthorityGroups;
+        this.privileges=this.roleInfo.authorities[0].authorities
+        console.log('Role info from API...1', this.privileges);
+        return this.tabs.push(userAuthorityGroups);
+      });
+      },500)
 
-    this.tabs=this.roleInfo.map(x=>{
-      this.privileges=x.authorities[0].authorities
-      if(x.name === this.selectedRole){
-        return x;
-      }
-    })
-    // console.log('tab',this.tabs[0].authorities[0].authorities)
   }
 
   
   selectTab(index, tabData:any) {
     this.privileges = tabData.authorities;
-    console.log(tabData)
     this.selectedIndex = index;
+    this.scrollTab(index - this.leftTabIdx-1);
+    // this.emit(this.tabs[index]);
    
-    // this.emitSelectedTab.emit(this.tabs[index]);
-    this.scrollTab(index - this.leftTabIdx - 1);
   }
   scrollTab(x) {
     if ((this.atStart && x < 0) || (this.atEnd && x > 0)) {
       return;
     }
     this.leftTabIdx = this.leftTabIdx + x;
-    this.abc = `translateX(${this.leftTabIdx * -140}px)`;
+    this.abc = `translateX(${this.leftTabIdx * -160}px)`;
     this.atStart = this.leftTabIdx === 0;
-    this.atEnd = this.leftTabIdx === this.tabs.length - 1;
+    this.atEnd = this.leftTabIdx === this.tabs.length - 2;
   }
  
 
