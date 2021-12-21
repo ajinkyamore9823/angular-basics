@@ -1,13 +1,13 @@
 <div class="container-fluid">
   <form class="needs-validation" [formGroup]="newRoleForm" (ngSubmit)='createRole()'>
-    <div style="float: right; position: absolute; right: 100px; margin-top: 1em;">
+    <div style="float: right; position: absolute; right: 50px; margin-top: 1.5em;">
       <div style="display: flex; align-items: flex-end;">
         <div style="display: flex;align-items: center;z-index: 1000;">
           <div class="x-icon-wrapper">
             <mat-icon>close</mat-icon>
           </div>
           <div class="p-1"></div>
-          <div>CANCLE</div>
+          <div style="font-family: 'Futura Medium';" >CANCLE</div>
         </div>
         <div style="padding: 1em;"></div>
         <div (click)="createRole()" style="display: flex;align-items: center;z-index: 1000;">
@@ -15,7 +15,7 @@
             <img src="assets/img/role-icon.svg" alt="role-icon">
           </div>
           <div class="p-1"></div>
-          <div>CREATE ROLE</div>
+          <div style="font-family: 'Futura Medium';" >CREATE ROLE</div>
         </div>
       </div>
     </div>
@@ -30,11 +30,14 @@
           <div class="w-100">
             <label for="role_name">Role Name</label>
             <input
-              [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError}" 
-              formControlName="roleInput" 
-              placeholder="Enter New Role Name" id="role_name" 
-              class="form-control" type="text">
-            <small style="font-size: 12px;" class="form-text text-danger" 
+              [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError}"
+              formControlName="roleInput" placeholder="Enter New Role Name" id="role_name" class="form-control"
+              type="text">
+            <small style="font-size: 12px;" class="form-text text-danger"
+              *ngIf="newRoleError">
+              Unable to create new role
+            </small>              
+            <small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).getErrorMsg }}
             </small>
@@ -73,7 +76,7 @@
     <div>
       <div class="" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;">
         <div>
-          <div *ngFor="let item of privilegesOptions[tab]">
+          <div *ngFor="let item of privilegesOptions[tab]" style="margin-bottom: 1em;">
             <mat-checkbox [(ngModel)]="item.enabled">
               <div>
                 <div style="font-size: 14px; font-weight: 500;">{{ item.authorityName | titlecase }}</div>

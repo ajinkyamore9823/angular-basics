@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
+import { Router } from '@angular/router';
 import { AccountResourceService, AuthorityGroupDTO, CreateRoleDTO, RoleDTO, UserResourceService } from 'api-lib';
 import { ErrorHandlingService } from 'common-lib';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
@@ -16,8 +17,9 @@ export class NewRoleScreenComponent implements OnInit {
   public tabs = [];
   public tab = null;
   public newRoleForm: FormGroup;
+  public newRoleError = false;
 
-  //UserResourceService.getAllRolesUsingGET
+  // UserResourceService.getAllRolesUsingGET
   // public roles = [{
   //   name: 'dms-admin',
   //   displayName: 'DMS Admin',
@@ -30,7 +32,7 @@ export class NewRoleScreenComponent implements OnInit {
 
   public rolesPrivilages: any = {};
 
-  //AccountResourceService.getAuthorityGroupsUsingGET
+  // AccountResourceService.getAuthorityGroupsUsingGET
   allRolesPrivilages: AuthorityGroupDTO | any;
   // public allRolesPrivilages = {
   //   authorityGroups: [
@@ -340,7 +342,7 @@ export class NewRoleScreenComponent implements OnInit {
   // };
 
   // UserResourceService.authorityGroupsByRoleUsingGET
-  
+
   // public privilegesByDMSRole: any = {
   //   roleId: 5001,
   //   name: 'dms-admin',
@@ -708,34 +710,51 @@ export class NewRoleScreenComponent implements OnInit {
   //   ]
   // };
 
-  constructor(private intercom: IntercomService, private dialog: MatDialog, public errorHandlingService: ErrorHandlingService,private userService: UserResourceService,private accountService: AccountResourceService) {}
+  constructor(
+    private intercom: IntercomService,
+    private dialog: MatDialog,
+    public errorHandlingService: ErrorHandlingService,
+    private userService: UserResourceService,
+    private accountService: AccountResourceService,
+    private router: Router) {}
 
   selectedTab(e) {
     this.tab = e;
   }
 
   createRole() {
-    console.log("object");
-    const authorities = [];
+    console.log('object');
+    let acceptedAuthorities = [];
     Object.values(this.privilegesOptions).forEach((privilegeGroup: any) => {
-      authorities.concat(privilegeGroup.filter((privilege: any) => privilege.selected));
+      const l = [];
+      privilegeGroup.filter((privilege: any) => privilege.enabled).forEach(privilege => {
+        l.push(privilege.authorityName);
+      });
+
+      acceptedAuthorities = acceptedAuthorities.concat(l);
     });
 
     // Api Request Object (~ do not know what to pass inside desceiption)
     let newRole: CreateRoleDTO | any;
     newRole = {
-      authorities,
+      authorities: acceptedAuthorities,
       description: this.newRoleForm.value.roleInput,
       name: this.newRoleForm.value.roleInput
     };
-
-    if (this.newRoleForm.errors == null) {
+    if (this.newRoleForm.value.roleInput !== null && this.newRoleForm.errors == null) {
       // Call you API here only
       console.log('New role being saved', newRole);
-      this.accountService.createNewRoleUsingPOST(newRole).subscribe((resp) => {
-        console.log('New Role Created successfully', resp);
-        return resp;
-      });
+      this.accountService.createNewRoleUsingPOST(newRole).subscribe(
+        (resp) => {
+          console.log('New Role Created successfully', resp);
+          this.router.navigateByUrl('/screens/user-mgmt/role-privileges');
+          return resp;
+        },
+        (err) => {
+          console.log('Error: ', err);
+          this.newRoleError = true;
+        }
+      );
     }
   }
 
@@ -743,7 +762,7 @@ export class NewRoleScreenComponent implements OnInit {
 
     this.userService.getAllRolesUsingGET().subscribe((userRoles) => {
       console.log('User roles fetched..', userRoles);
-      this.roles=userRoles;
+      this.roles = userRoles;
     });
 
     // assigning default all master role privileages
@@ -751,9 +770,9 @@ export class NewRoleScreenComponent implements OnInit {
     this.accountService.getAuthorityGroupsUsingGET().subscribe((masterRoles) => {
       console.log('master roles fetched..', masterRoles);
       this.allRolesPrivilages = masterRoles;
-      
+
       this.rolesPrivilages = this.allRolesPrivilages;
-  
+
       this.newRoleForm = new FormGroup({
         roleInput: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
         selectedRoleInput: new FormControl(null)
@@ -765,7 +784,7 @@ export class NewRoleScreenComponent implements OnInit {
 
   }
 
-  processOnData(authoritiesList: any){
+  processOnData(authoritiesList: any) {
     this.tabs = [];
     authoritiesList.forEach(roleGroup => {
       this.tabs.push(roleGroup.name);
@@ -781,15 +800,17 @@ export class NewRoleScreenComponent implements OnInit {
     });
     dialogRef.afterClosed().subscribe(selected => {
       console.log('The dialog was closed', selected);
-      this.newRoleForm.get('selectedRoleInput').setValue(selected.displayName);
-      // call an api here according to role selected (selected.name e.g : dms-admin)
-      this.userService.authorityGroupsByRoleUsingGET(selected.name).subscribe((userAuthorityGroups) => {
-        console.log('Values fetched..', userAuthorityGroups);
-        this.rolesPrivilages=userAuthorityGroups;
-        this.processOnData(this.rolesPrivilages.authorities);
-      });
-      // this.rolesPrivilages = this.privilegesByDMSRole;
-      // call an api here according to role selected
+      if (selected) {
+        this.newRoleForm.get('selectedRoleInput').setValue(selected.name);
+        // call an api here according to role selected (selected.name e.g : dms-admin)
+        this.userService.authorityGroupsByRoleUsingGET(selected.name).subscribe((userAuthorityGroups) => {
+          console.log('Values fetched..', userAuthorityGroups);
+          this.rolesPrivilages = userAuthorityGroups;
+          this.processOnData(this.rolesPrivilages.authorities);
+        });
+        // this.rolesPrivilages = this.privilegesByDMSRole;
+        // call an api here according to role selected
+      }
     });
   }
 
