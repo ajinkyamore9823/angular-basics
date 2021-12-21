@@ -19,3 +19,7 @@
 .main-wrapper{
     flex: 19;
 }
+
+::ng-deep .mat-tab-label{
+    opacity: 1 !important;
+}
