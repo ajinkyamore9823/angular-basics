@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { AccountResourceService, AuthorityGroupDTO, RoleDTO, UserResourceService } from 'api-lib';
+import { AccountResourceService, AuthorityGroupDTO, CreateRoleDTO, RoleDTO, UserResourceService } from 'api-lib';
 import { ErrorHandlingService } from 'common-lib';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
 import { IntercomService } from '../../services/intercom.service';
@@ -722,14 +722,20 @@ export class NewRoleScreenComponent implements OnInit {
     });
 
     // Api Request Object (~ do not know what to pass inside desceiption)
-    const data = {
+    let newRole: CreateRoleDTO | any;
+    newRole = {
       authorities,
-      description: 'string',
+      description: this.newRoleForm.value.roleInput,
       name: this.newRoleForm.value.roleInput
     };
 
-    if (this.newRoleForm.errors) {
+    if (this.newRoleForm.errors == null) {
       // Call you API here only
+      console.log('New role being saved', newRole);
+      this.accountService.createNewRoleUsingPOST(newRole).subscribe((resp) => {
+        console.log('New Role Created successfully', resp);
+        return resp;
+      });
     }
   }
 
@@ -780,10 +786,10 @@ export class NewRoleScreenComponent implements OnInit {
       this.userService.authorityGroupsByRoleUsingGET(selected.name).subscribe((userAuthorityGroups) => {
         console.log('Values fetched..', userAuthorityGroups);
         this.rolesPrivilages=userAuthorityGroups;
+        this.processOnData(this.rolesPrivilages.authorities);
       });
       // this.rolesPrivilages = this.privilegesByDMSRole;
       // call an api here according to role selected
-      this.processOnData(this.rolesPrivilages.authorities);
     });
   }
 
