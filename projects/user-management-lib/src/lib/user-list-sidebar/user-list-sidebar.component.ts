@@ -41,8 +41,15 @@ export class UserListSidebarComponent implements OnInit {
     })
   }
   selectUser(user) {
-    this.intercom.setSelectedUser(user)
-    console.log('next', user)
+    if (user.userId) {
+      this.r.getUserDetailsByIdUsingGET(user.userId).subscribe((userDetails: any) => {
+        this.intercom.setSelectedUser(userDetails)
+        console.log('next', userDetails)
+      })
+    }
+    else {
+      this.intercom.setSelectedUser(user)
+    }
   }
   updateSearchModel($event) {
     const text = $event.toLowerCase();

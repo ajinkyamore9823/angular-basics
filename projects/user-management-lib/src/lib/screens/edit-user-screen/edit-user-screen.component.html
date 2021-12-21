@@ -3,20 +3,21 @@
 
     <!-- save & close wrapper -->
     <div style="display: flex; align-items: flex-end; z-index: 100;">
-      <div routerLink="/screens/user-mgmt/user-details" style="display: flex;align-items: center;">
+      <div routerLink="/screens/user-mgmt/user-details"
+        style="display: flex;align-items: center;cursor: pointer;z-index: 100;">
         <div class="x-icon-wrapper">
           <mat-icon>close</mat-icon>
         </div>
         <div class="p-1"></div>
-        <div style="font-family: 'Futura Medium';"  >CANCEL</div>
+        <div style="font-family: 'Futura Medium';">CANCEL</div>
       </div>
       <div style="padding: 1em;"></div>
-      <div (click)="updateUser()" style="display: flex;align-items: center;">
+      <div (click)="updateUser()" style="display: flex;align-items: center;cursor: pointer;z-index: 100;">
         <div class="user-icon-wrapper">
           <img src="assets/img/user-icon.svg" alt="user-icon">
         </div>
         <div class="p-1"></div>
-        <div style="font-family: 'Futura Medium';"   >SAVE</div>
+        <div style="font-family: 'Futura Medium';">SAVE</div>
       </div>
     </div>
   </div>
@@ -68,11 +69,11 @@
               <div class="p-2"></div>
               <div class="w-100">
                 <label for="phone">Phone</label>
-                <input placeholder="+1 7877229900" formControlName="phoneNumber" id="phone" class="form-control"
+                <input placeholder="+1 7877229900" formControlName="phoneNo" id="phone" class="form-control"
                   type="text">
                 <small style="font-size: 12px;" class="form-text text-danger"
-                  *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('phoneNumber')).hasError">
-                  {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('phoneNumber')).getErrorMsg }}
+                  *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('phoneNo')).hasError">
+                  {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('phoneNo')).getErrorMsg }}
                 </small>
               </div>
             </div>
@@ -98,7 +99,7 @@
               <div class="w-100">
                 <label for="first_name">Role</label>
                 <div class="input-group mb-2" (click)="onRolesClicked()">
-                  <input disabled="true" id="password_input" style="border-right: none;" formControlName="userRoles"
+                  <input disabled="true" id="password_input" style="border-right: none;" formControlName="roles"
                     class="form-control" type="text" placeholder="Select User Role">
                   <div class="input-group-append">
                     <button class="mr-2" type="button" mat-icon-button matSuffix>
@@ -106,8 +107,8 @@
                     </button>
                   </div>
                   <small style="font-size: 12px;" class="form-text text-danger"
-                    *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('userRoles')).hasError">
-                    {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('userRoles')).getErrorMsg }}
+                    *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('roles')).hasError">
+                    {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('roles')).getErrorMsg }}
                   </small>
                 </div>
               </div>
@@ -116,18 +117,18 @@
               <img src="assets/img/customer-icon.svg" alt="user-icon" style="margin-top: 1em;">
               <div class="p-2"></div>
               <div class="w-100">
-                <label for="selectedCustomers">Customers</label>
+                <label for="customers">Customers</label>
                 <div class="input-group mb-2" (click)="onCustomerClicked()">
-                  <input disabled="true" id="selectedCustomers" style="border-right: none;"
-                    formControlName="selectedCustomers" class="form-control" type="text" placeholder="Select Customers">
+                  <input disabled="true" id="customers" style="border-right: none;" formControlName="customers"
+                    class="form-control" type="text" placeholder="Select Customers">
                   <div class="input-group-append">
                     <button class="mr-2" type="button" mat-icon-button matSuffix>
                       <mat-icon class="eye-grey">menu</mat-icon>
                     </button>
                   </div>
                   <small style="font-size: 12px;" class="form-text text-danger"
-                    *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('selectedCustomers')).hasError">
-                    {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('selectedCustomers')).getErrorMsg
+                    *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('customers')).hasError">
+                    {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('customers')).getErrorMsg
                     }}
                   </small>
                 </div>

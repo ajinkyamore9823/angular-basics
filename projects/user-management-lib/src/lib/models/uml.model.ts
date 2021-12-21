@@ -3,7 +3,7 @@ import { CustomerInfoDTO, UserDetailDTO } from "api-lib";
 export class UserManagementModel {
     private static instance;
     selectedCustomer: CustomerInfoDTO
-    selectedUser: UserDetailDTO
+    selectedUser: any;
     breadcrumb: string = '';
     private constructor() { }
     static getInstance() {
