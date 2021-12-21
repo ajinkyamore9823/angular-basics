@@ -33,7 +33,7 @@
 
                 <div *ngIf="user?.imageUrl?.length===2" class="user-fab fab-sm">{{user.imageUrl}}</div>
                 <img *ngIf="user?.imageUrl?.length > 2" [src]="user?.imageUrl" class="user-fab fab-sm">
-                <span style="font-size: 11px;">{{user.firstName}} {{user.lastName}}
+                <span style="font-size: 11px;font-family: 'Roboto';">{{user.firstName}} {{user.lastName}}
                 </span>
             </span>
             <div>{{user.userRoles }}</div>

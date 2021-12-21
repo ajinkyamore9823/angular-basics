@@ -82,3 +82,6 @@
   border-bottom: 1px solid #4E5458;
   border-right: 1px solid #4E5458;
 }
+::ng-deep .mat-tab-label .mat-tab-label-content {
+font-family: 'Futura Medium' !important;
+}

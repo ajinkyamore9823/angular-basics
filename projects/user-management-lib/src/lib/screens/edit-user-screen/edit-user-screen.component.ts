@@ -19,6 +19,7 @@ export class EditUserScreenComponent implements OnInit {
   showCustomers = false;
   userModel: any;
   updateUserForm: FormGroup;
+  newUserForm : FormGroup;
   roles;
   customers; selectedRoles;
   constructor(private intercom: IntercomService, private dialog: MatDialog, private router: Router, private userResourceService: UserResourceService, public errorHandlingService: ErrorHandlingService) { }
