@@ -106,8 +106,8 @@
                     </button>
                   </div>
                   <small style="font-size: 12px;" class="form-text text-danger"
-                    *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('userRoles')).hasError">
-                    {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('userRoles')).getErrorMsg }}
+                    *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('userRoles')).hasError">
+                    {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('userRoles')).getErrorMsg }}
                   </small>
                 </div>
               </div>
@@ -126,8 +126,9 @@
                     </button>
                   </div>
                   <small style="font-size: 12px;" class="form-text text-danger"
-                    *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('selectedCustomers')).hasError">
-                    {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('selectedCustomers')).getErrorMsg }}
+                    *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('selectedCustomers')).hasError">
+                    {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('selectedCustomers')).getErrorMsg
+                    }}
                   </small>
                 </div>
               </div>
