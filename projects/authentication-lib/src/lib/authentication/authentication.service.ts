@@ -226,7 +226,18 @@ export class AuthenticationService {
         resolve(true);
       }, error => {
         console.log(error);
-        reject('problems in signing out');
+        // reject('problems in signing out');
+        this.currentAuthState = {
+          isLoggedIn: false, userId: null, email: null, lastname: null,
+          firstname: null, role: null, fleetOperatorId: null
+        };
+        this.authTokens = {};
+        this.localStorageService.removeItem('authTokens');
+        this.localStorageService.removeItem('userData');
+        this.localStorageService.removeItem('vehicleStatesCount');
+        this.localStorageService.removeItem('historyStateData');
+        this.localStorageService.removeItem('regionsData');
+        resolve(true);
       });
     });
   }
