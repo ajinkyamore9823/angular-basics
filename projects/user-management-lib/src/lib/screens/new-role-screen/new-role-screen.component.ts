@@ -2,8 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { ErrorHandlingService } from 'common-lib';
-// import { AuthenticationService } from 'projects/authentication-lib/src/public-api';
-// import { ErrorHandlingService } from 'projects/common-lib/src/public-api';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
 import { IntercomService } from '../../services/intercom.service';
 
@@ -735,12 +733,15 @@ export class NewRoleScreenComponent implements OnInit {
     });
     console.log(this.newRoleForm);
     this.intercom.publish('breadcrumb', 'Roles Management > New Role');
+    this.processOnData(this.allRolesPrivilages.authorityGroups);
+  }
+
+  processOnData(authoritiesList: any){
     this.tabs = [];
-    this.rolesPrivilages.authorityGroups.forEach(roleGroup => {
+    authoritiesList.forEach(roleGroup => {
       this.tabs.push(roleGroup.name);
       this.privilegesOptions[roleGroup.name] = roleGroup.authorities;
     });
-    console.log('', this.rolesPrivilages);
   }
 
   onRolesClicked() {
@@ -754,6 +755,7 @@ export class NewRoleScreenComponent implements OnInit {
       this.newRoleForm.get('selectedRoleInput').setValue(selected.displayName);
       // call an api here according to role selected
       this.rolesPrivilages = this.privilegesByDMSRole;
+      this.processOnData(this.rolesPrivilages.authorities);
     });
   }
 

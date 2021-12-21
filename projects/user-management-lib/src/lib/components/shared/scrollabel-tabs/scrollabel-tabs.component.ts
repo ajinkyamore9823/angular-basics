@@ -25,7 +25,7 @@ export class ScrollabelTabsComponent implements OnInit {
     this.emitSelectedTab.emit(this.tabs[index]);
     console.log(this.tabs.length, this.leftTabIdx);
     // if (this.tabs.length !== this.leftTabIdx - 1){
-    this.scrollTab(index - this.leftTabIdx);
+    this.scrollTab(index - this.leftTabIdx - 1);
     // }
   }
 
@@ -36,7 +36,7 @@ export class ScrollabelTabsComponent implements OnInit {
     this.leftTabIdx = this.leftTabIdx + x;
     this.abc = `translateX(${(this.leftTabIdx) * -160}px)`;
     this.atStart = this.leftTabIdx === 0;
-    this.atEnd = this.leftTabIdx === this.tabs.length - 1;
+    this.atEnd = this.leftTabIdx === this.tabs.length - 2;
   }
 
 }
