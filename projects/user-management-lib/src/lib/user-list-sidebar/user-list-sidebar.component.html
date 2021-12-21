@@ -6,7 +6,9 @@
     </div>
 
     <!-- Search Bar -->
-    <div class="search-wrapper">
+    <div class="search-wrapper mt-4" style="width: 90%;
+    position: relative;
+    left: 12px;">
         <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel"
             (ngModelChange)="updateSearchModel($event)">
         <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
@@ -25,13 +27,14 @@
     </div>
 
     <div class="user-list-wrapper">
-        <div (click)="selectUser(user)" class="user-item"
+        <div style="cursor: pointer;" (click)="selectUser(user)" class="user-item"
             *ngFor="let user of filteredContents || userListPage?.content">
             <span>
 
                 <div *ngIf="user?.imageUrl?.length===2" class="user-fab fab-sm">{{user.imageUrl}}</div>
                 <img *ngIf="user?.imageUrl?.length > 2" [src]="user?.imageUrl" class="user-fab fab-sm">
-                {{user.firstName}} {{user.lastName}}
+                <span style="font-size: 11px;">{{user.firstName}} {{user.lastName}}
+                </span>
             </span>
             <div>{{user.userRoles }}</div>
         </div>
