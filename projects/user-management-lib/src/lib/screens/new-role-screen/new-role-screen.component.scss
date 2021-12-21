@@ -80,6 +80,7 @@ input:disabled {
 
 ::ng-deep .mat-tab-header {
   margin: 0 1em;
+  border: none !important;
 }
 
 ::ng-deep .mat-tab-group.mat-primary .mat-ink-bar,
