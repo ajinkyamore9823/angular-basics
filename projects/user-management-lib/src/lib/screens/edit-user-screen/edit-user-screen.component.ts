@@ -19,7 +19,7 @@ export class EditUserScreenComponent implements OnInit {
   showCustomers = false;
   userModel: any;
   updateUserForm: FormGroup;
-  newUserForm : FormGroup;
+  newUserForm: FormGroup;
   roles;
   customers; selectedRoles;
   constructor(private intercom: IntercomService, private dialog: MatDialog, private router: Router, private userResourceService: UserResourceService, public errorHandlingService: ErrorHandlingService) { }
@@ -87,6 +87,15 @@ export class EditUserScreenComponent implements OnInit {
         description: 'User has been updated',
         type: TOASTER_TYPES.SUCCESS
       });
+      setTimeout(() => {
+        if (this.userModel) {
+          this.userResourceService.getUserDetailsByIdUsingGET(this.userModel.userId).subscribe((userDetails: any) => {
+            this.intercom.setSelectedUser(userDetails)
+            console.log('next', userDetails)
+          })
+        }
+        this.router.navigateByUrl('/screens/user-mgmt/user-details')
+      }, 1000);
     }, e => {
       this.intercom.publish('toaster', {
         title: 'Failed to update user.',
@@ -96,8 +105,10 @@ export class EditUserScreenComponent implements OnInit {
     });
   }
   patchCustomers(userId) {
+    let customers = this.updateUserForm.get('customers').value
+    if (customers instanceof Array) { } else { customers = customers.split(',') }
     this.userResourceService.updateUserCustomerUsingPUT({
-      customers: this.updateUserForm.get('customers').value.split(',')
+      customers
     }, userId).subscribe((d) => {
       console.log(d);
     });
