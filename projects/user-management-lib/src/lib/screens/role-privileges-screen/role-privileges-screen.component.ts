@@ -113,7 +113,7 @@ export class RolePrivilegesScreenComponent implements OnInit {
     
     this.intercom.getIntercomSubscriptionOnModelKey('selectedRole').subscribe((role) => {
   
-      this.roleName=role.displayName
+      this.roleName=role.displayName || role.name;
       this.selectedRole = role.name
       if(this.selectedRole){
         
