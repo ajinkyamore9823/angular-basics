@@ -4,9 +4,7 @@
     </div>
     <div class="col-9">
         <div class="mt-4">
-            <div style="position: absolute;
-    left: 90%;
-    top: 17%;z-index: 1000;">
+            <div class="edit-btn">
                 <button style="    background-color: #1EA5FF;" mat-mini-fab color="accent">
                     <mat-icon routerLink="/screens/user-mgmt/edit-user" matSuffix color="warn">edit
                     </mat-icon>
@@ -26,6 +24,8 @@
                                 <div class="d-flex ccenter">
                                     <div class="user-fab fab-lg">AB</div>
                                     <div>
+                                        <label>User Name:</label>
+
                                         <label style="font-size: 12px;color: #DADDE0;">{{selectedUser?.login}}</label>
                                         <h1 class="mb-0">{{selectedUser?.firstName}} {{selectedUser?.lastName}}</h1>
 
@@ -44,7 +44,7 @@
 
                                         </div>
                                         <div class="col-md-6">
-                                            <label>Customer</label>
+                                            <label>Customer:</label>
                                             <h4>NY Bus Transport</h4>
                                         </div>
                                     </div>
@@ -65,7 +65,7 @@
 
                                         </div>
                                         <div class="col-md-6">
-                                            <label>Role</label>
+                                            <label>Role:</label>
                                             <h4>{{selectedUser?.userRoles}}</h4>
                                         </div>
                                     </div>
@@ -83,7 +83,7 @@
                                     <img style="height: 25px;width: 25px;" src="../../../assets/img/email-icon.svg"
                                         alt="">
                                     <div>
-                                        <label>Email</label>
+                                        <label>Email:</label>
                                         <h4>{{selectedUser?.email || "NA"}}</h4>
                                     </div>
                                 </div>
@@ -93,7 +93,7 @@
                                     <img style="height: 25px;width: 25px;" src="../../../assets/img/phone-icon.svg"
                                         alt="">
                                     <div>
-                                        <label>Phone</label>
+                                        <label>Phone:</label>
                                         <h4>+1 7877229900</h4>
                                     </div>
                                 </div>
@@ -117,7 +117,7 @@
                                     <img style="height: 25px;width: 25px;"
                                         src="../../../assets/img/date-of-creation-icon.svg" alt="">
                                     <div>
-                                        <label>Date of Creation</label>
+                                        <label>Date of Creation:</label>
                                         <h4>05 Aug 2021</h4>
                                     </div>
                                 </div>
