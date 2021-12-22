@@ -115,10 +115,10 @@ input:disabled {
 }
 
 ::ng-deep .mat-tab-body-wrapper {
-  border: 1px solid var(--yellow) !important;
+  border: 1px solid var(--yellow);
   padding: 0 !important;
-  border-radius: 8px !important;
-  background-color: rgba(41, 61, 74, 0.46) !important;
+  border-radius: 8px;
+  background-color: rgba(41, 61, 74, 0.46);
 
   &::-webkit-scrollbar {
     width: 4px;
