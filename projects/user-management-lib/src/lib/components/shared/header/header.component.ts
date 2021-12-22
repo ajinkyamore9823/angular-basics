@@ -12,7 +12,7 @@ export class HeaderComponent implements OnInit {
   allCustomers = [];
   filteredCustomers = [];
   selectedCustomerId = null;
-  dropdownToggle = true;
+  dropdownToggle = false;
   searchModel: string;
   filteredContents;
   selectedContent;
@@ -40,6 +40,7 @@ export class HeaderComponent implements OnInit {
     this.userResourceService.customersByUserUsingGET(this.authService.userDTO.id).subscribe((c: any) => {
       console.log(c);
       this.allCustomers = c.content;
+      this.selectedContent = this.allCustomers[0];
       this.intercom.setSelectedCustomer(c.content[0]);
     });
     this.intercom.getIntercomSubscriptionOnModelKey('selectedCustomer').subscribe((customer) => {
@@ -47,7 +48,6 @@ export class HeaderComponent implements OnInit {
         this.selectedCustomerId = customer.customerId;
       }
     });
-    // this.selectedContent = this.allCustomers[0];
   }
 
   toggle(){
