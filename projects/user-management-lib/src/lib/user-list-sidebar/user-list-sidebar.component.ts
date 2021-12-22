@@ -43,7 +43,7 @@ export class UserListSidebarComponent implements OnInit {
   }
   selectUser(user) {
     if (user.userId) {
-      this.r.getCustomersByIdUsingGET(user.userId).subscribe((userDetails: any) => {
+      this.r.getUserDetailsByIdUsingGET(user.userId).subscribe((userDetails: any) => {
         this.intercom.setSelectedUser(userDetails);
         console.log('next', userDetails);
       });
