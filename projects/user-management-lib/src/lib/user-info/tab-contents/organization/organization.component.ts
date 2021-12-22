@@ -38,10 +38,11 @@ export class OrganizationComponent implements OnInit {
           image: '',
           childs: []
         }]
-        this.userResourceService.getOrganizationUsingGET(user.userId).subscribe((d) => {
-          console.log(d)
-          this.nodes[0].childs = d.roleUserCountDTOs.map(u => { return { name: u.roleName, cssClass: '', title: u.usercount + ' users' } })
-        })
+        if (user.userId)
+          this.userResourceService.getOrganizationUsingGET(user.userId).subscribe((d) => {
+            console.log(d)
+            this.nodes[0].childs = d.roleUserCountDTOs.map(u => { return { name: u.roleName, cssClass: '', title: u.usercount + ' users' } })
+          })
       }
     })
 

@@ -8,6 +8,7 @@ import { UserResourceService } from 'api-lib';
 import { CustomerSelectionPopupComponent } from '../../popups/customer-selection-popup/customer-selection-popup.component';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
 import { IntercomService } from '../../services/intercom.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'lib-new-user-screen',
@@ -27,7 +28,7 @@ export class NewUserScreenComponent implements OnInit {
     private accountService: AccountResourceService,
     private userResourceService: UserResourceService,
     private dialog: MatDialog,
-    public errorHandlingService: ErrorHandlingService) { }
+    public errorHandlingService: ErrorHandlingService, private router: Router) { }
 
 
 
@@ -49,6 +50,9 @@ export class NewUserScreenComponent implements OnInit {
       this.patchCustomers(r['id'])
       this.patchRoles(r['id'])
       this.intercom.publish('toaster', { title: 'New user is created' })
+      setTimeout(() => {
+        this.router.navigateByUrl('/screens/user-mgmt/user-details')
+      }, 1000);
     })
   }
 
