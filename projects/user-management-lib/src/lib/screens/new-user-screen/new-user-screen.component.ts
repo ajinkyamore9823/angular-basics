@@ -23,11 +23,11 @@ export class NewUserScreenComponent implements OnInit {
   selectedRoles;
   roles;
   constructor(private intercom: IntercomService,
-              private authenticationService: AuthenticationService,
-              private accountService: AccountResourceService,
-              private userResourceService: UserResourceService,
-              private dialog: MatDialog,
-              public errorHandlingService: ErrorHandlingService) {}
+    private authenticationService: AuthenticationService,
+    private accountService: AccountResourceService,
+    private userResourceService: UserResourceService,
+    private dialog: MatDialog,
+    public errorHandlingService: ErrorHandlingService) { }
 
 
 
@@ -103,7 +103,7 @@ export class NewUserScreenComponent implements OnInit {
     console.log($event);
   }
 
-  patchCustomers(userId = 3207) {
+  patchCustomers(userId) {
     this.userResourceService.updateUserCustomerUsingPUT({
       customers: this.selectedCustomers.map(c => c.name)
     }, userId).subscribe((d) => {
@@ -111,7 +111,7 @@ export class NewUserScreenComponent implements OnInit {
     });
   }
 
-  patchRoles(userId = 3207) {
+  patchRoles(userId) {
     this.userResourceService.updateUserRoleUsingPUT(userId, { roles: [this.selectedRoles].map(r => r.name) }).subscribe((d) => {
       console.log(d)
     })

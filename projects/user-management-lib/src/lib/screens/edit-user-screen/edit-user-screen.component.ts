@@ -79,6 +79,9 @@ export class EditUserScreenComponent implements OnInit {
       ...this.updateUserForm.value
     }).subscribe((d) => {
       console.log(d);
+
+      this.patchCustomers(this.userModel.userId)
+      this.patchRoles(this.userModel.userId)
       this.intercom.publish('toaster', {
         title: 'User updated',
         description: 'User has been updated',
@@ -91,5 +94,18 @@ export class EditUserScreenComponent implements OnInit {
         type: TOASTER_TYPES.ERROR
       });
     });
+  }
+  patchCustomers(userId) {
+    this.userResourceService.updateUserCustomerUsingPUT({
+      customers: this.updateUserForm.get('customers').value.split(',')
+    }, userId).subscribe((d) => {
+      console.log(d);
+    });
+  }
+
+  patchRoles(userId) {
+    this.userResourceService.updateUserRoleUsingPUT(userId, { roles: this.updateUserForm.get('roles').value }).subscribe((d) => {
+      console.log(d)
+    })
   }
 }
