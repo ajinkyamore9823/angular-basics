@@ -67,8 +67,11 @@ export class HeaderComponent implements OnInit {
     this.selectedContent = customer;
     this.dropdownToggle = false;
   }
-
-
+  logout() {
+    this.authService.signOut().then((r) => {
+      console.log(r)
+    })
+  }
   changeCustomer($event) {
     const id = $event.target.value;
     this.userResourceService.getCustomersByIdUsingGET(id).subscribe((d) => {
@@ -77,5 +80,5 @@ export class HeaderComponent implements OnInit {
     });
 
   }
-logout(){}
+
 }

@@ -63,6 +63,8 @@ export class ErrorHandlingService {
     const alphaNumericSpacesSpecialLettersPattern = '/^[a-zA-Z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u00FF ]*$/';
     const numberDotsPattern = '/^[0-9.]+$/';
     const alphaNumericPattern = '/^[a-zA-Z0-9]+$/';
+    const alphaPattern = '/^[a-zA-Z]+$/';
+    const emailPattern = /^(?:(?:[\w`~!#$%^&*\-=+;:{}'|,?\/]+(?:(?:\.(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)*"|[\w`~!#$%^&*\-=+;:{}'|,?\/]+))*\.[\w`~!#$%^&*\-=+;:{}'|,?\/]+)?)|(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)+"))@(?:[a-zA-Z\d\-]+(?:\.\w[a-zA-Z\d\-]+)*|\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\])$/gm
     const returnValue = {
       hasError: false,
       getErrorMsg: ''
@@ -77,17 +79,18 @@ export class ErrorHandlingService {
       returnValue.getErrorMsg = 'Can not be left blank';
     } else if (formControl.hasError('maxlength') && formControl.hasError('minlength')) {
       returnValue.getErrorMsg = 'Must be between ' + formControl.getError('minlength').requiredLength + ' and ' +
-      formControl.getError('maxlength').requiredLength + ' characters';
+        formControl.getError('maxlength').requiredLength + ' characters';
     } else if (formControl.hasError('minlength')) {
       returnValue.getErrorMsg = 'Must contain at least ' + formControl.getError('minlength').requiredLength + ' characters';
     } else if (formControl.hasError('maxlength')) {
-      returnValue.getErrorMsg =  'Must contain at the most ' + formControl.getError('maxlength').requiredLength + ' characters';
+      returnValue.getErrorMsg = 'Must contain at the most ' + formControl.getError('maxlength').requiredLength + ' characters';
     } else if (formControl.hasError('doesMatchPassword')) {
       returnValue.getErrorMsg = 'Password mismatch';
     } else if (formControl.hasError('email') || formControl.hasError('invalidEmail')) {
       returnValue.getErrorMsg = 'invalid email';
     } else if (formControl.hasError('pattern')) {
       const pattern = formControl.getError('pattern');
+      console.log(alphaPattern, pattern)
       if (pattern.requiredPattern === passwordPattern) {
         returnValue.getErrorMsg = 'Password requirements not matching';
       } else if (pattern.requiredPattern === alphaNumericSpaceHyphenPattern) {
@@ -104,6 +107,10 @@ export class ErrorHandlingService {
         returnValue.getErrorMsg = 'only numbers & "."';
       } else if (pattern.requiredPattern === alphaNumericPattern) {
         returnValue.getErrorMsg = 'only letters & numbers';
+      } else if (pattern.requiredPattern === alphaPattern) {
+        returnValue.getErrorMsg = 'only letters are allowed';
+      } else if (pattern.requiredPattern === emailPattern) {
+        returnValue.getErrorMsg = 'Email validation failed';
       }
     } else {
       returnValue.getErrorMsg = '';

@@ -21,6 +21,12 @@ export class UserListSidebarComponent implements OnInit {
           console.log(c)
           this.userListPage = { content: c, totalElements: c.length };
           if (this.userListPage.totalElements > 0) {
+            this.userListPage.content = this.userListPage.content.sort((a, b) => {
+
+              if (a.firstName.toLowerCase() < b.firstName.toLowerCase()) { return -1; }
+              if (a.firstName.toLowerCase() > b.firstName.toLowerCase()) { return 1; }
+              return 0;
+            })
             this.selectUser(this.userListPage.content[0])
             this.userListPage.content.map((u) => {
               console.log(u.imageUrl)
@@ -33,24 +39,24 @@ export class UserListSidebarComponent implements OnInit {
           }
         })
     })
-    // Not required to pull all the users now (below), header should trigger the selected customer and then above block will be triggered.
-    // this.r.getAllUsersUsingGET().subscribe((d: PageOfUserDTO) => {
-    //   console.log(d)
-    //   this.userListPage = d;
-    //   if (this.userListPage.totalElements > 0)
-    //     this.selectUser(this.userListPage.content[0])
-    // })
   }
   selectUser(user) {
-    this.intercom.setSelectedUser(user)
-    console.log('next', user)
+    if (user.userId) {
+      this.r.getUserDetailsByIdUsingGET(user.userId).subscribe((userDetails: any) => {
+        this.intercom.setSelectedUser(userDetails)
+        console.log('next', userDetails)
+      })
+    }
+    else {
+      this.intercom.setSelectedUser(user)
+    }
   }
   updateSearchModel($event) {
     const text = $event.toLowerCase();
     if (text) {
 
       this.filteredContents = this.userListPage.content.filter(user => {
-        return user.firstName.toLowerCase().includes(text) || user.lastName.toLowerCase().includes(text) || user.login.toLowerCase().includes(text)
+        return user.firstName.toLowerCase().includes(text) || user.lastName.toLowerCase().includes(text) || (user.login || '').toLowerCase().includes(text) || user.email.toLowerCase().includes(text)
       });
     } else {
       this.filteredContents = null;

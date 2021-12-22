@@ -45,22 +45,22 @@ export class NewUserScreenComponent implements OnInit {
       },
       ...this.newUserForm.value
     }).subscribe((r) => {
-      console.log(r);
-      this.patchCustomers();
-      this.patchRoles();
-    });
+      console.log(r)
+      this.patchCustomers(r['id'])
+      this.patchRoles(r['id'])
+      this.intercom.publish('toaster', { title: 'New user is created' })
+    })
   }
 
   ngOnInit(): void {
     this.intercom.publish('breadcrumb', 'New User');
     this.newUserForm = new FormGroup({
-      firstName: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
-      lastName: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
-      email: new FormControl(null, [Validators.email, Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
-      phoneNumber: new FormControl(null, [Validators.required, Validators.maxLength(10), Validators.minLength(3)]),
-      imageUrl: new FormControl('https://cdn-icons-png.flaticon.com/512/147/147144.png',
-                                [Validators.required, Validators.maxLength(10), Validators.minLength(3)]),
-      userDetails: new FormControl(null, [Validators.required, Validators.maxLength(100), Validators.minLength(3)]),
+      firstName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
+      lastName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
+      email: new FormControl(null, [Validators.email, Validators.required, Validators.pattern(new RegExp(/[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?/)), Validators.maxLength(50), Validators.minLength(3)]),
+      phoneNumber: new FormControl(null, [Validators.required, Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
+      imageUrl: new FormControl('https://cdn-icons-png.flaticon.com/512/147/147144.png', [Validators.required, Validators.maxLength(10), Validators.minLength(3)]),
+      userDetails: new FormControl('userDetails', [Validators.maxLength(100)]),
       userRoles: new FormControl(''),
       selectedCustomers: new FormControl(null, [Validators.required]),
       tenantId: new FormControl(4)
@@ -90,10 +90,8 @@ export class NewUserScreenComponent implements OnInit {
     const dialogRef = this.dialog.open(CustomerSelectionPopupComponent, {});
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed', result);
-      this.selectedCustomers = result;
-      this.newUserForm.patchValue({
-        selectedCustomers: result
-      });
+      this.selectedCustomers = result
+      this.newUserForm.patchValue({ selectedCustomers: result.map(r => r.name).join(', ') })
     });
   }
 
@@ -114,10 +112,8 @@ export class NewUserScreenComponent implements OnInit {
   }
 
   patchRoles(userId = 3207) {
-    this.userResourceService.updateUserRoleUsingPUT(userId, {
-      roles: this.selectedRoles.map(r => r.name)
-    }).subscribe((d) => {
-      console.log(d);
-    });
+    this.userResourceService.updateUserRoleUsingPUT(userId, { roles: [this.selectedRoles].map(r => r.name) }).subscribe((d) => {
+      console.log(d)
+    })
   }
 }

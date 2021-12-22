@@ -1,9 +1,18 @@
 <div class="row" style="height: 100%;width: 100%;">
-    <div class="col-3">
+    <div class="col-3" style="background-color: #222f37;">
         <lib-user-list-sidebar></lib-user-list-sidebar>
     </div>
     <div class="col-9">
         <div class="mt-4">
+            <div style="position: absolute;
+    left: 90%;
+    top: 17%;z-index: 1000;">
+                <button style="    background-color: #1EA5FF;" mat-mini-fab color="accent">
+                    <mat-icon routerLink="/screens/user-mgmt/edit-user" matSuffix color="warn">edit
+                    </mat-icon>
+                </button>&nbsp;&nbsp; <span style="font-size: 16px;font-family: 'Futura Medium';">EDIT</span>
+            </div>
+
             <mat-tab-group (selectedTabChange)="changeBreadcrumb($event)" mat-align-tabs="start">
                 <mat-tab label="User Details">
                     <div
@@ -19,8 +28,7 @@
                                     <div>
                                         <label style="font-size: 12px;color: #DADDE0;">{{selectedUser?.login}}</label>
                                         <h1 class="mb-0">{{selectedUser?.firstName}} {{selectedUser?.lastName}}</h1>
-                                        <mat-icon routerLink="/screens/user-mgmt/edit-user" matSuffix color="warn">edit
-                                        </mat-icon>
+
                                     </div>
                                 </div>
                             </div>
@@ -29,23 +37,39 @@
                             <div
                                 style="flex: 1;display: flex;align-items: center;justify-content: center;flex-direction: column;">
                                 <div class="cell-wrapper">
-                                    <div class="cell-i" style="justify-content: center;">
-                                        <img style="height: 25px;width: 25px;" src="{{selectedUser?.imageUrl}}" alt="">
-                                        <div>
+                                    <div class="row">
+                                        <div class="col-md-4" style="text-align: end;"><img
+                                                style="height: 25px;width: 25px;"
+                                                src="../../../assets/img/tenant-icon.svg" alt="">
+
+                                        </div>
+                                        <div class="col-md-6">
                                             <label>Customer</label>
                                             <h4>NY Bus Transport</h4>
                                         </div>
                                     </div>
+
+                                    <!-- <div class="cell-i" style="justify-content: center;">
+                                        
+                                        <div>
+                                            
+                                           
+                                        </div>
+                                    </div> -->
                                 </div>
                                 <div class="cell-wrapper">
-                                    <div class="cell-i" style="justify-content: center;">
-                                        <img style="height: 25px;width: 25px;" src="../../../assets/img/role-icon.svg"
-                                            alt="">
-                                        <div>
+                                    <div class="row">
+                                        <div class="col-md-4" style="text-align: end;"><img
+                                                style="height: 25px;width: 25px;"
+                                                src="../../../assets/img/role-icon.svg" alt="">
+
+                                        </div>
+                                        <div class="col-md-6">
                                             <label>Role</label>
                                             <h4>{{selectedUser?.userRoles}}</h4>
                                         </div>
                                     </div>
+
                                 </div>
 
                             </div>
@@ -60,7 +84,7 @@
                                         alt="">
                                     <div>
                                         <label>Email</label>
-                                        <h4>{{selectedUser?.email}}</h4>
+                                        <h4>{{selectedUser?.email || "NA"}}</h4>
                                     </div>
                                 </div>
                             </div>

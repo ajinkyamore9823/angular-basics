@@ -18,7 +18,9 @@ export class CustomerSelectionScreenComponent implements OnInit {
   aplhabeticallySortedCustomerList = [];
   filteredAplhabeticallySortedCustomerList: any;
 
-  constructor(private profileService: UserResourceService, private interCom: IntercomService, private router: Router) { }
+  sortAscending: boolean = false;
+
+  constructor(private profileService: UserResourceService, private userResourceService: UserResourceService, private authService: AuthenticationService, private interCom: IntercomService, private router: Router) { }
 
   ngOnInit(): void {
     this.profileService.getCustomersUsingGET().subscribe((customerDTO) => {

@@ -40,4 +40,7 @@ export class RolesSelectionPopupComponent implements OnInit {
     this.dialogRef.close(this.radioOptions);
     this.OnSelectionDone.emit();
   }
+  onClose() {
+    this.dialogRef.close({})
+  }
 }
