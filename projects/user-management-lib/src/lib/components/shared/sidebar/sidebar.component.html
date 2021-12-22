@@ -1,12 +1,21 @@
 <div class="sidebar">
-    <div class="h-100">  <!-- Flex Helping Wrapper  -->
-        <div class="active-snack-bar"></div>
-        <div class="sidebar-icon active"  [routerLink]="['/screens/user-mgmt/customer-selection']" >
-            <img src="assets/img/user-management-Icon.svg" alt="" srcset="">
+    <div class="h-100">
+        <!-- Flex Helping Wrapper  -->
+        <div>
+            <div *ngIf="userMgmt.isActive" class="active-snack-bar"></div>
+            <div class="sidebar-icon active" routerLinkActive #userMgmt="routerLinkActive"
+                [routerLink]="['/screens/user-mgmt/customer-selection']">
+                <img src="assets/img/user-management-Icon.svg" alt="" srcset="">
+            </div>
         </div>
-        <div class="sidebar-icon" [routerLink]="['/screens/user-mgmt/role-privileges']">
-            <img src="assets/img/roles-management-icon.svg" alt="" srcset="">
+        <div>
+            <div *ngIf="roleMgmt.isActive" class="active-snack-bar"></div>
+            <div class="sidebar-icon" routerLinkActive #roleMgmt="routerLinkActive"
+                [routerLink]="['/screens/user-mgmt/role-privileges']">
+                <img src="assets/img/roles-management-icon.svg" alt="" srcset="">
+            </div>
         </div>
+
         <div class="sidebar-icon">
             <img src="assets/img/device-management-logo.svg" alt="" srcset="">
         </div>
