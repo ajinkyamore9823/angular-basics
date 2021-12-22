@@ -97,7 +97,7 @@ var roleData=
 export class RolePrivilegesScreenComponent implements OnInit {
 
   constructor(private intercom: IntercomService,private userService: UserResourceService) { }
-  public tabs = [];
+  public tabs = [];  
   selectedIndex = 0;
   abc: string;
   leftTabIdx = 0;
