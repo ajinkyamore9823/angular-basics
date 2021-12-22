@@ -9,28 +9,72 @@ import { IntercomService } from '../../../services/intercom.service';
   styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent implements OnInit {
-  allCustomers = []
-  filteredCustomers = []
+  allCustomers = [];
+  filteredCustomers = [];
   selectedCustomerId = null;
-  constructor(private userResourceService: UserResourceService, private intercom: IntercomService, private authService: AuthenticationService) { }
+  dropdownToggle = true;
+  searchModel: string;
+  filteredContents;
+  selectedContent;
+
+  constructor(
+    private userResourceService: UserResourceService,
+    private intercom: IntercomService,
+    private authService: AuthenticationService
+  ) { }
+
+  public customerList = [
+    { name: "NY Bus Transport", users: 1000, devices: 1000, selected: true},
+    { name: "AZ Technology Inc.", users: 1000, devices: 1000},
+    { name: "NY Bus Transport", users: 1000, devices: 1000},
+    { name: "NY Bus Transport", users: 1000, devices: 1000},
+    { name: "NY Bus Transport", users: 1000, devices: 1000},
+    { name: "NY Bus Transport", users: 1000, devices: 1000},
+    { name: "NY Bus Transport", users: 1000, devices: 1000},
+    { name: "NY Bus Transport", users: 1000, devices: 1000},
+    { name: "NY Bus Transport", users: 1000, devices: 1000},
+    { name: "NY Bus Transport", users: 1000, devices: 1000},
+  ]
 
   ngOnInit(): void {
     this.userResourceService.customersByUserUsingGET(this.authService.userDTO.id).subscribe((c: any) => {
-      console.log(c)
+      console.log(c);
       this.allCustomers = c.content;
-      this.intercom.setSelectedCustomer(c.content[0])
-    })
+      this.intercom.setSelectedCustomer(c.content[0]);
+    });
     this.intercom.getIntercomSubscriptionOnModelKey('selectedCustomer').subscribe((customer) => {
-      if (customer)
+      if (customer) {
         this.selectedCustomerId = customer.customerId;
-    })
+      }
+    });
+    // this.selectedContent = this.allCustomers[0];
   }
+
+  toggle(){
+    this.dropdownToggle = !this.dropdownToggle;
+  }
+
+  updateSearchModel($event) {
+    const text = $event.toLowerCase();
+    if (text) {
+      this.filteredContents = this.allCustomers.filter(customer => customer.name.toLowerCase().includes(text));
+    } else {
+      this.filteredContents = null;
+    }
+  }
+
+  selectCustomer(customer){
+    this.selectedContent = customer;
+    this.dropdownToggle = false;
+  }
+
+
   changeCustomer($event) {
-    const id = $event.target.value
+    const id = $event.target.value;
     this.userResourceService.getCustomersByIdUsingGET(id).subscribe((d) => {
-      console.log(d)
-      this.intercom.setSelectedCustomer(d)
-    })
+      console.log(d);
+      this.intercom.setSelectedCustomer(d);
+    });
 
   }
 }
