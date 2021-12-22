@@ -1,18 +1,17 @@
 
-
-
 ::ng-deep .mat-tab-body-content {
   overflow: hidden !important;
 }
 
 
 ::ng-deep .mat-tab-label .mat-tab-label-content {
-  color:
-  #F7A700
-   !important;
+  color:#F7A700 !important;
 }
 
-
+::ng-deep .mat-tab-list .mat-tab-labels .mat-tab-label-active {
+  color: #F7A700;
+  opacity: 1 !important;
+  }
 
 ::ng-deep .mat-tab-header {
   border-bottom: 1px solid #7B7B7B !important;
@@ -64,7 +63,7 @@
   display: flex !important;
   align-items: center;
   justify-content: center;
-  font-family:Futura Normal;
+  font-family:"Futura Medium";
   background-color: #04304c;
   font-size: 14px;
 }

@@ -97,7 +97,7 @@ var roleData=
 export class RolePrivilegesScreenComponent implements OnInit {
 
   constructor(private intercom: IntercomService,private userService: UserResourceService) { }
-  public tabs = [];
+  public tabs = [];  
   selectedIndex = 0;
   abc: string;
   leftTabIdx = 0;
@@ -113,7 +113,7 @@ export class RolePrivilegesScreenComponent implements OnInit {
     
     this.intercom.getIntercomSubscriptionOnModelKey('selectedRole').subscribe((role) => {
   
-      this.roleName=role.displayName
+      this.roleName=role.displayName || role.name;
       this.selectedRole = role.name
       if(this.selectedRole){
         
