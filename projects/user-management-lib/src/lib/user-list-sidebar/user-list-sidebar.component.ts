@@ -16,7 +16,7 @@ export class UserListSidebarComponent implements OnInit {
 
   ngOnInit(): void {
     this.intercom.getIntercomSubscriptionOnModelKey('selectedCustomer').subscribe((d) => {
-      if (d)
+      if (d) {
         this.r.usersWithCustomerIdUsingGET(d.customerId).subscribe((c: any) => {
           console.log(c)
           this.userListPage = { content: c, totalElements: c.length };
@@ -38,17 +38,17 @@ export class UserListSidebarComponent implements OnInit {
             this.selectUser({})
           }
         })
-    })
+      }
+    });
   }
   selectUser(user) {
     if (user.userId) {
-      this.r.getUserDetailsByIdUsingGET(user.userId).subscribe((userDetails: any) => {
-        this.intercom.setSelectedUser(userDetails)
-        console.log('next', userDetails)
-      })
-    }
-    else {
-      this.intercom.setSelectedUser(user)
+      this.r.getCustomersByIdUsingGET(user.userId).subscribe((userDetails: any) => {
+        this.intercom.setSelectedUser(userDetails);
+        console.log('next', userDetails);
+      });
+    } else {
+      this.intercom.setSelectedUser(user);
     }
   }
   updateSearchModel($event) {
@@ -56,7 +56,7 @@ export class UserListSidebarComponent implements OnInit {
     if (text) {
 
       this.filteredContents = this.userListPage.content.filter(user => {
-        return user.firstName.toLowerCase().includes(text) || user.lastName.toLowerCase().includes(text) || (user.login || '').toLowerCase().includes(text) || user.email.toLowerCase().includes(text)
+        return user.firstName.toLowerCase().includes(text) || user.lastName.toLowerCase().includes(text) || (user.login || '').toLowerCase().includes(text) || user.email.toLowerCase().includes(text);
       });
     } else {
       this.filteredContents = null;

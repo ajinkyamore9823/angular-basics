@@ -1,4 +1,4 @@
-import { Component, OnInit,Input } from '@angular/core';
+import { Component, OnInit,Input, ViewEncapsulation } from '@angular/core';
 import { RoleGroupAuthoritiesDTO, UserResourceService } from 'api-lib';
 import { IntercomService } from '../../services/intercom.service';
 
@@ -92,7 +92,7 @@ var roleData=
 @Component({
   selector: 'lib-role-privileges-screen',
   templateUrl: './role-privileges-screen.component.html',
-  styleUrls: ['./role-privileges-screen.component.scss']
+  styleUrls: ['./role-privileges-screen.component.scss'],
 })
 export class RolePrivilegesScreenComponent implements OnInit {
 
