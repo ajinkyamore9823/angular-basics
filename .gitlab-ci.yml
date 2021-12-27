@@ -9,14 +9,14 @@ before_script:
 
 build:
   tags:
-    - shell_fmp_01
+    - shell_cubic_dms_dev_01
   stage: build
   script:
     - npm run build-libs
     - npm run build-project
   artifacts:
     paths:
-      - dist/FleetManagementPortal/
+      - dist/CubicDMSPortal/
     expire_in: 30 days
 
 #test:
@@ -33,14 +33,13 @@ build:
 
 deploy:
   tags:
-    - shell_fmp_01
+    - shell_cubic_dms_dev_01
   stage: deploy
   dependencies:
     - build
   script: 
-    - az storage blob delete-batch -s "\$web" --connection-string $AZURE_STORAGE_CONNECTION_STRING
-    - az storage blob upload-batch -d "\$web" -s dist/FleetManagementPortal/ --connection-string $AZURE_STORAGE_CONNECTION_STRING
+    - az storage blob delete-batch -s "\$web\dms-dev" --connection-string $AZURE_STORAGE_CONNECTION_STRING_TEMP_OB
+    - az storage blob upload-batch -d "\$web\dms-dev" -s dist/CubicDMSPortal/ --connection-string $AZURE_STORAGE_CONNECTION_STRING_TEMP_OB
   only:
-    - dev
-    - master
+    - dev-deployment-branch
   
