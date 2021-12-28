@@ -6,11 +6,9 @@ import { FormControl } from '@angular/forms';
  * @returns null if input is empty and error object otherwise
  */
 export function emailValidator(control: FormControl) {
-    if (control.value !== null && control.value !== '') {
-        const splitEmail = control.value.split('@');
-        if ( (splitEmail[1] !== undefined) && (splitEmail[1].lastIndexOf('.')) === -1) {
-            return { invalidEmail: true };
-        }
-    }
+    if (control.value) {
+      const matches = control.value.match(/[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?/);
+      return matches ? null : { 'invalidEmail': true };
+    }    
     return null;
 }

@@ -211,7 +211,16 @@ line-height: 14px;
 padding-left: 5px;
 }
 
-@media (max-width:575px) {
+@media screen and (min-width: 2880px) {
+    .login {
+        display: flex;
+        flex-direction: column;
+        color: var(--white);
+        border-radius: 5px;
+        background-color: var(--bg-dark);
+        padding: 20px;
+
+    }
     .login-header {
 
         height: 51px;
@@ -224,6 +233,32 @@ padding-left: 5px;
         line-height: 52px;
     }
 
+    #cubic-logo{
+        margin-bottom: 2em;
+        display: flex;
+     
+        div{
+            margin-left: 1em;
+            display: flex;
+            flex-direction: column;
+    
+            img {
+                width: 100%;
+            }
+    
+            h6 {
+                margin: 0.5em 0 0 0;
+                height: 25px;
+                width: 329px;
+                color: var(--primary-dark);
+                font-size: 19px;
+                font-weight: bold;
+                line-height: 26px;
+                font-family: 'Futura Bold';
+            }
+        }
+    }
+
     #login-header-subtitle {
         height: 16px;
         width: 206px;
@@ -233,4 +268,23 @@ padding-left: 5px;
         letter-spacing: 0;
         line-height: 16px;        
     }
+
+    #form-control{
+        background-color: transparent;
+        color: #FFF;
+        border: 1px solid #7B7B7B;
+        height: 41px;
+        // width: 100%;
+        border-radius: 8px;
+    
+        &:focus{
+            background-color: transparent;
+            color: #FFF;
+            border: 1px solid #7B7B7B;
+            box-shadow: none !important;
+        }
+        &:invalid{
+            border: 1px solid red;
+        }
+    } 
 }

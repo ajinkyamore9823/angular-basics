@@ -4,9 +4,8 @@ import { AuthenticationService } from '../../authentication/authentication.servi
 import { Router } from '@angular/router';
 import { PasswordMatchValidator, ConfirmValidPasswordMatcher } from '../passwordMatch.validator';
 import { Location } from '@angular/common';
-import { CustomErrorStateMatcher, ErrorHandlingService } from 'common-lib';
+import { CustomErrorStateMatcher, emailValidator, ErrorHandlingService } from 'common-lib';
 import { Config } from 'ng-otp-input/lib/models/config';
-import { AnyARecord } from 'dns';
 
 @Component({
   selector: 'app-forgot-password',
@@ -86,10 +85,9 @@ export class ForgotPasswordComponent implements OnDestroy {
     });
     this.usernameSubmitForm = new FormGroup({
       username: new FormControl(null, [Validators.required, Validators.maxLength(128), Validators.email,
-        ]),
+        emailValidator]),
     });
     this.forgotPasswordForm = new FormGroup({
-      // verificationCode: new FormControl(null, [Validators.required]),
       otp: new FormControl(null, [Validators.required, Validators.minLength(6)]),
       passwordFormGroup: this.passwordFormGroup
     });
@@ -109,6 +107,7 @@ export class ForgotPasswordComponent implements OnDestroy {
   }
 
   forgotPassword() { // forgot password called after submitting username
+
     if (this.usernameSubmitForm.invalid) {
       this.usernameSubmitForm.markAllAsTouched();
       return;
@@ -141,6 +140,7 @@ export class ForgotPasswordComponent implements OnDestroy {
         }
 
       });
+      
   }
 
   forgotPasswordSubmitFinal() { // forgotPasswordSubmit called after submitting forgot password form
@@ -171,7 +171,6 @@ export class ForgotPasswordComponent implements OnDestroy {
 
   forgotPasswordVerifyOTP() {
     this.isLoading = true;
-
     this.authService.forgotPasswordVerifyOTP(this.email, this.otp)
       .then((resp) => {
         this.errMessage = '';
@@ -192,7 +191,6 @@ export class ForgotPasswordComponent implements OnDestroy {
           this.errMessage = 'Failed! Could not reset Password.';
         }
       });
-
   }
 
   backToForgotPassword() {
