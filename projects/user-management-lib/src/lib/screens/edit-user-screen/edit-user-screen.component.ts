@@ -2,8 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { UserDetailDTO, UserResourceService } from 'api-lib';
-import { emailValidator, ErrorHandlingService } from 'common-lib';
+import { emailValidator } from 'common-lib';
+import { RoleGroupAuthoritiesDTO, UserDetailDTO, UserResourceService } from 'api-lib';
+import { ErrorHandlingService } from 'common-lib';
 import { TOASTER_TYPES } from '../../models/all.enum';
 import { CustomerSelectionPopupComponent } from '../../popups/customer-selection-popup/customer-selection-popup.component';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
@@ -20,16 +21,22 @@ export class EditUserScreenComponent implements OnInit {
   userModel: any;
   updateUserForm: FormGroup;
   newUserForm: FormGroup;
-  roles;
-  customers; selectedRoles;
-  constructor(private intercom: IntercomService, private dialog: MatDialog, private router: Router, private userResourceService: UserResourceService, public errorHandlingService: ErrorHandlingService) { }
+  roles: RoleGroupAuthoritiesDTO[];
+  customers: any;
+  selectedRoles: any;
+  constructor(
+    private intercom: IntercomService,
+    private dialog: MatDialog,
+    private router: Router,
+    private userResourceService: UserResourceService,
+    public errorHandlingService: ErrorHandlingService) {}
 
   ngOnInit(): void {
-
     this.updateUserForm = new FormGroup({
       firstName: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
       lastName: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
-      email: new FormControl(null, [Validators.email, Validators.required, emailValidator, Validators.maxLength(50), Validators.minLength(3)]),
+      email: new FormControl(null,
+        [Validators.email, Validators.required, emailValidator, Validators.maxLength(50), Validators.minLength(3)]),
       phoneNo: new FormControl(null, [Validators.required, Validators.maxLength(10), Validators.minLength(3)]),
       imageUrl: new FormControl('https://cdn-icons-png.flaticon.com/512/147/147144.png',
         [Validators.required, Validators.maxLength(10), Validators.minLength(3)]),
@@ -40,7 +47,7 @@ export class EditUserScreenComponent implements OnInit {
     });
     this.intercom.getIntercomSubscriptionOnModelKey('selectedUser').subscribe(user => {
       this.userModel = user;
-      console.log('user to edit', user)
+      console.log('user to edit', user);
       this.updateUserForm.patchValue(user);
       if (!user) {
         this.router.navigateByUrl('/screens/user-mgmt/user-details/');
@@ -59,7 +66,9 @@ export class EditUserScreenComponent implements OnInit {
     });
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed', result);
-      this.updateUserForm.patchValue({ roles: [result.name] })
+      this.updateUserForm.patchValue({
+        roles: [result.name]
+      });
       this.selectedRoles = result;
     });
   }
@@ -68,8 +77,12 @@ export class EditUserScreenComponent implements OnInit {
     const dialogRef = this.dialog.open(CustomerSelectionPopupComponent, {});
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed', result);
-      this.customers = result
-      this.updateUserForm.patchValue({ customers: result.map(r => r.name).join(', ') })
+      this.customers = result;
+      this.updateUserForm.patchValue({
+        customers: result.map((r: {
+          name: any;
+        }) => r.name).join(', ')
+      });
     });
   }
 
@@ -80,8 +93,8 @@ export class EditUserScreenComponent implements OnInit {
     }).subscribe((d) => {
       console.log(d);
 
-      this.patchCustomers(this.userModel.userId)
-      this.patchRoles(this.userModel.userId)
+      this.patchCustomers(this.userModel.userId);
+      this.patchRoles(this.userModel.userId);
       this.intercom.publish('toaster', {
         title: 'User updated',
         description: 'User has been updated',
@@ -90,11 +103,11 @@ export class EditUserScreenComponent implements OnInit {
       setTimeout(() => {
         if (this.userModel) {
           this.userResourceService.getUserDetailsByIdUsingGET(this.userModel.userId).subscribe((userDetails: any) => {
-            this.intercom.setSelectedUser(userDetails)
-            console.log('next', userDetails)
-          })
+            this.intercom.setSelectedUser(userDetails);
+            console.log('next', userDetails);
+          });
         }
-        this.router.navigateByUrl('/screens/user-mgmt/user-details')
+        this.router.navigateByUrl('/screens/user-mgmt/user-details');
       }, 1000);
     }, e => {
       this.intercom.publish('toaster', {
@@ -104,9 +117,12 @@ export class EditUserScreenComponent implements OnInit {
       });
     });
   }
-  patchCustomers(userId) {
-    let customers = this.updateUserForm.get('customers').value
-    if (customers instanceof Array) { } else { customers = customers.split(',') }
+
+  patchCustomers(userId: number) {
+    let customers = this.updateUserForm.get('customers').value;
+    if (customers instanceof Array) {} else {
+      customers = customers.split(',');
+    }
     this.userResourceService.updateUserCustomerUsingPUT({
       customers
     }, userId).subscribe((d) => {
@@ -114,9 +130,11 @@ export class EditUserScreenComponent implements OnInit {
     });
   }
 
-  patchRoles(userId) {
-    this.userResourceService.updateUserRoleUsingPUT(userId, { roles: this.updateUserForm.get('roles').value }).subscribe((d) => {
-      console.log(d)
-    })
+  patchRoles(userId: number) {
+    this.userResourceService.updateUserRoleUsingPUT(userId, {
+      roles: this.updateUserForm.get('roles').value
+    }).subscribe((d) => {
+      console.log(d);
+    });
   }
 }

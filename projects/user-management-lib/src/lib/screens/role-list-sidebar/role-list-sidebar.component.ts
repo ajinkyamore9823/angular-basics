@@ -2,18 +2,18 @@ import { Component, OnInit } from '@angular/core';
 import { RoleDTO, UserResourceService } from 'api-lib';
 import { IntercomService } from '../../services/intercom.service';
 
-const Role=[
+const Role = [
   {
-    "name": "dms-admin",
-    "displayName": "DMS Admin",
-    "description": "DMS Admin with all authorities"
+    name: 'dms-admin',
+    displayName: 'DMS Admin',
+    description: 'DMS Admin with all authorities'
   },
   {
-    "name": "dms-admin1",
-    "displayName": "DMS Admin1",
-    "description": "DMS Admin with all authorities1"
+    name: 'dms-admin1',
+    displayName: 'DMS Admin1',
+    description: 'DMS Admin with all authorities1'
   }
-]
+];
 @Component({
   selector: 'lib-role-list-sidebar',
   templateUrl: './role-list-sidebar.component.html',
@@ -21,24 +21,21 @@ const Role=[
 })
 export class RoleListSidebarComponent implements OnInit {
 
-  constructor(private intercom : IntercomService,private userService: UserResourceService) { }
-  roleContents:Array<RoleDTO>;
-  selectedSessionIndex:number=0;
+  constructor(private intercom: IntercomService, private userService: UserResourceService) { }
+  roleContents: Array<RoleDTO>;
+  selectedSessionIndex = 0;
 
   ngOnInit(): void {
     // this.roleContents=Role
     this.userService.getAllRolesUsingGET().subscribe((userRoles) => {
-    
-      this.roleContents=userRoles;
+      this.roleContents = userRoles;
       this.intercom.setSelectedRole(this.roleContents[0]);
     });
-
-   
   }
 
-  selectRole(role:any,i:any) {
-    this.selectedSessionIndex=i
-    this.intercom.setSelectedRole(role)
- 
+  selectRole(role: any, i: any) {
+    this.selectedSessionIndex = i;
+    this.intercom.setSelectedRole(role);
+
   }
 }

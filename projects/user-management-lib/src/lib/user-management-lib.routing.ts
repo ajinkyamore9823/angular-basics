@@ -1,45 +1,50 @@
-import { NgModule } from "@angular/core";
-import { RouterModule } from "@angular/router";
-import { BaseLayoutComponent } from "./base-layout/base-layout.component";
+import { NgModule } from '@angular/core';
+import { RouterModule } from '@angular/router';
+import { BaseLayoutComponent } from './base-layout/base-layout.component';
 // import { CustomerDetailsScreenComponent } from "./screens/customer-details-screen/customer-details-screen.component";
-import { CustomerSelectionScreenComponent } from "./screens/customer-selection-screen/customer-selection-screen.component";
-import { EditPrivilegesScreenComponent } from "./screens/edit-privileges-screen/edit-privileges-screen.component";
-import { EditUserScreenComponent } from "./screens/edit-user-screen/edit-user-screen.component";
-import { NewRoleScreenComponent } from "./screens/new-role-screen/new-role-screen.component";
-import { NewUserScreenComponent } from "./screens/new-user-screen/new-user-screen.component";
-import { RolePrivilegesScreenComponent } from "./screens/role-privileges-screen/role-privileges-screen.component";
-import { UserDetailsScreenComponent } from "./screens/user-details-screen/user-details-screen.component";
-import { CustomerAccountComponent } from "./user-info/tab-contents/customer-account/customer-account.component";
-import { OrganizationComponent } from "./user-info/tab-contents/organization/organization.component";
-import { UserDetailsComponent } from "./user-info/tab-contents/user-details/user-details.component";
+import { CustomerSelectionScreenComponent } from './screens/customer-selection-screen/customer-selection-screen.component';
+import { EditPrivilegesScreenComponent } from './screens/edit-privileges-screen/edit-privileges-screen.component';
+import { EditRoleScreenComponent } from './screens/edit-role-screen/edit-role-screen.component';
+import { EditUserScreenComponent } from './screens/edit-user-screen/edit-user-screen.component';
+import { NewRoleScreenComponent } from './screens/new-role-screen/new-role-screen.component';
+import { NewUserScreenComponent } from './screens/new-user-screen/new-user-screen.component';
+import { RolePrivilegesScreenComponent } from './screens/role-privileges-screen/role-privileges-screen.component';
+import { UserDetailsScreenComponent } from './screens/user-details-screen/user-details-screen.component';
+import { CustomerAccountComponent } from './user-info/tab-contents/customer-account/customer-account.component';
+import { OrganizationComponent } from './user-info/tab-contents/organization/organization.component';
+import { UserDetailsComponent } from './user-info/tab-contents/user-details/user-details.component';
 
 const routes = [
     {
         path: '', component: BaseLayoutComponent,
         children: [
             { path: 'customer-selection', component: CustomerSelectionScreenComponent },
-        
+
             {
                 path: 'user-details', component: UserDetailsScreenComponent
             },
             {
-                path: "new-user",
+                path: 'new-user',
                 component: NewUserScreenComponent, data: { breadcrumb: 'New User' }
             },
             {
-                path: "edit-user",
+                path: 'edit-user',
                 component: EditUserScreenComponent, data: { breadcrumb: 'Edit User' }
             },
             {
-                path: "new-role",
+                path: 'new-role',
                 component: NewRoleScreenComponent, data: { breadcrumb: 'New Role' }
             },
             {
-                path: "role-privileges",
+                path: 'edit-role',
+                component: EditRoleScreenComponent, data: { breadcrumb: 'Edit Role' }
+            },
+            {
+                path: 'role-privileges',
                 component: RolePrivilegesScreenComponent, data: { breadcrumb: 'Role Privileges' }
             },
             {
-                path: "edit-privileges",
+                path: 'edit-privileges',
                 component: EditPrivilegesScreenComponent, data: { breadcrumb: 'Edit Privileges' }
             }
         ]
@@ -50,7 +55,7 @@ const routes = [
         redirectTo: '/screens/user-mgmt/user-details'
 
     },
-]
+];
 
 @NgModule({
     imports: [RouterModule.forChild(routes)],

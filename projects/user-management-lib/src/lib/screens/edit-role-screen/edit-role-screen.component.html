@@ -1,0 +1,78 @@
+<div class="container-fluid">
+    <form class="needs-validation" [formGroup]="newRoleForm" (ngSubmit)='createRole()'>
+      <div style="float: right; position: absolute; right: 50px; margin-top: 1.5em;">
+        <div style="display: flex; align-items: flex-end;">
+          <div style="display: flex;align-items: center;z-index: 1000;" [routerLink]="'/screens/user-mgmt/role-privileges'"  >
+            <div class="x-icon-wrapper">
+              <mat-icon>close</mat-icon>
+            </div>
+            <div class="p-1"></div>
+            <div style="font-family: 'Futura Medium';" >CANCEL</div>
+          </div>
+          <div style="padding: 1em;"></div>
+          <div (click)="createRole()" style="display: flex;align-items: center;z-index: 1000;">
+            <div class="user-icon-wrapper">
+              <img src="assets/img/role-icon.svg" alt="role-icon">
+            </div>
+            <div class="p-1"></div>
+            <div style="font-family: 'Futura Medium';" >SAVE</div>
+          </div>
+        </div>
+      </div>
+  
+      <mat-tab-group mat-align-tabs="start">
+        <mat-tab label="Edit Role">
+          <div class="ribbon-wrapper" style="background-color: rgba(97,151,187,0.5);">
+            <div style="max-width: 60%;flex: 1;">
+                {{ selectedRole.name }}
+            </div>
+          </div>
+          <div class="ribbon-wrapper">
+            <div style="max-width: 60%;flex: 1;margin: auto;">
+              Assign Privileges
+            </div>
+          </div>
+          <div class="form-group form-flat mt-4" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 1em 1em 2em 1em;">
+            <div class="w-100">
+              <label for="first_name">Duplicate privileges from existing roles
+              </label>
+              <div class="input-group mb-2" (click)="onRolesClicked()">
+                <input disabled="true" formControlName="selectedRoleInput" id="password_input" style="border-right: none;"
+                  class="form-control" type="text" placeholder="Existing Roles">
+                <div class="input-group-append">
+                  <button class="mr-2" type="button" mat-icon-button matSuffix>
+                    <mat-icon class="eye-grey">menu</mat-icon>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    </form>
+  
+    <div class="my-2 alt-content">
+      <div style="border-bottom: 1px solid #7B7B7B;">
+        <div class="" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;">
+          <lib-scrollabel-tabs [tabs]="tabs" (emitSelectedTab)="selectedTab($event)"></lib-scrollabel-tabs>
+        </div>
+      </div>
+      <div>
+        <div class="privilages-options" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;height: 50vh;overflow-y: auto;overflow-x: hidden;">
+          <div>
+            <div *ngFor="let item of privilegesOptions[tab]" style="margin-bottom: 1em;">
+              <mat-checkbox [(ngModel)]="item.enabled">
+                <div>
+                  <div style="font-family: 'Roboto Bold'; font-size: 14px;">{{ item.authorityName | titlecase }}</div>
+                  <div style="font-size: 12px;line-height: 16px;white-space: pre-wrap;font-weight: 300;">{{ item.description }}</div>
+                </div>
+              </mat-checkbox>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="m-3 p-3"></div>
+  </div>
+  
