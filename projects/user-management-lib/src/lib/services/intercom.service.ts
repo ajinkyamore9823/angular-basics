@@ -17,6 +17,7 @@ export class IntercomService {
     this.intercom.get(key).next(val)
     this.model[key] = val;
   }
+
   private assertMap(key) {
     if (!this.intercom.has(key)) {
       this.intercom.set(key, new BehaviorSubject(this.model[key]))
@@ -32,6 +33,10 @@ export class IntercomService {
 
   setSelectedRole(role) {
     this.publish('selectedRole', role)
+  }
+
+  setSelectedModule(module) {
+    this.publish('selectedModule', module)
   }
 
   getIntercomSubscriptionOnModelKey(key) {

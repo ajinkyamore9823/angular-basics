@@ -3,13 +3,13 @@
     <!-- Brand Logo -->
     <img src="assets/img/cubic-logo.png" height="20px" width="120px" alt="cubic-logo">
 
-    <div style="display: flex;border: 1px solid rgba(62,178,255,0.44);border-radius: 8px;width: 225px;">
+    <div style="display: flex;border: 1px solid rgba(62,178,255,0.44);border-radius: 8px;width: 250px;">
         <div (click)='toggle()' style="display: flex;width: 100%;">
             <div style="flex: 12;background-color: #293746;border-radius: 8px 0 0 8px;">
                 <div
                     style="display: flex;flex-direction: row;align-items: center;border-radius: 8px 0 0 8px;padding: 10px 20px;">
                     <div class="user-fab">AB</div>
-                    <div style="font-family: 'Futura Medium';width: max-content;">
+                    <div style="font-family: 'Futura Medium';width: 100%;">
                         {{ selectedContent.name }}
                     </div>
                 </div>
@@ -24,7 +24,7 @@
         </div>
 
         <div *ngIf="dropdownToggle"
-            style="position: absolute;z-index: 100;width: 225px;top: 60px;background-color: #202B37; border: 1px solid #00B3FF; border-radius: 8px;">
+            style="position: absolute;z-index: 100;width: 250px;top: 60px;background-color: #202B37; border: 1px solid #00B3FF; border-radius: 8px;">
             <div style="display: flex;flex-direction: row;align-items: center;border-radius: 8px 0 0 8px;
         padding: 10px 20px;background-color: rgba(58,76,91,0.64);">
                 <div class="user-fab">AB</div>

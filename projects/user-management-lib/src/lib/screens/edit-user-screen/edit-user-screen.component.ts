@@ -2,9 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { emailValidator } from 'common-lib';
 import { RoleGroupAuthoritiesDTO, UserDetailDTO, UserResourceService } from 'api-lib';
-import { ErrorHandlingService } from 'common-lib';
+import { emailValidator, ErrorHandlingService } from 'common-lib';
 import { TOASTER_TYPES } from '../../models/all.enum';
 import { CustomerSelectionPopupComponent } from '../../popups/customer-selection-popup/customer-selection-popup.component';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
@@ -32,6 +31,7 @@ export class EditUserScreenComponent implements OnInit {
     public errorHandlingService: ErrorHandlingService) {}
 
   ngOnInit(): void {
+    this.intercom.setSelectedModule('user-mgmt');
     this.updateUserForm = new FormGroup({
       firstName: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
       lastName: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),

@@ -129,3 +129,7 @@ body {
   padding: 0;
   font-family: var(--font-family-default);
 }
+
+::ng-deep .mat-checkbox-frame{
+  border-radius: 2px !important;
+}

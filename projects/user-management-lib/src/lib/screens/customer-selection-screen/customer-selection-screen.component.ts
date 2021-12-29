@@ -20,9 +20,13 @@ export class CustomerSelectionScreenComponent implements OnInit {
 
   sortAscending: boolean = false;
 
-  constructor(private profileService: UserResourceService, private userResourceService: UserResourceService, private authService: AuthenticationService, private interCom: IntercomService, private router: Router) { }
+  constructor(
+    private profileService: UserResourceService, 
+    private userResourceService: UserResourceService, 
+    private authService: AuthenticationService, private interCom: IntercomService, private router: Router) { }
 
   ngOnInit(): void {
+    this.interCom.setSelectedModule('user-mgmt');
     this.profileService.getCustomersUsingGET().subscribe((customerDTO) => {
       this.customerList = customerDTO;
       this.alphabets.forEach(el => {

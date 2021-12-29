@@ -92,6 +92,7 @@ export class EditRoleScreenComponent implements OnInit {
         selectedRoleInput: new FormControl(null)
       });
       this.intercom.publish('breadcrumb', 'Roles Management > Edit Privileges');
+      this.intercom.setSelectedModule('roles');
       this.processOnData(this.allRolesPrivilages.authorityGroups);
       this.intercom.getIntercomSubscriptionOnModelKey('selectedRole').subscribe(role => {
         this.selectedRole = role;

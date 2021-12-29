@@ -766,7 +766,7 @@ export class NewRoleScreenComponent implements OnInit {
     });
 
     // assigning default all master role privileages
-
+    this.intercom.setSelectedModule('roles');
     this.accountService.getAuthorityGroupsUsingGET().subscribe((masterRoles) => {
       console.log('master roles fetched..', masterRoles);
       this.allRolesPrivilages = masterRoles;

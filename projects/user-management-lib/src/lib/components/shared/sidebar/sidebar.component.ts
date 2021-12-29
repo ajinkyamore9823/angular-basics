@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { IntercomService } from '../../../services/intercom.service';
 
 @Component({
   selector: 'user-mgmt-lib-sidebar',
@@ -7,9 +8,16 @@ import { Component, OnInit } from '@angular/core';
 })
 export class SidebarComponent implements OnInit {
 
-  constructor() { }
+  public mode;
+
+  constructor(
+    private intercom: IntercomService
+  ) { }
 
   ngOnInit(): void {
+    this.intercom.getIntercomSubscriptionOnModelKey('selectedModule').subscribe(module => {
+      this.mode = module;
+    })
   }
 
 }

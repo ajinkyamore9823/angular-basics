@@ -58,6 +58,7 @@ export class NewUserScreenComponent implements OnInit {
 
   ngOnInit(): void {
     this.intercom.publish('breadcrumb', 'New User');
+    this.intercom.setSelectedModule('user-mgmt');
     this.newUserForm = new FormGroup({
       firstName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
       lastName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),

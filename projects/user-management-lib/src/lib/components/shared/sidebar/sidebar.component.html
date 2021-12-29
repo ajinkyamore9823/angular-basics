@@ -2,15 +2,15 @@
     <div class="h-100">
         <!-- Flex Helping Wrapper  -->
         <div>
-            <div *ngIf="userMgmt.isActive" class="active-snack-bar"></div>
-            <div class="sidebar-icon active" routerLinkActive #userMgmt="routerLinkActive"
+            <div *ngIf="mode == 'user-mgmt'" class="active-snack-bar"></div>
+            <div class="sidebar-icon" [ngClass]="{active: mode == 'user-mgmt'}" routerLinkActive
                 [routerLink]="['/screens/user-mgmt/customer-selection']">
                 <img src="assets/img/user-management-Icon.svg" alt="" srcset="">
             </div>
         </div>
         <div>
-            <div *ngIf="roleMgmt.isActive" class="active-snack-bar"></div>
-            <div class="sidebar-icon" routerLinkActive #roleMgmt="routerLinkActive"
+            <div *ngIf="mode == 'roles'" class="active-snack-bar"></div>
+            <div class="sidebar-icon" [ngClass]="{active: mode == 'roles'}" routerLinkActive
                 [routerLink]="['/screens/user-mgmt/role-privileges']">
                 <img src="assets/img/roles-management-icon.svg" alt="" srcset="">
             </div>
