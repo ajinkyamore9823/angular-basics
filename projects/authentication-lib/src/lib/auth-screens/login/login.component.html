@@ -13,7 +13,7 @@
       <div class="login-header">SIGN IN</div>
 
       <div id="login-header-subtitle">Enter your credentials to proceed</div>
-      <div style="height: 40px;"></div>
+      <div style="height: 20px;"></div>
       <div style="display: flex;">
         <div  class="login-error-msg">
           <alert *ngIf="message" [alertMsg]="message" [type]="msgType"></alert>
@@ -62,7 +62,7 @@
           </div>
         </div>
 
-        <p class="mt-5" [class.old-theme]="theme === 'old'">
+        <p class="mt-1" [class.old-theme]="theme === 'old'">
           <button id="login-submit" mat-raised-button class="submit-button" type="submit" color="primary"
             [disabled]="isLoading"><span id="signin-span">SIGN
               IN </span><span id="loader-signin">

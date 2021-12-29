@@ -32,7 +32,6 @@
         h6 {
             margin: 0.5em 0 0 0;
             height: 25px;
-            width: 329px;
             color: var(--primary-dark);
             font-size: 19px;
             font-weight: bold;
@@ -41,7 +40,9 @@
         }
     }
 }
-
+.login-form {
+    width: 120% !important;
+}
 .login-header {
     height: 51px;
     width: 157px;
@@ -79,7 +80,7 @@
     color: #FFF;
     border: 1px solid #7B7B7B;
     height: 41px;
-    width: 481px;
+    // width: 120%;
     border-radius: 8px;
 
     &:focus{
