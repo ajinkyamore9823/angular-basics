@@ -6,6 +6,7 @@ import { AccountResourceService, AuthorityGroupDTO, CreateRoleDTO, RoleDTO, Upda
 import { ErrorHandlingService } from 'common-lib';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
 import { IntercomService } from '../../services/intercom.service';
+import * as _ from 'lodash';
 
 @Component({
   selector: 'lib-edit-role-screen',
@@ -25,6 +26,7 @@ export class EditRoleScreenComponent implements OnInit {
   public privilegesOptions: any = {};
 
   public rolesPrivilages: any = {};
+  public roleAuthorities: any = {};
 
   allRolesPrivilages: AuthorityGroupDTO | any;
 
@@ -98,7 +100,12 @@ export class EditRoleScreenComponent implements OnInit {
         this.selectedRole = role;
         this.userService.authorityGroupsByRoleUsingGET(role.name).subscribe((userAuthorityGroups) => {
           console.log('Values fetched..', userAuthorityGroups);
-          this.rolesPrivilages = userAuthorityGroups;
+          // this.rolesPrivilages = userAuthorityGroups;
+          userAuthorityGroups.authorities.forEach(roleGroup => {
+            if (roleGroup.authorities) { this.roleAuthorities[roleGroup.name] = roleGroup.authorities; }
+          });
+          this.privilegesOptions = _.merge(this.privilegesOptions, this.roleAuthorities)
+          console.log('JSON: ', this.privilegesOptions);
           if (this.rolesPrivilages.authorities) { this.processOnData(this.rolesPrivilages.authorities); }
         });
         if (!role) {
@@ -115,6 +122,7 @@ export class EditRoleScreenComponent implements OnInit {
       this.tabs.push(roleGroup.name);
       if (roleGroup.authorities) { this.privilegesOptions[roleGroup.name] = roleGroup.authorities; }
     });
+    console.log('PrviliagesOption: ', this.privilegesOptions);
   }
 
   onRolesClicked() {
@@ -130,8 +138,13 @@ export class EditRoleScreenComponent implements OnInit {
         // call an api here according to role selected (selected.name e.g : dms-admin)
         this.userService.authorityGroupsByRoleUsingGET(selected.name).subscribe((userAuthorityGroups) => {
           console.log('Values fetched..', userAuthorityGroups);
-          this.rolesPrivilages = userAuthorityGroups;
-          if (this.rolesPrivilages.authorities) { this.processOnData(this.rolesPrivilages.authorities); }
+          // this.rolesPrivilages = userAuthorityGroups;
+          const l = {};
+          userAuthorityGroups.authorities.forEach(roleGroup => {
+            if (roleGroup.authorities) { l[roleGroup.name] = roleGroup.authorities; }
+          });
+          this.privilegesOptions = _.merge(this.privilegesOptions, l)
+          // if (this.rolesPrivilages.authorities) { this.processOnData(this.rolesPrivilages.authorities); }
         });
         // this.rolesPrivilages = this.privilegesByDMSRole;
         // call an api here according to role selected
