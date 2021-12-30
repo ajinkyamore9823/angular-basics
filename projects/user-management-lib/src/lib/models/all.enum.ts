@@ -1,3 +1,10 @@
 export enum TOASTER_TYPES {
     SUCCESS = "SUCCESS", ERROR = "ERROR", WARNING = "WARNING"
 }
+
+export enum COMPONENT_STATE {
+    SHOW = 'SHOW',
+    HIDE = 'HIDE',
+    DISABLED = 'DISABLED',
+    ENABLED = 'ENABLED'
+}

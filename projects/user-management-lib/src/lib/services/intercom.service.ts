@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
+import { LocalStorageService } from 'common-lib';
 import { BehaviorSubject } from 'rxjs';
+import { COMPONENT_STATE } from '../models/all.enum';
 import { UserManagementModel } from '../models/uml.model';
 
 @Injectable({
@@ -8,8 +10,11 @@ import { UserManagementModel } from '../models/uml.model';
 export class IntercomService {
   private model: UserManagementModel = UserManagementModel.getInstance()
   private intercom: Map<string, BehaviorSubject<any>> = new Map()
-  constructor() {
+  componentState: any = {}
+  constructor(private localStorage: LocalStorageService) {
     this.toasterHook()
+    this.retainState()
+    this.setComponentState('a', COMPONENT_STATE.ENABLED)
   }
 
   publish(key, val) {
@@ -52,4 +57,23 @@ export class IntercomService {
     })
   }
 
+  setComponentState(componentSelector: string, newState: COMPONENT_STATE) {
+    this.componentState[componentSelector] = newState
+    this.persistState()
+    this.publish(componentSelector, newState)
+  }
+
+  persistState() {
+    console.log('persist state', this.componentState)
+    this.localStorage.setItem('componentState', JSON.stringify(this.componentState))
+  }
+
+  retainState() {
+    const cs = this.localStorage.getItem('componentState')
+    if (cs) {
+      this.componentState = JSON.parse(cs)
+    } else {
+      this.componentState = {}
+    }
+  }
 }
