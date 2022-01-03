@@ -9,12 +9,15 @@ export class GenericListSidebarComponent implements OnInit {
   createNewBtnText = 'Create New'
   createNewBtnRouterLink;
 
-  searchModel: string;
   allContents = []
-  filteredContents = null;
   genListHeaders = ['Name', 'Role']
   imageUrlKey = 'imageUrl'
   dataDisplayKeys = ['displayText', 'userRoles']
+  filterDataKeys = ['displayText', 'userRoles', 'login']
+
+  searchModel: string;
+  filteredContents = null;
+
   constructor() { }
 
   ngOnInit(): void {
@@ -25,12 +28,19 @@ export class GenericListSidebarComponent implements OnInit {
     if (text) {
 
       this.filteredContents = this.allContents.filter(user => {
-        return user.firstName.toLowerCase().includes(text) || user.lastName.toLowerCase().includes(text) || (user.login || '').toLowerCase().includes(text) || user.email.toLowerCase().includes(text);
+        let isMatched = false;
+        this.filterDataKeys.forEach(fdk => {
+          if ((user[fdk] || '').toLowerCase().includes(text)) {
+            isMatched = true;
+          }
+        });
+        return isMatched;
       });
     } else {
       this.filteredContents = null;
     }
   }
+
   selectSidebarItem(user) { }
 
 }

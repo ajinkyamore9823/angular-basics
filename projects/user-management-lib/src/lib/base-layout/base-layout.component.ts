@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ActivatedRouteSnapshot, Router } from '@angular/router';
+import { COMPONENT_STATE } from '../models/all.enum';
 import { IntercomService } from '../services/intercom.service';
 
 @Component({
@@ -9,6 +10,8 @@ import { IntercomService } from '../services/intercom.service';
 })
 export class BaseLayoutComponent implements OnInit {
   breadcrumb = ''
+
+  componentState: COMPONENT_STATE = COMPONENT_STATE.SHOW
   constructor(private route: ActivatedRoute, private intercom: IntercomService, private router: Router) { }
 
   ngOnInit(): void {
@@ -21,6 +24,9 @@ export class BaseLayoutComponent implements OnInit {
       if (v.toLowerCase() === 'dashboard') {
         this.router.navigateByUrl('/screens/user-mgmt/customer-selection')
       }
+    })
+    this.intercom.subscribeComponentState('user-mgmt-lib-sidebar').subscribe((newState) => {
+      this.componentState = newState;
     })
   }
 

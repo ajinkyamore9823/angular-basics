@@ -10,9 +10,7 @@ import { Utility } from '../utility';
   styleUrls: ['../components/generics/generic-list-sidebar/generic-list-sidebar.component.scss', './user-list-sidebar.component.scss']
 })
 export class UserListSidebarComponent extends GenericListSidebarComponent implements OnInit {
-  searchModel: string;
-  // userListPage: PageOfUserDTO;
-  filteredContents;
+
   constructor(private r: UserResourceService, private intercom: IntercomService) {
     super();
     this.createNewBtnRouterLink = '/screens/user-mgmt/new-user'

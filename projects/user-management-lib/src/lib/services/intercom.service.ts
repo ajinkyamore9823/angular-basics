@@ -14,7 +14,6 @@ export class IntercomService {
   constructor(private localStorage: LocalStorageService) {
     this.toasterHook()
     this.retainState()
-    this.setComponentState('a', COMPONENT_STATE.ENABLED)
   }
 
   publish(key, val) {

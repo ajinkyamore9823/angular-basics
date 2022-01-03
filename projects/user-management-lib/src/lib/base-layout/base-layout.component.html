@@ -1,6 +1,6 @@
 <user-mgmt-lib-header></user-mgmt-lib-header>
 <div class="content-area">
-    <div class="sidebar-wrapper">
+    <div *ngIf="componentState !== 'HIDE'" class="sidebar-wrapper">
         <user-mgmt-lib-sidebar></user-mgmt-lib-sidebar>
     </div>
     <div class="main-wrapper">
