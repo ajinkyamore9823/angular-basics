@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { COMPONENT_STATE } from '../../../models/all.enum';
 import { IntercomService } from '../../../services/intercom.service';
 
 @Component({
@@ -9,7 +10,7 @@ import { IntercomService } from '../../../services/intercom.service';
 export class SidebarComponent implements OnInit {
 
   public mode;
-
+  componentState: COMPONENT_STATE = COMPONENT_STATE.SHOW
   constructor(
     private intercom: IntercomService
   ) { }
@@ -17,6 +18,9 @@ export class SidebarComponent implements OnInit {
   ngOnInit(): void {
     this.intercom.getIntercomSubscriptionOnModelKey('selectedModule').subscribe(module => {
       this.mode = module;
+    })
+    this.intercom.subscribeComponentState('user-mgmt-lib-sidebar').subscribe((newState) => {
+      this.componentState = newState;
     })
   }
 

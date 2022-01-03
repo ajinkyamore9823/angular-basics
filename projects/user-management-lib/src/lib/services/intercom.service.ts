@@ -62,7 +62,9 @@ export class IntercomService {
     this.persistState()
     this.publish(componentSelector, newState)
   }
-
+  subscribeComponentState(componentSelector: string) {
+    return this.getIntercomSubscriptionOnModelKey(componentSelector)
+  }
   persistState() {
     console.log('persist state', this.componentState)
     this.localStorage.setItem('componentState', JSON.stringify(this.componentState))
