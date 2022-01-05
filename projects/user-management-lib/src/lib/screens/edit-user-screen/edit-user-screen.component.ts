@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { RoleGroupAuthoritiesDTO, UserDetailDTO, UserResourceService } from 'api-lib';
 import { emailValidator, ErrorHandlingService } from 'common-lib';
 import { TOASTER_TYPES } from '../../models/all.enum';
@@ -28,7 +28,7 @@ export class EditUserScreenComponent implements OnInit {
     private dialog: MatDialog,
     private router: Router,
     private userResourceService: UserResourceService,
-    public errorHandlingService: ErrorHandlingService) {}
+    public errorHandlingService: ErrorHandlingService, private activatedRoute: ActivatedRoute) { }
 
   ngOnInit(): void {
     this.intercom.setSelectedModule('user-mgmt');
@@ -45,12 +45,25 @@ export class EditUserScreenComponent implements OnInit {
       customers: new FormControl(null, [Validators.required]),
       tenantId: new FormControl(4)
     });
-    this.intercom.getIntercomSubscriptionOnModelKey('selectedUser').subscribe(user => {
+    this.intercom.getISub('selectedUser').subscribe(user => {
       this.userModel = user;
       console.log('user to edit', user);
       this.updateUserForm.patchValue(user);
       if (!user) {
-        this.router.navigateByUrl('/screens/user-mgmt/user-details/');
+        this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
+          const userId = +params.get('userId');
+          if (userId === 0) {
+            this.router.navigateByUrl('/screens/user-mgmt/customer-selection');
+          } else {
+
+            this.userResourceService.getUserDetailsByIdUsingGET(userId).subscribe((userDetails: any) => {
+              this.intercom.setSelectedUser(userDetails);
+              console.log('next', userDetails);
+            });
+
+          }
+        })
+        //
       }
     });
     this.userResourceService.rolesWithAuthorityGroupsUsingGET().subscribe(roles => {
@@ -120,7 +133,7 @@ export class EditUserScreenComponent implements OnInit {
 
   patchCustomers(userId: number) {
     let customers = this.updateUserForm.get('customers').value;
-    if (customers instanceof Array) {} else {
+    if (customers instanceof Array) { } else {
       customers = customers.split(',');
     }
     this.userResourceService.updateUserCustomerUsingPUT({

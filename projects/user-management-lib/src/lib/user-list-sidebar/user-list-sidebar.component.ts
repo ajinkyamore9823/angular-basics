@@ -20,7 +20,7 @@ export class UserListSidebarComponent extends GenericListSidebarComponent implem
 
   ngOnInit(): void {
 
-    this.intercom.getIntercomSubscriptionOnModelKey('selectedCustomer').subscribe((d) => {
+    this.intercom.getISub('selectedCustomer').subscribe((d) => {
       if (d) {
         this.r.usersWithCustomerIdUsingGET(d.customerId).subscribe((c: any) => {
           console.log(c)

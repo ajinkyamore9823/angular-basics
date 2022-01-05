@@ -15,7 +15,7 @@ export class SidebarComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.intercom.getIntercomSubscriptionOnModelKey('selectedModule').subscribe(module => {
+    this.intercom.getISub('selectedModule').subscribe(module => {
       this.mode = module;
     })
 

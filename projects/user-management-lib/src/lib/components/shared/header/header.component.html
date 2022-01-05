@@ -8,9 +8,9 @@
             <div style="flex: 12;background-color: #293746;border-radius: 8px 0 0 8px;">
                 <div
                     style="display: flex;flex-direction: row;align-items: center;border-radius: 8px 0 0 8px;padding: 10px 20px;">
-                    <div class="user-fab">AB</div>
+                    <div class="user-fab">{{selectedCustomer?.imageUrl}}</div>
                     <div style="font-family: 'Futura Medium';width: 100%;">
-                        {{ selectedContent.name }}
+                        {{ selectedCustomer?.name }}
                     </div>
                 </div>
             </div>
@@ -30,7 +30,7 @@
                 <div class="user-fab">AB</div>
                 <div style="width: 100%;">
                     <div style="font-family: 'Futura Medium';">
-                        {{ selectedContent.name }}
+                        {{ selectedCustomer?.name }}
                     </div>
                     <div style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;">
                         <div style="font-size: 12px;">Users: 1000</div>
@@ -51,7 +51,7 @@
                 <div *ngFor="let item of filteredContents || allCustomers"
                     style="display: flex;flex-direction: row;align-items: center; padding: 10px 20px; border-top: 1px solid #00B3FF;"
                     (click)='selectCustomer(item)'>
-                    <div class="user-fab">AB</div>
+                    <div class="user-fab">{{item?.imageUrl}}</div>
                     <div style="width: 100%;">
                         <div style="font-family: 'Futura Medium';">
                             {{ item.name }}

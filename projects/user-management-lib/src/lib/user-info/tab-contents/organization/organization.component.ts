@@ -29,7 +29,7 @@ export class OrganizationComponent implements OnInit {
   constructor(private userResourceService: UserResourceService, private intercom: IntercomService) { }
 
   ngOnInit(): void {
-    this.intercom.getIntercomSubscriptionOnModelKey('selectedUser').subscribe((user) => {
+    this.intercom.getISub('selectedUser').subscribe((user) => {
       console.log(user)
       if (user) {
         this.nodes = [{

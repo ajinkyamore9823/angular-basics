@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, ActivatedRouteSnapshot, ParamMap, Router, RouterStateSnapshot, RoutesRecognized } from '@angular/router';
 import { UserResourceService } from 'api-lib';
 import { AuthenticationService } from 'authentication-lib';
+import { UserManagementModel } from '../../../models/uml.model';
 import { IntercomService } from '../../../services/intercom.service';
 
 @Component({
@@ -15,42 +17,47 @@ export class HeaderComponent implements OnInit {
   dropdownToggle = false;
   searchModel: string;
   filteredContents;
-  selectedContent;
+  selectedCustomer;
 
   constructor(
     private userResourceService: UserResourceService,
     private intercom: IntercomService,
-    private authService: AuthenticationService
+    private authService: AuthenticationService, private router: Router
   ) { }
 
   public customerList = [
-    { name: "NY Bus Transport", users: 1000, devices: 1000, selected: true},
-    { name: "AZ Technology Inc.", users: 1000, devices: 1000},
-    { name: "NY Bus Transport", users: 1000, devices: 1000},
-    { name: "NY Bus Transport", users: 1000, devices: 1000},
-    { name: "NY Bus Transport", users: 1000, devices: 1000},
-    { name: "NY Bus Transport", users: 1000, devices: 1000},
-    { name: "NY Bus Transport", users: 1000, devices: 1000},
-    { name: "NY Bus Transport", users: 1000, devices: 1000},
-    { name: "NY Bus Transport", users: 1000, devices: 1000},
-    { name: "NY Bus Transport", users: 1000, devices: 1000},
+    { name: "NY Bus Transport", users: 1000, devices: 1000, selected: true },
+    { name: "AZ Technology Inc.", users: 1000, devices: 1000 },
+    { name: "NY Bus Transport", users: 1000, devices: 1000 },
+    { name: "NY Bus Transport", users: 1000, devices: 1000 },
+    { name: "NY Bus Transport", users: 1000, devices: 1000 },
+    { name: "NY Bus Transport", users: 1000, devices: 1000 },
+    { name: "NY Bus Transport", users: 1000, devices: 1000 },
+    { name: "NY Bus Transport", users: 1000, devices: 1000 },
+    { name: "NY Bus Transport", users: 1000, devices: 1000 },
+    { name: "NY Bus Transport", users: 1000, devices: 1000 },
   ]
 
   ngOnInit(): void {
     this.userResourceService.customersByUserUsingGET(this.authService.userDTO.id).subscribe((c: any) => {
       console.log(c);
       this.allCustomers = c.content;
-      this.selectedContent = this.allCustomers[0];
-      this.intercom.setSelectedCustomer(c.content[0]);
+      // this.selectedCustomer = this.allCustomers.find((c => c.customerId === '')) || this.allCustomers[0]
+      // console.log('selected customer', this.selectedCustomer)
+      // this.intercom.setSelectedCustomer(this.selectedCustomer);
+      // this.router.navigateByUrl(`/screens/user-mgmt/user-details/${this.selectedCustomer.customerId}`);
+      this.intercom.publish('allCustomers', this.allCustomers)
     });
-    this.intercom.getIntercomSubscriptionOnModelKey('selectedCustomer').subscribe((customer) => {
+    this.intercom.getISub('selectedCustomer').subscribe((customer) => {
       if (customer) {
         this.selectedCustomerId = customer.customerId;
+        this.selectedCustomer = customer;
       }
     });
+
   }
 
-  toggle(){
+  toggle() {
     this.dropdownToggle = !this.dropdownToggle;
   }
 
@@ -63,20 +70,21 @@ export class HeaderComponent implements OnInit {
     }
   }
 
-  selectCustomer(customer){
-    this.selectedContent = customer;
+  selectCustomer(customer) {
+    this.selectedCustomer = customer;
     this.dropdownToggle = false;
+    this.changeCustomer(customer.customerId)
   }
   logout() {
     this.authService.signOut().then((r) => {
       console.log(r)
     })
   }
-  changeCustomer($event) {
-    const id = $event.target.value;
-    this.userResourceService.getCustomersByIdUsingGET(id).subscribe((d) => {
+  changeCustomer(customerId) {
+    this.userResourceService.getCustomersByIdUsingGET(customerId).subscribe((d) => {
       console.log(d);
       this.intercom.setSelectedCustomer(d);
+      this.router.navigateByUrl(`/screens/user-mgmt/user-details/${d.customerId}`);
     });
 
   }

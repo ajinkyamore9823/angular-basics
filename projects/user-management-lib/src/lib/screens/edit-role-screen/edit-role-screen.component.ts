@@ -34,7 +34,7 @@ export class EditRoleScreenComponent implements OnInit {
     public errorHandlingService: ErrorHandlingService,
     private userService: UserResourceService,
     private accountService: AccountResourceService,
-    private router: Router) {}
+    private router: Router) { }
 
   selectedTab(e) {
     this.tab = e;
@@ -94,7 +94,7 @@ export class EditRoleScreenComponent implements OnInit {
       this.intercom.publish('breadcrumb', 'Roles Management > Edit Privileges');
       this.intercom.setSelectedModule('roles');
       this.processOnData(this.allRolesPrivilages.authorityGroups);
-      this.intercom.getIntercomSubscriptionOnModelKey('selectedRole').subscribe(role => {
+      this.intercom.getISub('selectedRole').subscribe(role => {
         this.selectedRole = role;
         this.userService.authorityGroupsByRoleUsingGET(role.name).subscribe((userAuthorityGroups) => {
           console.log('Values fetched..', userAuthorityGroups);

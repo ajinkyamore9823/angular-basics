@@ -6,7 +6,9 @@
         <div class="mt-4">
             <div class="edit-btn">
                 <button style="    background-color: #1EA5FF;" mat-mini-fab color="accent">
-                    <mat-icon routerLink="/screens/user-mgmt/edit-user" matSuffix color="warn">edit
+                    <mat-icon [routerLink]="['/screens/user-mgmt/edit-user',selectedUser?.userId ]" matSuffix
+                        color="warn">
+                        edit
                     </mat-icon>
                 </button>&nbsp;&nbsp; <span style="font-size: 16px;font-family: 'Futura Medium';">EDIT</span>
             </div>
