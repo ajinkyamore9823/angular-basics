@@ -90,7 +90,7 @@ font-size: 16px !important;
 .edit-btn{
   position: absolute;
     left: 90%;
-    top: 17%;z-index: 1000;
+    top: 3%;z-index: 1000;
 }
 
 @media(min-height:1600px){
@@ -99,4 +99,7 @@ font-size: 16px !important;
     left: 90%;
     top: 10%;z-index: 1000;
 }
+}
+::ng-deep .mat-tab-header {
+  border-bottom: 1px solid #7B7B7B !important;
 }

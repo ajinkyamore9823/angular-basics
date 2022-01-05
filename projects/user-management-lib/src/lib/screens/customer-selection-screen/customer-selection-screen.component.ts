@@ -29,6 +29,8 @@ export class CustomerSelectionScreenComponent implements OnInit {
   ngOnInit(): void {
     this.interCom.setSelectedModule('user-mgmt');
     this.interCom.setComponentState('user-mgmt-lib-sidebar', COMPONENT_STATE.HIDE)
+    this.interCom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.HIDE)
+    
     this.profileService.getCustomersUsingGET().subscribe((customerDTO) => {
       this.customerList = customerDTO;
       this.alphabets.forEach(el => {
