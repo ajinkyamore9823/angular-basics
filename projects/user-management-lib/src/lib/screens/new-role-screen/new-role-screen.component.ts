@@ -6,6 +6,7 @@ import { AccountResourceService, AuthorityGroupDTO, CreateRoleDTO, RoleDTO, User
 import { ErrorHandlingService } from 'common-lib';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
 import { IntercomService } from '../../services/intercom.service';
+import * as _ from 'lodash';
 
 @Component({
   selector: 'lib-new-role-screen',
@@ -770,9 +771,7 @@ export class NewRoleScreenComponent implements OnInit {
     this.accountService.getAuthorityGroupsUsingGET().subscribe((masterRoles) => {
       console.log('master roles fetched..', masterRoles);
       this.allRolesPrivilages = masterRoles;
-
       this.rolesPrivilages = this.allRolesPrivilages;
-
       this.newRoleForm = new FormGroup({
         roleInput: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
         selectedRoleInput: new FormControl(null)
@@ -805,8 +804,13 @@ export class NewRoleScreenComponent implements OnInit {
         // call an api here according to role selected (selected.name e.g : dms-admin)
         this.userService.authorityGroupsByRoleUsingGET(selected.name).subscribe((userAuthorityGroups) => {
           console.log('Values fetched..', userAuthorityGroups);
-          this.rolesPrivilages = userAuthorityGroups;
-          this.processOnData(this.rolesPrivilages.authorities);
+          // this.rolesPrivilages = userAuthorityGroups;
+          const l = {};
+          userAuthorityGroups.authorities.forEach(roleGroup => {
+            if (roleGroup.authorities) { l[roleGroup.name] = roleGroup.authorities; }
+          });
+          this.privilegesOptions = _.merge(this.privilegesOptions, l)
+          // this.processOnData(this.rolesPrivilages.authorities);
         });
         // this.rolesPrivilages = this.privilegesByDMSRole;
         // call an api here according to role selected

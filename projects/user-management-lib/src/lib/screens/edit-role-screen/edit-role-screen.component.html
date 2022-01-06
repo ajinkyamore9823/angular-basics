@@ -61,6 +61,8 @@
         <div class="privilages-options" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;height: 50vh;overflow-y: auto;overflow-x: hidden;">
           <div>
             <div *ngFor="let item of privilegesOptions[tab]" style="margin-bottom: 1em;">
+              <!-- {{ roleAuthorities[tab] | json  }}
+              {{ item | json }} -->
               <mat-checkbox [(ngModel)]="item.enabled">
                 <div>
                   <div style="font-family: 'Roboto Bold'; font-size: 14px;">{{ item.authorityName | titlecase }}</div>
