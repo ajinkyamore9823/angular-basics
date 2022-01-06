@@ -1,5 +1,5 @@
 <div style="min-width: 30vw; margin: auto;" fxLayoutAlign.gt-xs="center center">
-  <div class="login" style="width: 100%;">
+  <div class="login">
 
     <div class="cubic-logo">
       <img class="mr-2" src="assets/authentication-assets/img/Bitmap.png" alt="bitmap-logo">
@@ -13,7 +13,7 @@
       <div class="login-header">SIGN IN</div>
 
       <div id="login-header-subtitle">Enter your credentials to proceed</div>
-      <div style="height: 40px;"></div>
+      <div style="height: 20px;"></div>
       <div style="display: flex;">
         <div  class="login-error-msg">
           <alert *ngIf="message" [alertMsg]="message" [type]="msgType"></alert>
@@ -26,7 +26,7 @@
           <div style="margin-left: 10px;" class="form-group w-100 mb-3">
             <label for="user_input" class="mb-1">Username</label>
             <input type="text" id="username" placeholder="Enter Username" formControlName="username"
-              autocomplete="off" name="username" class="form-control" (change)="eraseErrorMsg()">
+              autocomplete="off" name="username" class="form-control" (input)="eraseErrorMsg()">
             <div class="form-text text-danger">
             <small style="font-size: 12px;" >&nbsp;
               {{ errorHandlingService.getErrorMsgsForFields(loginForm.get('username')).getErrorMsg }}
@@ -36,12 +36,12 @@
         </div>
 
 
-        <div class="mt-3" style="display: flex; margin-left: -30px;">
+        <div style="display: flex; margin-left: -30px;">
           <img style="margin-bottom: 20px;" src="assets/authentication-assets/img/Password Icon.svg" alt="" srcset="">
-          <div style="margin-left: 10px;" class="form-group w-100">
+          <div style="margin-left: 10px;" class="form-group w-100 mb-3">
             <label for="password_input" class="mb-1">Password</label>
             <div class="input-group mb-2">
-              <input id="password_input" style="border-right: none;" class="form-control" type="password"
+              <input id="password_input" (input)="eraseErrorMsg()" style="border-right: none;" class="form-control" type="password"
                 placeholder="Enter Password" formControlName="password" [type]="hide ? 'password' : 'text'">
               <div class="input-group-append">
                 <button class="mr-2" type="button" mat-icon-button matSuffix (click)="hide = !hide"
@@ -62,7 +62,7 @@
           </div>
         </div>
 
-        <p class="mt-5" [class.old-theme]="theme === 'old'">
+        <p class="mt-1" [class.old-theme]="theme === 'old'">
           <button id="login-submit" mat-raised-button class="submit-button" type="submit" color="primary"
             [disabled]="isLoading"><span id="signin-span">SIGN
               IN </span><span id="loader-signin">

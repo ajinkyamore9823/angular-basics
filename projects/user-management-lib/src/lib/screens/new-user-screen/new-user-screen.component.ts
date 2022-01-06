@@ -3,7 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { AccountResourceService } from 'api-lib';
 import { AuthenticationService } from 'authentication-lib';
-import { ErrorHandlingService } from 'common-lib';
+import { emailValidator, ErrorHandlingService } from 'common-lib';
 import { UserResourceService } from 'api-lib';
 import { CustomerSelectionPopupComponent } from '../../popups/customer-selection-popup/customer-selection-popup.component';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
@@ -58,10 +58,11 @@ export class NewUserScreenComponent implements OnInit {
 
   ngOnInit(): void {
     this.intercom.publish('breadcrumb', 'New User');
+    this.intercom.setSelectedModule('user-mgmt');
     this.newUserForm = new FormGroup({
       firstName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
       lastName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
-      email: new FormControl(null, [Validators.email, Validators.required, Validators.pattern(new RegExp(/[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?/)), Validators.maxLength(50), Validators.minLength(3)]),
+      email: new FormControl(null, [Validators.email, Validators.required, emailValidator, Validators.maxLength(50), Validators.minLength(3)]),
       phoneNumber: new FormControl(null, [Validators.required, Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
       imageUrl: new FormControl('https://cdn-icons-png.flaticon.com/512/147/147144.png', [Validators.required, Validators.maxLength(10), Validators.minLength(3)]),
       userDetails: new FormControl('userDetails', [Validators.maxLength(100)]),

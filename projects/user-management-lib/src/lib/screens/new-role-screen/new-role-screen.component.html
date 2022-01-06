@@ -2,7 +2,7 @@
   <form class="needs-validation" [formGroup]="newRoleForm" (ngSubmit)='createRole()'>
     <div style="float: right; position: absolute; right: 50px; margin-top: 1.5em;">
       <div style="display: flex; align-items: flex-end;">
-        <div style="display: flex;align-items: center;z-index: 1000;">
+        <div style="display: flex;align-items: center;z-index: 1000;" [routerLink]="'/screens/user-mgmt/role-privileges'"  >
           <div class="x-icon-wrapper">
             <mat-icon>close</mat-icon>
           </div>
@@ -12,7 +12,7 @@
         <div style="padding: 1em;"></div>
         <div (click)="createRole()" style="display: flex;align-items: center;z-index: 1000;">
           <div class="user-icon-wrapper">
-            <img src="assets/img/role-icon.svg" alt="role-icon">
+            <img src="assets/img/role-icon-black.svg" alt="role-icon">
           </div>
           <div class="p-1"></div>
           <div style="font-family: 'Futura Medium';" >CREATE ROLE</div>

@@ -4,7 +4,11 @@
   </div>
   <div class="col-9">
     <div class="mt-4">
-     
+      <span style="float: right; position: absolute; right: 50px;z-index: 500;" [routerLink]="'/screens/user-mgmt/edit-role'" >
+        <button style="background-color: #1EA5FF;" mat-mini-fab color="accent"  >
+            <mat-icon routerLink="/screens/user-mgmt/edit-role" matSuffix color="warn">edit</mat-icon>
+        </button>&nbsp;&nbsp; <span style="font-size: 16px;font-family: 'Futura Medium';" >EDIT</span>
+      </span>
       <mat-tab-group mat-align-tabs="start" *ngIf="roleInfo.authorities.length">
         <mat-tab label="Privileges" >
 
@@ -35,7 +39,7 @@
               </div>
 
               <!-- 3rd row -->
-              <div class="privilages-options" style="max-height: 50vh;overflow-y: auto;overflow-x: hidden;">
+                <div class="privilages-options" style="max-width: 100%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;height: 50vh;overflow-y: auto;overflow-x: hidden;">
                 <div class="row" *ngFor="let one of privileges" style="display: flex; margin-top: 2%; margin-bottom: 2%;">
                   <div class="col-md-2">
                     <img style="float: right;" src="assets/img/Permission Icon.png"> 
@@ -49,8 +53,6 @@
             </div>
           </div>
         </mat-tab>
-
-
       </mat-tab-group>
     </div>
     

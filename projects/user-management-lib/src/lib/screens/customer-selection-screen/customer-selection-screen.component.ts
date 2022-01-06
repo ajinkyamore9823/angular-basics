@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CustomerInfoDTO, UserResourceService } from 'api-lib';
 import { AuthenticationService } from 'authentication-lib';
+import { COMPONENT_STATE } from '../../models/all.enum';
 import { IntercomService } from '../../services/intercom.service';
 
 @Component({
@@ -20,9 +21,16 @@ export class CustomerSelectionScreenComponent implements OnInit {
 
   sortAscending: boolean = false;
 
-  constructor(private profileService: UserResourceService, private userResourceService: UserResourceService, private authService: AuthenticationService, private interCom: IntercomService, private router: Router) { }
+  constructor(
+    private profileService: UserResourceService,
+    private userResourceService: UserResourceService,
+    private authService: AuthenticationService, private interCom: IntercomService, private router: Router) { }
 
   ngOnInit(): void {
+    this.interCom.setSelectedModule('user-mgmt');
+    this.interCom.setComponentState('user-mgmt-lib-sidebar', COMPONENT_STATE.HIDE)
+    this.interCom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.HIDE)
+    
     this.profileService.getCustomersUsingGET().subscribe((customerDTO) => {
       this.customerList = customerDTO;
       this.alphabets.forEach(el => {
@@ -64,6 +72,7 @@ export class CustomerSelectionScreenComponent implements OnInit {
       this.interCom.setSelectedCustomer(d);
       this.interCom.setSelectedCustomer(customer);
       this.router.navigateByUrl('/screens/user-mgmt/user-details');
+      this.interCom.setComponentState('user-mgmt-lib-sidebar', COMPONENT_STATE.SHOW)
     });
 
 

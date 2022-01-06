@@ -38,6 +38,9 @@ import { NewRoleScreenComponent } from './screens/new-role-screen/new-role-scree
 import { EditPrivilegesScreenComponent } from './screens/edit-privileges-screen/edit-privileges-screen.component';
 import { ScrollabelTabsComponent } from './components/shared/scrollabel-tabs/scrollabel-tabs.component';
 import { RoleListSidebarComponent } from './screens/role-list-sidebar/role-list-sidebar.component';
+import { EditRoleScreenComponent } from './screens/edit-role-screen/edit-role-screen.component';
+import { GenericListSidebarComponent } from './components/generics/generic-list-sidebar/generic-list-sidebar.component';
+import { CustomerSelectionDropdownComponent } from './components/shared/customer-selection-dropdown/customer-selection-dropdown.component';
 // import { CustomerDetailsScreenComponent } from './screens/customer-details-screen/customer-details-screen.component';
 
 @NgModule({
@@ -67,6 +70,9 @@ import { RoleListSidebarComponent } from './screens/role-list-sidebar/role-list-
     EditPrivilegesScreenComponent,
     ScrollabelTabsComponent,
     RoleListSidebarComponent,
+    EditRoleScreenComponent,
+    GenericListSidebarComponent,
+    CustomerSelectionDropdownComponent,
    
   ],
   imports: [
