@@ -77,4 +77,9 @@ export class IntercomService {
       this.componentState = {}
     }
   }
+
+  getIntercomSubscriptionOnModelKey(s: string){
+    return this.intercom.get(s)
+  }
+
 }

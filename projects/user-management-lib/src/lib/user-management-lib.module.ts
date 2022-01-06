@@ -41,6 +41,7 @@ import { RoleListSidebarComponent } from './screens/role-list-sidebar/role-list-
 import { EditRoleScreenComponent } from './screens/edit-role-screen/edit-role-screen.component';
 import { GenericListSidebarComponent } from './components/generics/generic-list-sidebar/generic-list-sidebar.component';
 import { CustomerSelectionDropdownComponent } from './components/shared/customer-selection-dropdown/customer-selection-dropdown.component';
+import { CommonLibModule } from 'common-lib';
 // import { CustomerDetailsScreenComponent } from './screens/customer-details-screen/customer-details-screen.component';
 
 @NgModule({
@@ -88,7 +89,8 @@ import { CustomerSelectionDropdownComponent } from './components/shared/customer
     MatDialogModule,
     MatCheckboxModule,
     MatRadioModule,
-    MatMenuModule
+    MatMenuModule,
+    CommonLibModule
   ],
   exports: [
     UserManagementLibComponent
