@@ -20,4 +20,4 @@ import { BaseLayoutComponent } from './base-layout/base-layout.component';
     FormsModule
   ]
 })
-export class DeviceManagementModule { }
+export class DeviceManagementLibModule { }

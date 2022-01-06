@@ -60,6 +60,10 @@
       "device-management-lib/*": [
         "dist/device-management-lib/*"
       ],
+      "role-management": [
+        "dist/role-management/role-management",
+        "dist/role-management"
+      ],
       "over-the-air-updates-lib": [
         "dist/over-the-air-updates-lib"
       ],
