@@ -46,7 +46,7 @@ export class CustomerSelectionDropdownComponent implements OnInit {
       this.selectedContent = this.allCustomers[0];
       this.intercom.setSelectedCustomer(c.content[0]);
     });
-    this.intercom.getIntercomSubscriptionOnModelKey('selectedCustomer').subscribe((customer) => {
+    this.intercom.getISub('selectedCustomer').subscribe((customer) => {
       if (customer) {
         this.selectedCustomerId = customer.customerId;
       }
