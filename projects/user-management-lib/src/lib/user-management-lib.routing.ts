@@ -36,15 +36,15 @@ const routes = [
                 component: NewRoleScreenComponent, data: { breadcrumb: 'New Role' }
             },
             {
-                path: 'edit-role/:roleId',
+                path: 'edit-role',
                 component: EditRoleScreenComponent, data: { breadcrumb: 'Edit Role' }
             },
             {
-                path: 'role-privileges/:roleId',
+                path: 'role-privileges',
                 component: RolePrivilegesScreenComponent, data: { breadcrumb: 'Role Privileges' }
             },
             {
-                path: 'edit-privileges/:privilegeId',
+                path: 'edit-privileges',
                 component: EditPrivilegesScreenComponent, data: { breadcrumb: 'Edit Privileges' }
             },
             {
