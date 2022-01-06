@@ -18,12 +18,9 @@ export class BaseLayoutComponent implements OnInit {
     this.route
       .data
       .subscribe(v => { this.intercom.publish('breadcrumb', v.breadcrumb); console.log(v) });
-    this.intercom.getIntercomSubscriptionOnModelKey('breadcrumb').subscribe((v) => {
+    this.intercom.getISub('breadcrumb').subscribe((v) => {
       console.log(v)
       this.breadcrumb = v;
-      if (v.toLowerCase() === 'dashboard') {
-        this.router.navigateByUrl('/screens/user-mgmt/customer-selection')
-      }
     })
     this.intercom.subscribeComponentState('user-mgmt-lib-sidebar').subscribe((newState) => {
       this.componentState = newState;

@@ -43,13 +43,13 @@ export class IntercomService {
     this.publish('selectedModule', module)
   }
 
-  getIntercomSubscriptionOnModelKey(key) {
+  getISub(key) {
     this.assertMap(key);
     return this.intercom.get(key)
   }
 
   private toasterHook() {
-    this.getIntercomSubscriptionOnModelKey('toaster').subscribe((msg) => {
+    this.getISub('toaster').subscribe((msg) => {
       if (msg && msg.title) {
         alert(msg.title + '\n' + msg.description)
       }
@@ -62,7 +62,7 @@ export class IntercomService {
     this.publish(componentSelector, newState)
   }
   subscribeComponentState(componentSelector: string) {
-    return this.getIntercomSubscriptionOnModelKey(componentSelector)
+    return this.getISub(componentSelector)
   }
   persistState() {
     console.log('persist state', this.componentState)

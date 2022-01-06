@@ -21,14 +21,14 @@ const routes = [
             { path: 'customer-selection', component: CustomerSelectionScreenComponent },
 
             {
-                path: 'user-details', component: UserDetailsScreenComponent
+                path: 'user-details/:customerId', component: UserDetailsScreenComponent
             },
             {
                 path: 'new-user',
                 component: NewUserScreenComponent, data: { breadcrumb: 'New User' }
             },
             {
-                path: 'edit-user',
+                path: 'edit-user/:userId',
                 component: EditUserScreenComponent, data: { breadcrumb: 'Edit User' }
             },
             {
@@ -46,15 +46,16 @@ const routes = [
             {
                 path: 'edit-privileges',
                 component: EditPrivilegesScreenComponent, data: { breadcrumb: 'Edit Privileges' }
-            }
+            },
+            {
+                path: '**',
+                redirectTo: '/screens/user-mgmt/customer-selection',
+                pathMath: 'full'
+
+            },
         ]
 
-    },
-    {
-        path: '**',
-        redirectTo: '/screens/user-mgmt/user-details'
-
-    },
+    }
 ];
 
 @NgModule({

@@ -70,8 +70,7 @@ export class CustomerSelectionScreenComponent implements OnInit {
     this.profileService.getCustomersByIdUsingGET(customer.customerId).subscribe((d) => {
       console.log(d);
       this.interCom.setSelectedCustomer(d);
-      this.interCom.setSelectedCustomer(customer);
-      this.router.navigateByUrl('/screens/user-mgmt/user-details');
+      this.router.navigateByUrl(`/screens/user-mgmt/user-details/${customer.customerId}`);
       this.interCom.setComponentState('user-mgmt-lib-sidebar', COMPONENT_STATE.SHOW)
     });
 

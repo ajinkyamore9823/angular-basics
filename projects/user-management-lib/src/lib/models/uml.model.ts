@@ -5,6 +5,8 @@ export class UserManagementModel {
     selectedCustomer: CustomerInfoDTO
     selectedUser: any;
     breadcrumb: string = '';
+    allCustomers = [];
+
     private constructor() { }
     static getInstance() {
         if (!UserManagementModel.instance) {
@@ -12,4 +14,5 @@ export class UserManagementModel {
         }
         return UserManagementModel.instance
     }
+
 }
