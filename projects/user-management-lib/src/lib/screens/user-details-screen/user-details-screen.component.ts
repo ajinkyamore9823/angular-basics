@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { UserManagementModel } from '../../models/uml.model';
 import { IntercomService } from '../../services/intercom.service';
+import { COMPONENT_STATE } from '../../models/all.enum';
 
 @Component({
   selector: 'lib-user-details-screen',
@@ -28,11 +29,13 @@ export class UserDetailsScreenComponent implements OnInit {
       this.selectedUser = user;
     })
     this.intercom.publish('breadcrumb', 'User > Details');
+    this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW)
+      this.intercom.publish('breadcrumb', 'User Management > User Details');
 
   }
   changeBreadcrumb(breadcrumb) {
     console.log(breadcrumb.tab)
-    this.intercom.publish('breadcrumb', 'User > ' + breadcrumb.tab.textLabel);
+    //this.intercom.publish('breadcrumb', 'User > ' + breadcrumb.tab.textLabel);
   }
 
 }

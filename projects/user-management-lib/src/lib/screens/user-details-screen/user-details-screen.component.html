@@ -2,7 +2,7 @@
     <div class="col-3" style="background-color: #222f37;">
         <lib-user-list-sidebar></lib-user-list-sidebar>
     </div>
-    <div class="col-9">
+    <div class="col-9" style="position: relative;">
         <div class="mt-4">
             <div class="edit-btn">
                 <button style="    background-color: #1EA5FF;" mat-mini-fab color="accent">
@@ -29,7 +29,8 @@
                                         <label>User Name:</label>
 
                                         <label style="font-size: 12px;color: #DADDE0;">{{selectedUser?.login}}</label>
-                                        <h1 class="mb-0">{{selectedUser?.firstName}} {{selectedUser?.lastName}}</h1>
+                                        <h1 style="font-family: 'Futura Bold';" class="mb-0">{{selectedUser?.firstName}}
+                                            {{selectedUser?.lastName}}</h1>
 
                                     </div>
                                 </div>
@@ -40,7 +41,7 @@
                                 style="flex: 1;display: flex;align-items: center;justify-content: center;flex-direction: column;">
                                 <div class="cell-wrapper">
                                     <div class="row">
-                                        <div class="col-md-4" style="text-align: end;"><img
+                                        <div class="col-md-4" style="text-align: end;margin-top: 10px;"><img
                                                 style="height: 25px;width: 25px;"
                                                 src="../../../assets/img/tenant-icon.svg" alt="">
 
@@ -61,7 +62,7 @@
                                 </div>
                                 <div class="cell-wrapper">
                                     <div class="row">
-                                        <div class="col-md-4" style="text-align: end;"><img
+                                        <div class="col-md-4" style="text-align: end;margin-top: 10px;"><img
                                                 style="height: 25px;width: 25px;"
                                                 src="../../../assets/img/role-icon.svg" alt="">
 

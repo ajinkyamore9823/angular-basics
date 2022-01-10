@@ -24,7 +24,7 @@
   </div>
   <mat-tab-group mat-align-tabs="start">
     <mat-tab label="New User">
-      <form [formGroup]="newUserForm" (ngSubmit)="saveUser()" style="max-width: 60%;flex: 1;margin: 0 auto;">
+      <!-- <form [formGroup]="newUserForm" (ngSubmit)="saveUser()" style="max-width: 60%;flex: 1;margin: 0 auto;">
         <div class="row">
           <div class="col-md-6">
             <div class="form-group">
@@ -133,10 +133,10 @@
             </div>
           </div>
         </div>
-      </form>
+      </form> -->
 
 
-      <!-- <form [formGroup]="newUserForm" (ngSubmit)="saveUser()" style="max-width: 60%;flex: 1;margin: 0 auto;">
+      <form [formGroup]="newUserForm" (ngSubmit)="saveUser()" style="max-width: 60%;flex: 1;margin: 0 auto;">
 
         <div class="form-group form-flat">
           <img src="assets/img/user-icon.svg" alt="user-icon" style="margin-top: 1em;">
@@ -247,7 +247,7 @@
 
 
 
-      </form> -->
+      </form>
     </mat-tab>
   </mat-tab-group>
 

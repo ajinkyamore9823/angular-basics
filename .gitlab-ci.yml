@@ -5,13 +5,14 @@ stages:
 
 before_script:
 #   - apt-get update -y && apt-get install -y libasound2 libx11-xcb1 libxss1 lsb-release libnss3 libxtst6 libgtk-3-0
-  - npm install
+#   - npm install
 
 build:
   tags:
     - shell_cubic_dms_dev_01
   stage: build
   script:
+    - npm install
     - npm run build-libs
     - npm run build-project
   artifacts:
@@ -38,8 +39,8 @@ deploy:
   dependencies:
     - build
   script: 
-    - az storage blob delete-batch -s "\$web\dms-dev" --connection-string "${AZURE_STORAGE_CONNECTION_STRING_TEMP_OB}"
-    - az storage blob upload-batch -d "\$web\dms-dev" -s dist/CubicDMSPortal/ --connection-string "${AZURE_STORAGE_CONNECTION_STRING_TEMP_OB}"
+    - az storage blob delete-batch -s "\\$web\\dms-dev" --connection-string "$AZURE_STORAGE_CONNECTION_STRING_TEMP_OB"
+    - az storage blob upload-batch -d "\\$web\\dms-dev" -s "./dist/CubicDMSPortal/" --connection-string "$AZURE_STORAGE_CONNECTION_STRING_TEMP_OB"
   only:
     - dev-deployment-branch
   
