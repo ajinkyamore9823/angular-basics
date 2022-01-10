@@ -8,6 +8,7 @@ import { VehicleListComponent } from './vehicle-list/vehicle-list.component';
 import { DeviceListComponent } from './device-list/device-list.component';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { BaseLayoutComponent } from './base-layout/base-layout.component';
+
 @NgModule({
   declarations: [VehicleListComponent, DeviceListComponent, BaseLayoutComponent],
   imports: [
@@ -20,4 +21,5 @@ import { BaseLayoutComponent } from './base-layout/base-layout.component';
     FormsModule
   ]
 })
+
 export class DeviceManagementLibModule { }

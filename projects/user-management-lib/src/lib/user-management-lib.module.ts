@@ -55,7 +55,6 @@ import { CommonLibModule } from 'common-lib';
     CustomerAccountComponent,
     CustomerCardComponent,
     CustomerAutosuggestMiniCardComponent,
-
     CustomerSelectionPopupComponent,
     RolesSelectionPopupComponent,
     CustomerSelectionScreenComponent,
@@ -74,7 +73,6 @@ import { CommonLibModule } from 'common-lib';
     EditRoleScreenComponent,
     GenericListSidebarComponent,
     CustomerSelectionDropdownComponent,
-   
   ],
   imports: [
     CommonModule,

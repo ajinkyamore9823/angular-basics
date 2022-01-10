@@ -25,9 +25,6 @@ export class RolesSelectionPopupComponent implements OnInit {
 
   ngOnInit(): void {
     this.selectedRoles = [];
-    // this.userResourceService.rolesWithAuthorityGroupsUsingGET().subscribe(roles => {
-    //   this.roles = roles;
-    // })
   }
 
   onCancleClicked() {

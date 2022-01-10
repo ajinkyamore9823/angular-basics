@@ -3,7 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { AccountResourceService, AuthorityGroupDTO, CreateRoleDTO, RoleDTO, UserResourceService } from 'api-lib';
-import { ErrorHandlingService } from 'common-lib';
+import { ErrorHandlingService, PopupComponent } from 'common-lib';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
 import { IntercomService } from '../../services/intercom.service';
 import * as _ from 'lodash';
@@ -765,6 +765,9 @@ export class NewRoleScreenComponent implements OnInit {
       console.log('User roles fetched..', userRoles);
       this.roles = userRoles;
     });
+
+
+
 
     // assigning default all master role privileages
     this.intercom.setSelectedModule('roles');

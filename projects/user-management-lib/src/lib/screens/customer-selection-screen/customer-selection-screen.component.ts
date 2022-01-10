@@ -1,7 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { CustomerInfoDTO, UserResourceService } from 'api-lib';
 import { AuthenticationService } from 'authentication-lib';
+import { PopupComponent } from 'common-lib';
 import { COMPONENT_STATE } from '../../models/all.enum';
 import { IntercomService } from '../../services/intercom.service';
 
@@ -10,7 +12,7 @@ import { IntercomService } from '../../services/intercom.service';
   templateUrl: './customer-selection-screen.component.html',
   styleUrls: ['./customer-selection-screen.component.scss']
 })
-export class CustomerSelectionScreenComponent implements OnInit {
+export class CustomerSelectionScreenComponent implements OnInit, AfterViewInit {
   alphabets = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'];
   customerList: CustomerInfoDTO[];
   searchModel: string;
@@ -19,18 +21,19 @@ export class CustomerSelectionScreenComponent implements OnInit {
   aplhabeticallySortedCustomerList = [];
   filteredAplhabeticallySortedCustomerList: any;
 
-  sortAscending: boolean = false;
+  sortAscending = false;
 
   constructor(
     private profileService: UserResourceService,
+    private dialog: MatDialog,
     private userResourceService: UserResourceService,
     private authService: AuthenticationService, private interCom: IntercomService, private router: Router) { }
 
   ngOnInit(): void {
     this.interCom.setSelectedModule('user-mgmt');
-    this.interCom.setComponentState('user-mgmt-lib-sidebar', COMPONENT_STATE.HIDE)
-    this.interCom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.HIDE)
-    
+    this.interCom.setComponentState('user-mgmt-lib-sidebar', COMPONENT_STATE.HIDE);
+    this.interCom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.HIDE);
+
     this.profileService.getCustomersUsingGET().subscribe((customerDTO) => {
       this.customerList = customerDTO;
       this.alphabets.forEach(el => {
@@ -41,6 +44,14 @@ export class CustomerSelectionScreenComponent implements OnInit {
       console.log('aplhabeticallySortedCustomerList', this.aplhabeticallySortedCustomerList);
 
     });
+  
+  }
+
+  ngAfterViewInit(){
+    const dialogRef = this.dialog.open(PopupComponent, { data: {
+      title: 'Welcome!',
+      description: 'Welcome to the DMS Portal. Your account has been verified and the authentication process has been completed. A world of Device Management experience awaits. So, let’s begin!'
+     } });
   }
 
   updateSearchModel($event) {
@@ -71,7 +82,7 @@ export class CustomerSelectionScreenComponent implements OnInit {
       console.log(d);
       this.interCom.setSelectedCustomer(d);
       this.router.navigateByUrl(`/screens/user-mgmt/user-details/${customer.customerId}`);
-      this.interCom.setComponentState('user-mgmt-lib-sidebar', COMPONENT_STATE.SHOW)
+      this.interCom.setComponentState('user-mgmt-lib-sidebar', COMPONENT_STATE.SHOW);
     });
 
 
