@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild, OnDestroy, ElementRef, AfterViewChecked } from '@angular/core';
 import { ColumnMode, SelectionType, DatatableComponent } from '@swimlane/ngx-datatable';
-import { VehicleResourceService, TblVehicle } from 'api-lib';
+
 import { Subscription } from 'rxjs';
 import { ErrorHandlingService, SnackBarService, Page } from 'common-lib';
 import { Router } from '@angular/router';
@@ -13,7 +13,7 @@ import { Router } from '@angular/router';
 export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked {
   page = new Page();
   temp = [];
-  rows: TblVehicle[] = [];
+  rows = [];
   selected = [];
   ColumnMode = ColumnMode;
   SelectionType = SelectionType;
@@ -42,8 +42,8 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
     }
   }
 
-  constructor(private vehicleResourceService: VehicleResourceService, public snackBarService: SnackBarService,
-              private errorHandlingService: ErrorHandlingService, private router: Router) {
+  constructor(public snackBarService: SnackBarService,
+    private errorHandlingService: ErrorHandlingService, private router: Router) {
     // initialized page parameters to some default values
     this.page.page = 0;
     this.page.size = 5;
@@ -82,29 +82,29 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
    */
   getVehicles(sort: string[]) {
     this.isLoading = true;
-    this.vehicleListSubscription = this.vehicleResourceService.getAllVehiclesUsingGET(this.page.page, this.page.size, sort, 'response')
-      .subscribe((response) => {
-        const responseData = response.body;
-        if (responseData && (responseData.length > 0)) {
-          // fetch the X-Total-Count header from response headers since we don't get this total record count in response body
-          if (response.headers.get('X-Total-Count')) {
-            this.page.totalElements = +response.headers.get('X-Total-Count');
-          } else {
-            this.page.totalElements = 50; // fallback count
-          }
-          // cache our list
-          this.temp = [...responseData]; // populated temp array for search functionality
-          this.rows = responseData;
-        } else {
-          this.rows = [];
-          this.noVehiclesAvailable = true;
-        }
-        this.isLoading = false;
-      }, (error) => {
-        this.rows = [];
-        this.errorHandlingService.errorHandling(error.status, '', error.error ? error.error.message : null);
-        this.isLoading = false;
-      });
+    // this.vehicleListSubscription = this.vehicleResourceService.getAllVehiclesUsingGET(this.page.page, this.page.size, sort, 'response')
+    //   .subscribe((response) => {
+    //     const responseData = response.body;
+    //     if (responseData && (responseData.length > 0)) {
+    //       // fetch the X-Total-Count header from response headers since we don't get this total record count in response body
+    //       if (response.headers.get('X-Total-Count')) {
+    //         this.page.totalElements = +response.headers.get('X-Total-Count');
+    //       } else {
+    //         this.page.totalElements = 50; // fallback count
+    //       }
+    //       // cache our list
+    //       this.temp = [...responseData]; // populated temp array for search functionality
+    //       this.rows = responseData;
+    //     } else {
+    //       this.rows = [];
+    //       this.noVehiclesAvailable = true;
+    //     }
+    //     this.isLoading = false;
+    //   }, (error) => {
+    //     this.rows = [];
+    //     this.errorHandlingService.errorHandling(error.status, '', error.error ? error.error.message : null);
+    //     this.isLoading = false;
+    //   });
   }
 
   ngOnDestroy() {
@@ -117,7 +117,7 @@ export class VehicleListComponent implements OnInit, OnDestroy, AfterViewChecked
    * @param row specifies each row in table
    */
   getId(row) {
-      return row.vehicleId;
+    return row.vehicleId;
   }
   /**
    * Determines whether checkbox is checked
