@@ -1,8 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ActivatedRouteSnapshot, Router } from '@angular/router';
-import { COMPONENT_STATE } from '../models/all.enum';
-import { IntercomService } from '../services/intercom.service';
-
+import { COMPONENT_STATE, IntercomService } from 'common-lib';
 @Component({
   selector: 'lib-base-layout',
   templateUrl: './base-layout.component.html',

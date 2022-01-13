@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { COMPONENT_STATE } from '../../../models/all.enum';
-import { IntercomService } from '../../../services/intercom.service';
 
+import { COMPONENT_STATE, IntercomService } from 'common-lib';
 @Component({
   selector: 'user-mgmt-lib-sidebar',
   templateUrl: './sidebar.component.html',

@@ -3,7 +3,7 @@ import { ActivatedRoute, ActivatedRouteSnapshot, ParamMap, Router, RouterStateSn
 import { UserResourceService } from 'api-lib';
 import { AuthenticationService } from 'authentication-lib';
 import { UserManagementModel } from '../../../models/uml.model';
-import { IntercomService } from '../../../services/intercom.service';
+import { IntercomService } from 'common-lib';
 
 @Component({
   selector: 'user-mgmt-lib-header',

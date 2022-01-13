@@ -2,8 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CustomerInfoDTO, UserResourceService } from 'api-lib';
 import { AuthenticationService } from 'authentication-lib';
-import { COMPONENT_STATE } from '../../models/all.enum';
-import { IntercomService } from '../../services/intercom.service';
+
+import { COMPONENT_STATE, IntercomService } from 'common-lib';
 
 @Component({
   selector: 'lib-customer-selection-screen',
@@ -22,9 +22,7 @@ export class CustomerSelectionScreenComponent implements OnInit {
   sortAscending: boolean = false;
 
   constructor(
-    private profileService: UserResourceService,
-    private userResourceService: UserResourceService,
-    private authService: AuthenticationService, private interCom: IntercomService, private router: Router) { }
+    private profileService: UserResourceService, private interCom: IntercomService, private router: Router) { }
 
   ngOnInit(): void {
     this.interCom.setSelectedModule('user-mgmt');

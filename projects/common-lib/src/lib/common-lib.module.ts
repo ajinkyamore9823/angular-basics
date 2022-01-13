@@ -45,6 +45,8 @@ import { CustomPaginaterComponent } from './custom-paginater/custom-paginater.co
 import { TabsLayoutComponent } from './tabs-layout/tabs-layout.component';
 import { TabsLayoutComponentOld } from './tabs-layout-old/tabs-layout.component';
 import { TimeDifferencePipe } from './pipes/time-difference.pipe';
+import { GenericListSidebarComponent } from './generics/generic-list-sidebar/generic-list-sidebar.component';
+
 @NgModule({
   declarations: [
     //DefaultModalComponent,
@@ -84,7 +86,8 @@ import { TimeDifferencePipe } from './pipes/time-difference.pipe';
     CustomPaginaterComponent,
     TabsLayoutComponent,
     TabsLayoutComponentOld,
-    TimeDifferencePipe
+    TimeDifferencePipe,
+    GenericListSidebarComponent
   ],
   imports: [
     ModalModule.forRoot(),
@@ -133,7 +136,8 @@ import { TimeDifferencePipe } from './pipes/time-difference.pipe';
     CustomPaginaterComponent,
     TabsLayoutComponent,
     TabsLayoutComponentOld,
-    TimeDifferencePipe
+    TimeDifferencePipe,
+    GenericListSidebarComponent
   ],
   entryComponents: [/*DefaultModalComponent,*/ DefaultModalDirectiveComponent, BulkUploadComponent, CustomToolTipComponent],
   providers: [BsModalRef]

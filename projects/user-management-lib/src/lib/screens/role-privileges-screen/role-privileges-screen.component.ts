@@ -1,6 +1,6 @@
 import { Component, OnInit, Input, ViewEncapsulation } from '@angular/core';
 import { RoleGroupAuthoritiesDTO, UserResourceService } from 'api-lib';
-import { IntercomService } from '../../services/intercom.service';
+import { IntercomService } from 'common-lib';
 
 let roleData =
   [

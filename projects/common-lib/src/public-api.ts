@@ -9,13 +9,17 @@ export * from './lib/default-modal-directive/default-modal-directive.component';
 export * from './lib/models/config-parameters.model';
 export * from './lib/models/error-config.model';
 export * from './lib/models/layout-model';
+export * from './lib/models/all.enum';
 export * from './lib/models/page';
 export * from './lib/error/error.component';
 export * from './lib/breadcrumb/breadcrumb.component';
 export * from './lib/services/local-storage.service';
 export * from './lib/layout/layout.component';
+export * from './lib/generics/generic-list-sidebar/generic-list-sidebar.component';
+
 export * from './lib/data-table/data-table-config.service';
 export * from './lib/services/local-storage.service';
+export * from './lib/services/intercom.service';
 export * from './lib/pipes/add-zero-for-singal-digit.pipe';
 export * from './lib/pipes/date-time.pipe';
 export * from './lib/pipes/day-date.pipe';

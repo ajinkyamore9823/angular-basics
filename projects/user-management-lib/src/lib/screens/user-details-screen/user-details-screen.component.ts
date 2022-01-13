@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { UserManagementModel } from '../../models/uml.model';
-import { IntercomService } from '../../services/intercom.service';
 
+import { IntercomService } from 'common-lib';
 @Component({
   selector: 'lib-user-details-screen',
   templateUrl: './user-details-screen.component.html',

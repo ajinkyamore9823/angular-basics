@@ -4,11 +4,10 @@ import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { RoleGroupAuthoritiesDTO, UserDetailDTO, UserResourceService } from 'api-lib';
 import { emailValidator, ErrorHandlingService } from 'common-lib';
-import { TOASTER_TYPES } from '../../models/all.enum';
+
 import { CustomerSelectionPopupComponent } from '../../popups/customer-selection-popup/customer-selection-popup.component';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
-import { IntercomService } from '../../services/intercom.service';
-
+import { TOASTER_TYPES, IntercomService } from 'common-lib';
 @Component({
   selector: 'lib-edit-user-screen',
   templateUrl: './edit-user-screen.component.html',
