@@ -5,8 +5,9 @@ import { Router } from '@angular/router';
 import { AccountResourceService, AuthorityGroupDTO, CreateRoleDTO, RoleDTO, UserResourceService } from 'api-lib';
 import { ErrorHandlingService, PopupComponent } from 'common-lib';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
-import { IntercomService } from '../../services/intercom.service';
 import * as _ from 'lodash';
+import { IntercomService } from 'common-lib';
+
 
 @Component({
   selector: 'lib-new-role-screen',
@@ -717,7 +718,7 @@ export class NewRoleScreenComponent implements OnInit {
     public errorHandlingService: ErrorHandlingService,
     private userService: UserResourceService,
     private accountService: AccountResourceService,
-    private router: Router) {}
+    private router: Router) { }
 
   selectedTab(e) {
     this.tab = e;

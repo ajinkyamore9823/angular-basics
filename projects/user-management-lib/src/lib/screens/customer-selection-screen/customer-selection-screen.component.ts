@@ -4,8 +4,7 @@ import { Router } from '@angular/router';
 import { CustomerInfoDTO, UserResourceService } from 'api-lib';
 import { AuthenticationService } from 'authentication-lib';
 import { PopupComponent } from 'common-lib';
-import { COMPONENT_STATE } from '../../models/all.enum';
-import { IntercomService } from '../../services/intercom.service';
+import { COMPONENT_STATE, IntercomService } from 'common-lib';
 
 @Component({
   selector: 'lib-customer-selection-screen',

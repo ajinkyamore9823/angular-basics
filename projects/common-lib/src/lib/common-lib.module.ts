@@ -48,6 +48,7 @@ import { TimeDifferencePipe } from './pipes/time-difference.pipe';
 import { ScrollabelTabsComponent } from './scrollabel-tabs/scrollabel-tabs.component';
 import { PopupComponent } from './popup/popup.component';
 import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { GenericListSidebarComponent } from './generics/generic-list-sidebar/generic-list-sidebar.component';
 
 @NgModule({
   declarations: [
@@ -90,7 +91,8 @@ import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/materia
     TabsLayoutComponentOld,
     TimeDifferencePipe,
     ScrollabelTabsComponent,
-    PopupComponent
+    PopupComponent,
+    GenericListSidebarComponent
   ],
   imports: [
     ModalModule.forRoot(),
@@ -146,7 +148,8 @@ import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/materia
   ],
   entryComponents: [
     /*DefaultModalComponent,*/ DefaultModalDirectiveComponent, BulkUploadComponent,
-    CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent
+    CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,
+    GenericListSidebarComponent
   ],
   providers: [
     BsModalRef,
