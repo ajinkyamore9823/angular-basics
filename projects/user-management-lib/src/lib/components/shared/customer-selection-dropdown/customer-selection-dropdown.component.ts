@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { UserResourceService } from 'api-lib';
 import { AuthenticationService } from 'authentication-lib';
-import { COMPONENT_STATE } from '../../../models/all.enum';
-import { IntercomService } from '../../../services/intercom.service';
+import { IntercomService, COMPONENT_STATE } from 'common-lib';
 
 
 @Component({

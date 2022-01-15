@@ -74,3 +74,4 @@ export * from './lib/services/snack-bar.service';
 export * from './lib/spinner/spinner.component';
 export * from './lib/scrollabel-tabs/scrollabel-tabs.component';
 export * from './lib/popup/popup.component';
+export * from './lib/services/file-parser.service';

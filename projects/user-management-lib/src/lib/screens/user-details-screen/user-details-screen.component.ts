@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { UserManagementModel } from '../../models/uml.model';
-import { COMPONENT_STATE } from '../../models/all.enum';
-import { IntercomService } from 'common-lib';
+import { COMPONENT_STATE, IntercomService } from 'common-lib';
 
 
 @Component({
