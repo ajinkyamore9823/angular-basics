@@ -1,0 +1,86 @@
+
+
+.user-fab {
+    border-radius: 500px;
+    font-size: 12px;
+    margin-right: 8px;
+    display: inline-block;
+    height: 25px;
+    width: 25px;
+    background-color: #BEBEBE;
+    color: #293746;
+    border-radius: 500;
+    text-align: center;
+    padding: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    text-align: center;
+  }
+  
+  .fab-lg {
+    height: 120px;
+    width: 120px;
+    font-size: 38px;
+    margin-right: 0.8em;
+  }
+  
+  ::ng-deep .mat-tab-label .mat-tab-label-content {
+    color: #DADDE0 !important;
+  }
+  
+  ::ng-deep .mat-tab-label-active>.mat-tab-label-content {
+    color: var(--yellow) !important;
+  }
+  
+  ::ng-deep .mat-tab-header {
+    border-bottom: 1px solid var(--border) !important;
+  }
+  
+  ::ng-deep .mat-tab-group.mat-primary .mat-ink-bar,
+  .mat-tab-nav-bar.mat-primary .mat-ink-bar {
+    background-color: var(--yellow);
+  }
+  
+  ::ng-deep .mat-ink-bar {
+    height: 6px !important;
+    border-radius: 10px 10px 0 0;
+  }
+  
+  .cell-wrapper {
+    height: 100%;
+    width: 100%;
+    padding: 2em;
+    border-bottom: 1px solid #4E5458;
+  }
+  
+  .cell-i {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    width: 100%;
+    justify-content: left;
+  
+    div {
+      margin-left: 20px;
+  
+      label {
+        font-size: 12px;
+        color: #DADDE0;
+      }
+  
+      h4 {
+        margin: 0;
+        vertical-align: middle;
+      }
+    }
+  }
+  
+  .cell-lg {
+    flex: 1;
+    padding: 2em;
+    border-bottom: 1px solid #4E5458;
+    border-right: 1px solid #4E5458;
+  }
+  

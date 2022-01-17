@@ -1,11 +1,12 @@
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { BaseLayoutComponent } from './base-layout/base-layout.component';
-// import { CustomerDetailsScreenComponent } from "./screens/customer-details-screen/customer-details-screen.component";
+import { CustomerDetailsScreenComponent } from './screens/customer-details-screen/customer-details-screen.component';
 import { CustomerSelectionScreenComponent } from './screens/customer-selection-screen/customer-selection-screen.component';
 import { EditPrivilegesScreenComponent } from './screens/edit-privileges-screen/edit-privileges-screen.component';
 import { EditRoleScreenComponent } from './screens/edit-role-screen/edit-role-screen.component';
 import { EditUserScreenComponent } from './screens/edit-user-screen/edit-user-screen.component';
+import { NewCustomerScreenComponent } from './screens/new-customer-screen/new-customer-screen.component';
 import { NewRoleScreenComponent } from './screens/new-role-screen/new-role-screen.component';
 import { NewUserScreenComponent } from './screens/new-user-screen/new-user-screen.component';
 import { RolePrivilegesScreenComponent } from './screens/role-privileges-screen/role-privileges-screen.component';
@@ -19,7 +20,11 @@ const routes = [
         path: '', component: BaseLayoutComponent,
         children: [
             { path: 'customer-selection', component: CustomerSelectionScreenComponent },
-
+            { path: 'customer-details', component: CustomerDetailsScreenComponent },
+            {
+                path: "new-customer",
+                component: NewCustomerScreenComponent, data: { breadcrumb: 'New Customer' }
+            },
             {
                 path: 'user-details/:customerId', component: UserDetailsScreenComponent
             },
