@@ -171,6 +171,11 @@ export class ForgotPasswordComponent implements OnDestroy {
 
   forgotPasswordVerifyOTP() {
     this.isLoading = true;
+    if (!this.otp || this.otp.length != 6) {
+      this.isLoading = false;
+      this.verifyOtpErrorMsg = "Please Enter Valid OTP";
+      return false;
+    }
     this.authService.forgotPasswordVerifyOTP(this.email, this.otp)
       .then((resp) => {
         this.errMessage = '';
