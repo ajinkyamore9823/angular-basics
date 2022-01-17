@@ -1,0 +1,82 @@
+import { animate, state, style, transition, trigger } from '@angular/animations';
+import {
+  Component,
+  Input,
+  OnChanges,
+  OnInit,
+  SimpleChanges,
+  ViewChildren
+} from '@angular/core';
+
+@Component({
+  selector: 'app-nested-collapsible-table',
+  templateUrl: './nested-collapsible-table.component.html',
+  styleUrls: ['./nested-collapsible-table.component.scss'],
+  animations: [
+    trigger('detailExpand', [
+      state('collapsed', style({
+        height: '0px',
+        minHeight: '0',
+        visibility: 'hidden'
+      })),
+      state('expanded', style({
+        height: '*',
+        visibility: 'visible'
+      })),
+      transition('expanded <=> collapsed', animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
+    ]),
+  ],
+})
+export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
+  @ViewChildren('innerTables') innerTables: any;
+  @Input() dataSource: any;
+
+  public displayedColumns = ['Collection Name', 'Device Type', 'Version No.', 'Software components file name', "#"];
+  public innerDisplayedColumns = ['Activation Time', 'Version No.', 'Component File Name'];
+  public expandedElement: any;
+
+  toggleRow(element: any) {
+    console.log(element);
+    element.submanifest && (element.submanifest as any).length ? (this.expandedElement = this.expandedElement === element ? null : element) : null;
+  }
+
+  constructor() {}
+
+  ngOnInit(): void {
+    this.dataSource = this.process(this.dataSource);
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    this.dataSource = this.process(this.dataSource);
+  }
+
+  process(data) {
+    console.log("DATA: ", data);
+    const z = []
+    data.forEach(element => {
+      const labels = Object.keys(element.OpSoftwareManifestCollection);
+      labels.forEach(label => {
+        const subs = [];
+        const submanifests: Array < object > = element.OpSoftwareManifestCollection[label]['submanifest'].OpSoftwareSubmanifest;
+        submanifests.forEach(sub => {
+          const d = {};
+          d['Activation Time'] = "";
+          d['Version No.'] = sub['version-number'];
+          d['Component File Name'] = sub['component-file-name'];
+          subs.push(d);
+        });
+        const c = {
+          'Collection Name': label,
+          'Device Type': element.OpSoftwareManifestCollection.OpSoftwareManifest['device-type'],
+          'Version No.': element.OpSoftwareManifestCollection.OpSoftwareManifest['version-num'],
+          'Software components file name': element.OpSoftwareManifestCollection.OpSoftwareManifest['component-file-name'],
+          submanifest: subs
+        }
+        z.push(c)
+      })
+      console.log("Z: ", z);
+    });
+    return z;
+  }
+
+}

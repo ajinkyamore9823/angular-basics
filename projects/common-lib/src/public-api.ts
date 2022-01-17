@@ -75,3 +75,7 @@ export * from './lib/spinner/spinner.component';
 export * from './lib/scrollabel-tabs/scrollabel-tabs.component';
 export * from './lib/popup/popup.component';
 export * from './lib/services/file-parser.service';
+export * from './lib/nav-sidebar/nav-sidebar.component';
+export * from './lib/header/header.component';
+export * from './lib/customer-selection-dropdown/customer-selection-dropdown.component';
+export * from './lib/nested-collapsible-table/nested-collapsible-table.component';

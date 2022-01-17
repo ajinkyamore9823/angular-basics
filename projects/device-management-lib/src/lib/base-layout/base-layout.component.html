@@ -1,5 +1,14 @@
-<div style="margin-left: 24px; font-size: 20px;font-weight: 500;">Device Management</div>
-
-<lib-tabs-layout [links]="links"></lib-tabs-layout>
-
-<router-outlet></router-outlet>
+<lib-header></lib-header>
+<div class="content-area">
+    <div *ngIf="componentState !== 'HIDE'" style="z-index: 1000;" class="sidebar-wrapper">
+        <app-nav-sidebar></app-nav-sidebar>
+    </div>
+    <div class="main-wrapper">
+        <div class="notification-bar">
+            {{breadcrumb}}
+        </div>
+        <div class="main-content-wrapper">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</div>

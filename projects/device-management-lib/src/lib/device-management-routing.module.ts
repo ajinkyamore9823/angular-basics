@@ -4,6 +4,9 @@ import { DeviceListComponent } from './device-list/device-list.component';
 import { VehicleListComponent } from './vehicle-list/vehicle-list.component';
 import { NgxPermissionsGuard } from 'ngx-permissions';
 import { BaseLayoutComponent } from './base-layout/base-layout.component';
+import { SoftwareComponentListComponent } from './software-component-list/software-component-list.component';
+import { HardwareComponentListComponent } from './hardware-component-list/hardware-component-list.component';
+import { WritebackCommandListComponent } from './writeback-command-list/writeback-command-list.component';
 
 const routes: Routes = [
   {
@@ -17,6 +20,18 @@ const routes: Routes = [
       {
         path: 'device-list',
         component: DeviceListComponent,
+      },
+      {
+        path: 'software-component-list',
+        component: SoftwareComponentListComponent,
+      },
+      {
+        path: 'hardware-component-list',
+        component: HardwareComponentListComponent,
+      },
+      {
+        path: 'writeback-commands-list',
+        component: WritebackCommandListComponent,
       },
       {
         path: '',

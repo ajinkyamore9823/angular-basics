@@ -15,7 +15,7 @@
       <div id="login-header-subtitle">Enter your credentials to proceed</div>
       <div style="height: 20px;"></div>
       <div style="display: flex;">
-        <div  class="login-error-msg">
+        <div class="login-error-msg">
           <alert *ngIf="message" [alertMsg]="message" [type]="msgType"></alert>
         </div>
       </div>
@@ -25,12 +25,12 @@
           <img style="margin-bottom: 20px;" src="assets/authentication-assets/img/user-icon.svg" alt="" srcset="">
           <div style="margin-left: 10px;" class="form-group w-100 mb-3">
             <label for="user_input" class="mb-1">Username</label>
-            <input type="text" id="username" placeholder="Enter Username" formControlName="username"
-              autocomplete="off" name="username" class="form-control" (input)="eraseErrorMsg()">
+            <input type="text" id="username" placeholder="Enter Username" formControlName="username" autocomplete="off"
+              name="username" class="form-control" (input)="eraseErrorMsg()">
             <div class="form-text text-danger">
-            <small style="font-size: 12px;" >&nbsp;
-              {{ errorHandlingService.getErrorMsgsForFields(loginForm.get('username')).getErrorMsg }}
-            </small>
+              <small style="font-size: 12px;">&nbsp;
+                {{ errorHandlingService.getErrorMsgsForFields(loginForm.get('username')).getErrorMsg }}
+              </small>
             </div>
           </div>
         </div>
@@ -41,12 +41,14 @@
           <div style="margin-left: 10px;" class="form-group w-100 mb-3">
             <label for="password_input" class="mb-1">Password</label>
             <div class="input-group mb-2">
-              <input id="password_input" (input)="eraseErrorMsg()" style="border-right: none;" class="form-control" type="password"
-                placeholder="Enter Password" formControlName="password" [type]="hide ? 'password' : 'text'">
+              <input id="password_input" (input)="eraseErrorMsg()" style="border-right: none;" class="form-control"
+                type="password" placeholder="Enter Password" formControlName="password"
+                [type]="hide ? 'password' : 'text'">
               <div class="input-group-append">
                 <button class="mr-2" type="button" mat-icon-button matSuffix (click)="hide = !hide"
                   [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
-                  <img style="height: 10px; width: 21px;" src="assets/authentication-assets/img/Password check Icon.svg" alt="" srcset="">
+                  <img style="height: 10px; width: 21px;" src="assets/authentication-assets/img/Password check Icon.svg"
+                    alt="" srcset="">
                 </button>
               </div>
             </div>

@@ -2,20 +2,28 @@
   <div class="col-3">
     <lib-role-list-sidebar></lib-role-list-sidebar>
   </div>
-  <div class="col-9">
-    <div class="mt-4">
-      <div *ngIf="roleInfo.authorities.length"> 
-      <div class="row" style="border-bottom: 1px solid #7B7B7B !important;margin: 0;">
-        <div class="col-md-2 snakebar-lable">
-          Privileges
-  
-  <div class="snake-bar">
+  <div class="col-9 pt-3">
+    <span style="float: right; position: absolute; right: 50px;z-index: 500;" [routerLink]="'/screens/user-mgmt/edit-role'" >
+      <button style="background-color: #1EA5FF;" mat-mini-fab color="accent"  >
+          <mat-icon routerLink="/screens/user-mgmt/edit-role" matSuffix color="warn">edit</mat-icon>
+      </button>&nbsp;&nbsp; <span style="font-size: 16px;font-family: 'Futura Medium';" >EDIT</span>
+    </span>
 
+    <div class="mt-4">
+
+      <div *ngIf="roleInfo.authorities.length">
+        <div class="row" style="border-bottom: 1px solid #7B7B7B !important;margin: 0;">
+          <div class="col-md-2 snakebar-lable">
+            Privileges
+
+            <div class="snake-bar">
+
+            </div>
           </div>
         </div>
-      </div>
-        <div style="display: flex;background-color: rgba(41,61,74,0.46); border-radius: 8px; margin: 1em 0;flex-direction: column;">
-        
+        <div
+          style="display: flex;background-color: rgba(41,61,74,0.46); border-radius: 8px; margin: 1em 0;flex-direction: column;">
+
           <div>
 
             <!-- 1st row -->

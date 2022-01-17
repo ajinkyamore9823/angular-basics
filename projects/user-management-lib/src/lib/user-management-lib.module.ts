@@ -91,8 +91,9 @@ import { CommonLibModule } from 'common-lib';
     CommonLibModule
   ],
   exports: [
-    UserManagementLibComponent
+    UserManagementLibComponent,
   ],
+  entryComponents: [],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class UserManagementLibModule { }

@@ -1,0 +1,15 @@
+<div class="header-wrapper">
+  <!-- Brand Logo -->
+  <img src="assets/img/cubic-logo.png" height="20px" width="120px" alt="cubic-logo">
+  <app-customer-selection-dropdown></app-customer-selection-dropdown>
+
+  <div>
+    <div [matMenuTriggerFor]="menu" class="profile-round">
+      <img src="assets/img/user-profile-placeholder.svg" height="100%" width="100%" alt="User Profile">
+    </div>
+    <mat-menu #menu="matMenu">
+      <button style="background-color: #202e38;
+          color: white;" mat-menu-item (click)="logout()">Logout</button>
+    </mat-menu>
+  </div>
+</div>

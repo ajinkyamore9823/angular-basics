@@ -1,0 +1,38 @@
+<div class="sidebar">
+  <div class="h-100">
+    <!-- Flex Helping Wrapper  -->
+    <div>
+      <div *ngIf="mode == 'user-mgmt'" class="active-snack-bar"></div>
+      <div class="sidebar-icon" [ngClass]="{active: mode == 'user-mgmt'}" routerLinkActive
+        [routerLink]="['/screens/user-mgmt/customer-selection']" #tooltip="matTooltip"
+        matTooltip="User Management" matTooltipPosition="right" matTooltipHideDelay="200">
+        <img src="assets/img/user-management-Icon.svg" alt="" srcset="">
+      </div>
+    </div>
+    <div>
+      <div *ngIf="mode == 'roles'" class="active-snack-bar"></div>
+      <div class="sidebar-icon" [ngClass]="{active: mode == 'roles'}" routerLinkActive
+        [routerLink]="['/screens/user-mgmt/role-privileges']" #tooltip="matTooltip"
+        matTooltip="Role Management" matTooltipPosition="right" matTooltipHideDelay="200">
+        <img src="assets/img/roles-management-icon.svg" alt="" srcset="">
+      </div>
+    </div>
+
+    <div>
+      <div *ngIf="mode == 'device-mgmt'" class="active-snack-bar"></div>
+      <div class="sidebar-icon" [ngClass]="{active: mode == 'device-mgmt'}" routerLinkActive
+        [routerLink]="['/screens/device-mgmt/software-component-list']" #tooltip="matTooltip"
+        matTooltip="Device Management" matTooltipPosition="right" matTooltipHideDelay="200">
+        <img src="assets/img/device-management-logo.svg" alt="device management icon">
+      </div>
+    </div>
+
+    <div class="sidebar-icon">
+      <img src="assets/img/software-management-logo.svg" alt="" srcset="">
+    </div>
+
+    <div class="sidebar-icon">
+      <img src="assets/img/campaign-management-logo.svg" alt="" srcset="">
+    </div>
+  </div>
+</div>

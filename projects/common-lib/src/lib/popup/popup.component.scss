@@ -115,3 +115,28 @@
   ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle, .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple), .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple, .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple{
       background-color: var(--yellow) !important;
   }
+
+  progress {
+    border: 1px solid #979797;
+    width: 100%;
+    border-radius: 8px;
+    padding: 2px;
+  }
+  
+  progress {
+    color: #2695DF;
+  }
+  
+  progress::-webkit-progress-value {
+    background: #2695DF;
+    border-radius: 8px;
+  }
+
+  progress::-webkit-progress-bar {
+    background: transparent;
+    border-radius: 8px;
+  }
+  
+  progress::-moz-progress-bar {
+    background: #2695DF;
+  }

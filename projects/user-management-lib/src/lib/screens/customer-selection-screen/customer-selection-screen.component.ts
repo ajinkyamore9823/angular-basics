@@ -58,7 +58,7 @@ export class CustomerSelectionScreenComponent implements OnInit, AfterViewInit {
     const text = $event.toLowerCase();
     if (text) {
       this.filteredContents = this.customerList.filter(user => {
-        return user.name.toLowerCase().includes(text);
+        return user?.name.toLowerCase().includes(text);
       });
       this.filteredAplhabeticallySortedCustomerList = [];
       this.alphabets.forEach(el => {

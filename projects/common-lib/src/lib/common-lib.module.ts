@@ -49,6 +49,12 @@ import { ScrollabelTabsComponent } from './scrollabel-tabs/scrollabel-tabs.compo
 import { PopupComponent } from './popup/popup.component';
 import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { GenericListSidebarComponent } from './generics/generic-list-sidebar/generic-list-sidebar.component';
+import { NavSidebarComponent } from './nav-sidebar/nav-sidebar.component';
+import { HeaderComponent } from './header/header.component';
+import { CustomerSelectionDropdownComponent } from './customer-selection-dropdown/customer-selection-dropdown.component';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { NestedCollapsibleTableComponent } from './nested-collapsible-table/nested-collapsible-table.component';
+import { MatTableModule } from '@angular/material/table';
 
 @NgModule({
   declarations: [
@@ -92,7 +98,11 @@ import { GenericListSidebarComponent } from './generics/generic-list-sidebar/gen
     TimeDifferencePipe,
     ScrollabelTabsComponent,
     PopupComponent,
-    GenericListSidebarComponent
+    GenericListSidebarComponent,
+    NavSidebarComponent,
+    HeaderComponent,
+    CustomerSelectionDropdownComponent,
+    NestedCollapsibleTableComponent
   ],
   imports: [
     ModalModule.forRoot(),
@@ -105,7 +115,9 @@ import { GenericListSidebarComponent } from './generics/generic-list-sidebar/gen
     MatDialogModule,
     ReactiveFormsModule,
     NgxPermissionsModule.forChild(),
-    AngularResizeEventModule
+    AngularResizeEventModule,
+    MatTooltipModule,
+    MatTableModule
   ],
   exports: [
     // DefaultModalComponent,
@@ -144,12 +156,16 @@ import { GenericListSidebarComponent } from './generics/generic-list-sidebar/gen
     TabsLayoutComponentOld,
     TimeDifferencePipe,
     ScrollabelTabsComponent,
-    PopupComponent
+    PopupComponent,
+    NavSidebarComponent,
+    HeaderComponent,
+    CustomerSelectionDropdownComponent,
+    NestedCollapsibleTableComponent
   ],
   entryComponents: [
     /*DefaultModalComponent,*/ DefaultModalDirectiveComponent, BulkUploadComponent,
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,
-    GenericListSidebarComponent
+    GenericListSidebarComponent, NavSidebarComponent, HeaderComponent, CustomerSelectionDropdownComponent, NestedCollapsibleTableComponent
   ],
   providers: [
     BsModalRef,

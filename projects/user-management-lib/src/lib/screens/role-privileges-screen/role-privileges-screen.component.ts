@@ -110,7 +110,7 @@ export class RolePrivilegesScreenComponent implements OnInit {
   ngOnInit(): void {
 
     this.abc = `translateX(0px)`;
-
+    this.intercom.setSelectedModule('roles');
     this.intercom.getISub('selectedRole').subscribe((role) => {
 
       this.roleName = role.displayName || role.name;

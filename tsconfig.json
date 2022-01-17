@@ -12,6 +12,7 @@
     "importHelpers": true,
     "target": "es2015",
     "skipLibCheck": true,
+    "emitDecoratorMetadata": false,
     "typeRoots": [
       "node_modules/@types"
     ],
