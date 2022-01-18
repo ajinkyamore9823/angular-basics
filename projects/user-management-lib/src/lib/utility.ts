@@ -5,14 +5,9 @@ export class Utility {
 
     static getCustomerProfileLetters(name = " ") {
         let result = name.split(' ');
-        if (result.length > 0) {
-            if (result.length == 1) {
-                name = result[0].charAt(0) + result[0].charAt(result[0].length-1);
-            }
-            else {
-                name = result[0].charAt(0) + result[result[0].length-1].charAt(0);
-            }
+        if (result.length === 1) {
+            return Utility.getProfileLetters(name, "");
         }
-        return (name).trim().toUpperCase()
+        return Utility.getProfileLetters(result[0], result[result.length-1]);
     }
 }

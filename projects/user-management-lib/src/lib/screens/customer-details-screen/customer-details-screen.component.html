@@ -15,7 +15,7 @@
                             <!-- 1st cell -->
                             <div class="cell-lg">
                                 <div class="d-flex ccenter">
-                                    <div class="user-fab fab-lg">AB</div>
+                                    <div class="user-fab fab-lg">{{selectedCustomer?.imageUrl}}</div>
                                     <div>
                                         <label>Customer Name:</label>
                                         <h1 class="mb-0">{{selectedCustomer?.name}}</h1>
@@ -106,7 +106,7 @@
                                         src="../../../assets/img/date-of-creation-icon.svg" alt="">
                                     <div>
                                         <label>Date of Creation</label>
-                                        <h4>{{selectedCustomer?.createdOn}}</h4>
+                                        <h4>{{selectedCustomer?.createdOn | date: 'dd MMM yyyy'}}</h4>
                                     </div>
                                 </div>
                             </div>

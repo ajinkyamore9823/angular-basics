@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { UserResourceService } from 'api-lib';
 import { IntercomService } from '../../services/intercom.service';
+import { Utility } from '../../utility';
 
 @Component({
   selector: 'lib-customer-details-screen',
@@ -17,6 +18,9 @@ export class CustomerDetailsScreenComponent implements OnInit {
       console.log('Customer ID is ', customer.customerId);
       this.profileService.getSummaryByIdUsingGET(customer.customerId).subscribe((customerSummary)=> {
         this.selectedCustomer = customerSummary;
+        if (!this.selectedCustomer.imageUrl) {
+          this.selectedCustomer.imageUrl = Utility.getCustomerProfileLetters(this.selectedCustomer.name);
+        }
       });
       this.selectedCustomer = customer;
     });
