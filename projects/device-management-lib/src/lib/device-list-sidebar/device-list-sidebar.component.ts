@@ -10,10 +10,10 @@ export interface DeviceType {
 }
 
 const DeviceType_DATA: DeviceType[] = [
-  { deviceType: 'Software', deviceTypeName: "SW File"},
-  { deviceType: 'Writeback', deviceTypeName: "WB file"},
-  { deviceType: 'Hardware', deviceTypeName: "HW file"},
- 
+  { deviceType: 'Software', deviceTypeName: 'SW File'},
+  { deviceType: 'Writeback', deviceTypeName: 'WB file'},
+  { deviceType: 'Hardware', deviceTypeName: 'HW file'},
+
 ];
 
 @Component({
@@ -23,11 +23,11 @@ const DeviceType_DATA: DeviceType[] = [
 })
 
 export class DeviceListSidebarComponent extends GenericListSidebarComponent implements OnInit {
-  deviceTypeList:DeviceType[]=DeviceType_DATA;
+  deviceTypeList: DeviceType[] = DeviceType_DATA;
   constructor(private intercom: IntercomService) {
     super();
-    this.createNewBtnRouterLink = '/screens/device-mgmt/new-user'
-    this.createNewBtnText = 'New Device Type'
+    this.createNewBtnRouterLink = '/screens/device-mgmt/new-device';
+    this.createNewBtnText = 'New Device Type';
   }
 
   ngOnInit(): void {
@@ -42,30 +42,30 @@ export class DeviceListSidebarComponent extends GenericListSidebarComponent impl
               if (a.deviceTypeName.toLowerCase() < b.deviceTypeName.toLowerCase()) { return -1; }
               if (a.deviceTypeName.toLowerCase() > b.deviceTypeName.toLowerCase()) { return 1; }
               return 0;
-            })
-            this.selectSidebarItem(this.allContents[0])
+            });
+            this.selectSidebarItem(this.allContents[0]);
             this.allContents.map((u) => {
               // console.log(u.imageUrl)
               // if (!u.imageUrl) {
               //   u.imageUrl = Utility.getProfileLetters(u.deviceTypeName, u.deviceType)
               // }
-              u.deviceTypeName = `${u.deviceTypeName}`
-              u.deviceType = `${u.deviceType}`
+              u.deviceTypeName = `${u.deviceTypeName}`;
+              u.deviceType = `${u.deviceType}`;
 
-              console.log("display type",u.deviceType)
-            })
+              console.log('display type', u.deviceType);
+            });
           } else {
-            this.selectSidebarItem({})
+            this.selectSidebarItem({});
           }
       //  })
       }
   //   });
   // }
-  //method overridding
+  // method overridding
   selectSidebarItem(device) {
-    console.log('this is invoked on select device')
+    console.log('this is invoked on select device');
     if (device.deviceType) {
-      //this.r.getUserDetailsByIdUsingGET(user.userId).subscribe((userDetails: any) => {
+      // this.r.getUserDetailsByIdUsingGET(user.userId).subscribe((userDetails: any) => {
         this.intercom.setSelectedDevice(device);
         console.log('next', device);
      // });

@@ -14,6 +14,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   selectedCustomer;
 
   ngOnInit(): void {
+    this.ics.setSelectedModule('customer-details');
     this.ics.getISub('selectedCustomer').subscribe((customer) => {
       console.log('Customer ID is ', customer.customerId);
       this.profileService.getSummaryByIdUsingGET(customer.customerId).subscribe((customerSummary)=> {

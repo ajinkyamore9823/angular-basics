@@ -49,12 +49,6 @@ const routes = [{
           }
         },
         {
-          path: '**',
-          redirectTo: '/screens/device-mgmt/device-type',
-          pathMath: 'full'
-
-        },
-        {
           path: 'device-list',
           component: DeviceListComponent,
         },
@@ -74,7 +68,13 @@ const routes = [{
           path: '',
           redirectTo: 'vehicle-list',
           pathMatch: 'full'
-        }
+        },
+        {
+          path: '**',
+          redirectTo: '/screens/device-mgmt/device-type',
+          pathMath: 'full'
+
+        },
       ]
 }];
 
