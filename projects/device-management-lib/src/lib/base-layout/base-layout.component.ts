@@ -22,11 +22,9 @@ export class BaseLayoutComponent implements OnInit {
   constructor(private route: ActivatedRoute, private intercom: IntercomService, private router: Router) { }
 
   ngOnInit(): void {
-    this.route
-      .data
+    this.route.data
       .subscribe(v => { this.intercom.publish('breadcrumb', v.breadcrumb); console.log(v); });
     this.intercom.getISub('breadcrumb').subscribe((v) => {
-      console.log(v);
       this.breadcrumb = v;
     });
     this.intercom.subscribeComponentState('device-mgmt-lib-sidebar').subscribe((newState) => {

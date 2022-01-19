@@ -17,8 +17,8 @@ export class CustomerListSidebarComponent extends GenericListSidebarComponent im
   constructor(private profileService: UserResourceService, private interCom: IntercomService) {
     super();
     this.genListHeaders = ['Customer Name'];
-    this.dataDisplayKeys = ['name']
-    this.filterDataKeys = ['name']
+    this.dataDisplayKeys = ['name'];
+    this.filterDataKeys = ['name'];
     this.createNewBtnRouterLink = '/screens/user-mgmt/new-customer';
     this.createNewBtnText = 'New Customer';
     this.imageUrlKey = 'imageUrl';
@@ -27,7 +27,7 @@ export class CustomerListSidebarComponent extends GenericListSidebarComponent im
 
   ngOnInit(): void {
     this.profileService.getCustomersUsingGET().subscribe((customerDTO) => {
-      let responseData = customerDTO;
+      const responseData = customerDTO;
       this.allContents = responseData.sort((a, b) => {
         if (a.name.toLowerCase() < b.name.toLowerCase()) { return -1; }
         if (a.name.toLowerCase() > b.name.toLowerCase()) { return 1; }
@@ -51,7 +51,7 @@ export class CustomerListSidebarComponent extends GenericListSidebarComponent im
     });
   }
 
-    //method overridding
+    // method overridding
     selectSidebarItem(customer) {
       if (customer.customerId) {
         this.profileService.getCustomersByIdUsingGET(customer.customerId).subscribe((customerDetails: any) => {
