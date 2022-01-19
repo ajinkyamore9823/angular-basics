@@ -19,6 +19,7 @@ export class SidebarComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    this.isAdmin = false;
     this.intercom.getISub('selectedModule').subscribe(module => {
       this.mode = module;
       if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
@@ -29,11 +30,7 @@ export class SidebarComponent implements OnInit {
           }
         }
       }
-      console.log('Is Admin User', this.isAdmin);
-      console.log('Logged in user obj is ', this.user);
-
-    })
-
+    });
   }
 
 }

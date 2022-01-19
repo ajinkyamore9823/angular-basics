@@ -13,8 +13,6 @@ import { Utility } from '../utility';
 })
 export class CustomerListSidebarComponent extends GenericListSidebarComponent implements OnInit {
 
-  alphabets = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'];
-
   constructor(private profileService: UserResourceService, private interCom: IntercomService) {
     super();
     this.genListHeaders = ['Customer Name'];
@@ -29,21 +27,18 @@ export class CustomerListSidebarComponent extends GenericListSidebarComponent im
   ngOnInit(): void {
     this.profileService.getCustomersUsingGET().subscribe((customerDTO) => {
       let responseData = customerDTO;
+      this.allContents = responseData.sort((a, b) => {
+        if (a.name.toLowerCase() < b.name.toLowerCase()) { return -1; }
+        if (a.name.toLowerCase() > b.name.toLowerCase()) { return 1; }
+        return 0;
+      });
 
-      this.alphabets.forEach(el => {
-        if (this.sortByKey(responseData, el).length) {
-          this.allContents.push(this.sortByKey(responseData, el)[0]);
+      this.interCom.setSelectedCustomer(this.allContents[0]);
+      this.allContents.map((cust) => {
+        if (!cust.imageUrl) {
+          cust.imageUrl = Utility.getCustomerProfileLetters(cust.name);
         }
       });
-      console.log('aplhabeticallySortedCustomerList', this.allContents);
-      this.interCom.setSelectedCustomer(this.allContents[0]);
-      this.allContents.map((u) => {
-        console.log('Customer obj ', u);
-        if (!u.imageUrl) {
-          u.imageUrl = Utility.getCustomerProfileLetters(u.name);
-        }
-        console.log('Image URL : ', u.imageUrl)
-      })
     });
   }
 
@@ -57,11 +52,9 @@ export class CustomerListSidebarComponent extends GenericListSidebarComponent im
 
     //method overridding
     selectSidebarItem(customer) {
-      console.log('this is invoked on selected customer from left navigation')
       if (customer.customerId) {
         this.profileService.getCustomersByIdUsingGET(customer.customerId).subscribe((customerDetails: any) => {
           this.interCom.setSelectedCustomer(customerDetails);
-          console.log('next', customerDetails);
         });
       } else {
         this.interCom.setSelectedCustomer(customer);
