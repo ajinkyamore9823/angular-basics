@@ -1,34 +1,31 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { DeviceListComponent } from './device-list/device-list.component';
-import { VehicleListComponent } from './vehicle-list/vehicle-list.component';
-import { NgxPermissionsGuard } from 'ngx-permissions';
 import { BaseLayoutComponent } from './base-layout/base-layout.component';
+import { NewDeviceScreenComponent } from './screens/new-device-screen/new-device-screen.component';
+import { DeviceTypeScreenComponent } from './screens/device-type-screen/device-type-screen.component';
 
-const routes: Routes = [
+
+const routes = [
   {
-    path: '',
-    component: BaseLayoutComponent,
-    children: [
-      {
-        path: 'vehicle-list',
-        component: VehicleListComponent
-      },
-      {
-        path: 'device-list',
-        component: DeviceListComponent,
-      },
-      {
-        path: '',
-        redirectTo: 'vehicle-list',
-        pathMatch: 'full'
-      }
-    ]
-  },
-  // {
-  //     path: 'vehicle-tracking',
-  //     loadChildren: () => import('../location-tracking/location-tracking.module').then(m => m.LocationTrackingModule),
-  // }
+      path: '', component: BaseLayoutComponent,
+      children: [
+          {
+              path: 'new-device',
+              component: NewDeviceScreenComponent, data: { breadcrumb: 'New Device' }
+           },
+          {
+              path: 'device-type',
+              component: DeviceTypeScreenComponent, data: { breadcrumb: 'Device Type' }
+          },
+          {
+              path: '**',
+              redirectTo: '/screens/device-mgmt/device-type',
+              pathMath: 'full'
+
+          },
+      ]
+
+  }
 ];
 
 @NgModule({
