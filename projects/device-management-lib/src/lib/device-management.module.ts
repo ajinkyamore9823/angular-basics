@@ -17,10 +17,44 @@ import { HeaderComponent } from './components/header/header.component';
 import { CustomerSelectionDropdownComponent } from './components/customer-selection-dropdown/customer-selection-dropdown.component';
 
 
+import { DeviceManagementLibComponent } from './device-management-lib.component';
+import { DeviceListSidebarComponent } from './device-list-sidebar/device-list-sidebar.component';
+import { SearchBarComponent } from './components/shared/search-bar/search-bar.component';
+import { MainContentComponent } from './components/shared/main-content/main-content.component';
+import { NewDeviceScreenComponent } from './screens/new-device-screen/new-device-screen.component';
+import { DeviceTypeScreenComponent } from './screens/device-type-screen/device-type-screen.component';
+import { ScrollabelTabsComponent } from './components/shared/scrollabel-tabs/scrollabel-tabs.component';
+import { GenericListSidebarComponent } from './components/generics/generic-list-sidebar/generic-list-sidebar.component';
+import { MatTabsModule } from '@angular/material/tabs';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { NgxOrgChartModule } from 'ngx-org-chart';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatMenuModule } from '@angular/material/menu';
+
+
 @NgModule({
-  declarations: [
-    VehicleListComponent, DeviceListComponent, BaseLayoutComponent, SoftwareComponentListComponent, SidebarComponent, 
-    HardwareComponentListComponent, WritebackCommandListComponent, HeaderComponent, CustomerSelectionDropdownComponent],
+  declarations: [VehicleListComponent,
+     DeviceListComponent, 
+     BaseLayoutComponent,
+     DeviceManagementLibComponent,
+     DeviceListSidebarComponent,
+     SearchBarComponent,
+     MainContentComponent,
+     SidebarComponent,
+     HeaderComponent,
+     NewDeviceScreenComponent,
+     DeviceTypeScreenComponent,
+     ScrollabelTabsComponent,
+     GenericListSidebarComponent,
+     CustomerSelectionDropdownComponent,
+     WritebackCommandListComponent,
+     SoftwareComponentListComponent,
+     HardwareComponentListComponent
+    ],
   imports: [
     NgxDatatableModule,
     CommonModule,
@@ -29,7 +63,19 @@ import { CustomerSelectionDropdownComponent } from './components/customer-select
     CommonLibModule,
     ReactiveFormsModule,
     FormsModule,
+    MatTabsModule,
     MatTableModule,
+    MatButtonModule,
+    MatIconModule,
+    MatFormFieldModule,
+    NgxOrgChartModule,
+    MatDialogModule,
+    MatCheckboxModule,
+    MatRadioModule,
+    MatMenuModule,
+  ],
+  exports: [
+    DeviceManagementLibComponent
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
