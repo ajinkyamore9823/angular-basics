@@ -57,8 +57,7 @@ export class NewCustomerScreenComponent implements OnInit {
     }
     this.userResourceService.createCustomerUsingPOST(requestObj).subscribe((resp)=>{
       console.log("Customer Created Successfully.", resp);
-      this.router.navigate(['customer-details']);
-      // this.intercom.setSelectedCustomer(requestObj);
+      this.router.navigate(['screens/user-mgmt/customer-details']);
     });
     console.log("Final object to be sent to backend.", requestObj);
   }

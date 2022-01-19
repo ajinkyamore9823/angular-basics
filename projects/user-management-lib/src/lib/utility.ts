@@ -6,7 +6,7 @@ export class Utility {
     static getCustomerProfileLetters(name = " ") {
         let result = name.split(' ');
         if (result.length === 1) {
-            return Utility.getProfileLetters(name, "");
+            return Utility.getProfileLetters(name, name);
         }
         return Utility.getProfileLetters(result[0], result[result.length-1]);
     }
