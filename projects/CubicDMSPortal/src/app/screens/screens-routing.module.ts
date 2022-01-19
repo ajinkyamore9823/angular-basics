@@ -40,6 +40,28 @@ const routes: Routes = [
         },
       },
       {
+        path: 'device-mgmt',
+        loadChildren: () => import('../device-management/device-management.module').then(m => m.DeviceManagementModule),
+        data: {
+          breadcrumb: 'Dashboard',
+          subTitle: 'Dashboard',
+          // permissions: {
+          //   only: AccessControlService.rolesAccessForScreen('deviceManagement')
+          // }
+        },
+      },
+      {
+        path: 'role-mgmt',
+        loadChildren: () => import('../role-management/role-management.module').then(m => m.RoleManagementModule),
+        data: {
+          breadcrumb: 'Dashboard',
+          subTitle: 'Dashboard',
+          // permissions: {
+          //   only: AccessControlService.rolesAccessForScreen('deviceManagement')
+          // }
+        },
+      },
+      {
         path: '',
         redirectTo: 'user-mgmt',
         pathMatch: 'full'

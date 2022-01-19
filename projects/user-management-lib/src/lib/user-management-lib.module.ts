@@ -39,11 +39,12 @@ import { EditPrivilegesScreenComponent } from './screens/edit-privileges-screen/
 import { ScrollabelTabsComponent } from './components/shared/scrollabel-tabs/scrollabel-tabs.component';
 import { RoleListSidebarComponent } from './screens/role-list-sidebar/role-list-sidebar.component';
 import { EditRoleScreenComponent } from './screens/edit-role-screen/edit-role-screen.component';
-import { GenericListSidebarComponent } from './components/generics/generic-list-sidebar/generic-list-sidebar.component';
+// import { GenericListSidebarComponent } from './components/generics/generic-list-sidebar/generic-list-sidebar.component';
 import { CustomerSelectionDropdownComponent } from './components/shared/customer-selection-dropdown/customer-selection-dropdown.component';
 import { CustomerListSidebarComponent } from './customer-list-sidebar/customer-list-sidebar.component';
 import { CustomerDetailsScreenComponent } from './screens/customer-details-screen/customer-details-screen.component';
 import { NewCustomerScreenComponent } from './screens/new-customer-screen/new-customer-screen.component';
+import { CommonLibModule } from 'common-lib';
 // import { CustomerDetailsScreenComponent } from './screens/customer-details-screen/customer-details-screen.component';
 
 @NgModule({
@@ -57,7 +58,6 @@ import { NewCustomerScreenComponent } from './screens/new-customer-screen/new-cu
     CustomerAccountComponent,
     CustomerCardComponent,
     CustomerAutosuggestMiniCardComponent,
-
     CustomerSelectionPopupComponent,
     RolesSelectionPopupComponent,
     CustomerSelectionScreenComponent,
@@ -74,7 +74,7 @@ import { NewCustomerScreenComponent } from './screens/new-customer-screen/new-cu
     ScrollabelTabsComponent,
     RoleListSidebarComponent,
     EditRoleScreenComponent,
-    GenericListSidebarComponent,
+    // GenericListSidebarComponent,
     CustomerSelectionDropdownComponent,
     CustomerListSidebarComponent,
     CustomerDetailsScreenComponent,
@@ -94,11 +94,13 @@ import { NewCustomerScreenComponent } from './screens/new-customer-screen/new-cu
     MatDialogModule,
     MatCheckboxModule,
     MatRadioModule,
-    MatMenuModule
+    MatMenuModule,
+    CommonLibModule
   ],
   exports: [
-    UserManagementLibComponent
+    UserManagementLibComponent,
   ],
+  entryComponents: [],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class UserManagementLibModule { }

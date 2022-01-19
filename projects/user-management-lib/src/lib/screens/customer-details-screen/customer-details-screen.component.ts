@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UserResourceService } from 'api-lib';
-import { IntercomService } from '../../services/intercom.service';
+import { IntercomService } from 'common-lib';
 import { Utility } from '../../utility';
 
 @Component({

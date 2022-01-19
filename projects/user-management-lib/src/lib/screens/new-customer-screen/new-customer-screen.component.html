@@ -1,107 +1,103 @@
 <div class="container-fluid">
-    <div style="float: right;
-      position: absolute;
-      right: 50px;
-      margin-top: 1.5em;">
-      <div style="display: flex; align-items: flex-end;">
-        <div routerLink="/screens/user-mgmt/customer-details"
-          style="display: flex;align-items: center; cursor: pointer;z-index: 100;">
-          <div class="x-icon-wrapper">
-            <mat-icon>close</mat-icon>
-          </div>
-          <div class="p-1"></div>
-          <div style="font-family: 'Futura Medium';">CANCEL</div>
+  <div style="float: right; position: absolute; right: 50px; margin-top: 1.5em;">
+    <div style="display: flex; align-items: flex-end;">
+      <div routerLink="/screens/user-mgmt/customer-details"
+        style="display: flex;align-items: center; cursor: pointer;z-index: 100;">
+        <div class="x-icon-wrapper">
+          <mat-icon>close</mat-icon>
         </div>
-        <div style="padding: 1em;"></div>
-        <div (click)="saveCustomer()" style="display: flex;align-items: center; cursor: pointer;z-index: 100;">
-          <div class="user-icon-wrapper">
-            <img src="assets/img/user-icon.svg" alt="user-icon">
-          </div>
-          <div class="p-1"></div>
-          <div style="font-family: 'Futura Medium';">CREATE CUSTOMER</div>
+        <div class="p-1"></div>
+        <div style="font-family: 'Futura Medium';">CANCEL</div>
+      </div>
+      <div style="padding: 1em;"></div>
+      <div (click)="saveCustomer()" style="display: flex;align-items: center; cursor: pointer;z-index: 100;">
+        <div class="user-icon-wrapper">
+          <img src="assets/img/user-icon.svg" alt="user-icon">
         </div>
+        <div class="p-1"></div>
+        <div style="font-family: 'Futura Medium';">CREATE CUSTOMER</div>
       </div>
     </div>
-    <mat-tab-group mat-align-tabs="start">
-      <mat-tab label="New Customer">
-        <form [formGroup]="newCustomerForm" (ngSubmit)="saveCustomer()" style="max-width: 60%;flex: 1;margin: 0 auto;">
-          <div class="row">
-            <div class="col-md-12">
-              <div class="form-group">
-                <img src="assets/img/user-icon.svg" alt="user-icon" style="margin-top: 1em;">
-                <div class="p-2"></div>
-                <div class="w-100">
-                    <label for="customer_name">Customer Name:</label>
-                    <input placeholder="Enter Customer Name" id="customer_name" formControlName="customerName" class="form-control" type="text">
-                    <small style="font-size: 12px;" class="form-text text-danger"
-                    *ngIf="errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('customerName')).hasError">
-                    {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('firstName')).getErrorMsg }}
-                    </small>
-                </div>
-              </div>
-            </div>
-          </div>
-  
-          <div class="row">
-            <div class="col-md-12">
-              <div class="form-group">
-                <img src="assets/img/email-icon.svg" alt="user-icon" style="margin-top: 1em;">
-                <div class="p-2"></div>
-                <div class="w-100">
-                  <label for="email">Email ID:</label>
-                  <input placeholder="xyz@abcd.com" formControlName="email" id="email" class="form-control" type="email">
-                  <small style="font-size: 12px;" class="form-text text-danger"
-                    *ngIf="errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('email')).hasError">
-                    {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('email')).getErrorMsg }}
-                  </small>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="row">
-  
-            <div class="col-md-12">
-              <img src="assets/img/phone-icon.svg" alt="user-icon" style="margin-top: 1em;">
-  
-              <div class="form-group">
-                <div class="p-2"></div>
-                <div class="w-100">
-                  <label for="phone">Phone:</label>
-                  <input placeholder="+1 7877229900" formControlName="phoneNumber" id="phone" class="form-control"
-                    type="text">
-                  <small style="font-size: 12px;" class="form-text text-danger"
-                    *ngIf="errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('phoneNumber')).hasError">
-                    {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('phoneNumber')).getErrorMsg }}
-                  </small>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="row">
-  
-            <div class="col-md-12">
-              <img src="assets/img/location-icon.svg" alt="location-icon" style="margin-top: 1em;">
-  
-              <div class="form-group">
-                <div class="p-2"></div>
-                <div class="w-100">
-                  <label for="location">Location:</label>
-                  <input placeholder="Select Location" formControlName="location" id="location" class="form-control"
-                    type="text">
-                  <small style="font-size: 12px;" class="form-text text-danger"
-                    *ngIf="errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('location')).hasError">
-                    {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('phoneNumber')).getErrorMsg }}
-                  </small>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </form>
-  
-      </mat-tab>
-    </mat-tab-group>
-  
-    <!-- <lib-customer-selection-popup (onSelection)="onCustomersSelection($event)" [show]="showCustomers">
-    </lib-customer-selection-popup> -->
   </div>
+
+  <mat-tab-group mat-align-tabs="start">
+    <mat-tab label="New Customer">
+      <form [formGroup]="newCustomerForm" (ngSubmit)="saveCustomer()" style="max-width: 60%;flex: 1;margin: 0 auto;">
+        
+        <div class="row">
+          <div class="col-md-12">
+            <div class="form-group my-3" style="display: flex;">
+              <img src="assets/img/user-icon.svg" alt="user-icon" style="margin-top: 1em;">
+              <div class="p-2"></div>
+              <div class="w-100">
+                <label for="customer_name">Customer Name:</label>
+                <input placeholder="Enter Customer Name" id="customer_name" formControlName="customerName"
+                  class="form-control" type="text">
+                <small style="font-size: 12px;" class="form-text text-danger"
+                  *ngIf="errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('customerName')).hasError">
+                  {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('firstName')).getErrorMsg }}
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-12">
+            <div class="form-group my-3" style="display: flex;">
+              <img src="assets/img/email-icon.svg" alt="user-icon" style="margin-top: 1em;">
+              <div class="p-2"></div>
+              <div class="w-100">
+                <label for="email">Email ID:</label>
+                <input placeholder="xyz@abcd.com" formControlName="email" id="email" class="form-control" type="email">
+                <small style="font-size: 12px;" class="form-text text-danger"
+                  *ngIf="errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('email')).hasError">
+                  {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('email')).getErrorMsg }}
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-12">
+            <div class="form-group my-3" style="display: flex;">
+              <img src="assets/img/phone-icon.svg" alt="user-icon" style="margin-top: 1em;">
+              <div class="p-2"></div>
+              <div class="w-100">
+                <label for="phone">Phone:</label>
+                <input placeholder="+1 7877229900" formControlName="phoneNumber" id="phone" class="form-control"
+                  type="text">
+                <small style="font-size: 12px;" class="form-text text-danger"
+                  *ngIf="errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('phoneNumber')).hasError">
+                  {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('phoneNumber')).getErrorMsg }}
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-12">
+            <div class="form-group my-3" style="display: flex;">
+              <img src="assets/img/location-icon.svg" alt="location-icon" style="margin-top: 1em;">
+              <div class="p-2"></div>
+              <div class="w-100">
+                <label for="location">Location:</label>
+                <input placeholder="Select Location" formControlName="location" id="location" class="form-control"
+                  type="text">
+                <small style="font-size: 12px;" class="form-text text-danger"
+                  *ngIf="errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('location')).hasError">
+                  {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('phoneNumber')).getErrorMsg }}
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </form>
+
+    </mat-tab>
+  </mat-tab-group>
+
+</div>

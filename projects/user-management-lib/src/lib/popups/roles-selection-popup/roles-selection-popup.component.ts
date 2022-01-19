@@ -1,6 +1,5 @@
 import { Component, EventEmitter, Inject, Input, OnInit, Output } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { UserResourceService } from 'api-lib';
 
 @Component({
   selector: 'lib-roles-selection-popup',
@@ -25,9 +24,6 @@ export class RolesSelectionPopupComponent implements OnInit {
 
   ngOnInit(): void {
     this.selectedRoles = [];
-    // this.userResourceService.rolesWithAuthorityGroupsUsingGET().subscribe(roles => {
-    //   this.roles = roles;
-    // })
   }
 
   onCancleClicked() {

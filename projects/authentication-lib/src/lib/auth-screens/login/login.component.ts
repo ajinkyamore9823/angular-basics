@@ -10,7 +10,6 @@ import { Router } from '@angular/router';
   styleUrls: ['./login.component.scss']
 })
 export class LoginComponent implements OnInit {
-
   loginForm: FormGroup;
   isLoading = false;
   hide = true;
@@ -18,10 +17,14 @@ export class LoginComponent implements OnInit {
   msgType: string = null;
   theme: any;
 
-  constructor(private authService: AuthenticationService , public router: Router, public localStorageService: LocalStorageService,
-              public errorHandlingService: ErrorHandlingService, private cryptoService: CryptoServiceService) {
+  constructor(
+    private authService: AuthenticationService,
+    public router: Router,
+    public localStorageService: LocalStorageService,
+    public errorHandlingService: ErrorHandlingService,
+    private cryptoService: CryptoServiceService
+  ) {
     this.theme = cryptoService.decryptData(localStorage.getItem('config')).theme;
-
     this.initForm();
   }
 
@@ -38,19 +41,21 @@ export class LoginComponent implements OnInit {
     }
   }
 
-  eraseErrorMsg() {    
+  eraseErrorMsg() {
     this.msgType = '';
     this.message = '';
   }
 
   initForm() {
-    this.loginForm  =  new FormGroup({
+    this.loginForm = new FormGroup({
       username: new FormControl(null, [Validators.required, Validators.maxLength(50)]),
       password: new FormControl(null, [Validators.required, Validators.maxLength(18)])
     });
   }
 
-  get formControls() { return this.loginForm.controls; }
+  get formControls() {
+    return this.loginForm.controls;
+  }
 
   login() { // calling login on Form Submit Button
     if (this.loginForm.invalid) {
@@ -59,20 +64,20 @@ export class LoginComponent implements OnInit {
     }
     this.isLoading = true;
     this.authService.signIn(this.formControls.username.value.replace(/ /g, ''),
-                            this.formControls.password.value)
-                        .then(() => {
-                          this.message = null;
-                          this.msgType = null;
-                          this.isLoading = false;
-                          this.router.navigate(['screens']);
-                        }).catch(err => {
-                          this.isLoading = false;
-                          this.message = err;
-                          this.msgType = 'error';
-                        });
+        this.formControls.password.value)
+      .then(() => {
+        this.message = null;
+        this.msgType = null;
+        this.isLoading = false;
+        this.router.navigate(['screens']);
+      }).catch(err => {
+        this.isLoading = false;
+        this.message = err;
+        this.msgType = 'error';
+      });
   }
 
   forgotPassword() { // navigating to forgot-password page
     this.router.navigate(['auth/forgot-password']);
   }
-}
+  }

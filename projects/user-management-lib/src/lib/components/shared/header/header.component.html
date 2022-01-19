@@ -1,48 +1,15 @@
 <div class="header-wrapper">
+  <!-- Brand Logo -->
+  <img src="assets/img/cubic-logo.png" height="20px" width="120px" alt="cubic-logo">
+  <lib-customer-selection-dropdown></lib-customer-selection-dropdown>
 
-    <!-- Brand Logo -->
-    <img src="assets/img/cubic-logo.png" height="20px" width="120px" alt="cubic-logo">
-    <lib-customer-selection-dropdown></lib-customer-selection-dropdown>
-
-    <!-- Select Option -->
-    <!-- <select name="" id="">
-        <option value="">Name</option>
-    </select> -->
-    <!-- <user-mgmt-lib-search-bar></user-mgmt-lib-search-bar> -->
-    <!-- <mat-select>
-        <mat-select-trigger>{{countrySelect.value}}</mat-select-trigger>
-
-        <mat-option>
-            <mat-select-search [list]="allCustomers" [searchProperties]="['customerId', 'name', 'email', 'location']"
-                (filtered)="filteredCustomers = $event">
-            </mat-select-search>
-        </mat-option>
-
-        <mat-option *ngFor="let country of filteredCustomers" [value]="country.name">
-            <div class="country-container">
-                <span>{{country.name}}</span><span>{{country.dialCode}}</span>
-            </div>
-        </mat-option>
-
-    </mat-select> -->
-    <!-- Profile -->
-    <!-- <select [(ngModel)]="selectedCustomerId" (change)="changeCustomer($event)">
-        <option [value]="c.customerId" *ngFor="let c of allCustomers" [text]="c.name"></option>
-    </select> -->
-
-    <div>
-        <div [matMenuTriggerFor]="menu" class="profile-round">
-
-            <img src="assets/img/user-profile-placeholder.svg" height="100%" width="100%" alt="User Profile">
-
-        </div>
-        <mat-menu #menu="matMenu">
-            <button style="background-color: #202e38;
-        color: white;" mat-menu-item (click)="logout()">Logout</button>
-
-        </mat-menu>
-
+  <div>
+    <div [matMenuTriggerFor]="menu" class="profile-round">
+      <img src="assets/img/user-profile-placeholder.svg" height="100%" width="100%" alt="User Profile">
     </div>
-
-
+    <mat-menu #menu="matMenu">
+      <button style="background-color: #202e38;
+        color: white;" mat-menu-item (click)="logout()">Logout</button>
+    </mat-menu>
+  </div>
 </div>

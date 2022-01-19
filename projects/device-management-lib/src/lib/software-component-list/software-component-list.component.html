@@ -1,0 +1,73 @@
+<div class="container-fluid">
+  <form class="needs-validation">
+
+    <div style="float: right; position: absolute; right: 50px; margin-top: 1.5em;">
+      <div style="display: flex; align-items: flex-end;">
+        <div style="display: flex;align-items: center;z-index: 1000;"
+          [routerLink]="'/screens/user-mgmt/role-privileges'">
+          <div class="x-icon-wrapper">
+            <mat-icon>close</mat-icon>
+          </div>
+          <div class="p-1"></div>
+          <div style="font-family: 'Futura Medium';">CANCEL</div>
+        </div>
+        <div style="padding: 1em;"></div>
+        <div style="display: flex;align-items: center;z-index: 1000;">
+          <div class="user-icon-wrapper" style="color: #202E38;">
+            <mat-icon>done</mat-icon>
+          </div>
+          <div class="p-1"></div>
+          <div style="font-family: 'Futura Medium';">SAVE</div>
+        </div>
+      </div>
+    </div>
+
+    <mat-tab-group mat-align-tabs="start">
+      <mat-tab label="Software Component List">
+        <div class="ribbon-wrapper" style="background-color: rgba(97,151,187,0.5); padding: 0;">
+          <div style="display: flex;">
+            <span class="p-3" style="border-right: 1px solid #979797;padding-right: 8em !important;">
+              Device Type Name
+            </span>
+            <span class="p-3">
+              Device ID: 787-8780
+            </span>
+          </div>
+        </div>
+        <div class="p-4" style="margin: 0 4em;">
+          <div>
+            <div
+              style="border: 1px dashed #8B8B8B;border-radius: 8px;display: flex;width: 100%;cursor: pointer;align-items: center;justify-content: center;"
+              (click)="onUploadClicked()">
+              <div style="flex: 1; padding: 1em;text-align: center;"
+                [style.background-color]="file ? 'rgba(12,127,204,0.2)' : null">
+                <div *ngIf="file">
+                  {{ file.name }}
+                </div>
+              </div>
+              <div style="flex: 2;padding: 1em;align-items: center;justify-content: center;text-align: center;">
+                <input type="file" name="file" id="file_input" hidden accept=".zip">
+                <span class="mx-3"><img src="assets/img/upload-icon.svg" alt="upload icon"></span>
+                <h4 style="display: inline-block;margin: 0;">SELECT SOFTWARE BUNDLE</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="file == null;else showTable"
+          style="background: #3F3F3F;margin: 3em 6em;border: 1px solid #979797;border-radius: 8px;">
+          <div style="min-height: 50vh; display: flex; align-items: center; justify-content: center;">
+            Animation / Graphics
+          </div>
+        </div>
+
+        <ng-template style="margin: 0 4em;" #showTable>
+          <app-nested-collapsible-table [dataSource]='dataSource' ></app-nested-collapsible-table>
+        </ng-template>
+
+      </mat-tab>
+    </mat-tab-group>
+  </form>
+
+  <div class="m-3 p-3"></div>
+</div>

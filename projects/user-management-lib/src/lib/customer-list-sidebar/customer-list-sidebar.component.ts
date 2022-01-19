@@ -1,14 +1,15 @@
 import { Component, OnInit } from '@angular/core';
 import { CustomerDTO, UserResourceService } from 'api-lib';
-import { GenericListSidebarComponent } from '../components/generics/generic-list-sidebar/generic-list-sidebar.component';
-import { IntercomService } from '../services/intercom.service';
+import { IntercomService, GenericListSidebarComponent } from 'common-lib';
 import { Utility } from '../utility';
+
 
 @Component({
   selector: 'lib-customer-list-sidebar',
-  templateUrl: '../components/generics/generic-list-sidebar/generic-list-sidebar.component.html',
-  styleUrls: ['../components/generics/generic-list-sidebar/generic-list-sidebar.component.scss',
-              '../user-list-sidebar/user-list-sidebar.component.scss'
+  templateUrl: '../../../../common-lib/src/lib/generics/generic-list-sidebar/generic-list-sidebar.component.html',
+  styleUrls: ['../../../../common-lib/src/lib/generics/generic-list-sidebar/generic-list-sidebar.component.scss',
+              '../user-list-sidebar/user-list-sidebar.component.scss',
+              './customer-list-sidebar.component.scss'
               ]
 })
 export class CustomerListSidebarComponent extends GenericListSidebarComponent implements OnInit {

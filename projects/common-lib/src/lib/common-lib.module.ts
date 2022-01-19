@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-//import { DefaultModalComponent } from './default-modal/default-modal.component';
+// import { DefaultModalComponent } from './default-modal/default-modal.component';
 import { ModalModule, BsModalRef } from 'ngx-bootstrap/modal';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DefaultModalDirectiveComponent, DefaultModalSelectorComponent } from './default-modal-directive/default-modal-directive.component';
@@ -23,8 +23,8 @@ import { TextOnlyDirective } from './custom-directives/text-only.directive';
 import { FocusDirective } from './custom-directives/focus.directive';
 import { BulkUploadComponent } from './bulk-upload/bulk-upload.component';
 import { DragDropDirective } from './custom-directives/drag-drop.directive';
-//import { PaginatedFleetDropdownComponent } from './paginated-fleet-dropdown/paginated-fleet-dropdown.component';
-//import { MatSelectSearchModule } from './paginated-fleet-dropdown/mat-select-search/mat-select-search.module';
+// import { PaginatedFleetDropdownComponent } from './paginated-fleet-dropdown/paginated-fleet-dropdown.component';
+// import { MatSelectSearchModule } from './paginated-fleet-dropdown/mat-select-search/mat-select-search.module';
 import { NgxPermissionsModule } from 'ngx-permissions';
 import { CustomToolTipComponent } from './custom-tool-tip/custom-tool-tip.component';
 import { ToolTipRendererDirective } from './custom-directives/tool-tip-renderer.directive';
@@ -45,9 +45,20 @@ import { CustomPaginaterComponent } from './custom-paginater/custom-paginater.co
 import { TabsLayoutComponent } from './tabs-layout/tabs-layout.component';
 import { TabsLayoutComponentOld } from './tabs-layout-old/tabs-layout.component';
 import { TimeDifferencePipe } from './pipes/time-difference.pipe';
+import { ScrollabelTabsComponent } from './scrollabel-tabs/scrollabel-tabs.component';
+import { PopupComponent } from './popup/popup.component';
+import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { GenericListSidebarComponent } from './generics/generic-list-sidebar/generic-list-sidebar.component';
+import { NavSidebarComponent } from './nav-sidebar/nav-sidebar.component';
+import { HeaderComponent } from './header/header.component';
+import { CustomerSelectionDropdownComponent } from './customer-selection-dropdown/customer-selection-dropdown.component';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { NestedCollapsibleTableComponent } from './nested-collapsible-table/nested-collapsible-table.component';
+import { MatTableModule } from '@angular/material/table';
+
 @NgModule({
   declarations: [
-    //DefaultModalComponent,
+    // DefaultModalComponent,
     DefaultModalDirectiveComponent,
     DefaultModalSelectorComponent,
     ErrorComponent,
@@ -76,7 +87,7 @@ import { TimeDifferencePipe } from './pipes/time-difference.pipe';
     TextWithDashlineDirective,
     NumberOnlyDirective,
     PaginatedDropdownComponent,
-    //PaginatedFleetDropdownComponent,
+    // PaginatedFleetDropdownComponent,
     DataTableComponent,
     UploadFileComponent,
     AlertComponent,
@@ -84,7 +95,14 @@ import { TimeDifferencePipe } from './pipes/time-difference.pipe';
     CustomPaginaterComponent,
     TabsLayoutComponent,
     TabsLayoutComponentOld,
-    TimeDifferencePipe
+    TimeDifferencePipe,
+    ScrollabelTabsComponent,
+    PopupComponent,
+    GenericListSidebarComponent,
+    NavSidebarComponent,
+    HeaderComponent,
+    CustomerSelectionDropdownComponent,
+    NestedCollapsibleTableComponent
   ],
   imports: [
     ModalModule.forRoot(),
@@ -94,12 +112,15 @@ import { TimeDifferencePipe } from './pipes/time-difference.pipe';
     RouterModule,
     DataTablesModule,
     MatSelectSearchModule,
+    MatDialogModule,
     ReactiveFormsModule,
     NgxPermissionsModule.forChild(),
-    AngularResizeEventModule
+    AngularResizeEventModule,
+    MatTooltipModule,
+    MatTableModule
   ],
   exports: [
-    //DefaultModalComponent,
+    // DefaultModalComponent,
     DefaultModalDirectiveComponent,
     DefaultModalSelectorComponent,
     ErrorComponent,
@@ -126,17 +147,31 @@ import { TimeDifferencePipe } from './pipes/time-difference.pipe';
     TextWithDashlineDirective,
     NumberOnlyDirective,
     PaginatedDropdownComponent,
-    //PaginatedFleetDropdownComponent,
+    // PaginatedFleetDropdownComponent,
     DataTableComponent,
     UploadFileComponent,
     AlertComponent,
     CustomPaginaterComponent,
     TabsLayoutComponent,
     TabsLayoutComponentOld,
-    TimeDifferencePipe
+    TimeDifferencePipe,
+    ScrollabelTabsComponent,
+    PopupComponent,
+    NavSidebarComponent,
+    HeaderComponent,
+    CustomerSelectionDropdownComponent,
+    NestedCollapsibleTableComponent
   ],
-  entryComponents: [/*DefaultModalComponent,*/ DefaultModalDirectiveComponent, BulkUploadComponent, CustomToolTipComponent],
-  providers: [BsModalRef]
+  entryComponents: [
+    /*DefaultModalComponent,*/ DefaultModalDirectiveComponent, BulkUploadComponent,
+    CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,
+    GenericListSidebarComponent, NavSidebarComponent, HeaderComponent, CustomerSelectionDropdownComponent, NestedCollapsibleTableComponent
+  ],
+  providers: [
+    BsModalRef,
+    { provide: MatDialogRef, useValue: {} },
+    { provide: MAT_DIALOG_DATA, useValue: {} },
+  ]
 })
 
 /*

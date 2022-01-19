@@ -24,6 +24,7 @@ import 'hammerjs';
 
 import { AppConfig, InitConfig } from './AppConfig';
 import { NgOtpInputModule } from 'ng-otp-input';
+import { MatTableModule } from '@angular/material/table';
 
 // export function translatePartialLoader(http: HttpClient) {
 //   return new TranslateHttpLoader(http, 'assets/i18n/', `.json`);
@@ -48,15 +49,16 @@ export function apiConfigFactory(): Configuration {
   imports: [
     BrowserModule,
     AppRoutingModule,
-    AuthScreensModule,
+    CommonLibModule,
     LayoutModule,
     BrowserAnimationsModule,
     SharedMaterialLibModule,
+    AuthScreensModule,
     HttpClientModule,
-    CommonLibModule,
     FlexLayoutModule,
     FormsModule,
     ReactiveFormsModule,
+    MatTableModule,
     ApiModule.forRoot(apiConfigFactory),    //TODO: proper api initialisation
     // TranslateModule.forRoot({
     //   loader: {

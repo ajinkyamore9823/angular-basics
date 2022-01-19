@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { UserManagementModel } from '../../models/uml.model';
-import { IntercomService } from '../../services/intercom.service';
-import { COMPONENT_STATE } from '../../models/all.enum';
+import { COMPONENT_STATE, IntercomService } from 'common-lib';
+
 
 @Component({
   selector: 'lib-user-details-screen',
@@ -10,7 +10,7 @@ import { COMPONENT_STATE } from '../../models/all.enum';
   styleUrls: ['./user-details-screen.component.scss']
 })
 export class UserDetailsScreenComponent implements OnInit {
-  searchModel: string = "";
+  searchModel = '';
   selectedUser;
   constructor(private intercom: IntercomService, private activatedRoute: ActivatedRoute) { }
 
@@ -18,24 +18,24 @@ export class UserDetailsScreenComponent implements OnInit {
     this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
       const customerId = +params.get('customerId');
       console.log('customerId', customerId);
-      this.intercom.publish('routeParams', params)
+      this.intercom.publish('routeParams', params);
       this.intercom.getISub('allCustomers').subscribe((user) => {
-        const c = (user || []).find((c => c.customerId === customerId))
-        this.intercom.setSelectedCustomer(c)
-        console.log(c, customerId)
-      })
+        const c = (user || []).find((c => c.customerId === customerId));
+        this.intercom.setSelectedCustomer(c);
+        console.log(c, customerId);
+      });
     });
     this.intercom.getISub('selectedUser').subscribe((user) => {
       this.selectedUser = user;
-    })
+    });
     this.intercom.publish('breadcrumb', 'User > Details');
-    this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW)
-      this.intercom.publish('breadcrumb', 'User Management > User Details');
+    this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
+    this.intercom.publish('breadcrumb', 'User Management > User Details');
 
   }
   changeBreadcrumb(breadcrumb) {
-    console.log(breadcrumb.tab)
-    //this.intercom.publish('breadcrumb', 'User > ' + breadcrumb.tab.textLabel);
+    console.log(breadcrumb.tab);
+    // this.intercom.publish('breadcrumb', 'User > ' + breadcrumb.tab.textLabel);
   }
 
 }

@@ -1,6 +1,6 @@
 import { Component, OnInit, Input, ViewEncapsulation } from '@angular/core';
 import { RoleGroupAuthoritiesDTO, UserResourceService } from 'api-lib';
-import { IntercomService } from '../../services/intercom.service';
+import { IntercomService } from 'common-lib';
 
 var roleData =
   [
@@ -110,7 +110,7 @@ export class RolePrivilegesScreenComponent implements OnInit {
   ngOnInit(): void {
 
     this.abc = `translateX(0px)`;
-
+    this.intercom.setSelectedModule('roles');
     this.intercom.getISub('selectedRole').subscribe((role) => {
 
       this.roleName = role.displayName || role.name;

@@ -3,7 +3,6 @@ import * as JSZip from 'jszip';
 import * as X2JS from 'x2js';
 import * as CSVJSON  from 'csvjson-csv2json';
 import { Observable } from 'rxjs';
-
 @Injectable({
   providedIn: 'root'
 })
@@ -11,68 +10,71 @@ export class FileParserService {
 
   files: any[];
 
-  constructor() { }
+  constructor() {}
 
-  public parseFileData(inputFile: any[]): any { 
+  public parseFileData(inputFile: any[]): any {
     this.files = [];
     this.files = inputFile;
-    if(this.files != undefined && this.files[0] != undefined){
-      if(this.files[0].type === "application/json"){
+    if (this.files != undefined && this.files[0] != undefined) {
+      if (this.files[0].type === "application/json") {
         let reader = new FileReader();
         reader.readAsText(this.files[0], "UTF-8");
         return Observable.create(observer => {
           reader.onloadend = () => {
             console.log(JSON.parse(reader.result.toString()));
-            try{
+            try {
               let parsedJson = JSON.parse(reader.result.toString())
               observer.next(parsedJson);
-            }catch{
-              observer.error("error parsing file");
-            }
-            observer.complete();             
-          };
-        });        
-      }else if(this.files[0].type === "text/csv"){
-        let reader = new FileReader();
-        reader.readAsText(this.files[0], "UTF-8");
-        return Observable.create(observer => {
-          reader.onloadend = () => {
-            let csvjson:any =  CSVJSON;
-            
-            try{
-              console.log();
-              let parsedJson = csvjson(reader.result, {parseNumbers: true,parseJSON: true});
-              observer.next(parsedJson);
-            }catch{
+            } catch {
               observer.error("error parsing file");
             }
             observer.complete();
           };
         });
-      }else{
-        let zipFile: JSZip = new JSZip();  
-        return Observable.create(observer => {  
-      zipFile.loadAsync(this.files[0]).then((zip) => {
-        let parsedFiles:any = []
-        Object.keys(zip.files).forEach((filename) => {
-          if(filename.includes(".xml")){
-            zip.files[filename].async('string').then((fileData) => {
-              var x2js = new X2JS();
-              try{
-                let parsedFileData = x2js.xml2js(fileData);
-              console.log("SW Manifest JSON : " + parsedFileData);
-              parsedFiles.push(parsedFileData);
-              observer.next(parsedFiles);
-              }catch{
-                observer.error("error parsing file");
-              }
-              observer.complete();            
-            });
-          }         
+      } else if (this.files[0].type === "text/csv" || this.files[0].type === 'application/vnd.ms-excel') {
+        let reader = new FileReader();
+        reader.readAsText(this.files[0], "UTF-8");
+        return Observable.create(observer => {
+          reader.onloadend = () => {
+            let csvjson: any = CSVJSON;
+
+            try {
+              console.log();
+              let parsedJson = csvjson(reader.result, {
+                parseNumbers: true,
+                parseJSON: true
+              });
+              observer.next(parsedJson);
+            } catch {
+              observer.error("error parsing file");
+            }
+            observer.complete();
+          };
         });
-     });
-    });
+      } else {
+        let zipFile: JSZip = new JSZip();
+        return Observable.create(observer => {
+          zipFile.loadAsync(this.files[0]).then((zip) => {
+            let parsedFiles: any = []
+            Object.keys(zip.files).forEach((filename) => {
+              if (filename.includes(".xml")) {
+                zip.files[filename].async('string').then((fileData) => {
+                  var x2js = new X2JS();
+                  try {
+                    let parsedFileData = x2js.xml2js(fileData);
+                    console.log("SW Manifest JSON : ", parsedFileData);
+                    parsedFiles.push(parsedFileData);
+                    observer.next(parsedFiles);
+                  } catch {
+                    observer.error("error parsing file");
+                  }
+                  observer.complete();
+                });
+              }
+            });
+          });
+        });
       }
-    } 
+    }
   }
 }

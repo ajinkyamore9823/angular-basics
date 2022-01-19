@@ -1,21 +1,27 @@
 import { Injectable } from '@angular/core';
-import { LocalStorageService } from 'common-lib';
+import { LocalStorageService } from './local-storage.service';
 import { BehaviorSubject } from 'rxjs';
 import { COMPONENT_STATE } from '../models/all.enum';
-import { UserManagementModel } from '../models/uml.model';
+
 
 @Injectable({
   providedIn: 'root'
 })
 export class IntercomService {
-  private model: UserManagementModel = UserManagementModel.getInstance()
+  private model = {};
   private intercom: Map<string, BehaviorSubject<any>> = new Map()
   componentState: any = {}
   constructor(private localStorage: LocalStorageService) {
     this.toasterHook()
     this.retainState()
   }
+  updateModelState(model) {
+    this.model = { ...model, ...this.model }
+  }
 
+  resetModelState() {
+    this.model = {}
+  }
   publish(key, val) {
     this.assertMap(key);
     this.intercom.get(key).next(val)
@@ -77,4 +83,9 @@ export class IntercomService {
       this.componentState = {}
     }
   }
+
+  getIntercomSubscriptionOnModelKey(s: string){
+    return this.intercom.get(s)
+  }
+
 }

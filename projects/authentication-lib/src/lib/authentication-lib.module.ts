@@ -4,12 +4,10 @@ import { NgOtpInputModule } from 'ng-otp-input';
 
 @NgModule({
   declarations: [],
-  providers: [
-  ],
+  providers: [],
   imports: [
     AuthScreensModule,
-    NgOtpInputModule
-
+    NgOtpInputModule,
   ],
   exports: []
 })

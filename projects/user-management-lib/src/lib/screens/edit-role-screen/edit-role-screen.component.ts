@@ -3,10 +3,11 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { AccountResourceService, AuthorityGroupDTO, CreateRoleDTO, RoleDTO, UpdateRoleRequestDTO, UserResourceService } from 'api-lib';
-import { ErrorHandlingService } from 'common-lib';
+import { ErrorHandlingService, PopupComponent } from 'common-lib';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
-import { IntercomService } from '../../services/intercom.service';
+import { IntercomService } from 'common-lib';
 import * as _ from 'lodash';
+
 
 @Component({
   selector: 'lib-edit-role-screen',

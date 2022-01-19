@@ -12,6 +12,7 @@
     "importHelpers": true,
     "target": "es2015",
     "skipLibCheck": true,
+    "emitDecoratorMetadata": false,
     "typeRoots": [
       "node_modules/@types"
     ],
@@ -59,6 +60,10 @@
       ],
       "device-management-lib/*": [
         "dist/device-management-lib/*"
+      ],
+      "role-management": [
+        "dist/role-management/role-management",
+        "dist/role-management"
       ],
       "over-the-air-updates-lib": [
         "dist/over-the-air-updates-lib"

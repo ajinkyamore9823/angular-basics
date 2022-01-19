@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { TabLink } from 'common-lib';
+import { ActivatedRoute, Router } from '@angular/router';
+import { COMPONENT_STATE, IntercomService, TabLink } from 'common-lib';
 
 @Component({
   selector: 'app-base-layout',
@@ -15,9 +16,23 @@ export class BaseLayoutComponent implements OnInit {
     { label: 'Device Details', path: 'device-list', permission: 'viewDeviceList', disabled: true }
   ];
 
-  constructor() { }
+  breadcrumb = ''
 
-  ngOnInit() {
+  componentState: COMPONENT_STATE = COMPONENT_STATE.SHOW
+  constructor(private route: ActivatedRoute, private intercom: IntercomService, private router: Router) { }
+
+  ngOnInit(): void {
+    this.route
+      .data
+      .subscribe(v => { this.intercom.publish('breadcrumb', v.breadcrumb); console.log(v) });
+    this.intercom.getISub('breadcrumb').subscribe((v) => {
+      console.log(v)
+      this.breadcrumb = v;
+    })
+    this.intercom.subscribeComponentState('user-mgmt-lib-sidebar').subscribe((newState) => {
+      this.componentState = newState;
+    })
   }
+
 
 }

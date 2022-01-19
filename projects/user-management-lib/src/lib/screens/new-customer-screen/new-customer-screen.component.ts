@@ -3,11 +3,10 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { AccountResourceService, CustomerDTO } from 'api-lib';
 import { AuthenticationService } from 'authentication-lib';
-import { emailValidator, ErrorHandlingService } from 'common-lib';
+import { IntercomService, emailValidator, ErrorHandlingService } from 'common-lib';
 import { UserResourceService } from 'api-lib';
 import { CustomerSelectionPopupComponent } from '../../popups/customer-selection-popup/customer-selection-popup.component';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
-import { IntercomService } from '../../services/intercom.service';
 import { Router } from '@angular/router';
 
 
