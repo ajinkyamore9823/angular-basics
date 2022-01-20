@@ -1,7 +1,13 @@
+export * from './deviceController.service';
+import { DeviceControllerService } from './deviceController.service';
+export * from './deviceGroupController.service';
+import { DeviceGroupControllerService } from './deviceGroupController.service';
+export * from './deviceTypeController.service';
+import { DeviceTypeControllerService } from './deviceTypeController.service';
 export * from './accountResource.service';
 import { AccountResourceService } from './accountResource.service';
 export * from './userAssetPermissionResource.service';
 import { UserAssetPermissionResourceService } from './userAssetPermissionResource.service';
 export * from './userResource.service';
 import { UserResourceService } from './userResource.service';
-export const APIS = [AccountResourceService, UserAssetPermissionResourceService, UserResourceService];
+export const APIS = [AccountResourceService, UserAssetPermissionResourceService, UserResourceService,DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService];
