@@ -21,7 +21,7 @@ export class DeviceTypeScreenComponent implements OnInit {
       this.device = selectedDeviceType.deviceType;
     });
     this.intercom.publish('breadcrumb', 'Device Type Management > DTI > Configuration');
-    this.intercom.setSelectedModule('device-mgmt');
+    this.intercom.setSelectedModule('software-mgmt');
 
   }
 
