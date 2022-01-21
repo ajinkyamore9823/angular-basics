@@ -7,8 +7,9 @@ import { emailValidator, ErrorHandlingService } from 'common-lib';
 import { UserResourceService } from 'api-lib';
 import { CustomerSelectionPopupComponent } from '../../popups/customer-selection-popup/customer-selection-popup.component';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
-import { IntercomService } from 'common-lib';
+import { IntercomService,COMPONENT_STATE } from 'common-lib';
 import { Router } from '@angular/router';
+import { TOASTER_TYPES } from 'common-lib';
 
 @Component({
   selector: 'lib-new-user-screen',
@@ -46,19 +47,27 @@ export class NewUserScreenComponent implements OnInit {
       },
       ...this.newUserForm.value
     }).subscribe((r) => {
-      console.log(r)
+      console.log("new user data",r)
       this.patchCustomers(r['id'])
       this.patchRoles(r['id'])
-      this.intercom.publish('toaster', { title: 'New user is created' })
+      this.intercom.publish('toaster', { title: 'Success',
+    description:  `Customer created successfully !`,
+        type: TOASTER_TYPES.SUCCESS  })
       setTimeout(() => {
-        this.router.navigateByUrl('/screens/user-mgmt/user-details')
+        this.router.navigateByUrl('/screens/user-mgmt/user-details/1')
       }, 1000);
+    },(err)=>{
+            this.intercom.publish('toaster', { title: err?.error?.status,
+           description:  `Customer creation failed due to "${err?.error?.message}"`,
+        type: TOASTER_TYPES.ERROR })
+      // console.log("err in creating customer",err)
     })
   }
 
   ngOnInit(): void {
     this.intercom.publish('breadcrumb', 'New User');
     this.intercom.setSelectedModule('user-mgmt');
+        this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.DISABLED);
     this.newUserForm = new FormGroup({
       firstName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
       lastName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
