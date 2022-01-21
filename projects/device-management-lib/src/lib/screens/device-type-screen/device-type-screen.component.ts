@@ -18,6 +18,7 @@ export class DeviceTypeScreenComponent implements OnInit {
     this.componentFileUploadMessage = 'Upload Software Components list';
     this.fileUploadMessage = 'Software components is not selected please upload Software components files';
     this.intercom.getISub('selectedDevice').subscribe((selectedDeviceType) => {
+      console.log("SELECT", selectedDeviceType);
       this.device = selectedDeviceType.deviceType;
     });
     this.intercom.publish('breadcrumb', 'Device Type Management > DTI > Configuration');

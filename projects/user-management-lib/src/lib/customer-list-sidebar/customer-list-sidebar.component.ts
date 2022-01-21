@@ -7,10 +7,9 @@ import { Utility } from '../utility';
 @Component({
   selector: 'lib-customer-list-sidebar',
   templateUrl: '../../../../common-lib/src/lib/generics/generic-list-sidebar/generic-list-sidebar.component.html',
-  styleUrls: ['../../../../common-lib/src/lib/generics/generic-list-sidebar/generic-list-sidebar.component.scss',
-              '../user-list-sidebar/user-list-sidebar.component.scss',
-              './customer-list-sidebar.component.scss'
-              ]
+  styleUrls: ['../user-list-sidebar/user-list-sidebar.component.scss',
+              './customer-list-sidebar.component.scss',
+              '../../../../common-lib/src/lib/generics/generic-list-sidebar/generic-list-sidebar.component.scss']
 })
 export class CustomerListSidebarComponent extends GenericListSidebarComponent implements OnInit {
 
