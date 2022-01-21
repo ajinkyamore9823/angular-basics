@@ -16,26 +16,26 @@
 
           <div style="display: flex;border-bottom: 1px solid #4E5458;">
             <div class="cell-lg" style="padding-bottom: 1em;">
-              <div class="d-flex ccenter">
+              <div class="d-flex ">
                 <div class="user-fab fab-lg pr-5">{{selectedCustomer?.imageUrl}}</div>
                 <div>
                   <label style="color: #DADDE0;">Customer Name:</label>
                   <h1 style="font-family: 'Futura Bold';" class="mb-3">{{selectedCustomer?.name}}</h1>
                   <div style="display: flex;padding-bottom: 1em;">
-                    <div class="d-flex ccenter" style="flex: 1;">
+                    <div class="d-flex center" style="flex: 1;">
                       <div class="cell-i" style="margin-left: 10px; align-items: center;">
                         <img style="width: 18px;" src="../../../assets/img/user-icon.svg" alt="">
-                        <div>
-                          <h4 style="padding-left: 10px;">Users:</h4>
-                          <div>{{selectedCustomer?.userCount}}</div>
+                        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                          <h4>Users:</h4>
+                          <div style="margin: 0;">{{selectedCustomer?.userCount}}</div>
                         </div>
                       </div>
                       <div class="px-5"></div>
                       <div class="cell-i" style="margin-left: 10px; align-items: center;">
                         <img style="width: 18px;" src="../../../assets/img/device-management-logo.svg" alt="">
-                        <div>
-                          <h4 style="padding-left: 10px;">Devices:</h4>
-                          <div>{{selectedCustomer?.deviceCount}}</div>
+                        <div style="display: flex; flex-direction: column;align-items: center; justify-content: center;">
+                          <h4>Devices:</h4>
+                          <div style="margin: 0;">{{selectedCustomer?.deviceCount}}</div>
                         </div>
                       </div>
                     </div>
