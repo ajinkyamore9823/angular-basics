@@ -14,7 +14,7 @@
 export interface DeviceHardwareComponentDTO { 
     description: string;
     hardwareId: string;
-    position: string;
+    hardwarePosition: string;
     serial: string;
     version: string;
 }

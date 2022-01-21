@@ -15,5 +15,6 @@ export interface HardwareManifestJson {
     description?: string;
     hardwareId?: string;
     hardwarePosition?: string;
+    serial?: string;
     version?: string;
 }

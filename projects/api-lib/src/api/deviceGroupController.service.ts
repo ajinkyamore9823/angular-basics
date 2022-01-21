@@ -16,7 +16,7 @@ import { HttpClient, HttpHeaders, HttpParams,
          HttpResponse, HttpEvent }                           from '@angular/common/http';
 import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
-import { Observable }                                        from 'rxjs';
+import { Observable }                                        from 'rxjs/Observable';
 
 import { DeviceGroupByDeviceDTO } from '../model/deviceGroupByDeviceDTO';
 import { DeviceGroupCriteriaDTO } from '../model/deviceGroupCriteriaDTO';
@@ -35,7 +35,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class DeviceGroupControllerService {
 
-    protected basePath = 'https://localhost:8080/services/device-management';
+    protected basePath = 'https://52.172.229.43:8080/services/device-management';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 

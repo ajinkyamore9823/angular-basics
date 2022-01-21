@@ -11,6 +11,6 @@
  */
 
 
-export interface UnmapCnCustomerMappingDto { 
+export interface UnmapCnCustomerMappingDTO { 
     cnName: string;
 }

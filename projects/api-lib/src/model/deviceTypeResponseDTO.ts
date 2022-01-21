@@ -9,10 +9,12 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
+import { DeviceTypeInitConfigStatusDTO } from './deviceTypeInitConfigStatusDTO';
 
 
 export interface DeviceTypeResponseDTO { 
     deviceType?: string;
     deviceTypeId?: number;
     deviceTypeName?: string;
+    status?: DeviceTypeInitConfigStatusDTO;
 }
