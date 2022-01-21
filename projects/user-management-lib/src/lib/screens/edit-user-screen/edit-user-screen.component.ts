@@ -7,7 +7,7 @@ import { emailValidator, ErrorHandlingService } from 'common-lib';
 
 import { CustomerSelectionPopupComponent } from '../../popups/customer-selection-popup/customer-selection-popup.component';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
-import { TOASTER_TYPES, IntercomService } from 'common-lib';
+import { TOASTER_TYPES, IntercomService,COMPONENT_STATE } from 'common-lib';
 @Component({
   selector: 'lib-edit-user-screen',
   templateUrl: './edit-user-screen.component.html',
@@ -30,6 +30,9 @@ export class EditUserScreenComponent implements OnInit {
     public errorHandlingService: ErrorHandlingService, private activatedRoute: ActivatedRoute) { }
 
   ngOnInit(): void {
+        this.intercom.publish('breadcrumb', 'User Management > Edit User');
+                this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.DISABLED);
+
     this.intercom.setSelectedModule('user-mgmt');
     this.updateUserForm = new FormGroup({
       firstName: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),

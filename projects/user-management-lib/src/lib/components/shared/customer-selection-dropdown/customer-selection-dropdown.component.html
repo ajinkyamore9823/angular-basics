@@ -1,4 +1,4 @@
-<div *ngIf="componentState !== 'HIDE'"
+<div *ngIf="componentState !== 'HIDE'" [ngClass]="{'disable': componentState === 'DISABLED'}"
     style="display: flex;border: 1px solid rgba(62,178,255,0.44);border-radius: 8px;width: 250px;">
     <div (click)='toggle()' style="display: flex;width: 100%;">
         <div style="flex: 12;background-color: #293746;border-radius: 8px 0 0 8px;">
@@ -29,8 +29,10 @@
                     {{ selectedContent?.name }}
                 </div>
                 <div style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;">
-                    <div style="font-size: 12px;">Users: 1000</div>
-                    <div style="font-size: 12px;">Device: 1000</div>
+                    <div style="font-size: 12px;">Users: {{selectedContent.userCount ? selectedContent.userCount : 0}}
+                    </div>
+                    <div style="font-size: 12px;">Device: {{selectedContent.deviceCount ? selectedContent.deviceCount :
+                        0}}</div>
                 </div>
             </div>
         </div>
@@ -53,8 +55,8 @@
                         {{ item.name }}
                     </div>
                     <div style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;">
-                        <div style="font-size: 12px;">Users: {{ item.users }}</div>
-                        <div style="font-size: 12px;">Device: {{ item.devices }}</div>
+                        <div style="font-size: 12px;">Users: {{ item.userCount ? item.userCount : 0 }}</div>
+                        <div style="font-size: 12px;">Device: {{ item.deviceCount ? item.deviceCount : 0 }}</div>
                     </div>
                 </div>
             </div>
