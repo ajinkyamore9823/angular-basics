@@ -20,11 +20,13 @@ import { Observable }                                        from 'rxjs';
 
 import { DeviceTypeRequestDTO } from '../model/deviceTypeRequestDTO';
 import { DeviceTypeResponseDTO } from '../model/deviceTypeResponseDTO';
+import { HardwareManifestComponentResponseDTO } from '../model/hardwareManifestComponentResponseDTO';
 import { HardwareManifestJson } from '../model/hardwareManifestJson';
 import { SoftwareManifestComponents } from '../model/softwareManifestComponents';
 import { TblDeviceHwComponent } from '../model/tblDeviceHwComponent';
 import { TblDeviceType } from '../model/tblDeviceType';
 import { WriteBackCommandsDTO } from '../model/writeBackCommandsDTO';
+import { WriteBackCommandsResponseDTO } from '../model/writeBackCommandsResponseDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
@@ -38,7 +40,6 @@ export class DeviceTypeControllerService {
     public configuration = new Configuration();
 
     constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
-        
         if (basePath) {
             this.basePath = basePath;
         }
@@ -46,7 +47,7 @@ export class DeviceTypeControllerService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'http://52.172.229.43:8080/services/device-management';
+        this.basePath = 'https://52.172.229.43:8080/services/device-management';
     }
 
     /**
@@ -177,8 +178,90 @@ export class DeviceTypeControllerService {
         // to determine the Content-Type header
         const consumes: string[] = [
         ];
-        // this.basePath = 'http://52.172.229.43:8080/services/device-management';
+
         return this.httpClient.get<Array<DeviceTypeResponseDTO>>(`${this.basePath}/api/v1/device-types`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getHardwareComponentsForDeviceType
+     * 
+     * @param id id
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getHardwareComponentsForDeviceTypeUsingGET(id: number, observe?: 'body', reportProgress?: boolean): Observable<Array<HardwareManifestComponentResponseDTO>>;
+    public getHardwareComponentsForDeviceTypeUsingGET(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<HardwareManifestComponentResponseDTO>>>;
+    public getHardwareComponentsForDeviceTypeUsingGET(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<HardwareManifestComponentResponseDTO>>>;
+    public getHardwareComponentsForDeviceTypeUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling getHardwareComponentsForDeviceTypeUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<Array<HardwareManifestComponentResponseDTO>>(`${this.basePath}/api/v1/device-types/${encodeURIComponent(String(id))}/hardware-manifest`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getWbCommandsForDeviceType
+     * 
+     * @param id id
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getWbCommandsForDeviceTypeUsingGET(id: number, observe?: 'body', reportProgress?: boolean): Observable<Array<WriteBackCommandsResponseDTO>>;
+    public getWbCommandsForDeviceTypeUsingGET(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<WriteBackCommandsResponseDTO>>>;
+    public getWbCommandsForDeviceTypeUsingGET(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<WriteBackCommandsResponseDTO>>>;
+    public getWbCommandsForDeviceTypeUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling getWbCommandsForDeviceTypeUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<Array<WriteBackCommandsResponseDTO>>(`${this.basePath}/api/v1/device-types/${encodeURIComponent(String(id))}/writeback-commands`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -300,9 +383,9 @@ export class DeviceTypeControllerService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public mapWriteBackCommandsToDeviceTypeUsingPOST(id: number, writeBackCommand: Array<WriteBackCommandsDTO>, observe?: 'body', reportProgress?: boolean): Observable<Array<WriteBackCommandsDTO>>;
-    public mapWriteBackCommandsToDeviceTypeUsingPOST(id: number, writeBackCommand: Array<WriteBackCommandsDTO>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<WriteBackCommandsDTO>>>;
-    public mapWriteBackCommandsToDeviceTypeUsingPOST(id: number, writeBackCommand: Array<WriteBackCommandsDTO>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<WriteBackCommandsDTO>>>;
+    public mapWriteBackCommandsToDeviceTypeUsingPOST(id: number, writeBackCommand: Array<WriteBackCommandsDTO>, observe?: 'body', reportProgress?: boolean): Observable<Array<WriteBackCommandsResponseDTO>>;
+    public mapWriteBackCommandsToDeviceTypeUsingPOST(id: number, writeBackCommand: Array<WriteBackCommandsDTO>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<WriteBackCommandsResponseDTO>>>;
+    public mapWriteBackCommandsToDeviceTypeUsingPOST(id: number, writeBackCommand: Array<WriteBackCommandsDTO>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<WriteBackCommandsResponseDTO>>>;
     public mapWriteBackCommandsToDeviceTypeUsingPOST(id: number, writeBackCommand: Array<WriteBackCommandsDTO>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (id === null || id === undefined) {
@@ -333,7 +416,7 @@ export class DeviceTypeControllerService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.post<Array<WriteBackCommandsDTO>>(`${this.basePath}/api/v1/device-types/${encodeURIComponent(String(id))}/initial-config/writeback-commands`,
+        return this.httpClient.post<Array<WriteBackCommandsResponseDTO>>(`${this.basePath}/api/v1/device-types/${encodeURIComponent(String(id))}/initial-config/writeback-commands`,
             writeBackCommand,
             {
                 withCredentials: this.configuration.withCredentials,
