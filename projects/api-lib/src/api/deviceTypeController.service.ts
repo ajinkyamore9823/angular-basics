@@ -38,6 +38,7 @@ export class DeviceTypeControllerService {
     public configuration = new Configuration();
 
     constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+        
         if (basePath) {
             this.basePath = basePath;
         }
@@ -45,6 +46,7 @@ export class DeviceTypeControllerService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
+        this.basePath = 'http://52.172.229.43:8080/services/device-management';
     }
 
     /**
@@ -175,7 +177,7 @@ export class DeviceTypeControllerService {
         // to determine the Content-Type header
         const consumes: string[] = [
         ];
-
+        // this.basePath = 'http://52.172.229.43:8080/services/device-management';
         return this.httpClient.get<Array<DeviceTypeResponseDTO>>(`${this.basePath}/api/v1/device-types`,
             {
                 withCredentials: this.configuration.withCredentials,

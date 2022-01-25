@@ -1,6 +1,6 @@
 /**
- * device management API
- * device management API documentation
+ * packaging API
+ * packaging API documentation
  *
  * OpenAPI spec version: 0.0.1
  * 

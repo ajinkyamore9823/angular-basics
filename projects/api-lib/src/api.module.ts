@@ -10,6 +10,21 @@ import { DeviceControllerService } from './api/deviceController.service';
 import { DeviceGroupControllerService } from './api/deviceGroupController.service';
 import { DeviceTypeControllerService } from './api/deviceTypeController.service';
 
+import { ContentDataMappingResourceService } from './api/contentDataMappingResource.service';
+import { ContentDataResourceService } from './api/contentDataResource.service';
+import { ContentDataTagsResourceService } from './api/contentDataTagsResource.service';
+import { ContentVersionResourceService } from './api/contentVersionResource.service';
+import { DevicePackageResourceService } from './api/devicePackageResource.service';
+import { FileUploadRequestResourceService } from './api/fileUploadRequestResource.service';
+import { ManifestVersionResourceService } from './api/manifestVersionResource.service';
+import { PackageDataResourceService } from './api/packageDataResource.service';
+import { PackageDataTagsResourceService } from './api/packageDataTagsResource.service';
+import { PackageFileResourceService } from './api/packageFileResource.service';
+import { PackageVersionResourceService } from './api/packageVersionResource.service';
+import { PackageVersionRuleResourceService } from './api/packageVersionRuleResource.service';
+import { TagMasterResourceService } from './api/tagMasterResource.service';
+import { VehiclePackageResourceService } from './api/vehiclePackageResource.service';
+
 @NgModule({
   imports:      [],
   declarations: [],
@@ -20,7 +35,21 @@ import { DeviceTypeControllerService } from './api/deviceTypeController.service'
     UserResourceService,
     DeviceControllerService,
     DeviceGroupControllerService,
-    DeviceTypeControllerService ]
+    DeviceTypeControllerService,
+    ContentDataMappingResourceService,
+    ContentDataResourceService,
+    ContentDataTagsResourceService,
+    ContentVersionResourceService,
+    DevicePackageResourceService,
+    FileUploadRequestResourceService,
+    ManifestVersionResourceService,
+    PackageDataResourceService,
+    PackageDataTagsResourceService,
+    PackageFileResourceService,
+    PackageVersionResourceService,
+    PackageVersionRuleResourceService,
+    TagMasterResourceService,
+    VehiclePackageResourceService ]
 })
 export class ApiModule {
     public static forRoot(configurationFactory: () => Configuration): ModuleWithProviders<ApiModule> {
