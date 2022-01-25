@@ -39,6 +39,7 @@ export class CustomerListSidebarComponent extends GenericListSidebarComponent im
           cust.imageUrl = Utility.getCustomerProfileLetters(cust.name);
         }
       });
+      this.selectedSessionIndex = this.allContents[0];
     });
   }
 
@@ -50,14 +51,21 @@ export class CustomerListSidebarComponent extends GenericListSidebarComponent im
     });
   }
 
-    // method overridding
-    selectSidebarItem(customer) {
-      if (customer.customerId) {
-        this.profileService.getCustomersByIdUsingGET(customer.customerId).subscribe((customerDetails: any) => {
-          this.interCom.setSelectedCustomer(customerDetails);
-        });
-      } else {
-        this.interCom.setSelectedCustomer(customer);
-      }
+  // method overridding
+  selectSidebarItem(customer) {
+    if (customer.customerId) {
+      this.profileService.getCustomersByIdUsingGET(customer.customerId).subscribe((customerDetails: any) => {
+        this.interCom.setSelectedCustomer(customerDetails);
+      });
+    } else {
+      this.interCom.setSelectedCustomer(customer);
     }
+
+    if (this.filteredContents) {
+      this.selectedSessionIndex = this.filteredContents[this.filteredContents.indexOf(customer)];
+    } else {
+      this.selectedSessionIndex = this.allContents[this.allContents.indexOf(customer)];
+    }
+  }
+
 }

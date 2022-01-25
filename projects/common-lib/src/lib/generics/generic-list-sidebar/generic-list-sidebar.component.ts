@@ -6,14 +6,15 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./generic-list-sidebar.component.scss']
 })
 export class GenericListSidebarComponent implements OnInit {
-  createNewBtnText = 'Create New'
-  createNewBtnRouterLink;
+  createNewBtnText = 'Create New';
+  createNewBtnRouterLink: any;
 
-  allContents = []
-  genListHeaders = ['Name', 'Role']
-  imageUrlKey = 'imageUrl'
-  dataDisplayKeys = ['displayText', 'userRoles']
-  filterDataKeys = ['displayText', 'userRoles', 'login']
+  allContents = [];
+  genListHeaders = ['Name', 'Role'];
+  imageUrlKey = 'imageUrl';
+  dataDisplayKeys = ['displayText', 'userRoles'];
+  filterDataKeys = ['displayText', 'userRoles', 'login'];
+  selectedSessionIndex = 0;
 
   searchModel: string;
   filteredContents = null;
@@ -21,12 +22,12 @@ export class GenericListSidebarComponent implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
+
   }
 
-  updateSearchModel($event) {
+  updateSearchModel($event: string) {
     const text = $event.toLowerCase();
     if (text) {
-
       this.filteredContents = this.allContents.filter(user => {
         let isMatched = false;
         this.filterDataKeys.forEach(fdk => {
@@ -41,6 +42,7 @@ export class GenericListSidebarComponent implements OnInit {
     }
   }
 
-  selectSidebarItem(user) { }
+  selectSidebarItem(user: any) {
+  }
 
 }

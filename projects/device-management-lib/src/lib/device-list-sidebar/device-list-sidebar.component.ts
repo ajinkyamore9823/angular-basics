@@ -1,6 +1,6 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { DeviceTypeControllerService, DeviceTypeResponseDTO, PageOfUserDTO, UserResourceService } from 'api-lib';
-import { GenericListSidebarComponent } from '../components/generics/generic-list-sidebar/generic-list-sidebar.component';
+import { GenericListSidebarComponent } from 'common-lib';
 import { IntercomService } from '../services/intercom.service';
 import { Utility } from '../utility';
 
@@ -11,8 +11,11 @@ export interface DeviceType {
 
 @Component({
   selector: 'lib-device-list-sidebar',
-  templateUrl: '../components/generics/generic-list-sidebar/generic-list-sidebar.component.html',
-  styleUrls: ['../components/generics/generic-list-sidebar/generic-list-sidebar.component.scss', './device-list-sidebar.component.scss']
+  templateUrl: '../../../../common-lib/src/lib/generics/generic-list-sidebar/generic-list-sidebar.component.html',
+  styleUrls: [
+    './device-list-sidebar.component.scss',
+    '../../../../common-lib/src/lib/generics/generic-list-sidebar/generic-list-sidebar.component.scss'
+    ]
 })
 
 export class DeviceListSidebarComponent extends GenericListSidebarComponent implements OnInit {
@@ -39,6 +42,7 @@ export class DeviceListSidebarComponent extends GenericListSidebarComponent impl
           return 0;
         });
         this.selectSidebarItem(this.allContents[0]);
+        this.selectedSessionIndex = this.allContents[0];
       } else {
         console.log();
         this.selectSidebarItem({});
@@ -58,6 +62,13 @@ export class DeviceListSidebarComponent extends GenericListSidebarComponent impl
     } else {
       this.intercom.setSelectedDevice(device);
     }
+
+    if (this.filteredContents) {
+      this.selectedSessionIndex = this.filteredContents[this.filteredContents.indexOf(device)];
+    } else {
+      this.selectedSessionIndex = this.allContents[this.allContents.indexOf(device)];
+    }
+
   }
 
 }

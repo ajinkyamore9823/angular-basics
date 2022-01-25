@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { IntercomService } from 'common-lib';
+import { DeviceTypeControllerService } from 'api-lib';
+import { IntercomService } from '../../services/intercom.service';
 
 @Component({
   selector: 'lib-device-type-screen',
@@ -7,22 +8,24 @@ import { IntercomService } from 'common-lib';
   styleUrls: ['./device-type-screen.component.scss'],
 })
 export class DeviceTypeScreenComponent implements OnInit {
-  constructor(private intercom: IntercomService) { }
+  constructor(private intercom: IntercomService, private deviceTypeController: DeviceTypeControllerService) { }
 
   device: any;
   fileUploadMessage: string;
   fileUploadLink = '/screens/device-mgmt/software-component-list';
   componentFileUploadMessage: string;
 
+  data = null;
+
   ngOnInit(): void {
     this.componentFileUploadMessage = 'Upload Software Components list';
     this.fileUploadMessage = 'Software components is not selected please upload Software components files';
     this.intercom.getISub('selectedDevice').subscribe((selectedDeviceType) => {
       console.log("SELECT", selectedDeviceType);
-      this.device = selectedDeviceType.deviceType;
+      this.device = selectedDeviceType;
     });
     this.intercom.publish('breadcrumb', 'Device Type Management > DTI > Configuration');
-    this.intercom.setSelectedModule('software-mgmt');
+    this.intercom.setSelectedModule('device-mgmt');
 
   }
 

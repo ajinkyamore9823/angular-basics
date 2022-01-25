@@ -21,7 +21,7 @@
     <div>
       <div *ngIf="mode == 'device-mgmt'" class="active-snack-bar"></div>
       <div class="sidebar-icon" [ngClass]="{active: mode == 'device-mgmt'}" routerLinkActive
-        [routerLink]="['/screens/device-mgmt/software-component-list']" #tooltip="matTooltip"
+        [routerLink]="['/screens/device-mgmt/device-type']" #tooltip="matTooltip"
         matTooltip="Device Management" matTooltipPosition="right" matTooltipHideDelay="200">
         <img src="assets/img/device-management-logo.svg" alt="device management icon">
       </div>
@@ -30,7 +30,7 @@
     <div>
       <div *ngIf="mode == 'software-mgmt'" class="active-snack-bar"></div>
       <div class="sidebar-icon" [ngClass]="{active: mode == 'software-mgmt'}" routerLinkActive
-      [routerLink]="['/screens/device-mgmt/device-type']"  #tooltip="matTooltip"
+      [routerLink]="['/screens/device-mgmt/software-component-list']"  #tooltip="matTooltip"
       matTooltip="Software Management" matTooltipPosition="right" matTooltipHideDelay="200" >
         <img src="assets/img/software-management-logo.svg" alt="" srcset="">
       </div>
