@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { DeviceTypeControllerService } from 'api-lib';
 import { FileParserService, IntercomService, PopupComponent } from 'common-lib';
 
 @Component({
@@ -10,10 +11,15 @@ import { FileParserService, IntercomService, PopupComponent } from 'common-lib';
 export class WritebackCommandListComponent implements OnInit {
   public file: any;
   public loading = false;
-  public displayedColumns = ['Target Type', 'Command', 'Description', 'Parameter Count']
+  public displayedColumns = ['Target Type', 'Command', 'Description', 'Parameter Count'];
   public dataSource: any = {};
 
-  constructor(private intercom: IntercomService, private dialog: MatDialog, private fileParser: FileParserService) {}
+  constructor(
+    private intercom: IntercomService,
+    private dialog: MatDialog,
+    private fileParser: FileParserService,
+    private deviceTypeController: DeviceTypeControllerService
+  ) {}
 
 
   ngOnInit(): void {
@@ -21,18 +27,18 @@ export class WritebackCommandListComponent implements OnInit {
     this.intercom.setSelectedModule('device-mgmt');
   }
 
-  process(data){
+  process(data) {
     const z = [];
     data.forEach(d => {
       const x = {
         'Target Type': d.target_type,
-        'Command': d.command,
-        'Description': d.description,
+        Command: d.command,
+        Description: d.description,
         'Parameter Count': d.parameter_count,
       };
-      z.push(x)
+      z.push(x);
     });
-    return z
+    return z;
   }
 
   onUploadClicked() {
@@ -40,7 +46,7 @@ export class WritebackCommandListComponent implements OnInit {
     inp.click();
     inp.onchange = (event) => {
       this.file = null;
-      var fileList = inp['files'];
+      let fileList = inp['files'];
       this.file = fileList[0];
       if (this.file) {
         const dialogRef = this.dialog.open(PopupComponent, {
@@ -55,17 +61,25 @@ export class WritebackCommandListComponent implements OnInit {
         this.fileParser
           .parseFileData(fileList)
           .subscribe(arg => {
-            console.log("Arg: ", arg);
+            console.log('Arg: ', arg);
             // this.dataSource = arg['OpSoftwareManifestCollection'];
             this.dataSource = this.process(arg);
-            console.log("s: ", this.dataSource);
+            console.log('s: ', this.dataSource);
             setTimeout(() => {
-              this.loading = false
-              dialogRef.close()              
+              this.loading = false;
+              dialogRef.close()
             }, 1000);
           });
       }
-    }
+    };
+  }
+
+  public uploadWritebackFile() {
+    this.deviceTypeController
+      .mapWriteBackCommandsToDeviceTypeUsingPOST(12, [])
+      .subscribe(d => {
+        console.log(d);
+      });
   }
 
 }

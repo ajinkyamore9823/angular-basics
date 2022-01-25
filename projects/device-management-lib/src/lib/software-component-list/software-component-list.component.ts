@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { IntercomService, FileParserService, PopupComponent } from 'common-lib';
 import { animate, state, style, transition, trigger } from '@angular/animations';
+import { DeviceTypeControllerService } from 'api-lib';
 
 
 @Component({
@@ -14,7 +15,12 @@ export class SoftwareComponentListComponent implements OnInit {
   public loading = false;
   public dataSource: any = {};
 
-  constructor(private intercom: IntercomService, private dialog: MatDialog, private fileParser: FileParserService) {}
+  constructor(
+    private intercom: IntercomService,
+    private dialog: MatDialog,
+    private fileParser: FileParserService,
+    private deviceTypeService: DeviceTypeControllerService
+  ) {}
 
 
   ngOnInit(): void {
@@ -53,6 +59,10 @@ export class SoftwareComponentListComponent implements OnInit {
           });
       }
     }
+  }
+
+  public uploadSoftwareFile(){
+    // this.deviceTypeService.parseSoftwareManifestUsingPOST()
   }
 
 }

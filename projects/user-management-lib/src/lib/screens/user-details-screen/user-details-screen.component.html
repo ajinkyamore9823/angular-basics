@@ -1,5 +1,5 @@
 <div class="row" style="height: 100%;width: 100%;">
-    <div class="col-3" style="background-color: #222f37;">
+    <div class="col-3">
         <lib-user-list-sidebar></lib-user-list-sidebar>
     </div>
     <div class="col-9" style="position: relative;">
@@ -23,7 +23,8 @@
 
                             <!-- 1st cell -->
                             <div class="cell-lg">
-                                <div class="d-flex ccenter">
+                                <div class="d-flex ccenter" style="position:relative;top:20%">
+
                                     <div class="user-fab fab-lg">AB</div>
                                     <div>
                                         <label>User Name:</label>
@@ -40,7 +41,8 @@
                             <div
                                 style="flex: 1;display: flex;align-items: center;justify-content: center;flex-direction: column;">
                                 <div class="cell-wrapper">
-                                    <div class="row">
+                                    <div class="row" style="    position: relative;
+    top: 20%;">
                                         <div class="col-md-4" style="text-align: end;margin-top: 10px;"><img
                                                 style="height: 25px;width: 25px;"
                                                 src="../../../assets/img/tenant-icon.svg" alt="">
@@ -61,7 +63,8 @@
                                     </div> -->
                                 </div>
                                 <div class="cell-wrapper">
-                                    <div class="row">
+                                    <div class="row" style="    position: relative;
+    top: 20%;">
                                         <div class="col-md-4" style="text-align: end;margin-top: 10px;"><img
                                                 style="height: 25px;width: 25px;"
                                                 src="../../../assets/img/role-icon.svg" alt="">
@@ -82,7 +85,7 @@
                         <!-- 2nd row -->
                         <div style="display: flex;">
                             <div class="cell-wrapper">
-                                <div class="cell-i">
+                                <div class="cell-i" style="position: relative;left: 20%;">
                                     <img style="height: 25px;width: 25px;" src="../../../assets/img/email-icon.svg"
                                         alt="">
                                     <div>
@@ -97,7 +100,7 @@
                                         alt="">
                                     <div>
                                         <label>Phone:</label>
-                                        <h4>+1 7877229900</h4>
+                                        <h4>{{selectedUser?.phoneNo || "NA"}}</h4>
                                     </div>
                                 </div>
                             </div>
@@ -106,7 +109,7 @@
                         <!-- 3rd row -->
                         <div style="display: flex;">
                             <div class="cell-wrapper" style="border-bottom: none;">
-                                <div class="cell-i">
+                                <div class="cell-i" style="position: relative;left: 20%;">
                                     <img style="height: 25px;width: 25px;" src="../../../assets/img/setting-icon.svg"
                                         alt="">
                                     <div>
@@ -121,7 +124,7 @@
                                         src="../../../assets/img/date-of-creation-icon.svg" alt="">
                                     <div>
                                         <label>Date of Creation:</label>
-                                        <h4>05 Aug 2021</h4>
+                                        <h4>{{selectedUser?.createdOn | date: "dd MMM y" || "NA"}}</h4>
                                     </div>
                                 </div>
                             </div>

@@ -3,13 +3,11 @@
     <!-- New User Button -->
     <div class="new-user-wrapper">
         <button [routerLink]="createNewBtnRouterLink" mat-raised-button color="primary"><span
-                style="font-family: 'Futura Medium';font-size: 16px;">{{createNewBtnText | uppercase}}</span></button>
+                style="font-family: 'Futura Medium';">{{createNewBtnText | uppercase}}</span></button>
     </div>
 
     <!-- Search Bar -->
-    <div class="search-wrapper mt-4" style="width: 90%;
-    position: relative;
-    left: 12px;">
+    <div class="search-wrapper mt-4" style="margin: 5%;" >
         <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel"
             (ngModelChange)="updateSearchModel($event)">
         <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">

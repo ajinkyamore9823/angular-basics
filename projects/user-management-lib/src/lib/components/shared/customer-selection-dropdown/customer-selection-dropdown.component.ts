@@ -52,6 +52,7 @@ export class CustomerSelectionDropdownComponent implements OnInit {
     });
       this.intercom.subscribeComponentState('lib-customer-selection-dropdown').subscribe((newState) => {
       this.componentState = newState;
+      console.log("componentState11",this.componentState)
     })
   }
 

@@ -1,14 +1,12 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { UserResourceService } from 'api-lib';
 import { GenericListSidebarComponent, IntercomService } from 'common-lib';
-
 import { Utility } from '../utility';
-
 
 @Component({
   selector: 'lib-user-list-sidebar',
   templateUrl: '../../../../common-lib/src/lib/generics/generic-list-sidebar/generic-list-sidebar.component.html',
-  styleUrls: ['./user-list-sidebar.component.scss']
+  styleUrls: ['../../../../common-lib/src/lib/generics/generic-list-sidebar/generic-list-sidebar.component.scss', ]
 })
 export class UserListSidebarComponent extends GenericListSidebarComponent implements OnInit {
 
@@ -25,10 +23,12 @@ export class UserListSidebarComponent extends GenericListSidebarComponent implem
       if (d) {
         this.r.usersWithCustomerIdUsingGET(d.customerId).subscribe((c: any) => {
           console.log(c)
-          const userListPage = { content: c, totalElements: c.length };
+          const userListPage = {
+            content: c,
+            totalElements: c.length
+          };
           if (userListPage.totalElements > 0) {
             this.allContents = userListPage.content.sort((a, b) => {
-
               if (a.firstName.toLowerCase() < b.firstName.toLowerCase()) { return -1; }
               if (a.firstName.toLowerCase() > b.firstName.toLowerCase()) { return 1; }
               return 0;
@@ -48,6 +48,7 @@ export class UserListSidebarComponent extends GenericListSidebarComponent implem
       }
     });
   }
+
   //method overridding
   selectSidebarItem(user) {
     console.log('this is invoked on select user')
