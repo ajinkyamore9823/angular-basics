@@ -213,7 +213,8 @@
               "node_modules/bootstrap/dist/css/bootstrap.min.css",
               "node_modules/datatables.net-dt/css/jquery.dataTables.min.css",
               "node_modules/datatables.net-responsive-dt/css/responsive.dataTables.css",
-              "projects/CubicDMSPortal/src/assets/dist/tavo-calendar.css"
+              "projects/CubicDMSPortal/src/assets/dist/tavo-calendar.css",
+              "node_modules/jsoneditor/dist/jsoneditor.css"
             ],
             "scripts": [
               "node_modules/jquery/dist/jquery.js",

@@ -23,6 +23,7 @@ export class ApplicationInterceptor implements HttpInterceptor {
     const forgetUrlPart = 'profile/resetpassword';
     const verifyOtpUrlPart = 'profile/verify-otp';
     const updatePasswordUrlPart = 'profile/update-password';
+    const fileUploadToAzureUrlPart = 'blob.core.windows.net';
     // const logoutUrlPart = 'profile/users/logoutCurrent';
 
     // check to see if there's internet
@@ -41,7 +42,7 @@ export class ApplicationInterceptor implements HttpInterceptor {
       });
       // set authorization (id-token) in header only for urls pointing to aws domain.
       // if (req.url.includes(environment.baseUrl) && !req.url.includes(loginUrlPart) && !req.url.includes(forgetUrlPart)) {
-      if (!req.url.includes(loginUrlPart) && !req.url.includes(verifyOtpUrlPart) && !req.url.includes(forgetUrlPart) && !req.url.includes(updatePasswordUrlPart)) {
+      if (!req.url.includes(fileUploadToAzureUrlPart) && !req.url.includes(loginUrlPart) && !req.url.includes(verifyOtpUrlPart) && !req.url.includes(forgetUrlPart) && !req.url.includes(updatePasswordUrlPart)) {
 
         const accessToken = this.authService.authTokens.accessToken;
         return next.handle(request.clone(

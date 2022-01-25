@@ -1,7 +1,7 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { DeviceTypeControllerService, DeviceTypeResponseDTO, PageOfUserDTO, UserResourceService } from 'api-lib';
 import { GenericListSidebarComponent } from '../components/generics/generic-list-sidebar/generic-list-sidebar.component';
-import { IntercomService } from '../services/intercom.service';
+import { IntercomService } from 'common-lib';
 import { Utility } from '../utility';
 
 export interface DeviceType {
@@ -50,13 +50,13 @@ export class DeviceListSidebarComponent extends GenericListSidebarComponent impl
   selectSidebarItem(device) {
     console.log('this is invoked on select device', device);
     if (device.deviceTypeId) {
-      // this.r.getUserDetailsByIdUsingGET(user.userId).subscribe((userDetails: any) => {
+
       this.deviceTypeController.getDeviceTypeByIdUsingGET(device.deviceTypeId).subscribe((resp) => {
-        this.intercom.setSelectedDevice(resp);
+        this.intercom.publish('selectedDevice', resp);
         console.log('next', resp);
-     });
+      });
     } else {
-      this.intercom.setSelectedDevice(device);
+      this.intercom.publish('selectedDevice', device);
     }
   }
 

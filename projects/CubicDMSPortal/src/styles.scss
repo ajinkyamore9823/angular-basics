@@ -49,3 +49,30 @@ body {
   @extend .vcenter;
   @extend .hcenter;
 }
+
+
+
+.jsoneditor {
+    color: #1a1a1a;
+    border: thin solid #596067 !important;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    padding: 0;
+    line-height: 100%;
+}
+.jsoneditor-menu {
+    width: 100%;
+    height: 35px;
+    padding: 2px;
+    margin: 0;
+    box-sizing: border-box;
+    color: #ffffff;
+    background-color: #252f38 !important;
+    border-bottom: 1px solid #596067 !important;
+}
+
+.ngx-org-border {
+    border: 1px dashed #979797 !important;
+}

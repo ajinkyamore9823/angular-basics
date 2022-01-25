@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import {  ErrorHandlingService } from 'common-lib';
-import { IntercomService } from '../../services/intercom.service';
+import { ErrorHandlingService } from 'common-lib';
+import { IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
 
 @Component({
@@ -16,11 +16,11 @@ export class NewDeviceScreenComponent implements OnInit {
   constructor(private intercom: IntercomService,
     public errorHandlingService: ErrorHandlingService, private router: Router) { }
 
-    saveDevice() { 
-      this.intercom.publish('toaster', { title: 'New Device is created' })
-      setTimeout(() => {
-        this.router.navigateByUrl('/screens/device-mgmt/device-type')
-      }, 1000);
+  saveDevice() {
+    this.intercom.publish('toaster', { title: 'New Device is created' })
+    setTimeout(() => {
+      this.router.navigateByUrl('/screens/device-mgmt/device-type')
+    }, 1000);
   }
 
   ngOnInit(): void {

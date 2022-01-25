@@ -11,12 +11,14 @@
  */
 /* tslint:disable:no-unused-variable member-ordering */
 
-import { Inject, Injectable, Optional }                      from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams,
-         HttpResponse, HttpEvent }                           from '@angular/common/http';
-import { CustomHttpUrlEncodingCodec }                        from '../encoder';
+import { Inject, Injectable, Optional } from '@angular/core';
+import {
+    HttpClient, HttpHeaders, HttpParams,
+    HttpResponse, HttpEvent
+} from '@angular/common/http';
+import { CustomHttpUrlEncodingCodec } from '../encoder';
 
-import { Observable }                                        from 'rxjs';
+import { Observable } from 'rxjs';
 
 import { AddHardwareComponentsToDeviceDTO } from '../model/addHardwareComponentsToDeviceDTO';
 import { CreateCustomerCnMappingDTO } from '../model/createCustomerCnMappingDTO';
@@ -30,18 +32,18 @@ import { TblDevice } from '../model/tblDevice';
 import { TblDeviceHwComponent } from '../model/tblDeviceHwComponent';
 import { UnmapCnCustomerMappingDTO } from '../model/unmapCnCustomerMappingDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
+import { Configuration } from '../configuration';
 
 
 @Injectable()
 export class DeviceControllerService {
 
-    protected basePath = 'https://52.172.229.43:8080/services/device-management';
+    protected basePath = 'http://52.172.229.43:8080/services/device-management';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
         if (basePath) {
             this.basePath = basePath;
         }
@@ -77,7 +79,7 @@ export class DeviceControllerService {
     public addCACertificateMappingForCustomerUsingPOST(customerCnMappingDto: CreateCustomerCnMappingDTO, id: number, observe?: 'body', reportProgress?: boolean): Observable<CustomerCnMappingDTO>;
     public addCACertificateMappingForCustomerUsingPOST(customerCnMappingDto: CreateCustomerCnMappingDTO, id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<CustomerCnMappingDTO>>;
     public addCACertificateMappingForCustomerUsingPOST(customerCnMappingDto: CreateCustomerCnMappingDTO, id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<CustomerCnMappingDTO>>;
-    public addCACertificateMappingForCustomerUsingPOST(customerCnMappingDto: CreateCustomerCnMappingDTO, id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public addCACertificateMappingForCustomerUsingPOST(customerCnMappingDto: CreateCustomerCnMappingDTO, id: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (customerCnMappingDto === null || customerCnMappingDto === undefined) {
             throw new Error('Required parameter customerCnMappingDto was null or undefined when calling addCACertificateMappingForCustomerUsingPOST.');
@@ -128,7 +130,7 @@ export class DeviceControllerService {
     public addHardwareComponetsUsingPOST(addHardwareComponentsToDeviceDTO: AddHardwareComponentsToDeviceDTO, observe?: 'body', reportProgress?: boolean): Observable<Array<TblDeviceHwComponent>>;
     public addHardwareComponetsUsingPOST(addHardwareComponentsToDeviceDTO: AddHardwareComponentsToDeviceDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<TblDeviceHwComponent>>>;
     public addHardwareComponetsUsingPOST(addHardwareComponentsToDeviceDTO: AddHardwareComponentsToDeviceDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<TblDeviceHwComponent>>>;
-    public addHardwareComponetsUsingPOST(addHardwareComponentsToDeviceDTO: AddHardwareComponentsToDeviceDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public addHardwareComponetsUsingPOST(addHardwareComponentsToDeviceDTO: AddHardwareComponentsToDeviceDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (addHardwareComponentsToDeviceDTO === null || addHardwareComponentsToDeviceDTO === undefined) {
             throw new Error('Required parameter addHardwareComponentsToDeviceDTO was null or undefined when calling addHardwareComponetsUsingPOST.');
@@ -177,12 +179,12 @@ export class DeviceControllerService {
     public getAllCustomersSummaryUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfCustomerSummaryInfoDTO>;
     public getAllCustomersSummaryUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfCustomerSummaryInfoDTO>>;
     public getAllCustomersSummaryUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfCustomerSummaryInfoDTO>>;
-    public getAllCustomersSummaryUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getAllCustomersSummaryUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
 
 
 
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
         if (page !== undefined && page !== null) {
             queryParameters = queryParameters.set('page', <any>page);
         }
@@ -231,7 +233,7 @@ export class DeviceControllerService {
     public getCACertificateMappingForCustomerUsingGET(id: number, observe?: 'body', reportProgress?: boolean): Observable<Array<CustomerCnMappingDTO>>;
     public getCACertificateMappingForCustomerUsingGET(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<CustomerCnMappingDTO>>>;
     public getCACertificateMappingForCustomerUsingGET(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<CustomerCnMappingDTO>>>;
-    public getCACertificateMappingForCustomerUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getCACertificateMappingForCustomerUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling getCACertificateMappingForCustomerUsingGET.');
@@ -272,7 +274,7 @@ export class DeviceControllerService {
     public getCustomerSummaryByIdUsingGET(id: number, observe?: 'body', reportProgress?: boolean): Observable<CustomerSummaryInfoDTO>;
     public getCustomerSummaryByIdUsingGET(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<CustomerSummaryInfoDTO>>;
     public getCustomerSummaryByIdUsingGET(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<CustomerSummaryInfoDTO>>;
-    public getCustomerSummaryByIdUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getCustomerSummaryByIdUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling getCustomerSummaryByIdUsingGET.');
@@ -313,7 +315,7 @@ export class DeviceControllerService {
     public getDeviceByIdUsingGET(deviceId: number, observe?: 'body', reportProgress?: boolean): Observable<DeviceResponseDTO>;
     public getDeviceByIdUsingGET(deviceId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<DeviceResponseDTO>>;
     public getDeviceByIdUsingGET(deviceId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<DeviceResponseDTO>>;
-    public getDeviceByIdUsingGET(deviceId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getDeviceByIdUsingGET(deviceId: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (deviceId === null || deviceId === undefined) {
             throw new Error('Required parameter deviceId was null or undefined when calling getDeviceByIdUsingGET.');
@@ -356,12 +358,12 @@ export class DeviceControllerService {
     public getDeviceListUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<Array<DeviceResponseDTO>>;
     public getDeviceListUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<DeviceResponseDTO>>>;
     public getDeviceListUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<DeviceResponseDTO>>>;
-    public getDeviceListUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getDeviceListUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
 
 
 
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
         if (page !== undefined && page !== null) {
             queryParameters = queryParameters.set('page', <any>page);
         }
@@ -411,7 +413,7 @@ export class DeviceControllerService {
     public getDeviceTwinReportedPropertiesUsingGET(id: number, propertyName: string, observe?: 'body', reportProgress?: boolean): Observable<any>;
     public getDeviceTwinReportedPropertiesUsingGET(id: number, propertyName: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
     public getDeviceTwinReportedPropertiesUsingGET(id: number, propertyName: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
-    public getDeviceTwinReportedPropertiesUsingGET(id: number, propertyName: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getDeviceTwinReportedPropertiesUsingGET(id: number, propertyName: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling getDeviceTwinReportedPropertiesUsingGET.');
@@ -456,7 +458,7 @@ export class DeviceControllerService {
     public getSpecifiedListOfCustomersUsingPOST(customerIds: Array<number>, observe?: 'body', reportProgress?: boolean): Observable<Array<CustomerSummaryInfoDTO>>;
     public getSpecifiedListOfCustomersUsingPOST(customerIds: Array<number>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<CustomerSummaryInfoDTO>>>;
     public getSpecifiedListOfCustomersUsingPOST(customerIds: Array<number>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<CustomerSummaryInfoDTO>>>;
-    public getSpecifiedListOfCustomersUsingPOST(customerIds: Array<number>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getSpecifiedListOfCustomersUsingPOST(customerIds: Array<number>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (customerIds === null || customerIds === undefined) {
             throw new Error('Required parameter customerIds was null or undefined when calling getSpecifiedListOfCustomersUsingPOST.');
@@ -503,7 +505,7 @@ export class DeviceControllerService {
     public initializeDeviceUsingPOST(deviceInitializeDTO: DeviceInitializeDTO, observe?: 'body', reportProgress?: boolean): Observable<TblDevice>;
     public initializeDeviceUsingPOST(deviceInitializeDTO: DeviceInitializeDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblDevice>>;
     public initializeDeviceUsingPOST(deviceInitializeDTO: DeviceInitializeDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblDevice>>;
-    public initializeDeviceUsingPOST(deviceInitializeDTO: DeviceInitializeDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public initializeDeviceUsingPOST(deviceInitializeDTO: DeviceInitializeDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (deviceInitializeDTO === null || deviceInitializeDTO === undefined) {
             throw new Error('Required parameter deviceInitializeDTO was null or undefined when calling initializeDeviceUsingPOST.');
@@ -550,7 +552,7 @@ export class DeviceControllerService {
     public registerDeviceUsingPOST(device: RegisterDTO, observe?: 'body', reportProgress?: boolean): Observable<TblDevice>;
     public registerDeviceUsingPOST(device: RegisterDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblDevice>>;
     public registerDeviceUsingPOST(device: RegisterDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblDevice>>;
-    public registerDeviceUsingPOST(device: RegisterDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public registerDeviceUsingPOST(device: RegisterDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (device === null || device === undefined) {
             throw new Error('Required parameter device was null or undefined when calling registerDeviceUsingPOST.');
@@ -598,7 +600,7 @@ export class DeviceControllerService {
     public removeCACertificateMappingForCustomerUsingPOST(id: number, unMapDto: UnmapCnCustomerMappingDTO, observe?: 'body', reportProgress?: boolean): Observable<CustomerCnMappingDTO>;
     public removeCACertificateMappingForCustomerUsingPOST(id: number, unMapDto: UnmapCnCustomerMappingDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<CustomerCnMappingDTO>>;
     public removeCACertificateMappingForCustomerUsingPOST(id: number, unMapDto: UnmapCnCustomerMappingDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<CustomerCnMappingDTO>>;
-    public removeCACertificateMappingForCustomerUsingPOST(id: number, unMapDto: UnmapCnCustomerMappingDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public removeCACertificateMappingForCustomerUsingPOST(id: number, unMapDto: UnmapCnCustomerMappingDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling removeCACertificateMappingForCustomerUsingPOST.');
@@ -651,7 +653,7 @@ export class DeviceControllerService {
     public updateDeviceTwinPropertiesUsingPOST(id: number, jsonData: any, propertyName: string, observe?: 'body', reportProgress?: boolean): Observable<boolean>;
     public updateDeviceTwinPropertiesUsingPOST(id: number, jsonData: any, propertyName: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<boolean>>;
     public updateDeviceTwinPropertiesUsingPOST(id: number, jsonData: any, propertyName: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<boolean>>;
-    public updateDeviceTwinPropertiesUsingPOST(id: number, jsonData: any, propertyName: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public updateDeviceTwinPropertiesUsingPOST(id: number, jsonData: any, propertyName: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling updateDeviceTwinPropertiesUsingPOST.');
@@ -706,7 +708,7 @@ export class DeviceControllerService {
     public updateDeviceUsingPOST(device: RegisterDTO, observe?: 'body', reportProgress?: boolean): Observable<TblDevice>;
     public updateDeviceUsingPOST(device: RegisterDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblDevice>>;
     public updateDeviceUsingPOST(device: RegisterDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblDevice>>;
-    public updateDeviceUsingPOST(device: RegisterDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public updateDeviceUsingPOST(device: RegisterDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (device === null || device === undefined) {
             throw new Error('Required parameter device was null or undefined when calling updateDeviceUsingPOST.');

@@ -29,7 +29,7 @@ import { Configuration } from '../configuration';
 @Injectable()
 export class UserAssetPermissionResourceService {
 
-    protected basePath = 'https://52.172.229.43:8080/services/profileservice';
+    protected basePath = 'http://52.172.229.43:8080/services/profileservice';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 

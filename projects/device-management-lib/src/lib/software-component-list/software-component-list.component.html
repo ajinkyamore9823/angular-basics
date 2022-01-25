@@ -11,7 +11,7 @@
           <div style="font-family: 'Futura Medium';">CANCEL</div>
         </div>
         <div style="padding: 1em;"></div>
-        <div style="display: flex;align-items: center;z-index: 1000;">
+        <div (click)="uploadSoftwareFile()" style="display: flex;align-items: center;z-index: 1000;">
           <div class="user-icon-wrapper" style="color: #202E38;">
             <mat-icon>done</mat-icon>
           </div>
@@ -26,10 +26,10 @@
         <div class="ribbon-wrapper" style="background-color: rgba(97,151,187,0.5); padding: 0;">
           <div style="display: flex;">
             <span class="p-3" style="border-right: 1px solid #979797;padding-right: 8em !important;">
-              Device Type Name
+              {{device?.deviceTypeName}}
             </span>
             <span class="p-3">
-              Device ID: 787-8780
+              Device ID: {{device?.deviceTypeId}}
             </span>
           </div>
         </div>
