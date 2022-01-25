@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { DeviceTypeControllerService, DeviceTypeRequestDTO } from 'api-lib';
+import { DeviceTypeControllerService, DeviceTypeRequestDTO, HardwareManifestJson, WriteBackCommandsDTO } from 'api-lib';
 
 @Injectable({
   providedIn: 'root'
@@ -31,4 +31,49 @@ export class DeviceManagementLibService {
       return deviceTypeResponseDTO;
     });
   }
+
+  //To upload hardware components --> mapHardwareComponentsToDeviceTypeUsingPOST
+  //To upload writeback commands --> mapWriteBackCommandsToDeviceTypeUsingPOST
+  //To get hardware components --> getHardwareComponentsForDeviceTypeUsingGET
+  //To get writeback commands --> getWbCommandsForDeviceTypeUsingGET
+  
+  // Please update the below method appropriately for your need
+
+  //Request : deviceTypeId: number, hardwareComponents: Array<HardwareManifestJson>
+  saveHardwareComponentsToDeviceTypeByID(deviceTypeId: number, hardwareComponents: Array<HardwareManifestJson>) {
+    // write a business logic
+    // let hardwareComponents:  Array<HardwareManifestJson> | any;
+    // hardwareComponents = {
+
+    // }
+
+    this.deviceTypeController.mapHardwareComponentsToDeviceTypeUsingPOST(hardwareComponents, deviceTypeId).subscribe((resp) => {
+      return resp;
+    });
+  }
+
+  //Request : id: number, writeBackCommand: Array<WriteBackCommandsDTO>
+  saveWriteBackCommandsToDeviceTypeByID(deviceTypeId: number, writeBackCommand: Array<WriteBackCommandsDTO>) {
+    // write a business logic
+    this.deviceTypeController.mapWriteBackCommandsToDeviceTypeUsingPOST(deviceTypeId, writeBackCommand).subscribe((resp) => {
+      return resp;
+    });
+  }  
+
+  //Response : Array<WriteBackCommandsResponseDTO>
+  getDeviceTypeWBCommandsByID(deviceTypeId: number) {
+    this.deviceTypeController.getWbCommandsForDeviceTypeUsingGET(deviceTypeId).subscribe((resp) => {
+      // write a business logic
+      return resp;
+    });
+  }
+
+  // Response : Array<HardwareManifestComponentResponseDTO>
+  getDeviceTypeHardwareComponentsByID(deviceTypeId: number) {
+    this.deviceTypeController.getHardwareComponentsForDeviceTypeUsingGET(deviceTypeId).subscribe((resp) => {
+      // write a business logic
+      return resp;
+    });
+  }
+
 }

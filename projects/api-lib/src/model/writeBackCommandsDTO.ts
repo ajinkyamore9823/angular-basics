@@ -14,7 +14,8 @@ import { WriteBackCommandsParameter } from './writeBackCommandsParameter';
 
 export interface WriteBackCommandsDTO { 
     command?: string;
+    customerId?: number;
     description?: string;
-    paramterCount?: number;
-    paramters?: Array<WriteBackCommandsParameter>;
+    parameterCount?: number;
+    parameters?: Array<WriteBackCommandsParameter>;
 }
