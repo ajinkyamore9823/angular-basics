@@ -14,6 +14,7 @@
 export interface CustomerCnMappingDTO { 
     cnName?: string;
     customerId?: number;
+    id?: number;
     isMapped?: boolean;
     location?: string;
     mappedBy?: string;

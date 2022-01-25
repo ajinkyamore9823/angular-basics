@@ -11,7 +11,7 @@
  */
 
 
-export interface CreateCustomerCnMappingDto { 
+export interface CreateCustomerCnMappingDTO { 
     cnName: string;
     location: string;
 }

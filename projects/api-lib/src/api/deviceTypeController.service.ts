@@ -18,9 +18,11 @@ import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
 import { Observable }                                        from 'rxjs';
 
+import { DeviceTypeRequestDTO } from '../model/deviceTypeRequestDTO';
 import { DeviceTypeResponseDTO } from '../model/deviceTypeResponseDTO';
 import { HardwareManifestJson } from '../model/hardwareManifestJson';
 import { SoftwareManifestComponents } from '../model/softwareManifestComponents';
+import { TblDeviceHwComponent } from '../model/tblDeviceHwComponent';
 import { TblDeviceType } from '../model/tblDeviceType';
 import { WriteBackCommandsDTO } from '../model/writeBackCommandsDTO';
 
@@ -31,11 +33,12 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class DeviceTypeControllerService {
 
-    protected basePath = 'https://localhost:8080/services/device-management';
+    protected basePath = 'https://52.172.229.43:8080/services/device-management';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
     constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+        
         if (basePath) {
             this.basePath = basePath;
         }
@@ -43,6 +46,7 @@ export class DeviceTypeControllerService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
+        this.basePath = 'http://52.172.229.43:8080/services/device-management';
     }
 
     /**
@@ -63,17 +67,17 @@ export class DeviceTypeControllerService {
     /**
      * createDeviceType
      * 
-     * @param deviceTypeName deviceTypeName
+     * @param deviceTypeRequestDTO deviceTypeRequestDTO
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public createDeviceTypeUsingPOST(deviceTypeName: string, observe?: 'body', reportProgress?: boolean): Observable<TblDeviceType>;
-    public createDeviceTypeUsingPOST(deviceTypeName: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblDeviceType>>;
-    public createDeviceTypeUsingPOST(deviceTypeName: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblDeviceType>>;
-    public createDeviceTypeUsingPOST(deviceTypeName: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public createDeviceTypeUsingPOST(deviceTypeRequestDTO: DeviceTypeRequestDTO, observe?: 'body', reportProgress?: boolean): Observable<TblDeviceType>;
+    public createDeviceTypeUsingPOST(deviceTypeRequestDTO: DeviceTypeRequestDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblDeviceType>>;
+    public createDeviceTypeUsingPOST(deviceTypeRequestDTO: DeviceTypeRequestDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblDeviceType>>;
+    public createDeviceTypeUsingPOST(deviceTypeRequestDTO: DeviceTypeRequestDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
-        if (deviceTypeName === null || deviceTypeName === undefined) {
-            throw new Error('Required parameter deviceTypeName was null or undefined when calling createDeviceTypeUsingPOST.');
+        if (deviceTypeRequestDTO === null || deviceTypeRequestDTO === undefined) {
+            throw new Error('Required parameter deviceTypeRequestDTO was null or undefined when calling createDeviceTypeUsingPOST.');
         }
 
         let headers = this.defaultHeaders;
@@ -97,7 +101,7 @@ export class DeviceTypeControllerService {
         }
 
         return this.httpClient.post<TblDeviceType>(`${this.basePath}/api/v1/device-types`,
-            deviceTypeName,
+            deviceTypeRequestDTO,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -173,7 +177,7 @@ export class DeviceTypeControllerService {
         // to determine the Content-Type header
         const consumes: string[] = [
         ];
-
+        // this.basePath = 'http://52.172.229.43:8080/services/device-management';
         return this.httpClient.get<Array<DeviceTypeResponseDTO>>(`${this.basePath}/api/v1/device-types`,
             {
                 withCredentials: this.configuration.withCredentials,
@@ -192,9 +196,9 @@ export class DeviceTypeControllerService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public mapHardwareComponentsToDeviceTypeUsingPOST(hardwareComponents: Array<HardwareManifestJson>, id: number, observe?: 'body', reportProgress?: boolean): Observable<Array<HardwareManifestJson>>;
-    public mapHardwareComponentsToDeviceTypeUsingPOST(hardwareComponents: Array<HardwareManifestJson>, id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<HardwareManifestJson>>>;
-    public mapHardwareComponentsToDeviceTypeUsingPOST(hardwareComponents: Array<HardwareManifestJson>, id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<HardwareManifestJson>>>;
+    public mapHardwareComponentsToDeviceTypeUsingPOST(hardwareComponents: Array<HardwareManifestJson>, id: number, observe?: 'body', reportProgress?: boolean): Observable<Array<TblDeviceHwComponent>>;
+    public mapHardwareComponentsToDeviceTypeUsingPOST(hardwareComponents: Array<HardwareManifestJson>, id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<TblDeviceHwComponent>>>;
+    public mapHardwareComponentsToDeviceTypeUsingPOST(hardwareComponents: Array<HardwareManifestJson>, id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<TblDeviceHwComponent>>>;
     public mapHardwareComponentsToDeviceTypeUsingPOST(hardwareComponents: Array<HardwareManifestJson>, id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (hardwareComponents === null || hardwareComponents === undefined) {
@@ -225,7 +229,7 @@ export class DeviceTypeControllerService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.post<Array<HardwareManifestJson>>(`${this.basePath}/api/v1/device-types/${encodeURIComponent(String(id))}/initial-config/hardware-manifest`,
+        return this.httpClient.post<Array<TblDeviceHwComponent>>(`${this.basePath}/api/v1/device-types/${encodeURIComponent(String(id))}/initial-config/hardware-manifest`,
             hardwareComponents,
             {
                 withCredentials: this.configuration.withCredentials,

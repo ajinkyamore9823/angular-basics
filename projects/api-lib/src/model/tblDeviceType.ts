@@ -9,6 +9,7 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
+import { JsonNode } from './jsonNode';
 import { Timestamp } from './timestamp';
 
 
@@ -18,6 +19,7 @@ export interface TblDeviceType {
     deviceType?: string;
     deviceTypeId?: number;
     deviceTypeName?: string;
+    initConfigStatus?: JsonNode;
     updatedAt?: Timestamp;
     updatedBy?: string;
 }

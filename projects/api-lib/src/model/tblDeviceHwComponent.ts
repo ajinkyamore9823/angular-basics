@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 import { TblDevice } from './tblDevice';
+import { TblDeviceType } from './tblDeviceType';
 import { Timestamp } from './timestamp';
 
 
@@ -17,11 +18,12 @@ export interface TblDeviceHwComponent {
     createdOn?: Timestamp;
     description?: string;
     hardwareId?: string;
+    hardwarePosition?: string;
     id?: number;
     isActive?: boolean;
     lastReportedOn?: Timestamp;
-    position?: string;
     serial?: string;
     tblDevice?: TblDevice;
+    tblDeviceType?: TblDeviceType;
     version?: string;
 }
