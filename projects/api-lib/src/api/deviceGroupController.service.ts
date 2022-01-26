@@ -47,6 +47,7 @@ export class DeviceGroupControllerService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
+        this.basePath = 'https://52.172.229.43:8080/services/device-management';
     }
 
     /**

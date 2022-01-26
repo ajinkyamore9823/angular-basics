@@ -35,7 +35,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class DeviceTypeControllerService {
 
-    protected basePath = 'https://52.172.229.43:8080/services/device-management';
+    protected basePath = 'https://dms-dev-api.azurefd.net/services/device-management';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -47,7 +47,7 @@ export class DeviceTypeControllerService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://52.172.229.43:8080/services/device-management';
+        this.basePath = 'https://dms-dev-api.azurefd.net/services/device-management';
     }
 
     /**

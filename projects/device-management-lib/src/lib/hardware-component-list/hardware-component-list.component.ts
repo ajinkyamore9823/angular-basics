@@ -1,6 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { FileParserService, IntercomService, PopupComponent } from 'common-lib';
+import { Router } from '@angular/router';
+import { DeviceTypeControllerService } from 'api-lib';
+import { FileParserService, PopupComponent } from 'common-lib';
+import { IntercomService } from '../services/intercom.service';
 
 @Component({
   selector: 'lib-hardware-component-list',
@@ -10,28 +13,44 @@ import { FileParserService, IntercomService, PopupComponent } from 'common-lib';
 export class HardwareComponentListComponent implements OnInit {
   public file: any;
   public loading = false;
-  public displayedColumns = ['Hardware ID', 'Description', 'Hardware Position', 'Version']
+  public displayedColumns = ['Hardware ID', 'Description', 'Hardware Position', 'Version'];
   public dataSource: any = {};
+  public data: any = null;
+  public device: any = null;
 
-  constructor(private intercom: IntercomService, private dialog: MatDialog, private fileParser: FileParserService) {}
+  constructor(
+    private intercom: IntercomService,
+    private dialog: MatDialog,
+    private fileParser: FileParserService,
+    private deviceTypeController: DeviceTypeControllerService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     this.intercom.publish('breadcrumb', 'Device Type Management >  Software Component List');
     this.intercom.setSelectedModule('device-mgmt');
+    this.intercom.getISub('selectedDevice').subscribe((selectedDeviceType) => {
+      console.log('D: ', selectedDeviceType);
+      if (selectedDeviceType) {
+        this.device = selectedDeviceType;
+      } else {
+        this.router.navigate(['/screens/device-mgmt/device-type']);
+      }
+    });
   }
 
-  process(data){
+  process(data) {
     const z = [];
     data.forEach(d => {
       const x = {
         'Hardware ID': d.hardwareId,
-        'Description': d.description,
+        Description: d.description,
         'Hardware Position': d.hardwarePosition,
-        'Version': d.version
+        Version: d.version,
       };
-      z.push(x)
+      z.push(x);
     });
-    return z
+    return z;
   }
 
   onUploadClicked() {
@@ -39,7 +58,7 @@ export class HardwareComponentListComponent implements OnInit {
     inp.click();
     inp.onchange = (event) => {
       this.file = null;
-      var fileList = inp['files'];
+      const fileList = inp['files'];
       this.file = fileList[0];
       if (this.file) {
         const dialogRef = this.dialog.open(PopupComponent, {
@@ -54,16 +73,45 @@ export class HardwareComponentListComponent implements OnInit {
         this.fileParser
           .parseFileData(fileList)
           .subscribe(arg => {
-            console.log("Arg: ", arg);
-            // this.dataSource = arg['OpSoftwareManifestCollection'];
+            console.log('Arg: ', arg);
+            this.data = arg.hardwareManifest;
             this.dataSource = this.process(arg.hardwareManifest);
-            console.log("s: ", this.dataSource);
+            console.log('s: ', this.dataSource);
             setTimeout(() => {
-              this.loading = false
-              dialogRef.close()              
+              this.loading = false;
+              dialogRef.close();
             }, 1000);
           });
       }
+    };
+  }
+
+  public uploadHWFile() {
+    if (this.data) {
+      const z = [];
+      this.data.forEach(d => {
+        const t = {
+          description: d.description,
+          hardwareId: d.hardwareId,
+          hardwarePosition: d.hardwarePosition,
+          serial: d.serial,
+          version: d.version,
+        };
+        z.push(t);
+      });
+      console.log(z);
+      this.deviceTypeController.mapHardwareComponentsToDeviceTypeUsingPOST(z, this.device.deviceTypeId).subscribe(d => {
+        console.log(d);
+        const successPopup = this.dialog.open(PopupComponent, {
+          data: {
+            title: 'File Uploaded Succesfully',
+            description: `Your file is succesfully uploaded you can now see it on listing screen.`,
+          }
+        });
+        successPopup.afterClosed().subscribe(() => {
+          this.router.navigate(['/screens/device-mgmt/device-type']);
+        });
+      });
     }
   }
 

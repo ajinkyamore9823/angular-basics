@@ -12,8 +12,7 @@
 /* tslint:disable:no-unused-variable member-ordering */
 
 import { Inject, Injectable, Optional }                      from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams,
-         HttpResponse, HttpEvent }                           from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams, HttpResponse, HttpEvent }                           from '@angular/common/http';
 import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
 import { Observable }                                        from 'rxjs';
@@ -41,7 +40,11 @@ export class DeviceControllerService {
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(
+        protected httpClient: HttpClient,
+        @Optional()@Inject(BASE_PATH) basePath: string,
+        @Optional() configuration: Configuration
+    ) {
         if (basePath) {
             this.basePath = basePath;
         }
@@ -49,6 +52,7 @@ export class DeviceControllerService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
+        this.basePath = 'https://52.172.229.43:8080/services/device-management';
     }
 
     /**

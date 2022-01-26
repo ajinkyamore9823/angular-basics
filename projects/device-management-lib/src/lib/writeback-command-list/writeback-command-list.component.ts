@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { Router } from '@angular/router';
 import { DeviceTypeControllerService } from 'api-lib';
-import { FileParserService, IntercomService, PopupComponent } from 'common-lib';
+import { FileParserService, PopupComponent } from 'common-lib';
+import { IntercomService } from '../services/intercom.service';
 
 @Component({
   selector: 'lib-writeback-command-list',
@@ -13,18 +15,29 @@ export class WritebackCommandListComponent implements OnInit {
   public loading = false;
   public displayedColumns = ['Target Type', 'Command', 'Description', 'Parameter Count'];
   public dataSource: any = {};
+  public data: any = null;
+  public device: any = null;
 
   constructor(
     private intercom: IntercomService,
     private dialog: MatDialog,
     private fileParser: FileParserService,
-    private deviceTypeController: DeviceTypeControllerService
+    private deviceTypeController: DeviceTypeControllerService,
+    private router: Router
   ) {}
 
 
   ngOnInit(): void {
     this.intercom.publish('breadcrumb', 'Device Type Management >  Software Component List');
     this.intercom.setSelectedModule('device-mgmt');
+    this.intercom.getISub('selectedDevice').subscribe((selectedDeviceType) => {
+      console.log("D: ", selectedDeviceType);
+      if (selectedDeviceType){
+        this.device = selectedDeviceType;
+      } else {
+        this.router.navigate(['/screens/device-mgmt/device-type']);
+      }
+    });
   }
 
   process(data) {
@@ -46,13 +59,14 @@ export class WritebackCommandListComponent implements OnInit {
     inp.click();
     inp.onchange = (event) => {
       this.file = null;
-      let fileList = inp['files'];
+      const fileList = inp['files'];
       this.file = fileList[0];
       if (this.file) {
         const dialogRef = this.dialog.open(PopupComponent, {
           data: {
             title: 'Processing…',
-            description: 'The file is extracting please wait Do not cancel the action. Lorem ipsum dolor sit amet, Lorem ipsum dolor sit ame',
+            description: `The file is extracting please wait Do not cancel the action.
+                          Lorem ipsum dolor sit amet, Lorem ipsum dolor sit ame`,
             progressTitle: this.file.name,
             showLoading: true,
           }
@@ -62,24 +76,50 @@ export class WritebackCommandListComponent implements OnInit {
           .parseFileData(fileList)
           .subscribe(arg => {
             console.log('Arg: ', arg);
-            // this.dataSource = arg['OpSoftwareManifestCollection'];
+            this.data = arg;
             this.dataSource = this.process(arg);
             console.log('s: ', this.dataSource);
             setTimeout(() => {
               this.loading = false;
-              dialogRef.close()
+              dialogRef.close();
             }, 1000);
           });
       }
     };
   }
 
-  public uploadWritebackFile() {
-    this.deviceTypeController
-      .mapWriteBackCommandsToDeviceTypeUsingPOST(12, [])
-      .subscribe(d => {
-        console.log(d);
+  public uploadWriteBackCommandFile() {
+    if (this.data) {
+      const z = [];
+      this.data.forEach(d => {
+        const t = {
+          command: d.command,
+          customerId: this.device.deviceTypeId,
+          description: d.description,
+          parameterCount: d.parameter_count,
+          parameters: [
+            {
+              dataType: this.device.deviceType,
+              defaultValue: '',
+              name: this.device.deviceTypeName,
+            }
+          ],
+        };
+        z.push(t);
       });
+      this.deviceTypeController.mapWriteBackCommandsToDeviceTypeUsingPOST(this.device.deviceTypeId, z).subscribe(d => {
+        console.log(d);
+        const successPopup = this.dialog.open(PopupComponent, {
+          data: {
+            title: 'File Uploaded Succesfully',
+            description: `Your file is succesfully uploaded you can now see it on listing screen.`,
+          }
+        });
+        successPopup.afterClosed().subscribe(() => {
+          this.router.navigate(['/screens/device-mgmt/device-type']);
+        });
+      });
+    }
   }
 
 }

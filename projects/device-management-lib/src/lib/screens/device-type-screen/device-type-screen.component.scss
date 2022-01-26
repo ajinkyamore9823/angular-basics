@@ -24,6 +24,21 @@
   border-bottom: 1px solid #7B7B7B;
 }
 
+.oval-wrapper{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1em;
+  border-radius: 8px;
+  transition: 0.5s;
+  cursor: pointer;
+
+  &.oval-active {
+    background: rgba(97,151,187,.5);
+  }
+}
+
 .oval {
   height: 30px;
   width: 30px;
@@ -111,4 +126,12 @@
   border-radius: 8px;
   background-color: #252F38;
   box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.2);
+}
+
+::ng-deep thead{
+  border-bottom: 2px solid #15191C !important;
+}
+
+::ng-deep tr{
+  border-bottom: 1px solid #636465 !important;
 }

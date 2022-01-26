@@ -17,7 +17,6 @@ export interface DeviceType {
     '../../../../common-lib/src/lib/generics/generic-list-sidebar/generic-list-sidebar.component.scss'
     ]
 })
-
 export class DeviceListSidebarComponent extends GenericListSidebarComponent implements OnInit {
   private deviceTypeList: Array<DeviceTypeResponseDTO> | any;
   constructor(private intercom: IntercomService, private deviceTypeController: DeviceTypeControllerService) {
