@@ -59,7 +59,7 @@ export class DeviceTypeScreenComponent implements OnInit {
     data.forEach(d => {
         const x = {
           'Hardware Id': d.hardwareId,
-          Description: d.command,
+          Description: d.description,
           'Hardware Position': d.hardwarePosition,
           Version: d.version
         };

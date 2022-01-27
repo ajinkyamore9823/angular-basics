@@ -77,7 +77,7 @@
     </div>
 
     <ng-template #onData>
-      <table mat-table #table id="parentTable" [dataSource]="data" class="w-100 mt-5 mat-elevation-z8" style="margin: 2em 0;max-height: 500px;">
+      <table mat-table #table id="parentTable" [dataSource]="data" class="w-100 mt-5 mat-elevation-z8" style="margin: 2em 0;max-height: 500px;background-color: #252F38;">
 
         <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
           <th mat-header-cell *matHeaderCellDef>{{ column }} </th>
@@ -117,6 +117,6 @@
 
     </ng-template>
 
-  </div>
+  <!-- </div>
     <div id="jsoneditor" style="width: 600px; height: 400px;"></div>
-  </div>
+  </div> -->
