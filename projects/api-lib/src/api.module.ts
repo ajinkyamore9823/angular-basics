@@ -25,6 +25,17 @@ import { PackageVersionRuleResourceService } from './api/packageVersionRuleResou
 import { TagMasterResourceService } from './api/tagMasterResource.service';
 import { VehiclePackageResourceService } from './api/vehiclePackageResource.service';
 
+import { ResetFaultResourceService } from './api/resetFaultResource.service';
+import { TblActionMasterResourceService } from './api/tblActionMasterResource.service';
+import { TblActionResourceService } from './api/tblActionResource.service';
+import { TblActionStatusHistoryResourceService } from './api/tblActionStatusHistoryResource.service';
+import { TblFaultMasterResourceService } from './api/tblFaultMasterResource.service';
+import { TblFaultResourceService } from './api/tblFaultResource.service';
+import { TblParamCustomThresholdResourceService } from './api/tblParamCustomThresholdResource.service';
+import { TblParameterMasterResourceService } from './api/tblParameterMasterResource.service';
+import { TblParameterResourceService } from './api/tblParameterResource.service';
+import { TblStatusMasterResourceService } from './api/tblStatusMasterResource.service';
+
 @NgModule({
   imports:      [],
   declarations: [],
@@ -49,7 +60,17 @@ import { VehiclePackageResourceService } from './api/vehiclePackageResource.serv
     PackageVersionResourceService,
     PackageVersionRuleResourceService,
     TagMasterResourceService,
-    VehiclePackageResourceService ]
+    VehiclePackageResourceService,
+	ResetFaultResourceService,
+    TblActionMasterResourceService,
+    TblActionResourceService,
+    TblActionStatusHistoryResourceService,
+    TblFaultMasterResourceService,
+    TblFaultResourceService,
+    TblParamCustomThresholdResourceService,
+    TblParameterMasterResourceService,
+    TblParameterResourceService,
+    TblStatusMasterResourceService ]
 })
 export class ApiModule {
     public static forRoot(configurationFactory: () => Configuration): ModuleWithProviders<ApiModule> {

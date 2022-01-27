@@ -1,6 +1,6 @@
 /**
- * device management API
- * device management API documentation
+ * healthmonitoring API
+ * healthmonitoring API documentation
  *
  * OpenAPI spec version: 0.0.1
  * 

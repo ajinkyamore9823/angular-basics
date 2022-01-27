@@ -10,14 +10,13 @@
  * Do not edit the class manually.
  */
 import { FaultResponseDto } from './faultResponseDto';
-import { Timestamp } from './timestamp';
 
 
 export interface AssetFaultDto { 
     assetId?: number;
     capacity?: number;
     chassisNo?: string;
-    createdAt?: Timestamp;
+    createdAt?: string;
     createdBy?: string;
     engineNo?: string;
     faultCount?: number;
@@ -28,12 +27,12 @@ export interface AssetFaultDto {
     model?: string;
     noOfAxle?: number;
     odoOnboarding?: number;
-    onboardingDate?: Timestamp;
-    registrationDate?: Timestamp;
+    onboardingDate?: string;
+    registrationDate?: string;
     registrationNo?: string;
     seats?: number;
     type?: string;
-    updatedAt?: Timestamp;
+    updatedAt?: string;
     updatedBy?: string;
     vin?: string;
     year?: number;
