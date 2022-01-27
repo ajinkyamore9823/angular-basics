@@ -2,9 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { IntercomService, FileParserService, PopupComponent } from 'common-lib';
 import { animate, state, style, transition, trigger } from '@angular/animations';
-import { DeviceTypeControllerService } from 'api-lib';
+import { DeviceTypeControllerService, FileUploadRequestResourceService } from 'api-lib';
+import { Router } from '@angular/router';
 
-
+import { HttpClient } from '@angular/common/http';
 @Component({
   selector: 'lib-software-component-list',
   templateUrl: './software-component-list.component.html',
@@ -14,18 +15,28 @@ export class SoftwareComponentListComponent implements OnInit {
   public file: any;
   public loading = false;
   public dataSource: any = {};
-
+  device: any
   constructor(
     private intercom: IntercomService,
+    private router: Router,
     private dialog: MatDialog,
     private fileParser: FileParserService,
-    private deviceTypeService: DeviceTypeControllerService
-  ) {}
+    private deviceTypeService: DeviceTypeControllerService,
+    private fileUploadResource: FileUploadRequestResourceService,
+    private httpClient: HttpClient
+  ) { }
 
 
   ngOnInit(): void {
     this.intercom.publish('breadcrumb', 'Device Type Management >  Software Component List');
     this.intercom.setSelectedModule('device-mgmt');
+    this.intercom.getISub('selectedDevice').subscribe((selectedDeviceType) => {
+      console.log("SELECT", selectedDeviceType);
+      this.device = selectedDeviceType;
+      if (!this.device) {
+        this.router.navigateByUrl('/screens/device-mgmt/device-type')
+      }
+    });
   }
 
   onUploadClicked() {
@@ -35,6 +46,7 @@ export class SoftwareComponentListComponent implements OnInit {
       this.file = null;
       var fileList = inp['files'];
       this.file = fileList[0];
+
       if (this.file) {
         const dialogRef = this.dialog.open(PopupComponent, {
           data: {
@@ -54,15 +66,55 @@ export class SoftwareComponentListComponent implements OnInit {
             this.dataSource = arg;
             setTimeout(() => {
               this.loading = false
-              dialogRef.close()              
+              dialogRef.close()
             }, 1000);
           });
       }
     }
   }
 
-  public uploadSoftwareFile(){
-    // this.deviceTypeService.parseSoftwareManifestUsingPOST()
+  public uploadSoftwareFile() {
+    console.log(this.file)
+    const uploadReq = {
+      "blobPath": this.device.deviceTypeName,
+      "createdOn": new Date(),
+
+      "fileSize": this.file.size,
+      "fileType": "SW_BUNDLE_FILE",
+      "filename": this.file.name,
+      "signingAgent": "CLIENT_SIGNED"
+    }
+
+    this.fileUploadResource.createFlUpldReqUsingPOST(uploadReq as any).subscribe((x: any) => {
+      console.log(x)
+      const url = x.fileStorageUrl + '?' + x.uploadSecurityData
+      const formData: FormData = new FormData();
+
+      formData.append('file', this.file);
+
+      this.httpClient.put(url, this.file, {
+        headers: {
+          "x-ms-blob-type": "BlockBlob",
+          "x-ms-version": "2021-02-12"
+        }
+      }).subscribe(
+        data => {
+          console.log(data);
+          const payload = {
+            "applyCampaign": false,
+            "fileUploadRequestUuid": x.uuid,
+            "jobType": "SW_BUNDLE_PARSER",
+            "version": 1
+          }
+          this.fileUploadResource.createBackendJobEntryUsingPOST(payload as any, this.device.deviceTypeId).subscribe((d => {
+            alert('All done')
+          }))
+        },
+        error => {
+          console.log(error);
+        }
+      );
+    })
   }
 
 }

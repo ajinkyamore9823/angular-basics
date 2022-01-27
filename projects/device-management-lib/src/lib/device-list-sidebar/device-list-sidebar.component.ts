@@ -53,13 +53,13 @@ export class DeviceListSidebarComponent extends GenericListSidebarComponent impl
   selectSidebarItem(device) {
     console.log('this is invoked on select device', device);
     if (device.deviceTypeId) {
-      // this.r.getUserDetailsByIdUsingGET(user.userId).subscribe((userDetails: any) => {
+
       this.deviceTypeController.getDeviceTypeByIdUsingGET(device.deviceTypeId).subscribe((resp) => {
-        this.intercom.setSelectedDevice(resp);
+        this.intercom.publish('selectedDevice', resp);
         console.log('next', resp);
-     });
+      });
     } else {
-      this.intercom.setSelectedDevice(device);
+      this.intercom.publish('selectedDevice', device);
     }
 
     if (this.filteredContents) {

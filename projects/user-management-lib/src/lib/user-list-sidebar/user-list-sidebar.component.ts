@@ -6,7 +6,7 @@ import { Utility } from '../utility';
 @Component({
   selector: 'lib-user-list-sidebar',
   templateUrl: '../../../../common-lib/src/lib/generics/generic-list-sidebar/generic-list-sidebar.component.html',
-  styleUrls: ['../../../../common-lib/src/lib/generics/generic-list-sidebar/generic-list-sidebar.component.scss', ]
+  styleUrls: ['../../../../common-lib/src/lib/generics/generic-list-sidebar/generic-list-sidebar.component.scss',]
 })
 export class UserListSidebarComponent extends GenericListSidebarComponent implements OnInit {
 
