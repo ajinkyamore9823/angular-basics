@@ -4,7 +4,7 @@
     <div>
       <div *ngIf="mode == 'user-mgmt'" class="active-snack-bar"></div>
       <div class="sidebar-icon" [ngClass]="{active: mode == 'user-mgmt'}" routerLinkActive
-        [routerLink]="['/screens/user-mgmt/customer-selection']" #tooltip="matTooltip"
+        [routerLink]="['/screens/user-mgmt/user-details']" #tooltip="matTooltip"
         matTooltip="User Management" matTooltipPosition="right" matTooltipHideDelay="200">
         <img src="assets/img/user-management-Icon.svg" alt="" srcset="">
       </div>

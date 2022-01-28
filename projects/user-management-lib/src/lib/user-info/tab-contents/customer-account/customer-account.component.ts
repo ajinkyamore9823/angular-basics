@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { UserResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
+import { Utility } from '../../../utility';
 @Component({
   selector: 'lib-customer-account',
   templateUrl: './customer-account.component.html',
@@ -14,9 +15,15 @@ export class CustomerAccountComponent implements OnInit {
     this.intercom.getISub('selectedUser').subscribe((user) => {
       if (user)
         this.userResourceService.customersByUserUsingGET(user.userId).subscribe(d => {
+          console.log('Cust Acc obj', d);
           this.customers = d
-          console.log("customers", d)
-        })
+          this.customers.content.map((cust) => {
+            if (!cust.imageUrl) {
+              cust.imageUrl = Utility.getCustomerProfileLetters(cust.name);
+            }
+          });
+          console.log("customers", d);
+        });
     })
 
   }

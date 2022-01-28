@@ -1,8 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService } from 'common-lib';
-import { IntercomService } from 'common-lib';
+// import { IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
+import { DeviceTypeControllerService } from 'api-lib';
+import { IntercomService } from '../../services/intercom.service';
 
 @Component({
   selector: 'lib-new-device-screen',
@@ -14,13 +16,31 @@ export class NewDeviceScreenComponent implements OnInit {
   newDeviceForm: FormGroup;
 
   constructor(private intercom: IntercomService,
-    public errorHandlingService: ErrorHandlingService, private router: Router) { }
+    public errorHandlingService: ErrorHandlingService, private router: Router, private deviceTypeController: DeviceTypeControllerService) { }
 
   saveDevice() {
-    this.intercom.publish('toaster', { title: 'New Device is created' })
-    setTimeout(() => {
-      this.router.navigateByUrl('/screens/device-mgmt/device-type')
-    }, 1000);
+    // this.intercom.publish('toaster', { title: 'New Device is created' })
+    console.log('Form validation', this.getformControls().deviceType);
+    if (this.getformControls()) {
+      let newDeviceType = {
+        "deviceType": this.getformControls().deviceType.value,
+        "deviceTypeName": this.getformControls().deviceTypeName.value
+      }
+      this.deviceTypeController.createDeviceTypeUsingPOST(newDeviceType).subscribe((resp) => {
+        console.log('response from device add', resp);
+        let createdDeviceType = {
+          "deviceType": resp.deviceType,
+          "deviceTypeId": resp.deviceTypeId,
+          "deviceTypeName": resp.deviceTypeName,
+          "initConfigStatus": resp.initConfigStatus
+        }
+        this.intercom.publish('selectedDevice', createdDeviceType);
+        // this.intercom.setSelectedDevice(createdDeviceType);
+        this.router.navigateByUrl('/screens/device-mgmt/device-type/'+resp.deviceTypeId);
+      });
+    }
+    // setTimeout(() => {
+    // }, 1000);
   }
 
   ngOnInit(): void {
@@ -32,7 +52,7 @@ export class NewDeviceScreenComponent implements OnInit {
     this.intercom.setSelectedModule('new-device');
   }
 
-  get formControls() {
+  getformControls() {
     return this.newDeviceForm.controls;
   }
 
