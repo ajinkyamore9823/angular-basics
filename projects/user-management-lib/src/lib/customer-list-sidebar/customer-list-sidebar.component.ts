@@ -32,8 +32,9 @@ export class CustomerListSidebarComponent extends GenericListSidebarComponent im
         if (a.name.toLowerCase() > b.name.toLowerCase()) { return 1; }
         return 0;
       });
-
-      this.interCom.setSelectedCustomer(this.allContents[0]);
+      if (!this.interCom.getISub('selectedCustomer')) {
+        this.interCom.setSelectedCustomer(this.allContents[0]);
+      }
       this.allContents.map((cust) => {
         if (!cust.imageUrl) {
           cust.imageUrl = Utility.getCustomerProfileLetters(cust.name);

@@ -31,7 +31,6 @@ export class DeviceListSidebarComponent extends GenericListSidebarComponent impl
   ngOnInit(): void {
     this.deviceTypeController.getDeviceTypesUsingGET().subscribe((resp) => {
       this.deviceTypeList = resp;
-      console.log('response from API for device type mgmt ', resp);
       if (this.deviceTypeList.length > 0) {
         this.allContents = this.deviceTypeList.sort((a, b) => {
           if (a.deviceTypeName && b.deviceTypeName) {
@@ -40,10 +39,15 @@ export class DeviceListSidebarComponent extends GenericListSidebarComponent impl
           }
           return 0;
         });
-        this.selectSidebarItem(this.allContents[0]);
-        this.selectedSessionIndex = this.allContents[0];
+        let selectedDevice;
+        this.intercom.getISub('selectedDevice').subscribe((d) => {
+          selectedDevice = d;
+        });
+        if (!selectedDevice) {
+          selectedDevice = this.allContents[0];
+        }
+        this.selectSidebarItem(selectedDevice);
       } else {
-        console.log();
         this.selectSidebarItem({});
       }
     });
@@ -51,12 +55,10 @@ export class DeviceListSidebarComponent extends GenericListSidebarComponent impl
 
   // method overridding
   selectSidebarItem(device) {
-    console.log('this is invoked on select device', device);
     if (device.deviceTypeId) {
 
       this.deviceTypeController.getDeviceTypeByIdUsingGET(device.deviceTypeId).subscribe((resp) => {
         this.intercom.publish('selectedDevice', resp);
-        console.log('next', resp);
       });
     } else {
       this.intercom.publish('selectedDevice', device);

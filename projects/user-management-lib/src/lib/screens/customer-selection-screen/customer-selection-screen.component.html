@@ -65,14 +65,14 @@
 
                 <mat-card>
                     <h3 class="pt-2 pb-2" style="font-size: 18px;color:#DADDE0;">{{one.name}}</h3>
-                    <mat-card-subtitle class="pt-2 pb-2" style="font-size: 13px; color: #9DA0A3;">Lorem ipsum dolor sit
+                    <!-- <mat-card-subtitle class="pt-2 pb-2" style="font-size: 13px; color: #9DA0A3;">Lorem ipsum dolor sit
                         amet, consectetur
                         adipiscing
                         elit sed do eiusmod tempor incididunt ut elit amet.</mat-card-subtitle>
-                    <br>
+                    <br> -->
                     <br>
                     <div class="pt-2 pb-2">
-                        <div class="user-fab fab-lg">AB</div>
+                        <div class="user-fab fab-lg">{{one.imageUrl}}</div>
                     </div>
                     <hr style="width: 107.5%;position: relative;left: -15px;">
                     <mat-card-content>
@@ -82,8 +82,8 @@
                     </mat-card-content>
                     <hr style="width: 107.5%;position: relative;left: -15px;">
                     <div class="row">
-                        <div class="col-md-6">User:100</div>
-                        <div class="col-md-6">Device:1000</div>
+                        <div class="col-md-6">User:&nbsp;{{one.userCount}}</div>
+                        <div class="col-md-6">Device:&nbsp;{{one.deviceCount}}</div>
 
                     </div>
                     <hr style="width: 107.5%;position: relative;left: -15px;">
