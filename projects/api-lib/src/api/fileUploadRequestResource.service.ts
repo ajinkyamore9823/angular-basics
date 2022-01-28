@@ -44,7 +44,7 @@ export class FileUploadRequestResourceService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'http://52.172.229.43:8080/services/packaging-v1';
+        this.basePath = 'https://dms-dev-api.azurefd.net/services/packaging-v1';
     }
 
     /**

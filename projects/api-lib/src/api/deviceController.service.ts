@@ -18,8 +18,7 @@ import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 import { Observable } from 'rxjs';
 
 import { AddHardwareComponentsToDeviceDTO } from '../model/addHardwareComponentsToDeviceDTO';
-import { CreateCustomerCnMappingDTO } from '../model/createCustomerCnMappingDTO';
-import { CustomerCnMappingDTO } from '../model/customerCnMappingDTO';
+import { CreateCustomerCnMappingDTO } from '../model/createCustomerCnMappingDto';
 import { CustomerSummaryInfoDTO } from '../model/customerSummaryInfoDTO';
 import { DeviceInitializeDTO } from '../model/deviceInitializeDTO';
 import { DeviceResponseDTO } from '../model/deviceResponseDTO';
@@ -27,10 +26,11 @@ import { PageOfCustomerSummaryInfoDTO } from '../model/pageOfCustomerSummaryInfo
 import { RegisterDTO } from '../model/registerDTO';
 import { TblDevice } from '../model/tblDevice';
 import { TblDeviceHwComponent } from '../model/tblDeviceHwComponent';
-import { UnmapCnCustomerMappingDTO } from '../model/unmapCnCustomerMappingDTO';
+import { UnmapCnCustomerMappingDTO } from '../model/unmapCnCustomerMappingDto';
 
 import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
 import { Configuration } from '../configuration';
+import { CustomerCnMappingDTO } from '../model/customerCnMappingDTO';
 
 
 @Injectable()

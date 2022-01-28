@@ -3,6 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
+import { DeviceTypeControllerService } from 'api-lib';
 
 @Component({
   selector: 'lib-new-device-screen',
@@ -14,13 +15,18 @@ export class NewDeviceScreenComponent implements OnInit {
   newDeviceForm: FormGroup;
 
   constructor(private intercom: IntercomService,
-    public errorHandlingService: ErrorHandlingService, private router: Router) { }
+    public errorHandlingService: ErrorHandlingService, private router: Router, private deviceTypeController: DeviceTypeControllerService) { }
 
   saveDevice() {
+    this.deviceTypeController.createDeviceTypeUsingPOST({
+      deviceType: this.newDeviceForm.controls.deviceType.value,
+      deviceTypeName: this.newDeviceForm.controls.deviceTypeName.value
+  }).subscribe(d => {
     this.intercom.publish('toaster', { title: 'New Device is created' })
     setTimeout(() => {
       this.router.navigateByUrl('/screens/device-mgmt/device-type')
-    }, 1000);
+    }, 500);  
+    });    
   }
 
   ngOnInit(): void {
