@@ -87,7 +87,6 @@ export class DeviceTypeScreenComponent implements OnInit {
       String: 'Hello World'
     };
     editor.set(initialJson);
-    console.log(initialJson);
     // get json
     const updatedJson = editor.get();
   }
@@ -103,7 +102,6 @@ export class DeviceTypeScreenComponent implements OnInit {
       this.deviceTypeController
         .getHardwareComponentsForDeviceTypeUsingGET(this.device.deviceTypeId)
         .subscribe(d => {
-          console.log('Hard: ', d);
           this.data = this.HWprocess(d);
         });
     } else if (name === 'writeback-component') {
@@ -114,7 +112,6 @@ export class DeviceTypeScreenComponent implements OnInit {
       this.deviceTypeController
         .getWbCommandsForDeviceTypeUsingGET(this.device.deviceTypeId)
         .subscribe(d => {
-          console.log('Write: ', d);
           this.data = this.process(d);
         });
     } else {

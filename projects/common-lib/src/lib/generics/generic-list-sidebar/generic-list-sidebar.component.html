@@ -15,10 +15,11 @@
 
   <div style="padding: 0 2em; font-size: 12px; margin-top: 0.5em; padding-bottom: 5px;
               display: flex; border-bottom: 1px solid rgba(224,223,223,0.29);">
-    <div *ngFor="let h of genListHeaders;let i=index;" style="flex: 1;display: flex;align-items: center;justify-content: left;">
+    <div *ngFor="let h of genListHeaders;let i=index;" (click)='sort(i)' style="flex: 1;display: flex;align-items: center;justify-content: left;cursor: pointer;">
       <div>{{ h }} </div>
-      <div *ngIf="sortKey == h" style="display: flex; align-items: center; justify-content: center; margin-left: 5px;">
-        <mat-icon style="font-size: 14px;height: auto;width: auto;">south</mat-icon>
+      <div *ngIf="sortIndex == i" style="display: flex; align-items: center; justify-content: center; margin-left: 5px;">
+        <mat-icon *ngIf="!sortOrder"  style="font-size: 14px;height: auto;width: auto;">south</mat-icon>
+        <mat-icon *ngIf="sortOrder"  style="font-size: 14px;height: auto;width: auto;">north</mat-icon>
       </div>
     </div>
   </div>

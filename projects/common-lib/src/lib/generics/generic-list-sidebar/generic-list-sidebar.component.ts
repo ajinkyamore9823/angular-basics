@@ -13,10 +13,12 @@ export class GenericListSidebarComponent implements OnInit {
   genListHeaders = ['Name', 'Role'];
   imageUrlKey = 'imageUrl';
   dataDisplayKeys = ['displayText', 'userRoles'];
-  filterDataKeys = ['displayText', 'userRoles', 'login'];
+  filterDataKeys = ['displayText', 'userRoles'];
   selectedSessionIndex = 0;
 
   sortKey = null;
+  sortIndex = 0;
+  sortOrder = true; // false = 'desc' & true = 'asc'
   searchModel: string;
   filteredContents = null;
 
@@ -43,14 +45,31 @@ export class GenericListSidebarComponent implements OnInit {
 
   selectSidebarItem(user: any) {}
 
-  sortAlphabateically(data, key) {
+  sort(i) {
+    if (this.sortIndex === i) {
+      this.sortOrder = !this.sortOrder;
+    }
+    this.sortIndex = i;
+    this.sortAlphabateically(this.allContents, Object.keys(this.allContents[0])[this.sortIndex], this.sortOrder);
+  }
+
+  sortAlphabateically(data, key, sortOrder= true) {
     this.sortKey = key;
-    return data.sort((a, b) => {
-      if (a[key] && b[key]) {
-        if (a[key].toLowerCase() < b[key].toLowerCase()) { return -1; }
-        if (a[key].toLowerCase() > b[key].toLowerCase()) { return 1; }
-      } else { return 0; }
-    });
+    if (sortOrder) {
+      return data.sort((a, b) => {
+        if (a[key] && b[key]) {
+          if (a[key].toLowerCase() < b[key].toLowerCase()) { return -1; }
+          if (a[key].toLowerCase() > b[key].toLowerCase()) { return 1; }
+        } else { return 0; }
+      });
+    } else {
+      return data.sort((a, b) => {
+        if (a[key] && b[key]) {
+          if (a[key].toLowerCase() > b[key].toLowerCase()) { return -1; }
+          if (a[key].toLowerCase() < b[key].toLowerCase()) { return 1; }
+        } else { return 0; }
+      });
+    }
   }
 
 }

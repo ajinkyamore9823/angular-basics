@@ -22,15 +22,12 @@ export class NewDeviceScreenComponent implements OnInit {
     private deviceTypeController: DeviceTypeControllerService) { }
 
   saveDevice() {
-    // this.intercom.publish('toaster', { title: 'New Device is created' })
-    console.log('Form validation', this.getformControls().deviceType);
     if (this.getformControls()) {
       const newDeviceType = {
         deviceType: this.getformControls().deviceType.value,
         deviceTypeName: this.getformControls().deviceTypeName.value
       };
       this.deviceTypeController.createDeviceTypeUsingPOST(newDeviceType).subscribe((resp) => {
-        console.log('response from device add', resp);
         const createdDeviceType = {
           deviceType: resp.deviceType,
           deviceTypeId: resp.deviceTypeId,
@@ -38,12 +35,9 @@ export class NewDeviceScreenComponent implements OnInit {
           initConfigStatus: resp.initConfigStatus
         };
         this.intercom.publish('selectedDevice', createdDeviceType);
-        // this.intercom.setSelectedDevice(createdDeviceType);
         this.router.navigateByUrl('/screens/device-mgmt/device-type/' + resp.deviceTypeId);
       });
     }
-    // setTimeout(() => {
-    // }, 1000);
   }
 
   ngOnInit(): void {

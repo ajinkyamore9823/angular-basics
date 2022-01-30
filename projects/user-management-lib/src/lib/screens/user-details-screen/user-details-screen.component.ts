@@ -11,22 +11,20 @@ import { COMPONENT_STATE, IntercomService } from 'common-lib';
 })
 export class UserDetailsScreenComponent implements OnInit {
   searchModel = '';
-  selectedUser;
+  selectedUser: any;
   constructor(private intercom: IntercomService, private activatedRoute: ActivatedRoute) { }
 
   ngOnInit(): void {
     this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
       const customerId = +params.get('customerId');
-      console.log('customerId', customerId);
       this.intercom.publish('routeParams', params);
       this.intercom.getISub('allCustomers').subscribe((user) => {
-        const c = (user || []).find((c => c.customerId === customerId));
+        const c = (user || []).find(((c: { customerId: number; }) => c.customerId === customerId));
         this.intercom.setSelectedCustomer(c);
-        console.log(c, customerId);
       });
+      this.intercom.setSelectedModule('user-mgmt');
     });
     this.intercom.getISub('selectedUser').subscribe((user) => {
-      console.log('selected user', user);
       this.selectedUser = user;
     });
     this.intercom.publish('breadcrumb', 'User > Details');
@@ -34,8 +32,7 @@ export class UserDetailsScreenComponent implements OnInit {
     this.intercom.publish('breadcrumb', 'User Management > User Details');
 
   }
-  changeBreadcrumb(breadcrumb) {
-    console.log(breadcrumb.tab);
+  changeBreadcrumb(breadcrumb: any) {
     // this.intercom.publish('breadcrumb', 'User > ' + breadcrumb.tab.textLabel);
   }
 
