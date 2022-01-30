@@ -77,7 +77,7 @@ export class SoftwareComponentListComponent implements OnInit {
   public uploadSoftwareFile() {
     console.log(this.file);
     const uploadReq = {
-      blobPath: this.device.deviceTypeName,
+      blobPath: this.device.deviceTypeName+'/',
       createdOn: new Date(),
       fileSize: this.file.size,
       fileType: 'SW_BUNDLE_FILE',
@@ -93,7 +93,8 @@ export class SoftwareComponentListComponent implements OnInit {
       this.httpClient.put(url, this.file, {
         headers: {
           'x-ms-blob-type': 'BlockBlob',
-          'x-ms-version': '2021-02-12'
+          'x-ms-version': '2021-02-12',
+          'Access-Control-Allow-Origin' :'*'
         }
       }).subscribe(
         data => {

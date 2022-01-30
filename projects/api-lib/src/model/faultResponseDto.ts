@@ -18,6 +18,7 @@ export interface FaultResponseDto {
     description?: string;
     errorCode?: string;
     faultCode?: string;
+    faultId?: number;
     faultName?: string;
     firstOccurrenceAt?: Timestamp;
     generatedAt?: Timestamp;

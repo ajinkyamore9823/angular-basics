@@ -11,31 +11,30 @@
  */
 /* tslint:disable:no-unused-variable member-ordering */
 
-import { Inject, Injectable, Optional } from '@angular/core';
-import {
-    HttpClient, HttpHeaders, HttpParams,
-    HttpResponse, HttpEvent
-} from '@angular/common/http';
-import { CustomHttpUrlEncodingCodec } from '../encoder';
-import { Observable } from 'rxjs';
+import { Inject, Injectable, Optional }                      from '@angular/core';
+import { HttpClient, HttpHeaders, HttpParams,
+         HttpResponse, HttpEvent }                           from '@angular/common/http';
+import { CustomHttpUrlEncodingCodec }                        from '../encoder';
+
+import { Observable }                                        from 'rxjs';
+
 import { AssetFaultDto } from '../model/assetFaultDto';
 import { AssetListDTO } from '../model/assetListDTO';
 import { TblFault } from '../model/tblFault';
-import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
-import { Configuration } from '../configuration';
-import { FaultResponseDto } from '../model/faultResponseDto';
-import { LocalStorageService, CryptoServiceService } from 'common-lib';
 
-@Injectable({ providedIn: 'root' })
+import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
+import { Configuration }                                     from '../configuration';
+import { FaultResponseDto } from '../model/faultResponseDto';
+
+
+@Injectable()
 export class TblFaultResourceService {
 
-    protected basePath = 'https://52.172.178.215:8079/services/healthmonitoring-management';
+    protected basePath = 'https://52.172.229.43:8080/services/healthmonitoring-management';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
-        private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
-        basePath = cryptoService.decryptData(localStorageService.getItem('config')).healthMonitoringServiceBasePath;
+    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
         if (basePath) {
             this.basePath = basePath;
         }
@@ -70,7 +69,7 @@ export class TblFaultResourceService {
     public createTblFaultUsingPOST(tblFault: TblFault, observe?: 'body', reportProgress?: boolean): Observable<TblFault>;
     public createTblFaultUsingPOST(tblFault: TblFault, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblFault>>;
     public createTblFaultUsingPOST(tblFault: TblFault, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblFault>>;
-    public createTblFaultUsingPOST(tblFault: TblFault, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public createTblFaultUsingPOST(tblFault: TblFault, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (tblFault === null || tblFault === undefined) {
             throw new Error('Required parameter tblFault was null or undefined when calling createTblFaultUsingPOST.');
@@ -117,7 +116,7 @@ export class TblFaultResourceService {
     public deleteTblFaultUsingDELETE(id: number, observe?: 'body', reportProgress?: boolean): Observable<any>;
     public deleteTblFaultUsingDELETE(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
     public deleteTblFaultUsingDELETE(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
-    public deleteTblFaultUsingDELETE(id: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public deleteTblFaultUsingDELETE(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling deleteTblFaultUsingDELETE.');
@@ -158,7 +157,7 @@ export class TblFaultResourceService {
     public getActiveFaultByAssetListUsingPOST(assetIds: AssetListDTO, observe?: 'body', reportProgress?: boolean): Observable<{ [key: string]: Array<FaultResponseDto>; }>;
     public getActiveFaultByAssetListUsingPOST(assetIds: AssetListDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<{ [key: string]: Array<FaultResponseDto>; }>>;
     public getActiveFaultByAssetListUsingPOST(assetIds: AssetListDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<{ [key: string]: Array<FaultResponseDto>; }>>;
-    public getActiveFaultByAssetListUsingPOST(assetIds: AssetListDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getActiveFaultByAssetListUsingPOST(assetIds: AssetListDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (assetIds === null || assetIds === undefined) {
             throw new Error('Required parameter assetIds was null or undefined when calling getActiveFaultByAssetListUsingPOST.');
@@ -208,9 +207,13 @@ export class TblFaultResourceService {
     public getAllActiveFaultByAssetUsingGET(page?: number, size?: number, sort?: Array<string>, status?: string, observe?: 'body', reportProgress?: boolean): Observable<Array<AssetFaultDto>>;
     public getAllActiveFaultByAssetUsingGET(page?: number, size?: number, sort?: Array<string>, status?: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<AssetFaultDto>>>;
     public getAllActiveFaultByAssetUsingGET(page?: number, size?: number, sort?: Array<string>, status?: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<AssetFaultDto>>>;
-    public getAllActiveFaultByAssetUsingGET(page?: number, size?: number, sort?: Array<string>, status?: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getAllActiveFaultByAssetUsingGET(page?: number, size?: number, sort?: Array<string>, status?: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
-        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
         if (page !== undefined && page !== null) {
             queryParameters = queryParameters.set('page', <any>page);
         }
@@ -218,10 +221,9 @@ export class TblFaultResourceService {
             queryParameters = queryParameters.set('size', <any>size);
         }
         if (sort) {
-            // sort.forEach((element) => {
-            //     queryParameters = queryParameters.append('sort', <any>element);
-            // })
-            queryParameters = queryParameters.append('sort', sort.toString()); // Added this since api expects comma separated strings.
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
         }
         if (status !== undefined && status !== null) {
             queryParameters = queryParameters.set('status', <any>status);
@@ -265,12 +267,12 @@ export class TblFaultResourceService {
     public getAllTblFaultsUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<Array<TblFault>>;
     public getAllTblFaultsUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<TblFault>>>;
     public getAllTblFaultsUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<TblFault>>>;
-    public getAllTblFaultsUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getAllTblFaultsUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
 
 
 
-        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
         if (page !== undefined && page !== null) {
             queryParameters = queryParameters.set('page', <any>page);
         }
@@ -324,7 +326,7 @@ export class TblFaultResourceService {
     public getFaultByAreaUsingGET(latitude: string, longitude: string, radius: string, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<Array<AssetFaultDto>>;
     public getFaultByAreaUsingGET(latitude: string, longitude: string, radius: string, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<AssetFaultDto>>>;
     public getFaultByAreaUsingGET(latitude: string, longitude: string, radius: string, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<AssetFaultDto>>>;
-    public getFaultByAreaUsingGET(latitude: string, longitude: string, radius: string, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getFaultByAreaUsingGET(latitude: string, longitude: string, radius: string, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (latitude === null || latitude === undefined) {
             throw new Error('Required parameter latitude was null or undefined when calling getFaultByAreaUsingGET.');
@@ -341,7 +343,7 @@ export class TblFaultResourceService {
 
 
 
-        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
         if (latitude !== undefined && latitude !== null) {
             queryParameters = queryParameters.set('latitude', <any>latitude);
         }
@@ -399,7 +401,7 @@ export class TblFaultResourceService {
     public getTblFaultUsingGET(id: number, observe?: 'body', reportProgress?: boolean): Observable<TblFault>;
     public getTblFaultUsingGET(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblFault>>;
     public getTblFaultUsingGET(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblFault>>;
-    public getTblFaultUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getTblFaultUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling getTblFaultUsingGET.');
@@ -440,7 +442,7 @@ export class TblFaultResourceService {
     public updateTblFaultUsingPUT(tblFault: TblFault, observe?: 'body', reportProgress?: boolean): Observable<TblFault>;
     public updateTblFaultUsingPUT(tblFault: TblFault, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblFault>>;
     public updateTblFaultUsingPUT(tblFault: TblFault, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblFault>>;
-    public updateTblFaultUsingPUT(tblFault: TblFault, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public updateTblFaultUsingPUT(tblFault: TblFault, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (tblFault === null || tblFault === undefined) {
             throw new Error('Required parameter tblFault was null or undefined when calling updateTblFaultUsingPUT.');
@@ -477,8 +479,4 @@ export class TblFaultResourceService {
         );
     }
 
-    // Adding temporary function to get list of Regions. Later this will be removed
-    getRegions() {
-        return this.httpClient.get('assets/data/regions.json');
-    }
 }

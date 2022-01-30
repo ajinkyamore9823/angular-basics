@@ -1,10 +1,11 @@
 import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { CustomerInfoDTO, UserResourceService } from 'api-lib';
+import { UserResourceService } from 'api-lib';
 import { AuthenticationService } from 'authentication-lib';
-import { PopupComponent } from 'common-lib';
+import { LocalStorageService, PopupComponent } from 'common-lib';
 import { COMPONENT_STATE, IntercomService } from 'common-lib';
+import { Utility } from '../../utility';
 
 @Component({
   selector: 'lib-customer-selection-screen',
@@ -13,7 +14,7 @@ import { COMPONENT_STATE, IntercomService } from 'common-lib';
 })
 export class CustomerSelectionScreenComponent implements OnInit, AfterViewInit {
   alphabets = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'];
-  customerList: CustomerInfoDTO[];
+  customerList: any;
   searchModel: string;
   filteredContents: any;
   checked = false;
@@ -21,29 +22,42 @@ export class CustomerSelectionScreenComponent implements OnInit, AfterViewInit {
   filteredAplhabeticallySortedCustomerList: any;
 
   sortAscending = false;
+  private loggedUser;
 
   constructor(
-    private profileService: UserResourceService,
     private dialog: MatDialog,
     private userResourceService: UserResourceService,
-    private authService: AuthenticationService, private interCom: IntercomService, private router: Router) { }
+    private authService: AuthenticationService, private interCom: IntercomService, private router: Router, private localStorageService: LocalStorageService) { }
 
   ngOnInit(): void {
     this.interCom.setSelectedModule('user-mgmt');
     this.interCom.setComponentState('user-mgmt-lib-sidebar', COMPONENT_STATE.HIDE);
     this.interCom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.HIDE);
+    
+    if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
+      this.loggedUser = JSON.parse(this.localStorageService.getItem('userData'));
+    }
+    
+    if (this.loggedUser && this.loggedUser.id) {
+      this.userResourceService.getSpecificDetailsForCustomerUsingGET(this.loggedUser.id).subscribe((customerDTO) => {
+        this.customerList = customerDTO.content;
 
-    this.profileService.getCustomersUsingGET().subscribe((customerDTO) => {
-      this.customerList = customerDTO;
-      this.alphabets.forEach(el => {
-        if (this.sortByKey(this.customerList, el).length) {
-          this.aplhabeticallySortedCustomerList.push(this.sortByKey(this.customerList, el));
-        }
+        this.customerList.map((cust) => {
+          if (!cust.imageUrl) {
+            cust.imageUrl = Utility.getCustomerProfileLetters(cust.name);
+          }
+          console.log('image URL', cust.imageUrl);
+        });
+
+        this.alphabets.forEach(el => {
+          if (this.sortByKey(this.customerList, el).length) {
+            this.aplhabeticallySortedCustomerList.push(this.sortByKey(this.customerList, el));
+          }
+        });
+        console.log('aplhabeticallySortedCustomerList', this.aplhabeticallySortedCustomerList);
+
       });
-      console.log('aplhabeticallySortedCustomerList', this.aplhabeticallySortedCustomerList);
-
-    });
-  
+    }
   }
 
   ngAfterViewInit(){
@@ -77,7 +91,7 @@ export class CustomerSelectionScreenComponent implements OnInit, AfterViewInit {
 
 
   selectCustomer(customer: any) {
-    this.profileService.getCustomersByIdUsingGET(customer.customerId).subscribe((d) => {
+    this.userResourceService.getCustomersByIdUsingGET(customer.customerId).subscribe((d) => {
       console.log(d);
       this.interCom.setSelectedCustomer(d);
       this.router.navigateByUrl(`/screens/user-mgmt/user-details/${customer.customerId}`);

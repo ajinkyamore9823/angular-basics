@@ -11,29 +11,28 @@
  */
 /* tslint:disable:no-unused-variable member-ordering */
 
-import { Inject, Injectable, Optional } from '@angular/core';
-import {
-    HttpClient, HttpHeaders, HttpParams,
-    HttpResponse, HttpEvent
-} from '@angular/common/http';
-import { CustomHttpUrlEncodingCodec } from '../encoder';
-import { Observable } from 'rxjs';
+import { Inject, Injectable, Optional }                      from '@angular/core';
+import { HttpClient, HttpHeaders, HttpParams,
+         HttpResponse, HttpEvent }                           from '@angular/common/http';
+import { CustomHttpUrlEncodingCodec }                        from '../encoder';
+
+import { Observable }                                        from 'rxjs';
+
 import { ResetActionDto } from '../model/resetActionDto';
 import { ResetResponseDto } from '../model/resetResponseDto';
-import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
-import { Configuration } from '../configuration';
-import { LocalStorageService, CryptoServiceService } from 'common-lib';
 
-@Injectable({ providedIn: 'root' })
+import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
+import { Configuration }                                     from '../configuration';
+
+
+@Injectable()
 export class ResetFaultResourceService {
 
-    protected basePath = 'https://52.172.178.215:8079/services/healthmonitoring-management';
+    protected basePath = 'https://52.172.229.43:8080/services/healthmonitoring-management';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
-        private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
-        basePath = cryptoService.decryptData(localStorageService.getItem('config')).healthMonitoringServiceBasePath;
+    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
         if (basePath) {
             this.basePath = basePath;
         }
@@ -68,7 +67,7 @@ export class ResetFaultResourceService {
     public getTblActionUsingGET(id: number, observe?: 'body', reportProgress?: boolean): Observable<ResetResponseDto>;
     public getTblActionUsingGET(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ResetResponseDto>>;
     public getTblActionUsingGET(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ResetResponseDto>>;
-    public getTblActionUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getTblActionUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling getTblActionUsingGET.');
@@ -110,7 +109,7 @@ export class ResetFaultResourceService {
     public resetFaultsByLevelUsingPUT(list: Array<number>, resetLevel: string, observe?: 'body', reportProgress?: boolean): Observable<ResetResponseDto>;
     public resetFaultsByLevelUsingPUT(list: Array<number>, resetLevel: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ResetResponseDto>>;
     public resetFaultsByLevelUsingPUT(list: Array<number>, resetLevel: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ResetResponseDto>>;
-    public resetFaultsByLevelUsingPUT(list: Array<number>, resetLevel: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public resetFaultsByLevelUsingPUT(list: Array<number>, resetLevel: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (list === null || list === undefined) {
             throw new Error('Required parameter list was null or undefined when calling resetFaultsByLevelUsingPUT.');
@@ -161,7 +160,7 @@ export class ResetFaultResourceService {
     public resetFaultsUsingPUT(resetActionDto: Array<ResetActionDto>, observe?: 'body', reportProgress?: boolean): Observable<ResetResponseDto>;
     public resetFaultsUsingPUT(resetActionDto: Array<ResetActionDto>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ResetResponseDto>>;
     public resetFaultsUsingPUT(resetActionDto: Array<ResetActionDto>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ResetResponseDto>>;
-    public resetFaultsUsingPUT(resetActionDto: Array<ResetActionDto>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public resetFaultsUsingPUT(resetActionDto: Array<ResetActionDto>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (resetActionDto === null || resetActionDto === undefined) {
             throw new Error('Required parameter resetActionDto was null or undefined when calling resetFaultsUsingPUT.');

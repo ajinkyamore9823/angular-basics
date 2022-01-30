@@ -32,9 +32,24 @@ export class DeviceListSidebarComponent extends GenericListSidebarComponent impl
     this.deviceTypeController.getDeviceTypesUsingGET().subscribe((resp) => {
       this.deviceTypeList = resp;
       if (this.deviceTypeList.length > 0) {
-        this.allContents = this.sortAlphabateically(this.deviceTypeList, 'deviceTypeName');
-        this.selectSidebarItem(this.allContents[0]);
+        // this.allContents = this.sortAlphabateically(this.deviceTypeList, 'deviceTypeName');
+        // this.selectSidebarItem(this.allContents[0]);
         this.selectedSessionIndex = this.allContents[0];
+        this.allContents = this.deviceTypeList.sort((a, b) => {
+          if (a.deviceTypeName && b.deviceTypeName) {
+            if (a.deviceTypeName.toLowerCase() < b.deviceTypeName.toLowerCase()) { return -1; }
+            if (a.deviceTypeName.toLowerCase() > b.deviceTypeName.toLowerCase()) { return 1; }
+          }
+          return 0;
+        });
+        let selectedDevice;
+        this.intercom.getISub('selectedDevice').subscribe((d) => {
+          selectedDevice = d;
+        });
+        if (!selectedDevice) {
+          selectedDevice = this.allContents[0];
+        }
+        this.selectSidebarItem(selectedDevice);
       } else {
         this.selectSidebarItem({});
       }

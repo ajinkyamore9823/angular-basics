@@ -277,7 +277,7 @@
             <div class="p-2"></div>
             <div class="w-100">
               <label for="phone">Date of Creation</label>
-              <div style="font-weight: bolder;font-size: 14px;">05 Aug 2021</div>
+              <div style="font-weight: bolder;font-size: 14px;">{{userModel?.createdOn | date: "dd MMM y" || "NA"}}</div>
             </div>
           </div>
         </div>

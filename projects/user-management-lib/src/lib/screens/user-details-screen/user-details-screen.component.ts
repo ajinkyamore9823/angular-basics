@@ -26,6 +26,7 @@ export class UserDetailsScreenComponent implements OnInit {
       });
     });
     this.intercom.getISub('selectedUser').subscribe((user) => {
+      console.log('selected user', user);
       this.selectedUser = user;
     });
     this.intercom.publish('breadcrumb', 'User > Details');
