@@ -16,14 +16,13 @@ export class GenericListSidebarComponent implements OnInit {
   filterDataKeys = ['displayText', 'userRoles', 'login'];
   selectedSessionIndex = 0;
 
+  sortKey = null;
   searchModel: string;
   filteredContents = null;
 
-  constructor() { }
+  constructor() {}
 
-  ngOnInit(): void {
-
-  }
+  ngOnInit(): void {  }
 
   updateSearchModel($event: string) {
     const text = $event.toLowerCase();
@@ -42,7 +41,16 @@ export class GenericListSidebarComponent implements OnInit {
     }
   }
 
-  selectSidebarItem(user: any) {
+  selectSidebarItem(user: any) {}
+
+  sortAlphabateically(data, key) {
+    this.sortKey = key;
+    return data.sort((a, b) => {
+      if (a[key] && b[key]) {
+        if (a[key].toLowerCase() < b[key].toLowerCase()) { return -1; }
+        if (a[key].toLowerCase() > b[key].toLowerCase()) { return 1; }
+      } else { return 0; }
+    });
   }
 
 }

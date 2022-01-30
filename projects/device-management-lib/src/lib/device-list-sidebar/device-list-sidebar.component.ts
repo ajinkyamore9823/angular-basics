@@ -1,8 +1,8 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { DeviceTypeControllerService, DeviceTypeResponseDTO, PageOfUserDTO, UserResourceService } from 'api-lib';
+import { Component, OnInit } from '@angular/core';
+import { DeviceTypeControllerService, DeviceTypeResponseDTO } from 'api-lib';
 import { GenericListSidebarComponent } from 'common-lib';
 import { IntercomService } from '../services/intercom.service';
-import { Utility } from '../utility';
+
 
 export interface DeviceType {
   deviceType: string;
@@ -31,19 +31,11 @@ export class DeviceListSidebarComponent extends GenericListSidebarComponent impl
   ngOnInit(): void {
     this.deviceTypeController.getDeviceTypesUsingGET().subscribe((resp) => {
       this.deviceTypeList = resp;
-      console.log('response from API for device type mgmt ', resp);
       if (this.deviceTypeList.length > 0) {
-        this.allContents = this.deviceTypeList.sort((a, b) => {
-          if (a.deviceTypeName && b.deviceTypeName) {
-            if (a.deviceTypeName.toLowerCase() < b.deviceTypeName.toLowerCase()) { return -1; }
-            if (a.deviceTypeName.toLowerCase() > b.deviceTypeName.toLowerCase()) { return 1; }
-          }
-          return 0;
-        });
+        this.allContents = this.sortAlphabateically(this.deviceTypeList, 'deviceTypeName');
         this.selectSidebarItem(this.allContents[0]);
         this.selectedSessionIndex = this.allContents[0];
       } else {
-        console.log();
         this.selectSidebarItem({});
       }
     });
@@ -51,17 +43,14 @@ export class DeviceListSidebarComponent extends GenericListSidebarComponent impl
 
   // method overridding
   selectSidebarItem(device) {
-    console.log('this is invoked on select device', device);
     if (device.deviceTypeId) {
-
-      this.deviceTypeController.getDeviceTypeByIdUsingGET(device.deviceTypeId).subscribe((resp) => {
-        this.intercom.publish('selectedDevice', resp);
-        console.log('next', resp);
-      });
+      this.deviceTypeController.getDeviceTypeByIdUsingGET(device.deviceTypeId)
+        .subscribe((resp) => {
+          this.intercom.publish('selectedDevice', resp);
+        });
     } else {
       this.intercom.publish('selectedDevice', device);
     }
-
     if (this.filteredContents) {
       this.selectedSessionIndex = this.filteredContents[this.filteredContents.indexOf(device)];
     } else {

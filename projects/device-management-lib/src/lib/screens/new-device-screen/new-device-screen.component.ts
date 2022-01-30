@@ -13,23 +13,28 @@ export class NewDeviceScreenComponent implements OnInit {
 
   newDeviceForm: FormGroup;
 
-  constructor(private intercom: IntercomService,
-    public errorHandlingService: ErrorHandlingService, private router: Router) { }
+  constructor(
+    private intercom: IntercomService,
+    public errorHandlingService: ErrorHandlingService,
+    private router: Router
+  ) { }
 
   saveDevice() {
-    this.intercom.publish('toaster', { title: 'New Device is created' })
+    this.intercom.publish('toaster', { title: 'New Device is created' });
     setTimeout(() => {
-      this.router.navigateByUrl('/screens/device-mgmt/device-type')
+      this.router.navigateByUrl('/screens/device-mgmt/device-type');
     }, 1000);
   }
 
   ngOnInit(): void {
     this.newDeviceForm = new FormGroup({
-      deviceTypeName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
-      deviceType: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
+      deviceTypeName: new FormControl(null,
+          [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
+      deviceType: new FormControl(null,
+        [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
     });
     this.intercom.publish('breadcrumb', 'Device Type Management > New Device Type');
-    this.intercom.setSelectedModule('new-device');
+    this.intercom.setSelectedModule('device-mgmt');
   }
 
   get formControls() {
