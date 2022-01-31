@@ -79,11 +79,18 @@ export class SoftwareComponentListComponent implements OnInit {
       filename: this.file.name,
       signingAgent: 'CLIENT_SIGNED'
     };
-
     this.fileUploadResource.createFlUpldReqUsingPOST(uploadReq as any).subscribe((x: any) => {
       const url = x.fileStorageUrl + '?' + x.uploadSecurityData;
       const formData: FormData = new FormData();
       formData.append('file', this.file);
+      const uploadingPopup = this.dialog.open(PopupComponent, {
+        data: {
+          title: 'Uploading...',
+          description: `Your ${this.file.name} file is being uploading please wait while uploading process fully completed.`,
+          progressTitle: this.file.name,
+          showLoading: true,
+        }
+      });
       this.httpClient.put(url, this.file, {
         headers: {
           'x-ms-blob-type': 'BlockBlob',
@@ -99,6 +106,7 @@ export class SoftwareComponentListComponent implements OnInit {
             version: 1
           };
           this.fileUploadResource.createBackendJobEntryUsingPOST(payload as any, this.device.deviceTypeId).subscribe((d => {
+            uploadingPopup.close();
             const successPopup = this.dialog.open(PopupComponent, {
               data: {
                 title: 'File Uploaded Succesfully',
@@ -111,6 +119,16 @@ export class SoftwareComponentListComponent implements OnInit {
           }));
         },
         error => {
+          uploadingPopup.close();
+          const failPopup = this.dialog.open(PopupComponent, {
+            data: {
+              title: 'Failed to upload file',
+              description: `It was not possible to upload this file at momment please try again later.`,
+            }
+          });
+          failPopup.afterClosed().subscribe(() => {
+            this.file = null;
+          });
           console.log('Error: ', error);
         }
       );

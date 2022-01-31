@@ -45,7 +45,7 @@ export class DeviceTypeScreenComponent implements OnInit {
     const l = [];
     data.forEach(d => {
       const x = {
-        'Target Type': '',
+        'Target Type': this.device.deviceType,
         Command: d.command,
         Description: d.description,
         'Parameter Count': d.parameterCount

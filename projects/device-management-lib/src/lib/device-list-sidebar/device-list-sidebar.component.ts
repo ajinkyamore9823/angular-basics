@@ -40,6 +40,7 @@ export class DeviceListSidebarComponent extends GenericListSidebarComponent impl
           this.deviceTypeList.push({
             deviceTypeName: d.deviceTypeName,
             deviceType: d.deviceType,
+            deviceTypeId: d.deviceTypeId,
             data: d
           });
         });

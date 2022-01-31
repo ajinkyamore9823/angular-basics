@@ -90,6 +90,14 @@ export class WritebackCommandListComponent implements OnInit {
 
   public uploadWriteBackCommandFile() {
     if (this.data) {
+      const uploadingPopup = this.dialog.open(PopupComponent, {
+        data: {
+          title: 'Uploading...',
+          description: `Your ${this.file.name} file is being uploading please wait while uploading process fully completed.`,
+          progressTitle: this.file.name,
+          showLoading: true,
+        }
+      });
       const z = [];
       this.data.forEach(d => {
         const t = {
@@ -109,6 +117,7 @@ export class WritebackCommandListComponent implements OnInit {
       });
       this.deviceTypeController.mapWriteBackCommandsToDeviceTypeUsingPOST(this.device.deviceTypeId, z).subscribe(d => {
         console.log(d);
+        uploadingPopup.close();
         const successPopup = this.dialog.open(PopupComponent, {
           data: {
             title: 'File Uploaded Succesfully',

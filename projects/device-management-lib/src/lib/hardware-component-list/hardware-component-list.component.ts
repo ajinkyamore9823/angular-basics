@@ -89,6 +89,14 @@ export class HardwareComponentListComponent implements OnInit {
   public uploadHWFile() {
     if (this.data) {
       const z = [];
+      const uploadingPopup = this.dialog.open(PopupComponent, {
+        data: {
+          title: 'Uploading...',
+          description: `Your ${this.file.name} file is being uploading please wait while uploading process fully completed.`,
+          progressTitle: this.file.name,
+          showLoading: true,
+        }
+      });
       this.data.forEach(d => {
         const t = {
           description: d.description,
@@ -102,6 +110,7 @@ export class HardwareComponentListComponent implements OnInit {
       console.log(z);
       this.deviceTypeController.mapHardwareComponentsToDeviceTypeUsingPOST(z, this.device.deviceTypeId).subscribe(d => {
         console.log(d);
+        uploadingPopup.close()
         const successPopup = this.dialog.open(PopupComponent, {
           data: {
             title: 'File Uploaded Succesfully',
