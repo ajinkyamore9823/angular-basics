@@ -1,0 +1,286 @@
+<div class="row" style="height: 100%;width: 100%;">
+  <div class="col-3">
+    <div class="sidebar">
+
+      <!-- Search Bar -->
+      <div class="search-wrapper">
+          <input class="search-input" placeholder="Search Device" type="search" [ngModel]="searchModel"
+          (ngModelChange)="updateList($event)">
+          <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+      </div>
+  
+      <div
+          style="padding: 0 2em; font-size: 12px; margin-top: 0.5em; padding-bottom: 5px;display: flex; border-bottom: 1px solid rgba(224,223,223,0.29);">
+  
+          <div style="flex: auto;">
+              Device Name
+          </div>
+          <div style="flex: auto;">
+            Serial Number
+        </div>
+      </div>
+  
+      <div class="user-list-wrapper">
+          <div (click)="selectDevice(device,i)" *ngFor="let device of filteredDeviceList || deviceList,let i =index"
+              [ngClass]="device.deviceId === selectedDeviceId ? 'onclick-active' : 'user-item'">
+              <div style="flex: auto;">
+                {{device.title}}
+            </div>
+            <div style="flex: auto;">
+              {{device.serialNo}}
+          </div>
+          </div>
+      </div>
+  
+  </div>
+  </div>
+  <div class="col-9">
+<mat-tab-group (selectedTabChange)="changeBreadcrumb($event)" mat-align-tabs="start">
+  <mat-tab label="Device Status">
+<div id="basic-device-props" fxLayout="column" fxLayoutAlign="space-between none" style="height: 80vh !important;" >
+    <div fxLayout="row" fxLayoutAlign="space-between none" >
+        <div class="container" #dataTab>
+            <div class="i3">
+              <div class="upper-device-details-container">
+                <div class="device-statuses-container">
+                  <div class="device-status-container">
+                    <div class="device-status-data-container">
+                      <div class="device-status-label"><p class="upper-card-label">Device Status:</p></div>
+                      <div class="device-status-label-value"><strong class="upper-status-values">{{deviceProperties.status | uppercase}}</strong></div>
+                    </div>
+                    <div class="device-status-icon">
+                        <img style="height: 25px;width: 25px;" src="../../../assets/img/setting-icon.svg" alt="">
+                    </div>
+                  </div>
+                  <div class="device-status-fault-container">
+                    <div class="device-status-fault-data-container">
+                      <div class="device-fault-label"><p class="upper-card-label">Fault Status:</p></div>
+                      <div class="device-fault-value"><strong class="upper-status-values">{{deviceProperties.faultStatus | uppercase}}</strong></div>
+                    </div>
+                    <div class="device-fault-icon"><img style="height: 25px;width: 25px;" src="../../../assets/img/setting-icon.svg" alt=""></div>
+                  </div>
+                </div>
+                <div class="device-name-container">
+                    <p class="upper-card-label">
+                        Device Name:
+                    </p>
+                    <strong class="bus-validator-device">Bus Validator Device</strong>
+                </div>
+              </div>
+              <div class="lower-device-details-container">
+                <div class="serial-number-container">
+                  <div class="serial-number-data-container">
+                    <div class="serial-number-label"><p class="upper-card-label">Serial Number:</p></div>
+                    <div class="serial-number-data"><strong class="upper-status-values">{{deviceProperties.serial}}</strong></div>
+                  </div>
+                  <div class="serial-number-icon"><img style="height: 25px;width: 25px;" src="../../../assets/img/setting-icon.svg" alt=""></div>
+                </div>
+                <div class="logical-id-container">
+                  <div class="logical-id-data-value-container">
+                    <div class="logical-id-label"><p class="upper-card-label">Logical Id:</p></div>
+                    <div class="logical-id-value"><strong class="upper-status-values">{{deviceProperties.logicalId}}</strong></div>
+                  </div>
+                  <div class="logical-id-icon"><img style="height: 25px;width: 25px;" src="../../../assets/img/setting-icon.svg" alt=""></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+    
+        <div fxLayout="row">
+            <div class="container" *ngIf="showDataTable">
+                <div class="data-table-container" style="min-width: 600px;">
+                    <p class="card-data-value">{{currentTableTitle}}</p>
+                    <p *ngIf="rows.length == 0">No data currently available for device, Please try later.</p>
+                    <div *ngIf="rows.length>0">
+                    <ngx-datatable
+                      class="material"
+                      [rows]="rows"
+                      [columns]="columns"
+                      [sortType]="SortType.multi"
+                      [columnMode]="ColumnMode.force"
+                      [headerHeight]="50"
+                      [footerHeight]="50"
+                      [rowHeight]="50"
+                      [scrollbarV]="true"
+                      [reorderable]="true"
+                    >
+                    </ngx-datatable>
+                  </div>
+                  </div>
+            </div>
+        </div>
+
+        <div fxLayout="row" fxLayoutAlign="space-between none" >
+            <div class="container">
+        <div class="cards-container">
+            <div class="device-operation-state-container">
+              <div class="operation-state-label"><p class="card-labels">Operational State:</p></div>
+              <div class="operation-state-value"><p class="card-data-value">{{deviceProperties.operationalState | uppercase}}</p></div>
+              <div class="blank-container"></div>
+              <div class="operation-state-date"><p class="card-labels">{{ deviceProperties.operationalStateUpdatedAt | date: 'dd-MM-yyyy'}}</p></div>
+              <div class="operation-state-time"><p class="card-labels">{{ deviceProperties.operationalStateUpdatedAt | date:'fullTime'}}</p></div>
+            </div>
+            <div class="connection-state-container">
+              <div class="connection-state-label"><p class="card-labels">Connection State</p></div>
+              <div class="connection-state-value"><p class="card-data-value">{{deviceProperties.connectionState | uppercase}}</p></div>
+              <div class="blank-container2"></div>
+              <div class="connection-state-date"><p class="card-labels">{{ deviceProperties.connectionStateUpdatedAt | date: 'dd-MM-yyyy'}}</p></div>
+              <div class="connection-state-time"><p class="card-labels">{{ deviceProperties.connectionStateUpdatedAt | date:'fullTime'}}</p></div>              
+            </div>
+            <div class="fault-status-container">
+              <div class="fault-status-label"><p class="card-labels">Fault Status</p></div>
+              <div class="fault-status-value"><p class="card-data-value">{{deviceProperties.faultStatus | uppercase}}</p></div>
+              <div class="blank3"></div>
+              <div class="fault-status-date"><p class="card-labels">{{ deviceProperties.faultStatusUpdatedAt | date: 'dd-MM-yyyy'}}</p></div>
+              <div class="fault-status-time"><p class="card-labels">{{ deviceProperties.faultStatusUpdatedAt | date:'fullTime'}}</p></div>
+            </div>
+            <div class="event-container" (click)="updateTableData('events',dataTab)">
+              <div class="event-container-label">
+                <div class="ev-label"><p class="card-labels">Latest Event</p></div>                
+              </div>
+              <div class="event-container-value"><p class="card-data-value" style="cursor: pointer;"> CLICK TO VIEW UPDATES</p></div>
+              <div class="blank4"></div>
+              <div class="event-container-date"><p class="card-labels">{{currentTime | date: 'dd-MM-yyyy'}}</p></div>
+              <div class="event-container-time"><p class="card-labels">{{currentTime | date: 'fullTime'}}</p></div>
+            </div>
+            <div class="software-update-container" (click)="updateTableData('swUpdates',dataTab)">
+              <div class="software-update-label"><p class="card-labels">Software Update Status</p></div>
+              <div class="software-update-value"><p class="card-data-value" style="cursor: pointer;"> CLICK TO VIEW UPDATES</p></div>
+              <div class="blank5"></div>
+              <div class="software-update-date"><p class="card-labels">{{currentTime | date: 'dd-MM-yyyy'}}</p></div>
+              <div class="software-update-time"><p class="card-labels">{{currentTime | date: 'fullTime'}}</p></div>
+            </div>
+            <div class="config-table-container" (click)="updateTableData('configTables',dataTab)">
+              <div class="config-table-label"><p class="card-labels">Configuration Table Update Status</p></div>
+              <div class="config-table-value"><p class="card-data-value" style="cursor: pointer;"> CLICK TO VIEW UPDATES</p></div>
+              <div class="blank6"></div>
+              <div class="config-table-date"><p class="card-labels">{{currentTime | date: 'dd-MM-yyyy'}}</p></div>
+              <div class="config-table-time"><p class="card-labels">{{currentTime | date: 'fullTime'}}</p></div>
+            </div>
+            <div class="device-groups-container" (click)="updateTableData('deviceGroups',dataTab)">
+              <div class="device-groups-label"><p class="card-labels">DEVICE GROUPS</p></div>
+              <div class="device-groups-value"><p class="card-data-value" style="cursor: pointer;"> CLICK TO VIEW UPDATES</p></div>
+              <div class="blank7"></div>
+              <div class="device-groups-date"><p class="card-labels">{{currentTime | date: 'dd-MM-yyyy'}}</p></div>
+              <div class="device-groups-time"><p class="card-labels">{{currentTime | date: 'fullTime'}}</p></div>
+            </div>
+            <div class="commands-container" (click)="updateTableData('wbCommands',dataTab)">
+              <div class="commands-container-label"><p class="card-labels">Latest Command</p></div>
+              <div class="commands-container-value"><p class="card-data-value" style="cursor: pointer;"> CLICK TO VIEW UPDATES</p></div>
+              <div class="blank8"></div>
+              <div class="commands-container-date"><p class="card-labels">{{currentTime | date: 'dd-MM-yyyy'}}</p></div>
+              <div class="commands-container-time"><p class="card-labels">{{currentTime | date: 'fullTime'}}</p></div>
+            </div>
+          </div>
+          </div>
+        </div> 
+          <div fxLayout="row" fxLayoutAlign="space-between none" >
+            <div class="container">
+                <div class="map-grid">
+                    <div class="devlice-location-container">
+                      <div class="device-location-data-container">
+                        <!-- <div class="device-location-label"></div> -->
+                        <div class="device-location-value"><p class="card-labels">Device Location</p><p class="card-data-value">NOT IN OPERATION</p></div>
+                      </div>
+                      <div class="device-location-dt-container">
+                        <div class="date-time-container">
+                          <div class="loc-date"><p class="card-labels">{{currentTime | date: 'dd-MM-yyyy'}}</p></div>
+                          <div class="loc-time"><p class="card-labels">{{currentTime | date: 'fullTime'}}</p></div>
+                        </div>
+                      </div>
+                      <div class="globe-icon-container"><img style="height: 25px;width: 25px;" src="../../../assets/img/setting-icon.svg" alt=""></div>
+                    </div>
+                    <div class="map-container">
+                      <div class="azure-map"></div>
+                    </div>
+                  </div> 
+            </div>
+            </div>
+   
+  </div>
+</mat-tab>
+<mat-tab label="Device Properties">
+  <div id="basic-device-props" fxLayout="column" fxLayoutAlign="none" style="height: 80vh !important;" >
+    <div fxLayout="row" fxLayoutAlign="space-between none" >
+        <div class="container" style="padding-bottom: 10px;">
+            <div class="i3">
+              <div class="upper-device-details-container">
+                <div class="device-statuses-container">
+                  <div class="device-status-container">
+                    <div class="device-status-data-container">
+                      <div class="device-status-label"><p class="upper-card-label">Device Status:</p></div>
+                      <div class="device-status-label-value"><strong class="upper-status-values">{{deviceProperties.status | uppercase}}</strong></div>
+                    </div>
+                    <div class="device-status-icon">
+                        <img style="height: 25px;width: 25px;" src="../../../assets/img/setting-icon.svg" alt="">
+                    </div>
+                  </div>
+                  <div class="device-status-fault-container">
+                    <div class="device-status-fault-data-container">
+                      <div class="device-fault-label"><p class="upper-card-label">Fault Status:</p></div>
+                      <div class="device-fault-value"><strong class="upper-status-values">{{deviceProperties.faultStatus | uppercase}}</strong></div>
+                    </div>
+                    <div class="device-fault-icon"><img style="height: 25px;width: 25px;" src="../../../assets/img/setting-icon.svg" alt=""></div>
+                  </div>
+                </div>
+                <div class="device-name-container">
+                    <p class="upper-card-label">
+                        Device Name:
+                    </p>
+                    <strong class="bus-validator-device">Bus Validator Device</strong>
+                </div>
+              </div>
+              <div class="lower-device-details-container">
+                <div class="serial-number-container">
+                  <div class="serial-number-data-container">
+                    <div class="serial-number-label"><p class="upper-card-label">Serial Number:</p></div>
+                    <div class="serial-number-data"><strong class="upper-status-values">{{deviceProperties.serial}}</strong></div>
+                  </div>
+                  <div class="serial-number-icon"><img style="height: 25px;width: 25px;" src="../../../assets/img/setting-icon.svg" alt=""></div>
+                </div>
+                <div class="logical-id-container">
+                  <div class="logical-id-data-value-container">
+                    <div class="logical-id-label"><p class="upper-card-label">Logical Id:</p></div>
+                    <div class="logical-id-value"><strong class="upper-status-values">{{deviceProperties.logicalId}}</strong></div>
+                  </div>
+                  <div class="logical-id-icon"><img style="height: 25px;width: 25px;" src="../../../assets/img/setting-icon.svg" alt=""></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div fxLayout="row" fxLayoutAlign="space-between none" >
+          <div class="container">
+              <div class="map-grid">
+                  <div class="devlice-location-container">
+                    <div class="device-location-data-container">
+                      <!-- <div class="device-location-label"><p class="card-labels">Device Location</p></div> -->
+                      <div class="device-location-value"><p class="card-data-value">DEVICE REPORTED AND DESIRED PROPERTIES</p></div>
+                    </div>
+                    <!-- <div class="device-location-dt-container">
+                      <div class="date-time-container">
+                        <div class="loc-date"><p class="card-labels">{{currentTime | date: 'dd-MM-yyyy'}}</p></div>
+                        <div class="loc-time"><p class="card-labels">{{currentTime | date: 'fullTime'}}</p></div>
+                      </div>
+                    </div> -->
+                    <div class="globe-icon-container" (click)="updateDesiredProperties()" style="cursor: pointer;"><img style="height: 25px;width: 25px; padding-left: 10px;" src="../../../assets/img/writeback-component.svg" alt=""> SAVE</div>
+                  </div>
+                  <div class="map-container">
+                    <div id="reported-properties" style="width: 100%; height: auto; padding-bottom: 10px;"></div>
+                  </div>
+                </div> 
+          </div>
+          </div>
+  <!-- <div fxLayout="row" fxLayoutAlign="space-around start" style="padding: 0px 20px;">
+  
+  <div id="desired-properties" style="width: 400px; height: auto; padding-bottom: 10px; display: none;"></div>
+</div> -->
+</div>
+</mat-tab>
+</mat-tab-group>
+</div>
+</div>        
+          
+    
+

@@ -6,7 +6,6 @@ import { CommonLibModule } from 'common-lib';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { VehicleListComponent } from './vehicle-list/vehicle-list.component';
 import { DeviceListComponent } from './device-list/device-list.component';
-import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { BaseLayoutComponent } from './base-layout/base-layout.component';
 import { SoftwareComponentListComponent } from './software-component-list/software-component-list.component';
 import { SidebarComponent } from './components/sidebar/sidebar.component';
@@ -34,6 +33,8 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatMenuModule } from '@angular/material/menu';
+import { DeviceStatusComponent } from './device-status/device-status.component';
+import { NgxDatatableModule} from '@swimlane/ngx-datatable';
 
 
 @NgModule({
@@ -53,10 +54,17 @@ import { MatMenuModule } from '@angular/material/menu';
      CustomerSelectionDropdownComponent,
      WritebackCommandListComponent,
      SoftwareComponentListComponent,
-     HardwareComponentListComponent
+     HardwareComponentListComponent,
+     DeviceStatusComponent
     ],
   imports: [
-    NgxDatatableModule,
+    NgxDatatableModule.forRoot({
+      messages: {
+        emptyMessage: 'No data to display', // Message to show when array is presented, but contains no values
+        totalMessage: 'total', // Footer total message
+        selectedMessage: 'selected' // Footer selected message
+      }
+    }),
     CommonModule,
     DeviceManagementRoutingModule,
     SharedMaterialLibModule,

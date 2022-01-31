@@ -1,0 +1,308 @@
+import { Component, OnInit } from '@angular/core';
+import { ColumnMode, SortType } from '@swimlane/ngx-datatable';
+import { HttpClient } from "@angular/common/http";
+import * as JSONEditor from 'jsoneditor';
+
+
+@Component({
+  selector: 'lib-device-status',
+  templateUrl: './device-status.component.html',
+  styleUrls: ['./device-status.component.scss']
+})
+export class DeviceStatusComponent implements OnInit {
+
+  showDataTable:boolean =  false;
+  deviceProperties: any = {};
+  currentTime: number = new Date().getTime();
+  currentTableTitle: String = "";
+  deviceList:any =[];
+  selectedSessionIndex: number;
+  propertiesContainer:any;
+  propertiesEditor:any;
+  option:any;
+  nonUpdatedJson: any;
+  selectedDeviceId:any;
+  selectedSerialNumber:any
+  searchModel:String;
+  filteredDeviceList:any = [];
+
+  ngOnInit(): void {
+    
+  }
+
+  rows = [
+    {
+      "name": "Ethel Price",
+      "gender": "female",
+      "company": "Johnson, Johnson and Partners, LLC CMP DDC",
+      "age": 22
+    },
+    {
+      "name": "Claudine Neal",
+      "gender": "female",
+      "company": "Sealoud",
+      "age": 55
+    },
+    {
+      "name": "Beryl Rice",
+      "gender": "female",
+      "company": "Velity",
+      "age": 67
+    },
+    {
+      "name": "Wilder Gonzales",
+      "gender": "male",
+      "company": "Geekko"
+    },
+    {
+      "name": "Georgina Schultz",
+      "gender": "female",
+      "company": "Suretech"
+    },
+    {
+      "name": "Carroll Buchanan",
+      "gender": "male",
+      "company": "Ecosys"
+    },
+    {
+      "name": "Valarie Atkinson",
+      "gender": "female",
+      "company": "Hopeli"
+    },
+    {
+      "name": "Schroeder Mathews",
+      "gender": "male",
+      "company": "Polarium"
+    },
+    {
+      "name": "Lynda Mendoza",
+      "gender": "female",
+      "company": "Dogspa"
+    },
+    {
+      "name": "Sarah Massey",
+      "gender": "female",
+      "company": "Bisba"
+    },
+    {
+      "name": "Robles Boyle",
+      "gender": "male",
+      "company": "Comtract"
+    }];
+
+  columns = [{ name: 'Company' }, { name: 'Name' }, { name: 'Gender' }];
+
+  ColumnMode = ColumnMode;
+  SortType = SortType;
+
+  constructor(private httpClient: HttpClient) {   
+    this.httpClient.get('https://dms-dev-api.azurefd.net/services/device-management/api/v1/device/getAll?size=100').subscribe(devices =>{
+      this.deviceList.length = 0;
+      this.deviceList = devices
+      this.filteredDeviceList = [...this.deviceList];
+      if(this.deviceList.length>0){
+        this.selectedDeviceId = this.deviceList[0].deviceId;
+        this.selectedSerialNumber = this.deviceList[0].serialNo;
+        this.getInitalDataForTabs(this.selectedDeviceId);
+      }      
+    });
+    
+  }
+
+  showHideTable(){
+    this.showDataTable = !this.showDataTable;
+  }
+
+  getLocalTime(dateString:String){
+    return dateString.slice(0,dateString.indexOf('+'))+'Z';
+  }
+
+  updateTableData(key:String, el: HTMLElement){    
+    this.rows.length = 0;
+    this.columns.length = 0;
+    this.showDataTable = false;
+    if(key === "deviceGroups" || key === "events"){      
+    let newData = this.deviceProperties[''+key];
+    let keys = []
+    if(Array.isArray(newData)){
+      keys = this.getKeysForTable(key);
+    }    
+    if(keys!= null  && keys.length > 0){
+      this.columns.length = 0;      
+      this.rows.length = 0;
+      keys.forEach(k =>{
+        this.columns.push({name: k})
+      });      
+      this.rows = [...newData];
+      setTimeout(() =>{
+        this.showDataTable = true;
+        el.scrollIntoView();
+      },200)      
+    }
+
+    }else{
+      this.rows = [];
+    
+      this.columns = [];
+      this.getKeysForTable(key)
+      setTimeout(() =>{
+        this.showDataTable = true;
+        el.scrollIntoView();
+      },200)
+    }
+    
+  }
+
+  getKeysForTable(key:String){
+    if(key === "deviceGroups"){
+      this.currentTableTitle = "DEVICE GROUP DETAILS";
+      return ['deviceGroupId','groupName','deviceCount'];
+    }else if(key === "events"){
+      this.currentTableTitle = "EVENT HISTORY"
+      return ['eventCode','reasonCode','hardwareId','hardwarePosition','dateTime','data','employeeId'];
+    }else if(key === "wbCommands"){
+      this.currentTableTitle = "COMMAND HISTORY"
+      return []
+    }else if(key === "configTables"){
+      this.currentTableTitle = "CONFIG TABLES"
+      return []
+    }else{
+      this.currentTableTitle = "SOFTWARE UPDATES"
+      return []
+    }
+  }
+
+
+  selectDevice(device:any,index:number){
+    this.selectedSessionIndex = index;
+    this.selectedDeviceId = device.deviceId;
+    this.selectedSerialNumber = device.serialNo
+    this.getInitalDataForTabs(this.selectedDeviceId);
+  }
+
+  initJSONEditor() {
+    this.propertiesContainer = document.getElementById('reported-properties');
+    //const desiredContainer = document.getElementById('desired-properties');
+    const options = {};
+    if(this.propertiesEditor == null){
+      this.propertiesEditor = new JSONEditor(this.propertiesContainer, options);
+      const initialJson = {
+        Array: [1, 2, 3],
+        Boolean: true,
+        Null: null,
+        Number: 123,
+        Object: { a: 'b', c: 'd' },
+        String: 'Hello World'
+      };
+      this.propertiesEditor.set(this.nonUpdatedJson);
+    }else{
+      const initialJson = {
+        Array: [1, 2, 3],
+        Boolean: true,
+        Null: null,
+        Number: 123,
+        Object: { a: 'b', c: 'd' },
+        String: 'Hello World'
+      };
+      this.propertiesEditor.set(this.nonUpdatedJson);
+    }
+    //const desiredEditor = new JSONEditor(desiredContainer, options);
+    // set json
+    //desiredEditor.set(initialJson)
+    // get json
+    //const latestdesired = desiredEditor.get();
+  }
+
+  changeBreadcrumb(event:any){
+    setTimeout(()=>{
+      this.initJSONEditor()
+    },200)
+  }
+
+  generateDataforJsonEditor(data:any){
+    if(Array.isArray(data) && data.length>0){
+      let resultingJson = {};
+      data.forEach(element => {
+        resultingJson[element.propertyName] = {}
+        resultingJson[element.propertyName]['reported'] = element.value;
+        resultingJson[element.propertyName]['desired'] = element.value;
+      });
+      return resultingJson;
+    }
+    return {};
+  }
+
+  updateDesiredProperties(){
+    let updatedPropsJson =  this.propertiesEditor.get();
+    if(updatedPropsJson != null){
+      let keys =  Object.keys(updatedPropsJson);
+      keys.forEach(key =>{
+        if(updatedPropsJson[key]['desired'] != null){
+          this.httpClient.post<any>("https://dms-dev-api.azurefd.net/services/device-management/api/v1/device/"+this.selectedDeviceId+"/desired/"+key,{propertyName: key, value:updatedPropsJson[key]['desired'] }).subscribe(data =>{
+            alert("Updatd Device Twin Desired Properties.")
+          });
+        }        
+      })
+    }
+  }
+
+  getInitalDataForTabs(deviceId:any){
+    this.httpClient.get("https://dms-dev-api.azurefd.net/services/device-management/api/v1/device/"+deviceId+"/device-properties") .subscribe(
+      (data) => {
+        this.deviceProperties = {};
+        this.deviceProperties = data;
+        this.deviceProperties.operationalStateUpdatedAt = this.getLocalTime(this.deviceProperties.operationalStateUpdatedAt);
+        this.deviceProperties.faultStatusUpdatedAt = this.getLocalTime(this.deviceProperties.faultStatusUpdatedAt);
+        this.deviceProperties.connectionStateUpdatedAt = this.getLocalTime(this.deviceProperties.connectionStateUpdatedAt);
+     }
+    );
+    this.httpClient.get("https://dms-dev-api.azurefd.net/services/device-management/api/v1/device-groups/devices/"+deviceId).subscribe((data: any) =>{
+      this.deviceProperties['deviceGroups'] = data.deviceGroups;
+      console.group('DGs: ' , this.deviceProperties['deviceGroups']);
+    });
+    this.httpClient.post<any>('https://prod-31.centralindia.logic.azure.com:443/workflows/dc184352179843aea21cc4c233183d29/triggers/manual/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=RbR-EGdhDXs2Gjxer_3eR9lDdrz97AOGIGd-uOsKR3U',{deviceId: '10341-2039w-2312321-22222'}).subscribe((eventData)=>{
+      this.deviceProperties['events'] = eventData.value;
+      console.group('eventData: ' , this.deviceProperties['events']);
+      this.initJSONEditor();
+    });
+    this.httpClient.get("https://dms-dev-api.azurefd.net/services/device-management/api/v1/device/"+deviceId+"/reported").subscribe(reportedData =>{
+      this.nonUpdatedJson = this.generateDataforJsonEditor(reportedData);
+    })
+  }
+
+  updateList(event:any){
+    // if(event!= null){
+    //   this.filteredDeviceList.length = 0;
+    //   if(event === null || event === ""){
+    //     this.filteredDeviceList = [...this.deviceList];
+    //   }else{
+    //    // console.log(this.deviceList.filter(device => device.title.toLowerCase().includes(event.toLowerCase())))
+        
+    //    let dev = this.deviceList.filter(device => {
+    //       if(device.title != null){
+    //         return device.title.toLowerCase().includes(event.toLowerCase())
+    //       }else{
+    //         return false;
+    //       }          
+    //     });
+    //     this.filteredDeviceList = [...dev];
+    //   }
+    // }
+
+    const text = event.toLowerCase();
+    if (text) {
+      this.filteredDeviceList = this.deviceList.filter(user => {
+        let isMatched = false;
+        ['deviceId','serialNo'].forEach(fdk => {
+          if ((user[fdk]+'' || '').toLowerCase().includes(text)) {
+            isMatched = true;
+          }
+        });
+        return isMatched;
+      });
+    } else {
+      this.filteredDeviceList = null;
+    }
+
+  }
+}

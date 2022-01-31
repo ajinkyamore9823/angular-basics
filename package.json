@@ -11,6 +11,9 @@
     "build-user": "ng build UserManagementLib --watch",
     "build-device": "ng build DeviceManagementLib --watch",
     "build-libs": "ng build SharedMaterialLib &&  ng build ApiLib && ng build CommonLib && ng build AuthenticationLib && ng build AccessControlLib && ng build UserManagementLib && ng build RoleManagementLib && ng build DeviceManagementLib",
+    "bl": "ng build SharedMaterialLib &&  ng build ApiLib && ng build CommonLib && ng build AuthenticationLib && ng build AccessControlLib && ng build UserManagementLib && ng build RoleManagementLib && ng build DeviceManagementLib",
+    "b": "ng build CubicDMSPortal --configuration production --aot --build-optimizer",
+    "s": "ng serve",
     "build-project": "ng build CubicDMSPortal --configuration production --aot --build-optimizer",
     "sonarall": "sonar-scanner -D projectName=AuthenticationLib -D projectPath=authentication-lib && sonar-scanner -D projectName=CommonLib -D projectPath=common-lib && sonar-scanner -D projectName=AccessControlLib -D projectPath=access-control-lib && sonar-scanner -D projectName=CubicDMSPortal -D projectPath=CubicDMSPortal",
     "test": "ng test"
@@ -37,6 +40,7 @@
     "@ngx-translate/core": "^14.0.0",
     "@ngx-translate/http-loader": "^7.0.0",
     "@swimlane/ngx-datatable": "^20.0.0",
+    "ang-jsoneditor": "^1.10.5",
     "angular-datatables": "^13.0.0",
     "angular-resize-event": "^3.0.2",
     "azure-maps-control": "^2.1.8",

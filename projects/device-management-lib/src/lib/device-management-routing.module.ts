@@ -25,6 +25,7 @@ import {
 } from './screens/device-type-screen/device-type-screen.component';
 import { VehicleListComponent } from './vehicle-list/vehicle-list.component';
 import { DeviceListComponent } from './device-list/device-list.component';
+import { DeviceStatusComponent } from './device-status/device-status.component';
 
 
 const routes = [{
@@ -63,6 +64,10 @@ const routes = [{
         {
           path: 'writeback-commands-list',
           component: WritebackCommandListComponent,
+        },
+        {
+          path: 'device-status-component',
+          component: DeviceStatusComponent,
         },
         {
           path: '',
