@@ -15,41 +15,40 @@ export class NewDeviceScreenComponent implements OnInit {
 
   newDeviceForm: FormGroup;
 
-  constructor(private intercom: IntercomService,
-    public errorHandlingService: ErrorHandlingService, private router: Router, private deviceTypeController: DeviceTypeControllerService) { }
+  constructor(
+    private intercom: IntercomService,
+    public errorHandlingService: ErrorHandlingService,
+    private router: Router,
+    private deviceTypeController: DeviceTypeControllerService) { }
 
   saveDevice() {
-    // this.intercom.publish('toaster', { title: 'New Device is created' })
-    console.log('Form validation', this.getformControls().deviceType);
     if (this.getformControls()) {
-      let newDeviceType = {
-        "deviceType": this.getformControls().deviceType.value,
-        "deviceTypeName": this.getformControls().deviceTypeName.value
-      }
+      const newDeviceType = {
+        deviceType: this.getformControls().deviceType.value,
+        deviceTypeName: this.getformControls().deviceTypeName.value
+      };
       this.deviceTypeController.createDeviceTypeUsingPOST(newDeviceType).subscribe((resp) => {
-        console.log('response from device add', resp);
-        let createdDeviceType = {
-          "deviceType": resp.deviceType,
-          "deviceTypeId": resp.deviceTypeId,
-          "deviceTypeName": resp.deviceTypeName,
-          "initConfigStatus": resp.initConfigStatus
-        }
+        const createdDeviceType = {
+          deviceType: resp.deviceType,
+          deviceTypeId: resp.deviceTypeId,
+          deviceTypeName: resp.deviceTypeName,
+          initConfigStatus: resp.initConfigStatus
+        };
         this.intercom.publish('selectedDevice', createdDeviceType);
-        // this.intercom.setSelectedDevice(createdDeviceType);
-        this.router.navigateByUrl('/screens/device-mgmt/device-type/'+resp.deviceTypeId);
+        this.router.navigateByUrl('/screens/device-mgmt/device-type/' + resp.deviceTypeId);
       });
     }
-    // setTimeout(() => {
-    // }, 1000);
   }
 
   ngOnInit(): void {
     this.newDeviceForm = new FormGroup({
-      deviceTypeName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
-      deviceType: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
+      deviceTypeName: new FormControl(null,
+          [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
+      deviceType: new FormControl(null,
+        [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
     });
     this.intercom.publish('breadcrumb', 'Device Type Management > New Device Type');
-    this.intercom.setSelectedModule('new-device');
+    this.intercom.setSelectedModule('device-mgmt');
   }
 
   getformControls() {

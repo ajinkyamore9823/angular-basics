@@ -11,7 +11,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
   @Input() title: string;
   @Input() progressTitle: string;
   @Input() description: string;
-  @Input() showLoading: boolean = false;
+  @Input() showLoading = false;
   @Output() OnSelectionDone: EventEmitter<any> = new EventEmitter();
 
   constructor(
@@ -26,10 +26,10 @@ export class PopupComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-    
+
   }
 
-  ngAfterViewInit(){
+  ngAfterViewInit() {
     this.serverCall();
   }
 
@@ -46,19 +46,19 @@ export class PopupComponent implements OnInit, AfterViewInit {
   onClose() {
     this.dialogRef.close({});
   }
-  
+
   serverCall() {
-    var container = $("#disabledBackgroundContainer"),
-      progressBar = $("#progressBar"),
-      duration = 5000,
-      currentProgess = 0,
-      steps = 10;
+    const container = $('#disabledBackgroundContainer');
+    const progressBar = $('#progressBar');
+    const duration = 5000;
+    let currentProgess = 0;
+    const steps = 10;
 
-    progressBar.attr("max", duration);
-    progressBar.attr("value", 2000);
-    container.css("display", "block");
+    progressBar.attr('max', duration);
+    progressBar.attr('value', 2000);
+    container.css('display', 'block');
 
-    var timer = setInterval(function () {
+    const timer = setInterval(function() {
       currentProgess += steps;
       progressBar.attr('value', currentProgess);
 

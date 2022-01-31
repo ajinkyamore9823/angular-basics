@@ -13,18 +13,19 @@
     <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
   </div>
 
-
-
-  <div
-    style="padding: 0 2em; font-size: 12px; margin-top: 0.5em; padding-bottom: 5px;display: flex; border-bottom: 1px solid rgba(224,223,223,0.29);">
-    <div *ngFor="let h of genListHeaders" style="flex: 1;">
-      {{h}}
+  <div style="padding: 0 2em; font-size: 12px; margin-top: 0.5em; padding-bottom: 5px;
+              display: flex; border-bottom: 1px solid rgba(224,223,223,0.29);">
+    <div *ngFor="let h of genListHeaders;let i=index;" (click)='sort(i)' style="flex: 1;display: flex;align-items: center;justify-content: left;cursor: pointer;">
+      <div>{{ h }} </div>
+      <div *ngIf="sortIndex == i" style="display: flex; align-items: center; justify-content: center; margin-left: 5px;">
+        <mat-icon *ngIf="!sortOrder"  style="font-size: 14px;height: auto;width: auto;">south</mat-icon>
+        <mat-icon *ngIf="sortOrder"  style="font-size: 14px;height: auto;width: auto;">north</mat-icon>
+      </div>
     </div>
   </div>
 
   <div class="user-list-wrapper">
-    <div style="cursor: pointer;" (click)="selectSidebarItem(user)"
-      *ngFor="let user of filteredContents || allContents"
+    <div style="cursor: pointer;" (click)="selectSidebarItem(user)" *ngFor="let user of filteredContents || allContents"
       [ngClass]="selectedSessionIndex === user ? 'onclick-active' : 'user-item'">
       <span>
         <ng-container *ngIf="user[imageUrlKey]">

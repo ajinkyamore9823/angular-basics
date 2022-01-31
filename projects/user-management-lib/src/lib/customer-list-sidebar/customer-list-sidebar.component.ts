@@ -27,11 +27,15 @@ export class CustomerListSidebarComponent extends GenericListSidebarComponent im
   ngOnInit(): void {
     this.profileService.getCustomersUsingGET().subscribe((customerDTO) => {
       const responseData = customerDTO;
-      this.allContents = responseData.sort((a, b) => {
-        if (a.name.toLowerCase() < b.name.toLowerCase()) { return -1; }
-        if (a.name.toLowerCase() > b.name.toLowerCase()) { return 1; }
-        return 0;
+      const customerList = [];
+      responseData.forEach((d) => {
+        customerList.push({
+          name: d.name,
+          customerId: d.customerId,
+          data: d
+        })
       });
+      this.allContents = this.sortAlphabateically(customerList, 'name');
       if (!this.interCom.getISub('selectedCustomer')) {
         this.interCom.setSelectedCustomer(this.allContents[0]);
       }
@@ -52,7 +56,7 @@ export class CustomerListSidebarComponent extends GenericListSidebarComponent im
     });
   }
 
-  // method overridding
+
   selectSidebarItem(customer) {
     if (customer.customerId) {
       this.profileService.getCustomersByIdUsingGET(customer.customerId).subscribe((customerDetails: any) => {
