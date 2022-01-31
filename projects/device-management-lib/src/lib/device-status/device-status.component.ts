@@ -25,6 +25,8 @@ export class DeviceStatusComponent implements OnInit {
   selectedSerialNumber:any
   searchModel:String;
   filteredDeviceList:any = [];
+  hardwareComponents:any = [];
+  hwColumns:any= [{prop:'hardwareId',name:"HARDWARE ID"},{prop:'hardwarePosition',name:"HARDWARE POSITION"},{prop:'description',name:"DESCRIPTION"},{prop:'serial',name:"SERIAL"},{prop:'version',name:"VERSION"}];
 
   ngOnInit(): void {
     
@@ -141,9 +143,9 @@ export class DeviceStatusComponent implements OnInit {
     }
 
     }else{
-      this.rows = [];
+      this.rows.length = 0;
     
-      this.columns = [];
+      this.columns.length = 0;
       this.getKeysForTable(key)
       setTimeout(() =>{
         this.showDataTable = true;
@@ -176,7 +178,13 @@ export class DeviceStatusComponent implements OnInit {
   selectDevice(device:any,index:number){
     this.selectedSessionIndex = index;
     this.selectedDeviceId = device.deviceId;
-    this.selectedSerialNumber = device.serialNo
+    this.selectedSerialNumber = device.serialNo;
+    this.hardwareComponents.length = 0;
+    this.deviceProperties = {};
+    this.nonUpdatedJson = {};
+    this.rows.length = 0;
+    this.columns.length = 0;
+    this.showDataTable = false;
     this.getInitalDataForTabs(this.selectedDeviceId);
   }
 
@@ -262,12 +270,16 @@ export class DeviceStatusComponent implements OnInit {
     });
     this.httpClient.post<any>('https://prod-31.centralindia.logic.azure.com:443/workflows/dc184352179843aea21cc4c233183d29/triggers/manual/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=RbR-EGdhDXs2Gjxer_3eR9lDdrz97AOGIGd-uOsKR3U',{deviceId: '10341-2039w-2312321-22222'}).subscribe((eventData)=>{
       this.deviceProperties['events'] = eventData.value;
-      console.group('eventData: ' , this.deviceProperties['events']);
+      console.group('eventData: ' , this.deviceProperties['events']);      
       this.initJSONEditor();
     });
     this.httpClient.get("https://dms-dev-api.azurefd.net/services/device-management/api/v1/device/"+deviceId+"/reported").subscribe(reportedData =>{
       this.nonUpdatedJson = this.generateDataforJsonEditor(reportedData);
+      this.initJSONEditor();
     })
+    this.httpClient.get("https://dms-dev-api.azurefd.net/services/device-management/api/v1/device/"+deviceId+"/hardware-components").subscribe(hwComp =>{
+      this.hardwareComponents = [...hwComp["content"]];
+    })    
   }
 
   updateList(event:any){
