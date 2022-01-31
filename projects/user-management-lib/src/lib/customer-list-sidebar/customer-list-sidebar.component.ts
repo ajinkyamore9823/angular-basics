@@ -31,6 +31,7 @@ export class CustomerListSidebarComponent extends GenericListSidebarComponent im
       responseData.forEach((d) => {
         customerList.push({
           name: d.name,
+          customerId: d.customerId,
           data: d
         })
       });

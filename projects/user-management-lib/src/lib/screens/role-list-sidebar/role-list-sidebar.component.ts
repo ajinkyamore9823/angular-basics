@@ -2,18 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { RoleDTO, UserResourceService } from 'api-lib';
 import { GenericListSidebarComponent, IntercomService } from 'common-lib';
 
-const Role = [
-  {
-    name: 'dms-admin',
-    displayName: 'DMS Admin',
-    description: 'DMS Admin with all authorities'
-  },
-  {
-    name: 'dms-admin1',
-    displayName: 'DMS Admin1',
-    description: 'DMS Admin with all authorities1'
-  }
-];
+
 @Component({
   selector: 'lib-role-list-sidebar',
   templateUrl: '../../../../../common-lib/src/lib/generics/generic-list-sidebar/generic-list-sidebar.component.html',
