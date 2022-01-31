@@ -40,32 +40,34 @@ export class SoftwareComponentListComponent implements OnInit {
   }
 
   onUploadClicked() {
-    const inp = document.getElementById('file_input');
+    const inp = document.getElementById('file_input') as any;
     inp.click();
     inp.onchange = (event) => {
-      this.file = null;
-      const fileList = inp['files'];
-      this.file = fileList[0];
-
-      if (this.file) {
-        const dialogRef = this.dialog.open(PopupComponent, {
-          data: {
-            title: 'Processing…',
-            description: 'The file is extracting please wait Do not cancel the action. Lorem ipsum dolor sit amet, Lorem ipsum dolor sit ame',
-            progressTitle: this.file.name,
-            showLoading: true,
-          }
-        });
-        this.loading = true;
-        this.fileParser
-          .parseFileData(fileList)
-          .subscribe(arg => {
-            this.dataSource = arg;
-            setTimeout(() => {
-              this.loading = false;
-              dialogRef.close();
-            }, 1000);
+      if (inp.files && event.target.value !== '') {
+        this.file = null;
+        const fileList = inp.files;
+        this.file = fileList[0];
+        if (this.file) {
+          const dialogRef = this.dialog.open(PopupComponent, {
+            data: {
+              title: 'Processing…',
+              description: `The file is extracting please wait Do not cancel the action.
+                            Lorem ipsum dolor sit amet, Lorem ipsum dolor sit ame`,
+              progressTitle: this.file.name,
+              showLoading: true,
+            }
           });
+          this.loading = true;
+          this.fileParser
+            .parseFileData(fileList)
+            .subscribe(arg => {
+              this.dataSource = arg;
+              setTimeout(() => {
+                this.loading = false;
+                dialogRef.close();
+              }, 1000);
+            });
+        }
       }
     };
   }

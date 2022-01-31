@@ -31,8 +31,8 @@ export class WritebackCommandListComponent implements OnInit {
     this.intercom.publish('breadcrumb', 'Device Type Management >  Software Component List');
     this.intercom.setSelectedModule('device-mgmt');
     this.intercom.getISub('selectedDevice').subscribe((selectedDeviceType) => {
-      console.log("D: ", selectedDeviceType);
-      if (selectedDeviceType){
+      console.log('D: ', selectedDeviceType);
+      if (selectedDeviceType) {
         this.device = selectedDeviceType;
       } else {
         this.router.navigate(['/screens/device-mgmt/device-type']);
@@ -55,35 +55,39 @@ export class WritebackCommandListComponent implements OnInit {
   }
 
   onUploadClicked() {
-    const inp = document.getElementById('file_input');
+    const inp = document.getElementById('file_input') as any;
     inp.click();
     inp.onchange = (event) => {
-      this.file = null;
-      const fileList = inp['files'];
-      this.file = fileList[0];
-      if (this.file) {
-        const dialogRef = this.dialog.open(PopupComponent, {
-          data: {
-            title: 'Processing…',
-            description: `The file is extracting please wait Do not cancel the action.
-                          Lorem ipsum dolor sit amet, Lorem ipsum dolor sit ame`,
-            progressTitle: this.file.name,
-            showLoading: true,
-          }
-        });
-        this.loading = true;
-        this.fileParser
-          .parseFileData(fileList)
-          .subscribe(arg => {
-            console.log('Arg: ', arg);
-            this.data = arg;
-            this.dataSource = this.process(arg);
-            console.log('s: ', this.dataSource);
-            setTimeout(() => {
-              this.loading = false;
-              dialogRef.close();
-            }, 1000);
+      console.log(inp.files, event.target.value);
+      if (inp.files && event.target.value !== '') {
+        console.log('IN');
+        this.file = null;
+        const fileList = inp.files;
+        this.file = fileList[0];
+        if (this.file) {
+          const dialogRef = this.dialog.open(PopupComponent, {
+            data: {
+              title: 'Processing…',
+              description: `The file is extracting please wait Do not cancel the action.
+                            Lorem ipsum dolor sit amet, Lorem ipsum dolor sit ame`,
+              progressTitle: this.file.name,
+              showLoading: true,
+            }
           });
+          this.loading = true;
+          this.fileParser
+            .parseFileData(fileList)
+            .subscribe(arg => {
+              console.log('Arg: ', arg);
+              this.data = arg;
+              this.dataSource = this.process(arg);
+              console.log('s: ', this.dataSource);
+              setTimeout(() => {
+                this.loading = false;
+                dialogRef.close();
+              }, 1000);
+            });
+        }
       }
     };
   }
