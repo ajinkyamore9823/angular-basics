@@ -268,7 +268,7 @@ export class DeviceStatusComponent implements OnInit {
       this.deviceProperties['deviceGroups'] = data.deviceGroups;
       console.group('DGs: ' , this.deviceProperties['deviceGroups']);
     });
-    this.httpClient.post<any>('https://prod-31.centralindia.logic.azure.com:443/workflows/dc184352179843aea21cc4c233183d29/triggers/manual/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=RbR-EGdhDXs2Gjxer_3eR9lDdrz97AOGIGd-uOsKR3U',{deviceId: '10341-2039w-2312321-22222'}).subscribe((eventData)=>{
+    this.httpClient.post<any>('https://prod-31.centralindia.logic.azure.com:443/workflows/dc184352179843aea21cc4c233183d29/triggers/manual/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=RbR-EGdhDXs2Gjxer_3eR9lDdrz97AOGIGd-uOsKR3U',{deviceId: this.selectedSerialNumber}).subscribe((eventData)=>{
       this.deviceProperties['events'] = eventData.value;
       console.group('eventData: ' , this.deviceProperties['events']);      
       this.initJSONEditor();
