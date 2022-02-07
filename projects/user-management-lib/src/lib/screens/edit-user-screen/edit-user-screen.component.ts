@@ -39,7 +39,7 @@ export class EditUserScreenComponent implements OnInit {
       lastName: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
       email: new FormControl(null,
         [Validators.email, Validators.required, emailValidator, Validators.maxLength(50), Validators.minLength(3)]),
-      phoneNo: new FormControl(null, [Validators.required, Validators.maxLength(10), Validators.minLength(3)]),
+      phoneNo: new FormControl(null, [Validators.maxLength(10), Validators.minLength(3)]),
       imageUrl: new FormControl('https://cdn-icons-png.flaticon.com/512/147/147144.png',
         [Validators.required, Validators.maxLength(10), Validators.minLength(3)]),
       userDetails: new FormControl(null, [Validators.required, Validators.maxLength(100), Validators.minLength(3)]),

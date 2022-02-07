@@ -1,17 +1,20 @@
 import { Injectable } from '@angular/core';
 import { LocalStorageService } from './local-storage.service';
 import { BehaviorSubject } from 'rxjs';
-import { COMPONENT_STATE } from '../models/all.enum';
+import { COMPONENT_STATE, TOASTER_TYPES } from '../models/all.enum';
+import { MatDialog } from '@angular/material/dialog';
+import { PopupComponent } from '../popup/popup.component';
 
 
 @Injectable({
   providedIn: 'root'
 })
 export class IntercomService {
-  private model = {};
+  model = {};
   private intercom: Map<string, BehaviorSubject<any>> = new Map()
   componentState: any = {}
-  constructor(private localStorage: LocalStorageService) {
+  singleDialoagRef = null;
+  constructor(private localStorage: LocalStorageService, private dialog: MatDialog) {
     this.toasterHook()
     this.retainState()
   }
@@ -57,7 +60,25 @@ export class IntercomService {
   private toasterHook() {
     this.getISub('toaster').subscribe((msg) => {
       if (msg && msg.title) {
-        alert(msg.title + '\n' + msg.description)
+        // alert(msg.title + '\n' + msg.description)
+        if (this.singleDialoagRef) {
+          // if (this.singleDialoagRef.componentInstance.data.type === TOASTER_TYPES.LOADING) {
+          //   this.singleDialoagRef.componentInstance.data = msg
+          // } else {
+          this.singleDialoagRef.close()
+
+          //   this.singleDialoagRef = this.dialog.open(PopupComponent, {
+          //     data: msg
+          //   });
+          // }
+
+        }
+
+        this.singleDialoagRef = this.dialog.open(PopupComponent, {
+          data: msg
+        });
+
+
       }
     })
   }
@@ -84,7 +105,7 @@ export class IntercomService {
     }
   }
 
-  getIntercomSubscriptionOnModelKey(s: string){
+  getIntercomSubscriptionOnModelKey(s: string) {
     return this.intercom.get(s)
   }
 

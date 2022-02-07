@@ -3,7 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UserResourceService } from 'api-lib';
 import { AuthenticationService } from 'authentication-lib';
-import { LocalStorageService, PopupComponent } from 'common-lib';
+import { LocalStorageService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { COMPONENT_STATE, IntercomService } from 'common-lib';
 import { Utility } from '../../utility';
 
@@ -29,7 +29,6 @@ export class CustomerSelectionScreenComponent implements OnInit, AfterViewInit {
   private loggedUser;
 
   constructor(
-    private dialog: MatDialog,
     private userResourceService: UserResourceService,
     private authService: AuthenticationService,
     private interCom: IntercomService,
@@ -69,14 +68,15 @@ export class CustomerSelectionScreenComponent implements OnInit, AfterViewInit {
 
   ngAfterViewInit() {
     const yes = this.route.snapshot.paramMap.get('initialWelcom')
-    if (yes){
-      const dialogRef = this.dialog.open(PopupComponent, { data: {
+    if (yes) {
+      this.interCom.publish("toaster", {
         title: 'Welcome!',
         description: `Welcome to the DMS Portal. Your account has been verified and
                       the authentication process has been completed. A world of
                       Device Management experience awaits. So, let’s begin!`
-      } });
+      });
     }
+
   }
 
   updateSearchModel($event) {

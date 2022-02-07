@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, EventEmitter, Inject, Input, OnInit, Output } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { TOASTER_TYPES } from '../models/all.enum';
 
 @Component({
   selector: 'app-popup',
@@ -12,8 +13,10 @@ export class PopupComponent implements OnInit, AfterViewInit {
   @Input() progressTitle: string;
   @Input() description: string;
   @Input() showLoading = false;
+  @Input() type: TOASTER_TYPES;
   @Output() OnSelectionDone: EventEmitter<any> = new EventEmitter();
-
+  progressPercent = 0;
+  infiniteLoading = false;
   constructor(
     public dialogRef: MatDialogRef<PopupComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -23,6 +26,21 @@ export class PopupComponent implements OnInit, AfterViewInit {
     this.description = data.description || '';
     this.progressTitle = data.progressTitle || '';
     this.showLoading = data.showLoading || false;
+    this.type = data.type || TOASTER_TYPES.SUCCESS;
+    if (this.type === TOASTER_TYPES.LOADING) {
+      this.showLoading = true;
+      this.infiniteLoading = false;
+      this.progressPercent = data.progressPercent || -1;
+
+      if (this.progressPercent >= 100) {
+        this.onCancleClicked()
+      } else {
+        setTimeout(() => {
+          this.serverCall();
+        }, 100);
+      }
+    }
+
   }
 
   ngOnInit(): void {
@@ -30,7 +48,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.serverCall();
+
   }
 
   onCancleClicked() {
@@ -50,22 +68,25 @@ export class PopupComponent implements OnInit, AfterViewInit {
   serverCall() {
     const container = $('#disabledBackgroundContainer');
     const progressBar = $('#progressBar');
-    const duration = 5000;
+    const duration = 100;
     let currentProgess = 0;
     const steps = 10;
 
     progressBar.attr('max', duration);
-    progressBar.attr('value', 2000);
+    progressBar.attr('value', 30);
     container.css('display', 'block');
+    if (this.progressPercent == -1) {
+      const timer = setInterval(function () {
+        currentProgess += steps;
+        progressBar.attr('value', currentProgess);
 
-    const timer = setInterval(function() {
-      currentProgess += steps;
-      progressBar.attr('value', currentProgess);
-
-      if (currentProgess >= duration) {
-        clearInterval(timer);
-      }
-    }, steps);
+        if (currentProgess >= duration) {
+          clearInterval(timer);
+        }
+      }, 1000);
+    } else {
+      progressBar.attr('value', this.progressPercent);
+    }
   }
 
 }
