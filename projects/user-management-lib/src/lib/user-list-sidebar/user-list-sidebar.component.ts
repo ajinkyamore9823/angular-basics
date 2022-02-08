@@ -1,5 +1,5 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { UserResourceService } from 'api-lib';
 import { GenericListSidebarComponent, IntercomService } from 'common-lib';
 import { Utility } from '../utility';
@@ -11,7 +11,7 @@ import { Utility } from '../utility';
 })
 export class UserListSidebarComponent extends GenericListSidebarComponent implements OnInit {
 
-  constructor(private r: UserResourceService, private intercom: IntercomService, private activatedRoute: ActivatedRoute) {
+  constructor(private r: UserResourceService, private intercom: IntercomService, private router: Router) {
     super();
     this.createNewBtnRouterLink = '/screens/user-mgmt/new-user';
     this.createNewBtnText = 'New User';
@@ -26,9 +26,10 @@ export class UserListSidebarComponent extends GenericListSidebarComponent implem
         this.updateList(d)
       }
     });
-    this.intercom.getISub('updateUserList').subscribe((d) => { this.updateList(d || this.intercom.model["selectedCustomer"]) })
+    this.intercom.getISub('updateUserList').subscribe((d) => { this.updateList(d) })
   }
   updateList(customer: any) {
+    if (!customer) { customer = this.intercom.model["selectedCustomer"]; }
     if (!customer || !customer.customerId) { return; }
     this.r.usersWithCustomerIdUsingGET(customer.customerId).subscribe((c: any) => {
       if (c.length > 0) {
@@ -42,16 +43,17 @@ export class UserListSidebarComponent extends GenericListSidebarComponent implem
           });
         });
         this.allContents = this.sortAlphabateically(usersList, 'displayText');
-        this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
 
-          const userId = params.get('userId') || window.location.href.split("/screens/user-mgmt/user-details/")[1];
-          let selectedUser = this.allContents[0];
-          if (userId) {
-            selectedUser = this.allContents.find(x => x.userId == +userId)
-          }
-          this.selectSidebarItem(selectedUser);
-          this.selectedSessionIndex = selectedUser;
-        })
+        const userId = Utility.getWindowQueryParams().userId;
+        let selectedUser = this.allContents[0];
+        if (userId) {
+          selectedUser = this.allContents.find(x => x.userId == +userId)
+          if (!selectedUser) { selectedUser = this.allContents[0]; }
+        }
+        this.selectSidebarItem(selectedUser);
+        this.selectedSessionIndex = selectedUser;
+
+        this.router.navigateByUrl('/screens/user-mgmt/user-details/' + customer.customerId + "?userId=" + userId)
 
       } else {
         this.selectSidebarItem({});
@@ -67,6 +69,8 @@ export class UserListSidebarComponent extends GenericListSidebarComponent implem
     } else {
       this.intercom.setSelectedUser(user);
     }
+    this.router.navigateByUrl('/screens/user-mgmt/user-details/' + this.intercom.model["selectedCustomer"].customerId + "?userId=" + user["userId"])
+
 
     if (this.filteredContents) {
       this.selectedSessionIndex = this.filteredContents[this.filteredContents.indexOf(user)];

@@ -32,8 +32,19 @@ export class NewUserScreenComponent implements OnInit {
     public errorHandlingService: ErrorHandlingService, private router: Router) { }
 
 
-
   saveUser() {
+    for (var i in this.newUserForm.controls) {
+      this.newUserForm.controls[i].markAsTouched();
+    }
+    if (!this.newUserForm.valid) {
+      this.intercom.publish('toaster', {
+        title: 'Please fill missing details',
+        description: `Please fill all required information`,
+        type: TOASTER_TYPES.ERROR
+
+      })
+      return;
+    }
     this.intercom.publish('toaster', {
       title: 'Please wait',
       description: `Creating new user !`,
@@ -62,7 +73,7 @@ export class NewUserScreenComponent implements OnInit {
       })
       setTimeout(() => {
         this.intercom.publish('updateUserList', null)
-        this.router.navigateByUrl('/screens/user-mgmt/user-details/' + r['id'])
+        this.router.navigateByUrl('/screens/user-mgmt/user-details/' + this.intercom.model["selectedCustomer"].customerId + "?userId=" + r["id"])
       }, 1000);
     }, (err) => {
       this.intercom.publish('toaster', {
@@ -89,6 +100,9 @@ export class NewUserScreenComponent implements OnInit {
       selectedCustomers: new FormControl(null, [Validators.required]),
       tenantId: new FormControl(4)
     });
+    if (!this.intercom.model["selectedCustomer"]) {
+      this.router.navigateByUrl("/screens/user-mgmt/customer-selection")
+    }
     this.userResourceService.rolesWithAuthorityGroupsUsingGET().subscribe(roles => {
       this.roles = roles;
     });
