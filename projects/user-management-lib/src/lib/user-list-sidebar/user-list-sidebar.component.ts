@@ -1,4 +1,5 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { UserResourceService } from 'api-lib';
 import { GenericListSidebarComponent, IntercomService } from 'common-lib';
 import { Utility } from '../utility';
@@ -6,11 +7,11 @@ import { Utility } from '../utility';
 @Component({
   selector: 'lib-user-list-sidebar',
   templateUrl: '../../../../common-lib/src/lib/generics/generic-list-sidebar/generic-list-sidebar.component.html',
-  styleUrls: ['../../../../common-lib/src/lib/generics/generic-list-sidebar/generic-list-sidebar.component.scss', ]
+  styleUrls: ['../../../../common-lib/src/lib/generics/generic-list-sidebar/generic-list-sidebar.component.scss',]
 })
 export class UserListSidebarComponent extends GenericListSidebarComponent implements OnInit {
 
-  constructor(private r: UserResourceService, private intercom: IntercomService) {
+  constructor(private r: UserResourceService, private intercom: IntercomService, private router: Router) {
     super();
     this.createNewBtnRouterLink = '/screens/user-mgmt/new-user';
     this.createNewBtnText = 'New User';
@@ -20,25 +21,42 @@ export class UserListSidebarComponent extends GenericListSidebarComponent implem
   ngOnInit(): void {
 
     this.intercom.getISub('selectedCustomer').subscribe((d) => {
+      console.log("selectedCustomer requesting new d.customerId", d)
       if (d) {
-        this.r.usersWithCustomerIdUsingGET(d.customerId).subscribe((c: any) => {
-          if (c.length > 0) {
-            const usersList = [];
-            c.forEach((z: any) => {
-              usersList.push({
-                displayText: `${z.firstName} ${z.lastName}`,
-                imageUrl: !z.imageUrl ? Utility.getProfileLetters(z.firstName, z.lastName) : null,
-                userId: z.userId,
-                data : z
-              });
-            });
-            this.allContents = this.sortAlphabateically(usersList, 'displayText');
-            this.selectSidebarItem(this.allContents[0]);
-            this.selectedSessionIndex = this.allContents[0];
-          } else {
-            this.selectSidebarItem({});
-          }
+        this.updateList(d)
+      }
+    });
+    this.intercom.getISub('updateUserList').subscribe((d) => { this.updateList(d) })
+  }
+  updateList(customer: any) {
+    if (!customer) { customer = this.intercom.model["selectedCustomer"]; }
+    if (!customer || !customer.customerId) { return; }
+    this.r.usersWithCustomerIdUsingGET(customer.customerId).subscribe((c: any) => {
+      if (c.length > 0) {
+        const usersList = [];
+        c.forEach((z: any) => {
+          usersList.push({
+            displayText: `${z.firstName} ${z.lastName}`,
+            imageUrl: !z.imageUrl ? Utility.getProfileLetters(z.firstName, z.lastName) : null,
+            userId: z.userId,
+            data: z
+          });
         });
+        this.allContents = this.sortAlphabateically(usersList, 'displayText');
+
+        const userId = Utility.getWindowQueryParams().userId;
+        let selectedUser = this.allContents[0];
+        if (userId) {
+          selectedUser = this.allContents.find(x => x.userId == +userId)
+          if (!selectedUser) { selectedUser = this.allContents[0]; }
+        }
+        this.selectSidebarItem(selectedUser);
+        this.selectedSessionIndex = selectedUser;
+
+        this.router.navigateByUrl('/screens/user-mgmt/user-details/' + customer.customerId + "?userId=" + userId)
+
+      } else {
+        this.selectSidebarItem({});
       }
     });
   }
@@ -51,6 +69,8 @@ export class UserListSidebarComponent extends GenericListSidebarComponent implem
     } else {
       this.intercom.setSelectedUser(user);
     }
+    this.router.navigateByUrl('/screens/user-mgmt/user-details/' + this.intercom.model["selectedCustomer"].customerId + "?userId=" + user["userId"])
+
 
     if (this.filteredContents) {
       this.selectedSessionIndex = this.filteredContents[this.filteredContents.indexOf(user)];

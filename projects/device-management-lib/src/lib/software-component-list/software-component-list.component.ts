@@ -97,7 +97,7 @@ export class SoftwareComponentListComponent implements OnInit {
         headers: {
           'x-ms-blob-type': 'BlockBlob',
           'x-ms-version': '2021-02-12',
-          'Access-Control-Allow-Origin' : '*'
+          'Access-Control-Allow-Origin': '*'
         }
       }).subscribe(
         data => {

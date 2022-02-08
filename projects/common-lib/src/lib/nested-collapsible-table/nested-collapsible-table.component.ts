@@ -31,8 +31,8 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
   @ViewChildren('innerTables') innerTables: any;
   @Input() dataSource: any;
 
-  public displayedColumns = ['Collection Name', 'Device Type', 'Version No.', 'Software components file name', "#"];
-  public innerDisplayedColumns = ['Activation Time', 'Version No.', 'Component File Name'];
+  public displayedColumns = ['Software components file name', 'Version No.', 'Collection Name', 'Device Type', "#"];
+  public innerDisplayedColumns = ['Component File Name', 'Version No.', 'Activation Time'];
   public expandedElement: any;
 
   toggleRow(element: any) {
@@ -40,7 +40,7 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
     element.submanifest && (element.submanifest as any).length ? (this.expandedElement = this.expandedElement === element ? null : element) : null;
   }
 
-  constructor() {}
+  constructor() { }
 
   ngOnInit(): void {
     this.dataSource = this.process(this.dataSource);
@@ -57,7 +57,7 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
       const labels = Object.keys(element.OpSoftwareManifestCollection);
       labels.forEach(label => {
         const subs = [];
-        const submanifests: Array < object > = element.OpSoftwareManifestCollection[label]['submanifest'].OpSoftwareSubmanifest;
+        const submanifests: Array<object> = element.OpSoftwareManifestCollection[label]['submanifest'].OpSoftwareSubmanifest;
         submanifests.forEach(sub => {
           const d = {};
           d['Activation Time'] = "";

@@ -7,13 +7,14 @@
     </div>
   </div>
   <div style="color: white;" class="roles-select-body">
+    <h3 class="popup-title">{{ title }}</h3>
     <div *ngIf="showLoading">
-      <small style="color: #2695DF; font-size: 9px;" >{{ progressTitle }}</small>
+      <small style="color: #2695DF; font-size: 9px;">{{ progressTitle }}</small>
       <div id="disabledBackgroundContainer">
-        <progress id="progressBar" style="width: 100%;" ></progress>
+        <progress id="progressBar" max="100" value="60" style="width: 100%;"></progress>
       </div>
     </div>
-    <h3 class="popup-title" >{{ title }}</h3>
-    <p class="popup-description" >{{ description }}</p>
+
+    <p class="popup-description">{{ description }}</p>
   </div>
 </div>

@@ -7,7 +7,7 @@ import { emailValidator, ErrorHandlingService } from 'common-lib';
 import { UserResourceService } from 'api-lib';
 import { CustomerSelectionPopupComponent } from '../../popups/customer-selection-popup/customer-selection-popup.component';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
-import { IntercomService,COMPONENT_STATE } from 'common-lib';
+import { IntercomService, COMPONENT_STATE } from 'common-lib';
 import { Router } from '@angular/router';
 import { TOASTER_TYPES } from 'common-lib';
 
@@ -32,9 +32,25 @@ export class NewUserScreenComponent implements OnInit {
     public errorHandlingService: ErrorHandlingService, private router: Router) { }
 
 
-
   saveUser() {
+    for (var i in this.newUserForm.controls) {
+      this.newUserForm.controls[i].markAsTouched();
+    }
+    if (!this.newUserForm.valid) {
+      this.intercom.publish('toaster', {
+        title: 'Please fill missing details',
+        description: `Please fill all required information`,
+        type: TOASTER_TYPES.ERROR
 
+      })
+      return;
+    }
+    this.intercom.publish('toaster', {
+      title: 'Please wait',
+      description: `Creating new user !`,
+      type: TOASTER_TYPES.LOADING,
+      progressPercent: 30
+    })
     this.accountService.registerAccountUsingPOST({
       ...{
         activated: true,
@@ -47,19 +63,24 @@ export class NewUserScreenComponent implements OnInit {
       },
       ...this.newUserForm.value
     }).subscribe((r) => {
-      console.log("new user data",r)
+      console.log("new user data", r)
       this.patchCustomers(r['id'])
       this.patchRoles(r['id'])
-      this.intercom.publish('toaster', { title: 'Success',
-    description:  `Customer created successfully !`,
-        type: TOASTER_TYPES.SUCCESS  })
+      this.intercom.publish('toaster', {
+        title: 'Success',
+        description: `User created successfully !`,
+        type: TOASTER_TYPES.SUCCESS
+      })
       setTimeout(() => {
-        this.router.navigateByUrl('/screens/user-mgmt/user-details/1')
+        this.intercom.publish('updateUserList', null)
+        this.router.navigateByUrl('/screens/user-mgmt/user-details/' + this.intercom.model["selectedCustomer"].customerId + "?userId=" + r["id"])
       }, 1000);
-    },(err)=>{
-            this.intercom.publish('toaster', { title: err?.error?.status,
-           description:  `Customer creation failed due to "${err?.error?.message}"`,
-        type: TOASTER_TYPES.ERROR })
+    }, (err) => {
+      this.intercom.publish('toaster', {
+        title: err?.error?.status,
+        description: `User creation failed due to "${err?.error?.message}"`,
+        type: TOASTER_TYPES.ERROR
+      })
       // console.log("err in creating customer",err)
     })
   }
@@ -67,18 +88,21 @@ export class NewUserScreenComponent implements OnInit {
   ngOnInit(): void {
     this.intercom.publish('breadcrumb', 'New User');
     this.intercom.setSelectedModule('user-mgmt');
-        this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.DISABLED);
+    this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.DISABLED);
     this.newUserForm = new FormGroup({
       firstName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
       lastName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
       email: new FormControl(null, [Validators.email, Validators.required, emailValidator, Validators.maxLength(50), Validators.minLength(3)]),
-      phoneNumber: new FormControl(null, [Validators.required, Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
+      phoneNumber: new FormControl(null, [Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
       imageUrl: new FormControl('https://cdn-icons-png.flaticon.com/512/147/147144.png', [Validators.required, Validators.maxLength(10), Validators.minLength(3)]),
       userDetails: new FormControl('userDetails', [Validators.maxLength(100)]),
       userRoles: new FormControl(''),
       selectedCustomers: new FormControl(null, [Validators.required]),
       tenantId: new FormControl(4)
     });
+    if (!this.intercom.model["selectedCustomer"]) {
+      this.router.navigateByUrl("/screens/user-mgmt/customer-selection")
+    }
     this.userResourceService.rolesWithAuthorityGroupsUsingGET().subscribe(roles => {
       this.roles = roles;
     });
@@ -118,6 +142,12 @@ export class NewUserScreenComponent implements OnInit {
   }
 
   patchCustomers(userId) {
+    this.intercom.publish('toaster', {
+      title: 'Please wait',
+      description: `Attaching customers...`,
+      type: TOASTER_TYPES.LOADING,
+      progressPercent: 60
+    })
     this.userResourceService.updateUserCustomerUsingPUT({
       customers: this.selectedCustomers.map(c => c.name)
     }, userId).subscribe((d) => {
@@ -126,6 +156,12 @@ export class NewUserScreenComponent implements OnInit {
   }
 
   patchRoles(userId) {
+    this.intercom.publish('toaster', {
+      title: 'Please wait',
+      description: `Attaching customers...`,
+      type: TOASTER_TYPES.LOADING,
+      progressPercent: 90
+    })
     this.userResourceService.updateUserRoleUsingPUT(userId, { roles: [this.selectedRoles].map(r => r.name) }).subscribe((d) => {
       console.log(d)
     })
