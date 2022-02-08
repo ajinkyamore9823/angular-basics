@@ -192,7 +192,9 @@
                       <div class="globe-icon-container"><img style="height: 25px;width: 25px;" src="../../../assets/img/setting-icon.svg" alt=""></div>
                     </div>
                     <div class="map-container">
-                      <div class="azure-map"></div>
+                      <div class="azure-map">
+                        <!-- <azure-map></azure-map> -->
+                      </div>
                     </div>
                   </div> 
             </div>
@@ -252,7 +254,7 @@
         </div>
         <div fxLayout="row" fxLayoutAlign="space-between none" >
           <div class="container">
-              <div class="map-grid">
+              <div class="map-grid" style="display: flow-root">
                   <div class="devlice-location-container">
                     <div class="device-location-data-container">
                       <!-- <div class="device-location-label"><p class="card-labels">Device Location</p></div> -->
@@ -268,6 +270,108 @@
                   </div>
                   <div class="map-container">
                     <div id="reported-properties" style="width: 100%; height: auto; padding-bottom: 10px;"></div>
+                  </div>
+                </div> 
+          </div>
+          </div>
+  <!-- <div fxLayout="row" fxLayoutAlign="space-around start" style="padding: 0px 20px;">
+  
+  <div id="desired-properties" style="width: 400px; height: auto; padding-bottom: 10px; display: none;"></div>
+</div> -->
+</div>
+</mat-tab>
+<mat-tab label="Device Configuration">
+  <div id="basic-device-props" fxLayout="column" fxLayoutAlign="none" style="height: 80vh !important;" >
+    <div fxLayout="row" fxLayoutAlign="space-between none" >
+        <div class="container" style="padding-bottom: 10px;">
+            <div class="i3">
+              <div class="upper-device-details-container">
+                <div class="device-statuses-container">
+                  <div class="device-status-container">
+                    <div class="device-status-data-container">
+                      <div class="device-status-label"><p class="upper-card-label">Device Status:</p></div>
+                      <div class="device-status-label-value"><strong class="upper-status-values">{{deviceProperties.status | uppercase}}</strong></div>
+                    </div>
+                    <div class="device-status-icon">
+                        <img style="height: 25px;width: 25px;" src="../../../assets/img/setting-icon.svg" alt="">
+                    </div>
+                  </div>
+                  <div class="device-status-fault-container">
+                    <div class="device-status-fault-data-container">
+                      <div class="device-fault-label"><p class="upper-card-label">Fault Status:</p></div>
+                      <div class="device-fault-value"><strong class="upper-status-values">{{deviceProperties.faultStatus | uppercase}}</strong></div>
+                    </div>
+                    <div class="device-fault-icon"><img style="height: 25px;width: 25px;" src="../../../assets/img/setting-icon.svg" alt=""></div>
+                  </div>
+                </div>
+                <div class="device-name-container">
+                    <p class="upper-card-label">
+                        Device Name:
+                    </p>
+                    <strong class="bus-validator-device">Bus Validator Device</strong>
+                </div>
+              </div>
+              <div class="lower-device-details-container">
+                <div class="serial-number-container">
+                  <div class="serial-number-data-container">
+                    <div class="serial-number-label"><p class="upper-card-label">Serial Number:</p></div>
+                    <div class="serial-number-data"><strong class="upper-status-values">{{deviceProperties.serial}}</strong></div>
+                  </div>
+                  <div class="serial-number-icon"><img style="height: 25px;width: 25px;" src="../../../assets/img/setting-icon.svg" alt=""></div>
+                </div>
+                <div class="logical-id-container">
+                  <div class="logical-id-data-value-container">
+                    <div class="logical-id-label"><p class="upper-card-label">Logical Id:</p></div>
+                    <div class="logical-id-value"><strong class="upper-status-values">{{deviceProperties.logicalId}}</strong></div>
+                  </div>
+                  <div class="logical-id-icon"><img style="height: 25px;width: 25px;" src="../../../assets/img/setting-icon.svg" alt=""></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div fxLayout="row" fxLayoutAlign="space-between none" >
+          <div class="container">
+              <div class="map-grid" style="display: flow-root">
+                  <div class="devlice-location-container">
+                    <div class="device-location-data-container">
+                      <!-- <div class="device-location-label"><p class="card-labels">Device Location</p></div> -->
+                      <div class="device-location-value"><p class="card-data-value">HARDWARE COMPONENTS</p></div>
+                    </div>
+                    <!-- <div class="device-location-dt-container">
+                      <div class="date-time-container">
+                        <div class="loc-date"><p class="card-labels">{{currentTime | date: 'dd-MM-yyyy'}}</p></div>
+                        <div class="loc-time"><p class="card-labels">{{currentTime | date: 'fullTime'}}</p></div>
+                      </div>
+                    </div> -->
+                    <!-- <div class="globe-icon-container" style="display: none;" (click)="updateDesiredProperties()" style="cursor: pointer;"><img style="height: 25px;width: 25px; padding-left: 10px;" src="../../../assets/img/writeback-component.svg" alt=""> SAVE</div> -->
+                  </div>
+                  <div class="map-container">
+                    <div id="hw-comp" style="width: 100%; height: auto; padding-bottom: 10px;">
+                      <div fxLayout="row">
+                        <div class="container" style="padding: 0px;">
+                            <div class="data-table-container" style="min-width: 600px; padding: 0px;">
+                                <!-- <p class="card-data-value"></p> -->
+                                <p *ngIf="hardwareComponents.length == 0">No data currently available for device, Please try later.</p>
+                                <div *ngIf="hardwareComponents.length>0">
+                                <ngx-datatable
+                                  class="material"
+                                  [rows]="hardwareComponents"
+                                  [columns]="hwColumns"
+                                  [sortType]="SortType.multi"
+                                  [columnMode]="ColumnMode.force"
+                                  [headerHeight]="50"
+                                  [footerHeight]="50"
+                                  [rowHeight]="50"
+                                  [scrollbarV]="true"
+                                  [reorderable]="true"
+                                >
+                                </ngx-datatable>
+                              </div>
+                              </div>
+                        </div>
+                    </div>
+                  </div>
                   </div>
                 </div> 
           </div>

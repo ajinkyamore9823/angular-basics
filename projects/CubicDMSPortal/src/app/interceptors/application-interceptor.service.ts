@@ -24,7 +24,7 @@ export class ApplicationInterceptor implements HttpInterceptor {
     const verifyOtpUrlPart = 'profile/verify-otp';
     const updatePasswordUrlPart = 'profile/update-password';
     const fileUploadToAzureUrlPart = 'blob.core.windows.net';
-    const deviceEventDataAzureUrlPart = 'prod-31.centralindia.logic.azure.com';
+    const deviceEventDataAzureUrlPart = 'prod-31.centralindia.logic';
     // const logoutUrlPart = 'profile/users/logoutCurrent';
 
     // check to see if there's internet
