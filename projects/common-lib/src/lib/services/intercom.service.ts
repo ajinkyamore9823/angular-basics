@@ -11,50 +11,50 @@ import { PopupComponent } from '../popup/popup.component';
 })
 export class IntercomService {
   model = {};
-  private intercom: Map<string, BehaviorSubject<any>> = new Map()
-  componentState: any = {}
+  private intercom: Map<string, BehaviorSubject<any>> = new Map();
+  componentState: any = {};
   singleDialoagRef = null;
   constructor(private localStorage: LocalStorageService, private dialog: MatDialog) {
-    this.toasterHook()
-    this.retainState()
+    this.toasterHook();
+    this.retainState();
   }
   updateModelState(model) {
-    this.model = { ...model, ...this.model }
+    this.model = { ...model, ...this.model };
   }
 
   resetModelState() {
-    this.model = {}
+    this.model = {};
   }
   publish(key, val) {
     this.assertMap(key);
-    this.intercom.get(key).next(val)
+    this.intercom.get(key).next(val);
     this.model[key] = val;
   }
 
   private assertMap(key) {
     if (!this.intercom.has(key)) {
-      this.intercom.set(key, new BehaviorSubject(this.model[key]))
+      this.intercom.set(key, new BehaviorSubject(this.model[key]));
     }
   }
 
   setSelectedCustomer(customer) {
-    this.publish('selectedCustomer', customer)
+    this.publish('selectedCustomer', customer);
   }
   setSelectedUser(user) {
-    this.publish('selectedUser', user)
+    this.publish('selectedUser', user);
   }
 
   setSelectedRole(role) {
-    this.publish('selectedRole', role)
+    this.publish('selectedRole', role);
   }
 
   setSelectedModule(module) {
-    this.publish('selectedModule', module)
+    this.publish('selectedModule', module);
   }
 
   getISub(key) {
     this.assertMap(key);
-    return this.intercom.get(key)
+    return this.intercom.get(key);
   }
 
   private toasterHook() {
@@ -65,7 +65,7 @@ export class IntercomService {
           // if (this.singleDialoagRef.componentInstance.data.type === TOASTER_TYPES.LOADING) {
           //   this.singleDialoagRef.componentInstance.data = msg
           // } else {
-          this.singleDialoagRef.close()
+          this.singleDialoagRef.close();
 
           //   this.singleDialoagRef = this.dialog.open(PopupComponent, {
           //     data: msg
@@ -80,33 +80,33 @@ export class IntercomService {
 
 
       }
-    })
+    });
   }
 
   setComponentState(componentSelector: string, newState: COMPONENT_STATE) {
-    this.componentState[componentSelector] = newState
-    this.persistState()
-    this.publish(componentSelector, newState)
+    this.componentState[componentSelector] = newState;
+    this.persistState();
+    this.publish(componentSelector, newState);
   }
   subscribeComponentState(componentSelector: string) {
-    return this.getISub(componentSelector)
+    return this.getISub(componentSelector);
   }
   persistState() {
-    console.log('persist state', this.componentState)
-    this.localStorage.setItem('componentState', JSON.stringify(this.componentState))
+    console.log('persist state', this.componentState);
+    this.localStorage.setItem('componentState', JSON.stringify(this.componentState));
   }
 
   retainState() {
-    const cs = this.localStorage.getItem('componentState')
+    const cs = this.localStorage.getItem('componentState');
     if (cs) {
-      this.componentState = JSON.parse(cs)
+      this.componentState = JSON.parse(cs);
     } else {
-      this.componentState = {}
+      this.componentState = {};
     }
   }
 
   getIntercomSubscriptionOnModelKey(s: string) {
-    return this.intercom.get(s)
+    return this.intercom.get(s);
   }
 
 }

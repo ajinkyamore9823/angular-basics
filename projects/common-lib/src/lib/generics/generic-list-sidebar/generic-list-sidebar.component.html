@@ -32,8 +32,7 @@
           <div *ngIf="user[imageUrlKey].length===2" class="user-fab fab-sm">{{user[imageUrlKey]}}</div>
           <img *ngIf="user[imageUrlKey].length > 2" [src]="user[imageUrlKey]" class="user-fab fab-sm">
         </ng-container>
-        <span style="font-size: 11px;font-family: 'Roboto';">{{user[dataDisplayKeys[0]]}}
-        </span>
+        <span [ngClass]="selectedSessionIndex === user ? 'active-txt' : 'other-txt'"  >{{user[dataDisplayKeys[0]]}}</span>
       </span>
       <div *ngIf="dataDisplayKeys[1]">{{user[dataDisplayKeys[1]] }}</div>
     </div>

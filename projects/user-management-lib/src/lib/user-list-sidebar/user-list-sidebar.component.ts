@@ -53,7 +53,7 @@ export class UserListSidebarComponent extends GenericListSidebarComponent implem
         this.selectSidebarItem(selectedUser);
         this.selectedSessionIndex = selectedUser;
 
-        this.router.navigateByUrl('/screens/user-mgmt/user-details/' + customer.customerId + "?userId=" + userId)
+        // this.router.navigateByUrl('/screens/user-mgmt/user-details/' + customer.customerId + "?userId=" + userId)
 
       } else {
         this.selectSidebarItem({});
@@ -69,7 +69,7 @@ export class UserListSidebarComponent extends GenericListSidebarComponent implem
     } else {
       this.intercom.setSelectedUser(user);
     }
-    this.router.navigateByUrl('/screens/user-mgmt/user-details/' + this.intercom.model["selectedCustomer"].customerId + "?userId=" + user["userId"])
+    // this.router.navigateByUrl('/screens/user-mgmt/user-details/' + this.intercom.model["selectedCustomer"].customerId + "?userId=" + user["userId"])
 
 
     if (this.filteredContents) {

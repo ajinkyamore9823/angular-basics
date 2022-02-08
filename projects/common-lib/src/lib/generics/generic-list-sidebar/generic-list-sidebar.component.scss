@@ -16,6 +16,7 @@
   .search-wrapper {
     padding: 1em;
     margin: 5%;
+    margin-bottom: 40px;
   }
 
   .user-list-wrapper {
@@ -120,4 +121,14 @@
   span {
     flex: 1;
   }
+}
+
+.other-txt{
+  font-size: 14px;
+  font-family: 'Roboto';
+}
+
+.active-txt{
+  font-size: 16px;
+  font-family: 'Roboto';
 }

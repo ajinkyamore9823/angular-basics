@@ -488,7 +488,7 @@ input:checked + .slider .off
 // CSS for custom checkbox
 .mat-checkbox-frame {
   border: 1px solid #546271 !important;
-  border-radius: 0 !important;
+  border-radius: 2px !important;
 }
 
 .dtc-reset-cell {
@@ -508,5 +508,5 @@ input:checked + .slider .off
   font-size: 20px !important;
 }
 .container-fluid{
-      height: 100vh;
+      min-height: 100vh;
 }

@@ -32,8 +32,8 @@ export class NewCustomerScreenComponent implements OnInit {
     this.newCustomerForm = new FormGroup({
       customerName: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
       email: new FormControl(null, [Validators.email, Validators.required, emailValidator]),
-      phoneNumber: new FormControl(null, [Validators.required, Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
-      location: new FormControl(null, [Validators.required, Validators.maxLength(100)])
+      phoneNumber: new FormControl(null, [ Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
+      location: new FormControl(null, [ Validators.maxLength(100)])
     });
 
   }
@@ -49,31 +49,31 @@ export class NewCustomerScreenComponent implements OnInit {
     }
     let requestObj: CustomerDTO | any;
     requestObj = {
-      "name": this.formControls.customerName.value,
-      "contactNo": this.formControls.phoneNumber.value,
-      "email": this.formControls.email.value,
-      "isActive": true,
-      "location": this.formControls.location.value
-    }
-    this.userResourceService.createCustomerUsingPOST(requestObj).subscribe((resp)=>{
-      console.log("Customer Created Successfully.", resp);
+      name: this.formControls.customerName.value,
+      contactNo: this.formControls.phoneNumber.value,
+      email: this.formControls.email.value,
+      isActive: true,
+      location: this.formControls.location.value
+    };
+    this.userResourceService.createCustomerUsingPOST(requestObj).subscribe((resp) => {
+      console.log('Customer Created Successfully.', resp);
       let newCustomer;
       newCustomer = {
-        "contactNo": resp.contactNo,
-        "customerId": resp.id,
-        "email": resp.email,
-        "isActive": resp.isActive,
-        "location": resp.location,
-        "name": resp.name
-      }
-     
+        contactNo: resp.contactNo,
+        customerId: resp.id,
+        email: resp.email,
+        isActive: resp.isActive,
+        location: resp.location,
+        name: resp.name
+      };
+
       this.intercom.setSelectedCustomer(newCustomer);
       this.router.navigate(['screens/user-mgmt/customer-details']);
     });
-    console.log("Final object to be sent to backend.", requestObj);
+    console.log('Final object to be sent to backend.', requestObj);
   }
 
-  
+
   onCustomersSelection($event) {
     console.log($event);
   }
