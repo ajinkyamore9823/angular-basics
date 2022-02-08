@@ -14,8 +14,9 @@
                 </div>
 
             </div>
-            <div class="col-md-1" style="width: 7.333333% !important"><button [matMenuTriggerFor]="beforeMenu"
-                    class="sort-button" mat-button><img src="assets/img/sort-icon.svg"></button>
+            <div class="col-md-1" style="width: 7.333333% !important"><button
+                    style="min-width: 40px !important;padding:0px;" [matMenuTriggerFor]="beforeMenu" class="sort-button"
+                    mat-button><img style="height: 20px;" src="assets/img/sort-icon.png"></button>
                 <mat-menu #beforeMenu="matMenu" xPosition="before">
                     <p style="padding-left: 17px;">Number of Users</p>
                     <div>
@@ -88,8 +89,9 @@
                     </div>
                     <hr style="width: 107.5%;position: relative;left: -15px;">
                     <mat-card-actions>
-                        <button color="primary" (click)="selectCustomer(one)" mat-button><span
-                                style="font-family: 'Futura Medium';">SELECT CUSTOMER</span></button>
+                        <button color="primary" style="    width: 50%;
+    border-radius: 5px;" (click)="selectCustomer(one)" mat-button><span style="font-family: 'Futura Medium';">SELECT
+                                CUSTOMER</span></button>
                     </mat-card-actions>
                 </mat-card>
             </div>

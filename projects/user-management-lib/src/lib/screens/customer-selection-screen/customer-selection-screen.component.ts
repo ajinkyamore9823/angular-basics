@@ -41,7 +41,7 @@ export class CustomerSelectionScreenComponent implements OnInit, AfterViewInit {
     this.interCom.setSelectedModule('user-mgmt');
     this.interCom.setComponentState('user-mgmt-lib-sidebar', COMPONENT_STATE.HIDE);
     this.interCom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.HIDE);
-
+    this.interCom.publish('breadcrumb', '');
     if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
       this.loggedUser = JSON.parse(this.localStorageService.getItem('userData'));
     }
