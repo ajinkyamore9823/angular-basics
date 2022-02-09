@@ -1,7 +1,7 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { UserResourceService } from 'api-lib';
-import { GenericListSidebarComponent, IntercomService } from 'common-lib';
+import { GenericListSidebarComponent, IntercomService, TOASTER_TYPES } from 'common-lib';
 import { Utility } from '../utility';
 
 @Component({
@@ -31,7 +31,7 @@ export class UserListSidebarComponent extends GenericListSidebarComponent implem
   updateList(customer: any) {
     if (!customer) { customer = this.intercom.model["selectedCustomer"]; }
     if (!customer || !customer.customerId) { return; }
-    this.r.usersWithCustomerIdUsingGET(customer.customerId).subscribe((c: any) => {
+    this.r.usersWithCustomerIdUsingGET(customer.customerId, 0, 1000).subscribe((c: any) => {
       if (c.length > 0) {
         const usersList = [];
         c.forEach((z: any) => {
@@ -48,12 +48,21 @@ export class UserListSidebarComponent extends GenericListSidebarComponent implem
         let selectedUser = this.allContents[0];
         if (userId) {
           selectedUser = this.allContents.find(x => x.userId == +userId)
-          if (!selectedUser) { selectedUser = this.allContents[0]; }
+          console.log("found", userId, selectedUser)
+          if (!selectedUser) {
+            selectedUser = this.allContents[0];
+            this.intercom.publish('toaster', {
+              title: 'User not found with userId ' + userId,
+              description: `Please check if its created and mapped to selected customer ${customer.customerId}`,
+              type: TOASTER_TYPES.ERROR
+
+            })
+          }
         }
         this.selectSidebarItem(selectedUser);
         this.selectedSessionIndex = selectedUser;
 
-        // this.router.navigateByUrl('/screens/user-mgmt/user-details/' + customer.customerId + "?userId=" + userId)
+        this.router.navigateByUrl('/screens/user-mgmt/user-details/' + customer.customerId + "?userId=" + selectedUser.userId)
 
       } else {
         this.selectSidebarItem({});

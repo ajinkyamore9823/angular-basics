@@ -27,8 +27,13 @@ export class IntercomService {
   }
   publish(key, val) {
     this.assertMap(key);
-    this.intercom.get(key).next(val);
-    this.model[key] = val;
+    if (btoa(JSON.stringify(val)) !== btoa(JSON.stringify(this.model[key]))) {
+
+      this.intercom.get(key).next(val);
+      this.model[key] = val;
+    } else {
+      console.warn("No change in", key)
+    }
   }
 
   private assertMap(key) {

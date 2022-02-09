@@ -29,7 +29,7 @@ export class OrganizationComponent implements OnInit {
 
   ngOnInit(): void {
     this.intercom.getISub('selectedUser').subscribe((user) => {
-      console.log(user)
+      // console.log(user)
       if (user) {
         this.nodes = [{
           name: `${user.firstName} ${user.lastName}`,
@@ -39,7 +39,7 @@ export class OrganizationComponent implements OnInit {
         }]
         if (user.userId)
           this.userResourceService.getOrganizationUsingGET(user.userId).subscribe((d) => {
-            console.log(d)
+            // console.log(d)
             this.nodes[0].childs = d.roleUserCountDTOs.map(u => { return { name: u.roleName, cssClass: '', title: u.usercount + ' users' } })
           })
       }
