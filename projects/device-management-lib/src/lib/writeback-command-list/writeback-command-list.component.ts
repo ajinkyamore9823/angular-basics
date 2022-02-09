@@ -2,8 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { DeviceTypeControllerService } from 'api-lib';
-import { FileParserService, PopupComponent } from 'common-lib';
-import { IntercomService } from '../services/intercom.service';
+import { FileParserService, PopupComponent, IntercomService } from 'common-lib';
+
 
 @Component({
   selector: 'lib-writeback-command-list',
@@ -24,7 +24,7 @@ export class WritebackCommandListComponent implements OnInit {
     private fileParser: FileParserService,
     private deviceTypeController: DeviceTypeControllerService,
     private router: Router
-  ) {}
+  ) { }
 
 
   ngOnInit(): void {
