@@ -1,9 +1,10 @@
 import { Injectable } from '@angular/core';
 import { LocalStorageService } from './local-storage.service';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Subject } from 'rxjs';
 import { COMPONENT_STATE, TOASTER_TYPES } from '../models/all.enum';
 import { MatDialog } from '@angular/material/dialog';
 import { PopupComponent } from '../popup/popup.component';
+import { RoleDTO } from 'api-lib';
 
 
 @Injectable({
@@ -14,10 +15,14 @@ export class IntercomService {
   private intercom: Map<string, BehaviorSubject<any>> = new Map();
   componentState: any = {};
   singleDialoagRef = null;
+
+  public selectedRole: BehaviorSubject<RoleDTO> = new BehaviorSubject<RoleDTO>({});
+
   constructor(private localStorage: LocalStorageService, private dialog: MatDialog) {
     this.toasterHook();
     this.retainState();
   }
+
   updateModelState(model) {
     this.model = { ...model, ...this.model };
   }
@@ -25,6 +30,7 @@ export class IntercomService {
   resetModelState() {
     this.model = {};
   }
+  
   publish(key, val) {
     this.assertMap(key);
     this.intercom.get(key).next(val);
@@ -40,6 +46,7 @@ export class IntercomService {
   setSelectedCustomer(customer) {
     this.publish('selectedCustomer', customer);
   }
+
   setSelectedUser(user) {
     this.publish('selectedUser', user);
   }
@@ -60,25 +67,12 @@ export class IntercomService {
   private toasterHook() {
     this.getISub('toaster').subscribe((msg) => {
       if (msg && msg.title) {
-        // alert(msg.title + '\n' + msg.description)
         if (this.singleDialoagRef) {
-          // if (this.singleDialoagRef.componentInstance.data.type === TOASTER_TYPES.LOADING) {
-          //   this.singleDialoagRef.componentInstance.data = msg
-          // } else {
           this.singleDialoagRef.close();
-
-          //   this.singleDialoagRef = this.dialog.open(PopupComponent, {
-          //     data: msg
-          //   });
-          // }
-
         }
-
         this.singleDialoagRef = this.dialog.open(PopupComponent, {
           data: msg
         });
-
-
       }
     });
   }
@@ -88,9 +82,11 @@ export class IntercomService {
     this.persistState();
     this.publish(componentSelector, newState);
   }
+  
   subscribeComponentState(componentSelector: string) {
     return this.getISub(componentSelector);
   }
+
   persistState() {
     console.log('persist state', this.componentState);
     this.localStorage.setItem('componentState', JSON.stringify(this.componentState));
