@@ -15,14 +15,14 @@ export class CustomerAccountComponent implements OnInit {
     this.intercom.getISub('selectedUser').subscribe((user) => {
       if (user)
         this.userResourceService.customersByUserUsingGET(user.userId).subscribe(d => {
-          console.log('Cust Acc obj', d);
+          // console.log('Cust Acc obj', d);
           this.customers = d
           this.customers.content.map((cust) => {
             if (!cust.imageUrl) {
               cust.imageUrl = Utility.getCustomerProfileLetters(cust.name);
             }
           });
-          console.log("customers", d);
+          console.log("customers", this.customers);
         });
     })
 

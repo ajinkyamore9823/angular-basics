@@ -122,7 +122,8 @@ export class EditUserScreenComponent implements OnInit {
             console.log('next', userDetails);
           });
         }
-        this.router.navigateByUrl('/screens/user-mgmt/user-details');
+        this.router.navigateByUrl('/screens/user-mgmt/user-details/' + this.intercom.model["selectedCustomer"].customerId + "?userId=" + this.userModel.userId)
+
       }, 1000);
     }, e => {
       this.intercom.publish('toaster', {
