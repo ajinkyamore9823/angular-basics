@@ -26,16 +26,16 @@ export class CustomerSelectionDropdownComponent implements OnInit {
   ) { }
 
   public customerList = [
-    { name: "NY Bus Transport", users: 1000, devices: 1000, selected: true},
-    { name: "AZ Technology Inc.", users: 1000, devices: 1000},
-    { name: "NY Bus Transport", users: 1000, devices: 1000},
-    { name: "NY Bus Transport", users: 1000, devices: 1000},
-    { name: "NY Bus Transport", users: 1000, devices: 1000},
-    { name: "NY Bus Transport", users: 1000, devices: 1000},
-    { name: "NY Bus Transport", users: 1000, devices: 1000},
-    { name: "NY Bus Transport", users: 1000, devices: 1000},
-    { name: "NY Bus Transport", users: 1000, devices: 1000},
-    { name: "NY Bus Transport", users: 1000, devices: 1000},
+    { name: "NY Bus Transport", users: 1000, devices: 1000, selected: true },
+    { name: "AZ Technology Inc.", users: 1000, devices: 1000 },
+    { name: "NY Bus Transport", users: 1000, devices: 1000 },
+    { name: "NY Bus Transport", users: 1000, devices: 1000 },
+    { name: "NY Bus Transport", users: 1000, devices: 1000 },
+    { name: "NY Bus Transport", users: 1000, devices: 1000 },
+    { name: "NY Bus Transport", users: 1000, devices: 1000 },
+    { name: "NY Bus Transport", users: 1000, devices: 1000 },
+    { name: "NY Bus Transport", users: 1000, devices: 1000 },
+    { name: "NY Bus Transport", users: 1000, devices: 1000 },
   ]
 
   ngOnInit(): void {
@@ -50,13 +50,13 @@ export class CustomerSelectionDropdownComponent implements OnInit {
         this.selectedCustomerId = customer.customerId;
       }
     });
-      this.intercom.subscribeComponentState('lib-customer-selection-dropdown').subscribe((newState) => {
+    this.intercom.subscribeComponentState('lib-customer-selection-dropdown').subscribe((newState) => {
       this.componentState = newState;
-      console.log("componentState11",this.componentState)
+      console.log("componentState11", this.componentState)
     })
   }
 
-  toggle(){
+  toggle() {
     this.dropdownToggle = !this.dropdownToggle;
   }
 
@@ -69,13 +69,12 @@ export class CustomerSelectionDropdownComponent implements OnInit {
     }
   }
 
-  selectCustomer(customer){
+  selectCustomer(customer) {
     this.selectedContent = customer;
     this.dropdownToggle = false;
   }
- 
-  changeCustomer($event) {
-    const id = $event.target.value;
+  changeCustomer(c) {
+    const id = c.customerId;
     this.userResourceService.getCustomersByIdUsingGET(id).subscribe((d) => {
       console.log(d);
       this.intercom.setSelectedCustomer(d);
