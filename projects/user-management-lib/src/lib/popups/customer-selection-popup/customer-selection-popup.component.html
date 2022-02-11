@@ -18,12 +18,14 @@
     <div style="display: flex;">
       <div style="flex: 1;">
         <!-- Selection Part -->
-        <mat-checkbox [(ngModel)]="item.selected" *ngFor="let item of selectionList" (click)="onSelection(item)">{{
+        <mat-checkbox [(ngModel)]="item.selected" *ngFor="let item of selectionList" (click)="onSelection(item, true)">
+          {{
           item.name }}</mat-checkbox>
       </div>
       <div>
         <!-- Selected Part -->
-        <mat-checkbox [(ngModel)]="item.selected" *ngFor="let item of selectedCustomers" (click)="onSelection(item)">{{
+        <mat-checkbox [(ngModel)]="item.selected" *ngFor="let item of selectedCustomers"
+          (click)="onSelection(item, false)">{{
           item.name }}</mat-checkbox>
       </div>
     </div>

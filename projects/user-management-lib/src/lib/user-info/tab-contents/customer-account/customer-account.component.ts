@@ -13,7 +13,7 @@ export class CustomerAccountComponent implements OnInit {
 
   ngOnInit(): void {
     this.intercom.getISub('selectedUser').subscribe((user) => {
-      if (user)
+      if (user && user.userId)
         this.userResourceService.customersByUserUsingGET(user.userId).subscribe(d => {
           // console.log('Cust Acc obj', d);
           this.customers = d

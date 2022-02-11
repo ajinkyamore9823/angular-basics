@@ -122,7 +122,8 @@ export class EditUserScreenComponent implements OnInit {
             console.log('next', userDetails);
           });
         }
-        this.router.navigateByUrl('/screens/user-mgmt/user-details/' + this.intercom.model["selectedCustomer"].customerId + "?userId=" + this.userModel.userId)
+        if (this.intercom.model["selectedModule"] === "user-mgmt")
+          this.router.navigateByUrl('/screens/user-mgmt/user-details/' + this.intercom.model["selectedCustomer"].customerId + "?userId=" + this.userModel.userId)
 
       }, 1000);
     }, e => {
@@ -132,6 +133,9 @@ export class EditUserScreenComponent implements OnInit {
         type: TOASTER_TYPES.ERROR
       });
     });
+  }
+  goBack() {
+    window.history.back()
   }
 
   patchCustomers(userId: number) {

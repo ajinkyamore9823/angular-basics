@@ -7,7 +7,7 @@
     </div>
 
     <!-- Search Bar -->
-    <div class="search-wrapper mt-4" style="margin: 5%;" >
+    <div class="search-wrapper mt-4" style="margin: 5%;">
         <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel"
             (ngModelChange)="updateSearchModel($event)">
         <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
@@ -24,7 +24,7 @@
 
     <div class="user-list-wrapper">
         <div style="cursor: pointer;" (click)="selectSidebarItem(user)" class="user-item"
-            *ngFor="let user of filteredContents || allContents" style="position: relative;"   >
+            *ngFor="let user of filteredContents || allContents" style="position: relative;">
             <span>
                 <!-- <ng-container *ngIf="user[imageUrlKey]">
                     <div *ngIf="user[imageUrlKey].length===2" class="user-fab fab-sm">{{user[imageUrlKey]}}</div>

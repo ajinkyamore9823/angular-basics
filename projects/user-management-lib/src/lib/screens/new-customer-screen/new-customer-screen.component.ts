@@ -25,16 +25,17 @@ export class NewCustomerScreenComponent implements OnInit {
     private intercom: IntercomService,
     private userResourceService: UserResourceService,
     private dialog: MatDialog,
-    public errorHandlingService: ErrorHandlingService, private router: Router ) { }
+    public errorHandlingService: ErrorHandlingService, private router: Router) { }
 
   ngOnInit(): void {
-    this.intercom.publish('breadcrumb', 'New Customer');
+    // this.intercom.publish('breadcrumb', 'New Customer');
     this.newCustomerForm = new FormGroup({
-      customerName: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
+      customerName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
       email: new FormControl(null, [Validators.email, Validators.required, emailValidator]),
-      phoneNumber: new FormControl(null, [ Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
-      location: new FormControl(null, [ Validators.maxLength(100)])
+      phoneNumber: new FormControl(null, [Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
+      location: new FormControl(null, [Validators.pattern(new RegExp(/^[a-z A-Z]+$/)), Validators.maxLength(100)])
     });
+    console.log("new customer lib")
 
   }
 
@@ -43,8 +44,9 @@ export class NewCustomerScreenComponent implements OnInit {
   }
 
   saveCustomer() {
+    this.newCustomerForm.markAllAsTouched();
     if (this.newCustomerForm.invalid) {
-      this.newCustomerForm.markAllAsTouched();
+
       return;
     }
     let requestObj: CustomerDTO | any;

@@ -94,7 +94,8 @@ export class NewUserScreenComponent implements OnInit {
       this.isBusy = false
       setTimeout(() => {
         this.intercom.publish('updateUserList', null)
-        this.router.navigateByUrl('/screens/user-mgmt/user-details/' + this.intercom.model["selectedCustomer"].customerId + "?userId=" + r["id"])
+        if (this.intercom.model["selectedModule"] === "user-mgmt")
+          this.router.navigateByUrl('/screens/user-mgmt/user-details/' + this.intercom.model["selectedCustomer"].customerId + "?userId=" + r["id"])
       }, 1000);
     }, (err) => {
       this.isBusy = false;
@@ -133,7 +134,9 @@ export class NewUserScreenComponent implements OnInit {
   get formControls() {
     return this.newUserForm.controls;
   }
-
+  goBack() {
+    window.history.back()
+  }
 
   onRolesClicked() {
     const dialogRef = this.dialog.open(RolesSelectionPopupComponent, { data: { roles: this.roles } });
