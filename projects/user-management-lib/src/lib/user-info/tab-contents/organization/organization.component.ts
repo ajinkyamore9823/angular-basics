@@ -4,7 +4,7 @@ import { IntercomService } from 'common-lib';
 @Component({
   selector: 'lib-organization',
   templateUrl: './organization.component.html',
-  styleUrls: ['./organization.component.css']
+  styleUrls: ['./organization.component.scss']
 })
 export class OrganizationComponent implements OnInit {
   nodes: any = [
@@ -34,13 +34,14 @@ export class OrganizationComponent implements OnInit {
         this.nodes = [{
           name: `${user.firstName} ${user.lastName}`,
           cssClass: 'ngx-org-ceo',
-          image: '',
+          image: `${user.firstName.charAt(0).toUpperCase() + user.lastName.charAt(0).toUpperCase()}`,
           childs: []
         }]
         if (user.userId)
           this.userResourceService.getOrganizationUsingGET(user.userId).subscribe((d) => {
-            // console.log(d)
             this.nodes[0].childs = d.roleUserCountDTOs.map(u => { return { name: u.roleName, cssClass: '', title: u.usercount + ' users' } })
+                      console.log("org data>>>>>>>>>>>>>>>>>",d,this.nodes)
+
           })
       }
     })
