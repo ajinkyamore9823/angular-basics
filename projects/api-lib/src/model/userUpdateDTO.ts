@@ -12,9 +12,11 @@
 
 
 export interface UserUpdateDTO { 
+    active?: boolean;
     email: string;
     firstName: string;
     imageUrl?: string;
     langKey: string;
     lastName: string;
+    phoneNo?: string;
 }

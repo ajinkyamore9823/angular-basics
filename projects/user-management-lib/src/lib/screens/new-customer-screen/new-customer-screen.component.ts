@@ -33,7 +33,7 @@ export class NewCustomerScreenComponent implements OnInit {
       customerName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
       email: new FormControl(null, [Validators.email, Validators.required, emailValidator]),
       phoneNumber: new FormControl(null, [Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
-      location: new FormControl(null, [Validators.pattern(new RegExp(/^[a-z A-Z]+$/)), Validators.maxLength(100)])
+      location: new FormControl(null, [Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(100)])
     });
     console.log("new customer lib")
 

@@ -9,17 +9,24 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
+import { JsonNode } from './jsonNode';
 import { Timestamp } from './timestamp';
 
 
 export interface TblDevice { 
+    connectionState?: string;
     createdAt?: Timestamp;
     customerId?: number;
     dateAdded?: Timestamp;
     deleted?: boolean;
     deviceId?: number;
+    faultStatus?: string;
     id?: number;
+    isDeleted?: boolean;
+    location?: JsonNode;
+    locationAt?: Timestamp;
     logicalDeviceId?: string;
+    operationalStatus?: string;
     serialNo?: string;
     title?: string;
 }

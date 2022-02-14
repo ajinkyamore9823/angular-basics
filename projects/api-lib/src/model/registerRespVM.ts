@@ -12,6 +12,7 @@
 
 
 export interface RegisterRespVM { 
+    id?: number;
     message?: string;
     status?: RegisterRespVM.StatusEnum;
 }

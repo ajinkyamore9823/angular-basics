@@ -1,6 +1,6 @@
 /**
- * healthmonitoring API
- * healthmonitoring API documentation
+ * profileservice API
+ * profileservice API documentation
  *
  * OpenAPI spec version: 0.0.1
  * 

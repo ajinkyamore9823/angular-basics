@@ -12,6 +12,7 @@
 import { DeviceFaultStatusDTO } from './deviceFaultStatusDTO';
 import { DeviceOperationalStatusDTO } from './deviceOperationalStatusDTO';
 import { DeviceStatusDTO } from './deviceStatusDTO';
+import { JsonNode } from './jsonNode';
 import { Timestamp } from './timestamp';
 
 
@@ -23,8 +24,10 @@ export interface DeviceGroupResponseDTO {
     createdOn?: Timestamp;
     customerId?: number;
     description?: string;
+    deviceTypeId?: number;
     groupName?: string;
     id?: number;
+    searchCritera?: JsonNode;
     totalDeviceCount?: number;
     updatedBy?: string;
     updatedOn?: Timestamp;
