@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
 import { UserResourceService } from 'api-lib';
 import { AuthenticationService } from 'authentication-lib';
+import { Utility } from '../../utility';
 
 
 const item = {
@@ -23,14 +24,18 @@ export class CustomerSelectionPopupComponent implements OnInit {
 
   ngOnInit(): void {
     this.userResourceService.getCustomersUsingGET().subscribe((customers: any) => {
-      this.userResourceService.customersByUserUsingGET(this.authService.userDTO.id).subscribe((c: any) => {
-        console.log(c)
-        this.selectedCustomers = c.content.map(x => { x.selected = true; return x });
-        customers.forEach((ac) => {
-          ac.selected = c.content.find((a) => a.customerId === ac.customerId) ? true : false
+      const userId = Utility.getWindowQueryParams().userId;
+      if (userId) {
+        this.userResourceService.customersByUserUsingGET(userId).subscribe((c: any) => {
+          console.log(c)
+          this.selectedCustomers = c.content.map(x => { x.selected = true; return x });
+          customers.forEach((ac) => {
+            ac.selected = c.content.find((a) => a.customerId === ac.customerId) ? true : false
+          })
         })
-        this.selectionList = customers;
-      })
+      }
+
+      this.selectionList = customers;
 
     })
 
@@ -38,7 +43,7 @@ export class CustomerSelectionPopupComponent implements OnInit {
   onDone() {
     this.dialogRef.close(this.selectedCustomers)
   }
-  onSelection(item) {
+  onSelection(item, fromLeftToRight) {
     const ind = this.selectedCustomers.findIndex(c => c.customerId === item.customerId)
     console.log(item, ind)
 
@@ -50,10 +55,10 @@ export class CustomerSelectionPopupComponent implements OnInit {
     }
     item.selected = (ind === -1 ? false : true);
     this.selectionList.map((ac) => {
-      if (item.customerId === ac.customerId) {
-        ac.selected = item.selected;
-        console.log(item, ac)
-      }
+      const c = this.selectedCustomers.find(s => s.customerId === ac.customerId);
+      ac.selected = this.selectedCustomers.find(s => c ? c.selected : false);
+      console.log(item, ac)
+
     })
   }
   onClose() {

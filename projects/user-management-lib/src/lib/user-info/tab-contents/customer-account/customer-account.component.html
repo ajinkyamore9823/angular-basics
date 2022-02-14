@@ -44,3 +44,36 @@
         </div>
     </div>
 </div>
+<div *ngIf="false" class="tab-container">
+    <div *ngFor="let c of customers?.content" class="flex-row">
+        <div class="cell-wrapper">
+            <div class="flex-row">
+                <div class="cell-wrapper">
+                    <div class="user-fab fab-md" style="font-size: 25px !important;">{{c.imageUrl}}</div>
+
+                    <div style="color:#DADDE0;font-size: 18px;" class="mb-2">
+                        {{c.name | titlecase}}
+                    </div>
+                </div>
+
+
+                <div class="v1">
+                    <p>Users : {{c.userCount}}</p>
+                    <br>
+                    <p>Device : {{c.deviceCount}}</p>
+                </div>
+                <div class="v1">
+                    <div class="icon">
+                        <span>
+                            <img style="padding-bottom:3px;" src="assets/img/city.svg">
+                            <span>{{c.location || "NA"}}</span>
+                        </span>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>
+    </div>
+</div>

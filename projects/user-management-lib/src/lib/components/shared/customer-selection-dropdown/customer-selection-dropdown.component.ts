@@ -42,12 +42,11 @@ export class CustomerSelectionDropdownComponent implements OnInit {
     this.userResourceService.customersByUserUsingGET(this.authService.userDTO.id).subscribe((c: any) => {
       console.log(c);
       this.allCustomers = c.content;
-      this.selectedContent = this.allCustomers[0];
-      this.intercom.setSelectedCustomer(c.content[0]);
     });
     this.intercom.getISub('selectedCustomer').subscribe((customer) => {
       if (customer) {
         this.selectedCustomerId = customer.customerId;
+        this.selectCustomer(customer)
       }
     });
     this.intercom.subscribeComponentState('lib-customer-selection-dropdown').subscribe((newState) => {
@@ -73,9 +72,8 @@ export class CustomerSelectionDropdownComponent implements OnInit {
     this.selectedContent = customer;
     this.dropdownToggle = false;
   }
-  changeCustomer(c) {
-    const id = c.customerId;
-    this.userResourceService.getCustomersByIdUsingGET(id).subscribe((d) => {
+  changeCustomer(item) {
+    this.userResourceService.getCustomersByIdUsingGET(item.customerId).subscribe((d) => {
       console.log(d);
       this.intercom.setSelectedCustomer(d);
     });

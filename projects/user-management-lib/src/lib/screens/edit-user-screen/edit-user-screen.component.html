@@ -3,8 +3,7 @@
 
     <!-- save & close wrapper -->
     <div style="display: flex; align-items: flex-end; z-index: 100;">
-      <div routerLink="/screens/user-mgmt/user-details"
-        style="display: flex;align-items: center;cursor: pointer;z-index: 100;">
+      <div (click)="goBack()" style="display: flex;align-items: center;cursor: pointer;z-index: 100;">
         <div class="x-icon-wrapper">
           <mat-icon>close</mat-icon>
         </div>
@@ -277,7 +276,8 @@
             <div class="p-2"></div>
             <div class="w-100">
               <label for="phone">Date of Creation</label>
-              <div style="font-weight: bolder;font-size: 14px;">{{userModel?.createdOn | date: "dd MMM y" || "NA"}}</div>
+              <div style="font-weight: bolder;font-size: 14px;">{{userModel?.createdOn | date: "dd MMM y" || "NA"}}
+              </div>
             </div>
           </div>
         </div>
