@@ -14,5 +14,6 @@
 export interface RoleDTO { 
     description?: string;
     displayName?: string;
+    id?: number;
     name?: string;
 }

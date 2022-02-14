@@ -32,9 +32,9 @@ export class UserListSidebarComponent extends GenericListSidebarComponent implem
     if (!customer) { customer = this.intercom.model["selectedCustomer"]; }
     if (!customer || !customer.customerId) { return; }
     this.r.usersWithCustomerIdUsingGET(customer.customerId, 0, 1000).subscribe((c: any) => {
-      if (c.length > 0) {
+      if (c.content.length > 0) {
         const usersList = [];
-        c.forEach((z: any) => {
+        c.content.forEach((z: any) => {
           usersList.push({
             displayText: `${z.firstName} ${z.lastName}`,
             imageUrl: !z.imageUrl ? Utility.getProfileLetters(z.firstName, z.lastName) : null,

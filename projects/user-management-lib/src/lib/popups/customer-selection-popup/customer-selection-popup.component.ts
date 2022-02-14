@@ -23,7 +23,7 @@ export class CustomerSelectionPopupComponent implements OnInit {
 
   ngOnInit(): void {
     this.userResourceService.getCustomersUsingGET().subscribe((customers: any) => {
-      this.userResourceService.customersByUserUsingGET(this.authService.userDTO.id).subscribe((c: any) => {
+      this.userResourceService.getSpecificDetailsForCustomerUsingGET(this.authService.userDTO.id).subscribe((c: any) => {
         console.log(c)
         this.selectedCustomers = c.content.map(x => { x.selected = true; return x });
         customers.forEach((ac) => {

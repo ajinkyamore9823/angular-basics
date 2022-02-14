@@ -14,7 +14,7 @@ export class CustomerAccountComponent implements OnInit {
   ngOnInit(): void {
     this.intercom.getISub('selectedUser').subscribe((user) => {
       if (user)
-        this.userResourceService.customersByUserUsingGET(user.userId).subscribe(d => {
+        this.userResourceService.getSpecificDetailsForCustomerUsingGET(user.userId).subscribe(d => {
           // console.log('Cust Acc obj', d);
           this.customers = d
           this.customers.content.map((cust) => {

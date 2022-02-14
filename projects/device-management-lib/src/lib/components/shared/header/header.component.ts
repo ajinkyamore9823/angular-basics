@@ -38,7 +38,7 @@ export class HeaderComponent implements OnInit {
   ]
 
   ngOnInit(): void {
-    this.userResourceService.customersByUserUsingGET(this.authService.userDTO.id).subscribe((c: any) => {
+    this.userResourceService.getSpecificDetailsForCustomerUsingGET(this.authService.userDTO.id).subscribe((c: any) => {
       console.log(c);
       this.allCustomers = c.content;
       // this.selectedCustomer = this.allCustomers.find((c => c.customerId === '')) || this.allCustomers[0]

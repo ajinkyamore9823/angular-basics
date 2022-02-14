@@ -9,17 +9,26 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
+import { LocationDTO } from './locationDTO';
 import { Timestamp } from './timestamp';
 
 
 export interface DeviceResponseDTO { 
+    connectionState?: string;
+    connectionStateAt?: Timestamp;
     createdAt?: Timestamp;
     customerId?: number;
     dateAdded?: Timestamp;
     deleted?: boolean;
     deviceId?: number;
+    faultStatus?: string;
+    faultStatusAt?: Timestamp;
     id?: number;
+    location?: LocationDTO;
+    locationAt?: Timestamp;
     logicalDeviceId?: string;
+    operationalStatus?: string;
+    operationalStatusAt?: Timestamp;
     serialNo?: string;
     title?: string;
 }

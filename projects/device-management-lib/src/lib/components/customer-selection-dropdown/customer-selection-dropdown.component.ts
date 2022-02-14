@@ -39,7 +39,7 @@ export class CustomerSelectionDropdownComponent implements OnInit {
   ]
 
   ngOnInit(): void {
-    this.userResourceService.customersByUserUsingGET(this.authService.userDTO.id).subscribe((c: any) => {
+    this.userResourceService.getSpecificDetailsForCustomerUsingGET(this.authService.userDTO.id).subscribe((c: any) => {
       console.log(c);
       this.allCustomers = c.content;
       this.selectedContent = this.allCustomers[0];

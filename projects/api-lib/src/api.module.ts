@@ -9,6 +9,7 @@ import { UserResourceService } from './api/userResource.service';
 import { DeviceControllerService } from './api/deviceController.service';
 import { DeviceGroupControllerService } from './api/deviceGroupController.service';
 import { DeviceTypeControllerService } from './api/deviceTypeController.service';
+import { HubConnStringControllerService } from './api/hubConnStringController.service';
 
 import { ContentDataMappingResourceService } from './api/contentDataMappingResource.service';
 import { ContentDataResourceService } from './api/contentDataResource.service';
@@ -47,6 +48,7 @@ import { TblStatusMasterResourceService } from './api/tblStatusMasterResource.se
     DeviceControllerService,
     DeviceGroupControllerService,
     DeviceTypeControllerService,
+	HubConnStringControllerService,
     ContentDataMappingResourceService,
     ContentDataResourceService,
     ContentDataTagsResourceService,

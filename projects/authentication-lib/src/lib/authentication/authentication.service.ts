@@ -341,7 +341,7 @@ export class AuthenticationService {
 
   getAccessTokenByRefreshToken(refreshToken: string): Observable<AccessTokenResponse> {
     const reToken: ReTokenDTO = {
-      refresh_token: refreshToken
+      refreshToken: refreshToken
     };
     return this.accountResourceService.getTokenByRefreshTokenUsingPOST(reToken);
   }

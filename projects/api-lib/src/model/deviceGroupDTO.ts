@@ -9,11 +9,14 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
+import { JsonNode } from './jsonNode';
 
 
 export interface DeviceGroupDTO { 
     customerId?: number;
     description?: string;
+    deviceTypeId?: number;
     devices?: Array<string>;
     groupName?: string;
+    searchCriteria?: JsonNode;
 }

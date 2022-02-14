@@ -9,15 +9,18 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
+import { LocationDTO } from './locationDTO';
 
 
 export interface DeviceGroupSummaryDTO { 
+    connectionState?: string;
     customerId?: number;
     deviceId?: number;
     deviceType?: string;
     deviceTypeId?: number;
     deviceTypeName?: string;
     faultStatus?: string;
+    location?: LocationDTO;
     logicalDeviceId?: string;
     operationalStatus?: string;
     serialNo?: string;
