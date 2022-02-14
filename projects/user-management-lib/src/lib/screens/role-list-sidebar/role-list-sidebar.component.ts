@@ -9,6 +9,7 @@ import { GenericListSidebarComponent, IntercomService } from 'common-lib';
   styleUrls: ['../../../../../common-lib/src/lib/generics/generic-list-sidebar/generic-list-sidebar.component.scss', ]
 })
 export class RoleListSidebarComponent extends GenericListSidebarComponent implements OnInit {
+  public roleContents: Array<RoleDTO>;
 
   constructor(private intercom: IntercomService, private userService: UserResourceService) {
     super();
@@ -20,23 +21,34 @@ export class RoleListSidebarComponent extends GenericListSidebarComponent implem
     this.filterDataKeys = ['displayName'];
   }
 
-  roleContents: RoleDTO[];
-
   ngOnInit(): void {
     this.userService.getAllRolesUsingGET().subscribe((userRoles) => {
       this.roleContents = userRoles;
       const usersList = [];
       userRoles.forEach((z: any) => {
-        usersList.push({
-          displayName: z.name,
-          data : z
-        });
+        usersList.push({ displayName: z.name, data : z });
       });
       this.allContents = this.sortAlphabateically(usersList, 'displayName');
       this.selectSidebarItem(this.allContents[0]);
       this.selectedSessionIndex = this.allContents[0];
       this.intercom.selectedRole.next(this.allContents[0]);
     });
+    this.intercom.selectedRole.subscribe(d => {
+      if (d['refresh']){
+        this.userService.getAllRolesUsingGET().subscribe((userRoles) => {
+          this.roleContents = userRoles;
+          const usersList = [];
+          userRoles.forEach((z: any) => {
+            usersList.push({ displayName: z.name, data : z });
+          });
+          this.allContents = this.sortAlphabateically(usersList, 'displayName');
+          this.selectSidebarItem(this.allContents[0]);
+          this.selectedSessionIndex = this.allContents[0];
+        });
+        this.intercom.selectedRole.next(this.allContents[0]);
+      }
+      console.log("D: ", d)
+    })
   }
 
 
@@ -46,8 +58,7 @@ export class RoleListSidebarComponent extends GenericListSidebarComponent implem
     } else {
       this.selectedSessionIndex = this.allContents[this.allContents.indexOf(role)];
     }
-    const { data } = this.selectedSessionIndex as any;
-    this.intercom.selectedRole.next(data);
+    this.intercom.selectedRole.next(this.selectedSessionIndex as any);
   }
 
 }

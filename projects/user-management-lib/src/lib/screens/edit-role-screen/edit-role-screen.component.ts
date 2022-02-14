@@ -59,11 +59,12 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
       authorities: acceptedAuthorities,
       description: this.selectedRole.name,
       name: this.selectedRole.name,
-      roleId: this.rolesPrivilages.roleId
+      roleId: this.selectedRole.id
     };
     if (this.newRoleForm.value.roleInput !== null && this.newRoleForm.errors == null) {
       this.accountService.updateRoleUsingPUT(newRole).subscribe(
         (resp) => {
+          this.intercom.selectedRole.next({ ...this.selectedRole, refresh: true });
           this.router.navigateByUrl('/screens/user-mgmt/role-privileges');
           return resp;
         },
@@ -91,12 +92,12 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
       this.processOnData(this.allRolesPrivilages.authorityGroups);
       this.roleSubscription = this.intercom.selectedRole.subscribe(
         (role) => {
-          console.log("role ", role.name, role);
-          if (!role.name) {
-            this.router.navigateByUrl('/screens/user-mgmt/role-privileges');
+          console.log("role ", role['data'].name, role['data']);
+          if (!role['data'].name) {
+            this.router.navigateByUrl('/screens/user-mgmt/role-privileges?somethin-not-working');
           }
-          this.selectedRole = role;
-          this.userService.authorityGroupsByRoleUsingGET(role.name).subscribe((userAuthorityGroups) => {
+          this.selectedRole = role['data'];
+          this.userService.authorityGroupsByRoleUsingGET(role['data'].name).subscribe((userAuthorityGroups) => {
             userAuthorityGroups.authorities.forEach(roleGroup => {
               if (roleGroup.authorities) { this.roleAuthorities[roleGroup.name] = roleGroup.authorities; }
             });
