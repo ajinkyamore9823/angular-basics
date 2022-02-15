@@ -34,7 +34,7 @@ export class DeviceListSidebarComponent extends GenericListSidebarComponent impl
 
   ngOnInit(): void {
     this.deviceTypeController.getDeviceTypesUsingGET().subscribe((resp) => {
-      this.deviceTypeListData = resp;
+      this.deviceTypeListData = resp.content;
       if (this.deviceTypeListData.length > 0) {
         this.deviceTypeListData.forEach(d => {
           this.deviceTypeList.push({
