@@ -39,7 +39,7 @@ export class DevicePackageResourceService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://demo-dms-cubic.azurefd.net/services/device-management';
+        this.basePath = 'https://dms-dev-api.azurefd.net/services/device-management';
     }
 
     /**
