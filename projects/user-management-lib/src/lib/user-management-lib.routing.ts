@@ -33,7 +33,7 @@ const routes = [
                 component: NewUserScreenComponent, data: { breadcrumb: 'New User' }
             },
             {
-                path: 'edit-user/:userId',
+                path: 'edit-user',
                 component: EditUserScreenComponent, data: { breadcrumb: 'Edit User' }
             },
             {

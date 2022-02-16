@@ -6,8 +6,8 @@
         <div class="mt-4">
             <div class="edit-btn-container">
                 <button class="edit-btn" mat-mini-fab>
-                    <mat-icon [routerLink]="['/screens/user-mgmt/edit-user',selectedUser?.userId ]" matSuffix
-                        color="warn">
+                    <mat-icon [routerLink]="['/screens/user-mgmt/edit-user']"
+                        [queryParams]="{userId:selectedUser?.userId }" matSuffix color="warn">
                         edit
                     </mat-icon>
                 </button>

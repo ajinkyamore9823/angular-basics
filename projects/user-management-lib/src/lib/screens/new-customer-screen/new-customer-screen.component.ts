@@ -28,7 +28,7 @@ export class NewCustomerScreenComponent implements OnInit {
     public errorHandlingService: ErrorHandlingService, private router: Router) { }
 
   ngOnInit(): void {
-    // this.intercom.publish('breadcrumb', 'New Customer');
+    this.intercom.publish('breadcrumb', 'New Customer');
     this.newCustomerForm = new FormGroup({
       customerName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
       email: new FormControl(null, [Validators.email, Validators.required, emailValidator]),
