@@ -51,6 +51,7 @@ export class DeviceControllerService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
+        this.basePath = 'https://dms-dev-api.azurefd.net/services/device-management';
     }
 
     /**

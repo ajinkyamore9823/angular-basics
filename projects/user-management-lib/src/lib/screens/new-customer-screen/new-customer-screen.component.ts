@@ -35,7 +35,7 @@ export class NewCustomerScreenComponent implements OnInit {
       phoneNumber: new FormControl(null, [Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
       location: new FormControl(null, [Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(100)])
     });
-    console.log("new customer lib")
+    this.intercom.publish('breadcrumb', 'Customer Management > New Customer');
 
   }
 
