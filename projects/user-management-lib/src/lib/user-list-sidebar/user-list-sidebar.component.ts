@@ -37,7 +37,8 @@ export class UserListSidebarComponent extends GenericListSidebarComponent implem
         c.content.forEach((z: any) => {
           usersList.push({
             displayText: `${z.firstName} ${z.lastName}`,
-            imageUrl: !z.imageUrl ? Utility.getProfileLetters(z.firstName, z.lastName) : null,
+            userRoles: z.roleName,
+            imageUrl: !z.imageUrl ? Utility.getProfileLetters(z.firstName, z.lastName) : z.imageUrl,
             userId: z.userId,
             data: z
           });
