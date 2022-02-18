@@ -23,9 +23,11 @@ export interface TblDevice {
     faultStatus?: string;
     id?: number;
     isDeleted?: boolean;
+    latitude?: number;
     location?: JsonNode;
     locationAt?: Timestamp;
     logicalDeviceId?: string;
+    longitude?: number;
     operationalStatus?: string;
     serialNo?: string;
     title?: string;

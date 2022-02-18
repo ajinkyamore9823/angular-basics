@@ -23,8 +23,10 @@ export interface DeviceGroupResponseDTO {
     createdBy?: string;
     createdOn?: Timestamp;
     customerId?: number;
+    customerName?: string;
     description?: string;
     deviceTypeId?: number;
+    deviceTypeName?: string;
     groupName?: string;
     id?: number;
     searchCritera?: JsonNode;
