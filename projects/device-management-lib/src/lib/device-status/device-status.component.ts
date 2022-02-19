@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { ColumnMode, SortType } from '@swimlane/ngx-datatable';
 import { HttpClient } from "@angular/common/http";
 import * as JSONEditor from 'jsoneditor';
+import * as atlas from 'azure-maps-control';
+import { IMapEvent, SearchService, WeatherService } from 'ng-azure-maps';
 
 
 @Component({
@@ -97,7 +99,8 @@ export class DeviceStatusComponent implements OnInit {
   ColumnMode = ColumnMode;
   SortType = SortType;
 
-  constructor(private httpClient: HttpClient) {   
+  constructor(private httpClient: HttpClient, private searchService: SearchService,
+    private weatherService: WeatherService) {   
     this.httpClient.get('https://dms-dev-api.azurefd.net/services/device-management/api/v1/device/getAll?size=100').subscribe(devices =>{
       this.deviceList.length = 0;
       this.deviceList = devices
@@ -316,5 +319,32 @@ export class DeviceStatusComponent implements OnInit {
       this.filteredDeviceList = null;
     }
 
+  }
+
+  mapClick(event: atlas.MapMouseEvent) {
+    console.log(event.position)
+
+    this.weatherService.getCurrentConditions(event.position[0], event.position[1]).subscribe(result => {
+      console.log(JSON.stringify(result.results[0]));
+    });
+  }
+
+  mapReady(event: IMapEvent) {
+
+    this.searchService
+      .searchAddress("berlin", { countrySet: ['de', 'us'] })
+      .subscribe(response => {
+        const features = [];
+        for (const result of response.results) {
+          event.map.markers.add(new atlas.HtmlMarker({
+            position: [result.position.lon, result.position.lat]
+          }));
+          features.push(new atlas.data.Point([result.position.lon, result.position.lat]));
+        }
+
+        event.map.setCamera({
+          bounds: atlas.data.BoundingBox.fromData(features)
+        });
+      });;
   }
 }

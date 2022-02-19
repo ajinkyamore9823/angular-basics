@@ -35,8 +35,9 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatMenuModule } from '@angular/material/menu';
 import { DeviceStatusComponent } from './device-status/device-status.component';
 import { NgxDatatableModule} from '@swimlane/ngx-datatable';
+import { AzureMapsModule } from 'ng-azure-maps';
 // import { AzureMapsModule } from 'ng-azure-maps';
-// import * as atlas from 'azure-maps-control';
+ import * as atlas from 'azure-maps-control';
 
 
 @NgModule({
@@ -82,13 +83,20 @@ import { NgxDatatableModule} from '@swimlane/ngx-datatable';
     MatDialogModule,
     MatCheckboxModule,
     MatRadioModule,
-    MatMenuModule
+    MatMenuModule,
     // AzureMapsModule.forRoot({
     //   authOptions:{
     //     authType: atlas.AuthenticationType.subscriptionKey,
     //     subscriptionKey: "3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA"
     //   }
     // })
+    AzureMapsModule.forRoot({
+      
+      authOptions: {
+        authType: atlas.AuthenticationType.subscriptionKey,
+        subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+      }
+    })
   ],
   exports: [
     DeviceManagementLibComponent
