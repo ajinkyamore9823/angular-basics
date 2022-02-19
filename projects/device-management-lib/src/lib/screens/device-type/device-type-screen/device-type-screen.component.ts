@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { DeviceTypeControllerService } from 'api-lib';
-import { IntercomService } from '../../services/intercom.service';
+import { IntercomService } from '../../../services/intercom.service';
 import * as JSONEditor from 'jsoneditor';
 import { IntercomService as InService } from 'common-lib';
 

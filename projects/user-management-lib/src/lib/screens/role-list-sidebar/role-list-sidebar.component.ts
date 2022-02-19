@@ -24,6 +24,7 @@ export class RoleListSidebarComponent extends GenericListSidebarComponent implem
 
   ngOnInit(): void {
     this.userService.getAllRolesUsingGET().subscribe((userRoles) => {
+      console.log("Roles: ", userRoles);
       this.roleContents = userRoles;
       const usersList = [];
       userRoles.forEach((z: any) => {

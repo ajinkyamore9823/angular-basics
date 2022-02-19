@@ -61,6 +61,8 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
       name: this.selectedRole.name,
       roleId: this.rolesPrivilages.roleId
     };
+    console.log("Selected ID: ", this.selectedRole);
+    console.log("Edit Role: ", newRole);
     if (this.newRoleForm.value.roleInput !== null && this.newRoleForm.errors == null) {
       this.accountService.updateRoleUsingPUT(newRole).subscribe(
         (resp) => {

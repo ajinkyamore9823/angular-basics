@@ -4,7 +4,7 @@ import { ErrorHandlingService } from 'common-lib';
 // import { IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
 import { DeviceTypeControllerService } from 'api-lib';
-import { IntercomService } from '../../services/intercom.service';
+import { IntercomService } from '../../../services/intercom.service';
 
 @Component({
   selector: 'lib-new-device-screen',

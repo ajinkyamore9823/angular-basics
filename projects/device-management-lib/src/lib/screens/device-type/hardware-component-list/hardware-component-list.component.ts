@@ -3,7 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { DeviceTypeControllerService } from 'api-lib';
 import { FileParserService, PopupComponent } from 'common-lib';
-import { IntercomService } from '../services/intercom.service';
+import { IntercomService } from '../../../services/intercom.service';
 
 @Component({
   selector: 'lib-hardware-component-list',

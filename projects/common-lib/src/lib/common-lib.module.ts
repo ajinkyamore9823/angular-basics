@@ -55,6 +55,8 @@ import { CustomerSelectionDropdownComponent } from './customer-selection-dropdow
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { NestedCollapsibleTableComponent } from './nested-collapsible-table/nested-collapsible-table.component';
 import { MatTableModule } from '@angular/material/table';
+import { DropdownComponent } from './dropdown/dropdown.component';
+import { MatMenuModule } from '@angular/material/menu';
 
 @NgModule({
   declarations: [
@@ -102,7 +104,8 @@ import { MatTableModule } from '@angular/material/table';
     NavSidebarComponent,
     HeaderComponent,
     CustomerSelectionDropdownComponent,
-    NestedCollapsibleTableComponent
+    NestedCollapsibleTableComponent,
+    DropdownComponent
   ],
   imports: [
     ModalModule.forRoot(),
@@ -117,7 +120,8 @@ import { MatTableModule } from '@angular/material/table';
     NgxPermissionsModule.forChild(),
     AngularResizeEventModule,
     MatTooltipModule,
-    MatTableModule
+    MatTableModule,
+    MatMenuModule,
   ],
   exports: [
     // DefaultModalComponent,
@@ -160,12 +164,15 @@ import { MatTableModule } from '@angular/material/table';
     NavSidebarComponent,
     HeaderComponent,
     CustomerSelectionDropdownComponent,
-    NestedCollapsibleTableComponent
+    NestedCollapsibleTableComponent,
+    DropdownComponent
   ],
   entryComponents: [
-    /*DefaultModalComponent,*/ DefaultModalDirectiveComponent, BulkUploadComponent,
+    DefaultModalDirectiveComponent, BulkUploadComponent,
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,
-    GenericListSidebarComponent, NavSidebarComponent, HeaderComponent, CustomerSelectionDropdownComponent, NestedCollapsibleTableComponent
+    GenericListSidebarComponent, NavSidebarComponent, HeaderComponent,
+    CustomerSelectionDropdownComponent, NestedCollapsibleTableComponent,
+    DropdownComponent
   ],
   providers: [
     BsModalRef,

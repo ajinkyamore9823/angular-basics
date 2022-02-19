@@ -20,6 +20,7 @@ export interface DeviceType {
 export class DeviceListSidebarComponent extends GenericListSidebarComponent implements OnInit {
   private deviceTypeListData: Array<DeviceTypeResponseDTO> | any;
   private deviceTypeList: Array<DeviceTypeResponseDTO> | any = [];
+
   constructor(
     private intercom: IntercomService,
     private deviceTypeController: DeviceTypeControllerService
