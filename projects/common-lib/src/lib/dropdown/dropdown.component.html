@@ -1,0 +1,7 @@
+<div [matMenuTriggerFor]="!disabled && menu" class="menu-container" [ngStyle]="{opacity: disabled ? 0.5 : 1}">
+  <div>{{ label }}</div>
+  <mat-icon>expand_more</mat-icon>
+</div>
+<mat-menu #menu='matMenu' >
+  <button mat-menu-item *ngFor="let option of options" (click)="onClick(option)" >{{ option }}</button>
+</mat-menu>  
