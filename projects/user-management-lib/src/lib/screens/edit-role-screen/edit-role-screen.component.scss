@@ -54,7 +54,7 @@
   ::ng-deep .input-group-append {
     border: 1px solid #7B7B7B;
     border-left: none;
-    border-radius: 0 4px 4px 0;
+    border-radius: 0 8px 8px 0;
   }
   
   ::ng-deep .form-control,
@@ -115,7 +115,7 @@
   }
   
   ::ng-deep .mat-tab-body-wrapper {
-    border: 1px solid var(--yellow);
+    // border: 1px solid var(--yellow);
     padding: 0 !important;
     border-radius: 8px;
     background-color: rgba(41, 61, 74, 0.46);

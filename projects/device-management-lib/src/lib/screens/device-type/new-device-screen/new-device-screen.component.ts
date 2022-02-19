@@ -1,10 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ErrorHandlingService } from 'common-lib';
+import { ErrorHandlingService, IntercomService } from 'common-lib';
 // import { IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
 import { DeviceTypeControllerService } from 'api-lib';
-import { IntercomService } from '../../../services/intercom.service';
 
 @Component({
   selector: 'lib-new-device-screen',
@@ -43,7 +42,7 @@ export class NewDeviceScreenComponent implements OnInit {
   ngOnInit(): void {
     this.newDeviceForm = new FormGroup({
       deviceTypeName: new FormControl(null,
-          [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
+        [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
       deviceType: new FormControl(null,
         [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
     });

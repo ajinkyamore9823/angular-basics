@@ -22,8 +22,9 @@ export class NewUserScreenComponent implements OnInit {
   showCustomers = false;
   newUserForm: FormGroup;
   selectedCustomers;
-  selectedRoles;
-  roles;
+  selectedRoles: any = [];
+  roles; missedFields = []
+  isBusy = false;
   constructor(private intercom: IntercomService,
     private authenticationService: AuthenticationService,
     private accountService: AccountResourceService,
@@ -31,26 +32,45 @@ export class NewUserScreenComponent implements OnInit {
     private dialog: MatDialog,
     public errorHandlingService: ErrorHandlingService, private router: Router) { }
 
-
-  saveUser() {
-    for (var i in this.newUserForm.controls) {
-      this.newUserForm.controls[i].markAsTouched();
+  validate() {
+    this.missedFields = []
+    this.newUserForm.markAllAsTouched()
+    if (this.getVal("firstName").length === 0 || this.getVal("lastName").length === 0 || this.getVal("email").length === 0 || this.getVal("selectedCustomers").length === 0 || this.getVal("userRoles").length === 0) {
+      return false;
     }
-    if (!this.newUserForm.valid) {
+    return true;
+  }
+  getVal(key) {
+
+    const v = this.newUserForm.get(key).value || ""
+    console.log(key, v)
+    if (v.length === 0) { this.missedFields.push(key) }
+    return v;
+  }
+  saveUser() {
+
+    if (!this.validate()) {
+      console.log(this.newUserForm.hasError)
       this.intercom.publish('toaster', {
         title: 'Please fill missing details',
-        description: `Please fill all required information`,
+        description: `Please fill information for ${this.missedFields.join(", ")} `,
         type: TOASTER_TYPES.ERROR
 
       })
       return;
     }
+
     this.intercom.publish('toaster', {
       title: 'Please wait',
       description: `Creating new user !`,
       type: TOASTER_TYPES.LOADING,
       progressPercent: 30
     })
+
+    if (this.isBusy) {
+      return;
+    }
+    this.isBusy = true
     this.accountService.registerAccountUsingPOST({
       ...{
         activated: true,
@@ -71,11 +91,14 @@ export class NewUserScreenComponent implements OnInit {
         description: `User created successfully !`,
         type: TOASTER_TYPES.SUCCESS
       })
+      this.isBusy = false
       setTimeout(() => {
         this.intercom.publish('updateUserList', null)
-        this.router.navigateByUrl('/screens/user-mgmt/user-details/' + this.intercom.model["selectedCustomer"].customerId + "?userId=" + r["id"])
+        if (this.intercom.model["selectedModule"] === "user-mgmt")
+          this.router.navigateByUrl('/screens/user-mgmt/user-details/' + this.intercom.model["selectedCustomer"].customerId + "?userId=" + r["id"])
       }, 1000);
     }, (err) => {
+      this.isBusy = false;
       this.intercom.publish('toaster', {
         title: err?.error?.status,
         description: `User creation failed due to "${err?.error?.message}"`,
@@ -94,7 +117,7 @@ export class NewUserScreenComponent implements OnInit {
       lastName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
       email: new FormControl(null, [Validators.email, Validators.required, emailValidator, Validators.maxLength(50), Validators.minLength(3)]),
       phoneNumber: new FormControl(null, [Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
-      imageUrl: new FormControl('https://cdn-icons-png.flaticon.com/512/147/147144.png', [Validators.required, Validators.maxLength(10), Validators.minLength(3)]),
+      imageUrl: new FormControl('https://cdn-icons-png.flaticon.com/512/147/147144.png', [Validators.maxLength(10), Validators.minLength(3)]),
       userDetails: new FormControl('userDetails', [Validators.maxLength(100)]),
       userRoles: new FormControl(''),
       selectedCustomers: new FormControl(null, [Validators.required]),
@@ -111,7 +134,9 @@ export class NewUserScreenComponent implements OnInit {
   get formControls() {
     return this.newUserForm.controls;
   }
-
+  goBack() {
+    window.history.back()
+  }
 
   onRolesClicked() {
     const dialogRef = this.dialog.open(RolesSelectionPopupComponent, { data: { roles: this.roles } });

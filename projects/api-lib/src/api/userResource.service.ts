@@ -11,25 +11,24 @@
  */
 /* tslint:disable:no-unused-variable member-ordering */
 
-import { Inject, Injectable, Optional } from '@angular/core';
-import {
-    HttpClient, HttpHeaders, HttpParams,
-    HttpResponse, HttpEvent
-} from '@angular/common/http';
-import { CustomHttpUrlEncodingCodec } from '../encoder';
+import { Inject, Injectable, Optional }                      from '@angular/core';
+import { HttpClient, HttpHeaders, HttpParams,
+         HttpResponse, HttpEvent }                           from '@angular/common/http';
+import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
-import { Observable } from 'rxjs';
+import { Observable }                                        from 'rxjs';
 
 import { AssignCustomerDTO } from '../model/assignCustomerDTO';
 import { AssignRoleDTO } from '../model/assignRoleDTO';
 import { CustomerDTO } from '../model/customerDTO';
+import { CustomerDetailsDTO } from '../model/customerDetailsDTO';
 import { CustomerInfoDTO } from '../model/customerInfoDTO';
-import { CustomerSummaryDTO } from '../model/customerSummaryDTO';
 import { CustomerUpdateDTO } from '../model/customerUpdateDTO';
 import { CustomerUserCountDTO } from '../model/customerUserCountDTO';
 import { LoggedInUserDTO } from '../model/loggedInUserDTO';
 import { PageOfCustomerSummaryDTO } from '../model/pageOfCustomerSummaryDTO';
 import { PageOfCustomerUserCountDTO } from '../model/pageOfCustomerUserCountDTO';
+import { PageOfIUserDetails } from '../model/pageOfIUserDetails';
 import { PageOfUserDTO } from '../model/pageOfUserDTO';
 import { RoleDTO } from '../model/roleDTO';
 import { RoleGroupAuthoritiesDTO } from '../model/roleGroupAuthoritiesDTO';
@@ -41,23 +40,19 @@ import { UserDetailDTO } from '../model/userDetailDTO';
 import { UserDetailsResponseDto } from '../model/userDetailsResponseDto';
 import { UserRoleDTO } from '../model/userRoleDTO';
 import { UserUpdateDTO } from '../model/userUpdateDTO';
-import { UsersCustomerDTO } from '../model/usersCustomerDTO';
-import { CustomersForUserDTO } from '../model/customersForUserDTO';
 
-
-
-import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
-import { Configuration } from '../configuration';
+import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
+import { Configuration }                                     from '../configuration';
 
 
 @Injectable()
 export class UserResourceService {
 
-    protected basePath = 'http://52.172.229.43:8080/services/profileservice';
+    protected basePath = 'https://52.172.229.43:8080/services/profileservice';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
         if (basePath) {
             this.basePath = basePath;
         }
@@ -65,7 +60,6 @@ export class UserResourceService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://dms-dev-api.azurefd.net/services/profileservice'
     }
 
     /**
@@ -93,7 +87,7 @@ export class UserResourceService {
     public authorityGroupsByRoleUsingGET(name: string, observe?: 'body', reportProgress?: boolean): Observable<RoleGroupAuthoritiesDTO>;
     public authorityGroupsByRoleUsingGET(name: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<RoleGroupAuthoritiesDTO>>;
     public authorityGroupsByRoleUsingGET(name: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<RoleGroupAuthoritiesDTO>>;
-    public authorityGroupsByRoleUsingGET(name: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public authorityGroupsByRoleUsingGET(name: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (name === null || name === undefined) {
             throw new Error('Required parameter name was null or undefined when calling authorityGroupsByRoleUsingGET.');
@@ -134,7 +128,7 @@ export class UserResourceService {
     public createCustomerUsingPOST(customerDTO: CustomerDTO, observe?: 'body', reportProgress?: boolean): Observable<TblCustomer>;
     public createCustomerUsingPOST(customerDTO: CustomerDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblCustomer>>;
     public createCustomerUsingPOST(customerDTO: CustomerDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblCustomer>>;
-    public createCustomerUsingPOST(customerDTO: CustomerDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public createCustomerUsingPOST(customerDTO: CustomerDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (customerDTO === null || customerDTO === undefined) {
             throw new Error('Required parameter customerDTO was null or undefined when calling createCustomerUsingPOST.');
@@ -183,12 +177,12 @@ export class UserResourceService {
     public getAllCustomerCountUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfCustomerUserCountDTO>;
     public getAllCustomerCountUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfCustomerUserCountDTO>>;
     public getAllCustomerCountUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfCustomerUserCountDTO>>;
-    public getAllCustomerCountUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getAllCustomerCountUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
 
 
 
-        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
         if (page !== undefined && page !== null) {
             queryParameters = queryParameters.set('page', <any>page);
         }
@@ -236,7 +230,7 @@ export class UserResourceService {
     public getAllRolesUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<RoleDTO>>;
     public getAllRolesUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<RoleDTO>>>;
     public getAllRolesUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<RoleDTO>>>;
-    public getAllRolesUsingGET(observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getAllRolesUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         let headers = this.defaultHeaders;
 
@@ -275,12 +269,12 @@ export class UserResourceService {
     public getAllUsersUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfUserDTO>;
     public getAllUsersUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfUserDTO>>;
     public getAllUsersUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfUserDTO>>;
-    public getAllUsersUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getAllUsersUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
 
 
 
-        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
         if (page !== undefined && page !== null) {
             queryParameters = queryParameters.set('page', <any>page);
         }
@@ -328,7 +322,7 @@ export class UserResourceService {
     public getAuthoritiesUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<string>>;
     public getAuthoritiesUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<string>>>;
     public getAuthoritiesUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<string>>>;
-    public getAuthoritiesUsingGET(observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getAuthoritiesUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         let headers = this.defaultHeaders;
 
@@ -365,7 +359,7 @@ export class UserResourceService {
     public getCustomersByIdUsingGET(id: number, observe?: 'body', reportProgress?: boolean): Observable<CustomerInfoDTO>;
     public getCustomersByIdUsingGET(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<CustomerInfoDTO>>;
     public getCustomersByIdUsingGET(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<CustomerInfoDTO>>;
-    public getCustomersByIdUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getCustomersByIdUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling getCustomersByIdUsingGET.');
@@ -405,7 +399,7 @@ export class UserResourceService {
     public getCustomersUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<CustomerInfoDTO>>;
     public getCustomersUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<CustomerInfoDTO>>>;
     public getCustomersUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<CustomerInfoDTO>>>;
-    public getCustomersUsingGET(observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getCustomersUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         let headers = this.defaultHeaders;
 
@@ -442,7 +436,7 @@ export class UserResourceService {
     public getOrganizationUsingGET(id: number, observe?: 'body', reportProgress?: boolean): Observable<UserRoleDTO>;
     public getOrganizationUsingGET(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<UserRoleDTO>>;
     public getOrganizationUsingGET(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<UserRoleDTO>>;
-    public getOrganizationUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getOrganizationUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling getOrganizationUsingGET.');
@@ -486,7 +480,7 @@ export class UserResourceService {
     public getSpecificDetailsForCustomerUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfCustomerSummaryDTO>;
     public getSpecificDetailsForCustomerUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfCustomerSummaryDTO>>;
     public getSpecificDetailsForCustomerUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfCustomerSummaryDTO>>;
-    public getSpecificDetailsForCustomerUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getSpecificDetailsForCustomerUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling getSpecificDetailsForCustomerUsingGET.');
@@ -495,7 +489,7 @@ export class UserResourceService {
 
 
 
-        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
         if (page !== undefined && page !== null) {
             queryParameters = queryParameters.set('page', <any>page);
         }
@@ -541,10 +535,10 @@ export class UserResourceService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getSummaryByIdUsingGET(id: number, observe?: 'body', reportProgress?: boolean): Observable<CustomerSummaryDTO>;
-    public getSummaryByIdUsingGET(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<CustomerSummaryDTO>>;
-    public getSummaryByIdUsingGET(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<CustomerSummaryDTO>>;
-    public getSummaryByIdUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getSummaryByIdUsingGET(id: number, observe?: 'body', reportProgress?: boolean): Observable<CustomerDetailsDTO>;
+    public getSummaryByIdUsingGET(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<CustomerDetailsDTO>>;
+    public getSummaryByIdUsingGET(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<CustomerDetailsDTO>>;
+    public getSummaryByIdUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling getSummaryByIdUsingGET.');
@@ -565,7 +559,7 @@ export class UserResourceService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<CustomerSummaryDTO>(`${this.basePath}/api/v1/profile/customers/${encodeURIComponent(String(id))}/summary`,
+        return this.httpClient.get<CustomerDetailsDTO>(`${this.basePath}/api/v1/profile/customers/${encodeURIComponent(String(id))}/summary`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -587,12 +581,12 @@ export class UserResourceService {
     public getSummaryUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfCustomerSummaryDTO>;
     public getSummaryUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfCustomerSummaryDTO>>;
     public getSummaryUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfCustomerSummaryDTO>>;
-    public getSummaryUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getSummaryUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
 
 
 
-        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
         if (page !== undefined && page !== null) {
             queryParameters = queryParameters.set('page', <any>page);
         }
@@ -641,7 +635,7 @@ export class UserResourceService {
     public getUserDetailsByIdUsingGET(userId: number, observe?: 'body', reportProgress?: boolean): Observable<UserDetailsResponseDto>;
     public getUserDetailsByIdUsingGET(userId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<UserDetailsResponseDto>>;
     public getUserDetailsByIdUsingGET(userId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<UserDetailsResponseDto>>;
-    public getUserDetailsByIdUsingGET(userId: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getUserDetailsByIdUsingGET(userId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (userId === null || userId === undefined) {
             throw new Error('Required parameter userId was null or undefined when calling getUserDetailsByIdUsingGET.');
@@ -682,7 +676,7 @@ export class UserResourceService {
     public getUserUsingGET(login: string, observe?: 'body', reportProgress?: boolean): Observable<UserDTO>;
     public getUserUsingGET(login: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<UserDTO>>;
     public getUserUsingGET(login: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<UserDTO>>;
-    public getUserUsingGET(login: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getUserUsingGET(login: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (login === null || login === undefined) {
             throw new Error('Required parameter login was null or undefined when calling getUserUsingGET.');
@@ -722,7 +716,7 @@ export class UserResourceService {
     public logoutAllUsingGET(observe?: 'body', reportProgress?: boolean): Observable<any>;
     public logoutAllUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
     public logoutAllUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
-    public logoutAllUsingGET(observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public logoutAllUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         let headers = this.defaultHeaders;
 
@@ -758,7 +752,7 @@ export class UserResourceService {
     public logoutCurrentUsingGET(observe?: 'body', reportProgress?: boolean): Observable<any>;
     public logoutCurrentUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
     public logoutCurrentUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
-    public logoutCurrentUsingGET(observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public logoutCurrentUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         let headers = this.defaultHeaders;
 
@@ -796,7 +790,7 @@ export class UserResourceService {
     public partiallyupdateUserUsingPATCH(userId: number, userUpdateDTO: UserUpdateDTO, observe?: 'body', reportProgress?: boolean): Observable<TblUser>;
     public partiallyupdateUserUsingPATCH(userId: number, userUpdateDTO: UserUpdateDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblUser>>;
     public partiallyupdateUserUsingPATCH(userId: number, userUpdateDTO: UserUpdateDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblUser>>;
-    public partiallyupdateUserUsingPATCH(userId: number, userUpdateDTO: UserUpdateDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public partiallyupdateUserUsingPATCH(userId: number, userUpdateDTO: UserUpdateDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (userId === null || userId === undefined) {
             throw new Error('Required parameter userId was null or undefined when calling partiallyupdateUserUsingPATCH.');
@@ -827,7 +821,7 @@ export class UserResourceService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.patch<TblUser>(`${this.basePath}/api/v1/profile/users/${encodeURIComponent(String(userId))}`,
+        return this.httpClient.patch<TblUser>(`${this.basePath}/api/v1/profile/users/partial-update/${encodeURIComponent(String(userId))}`,
             userUpdateDTO,
             {
                 withCredentials: this.configuration.withCredentials,
@@ -847,7 +841,7 @@ export class UserResourceService {
     public rolesAndPermissionUsingGET(observe?: 'body', reportProgress?: boolean): Observable<UserDetailDTO>;
     public rolesAndPermissionUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<UserDetailDTO>>;
     public rolesAndPermissionUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<UserDetailDTO>>;
-    public rolesAndPermissionUsingGET(observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public rolesAndPermissionUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         let headers = this.defaultHeaders;
 
@@ -883,7 +877,7 @@ export class UserResourceService {
     public rolesWithAuthorityGroupsUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<RoleGroupAuthoritiesDTO>>;
     public rolesWithAuthorityGroupsUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<RoleGroupAuthoritiesDTO>>>;
     public rolesWithAuthorityGroupsUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<RoleGroupAuthoritiesDTO>>>;
-    public rolesWithAuthorityGroupsUsingGET(observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public rolesWithAuthorityGroupsUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         let headers = this.defaultHeaders;
 
@@ -920,7 +914,7 @@ export class UserResourceService {
     public updateCustomerUsingPUT(customerUpdateDTO: CustomerUpdateDTO, observe?: 'body', reportProgress?: boolean): Observable<TblCustomer>;
     public updateCustomerUsingPUT(customerUpdateDTO: CustomerUpdateDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblCustomer>>;
     public updateCustomerUsingPUT(customerUpdateDTO: CustomerUpdateDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblCustomer>>;
-    public updateCustomerUsingPUT(customerUpdateDTO: CustomerUpdateDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public updateCustomerUsingPUT(customerUpdateDTO: CustomerUpdateDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (customerUpdateDTO === null || customerUpdateDTO === undefined) {
             throw new Error('Required parameter customerUpdateDTO was null or undefined when calling updateCustomerUsingPUT.');
@@ -968,7 +962,7 @@ export class UserResourceService {
     public updateUserCustomerUsingPUT(customerNames: AssignCustomerDTO, userId: number, observe?: 'body', reportProgress?: boolean): Observable<TblUser>;
     public updateUserCustomerUsingPUT(customerNames: AssignCustomerDTO, userId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblUser>>;
     public updateUserCustomerUsingPUT(customerNames: AssignCustomerDTO, userId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblUser>>;
-    public updateUserCustomerUsingPUT(customerNames: AssignCustomerDTO, userId: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public updateUserCustomerUsingPUT(customerNames: AssignCustomerDTO, userId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (customerNames === null || customerNames === undefined) {
             throw new Error('Required parameter customerNames was null or undefined when calling updateUserCustomerUsingPUT.');
@@ -998,7 +992,7 @@ export class UserResourceService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.put<TblUser>(`${this.basePath}/api/v1/profile/users/${encodeURIComponent(String(userId))}/customers`,
+        return this.httpClient.put<TblUser>(`${this.basePath}/api/v1/profile/users/update-customer/${encodeURIComponent(String(userId))}/customers`,
             customerNames,
             {
                 withCredentials: this.configuration.withCredentials,
@@ -1020,7 +1014,7 @@ export class UserResourceService {
     public updateUserRoleUsingPUT(userId: number, userRoles: AssignRoleDTO, observe?: 'body', reportProgress?: boolean): Observable<TblUser>;
     public updateUserRoleUsingPUT(userId: number, userRoles: AssignRoleDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblUser>>;
     public updateUserRoleUsingPUT(userId: number, userRoles: AssignRoleDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblUser>>;
-    public updateUserRoleUsingPUT(userId: number, userRoles: AssignRoleDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public updateUserRoleUsingPUT(userId: number, userRoles: AssignRoleDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (userId === null || userId === undefined) {
             throw new Error('Required parameter userId was null or undefined when calling updateUserRoleUsingPUT.');
@@ -1050,7 +1044,7 @@ export class UserResourceService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.put<TblUser>(`${this.basePath}/api/v1/profile/users/${encodeURIComponent(String(userId))}/roles`,
+        return this.httpClient.put<TblUser>(`${this.basePath}/api/v1/profile/users/update/${encodeURIComponent(String(userId))}/roles`,
             userRoles,
             {
                 withCredentials: this.configuration.withCredentials,
@@ -1072,7 +1066,7 @@ export class UserResourceService {
     public updateUserUsingPUT(userId: number, userUpdateDTO: UserUpdateDTO, observe?: 'body', reportProgress?: boolean): Observable<TblUser>;
     public updateUserUsingPUT(userId: number, userUpdateDTO: UserUpdateDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblUser>>;
     public updateUserUsingPUT(userId: number, userUpdateDTO: UserUpdateDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblUser>>;
-    public updateUserUsingPUT(userId: number, userUpdateDTO: UserUpdateDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public updateUserUsingPUT(userId: number, userUpdateDTO: UserUpdateDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (userId === null || userId === undefined) {
             throw new Error('Required parameter userId was null or undefined when calling updateUserUsingPUT.');
@@ -1102,7 +1096,7 @@ export class UserResourceService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.put<TblUser>(`${this.basePath}/api/v1/profile/users/${encodeURIComponent(String(userId))}`,
+        return this.httpClient.put<TblUser>(`${this.basePath}/api/v1/profile/users/update/${encodeURIComponent(String(userId))}`,
             userUpdateDTO,
             {
                 withCredentials: this.configuration.withCredentials,
@@ -1123,7 +1117,7 @@ export class UserResourceService {
     public userCountWithCustomerIdUsingGET(id: number, observe?: 'body', reportProgress?: boolean): Observable<CustomerUserCountDTO>;
     public userCountWithCustomerIdUsingGET(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<CustomerUserCountDTO>>;
     public userCountWithCustomerIdUsingGET(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<CustomerUserCountDTO>>;
-    public userCountWithCustomerIdUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public userCountWithCustomerIdUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling userCountWithCustomerIdUsingGET.');
@@ -1163,7 +1157,7 @@ export class UserResourceService {
     public userRolePermissionUsingGET(observe?: 'body', reportProgress?: boolean): Observable<LoggedInUserDTO>;
     public userRolePermissionUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<LoggedInUserDTO>>;
     public userRolePermissionUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<LoggedInUserDTO>>;
-    public userRolePermissionUsingGET(observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public userRolePermissionUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         let headers = this.defaultHeaders;
 
@@ -1200,7 +1194,7 @@ export class UserResourceService {
     public usersByRoleUsingGET(name: string, observe?: 'body', reportProgress?: boolean): Observable<RoleUsersDTO>;
     public usersByRoleUsingGET(name: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<RoleUsersDTO>>;
     public usersByRoleUsingGET(name: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<RoleUsersDTO>>;
-    public usersByRoleUsingGET(name: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public usersByRoleUsingGET(name: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (name === null || name === undefined) {
             throw new Error('Required parameter name was null or undefined when calling usersByRoleUsingGET.');
@@ -1241,10 +1235,10 @@ export class UserResourceService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public usersWithCustomerIdUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<Array<UsersCustomerDTO>>;
-    public usersWithCustomerIdUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<UsersCustomerDTO>>>;
-    public usersWithCustomerIdUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<UsersCustomerDTO>>>;
-    public usersWithCustomerIdUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public usersWithCustomerIdUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfIUserDetails>;
+    public usersWithCustomerIdUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfIUserDetails>>;
+    public usersWithCustomerIdUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfIUserDetails>>;
+    public usersWithCustomerIdUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling usersWithCustomerIdUsingGET.');
@@ -1253,7 +1247,7 @@ export class UserResourceService {
 
 
 
-        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
         if (page !== undefined && page !== null) {
             queryParameters = queryParameters.set('page', <any>page);
         }
@@ -1281,7 +1275,7 @@ export class UserResourceService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<Array<UsersCustomerDTO>>(`${this.basePath}/api/v1/profile/customers/${encodeURIComponent(String(id))}/users`,
+        return this.httpClient.get<PageOfIUserDetails>(`${this.basePath}/api/v1/profile/customers/${encodeURIComponent(String(id))}/users`,
             {
                 params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
@@ -1292,32 +1286,4 @@ export class UserResourceService {
         );
     }
 
-    public customersByUserUsingGET(userId: number, observe?: 'body', reportProgress?: boolean): Observable<CustomersForUserDTO>;
-    public customersByUserUsingGET(userId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<CustomersForUserDTO>>;
-    public customersByUserUsingGET(userId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<CustomersForUserDTO>>;
-    public customersByUserUsingGET(userId: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
-        if (userId === null || userId === undefined) {
-            throw new Error('Required parameter userId was null or undefined when calling customersByUserUsingGET.');
-        }
-        let headers = this.defaultHeaders;
-        // to determine the Accept header
-        let httpHeaderAccepts: string[] = [
-            '*/*'
-        ];
-        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
-        if (httpHeaderAcceptSelected != undefined) {
-            headers = headers.set('Accept', httpHeaderAcceptSelected);
-        }
-        // to determine the Content-Type header
-        const consumes: string[] = [
-        ];
-        return this.httpClient.get<CustomersForUserDTO>(`${this.basePath}/api/v1/profile/users/${encodeURIComponent(String(userId))}/customers`,
-            {
-                withCredentials: this.configuration.withCredentials,
-                headers: headers,
-                observe: observe,
-                reportProgress: reportProgress
-            }
-        );
-    }
 }

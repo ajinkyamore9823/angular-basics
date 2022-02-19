@@ -11,14 +11,12 @@
  */
 /* tslint:disable:no-unused-variable member-ordering */
 
-import { Inject, Injectable, Optional } from '@angular/core';
-import {
-    HttpClient, HttpHeaders, HttpParams,
-    HttpResponse, HttpEvent
-} from '@angular/common/http';
-import { CustomHttpUrlEncodingCodec } from '../encoder';
+import { Inject, Injectable, Optional }                      from '@angular/core';
+import { HttpClient, HttpHeaders, HttpParams,
+         HttpResponse, HttpEvent }                           from '@angular/common/http';
+import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
-import { Observable } from 'rxjs';
+import { Observable }                                        from 'rxjs';
 
 import { DeviceGroupByDeviceDTO } from '../model/deviceGroupByDeviceDTO';
 import { DeviceGroupCriteriaDTO } from '../model/deviceGroupCriteriaDTO';
@@ -26,22 +24,25 @@ import { DeviceGroupDTO } from '../model/deviceGroupDTO';
 import { DeviceGroupResponseDTO } from '../model/deviceGroupResponseDTO';
 import { DeviceGroupSummaryDTO } from '../model/deviceGroupSummaryDTO';
 import { DeviceInitReq } from '../model/deviceInitReq';
+import { FilterCriteriaReqDTO } from '../model/filterCriteriaReqDTO';
+import { FilteredDevicesDTO } from '../model/filteredDevicesDTO';
+import { PageOfTblDeviceGroupDTO } from '../model/pageOfTblDeviceGroupDTO';
 import { TblDeviceGroupDTO } from '../model/tblDeviceGroupDTO';
 import { UpdateDeviceGroupDTO } from '../model/updateDeviceGroupDTO';
 import { VehicleRequestDTO } from '../model/vehicleRequestDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
-import { Configuration } from '../configuration';
+import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
+import { Configuration }                                     from '../configuration';
 
 
 @Injectable()
 export class DeviceGroupControllerService {
 
-    protected basePath = 'http://52.172.229.43:8080/services/device-management';
+    protected basePath = 'https://52.172.229.43:8080/services/device-management';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
         if (basePath) {
             this.basePath = basePath;
         }
@@ -49,7 +50,7 @@ export class DeviceGroupControllerService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://52.172.229.43:8080/services/device-management';
+        this.basePath = 'https://dms-dev-api.azurefd.net/services/device-management';
     }
 
     /**
@@ -79,7 +80,7 @@ export class DeviceGroupControllerService {
     public addDevicesForDeviceGroupByListUsingPUT(deviceGroupId: number, deviceAttribute: 'DEVICE_ID' | 'LOGICAL_DEVICE_ID' | 'SERIAL_NO', reqLists: DeviceInitReq, observe?: 'body', reportProgress?: boolean): Observable<TblDeviceGroupDTO>;
     public addDevicesForDeviceGroupByListUsingPUT(deviceGroupId: number, deviceAttribute: 'DEVICE_ID' | 'LOGICAL_DEVICE_ID' | 'SERIAL_NO', reqLists: DeviceInitReq, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblDeviceGroupDTO>>;
     public addDevicesForDeviceGroupByListUsingPUT(deviceGroupId: number, deviceAttribute: 'DEVICE_ID' | 'LOGICAL_DEVICE_ID' | 'SERIAL_NO', reqLists: DeviceInitReq, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblDeviceGroupDTO>>;
-    public addDevicesForDeviceGroupByListUsingPUT(deviceGroupId: number, deviceAttribute: 'DEVICE_ID' | 'LOGICAL_DEVICE_ID' | 'SERIAL_NO', reqLists: DeviceInitReq, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public addDevicesForDeviceGroupByListUsingPUT(deviceGroupId: number, deviceAttribute: 'DEVICE_ID' | 'LOGICAL_DEVICE_ID' | 'SERIAL_NO', reqLists: DeviceInitReq, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (deviceGroupId === null || deviceGroupId === undefined) {
             throw new Error('Required parameter deviceGroupId was null or undefined when calling addDevicesForDeviceGroupByListUsingPUT.');
@@ -93,7 +94,7 @@ export class DeviceGroupControllerService {
             throw new Error('Required parameter reqLists was null or undefined when calling addDevicesForDeviceGroupByListUsingPUT.');
         }
 
-        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
         if (deviceAttribute !== undefined && deviceAttribute !== null) {
             queryParameters = queryParameters.set('device_attribute', <any>deviceAttribute);
         }
@@ -140,7 +141,7 @@ export class DeviceGroupControllerService {
     public createDeviceGroupUsingPOST(deviceGroupDTO: DeviceGroupDTO, observe?: 'body', reportProgress?: boolean): Observable<TblDeviceGroupDTO>;
     public createDeviceGroupUsingPOST(deviceGroupDTO: DeviceGroupDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblDeviceGroupDTO>>;
     public createDeviceGroupUsingPOST(deviceGroupDTO: DeviceGroupDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblDeviceGroupDTO>>;
-    public createDeviceGroupUsingPOST(deviceGroupDTO: DeviceGroupDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public createDeviceGroupUsingPOST(deviceGroupDTO: DeviceGroupDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (deviceGroupDTO === null || deviceGroupDTO === undefined) {
             throw new Error('Required parameter deviceGroupDTO was null or undefined when calling createDeviceGroupUsingPOST.');
@@ -187,7 +188,7 @@ export class DeviceGroupControllerService {
     public createGroupFilterCriteriaUsingPOST(deviceGroupCriteriaDTO: DeviceGroupCriteriaDTO, observe?: 'body', reportProgress?: boolean): Observable<TblDeviceGroupDTO>;
     public createGroupFilterCriteriaUsingPOST(deviceGroupCriteriaDTO: DeviceGroupCriteriaDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblDeviceGroupDTO>>;
     public createGroupFilterCriteriaUsingPOST(deviceGroupCriteriaDTO: DeviceGroupCriteriaDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblDeviceGroupDTO>>;
-    public createGroupFilterCriteriaUsingPOST(deviceGroupCriteriaDTO: DeviceGroupCriteriaDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public createGroupFilterCriteriaUsingPOST(deviceGroupCriteriaDTO: DeviceGroupCriteriaDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (deviceGroupCriteriaDTO === null || deviceGroupCriteriaDTO === undefined) {
             throw new Error('Required parameter deviceGroupCriteriaDTO was null or undefined when calling createGroupFilterCriteriaUsingPOST.');
@@ -234,7 +235,7 @@ export class DeviceGroupControllerService {
     public deleteDeviceGroupsUsingDELETE(deviceGroupId: number, observe?: 'body', reportProgress?: boolean): Observable<TblDeviceGroupDTO>;
     public deleteDeviceGroupsUsingDELETE(deviceGroupId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblDeviceGroupDTO>>;
     public deleteDeviceGroupsUsingDELETE(deviceGroupId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblDeviceGroupDTO>>;
-    public deleteDeviceGroupsUsingDELETE(deviceGroupId: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public deleteDeviceGroupsUsingDELETE(deviceGroupId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (deviceGroupId === null || deviceGroupId === undefined) {
             throw new Error('Required parameter deviceGroupId was null or undefined when calling deleteDeviceGroupsUsingDELETE.');
@@ -275,7 +276,7 @@ export class DeviceGroupControllerService {
     public getDeviceGroupByIdUsingGET(deviceGroupId: number, observe?: 'body', reportProgress?: boolean): Observable<DeviceGroupResponseDTO>;
     public getDeviceGroupByIdUsingGET(deviceGroupId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<DeviceGroupResponseDTO>>;
     public getDeviceGroupByIdUsingGET(deviceGroupId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<DeviceGroupResponseDTO>>;
-    public getDeviceGroupByIdUsingGET(deviceGroupId: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getDeviceGroupByIdUsingGET(deviceGroupId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (deviceGroupId === null || deviceGroupId === undefined) {
             throw new Error('Required parameter deviceGroupId was null or undefined when calling getDeviceGroupByIdUsingGET.');
@@ -316,7 +317,7 @@ export class DeviceGroupControllerService {
     public getDeviceGroupSummaryUsingGET(deviceGroupId: number, observe?: 'body', reportProgress?: boolean): Observable<Array<DeviceGroupSummaryDTO>>;
     public getDeviceGroupSummaryUsingGET(deviceGroupId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<DeviceGroupSummaryDTO>>>;
     public getDeviceGroupSummaryUsingGET(deviceGroupId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<DeviceGroupSummaryDTO>>>;
-    public getDeviceGroupSummaryUsingGET(deviceGroupId: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getDeviceGroupSummaryUsingGET(deviceGroupId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (deviceGroupId === null || deviceGroupId === undefined) {
             throw new Error('Required parameter deviceGroupId was null or undefined when calling getDeviceGroupSummaryUsingGET.');
@@ -357,7 +358,7 @@ export class DeviceGroupControllerService {
     public getDeviceGroupsByDeviceUsingGET(deviceId: number, observe?: 'body', reportProgress?: boolean): Observable<DeviceGroupByDeviceDTO>;
     public getDeviceGroupsByDeviceUsingGET(deviceId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<DeviceGroupByDeviceDTO>>;
     public getDeviceGroupsByDeviceUsingGET(deviceId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<DeviceGroupByDeviceDTO>>;
-    public getDeviceGroupsByDeviceUsingGET(deviceId: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getDeviceGroupsByDeviceUsingGET(deviceId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (deviceId === null || deviceId === undefined) {
             throw new Error('Required parameter deviceId was null or undefined when calling getDeviceGroupsByDeviceUsingGET.');
@@ -391,13 +392,32 @@ export class DeviceGroupControllerService {
     /**
      * getDeviceGroups
      * 
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getDeviceGroupsUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<TblDeviceGroupDTO>>;
-    public getDeviceGroupsUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<TblDeviceGroupDTO>>>;
-    public getDeviceGroupsUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<TblDeviceGroupDTO>>>;
-    public getDeviceGroupsUsingGET(observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getDeviceGroupsUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfTblDeviceGroupDTO>;
+    public getDeviceGroupsUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfTblDeviceGroupDTO>>;
+    public getDeviceGroupsUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfTblDeviceGroupDTO>>;
+    public getDeviceGroupsUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
 
         let headers = this.defaultHeaders;
 
@@ -414,8 +434,9 @@ export class DeviceGroupControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<Array<TblDeviceGroupDTO>>(`${this.basePath}/api/v1/device-groups`,
+        return this.httpClient.get<PageOfTblDeviceGroupDTO>(`${this.basePath}/api/v1/device-groups`,
             {
+                params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,
@@ -435,7 +456,7 @@ export class DeviceGroupControllerService {
     public removeDevicesFilterUsingPUT(deviceGroupId: number, filterCriteria: VehicleRequestDTO, observe?: 'body', reportProgress?: boolean): Observable<TblDeviceGroupDTO>;
     public removeDevicesFilterUsingPUT(deviceGroupId: number, filterCriteria: VehicleRequestDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblDeviceGroupDTO>>;
     public removeDevicesFilterUsingPUT(deviceGroupId: number, filterCriteria: VehicleRequestDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblDeviceGroupDTO>>;
-    public removeDevicesFilterUsingPUT(deviceGroupId: number, filterCriteria: VehicleRequestDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public removeDevicesFilterUsingPUT(deviceGroupId: number, filterCriteria: VehicleRequestDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (deviceGroupId === null || deviceGroupId === undefined) {
             throw new Error('Required parameter deviceGroupId was null or undefined when calling removeDevicesFilterUsingPUT.');
@@ -488,7 +509,7 @@ export class DeviceGroupControllerService {
     public removeDevicesFromDeviceGroupByListUsingPUT(deviceGroupId: number, deviceAttribute: 'DEVICE_ID' | 'LOGICAL_DEVICE_ID' | 'SERIAL_NO', reqLists: DeviceInitReq, observe?: 'body', reportProgress?: boolean): Observable<TblDeviceGroupDTO>;
     public removeDevicesFromDeviceGroupByListUsingPUT(deviceGroupId: number, deviceAttribute: 'DEVICE_ID' | 'LOGICAL_DEVICE_ID' | 'SERIAL_NO', reqLists: DeviceInitReq, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblDeviceGroupDTO>>;
     public removeDevicesFromDeviceGroupByListUsingPUT(deviceGroupId: number, deviceAttribute: 'DEVICE_ID' | 'LOGICAL_DEVICE_ID' | 'SERIAL_NO', reqLists: DeviceInitReq, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblDeviceGroupDTO>>;
-    public removeDevicesFromDeviceGroupByListUsingPUT(deviceGroupId: number, deviceAttribute: 'DEVICE_ID' | 'LOGICAL_DEVICE_ID' | 'SERIAL_NO', reqLists: DeviceInitReq, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public removeDevicesFromDeviceGroupByListUsingPUT(deviceGroupId: number, deviceAttribute: 'DEVICE_ID' | 'LOGICAL_DEVICE_ID' | 'SERIAL_NO', reqLists: DeviceInitReq, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (deviceGroupId === null || deviceGroupId === undefined) {
             throw new Error('Required parameter deviceGroupId was null or undefined when calling removeDevicesFromDeviceGroupByListUsingPUT.');
@@ -502,7 +523,7 @@ export class DeviceGroupControllerService {
             throw new Error('Required parameter reqLists was null or undefined when calling removeDevicesFromDeviceGroupByListUsingPUT.');
         }
 
-        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
         if (deviceAttribute !== undefined && deviceAttribute !== null) {
             queryParameters = queryParameters.set('device_attribute', <any>deviceAttribute);
         }
@@ -540,6 +561,73 @@ export class DeviceGroupControllerService {
     }
 
     /**
+     * searchDevicesByFiterCriteria
+     * 
+     * @param filterCriteria filterCriteria
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public searchDevicesByFiterCriteriaUsingPOST(filterCriteria: FilterCriteriaReqDTO, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<Array<FilteredDevicesDTO>>;
+    public searchDevicesByFiterCriteriaUsingPOST(filterCriteria: FilterCriteriaReqDTO, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<FilteredDevicesDTO>>>;
+    public searchDevicesByFiterCriteriaUsingPOST(filterCriteria: FilterCriteriaReqDTO, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<FilteredDevicesDTO>>>;
+    public searchDevicesByFiterCriteriaUsingPOST(filterCriteria: FilterCriteriaReqDTO, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (filterCriteria === null || filterCriteria === undefined) {
+            throw new Error('Required parameter filterCriteria was null or undefined when calling searchDevicesByFiterCriteriaUsingPOST.');
+        }
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<Array<FilteredDevicesDTO>>(`${this.basePath}/api/v1/device-groups/search/devices`,
+            filterCriteria,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * updateDeviceGroup
      * 
      * @param deviceGroupId device-group-id
@@ -550,7 +638,7 @@ export class DeviceGroupControllerService {
     public updateDeviceGroupUsingPUT(deviceGroupId: number, filterCriteria: VehicleRequestDTO, observe?: 'body', reportProgress?: boolean): Observable<TblDeviceGroupDTO>;
     public updateDeviceGroupUsingPUT(deviceGroupId: number, filterCriteria: VehicleRequestDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblDeviceGroupDTO>>;
     public updateDeviceGroupUsingPUT(deviceGroupId: number, filterCriteria: VehicleRequestDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblDeviceGroupDTO>>;
-    public updateDeviceGroupUsingPUT(deviceGroupId: number, filterCriteria: VehicleRequestDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public updateDeviceGroupUsingPUT(deviceGroupId: number, filterCriteria: VehicleRequestDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (deviceGroupId === null || deviceGroupId === undefined) {
             throw new Error('Required parameter deviceGroupId was null or undefined when calling updateDeviceGroupUsingPUT.');
@@ -602,7 +690,7 @@ export class DeviceGroupControllerService {
     public updateDeviceGroupUsingPUT1(deviceGroupId: number, updateDeviceGroupDTO: UpdateDeviceGroupDTO, observe?: 'body', reportProgress?: boolean): Observable<TblDeviceGroupDTO>;
     public updateDeviceGroupUsingPUT1(deviceGroupId: number, updateDeviceGroupDTO: UpdateDeviceGroupDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblDeviceGroupDTO>>;
     public updateDeviceGroupUsingPUT1(deviceGroupId: number, updateDeviceGroupDTO: UpdateDeviceGroupDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblDeviceGroupDTO>>;
-    public updateDeviceGroupUsingPUT1(deviceGroupId: number, updateDeviceGroupDTO: UpdateDeviceGroupDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public updateDeviceGroupUsingPUT1(deviceGroupId: number, updateDeviceGroupDTO: UpdateDeviceGroupDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (deviceGroupId === null || deviceGroupId === undefined) {
             throw new Error('Required parameter deviceGroupId was null or undefined when calling updateDeviceGroupUsingPUT1.');

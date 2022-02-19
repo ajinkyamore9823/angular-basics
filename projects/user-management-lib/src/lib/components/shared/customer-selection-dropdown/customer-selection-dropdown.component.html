@@ -46,13 +46,13 @@
         </div>
 
         <div style="max-height: 60vh;overflow: auto;" class="mt-3">
-            <div *ngFor="let item of filteredContents || allCustomers"
+            <div (click)="changeCustomer(item)" *ngFor="let item of filteredContents || allCustomers"
                 style="display: flex;flex-direction: row;align-items: center; padding: 10px 20px; border-top: 1px solid #00B3FF;"
                 (click)='selectCustomer(item)'>
                 <div class="user-fab">AB</div>
                 <div style="width: 100%;">
                     <div style="font-family: 'Futura Medium';">
-                        {{ item.name }}
+                        {{ item.name }} asasd
                     </div>
                     <div style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;">
                         <div style="font-size: 12px;">Users: {{ item.userCount ? item.userCount : 0 }}</div>

@@ -27,8 +27,8 @@ export class RolePrivilegesScreenComponent implements OnInit {
     this.abc = `translateX(0px)`;
     this.intercom.setSelectedModule('roles');
     this.intercom.selectedRole.subscribe((role) => {
-      this.roleName = role.displayName || role.name;
-      this.selectedRole = role.name
+      this.roleName = role['data'].displayName || role['data'].name;
+      this.selectedRole = role['data'].name
       if (this.selectedRole) {
         this.userService.authorityGroupsByRoleUsingGET(this.selectedRole).subscribe((userAuthorityGroups) => {
           this.roleInfo = userAuthorityGroups;

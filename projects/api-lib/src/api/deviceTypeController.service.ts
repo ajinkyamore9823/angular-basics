@@ -11,37 +11,35 @@
  */
 /* tslint:disable:no-unused-variable member-ordering */
 
-import { Inject, Injectable, Optional } from '@angular/core';
-import {
-    HttpClient, HttpHeaders, HttpParams,
-    HttpResponse, HttpEvent
-} from '@angular/common/http';
-import { CustomHttpUrlEncodingCodec } from '../encoder';
+import { Inject, Injectable, Optional }                      from '@angular/core';
+import { HttpClient, HttpHeaders, HttpParams,
+         HttpResponse, HttpEvent }                           from '@angular/common/http';
+import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
-import { Observable } from 'rxjs';
+import { Observable }                                        from 'rxjs';
 
 import { DeviceTypeRequestDTO } from '../model/deviceTypeRequestDTO';
 import { DeviceTypeResponseDTO } from '../model/deviceTypeResponseDTO';
 import { HardwareManifestComponentResponseDTO } from '../model/hardwareManifestComponentResponseDTO';
 import { HardwareManifestJson } from '../model/hardwareManifestJson';
-import { SoftwareManifestComponents } from '../model/softwareManifestComponents';
+import { PageOfDeviceTypeResponseDTO } from '../model/pageOfDeviceTypeResponseDTO';
 import { TblDeviceHwComponent } from '../model/tblDeviceHwComponent';
 import { TblDeviceType } from '../model/tblDeviceType';
 import { WriteBackCommandsDTO } from '../model/writeBackCommandsDTO';
 import { WriteBackCommandsResponseDTO } from '../model/writeBackCommandsResponseDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
-import { Configuration } from '../configuration';
+import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
+import { Configuration }                                     from '../configuration';
 
 
 @Injectable()
 export class DeviceTypeControllerService {
 
-    protected basePath = 'https://dms-dev-api.azurefd.net/services/device-management';
+    protected basePath = 'https://52.172.229.43:8080/services/device-management';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
-    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
         if (basePath) {
             this.basePath = basePath;
         }
@@ -77,7 +75,7 @@ export class DeviceTypeControllerService {
     public createDeviceTypeUsingPOST(deviceTypeRequestDTO: DeviceTypeRequestDTO, observe?: 'body', reportProgress?: boolean): Observable<TblDeviceType>;
     public createDeviceTypeUsingPOST(deviceTypeRequestDTO: DeviceTypeRequestDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblDeviceType>>;
     public createDeviceTypeUsingPOST(deviceTypeRequestDTO: DeviceTypeRequestDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblDeviceType>>;
-    public createDeviceTypeUsingPOST(deviceTypeRequestDTO: DeviceTypeRequestDTO, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public createDeviceTypeUsingPOST(deviceTypeRequestDTO: DeviceTypeRequestDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (deviceTypeRequestDTO === null || deviceTypeRequestDTO === undefined) {
             throw new Error('Required parameter deviceTypeRequestDTO was null or undefined when calling createDeviceTypeUsingPOST.');
@@ -124,7 +122,7 @@ export class DeviceTypeControllerService {
     public getDeviceTypeByIdUsingGET(deviceTypeId: number, observe?: 'body', reportProgress?: boolean): Observable<DeviceTypeResponseDTO>;
     public getDeviceTypeByIdUsingGET(deviceTypeId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<DeviceTypeResponseDTO>>;
     public getDeviceTypeByIdUsingGET(deviceTypeId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<DeviceTypeResponseDTO>>;
-    public getDeviceTypeByIdUsingGET(deviceTypeId: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getDeviceTypeByIdUsingGET(deviceTypeId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (deviceTypeId === null || deviceTypeId === undefined) {
             throw new Error('Required parameter deviceTypeId was null or undefined when calling getDeviceTypeByIdUsingGET.');
@@ -158,13 +156,32 @@ export class DeviceTypeControllerService {
     /**
      * getDeviceTypes
      * 
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getDeviceTypesUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<DeviceTypeResponseDTO>>;
-    public getDeviceTypesUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<DeviceTypeResponseDTO>>>;
-    public getDeviceTypesUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<DeviceTypeResponseDTO>>>;
-    public getDeviceTypesUsingGET(observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getDeviceTypesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfDeviceTypeResponseDTO>;
+    public getDeviceTypesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfDeviceTypeResponseDTO>>;
+    public getDeviceTypesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfDeviceTypeResponseDTO>>;
+    public getDeviceTypesUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
 
         let headers = this.defaultHeaders;
 
@@ -181,8 +198,9 @@ export class DeviceTypeControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<Array<DeviceTypeResponseDTO>>(`${this.basePath}/api/v1/device-types`,
+        return this.httpClient.get<PageOfDeviceTypeResponseDTO>(`${this.basePath}/api/v1/device-types`,
             {
+                params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,
@@ -201,7 +219,7 @@ export class DeviceTypeControllerService {
     public getHardwareComponentsForDeviceTypeUsingGET(id: number, observe?: 'body', reportProgress?: boolean): Observable<Array<HardwareManifestComponentResponseDTO>>;
     public getHardwareComponentsForDeviceTypeUsingGET(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<HardwareManifestComponentResponseDTO>>>;
     public getHardwareComponentsForDeviceTypeUsingGET(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<HardwareManifestComponentResponseDTO>>>;
-    public getHardwareComponentsForDeviceTypeUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getHardwareComponentsForDeviceTypeUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling getHardwareComponentsForDeviceTypeUsingGET.');
@@ -242,7 +260,7 @@ export class DeviceTypeControllerService {
     public getWbCommandsForDeviceTypeUsingGET(id: number, observe?: 'body', reportProgress?: boolean): Observable<Array<WriteBackCommandsResponseDTO>>;
     public getWbCommandsForDeviceTypeUsingGET(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<WriteBackCommandsResponseDTO>>>;
     public getWbCommandsForDeviceTypeUsingGET(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<WriteBackCommandsResponseDTO>>>;
-    public getWbCommandsForDeviceTypeUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public getWbCommandsForDeviceTypeUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling getWbCommandsForDeviceTypeUsingGET.');
@@ -284,7 +302,7 @@ export class DeviceTypeControllerService {
     public mapHardwareComponentsToDeviceTypeUsingPOST(hardwareComponents: Array<HardwareManifestJson>, id: number, observe?: 'body', reportProgress?: boolean): Observable<Array<TblDeviceHwComponent>>;
     public mapHardwareComponentsToDeviceTypeUsingPOST(hardwareComponents: Array<HardwareManifestJson>, id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<TblDeviceHwComponent>>>;
     public mapHardwareComponentsToDeviceTypeUsingPOST(hardwareComponents: Array<HardwareManifestJson>, id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<TblDeviceHwComponent>>>;
-    public mapHardwareComponentsToDeviceTypeUsingPOST(hardwareComponents: Array<HardwareManifestJson>, id: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public mapHardwareComponentsToDeviceTypeUsingPOST(hardwareComponents: Array<HardwareManifestJson>, id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (hardwareComponents === null || hardwareComponents === undefined) {
             throw new Error('Required parameter hardwareComponents was null or undefined when calling mapHardwareComponentsToDeviceTypeUsingPOST.');
@@ -326,58 +344,6 @@ export class DeviceTypeControllerService {
     }
 
     /**
-     * mapSoftwareComponentsToDeviceType
-     * 
-     * @param id id
-     * @param softwareComponents softwareComponents
-     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
-     * @param reportProgress flag to report request and response progress.
-     */
-    public mapSoftwareComponentsToDeviceTypeUsingPOST(id: number, softwareComponents: Array<SoftwareManifestComponents>, observe?: 'body', reportProgress?: boolean): Observable<Array<SoftwareManifestComponents>>;
-    public mapSoftwareComponentsToDeviceTypeUsingPOST(id: number, softwareComponents: Array<SoftwareManifestComponents>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<SoftwareManifestComponents>>>;
-    public mapSoftwareComponentsToDeviceTypeUsingPOST(id: number, softwareComponents: Array<SoftwareManifestComponents>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<SoftwareManifestComponents>>>;
-    public mapSoftwareComponentsToDeviceTypeUsingPOST(id: number, softwareComponents: Array<SoftwareManifestComponents>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
-
-        if (id === null || id === undefined) {
-            throw new Error('Required parameter id was null or undefined when calling mapSoftwareComponentsToDeviceTypeUsingPOST.');
-        }
-
-        if (softwareComponents === null || softwareComponents === undefined) {
-            throw new Error('Required parameter softwareComponents was null or undefined when calling mapSoftwareComponentsToDeviceTypeUsingPOST.');
-        }
-
-        let headers = this.defaultHeaders;
-
-        // to determine the Accept header
-        let httpHeaderAccepts: string[] = [
-            '*/*'
-        ];
-        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
-        if (httpHeaderAcceptSelected != undefined) {
-            headers = headers.set('Accept', httpHeaderAcceptSelected);
-        }
-
-        // to determine the Content-Type header
-        const consumes: string[] = [
-            'application/json'
-        ];
-        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
-        if (httpContentTypeSelected != undefined) {
-            headers = headers.set('Content-Type', httpContentTypeSelected);
-        }
-
-        return this.httpClient.post<Array<SoftwareManifestComponents>>(`${this.basePath}/api/v1/device-types/${encodeURIComponent(String(id))}/initial-config/software-manifest`,
-            softwareComponents,
-            {
-                withCredentials: this.configuration.withCredentials,
-                headers: headers,
-                observe: observe,
-                reportProgress: reportProgress
-            }
-        );
-    }
-
-    /**
      * mapWriteBackCommandsToDeviceType
      * 
      * @param id id
@@ -388,7 +354,7 @@ export class DeviceTypeControllerService {
     public mapWriteBackCommandsToDeviceTypeUsingPOST(id: number, writeBackCommand: Array<WriteBackCommandsDTO>, observe?: 'body', reportProgress?: boolean): Observable<Array<WriteBackCommandsResponseDTO>>;
     public mapWriteBackCommandsToDeviceTypeUsingPOST(id: number, writeBackCommand: Array<WriteBackCommandsDTO>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<WriteBackCommandsResponseDTO>>>;
     public mapWriteBackCommandsToDeviceTypeUsingPOST(id: number, writeBackCommand: Array<WriteBackCommandsDTO>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<WriteBackCommandsResponseDTO>>>;
-    public mapWriteBackCommandsToDeviceTypeUsingPOST(id: number, writeBackCommand: Array<WriteBackCommandsDTO>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+    public mapWriteBackCommandsToDeviceTypeUsingPOST(id: number, writeBackCommand: Array<WriteBackCommandsDTO>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling mapWriteBackCommandsToDeviceTypeUsingPOST.');
@@ -420,189 +386,6 @@ export class DeviceTypeControllerService {
 
         return this.httpClient.post<Array<WriteBackCommandsResponseDTO>>(`${this.basePath}/api/v1/device-types/${encodeURIComponent(String(id))}/initial-config/writeback-commands`,
             writeBackCommand,
-            {
-                withCredentials: this.configuration.withCredentials,
-                headers: headers,
-                observe: observe,
-                reportProgress: reportProgress
-            }
-        );
-    }
-
-    /**
-     * parseHardwareManifest
-     * 
-     * @param file file
-     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
-     * @param reportProgress flag to report request and response progress.
-     */
-    public parseHardwareManifestUsingPOST(file: Blob, observe?: 'body', reportProgress?: boolean): Observable<Array<HardwareManifestJson>>;
-    public parseHardwareManifestUsingPOST(file: Blob, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<HardwareManifestJson>>>;
-    public parseHardwareManifestUsingPOST(file: Blob, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<HardwareManifestJson>>>;
-    public parseHardwareManifestUsingPOST(file: Blob, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
-
-        if (file === null || file === undefined) {
-            throw new Error('Required parameter file was null or undefined when calling parseHardwareManifestUsingPOST.');
-        }
-
-        let headers = this.defaultHeaders;
-
-        // to determine the Accept header
-        let httpHeaderAccepts: string[] = [
-            '*/*'
-        ];
-        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
-        if (httpHeaderAcceptSelected != undefined) {
-            headers = headers.set('Accept', httpHeaderAcceptSelected);
-        }
-
-        // to determine the Content-Type header
-        const consumes: string[] = [
-            'multipart/form-data'
-        ];
-
-        const canConsumeForm = this.canConsumeForm(consumes);
-
-        let formParams: { append(param: string, value: any): void | HttpParams; };
-        let useForm = false;
-        let convertFormParamsToString = false;
-        // use FormData to transmit files using content-type "multipart/form-data"
-        // see https://stackoverflow.com/questions/4007969/application-x-www-form-urlencoded-or-multipart-form-data
-        useForm = canConsumeForm;
-        if (useForm) {
-            formParams = new FormData();
-        } else {
-            formParams = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
-        }
-
-        if (file !== undefined) {
-            formParams = formParams.append('file', <any>file) || formParams;
-        }
-
-        return this.httpClient.post<Array<HardwareManifestJson>>(`${this.basePath}/api/v1/device-types/initial-config/hardware-manifest-file`,
-            convertFormParamsToString ? formParams.toString() : formParams,
-            {
-                withCredentials: this.configuration.withCredentials,
-                headers: headers,
-                observe: observe,
-                reportProgress: reportProgress
-            }
-        );
-    }
-
-    /**
-     * parseSoftwareManifest
-     * 
-     * @param file file
-     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
-     * @param reportProgress flag to report request and response progress.
-     */
-    public parseSoftwareManifestUsingPOST(file: Blob, observe?: 'body', reportProgress?: boolean): Observable<Array<SoftwareManifestComponents>>;
-    public parseSoftwareManifestUsingPOST(file: Blob, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<SoftwareManifestComponents>>>;
-    public parseSoftwareManifestUsingPOST(file: Blob, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<SoftwareManifestComponents>>>;
-    public parseSoftwareManifestUsingPOST(file: Blob, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
-
-        if (file === null || file === undefined) {
-            throw new Error('Required parameter file was null or undefined when calling parseSoftwareManifestUsingPOST.');
-        }
-
-        let headers = this.defaultHeaders;
-
-        // to determine the Accept header
-        let httpHeaderAccepts: string[] = [
-            '*/*'
-        ];
-        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
-        if (httpHeaderAcceptSelected != undefined) {
-            headers = headers.set('Accept', httpHeaderAcceptSelected);
-        }
-
-        // to determine the Content-Type header
-        const consumes: string[] = [
-            'multipart/form-data'
-        ];
-
-        const canConsumeForm = this.canConsumeForm(consumes);
-
-        let formParams: { append(param: string, value: any): void | HttpParams; };
-        let useForm = false;
-        let convertFormParamsToString = false;
-        // use FormData to transmit files using content-type "multipart/form-data"
-        // see https://stackoverflow.com/questions/4007969/application-x-www-form-urlencoded-or-multipart-form-data
-        useForm = canConsumeForm;
-        if (useForm) {
-            formParams = new FormData();
-        } else {
-            formParams = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
-        }
-
-        if (file !== undefined) {
-            formParams = formParams.append('file', <any>file) || formParams;
-        }
-
-        return this.httpClient.post<Array<SoftwareManifestComponents>>(`${this.basePath}/api/v1/device-types/initial-config/software-manifest-file`,
-            convertFormParamsToString ? formParams.toString() : formParams,
-            {
-                withCredentials: this.configuration.withCredentials,
-                headers: headers,
-                observe: observe,
-                reportProgress: reportProgress
-            }
-        );
-    }
-
-    /**
-     * parseWriteBackCommandsCsv
-     * 
-     * @param file file
-     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
-     * @param reportProgress flag to report request and response progress.
-     */
-    public parseWriteBackCommandsCsvUsingPOST(file: Blob, observe?: 'body', reportProgress?: boolean): Observable<Array<WriteBackCommandsDTO>>;
-    public parseWriteBackCommandsCsvUsingPOST(file: Blob, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<WriteBackCommandsDTO>>>;
-    public parseWriteBackCommandsCsvUsingPOST(file: Blob, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<WriteBackCommandsDTO>>>;
-    public parseWriteBackCommandsCsvUsingPOST(file: Blob, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
-
-        if (file === null || file === undefined) {
-            throw new Error('Required parameter file was null or undefined when calling parseWriteBackCommandsCsvUsingPOST.');
-        }
-
-        let headers = this.defaultHeaders;
-
-        // to determine the Accept header
-        let httpHeaderAccepts: string[] = [
-            '*/*'
-        ];
-        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
-        if (httpHeaderAcceptSelected != undefined) {
-            headers = headers.set('Accept', httpHeaderAcceptSelected);
-        }
-
-        // to determine the Content-Type header
-        const consumes: string[] = [
-            'multipart/form-data'
-        ];
-
-        const canConsumeForm = this.canConsumeForm(consumes);
-
-        let formParams: { append(param: string, value: any): void | HttpParams; };
-        let useForm = false;
-        let convertFormParamsToString = false;
-        // use FormData to transmit files using content-type "multipart/form-data"
-        // see https://stackoverflow.com/questions/4007969/application-x-www-form-urlencoded-or-multipart-form-data
-        useForm = canConsumeForm;
-        if (useForm) {
-            formParams = new FormData();
-        } else {
-            formParams = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
-        }
-
-        if (file !== undefined) {
-            formParams = formParams.append('file', <any>file) || formParams;
-        }
-
-        return this.httpClient.post<Array<WriteBackCommandsDTO>>(`${this.basePath}/api/v1/device-types/initial-config/writeback-commands-file`,
-            convertFormParamsToString ? formParams.toString() : formParams,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,

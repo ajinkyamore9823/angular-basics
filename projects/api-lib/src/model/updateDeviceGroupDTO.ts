@@ -13,6 +13,5 @@
 
 export interface UpdateDeviceGroupDTO { 
     description?: string;
-    groupId?: number;
     groupName?: string;
 }

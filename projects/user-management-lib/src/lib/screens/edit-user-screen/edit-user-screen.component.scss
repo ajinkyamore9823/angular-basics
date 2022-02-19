@@ -41,13 +41,14 @@
 ::ng-deep .input-group-append{
   border: 1px solid #7B7B7B;
   border-left: none;
-  border-radius: 0 4px 4px 0;
+  border-radius: 0 8px 8px 0;
 }
 
 ::ng-deep .form-control, input:disabled, .form-select {
   background-color: transparent !important;
   color: #FFF;
   border: 1px solid #7B7B7B;
+  border-radius: 8px 8px 8px 8px;
 
   &:focus {
     background-color: transparent;
@@ -84,7 +85,7 @@
 }
 
 ::ng-deep .mat-tab-body-wrapper {
-  border: 1px solid var(--yellow);
+  // border: 1px solid var(--yellow);
   border-radius: 8px;
   background-color: rgba(41, 61, 74, 0.46);
 

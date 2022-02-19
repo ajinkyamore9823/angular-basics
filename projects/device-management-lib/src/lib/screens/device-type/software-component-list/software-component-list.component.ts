@@ -1,9 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { FileParserService, PopupComponent } from 'common-lib';
+import { FileParserService, PopupComponent, IntercomService } from 'common-lib';
 import { DeviceTypeControllerService, FileUploadRequestResourceService } from 'api-lib';
 import { Router } from '@angular/router';
-import { IntercomService } from '../../../services/intercom.service';
 
 import { HttpClient } from '@angular/common/http';
 @Component({

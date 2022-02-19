@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { DeviceTypeControllerService } from 'api-lib';
-import { IntercomService } from '../../../services/intercom.service';
 import * as JSONEditor from 'jsoneditor';
-import { IntercomService as InService } from 'common-lib';
+import { IntercomService } from 'common-lib';
 
 @Component({
   selector: 'lib-device-type-screen',
@@ -14,8 +13,8 @@ export class DeviceTypeScreenComponent implements OnInit {
   constructor(
     private intercom: IntercomService,
     private deviceTypeController: DeviceTypeControllerService,
-    private inService: InService,
-  ) {}
+    private inService: IntercomService,
+  ) { }
 
   componentSelected = 'software-component';
   device: any;

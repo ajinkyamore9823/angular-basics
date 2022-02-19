@@ -39,7 +39,7 @@ export class DevicePackageResourceService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'http://52.172.229.43:8080/services/device-management';
+        this.basePath = 'https://dms-dev-api.azurefd.net/services/device-management';
     }
 
     /**

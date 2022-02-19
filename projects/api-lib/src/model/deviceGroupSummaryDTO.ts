@@ -9,17 +9,22 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
+import { Timestamp } from './timestamp';
 
 
 export interface DeviceGroupSummaryDTO { 
+    connectionState?: string;
     customerId?: number;
     deviceId?: number;
     deviceType?: string;
     deviceTypeId?: number;
     deviceTypeName?: string;
     faultStatus?: string;
+    latitude?: number;
     logicalDeviceId?: string;
+    longitude?: number;
     operationalStatus?: string;
     serialNo?: string;
     status?: string;
+    updatedAt?: Timestamp;
 }

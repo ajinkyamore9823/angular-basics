@@ -22,9 +22,9 @@ export class GenericListSidebarComponent implements OnInit {
   searchModel: string;
   filteredContents = null;
 
-  constructor() {}
+  constructor() { }
 
-  ngOnInit(): void {  }
+  ngOnInit(): void { }
 
   updateSearchModel($event: string) {
     const text = $event.toLowerCase();
@@ -43,7 +43,7 @@ export class GenericListSidebarComponent implements OnInit {
     }
   }
 
-  selectSidebarItem(user: any) {}
+  selectSidebarItem(user: any) { }
 
   sort(i) {
     if (this.sortIndex === i) {
@@ -53,7 +53,7 @@ export class GenericListSidebarComponent implements OnInit {
     this.sortAlphabateically(this.allContents, Object.keys(this.allContents[0])[this.sortIndex], this.sortOrder);
   }
 
-  sortAlphabateically(data, key, sortOrder= true) {
+  sortAlphabateically(data, key, sortOrder = true) {
     this.sortKey = key;
     if (sortOrder) {
       return data.sort((a, b) => {

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { DeviceTypeControllerService, DeviceTypeResponseDTO } from 'api-lib';
-import { GenericListSidebarComponent } from 'common-lib';
-import { IntercomService } from '../services/intercom.service';
+import { GenericListSidebarComponent, IntercomService } from 'common-lib';
+
 
 
 export interface DeviceType {
@@ -15,7 +15,7 @@ export interface DeviceType {
   styleUrls: [
     './device-list-sidebar.component.scss',
     '../../../../common-lib/src/lib/generics/generic-list-sidebar/generic-list-sidebar.component.scss'
-    ]
+  ]
 })
 export class DeviceListSidebarComponent extends GenericListSidebarComponent implements OnInit {
   private deviceTypeListData: Array<DeviceTypeResponseDTO> | any;
@@ -35,7 +35,7 @@ export class DeviceListSidebarComponent extends GenericListSidebarComponent impl
 
   ngOnInit(): void {
     this.deviceTypeController.getDeviceTypesUsingGET().subscribe((resp) => {
-      this.deviceTypeListData = resp;
+      this.deviceTypeListData = resp.content;
       if (this.deviceTypeListData.length > 0) {
         this.deviceTypeListData.forEach(d => {
           this.deviceTypeList.push({

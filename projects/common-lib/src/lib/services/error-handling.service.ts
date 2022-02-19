@@ -64,6 +64,7 @@ export class ErrorHandlingService {
     const numberDotsPattern = '/^[0-9.]+$/';
     const alphaNumericPattern = '/^[a-zA-Z0-9]+$/';
     const alphaPattern = '/^[a-zA-Z]+$/';
+    const alphaPattern2 = '/^[a-zA-Z ]+$/';
     const emailPattern = /^(?:(?:[\w`~!#$%^&*\-=+;:{}'|,?\/]+(?:(?:\.(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)*"|[\w`~!#$%^&*\-=+;:{}'|,?\/]+))*\.[\w`~!#$%^&*\-=+;:{}'|,?\/]+)?)|(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)+"))@(?:[a-zA-Z\d\-]+(?:\.\w[a-zA-Z\d\-]+)*|\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\])$/gm
     const returnValue = {
       hasError: false,
@@ -108,6 +109,8 @@ export class ErrorHandlingService {
       } else if (pattern.requiredPattern === alphaNumericPattern) {
         returnValue.getErrorMsg = 'only letters & numbers';
       } else if (pattern.requiredPattern === alphaPattern) {
+        returnValue.getErrorMsg = 'only letters are allowed';
+      } else if (pattern.requiredPattern === alphaPattern2) {
         returnValue.getErrorMsg = 'only letters are allowed';
       } else if (pattern.requiredPattern === emailPattern) {
         returnValue.getErrorMsg = 'Email validation failed';

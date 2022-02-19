@@ -4,6 +4,8 @@ export * from './deviceGroupController.service';
 import { DeviceGroupControllerService } from './deviceGroupController.service';
 export * from './deviceTypeController.service';
 import { DeviceTypeControllerService } from './deviceTypeController.service';
+export * from './hubConnStringController.service';
+import { HubConnStringControllerService } from './hubConnStringController.service';
 export * from './accountResource.service';
 import { AccountResourceService } from './accountResource.service';
 export * from './userAssetPermissionResource.service';
@@ -59,4 +61,4 @@ import { TblParameterResourceService } from './tblParameterResource.service';
 export * from './tblStatusMasterResource.service';
 import { TblStatusMasterResourceService } from './tblStatusMasterResource.service';
 
-export const APIS = [AccountResourceService, UserAssetPermissionResourceService, UserResourceService,DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService, ContentDataMappingResourceService, ContentDataResourceService, ContentDataTagsResourceService, ContentVersionResourceService, DevicePackageResourceService, FileUploadRequestResourceService, ManifestVersionResourceService, PackageDataResourceService, PackageDataTagsResourceService, PackageFileResourceService, PackageVersionResourceService, PackageVersionRuleResourceService, TagMasterResourceService, VehiclePackageResourceService, ResetFaultResourceService, TblActionMasterResourceService, TblActionResourceService, TblActionStatusHistoryResourceService, TblFaultMasterResourceService, TblFaultResourceService, TblParamCustomThresholdResourceService, TblParameterMasterResourceService, TblParameterResourceService, TblStatusMasterResourceService];
+export const APIS = [AccountResourceService, UserAssetPermissionResourceService, UserResourceService,DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService, HubConnStringControllerService, ContentDataMappingResourceService, ContentDataResourceService, ContentDataTagsResourceService, ContentVersionResourceService, DevicePackageResourceService, FileUploadRequestResourceService, ManifestVersionResourceService, PackageDataResourceService, PackageDataTagsResourceService, PackageFileResourceService, PackageVersionResourceService, PackageVersionRuleResourceService, TagMasterResourceService, VehiclePackageResourceService, ResetFaultResourceService, TblActionMasterResourceService, TblActionResourceService, TblActionStatusHistoryResourceService, TblFaultMasterResourceService, TblFaultResourceService, TblParamCustomThresholdResourceService, TblParameterMasterResourceService, TblParameterResourceService, TblStatusMasterResourceService];
