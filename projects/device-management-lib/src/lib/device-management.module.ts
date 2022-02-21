@@ -33,10 +33,14 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatMenuModule } from '@angular/material/menu';
 import { DeviceStatusComponent } from './device-status/device-status.component';
+import { AzureMapsModule } from 'ng-azure-maps';
 import { NgxDatatableModule} from '@swimlane/ngx-datatable';
 import { NewDeviceGroupScreenComponent } from './screens/device-group/new-device-group-screen/new-device-group-screen.component';
 // import { AzureMapsModule } from 'ng-azure-maps';
-// import * as atlas from 'azure-maps-control';
+ import * as atlas from 'azure-maps-control';
+import { ViewDeviceGroupComponent } from './screens/device-group/view-device-group/view-device-group.component';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { NgxChartsModule } from '@swimlane/ngx-charts';
 
 
 @NgModule({
@@ -58,7 +62,8 @@ import { NewDeviceGroupScreenComponent } from './screens/device-group/new-device
      SoftwareComponentListComponent,
      HardwareComponentListComponent,
      DeviceStatusComponent,
-     NewDeviceGroupScreenComponent
+     NewDeviceGroupScreenComponent,
+     ViewDeviceGroupComponent
     ],
   imports: [
     NgxDatatableModule.forRoot({
@@ -83,13 +88,22 @@ import { NewDeviceGroupScreenComponent } from './screens/device-group/new-device
     MatDialogModule,
     MatCheckboxModule,
     MatRadioModule,
-    MatMenuModule
+    MatMenuModule,
     // AzureMapsModule.forRoot({
     //   authOptions:{
     //     authType: atlas.AuthenticationType.subscriptionKey,
     //     subscriptionKey: "3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA"
     //   }
     // })
+    AzureMapsModule.forRoot({
+      
+      authOptions: {
+        authType: atlas.AuthenticationType.subscriptionKey,
+        subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+      }
+    }),
+    NgxChartsModule,
+    //BrowserAnimationsModule 
   ],
   exports: [
     DeviceManagementLibComponent
