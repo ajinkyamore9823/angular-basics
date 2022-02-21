@@ -10,6 +10,7 @@ import { VehicleListComponent } from './vehicle-list/vehicle-list.component';
 import { DeviceStatusComponent } from './device-status/device-status.component';
 import { NewDeviceGroupScreenComponent } from './screens/device-group/new-device-group-screen/new-device-group-screen.component';
 import { ViewDeviceGroupComponent } from './screens/device-group/view-device-group/view-device-group.component';
+import { EditDeviceGroupScreenComponent } from './screens/device-group/edit-device-group-screen/edit-device-group-screen.component';
 
 
 const routes = [{
@@ -20,6 +21,7 @@ const routes = [{
         { path: 'new-device', component: NewDeviceScreenComponent, data: { breadcrumb: 'New Device' } },
         { path: 'device-type', component: DeviceTypeScreenComponent, data: { breadcrumb: 'Device Type' } },
         { path: 'new-device-group', component: NewDeviceGroupScreenComponent },
+        { path: 'edit-device-group', component: EditDeviceGroupScreenComponent },
         { path: 'view-device-group', component: ViewDeviceGroupComponent },
         { path: 'software-component-list', component: SoftwareComponentListComponent },
         { path: 'hardware-component-list', component: HardwareComponentListComponent },

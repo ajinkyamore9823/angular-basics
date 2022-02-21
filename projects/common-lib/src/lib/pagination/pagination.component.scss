@@ -1,0 +1,35 @@
+:host {
+  margin: 0 auto;
+}
+
+.pagination-wrapper {
+  margin: 1em auto;
+  padding: 5px 20px;
+  background: #344754;
+  border-radius: 8px;
+  display: flex;
+
+  .page-item {
+    height: 24px;
+    width: 24px;
+    text-align: center;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin: 0 4px;
+
+    &.active {
+      background-color: #2695DF;
+      border-radius: 8px;
+    }
+  }
+
+  .act-btn {
+    border-radius: 8px;
+    border: 1px solid #7B7B7B;
+    height: 24px;
+    width: 24px;
+  }
+}
