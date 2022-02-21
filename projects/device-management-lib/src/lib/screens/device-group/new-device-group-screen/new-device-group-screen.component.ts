@@ -5,11 +5,61 @@ import { Router } from '@angular/router';
 import { DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService } from 'api-lib';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
+import { DeviceGroupDTO } from 'api-lib';
 
 const ELEMENT_DATA: any[] = [
-  { completed: false, position: 1, name: 'Hydrogen', weight: 1.0079, symbol: 'H' },
-  { completed: false, position: 2, name: 'Helium', weight: 4.0026, symbol: 'He' },
-  { completed: false, position: 3, name: 'Lithium', weight: 6.941, symbol: 'Li' },
+  {
+    "serialNo": "ABCD2813",
+    "deviceId": 7905,
+    "customerId": 100,
+    "deviceTypeId": 112,
+    "connectionState": "Disconnected",
+    "operationalStatus": "In Operation",
+    "faultStatus": "No Fault",
+    "logicalDeviceId": "100C",
+    "updatedAt": "2022-02-09T04:36:59.449+0000",
+    "latitude": null,
+    "longitude": null
+  },
+  {
+    "serialNo": "KPIT1111",
+    "deviceId": 7906,
+    "customerId": 100,
+    "deviceTypeId": 112,
+    "connectionState": "Disconnected",
+    "operationalStatus": "In Operation",
+    "faultStatus": "No Fault",
+    "logicalDeviceId": "100A",
+    "updatedAt": "2022-02-09T08:50:58.318+0000",
+    "latitude": null,
+    "longitude": null
+  },
+  {
+    "serialNo": "KPIT1112",
+    "deviceId": 7907,
+    "customerId": 100,
+    "deviceTypeId": 112,
+    "connectionState": "Disconnected",
+    "operationalStatus": "In Operation",
+    "faultStatus": "No Fault",
+    "logicalDeviceId": "100B",
+    "updatedAt": "2022-02-09T08:52:30.152+0000",
+    "latitude": 45.5301425322232,
+    "longitude": 9.29222376809568
+  },
+  {
+    "serialNo": "KPIT1114",
+    "deviceId": 7911,
+    "customerId": 100,
+    "deviceTypeId": 112,
+    "connectionState": "Disconnected",
+    "operationalStatus": "In Operation",
+    "faultStatus": "No Fault",
+    "logicalDeviceId": "100D",
+    "updatedAt": "2022-02-09T08:54:10.763+0000",
+    "latitude": 45.4718878781429,
+    "longitude": 9.29223121068571
+  }
 ];
 
 
@@ -34,7 +84,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   mapEnabled = false;
   showTable = false;
 
-  displayedColumns: string[] = [ 'select', 'position', 'name', 'weight', 'symbol' ];
+  displayedColumns: string[] = [ 'deviceId', 'logicalDeviceId', 'serialNo', 'connectionState', 'faultStatus', 'operationalStatus' ];
   dataSource = new MatTableDataSource<any>(ELEMENT_DATA);
   selection = new SelectionModel <any> (true, []);
   selectedCustomer;
@@ -70,16 +120,13 @@ export class NewDeviceGroupScreenComponent implements OnInit {
 
   saveDevice() {
     if (this.getformControls()) {
-      const newDeviceType = {
-        deviceType: this.getformControls().deviceType.value,
-        deviceTypeName: this.getformControls().deviceTypeName.value
-      };
-      const params = {
+      let params: DeviceGroupDTO | any;
+      params = {
         customerId: parseInt(this.selectedCustomer.customerId, 0),
-        description: this.getformControls().deviceType.value,
+        description: this.getformControls().deviceGroupDescription.value,
         deviceTypeId: parseInt(this.deviceType.deviceTypeId, 0),
         devices: [],
-        groupName: this.getformControls().deviceType.value,
+        groupName: this.getformControls().deviceTypeName.value,
         searchCriteria: {
           hardwareId: this.harwareComponent.hardwareId,
           hardwarePosition: this.harwarePosition.hardwarePosition,
@@ -87,7 +134,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
           deviceTypeId: this.deviceType.deviceTypeId
         }
       };
-      this.deviceGroupController.createDeviceGroupUsingPOST(params as any).subscribe((resp) => {
+      this.deviceGroupController.createDeviceGroupUsingPOST(params).subscribe((resp) => {
         console.log('RES: ', resp);
         // this.intercom.publish('selectedDevice', createdDeviceType);
         // this.router.navigateByUrl('/screens/device-mgmt/device-type/' + resp.deviceTypeId);
@@ -170,7 +217,8 @@ export class NewDeviceGroupScreenComponent implements OnInit {
       ...{ hardwareId },
       ...{ hardwarePosition }
     }).subscribe(d => {
-      console.log('D: ', d);
+      this.dataSource = new MatTableDataSource<any>(d.content);
+      console.log('D: ', d, ELEMENT_DATA);
     });
   }
 
