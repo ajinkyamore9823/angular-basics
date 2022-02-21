@@ -341,7 +341,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   ngOnInit(): void {
     setTimeout(()=>{
       this.loadMap();
-    }, 3000)
+    }, 500)
     
   }
 
@@ -456,7 +456,10 @@ export class ViewDeviceGroupComponent implements OnInit {
     });
 
     this.map.events.add('load', () => {
-      this.map.imageSprite.add('blue-vehicle-icon', 'assets/img/icon/bluevehicle.svg');
+      this.map.imageSprite.add('green-vehicle-icon', 'assets/img/icon/connectedvehicle.svg');
+      this.map.imageSprite.add('red-vehicle-icon', 'assets/img/icon/notinoperationvehicle.svg');
+      this.map.imageSprite.add('orange-vehicle-icon', 'assets/img/icon/faultyvehicle.svg');
+      this.map.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/disconnectedvehicle.svg');
 
       // Construct a zoom control and add it to the map.
       this.map.controls.add(new Atlas.control.ZoomControl(), {
@@ -576,7 +579,17 @@ export class ViewDeviceGroupComponent implements OnInit {
         this.lng.push(longitude);
         this.lat.push(latitude);
 
-        const iconName = 'blue-vehicle-icon';
+        let iconName = '';
+        //if(f>no>nc>healty)
+        if(device.faultStatus != "No Fault"){
+          iconName = "orange-vehicle-icon"
+        }else if(device.operationalStatus != "In Operation"){
+          iconName = "red-vehicle-icon"
+        }else if(device.connectionState == "Disconnected"){
+          iconName = "grey-vehicle-icon"
+        }else{
+          iconName = "green-vehicle-icon"
+        }
         const point = new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Point([longitude, latitude]), {
           id: device.deviceId,
           icon: iconName
