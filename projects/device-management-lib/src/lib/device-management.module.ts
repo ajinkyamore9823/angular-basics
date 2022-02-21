@@ -38,6 +38,9 @@ import { NgxDatatableModule} from '@swimlane/ngx-datatable';
 import { NewDeviceGroupScreenComponent } from './screens/device-group/new-device-group-screen/new-device-group-screen.component';
 // import { AzureMapsModule } from 'ng-azure-maps';
  import * as atlas from 'azure-maps-control';
+import { ViewDeviceGroupComponent } from './screens/device-group/view-device-group/view-device-group.component';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { NgxChartsModule } from '@swimlane/ngx-charts';
 
 
 @NgModule({
@@ -59,7 +62,8 @@ import { NewDeviceGroupScreenComponent } from './screens/device-group/new-device
      SoftwareComponentListComponent,
      HardwareComponentListComponent,
      DeviceStatusComponent,
-     NewDeviceGroupScreenComponent
+     NewDeviceGroupScreenComponent,
+     ViewDeviceGroupComponent
     ],
   imports: [
     NgxDatatableModule.forRoot({
@@ -97,7 +101,9 @@ import { NewDeviceGroupScreenComponent } from './screens/device-group/new-device
         authType: atlas.AuthenticationType.subscriptionKey,
         subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
       }
-    })
+    }),
+    NgxChartsModule,
+    //BrowserAnimationsModule 
   ],
   exports: [
     DeviceManagementLibComponent

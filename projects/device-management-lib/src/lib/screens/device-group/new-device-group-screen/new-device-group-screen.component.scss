@@ -148,3 +148,40 @@ input:disabled,
 table {
   width: 100%;
 }
+
+.container {  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px 10px;
+  grid-auto-flow: row;
+  justify-items: stretch;
+  grid-template-areas:
+    "map-container"
+    "data-table-container";
+}
+
+.map-container {  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  gap: 0px 0px;
+  grid-auto-flow: row;
+  grid-template-areas:
+    "az-map";
+  grid-area: map-container;
+}
+
+.az-map { grid-area: az-map; }
+
+.data-table-container {  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  gap: 0px 0px;
+  grid-auto-flow: row;
+  grid-template-areas:
+    "data-table";
+  grid-area: data-table-container;
+}
+
+.data-table { grid-area: data-table; }
+
+

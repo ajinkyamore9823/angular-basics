@@ -1,11 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ErrorHandlingService } from 'common-lib';
+import { ErrorHandlingService, IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
 import { DeviceTypeControllerService } from 'api-lib';
-import { IntercomService } from '../../../services/intercom.service';
+//import { IntercomService } from '../../../services/intercom.service';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
+import * as atlas from 'azure-maps-control';
+import { IMapEvent, SearchService, WeatherService } from 'ng-azure-maps';
 
 const ELEMENT_DATA: any[] = [
   { completed: false, position: 1, name: 'Hydrogen', weight: 1.0079, symbol: 'H' },
@@ -59,7 +61,9 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     private intercom: IntercomService,
     public errorHandlingService: ErrorHandlingService,
     private router: Router,
-    private deviceTypeController: DeviceTypeControllerService
+    private deviceTypeController: DeviceTypeControllerService,
+    private searchService: SearchService,
+    private weatherService: WeatherService
   ) {}
 
   saveDevice() {
@@ -124,6 +128,33 @@ export class NewDeviceGroupScreenComponent implements OnInit {
 
   afterSelectingDeviceType(label){
     this.deviceType = label;
+  }
+
+  mapClick(event: atlas.MapMouseEvent) {
+    console.log(event.position)
+
+    this.weatherService.getCurrentConditions(event.position[0], event.position[1]).subscribe(result => {
+      console.log(JSON.stringify(result.results[0]));
+    });
+  }
+
+  mapReady(event: IMapEvent) {
+
+    this.searchService
+      .searchAddress("berlin", { countrySet: ['de', 'us'] })
+      .subscribe(response => {
+        const features = [];
+        for (const result of response.results) {
+          event.map.markers.add(new atlas.HtmlMarker({
+            position: [result.position.lon, result.position.lat]
+          }));
+          features.push(new atlas.data.Point([result.position.lon, result.position.lat]));
+        }
+
+        event.map.setCamera({
+          bounds: atlas.data.BoundingBox.fromData(features)
+        });
+      });;
   }
 
 }
