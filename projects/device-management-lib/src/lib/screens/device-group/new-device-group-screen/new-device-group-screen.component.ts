@@ -1,9 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ErrorHandlingService } from 'common-lib';
+import { ErrorHandlingService, IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
-import { DeviceTypeControllerService } from 'api-lib';
-import { IntercomService } from '../../../services/intercom.service';
+import { DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService } from 'api-lib';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
 
@@ -25,15 +24,20 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   searchModel: string;
   filteredContents = null;
 
-  deviceTypeOptions: string[] = ['TVM', 'Gateway validator', 'Bus Validator', 'Station Validator'];
-  deviceType = false;
+  deviceTypeOptions: object[] = [];
+  deviceType: any = false;
+
+  hardwareComponentsOptions: object[] = [];
+  harwareComponent: any = false;
+  harwarePosition: any = false;
 
   mapEnabled = false;
+  showTable = false;
 
   displayedColumns: string[] = [ 'select', 'position', 'name', 'weight', 'symbol' ];
   dataSource = new MatTableDataSource<any>(ELEMENT_DATA);
   selection = new SelectionModel <any> (true, []);
-
+  selectedCustomer;
   allComplete = false;
 
   updateAllComplete() {
@@ -59,7 +63,9 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     private intercom: IntercomService,
     public errorHandlingService: ErrorHandlingService,
     private router: Router,
-    private deviceTypeController: DeviceTypeControllerService
+    private deviceTypeController: DeviceTypeControllerService,
+    private deciveGroupController: DeviceGroupControllerService,
+    private deviceController: DeviceControllerService
   ) {}
 
   saveDevice() {
@@ -82,6 +88,9 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.deviceTypeController.getDeviceTypesUsingGET().subscribe((resp: any) => {
+      this.deviceTypeOptions = resp.content;
+    });
     this.newDeviceForm = new FormGroup({
       deviceTypeName: new FormControl(null,
         [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
@@ -90,6 +99,9 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     });
     this.intercom.publish('breadcrumb', 'Device Type Management > New Device Type');
     this.intercom.setSelectedModule('device-mgmt');
+    this.intercom.getISub('selectedCustomer').subscribe(customer => {
+      this.selectedCustomer = customer;
+    })
   }
 
   getformControls() {
@@ -122,8 +134,36 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     this.selection.toggle(row);
   }
 
-  afterSelectingDeviceType(label){
+  afterSelectingDeviceType(label) {
     this.deviceType = label;
+    this.deviceTypeController
+      .getHardwareComponentsForDeviceTypeUsingGET(label.deviceTypeId)
+      .subscribe(d => {
+        this.hardwareComponentsOptions = d;
+      });
+  }
+
+
+  afterSelectingHardwareComponent(label) {
+    this.harwareComponent = label;
+  }
+
+  afterSelectingHardwarePosition(label) {
+    this.harwarePosition = label;
+  }
+
+  onGoClicked() {
+    this.showTable = true;
+    const hardwareId = this.harwareComponent.hardwareId;
+    const hardwarePosition = this.harwarePosition.hardwarePosition;
+    this.deviceController.getDeviceDetailsBySearchCriteriaUsingPOST({
+      customerId: this.selectedCustomer.customerId,
+      deviceTypeId: this.deviceType.deviceTypeId,
+      ...{ hardwareId },
+      ...{ hardwarePosition }
+    }).subscribe(d => {
+      console.log('D: ', d);
+    });
   }
 
 }
