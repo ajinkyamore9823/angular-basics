@@ -64,8 +64,8 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     public errorHandlingService: ErrorHandlingService,
     private router: Router,
     private deviceTypeController: DeviceTypeControllerService,
-    private deciveGroupController: DeviceGroupControllerService,
-    private deviceController: DeviceControllerService
+    private deviceController: DeviceControllerService,
+    private deviceGroupController: DeviceGroupControllerService,
   ) {}
 
   saveDevice() {
@@ -74,15 +74,23 @@ export class NewDeviceGroupScreenComponent implements OnInit {
         deviceType: this.getformControls().deviceType.value,
         deviceTypeName: this.getformControls().deviceTypeName.value
       };
-      this.deviceTypeController.createDeviceTypeUsingPOST(newDeviceType).subscribe((resp) => {
-        const createdDeviceType = {
-          deviceType: resp.deviceType,
-          deviceTypeId: resp.deviceTypeId,
-          deviceTypeName: resp.deviceTypeName,
-          initConfigStatus: resp.initConfigStatus
-        };
-        this.intercom.publish('selectedDevice', createdDeviceType);
-        this.router.navigateByUrl('/screens/device-mgmt/device-type/' + resp.deviceTypeId);
+      const params = {
+        customerId: parseInt(this.selectedCustomer.customerId, 0),
+        description: this.getformControls().deviceType.value,
+        deviceTypeId: parseInt(this.deviceType.deviceTypeId, 0),
+        devices: [],
+        groupName: this.getformControls().deviceType.value,
+        searchCriteria: {
+          hardwareId: this.harwareComponent.hardwareId,
+          hardwarePosition: this.harwarePosition.hardwarePosition,
+          customerId: this.selectedCustomer.customerId,
+          deviceTypeId: this.deviceType.deviceTypeId
+        }
+      };
+      this.deviceGroupController.createDeviceGroupUsingPOST(params).subscribe((resp) => {
+        console.log('RES: ', resp);
+        // this.intercom.publish('selectedDevice', createdDeviceType);
+        // this.router.navigateByUrl('/screens/device-mgmt/device-type/' + resp.deviceTypeId);
       });
     }
   }
@@ -94,14 +102,14 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     this.newDeviceForm = new FormGroup({
       deviceTypeName: new FormControl(null,
         [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
-      deviceType: new FormControl(null,
-        [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
+      deviceGroupDescription: new FormControl(null,
+        [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(250), Validators.minLength(3)]),
     });
     this.intercom.publish('breadcrumb', 'Device Type Management > New Device Type');
     this.intercom.setSelectedModule('device-mgmt');
     this.intercom.getISub('selectedCustomer').subscribe(customer => {
       this.selectedCustomer = customer;
-    })
+    });
   }
 
   getformControls() {
@@ -116,15 +124,15 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   updateSearchModel($event: string) {
     const text = $event.toLowerCase();
     if (text) {
-      // this.filteredContents = this.allContents.filter(user => {
-      //   let isMatched = false;
-      //   this.filterDataKeys.forEach(fdk => {
-      //     if ((user[fdk] || '').toLowerCase().includes(text)) {
-      //       isMatched = true;
-      //     }
-      //   });
-      //   return isMatched;
-      // });
+      this.filteredContents = ELEMENT_DATA.filter(user => {
+        let isMatched = false;
+        Object.keys(ELEMENT_DATA[0]).forEach(fdk => {
+          if ((user[fdk] || '').toLowerCase().includes(text)) {
+            isMatched = true;
+          }
+        });
+        return isMatched;
+      });
     } else {
       this.filteredContents = null;
     }
