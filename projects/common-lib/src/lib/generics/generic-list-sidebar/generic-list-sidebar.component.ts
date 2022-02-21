@@ -30,9 +30,12 @@ export class GenericListSidebarComponent implements OnInit {
     const text = $event.toLowerCase();
     if (text) {
       this.filteredContents = this.allContents.filter(user => {
+        console.log("filter>>>>>>>>>>>>>>",user)
         let isMatched = false;
         this.filterDataKeys.forEach(fdk => {
-          if ((user[fdk] || '').toLowerCase().includes(text)) {
+                  console.log("filter111111>>>>>>>>>>>>>>",user[fdk],fdk)
+
+          if ((user[fdk] || '').toString().toLowerCase().includes(text)) {
             isMatched = true;
           }
         });

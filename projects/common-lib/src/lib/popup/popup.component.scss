@@ -160,3 +160,13 @@ progress::-moz-progress-bar {
 //     50% { left:0;width: 100%; }
 //     100% {left:100%;width: 0}
 // }
+
+.extra-height{
+max-height: 500px !important;
+}
+
+select>option{
+  background-color: transparent;
+  color: white;
+  border: solid 1px grey;
+}

@@ -87,6 +87,8 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   }
 
   ngOnInit(): void {
+            this.intercom.publish('breadcrumb', 'Device Group Management > Edit Device Group');
+
     this.deviceTypeController.getDeviceTypesUsingGET().subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;
     });

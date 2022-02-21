@@ -5,15 +5,17 @@ import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
 import { Page } from 'common-lib';
 import { IMapEvent, SearchService, WeatherService } from 'ng-azure-maps';
-import { DeviceGroupControllerService } from 'api-lib';
+import { DeviceGroupControllerService,DeviceTypeControllerService } from 'api-lib';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
+import { IntercomService,PopupComponent } from 'common-lib';
+import { MatDialog } from '@angular/material/dialog';
 declare let FullscreenControl;
 
 const ELEMENT_DATA: any[] = [
-  { command: 1, message: 'Hydrogen', action: 1.0079},
-  { command: 2, message: 'Helium', action: 4.0026},
-  { command: 3, message: 'Lithium', action: 6.941},
+  { command: 1, description: 'Hydrogen', action: 1.0079},
+  { command: 2, description: 'Helium', action: 4.0026},
+  { command: 3, description: 'Lithium', action: 6.941},
 ];
 
 @Component({
@@ -22,6 +24,7 @@ const ELEMENT_DATA: any[] = [
   styleUrls: ['./view-device-group.component.scss']
 })
 export class ViewDeviceGroupComponent implements OnInit {
+    
 
   searchModel: String;
   filteredDeviceGroupList:any = [];
@@ -313,7 +316,13 @@ export class ViewDeviceGroupComponent implements OnInit {
     }
   ];
 
-  constructor(private searchService: SearchService,
+  device : any;
+  displayedColumns: string[] = [ 'command', 'description', 'action'];
+  dataSource = new MatTableDataSource<any>(ELEMENT_DATA);
+  filteredContents: any;
+
+  constructor( private dialog: MatDialog,private deviceTypeController: DeviceTypeControllerService
+,private intercom : IntercomService,private searchService: SearchService,
     private weatherService: WeatherService, private deviceGroupControllerService: DeviceGroupControllerService) {
     Object.assign(this, { ...this.single });
     this.view = [200,200];
@@ -342,7 +351,68 @@ export class ViewDeviceGroupComponent implements OnInit {
     setTimeout(()=>{
       this.loadMap();
     }, 500)
+        this.intercom.publish('breadcrumb', 'Device Group Management > Group Details');
+
+    this.intercom.getISub('selectedDeviceGroup').subscribe((resp) => {
+       this.selectedDeviceGroup = resp;
+      console.log("selected device group",this.selectedDeviceGroup);
+      let chartData:any = [];
+      if(this.selectedDeviceGroup.countByStatus != null){
+        if(this.selectedDeviceGroup.countByStatus.deviceStatus == "INACTIVE"){
+          this.graphSummary.connected = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByStatus[0].deviceCount;
+          this.graphSummary.notConnected = this.selectedDeviceGroup.countByStatus[0].deviceCount;
+          chartData.push({name: 'Connected',value: this.graphSummary.connected},{name: 'Not Connected',value: this.graphSummary.notConnected});
+        }else{
+          this.graphSummary.connected = this.selectedDeviceGroup.countByStatus[0].deviceCount;
+          this.graphSummary.notConnected  = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByStatus[0].deviceCount;
+          chartData.push({name: 'Connected',value: this.graphSummary.connected},{name: 'Not Connected',value: this.graphSummary.notConnected});
+        }
+        this.connectedDeviceData = [...chartData];
+      }
+      if(this.selectedDeviceGroup.countByOpearationalStatus != null){
+        chartData.length = 0;
+        if(this.selectedDeviceGroup.countByOpearationalStatus[0].operationalStatus == "In Operation"){
+          this.graphSummary.operational = this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
+          this.graphSummary.notOperational = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;          
+          chartData.push({name: 'Operational',value: this.graphSummary.operational},{name: 'Not In Operation',value: this.graphSummary.notOperational});
+        }else{
+          this.graphSummary.operational = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
+          this.graphSummary.notOperational = this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
+          chartData.push({name: 'Operational',value: this.graphSummary.operational},{name: 'Not In Operation',value: this.graphSummary.notOperational});
+        }
+        this.operationalDeviceData = [...chartData];
+      }
+      if(this.selectedDeviceGroup.countByFaultStatus != null){
+        chartData.length = 0;
+        if(this.selectedDeviceGroup.countByFaultStatus[0].faultStatus == "No Fault"){
+          this.graphSummary.notFaulty = this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
+          this.graphSummary.faulty = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;          
+          chartData.push({name: 'Not Faulty',value: this.graphSummary.notFaulty},{name: 'Faulty',value: this.graphSummary.faulty});
+        }else{
+          this.graphSummary.notFaulty = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
+          this.graphSummary.faulty = this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
+          chartData.push({name: 'Not Faulty',value: this.graphSummary.notFaulty},{name: 'Faulty',value: this.graphSummary.faulty});
+        }
+        this.faultyDeviceData = [...chartData];
+        console.log(this.faultyDeviceData);
+      }
+
     
+  this.deviceTypeController.getWbCommandsForDeviceTypeUsingGET(this.selectedDeviceGroup.deviceTypeId).subscribe((data:any)=>{
+      console.log("writeback commands",data);
+      this.dataSource.data = data;
+    })
+
+      this.deviceGroupControllerService.getDeviceGroupSummaryUsingGET(this.selectedDeviceGroup.id).subscribe((resp:any)=>{
+        if(resp["content"] != null){
+          this.devicesList = [...resp["content"]];
+        }else{
+          this.devicesList = [...resp];
+        }
+        this.getDevicessByGeofence();
+      })
+  console.log("device group details in details page",this.selectedDeviceGroup)
+    }); 
   }
 
   updateList(event:any){
@@ -353,7 +423,7 @@ export class ViewDeviceGroupComponent implements OnInit {
     
     this.deviceGroupControllerService.getDeviceGroupByIdUsingGET(deviceGroup.deviceGroupId).subscribe((resp:any)=>{
       this.selectedDeviceGroup = resp;
-      console.log(this.selectedDeviceGroup);
+      console.log("selected device group",this.selectedDeviceGroup);
       let chartData:any = [];
       if(this.selectedDeviceGroup.countByStatus != null){
         if(this.selectedDeviceGroup.countByStatus.deviceStatus == "INACTIVE"){
@@ -405,9 +475,23 @@ export class ViewDeviceGroupComponent implements OnInit {
     })
   }
 
-  updateDeviceList(event:any){
-
+  updateDeviceList($event: string) {
+    const text = $event.toLowerCase();
+    if (text) {
+      this.filteredContents = this.devicesList.filter(user => {
+        let isMatched = false;
+        Object.keys(this.devicesList[0]).forEach(fdk => {
+          if ((user[fdk] || '').toString().toLowerCase().includes(text)) {
+            isMatched = true;
+          }
+        });
+        return isMatched;
+      });
+    } else {
+      this.filteredContents = null;
+    }
   }
+  
   // mapClick(event: atlas.MapMouseEvent) {
   //   console.log(event.position)
 
@@ -758,8 +842,7 @@ export class ViewDeviceGroupComponent implements OnInit {
 
   }
 
-  displayedColumns: string[] = [ 'command', 'message', 'action'];
-  dataSource = new MatTableDataSource<any>(ELEMENT_DATA);
+
   selection = new SelectionModel <any> (true, []);
 
   allComplete = false;
@@ -786,5 +869,27 @@ export class ViewDeviceGroupComponent implements OnInit {
   selectHandler(row: any) {
     this.selection.toggle(row);
   }
+
+  getWriteBackCommands(deviceTypeId){
+    this.deviceTypeController.getWbCommandsForDeviceTypeUsingGET(deviceTypeId).subscribe((data:any)=>{
+      console.log("writeback commands",data)
+    })
+  }
+
+executeCommand(element:any){
+  console.log("execute command",element);
+
+   const dialogRef = this.dialog.open(PopupComponent, {
+            data: {
+              title: 'Send command to selected device',
+              showLExecuteCommand: true,
+              type : "EXECUTE_COMMAND",
+              executeCommandData : element
+            }
+          });
+}
+afterPageSelected(page:any){
+console.log("page no",page)
+}
 
 }

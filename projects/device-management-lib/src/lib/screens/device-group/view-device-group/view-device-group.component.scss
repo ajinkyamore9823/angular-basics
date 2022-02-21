@@ -797,3 +797,18 @@
 
 .data-table { grid-area: data-table; }
   
+.edit-btn-container{
+  position: absolute;
+  left: 90%;
+  top: 97px;
+  z-index: 1000;
+  .edit-btn{
+    background-color: #1EA5FF;
+    
+  }
+  span{
+    padding-left: 1rem;
+    font-size: 1rem;
+    font-family: 'Futura Medium';
+  }
+}
