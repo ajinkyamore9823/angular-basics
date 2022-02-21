@@ -32,8 +32,8 @@
             <div class="p-2"></div>
             <div class="w-100">
               <label for="email">Device Group Name:</label>
-              <input placeholder="Enter Device Group Name" formControlName="deviceTypeName"
-                id="deviceTypeName" class="form-control" type="text">
+              <input placeholder="Enter Device Group Name" formControlName="deviceTypeName" id="deviceTypeName"
+                class="form-control" type="text">
             </div>
           </div>
         </div>
@@ -45,7 +45,8 @@
             <div class="p-2"></div>
             <div class="w-100">
               <label for="email">Device Group Description:</label>
-              <textarea formControlName="deviceGroupDescription" id="deviceGroupDescription" class="form-control" cols="30" rows="4"></textarea>
+              <textarea formControlName="deviceGroupDescription" id="deviceGroupDescription" class="form-control"
+                cols="30" rows="4"></textarea>
             </div>
           </div>
         </div>
@@ -76,22 +77,25 @@
 
         <div>
           <div style="font-size: 12px;">Device Type</div>
-          <app-dropdown style="width: 240px;" [options]="deviceTypeOptions" [key]="'deviceType'" (afterSelected)="afterSelectingDeviceType($event)" ></app-dropdown>
+          <app-dropdown style="width: 240px;" [options]="deviceTypeOptions" [key]="'deviceType'"
+            (afterSelected)="afterSelectingDeviceType($event)"></app-dropdown>
         </div>
 
         <div>
           <div style="font-size: 12px;">Hardware Component</div>
-          <app-dropdown [disabled]='!deviceType' style="width: 240px;" [key]="'description'" [options]="hardwareComponentsOptions" 
-            (afterSelected)="afterSelectingHardwareComponent($event)"></app-dropdown>
+          <app-dropdown [disabled]='!deviceType' style="width: 240px;" [key]="'description'"
+            [options]="hardwareComponentsOptions" (afterSelected)="afterSelectingHardwareComponent($event)">
+          </app-dropdown>
         </div>
 
         <div>
           <div style="font-size: 12px;">Hardware Position</div>
-          <app-dropdown [disabled]='!deviceType' style="width: 240px;" [key]="'hardwarePosition'" [options]="hardwareComponentsOptions"
-            (afterSelected)="afterSelectingHardwarePosition($event)"></app-dropdown>
+          <app-dropdown [disabled]='!deviceType' style="width: 240px;" [key]="'hardwarePosition'"
+            [options]="hardwareComponentsOptions" (afterSelected)="afterSelectingHardwarePosition($event)">
+          </app-dropdown>
         </div>
 
-        <button class="blue-btn mt-3" mat-button (click)="onGoClicked()" >Go</button>
+        <button class="blue-btn mt-3" mat-button (click)="onGoClicked()">Go</button>
 
         <button class="blue-btn mt-3" mat-button (click)="onMapClicked()"
           [ngStyle]="{background: !mapEnabled ? '#344754': '#2695DF'}">
@@ -110,16 +114,13 @@
           <!-- Checkbox Column -->
           <ng-container matColumnDef="select">
             <mat-header-cell *matHeaderCellDef>
-              <mat-checkbox
-                (click)="$event.stopPropagation()" 
-                [checked]="allComplete"
-                color="primary"
-                [indeterminate]="someComplete()"
-                (change)="setAll($event.checked)">
+              <mat-checkbox (click)="$event.stopPropagation()" [checked]="allComplete" color="primary"
+                [indeterminate]="someComplete()" (change)="setAll($event.checked)">
               </mat-checkbox>
             </mat-header-cell>
             <mat-cell *matCellDef="let row">
-              <mat-checkbox (click)="$event.stopPropagation()" [(ngModel)]="row.completed" (ngModelChange)="updateAllComplete()" color='warn'>
+              <mat-checkbox (click)="$event.stopPropagation()" [(ngModel)]="row.completed"
+                (ngModelChange)="updateAllComplete()" color='warn'>
               </mat-checkbox>
             </mat-cell>
           </ng-container>
@@ -154,15 +155,21 @@
             <mat-cell *matCellDef="let element"> D </mat-cell>
           </ng-container>
 
-          <mat-header-row *matHeaderRowDef="displayedColumns" style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;" ></mat-header-row>
+          <mat-header-row *matHeaderRowDef="displayedColumns"
+            style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;"></mat-header-row>
           <mat-row *matRowDef="let row; columns: displayedColumns;" style="padding: 0 1em;"></mat-row>
         </mat-table>
+
+        <nav class="mx-auto d-flex">
+          <pagination [pageCount]="10" [visiblePages]="4" (afterPageSelected)="afterPageSelected($event)"></pagination>
+        </nav>
 
       </div>
 
       <ng-template #showAnimation>
         <div class="p-4">
-          <div style="background: rgba(216,216,216,0.29);border-radius: 8px;height: 50vh;width: 90%;margin: 0 auto;display: flex;align-items: center;justify-content: center;">
+          <div
+            style="background: rgba(216,216,216,0.29);border-radius: 8px;height: 50vh;width: 90%;margin: 0 auto;display: flex;align-items: center;justify-content: center;">
             Animation / Graphics
           </div>
         </div>
@@ -173,3 +180,4 @@
 
   <div style="margin: 80px;padding: 80px;"></div>
 </div>
+0

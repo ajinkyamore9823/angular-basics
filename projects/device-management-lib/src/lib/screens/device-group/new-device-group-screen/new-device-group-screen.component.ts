@@ -87,7 +87,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
           deviceTypeId: this.deviceType.deviceTypeId
         }
       };
-      this.deviceGroupController.createDeviceGroupUsingPOST(params).subscribe((resp) => {
+      this.deviceGroupController.createDeviceGroupUsingPOST(params as any).subscribe((resp) => {
         console.log('RES: ', resp);
         // this.intercom.publish('selectedDevice', createdDeviceType);
         // this.router.navigateByUrl('/screens/device-mgmt/device-type/' + resp.deviceTypeId);
@@ -172,6 +172,10 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     }).subscribe(d => {
       console.log('D: ', d);
     });
+  }
+
+  afterPageSelected(page){
+    console.log(page);
   }
 
 }

@@ -57,6 +57,7 @@ import { NestedCollapsibleTableComponent } from './nested-collapsible-table/nest
 import { MatTableModule } from '@angular/material/table';
 import { DropdownComponent } from './dropdown/dropdown.component';
 import { MatMenuModule } from '@angular/material/menu';
+import { PaginationComponent } from './pagination/pagination.component';
 
 @NgModule({
   declarations: [
@@ -105,7 +106,8 @@ import { MatMenuModule } from '@angular/material/menu';
     HeaderComponent,
     CustomerSelectionDropdownComponent,
     NestedCollapsibleTableComponent,
-    DropdownComponent
+    DropdownComponent,
+    PaginationComponent
   ],
   imports: [
     ModalModule.forRoot(),
@@ -165,14 +167,15 @@ import { MatMenuModule } from '@angular/material/menu';
     HeaderComponent,
     CustomerSelectionDropdownComponent,
     NestedCollapsibleTableComponent,
-    DropdownComponent
+    DropdownComponent,
+    PaginationComponent
   ],
   entryComponents: [
     DefaultModalDirectiveComponent, BulkUploadComponent,
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,
     GenericListSidebarComponent, NavSidebarComponent, HeaderComponent,
     CustomerSelectionDropdownComponent, NestedCollapsibleTableComponent,
-    DropdownComponent
+    DropdownComponent,PaginationComponent
   ],
   providers: [
     BsModalRef,
