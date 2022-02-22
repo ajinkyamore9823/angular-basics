@@ -93,7 +93,7 @@
                   </div>
                   <div class="chart-data">
                     <div class="graph-canvas">
-                      <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme" [results]="connectedDeviceData"
+                      <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme1" [results]="connectedDeviceData"
                         [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition"
                         [labels]="showLabels" [doughnut]="isDoughnut" (select)="onSelect($event)"
                         (activate)="onActivate($event)" (deactivate)="onDeactivate($event)">
@@ -145,7 +145,7 @@
                   </div>
                   <div class="chart-data">
                     <div class="graph-canvas">
-                      <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme" [results]="faultyDeviceData"
+                      <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme2" [results]="faultyDeviceData"
                         [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition"
                         [labels]="showLabels" [doughnut]="isDoughnut" (select)="onSelect($event)"
                         (activate)="onActivate($event)" (deactivate)="onDeactivate($event)">
@@ -197,7 +197,7 @@
                   </div>
                   <div class="chart-data">
                     <div class="graph-canvas">
-                      <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme" [results]="operationalDeviceData"
+                      <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme3" [results]="operationalDeviceData"
                         [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition"
                         [labels]="showLabels" [doughnut]="isDoughnut" (select)="onSelect($event)"
                         (activate)="onActivate($event)" (deactivate)="onDeactivate($event)">
@@ -246,7 +246,7 @@
               <div class="list-container">
                 <div class="device-details-continer" *ngFor="let device of filteredContents || devicesList">
                   <div class="status-container">
-                    <div class="active-status" tooltip="Connection Sate"></div>
+                    <div class="active-status" [style.background-color]="getStatusColor(device)" tooltip="Connection Sate"></div>
                     <div class="faulty" tooltip="Fault Status"></div>
                     <div class="operational" tooltip="Operational Status"></div>
                   </div>
@@ -298,7 +298,7 @@
                   <p class="upper-card-label">Device Group:</p>
                 </div>
                 <div class="dg-name-value">
-                  <strong class="upper-status-values">{{selectedDeviceGroup.groupName | uppercase}}</strong>
+                  <strong class="upper-status-values" style="font-size: 30px;">{{selectedDeviceGroup.groupName | uppercase}}</strong>
                 </div>
               </div>
               <div class="dg-desc">
@@ -369,7 +369,7 @@
                   </div>
                   <div class="chart-data">
                     <div class="graph-canvas">
-                      <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme" [results]="connectedDeviceData"
+                      <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme1" [results]="connectedDeviceData"
                         [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition"
                         [labels]="showLabels" [doughnut]="isDoughnut" (select)="onSelect($event)"
                         (activate)="onActivate($event)" (deactivate)="onDeactivate($event)">
@@ -421,7 +421,7 @@
                   </div>
                   <div class="chart-data">
                     <div class="graph-canvas">
-                      <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme" [results]="faultyDeviceData"
+                      <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme2" [results]="faultyDeviceData"
                         [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition"
                         [labels]="showLabels" [doughnut]="isDoughnut" (select)="onSelect($event)"
                         (activate)="onActivate($event)" (deactivate)="onDeactivate($event)">
@@ -473,7 +473,7 @@
                   </div>
                   <div class="chart-data">
                     <div class="graph-canvas">
-                      <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme" [results]="operationalDeviceData"
+                      <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme3" [results]="operationalDeviceData"
                         [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition"
                         [labels]="showLabels" [doughnut]="isDoughnut" (select)="onSelect($event)"
                         (activate)="onActivate($event)" (deactivate)="onDeactivate($event)">

@@ -2,7 +2,7 @@
 
   <div style="float: right; position: absolute; right: 50px; margin-top: 1.5em;">
     <div style="display: flex; align-items: flex-end;">
-      <div routerLink="/screens/device-mgmt/user-details"
+      <div (click)="onCancel()"
         style="display: flex;align-items: center; cursor: pointer;z-index: 100;">
         <div class="x-icon-wrapper">
           <mat-icon>close</mat-icon>
@@ -50,7 +50,7 @@
           </div>
         </div>
 
-        <div style="padding: 20px 0;">
+        <div style="padding: 20px 0;" *ngIf="false">
           <div class="form-group form-flat">
             <img src="assets/img/device-management-logo.svg" alt="user-icon"
               style="margin-top: 1em;  height: 44px; width: 22px;">
@@ -79,14 +79,14 @@
           <app-dropdown style="width: 240px;" [options]="deviceTypeOptions" [key]="'deviceType'" (afterSelected)="afterSelectingDeviceType($event)" ></app-dropdown>
         </div>
 
-        <div>
-          <div style="font-size: 12px;">Hardware Component</div>
+        <div *ngIf="false">
+          <div style="font-size: 12px;" *ngIf="false">Hardware Component</div>
           <app-dropdown [disabled]='!deviceType' style="width: 240px;" [key]="'description'" [options]="hardwareComponentsOptions" 
             (afterSelected)="afterSelectingHardwareComponent($event)"></app-dropdown>
         </div>
 
-        <div>
-          <div style="font-size: 12px;">Hardware Position</div>
+        <div *ngIf="false">
+          <div style="font-size: 12px;" >Hardware Position</div>
           <app-dropdown [disabled]='!deviceType' style="width: 240px;" [key]="'hardwarePosition'" [options]="hardwareComponentsOptions"
             (afterSelected)="afterSelectingHardwarePosition($event)"></app-dropdown>
         </div>
@@ -99,11 +99,17 @@
         </button>
       </div>
 
+      <ng-container *ngIf="mapEnabled">
+        <div style="height: 600px;width: 90%;border-radius: 8px;margin: 1em auto;">
+          <div class="map-container-ota-group" (resized)="onResized($event)">
+            <div id="geoFenceMap"></div>
+          </div>
+        </div>
+      </ng-container>
+
       <div *ngIf="showTable;else showAnimation">
 
-        <ng-container *ngIf="mapEnabled">
-          <div style="height: 400px;width: 90%;background: #9c9c9c;border-radius: 8px;margin: 1em auto;"></div>
-        </ng-container>
+        
 
         <mat-table [dataSource]="dataSource" class="mat-elevation-z8">
 

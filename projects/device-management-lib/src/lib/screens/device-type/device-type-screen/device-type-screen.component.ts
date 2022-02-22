@@ -108,11 +108,11 @@ export class DeviceTypeScreenComponent implements OnInit {
       this.componentFileUploadMessage = 'Upload Writeback Commands list';
       this.fileUploadMessage = 'Writeback commands are not selected please upload Writeback commands';
       this.fileUploadLink = '/screens/device-mgmt/writeback-commands-list';
-      this.deviceTypeController
-        .getWbCommandsForDeviceTypeUsingGET(this.device.deviceTypeId)
-        .subscribe(d => {
-          this.data = this.process(d);
-        });
+      // this.deviceTypeController
+      //   .getWbCommandsForDeviceTypeUsingGET(this.device.deviceTypeId)
+      //   .subscribe(d => {
+      //     this.data = this.process(d);
+      //   });
     } else {
       this.componentFileUploadMessage = 'Upload Software Components list';
       this.fileUploadMessage = 'Software components is not selected please upload Software components files';

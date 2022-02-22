@@ -609,14 +609,14 @@
     grid-area: status-container;
   }
   
-  .active-status { grid-area: active-status; 
-  background-color: green;}
+  .active-status { grid-area: active-status; }
+  // background-color: green;}
   
-  .faulty { grid-area: faulty; 
-  background-color: orange;}
+  .faulty { grid-area: faulty;} 
+  // background-color: orange;}
   
-  .operational { grid-area: operational; 
-  background-color: red;}
+  .operational { grid-area: operational; }
+  // background-color: red;}
   
   .graph {  display: grid;
     grid-template-columns: 1fr;
@@ -811,4 +811,10 @@
     font-size: 1rem;
     font-family: 'Futura Medium';
   }
+}
+
+.sidebar {
+  padding: 1em;
+  overflow: auto !important;
+  height: 100vh !important;
 }

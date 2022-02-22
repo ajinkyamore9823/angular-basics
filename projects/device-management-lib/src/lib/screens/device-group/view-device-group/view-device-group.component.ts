@@ -36,6 +36,7 @@ export class ViewDeviceGroupComponent implements OnInit {
 
   searchCommand: any;
 
+  selectedCustomer = {};
 
   map: Atlas.Map;
   mapKey: string;
@@ -288,9 +289,17 @@ export class ViewDeviceGroupComponent implements OnInit {
   legendPosition: string = 'below';
   searchDevice:any;
 
-  colorScheme = {
-    domain: ['#5AAA54', '#A10A28', '#C7B42C', '#AAAAAA']
+  colorScheme1 = {
+    domain: ['#5AAA54', '#555']
   };
+
+  colorScheme2 = {
+    domain: ['#5AAA54', '#F77C00']
+  }
+
+  colorScheme3 = {
+    domain: ['#5AAA54', '#A10A28']
+  }
 
 
   connectedDeviceData:any = [];
@@ -352,50 +361,56 @@ export class ViewDeviceGroupComponent implements OnInit {
       this.loadMap();
     }, 500)
         this.intercom.publish('breadcrumb', 'Device Group Management > Group Details');
-
+        
+        this.intercom.setSelectedModule('device-mgmt');
+        this.intercom.getISub('selectedCustomer').subscribe(customer => {
+          this.selectedCustomer = customer;
+        });
     this.intercom.getISub('selectedDeviceGroup').subscribe((resp) => {
        this.selectedDeviceGroup = resp;
+       
       console.log("selected device group",this.selectedDeviceGroup);
-      let chartData:any = [];
-      if(this.selectedDeviceGroup.countByStatus != null){
-        if(this.selectedDeviceGroup.countByStatus.deviceStatus == "INACTIVE"){
-          this.graphSummary.connected = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByStatus[0].deviceCount;
-          this.graphSummary.notConnected = this.selectedDeviceGroup.countByStatus[0].deviceCount;
-          chartData.push({name: 'Connected',value: this.graphSummary.connected},{name: 'Not Connected',value: this.graphSummary.notConnected});
-        }else{
-          this.graphSummary.connected = this.selectedDeviceGroup.countByStatus[0].deviceCount;
-          this.graphSummary.notConnected  = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByStatus[0].deviceCount;
-          chartData.push({name: 'Connected',value: this.graphSummary.connected},{name: 'Not Connected',value: this.graphSummary.notConnected});
-        }
-        this.connectedDeviceData = [...chartData];
-      }
-      if(this.selectedDeviceGroup.countByOpearationalStatus != null){
-        chartData.length = 0;
-        if(this.selectedDeviceGroup.countByOpearationalStatus[0].operationalStatus == "In Operation"){
-          this.graphSummary.operational = this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
-          this.graphSummary.notOperational = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;          
-          chartData.push({name: 'Operational',value: this.graphSummary.operational},{name: 'Not In Operation',value: this.graphSummary.notOperational});
-        }else{
-          this.graphSummary.operational = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
-          this.graphSummary.notOperational = this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
-          chartData.push({name: 'Operational',value: this.graphSummary.operational},{name: 'Not In Operation',value: this.graphSummary.notOperational});
-        }
-        this.operationalDeviceData = [...chartData];
-      }
-      if(this.selectedDeviceGroup.countByFaultStatus != null){
-        chartData.length = 0;
-        if(this.selectedDeviceGroup.countByFaultStatus[0].faultStatus == "No Fault"){
-          this.graphSummary.notFaulty = this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
-          this.graphSummary.faulty = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;          
-          chartData.push({name: 'Not Faulty',value: this.graphSummary.notFaulty},{name: 'Faulty',value: this.graphSummary.faulty});
-        }else{
-          this.graphSummary.notFaulty = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
-          this.graphSummary.faulty = this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
-          chartData.push({name: 'Not Faulty',value: this.graphSummary.notFaulty},{name: 'Faulty',value: this.graphSummary.faulty});
-        }
-        this.faultyDeviceData = [...chartData];
-        console.log(this.faultyDeviceData);
-      }
+      this.selectDeviceGroup(this.selectedDeviceGroup,0);
+      // let chartData:any = [];
+      // if(this.selectedDeviceGroup.countByStatus != null){
+      //   if(this.selectedDeviceGroup.countByStatus[0].deviceStatus == "Disconnected"){
+      //     this.graphSummary.connected = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByStatus[0].deviceCount;
+      //     this.graphSummary.notConnected = this.selectedDeviceGroup.countByStatus[0].deviceCount;
+      //     chartData.push({name: 'Connected',value: this.graphSummary.connected},{name: 'Not Connected',value: this.graphSummary.notConnected});
+      //   }else{
+      //     this.graphSummary.connected = this.selectedDeviceGroup.countByStatus[0].deviceCount;
+      //     this.graphSummary.notConnected  = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByStatus[0].deviceCount;
+      //     chartData.push({name: 'Connected',value: this.graphSummary.connected},{name: 'Not Connected',value: this.graphSummary.notConnected});
+      //   }
+      //   this.connectedDeviceData = [...chartData];
+      // }
+      // if(this.selectedDeviceGroup.countByOpearationalStatus != null){
+      //   chartData.length = 0;
+      //   if(this.selectedDeviceGroup.countByOpearationalStatus[0].operationalStatus == "In Operation"){
+      //     this.graphSummary.operational = this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
+      //     this.graphSummary.notOperational = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;          
+      //     chartData.push({name: 'Operational',value: this.graphSummary.operational},{name: 'Not In Operation',value: this.graphSummary.notOperational});
+      //   }else{
+      //     this.graphSummary.operational = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
+      //     this.graphSummary.notOperational = this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
+      //     chartData.push({name: 'Operational',value: this.graphSummary.operational},{name: 'Not In Operation',value: this.graphSummary.notOperational});
+      //   }
+      //   this.operationalDeviceData = [...chartData];
+      // }
+      // if(this.selectedDeviceGroup.countByFaultStatus != null){
+      //   chartData.length = 0;
+      //   if(this.selectedDeviceGroup.countByFaultStatus[0].faultStatus == "No Fault"){
+      //     this.graphSummary.notFaulty = this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
+      //     this.graphSummary.faulty = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;          
+      //     chartData.push({name: 'Not Faulty',value: this.graphSummary.notFaulty},{name: 'Faulty',value: this.graphSummary.faulty});
+      //   }else{
+      //     this.graphSummary.notFaulty = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
+      //     this.graphSummary.faulty = this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
+      //     chartData.push({name: 'Not Faulty',value: this.graphSummary.notFaulty},{name: 'Faulty',value: this.graphSummary.faulty});
+      //   }
+      //   this.faultyDeviceData = [...chartData];
+      //   console.log(this.faultyDeviceData);
+      // }
 
     
   this.deviceTypeController.getWbCommandsForDeviceTypeUsingGET(this.selectedDeviceGroup.deviceTypeId).subscribe((data:any)=>{
@@ -420,13 +435,14 @@ export class ViewDeviceGroupComponent implements OnInit {
   }
 
   selectDeviceGroup(deviceGroup:any,index:number){
+    this.clearData();
     
-    this.deviceGroupControllerService.getDeviceGroupByIdUsingGET(deviceGroup.deviceGroupId).subscribe((resp:any)=>{
+    this.deviceGroupControllerService.getDeviceGroupByIdUsingGET(deviceGroup.id).subscribe((resp:any)=>{
       this.selectedDeviceGroup = resp;
       console.log("selected device group",this.selectedDeviceGroup);
       let chartData:any = [];
       if(this.selectedDeviceGroup.countByStatus != null){
-        if(this.selectedDeviceGroup.countByStatus.deviceStatus == "INACTIVE"){
+        if(this.selectedDeviceGroup.countByStatus[0].deviceStatus == "Disconnected"){
           this.graphSummary.connected = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByStatus[0].deviceCount;
           this.graphSummary.notConnected = this.selectedDeviceGroup.countByStatus[0].deviceCount;
           chartData.push({name: 'Connected',value: this.graphSummary.connected},{name: 'Not Connected',value: this.graphSummary.notConnected});
@@ -464,13 +480,14 @@ export class ViewDeviceGroupComponent implements OnInit {
         this.faultyDeviceData = [...chartData];
         console.log(this.faultyDeviceData);
       }
-      this.deviceGroupControllerService.getDeviceGroupSummaryUsingGET(deviceGroup.deviceGroupId).subscribe((resp:any)=>{
+      this.deviceGroupControllerService.getDeviceGroupSummaryUsingGET(deviceGroup.id).subscribe((resp:any)=>{
         if(resp["content"] != null){
           this.devicesList = [...resp["content"]];
         }else{
           this.devicesList = [...resp];
         }
         this.getDevicessByGeofence();
+        this.getWriteBackCommands(deviceGroup.deviceTypeId);
       })
     })
   }
@@ -872,6 +889,7 @@ export class ViewDeviceGroupComponent implements OnInit {
 
   getWriteBackCommands(deviceTypeId){
     this.deviceTypeController.getWbCommandsForDeviceTypeUsingGET(deviceTypeId).subscribe((data:any)=>{
+      this.dataSource = new MatTableDataSource<any>(data);
       console.log("writeback commands",data)
     })
   }
@@ -890,6 +908,28 @@ executeCommand(element:any){
 }
 afterPageSelected(page:any){
 console.log("page no",page)
+}
+
+clearData(){
+  let blankData = [];
+  this.selectedDeviceGroup = {};
+  this.devicesList = [...blankData];
+  this.faultyDeviceData = [...blankData];
+  this.connectedDeviceData = [...blankData];
+  this.operationalDeviceData = [...blankData];
+  this.graphSummary = {};
+}
+
+getStatusColor(device:any){
+  if(device.faultStatus != "No Fault"){
+    return "orange";
+  }else if(device.operationalStatus != "In Operation"){
+    return "red";
+  }else if(device.connectionState == "Disconnected"){
+    return "grey";
+  }else{
+    return "green";
+  }
 }
 
 }

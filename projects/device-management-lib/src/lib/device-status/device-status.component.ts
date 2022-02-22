@@ -4,6 +4,7 @@ import { HttpClient } from "@angular/common/http";
 import * as JSONEditor from 'jsoneditor';
 import * as atlas from 'azure-maps-control';
 import { IMapEvent, SearchService, WeatherService } from 'ng-azure-maps';
+import { DeviceControllerService } from 'api-lib'
 
 
 @Component({
@@ -100,8 +101,8 @@ export class DeviceStatusComponent implements OnInit {
   SortType = SortType;
 
   constructor(private httpClient: HttpClient, private searchService: SearchService,
-    private weatherService: WeatherService) {   
-    this.httpClient.get('https://dms-dev-api.azurefd.net/services/device-management/api/v1/device/getAll?size=100').subscribe(devices =>{
+    private weatherService: WeatherService, private deviceControllerService:DeviceControllerService) {   
+    this.deviceControllerService.getDeviceListUsingGET().subscribe(devices =>{
       this.deviceList.length = 0;
       this.deviceList = devices
       this.filteredDeviceList = [...this.deviceList];

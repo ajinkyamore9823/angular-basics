@@ -148,4 +148,18 @@ input:disabled,
 table {
   width: 100%;
 }
+.map-container-ota-group {
+  padding: 0px 24px;
+  width: 100%;
+  height: calc(100vh - 40px);
+  padding-top: 20px;
+
+}
+#geoFenceMap {
+  height: 100%;
+  width: 100%;
+}
+:host::ng-deep .mapboxgl-canvas {
+  outline: none;
+}
 
