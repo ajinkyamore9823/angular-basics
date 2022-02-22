@@ -28,6 +28,15 @@
     </div>
 
     <div>
+      <div *ngIf="mode == 'device-group'" class="active-snack-bar"></div>
+      <div class="sidebar-icon" [ngClass]="{active: mode == 'device-group'}" routerLinkActive
+        [routerLink]="['/screens/device-mgmt/view-device-group']" #tooltip="matTooltip"
+        matTooltip="Device Group" matTooltipPosition="right" matTooltipHideDelay="200">
+        <img src="assets/img/device-management-logo.svg" alt="device Group Icon">
+      </div>
+    </div>
+
+    <div>
       <div *ngIf="mode == 'software-mgmt'" class="active-snack-bar"></div>
       <div class="sidebar-icon" [ngClass]="{active: mode == 'software-mgmt'}" routerLinkActive
       [routerLink]="['/screens/device-mgmt/device-status-component']"  #tooltip="matTooltip"

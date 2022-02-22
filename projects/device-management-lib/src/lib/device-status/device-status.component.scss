@@ -769,4 +769,19 @@
 ::ng-deep .mat-tab-header {
     border-bottom: 1px solid #7B7B7B !important;
 }
+
+.status-container {
+  display: grid; 
+  grid-template-columns: 1fr; 
+  grid-template-rows: 1fr 1fr 1fr; 
+  gap: 0px 0px; 
+  grid-template-areas: 
+    "active-status"
+    "faulty"
+    "operational"; 
+  grid-area: status-container; 
+}
+.active-status { grid-area: active-status; }
+.faulty { grid-area: faulty; }
+.operational { grid-area: operational; }
   

@@ -1,0 +1,43 @@
+::ng-deep .mat-menu-content {
+  background: #202E38 !important;
+  border: 1px solid #FFAD09 !important;
+  border-radius: 8px !important;
+  padding: 0 !important;
+  overflow: auto !important;
+  max-height: 250px !important;
+}
+
+.menu-container {
+    display: inline-flex;
+    padding: 0.8em 1em;
+    border: 1px solid #7B7B7B;
+    border-radius: 8px;
+    flex-direction: row;
+    align-items: center;
+    background: #344754;
+    min-width: 200px;
+    width: 200px;
+    overflow: hidden;
+    justify-content: space-between;
+}
+
+::ng-deep .mat-menu-item {
+    background: #202E38 !important;
+    color: #FFF !important;
+    border-bottom: 1px solid #636465;
+    padding: 0 2em !important;
+    font-size: 14px !important;
+
+    &:hover{
+       background: rgba(183,226,255,0.11);
+    }
+
+    &:first-child {
+        border-radius: 8px 8px 0 0;
+    }
+
+    &:last-child {
+        border-radius: 0 0 8px 8px;
+        border-bottom: none;
+    }
+}

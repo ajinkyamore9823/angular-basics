@@ -1,6 +1,6 @@
 /**
- * profileservice API
- * profileservice API documentation
+ * device management API
+ * device management API documentation
  *
  * OpenAPI spec version: 0.0.1
  * 

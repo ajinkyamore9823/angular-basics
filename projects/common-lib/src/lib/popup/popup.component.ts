@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, EventEmitter, Inject, Input, OnInit, Output } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { TOASTER_TYPES } from '../models/all.enum';
 
@@ -13,10 +14,20 @@ export class PopupComponent implements OnInit, AfterViewInit {
   @Input() progressTitle: string;
   @Input() description: string;
   @Input() showLoading = false;
+  @Input() showLExecuteCommand = false;
+
   @Input() type: TOASTER_TYPES;
   @Output() OnSelectionDone: EventEmitter<any> = new EventEmitter();
   progressPercent = 0;
   infiniteLoading = false;
+  executeCommandFormGroup: FormGroup;
+executeCommandData = {
+  hardwareComponent : "",
+  command : "",
+  id:null
+}
+
+hardwareComponents = ["HC1","HC2","HC3"]
   constructor(
     public dialogRef: MatDialogRef<PopupComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -26,6 +37,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     this.description = data.description || '';
     this.progressTitle = data.progressTitle || '';
     this.showLoading = data.showLoading || false;
+    this.showLExecuteCommand = data.showLExecuteCommand || false;
     this.type = data.type || TOASTER_TYPES.SUCCESS;
     if (this.type === TOASTER_TYPES.LOADING) {
       this.showLoading = true;
@@ -39,6 +51,10 @@ export class PopupComponent implements OnInit, AfterViewInit {
           this.serverCall();
         }, 100);
       }
+    }
+    if(this.type === TOASTER_TYPES.EXECUTE_COMMAND){
+      this.showLExecuteCommand = true;
+      this.executeCommandData = data.executeCommandData 
     }
 
   }

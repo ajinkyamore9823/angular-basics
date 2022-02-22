@@ -25,6 +25,8 @@ import 'hammerjs';
 import { AppConfig, InitConfig } from './AppConfig';
 import { NgOtpInputModule } from 'ng-otp-input';
 import { MatTableModule } from '@angular/material/table';
+import { AzureMapsModule } from 'ng-azure-maps';
+import * as atlas from 'azure-maps-control';
 
 // export function translatePartialLoader(http: HttpClient) {
 //   return new TranslateHttpLoader(http, 'assets/i18n/', `.json`);
@@ -69,7 +71,14 @@ export function apiConfigFactory(): Configuration {
     // }),
     NgxPermissionsModule.forRoot(),
     AccessControlModule,
-    NgOtpInputModule
+    NgOtpInputModule,
+    AzureMapsModule.forRoot({
+      
+      authOptions: {
+        authType: atlas.AuthenticationType.subscriptionKey,
+        subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+      }
+    })
   ],
   providers: [{
     provide: APP_INITIALIZER,

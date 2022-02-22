@@ -20,6 +20,7 @@ export interface DeviceType {
 export class DeviceListSidebarComponent extends GenericListSidebarComponent implements OnInit {
   private deviceTypeListData: Array<DeviceTypeResponseDTO> | any;
   private deviceTypeList: Array<DeviceTypeResponseDTO> | any = [];
+
   constructor(
     private intercom: IntercomService,
     private deviceTypeController: DeviceTypeControllerService
@@ -33,7 +34,7 @@ export class DeviceListSidebarComponent extends GenericListSidebarComponent impl
   }
 
   ngOnInit(): void {
-    this.deviceTypeController.getDeviceTypesUsingGET().subscribe((resp) => {
+    this.deviceTypeController.getDeviceTypesUsingGET().subscribe((resp: any) => {
       this.deviceTypeListData = resp.content;
       if (this.deviceTypeListData.length > 0) {
         this.deviceTypeListData.forEach(d => {
