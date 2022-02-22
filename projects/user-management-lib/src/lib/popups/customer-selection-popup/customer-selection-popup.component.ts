@@ -1,7 +1,8 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { MatDialogRef } from '@angular/material/dialog';
+import { Component, Inject, Input, OnInit } from '@angular/core';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { UserResourceService } from 'api-lib';
 import { AuthenticationService } from 'authentication-lib';
+import { IntercomService } from 'common-lib';
 import { Utility } from '../../utility';
 
 
@@ -16,27 +17,22 @@ const item = {
   styleUrls: ['./customer-selection-popup.component.scss']
 })
 export class CustomerSelectionPopupComponent implements OnInit {
-
+  currentUserId = null;
   selectedCustomers: Array<any> = [];
   selectionList = [];
 
-  constructor(private userResourceService: UserResourceService, private authService: AuthenticationService, public dialogRef: MatDialogRef<CustomerSelectionPopupComponent>) { }
+  constructor(private userResourceService: UserResourceService, @Inject(MAT_DIALOG_DATA) public data: any, public dialogRef: MatDialogRef<CustomerSelectionPopupComponent>) { }
 
   ngOnInit(): void {
+    this.selectedCustomers = []
     this.userResourceService.getCustomersUsingGET().subscribe((customers: any) => {
-
-      const userId = Utility.getWindowQueryParams().userId;
-      if (userId) {
-
-        this.userResourceService.getSpecificDetailsForCustomerUsingGET(userId).subscribe((c: any) => {
-          console.log(c)
-          this.selectedCustomers = c.content.map(x => { x.selected = true; return x });
-          customers.forEach((ac) => {
-            ac.selected = c.content.find((a) => a.customerId === ac.customerId) ? true : false
-
-          })
-        });
-      }
+      customers.forEach((ac) => {
+        const c = this.data.customers.find((a) => (a.name || a) == ac.name)
+        ac.selected = c ? true : false
+        if (c) {
+          this.selectedCustomers.push(ac)
+        }
+      })
       this.selectionList = customers;
 
     })

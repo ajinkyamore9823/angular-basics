@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Inject, Input, OnInit, Output } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { IntercomService } from 'common-lib';
 
 @Component({
   selector: 'lib-roles-selection-popup',
@@ -16,10 +17,16 @@ export class RolesSelectionPopupComponent implements OnInit {
 
   constructor(
     public dialogRef: MatDialogRef<RolesSelectionPopupComponent>,
+    private intercom: IntercomService,
     @Inject(MAT_DIALOG_DATA) public data: any,
   ) {
+
     this.roles = data.roles;
     this.show = data.show || false;
+    this.intercom.getISub('selectedUser').subscribe(user => {
+      console.log("selected user", user)
+      this.radioOptions = this.roles.find((r) => r.name === user.roles[0])
+    })
   }
 
   ngOnInit(): void {

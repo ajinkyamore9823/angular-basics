@@ -61,11 +61,14 @@ export class EditUserScreenComponent implements OnInit {
             this.userResourceService.getUserDetailsByIdUsingGET(userId).subscribe((userDetails: any) => {
               this.intercom.setSelectedUser(userDetails);
               console.log('next', userDetails);
+              this.customers = userDetails.customers
             });
 
           }
         })
         //
+      } else {
+        this.customers = user.customers
       }
     });
     this.userResourceService.rolesWithAuthorityGroupsUsingGET().subscribe(roles => {
@@ -89,7 +92,11 @@ export class EditUserScreenComponent implements OnInit {
   }
 
   onCustomerClicked() {
-    const dialogRef = this.dialog.open(CustomerSelectionPopupComponent, {});
+    const dialogRef = this.dialog.open(CustomerSelectionPopupComponent, {
+      data: {
+        customers: this.customers
+      }
+    });
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed', result);
       this.customers = result;
