@@ -62,7 +62,7 @@ const ELEMENT_DATA: any[] = [{
 export class ViewDeviceGroupComponent implements OnInit {
 
   constructor(private dialog: MatDialog, private deviceTypeController: DeviceTypeControllerService, private intercom: IntercomService, private searchService: SearchService,
-    private weatherService: WeatherService, private deviceGroupControllerService: DeviceGroupControllerService) {
+              private weatherService: WeatherService, private deviceGroupControllerService: DeviceGroupControllerService) {
     Object.assign(this, {
       ...this.single
     });
@@ -84,6 +84,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   selectedDeviceGroup: any = {};
   graphSummary: any = {};
   devicesList: any = [];
+  paginatedDeviceList: any = [];
 
   searchCommand: any;
 
@@ -96,25 +97,15 @@ export class ViewDeviceGroupComponent implements OnInit {
   isLoading = false;
   page = new Page();
   rows = [];
-  // ColumnMode = ColumnMode;
-  // vehicleListSubscription: Subscription;
-  // @ViewChild(DatatableComponent, { static: false }) table: DatatableComponent;
-  // @ViewChild('wrapper', { static: true }) wrapper: ElementRef;
+
+  // Pagination VARIABLES
+  CURR_PAGE = 1;
+  PER_PAGE = 10;
+  PAGES = 1;
+
   lastWrapperWidth = 0;
   pageSizeOptions: number[] = [5, 10, 25, 50];
   extraHeight = true;
-  // filterCriteria = {
-  //   $and: {
-  //     vehicle_make: {
-  //       $in: ['Ducati']
-  //     },
-  //     location: {
-  //       long: 0,
-  //       lat: 0,
-  //       radius: 0
-  //     }
-  //   }
-  // };
 
   filterCriteria = {
     $and: [{
@@ -378,12 +369,22 @@ export class ViewDeviceGroupComponent implements OnInit {
   device: any;
   displayedColumns: string[] = ['command', 'description', 'action'];
   dataSource = new MatTableDataSource < any > (ELEMENT_DATA);
-  filteredContents: any;
+  filteredContents: any = [];
 
 
   selection = new SelectionModel < any > (true, []);
 
   allComplete = false;
+
+  // PAGINATION PROCESS
+  processPages(list: any) {
+    const newList = [];
+    this.PAGES = Math.ceil(list.length / this.PER_PAGE);
+    Array.from(Array(this.PAGES).keys()).forEach((d, i) => {
+      newList.push(list.splice(this.PER_PAGE * i, this.PER_PAGE * (i + 1)));
+    });
+    return newList;
+  }
 
   onSelect(data): void {
     console.log('Item clicked', JSON.parse(JSON.stringify(data)));
@@ -423,6 +424,7 @@ export class ViewDeviceGroupComponent implements OnInit {
         } else {
           this.devicesList = [...resp];
         }
+        this.paginatedDeviceList = this.processPages(this.devicesList);
         this.getDevicessByGeofence();
       });
       console.log('device group details in details page', this.selectedDeviceGroup);
@@ -521,6 +523,8 @@ export class ViewDeviceGroupComponent implements OnInit {
         } else {
           this.devicesList = [...resp];
         }
+        this.paginatedDeviceList = this.processPages(this.devicesList);
+        console.log('DEC: ', this.paginatedDeviceList);
         this.getDevicessByGeofence();
         this.getWriteBackCommands(deviceGroup.deviceTypeId);
       });
@@ -540,7 +544,7 @@ export class ViewDeviceGroupComponent implements OnInit {
         return isMatched;
       });
     } else {
-      this.filteredContents = null;
+      this.filteredContents = [];
     }
   }
 
@@ -870,7 +874,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   }
 
 
-  onClear(isIdle ? : boolean) {
+  onClear(isIdle ?: boolean) {
     // code to clear drawn shapes
     if (this.drawingManager) {
       // if (isIdle) {
@@ -942,6 +946,7 @@ export class ViewDeviceGroupComponent implements OnInit {
     });
   }
   afterPageSelected(page: any) {
+    this.CURR_PAGE = page;
     console.log('page no', page);
   }
 

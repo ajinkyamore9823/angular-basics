@@ -244,7 +244,7 @@
             </div>
             <div class="device-list-map-container">
               <div class="list-container">
-                <div class="device-details-continer" *ngFor="let device of filteredContents || devicesList">
+                <div class="device-details-continer" *ngFor="let device of filteredContents[CURR_PAGE - 1] || paginatedDeviceList[CURR_PAGE - 1]">
                   <div class="status-container">
                     <div class="active-status" [style.background-color]="getStatusColor(device)" tooltip="Connection Sate"></div>
                     <div class="faulty" tooltip="Fault Status"></div>
@@ -276,7 +276,7 @@
                   </div>
                 </div>
                 <nav class="mx-auto d-flex">
-                  <pagination [pageCount]="10" [visiblePages]="4" (afterPageSelected)="afterPageSelected($event)">
+                  <pagination [pageCount]="PAGES" [visiblePages]="4" (afterPageSelected)="afterPageSelected($event)">
                   </pagination>
                 </nav>
               </div>

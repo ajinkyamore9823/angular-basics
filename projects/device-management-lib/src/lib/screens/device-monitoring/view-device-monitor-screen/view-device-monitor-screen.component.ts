@@ -17,7 +17,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   tabs: string[] = ['Status', 'Device Properties', 'Device Configuration', 'Configuration Tables'];
 
   deviceConfigurationTabs = ['Software Manifest', 'Hardware Components'];
+  activeDeviceConfSlide: string;
+
   statusTabs = ['Command History', 'Event History', 'Software Update History', 'Configuration Table Update History'];
+  activeStatusSlide: string;
+
   commandSelected = false;
   searchModel: string;
   filteredContents: any = [];
@@ -67,7 +71,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     private weatherService: WeatherService,
     private deviceGroupControllerService: DeviceGroupControllerService
   ) {
-    this.updateDeviceList("");
+    this.updateDeviceList('');
   }
 
   ngOnInit(): void {
@@ -76,10 +80,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   afterTabSelected(tab: string) {
     this.activeSlide = tab;
-    console.log(tab);
   }
 
-  selectedTab(tab: string) {}
+  selectedTab(tab: string) {
+    this.activeStatusSlide = tab;
+  }
 
   afterPageSelected(page: any) {
     console.log('page no', page);
@@ -112,6 +117,10 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     //     executeCommandData: element
     //   }
     // });
+  }
+
+  selectDeviceConfigurationTab(text: string) {
+    this.activeDeviceConfSlide = text;
   }
 
 }

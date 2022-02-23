@@ -49,12 +49,21 @@
             </div>
           </div>
           <div class="p-2">
-            Lorem ipsum dolor sit, amet consectetur adipisicing elit. In, at voluptate! Facilis ab aspernatur accusamus
-            repudiandae explicabo aliquam libero inventore distinctio delectus tempore neque ad suscipit nisi, ea
-            tempora est.
+            <ng-container *ngIf="activeStatusSlide == 'Command History'">
+              <lib-device-mon-cmd-hist></lib-device-mon-cmd-hist>
+            </ng-container>
+            <ng-container *ngIf="activeStatusSlide == 'Event History'">
+              <lib-device-mon-event-hist></lib-device-mon-event-hist>
+            </ng-container>
+            <ng-container *ngIf="activeStatusSlide == 'Software Update History'">
+              <lib-shared-table></lib-shared-table>
+            </ng-container>
+            <ng-container *ngIf="activeStatusSlide == 'Configuration Table Update History'">
+              <lib-shared-table></lib-shared-table>
+            </ng-container>
           </div>
         </div>
-        
+
         <!-- MAP & LIST -->
         <ng-template #notSelected>
           <div class="container" style="background-color: rgba(41,61,74,0.46);border-radius: 8px;">
@@ -75,9 +84,9 @@
               <div>
                 <button class="btn btn-primary" style="background-color: #2695DF;">VIEW HISTORY</button>
                 <span class="p-2"></span>
-                <button class="btn btn-primary" style="background-color: #2695DF;" (click)="sendCommand({})">SEND COMMAND</button>
+                <button class="btn btn-primary" style="background-color: #2695DF;" (click)="sendCommand({})">SEND
+                  COMMAND</button>
               </div>
-
             </div>
 
             <!-- List & MAP -->
@@ -113,14 +122,18 @@
           style="display: flex;background-color: rgba(41,61,74,0.46); border-radius: 8px; margin: 1em 0;flex-direction: column;">
           <div class="p-4 border-bottom">
             <div class="mx-auto">
-              <app-scrollabel-tabs [tabs]="deviceConfigurationTabs" (emitSelectedTab)="selectedTab($event)"
-                [showBtn]="false" [scrollable]='false'></app-scrollabel-tabs>
+              <app-scrollabel-tabs [tabs]="deviceConfigurationTabs"
+                (emitSelectedTab)="selectDeviceConfigurationTab($event)" [showBtn]="false" [scrollable]='false'>
+              </app-scrollabel-tabs>
             </div>
           </div>
           <div class="p-2">
-            Lorem ipsum dolor sit, amet consectetur adipisicing elit. In, at voluptate! Facilis ab aspernatur accusamus
-            repudiandae explicabo aliquam libero inventore distinctio delectus tempore neque ad suscipit nisi, ea
-            tempora est.
+            <ng-container *ngIf="activeDeviceConfSlide == 'Software Manifest'">
+              <lib-shared-table></lib-shared-table>
+            </ng-container>
+            <ng-container *ngIf="activeDeviceConfSlide == 'Hardware Components'">
+              <lib-shared-table></lib-shared-table>
+            </ng-container>
           </div>
         </div>
       </ng-container>

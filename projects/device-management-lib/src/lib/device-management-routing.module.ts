@@ -31,8 +31,6 @@ const routes = [{
         { path: 'writeback-commands-list', component: WritebackCommandListComponent },
         { path: 'device-status', component: DeviceStatusComponent },
         { path: 'view-device-monitoring', component: ViewDeviceMonitorScreenComponent },
-        { path: 'device-mon-hwhist', component: DeviceMonEventHistComponent },
-        { path: 'device-mon-cmdhist', component: DeviceMonCmdHistComponent },
         { path: '', redirectTo: 'vehicle-list', pathMatch: 'full' },
         { path: '**', redirectTo: '/screens/device-mgmt/device-type', pathMath: 'full' },
       ]
