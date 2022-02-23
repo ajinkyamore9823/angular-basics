@@ -37,6 +37,9 @@ import { TblParameterMasterResourceService } from './api/tblParameterMasterResou
 import { TblParameterResourceService } from './api/tblParameterResource.service';
 import { TblStatusMasterResourceService } from './api/tblStatusMasterResource.service';
 
+import { CommandExecutionResourceService } from './api/commandExecutionResource.service';
+import { CommandResourceService } from './api/commandResource.service';
+
 @NgModule({
   imports:      [],
   declarations: [],
@@ -72,7 +75,9 @@ import { TblStatusMasterResourceService } from './api/tblStatusMasterResource.se
     TblParamCustomThresholdResourceService,
     TblParameterMasterResourceService,
     TblParameterResourceService,
-    TblStatusMasterResourceService ]
+    TblStatusMasterResourceService,
+	CommandExecutionResourceService,
+    CommandResourceService ]
 })
 export class ApiModule {
     public static forRoot(configurationFactory: () => Configuration): ModuleWithProviders<ApiModule> {
