@@ -978,7 +978,7 @@ zoomCamera(device:any){
   this.selectedDevice = {...device};
   this.map.setCamera({
     center: [device.longitude,device.latitude],
-    zoom: 10,
+    zoom: 15,
     duration: 200,
     type: 'fly'
   });
