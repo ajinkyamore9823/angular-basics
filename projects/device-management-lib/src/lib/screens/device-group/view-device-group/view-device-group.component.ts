@@ -706,7 +706,7 @@ export class ViewDeviceGroupComponent implements OnInit {
     this.lng = [];
     this.lat = [];
 
-    let popupTemplate = '<div class="customInfobox" style="padding: 10px"><div class="name">Device ID: {id}</div> Status: {description}</div>';
+    const popupTemplate = '<div class="customInfobox" style="padding: 10px"><div class="name">Device ID: {id}</div> Status: {description}</div>';
     /*Create a data source and add it to the map*/
     const dataSource = new Atlas.source.DataSource(null, {
       cluster: true,
@@ -727,17 +727,17 @@ export class ViewDeviceGroupComponent implements OnInit {
         let status = '';
         // if(f>no>nc>healty)
         if (device.faultStatus != 'No Fault') {
-          iconName = 'orange-vehicle-icon'
-          status = 'Faulty'
+          iconName = 'orange-vehicle-icon';
+          status = 'Faulty';
         } else if (device.operationalStatus != 'In Operation') {
-          iconName = 'red-vehicle-icon'
-          status = 'Not In Operation'
+          iconName = 'red-vehicle-icon';
+          status = 'Not In Operation';
         } else if (device.connectionState == 'Disconnected') {
-          iconName = 'grey-vehicle-icon'
-          status = 'Disconnected'
+          iconName = 'grey-vehicle-icon';
+          status = 'Disconnected';
         } else {
-          iconName = 'green-vehicle-icon'
-          status = 'Healthy'
+          iconName = 'green-vehicle-icon';
+          status = 'Healthy';
         }
         const point = new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Point([longitude, latitude]), {
           id: device.deviceId,
@@ -813,7 +813,7 @@ export class ViewDeviceGroupComponent implements OnInit {
     // Make sure that the point exists.
     if (e.shapes && e.shapes.length > 0) {
       let content, coordinate;
-      let properties = e.shapes[0].getProperties();
+      const properties = e.shapes[0].getProperties();
       content = popupTemplate.replace(/{id}/g, properties.id).replace(/{description}/g, properties.description);
       coordinate = e.shapes[0].getCoordinates();
 
@@ -991,8 +991,8 @@ export class ViewDeviceGroupComponent implements OnInit {
     console.log('page no', page);
   }
 
-clearData(){
-  let blankData = [];
+clearData() {
+  const blankData = [];
   this.selectedDeviceGroup = {};
   this.devicesList = [...blankData];
   this.faultyDeviceData = [...blankData];

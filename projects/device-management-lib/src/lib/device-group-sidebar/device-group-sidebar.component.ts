@@ -28,7 +28,7 @@ export class DeviceGroupSidebarComponent extends GenericListSidebarComponent imp
 
   ngOnInit(): void {
     this.deviceGroupController.getDeviceGroupsUsingGET().subscribe((resp) => {
-      console.log("device groups",resp.content)
+      console.log('device groups', resp.content);
       this.deviceTypeListData = resp.content;
       if (this.deviceTypeListData.length > 0) {
         this.deviceTypeListData.forEach(d => {
@@ -44,7 +44,7 @@ export class DeviceGroupSidebarComponent extends GenericListSidebarComponent imp
         this.selectedSessionIndex = this.allContents[0];
         let selectedDevice;
         this.intercom.getISub('selectedDeviceGroup').subscribe((d) => {
-          console.log(">>>>>>>>>>>>>>>>",d)
+          console.log('>>>>>>>>>>>>>>>>', d);
           selectedDevice = d;
         });
         if (!selectedDevice) {
@@ -59,8 +59,6 @@ export class DeviceGroupSidebarComponent extends GenericListSidebarComponent imp
 
   // method overridding
   selectSidebarItem(device) {
-          console.log("selected group",device)
-
     if (device.deviceGroupId) {
       this.deviceGroupController.getDeviceGroupByIdUsingGET(device.deviceGroupId)
         .subscribe((resp) => {
