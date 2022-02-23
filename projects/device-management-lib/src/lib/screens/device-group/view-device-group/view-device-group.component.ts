@@ -33,6 +33,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   selectedDeviceGroup:any = {};
   graphSummary:any = {};
   devicesList:any = [];
+  selectedDevice:any;
 
   searchCommand: any;
 
@@ -664,6 +665,7 @@ export class ViewDeviceGroupComponent implements OnInit {
     this.lng = [];
     this.lat = [];
 
+    var popupTemplate = '<div class="customInfobox" style="padding: 10px"><div class="name">Device ID: {id}</div> Status: {description}</div>';
     /*Create a data source and add it to the map*/
     const dataSource = new Atlas.source.DataSource(null, {
       cluster: true,
@@ -681,19 +683,25 @@ export class ViewDeviceGroupComponent implements OnInit {
         this.lat.push(latitude);
 
         let iconName = '';
+        let status = '';
         //if(f>no>nc>healty)
         if(device.faultStatus != "No Fault"){
           iconName = "orange-vehicle-icon"
+          status = "Faulty"
         }else if(device.operationalStatus != "In Operation"){
           iconName = "red-vehicle-icon"
+          status = "Not In Operation"
         }else if(device.connectionState == "Disconnected"){
           iconName = "grey-vehicle-icon"
+          status = "Disconnected"
         }else{
           iconName = "green-vehicle-icon"
+          status = "Healthy"
         }
         const point = new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Point([longitude, latitude]), {
           id: device.deviceId,
-          icon: iconName
+          icon: iconName,
+          description: status
         }));
 
         // Add the symbol to the dataSource
@@ -750,6 +758,39 @@ export class ViewDeviceGroupComponent implements OnInit {
       symbolLayer
     ]);
 
+    let popup = new Atlas.Popup({
+      pixelOffset: [0, -18],
+      fillColor: '#172A3F',
+      closeButton: false
+    });
+
+    let map2 = this.map;
+
+    //Add a hover event to the symbol layer.
+  this.map.events.add('mouseover', symbolLayer, function (e:any) {
+    //Make sure that the point exists.
+    if (e.shapes && e.shapes.length > 0) {
+      var content, coordinate;
+      var properties = e.shapes[0].getProperties();
+      content = popupTemplate.replace(/{id}/g, properties.id).replace(/{description}/g, properties.description);
+      coordinate = e.shapes[0].getCoordinates();
+
+      popup.setOptions({
+        //Update the content of the popup.
+        content: content,
+
+        //Update the popup's position with the symbol's coordinate.
+        position: coordinate
+
+      });
+      //Open the popup.
+      popup.open(map2);
+    }
+  });
+
+  this.map.events.add('mouseleave', symbolLayer, function (){
+    popup.close();
+  });
     this.updateMapCenter();
   }
 
@@ -918,6 +959,7 @@ clearData(){
   this.connectedDeviceData = [...blankData];
   this.operationalDeviceData = [...blankData];
   this.graphSummary = {};
+  this.selectedDevice = {};
 }
 
 getStatusColor(device:any){
@@ -930,6 +972,16 @@ getStatusColor(device:any){
   }else{
     return "green";
   }
+}
+
+zoomCamera(device:any){
+  this.selectedDevice = {...device};
+  this.map.setCamera({
+    center: [device.longitude,device.latitude],
+    zoom: 10,
+    duration: 200,
+    type: 'fly'
+  });
 }
 
 }
