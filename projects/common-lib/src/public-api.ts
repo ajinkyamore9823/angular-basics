@@ -16,6 +16,7 @@ export * from './lib/breadcrumb/breadcrumb.component';
 export * from './lib/services/local-storage.service';
 export * from './lib/layout/layout.component';
 export * from './lib/generics/generic-list-sidebar/generic-list-sidebar.component';
+export * from './lib/generics/generic-collapsible-table/generic-collapsible-table.component'
 
 export * from './lib/data-table/data-table-config.service';
 export * from './lib/services/local-storage.service';

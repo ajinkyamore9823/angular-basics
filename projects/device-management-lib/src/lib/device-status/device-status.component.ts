@@ -14,25 +14,25 @@ import { DeviceControllerService } from 'api-lib'
 })
 export class DeviceStatusComponent implements OnInit {
 
-  showDataTable:boolean =  false;
+  showDataTable: boolean = false;
   deviceProperties: any = {};
   currentTime: number = new Date().getTime();
   currentTableTitle: String = "";
-  deviceList:any =[];
+  deviceList: any = [];
   selectedSessionIndex: number;
-  propertiesContainer:any;
-  propertiesEditor:any;
-  option:any;
+  propertiesContainer: any;
+  propertiesEditor: any;
+  option: any;
   nonUpdatedJson: any;
-  selectedDeviceId:any;
-  selectedSerialNumber:any
-  searchModel:String;
-  filteredDeviceList:any = [];
-  hardwareComponents:any = [];
-  hwColumns:any= [{prop:'hardwareId',name:"HARDWARE ID"},{prop:'hardwarePosition',name:"HARDWARE POSITION"},{prop:'description',name:"DESCRIPTION"},{prop:'serial',name:"SERIAL"},{prop:'version',name:"VERSION"}];
+  selectedDeviceId: any;
+  selectedSerialNumber: any
+  searchModel: String;
+  filteredDeviceList: any = [];
+  hardwareComponents: any = [];
+  hwColumns: any = [{ prop: 'hardwareId', name: "HARDWARE ID" }, { prop: 'hardwarePosition', name: "HARDWARE POSITION" }, { prop: 'description', name: "DESCRIPTION" }, { prop: 'serial', name: "SERIAL" }, { prop: 'version', name: "VERSION" }];
 
   ngOnInit(): void {
-    
+
   }
 
   rows = [
@@ -101,85 +101,85 @@ export class DeviceStatusComponent implements OnInit {
   SortType = SortType;
 
   constructor(private httpClient: HttpClient, private searchService: SearchService,
-    private weatherService: WeatherService, private deviceControllerService:DeviceControllerService) {   
-    this.deviceControllerService.getDeviceListUsingGET().subscribe(devices =>{
+    private weatherService: WeatherService, private deviceControllerService: DeviceControllerService) {
+    this.deviceControllerService.getDeviceListUsingGET().subscribe(devices => {
       this.deviceList.length = 0;
       this.deviceList = devices
       this.filteredDeviceList = [...this.deviceList];
-      if(this.deviceList.length>0){
+      if (this.deviceList.length > 0) {
         this.selectedDeviceId = this.deviceList[0].deviceId;
         this.selectedSerialNumber = this.deviceList[0].serialNo;
         this.getInitalDataForTabs(this.selectedDeviceId);
-      }      
+      }
     });
-    
+
   }
 
-  showHideTable(){
+  showHideTable() {
     this.showDataTable = !this.showDataTable;
   }
 
-  getLocalTime(dateString:String){
-    return dateString.slice(0,dateString.indexOf('+'))+'Z';
+  getLocalTime(dateString: String) {
+    return dateString.slice(0, dateString.indexOf('+')) + 'Z';
   }
 
-  updateTableData(key:String, el: HTMLElement){    
+  updateTableData(key: String, el: HTMLElement) {
     this.rows.length = 0;
     this.columns.length = 0;
     this.showDataTable = false;
-    if(key === "deviceGroups" || key === "events"){      
-    let newData = this.deviceProperties[''+key];
-    let keys = []
-    if(Array.isArray(newData)){
-      keys = this.getKeysForTable(key);
-    }    
-    if(keys!= null  && keys.length > 0){
-      this.columns.length = 0;      
-      this.rows.length = 0;
-      keys.forEach(k =>{
-        this.columns.push({name: k})
-      });      
-      this.rows = [...newData];
-      setTimeout(() =>{
-        this.showDataTable = true;
-        el.scrollIntoView();
-      },200)      
-    }
+    if (key === "deviceGroups" || key === "events") {
+      let newData = this.deviceProperties['' + key];
+      let keys = []
+      if (Array.isArray(newData)) {
+        keys = this.getKeysForTable(key);
+      }
+      if (keys != null && keys.length > 0) {
+        this.columns.length = 0;
+        this.rows.length = 0;
+        keys.forEach(k => {
+          this.columns.push({ name: k })
+        });
+        this.rows = [...newData];
+        setTimeout(() => {
+          this.showDataTable = true;
+          el.scrollIntoView();
+        }, 200)
+      }
 
-    }else{
+    } else {
       this.rows.length = 0;
-    
+
       this.columns.length = 0;
       this.getKeysForTable(key)
-      setTimeout(() =>{
+      setTimeout(() => {
         this.showDataTable = true;
         el.scrollIntoView();
-      },200)
+      }, 200)
     }
-    
+
   }
 
-  getKeysForTable(key:String){
-    if(key === "deviceGroups"){
+  getKeysForTable(key: String) {
+    if (key === "deviceGroups") {
       this.currentTableTitle = "DEVICE GROUP DETAILS";
-      return ['deviceGroupId','groupName','deviceCount'];
-    }else if(key === "events"){
+      return ['deviceGroupId', 'groupName', 'deviceCount'];
+    } else if (key === "events") {
       this.currentTableTitle = "EVENT HISTORY"
-      return ['eventCode','reasonCode','hardwareId','hardwarePosition','dateTime','data','employeeId'];
-    }else if(key === "wbCommands"){
+      return ['eventCode', 'reasonCode', 'hardwareId', 'hardwarePosition', 'dateTime', 'data', 'employeeId'];
+    } else if (key === "wbCommands") {
       this.currentTableTitle = "COMMAND HISTORY"
       return []
-    }else if(key === "configTables"){
+    } else if (key === "configTables") {
       this.currentTableTitle = "CONFIG TABLES"
       return []
-    }else{
+    } else {
       this.currentTableTitle = "SOFTWARE UPDATES"
       return []
     }
   }
 
 
-  selectDevice(device:any,index:number){
+  selectDevice(device: any, index: number) {
     this.selectedSessionIndex = index;
     this.selectedDeviceId = device.deviceId;
     this.selectedSerialNumber = device.serialNo;
@@ -195,8 +195,11 @@ export class DeviceStatusComponent implements OnInit {
   initJSONEditor() {
     this.propertiesContainer = document.getElementById('reported-properties');
     //const desiredContainer = document.getElementById('desired-properties');
+    if (!this.propertiesContainer) {
+      return;
+    }
     const options = {};
-    if(this.propertiesEditor == null){
+    if (this.propertiesEditor == null) {
       this.propertiesEditor = new JSONEditor(this.propertiesContainer, options);
       const initialJson = {
         Array: [1, 2, 3],
@@ -207,7 +210,7 @@ export class DeviceStatusComponent implements OnInit {
         String: 'Hello World'
       };
       this.propertiesEditor.set(this.nonUpdatedJson);
-    }else{
+    } else {
       const initialJson = {
         Array: [1, 2, 3],
         Boolean: true,
@@ -225,14 +228,14 @@ export class DeviceStatusComponent implements OnInit {
     //const latestdesired = desiredEditor.get();
   }
 
-  changeBreadcrumb(event:any){
-    setTimeout(()=>{
+  changeBreadcrumb(event: any) {
+    setTimeout(() => {
       this.initJSONEditor()
-    },200)
+    }, 200)
   }
 
-  generateDataforJsonEditor(data:any){
-    if(Array.isArray(data) && data.length>0){
+  generateDataforJsonEditor(data: any) {
+    if (Array.isArray(data) && data.length > 0) {
       let resultingJson = {};
       data.forEach(element => {
         resultingJson[element.propertyName] = {}
@@ -244,56 +247,56 @@ export class DeviceStatusComponent implements OnInit {
     return {};
   }
 
-  updateDesiredProperties(){
-    let updatedPropsJson =  this.propertiesEditor.get();
-    if(updatedPropsJson != null){
-      let keys =  Object.keys(updatedPropsJson);
-      keys.forEach(key =>{
-        if(updatedPropsJson[key]['desired'] != null){
-          this.httpClient.post<any>("https://dms-dev-api.azurefd.net/services/device-management/api/v1/device/"+this.selectedDeviceId+"/desired/"+key,{propertyName: key, value:updatedPropsJson[key]['desired'] }).subscribe(data =>{
+  updateDesiredProperties() {
+    let updatedPropsJson = this.propertiesEditor.get();
+    if (updatedPropsJson != null) {
+      let keys = Object.keys(updatedPropsJson);
+      keys.forEach(key => {
+        if (updatedPropsJson[key]['desired'] != null) {
+          this.httpClient.post<any>("https://dms-dev-api.azurefd.net/services/device-management/api/v1/device/" + this.selectedDeviceId + "/desired/" + key, { propertyName: key, value: updatedPropsJson[key]['desired'] }).subscribe(data => {
             alert("Updatd Device Twin Desired Properties.")
           });
-        }        
+        }
       })
     }
   }
 
-  getInitalDataForTabs(deviceId:any){
-    this.httpClient.get("https://dms-dev-api.azurefd.net/services/device-management/api/v1/device/"+deviceId+"/device-properties") .subscribe(
+  getInitalDataForTabs(deviceId: any) {
+    this.httpClient.get("https://dms-dev-api.azurefd.net/services/device-management/api/v1/device/" + deviceId + "/device-properties").subscribe(
       (data) => {
         this.deviceProperties = {};
         this.deviceProperties = data;
         this.deviceProperties.operationalStateUpdatedAt = this.getLocalTime(this.deviceProperties.operationalStateUpdatedAt);
         this.deviceProperties.faultStatusUpdatedAt = this.getLocalTime(this.deviceProperties.faultStatusUpdatedAt);
         this.deviceProperties.connectionStateUpdatedAt = this.getLocalTime(this.deviceProperties.connectionStateUpdatedAt);
-     }
+      }
     );
-    this.httpClient.get("https://dms-dev-api.azurefd.net/services/device-management/api/v1/device-groups/devices/"+deviceId).subscribe((data: any) =>{
+    this.httpClient.get("https://dms-dev-api.azurefd.net/services/device-management/api/v1/device-groups/devices/" + deviceId).subscribe((data: any) => {
       this.deviceProperties['deviceGroups'] = data.deviceGroups;
-      console.group('DGs: ' , this.deviceProperties['deviceGroups']);
+      console.group('DGs: ', this.deviceProperties['deviceGroups']);
     });
-    this.httpClient.post<any>('https://prod-31.centralindia.logic.azure.com:443/workflows/dc184352179843aea21cc4c233183d29/triggers/manual/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=RbR-EGdhDXs2Gjxer_3eR9lDdrz97AOGIGd-uOsKR3U',{deviceId: this.selectedSerialNumber}).subscribe((eventData)=>{
+    this.httpClient.post<any>('https://prod-31.centralindia.logic.azure.com:443/workflows/dc184352179843aea21cc4c233183d29/triggers/manual/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=RbR-EGdhDXs2Gjxer_3eR9lDdrz97AOGIGd-uOsKR3U', { deviceId: this.selectedSerialNumber }).subscribe((eventData) => {
       this.deviceProperties['events'] = eventData.value;
-      console.group('eventData: ' , this.deviceProperties['events']);      
+      console.group('eventData: ', this.deviceProperties['events']);
       this.initJSONEditor();
     });
-    this.httpClient.get("https://dms-dev-api.azurefd.net/services/device-management/api/v1/device/"+deviceId+"/reported").subscribe(reportedData =>{
+    this.httpClient.get("https://dms-dev-api.azurefd.net/services/device-management/api/v1/device/" + deviceId + "/reported").subscribe(reportedData => {
       this.nonUpdatedJson = this.generateDataforJsonEditor(reportedData);
       this.initJSONEditor();
     })
-    this.httpClient.get("https://dms-dev-api.azurefd.net/services/device-management/api/v1/device/"+deviceId+"/hardware-components").subscribe(hwComp =>{
+    this.httpClient.get("https://dms-dev-api.azurefd.net/services/device-management/api/v1/device/" + deviceId + "/hardware-components").subscribe(hwComp => {
       this.hardwareComponents = [...hwComp["content"]];
-    })    
+    })
   }
 
-  updateList(event:any){
+  updateList(event: any) {
     // if(event!= null){
     //   this.filteredDeviceList.length = 0;
     //   if(event === null || event === ""){
     //     this.filteredDeviceList = [...this.deviceList];
     //   }else{
     //    // console.log(this.deviceList.filter(device => device.title.toLowerCase().includes(event.toLowerCase())))
-        
+
     //    let dev = this.deviceList.filter(device => {
     //       if(device.title != null){
     //         return device.title.toLowerCase().includes(event.toLowerCase())
@@ -309,8 +312,8 @@ export class DeviceStatusComponent implements OnInit {
     if (text) {
       this.filteredDeviceList = this.deviceList.filter(user => {
         let isMatched = false;
-        ['deviceId','serialNo'].forEach(fdk => {
-          if ((user[fdk]+'' || '').toLowerCase().includes(text)) {
+        ['deviceId', 'serialNo'].forEach(fdk => {
+          if ((user[fdk] + '' || '').toLowerCase().includes(text)) {
             isMatched = true;
           }
         });

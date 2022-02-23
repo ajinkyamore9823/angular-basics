@@ -45,6 +45,7 @@ import { EditDeviceGroupScreenComponent } from './screens/device-group/edit-devi
 import { DeviceGroupSidebarComponent } from './device-group-sidebar/device-group-sidebar.component';
 import { ViewDeviceMonitorScreenComponent } from './screens/device-monitoring/view-device-monitor-screen/view-device-monitor-screen.component';
 import { DeviceMonitoringSidebarComponent } from './device-monitoring-sidebar/device-monitoring-sidebar.component';
+import { SharedTableComponent } from './components/shared/shared-table/shared-table.component';
 
 
 @NgModule({
@@ -71,7 +72,8 @@ import { DeviceMonitoringSidebarComponent } from './device-monitoring-sidebar/de
      EditDeviceGroupScreenComponent,
      DeviceGroupSidebarComponent,
      ViewDeviceMonitorScreenComponent,
-     DeviceMonitoringSidebarComponent
+     DeviceMonitoringSidebarComponent,
+     SharedTableComponent
     ],
   imports: [
     NgxDatatableModule.forRoot({
