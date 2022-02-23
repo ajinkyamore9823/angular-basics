@@ -173,6 +173,7 @@ import { GenericCollapsibleTableComponent } from './generics/generic-collapsible
     NestedCollapsibleTableComponent,
     DropdownComponent,
     PaginationComponent,
+    TabsComponent,
     GenericCollapsibleTableComponent
   ],
   entryComponents: [

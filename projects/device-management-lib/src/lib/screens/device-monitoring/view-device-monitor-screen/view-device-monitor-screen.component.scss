@@ -36,3 +36,56 @@
   width: 100%;
   color: var(--white);
 }
+
+.list-container {
+  background: #252F38;
+  max-height: 500px;
+  overflow: auto;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: #293645;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: #3F6179;
+    border: 0.2px solid #293645;
+    border-radius: 4px;
+  }
+
+}
+
+.list-item {
+  padding: 0.5em 1em;
+  border-bottom: 1px solid #636465;
+
+  &.active {
+    background-color: rgba(183, 226, 255, 0.1);
+  }
+}
+
+.search-wrapper {
+  display: flex;
+  border: 1px solid #7B7B7B;
+  border-radius: 5px;
+  padding: 8px 10px;
+  align-items: center;
+
+  .search-icon {
+    height: 16px;
+    width: 16px;
+    margin: 0px 4px 0px 0px;
+  }
+
+  .search-input {
+    background: transparent;
+    outline: none;
+    border: none;
+    color: var(--text);
+    width: 100%;
+  }
+
+}

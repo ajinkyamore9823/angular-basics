@@ -1,21 +1,57 @@
-import { Component, OnInit } from '@angular/core';
-import { BrowserModule } from '@angular/platform-browser';
-import { NgxChartsModule } from '@swimlane/ngx-charts';
+import {
+  Component,
+  OnInit
+} from '@angular/core';
+import {
+  BrowserModule
+} from '@angular/platform-browser';
+import {
+  NgxChartsModule
+} from '@swimlane/ngx-charts';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
-import { Page } from 'common-lib';
-import { IMapEvent, SearchService, WeatherService } from 'ng-azure-maps';
-import { DeviceGroupControllerService, DeviceTypeControllerService } from 'api-lib';
-import { SelectionModel } from '@angular/cdk/collections';
-import { MatTableDataSource } from '@angular/material/table';
-import { IntercomService, PopupComponent } from 'common-lib';
-import { MatDialog } from '@angular/material/dialog';
+import {
+  Page
+} from 'common-lib';
+import {
+  IMapEvent,
+  SearchService,
+  WeatherService
+} from 'ng-azure-maps';
+import {
+  DeviceGroupControllerService,
+  DeviceTypeControllerService
+} from 'api-lib';
+import {
+  SelectionModel
+} from '@angular/cdk/collections';
+import {
+  MatTableDataSource
+} from '@angular/material/table';
+import {
+  IntercomService,
+  PopupComponent
+} from 'common-lib';
+import {
+  MatDialog
+} from '@angular/material/dialog';
 declare let FullscreenControl;
 
-const ELEMENT_DATA: any[] = [
-  { command: 1, description: 'Hydrogen', action: 1.0079},
-  { command: 2, description: 'Helium', action: 4.0026},
-  { command: 3, description: 'Lithium', action: 6.941},
+const ELEMENT_DATA: any[] = [{
+    command: 1,
+    description: 'Hydrogen',
+    action: 1.0079
+  },
+  {
+    command: 2,
+    description: 'Helium',
+    action: 4.0026
+  },
+  {
+    command: 3,
+    description: 'Lithium',
+    action: 6.941
+  },
 ];
 
 @Component({
@@ -25,10 +61,11 @@ const ELEMENT_DATA: any[] = [
 })
 export class ViewDeviceGroupComponent implements OnInit {
 
-  constructor( private dialog: MatDialog, private deviceTypeController: DeviceTypeControllerService
-,              private intercom: IntercomService, private searchService: SearchService,
-               private weatherService: WeatherService, private deviceGroupControllerService: DeviceGroupControllerService) {
-    Object.assign(this, { ...this.single });
+  constructor(private dialog: MatDialog, private deviceTypeController: DeviceTypeControllerService, private intercom: IntercomService, private searchService: SearchService,
+    private weatherService: WeatherService, private deviceGroupControllerService: DeviceGroupControllerService) {
+    Object.assign(this, {
+      ...this.single
+    });
     this.view = [200, 200];
     this.deviceGroupControllerService.getDeviceGroupsUsingGET().subscribe((resp: any) => {
       this.deviceGroupList = [...resp.content];
@@ -40,7 +77,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   }
 
 
-  searchModel: String;
+  searchModel: string;
   filteredDeviceGroupList: any = [];
   deviceGroupList: any = [];
   selectedDeviceGroupId: any;
@@ -80,214 +117,214 @@ export class ViewDeviceGroupComponent implements OnInit {
   // };
 
   filterCriteria = {
-    $and: [
-        {
-          vehicle_mfr_name: {
-                $in: ['Ducati']
-            }
-        },
-        {
-            location: {
-                long: 0,
-                lat: 0,
-                radius: 0
-            }
+    $and: [{
+        vehicle_mfr_name: {
+          $in: ['Ducati']
         }
+      },
+      {
+        location: {
+          long: 0,
+          lat: 0,
+          radius: 0
+        }
+      }
     ]
   };
 
   dummyData: any[] = [{
-    vehicle_id: 25004,
-    vin: 'ZDMGAHRWXKB000004',
-    vehicle_type: '1262 cc',
-    vehicle_make: ' ',
-    vehicle_model: 'DIAVEL',
-    vehicle_year: 2019,
-    vehicle_mfr_name: 'Ducati',
-    latitude: 45.536745,
-    longitude: 9.244964,
-    lst_pkg_id: null,
-    lst_pkg_data_id: null,
-    last_update_status: null,
-    status_on: null,
-    registration_no: 'GY 188 NL'
- },
- {
-    vehicle_id: 25012,
-    vin: 'ZDMGAHRWXKB000012',
-    vehicle_type: '1262 cc',
-    vehicle_make: 'S',
-    vehicle_model: 'DIAVEL',
-    vehicle_year: 2020,
-    vehicle_mfr_name: 'Ducati',
-    latitude: 45.584745,
-    longitude: 9.292964,
-    lst_pkg_id: null,
-    lst_pkg_data_id: null,
-    last_update_status: null,
-    status_on: null,
-    registration_no: 'QN 660 WN'
- },
- {
-    vehicle_id: 25020,
-    vin: 'ZDMGAHRWXKB000020',
-    vehicle_type: '1262 cc',
-    vehicle_make: ' ',
-    vehicle_model: 'XDIAVEL',
-    vehicle_year: 2020,
-    vehicle_mfr_name: 'Ducati',
-    latitude: 45.529745,
-    longitude: 9.292964,
-    lst_pkg_id: null,
-    lst_pkg_data_id: null,
-    last_update_status: null,
-    status_on: null,
-    registration_no: 'NQ 405 QQ'
- },
- {
-    vehicle_id: 25028,
-    vin: 'ZDMGAHRWXKB000028',
-    vehicle_type: '1262 cc',
-    vehicle_make: 'S',
-    vehicle_model: 'XDIAVEL',
-    vehicle_year: 2020,
-    vehicle_mfr_name: 'Ducati',
-    latitude: 45.529745,
-    longitude: 9.349964,
-    lst_pkg_id: null,
-    lst_pkg_data_id: null,
-    last_update_status: null,
-    status_on: null,
-    registration_no: 'BC 687 DW'
- },
- {
-    vehicle_id: 25036,
-    vin: 'ZDMGAHRWXKB000036',
-    vehicle_type: '821 cc',
-    vehicle_make: '821',
-    vehicle_model: 'MONSTER',
-    vehicle_year: 2018,
-    vehicle_mfr_name: 'Ducati',
-    latitude: 45.4718878571429,
-    longitude: 9.29210685714286,
-    lst_pkg_id: null,
-    lst_pkg_data_id: null,
-    last_update_status: null,
-    status_on: null,
-    registration_no: 'FW 326 CB'
- },
- {
-    vehicle_id: 25044,
-    vin: 'ZDMGAHRWXKB000044',
-    vehicle_type: '1198 cc',
-    vehicle_make: '1200',
-    vehicle_model: 'MONSTER',
-    vehicle_year: 2018,
-    vehicle_mfr_name: 'Ducati',
-    latitude: 45.5302211904762,
-    longitude: 9.29210685714286,
-    lst_pkg_id: null,
-    lst_pkg_data_id: null,
-    last_update_status: null,
-    status_on: null,
-    registration_no: 'BK 950 GW'
- },
- {
-    vehicle_id: 25052,
-    vin: 'ZDMGAHRWXKB000052',
-    vehicle_type: '1198 cc',
-    vehicle_make: '1200 S',
-    vehicle_model: 'MONSTER',
-    vehicle_year: 2019,
-    vehicle_mfr_name: 'Ducati',
-    latitude: 45.5302211904762,
-    longitude: 9.23347049350649,
-    lst_pkg_id: null,
-    lst_pkg_data_id: null,
-    last_update_status: null,
-    status_on: null,
-    registration_no: 'EU 133 IR'
- },
- {
-    vehicle_id: 25060,
-    vin: 'ZDMGAHRWXKB000060',
-    vehicle_type: '1262 cc',
-    vehicle_make: '1260',
-    vehicle_model: 'MULTISTRADA',
-    vehicle_year: 2019,
-    vehicle_mfr_name: 'Ducati',
-    latitude: 45.5890673443223,
-    longitude: 9.29231664735265,
-    lst_pkg_id: null,
-    lst_pkg_data_id: null,
-    last_update_status: null,
-    status_on: null,
-    registration_no: 'LL 575 SN'
- },
- {
-    vehicle_id: 25068,
-    vin: 'ZDMGAHRWXKB000068',
-    vehicle_type: '1262 cc',
-    vehicle_make: '1260 S',
-    vehicle_model: 'MULTISTRADA',
-    vehicle_year: 2020,
-    vehicle_mfr_name: 'Ducati',
-    latitude: 45.5300673443224,
-    longitude: 9.29231664735265,
-    lst_pkg_id: null,
-    lst_pkg_data_id: null,
-    last_update_status: null,
-    status_on: null,
-    registration_no: 'CH 833 PD'
- },
- {
-    vehicle_id: 25076,
-    vin: 'ZDMGAHRWXKB000076',
-    vehicle_type: '1262 cc',
-    vehicle_make: '1260 PIKES PEAK',
-    vehicle_model: 'MULTISTRADA',
-    vehicle_year: 2020,
-    vehicle_mfr_name: 'Ducati',
-    latitude: 45.5300673443224,
-    longitude: 9.35143429441147,
-    lst_pkg_id: null,
-    lst_pkg_data_id: null,
-    last_update_status: null,
-    status_on: null,
-    registration_no: 'YG 704 UR'
- },
- {
-    vehicle_id: 25084,
-    vin: 'ZDMGAHRWXKB000084',
-    vehicle_type: '1262 cc',
-    vehicle_make: '1260 ENDURO',
-    vehicle_model: 'MULTISTRADA',
-    vehicle_year: 2020,
-    vehicle_mfr_name: 'Ducati',
-    latitude: 45.4708568180066,
-    longitude: 9.29222376809568,
-    lst_pkg_id: null,
-    lst_pkg_data_id: null,
-    last_update_status: null,
-    status_on: null,
-    registration_no: 'VQ 229 ZM'
- },
- {
-    vehicle_id: 25092,
-    vin: 'ZDMGAHRWXKB000092',
-    vehicle_type: '937 cc',
-    vehicle_make: '950 S',
-    vehicle_model: 'MULTISTRADA',
-    vehicle_year: 2018,
-    vehicle_mfr_name: 'Ducati',
-    latitude: 45.5301425322923,
-    longitude: 9.29222376809568,
-    lst_pkg_id: null,
-    lst_pkg_data_id: null,
-    last_update_status: null,
-    status_on: null,
-    registration_no: 'VX 554 AG'
- }];
+      vehicle_id: 25004,
+      vin: 'ZDMGAHRWXKB000004',
+      vehicle_type: '1262 cc',
+      vehicle_make: ' ',
+      vehicle_model: 'DIAVEL',
+      vehicle_year: 2019,
+      vehicle_mfr_name: 'Ducati',
+      latitude: 45.536745,
+      longitude: 9.244964,
+      lst_pkg_id: null,
+      lst_pkg_data_id: null,
+      last_update_status: null,
+      status_on: null,
+      registration_no: 'GY 188 NL'
+    },
+    {
+      vehicle_id: 25012,
+      vin: 'ZDMGAHRWXKB000012',
+      vehicle_type: '1262 cc',
+      vehicle_make: 'S',
+      vehicle_model: 'DIAVEL',
+      vehicle_year: 2020,
+      vehicle_mfr_name: 'Ducati',
+      latitude: 45.584745,
+      longitude: 9.292964,
+      lst_pkg_id: null,
+      lst_pkg_data_id: null,
+      last_update_status: null,
+      status_on: null,
+      registration_no: 'QN 660 WN'
+    },
+    {
+      vehicle_id: 25020,
+      vin: 'ZDMGAHRWXKB000020',
+      vehicle_type: '1262 cc',
+      vehicle_make: ' ',
+      vehicle_model: 'XDIAVEL',
+      vehicle_year: 2020,
+      vehicle_mfr_name: 'Ducati',
+      latitude: 45.529745,
+      longitude: 9.292964,
+      lst_pkg_id: null,
+      lst_pkg_data_id: null,
+      last_update_status: null,
+      status_on: null,
+      registration_no: 'NQ 405 QQ'
+    },
+    {
+      vehicle_id: 25028,
+      vin: 'ZDMGAHRWXKB000028',
+      vehicle_type: '1262 cc',
+      vehicle_make: 'S',
+      vehicle_model: 'XDIAVEL',
+      vehicle_year: 2020,
+      vehicle_mfr_name: 'Ducati',
+      latitude: 45.529745,
+      longitude: 9.349964,
+      lst_pkg_id: null,
+      lst_pkg_data_id: null,
+      last_update_status: null,
+      status_on: null,
+      registration_no: 'BC 687 DW'
+    },
+    {
+      vehicle_id: 25036,
+      vin: 'ZDMGAHRWXKB000036',
+      vehicle_type: '821 cc',
+      vehicle_make: '821',
+      vehicle_model: 'MONSTER',
+      vehicle_year: 2018,
+      vehicle_mfr_name: 'Ducati',
+      latitude: 45.4718878571429,
+      longitude: 9.29210685714286,
+      lst_pkg_id: null,
+      lst_pkg_data_id: null,
+      last_update_status: null,
+      status_on: null,
+      registration_no: 'FW 326 CB'
+    },
+    {
+      vehicle_id: 25044,
+      vin: 'ZDMGAHRWXKB000044',
+      vehicle_type: '1198 cc',
+      vehicle_make: '1200',
+      vehicle_model: 'MONSTER',
+      vehicle_year: 2018,
+      vehicle_mfr_name: 'Ducati',
+      latitude: 45.5302211904762,
+      longitude: 9.29210685714286,
+      lst_pkg_id: null,
+      lst_pkg_data_id: null,
+      last_update_status: null,
+      status_on: null,
+      registration_no: 'BK 950 GW'
+    },
+    {
+      vehicle_id: 25052,
+      vin: 'ZDMGAHRWXKB000052',
+      vehicle_type: '1198 cc',
+      vehicle_make: '1200 S',
+      vehicle_model: 'MONSTER',
+      vehicle_year: 2019,
+      vehicle_mfr_name: 'Ducati',
+      latitude: 45.5302211904762,
+      longitude: 9.23347049350649,
+      lst_pkg_id: null,
+      lst_pkg_data_id: null,
+      last_update_status: null,
+      status_on: null,
+      registration_no: 'EU 133 IR'
+    },
+    {
+      vehicle_id: 25060,
+      vin: 'ZDMGAHRWXKB000060',
+      vehicle_type: '1262 cc',
+      vehicle_make: '1260',
+      vehicle_model: 'MULTISTRADA',
+      vehicle_year: 2019,
+      vehicle_mfr_name: 'Ducati',
+      latitude: 45.5890673443223,
+      longitude: 9.29231664735265,
+      lst_pkg_id: null,
+      lst_pkg_data_id: null,
+      last_update_status: null,
+      status_on: null,
+      registration_no: 'LL 575 SN'
+    },
+    {
+      vehicle_id: 25068,
+      vin: 'ZDMGAHRWXKB000068',
+      vehicle_type: '1262 cc',
+      vehicle_make: '1260 S',
+      vehicle_model: 'MULTISTRADA',
+      vehicle_year: 2020,
+      vehicle_mfr_name: 'Ducati',
+      latitude: 45.5300673443224,
+      longitude: 9.29231664735265,
+      lst_pkg_id: null,
+      lst_pkg_data_id: null,
+      last_update_status: null,
+      status_on: null,
+      registration_no: 'CH 833 PD'
+    },
+    {
+      vehicle_id: 25076,
+      vin: 'ZDMGAHRWXKB000076',
+      vehicle_type: '1262 cc',
+      vehicle_make: '1260 PIKES PEAK',
+      vehicle_model: 'MULTISTRADA',
+      vehicle_year: 2020,
+      vehicle_mfr_name: 'Ducati',
+      latitude: 45.5300673443224,
+      longitude: 9.35143429441147,
+      lst_pkg_id: null,
+      lst_pkg_data_id: null,
+      last_update_status: null,
+      status_on: null,
+      registration_no: 'YG 704 UR'
+    },
+    {
+      vehicle_id: 25084,
+      vin: 'ZDMGAHRWXKB000084',
+      vehicle_type: '1262 cc',
+      vehicle_make: '1260 ENDURO',
+      vehicle_model: 'MULTISTRADA',
+      vehicle_year: 2020,
+      vehicle_mfr_name: 'Ducati',
+      latitude: 45.4708568180066,
+      longitude: 9.29222376809568,
+      lst_pkg_id: null,
+      lst_pkg_data_id: null,
+      last_update_status: null,
+      status_on: null,
+      registration_no: 'VQ 229 ZM'
+    },
+    {
+      vehicle_id: 25092,
+      vin: 'ZDMGAHRWXKB000092',
+      vehicle_type: '937 cc',
+      vehicle_make: '950 S',
+      vehicle_model: 'MULTISTRADA',
+      vehicle_year: 2018,
+      vehicle_mfr_name: 'Ducati',
+      latitude: 45.5301425322923,
+      longitude: 9.29222376809568,
+      lst_pkg_id: null,
+      lst_pkg_data_id: null,
+      last_update_status: null,
+      status_on: null,
+      registration_no: 'VX 554 AG'
+    }
+  ];
 
   drawingManager: AtlasDrawingTools.drawing.DrawingManager;
   lng: any = [];
@@ -320,8 +357,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   faultyDeviceData: any = [];
   operationalDeviceData: any = [];
 
-  single: any = [
-    {
+  single: any = [{
       name: 'Germany',
       value: 8940000
     },
@@ -333,19 +369,19 @@ export class ViewDeviceGroupComponent implements OnInit {
       name: 'France',
       value: 7200000
     },
-      {
+    {
       name: 'UK',
       value: 6200000
     }
   ];
 
   device: any;
-  displayedColumns: string[] = [ 'command', 'description', 'action'];
-  dataSource = new MatTableDataSource<any>(ELEMENT_DATA);
+  displayedColumns: string[] = ['command', 'description', 'action'];
+  dataSource = new MatTableDataSource < any > (ELEMENT_DATA);
   filteredContents: any;
 
 
-  selection = new SelectionModel <any> (true, []);
+  selection = new SelectionModel < any > (true, []);
 
   allComplete = false;
 
@@ -369,61 +405,19 @@ export class ViewDeviceGroupComponent implements OnInit {
 
     this.intercom.setSelectedModule('device-mgmt');
     this.intercom.getISub('selectedCustomer').subscribe(customer => {
-          this.selectedCustomer = customer;
-        });
-    this.intercom.getISub('selectedDeviceGroup').subscribe((resp) => {
-       this.selectedDeviceGroup = resp;
-
-       console.log('selected device group', this.selectedDeviceGroup);
-       this.selectDeviceGroup(this.selectedDeviceGroup, 0);
-      // let chartData:any = [];
-      // if(this.selectedDeviceGroup.countByStatus != null){
-      //   if(this.selectedDeviceGroup.countByStatus[0].deviceStatus == "Disconnected"){
-      //     this.graphSummary.connected = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByStatus[0].deviceCount;
-      //     this.graphSummary.notConnected = this.selectedDeviceGroup.countByStatus[0].deviceCount;
-      //     chartData.push({name: 'Connected',value: this.graphSummary.connected},{name: 'Not Connected',value: this.graphSummary.notConnected});
-      //   }else{
-      //     this.graphSummary.connected = this.selectedDeviceGroup.countByStatus[0].deviceCount;
-      //     this.graphSummary.notConnected  = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByStatus[0].deviceCount;
-      //     chartData.push({name: 'Connected',value: this.graphSummary.connected},{name: 'Not Connected',value: this.graphSummary.notConnected});
-      //   }
-      //   this.connectedDeviceData = [...chartData];
-      // }
-      // if(this.selectedDeviceGroup.countByOpearationalStatus != null){
-      //   chartData.length = 0;
-      //   if(this.selectedDeviceGroup.countByOpearationalStatus[0].operationalStatus == "In Operation"){
-      //     this.graphSummary.operational = this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
-      //     this.graphSummary.notOperational = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
-      //     chartData.push({name: 'Operational',value: this.graphSummary.operational},{name: 'Not In Operation',value: this.graphSummary.notOperational});
-      //   }else{
-      //     this.graphSummary.operational = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
-      //     this.graphSummary.notOperational = this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
-      //     chartData.push({name: 'Operational',value: this.graphSummary.operational},{name: 'Not In Operation',value: this.graphSummary.notOperational});
-      //   }
-      //   this.operationalDeviceData = [...chartData];
-      // }
-      // if(this.selectedDeviceGroup.countByFaultStatus != null){
-      //   chartData.length = 0;
-      //   if(this.selectedDeviceGroup.countByFaultStatus[0].faultStatus == "No Fault"){
-      //     this.graphSummary.notFaulty = this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
-      //     this.graphSummary.faulty = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
-      //     chartData.push({name: 'Not Faulty',value: this.graphSummary.notFaulty},{name: 'Faulty',value: this.graphSummary.faulty});
-      //   }else{
-      //     this.graphSummary.notFaulty = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
-      //     this.graphSummary.faulty = this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
-      //     chartData.push({name: 'Not Faulty',value: this.graphSummary.notFaulty},{name: 'Faulty',value: this.graphSummary.faulty});
-      //   }
-      //   this.faultyDeviceData = [...chartData];
-      //   console.log(this.faultyDeviceData);
-      // }
-
-
-       this.deviceTypeController.getWbCommandsForDeviceTypeUsingGET(this.selectedDeviceGroup.deviceTypeId).subscribe((data: any) => {
-      console.log('writeback commands', data);
-      this.dataSource.data = data;
+      this.selectedCustomer = customer;
     });
+    this.intercom.getISub('selectedDeviceGroup').subscribe((resp) => {
+      this.selectedDeviceGroup = resp;
 
-       this.deviceGroupControllerService.getDeviceGroupSummaryUsingGET(this.selectedDeviceGroup.id).subscribe((resp: any) => {
+      console.log('selected device group', this.selectedDeviceGroup);
+      this.selectDeviceGroup(this.selectedDeviceGroup, 0);
+      this.deviceTypeController.getWbCommandsForDeviceTypeUsingGET(this.selectedDeviceGroup.deviceTypeId).subscribe((data: any) => {
+        console.log('writeback commands', data);
+        this.dataSource.data = data;
+      });
+
+      this.deviceGroupControllerService.getDeviceGroupSummaryUsingGET(this.selectedDeviceGroup.id).subscribe((resp: any) => {
         if (resp.content != null) {
           this.devicesList = [...resp.content];
         } else {
@@ -431,7 +425,7 @@ export class ViewDeviceGroupComponent implements OnInit {
         }
         this.getDevicessByGeofence();
       });
-       console.log('device group details in details page', this.selectedDeviceGroup);
+      console.log('device group details in details page', this.selectedDeviceGroup);
     });
   }
 
@@ -450,11 +444,23 @@ export class ViewDeviceGroupComponent implements OnInit {
         if (this.selectedDeviceGroup.countByStatus[0].deviceStatus == 'Disconnected') {
           this.graphSummary.connected = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByStatus[0].deviceCount;
           this.graphSummary.notConnected = this.selectedDeviceGroup.countByStatus[0].deviceCount;
-          chartData.push({name: 'Connected', value: this.graphSummary.connected}, {name: 'Not Connected', value: this.graphSummary.notConnected});
+          chartData.push({
+            name: 'Connected',
+            value: this.graphSummary.connected
+          }, {
+            name: 'Not Connected',
+            value: this.graphSummary.notConnected
+          });
         } else {
           this.graphSummary.connected = this.selectedDeviceGroup.countByStatus[0].deviceCount;
-          this.graphSummary.notConnected  = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByStatus[0].deviceCount;
-          chartData.push({name: 'Connected', value: this.graphSummary.connected}, {name: 'Not Connected', value: this.graphSummary.notConnected});
+          this.graphSummary.notConnected = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByStatus[0].deviceCount;
+          chartData.push({
+            name: 'Connected',
+            value: this.graphSummary.connected
+          }, {
+            name: 'Not Connected',
+            value: this.graphSummary.notConnected
+          });
         }
         this.connectedDeviceData = [...chartData];
       }
@@ -463,11 +469,23 @@ export class ViewDeviceGroupComponent implements OnInit {
         if (this.selectedDeviceGroup.countByOpearationalStatus[0].operationalStatus == 'In Operation') {
           this.graphSummary.operational = this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
           this.graphSummary.notOperational = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
-          chartData.push({name: 'Operational', value: this.graphSummary.operational}, {name: 'Not In Operation', value: this.graphSummary.notOperational});
+          chartData.push({
+            name: 'Operational',
+            value: this.graphSummary.operational
+          }, {
+            name: 'Not In Operation',
+            value: this.graphSummary.notOperational
+          });
         } else {
           this.graphSummary.operational = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
           this.graphSummary.notOperational = this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
-          chartData.push({name: 'Operational', value: this.graphSummary.operational}, {name: 'Not In Operation', value: this.graphSummary.notOperational});
+          chartData.push({
+            name: 'Operational',
+            value: this.graphSummary.operational
+          }, {
+            name: 'Not In Operation',
+            value: this.graphSummary.notOperational
+          });
         }
         this.operationalDeviceData = [...chartData];
       }
@@ -476,11 +494,23 @@ export class ViewDeviceGroupComponent implements OnInit {
         if (this.selectedDeviceGroup.countByFaultStatus[0].faultStatus == 'No Fault') {
           this.graphSummary.notFaulty = this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
           this.graphSummary.faulty = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
-          chartData.push({name: 'Not Faulty', value: this.graphSummary.notFaulty}, {name: 'Faulty', value: this.graphSummary.faulty});
+          chartData.push({
+            name: 'Not Faulty',
+            value: this.graphSummary.notFaulty
+          }, {
+            name: 'Faulty',
+            value: this.graphSummary.faulty
+          });
         } else {
           this.graphSummary.notFaulty = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
           this.graphSummary.faulty = this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
-          chartData.push({name: 'Not Faulty', value: this.graphSummary.notFaulty}, {name: 'Faulty', value: this.graphSummary.faulty});
+          chartData.push({
+            name: 'Not Faulty',
+            value: this.graphSummary.notFaulty
+          }, {
+            name: 'Faulty',
+            value: this.graphSummary.faulty
+          });
         }
         this.faultyDeviceData = [...chartData];
         console.log(this.faultyDeviceData);
@@ -608,7 +638,9 @@ export class ViewDeviceGroupComponent implements OnInit {
   pageEvent(event) {
     this.page.page = event.pageIndex;
     this.page.size = event.pageSize;
-    this.setPage({ offset: this.page.page });
+    this.setPage({
+      offset: this.page.page
+    });
   }
   /**
    * Populate the table with new data based on the page number
@@ -656,10 +688,10 @@ export class ViewDeviceGroupComponent implements OnInit {
       // if (response != null && response.headers.get('X-Total-Count')) {
       //   this.page.totalElements = +response.headers.get('X-Total-Count');
       // } else {
-        this.page.totalElements = 50; // fallback count
+      this.page.totalElements = 50; // fallback count
       // }
-        this.rows = responseData;
-        this.addMarker();
+      this.rows = responseData;
+      this.addMarker();
     } else {
       this.rows = [];
     }
@@ -727,7 +759,8 @@ export class ViewDeviceGroupComponent implements OnInit {
         // For smoother animation, allow symbol to overlap all other symbols on the map.
         allowOverlap: true,
         size: 1
-      }, textOptions: {
+      },
+      textOptions: {
         // For smoother animation, ignore the placement of the text. This skips the label collision calculations.
         ignorePlacement: true,
 
@@ -837,7 +870,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   }
 
 
-  onClear(isIdle?: boolean) {
+  onClear(isIdle ? : boolean) {
     // code to clear drawn shapes
     if (this.drawingManager) {
       // if (isIdle) {
@@ -845,7 +878,9 @@ export class ViewDeviceGroupComponent implements OnInit {
       // } else {
       //   this.drawingManager.setOptions({ mode: AtlasDrawingTools.drawing.DrawingMode.drawCircle });
       // }
-      this.drawingManager.setOptions({ mode: AtlasDrawingTools.drawing.DrawingMode.idle });
+      this.drawingManager.setOptions({
+        mode: AtlasDrawingTools.drawing.DrawingMode.idle
+      });
       this.drawingManager.getSource().clear();
     }
   }
@@ -889,47 +924,47 @@ export class ViewDeviceGroupComponent implements OnInit {
 
   getWriteBackCommands(deviceTypeId) {
     this.deviceTypeController.getWbCommandsForDeviceTypeUsingGET(deviceTypeId).subscribe((data: any) => {
-      this.dataSource = new MatTableDataSource<any>(data);
+      this.dataSource = new MatTableDataSource < any > (data);
       console.log('writeback commands', data);
     });
   }
 
-executeCommand(element: any) {
-  console.log('execute command', element);
+  executeCommand(element: any) {
+    console.log('execute command', element);
 
-  const dialogRef = this.dialog.open(PopupComponent, {
-            data: {
-              title: 'Send command to selected device',
-              showLExecuteCommand: true,
-              type : 'EXECUTE_COMMAND',
-              executeCommandData : element
-            }
-          });
-}
-afterPageSelected(page: any) {
-console.log('page no', page);
-}
-
-clearData() {
-  const blankData = [];
-  this.selectedDeviceGroup = {};
-  this.devicesList = [...blankData];
-  this.faultyDeviceData = [...blankData];
-  this.connectedDeviceData = [...blankData];
-  this.operationalDeviceData = [...blankData];
-  this.graphSummary = {};
-}
-
-getStatusColor(device: any) {
-  if (device.faultStatus != 'No Fault') {
-    return 'orange';
-  } else if (device.operationalStatus != 'In Operation') {
-    return 'red';
-  } else if (device.connectionState == 'Disconnected') {
-    return 'grey';
-  } else {
-    return 'green';
+    const dialogRef = this.dialog.open(PopupComponent, {
+      data: {
+        title: 'Send command to selected device',
+        showLExecuteCommand: true,
+        type: 'EXECUTE_COMMAND',
+        executeCommandData: element
+      }
+    });
   }
-}
+  afterPageSelected(page: any) {
+    console.log('page no', page);
+  }
+
+  clearData() {
+    const blankData = [];
+    this.selectedDeviceGroup = {};
+    this.devicesList = [...blankData];
+    this.faultyDeviceData = [...blankData];
+    this.connectedDeviceData = [...blankData];
+    this.operationalDeviceData = [...blankData];
+    this.graphSummary = {};
+  }
+
+  getStatusColor(device: any) {
+    if (device.faultStatus != 'No Fault') {
+      return 'orange';
+    } else if (device.operationalStatus != 'In Operation') {
+      return 'red';
+    } else if (device.connectionState == 'Disconnected') {
+      return 'grey';
+    } else {
+      return 'green';
+    }
+  }
 
 }

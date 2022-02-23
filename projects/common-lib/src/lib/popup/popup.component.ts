@@ -17,19 +17,20 @@ export class PopupComponent implements OnInit, AfterViewInit {
   @Input() showLExecuteCommand = false;
 
   @Input() type: TOASTER_TYPES;
-  @Output() OnSelectionDone: EventEmitter<any> = new EventEmitter();
+  @Output() OnSelectionDone: EventEmitter < any > = new EventEmitter();
+
   progressPercent = 0;
   infiniteLoading = false;
   executeCommandFormGroup: FormGroup;
-executeCommandData = {
-  hardwareComponent : "",
-  command : "",
-  id:null
-}
+  executeCommandData = {
+    hardwareComponent: '',
+    command: '',
+    id: null
+  };
 
-hardwareComponents = ["HC1","HC2","HC3"]
+  hardwareComponents = ['HC1', 'HC2', 'HC3'];
   constructor(
-    public dialogRef: MatDialogRef<PopupComponent>,
+    public dialogRef: MatDialogRef < PopupComponent > ,
     @Inject(MAT_DIALOG_DATA) public data: any,
   ) {
     this.show = data.show || false;
@@ -45,16 +46,16 @@ hardwareComponents = ["HC1","HC2","HC3"]
       this.progressPercent = data.progressPercent || -1;
 
       if (this.progressPercent >= 100) {
-        this.onCancleClicked()
+        this.onCancleClicked();
       } else {
         setTimeout(() => {
           this.serverCall();
         }, 100);
       }
     }
-    if(this.type === TOASTER_TYPES.EXECUTE_COMMAND){
+    if (this.type === TOASTER_TYPES.EXECUTE_COMMAND) {
       this.showLExecuteCommand = true;
-      this.executeCommandData = data.executeCommandData 
+      this.executeCommandData = data.executeCommandData
     }
 
   }

@@ -27,6 +27,7 @@ const routes = [{
         { path: 'software-component-list', component: SoftwareComponentListComponent },
         { path: 'hardware-component-list', component: HardwareComponentListComponent },
         { path: 'writeback-commands-list', component: WritebackCommandListComponent },
+        { path: 'device-status', component: DeviceStatusComponent },
         { path: 'view-device-monitoring', component: ViewDeviceMonitorScreenComponent },
         { path: '', redirectTo: 'vehicle-list', pathMatch: 'full' },
         { path: '**', redirectTo: '/screens/device-mgmt/device-type', pathMath: 'full' },
