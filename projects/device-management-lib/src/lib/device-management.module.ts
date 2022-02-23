@@ -43,6 +43,8 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { EditDeviceGroupScreenComponent } from './screens/device-group/edit-device-group-screen/edit-device-group-screen.component';
 import { DeviceGroupSidebarComponent } from './device-group-sidebar/device-group-sidebar.component';
+import { DeviceMonCmdHistComponent } from './screens/device-monitoring/device-mon-cmd-hist/device-mon-cmd-hist.component';
+import { DeviceMonEventHistComponent } from './screens/device-monitoring/device-mon-event-hist/device-mon-event-hist.component';
 
 
 @NgModule({
@@ -67,7 +69,9 @@ import { DeviceGroupSidebarComponent } from './device-group-sidebar/device-group
      NewDeviceGroupScreenComponent,
      ViewDeviceGroupComponent,
      EditDeviceGroupScreenComponent,
-     DeviceGroupSidebarComponent
+     DeviceGroupSidebarComponent,
+     DeviceMonCmdHistComponent,
+     DeviceMonEventHistComponent
     ],
   imports: [
     NgxDatatableModule.forRoot({
