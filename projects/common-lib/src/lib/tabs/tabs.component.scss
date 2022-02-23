@@ -1,0 +1,36 @@
+.snakebar-wrapper {
+  display: flex;
+  flex-direction: row;
+  border-bottom: 1px solid #7B7B7B !important;
+  margin: 0;
+  position: relative;
+}
+
+
+.snake-bar {
+  display: none;
+  position: absolute;
+  background-color: #F7A700;
+  border-radius: 8px 8px 0 0;
+  height: 6px;
+  width: 200px;
+  bottom: 0;
+  transition: 0.5s;
+}
+
+.snakebar-lable {
+  color: #BBBDC0;
+  font-size: 16px;
+  text-align: center;
+  padding: 0;
+  width: 200px;
+  padding: 1em 0;
+
+  &.active {
+    color: #F7A700;
+
+    .snake-bar {
+      display: block;
+    }
+  }
+}

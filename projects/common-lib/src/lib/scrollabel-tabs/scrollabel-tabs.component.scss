@@ -1,14 +1,15 @@
   .tabs-container {
     position: relative;
     height: 50px;
-    padding: 0 2em;
+    // padding: 0 2em;
     overflow: hidden;
     display: flex;
     align-items: center;
-    width: 50vw;
+    width: max-content;
     border-radius: 8px;
     background-color: #04304c;
     border: 1px solid #6D7986;
+    margin: 0 auto;
   }
 
   .tabs {
@@ -19,8 +20,8 @@
     transform: translateX(0);
     transition: transform .3s ease-in-out;
     margin: 0;
-    position: absolute;
     left: 0;
+    padding: 0;
   }
 
   .tab {

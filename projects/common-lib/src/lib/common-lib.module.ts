@@ -58,6 +58,7 @@ import { MatTableModule } from '@angular/material/table';
 import { DropdownComponent } from './dropdown/dropdown.component';
 import { MatMenuModule } from '@angular/material/menu';
 import { PaginationComponent } from './pagination/pagination.component';
+import { TabsComponent } from './tabs/tabs.component';
 
 @NgModule({
   declarations: [
@@ -107,7 +108,8 @@ import { PaginationComponent } from './pagination/pagination.component';
     CustomerSelectionDropdownComponent,
     NestedCollapsibleTableComponent,
     DropdownComponent,
-    PaginationComponent
+    PaginationComponent,
+    TabsComponent
   ],
   imports: [
     ModalModule.forRoot(),
@@ -168,14 +170,15 @@ import { PaginationComponent } from './pagination/pagination.component';
     CustomerSelectionDropdownComponent,
     NestedCollapsibleTableComponent,
     DropdownComponent,
-    PaginationComponent
+    PaginationComponent,
+    TabsComponent
   ],
   entryComponents: [
     DefaultModalDirectiveComponent, BulkUploadComponent,
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,
     GenericListSidebarComponent, NavSidebarComponent, HeaderComponent,
     CustomerSelectionDropdownComponent, NestedCollapsibleTableComponent,
-    DropdownComponent,PaginationComponent
+    DropdownComponent, PaginationComponent, TabsComponent
   ],
   providers: [
     BsModalRef,

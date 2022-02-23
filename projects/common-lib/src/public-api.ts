@@ -81,3 +81,4 @@ export * from './lib/dropdown/dropdown.component';
 export * from './lib/customer-selection-dropdown/customer-selection-dropdown.component';
 export * from './lib/nested-collapsible-table/nested-collapsible-table.component';
 export * from './lib/pagination/pagination.component';
+export * from './lib/tabs/tabs.component';

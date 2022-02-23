@@ -1,0 +1,6 @@
+<div class="snakebar-wrapper">
+  <div class="snakebar-lable" [ngClass]="{active: active == tab}" *ngFor="let tab of tabs" (click)="onClick(tab)">
+    {{ tab }}
+    <div class="snake-bar"></div>
+  </div>
+</div>

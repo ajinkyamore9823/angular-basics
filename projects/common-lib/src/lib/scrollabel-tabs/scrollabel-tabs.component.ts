@@ -12,6 +12,8 @@ export class ScrollabelTabsComponent implements OnInit {
   leftTabIdx = 0;
   atStart = true;
   atEnd = false;
+  @Input() showBtn = true;
+  @Input() scrollable = true;
   @Output() emitSelectedTab = new EventEmitter();
   constructor() { }
 
@@ -25,7 +27,9 @@ export class ScrollabelTabsComponent implements OnInit {
     this.emitSelectedTab.emit(this.tabs[index]);
     console.log(this.tabs.length, this.leftTabIdx);
     // if (this.tabs.length !== this.leftTabIdx - 1){
-    this.scrollTab(index - this.leftTabIdx - 1);
+    if (this.scrollable){
+      this.scrollTab(index - this.leftTabIdx - 1);
+    }
     // }
   }
 

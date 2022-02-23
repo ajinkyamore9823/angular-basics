@@ -145,19 +145,19 @@
           <!-- Weight Column -->
           <ng-container matColumnDef="connectionState">
             <mat-header-cell *matHeaderCellDef style="font-size: 18px;"> Connection State </mat-header-cell>
-            <mat-cell *matCellDef="let element"> {{element.connectionState}} </mat-cell>
+            <mat-cell *matCellDef="let element" [ngStyle]="{color: element.connectionState == 'Connected' ? '#76E9A1' : '#9C9C9C' }" > {{element.connectionState}} </mat-cell>
           </ng-container>
 
           <!-- Symbol Column -->
           <ng-container matColumnDef="faultStatus">
             <mat-header-cell *matHeaderCellDef style="font-size: 18px;"> Fault State </mat-header-cell>
-            <mat-cell *matCellDef="let element"> {{element.faultStatus}} </mat-cell>
+            <mat-cell *matCellDef="let element" [ngStyle]="{color: element.faultStatus == 'Fault' ? '#F77C00': '#76E9A1'}" > {{element.faultStatus}} </mat-cell>
           </ng-container>
 
           <!-- Symbol Column -->
           <ng-container matColumnDef="operationalStatus">
             <mat-header-cell *matHeaderCellDef style="font-size: 18px;"> Operational State </mat-header-cell>
-            <mat-cell *matCellDef="let element"> {{element.operationalStatus}} </mat-cell>
+            <mat-cell *matCellDef="let element" [ngStyle]="{color: element.operationalStatus == 'In Operation' ? '#76E9A1' : '#FF271E'}" > {{element.operationalStatus}} </mat-cell>
           </ng-container>
 
           <mat-header-row *matHeaderRowDef="displayedColumns" style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;" ></mat-header-row>

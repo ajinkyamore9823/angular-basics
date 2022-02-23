@@ -37,12 +37,14 @@ import { AzureMapsModule } from 'ng-azure-maps';
 import { NgxDatatableModule} from '@swimlane/ngx-datatable';
 import { NewDeviceGroupScreenComponent } from './screens/device-group/new-device-group-screen/new-device-group-screen.component';
 // import { AzureMapsModule } from 'ng-azure-maps';
- import * as atlas from 'azure-maps-control';
+import * as atlas from 'azure-maps-control';
 import { ViewDeviceGroupComponent } from './screens/device-group/view-device-group/view-device-group.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { EditDeviceGroupScreenComponent } from './screens/device-group/edit-device-group-screen/edit-device-group-screen.component';
 import { DeviceGroupSidebarComponent } from './device-group-sidebar/device-group-sidebar.component';
+import { ViewDeviceMonitorScreenComponent } from './screens/device-monitoring/view-device-monitor-screen/view-device-monitor-screen.component';
+import { DeviceMonitoringSidebarComponent } from './device-monitoring-sidebar/device-monitoring-sidebar.component';
 
 
 @NgModule({
@@ -67,7 +69,9 @@ import { DeviceGroupSidebarComponent } from './device-group-sidebar/device-group
      NewDeviceGroupScreenComponent,
      ViewDeviceGroupComponent,
      EditDeviceGroupScreenComponent,
-     DeviceGroupSidebarComponent
+     DeviceGroupSidebarComponent,
+     ViewDeviceMonitorScreenComponent,
+     DeviceMonitoringSidebarComponent
     ],
   imports: [
     NgxDatatableModule.forRoot({
@@ -100,14 +104,14 @@ import { DeviceGroupSidebarComponent } from './device-group-sidebar/device-group
     //   }
     // })
     AzureMapsModule.forRoot({
-      
+
       authOptions: {
         authType: atlas.AuthenticationType.subscriptionKey,
         subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
       }
     }),
     NgxChartsModule,
-    //BrowserAnimationsModule 
+    // BrowserAnimationsModule
   ],
   exports: [
     DeviceManagementLibComponent

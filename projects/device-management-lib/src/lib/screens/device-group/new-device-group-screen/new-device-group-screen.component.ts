@@ -154,7 +154,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   saveDevice() {
     if (this.getformControls()) {
       let params: DeviceGroupDTO | any;
-      let logicalDeviceIds = (this.dataSource.data.filter(device => device.completed === true)).map(device => device["logicalDeviceId"]);
+      const logicalDeviceIds = (this.dataSource.data.filter(device => device.completed === true)).map(device => device['logicalDeviceId']);
       params = {
         customerId: 2,
         description: this.getformControls().deviceGroupDescription.value,
@@ -179,7 +179,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.deviceTypeController.getDeviceTypesUsingGET(1,100).subscribe((resp: any) => {
+    this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;
     });
     this.newDeviceForm = new FormGroup({
@@ -202,9 +202,9 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   onMapClicked() {
     console.log(this.mapEnabled);
     this.mapEnabled = !this.mapEnabled;
-    setTimeout(()=>{
+    setTimeout(() => {
       this.loadMap();
-    }, 500)
+    }, 500);
   }
 
   updateSearchModel($event: string) {
@@ -248,19 +248,19 @@ export class NewDeviceGroupScreenComponent implements OnInit {
 
   onGoClicked() {
     this.showTable = true;
-    if(this.mapEnabled == true){
-      
+    if (this.mapEnabled == true) {
+
       this.onFilter();
-      let filter_criteria =  {$and:[{device_type_id:this.deviceType.deviceTypeId},{location: {...this.filterCriteria.$and[1].location}}]}
-      
-      this.deviceGroupController.searchDevicesByFiterCriteriaUsingPOST({filterCriteria:JSON.stringify(filter_criteria)}).subscribe(resp =>{
+      let filter_criteria =  {$and: [{device_type_id: this.deviceType.deviceTypeId}, {location: {...this.filterCriteria.$and[1].location}}]};
+
+      this.deviceGroupController.searchDevicesByFiterCriteriaUsingPOST({filterCriteria: JSON.stringify(filter_criteria)}).subscribe(resp => {
         this.dataSource = new MatTableDataSource<any>(resp);
-        this.getDevicessByGeofence(); 
-      })
-    }else{
+        this.getDevicessByGeofence();
+      });
+    } else {
       const hardwareId = this.harwareComponent.hardwareId;
-    const hardwarePosition = this.harwarePosition.hardwarePosition;
-    this.deviceController.getDeviceDetailsBySearchCriteriaUsingPOST({
+      const hardwarePosition = this.harwarePosition.hardwarePosition;
+      this.deviceController.getDeviceDetailsBySearchCriteriaUsingPOST({
       customerId: 2,
       deviceTypeId: this.deviceType.deviceTypeId,
       ...{ hardwareId },
@@ -270,14 +270,14 @@ export class NewDeviceGroupScreenComponent implements OnInit {
       console.log('D: ', d, ELEMENT_DATA);
     });
     }
-    
+
   }
 
-  afterPageSelected(page){
+  afterPageSelected(page) {
     console.log(page);
   }
 
-  onCancel(){
+  onCancel() {
     this.router.navigateByUrl('/screens/device-mgmt/view-device-group');
   }
 
@@ -324,7 +324,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
         })
       });
 
-      this.getDevicessByGeofence();      
+      this.getDevicessByGeofence();
       // this.map.events.add('drawingcomplete', this.drawingManager, (e: any) => {
       //   if (e.data.geometry.coordinates) {
       //     this.filterCriteria.location.lat = e.data.geometry.coordinates[1];
@@ -368,7 +368,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     //   });
 
     const responseData = [...this.dataSource.data];
-    let response = {};
+    const response = {};
     if (responseData && (responseData.length > 0)) {
       // fetch the X-Total-Count header from response headers since we don't get this total record count in response body
       // if (response != null && response.headers.get('X-Total-Count')) {
@@ -376,8 +376,8 @@ export class NewDeviceGroupScreenComponent implements OnInit {
       // } else {
         this.page.totalElements = 50; // fallback count
       // }
-      this.rows = responseData;
-      this.addMarker();
+        this.rows = responseData;
+        this.addMarker();
     } else {
       this.rows = [];
     }
@@ -404,15 +404,15 @@ export class NewDeviceGroupScreenComponent implements OnInit {
         this.lat.push(latitude);
 
         let iconName = '';
-        //if(f>no>nc>healty)
-        if(device.faultStatus != "No Fault"){
-          iconName = "orange-vehicle-icon"
-        }else if(device.operationalStatus != "In Operation"){
-          iconName = "red-vehicle-icon"
-        }else if(device.connectionState == "Disconnected"){
-          iconName = "grey-vehicle-icon"
-        }else{
-          iconName = "green-vehicle-icon"
+        // if(f>no>nc>healty)
+        if (device.faultStatus != 'No Fault') {
+          iconName = 'orange-vehicle-icon'
+        } else if (device.operationalStatus != 'In Operation') {
+          iconName = 'red-vehicle-icon'
+        } else if (device.connectionState == 'Disconnected') {
+          iconName = 'grey-vehicle-icon'
+        } else {
+          iconName = 'green-vehicle-icon'
         }
         const point = new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Point([longitude, latitude]), {
           id: device.deviceId,
@@ -548,9 +548,9 @@ export class NewDeviceGroupScreenComponent implements OnInit {
         this.filterCriteria.$and[1].location.radius = data.properties.radius;
       }
       console.log(this.filterCriteria);
-      //this.getVehiclesByGeofence();
+      // this.getVehiclesByGeofence();
     } else {
-      //this.snackBarService.openSnackBar('Please select geo-fence in the map', 'error');
+      // this.snackBarService.openSnackBar('Please select geo-fence in the map', 'error');
     }
   }
 

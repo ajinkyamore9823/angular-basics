@@ -1,0 +1,37 @@
+<div class="content-area">
+  <div class="sidebar-wrapper">
+    <lib-device-monitoring-sidebar></lib-device-monitoring-sidebar>
+  </div>
+  <div class="main-wrapper p-4">
+    <span style="float: right; position: absolute; right: 50px;z-index: 500;"
+      [routerLink]="'/screens/user-mgmt/edit-role'">
+      <button style="background-color: #1EA5FF;" mat-mini-fab color="accent">
+        <mat-icon routerLink="/screens/user-mgmt/edit-role" matSuffix color="warn">edit</mat-icon>
+      </button>&nbsp;&nbsp; <span style="font-size: 16px;font-family: 'Futura Medium';">EDIT</span>
+    </span>
+
+    <div class="mt-4">
+      <tabs [tabs]="tabs" (afterTabSelected)="afterTabSelected($event)"></tabs>
+      <div
+        style="display: flex;background-color: rgba(41,61,74,0.46); border-radius: 8px; margin: 1em 0;flex-direction: column;">
+        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Consequuntur sed in amet? Quae beatae consequatur
+        voluptatem iure magni tempore, dolores praesentium labore minima. Mollitia, reiciendis porro asperiores
+        laudantium nobis facilis?
+      </div>
+
+      <ng-container *ngIf="activeSlide == 'Device Configuration'">
+        <div class="mx-auto">
+          <app-scrollabel-tabs [tabs]="deviceConfigurationTabs" (emitSelectedTab)="selectedTab($event)"
+            [showBtn]="false" [scrollable]='false'></app-scrollabel-tabs>
+        </div>
+        
+        <p>
+          Lorem ipsum dolor sit amet consectetur, adipisicing elit. Id ab accusamus nobis dolor laboriosam? Voluptatem,
+          tempore sunt, corrupti, maiores ratione veniam a recusandae minus qui quas odio omnis mollitia quasi?
+        </p>
+      </ng-container>
+    </div>
+
+  </div>
+
+</div>
