@@ -1,59 +1,18 @@
-import {
-  Component,
-  OnInit
-} from '@angular/core';
-import {
-  BrowserModule
-} from '@angular/platform-browser';
-import {
-  NgxChartsModule
-} from '@swimlane/ngx-charts';
+import { Component, OnInit } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { NgxChartsModule } from '@swimlane/ngx-charts';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
-import {
-  Page
-} from 'common-lib';
-import {
-  IMapEvent,
-  SearchService,
-  WeatherService
-} from 'ng-azure-maps';
-import {
-  DeviceGroupControllerService,
-  DeviceTypeControllerService
-} from 'api-lib';
-import {
-  SelectionModel
-} from '@angular/cdk/collections';
-import {
-  MatTableDataSource
-} from '@angular/material/table';
-import {
-  IntercomService,
-  PopupComponent
-} from 'common-lib';
-import {
-  MatDialog
-} from '@angular/material/dialog';
+import { Page } from 'common-lib';
+import { IMapEvent, SearchService, WeatherService } from 'ng-azure-maps';
+import { DeviceGroupControllerService, DeviceTypeControllerService } from 'api-lib';
+import { SelectionModel } from '@angular/cdk/collections';
+import { MatTableDataSource } from '@angular/material/table';
+import { IntercomService, PopupComponent } from 'common-lib';
+import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-declare let FullscreenControl;
 
-const ELEMENT_DATA: any[] = [{
-    command: 1,
-    description: 'Hydrogen',
-    action: 1.0079
-  },
-  {
-    command: 2,
-    description: 'Helium',
-    action: 4.0026
-  },
-  {
-    command: 3,
-    description: 'Lithium',
-    action: 6.941
-  },
-];
+declare let FullscreenControl;
 
 @Component({
   selector: 'lib-view-device-group',
@@ -61,6 +20,8 @@ const ELEMENT_DATA: any[] = [{
   styleUrls: ['./view-device-group.component.scss']
 })
 export class ViewDeviceGroupComponent implements OnInit {
+  activeSlide: string;
+  tabs: string[] = ['Group Details', 'Group Commands'];
 
   constructor(
     private dialog: MatDialog,
@@ -75,15 +36,14 @@ export class ViewDeviceGroupComponent implements OnInit {
       ...this.single
     });
     this.view = [200, 200];
+    this.activeSlide = this.tabs[0];
     this.deviceGroupControllerService.getDeviceGroupsUsingGET().subscribe((resp: any) => {
       this.deviceGroupList = [...resp.content];
       if (this.deviceGroupList.length > 0) {
         this.selectDeviceGroup(this.deviceGroupList[0], 0);
       }
     });
-
   }
-
 
   searchModel: string;
   filteredDeviceGroupList: any = [];
@@ -94,9 +54,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   devicesList: any = [];
   paginatedDeviceList: any = [];
   selectedDevice: any;
-
   searchCommand: any;
-
   selectedCustomer = {};
 
   map: Atlas.Map;
@@ -132,199 +90,6 @@ export class ViewDeviceGroupComponent implements OnInit {
     ]
   };
 
-  dummyData: any[] = [{
-      vehicle_id: 25004,
-      vin: 'ZDMGAHRWXKB000004',
-      vehicle_type: '1262 cc',
-      vehicle_make: ' ',
-      vehicle_model: 'DIAVEL',
-      vehicle_year: 2019,
-      vehicle_mfr_name: 'Ducati',
-      latitude: 45.536745,
-      longitude: 9.244964,
-      lst_pkg_id: null,
-      lst_pkg_data_id: null,
-      last_update_status: null,
-      status_on: null,
-      registration_no: 'GY 188 NL'
-    },
-    {
-      vehicle_id: 25012,
-      vin: 'ZDMGAHRWXKB000012',
-      vehicle_type: '1262 cc',
-      vehicle_make: 'S',
-      vehicle_model: 'DIAVEL',
-      vehicle_year: 2020,
-      vehicle_mfr_name: 'Ducati',
-      latitude: 45.584745,
-      longitude: 9.292964,
-      lst_pkg_id: null,
-      lst_pkg_data_id: null,
-      last_update_status: null,
-      status_on: null,
-      registration_no: 'QN 660 WN'
-    },
-    {
-      vehicle_id: 25020,
-      vin: 'ZDMGAHRWXKB000020',
-      vehicle_type: '1262 cc',
-      vehicle_make: ' ',
-      vehicle_model: 'XDIAVEL',
-      vehicle_year: 2020,
-      vehicle_mfr_name: 'Ducati',
-      latitude: 45.529745,
-      longitude: 9.292964,
-      lst_pkg_id: null,
-      lst_pkg_data_id: null,
-      last_update_status: null,
-      status_on: null,
-      registration_no: 'NQ 405 QQ'
-    },
-    {
-      vehicle_id: 25028,
-      vin: 'ZDMGAHRWXKB000028',
-      vehicle_type: '1262 cc',
-      vehicle_make: 'S',
-      vehicle_model: 'XDIAVEL',
-      vehicle_year: 2020,
-      vehicle_mfr_name: 'Ducati',
-      latitude: 45.529745,
-      longitude: 9.349964,
-      lst_pkg_id: null,
-      lst_pkg_data_id: null,
-      last_update_status: null,
-      status_on: null,
-      registration_no: 'BC 687 DW'
-    },
-    {
-      vehicle_id: 25036,
-      vin: 'ZDMGAHRWXKB000036',
-      vehicle_type: '821 cc',
-      vehicle_make: '821',
-      vehicle_model: 'MONSTER',
-      vehicle_year: 2018,
-      vehicle_mfr_name: 'Ducati',
-      latitude: 45.4718878571429,
-      longitude: 9.29210685714286,
-      lst_pkg_id: null,
-      lst_pkg_data_id: null,
-      last_update_status: null,
-      status_on: null,
-      registration_no: 'FW 326 CB'
-    },
-    {
-      vehicle_id: 25044,
-      vin: 'ZDMGAHRWXKB000044',
-      vehicle_type: '1198 cc',
-      vehicle_make: '1200',
-      vehicle_model: 'MONSTER',
-      vehicle_year: 2018,
-      vehicle_mfr_name: 'Ducati',
-      latitude: 45.5302211904762,
-      longitude: 9.29210685714286,
-      lst_pkg_id: null,
-      lst_pkg_data_id: null,
-      last_update_status: null,
-      status_on: null,
-      registration_no: 'BK 950 GW'
-    },
-    {
-      vehicle_id: 25052,
-      vin: 'ZDMGAHRWXKB000052',
-      vehicle_type: '1198 cc',
-      vehicle_make: '1200 S',
-      vehicle_model: 'MONSTER',
-      vehicle_year: 2019,
-      vehicle_mfr_name: 'Ducati',
-      latitude: 45.5302211904762,
-      longitude: 9.23347049350649,
-      lst_pkg_id: null,
-      lst_pkg_data_id: null,
-      last_update_status: null,
-      status_on: null,
-      registration_no: 'EU 133 IR'
-    },
-    {
-      vehicle_id: 25060,
-      vin: 'ZDMGAHRWXKB000060',
-      vehicle_type: '1262 cc',
-      vehicle_make: '1260',
-      vehicle_model: 'MULTISTRADA',
-      vehicle_year: 2019,
-      vehicle_mfr_name: 'Ducati',
-      latitude: 45.5890673443223,
-      longitude: 9.29231664735265,
-      lst_pkg_id: null,
-      lst_pkg_data_id: null,
-      last_update_status: null,
-      status_on: null,
-      registration_no: 'LL 575 SN'
-    },
-    {
-      vehicle_id: 25068,
-      vin: 'ZDMGAHRWXKB000068',
-      vehicle_type: '1262 cc',
-      vehicle_make: '1260 S',
-      vehicle_model: 'MULTISTRADA',
-      vehicle_year: 2020,
-      vehicle_mfr_name: 'Ducati',
-      latitude: 45.5300673443224,
-      longitude: 9.29231664735265,
-      lst_pkg_id: null,
-      lst_pkg_data_id: null,
-      last_update_status: null,
-      status_on: null,
-      registration_no: 'CH 833 PD'
-    },
-    {
-      vehicle_id: 25076,
-      vin: 'ZDMGAHRWXKB000076',
-      vehicle_type: '1262 cc',
-      vehicle_make: '1260 PIKES PEAK',
-      vehicle_model: 'MULTISTRADA',
-      vehicle_year: 2020,
-      vehicle_mfr_name: 'Ducati',
-      latitude: 45.5300673443224,
-      longitude: 9.35143429441147,
-      lst_pkg_id: null,
-      lst_pkg_data_id: null,
-      last_update_status: null,
-      status_on: null,
-      registration_no: 'YG 704 UR'
-    },
-    {
-      vehicle_id: 25084,
-      vin: 'ZDMGAHRWXKB000084',
-      vehicle_type: '1262 cc',
-      vehicle_make: '1260 ENDURO',
-      vehicle_model: 'MULTISTRADA',
-      vehicle_year: 2020,
-      vehicle_mfr_name: 'Ducati',
-      latitude: 45.4708568180066,
-      longitude: 9.29222376809568,
-      lst_pkg_id: null,
-      lst_pkg_data_id: null,
-      last_update_status: null,
-      status_on: null,
-      registration_no: 'VQ 229 ZM'
-    },
-    {
-      vehicle_id: 25092,
-      vin: 'ZDMGAHRWXKB000092',
-      vehicle_type: '937 cc',
-      vehicle_make: '950 S',
-      vehicle_model: 'MULTISTRADA',
-      vehicle_year: 2018,
-      vehicle_mfr_name: 'Ducati',
-      latitude: 45.5301425322923,
-      longitude: 9.29222376809568,
-      lst_pkg_id: null,
-      lst_pkg_data_id: null,
-      last_update_status: null,
-      status_on: null,
-      registration_no: 'VX 554 AG'
-    }
-  ];
 
   drawingManager: AtlasDrawingTools.drawing.DrawingManager;
   lng: any = [];
@@ -377,7 +142,7 @@ export class ViewDeviceGroupComponent implements OnInit {
 
   device: any;
   displayedColumns: string[] = ['command', 'description', 'action'];
-  dataSource = new MatTableDataSource < any > (ELEMENT_DATA);
+  dataSource = new MatTableDataSource<any>([]);
   filteredContents: any = [];
 
 
@@ -385,10 +150,13 @@ export class ViewDeviceGroupComponent implements OnInit {
 
   allComplete = false;
 
-  redirectToMonitor(item: any){
-    // this.intercom.publish("selectedDevice", item);
-    console.log("Deivce: ", item);
+  redirectToMonitor(item: any) {
+    console.log('Deivce: ', item);
     this.router.navigateByUrl(`/screens/device-mgmt/view-device-monitoring?deviceId=${item.deviceId}`);
+  }
+
+  afterTabSelected(tab: string) {
+    this.activeSlide = tab;
   }
 
   // PAGINATION PROCESS
@@ -423,15 +191,11 @@ export class ViewDeviceGroupComponent implements OnInit {
     });
     this.intercom.getISub('selectedDeviceGroup').subscribe((resp) => {
       this.selectedDeviceGroup = resp;
-
-      console.log('selected device group', this.selectedDeviceGroup);
       this.selectDeviceGroup(this.selectedDeviceGroup, 0);
       this.deviceTypeController.getWbCommandsForDeviceTypeUsingGET(this.selectedDeviceGroup.deviceTypeId).subscribe((data: any) => {
-        console.log('writeback commands', data);
         this.dataSource.data = data;
       });
-
-      this.deviceGroupControllerService.getDeviceGroupSummaryUsingGET(this.selectedDeviceGroup.id).subscribe((resp: any) => {
+      this.deviceGroupControllerService.getDeviceGroupSummaryUsingGET(this.selectedDeviceGroup.id).subscribe((resp: any): void => {
         if (resp.content != null) {
           this.devicesList = [...resp.content];
         } else {
@@ -440,7 +204,6 @@ export class ViewDeviceGroupComponent implements OnInit {
         this.filteredContents = this.processPages(this.devicesList);
         this.getDevicessByGeofence();
       });
-      console.log('device group details in details page', this.selectedDeviceGroup);
     });
   }
 
@@ -452,7 +215,6 @@ export class ViewDeviceGroupComponent implements OnInit {
     this.clearData();
     this.deviceGroupControllerService.getDeviceGroupByIdUsingGET(deviceGroup.id).subscribe((resp: any) => {
       this.selectedDeviceGroup = resp;
-      console.log('selected device group', this.selectedDeviceGroup);
       const chartData: any = [];
       if (this.selectedDeviceGroup.countByStatus != null) {
         if (this.selectedDeviceGroup.countByStatus[0].deviceStatus == 'Disconnected') {
@@ -571,7 +333,6 @@ export class ViewDeviceGroupComponent implements OnInit {
       keyboardInteraction: true,
       showFeedbackLink: false,
       autoResize: true,
-      // style: 'grayscale_light',
       authOptions: {
         authType: Atlas.AuthenticationType.subscriptionKey,
         subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
@@ -645,39 +406,10 @@ export class ViewDeviceGroupComponent implements OnInit {
     this.removeMapLayers();
     this.isLoading = true;
     console.log(this.filterCriteria);
-    // this.vehicleListSubscription = this.vehicleCampaignResourceService.
-    //   viewApplicableVehiclesUsingPOST({ filter_criteria: JSON.stringify(this.filterCriteria) },
-    //     this.page.page, this.page.size, null, 'response')
-    //   .subscribe((response) => {
-    //     const responseData = response.body;
-    //     if (responseData && (responseData.length > 0)) {
-    //       // fetch the X-Total-Count header from response headers since we don't get this total record count in response body
-    //       if (response.headers.get('X-Total-Count')) {
-    //         this.page.totalElements = +response.headers.get('X-Total-Count');
-    //       } else {
-    //         this.page.totalElements = 50; // fallback count
-    //       }
-    //       this.rows = responseData;
-    //       this.addMarker();
-    //     } else {
-    //       this.rows = [];
-    //     }
-    //     this.isLoading = false;
-    //   }, (error) => {
-    //     this.rows = [];
-    //     //this.errorHandlingService.errorHandling(error.status, '', 'No vehicles found');
-    //     this.isLoading = false;
-    //   });
-
     const responseData = [...this.devicesList];
     const response = {};
     if (responseData && (responseData.length > 0)) {
-      // fetch the X-Total-Count header from response headers since we don't get this total record count in response body
-      // if (response != null && response.headers.get('X-Total-Count')) {
-      //   this.page.totalElements = +response.headers.get('X-Total-Count');
-      // } else {
       this.page.totalElements = 50; // fallback count
-      // }
       this.rows = responseData;
       this.addMarker();
     } else {
@@ -688,7 +420,6 @@ export class ViewDeviceGroupComponent implements OnInit {
   addMarker() {
     this.lng = [];
     this.lat = [];
-
     const popupTemplate = '<div class="customInfobox" style="padding: 10px"><div class="name">Device ID: {id}</div> Status: {description}</div>';
     /*Create a data source and add it to the map*/
     const dataSource = new Atlas.source.DataSource(null, {
@@ -697,7 +428,6 @@ export class ViewDeviceGroupComponent implements OnInit {
       clusterRadius: 50,
     });
     this.map.sources.add(dataSource);
-
     this.rows.forEach(device => {
       if (device.latitude !== null && device.longitude !== null) {
         const longitude = device.longitude;
@@ -915,12 +645,6 @@ export class ViewDeviceGroupComponent implements OnInit {
 
   onResized(event) {
     this.map.resize();
-  }
-
-  ngOnDestroy() {
-    // if (this.vehicleListSubscription) {
-    //   this.vehicleListSubscription.unsubscribe();
-    // }
   }
 
   updateCommandList(event: any) {
