@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { DeviceTypeControllerService } from 'api-lib';
+import { DeviceControllerService, DeviceTypeControllerService } from 'api-lib';
 import { GenericListSidebarComponent, IntercomService } from 'common-lib';
 
 @Component({
@@ -18,20 +18,21 @@ export class DeviceMonitoringSidebarComponent extends GenericListSidebarComponen
   constructor(
     private intercom: IntercomService,
     private deviceTypeController: DeviceTypeControllerService,
+    private deviceController: DeviceControllerService,
     private route: ActivatedRoute
   ) {
     super();
     // this.createNewBtnRouterLink = '/screens/device-mgmt/new-device';
     // this.createNewBtnText = 'New Device Type';
     this.createNewBtnText = '';
-    this.genListHeaders = ['Device Type Name', 'Device Type'];
-    this.dataDisplayKeys = ['deviceTypeName', 'deviceType'];
-    this.filterDataKeys = ['deviceTypeName', 'deviceType'];
+    this.genListHeaders = ['Device Name', 'Serial Number'];
+    this.dataDisplayKeys = ['title', 'serialNo'];
+    this.filterDataKeys = ['title', 'serialNo'];
   }
 
   ngOnInit(): void {
-    this.deviceTypeController.getDeviceTypesUsingGET().subscribe((resp: any) => {
-      this.deviceMonitoringListData = resp.content;
+    this.deviceController.getDeviceListUsingGET().subscribe((resp: any) => {
+      this.deviceMonitoringListData = resp;
       if (this.deviceMonitoringListData.length > 0) {
         this.deviceMonitoringListData.forEach(d => {
           this.deviceMonitoringList.push({
@@ -41,7 +42,7 @@ export class DeviceMonitoringSidebarComponent extends GenericListSidebarComponen
             data: d
           });
         });
-        this.allContents = this.sortAlphabateically(this.deviceMonitoringList, 'deviceTypeName');
+        this.allContents = this.sortAlphabateically(this.deviceMonitoringListData, 'title');
         this.selectSidebarItem(this.allContents[0]);
         this.selectedSessionIndex = this.allContents[0];
         let selectedDevice;
@@ -56,7 +57,7 @@ export class DeviceMonitoringSidebarComponent extends GenericListSidebarComponen
         this.selectSidebarItem({});
       }
       this.route.queryParams.subscribe(d => {
-        const active = this.deviceMonitoringList.find(a => a.deviceTypeId == d.deviceId);
+        const active = this.deviceMonitoringListData.find(a => a.deviceId == d.deviceId);
         console.log(active);
         this.selectSidebarItem(active);
       });
