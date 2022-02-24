@@ -1,0 +1,11 @@
+.mat-row{
+    border:none !important;
+}
+.tabs-container{
+    border:0px !important;
+    background-color: transparent;
+}
+
+.change-btn{
+    display: none !important;
+}

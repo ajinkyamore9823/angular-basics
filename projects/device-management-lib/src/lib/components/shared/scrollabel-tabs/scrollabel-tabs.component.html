@@ -1,12 +1,14 @@
 <section class="tabs-container">
-  <span class="change-btn prev" (click)="scrollTab(-1)" [class.hide]="atStart">&lsaquo;</span>
+  <span *ngIf="tabs.length > 3" class="change-btn prev" (click)="scrollTab(-1)" [class.hide]="atStart">&lsaquo;</span>
 
-  <ul class="tabs" [ngStyle]="{'transform': abc }" style="padding-left: 20px !important;">
-    <li class="tab" *ngFor="let tab of tabs; let i=index" [class.active]="selectedIndex===i" (click)="selectTab(i)" style="font-family: 'Futura Medium' !important;" >
+  <ul class="tabs" [ngClass]="{'no-bg' : tabs.length <= 3}" [ngStyle]="{'transform': abc }"
+    style="padding-left: 20px !important;">
+    <li class="tab" *ngFor="let tab of tabs; let i=index" [class.active]="selectedIndex===i" (click)="selectTab(i)"
+      style="font-family: 'Futura Medium' !important;">
       <div style="padding: 0.5em 2em;border-right: 1px solid #404040;font-family: 'Futura Medium' !important;">
         {{ tab | titlecase }}
       </div>
     </li>
   </ul>
-  <span class="change-btn next" [class.hide]="atEnd" (click)="scrollTab(1)">&rsaquo;</span>
+  <span *ngIf="tabs.length > 3" class="change-btn next" [class.hide]="atEnd" (click)="scrollTab(1)">&rsaquo;</span>
 </section>

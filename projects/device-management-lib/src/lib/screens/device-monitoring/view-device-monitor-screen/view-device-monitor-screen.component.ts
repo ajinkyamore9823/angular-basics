@@ -3,7 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { SearchService, WeatherService } from 'ng-azure-maps';
-
+import * as JSONEditor from 'jsoneditor';
 
 @Component({
   selector: 'lib-view-device-monitor-screen',
@@ -26,9 +26,10 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   selectedDevice;
   selectedDeviceDetails;
-
+  propertiesContainer: any;
+  propertiesEditor: any;
   commandList: any = [];
-
+  nonUpdatedJson: any;
   constructor(
     private dialog: MatDialog,
     private deviceTypeController: DeviceTypeControllerService,
@@ -46,10 +47,10 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     this.intercom.getISub('selectedDevice').subscribe(device => {
       console.log('selected device is ', device);
       this.selectedDevice = device;
-      this.deviceController.getDeviceByIdUsingGET(device.deviceId).subscribe (resp => {
+      this.deviceController.getDeviceByIdUsingGET(device.deviceId).subscribe(resp => {
         console.log('Response from API is ', resp);
         this.selectedDeviceDetails = resp;
-        console.log('data source ', this.selectedDeviceDetails );
+        console.log('data source ', this.selectedDeviceDetails);
         this.commandList = [
           {
             subTitle: 'Opreational State',
@@ -78,17 +79,65 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
           }
         ];
       });
+
+      this.deviceController.getAllDeviceTwinReportedPropertiesUsingGET(device.deviceId).subscribe(reportedData => {
+        this.nonUpdatedJson = this.generateDataforJsonEditor(reportedData);
+        console.log("this.nonUpdatedJson", this.nonUpdatedJson)
+        setTimeout(() => {
+          this.initJSONEditor();
+        }, 1500);
+      }, e => {
+        this.nonUpdatedJson = { error: 'Missing properties' }
+        console.warn('Not able to get reported properties')
+      })
     });
   }
 
   afterTabSelected(tab: string) {
     this.activeSlide = tab;
+    if ('Device Properties' === this.activeSlide) {
+      setTimeout(() => {
+        this.initJSONEditor()
+      }, 1000);
+    }
   }
 
   selectedTab(tab: string) {
     this.activeStatusSlide = tab;
   }
 
+  generateDataforJsonEditor(data: any) {
+    if (Array.isArray(data) && data.length > 0) {
+      let resultingJson = {};
+      data.forEach(element => {
+        resultingJson[element.propertyName] = {}
+        resultingJson[element.propertyName]['reported'] = element.value;
+        resultingJson[element.propertyName]['desired'] = element.value;
+      });
+
+      return resultingJson;
+
+    }
+    return {};
+  }
+
+  updateDesiredProperties() {
+    let updatedPropsJson = this.propertiesEditor.get();
+    if (updatedPropsJson != null) {
+      let keys = Object.keys(updatedPropsJson);
+      keys.forEach(key => {
+        if (updatedPropsJson[key]['desired'] != null) {
+          const d = updatedPropsJson[key]['desired'];
+          this.deviceController.updateDeviceTwinPropertiesUsingPOST(d as any, this.selectedDevice.deviceId, key).subscribe((x) => {
+            alert("Updatd Device Twin Desired Properties.")
+          })
+          // this.httpClient.post<any>("https://dms-dev-api.azurefd.net/services/device-management/api/v1/device/" + this.selectedDeviceId + "/desired/" + key, { propertyName: key, value: updatedPropsJson[key]['desired'] }).subscribe(data => {
+          //   alert("Updatd Device Twin Desired Properties.")
+          // });
+        }
+      })
+    }
+  }
   afterPageSelected(page: any) {
     console.log('page no', page);
   }
@@ -108,6 +157,39 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     } else {
       this.filteredContents = null;
     }
+  }
+
+  initJSONEditor() {
+    this.propertiesContainer = document.getElementById('reported-properties');
+    //const desiredContainer = document.getElementById('desired-properties');
+    if (!this.propertiesContainer) {
+      return;
+    }
+    const initialJson = {
+      Array: [1, 2, 3],
+      Boolean: true,
+      Null: null,
+      Number: 123,
+      Object: {
+        a: 'b',
+        c: 'd'
+      },
+      String: 'Hello World'
+    };
+    const options = {};
+    if (this.propertiesEditor == null) {
+      this.propertiesEditor = new JSONEditor(this.propertiesContainer, options);
+
+      this.propertiesEditor.set(this.nonUpdatedJson || initialJson);
+    } else {
+
+      this.propertiesEditor.set(this.nonUpdatedJson || initialJson);
+    }
+    //const desiredEditor = new JSONEditor(desiredContainer, options);
+    // set json
+    //desiredEditor.set(initialJson)
+    // get json
+    //const latestdesired = desiredEditor.get();
   }
 
   sendCommand(element: any) {

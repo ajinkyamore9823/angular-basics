@@ -4,7 +4,7 @@ import { HttpClient } from "@angular/common/http";
 import * as JSONEditor from 'jsoneditor';
 import * as atlas from 'azure-maps-control';
 import { IMapEvent, SearchService, WeatherService } from 'ng-azure-maps';
-import { DeviceControllerService } from 'api-lib'
+import { DeviceControllerService, DeviceGroupControllerService } from 'api-lib'
 
 
 @Component({
@@ -100,7 +100,7 @@ export class DeviceStatusComponent implements OnInit {
   ColumnMode = ColumnMode;
   SortType = SortType;
 
-  constructor(private httpClient: HttpClient, private searchService: SearchService,
+  constructor(private httpClient: HttpClient, private searchService: SearchService, private deviceGroupControllerService: DeviceGroupControllerService,
     private weatherService: WeatherService, private deviceControllerService: DeviceControllerService) {
     this.deviceControllerService.getDeviceListUsingGET().subscribe(devices => {
       this.deviceList.length = 0;
@@ -120,6 +120,7 @@ export class DeviceStatusComponent implements OnInit {
   }
 
   getLocalTime(dateString: String) {
+    if (!dateString) { return dateString; }
     return dateString.slice(0, dateString.indexOf('+')) + 'Z';
   }
 
@@ -198,28 +199,25 @@ export class DeviceStatusComponent implements OnInit {
     if (!this.propertiesContainer) {
       return;
     }
+    const initialJson = {
+      Array: [1, 2, 3],
+      Boolean: true,
+      Null: null,
+      Number: 123,
+      Object: {
+        a: 'b',
+        c: 'd'
+      },
+      String: 'Hello World'
+    };
     const options = {};
     if (this.propertiesEditor == null) {
       this.propertiesEditor = new JSONEditor(this.propertiesContainer, options);
-      const initialJson = {
-        Array: [1, 2, 3],
-        Boolean: true,
-        Null: null,
-        Number: 123,
-        Object: { a: 'b', c: 'd' },
-        String: 'Hello World'
-      };
-      this.propertiesEditor.set(this.nonUpdatedJson);
+
+      this.propertiesEditor.set(this.nonUpdatedJson || initialJson);
     } else {
-      const initialJson = {
-        Array: [1, 2, 3],
-        Boolean: true,
-        Null: null,
-        Number: 123,
-        Object: { a: 'b', c: 'd' },
-        String: 'Hello World'
-      };
-      this.propertiesEditor.set(this.nonUpdatedJson);
+
+      this.propertiesEditor.set(this.nonUpdatedJson || initialJson);
     }
     //const desiredEditor = new JSONEditor(desiredContainer, options);
     // set json
@@ -229,9 +227,10 @@ export class DeviceStatusComponent implements OnInit {
   }
 
   changeBreadcrumb(event: any) {
-    setTimeout(() => {
+    setTimeout((e) => {
+      console.log('init json editor on breadcrumb')
       this.initJSONEditor()
-    }, 200)
+    }, 3000)
   }
 
   generateDataforJsonEditor(data: any) {
@@ -242,7 +241,9 @@ export class DeviceStatusComponent implements OnInit {
         resultingJson[element.propertyName]['reported'] = element.value;
         resultingJson[element.propertyName]['desired'] = element.value;
       });
+
       return resultingJson;
+
     }
     return {};
   }
@@ -262,7 +263,7 @@ export class DeviceStatusComponent implements OnInit {
   }
 
   getInitalDataForTabs(deviceId: any) {
-    this.httpClient.get("https://dms-dev-api.azurefd.net/services/device-management/api/v1/device/" + deviceId + "/device-properties").subscribe(
+    this.deviceControllerService.getDevicePropertiesUsingGET(deviceId).subscribe(
       (data) => {
         this.deviceProperties = {};
         this.deviceProperties = data;
@@ -270,22 +271,29 @@ export class DeviceStatusComponent implements OnInit {
         this.deviceProperties.faultStatusUpdatedAt = this.getLocalTime(this.deviceProperties.faultStatusUpdatedAt);
         this.deviceProperties.connectionStateUpdatedAt = this.getLocalTime(this.deviceProperties.connectionStateUpdatedAt);
       }
+      //tab 1
     );
-    this.httpClient.get("https://dms-dev-api.azurefd.net/services/device-management/api/v1/device-groups/devices/" + deviceId).subscribe((data: any) => {
+    this.deviceGroupControllerService.getDeviceGroupsByDeviceUsingGET(deviceId).subscribe((data: any) => {
       this.deviceProperties['deviceGroups'] = data.deviceGroups;
       console.group('DGs: ', this.deviceProperties['deviceGroups']);
+      // tab 1 - table
     });
     this.httpClient.post<any>('https://prod-31.centralindia.logic.azure.com:443/workflows/dc184352179843aea21cc4c233183d29/triggers/manual/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=RbR-EGdhDXs2Gjxer_3eR9lDdrz97AOGIGd-uOsKR3U', { deviceId: this.selectedSerialNumber }).subscribe((eventData) => {
       this.deviceProperties['events'] = eventData.value;
       console.group('eventData: ', this.deviceProperties['events']);
-      this.initJSONEditor();
+      // this.initJSONEditor();
     });
-    this.httpClient.get("https://dms-dev-api.azurefd.net/services/device-management/api/v1/device/" + deviceId + "/reported").subscribe(reportedData => {
+    this.deviceControllerService.getAllDeviceTwinReportedPropertiesUsingGET(deviceId).subscribe(reportedData => {
       this.nonUpdatedJson = this.generateDataforJsonEditor(reportedData);
+      console.log("this.nonUpdatedJson", this.nonUpdatedJson)
       this.initJSONEditor();
+    }, e => {
+      this.nonUpdatedJson = { error: 'Missing properties' }
+      console.warn('Not able to get reported properties')
     })
-    this.httpClient.get("https://dms-dev-api.azurefd.net/services/device-management/api/v1/device/" + deviceId + "/hardware-components").subscribe(hwComp => {
+    this.deviceControllerService.getAllHardwareComponentsByDeviceIdUsingGET(deviceId).subscribe(hwComp => {
       this.hardwareComponents = [...hwComp["content"]];
+      //tab 3, hardware components
     })
   }
 
