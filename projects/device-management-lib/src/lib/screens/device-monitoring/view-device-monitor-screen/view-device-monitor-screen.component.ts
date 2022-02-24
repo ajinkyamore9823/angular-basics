@@ -31,33 +31,23 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       createdOn: new Date().toDateString()
     },
     {
-      subTitle: 'Opreational State',
-      title: 'NOT IN OPREATION',
+      subTitle: 'Connection State:',
+      title: 'CONNECTED',
       createdOn: new Date().toDateString()
     },
     {
-      subTitle: 'Opreational State',
-      title: 'NOT IN OPREATION',
+      subTitle: 'Fault Status:',
+      title: 'FAULTY',
       createdOn: new Date().toDateString()
     },
     {
-      subTitle: 'Opreational State',
-      title: 'NOT IN OPREATION',
+      subTitle: 'Latest Event:',
+      title: 'Event Code Hardware ID',
       createdOn: new Date().toDateString()
     },
     {
-      subTitle: 'Opreational State',
-      title: 'NOT IN OPREATION',
-      createdOn: new Date().toDateString()
-    },
-    {
-      subTitle: 'Opreational State',
-      title: 'NOT IN OPREATION',
-      createdOn: new Date().toDateString()
-    },
-    {
-      subTitle: 'Opreational State',
-      title: 'NOT IN OPREATION',
+      subTitle: 'Software Update Status:',
+      title: 'SUCCESS',
       createdOn: new Date().toDateString()
     }
   ];
