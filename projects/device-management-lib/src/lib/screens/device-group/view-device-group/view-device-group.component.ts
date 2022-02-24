@@ -101,7 +101,7 @@ export class ViewDeviceGroupComponent implements OnInit {
 
   // Pagination VARIABLES
   CURR_PAGE = 1;
-  PER_PAGE = 10;
+  PER_PAGE = 2;
   PAGES = 1;
 
   lastWrapperWidth = 0;
@@ -382,7 +382,8 @@ export class ViewDeviceGroupComponent implements OnInit {
     const newList = [];
     this.PAGES = Math.ceil(list.length / this.PER_PAGE);
     Array.from(Array(this.PAGES).keys()).forEach((d, i) => {
-      newList.push(list.splice(this.PER_PAGE * i, this.PER_PAGE * (i + 1)));
+      console.log('Frag: ', list.slice(this.PER_PAGE * i, this.PER_PAGE * (i + 1)));
+      newList.push(list.slice(this.PER_PAGE * i, this.PER_PAGE * (i + 1)));
     });
     return newList;
   }
@@ -400,11 +401,8 @@ export class ViewDeviceGroupComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    setTimeout(() => {
-      this.loadMap();
-    }, 500);
+    setTimeout(() => { this.loadMap(); }, 500);
     this.intercom.publish('breadcrumb', 'Device Group Management > Group Details');
-
     this.intercom.setSelectedModule('device-mgmt');
     this.intercom.getISub('selectedCustomer').subscribe(customer => {
       this.selectedCustomer = customer;
@@ -425,8 +423,7 @@ export class ViewDeviceGroupComponent implements OnInit {
         } else {
           this.devicesList = [...resp];
         }
-        console.log('Called');
-        this.paginatedDeviceList = this.processPages(this.devicesList);
+        this.filteredContents = this.processPages(this.devicesList);
         this.getDevicessByGeofence();
       });
       console.log('device group details in details page', this.selectedDeviceGroup);
@@ -439,7 +436,6 @@ export class ViewDeviceGroupComponent implements OnInit {
 
   selectDeviceGroup(deviceGroup: any, index: number) {
     this.clearData();
-
     this.deviceGroupControllerService.getDeviceGroupByIdUsingGET(deviceGroup.id).subscribe((resp: any) => {
       this.selectedDeviceGroup = resp;
       console.log('selected device group', this.selectedDeviceGroup);
@@ -525,59 +521,28 @@ export class ViewDeviceGroupComponent implements OnInit {
         } else {
           this.devicesList = [...resp];
         }
-        console.log("DA");
-        this.paginatedDeviceList = this.processPages(this.devicesList);
-        console.log('DEC: ', this.paginatedDeviceList);
+        this.filteredContents = this.processPages(this.devicesList);
         this.getDevicessByGeofence();
         this.getWriteBackCommands(deviceGroup.deviceTypeId);
       });
     });
   }
 
-  updateDeviceList($event: string) {
-    const text = $event.toLowerCase();
-    if (text) {
+  updateDeviceList(text: string, isInitialized= false) {
+    text = text.toLowerCase();
+    if (isInitialized) {
+      this.filteredContents = this.processPages(this.devicesList);
+    } else {
       const filteredContent = this.devicesList.filter(user => {
         let isMatched = false;
         Object.keys(this.devicesList[0]).forEach(fdk => {
-          if ((user[fdk] || '').toString().toLowerCase().includes(text)) {
-            isMatched = true;
-          }
+          if ((user[fdk] || '').toString().toLowerCase().includes(text)) { isMatched = true; }
         });
         return isMatched;
       });
       this.filteredContents = this.processPages(filteredContent);
-    } else {
-      this.filteredContents = [];
     }
   }
-
-  // mapClick(event: atlas.MapMouseEvent) {
-  //   console.log(event.position)
-
-  //   this.weatherService.getCurrentConditions(event.position[0], event.position[1]).subscribe(result => {
-  //     console.log(JSON.stringify(result.results[0]));
-  //   });
-  // }
-
-  // mapReady(event: IMapEvent) {
-
-  //   this.searchService
-  //     .searchAddress("berlin", { countrySet: ['de', 'us'] })
-  //     .subscribe(response => {
-  //       const features = [];
-  //       for (const result of response.results) {
-  //         event.map.markers.add(new atlas.HtmlMarker({
-  //           position: [result.position.lon, result.position.lat]
-  //         }));
-  //         features.push(new atlas.data.Point([result.position.lon, result.position.lat]));
-  //       }
-
-  //       event.map.setCamera({
-  //         bounds: atlas.data.BoundingBox.fromData(features)
-  //       });
-  //     });;
-  // }
 
   changeBreadcrumb(event: any) {
 
@@ -650,6 +615,7 @@ export class ViewDeviceGroupComponent implements OnInit {
       offset: this.page.page
     });
   }
+
   /**
    * Populate the table with new data based on the page number
    * @param page The page to select
@@ -989,21 +955,21 @@ export class ViewDeviceGroupComponent implements OnInit {
       }
     });
   }
+
   afterPageSelected(page: any) {
     this.CURR_PAGE = page;
-    console.log('page no', page);
   }
 
-clearData() {
-  const blankData = [];
-  this.selectedDeviceGroup = {};
-  this.devicesList = [...blankData];
-  this.faultyDeviceData = [...blankData];
-  this.connectedDeviceData = [...blankData];
-  this.operationalDeviceData = [...blankData];
-  this.graphSummary = {};
-  this.selectedDevice = {};
-}
+  clearData() {
+    const blankData = [];
+    this.selectedDeviceGroup = {};
+    this.devicesList = [...blankData];
+    this.faultyDeviceData = [...blankData];
+    this.connectedDeviceData = [...blankData];
+    this.operationalDeviceData = [...blankData];
+    this.graphSummary = {};
+    this.selectedDevice = {};
+  }
 
   getStatusColor(device: any) {
     if (device.faultStatus != 'No Fault') {
@@ -1017,14 +983,14 @@ clearData() {
     }
   }
 
-zoomCamera(device: any) {
-  this.selectedDevice = {...device};
-  this.map.setCamera({
-    center: [device.longitude, device.latitude],
-    zoom: 15,
-    duration: 200,
-    type: 'fly'
-  });
-}
+  zoomCamera(device: any) {
+    this.selectedDevice = {...device};
+    this.map.setCamera({
+      center: [device.longitude, device.latitude],
+      zoom: 15,
+      duration: 200,
+      type: 'fly'
+    });
+  }
 
 }

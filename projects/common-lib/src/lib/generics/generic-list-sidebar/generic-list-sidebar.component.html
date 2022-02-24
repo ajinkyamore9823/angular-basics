@@ -7,11 +7,11 @@
   </div>
 
   <ng-template #showPadding>
-    <div class="p-4"></div>
+    <div class="p-2"></div>
   </ng-template>
 
   <!-- Search Bar -->
-  <div class="search-wrapper pt-4" style="margin-top: 0 !important;">
+  <div class="search-wrapper mt-4">
     <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel"
       (ngModelChange)="updateSearchModel($event)">
     <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">

@@ -28,12 +28,14 @@ export class PaginationComponent implements OnInit {
   onNextClick(){
     if (this.currentPage < this.pageCount){
       this.currentPage++;
+      this.afterPageSelected.emit(this.currentPage);
     }
   }
 
   onPrevClick(){
     if (this.currentPage > 1){
       this.currentPage--;
+      this.afterPageSelected.emit(this.currentPage);
     }
   }
 

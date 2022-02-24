@@ -1,9 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { DeviceGroupControllerService, DeviceTypeControllerService } from 'api-lib';
-import * as Atlas from 'azure-maps-control';
-import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
-import { IntercomService, Page, PopupComponent } from 'common-lib';
+import { IntercomService } from 'common-lib';
 import { SearchService, WeatherService } from 'ng-azure-maps';
 
 
@@ -25,6 +23,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   commandSelected = false;
   searchModel: string;
   filteredContents: any = [];
+
   commandList: any = [
     {
       subTitle: 'Opreational State',

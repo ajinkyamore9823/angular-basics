@@ -244,7 +244,7 @@
             </div>
             <div class="device-list-map-container">
               <div class="list-container">
-                <div class="device-details-continer" [ngClass]="{'selected-device': device.deviceId == selectedDevice.deviceId}" *ngFor="let device of filteredContents[CURR_PAGE - 1] || paginatedDeviceList[CURR_PAGE - 1]" (click)="zoomCamera(device)">
+                <div class="device-details-continer" [ngClass]="{'selected-device': device.deviceId == selectedDevice.deviceId}" *ngFor="let device of filteredContents[CURR_PAGE - 1]" (click)="zoomCamera(device)">
                   <div class="status-container">
                     <div class="active-status" [style.background-color]="getStatusColor(device)" tooltip="Connection Sate"></div>
                     <div class="faulty" tooltip="Fault Status"></div>
