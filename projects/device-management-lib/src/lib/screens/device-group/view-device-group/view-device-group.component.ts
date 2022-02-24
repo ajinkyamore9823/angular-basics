@@ -35,6 +35,7 @@ import {
 import {
   MatDialog
 } from '@angular/material/dialog';
+import { Router } from '@angular/router';
 declare let FullscreenControl;
 
 const ELEMENT_DATA: any[] = [{
@@ -61,8 +62,15 @@ const ELEMENT_DATA: any[] = [{
 })
 export class ViewDeviceGroupComponent implements OnInit {
 
-  constructor(private dialog: MatDialog, private deviceTypeController: DeviceTypeControllerService, private intercom: IntercomService, private searchService: SearchService,
-              private weatherService: WeatherService, private deviceGroupControllerService: DeviceGroupControllerService) {
+  constructor(
+    private dialog: MatDialog,
+    private deviceTypeController: DeviceTypeControllerService,
+    private intercom: IntercomService,
+    private searchService: SearchService,
+    private weatherService: WeatherService,
+    private deviceGroupControllerService: DeviceGroupControllerService,
+    private router: Router
+  ) {
     Object.assign(this, {
       ...this.single
     });
@@ -101,7 +109,7 @@ export class ViewDeviceGroupComponent implements OnInit {
 
   // Pagination VARIABLES
   CURR_PAGE = 1;
-  PER_PAGE = 2;
+  PER_PAGE = 5;
   PAGES = 1;
 
   lastWrapperWidth = 0;
@@ -376,6 +384,12 @@ export class ViewDeviceGroupComponent implements OnInit {
   selection = new SelectionModel < any > (true, []);
 
   allComplete = false;
+
+  redirectToMonitor(item: any){
+    // this.intercom.publish("selectedDevice", item);
+    console.log("Deivce: ", item);
+    this.router.navigateByUrl(`/screens/device-mgmt/view-device-monitoring?deviceId=${item.deviceId}`);
+  }
 
   // PAGINATION PROCESS
   processPages(list: any) {

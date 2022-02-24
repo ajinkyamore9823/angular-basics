@@ -244,9 +244,12 @@
             </div>
             <div class="device-list-map-container">
               <div class="list-container">
-                <div class="device-details-continer" [ngClass]="{'selected-device': device.deviceId == selectedDevice.deviceId}" *ngFor="let device of filteredContents[CURR_PAGE - 1]" (click)="zoomCamera(device)">
+                <div class="device-details-continer"
+                  [ngClass]="{'selected-device': device.deviceId == selectedDevice.deviceId}"
+                  *ngFor="let device of filteredContents[CURR_PAGE - 1]" (click)="zoomCamera(device)">
                   <div class="status-container">
-                    <div class="active-status" [style.background-color]="getStatusColor(device)" tooltip="Connection Sate"></div>
+                    <div class="active-status" [style.background-color]="getStatusColor(device)"
+                      tooltip="Connection Sate"></div>
                     <div class="faulty" tooltip="Fault Status"></div>
                     <div class="operational" tooltip="Operational Status"></div>
                   </div>
@@ -269,8 +272,9 @@
                     </div>
                   </div>
                   <div class="icons-container">
-                    <div class="explore-device"><img style="height: 25px;width: 25px;cursor:pointer"
-                        src="../../../assets/img/icon/logout.svg" title="Monitor Device"></div>
+                    <div class="explore-device" style="z-index: 100;" (click)="redirectToMonitor(device)"><img
+                        style="height: 25px;width: 25px;cursor:pointer" src="../../../assets/img/icon/logout.svg"
+                        title="Monitor Device"></div>
                     <div class="view-timestamp"><img style="height: 25px;width: 25px;"
                         src="../../../assets/img/icon/clock.svg" title="{{device.updatedAt | date:'fullTime'}}"></div>
                   </div>
@@ -298,7 +302,8 @@
                   <p class="upper-card-label">Device Group:</p>
                 </div>
                 <div class="dg-name-value">
-                  <strong class="upper-status-values" style="font-size: 30px;">{{selectedDeviceGroup.groupName | uppercase}}</strong>
+                  <strong class="upper-status-values"
+                    style="font-size: 30px;">{{selectedDeviceGroup.groupName | uppercase}}</strong>
                 </div>
               </div>
               <div class="dg-desc">

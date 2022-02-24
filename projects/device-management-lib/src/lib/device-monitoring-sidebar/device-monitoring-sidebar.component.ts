@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { DeviceTypeControllerService } from 'api-lib';
 import { GenericListSidebarComponent, IntercomService } from 'common-lib';
 
@@ -16,7 +17,8 @@ export class DeviceMonitoringSidebarComponent extends GenericListSidebarComponen
 
   constructor(
     private intercom: IntercomService,
-    private deviceTypeController: DeviceTypeControllerService
+    private deviceTypeController: DeviceTypeControllerService,
+    private route: ActivatedRoute
   ) {
     super();
     // this.createNewBtnRouterLink = '/screens/device-mgmt/new-device';
@@ -53,6 +55,11 @@ export class DeviceMonitoringSidebarComponent extends GenericListSidebarComponen
       } else {
         this.selectSidebarItem({});
       }
+      this.route.queryParams.subscribe(d => {
+        const active = this.deviceMonitoringList.find(a => a.deviceTypeId == d.deviceId);
+        console.log(active);
+        this.selectSidebarItem(active);
+      });
     });
   }
 
