@@ -8,65 +8,10 @@ import { MatTableDataSource } from '@angular/material/table';
 import { DeviceGroupDTO } from 'api-lib';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
+
 declare let FullscreenControl;
 
-// const ELEMENT_DATA: any[] = [
-//   {
-//     "serialNo": "ABCD2813",
-//     "deviceId": 7905,
-//     "customerId": 100,
-//     "deviceTypeId": 112,
-//     "connectionState": "Disconnected",
-//     "operationalStatus": "In Operation",
-//     "faultStatus": "No Fault",
-//     "logicalDeviceId": "100C",
-//     "updatedAt": "2022-02-09T04:36:59.449+0000",
-//     "latitude": null,
-//     "longitude": null
-//   },
-//   {
-//     "serialNo": "KPIT1111",
-//     "deviceId": 7906,
-//     "customerId": 100,
-//     "deviceTypeId": 112,
-//     "connectionState": "Disconnected",
-//     "operationalStatus": "In Operation",
-//     "faultStatus": "No Fault",
-//     "logicalDeviceId": "100A",
-//     "updatedAt": "2022-02-09T08:50:58.318+0000",
-//     "latitude": null,
-//     "longitude": null
-//   },
-//   {
-//     "serialNo": "KPIT1112",
-//     "deviceId": 7907,
-//     "customerId": 100,
-//     "deviceTypeId": 112,
-//     "connectionState": "Disconnected",
-//     "operationalStatus": "In Operation",
-//     "faultStatus": "No Fault",
-//     "logicalDeviceId": "100B",
-//     "updatedAt": "2022-02-09T08:52:30.152+0000",
-//     "latitude": 45.5301425322232,
-//     "longitude": 9.29222376809568
-//   },
-//   {
-//     "serialNo": "KPIT1114",
-//     "deviceId": 7911,
-//     "customerId": 100,
-//     "deviceTypeId": 112,
-//     "connectionState": "Disconnected",
-//     "operationalStatus": "In Operation",
-//     "faultStatus": "No Fault",
-//     "logicalDeviceId": "100D",
-//     "updatedAt": "2022-02-09T08:54:10.763+0000",
-//     "latitude": 45.4718878781429,
-//     "longitude": 9.29223121068571
-//   }
-// ];
-
 const ELEMENT_DATA: any[] = [];
-
 
 @Component({
   selector: 'lib-new-device-group-screen',

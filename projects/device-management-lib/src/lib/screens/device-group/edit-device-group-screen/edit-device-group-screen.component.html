@@ -2,8 +2,7 @@
 
   <div style="float: right; position: absolute; right: 50px; margin-top: 1.5em;">
     <div style="display: flex; align-items: flex-end;">
-      <div routerLink="/screens/device-mgmt/user-details"
-        style="display: flex;align-items: center; cursor: pointer;z-index: 100;">
+      <div (click)="onCancel()" style="display: flex;align-items: center; cursor: pointer;z-index: 100;">
         <div class="x-icon-wrapper">
           <mat-icon>close</mat-icon>
         </div>
@@ -51,7 +50,7 @@
           </div>
         </div>
 
-        <div style="padding: 20px 0;">
+        <div style="padding: 20px 0;" *ngIf="false">
           <div class="form-group form-flat">
             <img src="assets/img/device-management-logo.svg" alt="user-icon"
               style="margin-top: 1em;  height: 44px; width: 22px;">
@@ -81,14 +80,14 @@
             (afterSelected)="afterSelectingDeviceType($event)"></app-dropdown>
         </div>
 
-        <div>
-          <div style="font-size: 12px;">Hardware Component</div>
+        <div *ngIf="false">
+          <div style="font-size: 12px;" *ngIf="false">Hardware Component</div>
           <app-dropdown [disabled]='!deviceType' style="width: 240px;" [key]="'description'"
             [options]="hardwareComponentsOptions" (afterSelected)="afterSelectingHardwareComponent($event)">
           </app-dropdown>
         </div>
 
-        <div>
+        <div *ngIf="false">
           <div style="font-size: 12px;">Hardware Position</div>
           <app-dropdown [disabled]='!deviceType' style="width: 240px;" [key]="'hardwarePosition'"
             [options]="hardwareComponentsOptions" (afterSelected)="afterSelectingHardwarePosition($event)">
@@ -103,16 +102,22 @@
         </button>
       </div>
 
+      <ng-container *ngIf="mapEnabled">
+        <div style="height: 600px;width: 90%;border-radius: 8px;margin: 1em auto;">
+          <div class="map-container-ota-group" (resized)="onResized($event)">
+            <div id="geoFenceMap"></div>
+          </div>
+        </div>
+      </ng-container>
+
       <div *ngIf="showTable;else showAnimation">
 
-        <ng-container *ngIf="mapEnabled">
-          <div style="height: 400px;width: 90%;background: #9c9c9c;border-radius: 8px;margin: 1em auto;"></div>
-        </ng-container>
+
 
         <mat-table [dataSource]="dataSource" class="mat-elevation-z8">
 
           <!-- Checkbox Column -->
-          <ng-container matColumnDef="select">
+          <ng-container matColumnDef="deviceId">
             <mat-header-cell *matHeaderCellDef>
               <mat-checkbox (click)="$event.stopPropagation()" [checked]="allComplete" color="primary"
                 [indeterminate]="someComplete()" (change)="setAll($event.checked)">
@@ -126,39 +131,49 @@
           </ng-container>
 
           <!-- Position Column -->
-          <ng-container matColumnDef="position">
+          <ng-container matColumnDef="logicalDeviceId">
             <mat-header-cell *matHeaderCellDef style="font-size: 18px;"> Logical Device ID </mat-header-cell>
-            <mat-cell *matCellDef="let element"> {{element.position}} </mat-cell>
+            <mat-cell *matCellDef="let element"> {{element.logicalDeviceId}} </mat-cell>
           </ng-container>
 
           <!-- Name Column -->
-          <ng-container matColumnDef="name">
+          <ng-container matColumnDef="serialNo">
             <mat-header-cell *matHeaderCellDef style="font-size: 18px;"> Serial Number </mat-header-cell>
-            <mat-cell *matCellDef="let element"> {{element.name}} </mat-cell>
+            <mat-cell *matCellDef="let element"> {{element.serialNo}} </mat-cell>
           </ng-container>
 
           <!-- Weight Column -->
-          <ng-container matColumnDef="weight">
+          <ng-container matColumnDef="connectionState">
             <mat-header-cell *matHeaderCellDef style="font-size: 18px;"> Connection State </mat-header-cell>
-            <mat-cell *matCellDef="let element"> {{element.weight}} </mat-cell>
+            <mat-cell *matCellDef="let element"
+              [ngStyle]="{color: element.connectionState == 'Connected' ? '#76E9A1' : '#9C9C9C' }">
+              {{element.connectionState}} </mat-cell>
           </ng-container>
 
           <!-- Symbol Column -->
-          <ng-container matColumnDef="symbol">
+          <ng-container matColumnDef="faultStatus">
             <mat-header-cell *matHeaderCellDef style="font-size: 18px;"> Fault State </mat-header-cell>
-            <mat-cell *matCellDef="let element"> {{element.symbol}} </mat-cell>
+            <mat-cell *matCellDef="let element"
+              [ngStyle]="{color: element.faultStatus == 'Fault' ? '#F77C00': '#76E9A1'}"> {{element.faultStatus}}
+            </mat-cell>
           </ng-container>
 
           <!-- Symbol Column -->
-          <ng-container>
+          <ng-container matColumnDef="operationalStatus">
             <mat-header-cell *matHeaderCellDef style="font-size: 18px;"> Operational State </mat-header-cell>
-            <mat-cell *matCellDef="let element"> D </mat-cell>
+            <mat-cell *matCellDef="let element"
+              [ngStyle]="{color: element.operationalStatus == 'In Operation' ? '#76E9A1' : '#FF271E'}">
+              {{element.operationalStatus}} </mat-cell>
           </ng-container>
 
           <mat-header-row *matHeaderRowDef="displayedColumns"
             style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;"></mat-header-row>
           <mat-row *matRowDef="let row; columns: displayedColumns;" style="padding: 0 1em;"></mat-row>
         </mat-table>
+
+        <nav class="mx-auto d-flex">
+          <pagination [pageCount]="10" [visiblePages]="4" (afterPageSelected)="afterPageSelected($event)"></pagination>
+        </nav>
 
       </div>
 
