@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { DeviceGroupControllerService, DeviceTypeControllerService } from 'api-lib';
+import { DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { SearchService, WeatherService } from 'ng-azure-maps';
 
@@ -23,6 +23,9 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   commandSelected = false;
   searchModel: string;
   filteredContents: any = [];
+
+  selectedDevice;
+  selectedDeviceDetails;
 
   commandList: any = [
     {
@@ -58,6 +61,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     private intercom: IntercomService,
     private searchService: SearchService,
     private weatherService: WeatherService,
+    private deviceController: DeviceControllerService,
     private deviceGroupControllerService: DeviceGroupControllerService
   ) {
     this.updateDeviceList('');
@@ -65,6 +69,15 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   ngOnInit(): void {
     this.activeSlide = this.tabs[0];
+    this.intercom.getISub('selectedDevice').subscribe(device => {
+      console.log('selected device is ', device);
+      this.selectedDevice = device;
+      this.deviceController.getDeviceByIdUsingGET(device.deviceId).subscribe (resp => {
+        console.log('Response from API is ', resp);
+        this.selectedDeviceDetails = resp;
+        console.log('data source ', this.selectedDeviceDetails );
+      });
+    });
   }
 
   afterTabSelected(tab: string) {

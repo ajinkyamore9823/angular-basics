@@ -14,25 +14,25 @@
         <div class="row p-4 border-bottom">
           <div class="col-6 p-3 border-right ">
             <h5 class="mb-0">Device Name</h5>
-            <h1 class="mb-0">Bus Validator Device</h1>
+            <h1 class="mb-0">{{selectedDeviceDetails.title}}</h1>
           </div>
           <div class="col-3 p-3 border-right">
-            <h5 class="mb-0">Device Name</h5>
-            <h3 class="mb-0">Bus Validator Device</h3>
+            <h5 class="mb-0">Device Status</h5>
+            <h3 class="mb-0">{{selectedDeviceDetails.operationalStatus}}</h3>
           </div>
           <div class="col-3 p-3">
-            <h5 class="mb-0">Device Name</h5>
-            <h3 class="mb-0">Bus Validator Device</h3>
+            <h5 class="mb-0">Fault Status</h5>
+            <h3 class="mb-0">{{selectedDeviceDetails.faultStatus}}</h3>
           </div>
         </div>
         <div class="row p-4">
           <div class="col-6 p-3">
-            <h5 class="mb-0">Device Name</h5>
-            <h3 class="mb-0">Bus Validator Device</h3>
+            <h5 class="mb-0">Serial Number</h5>
+            <h3 class="mb-0">{{selectedDeviceDetails.serialNo}}</h3>
           </div>
           <div class="col-6 p-3">
-            <h5 class="mb-0">Device Name</h5>
-            <h3 class="mb-0">Bus Validator Device</h3>
+            <h5 class="mb-0">Logical ID</h5>
+            <h3 class="mb-0">{{selectedDeviceDetails.logicalDeviceId}}</h3>
           </div>
         </div>
       </div>
