@@ -40,13 +40,14 @@
     <!-- Symbol Column -->
     <ng-container matColumnDef="message">
         <mat-header-cell *matHeaderCellDef style="font-size: 18px;"> MESSAGE </mat-header-cell>
-        <!-- <mat-cell *matCellDef="let element"> {{element.message}} </mat-cell> -->
-        <mat-icon aria-hidden="false" aria-label="Example home icon">message</mat-icon>
+        <mat-cell *matCellDef="let element"> <button title="{{element.message}}"> M </button> </mat-cell>
       </ng-container>
   
         <mat-header-row *matHeaderRowDef="displayedColumns" style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; color: #FFFFFF; font-family: Futura; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;" ></mat-header-row>
     <mat-row *matRowDef="let row; columns: displayedColumns;" style="padding: 0 1em;"></mat-row>
   </mat-table>
+
+  <div *ngIf="dataSource.data.length === 0" style="align-content: center;">No records found</div>
   
     <nav class="mx-auto d-flex">
         <pagination [pageCount]="10" [visiblePages]="4" (afterPageSelected)="afterPageSelected($event)"></pagination>
