@@ -6,18 +6,7 @@ import { DeviceControllerService, DeviceGroupControllerService, DeviceTypeContro
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
 
-const ELEMENT_DATA: Array<EventDataDTO> | any[] = [
-  {
-    "dateTime": {},
-    "employeeId": 1,
-    "eventCode": 1,
-    "hardwareId": 1,
-    "hardwarePosition": 0,
-    "id": 100,
-    "message": "Sample message to show",
-    "reasonCode": 100
-  }
-];
+const ELEMENT_DATA: Array<EventDataDTO> | any[] = [];
 
 @Component({
   selector: 'lib-device-mon-event-hist',
@@ -27,7 +16,7 @@ const ELEMENT_DATA: Array<EventDataDTO> | any[] = [
 export class DeviceMonEventHistComponent implements OnInit {
 
   displayedColumns: string[] = [ 'eventCode', 'reasonCode', 'hardwareId', 'hardwarePosition', 'dateTime', 'employeeId', 'message' ];
-  ELEMENT_DATA: EventDataDTO[];
+  ELEMENT_DATA = [];
   dataSource = new MatTableDataSource<any>(ELEMENT_DATA);
   selectedDevice;
 
@@ -43,12 +32,12 @@ export class DeviceMonEventHistComponent implements OnInit {
     this.intercom.getISub('selectedDevice').subscribe(device => {
       console.log('selected device is ', device);
       this.selectedDevice = device;
-      this.deviceController.getEventDataForDeviceUsingGET(1).subscribe (resp => {
+      this.deviceController.getEventDataForDeviceUsingGET(device.id).subscribe (resp => {
         console.log('Response from API is ', resp, ELEMENT_DATA);
-        // this.ELEMENT_DATA = resp;
+        this.ELEMENT_DATA = resp;
         this.dataSource = new MatTableDataSource<any>(ELEMENT_DATA);
-        console.log('data source ', this.dataSource );
       });
+      console.log('data source ', this.dataSource );
     });
   }
 
