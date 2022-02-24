@@ -27,33 +27,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   selectedDevice;
   selectedDeviceDetails;
 
-  commandList: any = [
-    {
-      subTitle: 'Opreational State',
-      title: 'NOT IN OPREATION',
-      createdOn: new Date().toDateString()
-    },
-    {
-      subTitle: 'Connection State:',
-      title: 'CONNECTED',
-      createdOn: new Date().toDateString()
-    },
-    {
-      subTitle: 'Fault Status:',
-      title: 'FAULTY',
-      createdOn: new Date().toDateString()
-    },
-    {
-      subTitle: 'Latest Event:',
-      title: 'Event Code Hardware ID',
-      createdOn: new Date().toDateString()
-    },
-    {
-      subTitle: 'Software Update Status:',
-      title: 'SUCCESS',
-      createdOn: new Date().toDateString()
-    }
-  ];
+  commandList: any = [];
 
   constructor(
     private dialog: MatDialog,
@@ -76,6 +50,33 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
         console.log('Response from API is ', resp);
         this.selectedDeviceDetails = resp;
         console.log('data source ', this.selectedDeviceDetails );
+        this.commandList = [
+          {
+            subTitle: 'Opreational State',
+            title: 'NOT IN OPREATION',
+            createdOn: this.selectedDeviceDetails.operationalStatusAt
+          },
+          {
+            subTitle: 'Connection State:',
+            title: 'CONNECTED',
+            createdOn: this.selectedDeviceDetails.connectionStateAt
+          },
+          {
+            subTitle: 'Fault Status:',
+            title: 'FAULTY',
+            createdOn: this.selectedDeviceDetails.faultStatusAt
+          },
+          {
+            subTitle: 'Latest Event:',
+            title: 'Event Code Hardware ID',
+            createdOn: new Date().toDateString()
+          },
+          {
+            subTitle: 'Software Update Status:',
+            title: 'SUCCESS',
+            createdOn: new Date().toDateString()
+          }
+        ];
       });
     });
   }
