@@ -425,6 +425,7 @@ export class ViewDeviceGroupComponent implements OnInit {
         } else {
           this.devicesList = [...resp];
         }
+        console.log('Called');
         this.paginatedDeviceList = this.processPages(this.devicesList);
         this.getDevicessByGeofence();
       });
@@ -524,6 +525,7 @@ export class ViewDeviceGroupComponent implements OnInit {
         } else {
           this.devicesList = [...resp];
         }
+        console.log("DA");
         this.paginatedDeviceList = this.processPages(this.devicesList);
         console.log('DEC: ', this.paginatedDeviceList);
         this.getDevicessByGeofence();
@@ -535,7 +537,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   updateDeviceList($event: string) {
     const text = $event.toLowerCase();
     if (text) {
-      this.filteredContents = this.devicesList.filter(user => {
+      const filteredContent = this.devicesList.filter(user => {
         let isMatched = false;
         Object.keys(this.devicesList[0]).forEach(fdk => {
           if ((user[fdk] || '').toString().toLowerCase().includes(text)) {
@@ -544,6 +546,7 @@ export class ViewDeviceGroupComponent implements OnInit {
         });
         return isMatched;
       });
+      this.filteredContents = this.processPages(filteredContent);
     } else {
       this.filteredContents = [];
     }

@@ -1,13 +1,17 @@
 <div class="sidebar">
 
   <!-- New User Button -->
-  <div class="new-user-wrapper">
+  <div class="new-user-wrapper" *ngIf="createNewBtnText !== ''; else showPadding">
     <button [routerLink]="createNewBtnRouterLink" mat-raised-button color="primary"><span
         style="font-family: 'Futura Medium';">{{createNewBtnText | uppercase}}</span></button>
   </div>
 
+  <ng-template #showPadding>
+    <div class="p-4"></div>
+  </ng-template>
+
   <!-- Search Bar -->
-  <div class="search-wrapper mt-4">
+  <div class="search-wrapper pt-4" style="margin-top: 0 !important;">
     <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel"
       (ngModelChange)="updateSearchModel($event)">
     <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">

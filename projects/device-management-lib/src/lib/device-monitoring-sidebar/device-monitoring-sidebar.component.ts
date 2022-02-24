@@ -21,6 +21,7 @@ export class DeviceMonitoringSidebarComponent extends GenericListSidebarComponen
     super();
     // this.createNewBtnRouterLink = '/screens/device-mgmt/new-device';
     // this.createNewBtnText = 'New Device Type';
+    this.createNewBtnText = '';
     this.genListHeaders = ['Device Type Name', 'Device Type'];
     this.dataDisplayKeys = ['deviceTypeName', 'deviceType'];
     this.filterDataKeys = ['deviceTypeName', 'deviceType'];
