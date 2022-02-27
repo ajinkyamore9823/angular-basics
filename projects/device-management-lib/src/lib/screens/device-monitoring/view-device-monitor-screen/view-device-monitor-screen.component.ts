@@ -47,52 +47,56 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     this.intercom.getISub('selectedDevice').subscribe(device => {
       console.log('selected device is ', device);
       this.selectedDevice = device;
-      this.deviceController.getDeviceByIdUsingGET(device.deviceId).subscribe(resp => {
-        console.log('Response from API is ', resp);
-        this.selectedDeviceDetails = resp;
-        console.log('data source ', this.selectedDeviceDetails);
-        this.commandList = [
-          {
-            subTitle: 'Opreational State',
-            title: 'NOT IN OPREATION',
-            createdOn: this.selectedDeviceDetails.operationalStatusAt
-          },
-          {
-            subTitle: 'Connection State:',
-            title: 'CONNECTED',
-            createdOn: this.selectedDeviceDetails.connectionStateAt
-          },
-          {
-            subTitle: 'Fault Status:',
-            title: 'FAULTY',
-            createdOn: this.selectedDeviceDetails.faultStatusAt
-          },
-          {
-            subTitle: 'Latest Event:',
-            title: 'Event Code Hardware ID',
-            createdOn: new Date().toDateString()
-          },
-          {
-            subTitle: 'Software Update Status:',
-            title: 'SUCCESS',
-            createdOn: new Date().toDateString()
-          }
-        ];
-      });
-
-      this.deviceController.getAllDeviceTwinReportedPropertiesUsingGET(device.deviceId).subscribe(reportedData => {
-        this.nonUpdatedJson = this.generateDataforJsonEditor(reportedData);
-        console.log("this.nonUpdatedJson", this.nonUpdatedJson)
-        setTimeout(() => {
-          this.initJSONEditor();
-        }, 1500);
-      }, e => {
-        this.nonUpdatedJson = { error: 'Missing properties' }
-        console.warn('Not able to get reported properties')
-      })
+      this.fetchInfo()
     });
   }
+  fetchInfo() {
+    const device = this.selectedDevice
+    if (!device) { return; }
+    this.deviceController.getDeviceByIdUsingGET(device.deviceId).subscribe(resp => {
+      console.log('Response from API is ', resp);
+      this.selectedDeviceDetails = resp;
+      console.log('data source ', this.selectedDeviceDetails);
+      this.commandList = [
+        {
+          subTitle: 'Opreational State',
+          title: 'NOT IN OPREATION',
+          createdOn: this.selectedDeviceDetails.operationalStatusAt
+        },
+        {
+          subTitle: 'Connection State:',
+          title: 'CONNECTED',
+          createdOn: this.selectedDeviceDetails.connectionStateAt
+        },
+        {
+          subTitle: 'Fault Status:',
+          title: 'FAULTY',
+          createdOn: this.selectedDeviceDetails.faultStatusAt
+        },
+        {
+          subTitle: 'Latest Event:',
+          title: 'Event Code Hardware ID',
+          createdOn: new Date().toDateString()
+        },
+        {
+          subTitle: 'Software Update Status:',
+          title: 'SUCCESS',
+          createdOn: new Date().toDateString()
+        }
+      ];
+    });
 
+    this.deviceController.getAllDeviceTwinReportedPropertiesUsingGET(device.deviceId).subscribe(reportedData => {
+      this.nonUpdatedJson = reportedData[0].value;
+      console.log("this.nonUpdatedJson", this.nonUpdatedJson)
+      setTimeout(() => {
+        this.initJSONEditor();
+      }, 1500);
+    }, e => {
+      this.nonUpdatedJson = { error: 'Missing properties' }
+      console.warn('Not able to get reported properties')
+    })
+  }
   afterTabSelected(tab: string) {
     this.activeSlide = tab;
     if ('Device Properties' === this.activeSlide) {

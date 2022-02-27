@@ -27,7 +27,7 @@ export class HardwareComponentListComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.intercom.publish('breadcrumb', 'Device Type Management >  Software Component List');
+    this.intercom.setBreadcrumb('Device Type Management >  Software Component List');
     this.intercom.setSelectedModule('device-mgmt');
     this.intercom.getISub('selectedDevice').subscribe((selectedDeviceType) => {
       console.log('D: ', selectedDeviceType);

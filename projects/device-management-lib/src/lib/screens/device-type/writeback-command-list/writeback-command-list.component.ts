@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { DeviceTypeControllerService } from 'api-lib';
-import { FileParserService, PopupComponent, IntercomService } from 'common-lib';
+import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES } from 'common-lib';
 
 
 @Component({
@@ -28,7 +28,7 @@ export class WritebackCommandListComponent implements OnInit {
 
 
   ngOnInit(): void {
-    this.intercom.publish('breadcrumb', 'Device Type Management >  Software Component List');
+    this.intercom.setBreadcrumb('Device Type Management >  Software Component List');
     this.intercom.setSelectedModule('device-mgmt');
     this.intercom.getISub('selectedDevice').subscribe((selectedDeviceType) => {
       console.log('D: ', selectedDeviceType);
@@ -93,6 +93,10 @@ export class WritebackCommandListComponent implements OnInit {
   }
 
   public uploadWriteBackCommandFile() {
+    if (!this.file) {
+      this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR)
+      return;
+    }
     if (this.data) {
       const uploadingPopup = this.dialog.open(PopupComponent, {
         data: {

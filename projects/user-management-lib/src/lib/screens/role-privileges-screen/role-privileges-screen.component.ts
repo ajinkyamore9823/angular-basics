@@ -10,7 +10,7 @@ import { IntercomService } from 'common-lib';
 })
 export class RolePrivilegesScreenComponent implements OnInit {
 
-  constructor(private intercom: IntercomService, private userService: UserResourceService) {}
+  constructor(private intercom: IntercomService, private userService: UserResourceService) { }
 
   public tabs = [];
   selectedIndex = 0;
@@ -37,7 +37,7 @@ export class RolePrivilegesScreenComponent implements OnInit {
         });
       }
     });
-    this.intercom.publish('breadcrumb', 'Roles Management > Privileges');
+    this.intercom.setBreadcrumb('Roles Management > Privileges');
   }
 
   processOnTabs(authoritiesList: any) {

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { FileParserService, PopupComponent, IntercomService } from 'common-lib';
+import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES } from 'common-lib';
 import { DeviceTypeControllerService, FileUploadRequestResourceService } from 'api-lib';
 import { Router } from '@angular/router';
 
@@ -15,7 +15,7 @@ export class SoftwareComponentListComponent implements OnInit {
   public loading = false;
   public dataSource: any = {};
   device: any;
-
+  isUploading = false;
   constructor(
     private intercom: IntercomService,
     private router: Router,
@@ -28,7 +28,7 @@ export class SoftwareComponentListComponent implements OnInit {
 
 
   ngOnInit(): void {
-    this.intercom.publish('breadcrumb', 'Device Type Management >  Software Component List');
+    this.intercom.setBreadcrumb('Device Type Management >  Software Component List');
     this.intercom.setSelectedModule('device-mgmt');
     this.intercom.getISub('selectedDevice').subscribe((selectedDeviceType) => {
       this.device = selectedDeviceType;
@@ -39,6 +39,7 @@ export class SoftwareComponentListComponent implements OnInit {
   }
 
   onUploadClicked() {
+    if (this.isUploading) { this.intercom.showToaster("Please wait...", "Please wait while file is uploading", TOASTER_TYPES.WARNING); return; }
     const inp = document.getElementById('file_input') as any;
     inp.click();
     inp.onchange = (event) => {
@@ -50,17 +51,30 @@ export class SoftwareComponentListComponent implements OnInit {
           const dialogRef = this.dialog.open(PopupComponent, {
             data: {
               title: 'Processing…',
-              description: `The file is extracting please wait Do not cancel the action.
-                            Lorem ipsum dolor sit amet, Lorem ipsum dolor sit ame`,
+              description: `The file is extracting please wait Do not cancel the action.`,
               progressTitle: this.file.name,
               showLoading: true,
             }
+
           });
+
           this.loading = true;
           this.fileParser
             .parseFileData(fileList)
             .subscribe(arg => {
+
+              console.log(arg)
+              if (!arg) {
+                this.loading = false;
+                dialogRef.close();
+                setTimeout(() => {
+                  this.intercom.showToaster('Invalid file uploaded', 'please select valid zip file', TOASTER_TYPES.ERROR)
+                }, 1000);
+                return;
+              }
               this.dataSource = arg;
+              this.isUploading = false;
+
               setTimeout(() => {
                 this.loading = false;
                 dialogRef.close();
@@ -72,6 +86,10 @@ export class SoftwareComponentListComponent implements OnInit {
   }
 
   public uploadSoftwareFile() {
+    if (!this.file) {
+      this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR)
+      return;
+    }
     const uploadReq = {
       blobPath: this.device.deviceTypeName + '/',
       createdOn: new Date(),
@@ -92,6 +110,7 @@ export class SoftwareComponentListComponent implements OnInit {
           showLoading: true,
         }
       });
+      uploadingPopup.disableClose = true;
       this.httpClient.put(url, this.file, {
         headers: {
           'x-ms-blob-type': 'BlockBlob',

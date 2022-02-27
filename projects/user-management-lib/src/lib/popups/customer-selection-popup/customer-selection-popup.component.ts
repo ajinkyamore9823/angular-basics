@@ -27,7 +27,7 @@ export class CustomerSelectionPopupComponent implements OnInit {
     this.selectedCustomers = []
     this.userResourceService.getCustomersUsingGET().subscribe((customers: any) => {
       customers.forEach((ac) => {
-        const c = this.data.customers.find((a) => (a.name || a) == ac.name)
+        const c = (this.data || {}).customers.find((a) => (a.name || a) == ac.name)
         ac.selected = c ? true : false
         if (c) {
           this.selectedCustomers.push(ac)

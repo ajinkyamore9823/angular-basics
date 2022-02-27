@@ -60,6 +60,8 @@ import { MatMenuModule } from '@angular/material/menu';
 import { PaginationComponent } from './pagination/pagination.component';
 import { TabsComponent } from './tabs/tabs.component';
 import { GenericCollapsibleTableComponent } from './generics/generic-collapsible-table/generic-collapsible-table.component';
+import { GenericJsonEditorComponent } from './generics/generic-json-editor/generic-json-editor.component';
+import { GenericJsonEditorRowComponent } from './generics/generic-json-editor/generic-json-editor-row/generic-json-editor-row.component';
 
 @NgModule({
   declarations: [
@@ -111,7 +113,9 @@ import { GenericCollapsibleTableComponent } from './generics/generic-collapsible
     DropdownComponent,
     PaginationComponent,
     TabsComponent,
-    GenericCollapsibleTableComponent
+    GenericCollapsibleTableComponent,
+    GenericJsonEditorComponent,
+    GenericJsonEditorRowComponent
   ],
   imports: [
     ModalModule.forRoot(),
@@ -174,7 +178,9 @@ import { GenericCollapsibleTableComponent } from './generics/generic-collapsible
     DropdownComponent,
     PaginationComponent,
     TabsComponent,
-    GenericCollapsibleTableComponent
+    GenericCollapsibleTableComponent,
+    GenericJsonEditorComponent,
+    GenericJsonEditorRowComponent
   ],
   entryComponents: [
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,

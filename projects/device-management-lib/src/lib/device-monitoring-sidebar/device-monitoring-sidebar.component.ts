@@ -66,6 +66,7 @@ export class DeviceMonitoringSidebarComponent extends GenericListSidebarComponen
 
   // method overridding
   selectSidebarItem(device) {
+    if (!device) { return }
     if (device.deviceTypeId) {
       this.deviceTypeController.getDeviceTypeByIdUsingGET(device.deviceTypeId)
         .subscribe((resp) => {

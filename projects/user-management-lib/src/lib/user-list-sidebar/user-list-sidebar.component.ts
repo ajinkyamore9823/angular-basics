@@ -53,18 +53,13 @@ export class UserListSidebarComponent extends GenericListSidebarComponent implem
           if (!selectedUser) {
             selectedUser = this.allContents[0];
             if (userId)
-              this.intercom.publish('toaster', {
-                title: 'User not found with userId ' + userId,
-                description: `Please check if its created and mapped to selected customer ${customer.customerId}`,
-                type: TOASTER_TYPES.ERROR
-
-              })
+              this.intercom.showToaster('User not found with userId ' + userId, `Please check if its created and mapped to selected customer ${customer.customerId}`, TOASTER_TYPES.ERROR)
           }
         }
         this.selectSidebarItem(selectedUser);
         this.selectedSessionIndex = selectedUser;
-        if (this.intercom.model["selectedModule"] === "user-mgmt")
-          this.router.navigateByUrl('/screens/user-mgmt/user-details/' + customer.customerId + "?userId=" + selectedUser.userId)
+        // if (this.intercom.model["selectedModule"] === "user-mgmt")
+        // this.router.navigateByUrl('/screens/user-mgmt/user-details/' + customer.customerId + "?userId=" + selectedUser.userId)
 
       } else {
         this.selectSidebarItem({});
@@ -80,8 +75,8 @@ export class UserListSidebarComponent extends GenericListSidebarComponent implem
     } else {
       this.intercom.setSelectedUser(user);
     }
-    if (this.intercom.model["selectedModule"] === "user-mgmt")
-      this.router.navigateByUrl('/screens/user-mgmt/user-details/' + this.intercom.model["selectedCustomer"].customerId + "?userId=" + user["userId"])
+    // if (this.intercom.model["selectedModule"] === "user-mgmt")
+    //   this.router.navigateByUrl('/screens/user-mgmt/user-details/' + this.intercom.model["selectedCustomer"].customerId + "?userId=" + user["userId"])
 
 
     if (this.filteredContents) {
