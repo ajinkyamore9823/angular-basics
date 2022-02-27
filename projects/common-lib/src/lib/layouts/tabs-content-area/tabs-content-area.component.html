@@ -1,0 +1,13 @@
+<div style="position: relative;">
+
+  <div style="position: absolute;right: 0;z-index: 10000;">
+    <app-button color="secondary" (click)="onCancleClicked()">{{ mainContentOptions.cancleBtn }}</app-button>
+    <app-button style="margin-left: 10px;" (click)="onCreateClicked()">{{ mainContentOptions.createBtn }}</app-button>
+  </div>
+
+  <tabs [tabs]='mainContentOptions.tabs' style="display: block;margin: 0 10px;" (afterTabSelected)="afterTabSelected()">
+  </tabs>
+  <div>
+    <ng-content></ng-content>
+  </div>
+</div>

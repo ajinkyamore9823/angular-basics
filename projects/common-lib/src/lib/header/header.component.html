@@ -1,19 +1,27 @@
 <div class="header-wrapper">
   <!-- Brand Logo -->
   <div style="display: flex;flex-direction: row;align-items: center; justify-content: center;">
-    <img src="assets/img/cubic-title-logo.svg" class="px-2" height="30px" width="120px" alt="cubic-logo">
-    <div style="border-left: 1px solid #979797;" class="px-2" >Device Management Systems</div>
+    <img src="assets/img/cubic-title-logo.svg" style="height: 35px;max-width: 100%;margin-right: 10px;"
+      alt="cubic-logo">
+    <div style="border-left: 1px solid #979797;" class="p-2 f-16-F">Device Management Systems</div>
   </div>
 
-  <app-customer-selection-dropdown></app-customer-selection-dropdown>
+  <!-- DropDown -->
+  <div class="row-sb vcenter">
+    <app-customer-selection-dropdown></app-customer-selection-dropdown>
 
-  <div>
-    <div [matMenuTriggerFor]="menu" class="profile-round">
-      <img src="assets/img/user-profile-placeholder.svg" height="100%" width="100%" alt="User Profile">
-    </div>
-    <mat-menu #menu="matMenu">
-      <button style="background-color: #202e38;
+    <div class="pr-2">
+      <div [matMenuTriggerFor]="menu" class="row-sb vcenter p-2"
+        style="cursor: pointer; border-left: 1px solid rgba(151,151,151,0.4); border-right: 1px solid rgba(151,151,151,0.4);">
+        <div class="profile-round">
+          <img src="assets/img/user-profile-placeholder.svg" height="100%" width="100%" alt="User Profile">
+        </div>
+        <mat-icon class="mx-1" style="color: #6D6E70;" >expand_more</mat-icon>
+      </div>
+      <mat-menu #menu="matMenu">
+        <button style="background-color: #202e38;
           color: white;" mat-menu-item (click)="logout()">Logout</button>
-    </mat-menu>
+      </mat-menu>
+    </div>
   </div>
 </div>

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { SnackBarService } from './snack-bar.service';
 import { Router } from '@angular/router';
-import { IErrorConfig, ErrorType } from '../models/error-config.model';
+import { IErrorConfig, ErrorType } from '../kpit-component/models/error-config.model';
 import { AbstractControl, FormGroup } from '@angular/forms';
 
 @Injectable({

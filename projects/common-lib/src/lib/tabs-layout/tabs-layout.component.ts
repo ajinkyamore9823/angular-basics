@@ -1,5 +1,5 @@
 import { Component, OnInit, Input } from '@angular/core';
-import { TabLink } from '../models/layout-model';
+import { TabLink } from '../kpit-component/models/layout-model';
 import { CryptoServiceService } from '../services/crypto-service.service';
 
 @Component({

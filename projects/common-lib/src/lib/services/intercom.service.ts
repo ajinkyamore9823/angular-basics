@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { LocalStorageService } from './local-storage.service';
 import { BehaviorSubject, Subject } from 'rxjs';
-import { COMPONENT_STATE, TOASTER_TYPES } from '../models/all.enum';
+import { COMPONENT_STATE, TOASTER_TYPES } from '../kpit-component/models/all.enum';
 import { MatDialog } from '@angular/material/dialog';
 import { PopupComponent } from '../popup/popup.component';
 import { RoleDTO } from 'api-lib';

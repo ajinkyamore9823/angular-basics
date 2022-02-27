@@ -8,6 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "build-common": "ng build CommonLib --watch",
     "build-auth": "ng build AuthenticationLib --watch",
+    "build-role": "ng build RoleManagementLib --watch",
     "build-user": "ng build UserManagementLib --watch",
     "build-device": "ng build DeviceManagementLib --watch",
     "build-libs": "ng build SharedMaterialLib &&  ng build ApiLib && ng build CommonLib && ng build AuthenticationLib && ng build AccessControlLib && ng build UserManagementLib && ng build RoleManagementLib && ng build DeviceManagementLib",

@@ -1,0 +1,15 @@
+<div class="app-wrapper">
+  <app-header></app-header>
+  <div class="content-wrapper">
+    <app-nav-sidebar></app-nav-sidebar>
+    <div class="main-content-wrapper" style="flex: 10;">
+      <div class="notification-bar">
+        <div class="f-18-FB">{{ title }}</div>
+        <div class="breadcrumbs">{{ breadcrumb }}</div>
+      </div>
+      <div class="h-100">
+        <ng-content></ng-content>
+      </div>
+    </div>
+  </div>
+</div>

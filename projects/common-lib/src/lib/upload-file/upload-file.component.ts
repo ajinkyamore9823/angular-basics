@@ -1,7 +1,7 @@
 import { Component, OnInit, Input, ViewChild, ElementRef,
          EventEmitter, Output, OnChanges, SimpleChange, OnDestroy, HostListener } from '@angular/core';
-import { FileType } from '../models/upload-file.model';
-import { FileHandle } from '../custom-directives/drag-drop.directive';
+import { FileType } from '../kpit-component/models/upload-file.model';
+import { FileHandle } from '../kpit-component/custom-directives/drag-drop.directive';
 import { HttpClient } from '@angular/common/http';
 import { UploadFileService } from './upload-file.service';
 import { SnackBarService } from '../services/snack-bar.service';

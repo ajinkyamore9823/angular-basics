@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, EventEmitter, Inject, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { TOASTER_TYPES } from '../models/all.enum';
+import { TOASTER_TYPES } from '../kpit-component/models/all.enum';
 
 @Component({
   selector: 'app-popup',

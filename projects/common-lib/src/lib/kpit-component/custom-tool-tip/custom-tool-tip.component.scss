@@ -1,0 +1,16 @@
+.tooltip-conatiner {
+    margin-top: 5px;
+    margin-left: 21px;
+    padding: 10px;
+    border-radius: 2px;
+    background: var(--primary-default-contrast);
+    //border-radius: 3px 3px 0 0;
+    //box-shadow: 0 3px 4px 0 rgba(0,0,0,0.5);
+
+    box-sizing: border-box;
+    border: 1px solid #DFE5F9;
+    border-right: 1px solid var(--primary-default);
+    border-bottom: 3px solid var(--primary-default);
+    border-radius: 4px;
+    //background-color: #1A237E;
+} 

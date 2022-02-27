@@ -61,7 +61,7 @@ export function apiConfigFactory(): Configuration {
     FormsModule,
     ReactiveFormsModule,
     MatTableModule,
-    ApiModule.forRoot(apiConfigFactory),    //TODO: proper api initialisation
+    ApiModule.forRoot(apiConfigFactory),    // TODO: proper api initialisation
     // TranslateModule.forRoot({
     //   loader: {
     //     provide: TranslateLoader,
@@ -73,7 +73,6 @@ export function apiConfigFactory(): Configuration {
     AccessControlModule,
     NgOtpInputModule,
     AzureMapsModule.forRoot({
-      
       authOptions: {
         authType: atlas.AuthenticationType.subscriptionKey,
         subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
@@ -87,7 +86,7 @@ export function apiConfigFactory(): Configuration {
     multi: true
   }, { provide: LocationStrategy, useClass: HashLocationStrategy },
   { provide: HTTP_INTERCEPTORS, useClass: ApplicationInterceptor, multi: true },
-  { provide: BASE_PATH, useValue: environment.baseUrl },  //TODO: proper base path
+  { provide: BASE_PATH, useValue: environment.baseUrl },  // TODO: proper base path
     RouterEventsService
   ],
   bootstrap: [AppComponent]

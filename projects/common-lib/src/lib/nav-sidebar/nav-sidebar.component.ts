@@ -13,6 +13,15 @@ export class NavSidebarComponent implements OnInit {
  private user: UserDTO | any;
  public isAdmin: boolean;
 
+ public navItems = [
+   { mode: 'user-mgmt', tooltip: 'User Management', link: '/screens/user-mgmt/user-details/1', img: 'assets/img/user-management-Icon.svg' },
+   { mode: 'role-mgmt', tooltip: 'Role Management', link: '/screens/role-mgmt/new-role', img: 'assets/img/roles-management-icon.svg' },
+   { mode: 'device-mgmt', tooltip: 'Device Management', link: 'screens/device-mgmt/device-type', img: 'assets/img/device-management-logo.svg' },
+   { mode: 'software-mgmt', tooltip: 'Software Management', link: '/screens/device-mgmt/view-device-monitoring', img: 'assets/img/software-management-logo.svg' },
+   { mode: 'campaign-mgmt', tooltip: 'Campaign Management', link: '/screens/user-mgmt/user-details/1', img: 'assets/img/campaign-management-logo.svg' },
+   { mode: 'customer-mgmt', tooltip: 'Customer Management', link: '/screens/user-mgmt/customer-details', img: 'assets/img/Customer-Management.svg' }
+ ];
+
  constructor(private intercom: IntercomService, private localStorageService: LocalStorageService) {}
 
  ngOnInit(): void {
@@ -26,8 +35,6 @@ export class NavSidebarComponent implements OnInit {
         }
       }
     }
-    console.log('Is Admin User', this.isAdmin);
-    console.log('Logged in user obj is ', this.user);
   });
  }
 

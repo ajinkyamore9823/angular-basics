@@ -1,0 +1,78 @@
+<base-layout title="Role Management" breadcrumb="Role Management > New Role">
+  <div class="container-fluid p-5">
+    <creation-content-area [tab]="'New Role'" cancleBtn="Cancle" createBtn="Create Role">
+      <form class="needs-validation" [formGroup]="newRoleForm" (ngSubmit)='createRole()'>
+        <div class="form-group form-flat" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;">
+          <img src="assets/img/customer-icon.svg" alt="user-icon" style="margin-top: 1em;">
+          <div class="p-2"></div>
+          <div class="w-100">
+            <label for="role_name">Role Name</label>
+            <input
+              [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError}"
+              formControlName="roleInput" placeholder="Enter New Role Name" id="role_name" class="form-control"
+              type="text">
+            <small style="font-size: 12px;" class="form-text text-danger" *ngIf="newRoleError">
+              Unable to create new role
+            </small>
+            <small style="font-size: 12px;" class="form-text text-danger"
+              *ngIf="errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError">
+              {{ errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).getErrorMsg }}
+            </small>
+          </div>
+        </div>
+        <div class="ribbon-wrapper my-4">
+          <div style="max-width: 60%;flex: 1;margin: auto;">
+            Assign Privileges
+          </div>
+        </div>
+        <div class="form-group form-flat" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 1em 1em 2em 1em;">
+          <div class="w-100">
+            <label for="first_name">Duplicate privileges from existing roles
+            </label>
+            <div class="input-group mb-2" (click)="onRolesClicked()">
+              <input disabled="true" formControlName="selectedRoleInput" id="password_input" style="border-right: none;"
+                class="form-control" type="text" placeholder="Existing Roles">
+              <div class="input-group-append">
+                <button class="mr-2" type="button" mat-icon-button matSuffix>
+                  <mat-icon class="eye-grey">menu</mat-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </form>
+
+    </creation-content-area>
+
+    <div class="p-2"></div>
+
+    <div class="my-2 alt-content">
+      <div style="border-bottom: 1px solid #7B7B7B;">
+        <div class="" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;">
+          <app-scrollabel-tabs [tabs]="tabs" (emitSelectedTab)="selectedTab($event)"></app-scrollabel-tabs>
+        </div>
+      </div>
+      <div>
+        <div class="privilages-options"
+          style="max-width: 60%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;height: 50vh;overflow-y: auto;overflow-x: hidden;">
+          <div>
+            <div *ngFor="let item of privilegesOptions[tab]" style="margin-bottom: 1em;">
+              <mat-checkbox [(ngModel)]="item.enabled">
+                <div>
+                  <div style="font-family: 'Roboto Bold'; font-size: 14px;">{{ item.authorityName | titlecase }}</div>
+                  <div style="font-size: 12px;line-height: 16px;white-space: pre-wrap;font-weight: 300;">
+                    {{ item.description }}</div>
+                </div>
+              </mat-checkbox>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="m-3 p-3"></div>
+
+  </div>
+</base-layout>

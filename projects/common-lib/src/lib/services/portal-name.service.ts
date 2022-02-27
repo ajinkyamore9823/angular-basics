@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import {PioneerUser} from '../enums/pioneer-user.enum';
+import {PioneerUser} from '../kpit-component/enums/pioneer-user.enum';
 
 export const enum PortalName {
   PioneerPortal = 'Pioneer',

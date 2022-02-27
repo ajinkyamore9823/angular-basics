@@ -6,26 +6,20 @@ import { NgxPermissionsGuard } from 'ngx-permissions';
 import { AccessControlService } from 'access-control-lib';
 
 const routes: Routes = [
-
   {
     path: 'screens',
     component: LayoutComponent,
     canActivate: [AuthenticationGuard],
-    // canActivateChild: [NgxPermissionsGuard],
     data: {
       breadcrumb: ''
     },
-
     children: [
       {
         path: 'dashboard',
         loadChildren: () => import('./dashboard/dashboard.module').then(m => m.DashboardModule),
         data: {
           breadcrumb: 'Dashboard',
-          subTitle: 'Dashboard',
-          // permissions: {
-          //   only: AccessControlService.rolesAccessForScreen('deviceManagement')
-          // }
+          subTitle: 'Dashboard'
         },
       },
       {
@@ -33,10 +27,7 @@ const routes: Routes = [
         loadChildren: () => import('../user-management/user-management.module').then(m => m.UserManagementModule),
         data: {
           breadcrumb: 'Dashboard',
-          subTitle: 'Dashboard',
-          // permissions: {
-          //   only: AccessControlService.rolesAccessForScreen('deviceManagement')
-          // }
+          subTitle: 'Dashboard'
         },
       },
       {
@@ -44,10 +35,7 @@ const routes: Routes = [
         loadChildren: () => import('../device-management/device-management.module').then(m => m.DeviceManagementModule),
         data: {
           breadcrumb: 'Dashboard',
-          subTitle: 'Dashboard',
-          // permissions: {
-          //   only: AccessControlService.rolesAccessForScreen('deviceManagement')
-          // }
+          subTitle: 'Dashboard'
         },
       },
       {
@@ -55,10 +43,7 @@ const routes: Routes = [
         loadChildren: () => import('../role-management/role-management.module').then(m => m.RoleManagementModule),
         data: {
           breadcrumb: 'Dashboard',
-          subTitle: 'Dashboard',
-          // permissions: {
-          //   only: AccessControlService.rolesAccessForScreen('deviceManagement')
-          // }
+          subTitle: 'Dashboard'
         },
       },
       {

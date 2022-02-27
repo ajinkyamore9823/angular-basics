@@ -2,49 +2,50 @@ import { NgModule } from '@angular/core';
 // import { DefaultModalComponent } from './default-modal/default-modal.component';
 import { ModalModule, BsModalRef } from 'ngx-bootstrap/modal';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { DefaultModalDirectiveComponent, DefaultModalSelectorComponent } from './default-modal-directive/default-modal-directive.component';
+import { DefaultModalDirectiveComponent,
+         DefaultModalSelectorComponent } from './kpit-component/default-modal-directive/default-modal-directive.component';
 import { CommonModule } from '@angular/common';
-import { ErrorComponent } from './error/error.component';
+import { ErrorComponent } from './kpit-component/error/error.component';
 import { SharedMaterialLibModule } from 'shared-material-lib';
-import { BreadcrumbComponent } from './breadcrumb/breadcrumb.component';
+import { BreadcrumbComponent } from './kpit-component/breadcrumb/breadcrumb.component';
 import { RouterModule } from '@angular/router';
-import { FilterPipe } from './pipes/filter.pipe';
+import { FilterPipe } from './kpit-component/pipes/filter.pipe';
 import { LayoutComponent } from './layout/layout.component';
 import { MenuListItemComponent } from './layout/menu-list-item/menu-list-item.component';
-import { DayDatePipe } from './pipes/day-date.pipe';
-import { DateTimePipe } from './pipes/date-time.pipe';
-import { TimeConversionPipe } from './pipes/time-conversion.pipe';
-import { AddZeroForSingalDigitPipe } from './pipes/add-zero-for-singal-digit.pipe';
-import { SpinnerComponent } from './spinner/spinner.component';
+import { DayDatePipe } from './kpit-component/pipes/day-date.pipe';
+import { DateTimePipe } from './kpit-component/pipes/date-time.pipe';
+import { TimeConversionPipe } from './kpit-component/pipes/time-conversion.pipe';
+import { AddZeroForSingalDigitPipe } from './kpit-component/pipes/add-zero-for-singal-digit.pipe';
+import { SpinnerComponent } from './kpit-component/spinner/spinner.component';
 import { TranslateModule } from '@ngx-translate/core';
-import { ContactNumberDirective } from './custom-directives/contact-number.directive';
-import { ZipCodeDirective } from './custom-directives/zip-code.directive';
-import { TextOnlyDirective } from './custom-directives/text-only.directive';
-import { FocusDirective } from './custom-directives/focus.directive';
-import { BulkUploadComponent } from './bulk-upload/bulk-upload.component';
-import { DragDropDirective } from './custom-directives/drag-drop.directive';
+import { ContactNumberDirective } from './kpit-component/custom-directives/contact-number.directive';
+import { ZipCodeDirective } from './kpit-component/custom-directives/zip-code.directive';
+import { TextOnlyDirective } from './kpit-component/custom-directives/text-only.directive';
+import { FocusDirective } from './kpit-component/custom-directives/focus.directive';
+import { BulkUploadComponent } from './kpit-component/bulk-upload/bulk-upload.component';
+import { DragDropDirective } from './kpit-component/custom-directives/drag-drop.directive';
 // import { PaginatedFleetDropdownComponent } from './paginated-fleet-dropdown/paginated-fleet-dropdown.component';
 // import { MatSelectSearchModule } from './paginated-fleet-dropdown/mat-select-search/mat-select-search.module';
 import { NgxPermissionsModule } from 'ngx-permissions';
-import { CustomToolTipComponent } from './custom-tool-tip/custom-tool-tip.component';
-import { ToolTipRendererDirective } from './custom-directives/tool-tip-renderer.directive';
-import { TextNumberOnlyDirective } from './custom-directives/text-number-only.directive';
-import { TextWithSpecialCharDirective } from './custom-directives/text-with-special-char.directive';
-import { TextWithDashlineDirective } from './custom-directives/text-with-dashline.directive';
-import { NumberOnlyDirective } from './custom-directives/number-only.directive';
+import { CustomToolTipComponent } from './kpit-component/custom-tool-tip/custom-tool-tip.component';
+import { ToolTipRendererDirective } from './kpit-component/custom-directives/tool-tip-renderer.directive';
+import { TextNumberOnlyDirective } from './kpit-component/custom-directives/text-number-only.directive';
+import { TextWithSpecialCharDirective } from './kpit-component/custom-directives/text-with-special-char.directive';
+import { TextWithDashlineDirective } from './kpit-component/custom-directives/text-with-dashline.directive';
+import { NumberOnlyDirective } from './kpit-component/custom-directives/number-only.directive';
 import { PaginatedDropdownComponent } from './paginated-drop-down/paginated-dropdown.component';
-import { TrimFormFieldDirective } from './custom-directives/trim-form-field.directive';
+import { TrimFormFieldDirective } from './kpit-component/custom-directives/trim-form-field.directive';
 import { UploadFileComponent } from './upload-file/upload-file.component';
 import { AngularResizeEventModule } from 'angular-resize-event';
-import { DataTableComponent } from './data-table/data-table.component';
+import { DataTableComponent } from './kpit-component/data-table/data-table.component';
 import { DataTablesModule } from 'angular-datatables';
 import { MatSelectSearchModule } from './paginated-drop-down/mat-select-search/mat-select-search.module';
-import { AlertComponent } from './alert/alert.component';
-import { TimeZonePipePipe } from './pipes/time-zone-pipe.pipe';
-import { CustomPaginaterComponent } from './custom-paginater/custom-paginater.component';
+import { AlertComponent } from './kpit-component/alert/alert.component';
+import { TimeZonePipePipe } from './kpit-component/pipes/time-zone-pipe.pipe';
+import { CustomPaginaterComponent } from './kpit-component/custom-paginater/custom-paginater.component';
 import { TabsLayoutComponent } from './tabs-layout/tabs-layout.component';
 import { TabsLayoutComponentOld } from './tabs-layout-old/tabs-layout.component';
-import { TimeDifferencePipe } from './pipes/time-difference.pipe';
+import { TimeDifferencePipe } from './kpit-component/pipes/time-difference.pipe';
 import { ScrollabelTabsComponent } from './scrollabel-tabs/scrollabel-tabs.component';
 import { PopupComponent } from './popup/popup.component';
 import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
@@ -60,6 +61,14 @@ import { MatMenuModule } from '@angular/material/menu';
 import { PaginationComponent } from './pagination/pagination.component';
 import { TabsComponent } from './tabs/tabs.component';
 import { GenericCollapsibleTableComponent } from './generics/generic-collapsible-table/generic-collapsible-table.component';
+import { BaseLayoutComponent } from './layouts/base-layout/base-layout.component';
+import { CreationContentAreaComponent } from './layouts/creation-content-area/creation-content-area.component';
+import { ButtonComponent } from './atoms/button/button.component';
+import { ListingSidebarComponent } from './listing-sidebar/listing-sidebar.component';
+import { SearchbarComponent } from './atoms/searchbar/searchbar.component';
+import { ListingContentAreaComponent } from './layouts/listing-content-area/listing-content-area.component';
+import { MainContentAreaComponent } from './layouts/main-content-area/main-content-area.component';
+import { TabsContentAreaComponent } from './layouts/tabs-content-area/tabs-content-area.component';
 
 @NgModule({
   declarations: [
@@ -111,7 +120,15 @@ import { GenericCollapsibleTableComponent } from './generics/generic-collapsible
     DropdownComponent,
     PaginationComponent,
     TabsComponent,
-    GenericCollapsibleTableComponent
+    GenericCollapsibleTableComponent,
+    BaseLayoutComponent,
+    CreationContentAreaComponent,
+    ButtonComponent,
+    ListingSidebarComponent,
+    SearchbarComponent,
+    ListingContentAreaComponent,
+    MainContentAreaComponent,
+    TabsContentAreaComponent
   ],
   imports: [
     ModalModule.forRoot(),
@@ -174,13 +191,24 @@ import { GenericCollapsibleTableComponent } from './generics/generic-collapsible
     DropdownComponent,
     PaginationComponent,
     TabsComponent,
-    GenericCollapsibleTableComponent
+    GenericCollapsibleTableComponent,
+    BaseLayoutComponent,
+    CreationContentAreaComponent,
+    ButtonComponent,
+    ListingSidebarComponent,
+    SearchbarComponent,
+    ListingContentAreaComponent,
+    MainContentAreaComponent,
+    TabsContentAreaComponent
   ],
   entryComponents: [
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,
     GenericListSidebarComponent, NavSidebarComponent, HeaderComponent,
     CustomerSelectionDropdownComponent, NestedCollapsibleTableComponent,
-    DropdownComponent, PaginationComponent, TabsComponent, PaginationComponent
+    DropdownComponent, PaginationComponent, TabsComponent, PaginationComponent,
+    BaseLayoutComponent, CreationContentAreaComponent, ButtonComponent,
+    ListingSidebarComponent, SearchbarComponent, ListingContentAreaComponent,
+    MainContentAreaComponent, TabsContentAreaComponent
   ],
   providers: [
     BsModalRef,
