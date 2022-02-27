@@ -40,13 +40,13 @@ export class IntercomService {
       this.intercom.get(key).next(val);
       this.model[key] = val;
       if (queryParams) {
-        this.router.navigate(
-          ['.'],
-          {
-            relativeTo: this.route,
-            queryParams: queryParams,
-            queryParamsHandling: 'merge', // remove to replace all query params by provided
-          });
+        // this.router.navigate(
+        //   ['.'],
+        //   {
+        //     relativeTo: this.route,
+        //     queryParams: queryParams,
+        //     queryParamsHandling: 'merge', // remove to replace all query params by provided
+        //   });
       }
     } else {
       console.warn("No change in", key)
