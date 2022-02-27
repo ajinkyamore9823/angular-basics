@@ -76,17 +76,17 @@ export class ViewDeviceGroupComponent implements OnInit {
 
   filterCriteria = {
     $and: [{
-        vehicle_mfr_name: {
-          $in: ['Ducati']
-        }
-      },
-      {
-        location: {
-          long: 0,
-          lat: 0,
-          radius: 0
-        }
+      vehicle_mfr_name: {
+        $in: ['Ducati']
       }
+    },
+    {
+      location: {
+        long: 0,
+        lat: 0,
+        radius: 0
+      }
+    }
     ]
   };
 
@@ -123,21 +123,21 @@ export class ViewDeviceGroupComponent implements OnInit {
   operationalDeviceData: any = [];
 
   single: any = [{
-      name: 'Germany',
-      value: 8940000
-    },
-    {
-      name: 'USA',
-      value: 5000000
-    },
-    {
-      name: 'France',
-      value: 7200000
-    },
-    {
-      name: 'UK',
-      value: 6200000
-    }
+    name: 'Germany',
+    value: 8940000
+  },
+  {
+    name: 'USA',
+    value: 5000000
+  },
+  {
+    name: 'France',
+    value: 7200000
+  },
+  {
+    name: 'UK',
+    value: 6200000
+  }
   ];
 
   device: any;
@@ -146,7 +146,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   filteredContents: any = [];
 
 
-  selection = new SelectionModel < any > (true, []);
+  selection = new SelectionModel<any>(true, []);
 
   allComplete = false;
 
@@ -184,7 +184,7 @@ export class ViewDeviceGroupComponent implements OnInit {
 
   ngOnInit(): void {
     setTimeout(() => { this.loadMap(); }, 500);
-    this.intercom.publish('breadcrumb', 'Device Group Management > Group Details');
+    this.intercom.setBreadcrumb('Device Group Management > Group Details');
     this.intercom.setSelectedModule('device-mgmt');
     this.intercom.getISub('selectedCustomer').subscribe(customer => {
       this.selectedCustomer = customer;
@@ -304,7 +304,7 @@ export class ViewDeviceGroupComponent implements OnInit {
     });
   }
 
-  updateDeviceList(text: string, isInitialized= false) {
+  updateDeviceList(text: string, isInitialized = false) {
     text = text.toLowerCase();
     if (isInitialized) {
       this.filteredContents = this.processPages(this.devicesList);
@@ -522,30 +522,30 @@ export class ViewDeviceGroupComponent implements OnInit {
     const map2 = this.map;
 
     // Add a hover event to the symbol layer.
-    this.map.events.add('mouseover', symbolLayer, function(e: any) {
-    // Make sure that the point exists.
-    if (e.shapes && e.shapes.length > 0) {
-      let content, coordinate;
-      const properties = e.shapes[0].getProperties();
-      content = popupTemplate.replace(/{id}/g, properties.id).replace(/{description}/g, properties.description);
-      coordinate = e.shapes[0].getCoordinates();
+    this.map.events.add('mouseover', symbolLayer, function (e: any) {
+      // Make sure that the point exists.
+      if (e.shapes && e.shapes.length > 0) {
+        let content, coordinate;
+        const properties = e.shapes[0].getProperties();
+        content = popupTemplate.replace(/{id}/g, properties.id).replace(/{description}/g, properties.description);
+        coordinate = e.shapes[0].getCoordinates();
 
-      popup.setOptions({
-        // Update the content of the popup.
-        content,
+        popup.setOptions({
+          // Update the content of the popup.
+          content,
 
-        // Update the popup's position with the symbol's coordinate.
-        position: coordinate
+          // Update the popup's position with the symbol's coordinate.
+          position: coordinate
 
-      });
-      // Open the popup.
-      popup.open(map2);
-    }
-  });
+        });
+        // Open the popup.
+        popup.open(map2);
+      }
+    });
 
-    this.map.events.add('mouseleave', symbolLayer, function() {
-    popup.close();
-  });
+    this.map.events.add('mouseleave', symbolLayer, function () {
+      popup.close();
+    });
     this.updateMapCenter();
   }
 
@@ -628,7 +628,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   }
 
 
-  onClear(isIdle ?: boolean) {
+  onClear(isIdle?: boolean) {
     // code to clear drawn shapes
     if (this.drawingManager) {
       // if (isIdle) {
@@ -676,7 +676,7 @@ export class ViewDeviceGroupComponent implements OnInit {
 
   getWriteBackCommands(deviceTypeId) {
     this.deviceTypeController.getWbCommandsForDeviceTypeUsingGET(deviceTypeId).subscribe((data: any) => {
-      this.dataSource = new MatTableDataSource < any > (data);
+      this.dataSource = new MatTableDataSource<any>(data);
       console.log('writeback commands', data);
     });
   }
@@ -722,7 +722,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   }
 
   zoomCamera(device: any) {
-    this.selectedDevice = {...device};
+    this.selectedDevice = { ...device };
     this.map.setCamera({
       center: [device.longitude, device.latitude],
       zoom: 15,

@@ -53,6 +53,9 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
   process(data) {
     console.log("DATA: ", data);
     const z = []
+    if (!data || !data.length) {
+      return
+    }
     data.forEach(element => {
       const labels = Object.keys(element.OpSoftwareManifestCollection);
       labels.forEach(label => {

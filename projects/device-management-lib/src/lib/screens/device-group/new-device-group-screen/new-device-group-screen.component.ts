@@ -34,9 +34,9 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   mapEnabled = false;
   showTable = false;
 
-  displayedColumns: string[] = [ 'deviceId', 'logicalDeviceId', 'serialNo', 'connectionState', 'faultStatus', 'operationalStatus' ];
+  displayedColumns: string[] = ['deviceId', 'logicalDeviceId', 'serialNo', 'connectionState', 'faultStatus', 'operationalStatus'];
   dataSource = new MatTableDataSource<any>(ELEMENT_DATA);
-  selection = new SelectionModel <any> (true, []);
+  selection = new SelectionModel<any>(true, []);
   selectedCustomer;
   allComplete = false;
 
@@ -49,18 +49,18 @@ export class NewDeviceGroupScreenComponent implements OnInit {
 
   filterCriteria = {
     $and: [
-        {
-          vehicle_mfr_name: {
-                $in: ['Ducati']
-            }
-        },
-        {
-            location: {
-                long: 0,
-                lat: 0,
-                radius: 0
-            }
+      {
+        vehicle_mfr_name: {
+          $in: ['Ducati']
         }
+      },
+      {
+        location: {
+          long: 0,
+          lat: 0,
+          radius: 0
+        }
+      }
     ]
   };
 
@@ -94,7 +94,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     private deviceTypeController: DeviceTypeControllerService,
     private deviceController: DeviceControllerService,
     private deviceGroupController: DeviceGroupControllerService,
-  ) {}
+  ) { }
 
   saveDevice() {
     if (this.getformControls()) {
@@ -133,7 +133,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
       deviceGroupDescription: new FormControl(null,
         [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(250), Validators.minLength(3)]),
     });
-    this.intercom.publish('breadcrumb', 'Device Type Management > New Device Group');
+    this.intercom.setBreadcrumb('Device Type Management > New Device Group');
     this.intercom.setSelectedModule('device-mgmt');
     this.intercom.getISub('selectedCustomer').subscribe(customer => {
       this.selectedCustomer = customer;
@@ -196,9 +196,9 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     if (this.mapEnabled == true) {
 
       this.onFilter();
-      let filter_criteria =  {$and: [{device_type_id: this.deviceType.deviceTypeId}, {location: {...this.filterCriteria.$and[1].location}}]};
+      let filter_criteria = { $and: [{ device_type_id: this.deviceType.deviceTypeId }, { location: { ...this.filterCriteria.$and[1].location } }] };
 
-      this.deviceGroupController.searchDevicesByFiterCriteriaUsingPOST({filterCriteria: JSON.stringify(filter_criteria)}).subscribe(resp => {
+      this.deviceGroupController.searchDevicesByFiterCriteriaUsingPOST({ filterCriteria: JSON.stringify(filter_criteria) }).subscribe(resp => {
         this.dataSource = new MatTableDataSource<any>(resp);
         this.getDevicessByGeofence();
       });
@@ -206,14 +206,14 @@ export class NewDeviceGroupScreenComponent implements OnInit {
       const hardwareId = this.harwareComponent.hardwareId;
       const hardwarePosition = this.harwarePosition.hardwarePosition;
       this.deviceController.getDeviceDetailsBySearchCriteriaUsingPOST({
-      customerId: 2,
-      deviceTypeId: this.deviceType.deviceTypeId,
-      ...{ hardwareId },
-      ...{ hardwarePosition }
-    }).subscribe(d => {
-      this.dataSource = new MatTableDataSource<any>(d.content);
-      console.log('D: ', d, ELEMENT_DATA);
-    });
+        customerId: 2,
+        deviceTypeId: this.deviceType.deviceTypeId,
+        ...{ hardwareId },
+        ...{ hardwarePosition }
+      }).subscribe(d => {
+        this.dataSource = new MatTableDataSource<any>(d.content);
+        console.log('D: ', d, ELEMENT_DATA);
+      });
     }
 
   }
@@ -319,10 +319,10 @@ export class NewDeviceGroupScreenComponent implements OnInit {
       // if (response != null && response.headers.get('X-Total-Count')) {
       //   this.page.totalElements = +response.headers.get('X-Total-Count');
       // } else {
-        this.page.totalElements = 50; // fallback count
+      this.page.totalElements = 50; // fallback count
       // }
-        this.rows = responseData;
-        this.addMarker();
+      this.rows = responseData;
+      this.addMarker();
     } else {
       this.rows = [];
     }

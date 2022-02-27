@@ -17,7 +17,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
     this.ics.setSelectedModule('customer-details');
     this.ics.getISub('selectedCustomer').subscribe((customer) => {
       console.log('Customer ID is ', customer.customerId);
-      this.profileService.getSummaryByIdUsingGET(customer.customerId).subscribe((customerSummary)=> {
+      this.profileService.getSummaryByIdUsingGET(customer.customerId).subscribe((customerSummary) => {
         this.selectedCustomer = customerSummary;
         if (!this.selectedCustomer.imageUrl) {
           this.selectedCustomer.imageUrl = Utility.getCustomerProfileLetters(this.selectedCustomer.name);
@@ -25,11 +25,11 @@ export class CustomerDetailsScreenComponent implements OnInit {
       });
       this.selectedCustomer = customer;
     });
-    this.ics.publish('breadcrumb', 'Customer Management > Customer Details');
+    this.ics.setBreadcrumb('Customer Management > Customer Details');
   }
 
   changeBreadcrumb(breadcrumb) {
     console.log(breadcrumb.tab)
-    this.ics.publish('breadcrumb', 'Customer Management > ' + breadcrumb.tab.textLabel);
+    this.ics.setBreadcrumb('Customer Management > ' + breadcrumb.tab.textLabel);
   }
 }

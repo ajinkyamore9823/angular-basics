@@ -41,7 +41,7 @@ export class CustomerSelectionScreenComponent implements OnInit, AfterViewInit {
     this.interCom.setSelectedModule('user-mgmt');
     this.interCom.setComponentState('user-mgmt-lib-sidebar', COMPONENT_STATE.HIDE);
     this.interCom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.HIDE);
-    this.interCom.publish('breadcrumb', '');
+    this.interCom.setBreadcrumb('');
     if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
       this.loggedUser = JSON.parse(this.localStorageService.getItem('userData'));
     }
@@ -69,12 +69,9 @@ export class CustomerSelectionScreenComponent implements OnInit, AfterViewInit {
   ngAfterViewInit() {
     const yes = this.route.snapshot.paramMap.get('initialWelcom')
     if (yes) {
-      this.interCom.publish("toaster", {
-        title: 'Welcome!',
-        description: `Welcome to the DMS Portal. Your account has been verified and
+      this.interCom.showToaster('Welcome!', `Welcome to the DMS Portal. Your account has been verified and
                       the authentication process has been completed. A world of
-                      Device Management experience awaits. So, let’s begin!`
-      });
+                      Device Management experience awaits. So, let’s begin!`, TOASTER_TYPES.SUCCESS);
     }
 
   }
@@ -103,7 +100,7 @@ export class CustomerSelectionScreenComponent implements OnInit, AfterViewInit {
   selectCustomer(customer: any) {
     this.userResourceService.getCustomersByIdUsingGET(customer.customerId).subscribe((d) => {
       this.interCom.setSelectedCustomer(d);
-      this.router.navigateByUrl(`/screens/user-mgmt/user-details/${customer.customerId}`);
+      this.router.navigateByUrl(`/screens/user-mgmt/user-details/${customer.customerId}?customerId=${customer.customerId}`,);
       this.interCom.setComponentState('user-mgmt-lib-sidebar', COMPONENT_STATE.SHOW);
     });
 

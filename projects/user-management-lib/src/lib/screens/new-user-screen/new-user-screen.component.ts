@@ -51,21 +51,11 @@ export class NewUserScreenComponent implements OnInit {
 
     if (!this.validate()) {
       console.log(this.newUserForm.hasError)
-      this.intercom.publish('toaster', {
-        title: 'Please fill missing details',
-        description: `Please fill information for ${this.missedFields.join(", ")} `,
-        type: TOASTER_TYPES.ERROR
-
-      })
+      this.intercom.showToaster('Please fill missing details', `Please fill information for ${this.missedFields.join(", ")} `, TOASTER_TYPES.ERROR)
       return;
     }
 
-    this.intercom.publish('toaster', {
-      title: 'Please wait',
-      description: `Creating new user !`,
-      type: TOASTER_TYPES.LOADING,
-      progressPercent: 30
-    })
+    this.intercom.showToaster('Please wait', `Creating new user !`, TOASTER_TYPES.LOADING, 30)
 
     if (this.isBusy) {
       return;
@@ -86,11 +76,7 @@ export class NewUserScreenComponent implements OnInit {
       console.log("new user data", r)
       this.patchCustomers(r['id'])
       this.patchRoles(r['id'])
-      this.intercom.publish('toaster', {
-        title: 'Success',
-        description: `User created successfully !`,
-        type: TOASTER_TYPES.SUCCESS
-      })
+      this.intercom.showToaster('Success', `User created successfully !`, TOASTER_TYPES.SUCCESS)
       this.isBusy = false
       setTimeout(() => {
         this.intercom.publish('updateUserList', null)
@@ -99,17 +85,13 @@ export class NewUserScreenComponent implements OnInit {
       }, 1000);
     }, (err) => {
       this.isBusy = false;
-      this.intercom.publish('toaster', {
-        title: err?.error?.status,
-        description: `User creation failed due to "${err?.error?.message}"`,
-        type: TOASTER_TYPES.ERROR
-      })
+      this.intercom.showToaster(err?.error?.status, `User creation failed due to "${err?.error?.message}"`, TOASTER_TYPES.ERROR)
       // console.log("err in creating customer",err)
     })
   }
 
   ngOnInit(): void {
-    this.intercom.publish('breadcrumb', 'New User');
+    this.intercom.setBreadcrumb('New User');
     this.intercom.setSelectedModule('user-mgmt');
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.DISABLED);
     this.newUserForm = new FormGroup({
@@ -167,12 +149,7 @@ export class NewUserScreenComponent implements OnInit {
   }
 
   patchCustomers(userId) {
-    this.intercom.publish('toaster', {
-      title: 'Please wait',
-      description: `Attaching customers...`,
-      type: TOASTER_TYPES.LOADING,
-      progressPercent: 60
-    })
+    this.intercom.showToaster('Please wait', `Attaching customers...`, TOASTER_TYPES.LOADING, 60)
     this.userResourceService.updateUserCustomerUsingPUT({
       customers: this.selectedCustomers.map(c => c.name)
     }, userId).subscribe((d) => {
@@ -181,12 +158,7 @@ export class NewUserScreenComponent implements OnInit {
   }
 
   patchRoles(userId) {
-    this.intercom.publish('toaster', {
-      title: 'Please wait',
-      description: `Attaching customers...`,
-      type: TOASTER_TYPES.LOADING,
-      progressPercent: 90
-    })
+    this.intercom.showToaster('Please wait', `Attaching customers...`, TOASTER_TYPES.LOADING, 90)
     this.userResourceService.updateUserRoleUsingPUT(userId, { roles: [this.selectedRoles].map(r => r.name) }).subscribe((d) => {
       console.log(d)
     })

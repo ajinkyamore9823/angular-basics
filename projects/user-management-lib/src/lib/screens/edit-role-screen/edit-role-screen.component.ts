@@ -41,6 +41,7 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
 
   selectedTab(e) {
     this.tab = e;
+    console.log(this.privilegesOptions[this.tab], this.tab)
   }
 
   createRole() {
@@ -89,7 +90,7 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
       this.newRoleForm = new FormGroup({
         selectedRoleInput: new FormControl(null)
       });
-      this.intercom.publish('breadcrumb', 'Roles Management > Edit Privileges');
+      this.intercom.setBreadcrumb('Roles Management > Edit Privileges');
       this.intercom.setSelectedModule('roles');
       this.processOnData(this.allRolesPrivilages.authorityGroups);
       this.roleSubscription = this.intercom.selectedRole.subscribe(
@@ -108,7 +109,7 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
           });
         },
         (error) => {
-         this.router.navigateByUrl('/screens/user-mgmt/role-privileges');
+          this.router.navigateByUrl('/screens/user-mgmt/role-privileges');
         }
       );
     });

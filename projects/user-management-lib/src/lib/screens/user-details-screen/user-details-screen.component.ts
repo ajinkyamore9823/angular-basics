@@ -27,13 +27,13 @@ export class UserDetailsScreenComponent implements OnInit {
     this.intercom.getISub('selectedUser').subscribe((user) => {
       this.selectedUser = user;
     });
-    this.intercom.publish('breadcrumb', 'User > Details');
+    this.intercom.setBreadcrumb('User > Details');
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
-    this.intercom.publish('breadcrumb', 'User Management > User Details');
+    this.intercom.setBreadcrumb('User Management > User Details');
 
   }
   changeBreadcrumb(breadcrumb: any) {
-    // this.intercom.publish('breadcrumb', 'User > ' + breadcrumb.tab.textLabel);
+    // this.intercom.setBreadcrumb( 'User > ' + breadcrumb.tab.textLabel);
   }
 
 }

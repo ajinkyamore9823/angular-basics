@@ -5,6 +5,8 @@ import { COMPONENT_STATE, TOASTER_TYPES } from '../kpit-component/models/all.enu
 import { MatDialog } from '@angular/material/dialog';
 import { PopupComponent } from '../popup/popup.component';
 import { RoleDTO } from 'api-lib';
+import { ActivatedRoute, Router } from '@angular/router';
+import { isArray } from 'util';
 
 
 @Injectable({
@@ -18,7 +20,7 @@ export class IntercomService {
 
   public selectedRole: BehaviorSubject<RoleDTO> = new BehaviorSubject<RoleDTO>({});
 
-  constructor(private localStorage: LocalStorageService, private dialog: MatDialog) {
+  constructor(private localStorage: LocalStorageService, private dialog: MatDialog, private router: Router, private route: ActivatedRoute) {
     this.toasterHook();
     this.retainState();
   }
@@ -30,13 +32,22 @@ export class IntercomService {
   resetModelState() {
     this.model = {};
   }
-  
-  publish(key, val) {
+
+  publish(key, val, queryParams?) {
     this.assertMap(key);
-    if (btoa(JSON.stringify(val)) !== btoa(JSON.stringify(this.model[key]))) {
+    if (key === "toaster" || btoa(JSON.stringify(val)) !== btoa(JSON.stringify(this.model[key]))) {
 
       this.intercom.get(key).next(val);
       this.model[key] = val;
+      if (queryParams) {
+        // this.router.navigate(
+        //   ['.'],
+        //   {
+        //     relativeTo: this.route,
+        //     queryParams: queryParams,
+        //     queryParamsHandling: 'merge', // remove to replace all query params by provided
+        //   });
+      }
     } else {
       console.warn("No change in", key)
     }
@@ -48,25 +59,36 @@ export class IntercomService {
     }
   }
 
+  setBreadcrumb(breadcrumbArr: string | string[]) {
+    if (isArray(breadcrumbArr)) {
+      breadcrumbArr = breadcrumbArr.join(' > ')
+    }
+    this.publish('breadcrumb', breadcrumbArr, null)
+  }
+
   setSelectedCustomer(customer) {
-    this.publish('selectedCustomer', customer);
+    if (!customer) { return; }
+    this.publish('selectedCustomer', customer, { customerId: customer.customerId });
   }
 
   setSelectedUser(user) {
-    this.publish('selectedUser', user);
+    this.publish('selectedUser', user, { userId: user.userId });
   }
 
   setSelectedRole(role) {
-    this.publish('selectedRole', role);
+    this.publish('selectedRole', role, { roleId: role.id });
   }
 
   setSelectedModule(module) {
-    this.publish('selectedModule', module);
+    this.publish('selectedModule', module, null);
   }
 
   getISub(key) {
     this.assertMap(key);
     return this.intercom.get(key);
+  }
+  showToaster(title, description, type, progressPercent?) {
+    this.publish('toaster', { title, description, type, progressPercent }, null)
   }
 
   private toasterHook() {
@@ -85,9 +107,9 @@ export class IntercomService {
   setComponentState(componentSelector: string, newState: COMPONENT_STATE) {
     this.componentState[componentSelector] = newState;
     this.persistState();
-    this.publish(componentSelector, newState);
+    this.publish(componentSelector, newState, null);
   }
-  
+
   subscribeComponentState(componentSelector: string) {
     return this.getISub(componentSelector);
   }

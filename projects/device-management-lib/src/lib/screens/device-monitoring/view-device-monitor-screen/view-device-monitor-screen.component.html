@@ -3,7 +3,7 @@
     <lib-device-monitoring-sidebar></lib-device-monitoring-sidebar>
   </div>
   <div class="main-wrapper p-4">
-    <span style="float: right; position: absolute; right: 50px;z-index: 500;">
+    <span (click)="fetchInfo()" style="float: right; position: absolute; right: 50px;z-index: 500;">
       <img src="assets/img/reset-icon.svg" alt="" srcset="">
     </span>
 
@@ -14,25 +14,25 @@
         <div class="row p-4 border-bottom">
           <div class="col-6 p-3 border-right ">
             <h5 class="mb-0">Device Name</h5>
-            <h1 class="mb-0">{{selectedDeviceDetails.title}}</h1>
+            <h1 class="mb-0">{{selectedDeviceDetails?.title}}</h1>
           </div>
           <div class="col-3 p-3 border-right">
             <h5 class="mb-0">Device Status</h5>
-            <h3 class="mb-0">{{selectedDeviceDetails.operationalStatus}}</h3>
+            <h3 class="mb-0">{{selectedDeviceDetails?.operationalStatus}}</h3>
           </div>
           <div class="col-3 p-3">
             <h5 class="mb-0">Fault Status</h5>
-            <h3 class="mb-0">{{selectedDeviceDetails.faultStatus}}</h3>
+            <h3 class="mb-0">{{selectedDeviceDetails?.faultStatus}}</h3>
           </div>
         </div>
         <div class="row p-4">
           <div class="col-6 p-3">
             <h5 class="mb-0">Serial Number</h5>
-            <h3 class="mb-0">{{selectedDeviceDetails.serialNo}}</h3>
+            <h3 class="mb-0">{{selectedDeviceDetails?.serialNo}}</h3>
           </div>
           <div class="col-6 p-3">
             <h5 class="mb-0">Logical ID</h5>
-            <h3 class="mb-0">{{selectedDeviceDetails.logicalDeviceId}}</h3>
+            <h3 class="mb-0">{{selectedDeviceDetails?.logicalDeviceId}}</h3>
           </div>
         </div>
       </div>
@@ -82,9 +82,6 @@
                 </div>
               </div>
               <div>
-                <button class="btn btn-primary" style="background-color: #2695DF;" (click)="sendCommand({})">VIEW
-                  HISTORY
-                </button>
                 <span class="p-2"></span>
                 <button class="btn btn-primary" style="background-color: #2695DF;">
                   SEND COMMAND
@@ -102,6 +99,9 @@
                     <h5 class="mb-0">{{ device.subTitle }}</h5>
                     <h2>{{ device.title }}</h2>
                     <h6>{{ device.createdOn }}</h6>
+                    <button class="btn btn-primary" style="background-color: #2695DF;" (click)="sendCommand({})">VIEW
+                      HISTORY
+                    </button>
                   </div>
                 </div>
                 <div class="p-3"></div>
@@ -163,7 +163,8 @@
                     src="../../../assets/img/writeback-component.svg" alt=""> SAVE</div>
               </div>
               <div class="map-container">
-                <div id="reported-properties" style="width: 100%; height: auto; padding-bottom: 10px;"></div>
+                <!-- <div id="reported-properties" style="width: 100%; height: auto; padding-bottom: 10px;"></div> -->
+                <lib-shared-json-editor [jsonObject]="nonUpdatedJson"></lib-shared-json-editor>
               </div>
             </div>
           </div>

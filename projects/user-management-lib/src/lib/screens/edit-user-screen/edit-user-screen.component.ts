@@ -30,7 +30,7 @@ export class EditUserScreenComponent implements OnInit {
     public errorHandlingService: ErrorHandlingService, private activatedRoute: ActivatedRoute) { }
 
   ngOnInit(): void {
-    this.intercom.publish('breadcrumb', 'User Management > Edit User');
+    this.intercom.setBreadcrumb('User Management > Edit User');
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.DISABLED);
 
     this.intercom.setSelectedModule('user-mgmt');
@@ -117,11 +117,7 @@ export class EditUserScreenComponent implements OnInit {
 
       this.patchCustomers(this.userModel.userId);
       this.patchRoles(this.userModel.userId);
-      this.intercom.publish('toaster', {
-        title: 'User updated',
-        description: 'User has been updated',
-        type: TOASTER_TYPES.SUCCESS
-      });
+      this.intercom.showToaster('User updated', 'User has been updated', TOASTER_TYPES.SUCCESS);
       setTimeout(() => {
         if (this.userModel) {
           this.userResourceService.getUserDetailsByIdUsingGET(this.userModel.userId).subscribe((userDetails: any) => {
@@ -134,11 +130,7 @@ export class EditUserScreenComponent implements OnInit {
 
       }, 1000);
     }, e => {
-      this.intercom.publish('toaster', {
-        title: 'Failed to update user.',
-        description: 'There is an error while updating user, please try again later.',
-        type: TOASTER_TYPES.ERROR
-      });
+      this.intercom.showToaster('Failed to update user.', 'There is an error while updating user, please try again later.', TOASTER_TYPES.ERROR);
     });
   }
   goBack() {

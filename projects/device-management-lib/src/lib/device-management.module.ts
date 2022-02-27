@@ -48,6 +48,8 @@ import { DeviceMonitoringSidebarComponent } from './device-monitoring-sidebar/de
 import { SharedTableComponent } from './components/shared/shared-table/shared-table.component';
 import { DeviceMonCmdHistComponent } from './screens/device-monitoring/device-mon-cmd-hist/device-mon-cmd-hist.component';
 import { DeviceMonEventHistComponent } from './screens/device-monitoring/device-mon-event-hist/device-mon-event-hist.component';
+import { SharedJsonEditorComponent } from './components/shared/shared-json-editor/shared-json-editor.component';
+import { JsonRowComponent } from './components/shared/shared-json-editor/json-row/json-row.component';
 
 
 @NgModule({
@@ -77,7 +79,9 @@ import { DeviceMonEventHistComponent } from './screens/device-monitoring/device-
      DeviceMonitoringSidebarComponent,
      SharedTableComponent,
      DeviceMonCmdHistComponent,
-     DeviceMonEventHistComponent
+     DeviceMonEventHistComponent,
+     SharedJsonEditorComponent,
+     JsonRowComponent
     ],
   imports: [
     NgxDatatableModule.forRoot({

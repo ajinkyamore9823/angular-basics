@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ErrorHandlingService, IntercomService } from 'common-lib';
+import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib';
 // import { IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
 import { DeviceTypeControllerService } from 'api-lib';
+import { Utility } from '../../../utility';
 
 @Component({
   selector: 'lib-new-device-screen',
@@ -13,7 +14,7 @@ import { DeviceTypeControllerService } from 'api-lib';
 export class NewDeviceScreenComponent implements OnInit {
 
   newDeviceForm: FormGroup;
-
+  missedFields: string[] = [];
   constructor(
     private intercom: IntercomService,
     public errorHandlingService: ErrorHandlingService,
@@ -21,6 +22,13 @@ export class NewDeviceScreenComponent implements OnInit {
     private deviceTypeController: DeviceTypeControllerService) { }
 
   saveDevice() {
+    if (!this.validate()) {
+      console.log(this.newDeviceForm.hasError)
+      this.intercom.showToaster('Please fill missing details', `Please fill information for ${this.missedFields.join(", ")} `, TOASTER_TYPES.ERROR)
+      return;
+    }
+
+    this.intercom.showToaster('Please wait', `Creating new device type !`, TOASTER_TYPES.LOADING, 30)
     if (this.getformControls()) {
       const newDeviceType = {
         deviceType: this.getformControls().deviceType.value,
@@ -33,12 +41,27 @@ export class NewDeviceScreenComponent implements OnInit {
           deviceTypeName: resp.deviceTypeName,
           initConfigStatus: resp.initConfigStatus
         };
+        this.intercom.showToaster('Device type created!', `Device Type is created successfully`, TOASTER_TYPES.SUCCESS)
         this.intercom.publish('selectedDevice', createdDeviceType);
         this.router.navigateByUrl('/screens/device-mgmt/device-type/' + resp.deviceTypeId);
       });
     }
   }
+  validate() {
+    this.missedFields = []
+    this.newDeviceForm.markAllAsTouched()
+    if (this.getVal("deviceTypeName").length === 0 || this.getVal("deviceType").length === 0) {
+      return false;
+    }
+    return true;
+  }
+  getVal(key) {
 
+    const v = this.newDeviceForm.get(key).value || ""
+    console.log(key, v)
+    if (v.length === 0) { this.missedFields.push(key) }
+    return v;
+  }
   ngOnInit(): void {
     this.newDeviceForm = new FormGroup({
       deviceTypeName: new FormControl(null,
@@ -46,7 +69,7 @@ export class NewDeviceScreenComponent implements OnInit {
       deviceType: new FormControl(null,
         [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
     });
-    this.intercom.publish('breadcrumb', 'Device Type Management > New Device Type');
+    this.intercom.setBreadcrumb('Device Type Management > New Device Type');
     this.intercom.setSelectedModule('device-mgmt');
   }
 

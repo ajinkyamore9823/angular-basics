@@ -69,6 +69,8 @@ import { SearchbarComponent } from './atoms/searchbar/searchbar.component';
 import { ListingContentAreaComponent } from './layouts/listing-content-area/listing-content-area.component';
 import { MainContentAreaComponent } from './layouts/main-content-area/main-content-area.component';
 import { TabsContentAreaComponent } from './layouts/tabs-content-area/tabs-content-area.component';
+import { GenericJsonEditorComponent } from './generics/generic-json-editor/generic-json-editor.component';
+import { GenericJsonEditorRowComponent } from './generics/generic-json-editor/generic-json-editor-row/generic-json-editor-row.component';
 
 @NgModule({
   declarations: [
@@ -128,7 +130,9 @@ import { TabsContentAreaComponent } from './layouts/tabs-content-area/tabs-conte
     SearchbarComponent,
     ListingContentAreaComponent,
     MainContentAreaComponent,
-    TabsContentAreaComponent
+    TabsContentAreaComponent,
+    GenericJsonEditorComponent,
+    GenericJsonEditorRowComponent
   ],
   imports: [
     ModalModule.forRoot(),
@@ -199,7 +203,9 @@ import { TabsContentAreaComponent } from './layouts/tabs-content-area/tabs-conte
     SearchbarComponent,
     ListingContentAreaComponent,
     MainContentAreaComponent,
-    TabsContentAreaComponent
+    TabsContentAreaComponent,
+    GenericJsonEditorComponent,
+    GenericJsonEditorRowComponent
   ],
   entryComponents: [
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,

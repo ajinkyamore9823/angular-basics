@@ -1,8 +1,11 @@
 import { Injectable } from '@angular/core';
 import * as JSZip from 'jszip';
 import * as X2JS from 'x2js';
-import * as CSVJSON  from 'csvjson-csv2json';
+import * as CSVJSON from 'csvjson-csv2json';
 import { Observable } from 'rxjs';
+import { IntercomService } from './intercom.service';
+import { TOASTER_TYPES } from '../models/all.enum';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -10,7 +13,7 @@ export class FileParserService {
 
   files: any[];
 
-  constructor() {}
+  constructor(private intercom: IntercomService) { }
 
   public parseFileData(inputFile: any[]): any {
     this.files = [];
@@ -64,6 +67,10 @@ export class FileParserService {
                     let parsedFileData = x2js.xml2js(fileData);
                     console.log("SW Manifest JSON : ", parsedFileData);
                     parsedFiles.push(parsedFileData);
+                    if (!parsedFileData || !parsedFileData[0] || !parsedFileData[0].OpSoftwareManifestCollection) {
+                      this.intercom.showToaster('Invalid file uploaded', 'please select valid zip file', TOASTER_TYPES.ERROR)
+                      return;
+                    }
                     observer.next(parsedFiles);
                   } catch {
                     observer.error("error parsing file");
@@ -72,6 +79,9 @@ export class FileParserService {
                 });
               }
             });
+            if (!parsedFiles.length) {
+              observer.next(null);
+            }
           });
         });
       }

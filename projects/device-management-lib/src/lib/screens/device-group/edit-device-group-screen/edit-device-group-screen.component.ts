@@ -33,7 +33,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
 
   displayedColumns: string[] = ['deviceId', 'logicalDeviceId', 'serialNo', 'connectionState', 'faultStatus', 'operationalStatus'];
   dataSource = new MatTableDataSource<any>();
-  selection = new SelectionModel <any> (true, []);
+  selection = new SelectionModel<any>(true, []);
   selectedCustomer;
   allComplete = false;
 
@@ -46,17 +46,17 @@ export class EditDeviceGroupScreenComponent implements OnInit {
 
   filterCriteria = {
     $and: [{
-        vehicle_mfr_name: {
-          $in: ['Ducati']
-        }
-      },
-      {
-        location: {
-          long: 0,
-          lat: 0,
-          radius: 0
-        }
+      vehicle_mfr_name: {
+        $in: ['Ducati']
       }
+    },
+    {
+      location: {
+        long: 0,
+        lat: 0,
+        radius: 0
+      }
+    }
     ]
   };
 
@@ -92,7 +92,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     private deviceTypeController: DeviceTypeControllerService,
     private deviceController: DeviceControllerService,
     private deviceGroupController: DeviceGroupControllerService,
-  ) {}
+  ) { }
 
   saveDevice() {
     if (this.getformControls()) {
@@ -129,7 +129,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
       deviceGroupDescription: new FormControl(null,
         [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(250), Validators.minLength(3)]),
     });
-    this.intercom.publish('breadcrumb', 'Device Type Management > Edit Device Group');
+    this.intercom.setBreadcrumb('Device Type Management > Edit Device Group');
     this.intercom.setSelectedModule('device-mgmt');
     this.intercom.getISub('selectedCustomer').subscribe(customer => {
       this.selectedCustomer = customer;
@@ -198,7 +198,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
       this.deviceGroupController.searchDevicesByFiterCriteriaUsingPOST({
         filterCriteria: JSON.stringify(filter_criteria)
       }).subscribe(resp => {
-        this.dataSource = new MatTableDataSource < any > (resp);
+        this.dataSource = new MatTableDataSource<any>(resp);
         this.getDevicessByGeofence();
       });
     } else {
@@ -460,7 +460,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     }
   }
 
-  onClear(isIdle ?: boolean) {
+  onClear(isIdle?: boolean) {
     // code to clear drawn shapes
     if (this.drawingManager) {
       // if (isIdle) {

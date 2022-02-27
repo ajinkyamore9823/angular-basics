@@ -17,6 +17,8 @@ export * from './lib/services/local-storage.service';
 export * from './lib/layout/layout.component';
 export * from './lib/generics/generic-list-sidebar/generic-list-sidebar.component';
 export * from './lib/generics/generic-collapsible-table/generic-collapsible-table.component'
+export * from './lib/generics/generic-json-editor/generic-json-editor.component'
+export * from './lib/generics/generic-json-editor/generic-json-editor-row/generic-json-editor-row.component'
 
 export * from './lib/kpit-component/data-table/data-table-config.service';
 export * from './lib/services/local-storage.service';

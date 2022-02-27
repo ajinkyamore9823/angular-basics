@@ -106,7 +106,7 @@ export class NewRoleScreenComponent implements OnInit {
         selectedRoleInput: new FormControl(null)
       });
       console.log(this.newRoleForm);
-      this.intercom.publish('breadcrumb', 'Roles Management > New Role');
+      this.intercom.setBreadcrumb('Roles Management > New Role');
       this.processOnData(this.allRolesPrivilages.authorityGroups);
     });
 
