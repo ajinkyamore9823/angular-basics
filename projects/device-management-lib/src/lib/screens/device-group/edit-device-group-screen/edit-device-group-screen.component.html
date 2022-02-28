@@ -1,27 +1,6 @@
-<div class="container-fluid" style="height: 100;">
-
-  <div style="float: right; position: absolute; right: 50px; margin-top: 1.5em;">
-    <div style="display: flex; align-items: flex-end;">
-      <div (click)="onCancel()" style="display: flex;align-items: center; cursor: pointer;z-index: 100;">
-        <div class="x-icon-wrapper">
-          <mat-icon>close</mat-icon>
-        </div>
-        <div class="p-1"></div>
-        <div style="font-family: 'Futura Medium';">CANCEL</div>
-      </div>
-      <div style="padding: 1em;"></div>
-      <div (click)="saveDevice()" style="display: flex;align-items: center; cursor: pointer;z-index: 100;">
-        <div class="user-icon-wrapper">
-          <img src="assets/img/DMS-logo.svg" alt="user-icon">
-        </div>
-        <div class="p-1"></div>
-        <div style="font-family: 'Futura Medium';">CREATE DEVICE GROUPS</div>
-      </div>
-    </div>
-  </div>
-
-  <mat-tab-group mat-align-tabs="start">
-    <mat-tab label="Edit Device Group">
+<base-layout title="Device Groups" breadcrumb="Device Groups > Edit Group">
+  <div class="container-fluid p-5">
+    <creation-content-area [contentOptions]="contentOptions">
       <form [formGroup]="newDeviceForm" (ngSubmit)="saveDevice()" style="max-width: 60%;flex: 1;margin: 0 auto;">
 
         <div style="padding: 20px 0;">
@@ -186,8 +165,8 @@
         </div>
       </ng-template>
 
-    </mat-tab>
-  </mat-tab-group>
+    </creation-content-area>
+  </div>
 
   <div style="margin: 80px;padding: 80px;"></div>
-</div>
+</base-layout>

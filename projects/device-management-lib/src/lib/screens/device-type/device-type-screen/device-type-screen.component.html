@@ -1,22 +1,12 @@
-<div class="row" style="height: 100%;width: 100%;">
-  <div class="col-3">
-    <lib-device-list-sidebar></lib-device-list-sidebar>
-  </div>
+<listing-content-area [listOptions]="listOptions" title="Device Type Management" breadcrumb="Device Type Management > Device Type Details">
+  <tabs-content-area [mainContentOptions]="mainContentOptions">
 
-  <div class="col-9">
-    <div class="mt-4">
-
-      <div class="row" style="margin: 0;border-bottom: 1px solid #7B7B7B;">
-        <div class="col-md-2 snakebar-lable">
-          Device Type Details
-          <div class="snake-bar"></div>
-        </div>
-      </div>
+    <div class="py-3">
 
       <div>
         <div class="display-device-type-name">
-          {{device?.deviceTypeName}}
-          <span style="margin-left: 20px;">{{device?.deviceType}}</span>
+          {{selectedDevice?.deviceTypeName}}
+          <span style="margin-left: 20px;">{{selectedDevice?.deviceType}}</span>
         </div>
 
         <div
@@ -54,7 +44,7 @@
 
     </div>
 
-    <div *ngIf="!data;else onData"
+    <div *ngIf="data.length == 0;else onData"
       style="background-color: #252F38; padding: 2em 4em;margin: 3em 0;border-radius: 8px;box-shadow: 0 1px 4px 0 rgba(0,0,0,0.2);">
       <div style="display: flex;">
         <div style="flex: 5;">
@@ -92,5 +82,5 @@
 
     </ng-template>
 
-  </div>
-</div>
+  </tabs-content-area>
+</listing-content-area>

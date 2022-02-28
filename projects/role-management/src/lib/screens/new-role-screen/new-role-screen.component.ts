@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { AccountResourceService, AuthorityGroupDTO, CreateRoleDTO, RoleDTO, UserResourceService } from 'api-lib';
 import { ErrorHandlingService, IntercomService } from 'common-lib';
 import * as _ from 'lodash';
+import { RolesSelectionPopupComponent } from '../../components/roles-selection-popup/roles-selection-popup.component';
 
 @Component({
   selector: 'lib-new-role-screen',
@@ -17,21 +18,20 @@ export class NewRoleScreenComponent implements OnInit {
   public newRoleForm: FormGroup;
   public newRoleError = false;
 
-  // UserResourceService.getAllRolesUsingGET
-  // public roles = [{
-  //   name: 'dms-admin',
-  //   displayName: 'DMS Admin',
-  //   description: 'DMS Admin with all authorities'
-  // }];
-
-  roles: RoleDTO | any;
+  roles: RoleDTO[] | any;
 
   public privilegesOptions: any = {};
-
   public rolesPrivilages: any = {};
-
   // AccountResourceService.getAuthorityGroupsUsingGET
   allRolesPrivilages: AuthorityGroupDTO | any;
+
+  contentOptions = {
+    createBtn: 'Create Role',
+    cancleBtn: 'Cancle',
+    tab: ['New Role'],
+    onCreateClicked: this.createRole.bind(this),
+    onCancleClicked: this.cancleClicked.bind(this)
+  };
 
   constructor(
     private intercom: IntercomService,
@@ -45,6 +45,10 @@ export class NewRoleScreenComponent implements OnInit {
     this.tab = e;
   }
 
+  cancleClicked() {
+    this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
+  }
+
   createRole() {
     console.log('object');
     let acceptedAuthorities = [];
@@ -53,7 +57,6 @@ export class NewRoleScreenComponent implements OnInit {
       privilegeGroup.filter((privilege: any) => privilege.enabled).forEach(privilege => {
         l.push(privilege.authorityName);
       });
-
       acceptedAuthorities = acceptedAuthorities.concat(l);
     });
 
@@ -65,12 +68,11 @@ export class NewRoleScreenComponent implements OnInit {
       name: this.newRoleForm.value.roleInput
     };
     if (this.newRoleForm.value.roleInput !== null && this.newRoleForm.errors == null) {
-      // Call you API here only
       console.log('New role being saved', newRole);
       this.accountService.createNewRoleUsingPOST(newRole).subscribe(
         (resp) => {
           console.log('New Role Created successfully', resp);
-          this.router.navigateByUrl('/screens/user-mgmt/role-privileges');
+          this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
           return resp;
         },
         (err) => {
@@ -82,26 +84,20 @@ export class NewRoleScreenComponent implements OnInit {
   }
 
   ngOnInit(): void {
-
     this.userService.getAllRolesUsingGET().subscribe((userRoles) => {
-      console.log('User roles fetched..', userRoles);
       this.roles = userRoles;
     });
 
-
-
+    this.newRoleForm = new FormGroup({
+      roleInput: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
+      selectedRoleInput: new FormControl(null)
+    });
 
     // assigning default all master role privileages
     this.intercom.setSelectedModule('role-mgmt');
     this.accountService.getAuthorityGroupsUsingGET().subscribe((masterRoles) => {
-      console.log('master roles fetched..', masterRoles);
       this.allRolesPrivilages = masterRoles;
       this.rolesPrivilages = this.allRolesPrivilages;
-      this.newRoleForm = new FormGroup({
-        roleInput: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
-        selectedRoleInput: new FormControl(null)
-      });
-      console.log(this.newRoleForm);
       this.intercom.publish('breadcrumb', 'Roles Management > New Role');
       this.processOnData(this.allRolesPrivilages.authorityGroups);
     });
@@ -114,33 +110,27 @@ export class NewRoleScreenComponent implements OnInit {
       this.tabs.push(roleGroup.name);
       this.privilegesOptions[roleGroup.name] = roleGroup.authorities;
     });
+    this.tab = this.tabs[0];
   }
 
   onRolesClicked() {
-    // const dialogRef = this.dialog.open(RolesSelectionPopupComponent, {
-    //   data: {
-    //     roles: this.roles
-    //   }
-    // });
-    // dialogRef.afterClosed().subscribe(selected => {
-    //   console.log('The dialog was closed', selected);
-    //   if (selected) {
-    //     this.newRoleForm.get('selectedRoleInput').setValue(selected.name);
-    //     // call an api here according to role selected (selected.name e.g : dms-admin)
-    //     this.userService.authorityGroupsByRoleUsingGET(selected.name).subscribe((userAuthorityGroups) => {
-    //       console.log('Values fetched..', userAuthorityGroups);
-    //       // this.rolesPrivilages = userAuthorityGroups;
-    //       const l = {};
-    //       userAuthorityGroups.authorities.forEach(roleGroup => {
-    //         if (roleGroup.authorities) { l[roleGroup.name] = roleGroup.authorities; }
-    //       });
-    //       this.privilegesOptions = _.merge(this.privilegesOptions, l)
-    //       // this.processOnData(this.rolesPrivilages.authorities);
-    //     });
-    //     // this.rolesPrivilages = this.privilegesByDMSRole;
-    //     // call an api here according to role selected
-    //   }
-    // });
+    const dialogRef = this.dialog.open(RolesSelectionPopupComponent, {
+      data: {
+        roles: this.roles
+      }
+    });
+    dialogRef.afterClosed().subscribe(selected => {
+      if (selected) {
+        this.newRoleForm.get('selectedRoleInput').setValue(selected.name);
+        this.userService.authorityGroupsByRoleUsingGET(selected.name).subscribe((userAuthorityGroups) => {
+          const l = {};
+          userAuthorityGroups.authorities.forEach(roleGroup => {
+            if (roleGroup.authorities) { l[roleGroup.name] = roleGroup.authorities; }
+          });
+          this.privilegesOptions = _.merge(this.privilegesOptions, l);
+        });
+      }
+    });
   }
 
 }

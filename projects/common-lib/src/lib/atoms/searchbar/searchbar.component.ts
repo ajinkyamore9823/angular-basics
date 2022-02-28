@@ -6,7 +6,8 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
   styleUrls: ['./searchbar.component.scss']
 })
 export class SearchbarComponent implements OnInit {
-  @Input() content: Array<any> ;
+  @Input() content: Array<any>;
+  @Input() searchLabels: Array<any> ;
   @Input() searchModel: string;
   @Input() filterDataKeys: Array<string>;
 
@@ -17,11 +18,20 @@ export class SearchbarComponent implements OnInit {
   constructor() {}
 
   ngOnInit(): void {
-    this.filterDataKeys = Object.keys(this.content[0]);
+    if (this.searchLabels.length == 0){
+      this.filterDataKeys = Object.keys(this.content[0]);
+    } else {
+      this.filterDataKeys = this.searchLabels;
+    }
   }
 
 
   updateSearchModel(text: string) {
+    if (this.searchLabels.length === 0){
+      this.filterDataKeys = Object.keys(this.content[0]);
+    } else {
+      this.filterDataKeys = this.searchLabels;
+    }
     text = text.toLowerCase();
     if (text) {
       this.filteredContents = this.content.filter(user => {

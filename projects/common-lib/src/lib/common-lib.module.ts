@@ -67,7 +67,6 @@ import { ButtonComponent } from './atoms/button/button.component';
 import { ListingSidebarComponent } from './listing-sidebar/listing-sidebar.component';
 import { SearchbarComponent } from './atoms/searchbar/searchbar.component';
 import { ListingContentAreaComponent } from './layouts/listing-content-area/listing-content-area.component';
-import { MainContentAreaComponent } from './layouts/main-content-area/main-content-area.component';
 import { TabsContentAreaComponent } from './layouts/tabs-content-area/tabs-content-area.component';
 import { GenericJsonEditorComponent } from './generics/generic-json-editor/generic-json-editor.component';
 import { GenericJsonEditorRowComponent } from './generics/generic-json-editor/generic-json-editor-row/generic-json-editor-row.component';
@@ -129,7 +128,6 @@ import { GenericJsonEditorRowComponent } from './generics/generic-json-editor/ge
     ListingSidebarComponent,
     SearchbarComponent,
     ListingContentAreaComponent,
-    MainContentAreaComponent,
     TabsContentAreaComponent,
     GenericJsonEditorComponent,
     GenericJsonEditorRowComponent
@@ -202,7 +200,6 @@ import { GenericJsonEditorRowComponent } from './generics/generic-json-editor/ge
     ListingSidebarComponent,
     SearchbarComponent,
     ListingContentAreaComponent,
-    MainContentAreaComponent,
     TabsContentAreaComponent,
     GenericJsonEditorComponent,
     GenericJsonEditorRowComponent
@@ -214,7 +211,7 @@ import { GenericJsonEditorRowComponent } from './generics/generic-json-editor/ge
     DropdownComponent, PaginationComponent, TabsComponent, PaginationComponent,
     BaseLayoutComponent, CreationContentAreaComponent, ButtonComponent,
     ListingSidebarComponent, SearchbarComponent, ListingContentAreaComponent,
-    MainContentAreaComponent, TabsContentAreaComponent
+    TabsContentAreaComponent
   ],
   providers: [
     BsModalRef,

@@ -12,23 +12,36 @@ import { Utility } from '../../../utility';
   styleUrls: ['./new-device-screen.component.scss']
 })
 export class NewDeviceScreenComponent implements OnInit {
-
-  newDeviceForm: FormGroup;
-  missedFields: string[] = [];
   constructor(
     private intercom: IntercomService,
     public errorHandlingService: ErrorHandlingService,
     private router: Router,
     private deviceTypeController: DeviceTypeControllerService) { }
+  contentOptions = {
+    createBtn: 'Create New Device Type',
+    cancleBtn: 'Cancle',
+    tab: ['New Device Type'],
+    onCreateClicked: this.createNewDeviceType.bind(this),
+    onCancleClicked: this.cancleClicked.bind(this)
+  };
+
+  newDeviceForm: FormGroup;
+  missedFields: string[] = [];
+  cancleClicked() {
+    this.router.navigateByUrl('/screens/device-mgmt/device-type');
+  }
+  createNewDeviceType() {
+    this.saveDevice();
+  }
 
   saveDevice() {
     if (!this.validate()) {
-      console.log(this.newDeviceForm.hasError)
-      this.intercom.showToaster('Please fill missing details', `Please fill information for ${this.missedFields.join(", ")} `, TOASTER_TYPES.ERROR)
+      console.log(this.newDeviceForm.hasError);
+      this.intercom.showToaster('Please fill missing details', `Please fill information for ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
       return;
     }
 
-    this.intercom.showToaster('Please wait', `Creating new device type !`, TOASTER_TYPES.LOADING, 30)
+    this.intercom.showToaster('Please wait', `Creating new device type !`, TOASTER_TYPES.LOADING, 30);
     if (this.getformControls()) {
       const newDeviceType = {
         deviceType: this.getformControls().deviceType.value,
@@ -41,25 +54,25 @@ export class NewDeviceScreenComponent implements OnInit {
           deviceTypeName: resp.deviceTypeName,
           initConfigStatus: resp.initConfigStatus
         };
-        this.intercom.showToaster('Device type created!', `Device Type is created successfully`, TOASTER_TYPES.SUCCESS)
+        this.intercom.showToaster('Device type created!', `Device Type is created successfully`, TOASTER_TYPES.SUCCESS);
         this.intercom.publish('selectedDevice', createdDeviceType);
         this.router.navigateByUrl('/screens/device-mgmt/device-type/' + resp.deviceTypeId);
       });
     }
   }
   validate() {
-    this.missedFields = []
-    this.newDeviceForm.markAllAsTouched()
-    if (this.getVal("deviceTypeName").length === 0 || this.getVal("deviceType").length === 0) {
+    this.missedFields = [];
+    this.newDeviceForm.markAllAsTouched();
+    if (this.getVal('deviceTypeName').length === 0 || this.getVal('deviceType').length === 0) {
       return false;
     }
     return true;
   }
   getVal(key) {
 
-    const v = this.newDeviceForm.get(key).value || ""
-    console.log(key, v)
-    if (v.length === 0) { this.missedFields.push(key) }
+    const v = this.newDeviceForm.get(key).value || '';
+    console.log(key, v);
+    if (v.length === 0) { this.missedFields.push(key); }
     return v;
   }
   ngOnInit(): void {

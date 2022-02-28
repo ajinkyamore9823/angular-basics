@@ -1,9 +1,9 @@
 <div class="listing-sidebar-wrapper">
-  <searchbar [content]="content" [(searchModel)]="searchModel" (afterSearch)="afterSearch($event)"
+  <searchbar [content]="content" [searchLabels]="listOptions.sortKeys" [(searchModel)]="searchModel" (afterSearch)="afterSearch($event)"
     style="display: inline-block;padding: 5%;padding-bottom: 30px;width: 100%;"></searchbar>
 
   <div class="sort-wrapper">
-    <div class="sort-key" *ngFor="let key of listOptions.sortKeys;let i=index;" (click)='sort(i)'>
+    <div class="sort-key" *ngFor="let key of listOptions.sortLabels;let i=index;" (click)='sort(i)'>
       <div>{{ key }} </div>
       <div *ngIf="sortIndex == i"
         style="display: flex; align-items: center; justify-content: center; margin-left: 5px;">
@@ -23,7 +23,7 @@
         </ng-container>
         <span [ngClass]="selectedItem === item ? 'active-txt' : 'other-txt'">{{ item[listOptions.sortKeys[0]] }}</span>
       </span>
-      <span style="font-size: 14px;">{{ item[listOptions.sortKeys[1]] }}</span>
+      <span *ngIf="item[listOptions.sortKeys[1]]" style="font-size: 14px;">{{ item[listOptions.sortKeys[1]] }}</span>
     </div>
     <div *ngIf="content?.length === 0">
       No Entries Found with Text <br /> <b>{{ searchModel }}</b>

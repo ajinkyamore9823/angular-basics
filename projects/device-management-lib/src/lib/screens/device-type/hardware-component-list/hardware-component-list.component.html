@@ -1,29 +1,8 @@
-<div class="container-fluid">
-  <form class="needs-validation">
+<base-layout title="Device Type Management" breadcrumb="Device Type Management > Hardware Component List">
+  <div class="container-fluid p-5">
+    <creation-content-area [contentOptions]="contentOptions">
+      <form class="needs-validation">
 
-    <div style="float: right; position: absolute; right: 50px; margin-top: 1.5em;">
-      <div style="display: flex; align-items: flex-end;">
-        <div style="display: flex;align-items: center;z-index: 1000;"
-          [routerLink]="'/screens/device-mgmt/device-type'">
-          <div class="x-icon-wrapper">
-            <mat-icon>close</mat-icon>
-          </div>
-          <div class="p-1"></div>
-          <div style="font-family: 'Futura Medium';">CANCEL</div>
-        </div>
-        <div style="padding: 1em;"></div>
-        <div (click)="uploadHWFile();" style="display: flex;align-items: center;z-index: 1000;">
-          <div class="user-icon-wrapper" style="color: #202E38;">
-            <mat-icon>done</mat-icon>
-          </div>
-          <div class="p-1"></div>
-          <div style="font-family: 'Futura Medium';">SAVE</div>
-        </div>
-      </div>
-    </div>
-
-    <mat-tab-group mat-align-tabs="start">
-      <mat-tab label="Hardware Component List">
         <div class="ribbon-wrapper" style="background-color: rgba(97,151,187,0.5); padding: 0;">
           <div style="display: flex;">
             <span class="p-3" style="border-right: 1px solid #979797;padding-right: 8em !important;">
@@ -75,9 +54,8 @@
 
         </ng-template>
 
-      </mat-tab>
-    </mat-tab-group>
-  </form>
-
+      </form>
+    </creation-content-area>
+  </div>
   <div class="m-3 p-3"></div>
-</div>
+</base-layout>

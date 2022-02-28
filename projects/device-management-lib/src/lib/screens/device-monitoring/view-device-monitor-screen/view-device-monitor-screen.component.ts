@@ -4,6 +4,7 @@ import { DeviceControllerService, DeviceGroupControllerService, DeviceTypeContro
 import { IntercomService } from 'common-lib';
 import { SearchService, WeatherService } from 'ng-azure-maps';
 import * as JSONEditor from 'jsoneditor';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'lib-view-device-monitor-screen',
@@ -11,6 +12,34 @@ import * as JSONEditor from 'jsoneditor';
   styleUrls: ['./view-device-monitor-screen.component.scss']
 })
 export class ViewDeviceMonitorScreenComponent implements OnInit {
+  constructor(
+    private dialog: MatDialog,
+    private deviceTypeController: DeviceTypeControllerService,
+    private intercom: IntercomService,
+    private searchService: SearchService,
+    private weatherService: WeatherService,
+    private deviceController: DeviceControllerService,
+    private deviceGroupControllerService: DeviceGroupControllerService,
+    private route: ActivatedRoute
+  ) {
+    this.updateDeviceList('');
+  }
+  listOptions = {
+    sortKeys: ['title', 'serialNo'],
+    sortLabels: ['Device Name', 'Serial Number'],
+    list: [{}],
+    onSelectItem: this.onSelectItem.bind(this)
+  };
+
+  mainContentOptions = {
+    createBtn: false,
+    cancleBtn: false,
+    tabs: ['Status', 'Device Properties', 'Device Configuration', 'Configuration Tables'],
+    onCreateClicked: this.onCreateClicked.bind(this),
+    onEditClicked: this.onEditClicked.bind(this),
+    afterTabSelected: this.afterTabSelected.bind(this),
+  };
+
   activeSlide: string;
   tabs: string[] = ['Status', 'Device Properties', 'Device Configuration', 'Configuration Tables'];
 
@@ -30,33 +59,55 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   propertiesEditor: any;
   commandList: any = [];
   nonUpdatedJson: any;
-  constructor(
-    private dialog: MatDialog,
-    private deviceTypeController: DeviceTypeControllerService,
-    private intercom: IntercomService,
-    private searchService: SearchService,
-    private weatherService: WeatherService,
-    private deviceController: DeviceControllerService,
-    private deviceGroupControllerService: DeviceGroupControllerService
-  ) {
-    this.updateDeviceList('');
+  deviceMonitoringListData;
+
+  onSelectItem(item) {
+    this.selectSidebarItem(item);
+  }
+
+  onEditClicked() {
+
+  }
+
+  onCreateClicked() {
+
   }
 
   ngOnInit(): void {
     this.activeSlide = this.tabs[0];
     this.intercom.getISub('selectedDevice').subscribe(device => {
-      console.log('selected device is ', device);
       this.selectedDevice = device;
-      this.fetchInfo()
+      this.fetchInfo();
+    });
+    this.deviceController.getDeviceListUsingGET().subscribe((resp: any) => {
+      this.deviceMonitoringListData = resp;
+      this.listOptions = { ...this.listOptions, list: resp };
+      this.selectSidebarItem(this.deviceMonitoringListData[0]);
+      this.route.queryParams.subscribe(d => {
+        const active = this.deviceMonitoringListData.find(a => a.deviceId == d.deviceId);
+        this.selectSidebarItem(active);
+      });
     });
   }
+
+  // method overridding
+  selectSidebarItem(device) {
+    if (!device) { return; }
+    if (device.deviceTypeId) {
+      this.deviceTypeController.getDeviceTypeByIdUsingGET(device.deviceTypeId)
+        .subscribe((resp) => {
+          this.intercom.publish('selectedDevice', resp);
+        });
+    } else {
+      this.intercom.publish('selectedDevice', device);
+    }
+  }
+
   fetchInfo() {
-    const device = this.selectedDevice
+    const device = this.selectedDevice;
     if (!device) { return; }
     this.deviceController.getDeviceByIdUsingGET(device.deviceId).subscribe(resp => {
-      console.log('Response from API is ', resp);
       this.selectedDeviceDetails = resp;
-      console.log('data source ', this.selectedDeviceDetails);
       this.commandList = [
         {
           subTitle: 'Opreational State',
@@ -88,20 +139,19 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
     this.deviceController.getAllDeviceTwinReportedPropertiesUsingGET(device.deviceId).subscribe(reportedData => {
       this.nonUpdatedJson = reportedData[0].value;
-      console.log("this.nonUpdatedJson", this.nonUpdatedJson)
       setTimeout(() => {
         this.initJSONEditor();
       }, 1500);
     }, e => {
-      this.nonUpdatedJson = { error: 'Missing properties' }
-      console.warn('Not able to get reported properties')
-    })
+      this.nonUpdatedJson = { error: 'Missing properties' };
+      console.warn('Not able to get reported properties');
+    });
   }
   afterTabSelected(tab: string) {
     this.activeSlide = tab;
     if ('Device Properties' === this.activeSlide) {
       setTimeout(() => {
-        this.initJSONEditor()
+        this.initJSONEditor();
       }, 1000);
     }
   }
@@ -112,11 +162,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   generateDataforJsonEditor(data: any) {
     if (Array.isArray(data) && data.length > 0) {
-      let resultingJson = {};
+      const resultingJson = {};
       data.forEach(element => {
-        resultingJson[element.propertyName] = {}
-        resultingJson[element.propertyName]['reported'] = element.value;
-        resultingJson[element.propertyName]['desired'] = element.value;
+        resultingJson[element.propertyName] = {};
+        resultingJson[element.propertyName].reported = element.value;
+        resultingJson[element.propertyName].desired = element.value;
       });
 
       return resultingJson;
@@ -126,20 +176,20 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   }
 
   updateDesiredProperties() {
-    let updatedPropsJson = this.propertiesEditor.get();
+    const updatedPropsJson = this.propertiesEditor.get();
     if (updatedPropsJson != null) {
-      let keys = Object.keys(updatedPropsJson);
+      const keys = Object.keys(updatedPropsJson);
       keys.forEach(key => {
-        if (updatedPropsJson[key]['desired'] != null) {
-          const d = updatedPropsJson[key]['desired'];
+        if (updatedPropsJson[key].desired != null) {
+          const d = updatedPropsJson[key].desired;
           this.deviceController.updateDeviceTwinPropertiesUsingPOST(d as any, this.selectedDevice.deviceId, key).subscribe((x) => {
-            alert("Updatd Device Twin Desired Properties.")
-          })
+            alert('Updatd Device Twin Desired Properties.');
+          });
           // this.httpClient.post<any>("https://dms-dev-api.azurefd.net/services/device-management/api/v1/device/" + this.selectedDeviceId + "/desired/" + key, { propertyName: key, value: updatedPropsJson[key]['desired'] }).subscribe(data => {
           //   alert("Updatd Device Twin Desired Properties.")
           // });
         }
-      })
+      });
     }
   }
   afterPageSelected(page: any) {
@@ -165,7 +215,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   initJSONEditor() {
     this.propertiesContainer = document.getElementById('reported-properties');
-    //const desiredContainer = document.getElementById('desired-properties');
+    // const desiredContainer = document.getElementById('desired-properties');
     if (!this.propertiesContainer) {
       return;
     }
@@ -189,11 +239,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
       this.propertiesEditor.set(this.nonUpdatedJson || initialJson);
     }
-    //const desiredEditor = new JSONEditor(desiredContainer, options);
+    // const desiredEditor = new JSONEditor(desiredContainer, options);
     // set json
-    //desiredEditor.set(initialJson)
+    // desiredEditor.set(initialJson)
     // get json
-    //const latestdesired = desiredEditor.get();
+    // const latestdesired = desiredEditor.get();
   }
 
   sendCommand(element: any) {

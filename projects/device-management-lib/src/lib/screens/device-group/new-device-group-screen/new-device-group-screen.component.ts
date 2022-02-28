@@ -19,6 +19,24 @@ const ELEMENT_DATA: any[] = [];
   styleUrls: ['./new-device-group-screen.component.scss']
 })
 export class NewDeviceGroupScreenComponent implements OnInit {
+
+  constructor(
+    private intercom: IntercomService,
+    public errorHandlingService: ErrorHandlingService,
+    private router: Router,
+    private deviceTypeController: DeviceTypeControllerService,
+    private deviceController: DeviceControllerService,
+    private deviceGroupController: DeviceGroupControllerService,
+  ) { }
+
+  contentOptions = {
+    createBtn: 'Create New Group',
+    cancleBtn: 'Cancle',
+    tab: ['New Group'],
+    onCreateClicked: this.createNewGroup.bind(this),
+    onCancleClicked: this.cancleClicked.bind(this)
+  };
+
   newDeviceForm: FormGroup;
 
   searchModel: string;
@@ -68,6 +86,15 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   isLoading = false;
   page = new Page();
   rows = [];
+
+  createNewGroup() {
+    
+  }
+
+  cancleClicked() {
+    this.router.navigateByUrl('/screens/device-mgmt/view-device-group');
+  }
+
   updateAllComplete() {
     this.allComplete = this.dataSource.data != null && this.dataSource.data.every(t => t.completed);
   }
@@ -87,21 +114,12 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     this.dataSource.data.forEach(t => (t.completed = completed));
   }
 
-  constructor(
-    private intercom: IntercomService,
-    public errorHandlingService: ErrorHandlingService,
-    private router: Router,
-    private deviceTypeController: DeviceTypeControllerService,
-    private deviceController: DeviceControllerService,
-    private deviceGroupController: DeviceGroupControllerService,
-  ) { }
-
   saveDevice() {
     if (this.getformControls()) {
       let params: DeviceGroupDTO | any;
-      const logicalDeviceIds = (this.dataSource.data.filter(device => device.completed === true)).map(device => device['logicalDeviceId']);
+      const logicalDeviceIds = (this.dataSource.data.filter(device => device.completed === true)).map(device => device.logicalDeviceId);
       params = {
-        customerId: 2,
+        customerId: this.selectedCustomer.customerId,
         description: this.getformControls().deviceGroupDescription.value,
         deviceTypeId: parseInt(this.deviceType.deviceTypeId, 0),
         devices: [...logicalDeviceIds],
@@ -109,16 +127,15 @@ export class NewDeviceGroupScreenComponent implements OnInit {
         searchCriteria: {
           hardwareId: this.harwareComponent.hardwareId,
           hardwarePosition: this.harwarePosition.hardwarePosition,
-          customerId: 2,
+          customerId: this.selectedCustomer.customerId,
           deviceTypeId: this.deviceType.deviceTypeId
         }
       };
       this.deviceGroupController.createDeviceGroupUsingPOST(params).subscribe((resp) => {
         console.log('RES: ', resp);
+        this.intercom.selectedDeviceGroup.next(resp);
         this.intercom.publish('selectedDeviceGroup', resp);
         this.onCancel();
-        // this.intercom.publish('selectedDevice', createdDeviceType);
-        // this.router.navigateByUrl('/screens/device-mgmt/device-type/' + resp.deviceTypeId);
       });
     }
   }
@@ -136,6 +153,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     this.intercom.setBreadcrumb('Device Type Management > New Device Group');
     this.intercom.setSelectedModule('device-mgmt');
     this.intercom.getISub('selectedCustomer').subscribe(customer => {
+      console.log(customer);
       this.selectedCustomer = customer;
     });
   }
@@ -206,7 +224,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
       const hardwareId = this.harwareComponent.hardwareId;
       const hardwarePosition = this.harwarePosition.hardwarePosition;
       this.deviceController.getDeviceDetailsBySearchCriteriaUsingPOST({
-        customerId: 2,
+        customerId: this.selectedCustomer.customerId,
         deviceTypeId: this.deviceType.deviceTypeId,
         ...{ hardwareId },
         ...{ hardwarePosition }
@@ -351,13 +369,13 @@ export class NewDeviceGroupScreenComponent implements OnInit {
         let iconName = '';
         // if(f>no>nc>healty)
         if (device.faultStatus != 'No Fault') {
-          iconName = 'orange-vehicle-icon'
+          iconName = 'orange-vehicle-icon';
         } else if (device.operationalStatus != 'In Operation') {
-          iconName = 'red-vehicle-icon'
+          iconName = 'red-vehicle-icon';
         } else if (device.connectionState == 'Disconnected') {
-          iconName = 'grey-vehicle-icon'
+          iconName = 'grey-vehicle-icon';
         } else {
-          iconName = 'green-vehicle-icon'
+          iconName = 'green-vehicle-icon';
         }
         const point = new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Point([longitude, latitude]), {
           id: device.deviceId,

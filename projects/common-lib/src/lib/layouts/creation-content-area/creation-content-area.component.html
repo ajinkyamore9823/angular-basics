@@ -1,11 +1,11 @@
 <div style="position: relative;">
 
   <div style="position: absolute;right: 0;z-index: 10000;">
-    <app-button color="secondary" (click)="onCancleClicked()">{{ cancleBtn }}</app-button>
-    <app-button style="margin-left: 10px;" (click)="onCreateClicked()">{{ createBtn }}</app-button>
+    <app-button color="secondary" (click)="onCancleClicked()">{{ contentOptions.cancleBtn }}</app-button>
+    <app-button style="margin-left: 10px;" (click)="onCreateClicked()">{{ contentOptions.createBtn }}</app-button>
   </div>
 
-  <tabs [tabs]='tabs' style="display: block;margin: 0 10px;" (afterTabSelected)="afterTabSelected()"></tabs>
+  <tabs [tabs]='[contentOptions.tab]' style="display: block;margin: 0 10px;"></tabs>
   <div class="creation-content-wrapper">
     <ng-content></ng-content>
   </div>

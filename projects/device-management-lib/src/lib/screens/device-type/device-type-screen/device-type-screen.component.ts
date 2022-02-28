@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { DeviceTypeControllerService } from 'api-lib';
 import * as JSONEditor from 'jsoneditor';
 import { IntercomService } from 'common-lib';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'lib-device-type-screen',
@@ -10,34 +11,86 @@ import { IntercomService } from 'common-lib';
 })
 export class DeviceTypeScreenComponent implements OnInit {
 
+
   constructor(
     private intercom: IntercomService,
     private deviceTypeController: DeviceTypeControllerService,
-    private inService: IntercomService,
+    private router: Router,
   ) { }
+
+  listOptions = {
+    sortKeys: ['deviceTypeName', 'deviceTypeId'],
+    sortLabels: ['Device Type Name', 'Device Type Id'],
+    list: [{}],
+    onSelectItem: this.onSelectItem.bind(this)
+  };
+
+  mainContentOptions = {
+    createBtn: 'New Device Type',
+    cancleBtn: false,
+    tabs: ['Device Type Details'],
+    onCreateClicked: this.onCreateClicked.bind(this),
+    onEditClicked: this.onEditClicked.bind(this),
+    afterTabSelected: this.afterTabSelected.bind(this),
+  };
 
   componentSelected = 'software-component';
   device: any;
   fileUploadMessage: string;
   fileUploadLink = '/screens/device-mgmt/software-component-list';
   componentFileUploadMessage: string;
-  data = null;
+  data = [];
   displayedColumns: string[] = null;
   WBColumns = ['Target Type', 'Command', 'Description', 'Parameter Count'];
   HWColumns = ['Hardware Id', 'Description', 'Hardware Position', 'Version'];
+  deviceTypeListData = [];
+  selectedDevice;
+
+  // method overridding
+  selectSidebarItem(device) {
+    if (device.deviceTypeId) {
+      this.deviceTypeController.getDeviceTypeByIdUsingGET(device.deviceTypeId)
+        .subscribe((resp) => {
+          this.intercom.selectedDevice.next(resp);
+          this.selectedDevice = resp;
+        });
+    } else {
+      this.intercom.selectedDevice.next(device);
+    }
+  }
+
+  onSelectItem(device) {
+    console.log(device);
+    this.selectSidebarItem(device);
+  }
+
+  afterTabSelected() {
+
+  }
+
+  onEditClicked() {
+
+  }
+
+  onCreateClicked() {
+    this.router.navigateByUrl('/screens/device-mgmt/new-device');
+  }
 
 
   ngOnInit(): void {
     this.componentFileUploadMessage = 'Upload Software Components list';
     this.fileUploadMessage = 'Software components is not selected please upload Software components files';
-    this.intercom.getISub('selectedDevice').subscribe((selectedDeviceType) => {
-      this.componentSelected = 'software-component';
-      this.device = selectedDeviceType;
-      this.data = null;
-      this.intercom.setBreadcrumb('Device Type Management > DTI > Configuration');
+    this.selectedDevice = this.intercom.selectedDevice.getValue();
+    this.componentSelected = 'software-component';
+    this.data = [];
+
+    this.deviceTypeController.getDeviceTypesUsingGET().subscribe((resp: any) => {
+      this.listOptions = {...this.listOptions, list: resp.content};
+      this.deviceTypeListData = resp.content;
+      this.intercom.selectedDevice.next(resp.content[0]);
     });
 
-    this.inService.setSelectedModule('device-mgmt');
+    this.intercom.setSelectedModule('device-mgmt');
     // this.initJSONEditor();
   }
 
@@ -45,7 +98,7 @@ export class DeviceTypeScreenComponent implements OnInit {
     const l = [];
     data.forEach(d => {
       const x = {
-        'Target Type': this.device.deviceType,
+        'Target Type': this.selectedDevice.deviceType,
         Command: d.command,
         Description: d.description,
         'Parameter Count': d.parameterCount
@@ -92,7 +145,7 @@ export class DeviceTypeScreenComponent implements OnInit {
   }
 
   public updateComponents(name) {
-    this.data = null;
+    this.data = [];
     this.componentSelected = name;
     if (name === 'hardware-component') {
       this.displayedColumns = this.HWColumns;
@@ -100,7 +153,7 @@ export class DeviceTypeScreenComponent implements OnInit {
       this.fileUploadMessage = 'Hardware components is not selected please upload Hardware components files';
       this.fileUploadLink = '/screens/device-mgmt/hardware-component-list';
       this.deviceTypeController
-        .getHardwareComponentsForDeviceTypeUsingGET(this.device.deviceTypeId)
+        .getHardwareComponentsForDeviceTypeUsingGET(this.selectedDevice.deviceTypeId)
         .subscribe(d => {
           this.data = this.HWprocess(d);
         });
@@ -109,11 +162,12 @@ export class DeviceTypeScreenComponent implements OnInit {
       this.componentFileUploadMessage = 'Upload Writeback Commands list';
       this.fileUploadMessage = 'Writeback commands are not selected please upload Writeback commands';
       this.fileUploadLink = '/screens/device-mgmt/writeback-commands-list';
-      // this.deviceTypeController
-      //   .getWbCommandsForDeviceTypeUsingGET(this.device.deviceTypeId)
-      //   .subscribe(d => {
-      //     this.data = this.process(d);
-      //   });
+      this.deviceTypeController
+        .getWbCommandsForDeviceTypeUsingGET(this.selectedDevice.deviceTypeId)
+        .subscribe(d => {
+          this.data = this.process(d);
+          console.log(this.data, d);
+        });
     } else {
       this.componentFileUploadMessage = 'Upload Software Components list';
       this.fileUploadMessage = 'Software components is not selected please upload Software components files';

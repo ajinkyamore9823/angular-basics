@@ -7,6 +7,9 @@ import { Component, Input, OnInit } from '@angular/core';
 })
 export class ListingContentAreaComponent implements OnInit {
   @Input() listOptions;
+  @Input() title;
+  @Input() breadcrumb;
+  
 
   constructor() { }
 

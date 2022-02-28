@@ -16,6 +16,23 @@ export class SoftwareComponentListComponent implements OnInit {
   public dataSource: any = {};
   device: any;
   isUploading = false;
+  public selectedDevice;
+  contentOptions = {
+    createBtn: 'Save',
+    cancleBtn: 'Cancle',
+    tab: ['Hardware Components'],
+    onCreateClicked: this.createNewGroup.bind(this),
+    onCancleClicked: this.cancleClicked.bind(this)
+  };
+
+  cancleClicked() {
+    this.router.navigateByUrl('/screens/device-mgmt/device-type');
+  }
+
+  createNewGroup() {
+    this.onUploadClicked();
+  }
+
   constructor(
     private intercom: IntercomService,
     private router: Router,
@@ -28,14 +45,13 @@ export class SoftwareComponentListComponent implements OnInit {
 
 
   ngOnInit(): void {
-    this.intercom.setBreadcrumb('Device Type Management >  Software Component List');
+    this.selectedDevice = this.intercom.selectedDevice.getValue();
+    if (!this.selectedDevice.deviceTypeId) {
+      this.router.navigate(['/screens/device-mgmt/device-type']);
+    } else {
+      this.device = this.selectedDevice;
+    }
     this.intercom.setSelectedModule('device-mgmt');
-    this.intercom.getISub('selectedDevice').subscribe((selectedDeviceType) => {
-      this.device = selectedDeviceType;
-      if (!this.device) {
-        this.router.navigateByUrl('/screens/device-mgmt/device-type');
-      }
-    });
   }
 
   onUploadClicked() {

@@ -4,7 +4,7 @@ import { BehaviorSubject, Subject } from 'rxjs';
 import { COMPONENT_STATE, TOASTER_TYPES } from '../kpit-component/models/all.enum';
 import { MatDialog } from '@angular/material/dialog';
 import { PopupComponent } from '../popup/popup.component';
-import { RoleDTO } from 'api-lib';
+import { DeviceGroupResponseDTO, RoleDTO, DeviceTypeResponseDTO, UserDetailDTO, CustomerDetailsDTO } from 'api-lib';
 import { ActivatedRoute, Router } from '@angular/router';
 import { isArray } from 'util';
 
@@ -19,6 +19,11 @@ export class IntercomService {
   singleDialoagRef = null;
 
   public selectedRole: BehaviorSubject<RoleDTO> = new BehaviorSubject<RoleDTO>({});
+  public selectedDeviceGroup: BehaviorSubject<DeviceGroupResponseDTO> = new BehaviorSubject<DeviceGroupResponseDTO>({});
+  public selectedDevice: BehaviorSubject<DeviceTypeResponseDTO> = new BehaviorSubject<DeviceTypeResponseDTO>({});
+  public selectedUser: BehaviorSubject<UserDetailDTO> = new BehaviorSubject<UserDetailDTO>({});
+  public selectedCustomer: BehaviorSubject<CustomerDetailsDTO> = new BehaviorSubject<CustomerDetailsDTO>({});
+  
 
   constructor(private localStorage: LocalStorageService, private dialog: MatDialog, private router: Router, private route: ActivatedRoute) {
     this.toasterHook();

@@ -14,7 +14,6 @@ export class AppConfig {
     load() {
         return new Promise((resolve) => {
             this.Settings = this.httpGet('assets/data/config.json?_cache_buster=' + new Date().getTime());
-            console.log(this.Settings)
             resolve(true);
         });
     }

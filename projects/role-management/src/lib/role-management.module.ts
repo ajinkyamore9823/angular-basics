@@ -16,6 +16,7 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatMenuModule } from '@angular/material/menu';
+import { RolesSelectionPopupComponent } from './components/roles-selection-popup/roles-selection-popup.component';
 
 
 @NgModule({
@@ -23,7 +24,8 @@ import { MatMenuModule } from '@angular/material/menu';
     RoleManagementComponent,
     NewRoleScreenComponent,
     EditRoleScreenComponent,
-    RolePrivilegesScreenComponent
+    RolePrivilegesScreenComponent,
+    RolesSelectionPopupComponent
   ],
   imports: [
     RoleManagementRoutingModule,

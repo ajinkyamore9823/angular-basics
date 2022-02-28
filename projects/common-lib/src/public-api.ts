@@ -91,5 +91,4 @@ export * from './lib/atoms/button/button.component';
 export * from './lib/atoms/searchbar/searchbar.component';
 export * from './lib/listing-sidebar/listing-sidebar.component';
 export * from './lib/layouts/listing-content-area/listing-content-area.component';
-export * from './lib/layouts/main-content-area/main-content-area.component';
 export * from './lib/layouts/tabs-content-area/tabs-content-area.component';

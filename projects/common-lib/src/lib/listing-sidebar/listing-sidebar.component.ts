@@ -1,35 +1,35 @@
-import { Component, Input, OnInit } from '@angular/core';
-
-interface ListOptions {
-  sortKeys: string[];
-  sortLabels: string[];
-  list: object[];
-}
+import { Component, Input, OnChanges, OnInit, SimpleChange, SimpleChanges } from '@angular/core';
 
 @Component({
   selector: 'listing-sidebar',
   templateUrl: './listing-sidebar.component.html',
   styleUrls: ['./listing-sidebar.component.scss']
 })
-export class ListingSidebarComponent implements OnInit {
-  @Input() listOptions: ListOptions;
+export class ListingSidebarComponent implements OnInit, OnChanges {
+  @Input() listOptions = {
+    sortKeys: [],
+    sortLabels: [],
+    list: [],
+    onSelectItem: (item) => {}
+  }; // default settings
 
   // Sorting Variables
   sortKey = null;
   sortIndex = 0;
   sortOrder = false; // false = 'desc' & true = 'asc'
 
-  // Search Value
-  searchModel: string;
-
-  // Selected Item
-  selectedItem = {};
-
-  // Rendred Content
-  content = [];
+  searchModel: string; // Search Value
+  selectedItem = {};   // Selected Item
+  content = []; // Rendred Content
 
 
   constructor() { }
+
+  ngOnChanges(changes: SimpleChanges) {
+    this.content = changes.listOptions.currentValue.list;
+    this.sort(0);
+    this.selectSidebarItem(this.content[0]);
+  }
 
   ngOnInit(): void {
     this.content = this.listOptions.list;
@@ -42,30 +42,35 @@ export class ListingSidebarComponent implements OnInit {
       this.sortOrder = !this.sortOrder;
     }
     this.sortIndex = i;
-    this.sortAlphabateically(this.content, Object.keys(this.content[0])[this.sortIndex], this.sortOrder);
+    this.sortAlphabateically(this.content, this.listOptions.sortKeys[this.sortIndex], this.sortOrder);
   }
 
   sortAlphabateically(data, key, sortOrder = true) {
+    try {
     this.sortKey = key;
     if (sortOrder) {
-      return data.sort((a, b) => {
-        if (a[key] && b[key]) {
-          if (a[key].toLowerCase() < b[key].toLowerCase()) { return -1; }
-          if (a[key].toLowerCase() > b[key].toLowerCase()) { return 1; }
-        } else { return 0; }
-      });
-    } else {
-      return data.sort((a, b) => {
-        if (a[key] && b[key]) {
-          if (a[key].toLowerCase() > b[key].toLowerCase()) { return -1; }
-          if (a[key].toLowerCase() < b[key].toLowerCase()) { return 1; }
-        } else { return 0; }
-      });
+        return data.sort((a, b) => {
+          if (a[key] && b[key]) {
+            if (a[key].toLowerCase() < b[key].toLowerCase()) { return -1; }
+            if (a[key].toLowerCase() > b[key].toLowerCase()) { return 1; }
+          } else { return 0; }
+        });
+      } else {
+        return data.sort((a, b) => {
+          if (a[key] && b[key]) {
+            if (a[key].toLowerCase() > b[key].toLowerCase()) { return -1; }
+            if (a[key].toLowerCase() < b[key].toLowerCase()) { return 1; }
+          } else { return 0; }
+        });
+      }
+    } catch (error) {
+
     }
   }
 
   selectSidebarItem(item) {
     this.selectedItem = item;
+    this.listOptions.onSelectItem(item);
   }
 
   afterSearch({ search, value }) {

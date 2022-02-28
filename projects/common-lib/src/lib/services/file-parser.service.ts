@@ -4,7 +4,7 @@ import * as X2JS from 'x2js';
 import * as CSVJSON from 'csvjson-csv2json';
 import { Observable } from 'rxjs';
 import { IntercomService } from './intercom.service';
-import { TOASTER_TYPES } from '../models/all.enum';
+import { TOASTER_TYPES } from '../kpit-component/models/all.enum';
 
 @Injectable({
   providedIn: 'root'

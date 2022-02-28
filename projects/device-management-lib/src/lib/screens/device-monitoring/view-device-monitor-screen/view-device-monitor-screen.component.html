@@ -1,14 +1,7 @@
-<div class="content-area">
-  <div class="sidebar-wrapper">
-    <lib-device-monitoring-sidebar></lib-device-monitoring-sidebar>
-  </div>
-  <div class="main-wrapper p-4">
-    <span (click)="fetchInfo()" style="float: right; position: absolute; right: 50px;z-index: 500;">
-      <img src="assets/img/reset-icon.svg" alt="" srcset="">
-    </span>
+<listing-content-area [listOptions]="listOptions" title="Device Groups" breadcrumb="Device Groups > Group Details">
+  <tabs-content-area [mainContentOptions]="mainContentOptions">
 
-    <div class="mt-4">
-      <tabs [tabs]="tabs" (afterTabSelected)="afterTabSelected($event)"></tabs>
+    <div class="py-3">
       <div class="container"
         style="display: flex;background-color: rgba(41,61,74,0.46); border-radius: 8px; margin: 1em 0;flex-direction: column;">
         <div class="row p-4 border-bottom">
@@ -98,10 +91,12 @@
                   <div class="list-item" *ngFor="let device of filteredContents || commandList">
                     <h5 class="mb-0">{{ device.subTitle }}</h5>
                     <h2>{{ device.title }}</h2>
-                    <h6>{{ device.createdOn }}</h6>
-                    <button class="btn btn-primary" style="background-color: #2695DF;" (click)="sendCommand({})">VIEW
-                      HISTORY
-                    </button>
+                    <div class="row-sb">
+                      <h6>{{ device.createdOn }}</h6>
+                      <button class="btn btn-primary f-16-F" style="background-color: #2695DF;font-size: 14px !important;" (click)="sendCommand({})">
+                        VIEW HISTORY
+                      </button>
+                    </div>
                   </div>
                 </div>
                 <div class="p-3"></div>
@@ -171,5 +166,6 @@
         </div>
       </ng-container>
     </div>
-  </div>
-</div>
+
+  </tabs-content-area>
+</listing-content-area>

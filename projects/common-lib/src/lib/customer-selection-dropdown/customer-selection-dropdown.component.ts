@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { UserResourceService } from 'api-lib';
-// import { AuthenticationService } from 'authentication-lib';
 import { COMPONENT_STATE } from '../kpit-component/models/all.enum';
 import { IntercomService } from '../services/intercom.service';
 
@@ -28,8 +27,7 @@ export class CustomerSelectionDropdownComponent implements OnInit {
 
 
   ngOnInit(): void {
-
-    this.intercom.getISub('selectedCustomer').subscribe((customer) => {
+    this.intercom.selectedCustomer.subscribe((customer) => {
       if (customer) {
         this.selectedCustomerId = customer.customerId;
         this.selectCustomer(customer)
@@ -61,7 +59,7 @@ export class CustomerSelectionDropdownComponent implements OnInit {
   changeCustomer(item) {
     this.userResourceService.getCustomersByIdUsingGET(item.customerId).subscribe((d) => {
       console.log(d);
-      this.intercom.setSelectedCustomer(d);
+      this.intercom.selectedCustomer.next(d);
     });
 
   }

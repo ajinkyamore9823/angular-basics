@@ -8,6 +8,7 @@ import { Component, Input, OnInit } from '@angular/core';
 export class BaseLayoutComponent implements OnInit {
   @Input() title = 'Page Title';
   @Input() breadcrumb = 'Page / Breadcrumb / Will / Go / Here';
+  @Input() hideNav = false;
 
   constructor() { }
 

@@ -1,44 +1,32 @@
-<div class="row" style="height: 100%;width: 100%;">
-  <div class="col-3">
-    <lib-customer-list-sidebar></lib-customer-list-sidebar>
-  </div>
-  <div class="col-9 pt-3">
-    <div class="mt-4">
-      <div>
-        <div class="row" style="border-bottom: 1px solid #7B7B7B !important;margin: 0;">
-          <div class="col-md-2 snakebar-lable">
-            Customer Details
-            <div class="snake-bar"></div>
-          </div>
-        </div>
-        <div
-          style="display: flex;background-color: rgba(41,61,74,0.46); border-radius: 8px; margin: 1em 0;flex-direction: column;">
+<listing-content-area [listOptions]="listOptions" title="Role Management"
+  breadcrumb="Role Management > Role Privileges">
+  <tabs-content-area [mainContentOptions]="mainContentOptions">
+    <div class="py-3">
+      <div
+        style="display: flex;background-color: rgba(41,61,74,0.46); border-radius: 8px; margin: 1em 0;flex-direction: column;">
 
-          <div style="display: flex;border-bottom: 1px solid #4E5458;">
-            <div class="cell-lg" style="padding-bottom: 1em;">
-              <div class="d-flex ">
-                <div class="user-fab fab-lg pr-5">{{selectedCustomer?.imageUrl}}</div>
-                <div>
-                  <label style="color: #DADDE0;">Customer Name:</label>
-                  <h1 style="font-family: 'Futura Bold';" class="mb-3">{{selectedCustomer?.name}}</h1>
-                  <div style="display: flex;padding-bottom: 1em;">
-                    <div class="d-flex center" style="flex: 1;">
-                      <div class="cell-i" style="margin-left: 10px; align-items: center;">
-                        <img style="width: 18px;" src="../../../assets/img/user-icon.svg" alt="">
-                        <div
-                          style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                          <h4>Users:</h4>
-                          <div style="margin: 0;">{{selectedCustomer?.userCount}}</div>
-                        </div>
+        <div style="display: flex;border-bottom: 1px solid #4E5458;">
+          <div class="cell-lg" style="padding-bottom: 1em;">
+            <div class="d-flex ">
+              <div class="user-fab fab-lg pr-5">{{selectedCustomer?.imageUrl}}</div>
+              <div>
+                <label style="color: #DADDE0;">Customer Name:</label>
+                <h1 style="font-family: 'Futura Bold';" class="mb-3">{{selectedCustomer?.name}}</h1>
+                <div style="display: flex;padding-bottom: 1em;">
+                  <div class="d-flex center" style="flex: 1;">
+                    <div class="cell-i" style="margin-left: 10px; align-items: center;">
+                      <img style="width: 18px;" src="../../../assets/img/user-icon.svg" alt="">
+                      <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                        <h4>Users:</h4>
+                        <div style="margin: 0;">{{selectedCustomer?.userCount}}</div>
                       </div>
-                      <div class="px-5"></div>
-                      <div class="cell-i" style="margin-left: 10px; align-items: center;">
-                        <img style="width: 18px;" src="../../../assets/img/device-management-logo.svg" alt="">
-                        <div
-                          style="display: flex; flex-direction: column;align-items: center; justify-content: center;">
-                          <h4>Devices:</h4>
-                          <div style="margin: 0;">{{selectedCustomer?.deviceCount}}</div>
-                        </div>
+                    </div>
+                    <div class="px-5"></div>
+                    <div class="cell-i" style="margin-left: 10px; align-items: center;">
+                      <img style="width: 18px;" src="../../../assets/img/device-management-logo.svg" alt="">
+                      <div style="display: flex; flex-direction: column;align-items: center; justify-content: center;">
+                        <h4>Devices:</h4>
+                        <div style="margin: 0;">{{selectedCustomer?.deviceCount}}</div>
                       </div>
                     </div>
                   </div>
@@ -46,50 +34,50 @@
               </div>
             </div>
           </div>
+        </div>
 
-          <div style="display: flex;border-bottom: 1px solid #4E5458;align-items: center;">
-            <div class="cell-wrapper">
-              <div class="cell-i">
-                <img style="height: 25px;width: 25px;" src="../../../assets/img/email-icon.svg" alt="">
-                <div>
-                  <label>Email</label>
-                  <h4>{{selectedCustomer?.email}}</h4>
-                </div>
-              </div>
-            </div>
-            <div class="cell-wrapper">
-              <div class="cell-i">
-                <img style="height: 25px;width: 25px;" src="../../../assets/img/city.svg" alt="">
-                <div>
-                  <label>Location</label>
-                  <h4>{{selectedCustomer?.location}}</h4>
-                </div>
+        <div style="display: flex;border-bottom: 1px solid #4E5458;align-items: center;">
+          <div class="cell-wrapper">
+            <div class="cell-i">
+              <img style="height: 25px;width: 25px;" src="../../../assets/img/email-icon.svg" alt="">
+              <div>
+                <label>Email</label>
+                <h4>{{selectedCustomer?.email}}</h4>
               </div>
             </div>
           </div>
-
-          <div style="display: flex;align-items: center;">
-            <div class="cell-wrapper" style="border-bottom: none;">
-              <div class="cell-i">
-                <img style="height: 25px;width: 25px;" src="../../../assets/img/setting-icon.svg" alt="">
-                <div>
-                  <label>Account Status:</label>
-                  <h4>{{selectedCustomer?.isActive ? 'Activated' : 'Not Active'}}</h4>
-                </div>
+          <div class="cell-wrapper">
+            <div class="cell-i">
+              <img style="height: 25px;width: 25px;" src="../../../assets/img/city.svg" alt="">
+              <div>
+                <label>Location</label>
+                <h4>{{selectedCustomer?.location}}</h4>
               </div>
             </div>
-            <div class="cell-wrapper" style="border-bottom: none;">
-              <div class="cell-i">
-                <img style="height: 25px;width: 25px;" src="../../../assets/img/date-of-creation-icon.svg" alt="">
-                <div>
-                  <label>Date of Creation</label>
-                  <h4>{{selectedCustomer?.createdOn | date: 'dd MMM yyyy'}}</h4>
-                </div>
+          </div>
+        </div>
+
+        <div style="display: flex;align-items: center;">
+          <div class="cell-wrapper" style="border-bottom: none;">
+            <div class="cell-i">
+              <img style="height: 25px;width: 25px;" src="../../../assets/img/setting-icon.svg" alt="">
+              <div>
+                <label>Account Status:</label>
+                <h4>{{selectedCustomer?.isActive ? 'Activated' : 'Not Active'}}</h4>
+              </div>
+            </div>
+          </div>
+          <div class="cell-wrapper" style="border-bottom: none;">
+            <div class="cell-i">
+              <img style="height: 25px;width: 25px;" src="../../../assets/img/date-of-creation-icon.svg" alt="">
+              <div>
+                <label>Date of Creation</label>
+                <h4>{{selectedCustomer?.createdOn | date: 'dd MMM yyyy'}}</h4>
               </div>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</div>
+  </tabs-content-area>
+</listing-content-area>

@@ -1,148 +1,133 @@
-<div class="row">
-    <div class="col-3">
-        <lib-user-list-sidebar></lib-user-list-sidebar>
-    </div>
-    <div class="col-9">
-        <div class="mt-4">
-            <div class="edit-btn-container">
-                <button class="edit-btn" mat-mini-fab>
-                    <mat-icon [routerLink]="['/screens/user-mgmt/edit-user']"
-                        [queryParams]="{userId:selectedUser?.userId }" matSuffix color="warn">
-                        edit
-                    </mat-icon>
-                </button>
-                <span>EDIT</span>
+<listing-content-area [listOptions]="listOptions" title="User Management" breadcrumb="User Management > User Details">
+  <tabs-content-area [mainContentOptions]="mainContentOptions">
+
+    <div class="py-3">
+      <div *ngIf="activeSlide == 'User Details'">
+        <div class="tab-container">
+
+          <!-- 1st row -->
+          <div class="flex-row">
+
+            <!-- 1st cell -->
+            <div class="cell-lg">
+              <div class="d-flex ccenter" style="position:relative;top:20%">
+
+                <div class="user-fab fab-lg">AB</div>
+                <div>
+                  <label>User Name:</label>
+
+                  <label style="font-size: 12px;color: #DADDE0;">{{selectedUser?.login}}</label>
+                  <h1 style="font-family: 'Futura Bold';" class="mb-0">{{selectedUser?.firstName}}
+                    {{selectedUser?.lastName}}</h1>
+
+                </div>
+              </div>
             </div>
 
-            <mat-tab-group (selectedTabChange)="changeBreadcrumb($event)" mat-align-tabs="start">
-                <mat-tab label="User Details">
-                    <div class="tab-container">
+            <!-- 2nd cell -->
+            <div class="cell-dir-col">
+              <div class="cell-wrapper">
+                <div class="flex-row">
+                  <div class="cell-icon">
+                    <img src="../../../assets/img/tenant-icon.svg" alt="">
+                  </div>
 
-                        <!-- 1st row -->
-                        <div class="flex-row">
+                  <div>
+                    <label>Customer:</label>
+                    <h4>{{selectedUser?.customers?.join(', ') | slice:0:50}}</h4>
+                  </div>
 
-                            <!-- 1st cell -->
-                            <div class="cell-lg">
-                                <div class="d-flex ccenter" style="position:relative;top:20%">
+                </div>
 
-                                    <div class="user-fab fab-lg">AB</div>
-                                    <div>
-                                        <label>User Name:</label>
+              </div>
+              <div class="cell-wrapper">
+                <div class="flex-row">
+                  <div class="cell-icon">
+                    <img src="../../../assets/img/role-icon.svg" alt="">
+                  </div>
+                  <div>
+                    <label>Role:</label>
+                    <h4>{{selectedUser?.roles?.join(',')}}</h4>
+                  </div>
+                </div>
 
-                                        <label style="font-size: 12px;color: #DADDE0;">{{selectedUser?.login}}</label>
-                                        <h1 style="font-family: 'Futura Bold';" class="mb-0">{{selectedUser?.firstName}}
-                                            {{selectedUser?.lastName}}</h1>
+              </div>
 
-                                    </div>
-                                </div>
-                            </div>
+            </div>
 
-                            <!-- 2nd cell -->
-                            <div class="cell-dir-col">
-                                <div class="cell-wrapper">
-                                    <div class="flex-row">
-                                        <div class="cell-icon">
-                                            <img src="../../../assets/img/tenant-icon.svg" alt="">
-                                        </div>
+          </div>
 
-                                        <div>
-                                            <label>Customer:</label>
-                                            <h4>{{selectedUser?.customers?.join(', ') | slice:0:50}}</h4>
-                                        </div>
+          <!-- 2nd row -->
+          <div class="flex-row">
 
-                                    </div>
+            <div class="cell-wrapper">
+              <div class="flex-row">
+                <div class="cell-icon">
+                  <img src="../../../assets/img/email-icon.svg" alt="">
+                </div>
+                <div>
+                  <label>Email:</label>
+                  <h4>{{selectedUser?.email || "NA"}}</h4>
+                </div>
 
-                                </div>
-                                <div class="cell-wrapper">
-                                    <div class="flex-row">
-                                        <div class="cell-icon">
-                                            <img src="../../../assets/img/role-icon.svg" alt="">
-                                        </div>
-                                        <div>
-                                            <label>Role:</label>
-                                            <h4>{{selectedUser?.roles?.join(',')}}</h4>
-                                        </div>
-                                    </div>
+              </div>
 
-                                </div>
+            </div>
+            <div class="cell-wrapper">
+              <div class="flex-row">
+                <div class=" cell-icon">
+                  <img src="../../../assets/img/phone-icon.svg" alt="">
+                </div>
+                <div class="div">
+                  <label>Phone:</label>
+                  <h4>{{selectedUser?.phoneNo || "NA"}}</h4>
+                </div>
+              </div>
 
-                            </div>
-
-                        </div>
-
-                        <!-- 2nd row -->
-                        <div class="flex-row">
-
-                            <div class="cell-wrapper">
-                                <div class="flex-row">
-                                    <div class="cell-icon">
-                                        <img src="../../../assets/img/email-icon.svg" alt="">
-                                    </div>
-                                    <div>
-                                        <label>Email:</label>
-                                        <h4>{{selectedUser?.email || "NA"}}</h4>
-                                    </div>
-
-                                </div>
-
-                            </div>
-                            <div class="cell-wrapper">
-                                <div class="flex-row">
-                                    <div class=" cell-icon">
-                                        <img src="../../../assets/img/phone-icon.svg" alt="">
-                                    </div>
-                                    <div class="div">
-                                        <label>Phone:</label>
-                                        <h4>{{selectedUser?.phoneNo || "NA"}}</h4>
-                                    </div>
-                                </div>
-
-                            </div>
+            </div>
 
 
-                        </div>
+          </div>
 
-                        <!-- 3rd row -->
-                        <div class="flex-row">
+          <!-- 3rd row -->
+          <div class="flex-row">
 
-                            <div class="cell-wrapper">
-                                <div class="flex-row">
-                                    <div class="cell-icon">
-                                        <img src="../../../assets/img/setting-icon.svg" alt="">
-                                    </div>
-                                    <div>
-                                        <label>Account Status:</label>
-                                        <h4>{{selectedUser?.active ? 'Activated' : 'Not Active'}}</h4>
-                                    </div>
+            <div class="cell-wrapper">
+              <div class="flex-row">
+                <div class="cell-icon">
+                  <img src="../../../assets/img/setting-icon.svg" alt="">
+                </div>
+                <div>
+                  <label>Account Status:</label>
+                  <h4>{{selectedUser?.active ? 'Activated' : 'Not Active'}}</h4>
+                </div>
 
-                                </div>
+              </div>
 
-                            </div>
-                            <div class="cell-wrapper">
-                                <div class="flex-row">
-                                    <div class=" cell-icon">
-                                        <img src="../../../assets/img/date-of-creation-icon.svg" alt="">
-                                    </div>
-                                    <div class="div">
-                                        <label>Date of Creation:</label>
-                                        <h4>{{selectedUser?.createdOn | date: "dd MMM y" || "NA"}}</h4>
-                                    </div>
-                                </div>
+            </div>
+            <div class="cell-wrapper">
+              <div class="flex-row">
+                <div class=" cell-icon">
+                  <img src="../../../assets/img/date-of-creation-icon.svg" alt="">
+                </div>
+                <div class="div">
+                  <label>Date of Creation:</label>
+                  <h4>{{selectedUser?.createdOn | date: "dd MMM y" || "NA"}}</h4>
+                </div>
+              </div>
 
-                            </div>
+            </div>
 
 
-                        </div>
-                    </div>
-                </mat-tab>
-                <mat-tab label="Organization">
-                    <lib-organization></lib-organization>
-                </mat-tab>
-                <mat-tab label="Customer Account">
-                    <lib-customer-account style="overflow: none;"></lib-customer-account>
-                </mat-tab>
-
-            </mat-tab-group>
+          </div>
         </div>
+      </div>
+      <div *ngIf="activeSlide == 'Organization'">
+        <lib-organization></lib-organization>
+      </div>
+      <div *ngIf="activeSlide == 'Customer Account'">
+        <lib-customer-account style="overflow: none;"></lib-customer-account>
+      </div>
     </div>
-</div>
+  </tabs-content-area>
+</listing-content-area>

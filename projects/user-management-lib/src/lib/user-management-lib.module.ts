@@ -33,13 +33,7 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatMenuModule } from '@angular/material/menu';
-import { RolePrivilegesScreenComponent } from './screens/role-privileges-screen/role-privileges-screen.component';
-import { NewRoleScreenComponent } from './screens/new-role-screen/new-role-screen.component';
-import { EditPrivilegesScreenComponent } from './screens/edit-privileges-screen/edit-privileges-screen.component';
-import { ScrollabelTabsComponent } from './components/shared/scrollabel-tabs/scrollabel-tabs.component';
-import { RoleListSidebarComponent } from './screens/role-list-sidebar/role-list-sidebar.component';
-import { EditRoleScreenComponent } from './screens/edit-role-screen/edit-role-screen.component';
-// import { GenericListSidebarComponent } from './components/generics/generic-list-sidebar/generic-list-sidebar.component';
+
 import { CustomerSelectionDropdownComponent } from './components/shared/customer-selection-dropdown/customer-selection-dropdown.component';
 import { CustomerListSidebarComponent } from './customer-list-sidebar/customer-list-sidebar.component';
 import { CustomerDetailsScreenComponent } from './screens/customer-details-screen/customer-details-screen.component';
@@ -68,13 +62,6 @@ import { CommonLibModule } from 'common-lib';
     HeaderComponent,
     NewUserScreenComponent,
     EditUserScreenComponent,
-    RolePrivilegesScreenComponent,
-    NewRoleScreenComponent,
-    EditPrivilegesScreenComponent,
-    ScrollabelTabsComponent,
-    RoleListSidebarComponent,
-    EditRoleScreenComponent,
-    // GenericListSidebarComponent,
     CustomerSelectionDropdownComponent,
     CustomerListSidebarComponent,
     CustomerDetailsScreenComponent,

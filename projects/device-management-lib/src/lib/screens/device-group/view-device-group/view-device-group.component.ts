@@ -5,7 +5,7 @@ import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
 import { Page } from 'common-lib';
 import { IMapEvent, SearchService, WeatherService } from 'ng-azure-maps';
-import { DeviceGroupControllerService, DeviceTypeControllerService } from 'api-lib';
+import { DeviceGroupControllerService, DeviceGroupResponseDTO, DeviceTypeControllerService } from 'api-lib';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
 import { IntercomService, PopupComponent } from 'common-lib';
@@ -20,8 +20,62 @@ declare let FullscreenControl;
   styleUrls: ['./view-device-group.component.scss']
 })
 export class ViewDeviceGroupComponent implements OnInit {
-  activeSlide: string;
-  tabs: string[] = ['Group Details', 'Group Commands'];
+
+  // constructor(
+  //   private intercom: IntercomService,
+  //   private deviceGroupController: DeviceGroupControllerService
+  // ) {
+  //   super();
+  //   this.createNewBtnRouterLink = '/screens/device-mgmt/new-device-group';
+  //   this.createNewBtnText = 'New Device Group';
+  //   this.genListHeaders = ['Device Group Name', 'Device Count'];
+  //   this.dataDisplayKeys = ['deviceGroupName', 'deviceCount'];
+  //   this.filterDataKeys = ['deviceGroupName', 'deviceCount'];
+  // }
+
+  // ngOnInit(): void {
+  //   this.deviceGroupController.getDeviceGroupsUsingGET().subscribe((resp) => {
+  //     console.log('device groups', resp.content);
+  //     this.deviceTypeListData = resp.content;
+  //     if (this.deviceTypeListData.length > 0) {
+  //       // this.deviceTypeListData.forEach(d => {
+  //       //   this.deviceTypeList.push({
+  //       //     deviceGroupName: d.groupName,
+  //       //     deviceCount: d.deviceCount,
+  //       //     deviceGroupId: d.deviceGroupId,
+  //       //     data: d
+  //       //   });
+  //       // });
+  //       // this.allContents = this.sortAlphabateically(this.deviceTypeList, 'deviceGroupName');
+  //       // this.selectSidebarItem(this.allContents[0]);
+  //       // this.selectedSessionIndex = this.allContents[0];
+  //       // let selectedDevice;
+  //       this.intercom.getISub('selectedDeviceGroup').subscribe((d) => {
+  //         console.log('>>>>>>>>>>>>>>>>', d);
+  //         selectedDevice = d;
+  //       });
+  //       if (!selectedDevice) {
+  //         selectedDevice = this.allContents[0];
+  //       }
+  //       this.selectSidebarItem(selectedDevice);
+  //     } else {
+  //       this.selectSidebarItem({});
+  //     }
+  //   });
+  // }
+
+  // // method overridding
+  // selectSidebarItem(device) {
+  //   if (device.deviceGroupId) {
+  //     this.deviceGroupController.getDeviceGroupByIdUsingGET(device.deviceGroupId)
+  //       .subscribe((resp) => {
+  //         this.intercom.publish('selectedDeviceGroup', resp);
+  //       });
+  //   } else {
+  //     this.intercom.publish('selectedDeviceGroup', device);
+  //   }
+  // }
+
 
   constructor(
     private dialog: MatDialog,
@@ -37,13 +91,29 @@ export class ViewDeviceGroupComponent implements OnInit {
     });
     this.view = [200, 200];
     this.activeSlide = this.tabs[0];
-    this.deviceGroupControllerService.getDeviceGroupsUsingGET().subscribe((resp: any) => {
-      this.deviceGroupList = [...resp.content];
-      if (this.deviceGroupList.length > 0) {
-        this.selectDeviceGroup(this.deviceGroupList[0], 0);
-      }
-    });
+
   }
+  activeSlide: string;
+  tabs: string[] = ['Group Details', 'Group Commands'];
+
+  listOptions = {
+    sortKeys: ['groupName', 'deviceCount'],
+    sortLabels: ['Device Group Name', 'Device Group Count'],
+    list: [{}],
+    onSelectItem: this.onSelectItem.bind(this)
+  };
+
+  mainContentOptions = {
+    createBtn: 'New Group',
+    cancleBtn: 'Edit Group',
+    tabs: ['Group Details', 'Group Commands'],
+    onCreateClicked: this.onCreateClicked.bind(this),
+    onEditClicked: this.onEditClicked.bind(this),
+    afterTabSelected: this.afterTabSelected.bind(this),
+  };
+
+  private deviceTypeListData: Array<DeviceGroupResponseDTO> | any;
+  private deviceTypeList: Array<DeviceGroupResponseDTO> | any = [];
 
   searchModel: string;
   filteredDeviceGroupList: any = [];
@@ -150,6 +220,20 @@ export class ViewDeviceGroupComponent implements OnInit {
 
   allComplete = false;
 
+  onSelectItem(deviceGroup) {
+    this.selectedDeviceGroup = deviceGroup;
+    this.intercom.selectedDeviceGroup.next(deviceGroup);
+    this.selectDeviceGroup(deviceGroup, 0);
+  }
+
+  onCreateClicked() {
+    this.router.navigateByUrl('/screens/device-mgmt/new-device-group');
+  }
+
+  onEditClicked() {
+    this.router.navigateByUrl('/screens/device-mgmt/edit-device-group');
+  }
+
   redirectToMonitor(item: any) {
     console.log('Deivce: ', item);
     this.router.navigateByUrl(`/screens/device-mgmt/view-device-monitoring?deviceId=${item.deviceId}`);
@@ -183,37 +267,47 @@ export class ViewDeviceGroupComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    setTimeout(() => { this.loadMap(); }, 500);
-    this.intercom.setBreadcrumb('Device Group Management > Group Details');
-    this.intercom.setSelectedModule('device-mgmt');
-    this.intercom.getISub('selectedCustomer').subscribe(customer => {
-      this.selectedCustomer = customer;
-    });
-    this.intercom.getISub('selectedDeviceGroup').subscribe((resp) => {
-      this.selectedDeviceGroup = resp;
-      this.selectDeviceGroup(this.selectedDeviceGroup, 0);
-      this.deviceTypeController.getWbCommandsForDeviceTypeUsingGET(this.selectedDeviceGroup.deviceTypeId).subscribe((data: any) => {
-        this.dataSource.data = data;
+      setTimeout(() => {
+        this.loadMap();
+      }, 500);
+      this.intercom.setSelectedModule('device-mgmt');
+      this.selectedDeviceGroup = this.intercom.selectedDeviceGroup.getValue();
+
+      this.intercom.getISub('selectedCustomer').subscribe(customer => {
+        this.selectedCustomer = customer;
       });
-      this.deviceGroupControllerService.getDeviceGroupSummaryUsingGET(this.selectedDeviceGroup.id).subscribe((resp: any): void => {
-        if (resp.content != null) {
-          this.devicesList = [...resp.content];
-        } else {
-          this.devicesList = [...resp];
+
+      this.deviceGroupControllerService.getDeviceGroupsUsingGET().subscribe((resp) => {
+        this.listOptions = { ...this.listOptions, list: resp.content };
+        this.deviceGroupList = [...resp.content];
+        if (this.deviceGroupList.length > 0) {
+          console.log("DS:", this.deviceGroupList[0]);
+          this.intercom.selectedDeviceGroup.next(this.deviceGroupList[0])
+          this.selectDeviceGroup(this.deviceGroupList[0], 0);
         }
-        this.filteredContents = this.processPages(this.devicesList);
-        this.getDevicessByGeofence();
+        this.deviceGroupControllerService
+        .getDeviceGroupSummaryUsingGET(this.deviceGroupList[0].deviceGroupId)
+        .subscribe((resp: any): void => {
+          if (resp.content != null) {
+            this.devicesList = [...resp.content];
+          } else {
+            this.devicesList = [...resp];
+          }
+          this.deviceTypeController.getWbCommandsForDeviceTypeUsingGET(this.devicesList[0].deviceTypeId).subscribe((data: any) => {
+            this.dataSource.data = data;
+          });
+          this.filteredContents = this.processPages(this.devicesList);
+          this.getDevicessByGeofence();
+        })
       });
-    });
-  }
 
-  updateList(event: any) {
+    }
 
-  }
+  updateList(event: any) { }
 
   selectDeviceGroup(deviceGroup: any, index: number) {
     this.clearData();
-    this.deviceGroupControllerService.getDeviceGroupByIdUsingGET(deviceGroup.id).subscribe((resp: any) => {
+    this.deviceGroupControllerService.getDeviceGroupByIdUsingGET(deviceGroup.deviceGroupId).subscribe((resp: any) => {
       this.selectedDeviceGroup = resp;
       const chartData: any = [];
       if (this.selectedDeviceGroup.countByStatus != null) {
@@ -291,7 +385,7 @@ export class ViewDeviceGroupComponent implements OnInit {
         this.faultyDeviceData = [...chartData];
         console.log(this.faultyDeviceData);
       }
-      this.deviceGroupControllerService.getDeviceGroupSummaryUsingGET(deviceGroup.id).subscribe((resp: any) => {
+      this.deviceGroupControllerService.getDeviceGroupSummaryUsingGET(deviceGroup.deviceGroupId).subscribe((resp: any) => {
         if (resp.content != null) {
           this.devicesList = [...resp.content];
         } else {
@@ -299,7 +393,7 @@ export class ViewDeviceGroupComponent implements OnInit {
         }
         this.filteredContents = this.processPages(this.devicesList);
         this.getDevicessByGeofence();
-        this.getWriteBackCommands(deviceGroup.deviceTypeId);
+        this.getWriteBackCommands(this.devicesList[0].deviceTypeId);
       });
     });
   }
@@ -522,7 +616,7 @@ export class ViewDeviceGroupComponent implements OnInit {
     const map2 = this.map;
 
     // Add a hover event to the symbol layer.
-    this.map.events.add('mouseover', symbolLayer, function (e: any) {
+    this.map.events.add('mouseover', symbolLayer, function(e: any) {
       // Make sure that the point exists.
       if (e.shapes && e.shapes.length > 0) {
         let content, coordinate;
@@ -543,7 +637,7 @@ export class ViewDeviceGroupComponent implements OnInit {
       }
     });
 
-    this.map.events.add('mouseleave', symbolLayer, function () {
+    this.map.events.add('mouseleave', symbolLayer, function() {
       popup.close();
     });
     this.updateMapCenter();

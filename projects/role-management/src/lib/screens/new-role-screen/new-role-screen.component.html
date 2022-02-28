@@ -1,6 +1,6 @@
 <base-layout title="Role Management" breadcrumb="Role Management > New Role">
   <div class="container-fluid p-5">
-    <creation-content-area [tab]="'New Role'" cancleBtn="Cancle" createBtn="Create Role">
+    <creation-content-area [contentOptions]="contentOptions">
       <form class="needs-validation" [formGroup]="newRoleForm" (ngSubmit)='createRole()'>
         <div class="form-group form-flat" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;">
           <img src="assets/img/customer-icon.svg" alt="user-icon" style="margin-top: 1em;">
@@ -26,6 +26,8 @@
           </div>
         </div>
         <div class="form-group form-flat" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 1em 1em 2em 1em;">
+          <img src="assets/img/customer-icon.svg" alt="user-icon" style="margin-top: 1em;visibility: hidden;">
+          <div class="p-2"></div>
           <div class="w-100">
             <label for="first_name">Duplicate privileges from existing roles
             </label>

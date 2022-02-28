@@ -9,12 +9,11 @@ export class TabsContentAreaComponent implements OnInit {
   @Input() mainContentOptions = {
     createBtn: 'Create New',
     cancleBtn: 'Cancle',
-    tabs: []
+    tabs: ['Tab Title'],
+    onCreateClicked: () => {},
+    onEditClicked: () => {},
+    afterTabSelected: (label) => {},
   };
-
-  @Output() onCreate = new EventEmitter();
-  @Output() onCancle = new EventEmitter();
-
   tabs = [];
 
   constructor() { }
@@ -23,16 +22,16 @@ export class TabsContentAreaComponent implements OnInit {
 
   }
 
-  afterTabSelected() {
-
+  afterTabSelected(label: string) {
+    this.mainContentOptions.afterTabSelected(label);
   }
 
-  onCancleClicked() {
-    this.onCancle.emit();
+  onEditClicked() {
+    this.mainContentOptions.onEditClicked();
   }
 
   onCreateClicked() {
-    this.onCreate.emit();
+    this.mainContentOptions.onCreateClicked();
   }
 
 }

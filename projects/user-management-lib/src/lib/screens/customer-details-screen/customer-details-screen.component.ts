@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { UserResourceService } from 'api-lib';
+import { Router } from '@angular/router';
+import { CustomerDetailsDTO, CustomerDTO, CustomerInfoDTO, CustomerSummaryDTO, UserResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { Utility } from '../../utility';
 
@@ -10,26 +11,72 @@ import { Utility } from '../../utility';
 })
 export class CustomerDetailsScreenComponent implements OnInit {
 
-  constructor(private profileService: UserResourceService, private ics: IntercomService) { }
+  constructor(private profileService: UserResourceService, private intercom: IntercomService, private router: Router) { }
   selectedCustomer;
+  listOptions = {
+    sortKeys: ['name'],
+    sortLabels: ['Customer Name'],
+    list: [{}],
+    onSelectItem: this.onSelecttTem.bind(this)
+  };
+
+  mainContentOptions = {
+    createBtn: false,
+    cancleBtn: false,
+    tabs: ['Customer Details'],
+    onCreateClicked: this.onCreateClicked.bind(this),
+    onEditClicked: this.onEditClicked.bind(this),
+    afterTabSelected: this.afterTabSelected.bind(this),
+  };
+
+  onCreateClicked() {
+
+  }
+
+  onEditClicked() {
+  }
+
+  afterTabSelected(label) {
+
+  }
+
+  onSelecttTem(customer) {
+    if (customer.customerId) {
+      this.profileService.getCustomersByIdUsingGET(customer.customerId).subscribe((customerDetails: any) => {
+        this.intercom.selectedCustomer.next(customerDetails);
+      });
+    } else {
+      this.intercom.selectedCustomer.next(customer);
+    }
+  }
+
 
   ngOnInit(): void {
-    this.ics.setSelectedModule('customer-details');
-    this.ics.getISub('selectedCustomer').subscribe((customer) => {
-      console.log('Customer ID is ', customer.customerId);
-      this.profileService.getSummaryByIdUsingGET(customer.customerId).subscribe((customerSummary) => {
+    this.selectedCustomer = this.intercom.selectedCustomer.getValue();
+
+    this.intercom.setSelectedModule('customer-mgmt');
+    this.profileService.getCustomersUsingGET().subscribe((customers: CustomerInfoDTO[]) => {
+      const customerList = customers;
+      customerList.map((cust: any) => {
+        if (!cust.imageUrl) {
+          cust.imageUrl = Utility.getCustomerProfileLetters(cust.name);
+        }
+      });
+      this.listOptions = { ...this.listOptions, list: customerList }
+      this.intercom.selectedCustomer.next(customerList[0]);
+      this.selectedCustomer = customerList[0];
+    });
+
+    this.profileService.getSummaryByIdUsingGET(this.selectedCustomer.customerId).subscribe((customerSummary) => {
         this.selectedCustomer = customerSummary;
         if (!this.selectedCustomer.imageUrl) {
           this.selectedCustomer.imageUrl = Utility.getCustomerProfileLetters(this.selectedCustomer.name);
         }
       });
-      this.selectedCustomer = customer;
-    });
-    this.ics.setBreadcrumb('Customer Management > Customer Details');
+
+
   }
 
-  changeBreadcrumb(breadcrumb) {
-    console.log(breadcrumb.tab)
-    this.ics.setBreadcrumb('Customer Management > ' + breadcrumb.tab.textLabel);
-  }
+
+
 }

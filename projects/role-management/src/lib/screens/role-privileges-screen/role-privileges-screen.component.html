@@ -1,11 +1,37 @@
-<listing-content-area [listOptions]="listOptions">
+<listing-content-area [listOptions]="listOptions" title="Role Management" breadcrumb="Role Management > Role Privileges">
   <tabs-content-area [mainContentOptions]="mainContentOptions">
-    <p>
-      Lorem ipsum dolor sit, amet consectetur adipisicing elit. Illo, accusantium.
-    </p>
-    <p>
-      Lorem ipsum dolor sit amet consectetur adipisicing elit. Minus necessitatibus saepe veniam quisquam architecto
-      reiciendis a eius velit dolorum totam!
-    </p>
+    <div class="py-3">
+      <div *ngIf="activeTab == mainContentOptions.tabs[0] ">
+        <div
+          style="display: flex;background-color: rgba(41,61,74,0.46); border-radius: 8px; margin: 1em 0;flex-direction: column;">
+
+          <div>
+            <!-- 1st row -->
+            <div class="dispalye-role-name">
+              {{roleName}}
+            </div>
+
+            <!-- 2nd row -->
+            <div style="display: flex;padding: 3%;justify-content: center;border-bottom: 1px solid #7B7B7B;">
+              <app-scrollabel-tabs [tabs]="tabs" (emitSelectedTab)="selectedTab($event)"></app-scrollabel-tabs>
+            </div>
+
+            <!-- 3rd row -->
+            <div class="privilages-options" style="max-height: 50vh;overflow-y: auto;overflow-x: hidden;">
+              <div class="row" *ngFor="let one of privileges" style="display: flex; margin-top: 2%; margin-bottom: 2%;">
+                <div class="col-md-2">
+                  <img style="float: right;" src="assets/img/Permission Icon.png">
+                </div>
+                <div class="col-md-10"
+                  style="font-family: 'Roboto Bold'; font-size: 16px; font-weight: 500;margin-bottom: 0.5%;">
+                  {{one.authorityName }}
+                  <div style="font-family: Roboto; font-size: 14px;margin-top: 1%;">{{ one.description }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </tabs-content-area>
 </listing-content-area>

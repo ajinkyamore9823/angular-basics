@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService, IntercomService, Page } from 'common-lib';
 import { Router } from '@angular/router';
-import { DeviceControllerService, DeviceTypeControllerService, DeviceGroupControllerService, DeviceGroupDTO } from 'api-lib';
+import { DeviceControllerService, DeviceTypeControllerService, DeviceGroupControllerService, DeviceGroupDTO, UpdateDeviceGroupDTO } from 'api-lib';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
 import * as Atlas from 'azure-maps-control';
@@ -16,8 +16,25 @@ declare let FullscreenControl;
   styleUrls: ['./edit-device-group-screen.component.scss']
 })
 export class EditDeviceGroupScreenComponent implements OnInit {
-  newDeviceForm: FormGroup;
 
+  constructor(
+    private intercom: IntercomService,
+    public errorHandlingService: ErrorHandlingService,
+    private router: Router,
+    private deviceTypeController: DeviceTypeControllerService,
+    private deviceController: DeviceControllerService,
+    private deviceGroupController: DeviceGroupControllerService,
+  ) { }
+  contentOptions = {
+    createBtn: 'Save',
+    cancleBtn: 'Cancle',
+    tab: ['Edit Group'],
+    onCreateClicked: this.createNewGroup.bind(this),
+    onCancleClicked: this.cancleClicked.bind(this)
+  };
+
+  newDeviceForm: FormGroup;
+  selectedDeviceGroup;
   searchModel: string;
   filteredContents = null;
 
@@ -65,6 +82,13 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   page = new Page();
   rows = [];
 
+  createNewGroup(){
+    this.saveDevice();
+  }
+  cancleClicked(){
+    this.onCancel()
+  }
+
 
   updateAllComplete() {
     this.allComplete = this.dataSource.data != null && this.dataSource.data.every(t => t.completed);
@@ -85,21 +109,12 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     this.dataSource.data.forEach(t => (t.completed = completed));
   }
 
-  constructor(
-    private intercom: IntercomService,
-    public errorHandlingService: ErrorHandlingService,
-    private router: Router,
-    private deviceTypeController: DeviceTypeControllerService,
-    private deviceController: DeviceControllerService,
-    private deviceGroupController: DeviceGroupControllerService,
-  ) { }
-
   saveDevice() {
     if (this.getformControls()) {
       let params: DeviceGroupDTO | any;
       const logicalDeviceIds = (this.dataSource.data.filter(device => device.completed === true)).map(device => device.logicalDeviceId);
       params = {
-        customerId: 2,
+        customerId: this.selectedCustomer.customerId,
         description: this.getformControls().deviceGroupDescription.value,
         deviceTypeId: parseInt(this.deviceType.deviceTypeId, 0),
         devices: [...logicalDeviceIds],
@@ -107,11 +122,11 @@ export class EditDeviceGroupScreenComponent implements OnInit {
         searchCriteria: {
           hardwareId: this.harwareComponent.hardwareId,
           hardwarePosition: this.harwarePosition.hardwarePosition,
-          customerId: 2,
+          customerId: this.selectedCustomer.customerId,
           deviceTypeId: this.deviceType.deviceTypeId
         }
-      };
-      this.deviceGroupController.createDeviceGroupUsingPOST(params).subscribe((resp) => {
+      } as UpdateDeviceGroupDTO;
+      this.deviceGroupController.updateDeviceGroupUsingPUT1(this.selectedDeviceGroup.deviceGroupId, params).subscribe((resp) => {
         console.log('RES: ', resp);
         this.intercom.publish('selectedDeviceGroup', resp);
         this.onCancel();
@@ -120,6 +135,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.selectedDeviceGroup = this.intercom.selectedDeviceGroup.getValue();
     this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;
     });

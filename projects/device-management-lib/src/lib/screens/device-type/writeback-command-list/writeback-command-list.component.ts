@@ -17,6 +17,22 @@ export class WritebackCommandListComponent implements OnInit {
   public dataSource: any = {};
   public data: any = null;
   public device: any = null;
+  public selectedDevice
+  contentOptions = {
+    createBtn: 'Save',
+    cancleBtn: 'Cancle',
+    tab: ['Writeback Commands'],
+    onCreateClicked: this.createNewGroup.bind(this),
+    onCancleClicked: this.cancleClicked.bind(this)
+  };
+
+  cancleClicked() {
+    this.router.navigateByUrl('/screens/device-mgmt/device-type');
+  }
+
+  createNewGroup() {
+    this.onUploadClicked();
+  }
 
   constructor(
     private intercom: IntercomService,
@@ -28,16 +44,13 @@ export class WritebackCommandListComponent implements OnInit {
 
 
   ngOnInit(): void {
-    this.intercom.setBreadcrumb('Device Type Management >  Software Component List');
     this.intercom.setSelectedModule('device-mgmt');
-    this.intercom.getISub('selectedDevice').subscribe((selectedDeviceType) => {
-      console.log('D: ', selectedDeviceType);
-      if (selectedDeviceType) {
-        this.device = selectedDeviceType;
-      } else {
-        this.router.navigate(['/screens/device-mgmt/device-type']);
-      }
-    });
+    this.selectedDevice = this.intercom.selectedDevice.getValue()
+    if(!this.selectedDevice.deviceTypeId){
+      this.router.navigate(['/screens/device-mgmt/device-type']);
+    } else {
+      this.device = this.selectedDevice;
+    }
   }
 
   process(data) {
@@ -94,7 +107,7 @@ export class WritebackCommandListComponent implements OnInit {
 
   public uploadWriteBackCommandFile() {
     if (!this.file) {
-      this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR)
+      this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR);
       return;
     }
     if (this.data) {
