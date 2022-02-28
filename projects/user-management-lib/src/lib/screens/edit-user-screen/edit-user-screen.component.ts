@@ -22,6 +22,14 @@ export class EditUserScreenComponent implements OnInit {
   roles: RoleGroupAuthoritiesDTO[];
   customers: any;
   selectedRoles: any;
+
+  contentOptions = {
+    createBtn: 'Edit User',
+    cancleBtn: 'Cancle',
+    tab: ['Edit User'],
+    onCreateClicked: this.updateUser.bind(this),
+    onCancleClicked: this.goBack.bind(this)
+  };
   constructor(
     private intercom: IntercomService,
     private dialog: MatDialog,
@@ -30,7 +38,6 @@ export class EditUserScreenComponent implements OnInit {
     public errorHandlingService: ErrorHandlingService, private activatedRoute: ActivatedRoute) { }
 
   ngOnInit(): void {
-    this.intercom.setBreadcrumb('User Management > Edit User');
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.DISABLED);
 
     this.intercom.setSelectedModule('user-mgmt');
