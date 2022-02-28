@@ -214,7 +214,7 @@ import { SimplePopupComponent } from './simple-popup/simple-popup.component';
     DropdownComponent, PaginationComponent, TabsComponent, PaginationComponent,
     BaseLayoutComponent, CreationContentAreaComponent, ButtonComponent,
     ListingSidebarComponent, SearchbarComponent, ListingContentAreaComponent,
-    TabsContentAreaComponent, SimplePopupComponent
+    TabsContentAreaComponent, SimplePopupComponent, AlertComponent
   ],
   providers: [
     BsModalRef,

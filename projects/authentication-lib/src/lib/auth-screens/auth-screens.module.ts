@@ -16,10 +16,10 @@ import { NgOtpInputModule } from 'ng-otp-input';
 @NgModule({
   declarations: [LoginComponent, ResetPasswordComponent, ForgotPasswordComponent, AuthScreensLayoutComponent],
   imports: [
+    CommonLibModule,
     CommonModule,
     AuthScreensRoutingModule,
     ReactiveFormsModule,
-    CommonLibModule,
     BrowserAnimationsModule,
     SharedMaterialLibModule,
     TooltipModule.forRoot(),

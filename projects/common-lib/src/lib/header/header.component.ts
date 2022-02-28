@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { UserResourceService } from 'api-lib';
-// import { AuthenticationService } from 'authentication-lib';
+import { AuthenticationService } from 'authentication-lib';
 import { IntercomService } from '../services/intercom.service';
 
 @Component({
@@ -10,7 +10,6 @@ import { IntercomService } from '../services/intercom.service';
   styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent implements OnInit {
-
   allCustomers = [];
   filteredCustomers = [];
   selectedCustomerId = null;
@@ -22,68 +21,73 @@ export class HeaderComponent implements OnInit {
   constructor(
     private userResourceService: UserResourceService,
     private intercom: IntercomService,
-    // private authService: AuthenticationService, private router: Router
+    // private authService: AuthenticationService,
+    private router: Router
   ) {}
 
   public customerList = [{
-      name: "NY Bus Transport",
+      name: 'NY Bus Transport',
       users: 1000,
       devices: 1000,
       selected: true
     },
     {
-      name: "AZ Technology Inc.",
+      name: 'AZ Technology Inc.',
       users: 1000,
       devices: 1000
     },
     {
-      name: "NY Bus Transport",
+      name: 'NY Bus Transport',
       users: 1000,
       devices: 1000
     },
     {
-      name: "NY Bus Transport",
+      name: 'NY Bus Transport',
       users: 1000,
       devices: 1000
     },
     {
-      name: "NY Bus Transport",
+      name: 'NY Bus Transport',
       users: 1000,
       devices: 1000
     },
     {
-      name: "NY Bus Transport",
+      name: 'NY Bus Transport',
       users: 1000,
       devices: 1000
     },
     {
-      name: "NY Bus Transport",
+      name: 'NY Bus Transport',
       users: 1000,
       devices: 1000
     },
     {
-      name: "NY Bus Transport",
+      name: 'NY Bus Transport',
       users: 1000,
       devices: 1000
     },
     {
-      name: "NY Bus Transport",
+      name: 'NY Bus Transport',
       users: 1000,
       devices: 1000
     },
     {
-      name: "NY Bus Transport",
+      name: 'NY Bus Transport',
       users: 1000,
       devices: 1000
     },
-  ]
+  ];
+
+  logout() {
+    // this.authService.signOut();
+  }
 
   ngOnInit(): void {
-    // this.userResourceService.customersByUserUsingGET(this.authService.userDTO.id).subscribe((c: any) => {
+    // this.userResourceService.getCustomersByIdUsingGET(this.authService.userDTO.id).subscribe((c: any) => {
     //   console.log(c);
     //   this.allCustomers = c.content;
-    // this.router.navigateByUrl(`/screens/user-mgmt/user-details/${this.selectedCustomer.customerId}`);
-    //   this.intercom.publish('allCustomers', this.allCustomers)
+    //   this.router.navigateByUrl(`/screens/user-mgmt/user-details/${this.selectedCustomer.customerId}`);
+    //   this.intercom.publish('allCustomers', this.allCustomers);
     // });
     this.intercom.getISub('selectedCustomer').subscribe((customer) => {
       if (customer) {
@@ -91,7 +95,6 @@ export class HeaderComponent implements OnInit {
         this.selectedCustomer = customer;
       }
     });
-
   }
 
   toggle() {
@@ -110,18 +113,15 @@ export class HeaderComponent implements OnInit {
   selectCustomer(customer) {
     this.selectedCustomer = customer;
     this.dropdownToggle = false;
-    this.changeCustomer(customer.customerId)
+    this.changeCustomer(customer.customerId);
   }
-  logout() {
-    // this.authService.signOut();
-  }
+
   changeCustomer(customerId) {
     this.userResourceService.getCustomersByIdUsingGET(customerId).subscribe((d) => {
       console.log(d);
       this.intercom.setSelectedCustomer(d);
-      // this.router.navigateByUrl(`/screens/user-mgmt/user-details/${d.customerId}`);
+      this.router.navigateByUrl(`/screens/user-mgmt/user-details/${d.customerId}`);
     });
-
   }
 
 }

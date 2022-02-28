@@ -15,6 +15,7 @@ export class RolePrivilegesScreenComponent implements OnInit {
   roleName: string;
   selectedRole: any;
   privileges: any;
+  rolesList;
 
   activeTab;
 
@@ -40,30 +41,28 @@ export class RolePrivilegesScreenComponent implements OnInit {
   ngOnInit(): void {
     this.activeTab = this.mainContentOptions.tabs[0];
     this.intercom.setSelectedModule('role-mgmt');
-    this.userService.getAllRolesUsingGET().subscribe((roles) => {
+    this.userService.getAllRolesUsingGET().subscribe((roles) => { // Fetching All Rows for Sidebar
       this.listOptions = { ...this.listOptions, list: roles };
-      // this.intercom.selectedRole.next(this.allContents[0]);
-    });
-    this.intercom.selectedRole.subscribe(
-      (role) => {
-        if (role) {
-          this.roleName = role.name;
-          this.selectedRole = role.name;
-          if (this.selectedRole) {
-            this.userService.authorityGroupsByRoleUsingGET(this.selectedRole).subscribe((userAuthorityGroups) => {
-              this.roleInfo = userAuthorityGroups;
-              this.privileges = this.roleInfo.authorities[0]?.authorities;
-              this.processOnTabs(this.roleInfo.authorities);
-            });
-          }
-        } else {
-          throw Error('Selected Role is comming empty');
-        }
-      },
-      (err) => {
-        console.log('ERR: ', err);
+      this.rolesList = roles;
+
+      this.selectedRole = this.intercom.selectedRole.getValue(); // Checking for Previously Selected Role
+      console.log('Was in; ', this.selectedRole);
+      if (!this.selectedRole.roleId) { // If no value found then assign new one
+        console.log('No Rp;e', this.selectedRole);
+        this.selectedRole = this.rolesList[0];
+        this.intercom.selectedRole.next(this.selectedRole);
       }
-    );
+
+      this.roleName = this.selectedRole.name;
+      console.log(this.selectedRole, this.roleName);
+      this.userService.authorityGroupsByRoleUsingGET(this.roleName).subscribe((userAuthorityGroups) => {
+      this.roleInfo = userAuthorityGroups;
+      this.privileges = this.roleInfo.authorities[0]?.authorities;
+      this.processOnTabs(this.roleInfo.authorities);
+     });
+
+    });
+
   }
 
   onCreateClicked() {

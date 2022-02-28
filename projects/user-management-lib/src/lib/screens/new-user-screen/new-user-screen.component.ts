@@ -33,6 +33,7 @@ export class NewUserScreenComponent implements OnInit {
     onCreateClicked: this.saveUser.bind(this),
     onCancleClicked: this.goBack.bind(this)
   };
+  
   constructor(private intercom: IntercomService,
     private authenticationService: AuthenticationService,
     private accountService: AccountResourceService,

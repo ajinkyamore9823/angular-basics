@@ -23,7 +23,7 @@ export class IntercomService {
   public selectedDevice: BehaviorSubject<DeviceTypeResponseDTO> = new BehaviorSubject<DeviceTypeResponseDTO>({});
   public selectedUser: BehaviorSubject<UserDetailDTO> = new BehaviorSubject<UserDetailDTO>({});
   public selectedCustomer: BehaviorSubject<CustomerDetailsDTO> = new BehaviorSubject<CustomerDetailsDTO>({});
-  
+
 
   constructor(private localStorage: LocalStorageService, private dialog: MatDialog, private router: Router, private route: ActivatedRoute) {
     this.toasterHook();
@@ -40,7 +40,7 @@ export class IntercomService {
 
   publish(key, val, queryParams?) {
     this.assertMap(key);
-    if (key === "toaster" || btoa(JSON.stringify(val)) !== btoa(JSON.stringify(this.model[key]))) {
+    if (key === 'toaster' || btoa(JSON.stringify(val)) !== btoa(JSON.stringify(this.model[key]))) {
 
       this.intercom.get(key).next(val);
       this.model[key] = val;
@@ -54,7 +54,7 @@ export class IntercomService {
         //   });
       }
     } else {
-      console.warn("No change in", key)
+      console.warn('No change in', key);
     }
   }
 
@@ -66,9 +66,9 @@ export class IntercomService {
 
   setBreadcrumb(breadcrumbArr: string | string[]) {
     if (isArray(breadcrumbArr)) {
-      breadcrumbArr = breadcrumbArr.join(' > ')
+      breadcrumbArr = breadcrumbArr.join(' > ');
     }
-    this.publish('breadcrumb', breadcrumbArr, null)
+    this.publish('breadcrumb', breadcrumbArr, null);
   }
 
   setSelectedCustomer(customer) {
@@ -93,7 +93,7 @@ export class IntercomService {
     return this.intercom.get(key);
   }
   showToaster(title, description, type, progressPercent?) {
-    this.publish('toaster', { title, description, type, progressPercent }, null)
+    this.publish('toaster', { title, description, type, progressPercent }, null);
   }
 
   private toasterHook() {

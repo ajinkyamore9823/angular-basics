@@ -57,8 +57,8 @@
       </div>
       <div>
         <div class="privilages-options"
-          style="max-width: 60%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;height: 50vh;overflow-y: auto;overflow-x: hidden;">
-          <div>
+          style="width: 100%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;height: 50vh;overflow-y: auto;overflow-x: hidden;">
+          <div style="width: 60%; margin: 0 auto; padding: 0 2em;">
             <div *ngFor="let item of privilegesOptions[tab]" style="margin-bottom: 1em;">
               <mat-checkbox [(ngModel)]="item.enabled">
                 <div>
