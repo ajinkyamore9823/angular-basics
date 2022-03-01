@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { UserResourceService } from 'api-lib';
-import { AuthenticationService } from 'authentication-lib';
+// import { AuthenticationService } from 'authentication-lib';
 import { IntercomService } from '../services/intercom.service';
 
 @Component({
