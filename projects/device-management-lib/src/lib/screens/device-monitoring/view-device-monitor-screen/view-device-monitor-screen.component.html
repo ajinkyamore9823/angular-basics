@@ -104,7 +104,7 @@
               <!-- MAP -->
               <div class="col-8">
                 <div class="map-container">
-                  <div class="map-container-ota-group">
+                  <div class="map-container-ota-group" (resized)="onResized($event)">
                     <div id="geoFenceMap"></div>
                   </div>
                 </div>
