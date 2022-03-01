@@ -25,6 +25,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     private deviceController: DeviceControllerService,
     private deviceGroupController: DeviceGroupControllerService,
   ) { }
+
   contentOptions = {
     createBtn: 'Save',
     cancleBtn: 'Cancle',
@@ -33,10 +34,12 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     onCancleClicked: this.cancleClicked.bind(this)
   };
 
-  newDeviceForm: FormGroup;
+  editDeviceForm: FormGroup;
   selectedDeviceGroup;
-  selectedDeviceGroupId:any;
+  selectedDeviceGroupId: any;
   searchModel: string;
+  content = []; // Rendred Content
+
   filteredContents = null;
 
   deviceTypeOptions: object[] = [];
@@ -88,11 +91,11 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   groupCount: number;
   selectedDevicesId = [];
 
-  createNewGroup(){
+  createNewGroup() {
     this.saveDevice();
   }
-  cancleClicked(){
-    this.onCancel()
+  cancleClicked() {
+    this.onCancel();
   }
 
   valueChange(value) {
@@ -148,7 +151,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;
     });
-    this.newDeviceForm = new FormGroup({
+    this.editDeviceForm = new FormGroup({
       deviceTypeName: new FormControl(null,
         [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
       deviceGroupDescription: new FormControl(null,
@@ -162,31 +165,31 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     this.intercom.getISub('breadcrumb').subscribe(resp => {
       // if(this.screenType == 'EDG'){
         this.intercom.getISub('selectedDeviceGroup').subscribe(resp => {
-      
-          this.newDeviceForm.patchValue({
+
+          this.editDeviceForm.patchValue({
             deviceTypeName: resp.groupName,
             deviceGroupDescription: resp.description
           });
           this.groupCount = resp.totalDeviceCount;
-          this.deviceType["deviceTypeId"] = resp.deviceTypeId;
+          this.deviceType.deviceTypeId = resp.deviceTypeId;
           this.selectedDeviceGroupId = resp.id;
           setTimeout(() => {
-            if(this.selectedDeviceGroupId != null){
-              this.deviceGroupController.getDeviceGroupSummaryUsingGET(resp.id).subscribe((resp:any) =>{
+            if (this.selectedDeviceGroupId != null) {
+              this.deviceGroupController.getDeviceGroupSummaryUsingGET(resp.id).subscribe((resp: any) => {
                 this.selectedDevicesId = resp.content.map(d => d.logicalDeviceId);
                 this.onGoClicked();
-              })
-            }            
+              });
+            }
           }, 500);
 
-          
-        }); 
+
+        });
       // }
     });
   }
 
   getformControls() {
-    return this.newDeviceForm.controls;
+    return this.editDeviceForm.controls;
   }
 
   onMapClicked() {
@@ -195,21 +198,27 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     setTimeout(() => { this.loadMap(); }, 500);
   }
 
-  updateSearchModel($event: string) {
-    const text = $event.toLowerCase();
-    if (text) {
-      this.filteredContents = this.dataSource.data.filter(user => {
-        let isMatched = false;
-        Object.keys(this.dataSource.data[0]).forEach(fdk => {
-          if ((user[fdk] || '').toLowerCase().includes(text)) {
-            isMatched = true;
-          }
-        });
-        return isMatched;
-      });
+  updateSearchModel(searched) {
+    console.log(searched);
+    if (searched.search === '' && searched.value.length === 0) {
+      this.dataSource.data = this.content;
     } else {
-      this.filteredContents = null;
+      this.dataSource.data = searched.value;
     }
+    // text = text.toLowerCase();
+    // if (text) {
+    //   this.filteredContents = this.dataSource.data.filter(user => {
+    //     let isMatched = false;
+    //     Object.keys(this.dataSource.data[0]).forEach(fdk => {
+    //       if ((user[fdk] || '').toLowerCase().includes(text)) {
+    //         isMatched = true;
+    //       }
+    //     });
+    //     return isMatched;
+    //   });
+    // } else {
+    //   this.filteredContents = null;
+    // }
   }
 
   selectHandler(row: any) {
@@ -263,6 +272,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
           hardwarePosition
         }
       }).subscribe(d => {
+        this.content = d.content;
         this.dataSource = new MatTableDataSource<any>(d.content);
       });
     }
