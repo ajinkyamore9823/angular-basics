@@ -77,8 +77,9 @@ export class EditRoleScreenComponent implements OnInit {
     if (this.newRoleForm.value.roleInput !== null && this.newRoleForm.errors == null) {
       this.accountService.updateRoleUsingPUT(newRole).subscribe(
         (resp) => {
-          this.intercom.selectedRole.next({ ...this.selectedRole, refresh: true });
           this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
+          this.intercom.selectedRole.next({ ...this.selectedRole });
+          console.log('Edited');
           return resp;
         },
         (err) => {
@@ -90,7 +91,7 @@ export class EditRoleScreenComponent implements OnInit {
 
   ngOnInit(): void {
     this.selectedRole = this.intercom.selectedRole.getValue();
-    if (!this.selectedRole.name){
+    if (!this.selectedRole.name) {
       this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
     }
     this.userService.getAllRolesUsingGET().subscribe((userRoles) => {
@@ -114,7 +115,7 @@ export class EditRoleScreenComponent implements OnInit {
         userAuthorityGroups.authorities.forEach(roleGroup => {
           if (roleGroup.authorities) { this.roleAuthorities[roleGroup.name] = roleGroup.authorities; }
         });
-        this.privilegesOptions = _.merge(this.privilegesOptions, this.roleAuthorities)
+        this.privilegesOptions = _.merge(this.privilegesOptions, this.roleAuthorities);
         if (this.rolesPrivilages.authorities) { this.processOnData(this.rolesPrivilages.authorities); }
       });
     });
@@ -126,7 +127,7 @@ export class EditRoleScreenComponent implements OnInit {
       this.tabs.push(roleGroup.name);
       if (roleGroup.authorities) { this.privilegesOptions[roleGroup.name] = roleGroup.authorities; }
     });
-    this.tab = this.tabs[0]
+    this.tab = this.tabs[0];
   }
 
   onRolesClicked() {
@@ -142,7 +143,7 @@ export class EditRoleScreenComponent implements OnInit {
           userAuthorityGroups.authorities.forEach(roleGroup => {
             if (roleGroup.authorities) { l[roleGroup.name] = roleGroup.authorities; }
           });
-          this.privilegesOptions = _.merge(this.privilegesOptions, l)
+          this.privilegesOptions = _.merge(this.privilegesOptions, l);
         });
       }
     });

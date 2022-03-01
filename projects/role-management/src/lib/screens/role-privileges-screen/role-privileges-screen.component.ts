@@ -44,23 +44,24 @@ export class RolePrivilegesScreenComponent implements OnInit {
     this.userService.getAllRolesUsingGET().subscribe((roles) => { // Fetching All Rows for Sidebar
       this.listOptions = { ...this.listOptions, list: roles };
       this.rolesList = roles;
-
-      this.selectedRole = this.intercom.selectedRole.getValue(); // Checking for Previously Selected Role
-      console.log('Was in; ', this.selectedRole);
-      if (!this.selectedRole.roleId) { // If no value found then assign new one
-        console.log('No Rp;e', this.selectedRole);
+      const selected = this.intercom.selectedRole.getValue();
+      if (selected){
+        this.selectedRole = selected;
+        this.intercom.selectedRole.next(selected);
+      } else {
         this.selectedRole = this.rolesList[0];
-        this.intercom.selectedRole.next(this.selectedRole);
       }
+    });
 
+    this.intercom.selectedRole.subscribe(selected => {
+      this.selectedRole = selected;
       this.roleName = this.selectedRole.name;
-      console.log(this.selectedRole, this.roleName);
+      console.log('Role: ', this.roleName);
       this.userService.authorityGroupsByRoleUsingGET(this.roleName).subscribe((userAuthorityGroups) => {
-      this.roleInfo = userAuthorityGroups;
-      this.privileges = this.roleInfo.authorities[0]?.authorities;
-      this.processOnTabs(this.roleInfo.authorities);
-     });
-
+        this.roleInfo = userAuthorityGroups;
+        this.privileges = this.roleInfo.authorities[0]?.authorities;
+        this.processOnTabs(this.roleInfo.authorities);
+      });
     });
 
   }
