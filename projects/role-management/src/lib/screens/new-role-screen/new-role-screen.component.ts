@@ -22,6 +22,7 @@ export class NewRoleScreenComponent implements OnInit {
 
   public privilegesOptions: any = {};
   public rolesPrivilages: any = {};
+
   // AccountResourceService.getAuthorityGroupsUsingGET
   allRolesPrivilages: AuthorityGroupDTO | any;
 
@@ -50,7 +51,6 @@ export class NewRoleScreenComponent implements OnInit {
   }
 
   createRole() {
-    console.log('object');
     let acceptedAuthorities = [];
     Object.values(this.privilegesOptions).forEach((privilegeGroup: any) => {
       const l = [];
@@ -67,17 +67,18 @@ export class NewRoleScreenComponent implements OnInit {
       description: this.newRoleForm.value.roleInput,
       name: this.newRoleForm.value.roleInput
     };
+
     if (this.newRoleForm.value.roleInput !== null && this.newRoleForm.errors == null) {
-      console.log('New role being saved', newRole);
       this.accountService.createNewRoleUsingPOST(newRole).subscribe(
         (resp) => {
           console.log('New Role Created successfully', resp);
           this.intercom.selectedRole.next(resp);
           this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
+          console.log('Res: ', resp);
+          this.intercom.selectedRole.next(resp);
           return resp;
         },
         (err) => {
-          console.log('Error: ', err);
           this.newRoleError = true;
         }
       );

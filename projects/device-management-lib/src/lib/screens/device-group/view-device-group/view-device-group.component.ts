@@ -241,6 +241,12 @@ export class ViewDeviceGroupComponent implements OnInit {
 
   afterTabSelected(tab: string) {
     this.activeSlide = tab;
+    if(tab === "Group Details"){
+          console.log("selected tab and loading map",tab)
+setTimeout(() => {
+        this.loadMap();
+      }, 500);
+    }
   }
 
   // PAGINATION PROCESS
@@ -288,6 +294,7 @@ export class ViewDeviceGroupComponent implements OnInit {
         this.deviceGroupControllerService
         .getDeviceGroupSummaryUsingGET(this.deviceGroupList[0].deviceGroupId)
         .subscribe((resp: any): void => {
+          console.log("resp>>>>>>>>>>>>>>>",resp)
           if (resp.content != null) {
             this.devicesList = [...resp.content];
           } else {

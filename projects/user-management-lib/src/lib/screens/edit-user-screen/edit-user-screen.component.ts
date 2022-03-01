@@ -22,6 +22,15 @@ export class EditUserScreenComponent implements OnInit {
   roles: RoleGroupAuthoritiesDTO[];
   customers: any;
   selectedRoles: any;
+  selectedUser;
+
+  contentOptions = {
+    createBtn: 'Edit User',
+    cancleBtn: 'Cancle',
+    tab: ['Edit User'],
+    onCreateClicked: this.updateUser.bind(this),
+    onCancleClicked: this.goBack.bind(this)
+  };
   constructor(
     private intercom: IntercomService,
     private dialog: MatDialog,
@@ -30,9 +39,8 @@ export class EditUserScreenComponent implements OnInit {
     public errorHandlingService: ErrorHandlingService, private activatedRoute: ActivatedRoute) { }
 
   ngOnInit(): void {
-    this.intercom.setBreadcrumb('User Management > Edit User');
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.DISABLED);
-
+    this.selectedUser = this.intercom.selectedUser.getValue();
     this.intercom.setSelectedModule('user-mgmt');
     this.updateUserForm = new FormGroup({
       firstName: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
@@ -47,30 +55,28 @@ export class EditUserScreenComponent implements OnInit {
       customers: new FormControl(null, [Validators.required]),
       tenantId: new FormControl(4)
     });
-    this.intercom.getISub('selectedUser').subscribe(user => {
-      this.userModel = user;
-      console.log('user to edit', user);
-      this.updateUserForm.patchValue(user);
-      if (!user) {
-        this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
-          const userId = +params.get('userId');
-          if (userId === 0) {
-            this.router.navigateByUrl('/screens/user-mgmt/customer-selection');
-          } else {
+    this.userModel = this.selectedUser;
+    console.log('user to edit', this.selectedUser);
+    this.updateUserForm.patchValue(this.selectedUser);
+    if (!this.selectedUser) {
+      this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
+        const userId = +params.get('userId');
+        if (userId === 0) {
+          this.router.navigateByUrl('/screens/user-mgmt/customer-selection');
+        } else {
 
-            this.userResourceService.getUserDetailsByIdUsingGET(userId).subscribe((userDetails: any) => {
-              this.intercom.setSelectedUser(userDetails);
-              console.log('next', userDetails);
-              this.customers = userDetails.customers
-            });
+          this.userResourceService.getUserDetailsByIdUsingGET(userId).subscribe((userDetails: any) => {
+            this.intercom.setSelectedUser(userDetails);
+            console.log('next', userDetails);
+            this.customers = userDetails.customers;
+          });
 
-          }
-        })
-        //
-      } else {
-        this.customers = user.customers
-      }
-    });
+        }
+      });
+      //
+    } else {
+      this.customers = this.selectedUser.customers;
+    }
     this.userResourceService.rolesWithAuthorityGroupsUsingGET().subscribe(roles => {
       this.roles = roles;
     });
@@ -125,8 +131,9 @@ export class EditUserScreenComponent implements OnInit {
             console.log('next', userDetails);
           });
         }
-        if (this.intercom.model["selectedModule"] === "user-mgmt")
+        if (this.intercom.model['selectedModule'] === 'user-mgmt') {
           this.router.navigateByUrl('/screens/user-mgmt/user-details/' + this.intercom.model["selectedCustomer"].customerId + "?userId=" + this.userModel.userId)
+        }
 
       }, 1000);
     }, e => {
@@ -134,7 +141,7 @@ export class EditUserScreenComponent implements OnInit {
     });
   }
   goBack() {
-    window.history.back()
+    window.history.back();
   }
 
   patchCustomers(userId: number) {

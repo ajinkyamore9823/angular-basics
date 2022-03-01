@@ -5,6 +5,7 @@ import { IntercomService } from 'common-lib';
 import { SearchService, WeatherService } from 'ng-azure-maps';
 import * as JSONEditor from 'jsoneditor';
 import { ActivatedRoute, Router } from '@angular/router';
+import { SelectCommandPopupComponent } from '../../../components/select-command-popup/select-command-popup.component';
 
 @Component({
   selector: 'lib-view-device-monitor-screen',
@@ -246,7 +247,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     // const latestdesired = desiredEditor.get();
   }
 
-  sendCommand(element: any) {
+  viewHistory(element: any) {
     this.commandSelected = element;
     // const dialogRef = this.dialog.open(PopupComponent, {
     //   data: {
@@ -257,6 +258,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     //   }
     // });
   }
+  
+  sendCommand() {
+    const dialogRef = this.dialog.open(SelectCommandPopupComponent);
+  }
+  
 
   selectDeviceConfigurationTab(text: string) {
     this.activeDeviceConfSlide = text;

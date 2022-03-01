@@ -25,6 +25,15 @@ export class NewUserScreenComponent implements OnInit {
   selectedRoles: any = [];
   roles; missedFields = []
   isBusy = false;
+
+  contentOptions = {
+    createBtn: 'Create User',
+    cancleBtn: 'Cancle',
+    tab: ['New User'],
+    onCreateClicked: this.saveUser.bind(this),
+    onCancleClicked: this.goBack.bind(this)
+  };
+  
   constructor(private intercom: IntercomService,
     private authenticationService: AuthenticationService,
     private accountService: AccountResourceService,
@@ -91,7 +100,6 @@ export class NewUserScreenComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.intercom.setBreadcrumb('New User');
     this.intercom.setSelectedModule('user-mgmt');
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.DISABLED);
     this.newUserForm = new FormGroup({
@@ -118,6 +126,7 @@ export class NewUserScreenComponent implements OnInit {
   }
   goBack() {
     window.history.back()
+    // this.router.navigateByUrl('/screens/user-mgmt/user-details')
   }
 
   onRolesClicked() {

@@ -76,7 +76,7 @@
               </div>
               <div>
                 <span class="p-2"></span>
-                <button class="btn btn-primary" style="background-color: #2695DF;">
+                <button class="btn btn-primary" style="background-color: #2695DF;" (click)="sendCommand()">
                   SEND COMMAND
                 </button>
               </div>
@@ -93,7 +93,7 @@
                     <h2>{{ device.title }}</h2>
                     <div class="row-sb">
                       <h6>{{ device.createdOn }}</h6>
-                      <button class="btn btn-primary f-16-F" style="background-color: #2695DF;font-size: 14px !important;" (click)="sendCommand({})">
+                      <button class="btn btn-primary f-16-F" style="background-color: #2695DF;font-size: 14px !important;" (click)="viewHistory({})">
                         VIEW HISTORY
                       </button>
                     </div>

@@ -21,7 +21,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   };
 
   mainContentOptions = {
-    createBtn: false,
+    createBtn: 'Create Customer',
     cancleBtn: false,
     tabs: ['Customer Details'],
     onCreateClicked: this.onCreateClicked.bind(this),
@@ -62,7 +62,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
           cust.imageUrl = Utility.getCustomerProfileLetters(cust.name);
         }
       });
-      this.listOptions = { ...this.listOptions, list: customerList }
+      this.listOptions = { ...this.listOptions, list: customerList };
       this.intercom.selectedCustomer.next(customerList[0]);
       this.selectedCustomer = customerList[0];
     });

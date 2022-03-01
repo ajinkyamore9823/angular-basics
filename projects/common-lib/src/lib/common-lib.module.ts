@@ -70,6 +70,7 @@ import { ListingContentAreaComponent } from './layouts/listing-content-area/list
 import { TabsContentAreaComponent } from './layouts/tabs-content-area/tabs-content-area.component';
 import { GenericJsonEditorComponent } from './generics/generic-json-editor/generic-json-editor.component';
 import { GenericJsonEditorRowComponent } from './generics/generic-json-editor/generic-json-editor-row/generic-json-editor-row.component';
+import { SimplePopupComponent } from './simple-popup/simple-popup.component';
 
 @NgModule({
   declarations: [
@@ -130,7 +131,8 @@ import { GenericJsonEditorRowComponent } from './generics/generic-json-editor/ge
     ListingContentAreaComponent,
     TabsContentAreaComponent,
     GenericJsonEditorComponent,
-    GenericJsonEditorRowComponent
+    GenericJsonEditorRowComponent,
+    SimplePopupComponent
   ],
   imports: [
     ModalModule.forRoot(),
@@ -202,7 +204,8 @@ import { GenericJsonEditorRowComponent } from './generics/generic-json-editor/ge
     ListingContentAreaComponent,
     TabsContentAreaComponent,
     GenericJsonEditorComponent,
-    GenericJsonEditorRowComponent
+    GenericJsonEditorRowComponent,
+    SimplePopupComponent
   ],
   entryComponents: [
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,
@@ -211,7 +214,7 @@ import { GenericJsonEditorRowComponent } from './generics/generic-json-editor/ge
     DropdownComponent, PaginationComponent, TabsComponent, PaginationComponent,
     BaseLayoutComponent, CreationContentAreaComponent, ButtonComponent,
     ListingSidebarComponent, SearchbarComponent, ListingContentAreaComponent,
-    TabsContentAreaComponent
+    TabsContentAreaComponent, SimplePopupComponent, AlertComponent
   ],
   providers: [
     BsModalRef,

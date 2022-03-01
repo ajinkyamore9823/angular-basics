@@ -17,7 +17,7 @@ export class UserDetailsScreenComponent implements OnInit {
   activeSlide;
   constructor(
     private intercom: IntercomService,
-    private activatedRoute: ActivatedRoute, 
+    private activatedRoute: ActivatedRoute,
     private userService: UserResourceService,
     private router: Router
   ) { }
@@ -40,11 +40,13 @@ export class UserDetailsScreenComponent implements OnInit {
   };
 
   onCreateClicked() {
-    this.router.navigateByUrl("/screens/user-mgmt/new-user");
+    this.router.navigateByUrl('/screens/user-mgmt/new-user');
   }
 
   onEditClicked() {
-    this.router.navigateByUrl("/screens/user-mgmt/edit-user");
+    if(this.selectedUser){
+      this.router.navigateByUrl(`/screens/user-mgmt/edit-user?userId=${this.selectedUser.userId}`);
+    };
   }
 
   afterTabSelected(label) {
@@ -52,11 +54,11 @@ export class UserDetailsScreenComponent implements OnInit {
   }
 
   onSelecttTem(customer) {
-    this.selectSidebarItem(customer)
+    this.selectSidebarItem(customer);
   }
 
   updateList(customer: any) {
-    if (!customer && !customer.customerId) {
+    if (!customer || !customer.customerId) {
       return;
     }
     this.userService.usersWithCustomerIdUsingGET(customer.customerId, 0, 1000).subscribe((c: any) => {
@@ -119,6 +121,7 @@ export class UserDetailsScreenComponent implements OnInit {
         this.updateList(d);
       });
     });
+
     this.intercom.getISub('updateUserList').subscribe((d) => { this.updateList(d); });
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
   }
