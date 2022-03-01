@@ -33,7 +33,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     createBtn: 'Create New Group',
     cancleBtn: 'Cancle',
     tab: ['New Group'],
-    onCreateClicked: this.createNewGroup.bind(this),
+    onCreateClicked: this.saveDevice.bind(this),
     onCancleClicked: this.cancleClicked.bind(this)
   };
 
@@ -57,6 +57,8 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   selection = new SelectionModel<any>(true, []);
   selectedCustomer;
   allComplete = false;
+  remainingText = 250;
+  value = '';
 
   map: Atlas.Map;
   mapKey: string;
@@ -115,6 +117,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   }
 
   saveDevice() {
+    console.log('in save device', this.getformControls);
     if (this.getformControls()) {
       let params: DeviceGroupDTO | any;
       const logicalDeviceIds = (this.dataSource.data.filter(device => device.completed === true)).map(device => device.logicalDeviceId);
@@ -133,7 +136,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
       };
       this.deviceGroupController.createDeviceGroupUsingPOST(params).subscribe((resp) => {
         console.log('RES: ', resp);
-        this.intercom.selectedDeviceGroup.next(resp);
+        // this.intercom.selectedDeviceGroup.next(resp);
         this.intercom.publish('selectedDeviceGroup', resp);
         this.onCancel();
       });
@@ -517,6 +520,9 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     }
   }
 
+  valueChange(value) {
+    this.remainingText = 250 - value.length;
+   }
 
   onClear(isIdle?: boolean) {
     // code to clear drawn shapes

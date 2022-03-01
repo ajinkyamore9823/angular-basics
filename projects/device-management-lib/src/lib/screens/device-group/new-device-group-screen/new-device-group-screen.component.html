@@ -24,8 +24,11 @@
             <div class="p-2"></div>
             <div class="w-100">
               <label for="email">Device Group Description:</label>
-              <textarea formControlName="deviceGroupDescription" id="deviceGroupDescription" class="form-control"
+              <div class="textarea-wrapper">
+              <textarea style="height: 81px;" [(ngModel)]="value" (ngModelChange)="valueChange(value)" maxlength="250" formControlName="deviceGroupDescription" id="deviceGroupDescription" class="form-control"
                 cols="30" rows="4"></textarea>
+                <span class="remaning">/{{remainingText}}ch</span>
+                </div>
             </div>
           </div>
         </div>

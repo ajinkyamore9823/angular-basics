@@ -22,7 +22,7 @@ export class HardwareComponentListComponent implements OnInit {
     createBtn: 'Save',
     cancleBtn: 'Cancle',
     tab: ['Hardware Components'],
-    onCreateClicked: this.createNewGroup.bind(this),
+    onCreateClicked: this.uploadHWFile.bind(this),
     onCancleClicked: this.cancleClicked.bind(this)
   };
 

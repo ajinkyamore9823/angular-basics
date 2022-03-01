@@ -71,6 +71,8 @@ export class NewRoleScreenComponent implements OnInit {
     if (this.newRoleForm.value.roleInput !== null && this.newRoleForm.errors == null) {
       this.accountService.createNewRoleUsingPOST(newRole).subscribe(
         (resp) => {
+          console.log('New Role Created successfully', resp);
+          this.intercom.selectedRole.next(resp);
           this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
           console.log('Res: ', resp);
           this.intercom.selectedRole.next(resp);
