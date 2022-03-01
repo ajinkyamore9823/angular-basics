@@ -2,9 +2,10 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { Router } from '@angular/router';
 import { HttpErrorResponse, HttpClient } from '@angular/common/http';
-import { LocalStorageService } from 'common-lib';
+import { LocalStorageService, IntercomService } from 'common-lib';
 import { AnyRecord } from 'dns';
 import { AccountResourceService, UserDTO, AccessTokenResponse, LoginUserDTO, UserResourceService, ReTokenDTO, ResetEmailDTO, VerifyUserOtp, UserPasswordResetDto } from 'api-lib';
+
 
 
 
@@ -58,12 +59,17 @@ export class AuthenticationService {
   resetPasswordRequired = false;
   tenantId = 4;
 
-  constructor(private httpClient: HttpClient, public router: Router, private accountResourceService: AccountResourceService,
+  constructor(private httpClient: HttpClient, public router: Router, private intercom: IntercomService, private accountResourceService: AccountResourceService,
     private userResourceService: UserResourceService, private localStorageService: LocalStorageService) {
     if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
       this.authTokens = JSON.parse(this.localStorageService.getItem('authTokens'));
       this.setUser(JSON.parse(this.localStorageService.getItem('userData')));
     }
+    this.intercom.onLogout.subscribe((isLoggedOut) => {
+      if (isLoggedOut) {
+        this.signOut()
+      }
+    })
     // this.getAllTenant();
   }
 
@@ -296,7 +302,7 @@ export class AuthenticationService {
 
     return new Promise((resolve, reject) => {
       this.accountResourceService.updatePasswordUsingPOST(userPasswordResetDto).subscribe(resp => {
-       resolve(resp);
+        resolve(resp);
       }, (error: HttpErrorResponse) => {
         console.log(error);
         this.authTokens = {};
@@ -316,7 +322,7 @@ export class AuthenticationService {
    * @param oldPassword accept old password
    * @param newPassword accept new password
    */
-   forgotPasswordVerifyOTP(email: string, otp: string) {
+  forgotPasswordVerifyOTP(email: string, otp: string) {
     let verifyUserOtp: VerifyUserOtp | any;
     verifyUserOtp = {
       email: email,

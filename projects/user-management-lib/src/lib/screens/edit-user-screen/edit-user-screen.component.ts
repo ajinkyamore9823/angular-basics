@@ -40,7 +40,7 @@ export class EditUserScreenComponent implements OnInit {
 
   ngOnInit(): void {
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.DISABLED);
-    this.selectedUser = this.intercom.selectedUser.getValue();
+    this.intercom.selectedUser.subscribe(d => { this.selectedUser = d });
     this.intercom.setSelectedModule('user-mgmt');
     this.updateUserForm = new FormGroup({
       firstName: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
@@ -132,7 +132,7 @@ export class EditUserScreenComponent implements OnInit {
           });
         }
         if (this.intercom.model['selectedModule'] === 'user-mgmt') {
-          this.router.navigateByUrl('/screens/user-mgmt/user-details/' + this.intercom.model["selectedCustomer"].customerId + "?userId=" + this.userModel.userId)
+          this.goBack()
         }
 
       }, 1000);

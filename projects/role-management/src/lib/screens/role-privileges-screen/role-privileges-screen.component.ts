@@ -35,7 +35,7 @@ export class RolePrivilegesScreenComponent implements OnInit {
     afterTabSelected: this.afterTabSelected.bind(this),
   };
 
-  constructor(public router: Router, private intercom: IntercomService, private userService: UserResourceService) {}
+  constructor(public router: Router, private intercom: IntercomService, private userService: UserResourceService) { }
 
 
   ngOnInit(): void {
@@ -44,11 +44,11 @@ export class RolePrivilegesScreenComponent implements OnInit {
     this.userService.getAllRolesUsingGET().subscribe((roles) => { // Fetching All Rows for Sidebar
       this.listOptions = { ...this.listOptions, list: roles };
       this.rolesList = roles;
-      const selected = this.intercom.selectedRole.getValue();
-      if (selected){
-        this.selectedRole = selected;
-        this.intercom.selectedRole.next(selected);
-      } else {
+      this.intercom.selectedRole.subscribe(d => { this.selectedRole = d });
+      // Checking for Previously Selected Role
+      console.log('Was in; ', this.selectedRole);
+      if (!this.selectedRole.roleId) { // If no value found then assign new one
+        console.log('No Rp;e', this.selectedRole);
         this.selectedRole = this.rolesList[0];
       }
     });

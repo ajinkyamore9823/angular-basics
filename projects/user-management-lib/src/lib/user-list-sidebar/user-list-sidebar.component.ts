@@ -27,6 +27,7 @@ export class UserListSidebarComponent extends GenericListSidebarComponent implem
       }
     });
     this.intercom.getISub('updateUserList').subscribe((d) => { this.updateList(d) })
+    setInterval((d) => { console.log('this.intercom.model', this.intercom.model) }, 1000)
   }
   updateList(customer: any) {
     if (!customer) { customer = this.intercom.model["selectedCustomer"]; }

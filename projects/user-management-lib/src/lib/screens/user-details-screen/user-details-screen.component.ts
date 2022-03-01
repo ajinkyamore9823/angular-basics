@@ -27,7 +27,7 @@ export class UserDetailsScreenComponent implements OnInit {
     sortKeys: ['displayText', 'userRoles'],
     sortLabels: ['Name', 'Role'],
     list: [{}],
-    onSelectItem: this.onSelecttTem.bind(this)
+    onSelectItem: this.onSelectedItem.bind(this)
   };
 
   mainContentOptions = {
@@ -44,7 +44,7 @@ export class UserDetailsScreenComponent implements OnInit {
   }
 
   onEditClicked() {
-    if(this.selectedUser){
+    if (this.selectedUser) {
       this.router.navigateByUrl(`/screens/user-mgmt/edit-user?userId=${this.selectedUser.userId}`);
     };
   }
@@ -53,7 +53,7 @@ export class UserDetailsScreenComponent implements OnInit {
     this.activeSlide = label;
   }
 
-  onSelecttTem(customer) {
+  onSelectedItem(customer) {
     this.selectSidebarItem(customer);
   }
 
@@ -94,9 +94,13 @@ export class UserDetailsScreenComponent implements OnInit {
   }
 
   selectSidebarItem(user) {
+    console.log(user)
     if (user.userId) {
       this.userService.getUserDetailsByIdUsingGET(user.userId).subscribe((userDetails: any) => {
         this.intercom.selectedUser.next(userDetails);
+        this.selectedUser = userDetails
+
+        this.router.navigateByUrl(`/screens/user-mgmt/user-details/${this.selectedCustomer.customerId}?userId=${this.selectedUser.userId}`);
       });
     } else {
       this.intercom.selectedUser.next(user);
@@ -106,8 +110,17 @@ export class UserDetailsScreenComponent implements OnInit {
 
   ngOnInit(): void {
     this.activeSlide = this.mainContentOptions.tabs[0];
-    this.selectedCustomer = this.intercom.selectedCustomer.getValue();
-    this.selectedUser = this.intercom.selectedUser.getValue();
+
+    this.intercom.getISub('selectedCustomer').subscribe((d) => {
+      console.log("selectedCustomer requesting new d.customerId", d)
+      if (d) {
+        this.selectedCustomer = d
+        this.updateList(d)
+      }
+    });
+    this.intercom.selectedUser.subscribe(u => {
+      this.selectedUser = u
+    });
     this.intercom.setSelectedModule('user-mgmt');
 
     this.activatedRoute.paramMap.subscribe((params: ParamMap) => {

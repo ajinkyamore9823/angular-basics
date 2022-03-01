@@ -13,7 +13,7 @@ import { isArray } from 'util';
   providedIn: 'root'
 })
 export class IntercomService {
-  model = {};
+  model: any = { versionId: new Date().getTime() };
   private intercom: Map<string, BehaviorSubject<any>> = new Map();
   componentState: any = {};
   singleDialoagRef = null;
@@ -21,26 +21,28 @@ export class IntercomService {
   public selectedRole: BehaviorSubject<RoleDTO> = new BehaviorSubject<RoleDTO>({});
   public selectedDeviceGroup: BehaviorSubject<DeviceGroupResponseDTO> = new BehaviorSubject<DeviceGroupResponseDTO>({});
   public selectedDevice: BehaviorSubject<DeviceTypeResponseDTO> = new BehaviorSubject<DeviceTypeResponseDTO>({});
-  public selectedUser: BehaviorSubject<UserDetailDTO> = new BehaviorSubject<UserDetailDTO>({});
-  public selectedCustomer: BehaviorSubject<CustomerDetailsDTO> = new BehaviorSubject<CustomerDetailsDTO>({});
+  public selectedUser: BehaviorSubject<any> = new BehaviorSubject<any>({});
+  // public selectedCustomer: BehaviorSubject<any> = new BehaviorSubject<any>({});
 
 
   constructor(private localStorage: LocalStorageService, private dialog: MatDialog, private router: Router, private route: ActivatedRoute) {
     this.toasterHook();
     this.retainState();
+    // setInterval(() => { console.log('model state', this.model) }, 1000)
   }
 
   updateModelState(model) {
+    console.log('Update model state')
     this.model = { ...model, ...this.model };
   }
 
   resetModelState() {
-    this.model = {};
+    this.model = { versionId: new Date().getTime() };
   }
 
   publish(key, val, queryParams?) {
     this.assertMap(key);
-    if (key === 'toaster' || btoa(JSON.stringify(val)) !== btoa(JSON.stringify(this.model[key]))) {
+    if (key === 'toaster' || (btoa(JSON.stringify(val)) !== btoa(JSON.stringify(this.model[key])))) {
 
       this.intercom.get(key).next(val);
       this.model[key] = val;
@@ -56,6 +58,7 @@ export class IntercomService {
     } else {
       console.warn('No change in', key);
     }
+    console.log(key, val, this.model)
   }
 
   private assertMap(key) {
@@ -75,7 +78,20 @@ export class IntercomService {
     if (!customer) { return; }
     this.publish('selectedCustomer', customer, { customerId: customer.customerId });
   }
+  set selectedCustomer(val: any) {
+    this.setSelectedCustomer(val)
+  }
+  get selectedCustomer(): any {
+    return this.getISub('selectedCustomer')
+  }
 
+  set doLogout(v: any) {
+    this.publish('LOGOUT', true)
+  }
+
+  get onLogout(): any {
+    return this.getISub('LOGOUT')
+  }
   setSelectedUser(user) {
     this.publish('selectedUser', user, { userId: user.userId });
   }

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 
 @Component({
   selector: 'lib-json-row',
@@ -8,9 +8,16 @@ import { Component, Input, OnInit } from '@angular/core';
 export class JsonRowComponent implements OnInit {
   @Input() jsonRow: any;
   @Input() jsonObject: any;
+  @Output() keyUpdate: EventEmitter<any> = new EventEmitter();
   constructor() { }
 
   ngOnInit(): void {
+  }
+  add() {
+    this.jsonRow.push({ key: null, value: null, newValue: null })
+  }
+  remove() {
+
   }
 
 }

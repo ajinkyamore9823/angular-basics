@@ -80,12 +80,14 @@ export class DeviceTypeScreenComponent implements OnInit {
   ngOnInit(): void {
     this.componentFileUploadMessage = 'Upload Software Components list';
     this.fileUploadMessage = 'Software components is not selected please upload Software components files';
-    this.selectedDevice = this.intercom.selectedDevice.getValue();
+    this.intercom.selectedDevice.subscribe(d => {
+      this.selectedDevice = d
+    })
     this.componentSelected = 'software-component';
     this.data = [];
 
-    this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
-      this.listOptions = {...this.listOptions, list: resp.content};
+    this.deviceTypeController.getDeviceTypesUsingGET().subscribe((resp: any) => {
+      this.listOptions = { ...this.listOptions, list: resp.content };
       this.deviceTypeListData = resp.content;
       this.intercom.selectedDevice.next(resp.content[0]);
     });

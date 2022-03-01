@@ -43,16 +43,19 @@ export class CustomerDetailsScreenComponent implements OnInit {
   onSelecttTem(customer) {
     if (customer.customerId) {
       this.profileService.getCustomersByIdUsingGET(customer.customerId).subscribe((customerDetails: any) => {
-        this.intercom.selectedCustomer.next(customerDetails);
+
+        this.intercom.selectedCustomer = customerDetails
       });
     } else {
-      this.intercom.selectedCustomer.next(customer);
+      this.intercom.selectedCustomer = customer;
     }
   }
 
 
   ngOnInit(): void {
-    this.selectedCustomer = this.intercom.selectedCustomer.getValue();
+    this.intercom.getISub('selectedCustomer').subscribe(d => {
+      this.selectedCustomer = d
+    });
 
     this.intercom.setSelectedModule('customer-mgmt');
     this.profileService.getCustomersUsingGET().subscribe((customers: CustomerInfoDTO[]) => {
@@ -63,16 +66,20 @@ export class CustomerDetailsScreenComponent implements OnInit {
         }
       });
       this.listOptions = { ...this.listOptions, list: customerList };
-      this.intercom.selectedCustomer.next(customerList[0]);
-      this.selectedCustomer = customerList[0];
+      if (!this.selectedCustomer) {
+
+        this.intercom.selectedCustomer = customerList[0];
+        this.selectedCustomer = customerList[0];
+      }
+      console.log('all customers', customers)
     });
 
     this.profileService.getSummaryByIdUsingGET(this.selectedCustomer.customerId).subscribe((customerSummary) => {
-        this.selectedCustomer = customerSummary;
-        if (!this.selectedCustomer.imageUrl) {
-          this.selectedCustomer.imageUrl = Utility.getCustomerProfileLetters(this.selectedCustomer.name);
-        }
-      });
+      this.selectedCustomer = customerSummary;
+      if (!this.selectedCustomer.imageUrl) {
+        this.selectedCustomer.imageUrl = Utility.getCustomerProfileLetters(this.selectedCustomer.name);
+      }
+    });
 
 
   }

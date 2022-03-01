@@ -41,8 +41,9 @@ export class CustomerSelectionDropdownComponent implements OnInit {
             cust.imageUrl = this.getCustomerProfileLetters(cust.name);
           }
         });
+        this.selectCustomer(this.allCustomers[0])
       })
-    this.intercom.selectedCustomer.subscribe((customer) => {
+    this.intercom.getISub('selectedCustomer').subscribe((customer) => {
       if (customer) {
         this.selectedCustomerId = customer.customerId;
         this.selectCustomer(customer)
@@ -74,7 +75,7 @@ export class CustomerSelectionDropdownComponent implements OnInit {
   changeCustomer(item) {
     this.userResourceService.getCustomersByIdUsingGET(item.customerId).subscribe((d) => {
       console.log(d);
-      this.intercom.selectedCustomer.next(d);
+      this.intercom.selectedCustomer = d;
     });
 
   }

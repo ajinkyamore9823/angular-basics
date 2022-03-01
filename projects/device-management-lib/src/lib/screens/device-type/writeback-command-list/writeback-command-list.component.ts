@@ -45,8 +45,10 @@ export class WritebackCommandListComponent implements OnInit {
 
   ngOnInit(): void {
     this.intercom.setSelectedModule('device-mgmt');
-    this.selectedDevice = this.intercom.selectedDevice.getValue()
-    if(!this.selectedDevice.deviceTypeId){
+    this.intercom.selectedDevice.subscribe(d => {
+      this.selectedDevice = d
+    })
+    if (!this.selectedDevice.deviceTypeId) {
       this.router.navigate(['/screens/device-mgmt/device-type']);
     } else {
       this.device = this.selectedDevice;

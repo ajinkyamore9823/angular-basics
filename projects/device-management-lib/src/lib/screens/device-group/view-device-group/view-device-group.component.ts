@@ -273,25 +273,27 @@ setTimeout(() => {
   }
 
   ngOnInit(): void {
-      setTimeout(() => {
-        this.loadMap();
-      }, 500);
-      this.intercom.setSelectedModule('device-mgmt');
-      this.selectedDeviceGroup = this.intercom.selectedDeviceGroup.getValue();
+    setTimeout(() => {
+      this.loadMap();
+    }, 500);
+    this.intercom.setSelectedModule('device-mgmt');
 
-      this.intercom.getISub('selectedCustomer').subscribe(customer => {
-        this.selectedCustomer = customer;
-      });
+    this.intercom.selectedDeviceGroup.subscribe(d => {
+      this.selectedDeviceGroup = d
+    })
+    this.intercom.getISub('selectedCustomer').subscribe(customer => {
+      this.selectedCustomer = customer;
+    });
 
-      this.deviceGroupControllerService.getDeviceGroupsUsingGET().subscribe((resp) => {
-        this.listOptions = { ...this.listOptions, list: resp.content };
-        this.deviceGroupList = [...resp.content];
-        if (this.deviceGroupList.length > 0) {
-          console.log("DS:", this.deviceGroupList[0]);
-          this.intercom.selectedDeviceGroup.next(this.deviceGroupList[0])
-          this.selectDeviceGroup(this.deviceGroupList[0], 0);
-        }
-        this.deviceGroupControllerService
+    this.deviceGroupControllerService.getDeviceGroupsUsingGET().subscribe((resp) => {
+      this.listOptions = { ...this.listOptions, list: resp.content };
+      this.deviceGroupList = [...resp.content];
+      if (this.deviceGroupList.length > 0) {
+        console.log("DS:", this.deviceGroupList[0]);
+        this.intercom.selectedDeviceGroup.next(this.deviceGroupList[0])
+        this.selectDeviceGroup(this.deviceGroupList[0], 0);
+      }
+      this.deviceGroupControllerService
         .getDeviceGroupSummaryUsingGET(this.deviceGroupList[0].deviceGroupId)
         .subscribe((resp: any): void => {
           console.log("resp>>>>>>>>>>>>>>>",resp)
@@ -306,9 +308,9 @@ setTimeout(() => {
           this.filteredContents = this.processPages(this.devicesList);
           this.getDevicessByGeofence();
         })
-      });
+    });
 
-    }
+  }
 
   updateList(event: any) { }
 
@@ -623,7 +625,7 @@ setTimeout(() => {
     const map2 = this.map;
 
     // Add a hover event to the symbol layer.
-    this.map.events.add('mouseover', symbolLayer, function(e: any) {
+    this.map.events.add('mouseover', symbolLayer, function (e: any) {
       // Make sure that the point exists.
       if (e.shapes && e.shapes.length > 0) {
         let content, coordinate;
@@ -644,7 +646,7 @@ setTimeout(() => {
       }
     });
 
-    this.map.events.add('mouseleave', symbolLayer, function() {
+    this.map.events.add('mouseleave', symbolLayer, function () {
       popup.close();
     });
     this.updateMapCenter();

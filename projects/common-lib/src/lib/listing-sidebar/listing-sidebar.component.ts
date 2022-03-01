@@ -10,7 +10,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     sortKeys: [],
     sortLabels: [],
     list: [],
-    onSelectItem: (item) => {}
+    onSelectItem: (item) => { }
   }; // default settings
 
   // Sorting Variables
@@ -47,8 +47,8 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
 
   sortAlphabateically(data, key, sortOrder = true) {
     try {
-    this.sortKey = key;
-    if (sortOrder) {
+      this.sortKey = key;
+      if (sortOrder) {
         return data.sort((a, b) => {
           if (a[key] && b[key]) {
             if (a[key].toLowerCase() < b[key].toLowerCase()) { return -1; }

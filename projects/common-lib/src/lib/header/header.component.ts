@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { UserResourceService } from 'api-lib';
-// import { AuthenticationService } from 'authentication-lib';
 import { IntercomService } from '../services/intercom.service';
 
 @Component({
@@ -21,65 +20,65 @@ export class HeaderComponent implements OnInit {
   constructor(
     private userResourceService: UserResourceService,
     private intercom: IntercomService,
-    // private authService: AuthenticationService,
+
     private router: Router
-  ) {}
+  ) { }
 
   public customerList = [{
-      name: 'NY Bus Transport',
-      users: 1000,
-      devices: 1000,
-      selected: true
-    },
-    {
-      name: 'AZ Technology Inc.',
-      users: 1000,
-      devices: 1000
-    },
-    {
-      name: 'NY Bus Transport',
-      users: 1000,
-      devices: 1000
-    },
-    {
-      name: 'NY Bus Transport',
-      users: 1000,
-      devices: 1000
-    },
-    {
-      name: 'NY Bus Transport',
-      users: 1000,
-      devices: 1000
-    },
-    {
-      name: 'NY Bus Transport',
-      users: 1000,
-      devices: 1000
-    },
-    {
-      name: 'NY Bus Transport',
-      users: 1000,
-      devices: 1000
-    },
-    {
-      name: 'NY Bus Transport',
-      users: 1000,
-      devices: 1000
-    },
-    {
-      name: 'NY Bus Transport',
-      users: 1000,
-      devices: 1000
-    },
-    {
-      name: 'NY Bus Transport',
-      users: 1000,
-      devices: 1000
-    },
+    name: 'NY Bus Transport',
+    users: 1000,
+    devices: 1000,
+    selected: true
+  },
+  {
+    name: 'AZ Technology Inc.',
+    users: 1000,
+    devices: 1000
+  },
+  {
+    name: 'NY Bus Transport',
+    users: 1000,
+    devices: 1000
+  },
+  {
+    name: 'NY Bus Transport',
+    users: 1000,
+    devices: 1000
+  },
+  {
+    name: 'NY Bus Transport',
+    users: 1000,
+    devices: 1000
+  },
+  {
+    name: 'NY Bus Transport',
+    users: 1000,
+    devices: 1000
+  },
+  {
+    name: 'NY Bus Transport',
+    users: 1000,
+    devices: 1000
+  },
+  {
+    name: 'NY Bus Transport',
+    users: 1000,
+    devices: 1000
+  },
+  {
+    name: 'NY Bus Transport',
+    users: 1000,
+    devices: 1000
+  },
+  {
+    name: 'NY Bus Transport',
+    users: 1000,
+    devices: 1000
+  },
   ];
 
   logout() {
-    // this.authService.signOut();
+    this.intercom.doLogout = true
   }
 
   ngOnInit(): void {

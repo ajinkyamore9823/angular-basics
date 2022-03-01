@@ -147,7 +147,9 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.selectedDeviceGroup = this.intercom.selectedDeviceGroup.getValue();
+    this.intercom.selectedDeviceGroup.subscribe(d => {
+      this.selectedDeviceGroup = d
+    })
     this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;
     });
@@ -164,26 +166,26 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     });
     this.intercom.getISub('breadcrumb').subscribe(resp => {
       // if(this.screenType == 'EDG'){
-        this.intercom.getISub('selectedDeviceGroup').subscribe(resp => {
+      this.intercom.getISub('selectedDeviceGroup').subscribe(resp => {
 
-          this.editDeviceForm.patchValue({
-            deviceTypeName: resp.groupName,
-            deviceGroupDescription: resp.description
-          });
-          this.groupCount = resp.totalDeviceCount;
-          this.deviceType.deviceTypeId = resp.deviceTypeId;
-          this.selectedDeviceGroupId = resp.id;
-          setTimeout(() => {
-            if (this.selectedDeviceGroupId != null) {
-              this.deviceGroupController.getDeviceGroupSummaryUsingGET(resp.id).subscribe((resp: any) => {
-                this.selectedDevicesId = resp.content.map(d => d.logicalDeviceId);
-                this.onGoClicked();
-              });
-            }
-          }, 500);
-
-
+        this.editDeviceForm.patchValue({
+          deviceTypeName: resp.groupName,
+          deviceGroupDescription: resp.description
         });
+        this.groupCount = resp.totalDeviceCount;
+        this.deviceType.deviceTypeId = resp.deviceTypeId;
+        this.selectedDeviceGroupId = resp.id;
+        setTimeout(() => {
+          if (this.selectedDeviceGroupId != null) {
+            this.deviceGroupController.getDeviceGroupSummaryUsingGET(resp.id).subscribe((resp: any) => {
+              this.selectedDevicesId = resp.content.map(d => d.logicalDeviceId);
+              this.onGoClicked();
+            });
+          }
+        }, 500);
+
+
+      });
       // }
     });
   }

@@ -8,8 +8,8 @@ import { Utility } from '../utility';
   selector: 'lib-customer-list-sidebar',
   templateUrl: '../../../../common-lib/src/lib/generics/generic-list-sidebar/generic-list-sidebar.component.html',
   styleUrls: ['../user-list-sidebar/user-list-sidebar.component.scss',
-              './customer-list-sidebar.component.scss',
-              '../../../../common-lib/src/lib/generics/generic-list-sidebar/generic-list-sidebar.component.scss']
+    './customer-list-sidebar.component.scss',
+    '../../../../common-lib/src/lib/generics/generic-list-sidebar/generic-list-sidebar.component.scss']
 })
 export class CustomerListSidebarComponent extends GenericListSidebarComponent implements OnInit {
 
@@ -21,7 +21,7 @@ export class CustomerListSidebarComponent extends GenericListSidebarComponent im
     this.createNewBtnRouterLink = '/screens/user-mgmt/new-customer';
     this.createNewBtnText = 'New Customer';
     this.imageUrlKey = 'imageUrl';
-   }
+  }
 
 
   ngOnInit(): void {
@@ -36,7 +36,7 @@ export class CustomerListSidebarComponent extends GenericListSidebarComponent im
         })
       });
       this.allContents = this.sortAlphabateically(customerList, 'name');
-      if (!this.interCom.getISub('selectedCustomer')) {
+      if (!this.interCom.selectedCustomer) {
         this.interCom.setSelectedCustomer(this.allContents[0]);
       }
       this.allContents.map((cust) => {

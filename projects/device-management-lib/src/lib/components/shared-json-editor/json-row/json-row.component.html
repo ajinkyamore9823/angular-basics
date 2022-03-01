@@ -4,10 +4,10 @@
             {{jsonRow.key}}
         </span>
     </div>
-    <div class="col-md-1">+</div>
-    <div class="col-md-1">-</div>
+    <div (click)="add()" class="col-md-1">+</div>
+    <div (click)="remove()" class="col-md-1">-</div>
     <ng-container *ngFor="let r of jsonRow.children">
-        <lib-json-row [jsonRow]="r"></lib-json-row>
+        <lib-json-row [jsonObject]="jsonObject[jsonRow.key]" [jsonRow]="r"></lib-json-row>
     </ng-container>
     <ng-container *ngIf="!jsonRow.children">
         <div class="col-md-2"> <input type="text" class="form-control" [(ngModel)]="jsonRow.value"> </div>

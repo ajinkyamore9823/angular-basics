@@ -66,7 +66,7 @@ import { CommonLibModule } from 'common-lib';
     CustomerListSidebarComponent,
     CustomerDetailsScreenComponent,
     NewCustomerScreenComponent,
-   
+
   ],
   imports: [
     CommonModule,

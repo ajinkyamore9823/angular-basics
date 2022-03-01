@@ -90,7 +90,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   rows = [];
 
   createNewGroup() {
-    
+
   }
 
   cancleClicked() {

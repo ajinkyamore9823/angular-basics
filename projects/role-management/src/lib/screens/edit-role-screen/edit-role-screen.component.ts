@@ -90,7 +90,7 @@ export class EditRoleScreenComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.selectedRole = this.intercom.selectedRole.getValue();
+    this.intercom.selectedRole.subscribe(d => { this.selectedRole = d });
     if (!this.selectedRole.name) {
       this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
     }
