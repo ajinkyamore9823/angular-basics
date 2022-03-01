@@ -22,7 +22,7 @@ export class WritebackCommandListComponent implements OnInit {
     createBtn: 'Save',
     cancleBtn: 'Cancle',
     tab: ['Writeback Commands'],
-    onCreateClicked: this.createNewGroup.bind(this),
+    onCreateClicked: this.uploadWriteBackCommandFile.bind(this),
     onCancleClicked: this.cancleClicked.bind(this)
   };
 

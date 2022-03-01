@@ -9,6 +9,23 @@
       font-size: 12px;
     }
   }
+
+  .textarea-wrapper {
+    position:relative;
+  }
+
+  .remaning {
+  position:absolute;
+  bottom: 10px;
+  right:10px;
+  height: 9px;
+  width: 26px;
+  color: #4C555C;
+  font-family: Roboto;
+  font-size: 8px;
+  letter-spacing: 0;
+  line-height: 9px;
+  }
   
   .eye-grey {
     color: #4C555C;

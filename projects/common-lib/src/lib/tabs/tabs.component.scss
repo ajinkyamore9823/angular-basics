@@ -9,11 +9,11 @@
 
 .snake-bar {
   display: none;
-  position: absolute;
+  // position: absolute;
   background-color: #F7A700;
   border-radius: 8px 8px 0 0;
   height: 6px;
-  width: 200px;
+  width: 100%;
   bottom: 0;
   transition: 0.5s;
 }
@@ -22,15 +22,15 @@
   color: #BBBDC0;
   text-align: center;
   padding: 0;
-  width: 200px;
-  padding: 1em 0;
-  font-family: "Futura Bold";
+  width: auto;
+  padding: 1em 2em;
+  font-family: "Futura Medium";
   font-size: 18px;
 
-
   &.active {
+    font-size: 18px;
     color: #F7A700;
-
+    font-family: "Futura Bold";
     .snake-bar {
       display: block;
     }

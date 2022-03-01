@@ -29,12 +29,13 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     createBtn: 'Save',
     cancleBtn: 'Cancle',
     tab: ['Edit Group'],
-    onCreateClicked: this.createNewGroup.bind(this),
+    onCreateClicked: this.saveDevice.bind(this),
     onCancleClicked: this.cancleClicked.bind(this)
   };
 
   newDeviceForm: FormGroup;
   selectedDeviceGroup;
+  selectedDeviceGroupId:any;
   searchModel: string;
   filteredContents = null;
 
@@ -53,6 +54,8 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   selection = new SelectionModel<any>(true, []);
   selectedCustomer;
   allComplete = false;
+  remainingText = 250;
+  value = '';
 
   map: Atlas.Map;
   mapKey: string;
@@ -82,6 +85,9 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   page = new Page();
   rows = [];
 
+  groupCount: number;
+  selectedDevicesId = [];
+
   createNewGroup(){
     this.saveDevice();
   }
@@ -89,6 +95,9 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     this.onCancel()
   }
 
+  valueChange(value) {
+    this.remainingText = 250 - value.length;
+  }
 
   updateAllComplete() {
     this.allComplete = this.dataSource.data != null && this.dataSource.data.every(t => t.completed);
@@ -149,6 +158,30 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     this.intercom.setSelectedModule('device-mgmt');
     this.intercom.getISub('selectedCustomer').subscribe(customer => {
       this.selectedCustomer = customer;
+    });
+    this.intercom.getISub('breadcrumb').subscribe(resp => {
+      // if(this.screenType == 'EDG'){
+        this.intercom.getISub('selectedDeviceGroup').subscribe(resp => {
+      
+          this.newDeviceForm.patchValue({
+            deviceTypeName: resp.groupName,
+            deviceGroupDescription: resp.description
+          });
+          this.groupCount = resp.totalDeviceCount;
+          this.deviceType["deviceTypeId"] = resp.deviceTypeId;
+          this.selectedDeviceGroupId = resp.id;
+          setTimeout(() => {
+            if(this.selectedDeviceGroupId != null){
+              this.deviceGroupController.getDeviceGroupSummaryUsingGET(resp.id).subscribe((resp:any) =>{
+                this.selectedDevicesId = resp.content.map(d => d.logicalDeviceId);
+                this.onGoClicked();
+              })
+            }            
+          }, 500);
+
+          
+        }); 
+      // }
     });
   }
 
