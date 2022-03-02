@@ -93,7 +93,8 @@
                     <h2>{{ device.title }}</h2>
                     <div class="row-sb">
                       <h6>{{ device.createdOn }}</h6>
-                      <button class="btn btn-primary f-16-F" style="background-color: #2695DF;font-size: 14px !important;" (click)="viewHistory({})">
+                      <button class="btn btn-primary f-16-F"
+                        style="background-color: #2695DF;font-size: 14px !important;" (click)="viewHistory({})">
                         VIEW HISTORY
                       </button>
                     </div>
@@ -159,7 +160,8 @@
               </div>
               <div class="map-container">
                 <!-- <div id="reported-properties" style="width: 100%; height: auto; padding-bottom: 10px;"></div> -->
-                <lib-shared-json-editor [jsonObject]="nonUpdatedJson"></lib-shared-json-editor>
+                <lib-shared-json-editor (onSaved)="onJSONSaved($event)" [jsonObject]="nonUpdatedJson">
+                </lib-shared-json-editor>
               </div>
             </div>
           </div>
