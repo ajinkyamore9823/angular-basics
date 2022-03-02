@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UserResourceService } from 'api-lib';
-import { AuthenticationService } from '../authentication/authentication.service';
+import { AuthenticationService } from 'authentication-lib';
 import { IntercomService, COMPONENT_STATE } from 'common-lib';
 
 

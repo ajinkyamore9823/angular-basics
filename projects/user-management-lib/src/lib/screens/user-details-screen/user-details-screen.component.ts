@@ -15,6 +15,7 @@ export class UserDetailsScreenComponent implements OnInit {
   searchModel = '';
   selectedUser: any;
   activeSlide;
+
   constructor(
     private intercom: IntercomService,
     private activatedRoute: ActivatedRoute,

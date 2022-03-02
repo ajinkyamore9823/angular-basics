@@ -8,7 +8,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 export class TabsContentAreaComponent implements OnInit {
   @Input() mainContentOptions = {
     createBtn: 'Create New',
-    cancleBtn: 'Cancle',
+    cancleBtn: 'Cancel',
     tabs: ['Tab Title'],
     onCreateClicked: () => {},
     onEditClicked: () => {},

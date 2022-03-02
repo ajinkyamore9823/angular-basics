@@ -20,7 +20,7 @@ export class HardwareComponentListComponent implements OnInit {
   public selectedDevice;
   contentOptions = {
     createBtn: 'Save',
-    cancleBtn: 'Cancle',
+    cancleBtn: 'Cancel',
     tab: ['Hardware Components'],
     onCreateClicked: this.uploadHWFile.bind(this),
     onCancleClicked: this.cancleClicked.bind(this)

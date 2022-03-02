@@ -1,4 +1,4 @@
-<listing-content-area [listOptions]="listOptions" pageTitle="Device Monitoring" breadcrumb="Device Monitoring > Status">
+<listing-content-area [listOptions]="listOptions" pageTitle="Device Monitoring" [breadcrumb]="'Device Monitoring > ' + Breadcrumb">
   <tabs-content-area [mainContentOptions]="mainContentOptions">
 
     <div class="py-3">
@@ -36,9 +36,29 @@
         <div *ngIf="commandSelected;else notSelected"
           style="display: flex;background-color: rgba(41,61,74,0.46); border-radius: 8px; margin: 1em 0;flex-direction: column;">
           <div class="p-4 border-bottom">
-            <div class="mx-auto">
+            <div style="display: flex;flex-direction: row;align-items: center;justify-content: center;">
+              <div style="flex: 11;">
               <app-scrollabel-tabs [tabs]="statusTabs" (emitSelectedTab)="selectedTab($event)" [showBtn]="false"
                 [scrollable]='false'></app-scrollabel-tabs>
+              </div>
+              <div style="flex: 1;">
+                <button style="min-width: 40px !important;padding:0px;border: 1px solid #7B7B7B;" [matMenuTriggerFor]="beforeMenu"
+                  class="sort-button" mat-button><img style="height: 20px;" src="assets/img/sort-icon.png"></button>
+                <mat-menu #beforeMenu="matMenu" xPosition="before">
+                  <button style="text-align:center" class="menu-btn" mat-menu-item>
+                    <mat-checkbox class="example-margin">Hardware ID</mat-checkbox>
+                  </button>
+                  <button style="text-align:center" class="menu-btn" mat-menu-item>
+                    <mat-checkbox class="example-margin">Employee Id</mat-checkbox>
+                  </button>
+                  <button style="text-align:center" class="menu-btn" mat-menu-item>
+                    <mat-checkbox class="example-margin">Date & Time</mat-checkbox>
+                  </button>
+                  <button style="text-align:center" class="menu-btn" mat-menu-item>
+                    <mat-checkbox class="example-margin">Event Code</mat-checkbox>
+                  </button>
+                </mat-menu>
+              </div>
             </div>
           </div>
           <div class="p-2" style=" overflow: auto;">
@@ -54,6 +74,17 @@
             <ng-container *ngIf="activeStatusSlide == 'Configuration Table Update History'">
               <lib-shared-table></lib-shared-table>
             </ng-container>
+          </div>
+          <div class="row-sb p-3 vcenter" style="border-top: 1px solid #636465;">
+            <div>
+              <div class="page-item act-btn" (click)="onPrevClick()">
+                <mat-icon style="color: #7B7B7B;">chevron_left</mat-icon>
+              </div>
+            </div>
+            <div>
+              <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
+              </pagination>
+            </div>
           </div>
         </div>
 

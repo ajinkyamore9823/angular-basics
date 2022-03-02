@@ -29,7 +29,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
 
   contentOptions = {
     createBtn: 'Save',
-    cancleBtn: 'Cancle',
+    cancleBtn: 'Cancel',
     tab: ['Edit Group'],
     onCreateClicked: this.saveDevice.bind(this),
     onCancleClicked: this.cancleClicked.bind(this)
@@ -158,7 +158,12 @@ export class EditDeviceGroupScreenComponent implements OnInit {
       this.selectedCustomer = customer;
     });
     this.intercom.selectedDeviceGroup.subscribe(d => {
-      this.selectedDeviceGroup = d;
+      if (Object.keys(d).length === 0){
+        this.router.navigateByUrl("/screens/device-mgmt/view-device-group")
+      } else {
+        this.selectedDeviceGroup = d;
+      }
+      console.log("DDD:: ", d);
     });
     this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;
@@ -176,11 +181,12 @@ export class EditDeviceGroupScreenComponent implements OnInit {
           deviceGroupDescription: selectedDG.description
         });
         this.groupCount = selectedDG.totalDeviceCount;
-        this.deviceType.deviceTypeId = selectedDG.deviceTypeId;
+        this.deviceType = selectedDG;
         this.selectedDeviceGroupId = selectedDG.deviceGroupId;
         setTimeout(() => {
           if (this.selectedDeviceGroupId != null) {
             this.deviceGroupController.getDeviceGroupSummaryUsingGET(selectedDG.deviceGroupId).subscribe((respd: any) => {
+              console.log("DADSXC: ", respd);
               this.preExitendDevices = respd.content.map(d => d.logicalDeviceId);
               this.onGoClicked(true);
             });
@@ -250,6 +256,16 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     } else {
       const hardwareId = this.harwareComponent.hardwareId;
       const hardwarePosition = this.harwarePosition.hardwarePosition;
+      console.log("DAWD: ", {
+        customerId: this.selectedCustomer.customerId,
+        deviceTypeId: this.deviceType.deviceTypeId,
+        ...{
+          hardwareId
+        },
+        ...{
+          hardwarePosition
+        }
+      });
       this.deviceController.getDeviceDetailsBySearchCriteriaUsingPOST({
         // customerId: 2,
         customerId: this.selectedCustomer.customerId,

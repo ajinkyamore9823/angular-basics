@@ -281,6 +281,7 @@ export class ViewDeviceGroupComponent implements OnInit {
     this.intercom.selectedDeviceGroup.subscribe(d => {
       this.selectedDeviceGroup = d;
     });
+
     this.intercom.getISub('selectedCustomer').subscribe(customer => {
       this.selectedCustomer = customer;
     });

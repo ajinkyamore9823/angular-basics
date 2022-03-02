@@ -73,7 +73,7 @@ export class AuthenticationService  {
       this.authTokens = JSON.parse(this.localStorageService.getItem('authTokens'));
       this.setUser(JSON.parse(this.localStorageService.getItem('userData')));
     }
-    this.intercom.getISub('logout').subscribe(
+    this.intercom.onLogout.subscribe(
       (isLogged) => {
         if (isLogged) {
           console.log('signout');

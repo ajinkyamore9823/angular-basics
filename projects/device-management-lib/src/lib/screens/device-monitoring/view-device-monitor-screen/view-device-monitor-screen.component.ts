@@ -76,6 +76,13 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   nonUpdatedJson: any;
   deviceMonitoringListData;
 
+  Breadcrumb;
+
+  // Pagination VARIABLES
+  CURR_PAGE = 1;
+  PER_PAGE = 5;
+  PAGES = 1;
+
   onSelectItem(item) {
     this.selectSidebarItem(item);
   }
@@ -84,12 +91,17 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   }
 
+  afterPageSelected(page: any) {
+    this.CURR_PAGE = page;
+  }
+
   onCreateClicked() {
 
   }
 
   ngOnInit(): void {
     this.activeSlide = this.tabs[0];
+    this.Breadcrumb = this.tabs[0];
     this.intercom.setSelectedModule('device-mgmt');
     this.intercom.getISub('selectedDevice').subscribe(device => {
       this.selectedDevice = device;
@@ -174,6 +186,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   }
   afterTabSelected(tab: string) {
     this.activeSlide = tab;
+    this.Breadcrumb = tab;
     if ('Device Properties' === this.activeSlide) {
       setTimeout(() => {
         this.initJSONEditor();
@@ -200,7 +213,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     return {};
   }
 
-  updateDesiredProperties(updatedPropsJson) {
+  updateDesiredProperties(updatedPropsJson = null) {
 
     if (updatedPropsJson != null) {
       const keys = Object.keys(updatedPropsJson);
@@ -217,8 +230,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       });
     }
   }
-  afterPageSelected(page: any) {
-    console.log('page no', page);
+  onPrevClick(){
+    this.commandSelected = false;
   }
 
   updateDeviceList(text: string) {

@@ -33,14 +33,15 @@ export class EditRoleScreenComponent implements OnInit {
   allRolesPrivilages: AuthorityGroupDTO | any;
   contentOptions = {
     createBtn: 'Edit Role',
-    cancleBtn: 'Cancle',
+    cancleBtn: 'Cancel',
     tab: ['Edit Role'],
     onCreateClicked: this.createRole.bind(this),
     onCancleClicked: this.cancleClicked.bind(this)
   };
 
   cancleClicked() {
-    this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
+    window.history.back();
+    // this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
   }
 
 
@@ -77,9 +78,11 @@ export class EditRoleScreenComponent implements OnInit {
     if (this.newRoleForm.value.roleInput !== null && this.newRoleForm.errors == null) {
       this.accountService.updateRoleUsingPUT(newRole).subscribe(
         (resp) => {
-          this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
+          window.history.back();
+          // this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
           this.intercom.selectedRole.next({ ...this.selectedRole });
-          console.log('Edited');
+          this.intercom.selectedRole.next({ ...this.selectedRole });
+          console.log('Edited: ', resp);
           return resp;
         },
         (err) => {

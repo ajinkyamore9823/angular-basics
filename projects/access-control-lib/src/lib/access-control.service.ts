@@ -3,7 +3,7 @@ import { NgxPermissionsService, NgxRolesService } from 'ngx-permissions';
 import { HttpClient } from '@angular/common/http';
 import { ScreenAccess } from './access-config';
 import { Roles, PortalNameService, PortalName } from 'common-lib';
-import { AuthenticationService } from '../authentication/authentication.service';
+import { AuthenticationService } from 'authentication-lib';
 
 @Injectable({
   providedIn: 'root'

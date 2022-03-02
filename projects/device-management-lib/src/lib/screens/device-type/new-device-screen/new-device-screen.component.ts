@@ -19,7 +19,7 @@ export class NewDeviceScreenComponent implements OnInit {
     private deviceTypeController: DeviceTypeControllerService) { }
   contentOptions = {
     createBtn: 'Create New Device Type',
-    cancleBtn: 'Cancle',
+    cancleBtn: 'Cancel',
     tab: ['New Device Type'],
     onCreateClicked: this.createNewDeviceType.bind(this),
     onCancleClicked: this.cancleClicked.bind(this)

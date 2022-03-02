@@ -19,7 +19,7 @@ export class SoftwareComponentListComponent implements OnInit {
   public selectedDevice;
   contentOptions = {
     createBtn: 'Save',
-    cancleBtn: 'Cancle',
+    cancleBtn: 'Cancel',
     tab: ['Hardware Components'],
     onCreateClicked: this.createNewGroup.bind(this),
     onCancleClicked: this.cancleClicked.bind(this)

@@ -1,29 +1,27 @@
 <div>
-    <mat-table [dataSource]="dataSource" class="mat-elevation-z8">
-    
-        <!-- Position Column -->
-        <ng-container matColumnDef="commandName">
-          <mat-header-cell *matHeaderCellDef style="font-size: 18px;"> COMMAND NAME </mat-header-cell>
-          <mat-cell *matCellDef="let element"> {{element.commandName}} </mat-cell>
-        </ng-container>
-    
-        <!-- Name Column -->
-        <ng-container matColumnDef="commandData">
-          <mat-header-cell *matHeaderCellDef style="font-size: 18px;"> COMMAND DATA </mat-header-cell>
-          <mat-cell *matCellDef="let element"> {{element.commandData}} </mat-cell>
-        </ng-container>
-    
-        <!-- Weight Column -->
-        <ng-container matColumnDef="timeStamp">
-          <mat-header-cell *matHeaderCellDef style="font-size: 18px;"> TIMESTAMP </mat-header-cell>
-          <mat-cell *matCellDef="let element"> {{element.timeStamp}} </mat-cell>
-        </ng-container>
-    
-            <mat-header-row *matHeaderRowDef="displayedColumns" style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;" ></mat-header-row>
-        <mat-row *matRowDef="let row; columns: displayedColumns;" style="padding: 0 1em;"></mat-row>
-      </mat-table>
-      <div *ngIf="dataSource.data.length === 0" style="align-content: center;">No records found</div>
-        <nav class="mx-auto d-flex">
-            <pagination [pageCount]="10" [visiblePages]="4" (afterPageSelected)="afterPageSelected($event)"></pagination>
-        </nav>
-    </div>
+  <mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+
+    <!-- Position Column -->
+    <ng-container matColumnDef="commandName">
+      <mat-header-cell *matHeaderCellDef style="font-size: 18px;"> COMMAND NAME </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{element.commandName}} </mat-cell>
+    </ng-container>
+
+    <!-- Name Column -->
+    <ng-container matColumnDef="commandData">
+      <mat-header-cell *matHeaderCellDef style="font-size: 18px;"> COMMAND DATA </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{element.commandData}} </mat-cell>
+    </ng-container>
+
+    <!-- Weight Column -->
+    <ng-container matColumnDef="timeStamp">
+      <mat-header-cell *matHeaderCellDef style="font-size: 18px;"> TIMESTAMP </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{element.timeStamp}} </mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="displayedColumns"
+      style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: displayedColumns;" style="padding: 0 1em;"></mat-row>
+  </mat-table>
+  <div *ngIf="dataSource.data.length === 0" style="align-content: center;">No records found</div>
+</div>

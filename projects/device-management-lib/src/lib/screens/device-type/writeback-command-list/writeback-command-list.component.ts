@@ -21,7 +21,7 @@ export class WritebackCommandListComponent implements OnInit {
 
   contentOptions = {
     createBtn: 'Save',
-    cancleBtn: 'Cancle',
+    cancleBtn: 'Cancel',
     tab: ['Writeback Commands'],
     onCreateClicked: this.uploadWriteBackCommandFile.bind(this),
     onCancleClicked: this.cancleClicked.bind(this)

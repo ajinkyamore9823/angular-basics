@@ -54,10 +54,9 @@
         <searchbar [content]="dataSource.data" class="pt-3" [searchLabels]="displayedColumns" [(searchModel)]="searchModel" (afterSearch)="updateSearchModel($event)"
         style="padding: 0;width: 280px;"></searchbar>
 
-        {{ deviceType | json }}
         <div>
           <div style="font-size: 12px;">Device Type</div>
-          <app-dropdown style="width: 240px;" [value]="deviceType.deviceType" [options]="deviceTypeOptions" [key]="'deviceType'"
+          <app-dropdown style="width: 240px;" [value]="deviceType" [options]="deviceTypeOptions" [key]="'deviceType'"
             (afterSelected)="afterSelectingDeviceType($event)"></app-dropdown>
         </div>
 
