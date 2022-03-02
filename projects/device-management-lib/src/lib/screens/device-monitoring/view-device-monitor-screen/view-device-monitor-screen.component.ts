@@ -76,6 +76,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   ngOnInit(): void {
     this.activeSlide = this.tabs[0];
+    this.intercom.setSelectedModule('device-mgmt');
     this.intercom.getISub('selectedDevice').subscribe(device => {
       this.selectedDevice = device;
       this.fetchInfo();

@@ -1,9 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { BrowserModule } from '@angular/platform-browser';
-import { NgxChartsModule } from '@swimlane/ngx-charts';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
-import { Page } from 'common-lib';
+import { Page, PaginationComponent } from 'common-lib';
 import { IMapEvent, SearchService, WeatherService } from 'ng-azure-maps';
 import { DeviceGroupControllerService, DeviceGroupResponseDTO, DeviceTypeControllerService } from 'api-lib';
 import { SelectionModel } from '@angular/cdk/collections';
@@ -11,6 +9,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { IntercomService, PopupComponent } from 'common-lib';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
+
 
 declare let FullscreenControl;
 
@@ -241,9 +240,9 @@ export class ViewDeviceGroupComponent implements OnInit {
 
   afterTabSelected(tab: string) {
     this.activeSlide = tab;
-    if(tab === "Group Details"){
-          console.log("selected tab and loading map",tab)
-setTimeout(() => {
+    if (tab === 'Group Details') {
+          console.log('selected tab and loading map', tab);
+          setTimeout(() => {
         this.loadMap();
       }, 500);
     }
@@ -279,8 +278,8 @@ setTimeout(() => {
     this.intercom.setSelectedModule('device-mgmt');
 
     this.intercom.selectedDeviceGroup.subscribe(d => {
-      this.selectedDeviceGroup = d
-    })
+      this.selectedDeviceGroup = d;
+    });
     this.intercom.getISub('selectedCustomer').subscribe(customer => {
       this.selectedCustomer = customer;
     });
@@ -289,14 +288,14 @@ setTimeout(() => {
       this.listOptions = { ...this.listOptions, list: resp.content };
       this.deviceGroupList = [...resp.content];
       if (this.deviceGroupList.length > 0) {
-        console.log("DS:", this.deviceGroupList[0]);
-        this.intercom.selectedDeviceGroup.next(this.deviceGroupList[0])
+        console.log('DS:', this.deviceGroupList[0]);
+        this.intercom.selectedDeviceGroup.next(this.deviceGroupList[0]);
         this.selectDeviceGroup(this.deviceGroupList[0], 0);
       }
       this.deviceGroupControllerService
         .getDeviceGroupSummaryUsingGET(this.deviceGroupList[0].deviceGroupId)
         .subscribe((resp: any): void => {
-          console.log("resp>>>>>>>>>>>>>>>",resp)
+          console.log('resp>>>>>>>>>>>>>>>', resp);
           if (resp.content != null) {
             this.devicesList = [...resp.content];
           } else {
@@ -305,9 +304,9 @@ setTimeout(() => {
           this.deviceTypeController.getWbCommandsForDeviceTypeUsingGET(this.devicesList[0].deviceTypeId).subscribe((data: any) => {
             this.dataSource.data = data;
           });
-          this.filteredContents = this.processPages(this.devicesList);
+          this.filteredContents = PaginationComponent.processPages(this.devicesList, this.PAGES, this.PER_PAGE);
           this.getDevicessByGeofence();
-        })
+        });
     });
 
   }
@@ -400,7 +399,7 @@ setTimeout(() => {
         } else {
           this.devicesList = [...resp];
         }
-        this.filteredContents = this.processPages(this.devicesList);
+        this.filteredContents = PaginationComponent.processPages(this.devicesList, this.PAGES, this.PER_PAGE);
         this.getDevicessByGeofence();
         this.getWriteBackCommands(this.devicesList[0].deviceTypeId);
       });
@@ -410,7 +409,7 @@ setTimeout(() => {
   updateDeviceList(text: string, isInitialized = false) {
     text = text.toLowerCase();
     if (isInitialized) {
-      this.filteredContents = this.processPages(this.devicesList);
+      this.filteredContents = PaginationComponent.processPages(this.devicesList, this.PAGES, this.PER_PAGE);
     } else {
       const filteredContent = this.devicesList.filter(user => {
         let isMatched = false;
@@ -419,7 +418,7 @@ setTimeout(() => {
         });
         return isMatched;
       });
-      this.filteredContents = this.processPages(filteredContent);
+      this.filteredContents = PaginationComponent.processPages(filteredContent, this.PAGES, this.PER_PAGE);
     }
   }
 
@@ -625,7 +624,7 @@ setTimeout(() => {
     const map2 = this.map;
 
     // Add a hover event to the symbol layer.
-    this.map.events.add('mouseover', symbolLayer, function (e: any) {
+    this.map.events.add('mouseover', symbolLayer, function(e: any) {
       // Make sure that the point exists.
       if (e.shapes && e.shapes.length > 0) {
         let content, coordinate;
@@ -646,7 +645,7 @@ setTimeout(() => {
       }
     });
 
-    this.map.events.add('mouseleave', symbolLayer, function () {
+    this.map.events.add('mouseleave', symbolLayer, function() {
       popup.close();
     });
     this.updateMapCenter();

@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ErrorHandlingService, IntercomService, Page } from 'common-lib';
+import { ErrorHandlingService, IntercomService, Page, PaginationComponent } from 'common-lib';
 import { Router } from '@angular/router';
-import { DeviceControllerService, DeviceTypeControllerService, DeviceGroupControllerService, DeviceGroupDTO, UpdateDeviceGroupDTO } from 'api-lib';
+import { DeviceControllerService, DeviceTypeControllerService,
+         DeviceGroupControllerService, DeviceGroupDTO, UpdateDeviceGroupDTO } from 'api-lib';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
 import * as Atlas from 'azure-maps-control';
@@ -91,6 +92,11 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   groupCount: number;
   selectedDevicesId = [];
 
+  // Pagination VARIABLES
+  CURR_PAGE = 1;
+  PER_PAGE = 5;
+  PAGES = 1;
+
   createNewGroup() {
     this.saveDevice();
   }
@@ -148,8 +154,8 @@ export class EditDeviceGroupScreenComponent implements OnInit {
 
   ngOnInit(): void {
     this.intercom.selectedDeviceGroup.subscribe(d => {
-      this.selectedDeviceGroup = d
-    })
+      this.selectedDeviceGroup = d;
+    });
     this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;
     });
@@ -159,15 +165,14 @@ export class EditDeviceGroupScreenComponent implements OnInit {
       deviceGroupDescription: new FormControl(null,
         [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(250), Validators.minLength(3)]),
     });
-    this.intercom.setBreadcrumb('Device Type Management > Edit Device Group');
     this.intercom.setSelectedModule('device-mgmt');
     this.intercom.getISub('selectedCustomer').subscribe(customer => {
+      console.log('Custpomoer: ', customer);
       this.selectedCustomer = customer;
     });
     this.intercom.getISub('breadcrumb').subscribe(resp => {
-      // if(this.screenType == 'EDG'){
-      this.intercom.getISub('selectedDeviceGroup').subscribe(resp => {
-
+      this.intercom.selectedDeviceGroup.subscribe(resp => {
+        console.log('Selected DG: ', resp);
         this.editDeviceForm.patchValue({
           deviceTypeName: resp.groupName,
           deviceGroupDescription: resp.description
@@ -183,10 +188,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
             });
           }
         }, 500);
-
-
       });
-      // }
     });
   }
 
@@ -207,20 +209,6 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     } else {
       this.dataSource.data = searched.value;
     }
-    // text = text.toLowerCase();
-    // if (text) {
-    //   this.filteredContents = this.dataSource.data.filter(user => {
-    //     let isMatched = false;
-    //     Object.keys(this.dataSource.data[0]).forEach(fdk => {
-    //       if ((user[fdk] || '').toLowerCase().includes(text)) {
-    //         isMatched = true;
-    //       }
-    //     });
-    //     return isMatched;
-    //   });
-    // } else {
-    //   this.filteredContents = null;
-    // }
   }
 
   selectHandler(row: any) {
@@ -275,6 +263,9 @@ export class EditDeviceGroupScreenComponent implements OnInit {
         }
       }).subscribe(d => {
         this.content = d.content;
+        console.log('DataSource: ', d);
+        this.PAGES = d.totalPages,
+        this.PER_PAGE = d.size,
         this.dataSource = new MatTableDataSource<any>(d.content);
       });
     }
@@ -282,7 +273,9 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   }
 
   afterPageSelected(page) {
-    console.log(page);
+    this.CURR_PAGE = page;
+    const paginatedContent = PaginationComponent.processPages(this.dataSource.data, this.PAGES, this.PER_PAGE);
+    this.dataSource.data = paginatedContent;
   }
 
   onCancel() {

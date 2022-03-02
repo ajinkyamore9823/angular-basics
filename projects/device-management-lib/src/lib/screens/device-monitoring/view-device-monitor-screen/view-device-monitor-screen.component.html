@@ -59,7 +59,7 @@
 
         <!-- MAP & LIST -->
         <ng-template #notSelected>
-          <div class="container" style="background-color: rgba(41,61,74,0.46);border-radius: 8px;">
+          <div class="container" style="background-color: rgba(41,61,74,0.46);border-radius: 8px;margin: 2em 0;">
             <div class="p-3"
               style="display: flex; flex-direction: row; align-items: center; justify-content: space-between; margin: 0 -10px; background: #252F38; box-shadow: 0 4px 8px rgb(0 0 0 / 20%); z-index: 1000;">
 
@@ -117,7 +117,7 @@
       <!-- Device Configuration Tab -->
       <ng-container *ngIf="activeSlide == 'Device Configuration'">
         <div
-          style="display: flex;background-color: rgba(41,61,74,0.46); border-radius: 8px; margin: 1em 0;flex-direction: column;">
+          style="display: flex;background-color: rgba(41,61,74,0.46); border-radius: 8px; margin: 2em 0;flex-direction: column;">
           <div class="p-4 border-bottom">
             <div class="mx-auto">
               <app-scrollabel-tabs [tabs]="deviceConfigurationTabs"
@@ -137,7 +137,7 @@
       </ng-container>
 
       <ng-container *ngIf="activeSlide == 'Device Properties'">
-        <div fxLayout="row" fxLayoutAlign="space-between none">
+        <div fxLayout="row" fxLayoutAlign="space-between none" style="margin: 2em 0;">
           <div class="container">
             <div class="map-grid" style="display: flow-root">
               <div class="devlice-location-container">

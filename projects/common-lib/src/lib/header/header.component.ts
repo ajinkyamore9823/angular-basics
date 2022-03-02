@@ -20,7 +20,6 @@ export class HeaderComponent implements OnInit {
   constructor(
     private userResourceService: UserResourceService,
     private intercom: IntercomService,
-
     private router: Router
   ) { }
 

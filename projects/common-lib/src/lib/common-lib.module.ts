@@ -211,7 +211,7 @@ import { SimplePopupComponent } from './simple-popup/simple-popup.component';
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,
     GenericListSidebarComponent, NavSidebarComponent, HeaderComponent,
     CustomerSelectionDropdownComponent, NestedCollapsibleTableComponent,
-    DropdownComponent, PaginationComponent, TabsComponent, PaginationComponent,
+    DropdownComponent, PaginationComponent, TabsComponent,
     BaseLayoutComponent, CreationContentAreaComponent, ButtonComponent,
     ListingSidebarComponent, SearchbarComponent, ListingContentAreaComponent,
     TabsContentAreaComponent, SimplePopupComponent, AlertComponent

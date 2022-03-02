@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 
 @Component({
   selector: 'pagination',
@@ -6,42 +6,53 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
   styleUrls: ['./pagination.component.scss']
 })
 export class PaginationComponent implements OnInit {
+
+  constructor() { }
   @Input() pageCount: number;
   @Input() visiblePages: number;
 
   currentPage = 1;
 
-  @Output() afterPageSelected: EventEmitter<any> = new EventEmitter()
+  @Output() afterPageSelected: EventEmitter<any> = new EventEmitter();
 
-  constructor() { }
+  // PAGINATION PROCESS
+  static processPages(list: any, pages: number, perPage: number) {
+    const newList = [];
+    pages = Math.ceil(list.length / perPage);
+    Array.from(Array(pages).keys()).forEach((d, i) => {
+      console.log('Frag: ', list.slice(perPage * i, perPage * (i + 1)));
+      newList.push(list.slice(perPage * i, perPage * (i + 1)));
+    });
+    return newList;
+  }
 
   ngOnInit(): void {
   }
 
-  renderVisiblePages(){
+  renderVisiblePages() {
     const arr = Array.from(Array(this.pageCount).keys()).map(d => d + 1);
     const startCount = this.currentPage - 2 <= 2 ? 0 : this.currentPage - 2;
     const endCount = this.currentPage + 1 >= this.pageCount ? this.pageCount : this.currentPage + 1;
     return arr.splice(startCount, endCount);
   }
 
-  onNextClick(){
-    if (this.currentPage < this.pageCount){
+  onNextClick() {
+    if (this.currentPage < this.pageCount) {
       this.currentPage++;
       this.afterPageSelected.emit(this.currentPage);
     }
   }
 
-  onPrevClick(){
-    if (this.currentPage > 1){
+  onPrevClick() {
+    if (this.currentPage > 1) {
       this.currentPage--;
       this.afterPageSelected.emit(this.currentPage);
     }
   }
 
-  onClick(page){
+  onClick(page: number) {
     this.currentPage = page;
-    this.afterPageSelected.emit(page);
+    this.afterPageSelected.emit(this.currentPage);
   }
 
 }

@@ -51,7 +51,7 @@
         style="border-bottom: 1px solid #636465; border-top: 1px solid #636465;display: flex;flex-direction: row;align-items: center;justify-content: space-around;">
 
         <!-- Search Bar -->
-        <searchbar [content]="dataSource.data" [searchLabels]="displayedColumns" [(searchModel)]="searchModel" (afterSearch)="updateSearchModel($event)"
+        <searchbar [content]="dataSource.data" class="pt-3" [searchLabels]="displayedColumns" [(searchModel)]="searchModel" (afterSearch)="updateSearchModel($event)"
         style="padding: 0;width: 280px;"></searchbar>
 
         <div>
@@ -148,7 +148,7 @@
         </mat-table>
 
         <nav class="mx-auto d-flex">
-          <pagination [pageCount]="10" [visiblePages]="4" (afterPageSelected)="afterPageSelected($event)"></pagination>
+          <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)"></pagination>
         </nav>
 
       </div>

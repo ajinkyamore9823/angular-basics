@@ -1,14 +1,13 @@
-<listing-content-area [listOptions]="listOptions" title="Device Type Management" breadcrumb="Device Type Management > Device Type Details">
+<listing-content-area [listOptions]="listOptions" title="Device Type Management"
+  breadcrumb="Device Type Management > Device Type Details">
   <tabs-content-area [mainContentOptions]="mainContentOptions">
 
     <div class="py-3">
-
       <div>
         <div class="display-device-type-name">
           {{selectedDevice?.deviceTypeName}}
           <span style="margin-left: 20px;">{{selectedDevice?.deviceType}}</span>
         </div>
-
         <div
           style="display: flex;justify-content: space-around;padding: 2em;background-color: rgba(41,61,74,0.46); border-radius: 0 0 8px 8px;">
           <div class="oval-wrapper" (click)="updateComponents('software-component')"
@@ -39,18 +38,17 @@
             </span>
           </div>
         </div>
-
       </div>
-
     </div>
 
     <div *ngIf="data.length == 0;else onData"
-      style="background-color: #252F38; padding: 2em 4em;margin: 3em 0;border-radius: 8px;box-shadow: 0 1px 4px 0 rgba(0,0,0,0.2);">
+      style="background-color: #252F38; padding: 2em 4em;margin: 1em 0;
+             border-radius: 8px;box-shadow: 0 1px 4px 0 rgba(0,0,0,0.2);">
       <div style="display: flex;">
         <div style="flex: 5;">
           <div class="mb-3 w-50">{{fileUploadMessage}}</div>
           <div style="display: flex;align-items: center;justify-content: center; text-align: center;
-                      min-height: 200px; width: 100%;border-radius: 8px;background-color: rgba(216,216,216,0.29);">
+                        min-height: 200px; width: 100%;border-radius: 8px;background-color: rgba(216,216,216,0.29);">
             <span> Animation/Graphics </span>
           </div>
         </div>

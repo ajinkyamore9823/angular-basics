@@ -308,6 +308,7 @@
   background-color: #202b37;
   border-radius: 5px;
   max-height: 90%;
+  margin: 1em 0;
 }
 
 .search-bar-container {
@@ -561,14 +562,13 @@
 }
 
 .upper-status-values {
-  height: 19px;
   width: 111px;
   color: #FFFFFF;
   font-family: Roboto;
-  font-size: 16px;
+  font-size: 19px;
   font-weight: bold;
   letter-spacing: 0;
-  line-height: 19px;
+  line-height: 23px;
 }
 
 .device-details-continer {
@@ -916,4 +916,13 @@
 
 .selected-device {
   background-color: rgba(183, 226, 255, 0.11);
+}
+
+.label-F16{
+  color: #FFFFFF;
+  font-family: "Roboto";
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 0;
+  line-height: 19px;
 }

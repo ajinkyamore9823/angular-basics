@@ -43,8 +43,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   onSelecttTem(customer) {
     if (customer.customerId) {
       this.profileService.getCustomersByIdUsingGET(customer.customerId).subscribe((customerDetails: any) => {
-
-        this.intercom.selectedCustomer = customerDetails
+        this.intercom.selectedCustomer = customerDetails;
       });
     } else {
       this.intercom.selectedCustomer = customer;
@@ -54,7 +53,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
 
   ngOnInit(): void {
     this.intercom.getISub('selectedCustomer').subscribe(d => {
-      this.selectedCustomer = d
+      this.selectedCustomer = d;
     });
 
     this.intercom.setSelectedModule('customer-mgmt');
@@ -67,11 +66,10 @@ export class CustomerDetailsScreenComponent implements OnInit {
       });
       this.listOptions = { ...this.listOptions, list: customerList };
       if (!this.selectedCustomer) {
-
         this.intercom.selectedCustomer = customerList[0];
         this.selectedCustomer = customerList[0];
       }
-      console.log('all customers', customers)
+      console.log('all customers', customers);
     });
 
     this.profileService.getSummaryByIdUsingGET(this.selectedCustomer.customerId).subscribe((customerSummary) => {
