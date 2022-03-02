@@ -159,7 +159,8 @@
               </div>
               <div class="map-container">
                 <!-- <div id="reported-properties" style="width: 100%; height: auto; padding-bottom: 10px;"></div> -->
-                <lib-shared-json-editor [jsonObject]="nonUpdatedJson"></lib-shared-json-editor>
+                <lib-shared-json-editor (onSaved)="onJSONSaved($event)" [jsonObject]="nonUpdatedJson">
+                </lib-shared-json-editor>
               </div>
             </div>
           </div>

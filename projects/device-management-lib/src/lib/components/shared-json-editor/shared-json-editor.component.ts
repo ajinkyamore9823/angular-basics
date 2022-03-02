@@ -17,44 +17,74 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
     this.produceJSONEditorFormat()
   }
   produceJSONEditorFormat() {
-    this.buildTreeObject(this.jsonObject)
+    this.buildTreeObject(this.jsonObject, '')
 
     console.log('treeObject', this.treeObject)
   }
-  buildTreeObject(object) {
+  buildTreeObject(object, parentKey) {
     return Object.keys(object).forEach((j) => {
       if (typeof object[j] === 'object') {
-        const o = { key: j, children: this.getObject(object[j]) }
+        const o = { key: j, value: object[j], parentKey, children: this.getObject(object[j], j) }
         this.treeObject.push(o)
       } else {
-        return { key: j, value: object[j], newValue: object[j] }
+        this.treeObject.push({ key: j, value: object[j], parentKey, newValue: object[j] })
       }
 
     })
   }
-  getObject(object) {
+  getObject(object, parentKey) {
     return Object.keys(object).map((j) => {
       if (typeof object[j] === 'object') {
-        const o = { key: j, children: this.getObject(object[j]) }
+        const o = { key: j, parentKey, children: this.getObject(object[j], j) }
         return o;
       } else {
-        return { key: j, value: object[j], newValue: object[j] }
+        return { key: j, parentKey, value: object[j], newValue: object[j] }
       }
     })
   }
   save() {
     console.log(this.treeObject, this.jsonObject)
-    this.restoreInObject(this.treeObject, this.jsonObject)
-    console.log('>>>>', this.treeObject, this.jsonObject)
+    const obj = this.restoreInObject(this.treeObject, {})
+    console.log('>>>> restored object >>> ', this.treeObject, obj)
     this.onSaved.emit(this.jsonObject)
   }
   restoreInObject(rowObject, obj) {
     rowObject.forEach(o => {
-      if (o.children) {
-        this.restoreInObject(o.children, obj[o.key])
-      } else {
-        obj[o.key] = o.newValue
+      if (!obj) {
+        if (isNaN(o.key)) { obj = {} } else { obj = [] }
       }
+      console.log(o.key, o.newValue)
+      if (o.editable) {
+        obj[o.key] = o.newValue || ''
+      } else {
+        if (o.children) {
+          if (!isNaN(o.key)) {
+            obj.push(this.restoreInObject(o.children, obj[o]))
+          } else {
+            obj[o.key] = this.restoreInObject(o.children, obj[o])
+          }
+
+
+        } else {
+          if (!isNaN(o.key)) {
+            obj.push(o.newValue)
+          } else {
+            obj[o.key] = o.newValue
+          }
+          //obj[o.key] = o.newValue
+        }
+      }
+
     });
+
+    return obj
+  }
+  patchValue(key, val, o) {
+    if (key) {
+      const tKey = key.pop()
+      if (this.jsonObject[tKey]) {
+        this.patchValue(key, val, this.jsonObject[tKey])
+      }
+    }
   }
 }

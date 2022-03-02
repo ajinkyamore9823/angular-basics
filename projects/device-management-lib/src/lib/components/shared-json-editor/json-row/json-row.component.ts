@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { IntercomService } from 'common-lib';
 
 @Component({
   selector: 'lib-json-row',
@@ -9,12 +10,14 @@ export class JsonRowComponent implements OnInit {
   @Input() jsonRow: any;
   @Input() jsonObject: any;
   @Output() keyUpdate: EventEmitter<any> = new EventEmitter();
-  constructor() { }
+  constructor(private intercom: IntercomService) { }
 
   ngOnInit(): void {
   }
   add() {
-    this.jsonRow.push({ key: null, value: null, newValue: null })
+    this.intercom.publish('JSON_EDITOR', this.jsonObject)
+    if (!this.jsonRow.children) { this.jsonRow.children = [] }
+    this.jsonRow.children.push({ key: null, value: null, newValue: null, editable: true, parentKey: this.jsonRow.parentKey })
   }
   remove() {
 

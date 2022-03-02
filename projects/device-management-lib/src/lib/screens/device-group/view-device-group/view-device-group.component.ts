@@ -9,6 +9,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { IntercomService, PopupComponent } from 'common-lib';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
+import { ExecuteCommandPopupComponent } from '../../../components/execute-command-popup/execute-command-popup.component';
 
 
 declare let FullscreenControl;
@@ -786,7 +787,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   executeCommand(element: any) {
     console.log('execute command', element);
 
-    const dialogRef = this.dialog.open(PopupComponent, {
+    const dialogRef = this.dialog.open(ExecuteCommandPopupComponent, {
       data: {
         title: 'Send command to selected device',
         showLExecuteCommand: true,

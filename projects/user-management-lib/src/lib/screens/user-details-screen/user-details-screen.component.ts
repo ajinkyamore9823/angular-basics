@@ -99,10 +99,12 @@ export class UserDetailsScreenComponent implements OnInit {
       this.userService.getUserDetailsByIdUsingGET(user.userId).subscribe((userDetails: any) => {
         this.intercom.selectedUser.next(userDetails);
         this.selectedUser = userDetails
+      this.intercom.publish('selectedUser',userDetails)
 
         this.router.navigateByUrl(`/screens/user-mgmt/user-details/${this.selectedCustomer.customerId}?userId=${this.selectedUser.userId}`);
       });
     } else {
+      this.intercom.publish('selectedUser',user)
       this.intercom.selectedUser.next(user);
     }
   }

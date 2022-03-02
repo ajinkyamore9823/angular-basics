@@ -38,6 +38,7 @@ import { SharedJsonEditorComponent } from './components/shared-json-editor/share
 import { JsonRowComponent } from './components/shared-json-editor/json-row/json-row.component';
 import { SharedTableComponent } from './components/shared-table/shared-table.component';
 import { SelectCommandPopupComponent } from './components/select-command-popup/select-command-popup.component';
+import { ExecuteCommandPopupComponent } from './components/execute-command-popup/execute-command-popup.component';
 
 
 @NgModule({
@@ -58,7 +59,8 @@ import { SelectCommandPopupComponent } from './components/select-command-popup/s
      SharedJsonEditorComponent,
     JsonRowComponent,
     SharedTableComponent,
-    SelectCommandPopupComponent
+    SelectCommandPopupComponent,
+    ExecuteCommandPopupComponent
     ],
   imports: [
     NgxDatatableModule.forRoot({

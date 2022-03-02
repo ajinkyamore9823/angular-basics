@@ -163,13 +163,14 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
     this.deviceController.getAllDeviceTwinReportedPropertiesUsingGET(device.deviceId).subscribe(reportedData => {
       this.nonUpdatedJson = reportedData[0].value;
-      setTimeout(() => {
-        this.initJSONEditor();
-      }, 1500);
+
     }, e => {
       this.nonUpdatedJson = { error: 'Missing properties' };
       console.warn('Not able to get reported properties');
     });
+  }
+  onJSONSaved(newJson) {
+    this.updateDesiredProperties(newJson)
   }
   afterTabSelected(tab: string) {
     this.activeSlide = tab;
@@ -199,8 +200,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     return {};
   }
 
-  updateDesiredProperties() {
-    const updatedPropsJson = this.propertiesEditor.get();
+  updateDesiredProperties(updatedPropsJson) {
+
     if (updatedPropsJson != null) {
       const keys = Object.keys(updatedPropsJson);
       keys.forEach(key => {
@@ -281,11 +282,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     //   }
     // });
   }
-  
+
   sendCommand() {
     const dialogRef = this.dialog.open(SelectCommandPopupComponent);
   }
-  
+
 
   selectDeviceConfigurationTab(text: string) {
     this.activeDeviceConfSlide = text;
