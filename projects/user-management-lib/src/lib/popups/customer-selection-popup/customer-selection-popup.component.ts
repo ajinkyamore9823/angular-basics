@@ -1,7 +1,7 @@
 import { Component, Inject, Input, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { UserResourceService } from 'api-lib';
-import { AuthenticationService } from 'authentication-lib';
+import { AuthenticationService } from '../authentication/authentication.service';
 import { IntercomService } from 'common-lib';
 import { Utility } from '../../utility';
 

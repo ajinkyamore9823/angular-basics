@@ -71,6 +71,7 @@ import { TabsContentAreaComponent } from './layouts/tabs-content-area/tabs-conte
 import { GenericJsonEditorComponent } from './generics/generic-json-editor/generic-json-editor.component';
 import { GenericJsonEditorRowComponent } from './generics/generic-json-editor/generic-json-editor-row/generic-json-editor-row.component';
 import { SimplePopupComponent } from './simple-popup/simple-popup.component';
+import { TruncatePipe } from './pipes/truncate.pipe';
 
 @NgModule({
   declarations: [
@@ -132,7 +133,8 @@ import { SimplePopupComponent } from './simple-popup/simple-popup.component';
     TabsContentAreaComponent,
     GenericJsonEditorComponent,
     GenericJsonEditorRowComponent,
-    SimplePopupComponent
+    SimplePopupComponent,
+    TruncatePipe
   ],
   imports: [
     ModalModule.forRoot(),

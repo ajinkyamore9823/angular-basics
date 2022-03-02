@@ -64,7 +64,6 @@ export * from './lib/services/crypto-service.service';
 export * from './lib/services/time-zone.service';
 export * from './lib/services/signal-r.service';
 
-
 // ###ang12fix###
 export * from './lib/kpit-component/pipes/time-difference.pipe';
 export * from './lib/tabs-layout-old/tabs-layout.component';

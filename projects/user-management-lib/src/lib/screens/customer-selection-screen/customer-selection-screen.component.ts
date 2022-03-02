@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UserResourceService } from 'api-lib';
-import { AuthenticationService } from 'authentication-lib';
+import { AuthenticationService } from '../authentication/authentication.service';
 import { LocalStorageService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { COMPONENT_STATE, IntercomService } from 'common-lib';
 import { Utility } from '../../utility';

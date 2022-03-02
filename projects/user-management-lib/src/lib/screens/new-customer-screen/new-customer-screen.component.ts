@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { AccountResourceService, CustomerDTO } from 'api-lib';
-import { AuthenticationService } from 'authentication-lib';
+import { AuthenticationService } from '../authentication/authentication.service';
 import { IntercomService, emailValidator, ErrorHandlingService } from 'common-lib';
 import { UserResourceService } from 'api-lib';
 import { CustomerSelectionPopupComponent } from '../../popups/customer-selection-popup/customer-selection-popup.component';

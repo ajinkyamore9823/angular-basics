@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { DeviceTypeControllerService } from 'api-lib';
-import * as JSONEditor from 'jsoneditor';
 import { IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
 
@@ -10,7 +9,6 @@ import { Router } from '@angular/router';
   styleUrls: ['./device-type-screen.component.scss'],
 })
 export class DeviceTypeScreenComponent implements OnInit {
-
 
   constructor(
     private intercom: IntercomService,
@@ -60,17 +58,12 @@ export class DeviceTypeScreenComponent implements OnInit {
   }
 
   onSelectItem(device) {
-    console.log(device);
     this.selectSidebarItem(device);
   }
 
-  afterTabSelected() {
+  afterTabSelected() {}
 
-  }
-
-  onEditClicked() {
-
-  }
+  onEditClicked() {}
 
   onCreateClicked() {
     this.router.navigateByUrl('/screens/device-mgmt/new-device');
@@ -78,22 +71,22 @@ export class DeviceTypeScreenComponent implements OnInit {
 
 
   ngOnInit(): void {
+    this.data = [];
+    this.componentSelected = 'software-component';
     this.componentFileUploadMessage = 'Upload Software Components list';
     this.fileUploadMessage = 'Software components is not selected please upload Software components files';
     this.intercom.selectedDevice.subscribe(d => {
-      this.selectedDevice = d
-    })
-    this.componentSelected = 'software-component';
-    this.data = [];
-
+      console.log('Called: ', d);
+      this.selectedDevice = d;
+      this.data = [];
+      this.setUpSoftwareComponents();
+    });
     this.deviceTypeController.getDeviceTypesUsingGET().subscribe((resp: any) => {
       this.listOptions = { ...this.listOptions, list: resp.content };
       this.deviceTypeListData = resp.content;
       this.intercom.selectedDevice.next(resp.content[0]);
     });
-
     this.intercom.setSelectedModule('device-mgmt');
-    // this.initJSONEditor();
   }
 
   public process(data) {
@@ -124,56 +117,47 @@ export class DeviceTypeScreenComponent implements OnInit {
     return l;
   }
 
-  initJSONEditor() {
-    const container = document.getElementById('jsoneditor');
-    const options = {};
-    const editor = new JSONEditor(container, options);
+  setUpHWComponents() {
+    this.displayedColumns = this.HWColumns;
+    this.componentFileUploadMessage = 'Upload Hardware Components list';
+    this.fileUploadMessage = 'Hardware components is not selected please upload Hardware components files';
+    this.fileUploadLink = '/screens/device-mgmt/hardware-component-list';
+    this.deviceTypeController
+      .getHardwareComponentsForDeviceTypeUsingGET(this.selectedDevice.deviceTypeId)
+      .subscribe(d => {
+        this.data = this.HWprocess(d);
+      });
+  }
 
-    // set json
-    const initialJson = {
-      Array: [1, 2, 3],
-      Boolean: true,
-      Null: null,
-      Number: 123,
-      Object: {
-        a: 'b',
-        c: 'd'
-      },
-      String: 'Hello World'
-    };
-    editor.set(initialJson);
-    // get json
-    const updatedJson = editor.get();
+  setUpWBCommands() {
+    this.displayedColumns = this.WBColumns;
+    this.componentFileUploadMessage = 'Upload Writeback Commands list';
+    this.fileUploadMessage = 'Writeback commands are not selected please upload Writeback commands';
+    this.fileUploadLink = '/screens/device-mgmt/writeback-commands-list';
+    this.deviceTypeController
+      .getWbCommandsForDeviceTypeUsingGET(this.selectedDevice.deviceTypeId)
+      .subscribe(d => {
+        this.data = this.process(d);
+        console.log(this.data, d);
+      });
+  }
+
+  setUpSoftwareComponents() {
+    this.componentSelected = 'software-component';
+    this.componentFileUploadMessage = 'Upload Software Components list';
+    this.fileUploadMessage = 'Software components is not selected please upload Software components files';
+    this.fileUploadLink = '/screens/device-mgmt/software-component-list';
   }
 
   public updateComponents(name) {
     this.data = [];
     this.componentSelected = name;
     if (name === 'hardware-component') {
-      this.displayedColumns = this.HWColumns;
-      this.componentFileUploadMessage = 'Upload Hardware Components list';
-      this.fileUploadMessage = 'Hardware components is not selected please upload Hardware components files';
-      this.fileUploadLink = '/screens/device-mgmt/hardware-component-list';
-      this.deviceTypeController
-        .getHardwareComponentsForDeviceTypeUsingGET(this.selectedDevice.deviceTypeId)
-        .subscribe(d => {
-          this.data = this.HWprocess(d);
-        });
+      this.setUpHWComponents();
     } else if (name === 'writeback-component') {
-      this.displayedColumns = this.WBColumns;
-      this.componentFileUploadMessage = 'Upload Writeback Commands list';
-      this.fileUploadMessage = 'Writeback commands are not selected please upload Writeback commands';
-      this.fileUploadLink = '/screens/device-mgmt/writeback-commands-list';
-      this.deviceTypeController
-        .getWbCommandsForDeviceTypeUsingGET(this.selectedDevice.deviceTypeId)
-        .subscribe(d => {
-          this.data = this.process(d);
-          console.log(this.data, d);
-        });
+      this.setUpWBCommands();
     } else {
-      this.componentFileUploadMessage = 'Upload Software Components list';
-      this.fileUploadMessage = 'Software components is not selected please upload Software components files';
-      this.fileUploadLink = '/screens/device-mgmt/software-component-list';
+      this.setUpSoftwareComponents();
     }
   }
 

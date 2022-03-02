@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { CustomerInfoDTO, UserResourceService } from 'api-lib';
-import { AuthenticationService } from 'authentication-lib';
+import { AuthenticationService } from '../authentication/authentication.service';
 import { LocalStorageService } from 'common-lib';
 
 @Component({

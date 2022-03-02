@@ -1,4 +1,4 @@
-<base-layout title="Device Groups" breadcrumb="Device Groups > Edit Group">
+<base-layout pageTitle="Device Groups" breadcrumb="Device Groups > Edit Group">
   <div class="container-fluid p-5">
     <creation-content-area [contentOptions]="contentOptions">
       <form [formGroup]="editDeviceForm" (ngSubmit)="saveDevice()" style="max-width: 60%;flex: 1;margin: 0 auto;">
@@ -40,7 +40,7 @@
             <div class="p-2"></div>
             <div class="w-100">
               <label for="phone">Device Groups Count:</label>
-              <div class="mt-1">0</div>
+              <div class="mt-1">{{ groupCount }}</div>
             </div>
           </div>
         </div>
@@ -54,9 +54,10 @@
         <searchbar [content]="dataSource.data" class="pt-3" [searchLabels]="displayedColumns" [(searchModel)]="searchModel" (afterSearch)="updateSearchModel($event)"
         style="padding: 0;width: 280px;"></searchbar>
 
+        {{ deviceType | json }}
         <div>
           <div style="font-size: 12px;">Device Type</div>
-          <app-dropdown style="width: 240px;" [options]="deviceTypeOptions" [key]="'deviceType'"
+          <app-dropdown style="width: 240px;" [value]="deviceType.deviceType" [options]="deviceTypeOptions" [key]="'deviceType'"
             (afterSelected)="afterSelectingDeviceType($event)"></app-dropdown>
         </div>
 
@@ -74,7 +75,7 @@
           </app-dropdown>
         </div>
 
-        <button class="blue-btn mt-3" mat-button (click)="onGoClicked()">Go</button>
+        <button class="blue-btn mt-3" mat-button (click)="onGoClicked(false)">Go</button>
 
         <button class="blue-btn mt-3" mat-button (click)="onMapClicked()" [ngStyle]="{background: !mapEnabled ? '#344754': '#2695DF'}">
           <img src="assets/img/globe.svg" alt="Globe Icon">

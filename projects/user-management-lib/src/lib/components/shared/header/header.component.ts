@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ActivatedRouteSnapshot, ParamMap, Router, RouterStateSnapshot, RoutesRecognized } from '@angular/router';
 import { UserResourceService } from 'api-lib';
-import { AuthenticationService } from 'authentication-lib';
+import { AuthenticationService } from '../authentication/authentication.service';
 import { UserManagementModel } from '../../../models/uml.model';
 import { IntercomService } from 'common-lib';
 

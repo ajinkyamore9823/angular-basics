@@ -3,8 +3,8 @@
   <div class="content-wrapper">
     <app-nav-sidebar *ngIf="!hideNav" ></app-nav-sidebar>
     <div class="main-content-wrapper" style="flex: 10;">
-      <div *ngIf="title || breadcrumb" class="notification-bar">
-        <div class="f-18-FB">{{ title }}</div>
+      <div *ngIf="pageTitle || breadcrumb" class="notification-bar">
+        <div class="f-18-FB">{{ pageTitle }}</div>
         <div class="breadcrumbs">{{ breadcrumb }}</div>
       </div>
       <div class="h-100">

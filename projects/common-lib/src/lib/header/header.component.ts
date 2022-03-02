@@ -20,7 +20,7 @@ export class HeaderComponent implements OnInit {
   constructor(
     private userResourceService: UserResourceService,
     private intercom: IntercomService,
-    private router: Router
+    private router: Router,
   ) { }
 
   public customerList = [{
@@ -76,8 +76,11 @@ export class HeaderComponent implements OnInit {
   },
   ];
 
+
+
   logout() {
-    this.intercom.doLogout = true
+    this.intercom.publish('logout', 123, true);
+    // this.intercom.doLogout = true;
   }
 
   ngOnInit(): void {

@@ -1,6 +1,6 @@
 import { async, fakeAsync, tick, flush, TestBed } from '@angular/core/testing';
 import Auth from '@aws-amplify/auth';
-import { AuthenticationService, AuthState } from './authentication.service';
+import { AuthenticationService, AuthState } from '../authentication/authentication.service';
 import { take } from 'rxjs/operators';
 import Amplify from '@aws-amplify/core';
 import { Router } from '@angular/router';

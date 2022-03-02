@@ -1,4 +1,4 @@
-<listing-content-area [listOptions]="listOptions" title="Device Monitoring" breadcrumb="Device Monitoring > Status">
+<listing-content-area [listOptions]="listOptions" pageTitle="Device Monitoring" breadcrumb="Device Monitoring > Status">
   <tabs-content-area [mainContentOptions]="mainContentOptions">
 
     <div class="py-3">
@@ -75,10 +75,13 @@
                 </div>
               </div>
               <div>
+                <app-button (click)="viewHistory({})">
+                  VIEW HISTORY
+                </app-button>
                 <span class="p-2"></span>
-                <button class="btn btn-primary" style="background-color: #2695DF;" (click)="sendCommand()">
+                <app-button (click)="sendCommand()">
                   SEND COMMAND
-                </button>
+                </app-button>
               </div>
             </div>
 
@@ -93,9 +96,6 @@
                     <h2>{{ device.title }}</h2>
                     <div class="row-sb">
                       <h6>{{ device.createdOn }}</h6>
-                      <button class="btn btn-primary f-16-F" style="background-color: #2695DF;font-size: 14px !important;" (click)="viewHistory({})">
-                        VIEW HISTORY
-                      </button>
                     </div>
                   </div>
                 </div>

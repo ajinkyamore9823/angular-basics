@@ -17,7 +17,8 @@ export class WritebackCommandListComponent implements OnInit {
   public dataSource: any = {};
   public data: any = null;
   public device: any = null;
-  public selectedDevice
+  public selectedDevice;
+
   contentOptions = {
     createBtn: 'Save',
     cancleBtn: 'Cancle',
@@ -148,6 +149,8 @@ export class WritebackCommandListComponent implements OnInit {
           }
         });
         successPopup.afterClosed().subscribe(() => {
+          this.intercom.selectedDevice.next(this.selectedDevice);
+          console.log("This");
           this.router.navigate(['/screens/device-mgmt/device-type']);
         });
       });

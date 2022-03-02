@@ -6,7 +6,7 @@ import { Component, Input, OnInit } from '@angular/core';
   styleUrls: ['./base-layout.component.scss']
 })
 export class BaseLayoutComponent implements OnInit {
-  @Input() title = 'Page Title';
+  @Input() pageTitle = 'Page Title';
   @Input() breadcrumb = 'Page / Breadcrumb / Will / Go / Here';
   @Input() hideNav = false;
 

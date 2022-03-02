@@ -1,6 +1,7 @@
 <div class="listing-sidebar-wrapper">
-  <searchbar [content]="content" [searchLabels]="listOptions.sortKeys" [(searchModel)]="searchModel" (afterSearch)="afterSearch($event)"
-    style="display: inline-block;padding: 5%;padding-bottom: 30px;width: 100%;"></searchbar>
+  <searchbar [content]="content" [searchLabels]="listOptions.sortKeys" [(searchModel)]="searchModel"
+    (afterSearch)="afterSearch($event)" style="display: inline-block;padding: 5%;padding-bottom: 30px;width: 100%;">
+  </searchbar>
 
   <div class="sort-wrapper">
     <div class="sort-key" *ngFor="let key of listOptions.sortLabels;let i=index;" (click)='sort(i)'>
@@ -21,9 +22,11 @@
           <div *ngIf="item.imageUrl.length===2" class="user-fab fab-sm">{{ item.imageUrl }}</div>
           <img *ngIf="item.imageUrl.length > 2" [src]="item.imageUrl" class="user-fab fab-sm">
         </ng-container>
-        <span [ngClass]="selectedItem === item ? 'active-txt' : 'other-txt'">{{ item[listOptions.sortKeys[0]] }}</span>
+        <span [ngClass]="selectedItem === item ? 'active-txt' : 'other-txt'"
+          title="{{ item[listOptions.sortKeys[0]] }}">{{ item[listOptions.sortKeys[0]] | truncate:[18] }}</span>
       </span>
-      <span *ngIf="item[listOptions.sortKeys[1]]" style="font-size: 14px;">{{ item[listOptions.sortKeys[1]] }}</span>
+      <span *ngIf="item[listOptions.sortKeys[1]]" style="font-size: 14px;"
+        title="{{ item[listOptions.sortKeys[0]] }}">{{ item[listOptions.sortKeys[1]] | truncate:[18] }}</span>
     </div>
     <div *ngIf="content?.length === 0">
       No Entries Found with Text <br /> <b>{{ searchModel }}</b>
