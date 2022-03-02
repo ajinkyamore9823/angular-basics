@@ -86,6 +86,7 @@ export class IntercomService {
   }
 
   set doLogout(v: any) {
+    this.publish('LOGOUT', new Date().getTime())
     this.publish('LOGOUT', true)
   }
 
