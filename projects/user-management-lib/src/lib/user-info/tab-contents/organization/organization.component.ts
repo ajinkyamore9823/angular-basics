@@ -29,7 +29,7 @@ export class OrganizationComponent implements OnInit {
 
   ngOnInit(): void {
     this.intercom.getISub('selectedUser').subscribe((user) => {
-      // console.log(user)
+      console.log("user data in org",user)
       if (user) {
         this.nodes = [{
           name: `${user.firstName} ${user.lastName}`,
