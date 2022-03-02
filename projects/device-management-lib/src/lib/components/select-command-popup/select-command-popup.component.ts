@@ -28,7 +28,7 @@ export class SelectCommandPopupComponent implements OnInit {
   }
 
   afterSelectingDeviceType(value){
-    this.command - value
+    this.command = value
   }
 
 }

@@ -156,8 +156,8 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     this.intercom.setBreadcrumb('Device Type Management > New Device Group');
     this.intercom.setSelectedModule('device-mgmt');
     this.intercom.getISub('selectedCustomer').subscribe(customer => {
-      console.log(customer);
       this.selectedCustomer = customer;
+     // console.log("sel cust",this.selectedCustomer)
     });
   }
 
@@ -224,10 +224,13 @@ export class NewDeviceGroupScreenComponent implements OnInit {
         this.getDevicessByGeofence();
       });
     } else {
+  
+      //console.log("selectedCustomer 123",this.selectedCustomer)
       const hardwareId = this.harwareComponent.hardwareId;
       const hardwarePosition = this.harwarePosition.hardwarePosition;
       this.deviceController.getDeviceDetailsBySearchCriteriaUsingPOST({
-        customerId: this.selectedCustomer.customerId,
+         customerId: this.selectedCustomer.customerId,
+        //customerId : 2,
         deviceTypeId: this.deviceType.deviceTypeId,
         ...{ hardwareId },
         ...{ hardwarePosition }
