@@ -265,7 +265,8 @@ export class EditDeviceGroupScreenComponent implements OnInit {
       const hardwareId = this.harwareComponent.hardwareId;
       const hardwarePosition = this.harwarePosition.hardwarePosition;
       this.deviceController.getDeviceDetailsBySearchCriteriaUsingPOST({
-        customerId: 2,
+        // customerId: 2,
+        customerId: this.selectedCustomer.customerId,
         deviceTypeId: this.deviceType.deviceTypeId,
         ...{
           hardwareId

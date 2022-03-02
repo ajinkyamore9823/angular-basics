@@ -30,6 +30,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   };
 
   onCreateClicked() {
+    this.router.navigateByUrl('/screens/user-mgmt/new-customer');
 
   }
 
