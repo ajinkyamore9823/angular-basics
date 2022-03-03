@@ -14,26 +14,22 @@ import { Digest } from './digest';
 
 export interface ContentVersionRespDTO { 
     activationTime?: Date;
-    contentDataId?: number;
-    contentDataMetadata?: any;
-    contentDataTitle?: string;
     contentFormat?: ContentVersionRespDTO.ContentFormatEnum;
-    contentType?: ContentVersionRespDTO.ContentTypeEnum;
-    contentVersionId?: number;
-    contentVersionMetadata?: any;
+    contentId?: number;
+    createdBy?: string;
+    createdOn?: Date;
+    deprecated?: boolean;
     description?: string;
     digest?: Digest;
-    fileName?: string;
-    fileSize?: number;
-    fileSource?: ContentVersionRespDTO.FileSourceEnum;
-    fileType?: ContentVersionRespDTO.FileTypeEnum;
-    fileUrl?: string;
-    securityData?: string;
-    securityType?: ContentVersionRespDTO.SecurityTypeEnum;
-    target?: ContentVersionRespDTO.TargetEnum;
+    expiryOn?: Date;
+    id?: number;
+    major?: number;
+    metadata?: any;
+    minor?: number;
+    patch?: number;
+    release?: number;
     targetCriteria?: string;
     targetType?: string;
-    targetTypeId?: number;
     version?: string;
 }
 export namespace ContentVersionRespDTO {
@@ -41,32 +37,5 @@ export namespace ContentVersionRespDTO {
     export const ContentFormatEnum = {
         BINARY: 'BINARY' as ContentFormatEnum,
         OSTREE: 'OSTREE' as ContentFormatEnum
-    };
-    export type ContentTypeEnum = 'SOFTWARE' | 'CONFIG';
-    export const ContentTypeEnum = {
-        SOFTWARE: 'SOFTWARE' as ContentTypeEnum,
-        CONFIG: 'CONFIG' as ContentTypeEnum
-    };
-    export type FileSourceEnum = 'DB' | 'AZURE_CDN' | 'AZURE_BLOB_STORAGE' | 'OEM';
-    export const FileSourceEnum = {
-        DB: 'DB' as FileSourceEnum,
-        AZURECDN: 'AZURE_CDN' as FileSourceEnum,
-        AZUREBLOBSTORAGE: 'AZURE_BLOB_STORAGE' as FileSourceEnum,
-        OEM: 'OEM' as FileSourceEnum
-    };
-    export type FileTypeEnum = 'FULL' | 'DELTA';
-    export const FileTypeEnum = {
-        FULL: 'FULL' as FileTypeEnum,
-        DELTA: 'DELTA' as FileTypeEnum
-    };
-    export type SecurityTypeEnum = 'SAS_TOKEN' | 'AUTHENTICATOR_TOKEN';
-    export const SecurityTypeEnum = {
-        SASTOKEN: 'SAS_TOKEN' as SecurityTypeEnum,
-        AUTHENTICATORTOKEN: 'AUTHENTICATOR_TOKEN' as SecurityTypeEnum
-    };
-    export type TargetEnum = 'VEHICLE' | 'DEVICE';
-    export const TargetEnum = {
-        VEHICLE: 'VEHICLE' as TargetEnum,
-        DEVICE: 'DEVICE' as TargetEnum
     };
 }

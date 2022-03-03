@@ -133,21 +133,14 @@ export class EditDeviceGroupScreenComponent implements OnInit {
       const logicalDeviceIds = (this.dataSource.data.filter(device => device.completed === true)).map(device => device.logicalDeviceId);
       console.log('Selected: ', logicalDeviceIds);
       params = {
-        customerId: this.selectedCustomer.customerId,
         description: this.getformControls().deviceGroupDescription.value,
-        deviceTypeId: parseInt(this.deviceType.deviceTypeId, 0),
         logicalDeviceId: logicalDeviceIds,
         groupName: this.getformControls().deviceTypeName.value,
-        searchCriteria: {
-          hardwareId: this.harwareComponent.hardwareId,
-          hardwarePosition: this.harwarePosition.hardwarePosition,
-          customerId: this.selectedCustomer.customerId,
-          deviceTypeId: this.deviceType.deviceTypeId
-        }
-      } as UpdateDeviceGroupDTO;
+        groupId: this.selectedDeviceGroupId
+      }
       console.log("Pyshed: ", params);
       // updateDeviceGroupUsingPost
-      this.deviceGroupController.updateDeviceGroupUsingPUT1(this.selectedDeviceGroup.deviceGroupId, params).subscribe((resp) => {
+      this.deviceGroupController.updateDeviceGroupUsingPOST(params).subscribe((resp) => {
         this.intercom.publish('selectedDeviceGroup', resp);
         this.onCancel();
       });

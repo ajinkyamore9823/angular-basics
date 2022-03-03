@@ -19,8 +19,14 @@ import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 import { Observable }                                        from 'rxjs';
 
 import { CreatePackageVersionDTO } from '../model/createPackageVersionDTO';
-import { PackageVersion } from '../model/packageVersion';
+import { IPackageSearchVersion } from '../model/iPackageSearchVersion';
+import { IPackageVersion } from '../model/iPackageVersion';
+import { PackageVersionFilterDTO } from '../model/packageVersionFilterDTO';
 import { PackageVersionInfoDTO } from '../model/packageVersionInfoDTO';
+import { PackageVersionResultDTO } from '../model/packageVersionResultDTO';
+import { PageOfPackageVersionInfoDTO } from '../model/pageOfPackageVersionInfoDTO';
+import { PageOfPackageVersionNewResponseDTO } from '../model/pageOfPackageVersionNewResponseDTO';
+import { PageOfPackagesVersionDTO } from '../model/pageOfPackagesVersionDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
@@ -29,7 +35,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class PackageVersionResourceService {
 
-    protected basePath = 'https://127.0.1.1:9502';
+    protected basePath = 'https://52.172.229.43:8080/services/packaging-v1';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -41,6 +47,7 @@ export class PackageVersionResourceService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
+        this.basePath = 'https://dms-dev-api.azurefd.net/services/packaging-v1';
     }
 
     /**
@@ -65,9 +72,9 @@ export class PackageVersionResourceService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public createPackageVersionUsingPOST(createPackageVersionDTO: CreatePackageVersionDTO, observe?: 'body', reportProgress?: boolean): Observable<PackageVersion>;
-    public createPackageVersionUsingPOST(createPackageVersionDTO: CreatePackageVersionDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PackageVersion>>;
-    public createPackageVersionUsingPOST(createPackageVersionDTO: CreatePackageVersionDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PackageVersion>>;
+    public createPackageVersionUsingPOST(createPackageVersionDTO: CreatePackageVersionDTO, observe?: 'body', reportProgress?: boolean): Observable<PackageVersionResultDTO>;
+    public createPackageVersionUsingPOST(createPackageVersionDTO: CreatePackageVersionDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PackageVersionResultDTO>>;
+    public createPackageVersionUsingPOST(createPackageVersionDTO: CreatePackageVersionDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PackageVersionResultDTO>>;
     public createPackageVersionUsingPOST(createPackageVersionDTO: CreatePackageVersionDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (createPackageVersionDTO === null || createPackageVersionDTO === undefined) {
@@ -94,7 +101,7 @@ export class PackageVersionResourceService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.post<PackageVersion>(`${this.basePath}/api/package-version`,
+        return this.httpClient.post<PackageVersionResultDTO>(`${this.basePath}/api/package-version`,
             createPackageVersionDTO,
             {
                 withCredentials: this.configuration.withCredentials,
@@ -147,19 +154,38 @@ export class PackageVersionResourceService {
     }
 
     /**
-     * getCustomersById
+     * getContentVersionsForContent
      * 
      * @param id id
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getCustomersByIdUsingGET(id: number, observe?: 'body', reportProgress?: boolean): Observable<PackageVersionInfoDTO>;
-    public getCustomersByIdUsingGET(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PackageVersionInfoDTO>>;
-    public getCustomersByIdUsingGET(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PackageVersionInfoDTO>>;
-    public getCustomersByIdUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getContentVersionsForContentUsingGET1(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfPackagesVersionDTO>;
+    public getContentVersionsForContentUsingGET1(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfPackagesVersionDTO>>;
+    public getContentVersionsForContentUsingGET1(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfPackagesVersionDTO>>;
+    public getContentVersionsForContentUsingGET1(id: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (id === null || id === undefined) {
-            throw new Error('Required parameter id was null or undefined when calling getCustomersByIdUsingGET.');
+            throw new Error('Required parameter id was null or undefined when calling getContentVersionsForContentUsingGET1.');
+        }
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
         }
 
         let headers = this.defaultHeaders;
@@ -177,8 +203,233 @@ export class PackageVersionResourceService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<PackageVersionInfoDTO>(`${this.basePath}/api/package-version/${encodeURIComponent(String(id))}`,
+        return this.httpClient.get<PageOfPackagesVersionDTO>(`${this.basePath}/api/packages/${encodeURIComponent(String(id))}/versions`,
             {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getPackageVersionById
+     * 
+     * @param id id
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getPackageVersionByIdUsingGET(id: number, observe?: 'body', reportProgress?: boolean): Observable<PackageVersionInfoDTO>;
+    public getPackageVersionByIdUsingGET(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PackageVersionInfoDTO>>;
+    public getPackageVersionByIdUsingGET(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PackageVersionInfoDTO>>;
+    public getPackageVersionByIdUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling getPackageVersionByIdUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PackageVersionInfoDTO>(`${this.basePath}/api/packages/versions/${encodeURIComponent(String(id))}`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getPackageVersionBySearchCriteria
+     * 
+     * @param deviceType deviceType
+     * @param contentType contentType
+     * @param target target
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getPackageVersionBySearchCriteriaUsingGET(deviceType: string, contentType?: string, target?: string, observe?: 'body', reportProgress?: boolean): Observable<Array<IPackageVersion>>;
+    public getPackageVersionBySearchCriteriaUsingGET(deviceType: string, contentType?: string, target?: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<IPackageVersion>>>;
+    public getPackageVersionBySearchCriteriaUsingGET(deviceType: string, contentType?: string, target?: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<IPackageVersion>>>;
+    public getPackageVersionBySearchCriteriaUsingGET(deviceType: string, contentType?: string, target?: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (deviceType === null || deviceType === undefined) {
+            throw new Error('Required parameter deviceType was null or undefined when calling getPackageVersionBySearchCriteriaUsingGET.');
+        }
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (contentType !== undefined && contentType !== null) {
+            queryParameters = queryParameters.set('contentType', <any>contentType);
+        }
+        if (deviceType !== undefined && deviceType !== null) {
+            queryParameters = queryParameters.set('deviceType', <any>deviceType);
+        }
+        if (target !== undefined && target !== null) {
+            queryParameters = queryParameters.set('target', <any>target);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<Array<IPackageVersion>>(`${this.basePath}/api/package-versions`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getPackageVersionBySearchCriteria
+     * 
+     * @param packageVersionFilterDTO packageVersionFilterDTO
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getPackageVersionBySearchCriteriaUsingPOST(packageVersionFilterDTO: PackageVersionFilterDTO, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfPackageVersionNewResponseDTO>;
+    public getPackageVersionBySearchCriteriaUsingPOST(packageVersionFilterDTO: PackageVersionFilterDTO, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfPackageVersionNewResponseDTO>>;
+    public getPackageVersionBySearchCriteriaUsingPOST(packageVersionFilterDTO: PackageVersionFilterDTO, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfPackageVersionNewResponseDTO>>;
+    public getPackageVersionBySearchCriteriaUsingPOST(packageVersionFilterDTO: PackageVersionFilterDTO, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (packageVersionFilterDTO === null || packageVersionFilterDTO === undefined) {
+            throw new Error('Required parameter packageVersionFilterDTO was null or undefined when calling getPackageVersionBySearchCriteriaUsingPOST.');
+        }
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<PageOfPackageVersionNewResponseDTO>(`${this.basePath}/api/package-versions/filter`,
+            packageVersionFilterDTO,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getPackageVersionBySearch
+     * 
+     * @param targetTypeId targetTypeId
+     * @param fileName fileName
+     * @param version version
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getPackageVersionBySearchUsingPOST(targetTypeId: number, fileName?: string, version?: string, observe?: 'body', reportProgress?: boolean): Observable<Array<IPackageSearchVersion>>;
+    public getPackageVersionBySearchUsingPOST(targetTypeId: number, fileName?: string, version?: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<IPackageSearchVersion>>>;
+    public getPackageVersionBySearchUsingPOST(targetTypeId: number, fileName?: string, version?: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<IPackageSearchVersion>>>;
+    public getPackageVersionBySearchUsingPOST(targetTypeId: number, fileName?: string, version?: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (targetTypeId === null || targetTypeId === undefined) {
+            throw new Error('Required parameter targetTypeId was null or undefined when calling getPackageVersionBySearchUsingPOST.');
+        }
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (fileName !== undefined && fileName !== null) {
+            queryParameters = queryParameters.set('fileName', <any>fileName);
+        }
+        if (targetTypeId !== undefined && targetTypeId !== null) {
+            queryParameters = queryParameters.set('targetTypeId', <any>targetTypeId);
+        }
+        if (version !== undefined && version !== null) {
+            queryParameters = queryParameters.set('version', <any>version);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+
+        return this.httpClient.post<Array<IPackageSearchVersion>>(`${this.basePath}/api/package-versions/search`,
+            null,
+            {
+                params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,
@@ -190,13 +441,32 @@ export class PackageVersionResourceService {
     /**
      * getPackageVersion
      * 
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getPackageVersionUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<PackageVersionInfoDTO>>;
-    public getPackageVersionUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<PackageVersionInfoDTO>>>;
-    public getPackageVersionUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<PackageVersionInfoDTO>>>;
-    public getPackageVersionUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getPackageVersionUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfPackageVersionInfoDTO>;
+    public getPackageVersionUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfPackageVersionInfoDTO>>;
+    public getPackageVersionUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfPackageVersionInfoDTO>>;
+    public getPackageVersionUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
 
         let headers = this.defaultHeaders;
 
@@ -213,8 +483,9 @@ export class PackageVersionResourceService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<Array<PackageVersionInfoDTO>>(`${this.basePath}/api/package-version`,
+        return this.httpClient.get<PageOfPackageVersionInfoDTO>(`${this.basePath}/api/package-version`,
             {
+                params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,

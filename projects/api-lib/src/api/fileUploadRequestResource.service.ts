@@ -21,6 +21,7 @@ import { Observable }                                        from 'rxjs';
 import { BackendJobDetailsDTO } from '../model/backendJobDetailsDTO';
 import { CreateJobEntryDTO } from '../model/createJobEntryDTO';
 import { FileUploadRequest } from '../model/fileUploadRequest';
+import { GetJobEntryDTO } from '../model/getJobEntryDTO';
 import { UpdateUploadReq } from '../model/updateUploadReq';
 import { UploadReqDTO } from '../model/uploadReqDTO';
 import { UploadRespDTO } from '../model/uploadRespDTO';
@@ -32,7 +33,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class FileUploadRequestResourceService {
 
-    protected basePath = 'https://127.0.1.1:9502';
+    protected basePath = 'https://52.172.229.43:8080/services/packaging-v1';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -297,6 +298,47 @@ export class FileUploadRequestResourceService {
         return this.httpClient.get<Array<FileUploadRequest>>(`${this.basePath}/api/file-upload-requests`,
             {
                 params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getBackendJobEntry
+     * 
+     * @param id id
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getBackendJobEntryUsingGET(id: number, observe?: 'body', reportProgress?: boolean): Observable<GetJobEntryDTO>;
+    public getBackendJobEntryUsingGET(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<GetJobEntryDTO>>;
+    public getBackendJobEntryUsingGET(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<GetJobEntryDTO>>;
+    public getBackendJobEntryUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling getBackendJobEntryUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<GetJobEntryDTO>(`${this.basePath}/api/backend-job/${encodeURIComponent(String(id))}`,
+            {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,

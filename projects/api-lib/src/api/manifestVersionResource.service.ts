@@ -18,8 +18,19 @@ import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
 import { Observable }                                        from 'rxjs';
 
+import { CrManifestVersionDTO } from '../model/crManifestVersionDTO';
+import { FilterCriteriaReqDTO } from '../model/filterCriteriaReqDTO';
 import { IManifestVersion } from '../model/iManifestVersion';
 import { ManifestDetailsDTO } from '../model/manifestDetailsDTO';
+import { ManifestPackagesDTO } from '../model/manifestPackagesDTO';
+import { ManifestResponseDTO } from '../model/manifestResponseDTO';
+import { ManifestTemplateCreateDTO } from '../model/manifestTemplateCreateDTO';
+import { ManifestVersionRespDTO } from '../model/manifestVersionRespDTO';
+import { ManifestVersionSearchDTO } from '../model/manifestVersionSearchDTO';
+import { PageOfManifestContentDTO } from '../model/pageOfManifestContentDTO';
+import { PageOfManifestTemplateResponseDTO } from '../model/pageOfManifestTemplateResponseDTO';
+import { PageOfManifestVersionFilterDTO } from '../model/pageOfManifestVersionFilterDTO';
+import { PageOfManifestsVersionDTO } from '../model/pageOfManifestsVersionDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
@@ -28,7 +39,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class ManifestVersionResourceService {
 
-    protected basePath = 'https://127.0.1.1:9502';
+    protected basePath = 'https://52.172.229.43:8080/services/packaging-v1';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -40,6 +51,7 @@ export class ManifestVersionResourceService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
+        this.basePath = 'https://dms-dev-api.azurefd.net/services/packaging-v1';
     }
 
     /**
@@ -56,6 +68,258 @@ export class ManifestVersionResourceService {
         return false;
     }
 
+
+    /**
+     * createManifestTemplate
+     * 
+     * @param manifestTemplateCreateDTO manifestTemplateCreateDTO
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public createManifestTemplateUsingPOST(manifestTemplateCreateDTO: ManifestTemplateCreateDTO, observe?: 'body', reportProgress?: boolean): Observable<ManifestResponseDTO>;
+    public createManifestTemplateUsingPOST(manifestTemplateCreateDTO: ManifestTemplateCreateDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ManifestResponseDTO>>;
+    public createManifestTemplateUsingPOST(manifestTemplateCreateDTO: ManifestTemplateCreateDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ManifestResponseDTO>>;
+    public createManifestTemplateUsingPOST(manifestTemplateCreateDTO: ManifestTemplateCreateDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (manifestTemplateCreateDTO === null || manifestTemplateCreateDTO === undefined) {
+            throw new Error('Required parameter manifestTemplateCreateDTO was null or undefined when calling createManifestTemplateUsingPOST.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<ManifestResponseDTO>(`${this.basePath}/api/manifests`,
+            manifestTemplateCreateDTO,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * createManifestVersion
+     * 
+     * @param crManifestVersionDTO crManifestVersionDTO
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public createManifestVersionUsingPOST(crManifestVersionDTO: CrManifestVersionDTO, observe?: 'body', reportProgress?: boolean): Observable<ManifestVersionRespDTO>;
+    public createManifestVersionUsingPOST(crManifestVersionDTO: CrManifestVersionDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ManifestVersionRespDTO>>;
+    public createManifestVersionUsingPOST(crManifestVersionDTO: CrManifestVersionDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ManifestVersionRespDTO>>;
+    public createManifestVersionUsingPOST(crManifestVersionDTO: CrManifestVersionDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (crManifestVersionDTO === null || crManifestVersionDTO === undefined) {
+            throw new Error('Required parameter crManifestVersionDTO was null or undefined when calling createManifestVersionUsingPOST.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<ManifestVersionRespDTO>(`${this.basePath}/api/manifest-versions`,
+            crManifestVersionDTO,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getAllContentVersionByManifestVersionId
+     * 
+     * @param id id
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllContentVersionByManifestVersionIdUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfManifestContentDTO>;
+    public getAllContentVersionByManifestVersionIdUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfManifestContentDTO>>;
+    public getAllContentVersionByManifestVersionIdUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfManifestContentDTO>>;
+    public getAllContentVersionByManifestVersionIdUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling getAllContentVersionByManifestVersionIdUsingGET.');
+        }
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfManifestContentDTO>(`${this.basePath}/api/manifest-versions/${encodeURIComponent(String(id))}/contents`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getAllManifestTemplates
+     * 
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllManifestTemplatesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfManifestTemplateResponseDTO>;
+    public getAllManifestTemplatesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfManifestTemplateResponseDTO>>;
+    public getAllManifestTemplatesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfManifestTemplateResponseDTO>>;
+    public getAllManifestTemplatesUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfManifestTemplateResponseDTO>(`${this.basePath}/api/manifests`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getAllPackagesInManifest
+     * 
+     * @param id id
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllPackagesInManifestUsingGET(id: number, observe?: 'body', reportProgress?: boolean): Observable<Array<ManifestPackagesDTO>>;
+    public getAllPackagesInManifestUsingGET(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<ManifestPackagesDTO>>>;
+    public getAllPackagesInManifestUsingGET(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<ManifestPackagesDTO>>>;
+    public getAllPackagesInManifestUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling getAllPackagesInManifestUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<Array<ManifestPackagesDTO>>(`${this.basePath}/api/manifest-versions/${encodeURIComponent(String(id))}/packages`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
 
     /**
      * getContentVersionBySearchCriteria
@@ -110,6 +374,73 @@ export class ManifestVersionResourceService {
     }
 
     /**
+     * getManifestDetailsByFilter
+     * 
+     * @param filter filter
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getManifestDetailsByFilterUsingPOST(filter: FilterCriteriaReqDTO, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfManifestVersionFilterDTO>;
+    public getManifestDetailsByFilterUsingPOST(filter: FilterCriteriaReqDTO, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfManifestVersionFilterDTO>>;
+    public getManifestDetailsByFilterUsingPOST(filter: FilterCriteriaReqDTO, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfManifestVersionFilterDTO>>;
+    public getManifestDetailsByFilterUsingPOST(filter: FilterCriteriaReqDTO, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (filter === null || filter === undefined) {
+            throw new Error('Required parameter filter was null or undefined when calling getManifestDetailsByFilterUsingPOST.');
+        }
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<PageOfManifestVersionFilterDTO>(`${this.basePath}/api/manifest-version/filter`,
+            filter,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * getManifestDetailsById
      * 
      * @param id id
@@ -143,6 +474,126 @@ export class ManifestVersionResourceService {
 
         return this.httpClient.get<ManifestDetailsDTO>(`${this.basePath}/api/manifest-versions/${encodeURIComponent(String(id))}`,
             {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getManifestDetailsBySearchCriteria
+     * 
+     * @param targetType targetType
+     * @param filename filename
+     * @param version version
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getManifestDetailsBySearchCriteriaUsingPOST(targetType: string, filename?: string, version?: string, observe?: 'body', reportProgress?: boolean): Observable<Array<ManifestVersionSearchDTO>>;
+    public getManifestDetailsBySearchCriteriaUsingPOST(targetType: string, filename?: string, version?: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<ManifestVersionSearchDTO>>>;
+    public getManifestDetailsBySearchCriteriaUsingPOST(targetType: string, filename?: string, version?: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<ManifestVersionSearchDTO>>>;
+    public getManifestDetailsBySearchCriteriaUsingPOST(targetType: string, filename?: string, version?: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (targetType === null || targetType === undefined) {
+            throw new Error('Required parameter targetType was null or undefined when calling getManifestDetailsBySearchCriteriaUsingPOST.');
+        }
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (filename !== undefined && filename !== null) {
+            queryParameters = queryParameters.set('filename', <any>filename);
+        }
+        if (targetType !== undefined && targetType !== null) {
+            queryParameters = queryParameters.set('targetType', <any>targetType);
+        }
+        if (version !== undefined && version !== null) {
+            queryParameters = queryParameters.set('version', <any>version);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+
+        return this.httpClient.post<Array<ManifestVersionSearchDTO>>(`${this.basePath}/api/manifest-versions/search`,
+            null,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getManifestVersionsForManifest
+     * 
+     * @param id id
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getManifestVersionsForManifestUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfManifestsVersionDTO>;
+    public getManifestVersionsForManifestUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfManifestsVersionDTO>>;
+    public getManifestVersionsForManifestUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfManifestsVersionDTO>>;
+    public getManifestVersionsForManifestUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling getManifestVersionsForManifestUsingGET.');
+        }
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfManifestsVersionDTO>(`${this.basePath}/api/manifests/${encodeURIComponent(String(id))}/versions`,
+            {
+                params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,
