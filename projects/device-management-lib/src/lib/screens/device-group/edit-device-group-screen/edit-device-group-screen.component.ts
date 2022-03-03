@@ -8,6 +8,7 @@ import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
+import * as _ from 'lodash';
 
 declare let FullscreenControl;
 
@@ -67,6 +68,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   drawingManager: AtlasDrawingTools.drawing.DrawingManager;
   lng: any = [];
   lat: any = [];
+  deviceTypeId;
 
   filterCriteria = {
     $and: [{
@@ -98,9 +100,6 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   PER_PAGE = 5;
   PAGES = 1;
 
-  createNewGroup() {
-    this.saveDevice();
-  }
   cancleClicked() {
     this.onCancel();
   }
@@ -132,11 +131,12 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     if (this.getformControls()) {
       let params: DeviceGroupDTO | any;
       const logicalDeviceIds = (this.dataSource.data.filter(device => device.completed === true)).map(device => device.logicalDeviceId);
+      console.log('Selected: ', logicalDeviceIds);
       params = {
         customerId: this.selectedCustomer.customerId,
         description: this.getformControls().deviceGroupDescription.value,
         deviceTypeId: parseInt(this.deviceType.deviceTypeId, 0),
-        devices: [...logicalDeviceIds],
+        logicalDeviceId: logicalDeviceIds,
         groupName: this.getformControls().deviceTypeName.value,
         searchCriteria: {
           hardwareId: this.harwareComponent.hardwareId,
@@ -145,6 +145,8 @@ export class EditDeviceGroupScreenComponent implements OnInit {
           deviceTypeId: this.deviceType.deviceTypeId
         }
       } as UpdateDeviceGroupDTO;
+      console.log("Pyshed: ", params);
+      // updateDeviceGroupUsingPost
       this.deviceGroupController.updateDeviceGroupUsingPUT1(this.selectedDeviceGroup.deviceGroupId, params).subscribe((resp) => {
         this.intercom.publish('selectedDeviceGroup', resp);
         this.onCancel();
@@ -157,13 +159,13 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     this.intercom.getISub('selectedCustomer').subscribe(customer => {
       this.selectedCustomer = customer;
     });
-    this.intercom.selectedDeviceGroup.subscribe(d => {
-      if (Object.keys(d).length === 0){
-        this.router.navigateByUrl("/screens/device-mgmt/view-device-group")
+    this.intercom.getISub('selectedDeviceGroup').subscribe(d => {
+      if (Object.keys(d).length === 0) {
+        this.router.navigateByUrl('/screens/device-mgmt/view-device-group');
       } else {
         this.selectedDeviceGroup = d;
       }
-      console.log("DDD:: ", d);
+      console.log('DDD:: ', d);
     });
     this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;
@@ -175,19 +177,20 @@ export class EditDeviceGroupScreenComponent implements OnInit {
         [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(250), Validators.minLength(3)]),
     });
     this.intercom.getISub('breadcrumb').subscribe(resps => {
-      this.intercom.selectedDeviceGroup.subscribe((selectedDG: any) => {
+      this.intercom.getISub('selectedDeviceGroup').subscribe((selectedDG: any) => {
         this.editDeviceForm.patchValue({
           deviceTypeName: selectedDG.groupName,
           deviceGroupDescription: selectedDG.description
         });
         this.groupCount = selectedDG.totalDeviceCount;
-        this.deviceType = selectedDG;
         this.selectedDeviceGroupId = selectedDG.deviceGroupId;
         setTimeout(() => {
           if (this.selectedDeviceGroupId != null) {
             this.deviceGroupController.getDeviceGroupSummaryUsingGET(selectedDG.deviceGroupId).subscribe((respd: any) => {
-              console.log("DADSXC: ", respd);
-              this.preExitendDevices = respd.content.map(d => d.logicalDeviceId);
+              console.log('DADSXC: ', respd, respd.content[0].deviceTypeId);
+              this.deviceType = respd.content[0];
+              this.preExitendDevices = respd.content;
+              this.selectedDevicesId = respd.content.map(d => d.logicalDeviceId);
               this.onGoClicked(true);
             });
           }
@@ -256,7 +259,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     } else {
       const hardwareId = this.harwareComponent.hardwareId;
       const hardwarePosition = this.harwarePosition.hardwarePosition;
-      console.log("DAWD: ", {
+      console.log('DAWD: ', {
         customerId: this.selectedCustomer.customerId,
         deviceTypeId: this.deviceType.deviceTypeId,
         ...{
@@ -283,14 +286,17 @@ export class EditDeviceGroupScreenComponent implements OnInit {
         this.PER_PAGE = d.size,
         this.dataSource = new MatTableDataSource<any>(d.content);
         if (auto === true) {
-          this.dataSource.data.forEach(t => {
-            if (this.selectedDevicesId.includes(t.logicalDeviceId)) {
-              t.completed = true;
-            } else {
-              t.completed = false;
-            }
-            return t;
-            });
+          this.preExitendDevices = this.preExitendDevices.map(d => Object({ ...d, completed: true}));
+          this.dataSource.data = _.merge(this.dataSource.data, this.preExitendDevices);
+          console.log('After: ', this.dataSource.data);
+          // this.dataSource.data.forEach(t => {
+          //   if (this.selectedDevicesId.includes(t.logicalDeviceId)) {
+          //     t.completed = true;
+          //   } else {
+          //     t.completed = false;
+          //   }
+          //   return t;
+          //   });
         }
       });
     }

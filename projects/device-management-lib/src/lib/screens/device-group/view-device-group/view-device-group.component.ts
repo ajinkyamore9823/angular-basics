@@ -222,7 +222,8 @@ export class ViewDeviceGroupComponent implements OnInit {
 
   onSelectItem(deviceGroup) {
     this.selectedDeviceGroup = deviceGroup;
-    this.intercom.selectedDeviceGroup.next(deviceGroup);
+    this.intercom.publish('selectedDeviceGroup', deviceGroup)
+    // this.intercom.selectedDeviceGroup.next(deviceGroup);
     this.selectDeviceGroup(deviceGroup, 0);
   }
 
@@ -278,7 +279,7 @@ export class ViewDeviceGroupComponent implements OnInit {
     }, 500);
     this.intercom.setSelectedModule('device-mgmt');
 
-    this.intercom.selectedDeviceGroup.subscribe(d => {
+    this.intercom.getISub('selectedDeviceGroup').subscribe(d => {
       this.selectedDeviceGroup = d;
     });
 
@@ -291,7 +292,8 @@ export class ViewDeviceGroupComponent implements OnInit {
       this.deviceGroupList = [...resp.content];
       if (this.deviceGroupList.length > 0) {
         console.log('DS:', this.deviceGroupList[0]);
-        this.intercom.selectedDeviceGroup.next(this.deviceGroupList[0]);
+        this.intercom.publish('selectedDeviceGroup', this.deviceGroupList[0]);
+        // this.intercom.selectedDeviceGroup.next(this.deviceGroupList[0]);
         this.selectDeviceGroup(this.deviceGroupList[0], 0);
       }
       this.deviceGroupControllerService
