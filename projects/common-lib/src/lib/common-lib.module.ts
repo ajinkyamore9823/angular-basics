@@ -72,6 +72,10 @@ import { GenericJsonEditorComponent } from './generics/generic-json-editor/gener
 import { GenericJsonEditorRowComponent } from './generics/generic-json-editor/generic-json-editor-row/generic-json-editor-row.component';
 import { SimplePopupComponent } from './simple-popup/simple-popup.component';
 import { TruncatePipe } from './pipes/truncate.pipe';
+import { DashboardComponent } from './screens/dashboard/dashboard.component';
+import { NgxChartDesignerModule } from 'ngx-org-chart/lib/ngx-chart-designer/ngx-chart-designer.module';
+import { NgxChartsModule } from '@swimlane/ngx-charts';
+import { DashbordDropdwonComponent } from './screens/dashbord-dropdwon/dashbord-dropdwon.component';
 
 @NgModule({
   declarations: [
@@ -134,7 +138,9 @@ import { TruncatePipe } from './pipes/truncate.pipe';
     GenericJsonEditorComponent,
     GenericJsonEditorRowComponent,
     SimplePopupComponent,
-    TruncatePipe
+    TruncatePipe,
+    DashboardComponent,
+    DashbordDropdwonComponent,
   ],
   imports: [
     ModalModule.forRoot(),
@@ -151,6 +157,7 @@ import { TruncatePipe } from './pipes/truncate.pipe';
     MatTooltipModule,
     MatTableModule,
     MatMenuModule,
+    NgxChartsModule,
   ],
   exports: [
     // DefaultModalComponent,
@@ -207,7 +214,8 @@ import { TruncatePipe } from './pipes/truncate.pipe';
     TabsContentAreaComponent,
     GenericJsonEditorComponent,
     GenericJsonEditorRowComponent,
-    SimplePopupComponent
+    SimplePopupComponent,
+    DashboardComponent,
   ],
   entryComponents: [
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,
@@ -216,7 +224,7 @@ import { TruncatePipe } from './pipes/truncate.pipe';
     DropdownComponent, PaginationComponent, TabsComponent,
     BaseLayoutComponent, CreationContentAreaComponent, ButtonComponent,
     ListingSidebarComponent, SearchbarComponent, ListingContentAreaComponent,
-    TabsContentAreaComponent, SimplePopupComponent, AlertComponent
+    TabsContentAreaComponent, SimplePopupComponent, AlertComponent, DashboardComponent,
   ],
   providers: [
     BsModalRef,

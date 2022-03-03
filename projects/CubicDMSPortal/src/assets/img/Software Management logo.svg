@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="25px" viewBox="0 0 24 25" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>C2D9E7ED-A4F0-416C-8532-0C5D705F3D9A</title>
+    <g id="Dashboard" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="DASHBOARD" transform="translate(-773.000000, -891.000000)" stroke="#BBBDC0" stroke-width="1.5">
+            <g id="Software-Management-logo" transform="translate(774.000000, 892.000000)">
+                <g id="Group-9">
+                    <ellipse id="Oval" cx="15.15" cy="16.1190476" rx="6.4" ry="6.36904762"></ellipse>
+                    <polyline id="Path-9" stroke-linecap="round" stroke-linejoin="round" points="17.6 6.73992674 17.6 4.04395604 13.5826087 0 0 0 0 17.5238095 5.88047297 17.5238095"></polyline>
+                    <polyline id="Path-13" stroke-linecap="round" points="7.7 3.28571429 4.4 6.02380952 7.7 8.76190476"></polyline>
+                    <polyline id="Path-13" stroke-linecap="round" transform="translate(10.450000, 6.023810) scale(-1, 1) translate(-10.450000, -6.023810) " points="12.1 3.28571429 8.8 6.02380952 12.1 8.76190476"></polyline>
+                </g>
+                <polyline id="Path-20" stroke-linecap="round" points="13 17 15.5574527 15 18 17"></polyline>
+            </g>
+        </g>
+    </g>
+</svg>

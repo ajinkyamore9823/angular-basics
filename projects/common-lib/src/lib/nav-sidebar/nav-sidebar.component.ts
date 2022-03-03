@@ -18,7 +18,15 @@ export class NavSidebarComponent implements OnInit {
   private user: UserDTO | any;
   public isAdmin: boolean;
 
-  public navItems = [{
+  public navItems = [
+    {
+      mode: 'dashboard',
+      tooltip: 'Dashboard',
+      link: '/screens/dashboard',
+      img: 'assets/img/Dashboard Icon (1).svg',
+      onClick: () => {}
+    },
+    {
       mode: 'user-mgmt',
       tooltip: 'User Management',
       link: '/screens/user-mgmt/user-details/1',

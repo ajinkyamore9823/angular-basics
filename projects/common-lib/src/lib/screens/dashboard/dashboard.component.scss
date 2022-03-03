@@ -1,0 +1,65 @@
+.main-tab{
+    padding-left: 5%;
+    padding-top: 5%;
+    padding-right: 2%;
+}
+.dashbord-button{
+    background-color:#F7A700; 
+    text-align: center;
+    width: 227px;
+    margin-left: 7%;
+}
+.dashbord-rows{
+    background-color:rgba(41,61,74,0.46) ; margin-top: 2%; border-radius: 10px;
+}
+.dashbord-inside-row{
+    padding: 2%;
+    padding-left: 3%;
+}
+.hello-text{
+    font-family: 'Futura Bold';
+    font-size: 30px;
+    color: #F7A700;
+    margin-bottom: 4%;
+}
+.button-text{
+    color:#232E37; font-size: 14px;
+}
+
+
+  .circle {
+    height: 10px;
+    width: 10px;
+    background-color:#76E9A1;
+    border-radius: 50%;
+    margin-right: 10px;
+  }
+  ::ng-deep  .ngx-charts-outer .ngx-charts .pie-grid .pie-grid-item .pie-grid-arcs .arc1 .arc-group .arc {
+    fill: #334452;
+    opacity: 0.4;
+}
+::ng-deep .pie-grid .percent-label {
+  display: none;
+}
+::ng-deep .ngx-charts .label{
+    display: none !important;
+  }
+
+.graph-text{
+  color:#BBBDC0 ;
+  font-size: 16px;
+}
+.circle-position{
+
+    padding-left: 21%;
+
+    margin-top: 2%;
+}
+
+.lable-text{
+  padding-left: 6%;
+}
+.upper-text-graph{
+  color: #FFFFFF;
+  font-size: 20px;
+}
