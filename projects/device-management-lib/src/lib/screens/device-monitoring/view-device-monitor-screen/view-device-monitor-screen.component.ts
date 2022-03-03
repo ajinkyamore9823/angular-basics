@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService } from 'api-lib';
+import { CommandExecutionResourceService, CommandResourceService, DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService, ManifestVersionResourceService, PackageDataResourceService, PackageVersionResourceService } from 'api-lib';
 import { IntercomService, Page } from 'common-lib';
 import { SearchService, WeatherService } from 'ng-azure-maps';
 import * as JSONEditor from 'jsoneditor';
@@ -8,6 +8,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { SelectCommandPopupComponent } from '../../../components/select-command-popup/select-command-popup.component';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
+import { UpdateResourceService } from 'api-lib';
 declare let FullscreenControl;
 
 @Component({
@@ -16,6 +17,23 @@ declare let FullscreenControl;
   styleUrls: ['./view-device-monitor-screen.component.scss']
 })
 export class ViewDeviceMonitorScreenComponent implements OnInit {
+
+  constructor(
+    private dialog: MatDialog,
+    private deviceTypeController: DeviceTypeControllerService,
+    private intercom: IntercomService,
+    private searchService: SearchService,
+    private manifestResourceService: ManifestVersionResourceService,
+    private weatherService: WeatherService,
+    private deviceController: DeviceControllerService,
+    private updatemgmtService: UpdateResourceService,
+    private deviceGroupControllerService: DeviceGroupControllerService,
+    private route: ActivatedRoute,
+    private commandExecutionService: CommandExecutionResourceService,
+    private commandResourceService: CommandResourceService,
+  ) {
+    this.updateDeviceList('');
+  }
 
   map: Atlas.Map;
   mapKey: string;
@@ -27,18 +45,6 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   lng: any = [];
   lat: any = [];
 
-  constructor(
-    private dialog: MatDialog,
-    private deviceTypeController: DeviceTypeControllerService,
-    private intercom: IntercomService,
-    private searchService: SearchService,
-    private weatherService: WeatherService,
-    private deviceController: DeviceControllerService,
-    private deviceGroupControllerService: DeviceGroupControllerService,
-    private route: ActivatedRoute
-  ) {
-    this.updateDeviceList('');
-  }
   listOptions = {
     sortKeys: ['title', 'serialNo'],
     sortLabels: ['Device Name', 'Serial Number'],
@@ -49,10 +55,12 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   mainContentOptions = {
     createBtn: false,
     cancleBtn: false,
+    refreshBtn: true,
     tabs: ['Status', 'Device Properties', 'Device Configuration', 'Configuration Tables'],
     onCreateClicked: this.onCreateClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
+    onRefreshBtn: this.refreshContent.bind(this)
   };
 
   activeSlide: string;
@@ -62,7 +70,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   activeDeviceConfSlide: string;
 
   statusTabs = ['Command History', 'Event History', 'Software Update History', 'Configuration Table Update History'];
-  activeStatusSlide: string;
+  activeStatusSlide = '';
 
   commandSelected = false;
   searchModel: string;
@@ -83,6 +91,53 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   PER_PAGE = 5;
   PAGES = 1;
 
+  wbCommands;
+
+  dataSource = [];
+
+  displayedColumns = ['CAMPAIGN NAME AND ID', 'UPDATE STATUS', 'TIMESTAMP', '#'];
+  updateItems = [{
+      stepName: 'Download accepted',
+      status: 'COMMPLETED'
+    },
+    {
+      stepName: 'Package Updated',
+      status: 'COMMPLETED'
+    },
+    {
+      stepName: 'Manifest updated',
+      status: 'COMMPLETED'
+    }
+  ];
+
+  public expandedElement: any;
+
+  dtabs = ['Update', 'Configuration tables'];
+  activeTab = 'Update';
+
+  dataSoftwareSource = [];
+  softwareManifestDataSource = [];
+  hardwareManifestDataSource = [];
+
+  softwareColumns = ['CAMPAIGN NAME AND ID', 'UPDATE STATUS', 'TIMESTAMP', '#'];
+  updateSoftwareItems = [{
+      stepName: 'Download accepted',
+      status: 'COMMPLETED'
+    },
+    {
+      stepName: 'Package Updated',
+      status: 'COMMPLETED'
+    },
+    {
+      stepName: 'Manifest updated',
+      status: 'COMMPLETED'
+    }
+  ];
+
+  softwareTabs = ['Update', 'Configuration tables'];
+  activeSoftwareTab = 'Update';
+  dataSoftwareContent = [];
+
   onSelectItem(item) {
     this.selectSidebarItem(item);
   }
@@ -99,33 +154,38 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   }
 
+  refreshContent() {
+    this.ngOnInit();
+  }
+
   ngOnInit(): void {
     this.activeSlide = this.tabs[0];
     this.Breadcrumb = this.tabs[0];
     this.intercom.setSelectedModule('device-mgmt');
+
     this.intercom.getISub('selectedDevice').subscribe(device => {
       this.selectedDevice = device;
       this.fetchInfo();
     });
-   
     this.deviceController.getDeviceListUsingGET().subscribe((resp: any) => {
       this.deviceMonitoringListData = resp;
-      this.listOptions = { ...this.listOptions, list: resp };
+      this.listOptions = {
+        ...this.listOptions,
+        list: resp
+      };
       this.selectSidebarItem(this.deviceMonitoringListData[0]);
       this.route.queryParams.subscribe(d => {
         const active = this.deviceMonitoringListData.find(a => a.deviceId == d.deviceId);
         this.selectSidebarItem(active);
-        // setTimeout(() => {
-        //   this.loadMap();
-        // }, 500);
       });
     });
   }
 
   // method overridding
   selectSidebarItem(device) {
-    
-    if (!device) { return; }
+    if (!device) {
+      return;
+    }
     if (device.deviceId) {
       this.deviceController.getDeviceByIdUsingGET(device.deviceId)
         .subscribe((resp) => {
@@ -141,11 +201,12 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   fetchInfo() {
     const device = this.selectedDevice;
-    if (!device) { return; }
+    if (!device) {
+      return;
+    }
     this.deviceController.getDeviceByIdUsingGET(device.deviceId).subscribe(resp => {
       this.selectedDeviceDetails = resp;
-      this.commandList = [
-        {
+      this.commandList = [{
           subTitle: 'Opreational State',
           title: 'NOT IN OPREATION',
           createdOn: this.selectedDeviceDetails.operationalStatusAt
@@ -177,13 +238,25 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       this.nonUpdatedJson = reportedData[0].value;
 
     }, e => {
-      this.nonUpdatedJson = { error: 'Missing properties' };
+      this.nonUpdatedJson = {
+        error: 'Missing properties'
+      };
       console.warn('Not able to get reported properties');
     });
   }
+
   onJSONSaved(newJson) {
-    this.updateDesiredProperties(newJson)
+    this.updateDesiredProperties(newJson);
   }
+
+  createBreadcrumb(Breadcrumb, activeStatusSlide) {
+    if (activeStatusSlide) {
+      return `Device Monitoring > ${Breadcrumb} > ${activeStatusSlide}`;
+    }
+
+    return `Device Monitoring > ${Breadcrumb}`;
+  }
+
   afterTabSelected(tab: string) {
     this.activeSlide = tab;
     this.Breadcrumb = tab;
@@ -196,6 +269,126 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   selectedTab(tab: string) {
     this.activeStatusSlide = tab;
+    if (tab === this.statusTabs[0]) {
+      // this.updatemgmtService.getAllCampaignUsingGET(this.selectedDevice.deviceId).subscribe(
+      //   (data) => {
+      //     console.log('DATA: ', data);
+      //     this.dataSoftwareContent = data.content;
+      //     this.dataSoftwareSource.data = data.content;
+      //     this.PER_PAGE = data.size;
+      //     this.PAGES = data.totalPages;
+      //   },
+      //   (err) => {
+      //     console.log('ERRL ', err);
+      //   }
+      // );
+    }
+    if (tab === this.statusTabs[1]) {
+      // this.updatemgmtService.getAllCampaignUsingGET(this.selectedDevice.deviceId).subscribe(
+      //   (data) => {
+      //     console.log('DATA: ', data);
+      //     this.dataSoftwareContent = data.content;
+      //     this.dataSoftwareSource.data = data.content;
+      //     this.PER_PAGE = data.size;
+      //     this.PAGES = data.totalPages;
+      //   },
+      //   (err) => {
+      //     console.log('ERRL ', err);
+      //   }
+      // );
+    }
+    if (tab === this.statusTabs[2]) {
+      this.updatemgmtService.getAllCampaignUsingGET(this.selectedDevice.deviceId).subscribe(
+        (data) => {
+          console.log('DATA: ', data);
+          const da = data.content.map(d => {
+            return {
+              'CAMPAIGN NAME AND ID': `${d.campaignTitle} ${d.campaignId}`,
+              'UPDATE STATUS': `${d.status}`,
+              TIMESTAMP: d.expiryOn,
+              Update: d.statusHistory.map((z: any) => {
+                return { stepName: z['update_status'], status: 'COMPLETED', statusOn: z['status_on'] };
+              }),
+              'Configuration tables': d.statusHistory.map(z => {
+                return { stepName: z['update_status'], status: 'COMPLETED', statusOn: z['status_on'] };
+              })
+            };
+          });
+          console.log("DXS: ", da);
+          this.dataSoftwareContent = da;
+          this.dataSoftwareSource = da;
+          this.PER_PAGE = data.size;
+          this.PAGES = data.totalPages;
+        },
+        (err) => {
+          this.dataSoftwareContent = [];
+          this.dataSoftwareSource = [];
+          console.log('ERRL ', err);
+        }
+      );
+    }
+    if (tab === this.statusTabs[3]) {
+      this.updatemgmtService.getAllCampaignUsingGET(this.selectedDevice.deviceId).subscribe(
+        (data) => {
+          console.log('DATA: ', data);
+          const da = data.content.map(d => {
+            return {
+              'CAMPAIGN NAME AND ID': `${d.campaignTitle} ${d.campaignId}`,
+              'UPDATE STATUS': `${d.status}`,
+              TIMESTAMP: d.expiryOn,
+              Update: d.statusHistory.map((z: any) => {
+                return { stepName: z['update_status'], status: 'COMPLETED', statusOn: z['status_on'] };
+              }),
+              'Configuration tables': d.statusHistory.map(z => {
+                return { stepName: z['update_status'], status: 'COMPLETED', statusOn: z['status_on'] };
+              })
+            };
+          });
+          console.log("DXS: ", da);
+          this.dataSoftwareContent = da;
+          this.dataSource = da;
+          this.PER_PAGE = data.size;
+          this.PAGES = data.totalPages;
+        },
+        (err) => {
+          this.dataSoftwareContent = [];
+          this.dataSource = [];
+          console.log('ERRL ', err);
+        }
+      );
+      // this.manifestResourceService.getContentVersionBySearchCriteriaUsingGET1("Bus_Validator", "SOFTWARE").subscribe(d => {
+      //   console.log("CDATA: ", d);
+      // })
+      // Software Manifest Inner Content
+      // this.manifestResourceService.getManifestDetailsByIdUsingGET(2).subscribe(
+      //   (data) => {
+      //     console.log('MDATA: ', data);
+          // const da = data.content.map(d => {
+          //   return {
+          //     'CAMPAIGN NAME AND ID': `${d.campaignTitle} ${d.campaignId}`,
+          //     'UPDATE STATUS': `${d.status}`,
+          //     TIMESTAMP: d.expiryOn,
+          //     Update: d.statusHistory.map((z: any) => {
+          //       return { stepName: z['update_status'], status: 'COMPLETED', statusOn: z['status_on'] };
+          //     }),
+          //     'Configuration tables': d.statusHistory.map(z => {
+          //       return { stepName: z['update_status'], status: 'COMPLETED', statusOn: z['status_on'] };
+          //     })
+          //   };
+          // });
+          // console.log("DXS: ", da);
+          // this.dataSoftwareContent = da;
+          // this.dataSoftwareSource = da;
+          // this.PER_PAGE = data.size;
+          // this.PAGES = data.totalPages;
+      //   },
+      //   (err) => {
+      //     this.dataSoftwareContent = [];
+      //     this.dataSoftwareSource = [];
+      //     console.log('ERRL ', err);
+      //   }
+      // );
+    }
   }
 
   generateDataforJsonEditor(data: any) {
@@ -230,7 +423,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       });
     }
   }
-  onPrevClick(){
+  onPrevClick() {
     this.commandSelected = false;
   }
 
@@ -298,18 +491,69 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   sendCommand() {
     const dialogRef = this.dialog.open(SelectCommandPopupComponent);
+    dialogRef.afterClosed().subscribe(d => {
+      console.log('S: ', d);
+      if (d !== null) {
+        // const params = {
+        //   deviceTypeId: 'number',
+        //   filterCriteria: Array<'FilterCriteria'>,
+        //   param: Array<'ParamValues'>,
+        //   version: 'string',
+        // };
+        // this.commandExecutionService.executeCommandUsingPOST({}).subscribe(s => {
+        //     console.log('AS: ', s);
+        //   });
+      }
+    });
   }
 
 
   selectDeviceConfigurationTab(text: string) {
     this.activeDeviceConfSlide = text;
+    if (text == this.deviceConfigurationTabs[0]){
+      this.deviceTypeController
+      .getHardwareComponentsForDeviceTypeUsingGET(this.selectedDevice.deviceTypeId)
+      .subscribe(data => {
+        const l = [];
+        data.forEach(d => {
+          const x = {
+            'HARDWARE MANIFEST FILENAME': "Loremipsum dolar",
+            'Hardware Id': d.hardwareId,
+            Version: d.version,
+            Serial: d.serial,
+            'Hardware Position': d.hardwarePosition,
+          };
+          l.push(x);
+        });
+        this.softwareManifestDataSource = l;
+      });
+    }
+    if (text == this.deviceConfigurationTabs[1]){
+      this.deviceTypeController
+      .getHardwareComponentsForDeviceTypeUsingGET(this.selectedDevice.deviceId)
+      .subscribe(data => {
+        console.log("DD: ", data);
+        const l = [];
+        data.forEach(d => {
+          const x = {
+            'HARDWARE MANIFEST FILENAME': "Loremipsum dolar",
+            'Hardware Id': d.hardwareId,
+            Version: d.version,
+            Serial: d.serial,
+            'Hardware Position': d.hardwarePosition,
+          };
+          l.push(x);
+        });
+        this.hardwareManifestDataSource = l;
+      });
+    }
   }
 
   onResized(event) {
     this.map.resize();
   }
 
-  loadMap() {    
+  loadMap() {
     this.map = new Atlas.Map('geoFenceMap', {
       center: [11.267991, 44.514372],
       zoom: 15,
@@ -339,7 +583,9 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       }), {
         position: Atlas.ControlPosition.BottomLeft
       });
-      this.rows = [{...this.selectedDeviceDetails}]
+      this.rows = [{
+        ...this.selectedDeviceDetails
+      }];
       this.removeMapLayers();
       this.addMarker();
     });
@@ -390,11 +636,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
         dataSource.add([point]);
       }
     });
-    
+
     let clusterColor = '#23036A';
     if (this.theme === 'old') {
       clusterColor = '#3F51B5';
-    }   
+    }
 
     const symbolLayer = new Atlas.layer.SymbolLayer(dataSource, 'icon-marker', {
       iconOptions: {

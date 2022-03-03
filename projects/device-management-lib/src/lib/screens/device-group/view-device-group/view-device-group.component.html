@@ -498,42 +498,20 @@
                 </div>
               </div>
             </div>
-          </div>
+          </div> 
           <div class="device-group-lower-card">
-            <div class="search-bar-container-2">
-              <div class="search-filter-2">
-                <div class="search-input">
-                  <div class="search-wrapper">
-                    <input class="search-input" placeholder="Search Command" type="search" [ngModel]="searchCommand"
-                      (ngModelChange)="updateCommandList($event)">
-                    <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
-                  </div>
-                </div>
-                <div class="filter-icon"></div>
-              </div>
+            <div class="search-bar-container-2 p-3">
+              <searchbar [content]="dataSource.data" 
+                [searchLabels]="displayedColumns" 
+                [(searchModel)]="searchCommand" 
+                (afterSearch)="updateCommandList($event)" 
+                style="display: inline-block;width: 100%;"></searchbar>
             </div>
             <div class="device-commands-container">
               <div class="list-container">
                 <div class="data-table-container">
                   <div class="data-table">
                     <mat-table [dataSource]="dataSource" class="mat-elevation-z8">
-
-                      <!-- Checkbox Column -->
-                      <!-- <ng-container matColumnDef="select">
-                        <mat-header-cell *matHeaderCellDef>
-                          <mat-checkbox
-                            (click)="$event.stopPropagation()" 
-                            [checked]="allComplete"
-                            color="primary"
-                            [indeterminate]="someComplete()"
-                            (change)="setAll($event.checked)">
-                          </mat-checkbox>
-                        </mat-header-cell>
-                        <mat-cell *matCellDef="let row">
-                          <mat-checkbox (click)="$event.stopPropagation()" [(ngModel)]="row.completed" (ngModelChange)="updateAllComplete()" color='warn'>
-                          </mat-checkbox>
-                        </mat-cell>
-                      </ng-container> -->
 
                       <!-- Position Column -->
                       <ng-container matColumnDef="command">
@@ -556,17 +534,6 @@
                         </mat-cell>
                       </ng-container>
 
-                      <!-- Symbol Column
-                      <ng-container matColumnDef="symbol">
-                        <mat-header-cell *matHeaderCellDef style="font-size: 18px;"> Fault State </mat-header-cell>
-                        <mat-cell *matCellDef="let element"> {{element.symbol}} </mat-cell>
-                      </ng-container>
-            
-                      Symbol Column 
-                      <ng-container>
-                        <mat-header-cell *matHeaderCellDef style="font-size: 18px;"> Operational State </mat-header-cell>
-                        <mat-cell *matCellDef="let element"> D </mat-cell>
-                      </ng-container> -->
 
                       <mat-header-row *matHeaderRowDef="displayedColumns"
                         style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px; border-radius: 5px;">
@@ -575,35 +542,7 @@
                     </mat-table>
                   </div>
                 </div>
-                <!-- <div class="device-details-continer" *ngFor="let device of devicesList">
-                      <div class="status-container">
-                          <div class="active-status" tooltip="Connection Sate"></div>
-                          <div class="faulty" tooltip="Fault Status"></div>
-                          <div class="operational" tooltip="Operational Status"></div>
-                        </div>                   
-                      <div class="device-details">
-                        <div class="device-id-details">
-                          <div class="device-id-label"><p class="upper-card-label">Device ID:</p></div>
-                          <div class="device-id-value"><p class="upper-card-label">{{device.deviceId}}</p></div>
-                        </div>
-                        <div class="serial-number-details">
-                          <div class="serial-number-label"><p class="upper-card-label">Serial No:</p></div>
-                          <div class="serial-number-value"><p class="upper-card-label">{{device.serialNo}}</p></div>
-                        </div>
-                      </div>
-                      <div class="icons-container">
-                          <div class="explore-device"><img style="height: 25px;width: 25px;cursor:pointer"
-                              src="../../../assets/img/icon/logout.svg" title="Monitor Device"></div>
-                          <div class="view-timestamp"><img style="height: 25px;width: 25px;"
-                              src="../../../assets/img/icon/clock.svg" title="{{device.updatedAt | date:'fullTime'}}"></div>
-                        </div>
-                    </div> -->
               </div>
-              <!-- <div class="map-container">
-                  <div class="map-container-ota-group" (resized)="onResized($event)">
-                    <div id="geoFenceMap"></div>
-                </div>
-              </div> -->
             </div>
           </div>
         </div>

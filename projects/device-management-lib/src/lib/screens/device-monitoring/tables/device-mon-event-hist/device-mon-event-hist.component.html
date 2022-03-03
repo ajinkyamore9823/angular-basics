@@ -1,0 +1,54 @@
+<div>
+  <mat-table [dataSource]="dataSource">
+
+    <!-- Position Column -->
+    <ng-container matColumnDef="eventCode">
+      <mat-header-cell *matHeaderCellDef style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px"> EVENT CODE </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{element.eventCode}} </mat-cell>
+    </ng-container>
+
+    <!-- Name Column -->
+    <ng-container matColumnDef="reasonCode">
+      <mat-header-cell *matHeaderCellDef style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px"> REASON CODE </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{element.reasonCode}} </mat-cell>
+    </ng-container>
+
+    <!-- Weight Column -->
+    <ng-container matColumnDef="hardwareId">
+      <mat-header-cell *matHeaderCellDef style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px"> HARDWARE ID </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{element.hardwareId}} </mat-cell>
+    </ng-container>
+
+    <!-- Symbol Column -->
+    <ng-container matColumnDef="hardwarePosition">
+      <mat-header-cell *matHeaderCellDef style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px"> HARDWARE POSITION </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{element.hardwarePosition}} </mat-cell>
+    </ng-container>
+
+    <!-- Symbol Column -->
+    <ng-container matColumnDef="dateTime">
+      <mat-header-cell *matHeaderCellDef style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px"> DATE & TIME </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{element.dateTime}} </mat-cell>
+    </ng-container>
+
+    <!-- Symbol Column -->
+    <ng-container matColumnDef="employeeId">
+      <mat-header-cell *matHeaderCellDef style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px"> EMPLPOYEE ID </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{element.employeeId}} </mat-cell>
+    </ng-container>
+
+    <!-- Symbol Column -->
+    <ng-container matColumnDef="message">
+      <mat-header-cell *matHeaderCellDef style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px"> MESSAGE </mat-header-cell>
+      <mat-cell *matCellDef="let element"> <button title="{{element.message}}"> M </button> </mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="displayedColumns"
+      style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; color: #FFFFFF; font-family: Futura; color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px letter-spacing: 0.42px; line-height: 15px;">
+    </mat-header-row>
+    <mat-row *matRowDef="let row; columns: displayedColumns;" style="padding: 0 1em;"></mat-row>
+  </mat-table>
+
+  <h3 class="p-1 px-5" *ngIf="dataSource.data.length === 0" style="align-content: center;">No records found</h3>
+
+</div>

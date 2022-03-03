@@ -9,10 +9,12 @@ export class TabsContentAreaComponent implements OnInit {
   @Input() mainContentOptions = {
     createBtn: 'Create New',
     cancleBtn: 'Cancel',
+    refreshBtn: false,
     tabs: ['Tab Title'],
     onCreateClicked: () => {},
     onEditClicked: () => {},
     afterTabSelected: (label) => {},
+    onRefreshBtn: () => {}
   };
   tabs = [];
 

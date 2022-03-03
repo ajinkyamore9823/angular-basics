@@ -40,7 +40,7 @@ export class WritebackCommandListComponent implements OnInit {
     private dialog: MatDialog,
     private fileParser: FileParserService,
     private deviceTypeController: DeviceTypeControllerService,
-    private router: Router
+    private router: Router,
   ) { }
 
 

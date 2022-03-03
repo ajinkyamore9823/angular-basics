@@ -17,6 +17,7 @@ export class SoftwareComponentListComponent implements OnInit {
   device: any;
   isUploading = false;
   public selectedDevice;
+
   contentOptions = {
     createBtn: 'Save',
     cancleBtn: 'Cancel',

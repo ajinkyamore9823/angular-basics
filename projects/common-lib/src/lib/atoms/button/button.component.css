@@ -5,6 +5,7 @@
   letter-spacing: 0;
   line-height: 19px;
   border-radius: 4px;
+  min-width: 100px !important;
   background-color: #2695DF;
   padding: 10px 30px;
   text-transform: uppercase;
