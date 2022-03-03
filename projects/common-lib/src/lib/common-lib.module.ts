@@ -71,6 +71,10 @@ import { TabsContentAreaComponent } from './layouts/tabs-content-area/tabs-conte
 import { GenericJsonEditorComponent } from './generics/generic-json-editor/generic-json-editor.component';
 import { GenericJsonEditorRowComponent } from './generics/generic-json-editor/generic-json-editor-row/generic-json-editor-row.component';
 import { SimplePopupComponent } from './simple-popup/simple-popup.component';
+import { DashboardComponent } from './screens/dashboard/dashboard.component';
+import { NgxChartDesignerModule } from 'ngx-org-chart/lib/ngx-chart-designer/ngx-chart-designer.module';
+import { NgxChartsModule } from '@swimlane/ngx-charts';
+import { DashbordDropdwonComponent } from './screens/dashbord-dropdwon/dashbord-dropdwon.component';
 
 @NgModule({
   declarations: [
@@ -132,7 +136,9 @@ import { SimplePopupComponent } from './simple-popup/simple-popup.component';
     TabsContentAreaComponent,
     GenericJsonEditorComponent,
     GenericJsonEditorRowComponent,
-    SimplePopupComponent
+    SimplePopupComponent,
+    DashboardComponent,
+    DashbordDropdwonComponent,
   ],
   imports: [
     ModalModule.forRoot(),
@@ -149,6 +155,7 @@ import { SimplePopupComponent } from './simple-popup/simple-popup.component';
     MatTooltipModule,
     MatTableModule,
     MatMenuModule,
+    NgxChartsModule,
   ],
   exports: [
     // DefaultModalComponent,
@@ -205,7 +212,9 @@ import { SimplePopupComponent } from './simple-popup/simple-popup.component';
     TabsContentAreaComponent,
     GenericJsonEditorComponent,
     GenericJsonEditorRowComponent,
-    SimplePopupComponent
+    SimplePopupComponent,
+    DashboardComponent,
+    
   ],
   entryComponents: [
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,
@@ -214,7 +223,7 @@ import { SimplePopupComponent } from './simple-popup/simple-popup.component';
     DropdownComponent, PaginationComponent, TabsComponent,
     BaseLayoutComponent, CreationContentAreaComponent, ButtonComponent,
     ListingSidebarComponent, SearchbarComponent, ListingContentAreaComponent,
-    TabsContentAreaComponent, SimplePopupComponent, AlertComponent
+    TabsContentAreaComponent, SimplePopupComponent, AlertComponent, DashboardComponent,
   ],
   providers: [
     BsModalRef,
