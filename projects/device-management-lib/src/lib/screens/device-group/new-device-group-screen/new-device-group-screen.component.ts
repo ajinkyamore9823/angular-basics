@@ -89,6 +89,12 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   page = new Page();
   rows = [];
 
+
+  // Pagination VARIABLES
+  CURR_PAGE = 1;
+  PER_PAGE = 5;
+  PAGES = 1;
+
   createNewGroup() {
 
   }

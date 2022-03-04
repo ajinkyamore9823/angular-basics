@@ -175,6 +175,8 @@ export class EditDeviceGroupScreenComponent implements OnInit {
           deviceTypeName: selectedDG.groupName,
           deviceGroupDescription: selectedDG.description
         });
+        this.value = selectedDG.description;
+        this.valueChange(selectedDG.description);
         this.groupCount = selectedDG.totalDeviceCount;
         this.selectedDeviceGroupId = selectedDG.deviceGroupId;
         setTimeout(() => {
@@ -182,6 +184,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
             this.deviceGroupController.getDeviceGroupSummaryUsingGET(selectedDG.deviceGroupId).subscribe((respd: any) => {
               console.log('DADSXC: ', respd, respd.content[0].deviceTypeId);
               this.deviceType = respd.content[0];
+              this.deviceTypeId = respd.content[0].deviceTypeId;
               this.preExitendDevices = respd.content;
               this.selectedDevicesId = respd.content.map(d => d.logicalDeviceId);
               this.onGoClicked(true);

@@ -510,42 +510,54 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   selectDeviceConfigurationTab(text: string) {
     this.activeDeviceConfSlide = text;
-    if (text == this.deviceConfigurationTabs[0]){
-      this.deviceTypeController
-      .getHardwareComponentsForDeviceTypeUsingGET(this.selectedDevice.deviceTypeId)
-      .subscribe(data => {
-        const l = [];
-        data.forEach(d => {
-          const x = {
-            'HARDWARE MANIFEST FILENAME': "Loremipsum dolar",
-            'Hardware Id': d.hardwareId,
-            Version: d.version,
-            Serial: d.serial,
-            'Hardware Position': d.hardwarePosition,
-          };
-          l.push(x);
-        });
-        this.softwareManifestDataSource = l;
-      });
+    if (text === this.deviceConfigurationTabs[0]){
+      // this.deviceController.getAllHardwareComponentsByDeviceIdUsingGET(this.selectedDevice.deviceId)
+      //   .subscribe((data: any) => {
+      //     console.log("DA: ", data);
+      //     this.softwareManifestDataSource = data.content;
+        // const l = [];
+        // data.forEach(d => {
+        //   const x = {
+        //     'HARDWARE MANIFEST FILENAME': "Loremipsum dolar",
+        //     'Hardware Id': d.hardwareId,
+        //     Version: d.version,
+        //     Serial: d.serial,
+        //     'Hardware Position': d.hardwarePosition,
+        //   };
+        //   l.push(x);
+        // });
     }
-    if (text == this.deviceConfigurationTabs[1]){
-      this.deviceTypeController
-      .getHardwareComponentsForDeviceTypeUsingGET(this.selectedDevice.deviceId)
-      .subscribe(data => {
-        console.log("DD: ", data);
-        const l = [];
-        data.forEach(d => {
-          const x = {
-            'HARDWARE MANIFEST FILENAME': "Loremipsum dolar",
-            'Hardware Id': d.hardwareId,
-            Version: d.version,
-            Serial: d.serial,
-            'Hardware Position': d.hardwarePosition,
-          };
-          l.push(x);
-        });
-        this.hardwareManifestDataSource = l;
+    if (text === this.deviceConfigurationTabs[1]){
+      this.deviceController.getAllHardwareComponentsByDeviceIdUsingGET(this.selectedDevice.deviceId)
+        .subscribe((data: any) => {
+          console.log("DA: ", data);
+          this.hardwareManifestDataSource = data.content.map(d => {
+            return {
+              'HARDWARE MANIFEST FILENAME': d.description,
+              'Hardware Id': d.hardwareId,
+              Version: d.version,
+              Serial: d.serial,
+              'Hardware Position': d.hardwarePosition,
+            }
+          })
+          console.log(this.hardwareManifestDataSource);
+          // this.softwareManifestDataSource = data.content;
       });
+      // this.deviceTypeController
+      // .getHardwareComponentsForDeviceTypeUsingGET(this.selectedDevice.deviceId)
+      // .subscribe(data => {
+      //   console.log("DD: ", data);
+      //   const l = [];
+      //   data.forEach(d => {
+      //     const x = {
+      //       'HARDWARE MANIFEST FILENAME': "Loremipsum dolar",
+      //       'Hardware Id': d.hardwareId,
+      //       Version: d.version,
+      //       Serial: d.serial,
+      //       'Hardware Position': d.hardwarePosition,
+      //     };
+      //     l.push(x);
+        // this.hardwareManifestDataSource = l;
     }
   }
 
