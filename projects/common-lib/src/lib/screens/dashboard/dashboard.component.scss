@@ -23,7 +23,9 @@
     margin-bottom: 4%;
 }
 .button-text{
-    color:#232E37; font-size: 14px;
+    color:#232E37; 
+    font-size: 14px;
+    font-family: 'Roboto Medium';
 }
 
 
@@ -45,6 +47,14 @@
     display: none !important;
   }
 
+::ng-deep .tick text {
+    fill:#A4A4A4 ;
+}
+::ng-deep .ngx-charts-outer .ngx-charts {
+  float: left;
+  overflow: visible;
+  margin-bottom: 5.5%;
+}
 .graph-text{
   color:#BBBDC0 ;
   font-size: 16px;
@@ -62,4 +72,13 @@
 .upper-text-graph{
   color: #FFFFFF;
   font-size: 20px;
+}
+.total-campaigns-graph-text{
+  font-size: 12px;
+  color:#BBBDC0 ;
+  font-family: 'Roboto Medium';
+}
+.circle-total-campaigns{
+    margin-top: 1%;
+    padding-left: 5%;
 }

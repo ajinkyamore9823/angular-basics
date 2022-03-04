@@ -1,10 +1,10 @@
 <base-layout [title]="'Dashboard'" [breadcrumb]="'dashboard'">
     <div class="container-fluid main-tab">
-        <div class="row" style="background-color:rgba(41,61,74,0.46) ;">
+        <div class="row" style="background-color:rgba(41,61,74,0.46) ;border-radius: 10px;">
             <div class="col-md-9">
                 <div class="row">
                     <div class="col-md-7" style="padding-left: 3%; padding-top: 2%;padding-bottom: 2%;">
-                        <div class="hello-text"><span>Hello</span>&nbsp;{{loggedinName.firstName  }}&nbsp;!</div>
+                        <div class="hello-text"><span>Hello</span>&nbsp;{{loggedinName.firstName }}&nbsp;!</div>
                         <div class="row" style="font-family: 'Roboto Light'; font-size: 16px;color:#c4c7c9 ;">
                             <div>
                                 Let's take a look at what's happening with your
@@ -71,7 +71,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="row" style="position: absolute;bottom: 0;width: 60%;">
+                <div class="row" style="position: absolute;bottom: 0;width: 60%;padding-bottom: 1%;">
                     <div class="col-md-4 lable-text ">
                         <div class="row">
                             <div class="col-md-3 circle-position">
@@ -102,7 +102,7 @@
                             </div>
                         </div>
                     </div>
-                    
+
                 </div>
 
             </div>
@@ -112,11 +112,41 @@
                         <p class="f-18-FB">Total Campaigns</p>
                     </div>
                     <div class="col" style="border:solid 1px #6D6E70;">
-                        <div style="font-family: 'Futura';font-size: 14px;">Year 2022 </div>
+                        <div style="font-size: 14px;margin-top: 10%; font-family: 'Futura';">Year 2022 </div>
                     </div>
                 </div>
+                <div>
+                    <ngx-charts-bar-vertical-stacked [view]="views" [scheme]="colorScheme2" [results]="multi"
+                        [gradient]="gradient" [xAxis]="showXAxis" [yAxis]="showYAxis" [animations]="animations"
+                        (select)="onSelect($event)">
+                    </ngx-charts-bar-vertical-stacked>
+                    
+                </div>
+                <div>
+                    <div class="row total-campaigns-graph-text" style="position: absolute; bottom: 0; padding-bottom: 1%;padding-left: 4%;">
+                        <div class="col-md-1 circle-total-campaigns ">
+                            <p class="circle" style="background-color:#6672FB ;"></p>
+                        </div>
+                        <div class="col-md-3 ">
+                            Software
+                        </div>
+                        <div class="col-md-1 circle-total-campaigns ">
+                            <p class="circle" style="background-color: #F7B500;"></p>
+                        </div>
+                        <div class="col-md-3 ">
+                            Configuration
+                        </div>
+                        <div class="col-md-1 circle-total-campaigns ">
+                            <p class="circle" style="background-color:#E1E1E1 ;"></p>
+                        </div>
+                        <div class="col">
+                            Completed
+                        </div>
+                    </div>
+                </div>
+             
             </div>
-           
+
 
         </div>
 
@@ -129,8 +159,8 @@
                     <div class="col-md-3">
                         <div class="col">
                             <span><img src="/assets/img/Device Management Logo.svg" alt=""></span>
-                            <button [routerLink]='["/screens/device-mgmt/device-type"]' mat-raised-button class="dashbord-button"><span
-                                    class="button-text">Device Type
+                            <button [routerLink]='["/screens/device-mgmt/device-type"]' mat-raised-button
+                                class="dashbord-button"><span class="button-text">Device Type
                                     Management</span></button>
 
                         </div>
@@ -139,8 +169,8 @@
                     <div class="col-md-3 p-0">
                         <div class="col">
                             <span><img src="/assets/img/Device Management Logo.svg" alt=""></span>
-                            <button [routerLink]='["/screens/user-mgmt/customer-details"]' mat-raised-button class="dashbord-button"><span
-                                    class="button-text">Customer Account
+                            <button [routerLink]='["/screens/user-mgmt/customer-details"]' mat-raised-button
+                                class="dashbord-button"><span class="button-text">Customer Account
                                     Management</span></button>
 
                         </div>
@@ -149,8 +179,8 @@
                     <div class="col-md-3 p-0">
                         <div class="col">
                             <span><img src="/assets/img/icon/Software Management logo.svg" alt=""></span>
-                            <button [routerLink]='["/screens/device-mgmt/view-device-monitoring"]' mat-raised-button class="dashbord-button"><span
-                                    class="button-text">Software Package
+                            <button [routerLink]='["/screens/device-mgmt/view-device-monitoring"]' mat-raised-button
+                                class="dashbord-button"><span class="button-text">Software Package
                                     Management</span></button>
 
                         </div>
@@ -159,8 +189,8 @@
                     <div class="col-md-3 p-0">
                         <div class="col">
                             <span><img src="/assets/img/icon/Roles Management Icon.svg" alt=""></span>
-                            <button [routerLink]='["/screens/role-mgmt/role-privileges"]' mat-raised-button class="dashbord-button"><span
-                                    class="button-text">Manage Roles</span></button>
+                            <button [routerLink]='["/screens/role-mgmt/role-privileges"]' mat-raised-button
+                                class="dashbord-button"><span class="button-text">Manage Roles</span></button>
 
                         </div>
                     </div>
@@ -198,7 +228,7 @@
                     <div class="col-md-3 p-0">
                         <div class="col">
                             <span><img src="/assets/img/icon/User management Icon.svg" alt=""></span>
-                            <button [routerLink]="" mat-raised-button class="dashbord-button"><span
+                            <button [routerLink]='["/screens/user-mgmt/user-details/1"]' mat-raised-button class="dashbord-button"><span
                                     class="button-text">Manage Users</span></button>
 
                         </div>
@@ -207,8 +237,7 @@
                     <div class="col-md-3 p-0">
                         <div class="col">
                             <span><img src="/assets/img/Device Management Logo.svg" alt=""></span>
-                            <button mat-raised-button class="dashbord-button"><span
-                                    class="button-text">Device
+                            <button routerLink='["/screens/device-mgmt/view-device-monitoring"]' mat-raised-button class="dashbord-button"><span class="button-text">Device
                                     Monitoring</span></button>
 
                         </div>
@@ -219,7 +248,7 @@
                     <div class="col-md-3">
                         <div class="col">
                             <span><img src="/assets/img/Device Management Logo.svg" alt=""></span>
-                            <button [routerLink]="" mat-raised-button class="dashbord-button"><span
+                            <button [routerLink]='["/screens/device-mgmt/view-device-group"]' mat-raised-button class="dashbord-button"><span
                                     class="button-text">Manage Device
                                     Groups</span></button>
 
