@@ -1,11 +1,6 @@
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { UserManagementLibComponent } from './user-management-lib.component';
 import { BaseLayoutComponent } from './base-layout/base-layout.component';
-import { UserListSidebarComponent } from './user-list-sidebar/user-list-sidebar.component';
-import { UserInfoComponent } from './user-info/user-info.component';
-import { UserDetailsComponent } from './user-info/tab-contents/user-details/user-details.component';
-import { OrganizationComponent } from './user-info/tab-contents/organization/organization.component';
-import { CustomerAccountComponent } from './user-info/tab-contents/customer-account/customer-account.component';
 import { CustomerCardComponent } from './cards/customer-card/customer-card.component';
 import { CustomerAutosuggestMiniCardComponent } from './cards/customer-autosuggest-mini-card/customer-autosuggest-mini-card.component';
 
@@ -35,7 +30,6 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatMenuModule } from '@angular/material/menu';
 
 import { CustomerSelectionDropdownComponent } from './components/shared/customer-selection-dropdown/customer-selection-dropdown.component';
-import { CustomerListSidebarComponent } from './customer-list-sidebar/customer-list-sidebar.component';
 import { CustomerDetailsScreenComponent } from './screens/customer-details-screen/customer-details-screen.component';
 import { NewCustomerScreenComponent } from './screens/new-customer-screen/new-customer-screen.component';
 import { CommonLibModule } from 'common-lib';
@@ -45,11 +39,6 @@ import { CommonLibModule } from 'common-lib';
   declarations: [
     UserManagementLibComponent,
     BaseLayoutComponent,
-    UserListSidebarComponent,
-    UserInfoComponent,
-    UserDetailsComponent,
-    OrganizationComponent,
-    CustomerAccountComponent,
     CustomerCardComponent,
     CustomerAutosuggestMiniCardComponent,
     CustomerSelectionPopupComponent,
@@ -63,7 +52,6 @@ import { CommonLibModule } from 'common-lib';
     NewUserScreenComponent,
     EditUserScreenComponent,
     CustomerSelectionDropdownComponent,
-    CustomerListSidebarComponent,
     CustomerDetailsScreenComponent,
     NewCustomerScreenComponent,
 

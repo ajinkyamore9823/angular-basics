@@ -289,7 +289,7 @@ export class ViewDeviceGroupComponent implements OnInit {
       this.selectedCustomer = customer;
     });
 
-    this.deviceGroupControllerService.getDeviceGroupsUsingGET().subscribe((resp) => {
+    this.deviceGroupControllerService.getDeviceGroupsUsingGET(1, 100).subscribe((resp) => {
       this.listOptions = { ...this.listOptions, list: resp.content };
       this.deviceGroupList = [...resp.content];
       if (this.deviceGroupList.length > 0) {

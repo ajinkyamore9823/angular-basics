@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { CommandExecutionResourceService, CommandResourceService, DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService, ManifestVersionResourceService, PackageDataResourceService, PackageVersionResourceService } from 'api-lib';
-import { IntercomService, Page } from 'common-lib';
+import { IntercomService, Page, PaginationComponent } from 'common-lib';
 import { SearchService, WeatherService } from 'ng-azure-maps';
 import * as JSONEditor from 'jsoneditor';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -167,18 +167,23 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       this.selectedDevice = device;
       this.fetchInfo();
     });
-    this.deviceController.getDeviceListUsingGET().subscribe((resp: any) => {
-      this.deviceMonitoringListData = resp;
+
+    this.deviceController.getDeviceListUsingGET(1, 100).subscribe((resp: any) => {
+
+      this.deviceMonitoringListData = PaginationComponent.processPages(resp, this.PAGES, this.PER_PAGE);
       this.listOptions = {
         ...this.listOptions,
         list: resp
       };
+
       this.selectSidebarItem(this.deviceMonitoringListData[0]);
       this.route.queryParams.subscribe(d => {
         const active = this.deviceMonitoringListData.find(a => a.deviceId == d.deviceId);
         this.selectSidebarItem(active);
       });
+
     });
+
   }
 
   // method overridding
