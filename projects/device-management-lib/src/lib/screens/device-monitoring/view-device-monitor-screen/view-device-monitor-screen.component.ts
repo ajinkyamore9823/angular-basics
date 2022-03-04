@@ -95,7 +95,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       this.selectedDevice = device;
       this.fetchInfo();
     });
-   
+
     this.deviceController.getDeviceListUsingGET().subscribe((resp: any) => {
       this.deviceMonitoringListData = resp;
       this.listOptions = { ...this.listOptions, list: resp };
@@ -112,7 +112,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   // method overridding
   selectSidebarItem(device) {
-    
+
     if (!device) { return; }
     if (device.deviceId) {
       this.deviceController.getDeviceByIdUsingGET(device.deviceId)
@@ -200,7 +200,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     return {};
   }
 
-  updateDesiredProperties(updatedPropsJson) {
+  updateDesiredProperties(updatedPropsJson?) {
 
     if (updatedPropsJson != null) {
       const keys = Object.keys(updatedPropsJson);
@@ -296,7 +296,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     this.map.resize();
   }
 
-  loadMap() {    
+  loadMap() {
     this.map = new Atlas.Map('geoFenceMap', {
       center: [11.267991, 44.514372],
       zoom: 15,
@@ -326,7 +326,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       }), {
         position: Atlas.ControlPosition.BottomLeft
       });
-      this.rows = [{...this.selectedDeviceDetails}]
+      this.rows = [{ ...this.selectedDeviceDetails }]
       this.removeMapLayers();
       this.addMarker();
     });
@@ -377,11 +377,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
         dataSource.add([point]);
       }
     });
-    
+
     let clusterColor = '#23036A';
     if (this.theme === 'old') {
       clusterColor = '#3F51B5';
-    }   
+    }
 
     const symbolLayer = new Atlas.layer.SymbolLayer(dataSource, 'icon-marker', {
       iconOptions: {
@@ -429,7 +429,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     const map2 = this.map;
 
     // Add a hover event to the symbol layer.
-    this.map.events.add('mouseover', symbolLayer, function(e: any) {
+    this.map.events.add('mouseover', symbolLayer, function (e: any) {
       // Make sure that the point exists.
       if (e.shapes && e.shapes.length > 0) {
         let content, coordinate;
@@ -450,7 +450,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       }
     });
 
-    this.map.events.add('mouseleave', symbolLayer, function() {
+    this.map.events.add('mouseleave', symbolLayer, function () {
       popup.close();
     });
     this.map.setCamera({

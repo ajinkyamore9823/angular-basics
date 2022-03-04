@@ -1,4 +1,3 @@
-<h3>Generic component</h3>
 <mat-table #table id="parentTable" [dataSource]="dataSource" style="margin: 2em 0;max-height: 500px;"
     multiTemplateDataRows>
 
@@ -21,21 +20,48 @@
     </ng-container>
 
     <ng-container matColumnDef="expandedDetail">
-        <mat-cell *matCellDef="let element" [attr.colspan]="displayedColumns.length"
-            style="flex: 0 0 100%;width: 100%;padding: 0;display: flex;">
-            <div style="width: 100%;" class="example-element-detail" *ngIf="element?.submanifest?.length"
+        <mat-cell *matCellDef="let element" [style.display]="element == expandedElement ? 'flex' : 'none'"
+            [attr.colspan]="displayedColumns.length" style="flex: 0 0 100%;width: 100%;padding: 0;">
+            <div style="width: 100%;" class="example-element-detail"
                 [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'">
-                <div class="inner-table mat-elevation-z8" *ngIf="expandedElement">
+                <div class="inner-table mat-elevation-z8" *ngIf="element == expandedElement">
 
+                    <!-- 2nd row -->
+                    <div style="display: flex;padding: 3%;justify-content: center; ">
+                        <lib-scrollabel-tabs [showBtn]="false" [scrollable]='false' [tabs]="tabs"
+                            (emitSelectedTab)="selectedTab($event)">
+                        </lib-scrollabel-tabs>
+                    </div>
+                    <!-- 3rd row -->
+                    <div class="privilages-options" style="max-height: 50vh;overflow-y: auto;overflow-x: hidden;">
+                        <div class="row" *ngFor="let one of expandedElement[activeTab]"
+                            style="display: flex; margin-top: 2%; margin-bottom: 2%;">
+                            <div class="col-md-2">
+                                <img style="float: right;"
+                                    [src]="one.status === 'COMPLETE' ? 'assets/img/Permission Icon.png' :'assets/img/icon/checkprocess.svg' ">
+                            </div>
+                            <div class="col-md-10"
+                                style="font-family: 'Roboto Bold'; font-size: 16px; font-weight: 500;margin-bottom: 0.5%;">
+                                {{one.stepName }}
+                                <div style="font-family: Roboto; font-size: 14px;margin-top: 1%;">{{ one.description }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </mat-cell>
     </ng-container>
 
-    <mat-header-row style="background-color: rgba(161,176,186);" *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-header-row style="    background: rgba(8,80,128,0.3);
+    margin: 1em;
+    border-bottom: none;
+    font-size: 18px;
+    border-radius: 5px;" *matHeaderRowDef="displayedColumns"></mat-header-row>
     <mat-row *matRowDef="let element; columns: displayedColumns;" [class.example-element-row]="4"
         [class.example-expanded-row]="expandedElement === element" (click)="toggleRow(element)">
     </mat-row>
+
     <mat-row *matRowDef="let row; columns: ['expandedDetail']" class="example-detail-row">
     </mat-row>
 
