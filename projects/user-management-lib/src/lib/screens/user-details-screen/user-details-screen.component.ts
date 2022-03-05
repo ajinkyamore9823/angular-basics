@@ -35,12 +35,12 @@ export class UserDetailsScreenComponent implements OnInit {
     createBtn: 'New User',
     cancleBtn: 'Edit User',
     tabs: ['User Details', 'Organization', 'Customer Account'],
-    onCreateClicked: this.onCreateClicked.bind(this),
+    onCreateClicked: this.onNewUserClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
   };
 
-  onCreateClicked() {
+  onNewUserClicked() {
     this.router.navigateByUrl('/screens/user-mgmt/new-user');
   }
 
