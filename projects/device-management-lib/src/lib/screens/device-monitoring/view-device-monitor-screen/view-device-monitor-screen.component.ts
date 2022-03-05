@@ -168,7 +168,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       this.fetchInfo();
     });
 
-    this.deviceController.getDeviceListUsingGET(1, 100).subscribe((resp: any) => {
+    this.deviceController.getDeviceListUsingGET().subscribe((resp: any) => {
 
       this.deviceMonitoringListData = PaginationComponent.processPages(resp, this.PAGES, this.PER_PAGE);
       this.listOptions = {

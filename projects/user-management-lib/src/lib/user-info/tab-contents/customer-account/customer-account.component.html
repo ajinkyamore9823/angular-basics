@@ -1,0 +1,79 @@
+<div style="display: flex; border-radius: 8px; margin: 1em 0;flex-direction: column;">
+
+    <div class="flex-container">
+        <h3 *ngIf="customers?.content.length === 0">There are no customers for this user.</h3>
+        <div *ngFor="let c of customers?.content" style="background-color: rgba(41,61,74,0.46);
+    margin: 21px;
+    border-radius: 4px;
+    padding: 18px;position: relative;" class="row">
+
+            <div class="col-md-8">
+                <div class="row">
+                    <div class="col-sm-2" style="    padding-top: 16px;">
+                        <div class="user-fab fab-md" style="font-size: 25px !important;">{{c.imageUrl}}</div>
+                    </div>
+                    <div class="col-sm-8" style="margin-top: 2%;">
+                        <div style="color:#DADDE0;font-size: 18px;" class="mb-2">
+                            {{c.name | titlecase}}
+                        </div>
+
+                        <!-- <p style="color: #9DA0A3;">Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do
+                            eiusmod tempor.</p> -->
+                    </div>
+                </div>
+
+            </div>
+            <div class="vl" style="position: absolute;left: 61%;
+    top: 0%;"></div>
+
+            <div class="col-md-2" style="padding-top: 8px;">
+                <p>Users : {{c.userCount}}</p>
+                <br>
+                <p>Device : {{c.deviceCount}}</p>
+            </div>
+
+            <div class="vl" style="position: absolute;left: 80%;
+    top: 0%;"></div>
+
+            <div class="col-md-2" style="padding-top: 35px;">
+                <span><img style="padding-bottom:3px;" src="assets/img/city.svg">
+                    &nbsp;<span>{{c.location || "NA"}}</span>
+                </span>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div *ngIf="false" class="tab-container">
+    <div *ngFor="let c of customers?.content" class="flex-row">
+        <div class="cell-wrapper">
+            <div class="flex-row">
+                <div class="cell-wrapper">
+                    <div class="user-fab fab-md" style="font-size: 25px !important;">{{c.imageUrl}}</div>
+
+                    <div style="color:#DADDE0;font-size: 18px;" class="mb-2">
+                        {{c.name | titlecase}}
+                    </div>
+                </div>
+
+
+                <div class="v1">
+                    <p>Users : {{c.userCount}}</p>
+                    <br>
+                    <p>Device : {{c.deviceCount}}</p>
+                </div>
+                <div class="v1">
+                    <div class="icon">
+                        <span>
+                            <img style="padding-bottom:3px;" src="assets/img/city.svg">
+                            <span>{{c.location || "NA"}}</span>
+                        </span>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>
+    </div>
+</div>

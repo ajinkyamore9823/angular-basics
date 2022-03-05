@@ -33,7 +33,9 @@ import { CustomerSelectionDropdownComponent } from './components/shared/customer
 import { CustomerDetailsScreenComponent } from './screens/customer-details-screen/customer-details-screen.component';
 import { NewCustomerScreenComponent } from './screens/new-customer-screen/new-customer-screen.component';
 import { CommonLibModule } from 'common-lib';
-// import { CustomerDetailsScreenComponent } from './screens/customer-details-screen/customer-details-screen.component';
+import { OrganizationComponent } from './user-info/tab-contents/organization/organization.component';
+import { CustomerAccountComponent } from './user-info/tab-contents/customer-account/customer-account.component';
+
 
 @NgModule({
   declarations: [
@@ -54,7 +56,8 @@ import { CommonLibModule } from 'common-lib';
     CustomerSelectionDropdownComponent,
     CustomerDetailsScreenComponent,
     NewCustomerScreenComponent,
-
+    OrganizationComponent,
+    CustomerAccountComponent
   ],
   imports: [
     CommonModule,
