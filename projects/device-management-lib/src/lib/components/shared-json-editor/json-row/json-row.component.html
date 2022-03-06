@@ -1,18 +1,18 @@
 <div class="row json-row">
-    <div class="col-md-6">
-        <span *ngIf="!jsonRow.editable">
-            {{jsonRow.key}}
-        </span>
-        <input type="text" *ngIf="jsonRow.editable" [(ngModel)]="jsonRow.key">
-        {{jsonRow.parentKey}}
-    </div>
-    <div (click)="add()" class="col-md-1">+</div>
-    <div (click)="remove()" class="col-md-1">-</div>
-    <ng-container *ngFor="let r of jsonRow.children">
-        <lib-json-row [jsonObject]="jsonObject" [parentKey]="jsonRow.key" [jsonRow]="r"></lib-json-row>
-    </ng-container>
-    <ng-container *ngIf="!jsonRow.children">
-        <div class="col-md-2"> <input type="text" class="form-control" [(ngModel)]="jsonRow.value"> </div>
-        <div class="col-md-2"><input type="text" class="form-control" [(ngModel)]="jsonRow.newValue"> </div>
-    </ng-container>
+  <div class="col-md-6">
+    <span *ngIf="!jsonRow.editable">
+      {{jsonRow.key}}
+    </span>
+    <input type="text" *ngIf="jsonRow.editable" [(ngModel)]="jsonRow.key">
+    {{jsonRow.parentKey}}
+  </div>
+  <div (click)="add()" class="col-md-1">+</div>
+  <div (click)="remove()" class="col-md-1">-</div>
+  <ng-container *ngFor="let r of jsonRow.children">
+    <lib-json-row [jsonObject]="jsonObject" [parentKey]="jsonRow.key" [jsonRow]="r"></lib-json-row>
+  </ng-container>
+  <ng-container *ngIf="!jsonRow.children">
+    <div class="col-md-2"> <input type="text" class="form-control" [(ngModel)]="jsonRow.value"> </div>
+    <div class="col-md-2"><input type="text" class="form-control" [(ngModel)]="jsonRow.newValue"> </div>
+  </ng-container>
 </div>

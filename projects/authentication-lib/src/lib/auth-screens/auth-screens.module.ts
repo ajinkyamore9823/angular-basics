@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { AuthScreensRoutingModule } from './auth-screens-routing.module';
@@ -25,6 +25,7 @@ import { NgOtpInputModule } from 'ng-otp-input';
     TooltipModule.forRoot(),
     NgOtpInputModule
   ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
   // entryComponents: [CustomToolTipComponent]
 })
 export class AuthScreensModule { }

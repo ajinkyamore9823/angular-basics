@@ -1,4 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import { MatTableDataSource } from '@angular/material/table';
+import { Router } from '@angular/router';
+import { ErrorHandlingService } from 'common-lib';
 
 @Component({
   selector: 'lib-packages-screen',
@@ -8,16 +11,33 @@ import { Component, OnInit } from '@angular/core';
 export class PackagesScreenComponent implements OnInit {
 
   contentOptions = {
-    createBtn: 'Edit User',
-    cancleBtn: 'Cancle',
-    tab: ['Edit User'],
-    // onCreateClicked: this.updateUser.bind(this),
-    // onCancleClicked: this.goBack.bind(this)
+    createBtn: 'New Package',
+    cancleBtn: '',
+    tab: ['Packages'],
+    onCreateClicked: this.createNewPackage.bind(this),
+    onCancleClicked: () => { },
   };
 
-  constructor() { }
+  displayedColumns: string[] = ['Name', 'Description', 'Target Device', 'Effective Date', 'Upload Information'];
 
+  dataSource = new MatTableDataSource<any>();
+  selectedDevice;
+  content;
+
+  constructor(
+    private router: Router,
+    public errorHandlingService: ErrorHandlingService
+  ) { }
+  createNewPackage() {
+    this.router.navigateByUrl('/screens/software-management/new')
+  }
   ngOnInit(): void {
+
+    this.dataSource.data = [{ Name: 783, Description: 'asd234sdwe', 'Target Device': 'Target', 'Effective Date': new Date(), 'Upload Information': 'Joe Allen' }]
+  }
+
+  afterPageSelected(page) {
+    console.log(page);
   }
 
 }

@@ -4,7 +4,7 @@ import { IntercomService } from 'common-lib';
 @Component({
   selector: 'lib-json-row',
   templateUrl: './json-row.component.html',
-  styleUrls: ['./json-row.component.css']
+  styleUrls: ['./json-row.component.scss']
 })
 export class JsonRowComponent implements OnInit {
   @Input() jsonRow: any;

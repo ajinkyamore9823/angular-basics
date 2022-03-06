@@ -1,4 +1,4 @@
-<base-layout title="Device Groups" breadcrumb="Device Groups > New Group">
+<base-layout pageTitle="Device Groups" breadcrumb="Device Groups > New Group">
   <div class="container-fluid p-5">
     <creation-content-area [contentOptions]="contentOptions">
 
@@ -152,19 +152,19 @@
           <mat-row *matRowDef="let row; columns: displayedColumns;" style="padding: 0 1em;"></mat-row>
         </mat-table>
 
-        <nav class="mx-auto d-flex">
-          <pagination [pageCount]="10" [visiblePages]="4" (afterPageSelected)="afterPageSelected($event)"></pagination>
+        <nav class="mx-auto d-flex m-3">
+          <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)"></pagination>
         </nav>
 
       </div>
 
       <ng-template #showAnimation>
-        <!-- <div class="p-4">
+        <div class="p-4">
           <div
             style="background: rgba(216,216,216,0.29);border-radius: 8px;height: 50vh;width: 90%;margin: 0 auto;display: flex;align-items: center;justify-content: center;">
             Animation / Graphics
           </div>
-        </div> -->
+        </div>
       </ng-template>
     </creation-content-area>
   </div>

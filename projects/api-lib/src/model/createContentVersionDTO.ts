@@ -13,45 +13,16 @@ import { Digest } from './digest';
 
 
 export interface CreateContentVersionDTO { 
-    activationTime?: Date;
-    contentFormat?: CreateContentVersionDTO.ContentFormatEnum;
-    contentDataId?: number;
+    activationTime: Date;
+    contentId: number;
     description?: string;
-    digest?: Digest;
-    expiryOn?: Date;
-    fileSize?: number;
-    fileSource?: CreateContentVersionDTO.FileSourceEnum;
-    fileType?: CreateContentVersionDTO.FileTypeEnum;
-    fileUrl?: string;
-    filename?: string;
+    digest: Digest;
+    expiryOn: Date;
+    major?: number;
     metadata?: any;
-    securityData?: string;
-    securityType?: CreateContentVersionDTO.SecurityTypeEnum;
-    targetCriteria?: string;
-    title?: string;
-    version?: string;
-}
-export namespace CreateContentVersionDTO {
-    export type ContentFormatEnum = 'BINARY' | 'OSTREE';
-    export const ContentFormatEnum = {
-        BINARY: 'BINARY' as ContentFormatEnum,
-        OSTREE: 'OSTREE' as ContentFormatEnum
-    };
-    export type FileSourceEnum = 'DB' | 'AZURE_CDN' | 'AZURE_BLOB_STORAGE' | 'OEM';
-    export const FileSourceEnum = {
-        DB: 'DB' as FileSourceEnum,
-        AZURECDN: 'AZURE_CDN' as FileSourceEnum,
-        AZUREBLOBSTORAGE: 'AZURE_BLOB_STORAGE' as FileSourceEnum,
-        OEM: 'OEM' as FileSourceEnum
-    };
-    export type FileTypeEnum = 'FULL' | 'DELTA';
-    export const FileTypeEnum = {
-        FULL: 'FULL' as FileTypeEnum,
-        DELTA: 'DELTA' as FileTypeEnum
-    };
-    export type SecurityTypeEnum = 'SAS_TOKEN' | 'AUTHENTICATOR_TOKEN';
-    export const SecurityTypeEnum = {
-        SASTOKEN: 'SAS_TOKEN' as SecurityTypeEnum,
-        AUTHENTICATORTOKEN: 'AUTHENTICATOR_TOKEN' as SecurityTypeEnum
-    };
+    minor?: number;
+    patch?: number;
+    release?: number;
+    targetCriteria: string;
+    version: string;
 }

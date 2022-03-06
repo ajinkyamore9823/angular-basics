@@ -21,39 +21,51 @@ import { Component, Input, OnInit, ViewChildren } from '@angular/core';
   ],
 })
 export class SharedTableComponent implements OnInit {
+
   @ViewChildren('innerTables') innerTables: any;
   @Input() dataSource: any;
 
-  @Input() displayedColumns = ['CAMPAIGN NAME', 'UPDATE STATUS', 'TIMESTAMP', "#"];
-  @Input() updateItems = [{ stepName: 'Download accepted', status: 'COMMPLETED' }, { stepName: 'Package Updated', status: 'COMMPLETED' }, { stepName: 'Manifest updated', status: 'COMMPLETED' }]
+  @Input() displayedColumns = ['CAMPAIGN NAME', 'UPDATE STATUS', 'TIMESTAMP', '#'];
+  @Input() updateItems = [
+    { stepName: 'Download accepted', status: 'COMMPLETED' },
+    { stepName: 'Package Updated', status: 'COMMPLETED' },
+    { stepName: 'Manifest updated', status: 'COMMPLETED' }
+  ];
+
   public expandedElement: any;
-  @Input() tabs = ["Update", "Configuration tables"]
+
+  @Input() tabs = ['Update', 'Configuration tables'];
   @Input() activeTab = 'Update';
-  toggleRow(element: any) {
-    console.log(element);
-    this.expandedElement = this.expandedElement === element ? null : element;
-  }
+
   constructor() { }
 
+  dummyData = {
+    'CAMPAIGN NAME AND ID': 'Campaign xyz, Campaign ID',
+    'UPDATE STATUS': 'In Progress',
+    TIMESTAMP: new Date().toDateString(),
+    Update: this.updateItems,
+    'Configuration tables': [
+      { stepName: 'Config table Download accepted', status: 'COMMPLETED' },
+      { stepName: 'Package Updated', status: 'COMMPLETED' },
+      { stepName: 'Manifest updated', status: 'COMMPLETED' }
+    ]
+  }
+
+  toggleRow(element: any) {
+    this.expandedElement = this.expandedElement === element ? null : element;
+  }
+
   ngOnInit(): void {
-
     if (!this.dataSource) {
-      this.dataSource = []
+      this.dataSource = [];
       for (let index = 0; index < 20; index++) {
-        this.dataSource.push({
-          "CAMPAIGN NAME": "Campaign xyz, Campaign ID " + index,
-          "UPDATE STATUS": "Software component update",
-          "TIMESTAMP": new Date().toDateString(),
-          Update: this.updateItems,
-          "Configuration tables": [{ stepName: 'Config table Download accepted', status: 'COMMPLETED' }, { stepName: 'Package Updated', status: 'COMMPLETED' }, { stepName: 'Manifest updated', status: 'COMMPLETED' }]
-        })
-
+        this.dataSource.push({ ...this.dummyData, 'CAMPAIGN NAME AND ID': 'Campaign xyz, Campaign ID ' + index });
       }
     }
-    console.log(this.dataSource)
   }
+
   selectedTab(tab) {
-    this.activeTab = tab
+    this.activeTab = tab;
   }
 
 }

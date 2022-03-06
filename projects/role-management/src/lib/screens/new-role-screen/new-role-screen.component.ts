@@ -28,7 +28,7 @@ export class NewRoleScreenComponent implements OnInit {
 
   contentOptions = {
     createBtn: 'Create Role',
-    cancleBtn: 'Cancle',
+    cancleBtn: 'Cancel',
     tab: ['New Role'],
     onCreateClicked: this.createRole.bind(this),
     onCancleClicked: this.cancleClicked.bind(this)

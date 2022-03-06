@@ -20,7 +20,7 @@ export class HeaderComponent implements OnInit {
   constructor(
     private userResourceService: UserResourceService,
     private intercom: IntercomService,
-    private router: Router
+    private router: Router,
   ) { }
 
   public customerList = [{
@@ -76,12 +76,15 @@ export class HeaderComponent implements OnInit {
   },
   ];
 
+
+
   logout() {
-    this.intercom.doLogout = true
+    // this.intercom.doLogout();
+    this.intercom.doLogout = true;
   }
 
   ngOnInit(): void {
-    // this.userResourceService.getCustomersByIdUsingGET(this.authService.userDTO.id).subscribe((c: any) => {
+    // this.userResourceService.getCustomersByIdUsingGET(this.authService.userDTO.id).doLogout();
     //   console.log(c);
     //   this.allCustomers = c.content;
     //   this.router.navigateByUrl(`/screens/user-mgmt/user-details/${this.selectedCustomer.customerId}`);

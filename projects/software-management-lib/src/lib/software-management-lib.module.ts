@@ -5,6 +5,11 @@ import { NewPackagesScreenComponent } from './components/screens/new-packages-sc
 import { SoftwareManagementRoutingModule } from './software-management-lib.routing';
 import { CommonModule } from '@angular/common';
 import { CommonLibModule } from 'common-lib';
+import { MatTableModule } from '@angular/material/table';
+import { DeviceManagementLibModule } from 'device-management-lib';
+import { SharedTableComponent } from './components/shared-table/shared-table.component';
+import { MatIconModule } from '@angular/material/icon';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 
 
@@ -12,12 +17,17 @@ import { CommonLibModule } from 'common-lib';
   declarations: [
     SoftwareManagementLibComponent,
     PackagesScreenComponent,
-    NewPackagesScreenComponent
+    NewPackagesScreenComponent,
+    SharedTableComponent
   ],
   imports: [
     SoftwareManagementRoutingModule,
+    FormsModule,
+    ReactiveFormsModule,
     CommonModule,
-    CommonLibModule
+    CommonLibModule,
+    MatTableModule,
+    MatIconModule
   ],
   exports: [
     SoftwareManagementLibComponent

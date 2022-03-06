@@ -32,7 +32,7 @@ export class IntercomService {
   }
 
   updateModelState(model) {
-    console.log('Update model state')
+    console.log('Update model state');
     this.model = { ...model, ...this.model };
   }
 
@@ -58,7 +58,7 @@ export class IntercomService {
     } else {
       console.warn('No change in', key);
     }
-    console.log(key, val, this.model)
+    console.log(key, val, this.model);
   }
 
   private assertMap(key) {
@@ -78,20 +78,31 @@ export class IntercomService {
     if (!customer) { return; }
     this.publish('selectedCustomer', customer, { customerId: customer.customerId });
   }
-  set selectedCustomer(val: any) {
-    this.setSelectedCustomer(val)
+
+  set selectionCustomer(customer: any) {
+    if (!customer) { return; }
+    this.publish('selectionCustomer', customer, { customerId: customer.customerId });
   }
+
+  get selectionCustomer(): any {
+    return this.getISub('selectionCustomer');
+  }
+
+  set selectedCustomer(val: any) {
+    this.setSelectedCustomer(val);
+  }
+
   get selectedCustomer(): any {
-    return this.getISub('selectedCustomer')
+    return this.getISub('selectedCustomer');
   }
 
   set doLogout(v: any) {
-    this.publish('LOGOUT', new Date().getTime())
-    this.publish('LOGOUT', true)
+    this.publish('LOGOUT', new Date().getTime());
+    this.publish('LOGOUT', true);
   }
 
   get onLogout(): any {
-    return this.getISub('LOGOUT')
+    return this.getISub('LOGOUT');
   }
   setSelectedUser(user) {
     this.publish('selectedUser', user, { userId: user.userId });

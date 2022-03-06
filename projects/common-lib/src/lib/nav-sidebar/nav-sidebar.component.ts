@@ -18,64 +18,81 @@ export class NavSidebarComponent implements OnInit {
   private user: UserDTO | any;
   public isAdmin: boolean;
 
-  public navItems = [{
-    mode: 'user-mgmt',
-    tooltip: 'User Management',
-    link: '/screens/user-mgmt/user-details/1',
-    img: 'assets/img/user-management-Icon.svg',
-    onClick: () => { }
-  },
-  {
-    mode: 'role-mgmt',
-    tooltip: 'Role Management',
-    link: '/screens/role-mgmt/role-privileges',
-    img: 'assets/img/roles-management-icon.svg',
-    onClick: () => { }
-  },
-  {
-    mode: 'device-mgmt',
-    tooltip: 'Device Management',
-    link: '',
-    img: 'assets/img/device-management-logo.svg',
-    onClick: () => {
-      this.showMenu = !this.showMenu;
-    },
-    children: [{
-      name: 'Device Type Management',
-      link: '/screens/device-mgmt/device-type'
+  public navItems = [
+    {
+      mode: 'dashboard',
+      tooltip: 'Dashboard',
+      link: '/screens/dashboard',
+      img: 'assets/img/Dashboard Icon (1).svg',
+      onClick: () => { }
     },
     {
-      name: 'Device Group Management',
-      link: '/screens/device-mgmt/view-device-group'
+      mode: 'user-mgmt',
+      tooltip: 'User Management',
+      link: '/screens/user-mgmt/user-details/1',
+      img: 'assets/img/user-management-Icon.svg',
+      onClick: () => { }
     },
     {
-      name: 'Device Monitoring',
-      link: '/screens/device-mgmt/view-device-monitoring'
+      mode: 'role-mgmt',
+      tooltip: 'Role Management',
+      link: '/screens/role-mgmt/role-privileges',
+      img: 'assets/img/roles-management-icon.svg',
+      onClick: () => { }
     },
-    ]
-  },
-  {
-    mode: 'software-mgmt',
-    tooltip: 'Software Management',
-    link: '/screens/software-management/packages',
-    img: 'assets/img/software-management-logo.svg',
-    onClick: () => { }
-  },
-  {
-    mode: 'campaign-mgmt',
-    tooltip: 'Campaign Management',
-    link: '/screens/user-mgmt/user-details/1',
-    img: 'assets/img/campaign-management-logo.svg',
-    onClick: () => { }
-  },
-  {
-    mode: 'customer-mgmt',
-    tooltip: 'Customer Management',
-    link: '/screens/user-mgmt/customer-details',
-    img: 'assets/img/Customer-Management.svg',
-    onClick: () => { }
-  }
+    {
+      mode: 'device-mgmt',
+      tooltip: 'Device Management',
+      link: '',
+      img: 'assets/img/device-management-logo.svg',
+      onClick: () => {
+        this.showMenu = !this.showMenu;
+      },
+      children: [{
+        name: 'Device Type Management',
+        link: '/screens/device-mgmt/device-type'
+      },
+      {
+        name: 'Device Group Management',
+        link: '/screens/device-mgmt/view-device-group'
+      },
+      {
+        name: 'Device Monitoring',
+        link: '/screens/device-mgmt/view-device-monitoring'
+      },
+      ]
+    },
+    {
+      mode: 'software-mgmt',
+      tooltip: 'Software Management',
+      link: '[]',
+      img: 'assets/img/software-management-logo.svg',
+      onClick: () => { }
+    },
+    {
+      mode: 'campaign-mgmt',
+      tooltip: 'Campaign Management',
+      link: '[]',
+      img: 'assets/img/campaign-management-logo.svg',
+      onClick: () => { }
+    },
+    {
+      mode: 'customer-mgmt',
+      tooltip: 'Customer Management',
+      link: '/screens/user-mgmt/customer-details',
+      img: 'assets/img/Customer-Management.svg',
+      onClick: () => { }
+    },
+    {
+      mode: 'software-mgmt',
+      tooltip: 'Software Management',
+      link: '/screens/software-management/packages',
+      img: 'assets/img/software-management-logo.svg',
+      onClick: () => { }
+    }
   ];
+
+
 
   constructor(private intercom: IntercomService, private localStorageService: LocalStorageService) {
   }

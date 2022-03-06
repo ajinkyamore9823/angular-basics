@@ -15,20 +15,31 @@ import { Digest } from './digest';
 export interface PackageVersionInfoDTO { 
     activationTime?: Date;
     contentFormat?: PackageVersionInfoDTO.ContentFormatEnum;
+    contentType?: PackageVersionInfoDTO.ContentTypeEnum;
+    contentCount?: number;
     createdBy?: string;
     createdOn?: Date;
     deprecated?: boolean;
     description?: string;
     digest?: Digest;
     expiryOn?: Date;
-    major?: number;
-    minor?: number;
+    fileSize?: number;
+    fileSource?: PackageVersionInfoDTO.FileSourceEnum;
+    fileType?: PackageVersionInfoDTO.FileTypeEnum;
+    fileUrl?: string;
+    filename?: string;
+    packageAsFile?: boolean;
     packageDataId?: number;
+    packageMetadata?: any;
+    packageVersionMetadata?: any;
     packagingStatus?: PackageVersionInfoDTO.PackagingStatusEnum;
-    patch?: number;
-    release?: number;
+    securityData?: string;
+    securityType?: PackageVersionInfoDTO.SecurityTypeEnum;
+    target?: PackageVersionInfoDTO.TargetEnum;
     targetCriteria?: string;
     targetType?: string;
+    targetTypeId?: number;
+    title?: string;
     updatedBy?: string;
     updatedOn?: Date;
     version?: string;
@@ -40,6 +51,23 @@ export namespace PackageVersionInfoDTO {
         BINARY: 'BINARY' as ContentFormatEnum,
         OSTREE: 'OSTREE' as ContentFormatEnum
     };
+    export type ContentTypeEnum = 'SOFTWARE' | 'CONFIG';
+    export const ContentTypeEnum = {
+        SOFTWARE: 'SOFTWARE' as ContentTypeEnum,
+        CONFIG: 'CONFIG' as ContentTypeEnum
+    };
+    export type FileSourceEnum = 'DB' | 'AZURE_CDN' | 'AZURE_BLOB_STORAGE' | 'OEM';
+    export const FileSourceEnum = {
+        DB: 'DB' as FileSourceEnum,
+        AZURECDN: 'AZURE_CDN' as FileSourceEnum,
+        AZUREBLOBSTORAGE: 'AZURE_BLOB_STORAGE' as FileSourceEnum,
+        OEM: 'OEM' as FileSourceEnum
+    };
+    export type FileTypeEnum = 'FULL' | 'DELTA';
+    export const FileTypeEnum = {
+        FULL: 'FULL' as FileTypeEnum,
+        DELTA: 'DELTA' as FileTypeEnum
+    };
     export type PackagingStatusEnum = 'REQUEST_ACCEPTED' | 'IN_PROGRESS' | 'INVALID_CONTENT_DETAIL' | 'VERSION_DEP_FAILED' | 'SIGNING_FAILED' | 'UPLOADING' | 'UPLOAD_FAILED' | 'READY_TO_USE';
     export const PackagingStatusEnum = {
         REQUESTACCEPTED: 'REQUEST_ACCEPTED' as PackagingStatusEnum,
@@ -50,5 +78,15 @@ export namespace PackageVersionInfoDTO {
         UPLOADING: 'UPLOADING' as PackagingStatusEnum,
         UPLOADFAILED: 'UPLOAD_FAILED' as PackagingStatusEnum,
         READYTOUSE: 'READY_TO_USE' as PackagingStatusEnum
+    };
+    export type SecurityTypeEnum = 'SAS_TOKEN' | 'AUTHENTICATOR_TOKEN';
+    export const SecurityTypeEnum = {
+        SASTOKEN: 'SAS_TOKEN' as SecurityTypeEnum,
+        AUTHENTICATORTOKEN: 'AUTHENTICATOR_TOKEN' as SecurityTypeEnum
+    };
+    export type TargetEnum = 'VEHICLE' | 'DEVICE';
+    export const TargetEnum = {
+        VEHICLE: 'VEHICLE' as TargetEnum,
+        DEVICE: 'DEVICE' as TargetEnum
     };
 }

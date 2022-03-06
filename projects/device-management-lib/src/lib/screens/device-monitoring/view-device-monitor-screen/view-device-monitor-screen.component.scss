@@ -18,6 +18,31 @@
 
 }
 
+.page-item {
+  height: 36px;
+  width: 36px;
+  text-align: center;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin: 0 4px;
+  padding: 2px 0;
+
+  &.active {
+    background-color: #2695DF;
+    border-radius: 8px;
+  }
+}
+
+.act-btn {
+  border-radius: 8px;
+  border: 1px solid #7B7B7B;
+  height: 36px;
+  width: 36px;
+}
+
 .sidebar-wrapper {
   flex: 6;
 }
@@ -105,4 +130,26 @@
 
 :host::ng-deep .mapboxgl-canvas {
   outline: none;
+}
+
+.sort-button {
+  background-color: transparent !important;
+  border: solid 1px #7B7B7B;
+  padding: 2px;
+}
+
+.menu-btn {
+  background-color: #5b5f63 !important;
+  color: white;
+  font-size: small;
+}
+
+::ng-deep .mat-menu-content {
+  background-color: #202e38 !important;
+  color: white;
+  font-size: small;
+}
+
+button>span {
+  font-family: 'Futura Medium' !important;
 }

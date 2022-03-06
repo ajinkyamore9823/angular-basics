@@ -3,12 +3,14 @@
 }
 
 .pagination-wrapper {
-  margin: 1em auto;
+  margin: 0 auto;
   padding: 5px 20px;
   background: #344754;
   border-radius: 8px;
   display: flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
 
   .page-item {
     height: 24px;

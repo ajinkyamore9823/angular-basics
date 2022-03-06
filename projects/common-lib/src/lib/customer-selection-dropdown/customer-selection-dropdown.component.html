@@ -22,7 +22,7 @@
 
   <!-- Dropw Down Menu -->
   <div *ngIf="dropdownToggle"
-    style="position: absolute;z-index: 100;width: 250px;top: 60px;background-color: #202B37; border: 1px solid #00B3FF; border-radius: 8px;">
+    style="position: absolute;z-index: 1000000;width: 250px;top: 60px;background-color: #202B37; border: 1px solid #00B3FF; border-radius: 8px;">
 
     <div style="display: flex;flex-direction: row;align-items: center;border-radius: 8px 0 0 8px;
         padding: 10px 20px;background-color: rgba(58,76,91,0.64);">
@@ -54,7 +54,7 @@
         <div class="user-fab">AB</div>
         <div style="width: 100%;">
           <div style="font-family: 'Futura Medium';">
-            {{ item.name }} bhush
+            {{ item.name }}
           </div>
           <div style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;">
             <div style="font-size: 12px;">Users: {{ item.users }}</div>

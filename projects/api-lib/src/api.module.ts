@@ -40,6 +40,11 @@ import { TblStatusMasterResourceService } from './api/tblStatusMasterResource.se
 import { CommandExecutionResourceService } from './api/commandExecutionResource.service';
 import { CommandResourceService } from './api/commandResource.service';
 
+import { CampaignResourceService } from './api/campaignResource.service';
+import { DeviceResourceService } from './api/deviceResource.service';
+import { DeviceUpdateResourceService } from './api/deviceUpdateResource.service';
+import { UpdateResourceService } from './api/updateResource.service';
+
 @NgModule({
   imports:      [],
   declarations: [],
@@ -77,7 +82,11 @@ import { CommandResourceService } from './api/commandResource.service';
     TblParameterResourceService,
     TblStatusMasterResourceService,
 	CommandExecutionResourceService,
-    CommandResourceService ]
+    CommandResourceService,
+	CampaignResourceService,
+    DeviceResourceService,
+    DeviceUpdateResourceService,
+    UpdateResourceService ]
 })
 export class ApiModule {
     public static forRoot(configurationFactory: () => Configuration): ModuleWithProviders<ApiModule> {

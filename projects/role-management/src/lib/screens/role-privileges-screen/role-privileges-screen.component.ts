@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { RoleGroupAuthoritiesDTO, UserResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
@@ -9,14 +9,14 @@ import { IntercomService } from 'common-lib';
   templateUrl: './role-privileges-screen.component.html',
   styleUrls: ['./role-privileges-screen.component.scss']
 })
-export class RolePrivilegesScreenComponent implements OnInit {
+export class RolePrivilegesScreenComponent implements OnInit, OnDestroy {
   tabs = [];
   roleInfo: any;
   roleName: string;
   selectedRole: any;
   privileges: any;
   rolesList;
-
+  sl;
   activeTab;
 
   listOptions = {
@@ -41,29 +41,27 @@ export class RolePrivilegesScreenComponent implements OnInit {
   ngOnInit(): void {
     this.activeTab = this.mainContentOptions.tabs[0];
     this.intercom.setSelectedModule('role-mgmt');
+    const prevRoleSelected = this.intercom.selectedRole.getValue();
+    this.sl = this.intercom.selectedRole.subscribe(selected => {
+      this.selectedRole = selected;
+      this.roleName = this.selectedRole.name;
+      console.log('Role: ', selected);
+      if (this.roleName) {
+        this.userService.authorityGroupsByRoleUsingGET(this.roleName).subscribe((userAuthorityGroups) => {
+          this.roleInfo = userAuthorityGroups;
+          this.privileges = this.roleInfo.authorities[0]?.authorities;
+          this.processOnTabs(this.roleInfo.authorities);
+        });
+      }
+    });
     this.userService.getAllRolesUsingGET().subscribe((roles) => { // Fetching All Rows for Sidebar
       this.listOptions = { ...this.listOptions, list: roles };
       this.rolesList = roles;
-      this.intercom.selectedRole.subscribe(d => { this.selectedRole = d });
-      // Checking for Previously Selected Role
-      console.log('Was in; ', this.selectedRole);
-      if (!this.selectedRole.roleId) { // If no value found then assign new one
-        console.log('No Rp;e', this.selectedRole);
-        this.selectedRole = this.rolesList[0];
-      }
     });
-
-    this.intercom.selectedRole.subscribe(selected => {
-      this.selectedRole = selected;
-      this.roleName = this.selectedRole.name;
-      console.log('Role: ', this.roleName);
-      this.userService.authorityGroupsByRoleUsingGET(this.roleName).subscribe((userAuthorityGroups) => {
-        this.roleInfo = userAuthorityGroups;
-        this.privileges = this.roleInfo.authorities[0]?.authorities;
-        this.processOnTabs(this.roleInfo.authorities);
-      });
-    });
-
+    if (prevRoleSelected.name) {
+      console.log("PREV: ",prevRoleSelected);
+      this.onSelecttTem(prevRoleSelected);
+    }
   }
 
   onCreateClicked() {
@@ -99,6 +97,10 @@ export class RolePrivilegesScreenComponent implements OnInit {
     } catch (error) {
 
     }
+  }
+
+  ngOnDestroy(){
+    this.sl.unsubscribe()
   }
 
 }

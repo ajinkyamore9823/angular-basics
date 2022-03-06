@@ -18,11 +18,10 @@ import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
 import { Observable }                                        from 'rxjs';
 
-import { AddToSWPackageDTO } from '../model/addToSWPackageDTO';
 import { CreateSWPackageDTO } from '../model/createSWPackageDTO';
-import { RemoveFromSWPackageDTO } from '../model/removeFromSWPackageDTO';
+import { PageOfContentVersionSearchResponseDTO } from '../model/pageOfContentVersionSearchResponseDTO';
+import { SWPackageDTO } from '../model/sWPackageDTO';
 import { SWPackageRespDTO } from '../model/sWPackageRespDTO';
-import { UpdateSWPackageDTO } from '../model/updateSWPackageDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
@@ -31,7 +30,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class ContentDataMappingResourceService {
 
-    protected basePath = 'https://127.0.1.1:9502';
+    protected basePath = 'https://52.172.229.43:8080/services/packaging-v1';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -43,6 +42,7 @@ export class ContentDataMappingResourceService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
+        this.basePath = 'https://dms-dev-api.azurefd.net/services/packaging-v1';
     }
 
     /**
@@ -68,10 +68,10 @@ export class ContentDataMappingResourceService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public addContentsToPackageUsingPUT(addToSWPackageDTO: AddToSWPackageDTO, id: number, observe?: 'body', reportProgress?: boolean): Observable<SWPackageRespDTO>;
-    public addContentsToPackageUsingPUT(addToSWPackageDTO: AddToSWPackageDTO, id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<SWPackageRespDTO>>;
-    public addContentsToPackageUsingPUT(addToSWPackageDTO: AddToSWPackageDTO, id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<SWPackageRespDTO>>;
-    public addContentsToPackageUsingPUT(addToSWPackageDTO: AddToSWPackageDTO, id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public addContentsToPackageUsingPUT(addToSWPackageDTO: SWPackageDTO, id: number, observe?: 'body', reportProgress?: boolean): Observable<SWPackageRespDTO>;
+    public addContentsToPackageUsingPUT(addToSWPackageDTO: SWPackageDTO, id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<SWPackageRespDTO>>;
+    public addContentsToPackageUsingPUT(addToSWPackageDTO: SWPackageDTO, id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<SWPackageRespDTO>>;
+    public addContentsToPackageUsingPUT(addToSWPackageDTO: SWPackageDTO, id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (addToSWPackageDTO === null || addToSWPackageDTO === undefined) {
             throw new Error('Required parameter addToSWPackageDTO was null or undefined when calling addContentsToPackageUsingPUT.');
@@ -160,24 +160,85 @@ export class ContentDataMappingResourceService {
     }
 
     /**
+     * getAllContentVersionByPackageVersionId
+     * 
+     * @param id id
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllContentVersionByPackageVersionIdUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfContentVersionSearchResponseDTO>;
+    public getAllContentVersionByPackageVersionIdUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfContentVersionSearchResponseDTO>>;
+    public getAllContentVersionByPackageVersionIdUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfContentVersionSearchResponseDTO>>;
+    public getAllContentVersionByPackageVersionIdUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling getAllContentVersionByPackageVersionIdUsingGET.');
+        }
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfContentVersionSearchResponseDTO>(`${this.basePath}/api/package-version/${encodeURIComponent(String(id))}/contents`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * removeSWComponentsFromPackage
      * 
-     * @param pkgId pkg-id
+     * @param id id
      * @param removeFromSWPackageDTO removeFromSWPackageDTO
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public removeSWComponentsFromPackageUsingPOST(pkgId: number, removeFromSWPackageDTO: RemoveFromSWPackageDTO, observe?: 'body', reportProgress?: boolean): Observable<SWPackageRespDTO>;
-    public removeSWComponentsFromPackageUsingPOST(pkgId: number, removeFromSWPackageDTO: RemoveFromSWPackageDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<SWPackageRespDTO>>;
-    public removeSWComponentsFromPackageUsingPOST(pkgId: number, removeFromSWPackageDTO: RemoveFromSWPackageDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<SWPackageRespDTO>>;
-    public removeSWComponentsFromPackageUsingPOST(pkgId: number, removeFromSWPackageDTO: RemoveFromSWPackageDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public removeSWComponentsFromPackageUsingPUT(id: number, removeFromSWPackageDTO: SWPackageDTO, observe?: 'body', reportProgress?: boolean): Observable<SWPackageRespDTO>;
+    public removeSWComponentsFromPackageUsingPUT(id: number, removeFromSWPackageDTO: SWPackageDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<SWPackageRespDTO>>;
+    public removeSWComponentsFromPackageUsingPUT(id: number, removeFromSWPackageDTO: SWPackageDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<SWPackageRespDTO>>;
+    public removeSWComponentsFromPackageUsingPUT(id: number, removeFromSWPackageDTO: SWPackageDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
-        if (pkgId === null || pkgId === undefined) {
-            throw new Error('Required parameter pkgId was null or undefined when calling removeSWComponentsFromPackageUsingPOST.');
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling removeSWComponentsFromPackageUsingPUT.');
         }
 
         if (removeFromSWPackageDTO === null || removeFromSWPackageDTO === undefined) {
-            throw new Error('Required parameter removeFromSWPackageDTO was null or undefined when calling removeSWComponentsFromPackageUsingPOST.');
+            throw new Error('Required parameter removeFromSWPackageDTO was null or undefined when calling removeSWComponentsFromPackageUsingPUT.');
         }
 
         let headers = this.defaultHeaders;
@@ -200,7 +261,7 @@ export class ContentDataMappingResourceService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.post<SWPackageRespDTO>(`${this.basePath}/api/package/${encodeURIComponent(String(pkgId))}/remove`,
+        return this.httpClient.put<SWPackageRespDTO>(`${this.basePath}/api/package-versions/${encodeURIComponent(String(id))}/remove-contents`,
             removeFromSWPackageDTO,
             {
                 withCredentials: this.configuration.withCredentials,
@@ -214,22 +275,22 @@ export class ContentDataMappingResourceService {
     /**
      * updateSWComponentsFromPackage
      * 
-     * @param pkgId pkg-id
+     * @param id id
      * @param updateSWPackageDTO updateSWPackageDTO
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public updateSWComponentsFromPackageUsingPOST(pkgId: number, updateSWPackageDTO: UpdateSWPackageDTO, observe?: 'body', reportProgress?: boolean): Observable<SWPackageRespDTO>;
-    public updateSWComponentsFromPackageUsingPOST(pkgId: number, updateSWPackageDTO: UpdateSWPackageDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<SWPackageRespDTO>>;
-    public updateSWComponentsFromPackageUsingPOST(pkgId: number, updateSWPackageDTO: UpdateSWPackageDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<SWPackageRespDTO>>;
-    public updateSWComponentsFromPackageUsingPOST(pkgId: number, updateSWPackageDTO: UpdateSWPackageDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public updateSWComponentsFromPackageUsingPUT(id: number, updateSWPackageDTO: SWPackageDTO, observe?: 'body', reportProgress?: boolean): Observable<SWPackageRespDTO>;
+    public updateSWComponentsFromPackageUsingPUT(id: number, updateSWPackageDTO: SWPackageDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<SWPackageRespDTO>>;
+    public updateSWComponentsFromPackageUsingPUT(id: number, updateSWPackageDTO: SWPackageDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<SWPackageRespDTO>>;
+    public updateSWComponentsFromPackageUsingPUT(id: number, updateSWPackageDTO: SWPackageDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
-        if (pkgId === null || pkgId === undefined) {
-            throw new Error('Required parameter pkgId was null or undefined when calling updateSWComponentsFromPackageUsingPOST.');
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling updateSWComponentsFromPackageUsingPUT.');
         }
 
         if (updateSWPackageDTO === null || updateSWPackageDTO === undefined) {
-            throw new Error('Required parameter updateSWPackageDTO was null or undefined when calling updateSWComponentsFromPackageUsingPOST.');
+            throw new Error('Required parameter updateSWPackageDTO was null or undefined when calling updateSWComponentsFromPackageUsingPUT.');
         }
 
         let headers = this.defaultHeaders;
@@ -252,7 +313,7 @@ export class ContentDataMappingResourceService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.post<SWPackageRespDTO>(`${this.basePath}/api/package/${encodeURIComponent(String(pkgId))}/update`,
+        return this.httpClient.put<SWPackageRespDTO>(`${this.basePath}/api/package-versions/${encodeURIComponent(String(id))}/update-contents`,
             updateSWPackageDTO,
             {
                 withCredentials: this.configuration.withCredentials,

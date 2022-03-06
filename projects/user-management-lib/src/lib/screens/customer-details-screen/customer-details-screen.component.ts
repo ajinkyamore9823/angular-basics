@@ -12,7 +12,7 @@ import { Utility } from '../../utility';
 export class CustomerDetailsScreenComponent implements OnInit {
 
   constructor(private profileService: UserResourceService, private intercom: IntercomService, private router: Router) { }
-  selectedCustomer;
+  selectionCustomer;
   listOptions = {
     sortKeys: ['name'],
     sortLabels: ['Customer Name'],
@@ -44,17 +44,17 @@ export class CustomerDetailsScreenComponent implements OnInit {
   onSelecttTem(customer) {
     if (customer.customerId) {
       this.profileService.getCustomersByIdUsingGET(customer.customerId).subscribe((customerDetails: any) => {
-        this.intercom.selectedCustomer = customerDetails;
+        this.intercom.selectionCustomer = customerDetails;
       });
     } else {
-      this.intercom.selectedCustomer = customer;
+      this.intercom.selectionCustomer = customer;
     }
   }
 
 
   ngOnInit(): void {
-    this.intercom.getISub('selectedCustomer').subscribe(d => {
-      this.selectedCustomer = d;
+    this.intercom.getISub('selectionCustomer').subscribe(d => {
+      this.selectionCustomer = d;
     });
 
     this.intercom.setSelectedModule('customer-mgmt');
@@ -66,17 +66,17 @@ export class CustomerDetailsScreenComponent implements OnInit {
         }
       });
       this.listOptions = { ...this.listOptions, list: customerList };
-      if (!this.selectedCustomer) {
-        this.intercom.selectedCustomer = customerList[0];
-        this.selectedCustomer = customerList[0];
+      if (!this.selectionCustomer) {
+        this.intercom.selectionCustomer = customerList[0];
+        this.selectionCustomer = customerList[0];
       }
       console.log('all customers', customers);
     });
 
-    this.profileService.getSummaryByIdUsingGET(this.selectedCustomer.customerId).subscribe((customerSummary) => {
-      this.selectedCustomer = customerSummary;
-      if (!this.selectedCustomer.imageUrl) {
-        this.selectedCustomer.imageUrl = Utility.getCustomerProfileLetters(this.selectedCustomer.name);
+    this.profileService.getSummaryByIdUsingGET(this.selectionCustomer.customerId).subscribe((customerSummary) => {
+      this.selectionCustomer = customerSummary;
+      if (!this.selectionCustomer.imageUrl) {
+        this.selectionCustomer.imageUrl = Utility.getCustomerProfileLetters(this.selectionCustomer.name);
       }
     });
 

@@ -28,7 +28,7 @@ export class NewUserScreenComponent implements OnInit {
 
   contentOptions = {
     createBtn: 'Create User',
-    cancleBtn: 'Cancle',
+    cancleBtn: 'Cancel',
     tab: ['New User'],
     onCreateClicked: this.saveUser.bind(this),
     onCancleClicked: this.goBack.bind(this)

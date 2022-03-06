@@ -1,4 +1,4 @@
-<section class="tabs-container">
+<section class="tabs-container" [class.simple]="!showBtn">
   <span *ngIf="showBtn" class="change-btn prev" (click)="scrollTab(-1)" [class.hide]="atStart">&lsaquo;</span>
 
   <ul class="tabs" [ngStyle]="{'transform': abc }">

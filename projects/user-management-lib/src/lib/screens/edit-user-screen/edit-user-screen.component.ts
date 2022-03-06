@@ -8,6 +8,7 @@ import { emailValidator, ErrorHandlingService } from 'common-lib';
 import { CustomerSelectionPopupComponent } from '../../popups/customer-selection-popup/customer-selection-popup.component';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
 import { TOASTER_TYPES, IntercomService, COMPONENT_STATE } from 'common-lib';
+
 @Component({
   selector: 'lib-edit-user-screen',
   templateUrl: './edit-user-screen.component.html',
@@ -26,7 +27,7 @@ export class EditUserScreenComponent implements OnInit {
 
   contentOptions = {
     createBtn: 'Edit User',
-    cancleBtn: 'Cancle',
+    cancleBtn: 'Cancel',
     tab: ['Edit User'],
     onCreateClicked: this.updateUser.bind(this),
     onCancleClicked: this.goBack.bind(this)
@@ -40,7 +41,7 @@ export class EditUserScreenComponent implements OnInit {
 
   ngOnInit(): void {
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.DISABLED);
-    this.intercom.selectedUser.subscribe(d => { this.selectedUser = d });
+    this.intercom.selectedUser.subscribe(d => { this.selectedUser = d; });
     this.intercom.setSelectedModule('user-mgmt');
     this.updateUserForm = new FormGroup({
       firstName: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
@@ -131,8 +132,8 @@ export class EditUserScreenComponent implements OnInit {
             console.log('next', userDetails);
           });
         }
-        if (this.intercom.model['selectedModule'] === 'user-mgmt') {
-          this.goBack()
+        if (this.intercom.model.selectedModule === 'user-mgmt') {
+          this.goBack();
         }
 
       }, 1000);

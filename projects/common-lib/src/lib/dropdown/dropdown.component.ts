@@ -5,9 +5,8 @@ import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output } from '@
   templateUrl: './dropdown.component.html',
   styleUrls: ['./dropdown.component.scss']
 })
-export class DropdownComponent implements OnInit{
-  label: string;
-
+export class DropdownComponent implements OnInit {
+  @Input() public label: string;
   @Input() public value: string;
   @Input() public options: string[] | object[];
   @Input() public key: string;
@@ -18,6 +17,7 @@ export class DropdownComponent implements OnInit{
   constructor() { }
 
   ngOnInit(): void {
+    console.log(this.value);
     if (this.value) {
       this.label = this.value;
     } else {

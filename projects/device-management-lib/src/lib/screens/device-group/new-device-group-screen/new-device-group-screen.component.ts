@@ -31,7 +31,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
 
   contentOptions = {
     createBtn: 'Create New Group',
-    cancleBtn: 'Cancle',
+    cancleBtn: 'Cancel',
     tab: ['New Group'],
     onCreateClicked: this.saveDevice.bind(this),
     onCancleClicked: this.cancleClicked.bind(this)
@@ -88,6 +88,12 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   isLoading = false;
   page = new Page();
   rows = [];
+
+
+  // Pagination VARIABLES
+  CURR_PAGE = 1;
+  PER_PAGE = 5;
+  PAGES = 1;
 
   createNewGroup() {
 

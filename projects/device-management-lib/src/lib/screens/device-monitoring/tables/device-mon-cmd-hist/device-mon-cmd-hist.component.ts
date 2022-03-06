@@ -1,12 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ErrorHandlingService, IntercomService, Page } from 'common-lib';
-import { Router } from '@angular/router';
-import { DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService, EventDataDTO } from 'api-lib';
-import { SelectionModel } from '@angular/cdk/collections';
+import { ErrorHandlingService, IntercomService } from 'common-lib';
+import { CommandResourceService } from 'api-lib';
 import { MatTableDataSource } from '@angular/material/table';
 
-const ELEMENT_DATA: Array<EventDataDTO> | any[] = [];
+
 @Component({
   selector: 'lib-device-mon-cmd-hist',
   templateUrl: './device-mon-cmd-hist.component.html',
@@ -14,22 +11,30 @@ const ELEMENT_DATA: Array<EventDataDTO> | any[] = [];
 })
 export class DeviceMonCmdHistComponent implements OnInit {
   displayedColumns: string[] = [ 'commandName', 'commandData', 'timeStamp' ];
-  ELEMENT_DATA: EventDataDTO[];
-  dataSource = new MatTableDataSource<any>(ELEMENT_DATA);
+  dataSource = new MatTableDataSource<any>();
   selectedDevice;
+  content;
 
-  constructor( private intercom: IntercomService,
+  constructor(
+    private intercom: IntercomService,
     public errorHandlingService: ErrorHandlingService,
-    private router: Router,
-    private deviceTypeController: DeviceTypeControllerService,
-    private deviceController: DeviceControllerService,
-    private deviceGroupController: DeviceGroupControllerService) { }
+    private commandResourceService: CommandResourceService
+  ) { }
 
   ngOnInit(): void {
 
     this.intercom.getISub('selectedDevice').subscribe(device => {
       console.log('selected device is ', device);
       this.selectedDevice = device;
+      this.commandResourceService.getByDeviceIDUsingGET(device.deviceId).subscribe(
+        (data) => {
+          console.log('Data: ', data);
+          this.dataSource.data = data;
+        },
+        (err) => {
+          this.dataSource.data = []
+        }
+      );
       // this.deviceController.getEventDataForDeviceUsingGET(this.selectedDevice.deviceId).subscribe (resp => {
       //   console.log('Response from API is ', resp);
       //   this.ELEMENT_DATA = resp;
@@ -37,7 +42,7 @@ export class DeviceMonCmdHistComponent implements OnInit {
     });
   }
 
-  afterPageSelected(page){
+  afterPageSelected(page) {
     console.log(page);
   }
 }

@@ -23,7 +23,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatMenuModule } from '@angular/material/menu';
 import { AzureMapsModule } from 'ng-azure-maps';
-import { NgxDatatableModule} from '@swimlane/ngx-datatable';
+import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { NewDeviceGroupScreenComponent } from './screens/device-group/new-device-group-screen/new-device-group-screen.component';
 // import { AzureMapsModule } from 'ng-azure-maps';
 import * as atlas from 'azure-maps-control';
@@ -32,8 +32,8 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { EditDeviceGroupScreenComponent } from './screens/device-group/edit-device-group-screen/edit-device-group-screen.component';
 import { ViewDeviceMonitorScreenComponent } from './screens/device-monitoring/view-device-monitor-screen/view-device-monitor-screen.component';
-import { DeviceMonCmdHistComponent } from './screens/device-monitoring/device-mon-cmd-hist/device-mon-cmd-hist.component';
-import { DeviceMonEventHistComponent } from './screens/device-monitoring/device-mon-event-hist/device-mon-event-hist.component';
+import { DeviceMonCmdHistComponent } from './screens/device-monitoring/tables/device-mon-cmd-hist/device-mon-cmd-hist.component';
+import { DeviceMonEventHistComponent } from './screens/device-monitoring/tables/device-mon-event-hist/device-mon-event-hist.component';
 import { SharedJsonEditorComponent } from './components/shared-json-editor/shared-json-editor.component';
 import { JsonRowComponent } from './components/shared-json-editor/json-row/json-row.component';
 import { SharedTableComponent } from './components/shared-table/shared-table.component';
@@ -43,25 +43,25 @@ import { ExecuteCommandPopupComponent } from './components/execute-command-popup
 
 @NgModule({
   declarations: [
-     VehicleListComponent,
-     DeviceManagementLibComponent,
-     NewDeviceScreenComponent,
-     DeviceTypeScreenComponent,
-     WritebackCommandListComponent,
-     SoftwareComponentListComponent,
-     HardwareComponentListComponent,
-     NewDeviceGroupScreenComponent,
-     ViewDeviceGroupComponent,
-     EditDeviceGroupScreenComponent,
-     ViewDeviceMonitorScreenComponent,
-     DeviceMonCmdHistComponent,
-     DeviceMonEventHistComponent,
-     SharedJsonEditorComponent,
+    VehicleListComponent,
+    DeviceManagementLibComponent,
+    NewDeviceScreenComponent,
+    DeviceTypeScreenComponent,
+    WritebackCommandListComponent,
+    SoftwareComponentListComponent,
+    HardwareComponentListComponent,
+    NewDeviceGroupScreenComponent,
+    ViewDeviceGroupComponent,
+    EditDeviceGroupScreenComponent,
+    ViewDeviceMonitorScreenComponent,
+    DeviceMonCmdHistComponent,
+    DeviceMonEventHistComponent,
+    SharedJsonEditorComponent,
     JsonRowComponent,
     SharedTableComponent,
     SelectCommandPopupComponent,
     ExecuteCommandPopupComponent
-    ],
+  ],
   imports: [
     NgxDatatableModule.forRoot({
       messages: {
@@ -108,4 +108,4 @@ import { ExecuteCommandPopupComponent } from './components/execute-command-popup
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 
-export class DeviceManagementLibModule {}
+export class DeviceManagementLibModule { }

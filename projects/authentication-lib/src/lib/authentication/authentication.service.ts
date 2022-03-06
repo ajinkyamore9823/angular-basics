@@ -1,10 +1,12 @@
-import { Injectable } from '@angular/core';
+import { Injectable, OnInit } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { Router } from '@angular/router';
 import { HttpErrorResponse, HttpClient } from '@angular/common/http';
 import { LocalStorageService, IntercomService } from 'common-lib';
 import { AnyRecord } from 'dns';
-import { AccountResourceService, UserDTO, AccessTokenResponse, LoginUserDTO, UserResourceService, ReTokenDTO, ResetEmailDTO, VerifyUserOtp, UserPasswordResetDto } from 'api-lib';
+import { AccountResourceService, UserDTO, AccessTokenResponse,
+  LoginUserDTO, UserResourceService, ReTokenDTO,
+  ResetEmailDTO, VerifyUserOtp, UserPasswordResetDto } from 'api-lib';
 
 
 
@@ -33,7 +35,7 @@ AWS-Amplify library is used
 
 
 */
-export class AuthenticationService {
+export class AuthenticationService  {
 
   /**
    * Current user details of logged in User
@@ -59,21 +61,30 @@ export class AuthenticationService {
   resetPasswordRequired = false;
   tenantId = 4;
 
-  constructor(private httpClient: HttpClient, public router: Router, private intercom: IntercomService, private accountResourceService: AccountResourceService,
-    private userResourceService: UserResourceService, private localStorageService: LocalStorageService) {
+  constructor(
+    private httpClient: HttpClient,
+    public router: Router,
+    private accountResourceService: AccountResourceService,
+    private userResourceService: UserResourceService,
+    private localStorageService: LocalStorageService,
+    private intercom: IntercomService
+  ) {
     if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
       this.authTokens = JSON.parse(this.localStorageService.getItem('authTokens'));
       this.setUser(JSON.parse(this.localStorageService.getItem('userData')));
     }
-    this.intercom.onLogout.subscribe((isLoggedOut) => {
-      if (isLoggedOut) {
-        this.signOut()
+    this.intercom.onLogout.subscribe(
+      (isLogged) => {
+        if (isLogged) {
+          console.log('signout');
+          this.signOut();
+        }
       }
-    })
+    );
     // this.getAllTenant();
   }
 
-  getAllTenant() {
+  getAllTenant(): void {
     this.accountResourceService.getAllTenantUsingGET().subscribe(response => {
       if (response.content) {
         response.content.forEach(element => {
@@ -182,9 +193,7 @@ export class AuthenticationService {
     }
 
     return new Promise((resolve, reject) => {
-
       this.accountResourceService.userLoginUsingPOST(loginUserDTO).subscribe(tokens => {
-
         this.authTokens = tokens;
         this.localStorageService.setItem('authTokens', JSON.stringify(tokens));
         this.getUser(resolve, reject);
@@ -325,8 +334,8 @@ export class AuthenticationService {
   forgotPasswordVerifyOTP(email: string, otp: string) {
     let verifyUserOtp: VerifyUserOtp | any;
     verifyUserOtp = {
-      email: email,
-      otp: otp
+      email,
+      otp
     };
 
     return new Promise((resolve, reject) => {
@@ -347,7 +356,7 @@ export class AuthenticationService {
 
   getAccessTokenByRefreshToken(refreshToken: string): Observable<AccessTokenResponse> {
     const reToken: ReTokenDTO = {
-      refreshToken: refreshToken
+      refreshToken
     };
     return this.accountResourceService.getTokenByRefreshTokenUsingPOST(reToken);
   }

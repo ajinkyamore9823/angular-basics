@@ -20,14 +20,21 @@ import { Observable }                                        from 'rxjs';
 
 import { ContentCreateDTO } from '../model/contentCreateDTO';
 import { ContentData } from '../model/contentData';
+import { ContentDataInfoDTO } from '../model/contentDataInfoDTO';
+import { ContentDetResponseDTO } from '../model/contentDetResponseDTO';
 import { ContentFlUpdateDTO } from '../model/contentFlUpdateDTO';
 import { ContentRespDTO } from '../model/contentRespDTO';
+import { ContentResponseDTO } from '../model/contentResponseDTO';
 import { ContentSummaryDTO } from '../model/contentSummaryDTO';
 import { ContentUpdateDTO } from '../model/contentUpdateDTO';
+import { ContentUpdateDetDTO } from '../model/contentUpdateDetDTO';
+import { CreateContentDataDTO } from '../model/createContentDataDTO';
+import { IContent } from '../model/iContent';
 import { IContentAllResp } from '../model/iContentAllResp';
 import { IContentSmy } from '../model/iContentSmy';
 import { ITagMaster } from '../model/iTagMaster';
 import { TagResponseDTO } from '../model/tagResponseDTO';
+import { UpdateContentDataDTO } from '../model/updateContentDataDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
@@ -36,7 +43,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class ContentDataResourceService {
 
-    protected basePath = 'https://127.0.1.1:9502';
+    protected basePath = 'https://52.172.229.43:8080/services/packaging-v1';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -48,6 +55,7 @@ export class ContentDataResourceService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
+        this.basePath = 'https://dms-dev-api.azurefd.net/services/packaging-v1';
     }
 
     /**
@@ -165,19 +173,66 @@ export class ContentDataResourceService {
     }
 
     /**
-     * createContentData
+     * createContentDataDet
      * 
-     * @param contentData contentData
+     * @param contentDataDTO contentDataDTO
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public createContentDataUsingPOST(contentData: ContentData, observe?: 'body', reportProgress?: boolean): Observable<ContentData>;
-    public createContentDataUsingPOST(contentData: ContentData, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ContentData>>;
-    public createContentDataUsingPOST(contentData: ContentData, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ContentData>>;
-    public createContentDataUsingPOST(contentData: ContentData, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public createContentDataDetUsingPOST(contentDataDTO: CreateContentDataDTO, observe?: 'body', reportProgress?: boolean): Observable<ContentDetResponseDTO>;
+    public createContentDataDetUsingPOST(contentDataDTO: CreateContentDataDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ContentDetResponseDTO>>;
+    public createContentDataDetUsingPOST(contentDataDTO: CreateContentDataDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ContentDetResponseDTO>>;
+    public createContentDataDetUsingPOST(contentDataDTO: CreateContentDataDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
-        if (contentData === null || contentData === undefined) {
-            throw new Error('Required parameter contentData was null or undefined when calling createContentDataUsingPOST.');
+        if (contentDataDTO === null || contentDataDTO === undefined) {
+            throw new Error('Required parameter contentDataDTO was null or undefined when calling createContentDataDetUsingPOST.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<ContentDetResponseDTO>(`${this.basePath}/api/content/data`,
+            contentDataDTO,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * createContentData
+     * 
+     * @param contentDataDTO contentDataDTO
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public createContentDataUsingPOST(contentDataDTO: CreateContentDataDTO, observe?: 'body', reportProgress?: boolean): Observable<ContentData>;
+    public createContentDataUsingPOST(contentDataDTO: CreateContentDataDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ContentData>>;
+    public createContentDataUsingPOST(contentDataDTO: CreateContentDataDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ContentData>>;
+    public createContentDataUsingPOST(contentDataDTO: CreateContentDataDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (contentDataDTO === null || contentDataDTO === undefined) {
+            throw new Error('Required parameter contentDataDTO was null or undefined when calling createContentDataUsingPOST.');
         }
 
         let headers = this.defaultHeaders;
@@ -201,7 +256,7 @@ export class ContentDataResourceService {
         }
 
         return this.httpClient.post<ContentData>(`${this.basePath}/api/content-data`,
-            contentData,
+            contentDataDTO,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -577,9 +632,9 @@ export class ContentDataResourceService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getContentByIdUsingGET(id: number, observe?: 'body', reportProgress?: boolean): Observable<ContentRespDTO>;
-    public getContentByIdUsingGET(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ContentRespDTO>>;
-    public getContentByIdUsingGET(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ContentRespDTO>>;
+    public getContentByIdUsingGET(id: number, observe?: 'body', reportProgress?: boolean): Observable<ContentResponseDTO>;
+    public getContentByIdUsingGET(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ContentResponseDTO>>;
+    public getContentByIdUsingGET(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ContentResponseDTO>>;
     public getContentByIdUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (id === null || id === undefined) {
@@ -601,7 +656,105 @@ export class ContentDataResourceService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<ContentRespDTO>(`${this.basePath}/api/contents/${encodeURIComponent(String(id))}`,
+        return this.httpClient.get<ContentResponseDTO>(`${this.basePath}/api/contents/${encodeURIComponent(String(id))}`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getContentBySearchCriteria
+     * 
+     * @param deviceType deviceType
+     * @param contentType contentType
+     * @param target target
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getContentBySearchCriteriaUsingGET(deviceType: string, contentType?: string, target?: string, observe?: 'body', reportProgress?: boolean): Observable<Array<IContent>>;
+    public getContentBySearchCriteriaUsingGET(deviceType: string, contentType?: string, target?: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<IContent>>>;
+    public getContentBySearchCriteriaUsingGET(deviceType: string, contentType?: string, target?: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<IContent>>>;
+    public getContentBySearchCriteriaUsingGET(deviceType: string, contentType?: string, target?: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (deviceType === null || deviceType === undefined) {
+            throw new Error('Required parameter deviceType was null or undefined when calling getContentBySearchCriteriaUsingGET.');
+        }
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (contentType !== undefined && contentType !== null) {
+            queryParameters = queryParameters.set('contentType', <any>contentType);
+        }
+        if (deviceType !== undefined && deviceType !== null) {
+            queryParameters = queryParameters.set('deviceType', <any>deviceType);
+        }
+        if (target !== undefined && target !== null) {
+            queryParameters = queryParameters.set('target', <any>target);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<Array<IContent>>(`${this.basePath}/api/content`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getContentDataById
+     * 
+     * @param id id
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getContentDataByIdUsingGET(id: number, observe?: 'body', reportProgress?: boolean): Observable<ContentDataInfoDTO>;
+    public getContentDataByIdUsingGET(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ContentDataInfoDTO>>;
+    public getContentDataByIdUsingGET(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ContentDataInfoDTO>>;
+    public getContentDataByIdUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling getContentDataByIdUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<ContentDataInfoDTO>(`${this.basePath}/api/content/data/${encodeURIComponent(String(id))}`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -644,6 +797,62 @@ export class ContentDataResourceService {
 
         return this.httpClient.get<ContentData>(`${this.basePath}/api/content-data/${encodeURIComponent(String(id))}`,
             {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getContentData
+     * 
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getContentDataUsingGET1(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<Array<ContentDataInfoDTO>>;
+    public getContentDataUsingGET1(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<ContentDataInfoDTO>>>;
+    public getContentDataUsingGET1(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<ContentDataInfoDTO>>>;
+    public getContentDataUsingGET1(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<Array<ContentDataInfoDTO>>(`${this.basePath}/api/content/data`,
+            {
+                params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,
@@ -792,6 +1001,53 @@ export class ContentDataResourceService {
 
         return this.httpClient.put<ContentData>(`${this.basePath}/api/content-data`,
             contentData,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * updateContentData
+     * 
+     * @param updateContentDataDTO updateContentDataDTO
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public updateContentDataUsingPUT1(updateContentDataDTO: UpdateContentDataDTO, observe?: 'body', reportProgress?: boolean): Observable<ContentUpdateDetDTO>;
+    public updateContentDataUsingPUT1(updateContentDataDTO: UpdateContentDataDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ContentUpdateDetDTO>>;
+    public updateContentDataUsingPUT1(updateContentDataDTO: UpdateContentDataDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ContentUpdateDetDTO>>;
+    public updateContentDataUsingPUT1(updateContentDataDTO: UpdateContentDataDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (updateContentDataDTO === null || updateContentDataDTO === undefined) {
+            throw new Error('Required parameter updateContentDataDTO was null or undefined when calling updateContentDataUsingPUT1.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.put<ContentUpdateDetDTO>(`${this.basePath}/api/content/data`,
+            updateContentDataDTO,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,

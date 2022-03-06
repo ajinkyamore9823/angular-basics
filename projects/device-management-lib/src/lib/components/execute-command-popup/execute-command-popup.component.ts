@@ -18,28 +18,28 @@ export class ExecuteCommandPopupComponent implements OnInit, OnChanges {
   ) { }
 
   ngOnInit(): void {
-        console.log("popup data on init",this.data)
-
+      console.log('popup data on init', this.data);
+      this.commandOptions = this.data.options;
   }
 
-  ngOnChanges(){
+  ngOnChanges() {
     // if(this.data){
     // console.log("popup data",this.data)
 
     // }
   }
 
-  onCancleClicked(){
+  onCancleClicked() {
     this.dialogRef.close(null);
   }
 
-  onExecuteClicked(){
-    console.log("execute clicked",this.data)
-    this.dialogRef.close(this.command)
+  onExecuteClicked() {
+    console.log('execute clicked', this.data);
+    this.dialogRef.close(this.data);
   }
 
-  afterSelectingDeviceType(value){
-    this.command = value
+  afterSelectingDeviceType(value) {
+    this.command = value;
   }
 
 }

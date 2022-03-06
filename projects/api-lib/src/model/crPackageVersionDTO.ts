@@ -18,7 +18,7 @@ export interface CrPackageVersionDTO {
     digest?: Digest;
     expiryOn: Date;
     major?: number;
-    metadata?: string;
+    metadata?: any;
     minor?: number;
     patch?: number;
     release?: number;

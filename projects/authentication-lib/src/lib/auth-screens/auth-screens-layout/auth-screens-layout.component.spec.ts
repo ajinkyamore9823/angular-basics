@@ -1,4 +1,4 @@
-import { AuthenticationService } from '../../authentication/authentication.service';
+import { AuthenticationService } from '../authentication/authentication.service';
 import { RouterTestingModule } from '@angular/router/testing';
 import { BrowserModule, By } from '@angular/platform-browser';
 import { ReactiveFormsModule } from '@angular/forms';

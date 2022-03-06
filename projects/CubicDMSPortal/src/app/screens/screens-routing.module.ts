@@ -57,7 +57,7 @@ const routes: Routes = [
       },
       {
         path: '',
-        redirectTo: 'user-mgmt',
+        redirectTo: 'dashboard',
         pathMatch: 'full'
       },
     ]
