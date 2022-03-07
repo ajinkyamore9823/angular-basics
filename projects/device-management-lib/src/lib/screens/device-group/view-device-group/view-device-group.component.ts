@@ -3,12 +3,13 @@ import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
 import { Page, PaginationComponent } from 'common-lib';
 import { IMapEvent, SearchService, WeatherService } from 'ng-azure-maps';
-import { DeviceGroupControllerService, DeviceGroupResponseDTO, DeviceTypeControllerService } from 'api-lib';
+import { CommandExecutionResourceService, DeviceGroupControllerService, DeviceGroupResponseDTO, DeviceTypeControllerService } from 'api-lib';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
 import { IntercomService, PopupComponent } from 'common-lib';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
+import { ExecuteCommandPopupComponent } from '../../../components/execute-command-popup/execute-command-popup.component';
 
 
 declare let FullscreenControl;
@@ -82,6 +83,7 @@ export class ViewDeviceGroupComponent implements OnInit {
     private intercom: IntercomService,
     private searchService: SearchService,
     private weatherService: WeatherService,
+    private commandExceService: CommandExecutionResourceService,
     private deviceGroupControllerService: DeviceGroupControllerService,
     private router: Router
   ) {
@@ -125,6 +127,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   selectedDevice: any;
   searchCommand: any;
   selectedCustomer = {};
+  content = [];
 
   map: Atlas.Map;
   mapKey: string;
@@ -221,7 +224,8 @@ export class ViewDeviceGroupComponent implements OnInit {
 
   onSelectItem(deviceGroup) {
     this.selectedDeviceGroup = deviceGroup;
-    this.intercom.selectedDeviceGroup.next(deviceGroup);
+    this.intercom.publish('selectedDeviceGroup', deviceGroup);
+    // this.intercom.selectedDeviceGroup.next(deviceGroup);
     this.selectDeviceGroup(deviceGroup, 0);
   }
 
@@ -277,9 +281,10 @@ export class ViewDeviceGroupComponent implements OnInit {
     }, 500);
     this.intercom.setSelectedModule('device-mgmt');
 
-    this.intercom.selectedDeviceGroup.subscribe(d => {
+    this.intercom.getISub('selectedDeviceGroup').subscribe(d => {
       this.selectedDeviceGroup = d;
     });
+
     this.intercom.getISub('selectedCustomer').subscribe(customer => {
       this.selectedCustomer = customer;
     });
@@ -289,7 +294,8 @@ export class ViewDeviceGroupComponent implements OnInit {
       this.deviceGroupList = [...resp.content];
       if (this.deviceGroupList.length > 0) {
         console.log('DS:', this.deviceGroupList[0]);
-        this.intercom.selectedDeviceGroup.next(this.deviceGroupList[0]);
+        this.intercom.publish('selectedDeviceGroup', this.deviceGroupList[0]);
+        // this.intercom.selectedDeviceGroup.next(this.deviceGroupList[0]);
         this.selectDeviceGroup(this.deviceGroupList[0], 0);
       }
       this.deviceGroupControllerService
@@ -749,8 +755,12 @@ export class ViewDeviceGroupComponent implements OnInit {
     this.map.resize();
   }
 
-  updateCommandList(event: any) {
-
+  updateCommandList(search: any) {
+    if (search.search.length == 0 && search.value.length == 0) {
+      this.dataSource.data = this.content;
+    } else {
+      this.dataSource.data = search.value;
+    }
   }
 
   updateAllComplete() {
@@ -779,20 +789,51 @@ export class ViewDeviceGroupComponent implements OnInit {
   getWriteBackCommands(deviceTypeId) {
     this.deviceTypeController.getWbCommandsForDeviceTypeUsingGET(deviceTypeId).subscribe((data: any) => {
       this.dataSource = new MatTableDataSource<any>(data);
+      this.content = this.dataSource.data;
       console.log('writeback commands', data);
     });
   }
 
   executeCommand(element: any) {
-    console.log('execute command', element);
-
-    const dialogRef = this.dialog.open(PopupComponent, {
-      data: {
-        title: 'Send command to selected device',
-        showLExecuteCommand: true,
-        type: 'EXECUTE_COMMAND',
-        executeCommandData: element
-      }
+    console.log('execute command', element, this.selectedDeviceGroup.deviceTypeId);
+    this.deviceTypeController.getHardwareComponentsForDeviceTypeUsingGET(this.selectedDeviceGroup.deviceTypeId).subscribe(data => {
+      const dialogRef = this.dialog.open(ExecuteCommandPopupComponent, {
+        data: {
+          options: data,
+          title: 'Send command to selected device',
+          showLExecuteCommand: true,
+          type: 'EXECUTE_COMMAND',
+          executeCommandData: element
+        }
+      });
+      dialogRef.afterClosed().subscribe(d => {
+        if (d) {
+          console.log(d.executeCommandData);
+          d = d.executeCommandData;
+          const params = {
+            deviceTypeId: d.deviceTypeId,
+            filterCriteria: [
+              {
+                customerId: d.customerId,
+                device: this.selectedDevice.deviceId,
+                deviceGroup: this.selectedDeviceGroup.deviceGroupId
+              }
+            ],
+            param: d.parameters.map(s => { return {
+              paramName: s.name,
+              paramType: s.data_type,
+              paramValue: s.default_value
+              };
+            })
+            ,
+            version: 'string'
+          };
+          console.log("SSS: ", params, this.selectedDeviceGroup, this.selectedDevice);
+          this.commandExceService.executeCommandUsingPOST(params).subscribe(a => {
+            console.log(a);
+          });
+        }
+      });
     });
   }
 

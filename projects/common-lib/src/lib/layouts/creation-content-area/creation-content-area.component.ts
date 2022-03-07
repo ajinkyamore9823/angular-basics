@@ -8,7 +8,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 export class CreationContentAreaComponent implements OnInit {
   @Input() contentOptions : any = {
     createBtn: 'Create New',
-    cancleBtn: 'Cancle',
+    cancleBtn: 'Cancel',
     tab: ['New Something'],
   };
 

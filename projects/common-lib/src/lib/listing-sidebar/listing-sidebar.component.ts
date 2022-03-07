@@ -28,7 +28,10 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   ngOnChanges(changes: SimpleChanges) {
     this.content = changes.listOptions.currentValue.list;
     this.sort(0);
-    this.selectSidebarItem(this.content[0]);
+    console.log('Changed: ', this.content[0] == {});
+    if (Object.keys(this.content[0]).length !== 0) {
+      this.selectSidebarItem(this.content[0]);
+    }
   }
 
   ngOnInit(): void {

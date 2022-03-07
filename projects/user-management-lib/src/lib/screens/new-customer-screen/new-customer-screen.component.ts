@@ -20,6 +20,13 @@ export class NewCustomerScreenComponent implements OnInit {
   showCustomers = false;
   newCustomerForm: FormGroup;
 
+  contentOptions = {
+    createBtn: 'Create Customer',
+    cancleBtn: 'Cancel',
+    tab: ['New Customer'],
+    onCreateClicked: this.saveCustomer.bind(this),
+    onCancleClicked: this.goBack.bind(this)
+  };
 
   constructor(
     private intercom: IntercomService,
@@ -46,7 +53,6 @@ export class NewCustomerScreenComponent implements OnInit {
   saveCustomer() {
     this.newCustomerForm.markAllAsTouched();
     if (this.newCustomerForm.invalid) {
-
       return;
     }
     let requestObj: CustomerDTO | any;
@@ -69,7 +75,7 @@ export class NewCustomerScreenComponent implements OnInit {
         name: resp.name
       };
 
-      this.intercom.setSelectedCustomer(newCustomer);
+      this.intercom.selectionCustomer = newCustomer;
       this.router.navigate(['screens/user-mgmt/customer-details']);
     });
     console.log('Final object to be sent to backend.', requestObj);
@@ -78,6 +84,10 @@ export class NewCustomerScreenComponent implements OnInit {
 
   onCustomersSelection($event) {
     console.log($event);
+  }
+
+  goBack(){
+    window.history.back();
   }
 
 }

@@ -9,7 +9,6 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
-import { LocationDTO } from './locationDTO';
 import { Timestamp } from './timestamp';
 
 
@@ -24,9 +23,10 @@ export interface DeviceResponseDTO {
     faultStatus?: string;
     faultStatusAt?: Timestamp;
     id?: number;
-    location?: LocationDTO;
+    latitude?: number;
     locationAt?: Timestamp;
     logicalDeviceId?: string;
+    longitude?: number;
     operationalStatus?: string;
     operationalStatusAt?: Timestamp;
     serialNo?: string;

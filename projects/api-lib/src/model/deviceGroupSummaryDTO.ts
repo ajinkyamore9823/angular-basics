@@ -14,12 +14,14 @@ import { Timestamp } from './timestamp';
 
 export interface DeviceGroupSummaryDTO { 
     connectionState?: string;
+    createdAt?: Timestamp;
     customerId?: number;
     deviceId?: number;
     deviceType?: string;
     deviceTypeId?: number;
     deviceTypeName?: string;
     faultStatus?: string;
+    isDeleted?: boolean;
     latitude?: number;
     logicalDeviceId?: string;
     longitude?: number;

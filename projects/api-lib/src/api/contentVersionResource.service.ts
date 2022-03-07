@@ -18,11 +18,16 @@ import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
 import { Observable }                                        from 'rxjs';
 
+import { ContentSearchFilterDTO } from '../model/contentSearchFilterDTO';
 import { ContentVersion } from '../model/contentVersion';
 import { ContentVersionInfoDTO } from '../model/contentVersionInfoDTO';
 import { ContentVersionRespDTO } from '../model/contentVersionRespDTO';
+import { ContentVersionSearchDTO } from '../model/contentVersionSearchDTO';
 import { CreateContentVersionDTO } from '../model/createContentVersionDTO';
 import { IContentVersion } from '../model/iContentVersion';
+import { PageOfContentVersionFilterDTO } from '../model/pageOfContentVersionFilterDTO';
+import { PageOfContentVersionInfoDTO } from '../model/pageOfContentVersionInfoDTO';
+import { PageOfContentsVersionDTO } from '../model/pageOfContentsVersionDTO';
 import { UpdateContentVersionDTO } from '../model/updateContentVersionDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
@@ -32,7 +37,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class ContentVersionResourceService {
 
-    protected basePath = 'https://127.0.1.1:9502';
+    protected basePath = 'https://52.172.229.43:8080/services/packaging-v1';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -44,6 +49,7 @@ export class ContentVersionResourceService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
+        this.basePath = 'https://dms-dev-api.azurefd.net/services/packaging-v1';
     }
 
     /**
@@ -150,6 +156,65 @@ export class ContentVersionResourceService {
     }
 
     /**
+     * To search content by search parameters and return the content details if present
+     * 
+     * @param targetTypeId targetTypeId
+     * @param filename filename
+     * @param version version
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getContentBySearchParameterUsingPOST(targetTypeId: number, filename?: string, version?: string, observe?: 'body', reportProgress?: boolean): Observable<Array<ContentVersionSearchDTO>>;
+    public getContentBySearchParameterUsingPOST(targetTypeId: number, filename?: string, version?: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<ContentVersionSearchDTO>>>;
+    public getContentBySearchParameterUsingPOST(targetTypeId: number, filename?: string, version?: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<ContentVersionSearchDTO>>>;
+    public getContentBySearchParameterUsingPOST(targetTypeId: number, filename?: string, version?: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (targetTypeId === null || targetTypeId === undefined) {
+            throw new Error('Required parameter targetTypeId was null or undefined when calling getContentBySearchParameterUsingPOST.');
+        }
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (filename !== undefined && filename !== null) {
+            queryParameters = queryParameters.set('filename', <any>filename);
+        }
+        if (targetTypeId !== undefined && targetTypeId !== null) {
+            queryParameters = queryParameters.set('targetTypeId', <any>targetTypeId);
+        }
+        if (version !== undefined && version !== null) {
+            queryParameters = queryParameters.set('version', <any>version);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+
+        return this.httpClient.post<Array<ContentVersionSearchDTO>>(`${this.basePath}/api/content-versions/search`,
+            null,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * getContentVersionById
      * 
      * @param id id
@@ -180,7 +245,7 @@ export class ContentVersionResourceService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<ContentVersionInfoDTO>(`${this.basePath}/api/content-version${encodeURIComponent(String(id))}`,
+        return this.httpClient.get<ContentVersionInfoDTO>(`${this.basePath}/api/contents/versions/${encodeURIComponent(String(id))}`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -247,13 +312,32 @@ export class ContentVersionResourceService {
     /**
      * getContentVersion
      * 
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getContentVersionUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<ContentVersionInfoDTO>>;
-    public getContentVersionUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<ContentVersionInfoDTO>>>;
-    public getContentVersionUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<ContentVersionInfoDTO>>>;
-    public getContentVersionUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getContentVersionUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfContentVersionInfoDTO>;
+    public getContentVersionUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfContentVersionInfoDTO>>;
+    public getContentVersionUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfContentVersionInfoDTO>>;
+    public getContentVersionUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
 
         let headers = this.defaultHeaders;
 
@@ -270,8 +354,137 @@ export class ContentVersionResourceService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<Array<ContentVersionInfoDTO>>(`${this.basePath}/api/content-version`,
+        return this.httpClient.get<PageOfContentVersionInfoDTO>(`${this.basePath}/api/content-version`,
             {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getContentVersionWithFilter
+     * 
+     * @param contentSearchFilterDTO contentSearchFilterDTO
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getContentVersionWithFilterUsingPOST(contentSearchFilterDTO: ContentSearchFilterDTO, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfContentVersionFilterDTO>;
+    public getContentVersionWithFilterUsingPOST(contentSearchFilterDTO: ContentSearchFilterDTO, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfContentVersionFilterDTO>>;
+    public getContentVersionWithFilterUsingPOST(contentSearchFilterDTO: ContentSearchFilterDTO, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfContentVersionFilterDTO>>;
+    public getContentVersionWithFilterUsingPOST(contentSearchFilterDTO: ContentSearchFilterDTO, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (contentSearchFilterDTO === null || contentSearchFilterDTO === undefined) {
+            throw new Error('Required parameter contentSearchFilterDTO was null or undefined when calling getContentVersionWithFilterUsingPOST.');
+        }
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<PageOfContentVersionFilterDTO>(`${this.basePath}/api/content-versions/filter`,
+            contentSearchFilterDTO,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getContentVersionsForContent
+     * 
+     * @param id id
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getContentVersionsForContentUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfContentsVersionDTO>;
+    public getContentVersionsForContentUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfContentsVersionDTO>>;
+    public getContentVersionsForContentUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfContentsVersionDTO>>;
+    public getContentVersionsForContentUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling getContentVersionsForContentUsingGET.');
+        }
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfContentsVersionDTO>(`${this.basePath}/api/contents/${encodeURIComponent(String(id))}/versions`,
+            {
+                params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,

@@ -26,8 +26,9 @@ export interface ManifestDetailsDTO {
     fileType?: ManifestDetailsDTO.FileTypeEnum;
     fileUrl?: string;
     filename?: string;
-    id?: number;
     isDeleted?: boolean;
+    manifestTemplateId?: number;
+    manifestVersionId?: number;
     metaData?: any;
     packageCount?: number;
     securityData?: string;

@@ -22,13 +22,16 @@ import { DeviceGroupByDeviceDTO } from '../model/deviceGroupByDeviceDTO';
 import { DeviceGroupCriteriaDTO } from '../model/deviceGroupCriteriaDTO';
 import { DeviceGroupDTO } from '../model/deviceGroupDTO';
 import { DeviceGroupResponseDTO } from '../model/deviceGroupResponseDTO';
-import { DeviceGroupSummaryDTO } from '../model/deviceGroupSummaryDTO';
 import { DeviceInitReq } from '../model/deviceInitReq';
+import { DevicesGrpFilterDTO } from '../model/devicesGrpFilterDTO';
 import { FilterCriteriaReqDTO } from '../model/filterCriteriaReqDTO';
 import { FilteredDevicesDTO } from '../model/filteredDevicesDTO';
+import { PageOfDeviceGroupFilterDTO } from '../model/pageOfDeviceGroupFilterDTO';
+import { PageOfDeviceGroupSummaryDTO } from '../model/pageOfDeviceGroupSummaryDTO';
 import { PageOfTblDeviceGroupDTO } from '../model/pageOfTblDeviceGroupDTO';
 import { TblDeviceGroupDTO } from '../model/tblDeviceGroupDTO';
 import { UpdateDeviceGroupDTO } from '../model/updateDeviceGroupDTO';
+import { UpdateDeviceGroupDetailsDTO } from '../model/updateDeviceGroupDetailsDTO';
 import { VehicleRequestDTO } from '../model/vehicleRequestDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
@@ -311,16 +314,35 @@ export class DeviceGroupControllerService {
      * getDeviceGroupSummary
      * 
      * @param deviceGroupId device-group-id
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getDeviceGroupSummaryUsingGET(deviceGroupId: number, observe?: 'body', reportProgress?: boolean): Observable<Array<DeviceGroupSummaryDTO>>;
-    public getDeviceGroupSummaryUsingGET(deviceGroupId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<DeviceGroupSummaryDTO>>>;
-    public getDeviceGroupSummaryUsingGET(deviceGroupId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<DeviceGroupSummaryDTO>>>;
-    public getDeviceGroupSummaryUsingGET(deviceGroupId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getDeviceGroupSummaryUsingGET(deviceGroupId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfDeviceGroupSummaryDTO>;
+    public getDeviceGroupSummaryUsingGET(deviceGroupId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfDeviceGroupSummaryDTO>>;
+    public getDeviceGroupSummaryUsingGET(deviceGroupId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfDeviceGroupSummaryDTO>>;
+    public getDeviceGroupSummaryUsingGET(deviceGroupId: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (deviceGroupId === null || deviceGroupId === undefined) {
             throw new Error('Required parameter deviceGroupId was null or undefined when calling getDeviceGroupSummaryUsingGET.');
+        }
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
         }
 
         let headers = this.defaultHeaders;
@@ -338,8 +360,9 @@ export class DeviceGroupControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<Array<DeviceGroupSummaryDTO>>(`${this.basePath}/api/v1/device-groups/${encodeURIComponent(String(deviceGroupId))}/devices`,
+        return this.httpClient.get<PageOfDeviceGroupSummaryDTO>(`${this.basePath}/api/v1/device-groups/${encodeURIComponent(String(deviceGroupId))}/devices`,
             {
+                params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,
@@ -435,6 +458,73 @@ export class DeviceGroupControllerService {
         ];
 
         return this.httpClient.get<PageOfTblDeviceGroupDTO>(`${this.basePath}/api/v1/device-groups`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getDevicesWithFilter
+     * 
+     * @param deviceFilterDTO deviceFilterDTO
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getDevicesWithFilterUsingPOST(deviceFilterDTO: DevicesGrpFilterDTO, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfDeviceGroupFilterDTO>;
+    public getDevicesWithFilterUsingPOST(deviceFilterDTO: DevicesGrpFilterDTO, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfDeviceGroupFilterDTO>>;
+    public getDevicesWithFilterUsingPOST(deviceFilterDTO: DevicesGrpFilterDTO, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfDeviceGroupFilterDTO>>;
+    public getDevicesWithFilterUsingPOST(deviceFilterDTO: DevicesGrpFilterDTO, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (deviceFilterDTO === null || deviceFilterDTO === undefined) {
+            throw new Error('Required parameter deviceFilterDTO was null or undefined when calling getDevicesWithFilterUsingPOST.');
+        }
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<PageOfDeviceGroupFilterDTO>(`${this.basePath}/api/v1/device-groups/filter`,
+            deviceFilterDTO,
             {
                 params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
@@ -619,6 +709,53 @@ export class DeviceGroupControllerService {
             filterCriteria,
             {
                 params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * updateDeviceGroup
+     * 
+     * @param deviceGroupDTO deviceGroupDTO
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public updateDeviceGroupUsingPOST(deviceGroupDTO: UpdateDeviceGroupDetailsDTO, observe?: 'body', reportProgress?: boolean): Observable<boolean>;
+    public updateDeviceGroupUsingPOST(deviceGroupDTO: UpdateDeviceGroupDetailsDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<boolean>>;
+    public updateDeviceGroupUsingPOST(deviceGroupDTO: UpdateDeviceGroupDetailsDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<boolean>>;
+    public updateDeviceGroupUsingPOST(deviceGroupDTO: UpdateDeviceGroupDetailsDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (deviceGroupDTO === null || deviceGroupDTO === undefined) {
+            throw new Error('Required parameter deviceGroupDTO was null or undefined when calling updateDeviceGroupUsingPOST.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<boolean>(`${this.basePath}/api/v1/device-groups/update`,
+            deviceGroupDTO,
+            {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,

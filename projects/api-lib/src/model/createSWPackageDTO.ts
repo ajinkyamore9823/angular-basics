@@ -9,15 +9,14 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
-import { ComponentInputDTO } from './componentInputDTO';
 import { CrPackageVersionDTO } from './crPackageVersionDTO';
 
 
 export interface CreateSWPackageDTO { 
-    componentList: Array<ComponentInputDTO>;
     contentType: CreateSWPackageDTO.ContentTypeEnum;
+    contentVersionIds: Array<number>;
     expiryOn: Date;
-    metadata?: string;
+    metadata?: any;
     packageVersionInfo?: CrPackageVersionDTO;
     target: CreateSWPackageDTO.TargetEnum;
     targetType: string;

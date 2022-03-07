@@ -1,4 +1,4 @@
-<base-layout title="Device Groups" breadcrumb="Device Groups > Edit Group">
+<base-layout pageTitle="Device Groups" breadcrumb="Device Groups > Edit Group">
   <div class="container-fluid p-5">
     <creation-content-area [contentOptions]="contentOptions">
       <form [formGroup]="editDeviceForm" (ngSubmit)="saveDevice()" style="max-width: 60%;flex: 1;margin: 0 auto;">
@@ -40,7 +40,7 @@
             <div class="p-2"></div>
             <div class="w-100">
               <label for="phone">Device Groups Count:</label>
-              <div class="mt-1">0</div>
+              <div class="mt-1">{{ groupCount }}</div>
             </div>
           </div>
         </div>
@@ -51,12 +51,13 @@
         style="border-bottom: 1px solid #636465; border-top: 1px solid #636465;display: flex;flex-direction: row;align-items: center;justify-content: space-around;">
 
         <!-- Search Bar -->
-        <searchbar [content]="dataSource.data" class="pt-3" [searchLabels]="displayedColumns" [(searchModel)]="searchModel" (afterSearch)="updateSearchModel($event)"
-        style="padding: 0;width: 280px;"></searchbar>
+        <searchbar [content]="dataSource.data" class="pt-3" [searchLabels]="displayedColumns"
+          [(searchModel)]="searchModel" (afterSearch)="updateSearchModel($event)" style="padding: 0;width: 280px;">
+        </searchbar>
 
         <div>
           <div style="font-size: 12px;">Device Type</div>
-          <app-dropdown style="width: 240px;" [options]="deviceTypeOptions" [key]="'deviceType'"
+          <app-dropdown style="width: 240px;" [value]="deviceTypeId" [label]="deviceTypeId" [options]="deviceTypeOptions" [disabled]='true'
             (afterSelected)="afterSelectingDeviceType($event)"></app-dropdown>
         </div>
 
@@ -74,9 +75,10 @@
           </app-dropdown>
         </div>
 
-        <button class="blue-btn mt-3" mat-button (click)="onGoClicked()">Go</button>
+        <button class="blue-btn mt-3" mat-button (click)="onGoClicked(false)">Go</button>
 
-        <button class="blue-btn mt-3" mat-button (click)="onMapClicked()" [ngStyle]="{background: !mapEnabled ? '#344754': '#2695DF'}">
+        <button class="blue-btn mt-3" mat-button (click)="onMapClicked()"
+          [ngStyle]="{background: !mapEnabled ? '#344754': '#2695DF'}">
           <img src="assets/img/globe.svg" alt="Globe Icon">
         </button>
       </div>
@@ -147,19 +149,20 @@
           <mat-row *matRowDef="let row; columns: displayedColumns;" style="padding: 0 1em;"></mat-row>
         </mat-table>
 
-        <nav class="mx-auto d-flex">
-          <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)"></pagination>
+        <nav class="mx-auto d-flex m-3">
+          <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
+          </pagination>
         </nav>
 
       </div>
 
       <ng-template #showAnimation>
-        <!-- <div class="p-4">
+        <div class="p-4">
           <div
             style="background: rgba(216,216,216,0.29);border-radius: 8px;height: 50vh;width: 90%;margin: 0 auto;display: flex;align-items: center;justify-content: center;">
             Animation / Graphics
           </div>
-        </div> -->
+        </div>
       </ng-template>
 
     </creation-content-area>

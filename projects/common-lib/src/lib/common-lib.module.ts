@@ -71,6 +71,7 @@ import { TabsContentAreaComponent } from './layouts/tabs-content-area/tabs-conte
 import { GenericJsonEditorComponent } from './generics/generic-json-editor/generic-json-editor.component';
 import { GenericJsonEditorRowComponent } from './generics/generic-json-editor/generic-json-editor-row/generic-json-editor-row.component';
 import { SimplePopupComponent } from './simple-popup/simple-popup.component';
+import { TruncatePipe } from './pipes/truncate.pipe';
 import { DashboardComponent } from './screens/dashboard/dashboard.component';
 import { NgxChartDesignerModule } from 'ngx-org-chart/lib/ngx-chart-designer/ngx-chart-designer.module';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
@@ -137,6 +138,7 @@ import { DashbordDropdwonComponent } from './screens/dashbord-dropdwon/dashbord-
     GenericJsonEditorComponent,
     GenericJsonEditorRowComponent,
     SimplePopupComponent,
+    TruncatePipe,
     DashboardComponent,
     DashbordDropdwonComponent,
   ],
@@ -214,7 +216,6 @@ import { DashbordDropdwonComponent } from './screens/dashbord-dropdwon/dashbord-
     GenericJsonEditorRowComponent,
     SimplePopupComponent,
     DashboardComponent,
-    
   ],
   entryComponents: [
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,

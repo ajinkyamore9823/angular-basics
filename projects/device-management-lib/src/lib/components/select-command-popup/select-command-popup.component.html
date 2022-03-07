@@ -1,17 +1,18 @@
 <div
-  style="border-radius: 20px; background-color: #202E38; box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);padding: 10px 20px;color: #FFF;">
+  style="border-radius: 20px; background-color: #202E38; box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);padding: 2em 4em;color: #FFF;position: relative;">
   <div (click)="onCancleClicked();">
-    <img src="assets/img/delete.svg" alt="Cancle Icon" style="height: 25px;width: 25px;float: right;">
+    <img src="assets/img/delete.svg" alt="Cancle Icon"
+      style="height: 25px;width: 25px;position: absolute;top: 20px;right: 20px;">
   </div>
-  <div class="container px-5 mb-4 py-2">
-    <h2>Send command to Selected Device</h2>
-    <div>
+
+  <div class="container px-5 mb-4 py-2" style="margin: 1em">
+    <h2 class="mb-3">Send command to Selected Device</h2>
+    <div class="mb-3">
       <div style="font-size: 12px;">Select Command</div>
-      <app-dropdown style="display: block; width: 100%;" [options]="commandOptions" [key]="'command'"
+      <app-dropdown style="display: block; width: 100%;" [options]="commandOptions" [key]="'commandName'"
         (afterSelected)="afterSelectingDeviceType($event)"></app-dropdown>
     </div>
   </div>
-
 
   <div style="text-align: right;">
     <div style="display: inline-block;">
@@ -19,6 +20,5 @@
       <app-button style="margin-left: 10px;" (click)="onCreateClicked()">Save</app-button>
     </div>
   </div>
-
 
 </div>

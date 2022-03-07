@@ -32,12 +32,13 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { EditDeviceGroupScreenComponent } from './screens/device-group/edit-device-group-screen/edit-device-group-screen.component';
 import { ViewDeviceMonitorScreenComponent } from './screens/device-monitoring/view-device-monitor-screen/view-device-monitor-screen.component';
-import { DeviceMonCmdHistComponent } from './screens/device-monitoring/device-mon-cmd-hist/device-mon-cmd-hist.component';
-import { DeviceMonEventHistComponent } from './screens/device-monitoring/device-mon-event-hist/device-mon-event-hist.component';
+import { DeviceMonCmdHistComponent } from './screens/device-monitoring/tables/device-mon-cmd-hist/device-mon-cmd-hist.component';
+import { DeviceMonEventHistComponent } from './screens/device-monitoring/tables/device-mon-event-hist/device-mon-event-hist.component';
 import { SharedJsonEditorComponent } from './components/shared-json-editor/shared-json-editor.component';
 import { JsonRowComponent } from './components/shared-json-editor/json-row/json-row.component';
 import { SharedTableComponent } from './components/shared-table/shared-table.component';
 import { SelectCommandPopupComponent } from './components/select-command-popup/select-command-popup.component';
+import { ExecuteCommandPopupComponent } from './components/execute-command-popup/execute-command-popup.component';
 
 
 @NgModule({
@@ -58,7 +59,8 @@ import { SelectCommandPopupComponent } from './components/select-command-popup/s
      SharedJsonEditorComponent,
     JsonRowComponent,
     SharedTableComponent,
-    SelectCommandPopupComponent
+    SelectCommandPopupComponent,
+    ExecuteCommandPopupComponent
     ],
   imports: [
     NgxDatatableModule.forRoot({
