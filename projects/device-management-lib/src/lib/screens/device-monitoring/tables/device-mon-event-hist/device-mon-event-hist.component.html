@@ -4,43 +4,45 @@
     <!-- Position Column -->
     <ng-container matColumnDef="eventCode">
       <mat-header-cell *matHeaderCellDef style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px"> EVENT CODE </mat-header-cell>
-      <mat-cell *matCellDef="let element"> {{element.eventCode}} </mat-cell>
+      <mat-cell *matCellDef="let element" style="color: #DADDE0; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0px; line-height: 19px"> {{element.eventCode}} </mat-cell>
     </ng-container>
 
     <!-- Name Column -->
     <ng-container matColumnDef="reasonCode">
       <mat-header-cell *matHeaderCellDef style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px"> REASON CODE </mat-header-cell>
-      <mat-cell *matCellDef="let element"> {{element.reasonCode}} </mat-cell>
+      <mat-cell *matCellDef="let element" style="color: #DADDE0; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0px; line-height: 19px"> {{element.reasonCode}} </mat-cell>
     </ng-container>
 
     <!-- Weight Column -->
     <ng-container matColumnDef="hardwareId">
       <mat-header-cell *matHeaderCellDef style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px"> HARDWARE ID </mat-header-cell>
-      <mat-cell *matCellDef="let element"> {{element.hardwareId}} </mat-cell>
+      <mat-cell *matCellDef="let element" style="color: #DADDE0; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0px; line-height: 19px"> {{element.hardwareId}} </mat-cell>
     </ng-container>
 
     <!-- Symbol Column -->
     <ng-container matColumnDef="hardwarePosition">
       <mat-header-cell *matHeaderCellDef style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px"> HARDWARE POSITION </mat-header-cell>
-      <mat-cell *matCellDef="let element"> {{element.hardwarePosition}} </mat-cell>
+      <mat-cell *matCellDef="let element" style="color: #DADDE0; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0px; line-height: 19px"> {{element.hardwarePosition}} </mat-cell>
     </ng-container>
 
     <!-- Symbol Column -->
     <ng-container matColumnDef="dateTime">
       <mat-header-cell *matHeaderCellDef style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px"> DATE & TIME </mat-header-cell>
-      <mat-cell *matCellDef="let element"> {{element.dateTime}} </mat-cell>
+      <mat-cell *matCellDef="let element" style="color: #DADDE0; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0px; line-height: 19px"> {{element.dateTime}} </mat-cell>
     </ng-container>
 
     <!-- Symbol Column -->
     <ng-container matColumnDef="employeeId">
       <mat-header-cell *matHeaderCellDef style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px"> EMPLPOYEE ID </mat-header-cell>
-      <mat-cell *matCellDef="let element"> {{element.employeeId}} </mat-cell>
+      <mat-cell *matCellDef="let element" style="color: #DADDE0; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0px; line-height: 19px"> {{element.employeeId}} </mat-cell>
     </ng-container>
 
     <!-- Symbol Column -->
     <ng-container matColumnDef="message">
       <mat-header-cell *matHeaderCellDef style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px"> MESSAGE </mat-header-cell>
-      <mat-cell *matCellDef="let element"> <button title="{{element.message}}"> M </button> </mat-cell>
+      <mat-cell *matCellDef="let element" style="color: #DADDE0; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0px; line-height: 19px"> 
+        <span><img src="/assets/img/icon/Message Icon.svg" alt="{{element.message}}" title="{{element.message}}"></span>
+      </mat-cell>
     </ng-container>
 
     <mat-header-row *matHeaderRowDef="displayedColumns"

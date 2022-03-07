@@ -26,7 +26,7 @@ export class EditUserScreenComponent implements OnInit {
   selectedUser;
 
   contentOptions = {
-    createBtn: 'Edit User',
+    createBtn: 'Save',
     cancleBtn: 'Cancel',
     tab: ['Edit User'],
     onCreateClicked: this.updateUser.bind(this),

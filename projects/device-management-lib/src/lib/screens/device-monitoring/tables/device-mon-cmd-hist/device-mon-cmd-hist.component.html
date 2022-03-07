@@ -4,19 +4,19 @@
     <!-- Position Column -->
     <ng-container matColumnDef="commandName">
       <mat-header-cell *matHeaderCellDef style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px"> COMMAND NAME </mat-header-cell>
-      <mat-cell *matCellDef="let element"> {{element.commandName}} </mat-cell>
+      <mat-cell *matCellDef="let element" style="color: #DADDE0; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0px; line-height: 19px"> {{element.commandName}} </mat-cell>
     </ng-container>
 
     <!-- Name Column -->
     <ng-container matColumnDef="commandData">
       <mat-header-cell *matHeaderCellDef style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px"> COMMAND DATA </mat-header-cell>
-      <mat-cell *matCellDef="let element"> {{element.commandData}} </mat-cell>
+      <mat-cell *matCellDef="let element" style="color: #DADDE0; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0px; line-height: 19px"> {{element.commandData}} </mat-cell>
     </ng-container>
 
     <!-- Weight Column -->
     <ng-container matColumnDef="timeStamp">
       <mat-header-cell *matHeaderCellDef style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px"> TIMESTAMP </mat-header-cell>
-      <mat-cell *matCellDef="let element"> {{element.timeStamp}} </mat-cell>
+      <mat-cell *matCellDef="let element" style="color: #DADDE0; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0px; line-height: 19px"> {{element.timeStamp}} </mat-cell>
     </ng-container>
 
     <mat-header-row *matHeaderRowDef="displayedColumns"

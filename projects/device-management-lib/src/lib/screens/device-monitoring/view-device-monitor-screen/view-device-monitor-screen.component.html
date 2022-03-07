@@ -9,15 +9,15 @@
         border-radius: 8px; margin: 1em 0; flex-direction: column; padding: 0;">
         <div class="row" style="border-bottom: 1px solid #7B7B7B;margin: 0;">
           <div class="col-6 p-5" style="border-right: 1px solid #7B7B7B;">
-            <h5 class="mb-1" style="font-size: 14px; color: #BBBDC0;">Device Name</h5>
-            <h1 class="mb-0 f-16-FB" style="font-size: 30px;">{{selectedDeviceDetails?.title}}</h1>
+            <h5 class="mb-1 content-heading">Device Name</h5>
+            <h1 class="mb-0 f-16-FB content-heading-data">{{selectedDeviceDetails?.title}}</h1>
           </div>
           <div class="col-3 p-5" style="border-right: 1px solid #7B7B7B;">
             <div class="row-vc">
               <div style="margin-right: 10px;"><img src="assets/img/corg-icon.svg" alt="Corg Icon"></div>
               <div>
-                <h5 class="mb-1" style="font-size: 14px; color: #BBBDC0;">Device Status</h5>
-                <h3 class="mb-0">{{selectedDeviceDetails?.operationalStatus}}</h3>
+                <h5 class="mb-1" style="font-size: 14px; font-family: Roboto; color: #BBBDC0;">Device Status</h5>
+                <h3 class="mb-0 other-heading-data">{{selectedDeviceDetails?.operationalStatus}}</h3>
               </div>
             </div>
           </div>
@@ -25,8 +25,8 @@
             <div class="row-vc">
               <div style="margin-right: 10px;"><img src="assets/img/corg-icon.svg" alt="Corg Icon"></div>
               <div>
-                <h5 class="mb-1" style="font-size: 14px; color: #BBBDC0;">Fault Status</h5>
-                <h3 class="mb-0">{{selectedDeviceDetails?.faultStatus}}</h3>
+                <h5 class="mb-1 other-heading">Fault Status</h5>
+                <h3 class="mb-0 other-heading-data">{{selectedDeviceDetails?.faultStatus}}</h3>
               </div>
             </div>
           </div>
@@ -36,8 +36,8 @@
             <div class="row-vc">
               <div style="margin-right: 10px;"><img src="assets/img/corg-icon.svg" alt="Corg Icon"></div>
               <div>
-                <h5 class="mb-1" style="font-size: 14px; color: #BBBDC0;">Serial Number</h5>
-                <h3 class="mb-0">{{selectedDeviceDetails?.serialNo}}</h3>
+                <h5 class="mb-1 other-heading">Serial Number</h5>
+                <h3 class="mb-0 other-heading-data">{{selectedDeviceDetails?.serialNo}}</h3>
               </div>
             </div>
           </div>
@@ -45,8 +45,8 @@
             <div class="row-vc">
               <div style="margin-right: 10px;"><img src="assets/img/corg-icon.svg" alt="Corg Icon"></div>
               <div>
-                <h5 class="mb-1" style="font-size: 14px; color: #BBBDC0;">Logical ID</h5>
-                <h3 class="mb-0">{{selectedDeviceDetails?.logicalDeviceId}}</h3>
+                <h5 class="mb-1 other-heading">Logical ID</h5>
+                <h3 class="mb-0 other-heading-data">{{selectedDeviceDetails?.logicalDeviceId}}</h3>
               </div>
             </div>
           </div>
@@ -151,9 +151,9 @@
                 <div class="list-container">
                   <!-- Command Card -->
                   <div class="list-item" *ngFor="let device of filteredContents || commandList">
-                    <h5 class="mb-0">{{ device.subTitle }}</h5>
-                    <h2>{{ device.title }}</h2>
-                    <div class="row-sb">
+                    <h5 class="mb-0 list-heading">{{ device.subTitle }}</h5>
+                    <h2 class="listing-head-data">{{ device.title }}</h2>
+                    <div class="row-sb listing-timestamp">
                       <h6>{{ device.createdOn }}</h6>
                     </div>
                   </div>
