@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { DeviceTypeControllerService,} from 'api-lib';
+import { DeviceTypeControllerService, } from 'api-lib';
 import { COMPONENT_STATE } from '../../kpit-component/models/all.enum';
 import { IntercomService } from '../../services/intercom.service';
 import { LocalStorageService } from '../../services/local-storage.service';
 
-export var multi = [
+export let multi = [
   {
     name: 'Jan',
     series: [
@@ -213,18 +213,18 @@ export var multi = [
 
 ];
 
-var single = [
+const single = [
   {
-    "name": "U",
-    "value": 15478,
+    name: 'U',
+    value: 15478,
   },
   {
-    "name": "K",
-    "value": 46829
+    name: 'K',
+    value: 46829
   },
   {
-    "name": "L",
-    "value": 5087
+    name: 'L',
+    value: 5087
   }
 ];
 @Component({
@@ -236,61 +236,73 @@ var single = [
 
 export class DashboardComponent implements OnInit {
 
-  constructor( private deviceTypeController: DeviceTypeControllerService,private localStorageService: LocalStorageService,
-    private interCom:IntercomService  ) { 
-    
-  }
-  loggedinName:any;
-  totalDevice='';
+  constructor(
+    private deviceTypeController: DeviceTypeControllerService,
+    private localStorageService: LocalStorageService,
+    private interCom: IntercomService
+  ) {  }
+
+
+  loggedinName: any;
+  totalDevice = '';
   deviceTypeOptions: object[] = [];
   hardwareComponentsOptions: object[] = [];
   deviceType: any = false;
-  
-  
-  connectionValue='';
-  faultsValue='';
-  operationalValue='';
+
+  connectionValue = '';
+  faultsValue = '';
+  operationalValue = '';
   // element for pie graph
   single: any[];
   view: any[] = [1000, 200];
   colorScheme1 = {
-    domain: ['#76E9A1','#F67570'
-    ,'#FFD38B']
+    domain: ['#76E9A1', '#F67570', '#FFD38B']
   };
-   
-  //element for stacked graph
+
+  // element for stacked graph
   multi: any[];
   views: any[] = [450, 200];
 
   // options
-  showXAxis: boolean = true;
-  showYAxis: boolean = true;
-  gradient: boolean = false;
-  showLegend: boolean = true;
-  animations: boolean = true;
+  showXAxis = true;
+  showYAxis = true;
+  gradient = false;
+  showLegend = true;
+  animations = true;
   colorScheme2 = {
-    domain: ['#6672FB', '#F8B849','#E1E1E1'],
+    domain: ['#6672FB', '#F8B849', '#E1E1E1'],
   };
 
+  isAdmin = false;
+
   ngOnInit(): void {
- this.interCom.setSelectedModule('dashboard')
+    this.interCom.setSelectedModule('dashboard');
 
     if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
-      this.loggedinName  = JSON.parse(this.localStorageService.getItem('userData'));
-      console.log(this.loggedinName)
+      this.loggedinName = JSON.parse(this.localStorageService.getItem('userData'));
+      console.log(this.loggedinName);
+      if (this.loggedinName) {
+        if (this.loggedinName.userRoles && this.loggedinName.userRoles.length > 0) {
+          this.isAdmin = this.loggedinName.userRoles.includes('ROLE_ADMIN');
+        }
+      }
     }
     this.interCom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.HIDE);
-    this.totalDevice='67,394'
+    this.totalDevice = '67,394';
     this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;
     });
-    //data assigend to pie graph
-    Object.assign(this, { single });
-    this.faultsValue='46,829';
-    this.operationalValue='5,087';
-    this.connectionValue='15,478';
-    //data assigend to stacked graph 
-    Object.assign(this, { multi });
+    // data assigend to pie graph
+    Object.assign(this, {
+      single
+    });
+    this.faultsValue = '46,829';
+    this.operationalValue = '5,087';
+    this.connectionValue = '15,478';
+    // data assigend to stacked graph
+    Object.assign(this, {
+      multi
+    });
   }
   afterSelectingDeviceType(label) {
     this.deviceType = label;
@@ -300,9 +312,9 @@ export class DashboardComponent implements OnInit {
         this.hardwareComponentsOptions = d;
       });
   }
-  onSelect(event){
+  onSelect(event) {
 
   }
 
 
-}
+  }
