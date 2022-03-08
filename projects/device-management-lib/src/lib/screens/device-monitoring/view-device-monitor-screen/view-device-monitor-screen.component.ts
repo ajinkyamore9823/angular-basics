@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { CommandExecutionResourceService, CommandResourceService, DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService, ManifestVersionResourceService, PackageDataResourceService, PackageVersionResourceService } from 'api-lib';
+import { CommandExecutionResourceService, CommandResourceService, DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService, ManifestContentDTO, ManifestVersionResourceService, PackageDataResourceService, PackageVersionResourceService } from 'api-lib';
 import { IntercomService, Page, PaginationComponent } from 'common-lib';
 import { SearchService, WeatherService } from 'ng-azure-maps';
 import * as JSONEditor from 'jsoneditor';
@@ -134,7 +134,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     }
   ];
 
-  softwareTabs = ['Update', 'Configuration tables'];
+  softwareTabs = ['Update', 'Software Details'];
   activeSoftwareTab = 'Update';
   dataSoftwareContent = [];
 
@@ -239,7 +239,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       ];
     });
 
-    this.deviceController.getAllDeviceTwinReportedPropertiesUsingGET(device.deviceId).subscribe(reportedData => {
+    this.deviceController.getAllDeviceTwinReportedPropertiesUsingGET(5001).subscribe(reportedData => {
       this.nonUpdatedJson = reportedData[0].value;
 
     }, e => {
@@ -303,7 +303,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       // );
     }
     if (tab === this.statusTabs[2]) {
-      this.updatemgmtService.getAllCampaignUsingGET(this.selectedDevice.deviceId).subscribe(
+      this.updatemgmtService.getAllCampaignUsingGET(5001).subscribe(
         (data) => {
           console.log('DATA: ', data);
           const da = data.content.map(d => {
@@ -314,8 +314,14 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
               Update: d.statusHistory.map((z: any) => {
                 return { stepName: z['update_status'], status: 'COMPLETED', statusOn: z['status_on'] };
               }),
-              'Configuration tables': d.statusHistory.map(z => {
-                return { stepName: z['update_status'], status: 'COMPLETED', statusOn: z['status_on'] };
+              'Software Details': this.manifestResourceService.getAllContentVersionByManifestVersionIdUsingGET(1).subscribe(resp => {
+                let z: ManifestContentDTO | any;
+                z = resp.content;
+                console.log('s/w manifest details resp', z);
+                z.map((d: any) => {
+                  console.log('filename is ', d.fileName);
+                  return { stepName: d.fileName, status: 'COMPLETED', statusOn: d.fileName };
+                });
               })
             };
           });
@@ -333,34 +339,37 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       );
     }
     if (tab === this.statusTabs[3]) {
-      this.updatemgmtService.getAllCampaignUsingGET(this.selectedDevice.deviceId).subscribe(
-        (data) => {
-          console.log('DATA: ', data);
-          const da = data.content.map(d => {
-            return {
-              'CAMPAIGN NAME AND ID': `${d.campaignTitle} ${d.campaignId}`,
-              'UPDATE STATUS': `${d.status}`,
-              TIMESTAMP: d.expiryOn,
-              Update: d.statusHistory.map((z: any) => {
-                return { stepName: z['update_status'], status: 'COMPLETED', statusOn: z['status_on'] };
-              }),
-              'Configuration tables': d.statusHistory.map(z => {
-                return { stepName: z['update_status'], status: 'COMPLETED', statusOn: z['status_on'] };
-              })
-            };
-          });
-          console.log("DXS: ", da);
-          this.dataSoftwareContent = da;
-          this.dataSource = da;
-          this.PER_PAGE = data.size;
-          this.PAGES = data.totalPages;
-        },
-        (err) => {
-          this.dataSoftwareContent = [];
-          this.dataSource = [];
-          console.log('ERRL ', err);
-        }
-      );
+      this.dataSoftwareContent = [];
+      this.dataSource = [];
+
+      // this.updatemgmtService.getAllCampaignUsingGET(5001).subscribe(
+      //   (data) => {
+      //     console.log('DATA: ', data);
+      //     const da = data.content.map(d => {
+      //       return {
+      //         'CAMPAIGN NAME AND ID': `${d.campaignTitle} ${d.campaignId}`,
+      //         'UPDATE STATUS': `${d.status}`,
+      //         TIMESTAMP: d.expiryOn,
+      //         Update: d.statusHistory.map((z: any) => {
+      //           return { stepName: z['update_status'], status: 'COMPLETED', statusOn: z['status_on'] };
+      //         }),
+      //         'Configuration tables': d.statusHistory.map(z => {
+      //           return { stepName: z['update_status'], status: 'COMPLETED', statusOn: z['status_on'] };
+      //         })
+      //       };
+      //     });
+      //     console.log("DXS: ", da);
+      //     this.dataSoftwareContent = da;
+      //     this.dataSource = da;
+      //     this.PER_PAGE = data.size;
+      //     this.PAGES = data.totalPages;
+      //   },
+      //   (err) => {
+      //     this.dataSoftwareContent = [];
+      //     this.dataSource = [];
+      //     console.log('ERRL ', err);
+      //   }
+      // );
       // this.manifestResourceService.getContentVersionBySearchCriteriaUsingGET1("Bus_Validator", "SOFTWARE").subscribe(d => {
       //   console.log("CDATA: ", d);
       // })
@@ -516,24 +525,28 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   selectDeviceConfigurationTab(text: string) {
     this.activeDeviceConfSlide = text;
     if (text === this.deviceConfigurationTabs[0]){
-      // this.deviceController.getAllHardwareComponentsByDeviceIdUsingGET(this.selectedDevice.deviceId)
-      //   .subscribe((data: any) => {
-      //     console.log("DA: ", data);
-      //     this.softwareManifestDataSource = data.content;
-        // const l = [];
-        // data.forEach(d => {
-        //   const x = {
-        //     'HARDWARE MANIFEST FILENAME': "Loremipsum dolar",
-        //     'Hardware Id': d.hardwareId,
-        //     Version: d.version,
-        //     Serial: d.serial,
-        //     'Hardware Position': d.hardwarePosition,
-        //   };
-        //   l.push(x);
-        // });
+      //getContentVersionBySearchCriteria
+      //contentType=SOFTWARE&targetType=Bus_Validator
+      this.manifestResourceService.getContentVersionBySearchCriteriaUsingGET1('Bus_Validator', 'SOFTWARE')
+        .subscribe((data: any) => {
+          console.log("DA: ", data);
+          this.softwareManifestDataSource = data;
+        const l = [];
+        data.forEach(d => {
+          const x = {
+            'SOFTWARE MANIFEST FILENAME': d.fileName,
+            'VERSION NUMBER': d.version,
+            'DEVICE TYPE': d.version,
+            'REVISION NUMBER': d.version,
+          };
+          l.push(x);
+        });
+        this.softwareManifestDataSource = l;
+        console.log('Processed data ', this.softwareManifestDataSource);
+      });
     }
     if (text === this.deviceConfigurationTabs[1]){
-      this.deviceController.getAllHardwareComponentsByDeviceIdUsingGET(this.selectedDevice.deviceId)
+      this.deviceController.getAllHardwareComponentsByDeviceIdUsingGET(5001)
         .subscribe((data: any) => {
           console.log("DA: ", data);
           this.hardwareManifestDataSource = data.content.map(d => {
