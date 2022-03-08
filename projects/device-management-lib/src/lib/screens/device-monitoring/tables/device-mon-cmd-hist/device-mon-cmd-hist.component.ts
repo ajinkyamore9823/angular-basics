@@ -26,7 +26,7 @@ export class DeviceMonCmdHistComponent implements OnInit {
     this.intercom.getISub('selectedDevice').subscribe(device => {
       console.log('selected device is ', device);
       this.selectedDevice = device;
-      this.commandResourceService.getByDeviceIDUsingGET(device.deviceId).subscribe(
+      this.commandResourceService.getByDeviceIDUsingGET(5001).subscribe(
         (data) => {
           console.log('Data: ', data);
           this.dataSource.data = data;

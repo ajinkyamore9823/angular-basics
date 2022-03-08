@@ -30,7 +30,7 @@ export class DeviceMonEventHistComponent implements OnInit {
     this.intercom.getISub('selectedDevice').subscribe(device => {
       console.log('selected device is ', device);
       this.selectedDevice = device;
-      this.httpClient.post(EVENT_HIST_URL, { deviceId: device.deviceId }).subscribe(
+      this.httpClient.post(EVENT_HIST_URL, { deviceId: "BusValidator01" }).subscribe(
         (data: any) => {
           this.content = data.value;
           this.dataSource = new MatTableDataSource<any>(data.value);
