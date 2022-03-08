@@ -1,0 +1,27 @@
+<base-layout pageTitle="Software Management" breadcrumb="Software Management > Packages">
+    <div class="container-fluid p-5">
+        <creation-content-area [contentOptions]="contentOptions">
+            <div>
+                <mat-table [dataSource]="dataSource">
+
+                    <ng-container *ngFor="let c of displayedColumns" [matColumnDef]="c">
+                        <mat-header-cell *matHeaderCellDef
+                            style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                            {{c | uppercase}} </mat-header-cell>
+                        <mat-cell *matCellDef="let element"> {{element[c]}} </mat-cell>
+                    </ng-container>
+
+
+
+                    <mat-header-row *matHeaderRowDef="displayedColumns"
+                        style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;">
+                    </mat-header-row>
+                    <mat-row *matRowDef="let row; columns: displayedColumns;" style="padding: 0 1em;"></mat-row>
+                </mat-table>
+                <h3 *ngIf="dataSource.data.length === 0" class="p-1 px-5" style="align-content: center;">No records
+                    found</h3>
+            </div>
+
+        </creation-content-area>
+    </div>
+</base-layout>

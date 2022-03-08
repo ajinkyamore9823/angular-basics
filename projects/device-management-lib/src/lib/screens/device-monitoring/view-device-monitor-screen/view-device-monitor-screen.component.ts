@@ -178,7 +178,6 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
         ...this.listOptions,
         list: resp
       };
-
       this.selectSidebarItem(this.deviceMonitoringListData[0]);
       this.route.queryParams.subscribe(d => {
         const active = this.deviceMonitoringListData.find(a => a.deviceId == d.deviceId);
@@ -708,7 +707,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     const map2 = this.map;
 
     // Add a hover event to the symbol layer.
-    this.map.events.add('mouseover', symbolLayer, function(e: any) {
+    this.map.events.add('mouseover', symbolLayer, function (e: any) {
       // Make sure that the point exists.
       if (e.shapes && e.shapes.length > 0) {
         let content, coordinate;
@@ -729,7 +728,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       }
     });
 
-    this.map.events.add('mouseleave', symbolLayer, function() {
+    this.map.events.add('mouseleave', symbolLayer, function () {
       popup.close();
     });
     this.map.setCamera({

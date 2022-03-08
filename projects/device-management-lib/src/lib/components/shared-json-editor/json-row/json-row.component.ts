@@ -8,7 +8,7 @@ import { IntercomService } from 'common-lib';
   selector: 'lib-json-row',
   templateUrl: './json-row.component.html',
   styleUrls: ['./json-row.component.scss'],
- 
+
 })
 export class JsonRowComponent implements OnInit {
   @Input() jsonRow: any;
@@ -17,16 +17,16 @@ export class JsonRowComponent implements OnInit {
   constructor(private intercom: IntercomService) { }
 
   ngOnInit(): void {
-    console.log("jsonRow>>>>>>>",this.jsonObject)
+    console.log('jsonRow>>>>>>>', this.jsonObject);
   }
-  
+
   add() {
-    this.intercom.publish('JSON_EDITOR', this.jsonObject)
-    if (!this.jsonRow.children) { this.jsonRow.children = [] }
-    this.jsonRow.children.push({ key: null, value: null, newValue: null, editable: true, parentKey: this.jsonRow.parentKey })
+    this.intercom.publish('JSON_EDITOR', this.jsonObject);
+    if (!this.jsonRow.children) { this.jsonRow.children = []; }
+    this.jsonRow.children.push({ key: null, value: null, newValue: null, editable: true, parentKey: this.jsonRow.parentKey });
   }
   remove(key) {
-this.deleteRow.emit(key)
+this.deleteRow.emit(key);
   }
 
    }

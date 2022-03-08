@@ -30,6 +30,15 @@ const routes: Routes = [
           subTitle: 'Dashboard'
         },
       },
+
+      {
+        path: 'software-management',
+        loadChildren: () => import('../software-management/software-management.module').then(m => m.SoftwareManagementModule),
+        data: {
+          breadcrumb: 'Software Management',
+          subTitle: 'Software Management'
+        },
+      },
       {
         path: 'device-mgmt',
         loadChildren: () => import('../device-management/device-management.module').then(m => m.DeviceManagementModule),

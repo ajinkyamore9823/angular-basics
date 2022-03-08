@@ -312,6 +312,7 @@ export class DashboardComponent implements OnInit {
         this.hardwareComponentsOptions = d;
       });
   }
+
   onSelect(event) {
 
   }
