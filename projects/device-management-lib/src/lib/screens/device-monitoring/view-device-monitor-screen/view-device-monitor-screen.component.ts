@@ -9,6 +9,8 @@ import { SelectCommandPopupComponent } from '../../../components/select-command-
 import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
 import { UpdateResourceService } from 'api-lib';
+import { COMPONENT_STATE } from 'common-lib';
+
 declare let FullscreenControl;
 
 @Component({
@@ -159,6 +161,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.activeSlide = this.tabs[0];
     this.Breadcrumb = this.tabs[0];
     this.intercom.setSelectedModule('device-mgmt');

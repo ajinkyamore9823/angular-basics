@@ -10,6 +10,7 @@ import { IntercomService, PopupComponent } from 'common-lib';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { ExecuteCommandPopupComponent } from '../../../components/execute-command-popup/execute-command-popup.component';
+import { COMPONENT_STATE } from 'common-lib';
 
 
 declare let FullscreenControl;
@@ -280,7 +281,7 @@ export class ViewDeviceGroupComponent implements OnInit {
       this.loadMap();
     }, 500);
     this.intercom.setSelectedModule('device-mgmt');
-
+    this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.intercom.getISub('selectedDeviceGroup').subscribe(d => {
       this.selectedDeviceGroup = d;
     });

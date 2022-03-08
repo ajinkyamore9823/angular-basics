@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { DeviceTypeControllerService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
+import { COMPONENT_STATE } from 'common-lib';
 
 @Component({
   selector: 'lib-device-type-screen',
@@ -72,6 +73,7 @@ export class DeviceTypeScreenComponent implements OnInit {
 
   ngOnInit(): void {
     this.data = [];
+    this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.componentSelected = 'software-component';
     this.componentFileUploadMessage = 'Upload Software Components list';
     this.fileUploadMessage = 'Software components is not selected please upload Software components files';

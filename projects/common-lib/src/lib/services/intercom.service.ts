@@ -42,6 +42,7 @@ export class IntercomService {
 
   publish(key, val, queryParams?) {
     this.assertMap(key);
+    this.setPersist(key, val);
     if (key === 'toaster' || (btoa(JSON.stringify(val)) !== btoa(JSON.stringify(this.model[key])))) {
 
       this.intercom.get(key).next(val);
@@ -104,6 +105,7 @@ export class IntercomService {
   get onLogout(): any {
     return this.getISub('LOGOUT');
   }
+
   setSelectedUser(user) {
     this.publish('selectedUser', user, { userId: user.userId });
   }
@@ -120,6 +122,7 @@ export class IntercomService {
     this.assertMap(key);
     return this.intercom.get(key);
   }
+
   showToaster(title, description, type, progressPercent?) {
     this.publish('toaster', { title, description, type, progressPercent }, null);
   }
@@ -150,6 +153,14 @@ export class IntercomService {
   persistState() {
     console.log('persist state', this.componentState);
     this.localStorage.setItem('componentState', JSON.stringify(this.componentState));
+  }
+
+  setPersist(key, val) {
+    this.localStorage.setItem(key, val);
+  }
+
+  getPersist(key) {
+    return this.localStorage.getItem(key);
   }
 
   retainState() {

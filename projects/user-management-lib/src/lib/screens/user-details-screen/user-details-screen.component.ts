@@ -47,7 +47,7 @@ export class UserDetailsScreenComponent implements OnInit {
   onEditClicked() {
     if (this.selectedUser) {
       this.router.navigateByUrl(`/screens/user-mgmt/edit-user?userId=${this.selectedUser.userId}`);
-    };
+    }
   }
 
   afterTabSelected(label) {
@@ -95,17 +95,16 @@ export class UserDetailsScreenComponent implements OnInit {
   }
 
   selectSidebarItem(user) {
-    console.log(user)
+    console.log(user);
     if (user.userId) {
       this.userService.getUserDetailsByIdUsingGET(user.userId).subscribe((userDetails: any) => {
         this.intercom.selectedUser.next(userDetails);
-        this.selectedUser = userDetails
-      this.intercom.publish('selectedUser',userDetails)
-
+        this.selectedUser = userDetails;
+        this.intercom.publish('selectedUser', userDetails);
         this.router.navigateByUrl(`/screens/user-mgmt/user-details/${this.selectedCustomer.customerId}?userId=${this.selectedUser.userId}`);
       });
     } else {
-      this.intercom.publish('selectedUser',user)
+      this.intercom.publish('selectedUser', user);
       this.intercom.selectedUser.next(user);
     }
   }
@@ -113,19 +112,17 @@ export class UserDetailsScreenComponent implements OnInit {
 
   ngOnInit(): void {
     this.activeSlide = this.mainContentOptions.tabs[0];
-
     this.intercom.getISub('selectedCustomer').subscribe((d) => {
-      console.log("selectedCustomer requesting new d.customerId", d)
+      console.log('selectedCustomer requesting new d.customerId', d);
       if (d) {
-        this.selectedCustomer = d
-        this.updateList(d)
+        this.selectedCustomer = d;
+        this.updateList(d);
       }
     });
     this.intercom.selectedUser.subscribe(u => {
-      this.selectedUser = u
+      this.selectedUser = u;
     });
     this.intercom.setSelectedModule('user-mgmt');
-
     this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
       const customerId = +params.get('customerId');
       this.intercom.publish('routeParams', params);
@@ -137,7 +134,6 @@ export class UserDetailsScreenComponent implements OnInit {
         this.updateList(d);
       });
     });
-
     this.intercom.getISub('updateUserList').subscribe((d) => { this.updateList(d); });
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
   }

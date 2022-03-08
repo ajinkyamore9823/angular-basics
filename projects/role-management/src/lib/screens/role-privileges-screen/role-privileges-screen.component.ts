@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { RoleGroupAuthoritiesDTO, UserResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
+import { COMPONENT_STATE } from 'common-lib';
 
 
 @Component({
@@ -39,6 +40,7 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy {
 
 
   ngOnInit(): void {
+    this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.activeTab = this.mainContentOptions.tabs[0];
     this.intercom.setSelectedModule('role-mgmt');
     const prevRoleSelected = this.intercom.selectedRole.getValue();
