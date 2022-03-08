@@ -1,10 +1,12 @@
-<mat-table #table id="parentTable" [dataSource]="dataSource" style="margin: 2em 0;max-height: 500px;"
-  multiTemplateDataRows>
+<mat-table #table id="parentTable" [dataSource]="dataSource" style="max-height: 500px;" multiTemplateDataRows>
 
   <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
     <div *ngIf="column != '#';else showE">
-      <mat-header-cell *matHeaderCellDef style="color: #FFFFFF;font-family: 'Futura Medium';font-size: 12px;letter-spacing: 0.42px;line-height: 15px;">{{ column }} </mat-header-cell>
-      <mat-cell *matCellDef="let element" style="font-size: 16px; color: #DADDE0; font-family: 'Roboto';" > {{element[column]}} </mat-cell>
+      <mat-header-cell *matHeaderCellDef
+        style="color: #FFFFFF;font-family: 'Futura Medium';font-size: 12px;letter-spacing: 0.42px;line-height: 15px;">
+        {{ column }} </mat-header-cell>
+      <mat-cell *matCellDef="let element" style="font-size: 16px; color: #DADDE0; font-family: 'Roboto';">
+        {{element[column]}} </mat-cell>
     </div>
     <ng-template #showE>
       <mat-header-cell *matHeaderCellDef></mat-header-cell>
@@ -22,9 +24,9 @@
   <ng-container matColumnDef="expandedDetail">
     <mat-cell *matCellDef="let element" [style.display]="element == expandedElement ? 'flex' : 'none'"
       [attr.colspan]="displayedColumns.length" style="flex: 0 0 100%;width: 100%;padding: 0;">
-      <div style="width: 100%; background: rgba(0,169,255,0.06); margin: 1em 2em; border-radius: 8px;" class="example-element-detail" 
-        [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'">
-        <div class="inner-table mat-elevation-z8" *ngIf="element == expandedElement">
+      <div style="width: 100%; background: rgba(0,169,255,0.06); margin: 1em 0em; border-radius: 8px;"
+        class="example-element-detail" [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'">
+        <div class="inner-table" *ngIf="element == expandedElement">
 
           <!-- 2nd row -->
           <div style="display: flex;padding: 3%;justify-content: left; ">
@@ -35,16 +37,15 @@
 
           <!-- 3rd row -->
           <div class="privilages-options" style="max-height: 50vh;overflow-y: auto;overflow-x: hidden;">
-            <div class="row" *ngFor="let one of expandedElement[activeTab]"
-              style="display: flex; margin-top: 2%; margin-bottom: 2%;">
-              <div class="col-md-2">
-                <img style="float: right;"
-                  [src]="one.status === 'COMPLETE' ? 'assets/img/Permission Icon.png' :'assets/img/icon/checkprocess.svg' ">
+            <div class="p-3"></div>
+            <div class="row-vc mb-4 px-4" *ngFor="let one of expandedElement[activeTab]">
+              <div class="px-4">
+                <img [src]='"assets/img/check-grey-icon.svg"'>
               </div>
-              <div class="col-md-10"
-                style="font-family: 'Roboto Bold'; font-size: 16px; font-weight: 500;margin-bottom: 0.5%;">
+              <div style="font-family: 'Roboto Bold'; font-size: 16px; font-weight: 500;margin-bottom: 0.5%;">
                 {{one.stepName }}
-                <div style="font-family: Roboto; font-size: 14px;margin-top: 1%;">{{ one.description }}
+                <div style="font-family: Roboto; font-size: 14px;margin-top: 1%;">
+                  {{ one.description }}
                 </div>
               </div>
             </div>

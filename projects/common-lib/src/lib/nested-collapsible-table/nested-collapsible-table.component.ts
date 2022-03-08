@@ -1,9 +1,11 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import {
   Component,
+  EventEmitter,
   Input,
   OnChanges,
   OnInit,
+  Output,
   SimpleChanges,
   ViewChildren
 } from '@angular/core';
@@ -31,18 +33,18 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
   @ViewChildren('innerTables') innerTables: any;
   @Input() dataSource: any;
   @Input() forSoftware = true;
-
+  @Output() rowClicked = new EventEmitter<any>();
 
   public displayedColumns = ['Software components file name', 'Version No.', 'Collection Name', 'Device Type', '#'];
   public innerDisplayedColumns = ['Component File Name', 'Version No.', 'Activation Time'];
   public expandedElement: any;
 
   toggleRow(element: any) {
-    console.log(element);
     if (this.forSoftware) {
       element.submanifest && (element.submanifest as any).length ? (this.expandedElement = this.expandedElement === element ? null : element) : null;
     }
-    element && (element as any).length ? (this.expandedElement = this.expandedElement === element ? null : element) : null;
+    element.children && (element.children as any).length ? (this.expandedElement = this.expandedElement === element ? null : element) : null;
+    this.rowClicked.emit(element);
   }
 
   constructor() { }
@@ -104,7 +106,8 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
       labels.splice(labels.indexOf('children'), 1);
       this.displayedColumns = [...labels, '#'];
       console.log(this.displayedColumns);
-      this.innerDisplayedColumns = Object.keys(data[0].children);
+      this.innerDisplayedColumns = Object.keys(data[0].children[0]);
+      console.log('INNER: ', this.innerDisplayedColumns);
     } else {
       this.displayedColumns = labels;
     }

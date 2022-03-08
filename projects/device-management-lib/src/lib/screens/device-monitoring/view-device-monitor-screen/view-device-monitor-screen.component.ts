@@ -22,17 +22,10 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   constructor(
     private dialog: MatDialog,
-    private deviceTypeController: DeviceTypeControllerService,
     private intercom: IntercomService,
-    private searchService: SearchService,
     private manifestResourceService: ManifestVersionResourceService,
-    private weatherService: WeatherService,
     private deviceController: DeviceControllerService,
-    private updatemgmtService: UpdateResourceService,
-    private deviceGroupControllerService: DeviceGroupControllerService,
-    private route: ActivatedRoute,
-    private commandExecutionService: CommandExecutionResourceService,
-    private commandResourceService: CommandResourceService,
+    private updatemgmtService: UpdateResourceService
   ) {
     this.updateDeviceList('');
   }
@@ -42,7 +35,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   mapCenter: any;
   theme: any;
   isLoading = false;
-  page = new Page();
+
   rows = [];
   lng: any = [];
   lat: any = [];
@@ -155,6 +148,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   refreshContent() {
     this.selectSidebarItem(this.selectedDevice);
+    this.activeSlide = this.tabs[0];
+    this.Breadcrumb = this.tabs[0];
   }
 
   ngOnInit(): void {
@@ -514,12 +509,13 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     });
   }
 
+  softwareRowClicked(row) {
+    console.log("Row: ", row);
+  }
 
   selectDeviceConfigurationTab(text: string) {
     this.activeDeviceConfSlide = text;
     if (text === this.deviceConfigurationTabs[0]){
-      //getContentVersionBySearchCriteria
-      //contentType=SOFTWARE&targetType=Bus_Validator
       this.manifestResourceService.getContentVersionBySearchCriteriaUsingGET1('Bus_Validator', 'SOFTWARE')
         .subscribe((data: any) => {
           console.log("DA: ", data);
@@ -531,6 +527,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
             'VERSION NUMBER': d.version,
             'DEVICE TYPE': d.version,
             'REVISION NUMBER': d.version,
+            children: [
+              { "COMPONENT FILE NAME": 23 , "VERSION NO.": 34 },
+              { "COMPONENT FILE NAME": 123 , "VERSION NO.": 312 },
+              { "COMPONENT FILE NAME": 223 , "VERSION NO.": 314 },
+            ]
           };
           l.push(x);
         });
@@ -541,7 +542,6 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     if (text === this.deviceConfigurationTabs[1]){
       this.deviceController.getAllHardwareComponentsByDeviceIdUsingGET(this.selectedDevice.deviceId)
         .subscribe((data: any) => {
-          console.log("DA: ", data);
           this.hardwareManifestDataSource = data.content.map(d => {
             return {
               'HARDWARE MANIFEST FILENAME': d.description,

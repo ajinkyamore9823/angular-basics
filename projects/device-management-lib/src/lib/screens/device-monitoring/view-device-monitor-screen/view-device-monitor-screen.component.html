@@ -119,9 +119,9 @@
         <ng-template #notSelected>
           <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px;margin: 2em 0; padding: 0;">
             <div class="p-3"
-              style="display: flex; flex-direction: row; align-items: center; justify-content: space-between; margin: 0; background: #252F38; box-shadow: 0 4px 8px rgb(0 0 0 / 20%); z-index: 1000;">
+              style="display: flex; flex-direction: row; align-items: center; justify-content: space-between; margin: 0; background: #252F38; border-bottom: 2px solid #15191C; z-index: 1000;">
 
-              <div class="search-bar-container">
+              <div class="search-bar-container" style="width: 35%;">
                 <div class="search-filter">
                   <div class="search-input">
                     <div class="search-wrapper">
@@ -185,7 +185,7 @@
           </div>
           <div class="p-2" style=" overflow: auto;">
             <ng-container *ngIf="activeDeviceConfSlide == 'Software Manifest'">
-              <app-nested-collapsible-table [dataSource]="softwareManifestDataSource" [forSoftware]='false'>
+              <app-nested-collapsible-table [dataSource]="softwareManifestDataSource" (rowClicked)="softwareRowClicked($event)" [forSoftware]='false'>
               </app-nested-collapsible-table>
             </ng-container>
             <ng-container *ngIf="activeDeviceConfSlide == 'Hardware Components'">

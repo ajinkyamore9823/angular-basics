@@ -49,7 +49,7 @@ export class SharedTableComponent implements OnInit {
       { stepName: 'Package Updated', status: 'COMMPLETED' },
       { stepName: 'Manifest updated', status: 'COMMPLETED' }
     ]
-  }
+  };
 
   toggleRow(element: any) {
     this.expandedElement = this.expandedElement === element ? null : element;
@@ -65,6 +65,7 @@ export class SharedTableComponent implements OnInit {
   }
 
   selectedTab(tab) {
+    console.log('Tab: ', tab);
     this.activeTab = tab;
   }
 

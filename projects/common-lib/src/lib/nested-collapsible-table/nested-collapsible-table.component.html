@@ -20,12 +20,12 @@
   </ng-container>
 
   <ng-container matColumnDef="expandedDetail">
-    <mat-cell *matCellDef="let element" [attr.colspan]="displayedColumns.length"
+    <mat-cell *matCellDef="let element" [attr.colspan]="displayedColumns?.length"
       style="flex: 0 0 100%;width: 100%;padding: 0;display: flex;">
-      <div style="width: 100%;" class="example-element-detail" *ngIf="element.children.length"
+      <div style="width: 100%;" class="example-element-detail" *ngIf="element?.submanifest?.length"
         [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'">
         <div class="inner-table mat-elevation-z8" *ngIf="expandedElement">
-          <mat-table #innerTables [dataSource]="element.children">
+          <mat-table #innerTables [dataSource]="element?.submanifest">
             <ng-container matColumnDef="{{innerColumn}}" *ngFor="let innerColumn of innerDisplayedColumns">
               <mat-header-cell *matHeaderCellDef mat-sort-header> {{innerColumn}} </mat-header-cell>
               <mat-cell *matCellDef="let element"> {{element[innerColumn]}} </mat-cell>
@@ -73,9 +73,9 @@
       </ng-template>
     </ng-container>
     <ng-container matColumnDef="expandedDetail">
-      <mat-cell *matCellDef="let element" [attr.colspan]="displayedColumns.length"
+      <mat-cell *matCellDef="let element" [attr.colspan]="displayedColumns?.length"
         style="flex: 0 0 100%;width: 100%;padding: 0;display: flex;">
-        <div style="width: 100%;" class="example-element-detail" *ngIf="element.children.length"
+        <div style="width: 100%;" class="example-element-detail" *ngIf="element?.children?.length"
           [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'">
           <div class="inner-table mat-elevation-z8" *ngIf="expandedElement">
             <mat-table #innerTables [dataSource]="element.children">
