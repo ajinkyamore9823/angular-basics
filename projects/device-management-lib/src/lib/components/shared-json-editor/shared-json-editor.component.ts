@@ -1,17 +1,23 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, ViewChild, ViewChildren, QueryList, ChangeDetectorRef } from '@angular/core';
 
 @Component({
   selector: 'lib-shared-json-editor',
   templateUrl: './shared-json-editor.component.html',
-  styleUrls: ['./shared-json-editor.component.css']
+  styleUrls: ['./shared-json-editor.component.scss'],
 })
 export class SharedJsonEditorComponent implements OnInit, OnChanges {
   @Input() jsonObject: any;
   @Output() onSaved: EventEmitter<any> = new EventEmitter()
   treeObject = []
-  constructor() { }
+  searchModel: string;
+
+
+
+
+  constructor(private cd: ChangeDetectorRef) { }
 
   ngOnInit(): void {
+
   }
   ngOnChanges(): void {
     this.produceJSONEditorFormat()
@@ -87,4 +93,17 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
       }
     }
   }
+updateDeviceList(event){
+
+}
+
+deleteRow(key){
+  const index = this.treeObject.findIndex(item => item.key === key);
+  this.treeObject.splice (index,1);
+      this.restoreInObject(this.treeObject, {})
+    this.onSaved.emit(this.jsonObject)
+  console.log("delete key event ",key,index,this.treeObject);
+  
+}
+  
 }
