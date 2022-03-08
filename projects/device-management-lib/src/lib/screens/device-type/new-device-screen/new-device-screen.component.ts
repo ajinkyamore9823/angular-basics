@@ -82,7 +82,6 @@ export class NewDeviceScreenComponent implements OnInit {
       deviceType: new FormControl(null,
         [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
     });
-    this.intercom.setBreadcrumb('Device Type Management > New Device Type');
     this.intercom.setSelectedModule('device-mgmt');
   }
 

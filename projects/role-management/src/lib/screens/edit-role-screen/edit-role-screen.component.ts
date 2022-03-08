@@ -107,7 +107,6 @@ export class EditRoleScreenComponent implements OnInit {
       this.allRolesPrivilages = masterRoles;
       this.rolesPrivilages = this.allRolesPrivilages;
 
-      this.intercom.setBreadcrumb('Roles Management > Edit Privileges');
       this.intercom.setSelectedModule('roles');
       this.processOnData(this.allRolesPrivilages.authorityGroups);
 

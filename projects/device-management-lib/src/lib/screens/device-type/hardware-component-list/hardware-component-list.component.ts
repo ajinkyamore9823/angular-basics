@@ -44,9 +44,7 @@ export class HardwareComponentListComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.intercom.selectedDevice.subscribe(d => {
-      this.selectedDevice = d
-    })
+    this.selectedDevice = this.intercom.getPersist('selectedDevice');
     if (!this.selectedDevice.deviceTypeId) {
       this.router.navigate(['/screens/device-mgmt/device-type']);
     } else {

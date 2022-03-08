@@ -85,7 +85,7 @@ export class HeaderComponent implements OnInit {
   changeCustomer(customerId) {
     this.userResourceService.getCustomersByIdUsingGET(customerId).subscribe((d) => {
       console.log(d);
-      this.intercom.setSelectedCustomer(d);
+      this.intercom.setPersist('selectedCustomer', d)
       this.router.navigateByUrl(`/screens/user-mgmt/user-details/${d.customerId}`);
     });
 

@@ -50,11 +50,11 @@ export class DeviceTypeScreenComponent implements OnInit {
     if (device.deviceTypeId) {
       this.deviceTypeController.getDeviceTypeByIdUsingGET(device.deviceTypeId)
         .subscribe((resp) => {
-          this.intercom.selectedDevice.next(resp);
+          this.intercom.setPersist('selectedDevice', resp);
           this.selectedDevice = resp;
         });
     } else {
-      this.intercom.selectedDevice.next(device);
+      this.intercom.setPersist('selectedDevice', device);
     }
   }
 
@@ -77,16 +77,16 @@ export class DeviceTypeScreenComponent implements OnInit {
     this.componentSelected = 'software-component';
     this.componentFileUploadMessage = 'Upload Software Components list';
     this.fileUploadMessage = 'Software components is not selected please upload Software components files';
-    this.intercom.selectedDevice.subscribe(d => {
-      console.log('Called: ', d);
-      this.selectedDevice = d;
-      this.data = [];
-      this.setUpSoftwareComponents();
-    });
+    this.selectedDevice = this.intercom.getPersist('selectedDevice')
+    // this.intercom.selectedDevice.subscribe(d => {
+    this.data = [];
+    this.setUpSoftwareComponents();
+    // });
     this.deviceTypeController.getDeviceTypesUsingGET().subscribe((resp: any) => {
       this.listOptions = { ...this.listOptions, list: resp.content };
       this.deviceTypeListData = resp.content;
-      this.intercom.selectedDevice.next(resp.content[0]);
+      this.intercom.setPersist('selectedDevice', resp.content[0])
+      // this.intercom.selectedDevice.next(resp.content[0]);
     });
     this.intercom.setSelectedModule('device-mgmt');
   }

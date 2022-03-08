@@ -237,7 +237,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       ];
     });
 
-    this.deviceController.getAllDeviceTwinReportedPropertiesUsingGET(5001).subscribe(reportedData => {
+    this.deviceController.getAllDeviceTwinReportedPropertiesUsingGET(this.selectedDevice.deviceId).subscribe(reportedData => {
       this.nonUpdatedJson = reportedData[0].value;
 
     }, e => {
@@ -300,7 +300,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       // );
     }
     if (tab === this.statusTabs[2]) {
-      this.updatemgmtService.getAllCampaignUsingGET(5001).subscribe(
+      this.updatemgmtService.getAllCampaignUsingGET(this.selectedDevice.deviceId).subscribe(
         (data) => {
           console.log('DATA: ', data);
           const da = data.content.map(d => {
@@ -539,7 +539,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       });
     }
     if (text === this.deviceConfigurationTabs[1]){
-      this.deviceController.getAllHardwareComponentsByDeviceIdUsingGET(5001)
+      this.deviceController.getAllHardwareComponentsByDeviceIdUsingGET(this.selectedDevice.deviceId)
         .subscribe((data: any) => {
           console.log("DA: ", data);
           this.hardwareManifestDataSource = data.content.map(d => {

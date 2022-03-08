@@ -16,7 +16,7 @@ export class BaseLayoutComponent implements OnInit {
     this.route
       .data
       .subscribe(v => {
-        this.intercom.setBreadcrumb(v.breadcrumb); console.log(v)
+        // this.intercom.setBreadcrumb(v.breadcrumb); console.log(v)
       });
     this.intercom.getISub('breadcrumb').subscribe((v) => {
       console.log(v)
