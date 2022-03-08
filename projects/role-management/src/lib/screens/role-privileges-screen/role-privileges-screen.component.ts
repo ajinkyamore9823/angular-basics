@@ -10,21 +10,19 @@ import { COMPONENT_STATE } from 'common-lib';
   templateUrl: './role-privileges-screen.component.html',
   styleUrls: ['./role-privileges-screen.component.scss']
 })
-export class RolePrivilegesScreenComponent implements OnInit, OnDestroy {
+export class RolePrivilegesScreenComponent implements OnInit {
   tabs = [];
   roleInfo: any;
-  roleName: string;
   selectedRole: any;
   privileges: any;
   rolesList;
-  sl;
   activeTab;
 
   listOptions = {
     sortKeys: ['name'],
     sortLabels: ['Role'],
     list: [{}],
-    onSelectItem: this.onSelecttTem.bind(this)
+    onSelectItem: this.onSelectItem.bind(this)
   };
 
   mainContentOptions = {
@@ -40,30 +38,40 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy {
 
 
   ngOnInit(): void {
+    this.selectedRole = this.intercom.getPersist('selectedRole');
+    console.log('ROLE: ', this.selectedRole);
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.activeTab = this.mainContentOptions.tabs[0];
     this.intercom.setSelectedModule('role-mgmt');
-    const prevRoleSelected = this.intercom.selectedRole.getValue();
-    this.sl = this.intercom.selectedRole.subscribe(selected => {
-      this.selectedRole = selected;
-      this.roleName = this.selectedRole.name;
-      console.log('Role: ', selected);
-      if (this.roleName) {
-        this.userService.authorityGroupsByRoleUsingGET(this.roleName).subscribe((userAuthorityGroups) => {
-          this.roleInfo = userAuthorityGroups;
-          this.privileges = this.roleInfo.authorities[0]?.authorities;
-          this.processOnTabs(this.roleInfo.authorities);
-        });
-      }
-    });
+
+    // Roles Sidebar Data
     this.userService.getAllRolesUsingGET().subscribe((roles) => { // Fetching All Rows for Sidebar
       this.listOptions = { ...this.listOptions, list: roles };
       this.rolesList = roles;
+
+      if (!this.selectedRole.name) {
+        console.log('No Selected Role', this.selectedRole, this.intercom.getPersist('selectedRole'));
+        this.selectedRole = this.rolesList[0];
+        this.intercom.setPersist('selectedRole', this.rolesList[0]);
+      }
+
+      // Will Render the main content
+      if (this.selectedRole.name) {
+        this.updateContent(this.selectedRole.name);
+      }
+
+      // Selecting Role From Sidebar
+      this.onSelectItem(this.selectedRole);
+
     });
-    if (prevRoleSelected.name) {
-      console.log("PREV: ",prevRoleSelected);
-      this.onSelecttTem(prevRoleSelected);
-    }
+  }
+
+  updateContent(name) {
+    this.userService.authorityGroupsByRoleUsingGET(name).subscribe((userAuthorityGroups) => {
+      this.roleInfo = userAuthorityGroups;
+      this.privileges = this.roleInfo.authorities[0]?.authorities;
+      this.processOnTabs(this.roleInfo.authorities);
+    });
   }
 
   onCreateClicked() {
@@ -78,8 +86,12 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy {
     this.activeTab = label;
   }
 
-  onSelecttTem(item) {
-    this.intercom.selectedRole.next(item);
+  onSelectItem(item) {
+    this.intercom.setPersist('selectedRole', item);
+    this.selectedRole = item;
+    if (this.selectedRole.name) {
+      this.updateContent(this.selectedRole.name);
+    }
   }
 
   processOnTabs(authoritiesList: any) {
@@ -96,13 +108,7 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy {
           this.privileges = x.authorities;
         }
       });
-    } catch (error) {
-
-    }
-  }
-
-  ngOnDestroy(){
-    this.sl.unsubscribe()
+    } catch (error) { }
   }
 
 }

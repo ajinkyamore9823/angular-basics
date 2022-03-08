@@ -84,18 +84,8 @@ export class HeaderComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // this.userResourceService.getCustomersByIdUsingGET(this.authService.userDTO.id).doLogout();
-    //   console.log(c);
-    //   this.allCustomers = c.content;
-    //   this.router.navigateByUrl(`/screens/user-mgmt/user-details/${this.selectedCustomer.customerId}`);
-    //   this.intercom.publish('allCustomers', this.allCustomers);
-    // });
-    this.intercom.getISub('selectedCustomer').subscribe((customer) => {
-      if (customer) {
-        this.selectedCustomerId = customer.customerId;
-        this.selectedCustomer = customer;
-      }
-    });
+    this.selectedCustomer = this.intercom.getPersist('selectedCustomer')
+    this.selectedCustomerId = this.selectedCustomer.customerId;
   }
 
   toggle() {
@@ -119,9 +109,8 @@ export class HeaderComponent implements OnInit {
 
   changeCustomer(customerId) {
     this.userResourceService.getCustomersByIdUsingGET(customerId).subscribe((d) => {
-      console.log(d);
-      this.intercom.setSelectedCustomer(d);
-      this.router.navigateByUrl(`/screens/user-mgmt/user-details/${d.customerId}`);
+      this.intercom.setPersist('selectedCustomer', d);
+      this.router.navigateByUrl(`/screens/user-mgmt/user-details`);
     });
   }
 

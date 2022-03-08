@@ -41,7 +41,6 @@ export class CustomerSelectionScreenComponent implements OnInit, AfterViewInit {
     this.interCom.setSelectedModule('user-mgmt');
     this.interCom.setComponentState('user-mgmt-lib-sidebar', COMPONENT_STATE.HIDE);
     this.interCom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.HIDE);
-    this.interCom.setBreadcrumb('');
     if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
       this.loggedUser = JSON.parse(this.localStorageService.getItem('userData'));
     }
@@ -99,8 +98,8 @@ export class CustomerSelectionScreenComponent implements OnInit, AfterViewInit {
 
   selectCustomer(customer: any) {
     this.userResourceService.getCustomersByIdUsingGET(customer.customerId).subscribe((d) => {
-      this.interCom.selectionCustomer = d;
-      this.router.navigateByUrl(`/screens/user-mgmt/user-details/${customer.customerId}`,);
+      this.interCom.setPersist('selectedCustomer', customer);
+      this.router.navigateByUrl(`/screens/user-mgmt/user-details`);
       this.interCom.setComponentState('user-mgmt-lib-sidebar', COMPONENT_STATE.SHOW);
     });
 

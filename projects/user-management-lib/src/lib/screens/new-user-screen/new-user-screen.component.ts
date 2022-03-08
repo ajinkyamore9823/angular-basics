@@ -113,8 +113,8 @@ export class NewUserScreenComponent implements OnInit {
       selectedCustomers: new FormControl(null, [Validators.required]),
       tenantId: new FormControl(4)
     });
-    if (!this.intercom.selectedCustomer) {
-      this.router.navigateByUrl('/screens/user-mgmt/customer-selection');
+    if (!this.intercom.getPersist('selectedCustomer')) {
+      // this.router.navigateByUrl('/screens/user-mgmt/customer-selection');
     }
     this.userResourceService.rolesWithAuthorityGroupsUsingGET().subscribe(roles => {
       this.roles = roles;

@@ -63,7 +63,7 @@ export class EditUserScreenComponent implements OnInit {
       this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
         const userId = +params.get('userId');
         if (userId === 0) {
-          this.router.navigateByUrl('/screens/user-mgmt/customer-selection');
+          // this.router.navigateByUrl('/screens/user-mgmt/customer-selection');
         } else {
 
           this.userResourceService.getUserDetailsByIdUsingGET(userId).subscribe((userDetails: any) => {

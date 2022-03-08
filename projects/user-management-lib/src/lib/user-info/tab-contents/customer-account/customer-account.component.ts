@@ -9,23 +9,22 @@ import { Utility } from '../../../utility';
 })
 export class CustomerAccountComponent implements OnInit {
   customers: any;
+  selectedUser: any;
+
   constructor(private userResourceService: UserResourceService, private intercom: IntercomService) { }
 
   ngOnInit(): void {
-    this.intercom.getISub('selectedUser').subscribe((user) => {
-      if (user && user.userId)
-        this.userResourceService.getSpecificDetailsForCustomerUsingGET(user.userId).subscribe(d => {
-          // console.log('Cust Acc obj', d);
-          this.customers = d
-          this.customers.content.map((cust) => {
-            if (!cust.imageUrl) {
-              cust.imageUrl = Utility.getCustomerProfileLetters(cust.name);
-            }
-          });
-          console.log("customers", this.customers);
+    this.selectedUser = this.intercom.getPersist('selectedUser');
+    if (this.selectedUser && this.selectedUser.userId) {
+      this.userResourceService.getSpecificDetailsForCustomerUsingGET(this.selectedUser.userId).subscribe(d => {
+        this.customers = d;
+        this.customers.content.map((cust) => {
+          if (!cust.imageUrl) {
+            cust.imageUrl = Utility.getCustomerProfileLetters(cust.name);
+          }
         });
-    })
-
+      });
+    }
   }
 
 }

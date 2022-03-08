@@ -16,13 +16,13 @@ export class DashbordDropdwonComponent implements OnInit {
   searchModel: string;
   filteredContents;
   selectedContent;
-  componentState: COMPONENT_STATE = COMPONENT_STATE.SHOW
+  componentState: COMPONENT_STATE = COMPONENT_STATE.SHOW;
   loggedUser;
+
   constructor(
     private userResourceService: UserResourceService,
     private intercom: IntercomService,
     private localStorageService: LocalStorageService
-    // private authService: AuthenticationService
   ) { }
 
 
@@ -30,10 +30,9 @@ export class DashbordDropdwonComponent implements OnInit {
     if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
       this.loggedUser = JSON.parse(this.localStorageService.getItem('userData'));
     }
-    if (this.loggedUser)
+    if (this.loggedUser) {
       this.userResourceService.getSpecificDetailsForCustomerUsingGET(this.loggedUser.id).subscribe((customerDTO) => {
         this.allCustomers = customerDTO.content;
-
         this.allCustomers.map((cust) => {
           if (!cust.imageUrl) {
             cust.imageUrl = this.getCustomerProfileLetters(cust.name);
@@ -41,15 +40,19 @@ export class DashbordDropdwonComponent implements OnInit {
         });
         this.selectCustomer(this.allCustomers[0])
       })
-    this.intercom.getISub('selectedCustomer').subscribe((customer) => {
-      if (customer) {
-        this.selectedCustomerId = customer.customerId;
-        this.selectCustomer(customer)
-      }
-    });
+    }
+    this.selectedContent = this.intercom.getPersist('selectedCustomer');
+    this.selectedCustomerId = this.selectedContent.customerId;
+    this.selectCustomer(this.selectedContent);
+    // this.intercom.getISub('selectedCustomer').subscribe((customer) => {
+    //   if (customer) {
+    //     this.selectedCustomerId = customer.customerId;
+    //     this.selectCustomer(customer);
+    //   }
+    // });
     this.intercom.subscribeComponentState('lib-customer-selection-dropdown').subscribe((newState) => {
       this.componentState = newState;
-    })
+    });
   }
 
   toggle() {
@@ -72,22 +75,20 @@ export class DashbordDropdwonComponent implements OnInit {
 
   changeCustomer(item) {
     this.userResourceService.getCustomersByIdUsingGET(item.customerId).subscribe((d) => {
-      console.log(d);
-      this.intercom.selectedCustomer = d;
+      this.intercom.setPersist('selectedCustomer', d);
     });
-
   }
 
-  getCustomerProfileLetters(name = " ") {
-    let result = name.split(' ');
+  getCustomerProfileLetters(name = ' ') {
+    const result = name.split(' ');
     if (result.length === 1) {
       return this.getProfileLetters(name, name);
     }
     return this.getProfileLetters(result[0], result[result.length - 1]);
   }
-  getProfileLetters(firstName = " ", lastName = " ") {
-    return (firstName[0] + lastName[0]).trim().toUpperCase()
-  }
 
+  getProfileLetters(firstName = ' ', lastName = ' ') {
+    return (firstName[0] + lastName[0]).trim().toUpperCase();
+  }
 
 }

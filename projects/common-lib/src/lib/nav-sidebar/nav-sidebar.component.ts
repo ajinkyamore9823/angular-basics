@@ -29,7 +29,7 @@ export class NavSidebarComponent implements OnInit {
     {
       mode: 'user-mgmt',
       tooltip: 'User Management',
-      link: '/screens/user-mgmt/user-details/1',
+      link: '/screens/user-mgmt/user-details',
       img: 'assets/img/user-management-Icon.svg',
       onClick: () => { }
     },
@@ -65,7 +65,7 @@ export class NavSidebarComponent implements OnInit {
     {
       mode: 'software-mgmt',
       tooltip: 'Software Management',
-      link: '',
+      link: '/screens/software-management/packages',
       img: 'assets/img/software-management-logo.svg',
       onClick: () => { }
     },
@@ -83,13 +83,6 @@ export class NavSidebarComponent implements OnInit {
       img: 'assets/img/Customer-Management.svg',
       onClick: () => { }
     },
-    {
-      mode: 'software-mgmt',
-      tooltip: 'Software Management',
-      link: '/screens/software-management/packages',
-      img: 'assets/img/software-management-logo.svg',
-      onClick: () => { }
-    }
   ];
 
 

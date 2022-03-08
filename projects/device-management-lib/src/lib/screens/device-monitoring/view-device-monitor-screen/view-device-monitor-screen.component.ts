@@ -51,7 +51,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     sortKeys: ['title', 'serialNo'],
     sortLabels: ['Device Name', 'Serial Number'],
     list: [{}],
-    onSelectItem: this.onSelectItem.bind(this)
+    onSelectItem: this.selectSidebarItem.bind(this)
   };
 
   mainContentOptions = {
@@ -140,9 +140,6 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   activeSoftwareTab = 'Update';
   dataSoftwareContent = [];
 
-  onSelectItem(item) {
-    this.selectSidebarItem(item);
-  }
 
   onEditClicked() {
 
@@ -157,60 +154,59 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   }
 
   refreshContent() {
-    this.ngOnInit();
+    this.selectSidebarItem(this.selectedDevice);
   }
 
   ngOnInit(): void {
-    this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
+    this.selectedDevice = this.intercom.getPersist('selectedDevice');
     this.activeSlide = this.tabs[0];
     this.Breadcrumb = this.tabs[0];
     this.intercom.setSelectedModule('device-mgmt');
+    this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
 
-    this.intercom.getISub('selectedDevice').subscribe(device => {
-      this.selectedDevice = device;
-      this.fetchInfo();
-    });
-
-    this.deviceController.getDeviceListUsingGET().subscribe((resp: any) => {
-
+    this.deviceController.getDeviceListUsingGET(0, 100).subscribe((resp: any) => {
       this.deviceMonitoringListData = PaginationComponent.processPages(resp, this.PAGES, this.PER_PAGE);
       this.listOptions = {
         ...this.listOptions,
         list: resp
       };
-      this.selectSidebarItem(this.deviceMonitoringListData[0]);
-      this.route.queryParams.subscribe(d => {
-        const active = this.deviceMonitoringListData.find(a => a.deviceId == d.deviceId);
-        this.selectSidebarItem(active);
-      });
-
+      if (!this.selectedDevice) {
+        this.selectSidebarItem(this.deviceMonitoringListData[0]);
+        this.intercom.setPersist('selectedDevice', this.deviceMonitoringListData[0]);
+        this.selectedDevice = this.deviceMonitoringListData[0];
+        this.fetchInfo(this.selectedDevice);
+      }
     });
+
+    if (this.selectedDevice.deviceId){
+      this.fetchInfo(this.selectedDevice);
+    }
 
   }
 
   // method overridding
   selectSidebarItem(device) {
-    if (!device) {
-      return;
-    }
     if (device.deviceId) {
       this.deviceController.getDeviceByIdUsingGET(device.deviceId)
         .subscribe((resp) => {
-          this.intercom.publish('selectedDevice', resp);
+          this.intercom.setPersist('selectedDevice', resp)
+          this.selectedDevice = resp;
+          this.fetchInfo(this.selectedDevice);
+          // this.intercom.publish('selectedDevice', resp);
           setTimeout(() => {
             this.loadMap();
           }, 500);
         });
     } else {
-      this.intercom.publish('selectedDevice', device);
+      this.selectedDevice = device;
+      this.intercom.setPersist('selectedDevice', device);
+      this.fetchInfo(this.selectedDevice);
+      // this.intercom.publish('selectedDevice', device);
     }
   }
 
-  fetchInfo() {
-    const device = this.selectedDevice;
-    if (!device) {
-      return;
-    }
+  fetchInfo(device) {
+    console.log("Device: ", device);
     this.deviceController.getDeviceByIdUsingGET(device.deviceId).subscribe(resp => {
       this.selectedDeviceDetails = resp;
       this.commandList = [{
@@ -241,15 +237,16 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       ];
     });
 
-    this.deviceController.getAllDeviceTwinReportedPropertiesUsingGET(device.deviceId).subscribe(reportedData => {
-      this.nonUpdatedJson = reportedData[0].value;
-
-    }, e => {
-      this.nonUpdatedJson = {
-        error: 'Missing properties'
-      };
-      console.warn('Not able to get reported properties');
-    });
+    this.deviceController.getAllDeviceTwinReportedPropertiesUsingGET(device.deviceId)
+      .subscribe(
+        reportedData => {
+          this.nonUpdatedJson = reportedData[0].value;
+        },
+        e => {
+          this.nonUpdatedJson = { error: 'Missing properties' };
+          console.warn('Not able to get reported properties');
+        }
+      );
   }
 
   onJSONSaved(newJson) {
@@ -260,7 +257,6 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     if (activeStatusSlide) {
       return `Device Monitoring > ${Breadcrumb} > ${activeStatusSlide}`;
     }
-
     return `Device Monitoring > ${Breadcrumb}`;
   }
 
@@ -316,7 +312,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
               Update: d.statusHistory.map((z: any) => {
                 return { stepName: z['update_status'], status: 'COMPLETED', statusOn: z['status_on'] };
               }),
-              'Configuration tables': d.statusHistory.map(z => {
+              'Software Details': d.statusHistory.map(z => {
                 return { stepName: z['update_status'], status: 'COMPLETED', statusOn: z['status_on'] };
               })
             };
@@ -406,15 +402,12 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
         resultingJson[element.propertyName].reported = element.value;
         resultingJson[element.propertyName].desired = element.value;
       });
-
       return resultingJson;
-
     }
     return {};
   }
 
   updateDesiredProperties(updatedPropsJson = null) {
-
     if (updatedPropsJson != null) {
       const keys = Object.keys(updatedPropsJson);
       keys.forEach(key => {
@@ -430,6 +423,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       });
     }
   }
+
   onPrevClick() {
     this.commandSelected = false;
   }
@@ -471,10 +465,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     const options = {};
     if (this.propertiesEditor == null) {
       this.propertiesEditor = new JSONEditor(this.propertiesContainer, options);
-
       this.propertiesEditor.set(this.nonUpdatedJson || initialJson);
     } else {
-
       this.propertiesEditor.set(this.nonUpdatedJson || initialJson);
     }
     // const desiredEditor = new JSONEditor(desiredContainer, options);

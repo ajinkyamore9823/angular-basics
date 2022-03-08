@@ -29,8 +29,8 @@ export class EditRoleScreenComponent implements OnInit {
 
   public rolesPrivilages: any = {};
 
-  // AccountResourceService.getAuthorityGroupsUsingGET
   allRolesPrivilages: AuthorityGroupDTO | any;
+
   contentOptions = {
     createBtn: 'Edit Role',
     cancleBtn: 'Cancel',
@@ -40,8 +40,7 @@ export class EditRoleScreenComponent implements OnInit {
   };
 
   cancleClicked() {
-    window.history.back();
-    // this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
+    this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
   }
 
 
@@ -78,10 +77,8 @@ export class EditRoleScreenComponent implements OnInit {
     if (this.newRoleForm.value.roleInput !== null && this.newRoleForm.errors == null) {
       this.accountService.updateRoleUsingPUT(newRole).subscribe(
         (resp) => {
-          window.history.back();
-          // this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
-          this.intercom.selectedRole.next({ ...this.selectedRole });
-          this.intercom.selectedRole.next({ ...this.selectedRole });
+          this.intercom.setPersist('selectedRole', resp)
+          this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
           console.log('Edited: ', resp);
           return resp;
         },
@@ -93,7 +90,7 @@ export class EditRoleScreenComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.intercom.selectedRole.subscribe(d => { this.selectedRole = d });
+    this.selectedRole = this.intercom.getPersist('selectedRole');
     if (!this.selectedRole.name) {
       this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
     }

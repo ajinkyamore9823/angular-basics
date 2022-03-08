@@ -24,6 +24,7 @@ export class UserDetailsScreenComponent implements OnInit {
   ) { }
 
   selectedCustomer;
+
   listOptions = {
     sortKeys: ['displayText', 'userRoles'],
     sortLabels: ['Name', 'Role'],
@@ -46,7 +47,7 @@ export class UserDetailsScreenComponent implements OnInit {
 
   onEditClicked() {
     if (this.selectedUser) {
-      this.router.navigateByUrl(`/screens/user-mgmt/edit-user?userId=${this.selectedUser.userId}`);
+      this.router.navigateByUrl(`/screens/user-mgmt/edit-user`);
     }
   }
 
@@ -75,19 +76,23 @@ export class UserDetailsScreenComponent implements OnInit {
           });
         });
         this.listOptions = { ...this.listOptions, list: usersList };
-        const userId = Utility.getWindowQueryParams().userId;
-        let selectedUser = usersList[0];
-        if (userId) {
-          selectedUser = usersList.find(x => x.userId == +userId);
-          console.log('found', userId, selectedUser);
-          if (!selectedUser) {
-            selectedUser = usersList[0];
-            if (userId) {
-              this.intercom.showToaster('User not found with userId ' + userId, `Please check if its created and mapped to selected customer ${customer.customerId}`, TOASTER_TYPES.ERROR);
-            }
-          }
+        if (!this.selectedUser){
+          this.selectedUser = usersList[0];
+          this.intercom.setPersist('selectedUser', usersList[0]);
         }
-        this.selectSidebarItem(selectedUser);
+        // const userId = Utility.getWindowQueryParams().userId;
+        // let selectedUser = usersList[0];
+        // if (userId) {
+        //   selectedUser = usersList.find(x => x.userId == +userId);
+        //   console.log('found', userId, selectedUser);
+        //   if (!selectedUser) {
+        //     selectedUser = usersList[0];
+        //     if (userId) {
+        //       this.intercom.showToaster('User not found with userId ' + userId, `Please check if its created and mapped to selected customer ${customer.customerId}`, TOASTER_TYPES.ERROR);
+        //     }
+        //   }
+        // }
+        this.selectSidebarItem(this.selectedUser);
       } else {
         this.selectSidebarItem({});
       }
@@ -95,51 +100,35 @@ export class UserDetailsScreenComponent implements OnInit {
   }
 
   selectSidebarItem(user) {
-    console.log(user);
     if (user.userId) {
       this.userService.getUserDetailsByIdUsingGET(user.userId).subscribe((userDetails: any) => {
-        this.intercom.selectedUser.next(userDetails);
         this.selectedUser = userDetails;
-        this.intercom.publish('selectedUser', userDetails);
-        this.router.navigateByUrl(`/screens/user-mgmt/user-details/${this.selectedCustomer.customerId}?userId=${this.selectedUser.userId}`);
+        this.intercom.setPersist('selectedUser', userDetails);
+        this.router.navigateByUrl(`/screens/user-mgmt/user-details`);
       });
     } else {
-      this.intercom.publish('selectedUser', user);
-      this.intercom.selectedUser.next(user);
+      this.intercom.setPersist('selectedUser', user);
     }
   }
 
 
   ngOnInit(): void {
     this.activeSlide = this.mainContentOptions.tabs[0];
-    this.intercom.getISub('selectedCustomer').subscribe((d) => {
-      console.log('selectedCustomer requesting new d.customerId', d);
-      if (d) {
-        this.selectedCustomer = d;
-        this.updateList(d);
-      }
-    });
-    this.intercom.selectedUser.subscribe(u => {
-      this.selectedUser = u;
-    });
+    this.selectedUser = this.intercom.getPersist('selectedUser');
+    this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
+    this.updateList(this.selectedCustomer);
     this.intercom.setSelectedModule('user-mgmt');
-    this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
-      const customerId = +params.get('customerId');
-      this.intercom.publish('routeParams', params);
-      this.userService.getCustomersByIdUsingGET(customerId).subscribe(d => {
-        this.intercom.getISub('allCustomers').subscribe((user) => {
-          const c = (user || []).find(((c: { customerId: number; }) => c.customerId === customerId));
-          this.intercom.setSelectedCustomer(c);
-        });
-        this.updateList(d);
-      });
-    });
-    this.intercom.getISub('updateUserList').subscribe((d) => { this.updateList(d); });
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
+    this.intercom.getISub('selectedCustomer').subscribe(customer => {
+      this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
+      this.updateUserContent(this.selectedCustomer);
+    })
   }
 
-  changeBreadcrumb(breadcrumb: any) {
-    // this.intercom.setBreadcrumb( 'User > ' + breadcrumb.tab.textLabel);
+  updateUserContent(customer) {
+    this.userService.getCustomersByIdUsingGET(customer.customerId).subscribe(d => {
+      this.updateList(d);
+    });
   }
 
 }

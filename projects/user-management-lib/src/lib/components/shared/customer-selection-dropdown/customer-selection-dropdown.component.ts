@@ -43,12 +43,15 @@ export class CustomerSelectionDropdownComponent implements OnInit {
       console.log('all',c);
       this.allCustomers = c.content;
     });
-    this.intercom.getISub('selectedCustomer').subscribe((customer) => {
-      if (customer) {
-        this.selectedCustomerId = customer.customerId;
-        this.selectCustomer(customer)
-      }
-    });
+    this.selectedContent = this.intercom.getPersist("selectedCustomer");
+    this.selectedCustomerId = this.selectedContent.customerId;
+    this.selectCustomer(this.selectedContent)
+    // this.intercom.getISub('selectedCustomer').subscribe((customer) => {
+    //   if (customer) {
+    //     this.selectedCustomerId = customer.customerId;
+    //     this.selectCustomer(customer)
+    //   }
+    // });
     this.intercom.subscribeComponentState('lib-customer-selection-dropdown').subscribe((newState) => {
       this.componentState = newState;
       console.log("componentState11", this.componentState)
