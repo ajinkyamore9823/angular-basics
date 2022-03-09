@@ -56,7 +56,9 @@ export class CustomerDetailsScreenComponent implements OnInit {
   ngOnInit(): void {
     this.selectionCustomer = this.intercom.getPersist('selectionCustomer');
     this.intercom.setSelectedModule('customer-mgmt');
-    this.updateCustomerContent(this.selectionCustomer);
+    if (this.selectionCustomer && Object.keys(this.selectionCustomer).length > 0) {
+      this.updateCustomerContent(this.selectionCustomer);
+    }
     this.profileService.getCustomersUsingGET().subscribe((customers: CustomerInfoDTO[]) => {
       const customerList = customers;
       customerList.map((cust: any) => {
@@ -65,7 +67,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         }
       });
       this.listOptions = { ...this.listOptions, list: customerList };
-      if (!this.selectionCustomer) {
+      if (!this.selectionCustomer || Object.keys(this.selectionCustomer).length == 0) {
         this.intercom.setPersist('selectionCustomer', customerList[0]);
         // this.intercom.selectionCustomer = customerList[0];
         this.selectionCustomer = customerList[0];

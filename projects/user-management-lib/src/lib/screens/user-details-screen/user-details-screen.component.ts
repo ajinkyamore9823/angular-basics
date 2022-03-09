@@ -116,12 +116,16 @@ export class UserDetailsScreenComponent implements OnInit {
     this.activeSlide = this.mainContentOptions.tabs[0];
     this.selectedUser = this.intercom.getPersist('selectedUser');
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
-    this.updateList(this.selectedCustomer);
+    if (this.selectedCustomer && Object.keys(this.selectedCustomer).length > 0) {
+      this.updateList(this.selectedCustomer);
+    }
     this.intercom.setSelectedModule('user-mgmt');
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.intercom.getISub('selectedCustomer').subscribe(customer => {
       this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
-      this.updateUserContent(this.selectedCustomer);
+      if (this.selectedCustomer && Object.keys(this.selectedCustomer).length > 0) {
+        this.updateUserContent(this.selectedCustomer);
+      }
     })
   }
 

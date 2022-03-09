@@ -166,7 +166,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
         ...this.listOptions,
         list: resp
       };
-      if (!this.selectedDevice) {
+      if (!this.selectedDevice || Object.keys(this.selectedDevice).length == 0) {
         this.selectSidebarItem(this.deviceMonitoringListData[0]);
         this.intercom.setPersist('selectedDevice', this.deviceMonitoringListData[0]);
         this.selectedDevice = this.deviceMonitoringListData[0];
