@@ -213,19 +213,23 @@ export var multi = [
 
 ];
 
-var single = [
+var single1 = [
   {
-    "name": "U",
+    "name": " ",
     "value": 15478,
   },
+];
+var single2 = [
   {
-    "name": "K",
-    "value": 46829
+    "name": " ",
+    "value": 46829,
   },
+];
+var single3 = [
   {
-    "name": "L",
-    "value": 5087
-  }
+    "name": " ",
+    "value": 5087,
+  },
 ];
 @Component({
   selector: 'lib-dashboard',
@@ -246,18 +250,32 @@ export class DashboardComponent implements OnInit {
   hardwareComponentsOptions: object[] = [];
   deviceType: any = false;
   
-  
-  connectionValue='';
-  faultsValue='';
-  operationalValue='';
-  // element for pie graph
-  single: any[];
-  view: any[] = [1000, 200];
+
+  // element for pie graph 1
+  single1: any[];
+  view: any[] = [200, 200];
   colorScheme1 = {
-    domain: ['#76E9A1','#F67570'
-    ,'#FFD38B']
+    domain: ['#76E9A1']
   };
+  designatedTotal = 67394;
+  Connlabel='Connection Status';
    
+  // element for pie graph 2
+  single2: any[];
+
+  colorScheme2 = {
+    domain: ['#F67570']
+  };
+
+  Faultlabel = 'Fault Status';
+
+  // element for pie graph 3
+  single3: any[];
+  colorScheme3 = {
+    domain: ['#FFD38B']
+  };
+ 
+  Opelabel = 'Operational Status';
   //element for stacked graph
   multi: any[];
   views: any[] = [450, 200];
@@ -268,7 +286,7 @@ export class DashboardComponent implements OnInit {
   gradient: boolean = false;
   showLegend: boolean = true;
   animations: boolean = true;
-  colorScheme2 = {
+  colorScheme = {
     domain: ['#6672FB', '#F8B849','#E1E1E1'],
   };
 
@@ -285,10 +303,9 @@ export class DashboardComponent implements OnInit {
       this.deviceTypeOptions = resp.content;
     });
     //data assigend to pie graph
-    Object.assign(this, { single });
-    this.faultsValue='46,829';
-    this.operationalValue='5,087';
-    this.connectionValue='15,478';
+ Object.assign(this, { single1 });
+ Object.assign(this, { single2 });
+ Object.assign(this, { single3 });
     //data assigend to stacked graph 
     Object.assign(this, { multi });
   }
