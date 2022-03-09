@@ -27,7 +27,7 @@ export interface DeviceUpdate {
     /**
      * Recording campaign title for device update
      */
-    campaignTitle?: number;
+    campaignTitle?: string;
     /**
      * Flag to indicate that device update was cancelled default: false
      */

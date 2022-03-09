@@ -18,13 +18,14 @@ import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
 import { Observable }                                        from 'rxjs';
 
+import { CreatePackageDTO } from '../model/createPackageDTO';
 import { IPackage } from '../model/iPackage';
 import { IPkgDataAll } from '../model/iPkgDataAll';
 import { IPkgDataSmy } from '../model/iPkgDataSmy';
 import { ITagMaster } from '../model/iTagMaster';
 import { PackageCreateDTO } from '../model/packageCreateDTO';
-import { PackageData } from '../model/packageData';
 import { PackageDataDTO } from '../model/packageDataDTO';
+import { PackageDetailDTO } from '../model/packageDetailDTO';
 import { PackageRespDTO } from '../model/packageRespDTO';
 import { PkgCreateDTO } from '../model/pkgCreateDTO';
 import { PkgDataAllDTO } from '../model/pkgDataAllDTO';
@@ -32,6 +33,7 @@ import { PkgDataGetDTO } from '../model/pkgDataGetDTO';
 import { PkgRespDTO } from '../model/pkgRespDTO';
 import { PkgUpdateDTO } from '../model/pkgUpdateDTO';
 import { TagResponseDTO } from '../model/tagResponseDTO';
+import { UpdateNewPackageDTO } from '../model/updateNewPackageDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
@@ -69,6 +71,53 @@ export class PackageDataResourceService {
         return false;
     }
 
+
+    /**
+     * createPackageDataNew
+     * 
+     * @param packageData packageData
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public createPackageDataNewUsingPOST(packageData: CreatePackageDTO, observe?: 'body', reportProgress?: boolean): Observable<PackageRespDTO>;
+    public createPackageDataNewUsingPOST(packageData: CreatePackageDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PackageRespDTO>>;
+    public createPackageDataNewUsingPOST(packageData: CreatePackageDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PackageRespDTO>>;
+    public createPackageDataNewUsingPOST(packageData: CreatePackageDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (packageData === null || packageData === undefined) {
+            throw new Error('Required parameter packageData was null or undefined when calling createPackageDataNewUsingPOST.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<PackageRespDTO>(`${this.basePath}/api/create-package`,
+            packageData,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
 
     /**
      * createPackageData
@@ -664,17 +713,17 @@ export class PackageDataResourceService {
     /**
      * updatePackageData
      * 
-     * @param packageData packageData
+     * @param updatePackageDataDTO updatePackageDataDTO
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public updatePackageDataUsingPUT(packageData: PackageData, observe?: 'body', reportProgress?: boolean): Observable<PackageData>;
-    public updatePackageDataUsingPUT(packageData: PackageData, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PackageData>>;
-    public updatePackageDataUsingPUT(packageData: PackageData, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PackageData>>;
-    public updatePackageDataUsingPUT(packageData: PackageData, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public updatePackageDataUsingPUT(updatePackageDataDTO: UpdateNewPackageDTO, observe?: 'body', reportProgress?: boolean): Observable<PackageDetailDTO>;
+    public updatePackageDataUsingPUT(updatePackageDataDTO: UpdateNewPackageDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PackageDetailDTO>>;
+    public updatePackageDataUsingPUT(updatePackageDataDTO: UpdateNewPackageDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PackageDetailDTO>>;
+    public updatePackageDataUsingPUT(updatePackageDataDTO: UpdateNewPackageDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
-        if (packageData === null || packageData === undefined) {
-            throw new Error('Required parameter packageData was null or undefined when calling updatePackageDataUsingPUT.');
+        if (updatePackageDataDTO === null || updatePackageDataDTO === undefined) {
+            throw new Error('Required parameter updatePackageDataDTO was null or undefined when calling updatePackageDataUsingPUT.');
         }
 
         let headers = this.defaultHeaders;
@@ -697,8 +746,8 @@ export class PackageDataResourceService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.put<PackageData>(`${this.basePath}/api/packages-autogenerated`,
-            packageData,
+        return this.httpClient.put<PackageDetailDTO>(`${this.basePath}/api/packages-autogenerated`,
+            updatePackageDataDTO,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,

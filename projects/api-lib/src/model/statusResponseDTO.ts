@@ -10,7 +10,6 @@
  * Do not edit the class manually.
  */
 import { CommandParam } from './commandParam';
-import { FilterCriteria } from './filterCriteria';
 import { ParamValues } from './paramValues';
 
 
@@ -21,7 +20,7 @@ export interface StatusResponseDTO {
     description?: string;
     deviceId?: number;
     deviceTypeId?: number;
-    filterCriteria?: Array<FilterCriteria>;
+    filterCriteria?: string;
     id?: number;
     paramValues?: Array<ParamValues>;
     parametercount?: number;

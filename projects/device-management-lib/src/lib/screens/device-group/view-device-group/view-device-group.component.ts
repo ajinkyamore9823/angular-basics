@@ -829,9 +829,9 @@ export class ViewDeviceGroupComponent implements OnInit {
             version: 'string'
           };
           console.log("SSS: ", params, this.selectedDeviceGroup, this.selectedDevice);
-          this.commandExceService.executeCommandUsingPOST(params).subscribe(a => {
-            console.log(a);
-          });
+          // this.commandExceService.executeCommandUsingPOST(params).subscribe(a => {
+          //   console.log(a);
+          // });
         }
       });
     });
