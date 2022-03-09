@@ -24,6 +24,7 @@ export class ScrollabelTabsComponent implements OnInit {
 
   selectTab(index) {
     this.selectedIndex = index;
+    console.log("Index: ", this.selectedIndex);
     this.emitSelectedTab.emit(this.tabs[index]);
     console.log(this.tabs.length, this.leftTabIdx);
     // if (this.tabs.length !== this.leftTabIdx - 1){

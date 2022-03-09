@@ -46,9 +46,7 @@ export class WritebackCommandListComponent implements OnInit {
 
   ngOnInit(): void {
     this.intercom.setSelectedModule('device-mgmt');
-    this.intercom.selectedDevice.subscribe(d => {
-      this.selectedDevice = d
-    })
+    this.selectedDevice = this.intercom.getPersist('selectedDevice');
     if (!this.selectedDevice.deviceTypeId) {
       this.router.navigate(['/screens/device-mgmt/device-type']);
     } else {
@@ -149,7 +147,8 @@ export class WritebackCommandListComponent implements OnInit {
           }
         });
         successPopup.afterClosed().subscribe(() => {
-          this.intercom.selectedDevice.next(this.selectedDevice);
+          this.intercom.setPersist('selectedDevice', this.selectedDevice);
+          // this.intercom.selectedDevice.next(this.selectedDevice);
           console.log("This");
           this.router.navigate(['/screens/device-mgmt/device-type']);
         });

@@ -21,6 +21,7 @@ export interface IManifestVersion {
     fileType?: string;
     manifestTemplateId?: number;
     manifestVersionId?: number;
+    targetType?: string;
     targetTypeId?: number;
     templateName?: string;
     version?: string;

@@ -22,24 +22,16 @@ export class DeviceMonCmdHistComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-
-    this.intercom.getISub('selectedDevice').subscribe(device => {
-      console.log('selected device is ', device);
-      this.selectedDevice = device;
-      this.commandResourceService.getByDeviceIDUsingGET(device.deviceId).subscribe(
-        (data) => {
-          console.log('Data: ', data);
-          this.dataSource.data = data;
-        },
-        (err) => {
-          this.dataSource.data = []
-        }
-      );
-      // this.deviceController.getEventDataForDeviceUsingGET(this.selectedDevice.deviceId).subscribe (resp => {
-      //   console.log('Response from API is ', resp);
-      //   this.ELEMENT_DATA = resp;
-      // });
-    });
+    this.selectedDevice = this.intercom.getPersist('selectedDevice');
+    this.commandResourceService.getByDeviceIDUsingGET(this.selectedDevice.deviceId).subscribe(
+      (data) => {
+        console.log('Data: ', data);
+        this.dataSource.data = data;
+      },
+      (err) => {
+        this.dataSource.data = []
+      }
+    );
   }
 
   afterPageSelected(page) {

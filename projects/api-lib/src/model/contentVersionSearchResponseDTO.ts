@@ -9,17 +9,21 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
+import { Digest } from './digest';
 
 
 export interface ContentVersionSearchResponseDTO { 
     activationTime?: Date;
     contentDataId?: number;
+    contentDataMetadata?: any;
     contentFormat?: ContentVersionSearchResponseDTO.ContentFormatEnum;
     contentType?: ContentVersionSearchResponseDTO.ContentTypeEnum;
     contentVersionId?: number;
+    digest?: Digest;
     fileName?: string;
     fileSize?: number;
     fileType?: ContentVersionSearchResponseDTO.FileTypeEnum;
+    fileUrl?: string;
     target?: ContentVersionSearchResponseDTO.TargetEnum;
     targetType?: string;
     targetTypeId?: number;

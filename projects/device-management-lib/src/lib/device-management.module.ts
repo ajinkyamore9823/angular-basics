@@ -23,7 +23,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatMenuModule } from '@angular/material/menu';
 import { AzureMapsModule } from 'ng-azure-maps';
-import { NgxDatatableModule} from '@swimlane/ngx-datatable';
+import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { NewDeviceGroupScreenComponent } from './screens/device-group/new-device-group-screen/new-device-group-screen.component';
 // import { AzureMapsModule } from 'ng-azure-maps';
 import * as atlas from 'azure-maps-control';
@@ -43,25 +43,25 @@ import { ExecuteCommandPopupComponent } from './components/execute-command-popup
 
 @NgModule({
   declarations: [
-     VehicleListComponent,
-     DeviceManagementLibComponent,
-     NewDeviceScreenComponent,
-     DeviceTypeScreenComponent,
-     WritebackCommandListComponent,
-     SoftwareComponentListComponent,
-     HardwareComponentListComponent,
-     NewDeviceGroupScreenComponent,
-     ViewDeviceGroupComponent,
-     EditDeviceGroupScreenComponent,
-     ViewDeviceMonitorScreenComponent,
-     DeviceMonCmdHistComponent,
-     DeviceMonEventHistComponent,
-     SharedJsonEditorComponent,
+    VehicleListComponent,
+    DeviceManagementLibComponent,
+    NewDeviceScreenComponent,
+    DeviceTypeScreenComponent,
+    WritebackCommandListComponent,
+    SoftwareComponentListComponent,
+    HardwareComponentListComponent,
+    NewDeviceGroupScreenComponent,
+    ViewDeviceGroupComponent,
+    EditDeviceGroupScreenComponent,
+    ViewDeviceMonitorScreenComponent,
+    DeviceMonCmdHistComponent,
+    DeviceMonEventHistComponent,
+    SharedJsonEditorComponent,
     JsonRowComponent,
     SharedTableComponent,
     SelectCommandPopupComponent,
     ExecuteCommandPopupComponent
-    ],
+  ],
   imports: [
     NgxDatatableModule.forRoot({
       messages: {
@@ -108,4 +108,4 @@ import { ExecuteCommandPopupComponent } from './components/execute-command-popup
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 
-export class DeviceManagementLibModule {}
+export class DeviceManagementLibModule { }

@@ -15,7 +15,7 @@ const routes = [
         component: NewCustomerScreenComponent, data: { breadcrumb: 'New Customer' }
     },
     {
-        path: 'user-details/:customerId', component: UserDetailsScreenComponent
+        path: 'user-details', component: UserDetailsScreenComponent
     },
     {
         path: 'new-user',

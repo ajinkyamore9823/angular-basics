@@ -50,15 +50,17 @@
   }
 
 ::ng-deep .tick text {
-    fill:#A4A4A4 ;
+  fill: #A4A4A4;
 }
+
 ::ng-deep .ngx-charts-outer .ngx-charts {
   float: left;
   overflow: visible;
   margin-bottom: 5.5%;
 }
-.graph-text{
-  color:#BBBDC0 ;
+
+.graph-text {
+  color: #BBBDC0;
   font-size: 16px;
 }
 .circle-position{
@@ -66,19 +68,22 @@
     margin-top: 2%;
 }
 
-.lable-text{
+.lable-text {
   padding-left: 6%;
 }
-.upper-text-graph{
+
+.upper-text-graph {
   color: #FFFFFF;
   font-size: 20px;
 }
-.total-campaigns-graph-text{
+
+.total-campaigns-graph-text {
   font-size: 12px;
-  color:#BBBDC0 ;
+  color: #BBBDC0;
   font-family: 'Roboto Medium';
 }
-.circle-total-campaigns{
-    margin-top: 1%;
-    padding-left: 5%;
+
+.circle-total-campaigns {
+  margin-top: 1%;
+  padding-left: 5%;
 }

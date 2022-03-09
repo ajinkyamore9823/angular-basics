@@ -18,13 +18,6 @@ export class IntercomService {
   componentState: any = {};
   singleDialoagRef = null;
 
-  public selectedRole: BehaviorSubject<RoleDTO> = new BehaviorSubject<RoleDTO>({});
-  public selectedDeviceGroup: BehaviorSubject<DeviceGroupResponseDTO> = new BehaviorSubject<DeviceGroupResponseDTO>({});
-  public selectedDevice: BehaviorSubject<DeviceTypeResponseDTO> = new BehaviorSubject<DeviceTypeResponseDTO>({});
-  public selectedUser: BehaviorSubject<any> = new BehaviorSubject<any>({});
-  // public selectedCustomer: BehaviorSubject<any> = new BehaviorSubject<any>({});
-
-
   constructor(private localStorage: LocalStorageService, private dialog: MatDialog, private router: Router, private route: ActivatedRoute) {
     this.toasterHook();
     this.retainState();
@@ -42,6 +35,7 @@ export class IntercomService {
 
   publish(key, val, queryParams?) {
     this.assertMap(key);
+    this.setPersist(key, val);
     if (key === 'toaster' || (btoa(JSON.stringify(val)) !== btoa(JSON.stringify(this.model[key])))) {
 
       this.intercom.get(key).next(val);
@@ -67,35 +61,6 @@ export class IntercomService {
     }
   }
 
-  setBreadcrumb(breadcrumbArr: string | string[]) {
-    if (isArray(breadcrumbArr)) {
-      breadcrumbArr = breadcrumbArr.join(' > ');
-    }
-    this.publish('breadcrumb', breadcrumbArr, null);
-  }
-
-  setSelectedCustomer(customer) {
-    if (!customer) { return; }
-    this.publish('selectedCustomer', customer, { customerId: customer.customerId });
-  }
-
-  set selectionCustomer(customer: any) {
-    if (!customer) { return; }
-    this.publish('selectionCustomer', customer, { customerId: customer.customerId });
-  }
-
-  get selectionCustomer(): any {
-    return this.getISub('selectionCustomer');
-  }
-
-  set selectedCustomer(val: any) {
-    this.setSelectedCustomer(val);
-  }
-
-  get selectedCustomer(): any {
-    return this.getISub('selectedCustomer');
-  }
-
   set doLogout(v: any) {
     this.publish('LOGOUT', new Date().getTime());
     this.publish('LOGOUT', true);
@@ -104,13 +69,7 @@ export class IntercomService {
   get onLogout(): any {
     return this.getISub('LOGOUT');
   }
-  setSelectedUser(user) {
-    this.publish('selectedUser', user, { userId: user.userId });
-  }
 
-  setSelectedRole(role) {
-    this.publish('selectedRole', role, { roleId: role.id });
-  }
 
   setSelectedModule(module) {
     this.publish('selectedModule', module, null);
@@ -120,6 +79,7 @@ export class IntercomService {
     this.assertMap(key);
     return this.intercom.get(key);
   }
+
   showToaster(title, description, type, progressPercent?) {
     this.publish('toaster', { title, description, type, progressPercent }, null);
   }
@@ -150,6 +110,18 @@ export class IntercomService {
   persistState() {
     console.log('persist state', this.componentState);
     this.localStorage.setItem('componentState', JSON.stringify(this.componentState));
+  }
+
+  public setPersist(key, val) {
+    this.localStorage.setItem(key, JSON.stringify(val));
+  }
+
+  public getPersist(key) {
+    try {
+      return JSON.parse(this.localStorage.getItem(key));
+    } catch {
+      return null;
+    }
   }
 
   retainState() {

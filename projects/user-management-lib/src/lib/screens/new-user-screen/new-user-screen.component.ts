@@ -17,13 +17,12 @@ import { TOASTER_TYPES } from 'common-lib';
   styleUrls: ['./new-user-screen.component.scss']
 })
 export class NewUserScreenComponent implements OnInit {
-
   showRoles = false;
   showCustomers = false;
   newUserForm: FormGroup;
   selectedCustomers;
   selectedRoles: any = [];
-  roles; missedFields = []
+  roles; missedFields = [];
   isBusy = false;
 
   contentOptions = {
@@ -33,43 +32,43 @@ export class NewUserScreenComponent implements OnInit {
     onCreateClicked: this.saveUser.bind(this),
     onCancleClicked: this.goBack.bind(this)
   };
-  
+
   constructor(private intercom: IntercomService,
-    private authenticationService: AuthenticationService,
-    private accountService: AccountResourceService,
-    private userResourceService: UserResourceService,
-    private dialog: MatDialog,
-    public errorHandlingService: ErrorHandlingService, private router: Router) { }
+              private authenticationService: AuthenticationService,
+              private accountService: AccountResourceService,
+              private userResourceService: UserResourceService,
+              private dialog: MatDialog,
+              public errorHandlingService: ErrorHandlingService, private router: Router) { }
 
   validate() {
-    this.missedFields = []
-    this.newUserForm.markAllAsTouched()
-    if (this.getVal("firstName").length === 0 || this.getVal("lastName").length === 0 || this.getVal("email").length === 0 || this.getVal("selectedCustomers").length === 0 || this.getVal("userRoles").length === 0) {
+    this.missedFields = [];
+    this.newUserForm.markAllAsTouched();
+    if (this.getVal('firstName').length === 0 || this.getVal('lastName').length === 0 || this.getVal('email').length === 0 || this.getVal('selectedCustomers').length === 0 || this.getVal('userRoles').length === 0) {
       return false;
     }
     return true;
   }
-  getVal(key) {
 
-    const v = this.newUserForm.get(key).value || ""
-    console.log(key, v)
-    if (v.length === 0) { this.missedFields.push(key) }
+  getVal(key) {
+    const v = this.newUserForm.get(key).value || '';
+    console.log(key, v);
+    if (v.length === 0) { this.missedFields.push(key); }
     return v;
   }
-  saveUser() {
 
+  saveUser() {
     if (!this.validate()) {
-      console.log(this.newUserForm.hasError)
-      this.intercom.showToaster('Please fill missing details', `Please fill information for ${this.missedFields.join(", ")} `, TOASTER_TYPES.ERROR)
+      console.log(this.newUserForm.hasError);
+      this.intercom.showToaster('Please fill missing details', `Please fill information for ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
       return;
     }
 
-    this.intercom.showToaster('Please wait', `Creating new user !`, TOASTER_TYPES.LOADING, 30)
+    this.intercom.showToaster('Please wait', `Creating new user !`, TOASTER_TYPES.LOADING, 30);
 
     if (this.isBusy) {
       return;
     }
-    this.isBusy = true
+    this.isBusy = true;
     this.accountService.registerAccountUsingPOST({
       ...{
         activated: true,
@@ -82,21 +81,22 @@ export class NewUserScreenComponent implements OnInit {
       },
       ...this.newUserForm.value
     }).subscribe((r) => {
-      console.log("new user data", r)
-      this.patchCustomers(r['id'])
-      this.patchRoles(r['id'])
-      this.intercom.showToaster('Success', `User created successfully !`, TOASTER_TYPES.SUCCESS)
-      this.isBusy = false
+      console.log('new user data', r);
+      this.patchCustomers(r.id);
+      this.patchRoles(r.id);
+      this.intercom.showToaster('Success', `User created successfully !`, TOASTER_TYPES.SUCCESS);
+      this.isBusy = false;
       setTimeout(() => {
-        this.intercom.publish('updateUserList', null)
-        if (this.intercom.model["selectedModule"] === "user-mgmt")
-          this.router.navigateByUrl('/screens/user-mgmt/user-details/' + this.intercom.model["selectedCustomer"].customerId + "?userId=" + r["id"])
+        this.intercom.publish('updateUserList', null);
+        if (this.intercom.model.selectedModule === 'user-mgmt') {
+          this.router.navigateByUrl('/screens/user-mgmt/user-details/' + this.intercom.model['selectedCustomer'].customerId + '?userId=' + r['id']);
+        }
       }, 1000);
     }, (err) => {
       this.isBusy = false;
-      this.intercom.showToaster(err?.error?.status, `User creation failed due to "${err?.error?.message}"`, TOASTER_TYPES.ERROR)
+      this.intercom.showToaster(err?.error?.status, `User creation failed due to "${err?.error?.message}"`, TOASTER_TYPES.ERROR);
       // console.log("err in creating customer",err)
-    })
+    });
   }
 
   ngOnInit(): void {
@@ -113,8 +113,8 @@ export class NewUserScreenComponent implements OnInit {
       selectedCustomers: new FormControl(null, [Validators.required]),
       tenantId: new FormControl(4)
     });
-    if (!this.intercom.model["selectedCustomer"]) {
-      this.router.navigateByUrl("/screens/user-mgmt/customer-selection")
+    if (!this.intercom.getPersist('selectedCustomer')) {
+      // this.router.navigateByUrl('/screens/user-mgmt/customer-selection');
     }
     this.userResourceService.rolesWithAuthorityGroupsUsingGET().subscribe(roles => {
       this.roles = roles;
@@ -125,7 +125,7 @@ export class NewUserScreenComponent implements OnInit {
     return this.newUserForm.controls;
   }
   goBack() {
-    window.history.back()
+    window.history.back();
     // this.router.navigateByUrl('/screens/user-mgmt/user-details')
   }
 
@@ -144,8 +144,8 @@ export class NewUserScreenComponent implements OnInit {
     const dialogRef = this.dialog.open(CustomerSelectionPopupComponent, {});
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed', result);
-      this.selectedCustomers = result
-      this.newUserForm.patchValue({ selectedCustomers: result.map(r => r.name).join(', ') })
+      this.selectedCustomers = result;
+      this.newUserForm.patchValue({ selectedCustomers: result.map(r => r.name).join(', ') });
     });
   }
 
@@ -158,7 +158,7 @@ export class NewUserScreenComponent implements OnInit {
   }
 
   patchCustomers(userId) {
-    this.intercom.showToaster('Please wait', `Attaching customers...`, TOASTER_TYPES.LOADING, 60)
+    this.intercom.showToaster('Please wait', `Attaching customers...`, TOASTER_TYPES.LOADING, 60);
     this.userResourceService.updateUserCustomerUsingPUT({
       customers: this.selectedCustomers.map(c => c.name)
     }, userId).subscribe((d) => {
@@ -167,9 +167,9 @@ export class NewUserScreenComponent implements OnInit {
   }
 
   patchRoles(userId) {
-    this.intercom.showToaster('Please wait', `Attaching customers...`, TOASTER_TYPES.LOADING, 90)
+    this.intercom.showToaster('Please wait', `Attaching customers...`, TOASTER_TYPES.LOADING, 90);
     this.userResourceService.updateUserRoleUsingPUT(userId, { roles: [this.selectedRoles].map(r => r.name) }).subscribe((d) => {
-      console.log(d)
-    })
+      console.log(d);
+    });
   }
 }

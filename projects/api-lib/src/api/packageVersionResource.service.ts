@@ -21,12 +21,15 @@ import { Observable }                                        from 'rxjs';
 import { CreatePackageVersionDTO } from '../model/createPackageVersionDTO';
 import { IPackageSearchVersion } from '../model/iPackageSearchVersion';
 import { IPackageVersion } from '../model/iPackageVersion';
+import { IPackageVersionSearchResp } from '../model/iPackageVersionSearchResp';
 import { PackageVersionFilterDTO } from '../model/packageVersionFilterDTO';
 import { PackageVersionInfoDTO } from '../model/packageVersionInfoDTO';
 import { PackageVersionResultDTO } from '../model/packageVersionResultDTO';
 import { PageOfPackageVersionInfoDTO } from '../model/pageOfPackageVersionInfoDTO';
 import { PageOfPackageVersionNewResponseDTO } from '../model/pageOfPackageVersionNewResponseDTO';
 import { PageOfPackagesVersionDTO } from '../model/pageOfPackagesVersionDTO';
+import { UpdatePackageVersionDTO } from '../model/updatePackageVersionDTO';
+import { UpdatePackageVersionRespDTO } from '../model/updatePackageVersionRespDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
@@ -380,6 +383,87 @@ export class PackageVersionResourceService {
     }
 
     /**
+     * getPackageVersionBySearchParam
+     * 
+     * @param contentType contentType
+     * @param dmsTargetType dmsTargetType
+     * @param filename filename
+     * @param hardwareType hardwareType
+     * @param version version
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getPackageVersionBySearchParamUsingPOST(contentType: string, dmsTargetType: string, filename: string, hardwareType: string, version: string, observe?: 'body', reportProgress?: boolean): Observable<Array<IPackageVersionSearchResp>>;
+    public getPackageVersionBySearchParamUsingPOST(contentType: string, dmsTargetType: string, filename: string, hardwareType: string, version: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<IPackageVersionSearchResp>>>;
+    public getPackageVersionBySearchParamUsingPOST(contentType: string, dmsTargetType: string, filename: string, hardwareType: string, version: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<IPackageVersionSearchResp>>>;
+    public getPackageVersionBySearchParamUsingPOST(contentType: string, dmsTargetType: string, filename: string, hardwareType: string, version: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (contentType === null || contentType === undefined) {
+            throw new Error('Required parameter contentType was null or undefined when calling getPackageVersionBySearchParamUsingPOST.');
+        }
+
+        if (dmsTargetType === null || dmsTargetType === undefined) {
+            throw new Error('Required parameter dmsTargetType was null or undefined when calling getPackageVersionBySearchParamUsingPOST.');
+        }
+
+        if (filename === null || filename === undefined) {
+            throw new Error('Required parameter filename was null or undefined when calling getPackageVersionBySearchParamUsingPOST.');
+        }
+
+        if (hardwareType === null || hardwareType === undefined) {
+            throw new Error('Required parameter hardwareType was null or undefined when calling getPackageVersionBySearchParamUsingPOST.');
+        }
+
+        if (version === null || version === undefined) {
+            throw new Error('Required parameter version was null or undefined when calling getPackageVersionBySearchParamUsingPOST.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (contentType !== undefined && contentType !== null) {
+            queryParameters = queryParameters.set('contentType', <any>contentType);
+        }
+        if (dmsTargetType !== undefined && dmsTargetType !== null) {
+            queryParameters = queryParameters.set('dmsTargetType', <any>dmsTargetType);
+        }
+        if (filename !== undefined && filename !== null) {
+            queryParameters = queryParameters.set('filename', <any>filename);
+        }
+        if (hardwareType !== undefined && hardwareType !== null) {
+            queryParameters = queryParameters.set('hardwareType', <any>hardwareType);
+        }
+        if (version !== undefined && version !== null) {
+            queryParameters = queryParameters.set('version', <any>version);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+
+        return this.httpClient.post<Array<IPackageVersionSearchResp>>(`${this.basePath}/api/package-versions/search-criteria`,
+            null,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * getPackageVersionBySearch
      * 
      * @param targetTypeId targetTypeId
@@ -486,6 +570,53 @@ export class PackageVersionResourceService {
         return this.httpClient.get<PageOfPackageVersionInfoDTO>(`${this.basePath}/api/package-version`,
             {
                 params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * updatePackageVersion
+     * 
+     * @param updatePackageVersionDTO updatePackageVersionDTO
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public updatePackageVersionUsingPUT(updatePackageVersionDTO: UpdatePackageVersionDTO, observe?: 'body', reportProgress?: boolean): Observable<UpdatePackageVersionRespDTO>;
+    public updatePackageVersionUsingPUT(updatePackageVersionDTO: UpdatePackageVersionDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<UpdatePackageVersionRespDTO>>;
+    public updatePackageVersionUsingPUT(updatePackageVersionDTO: UpdatePackageVersionDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<UpdatePackageVersionRespDTO>>;
+    public updatePackageVersionUsingPUT(updatePackageVersionDTO: UpdatePackageVersionDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (updatePackageVersionDTO === null || updatePackageVersionDTO === undefined) {
+            throw new Error('Required parameter updatePackageVersionDTO was null or undefined when calling updatePackageVersionUsingPUT.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.put<UpdatePackageVersionRespDTO>(`${this.basePath}/api/package-version`,
+            updatePackageVersionDTO,
+            {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,

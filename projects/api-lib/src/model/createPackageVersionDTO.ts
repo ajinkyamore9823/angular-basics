@@ -14,15 +14,14 @@ import { Digest } from './digest';
 
 export interface CreatePackageVersionDTO { 
     activationTime: Date;
+    cubicFileUrl?: string;
     description: string;
     digest?: Digest;
     expiryOn: Date;
-    major?: number;
+    fileUrl?: string;
     metadata?: any;
-    minor?: number;
     packageDataId: number;
-    patch?: number;
-    release?: number;
     targetCriteria: string;
+    targetType?: string;
     version: string;
 }

@@ -22,12 +22,14 @@ import { AddHardwareComponentsToDeviceDTO } from '../model/addHardwareComponents
 import { BasicDevicePropertiesDTO } from '../model/basicDevicePropertiesDTO';
 import { CustomerSummaryInfoDTO } from '../model/customerSummaryInfoDTO';
 import { DeviceFilterRequestDTO } from '../model/deviceFilterRequestDTO';
+import { DeviceGraphRequsetDTO } from '../model/deviceGraphRequsetDTO';
 import { DeviceInitializeDTO } from '../model/deviceInitializeDTO';
 import { DevicePropertyDTO } from '../model/devicePropertyDTO';
 import { DeviceResponseDTO } from '../model/deviceResponseDTO';
 import { DeviceSearchCriteria } from '../model/deviceSearchCriteria';
 import { EventDataDTO } from '../model/eventDataDTO';
 import { FilterCriteriaReqDTO } from '../model/filterCriteriaReqDTO';
+import { IDeviceGraphData } from '../model/iDeviceGraphData';
 import { PageOfCustomerSummaryInfoDTO } from '../model/pageOfCustomerSummaryInfoDTO';
 import { PageOfDeviceFilterDTO } from '../model/pageOfDeviceFilterDTO';
 import { PageOfHardwareComponentsResponseDTO } from '../model/pageOfHardwareComponentsResponseDTO';
@@ -734,6 +736,53 @@ export class DeviceControllerService {
         ];
 
         return this.httpClient.get<Array<EventDataDTO>>(`${this.basePath}/api/v1/device/${encodeURIComponent(String(id))}/device-properties/event-data`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getGraphSummaryForDevices
+     * 
+     * @param requestDto requestDto
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getGraphSummaryForDevicesUsingPOST(requestDto: DeviceGraphRequsetDTO, observe?: 'body', reportProgress?: boolean): Observable<IDeviceGraphData>;
+    public getGraphSummaryForDevicesUsingPOST(requestDto: DeviceGraphRequsetDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<IDeviceGraphData>>;
+    public getGraphSummaryForDevicesUsingPOST(requestDto: DeviceGraphRequsetDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<IDeviceGraphData>>;
+    public getGraphSummaryForDevicesUsingPOST(requestDto: DeviceGraphRequsetDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (requestDto === null || requestDto === undefined) {
+            throw new Error('Required parameter requestDto was null or undefined when calling getGraphSummaryForDevicesUsingPOST.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<IDeviceGraphData>(`${this.basePath}/api/v1/device/graph-summary`,
+            requestDto,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,

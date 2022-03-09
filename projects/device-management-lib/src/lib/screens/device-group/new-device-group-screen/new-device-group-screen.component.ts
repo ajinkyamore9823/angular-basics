@@ -142,6 +142,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
       };
       this.deviceGroupController.createDeviceGroupUsingPOST(params).subscribe((resp) => {
         console.log('RES: ', resp);
+        this.intercom.setPersist('selectedDeviceGroup', resp);
         // this.intercom.selectedDeviceGroup.next(resp);
         this.intercom.publish('selectedDeviceGroup', resp);
         this.onCancel();
@@ -159,12 +160,12 @@ export class NewDeviceGroupScreenComponent implements OnInit {
       deviceGroupDescription: new FormControl(null,
         [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(250), Validators.minLength(3)]),
     });
-    this.intercom.setBreadcrumb('Device Type Management > New Device Group');
     this.intercom.setSelectedModule('device-mgmt');
-    this.intercom.getISub('selectedCustomer').subscribe(customer => {
-      this.selectedCustomer = customer;
-     // console.log("sel cust",this.selectedCustomer)
-    });
+    this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
+    // this.intercom.getISub('selectedCustomer').subscribe(customer => {
+    //   this.selectedCustomer = customer;
+    //  // console.log("sel cust",this.selectedCustomer)
+    // });
   }
 
   getformControls() {

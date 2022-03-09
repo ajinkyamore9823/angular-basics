@@ -76,6 +76,7 @@ import { DashboardComponent } from './screens/dashboard/dashboard.component';
 import { NgxChartDesignerModule } from 'ngx-org-chart/lib/ngx-chart-designer/ngx-chart-designer.module';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { DashbordDropdwonComponent } from './screens/dashbord-dropdwon/dashbord-dropdwon.component';
+import { AlertMessageComponent } from './atoms/alert-message/alert-message.component';
 
 @NgModule({
   declarations: [
@@ -141,6 +142,7 @@ import { DashbordDropdwonComponent } from './screens/dashbord-dropdwon/dashbord-
     TruncatePipe,
     DashboardComponent,
     DashbordDropdwonComponent,
+    AlertMessageComponent,
   ],
   imports: [
     ModalModule.forRoot(),
@@ -216,6 +218,7 @@ import { DashbordDropdwonComponent } from './screens/dashbord-dropdwon/dashbord-
     GenericJsonEditorRowComponent,
     SimplePopupComponent,
     DashboardComponent,
+    AlertMessageComponent
   ],
   entryComponents: [
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,
@@ -225,6 +228,7 @@ import { DashbordDropdwonComponent } from './screens/dashbord-dropdwon/dashbord-
     BaseLayoutComponent, CreationContentAreaComponent, ButtonComponent,
     ListingSidebarComponent, SearchbarComponent, ListingContentAreaComponent,
     TabsContentAreaComponent, SimplePopupComponent, AlertComponent, DashboardComponent,
+    AlertMessageComponent
   ],
   providers: [
     BsModalRef,

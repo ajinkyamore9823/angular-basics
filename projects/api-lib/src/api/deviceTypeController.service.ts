@@ -18,6 +18,8 @@ import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
 import { Observable }                                        from 'rxjs';
 
+import { DeviceNewDTO } from '../model/deviceNewDTO';
+import { DeviceRequestDTO } from '../model/deviceRequestDTO';
 import { DeviceTypeRequestDTO } from '../model/deviceTypeRequestDTO';
 import { DeviceTypeResponseDTO } from '../model/deviceTypeResponseDTO';
 import { HardwareManifestComponentResponseDTO } from '../model/hardwareManifestComponentResponseDTO';
@@ -103,6 +105,53 @@ export class DeviceTypeControllerService {
 
         return this.httpClient.post<TblDeviceType>(`${this.basePath}/api/v1/device-types`,
             deviceTypeRequestDTO,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getDeviceByDeviceType
+     * 
+     * @param updateDeviceDTO updateDeviceDTO
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getDeviceByDeviceTypeUsingPOST(updateDeviceDTO: DeviceRequestDTO, observe?: 'body', reportProgress?: boolean): Observable<DeviceNewDTO>;
+    public getDeviceByDeviceTypeUsingPOST(updateDeviceDTO: DeviceRequestDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<DeviceNewDTO>>;
+    public getDeviceByDeviceTypeUsingPOST(updateDeviceDTO: DeviceRequestDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<DeviceNewDTO>>;
+    public getDeviceByDeviceTypeUsingPOST(updateDeviceDTO: DeviceRequestDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (updateDeviceDTO === null || updateDeviceDTO === undefined) {
+            throw new Error('Required parameter updateDeviceDTO was null or undefined when calling getDeviceByDeviceTypeUsingPOST.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<DeviceNewDTO>(`${this.basePath}/api/v1/device-types/get-device-type`,
+            updateDeviceDTO,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,

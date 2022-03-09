@@ -20,6 +20,7 @@ export class CustomerSelectionDropdownComponent implements OnInit {
   selectedContent;
   componentState: COMPONENT_STATE = COMPONENT_STATE.SHOW;
   loggedUser;
+  selectedCustomer;
 
   constructor(
     private userResourceService: UserResourceService,
@@ -29,9 +30,16 @@ export class CustomerSelectionDropdownComponent implements OnInit {
 
 
   ngOnInit(): void {
+    this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
+    if (this.selectedCustomer) {
+      this.selectedCustomerId = this.selectedCustomer.customerId;
+      this.selectCustomer(this.selectedCustomer);
+    }
+
     if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
       this.loggedUser = JSON.parse(this.localStorageService.getItem('userData'));
     }
+
     if (this.loggedUser) {
       this.userResourceService.getSpecificDetailsForCustomerUsingGET(this.loggedUser.id).subscribe((customerDTO) => {
         this.allCustomers = customerDTO.content;
@@ -40,15 +48,14 @@ export class CustomerSelectionDropdownComponent implements OnInit {
             cust.imageUrl = this.getCustomerProfileLetters(cust.name);
           }
         });
-        this.selectCustomer(this.allCustomers[0])
-      })
+        if (!this.selectedCustomer) {
+          this.selectCustomer(this.allCustomers[0]);
+        } else {
+          this.selectCustomer(this.selectedCustomer);
+        }
+      });
     }
-    this.intercom.getISub('selectedCustomer').subscribe((customer) => {
-      if (customer) {
-        this.selectedCustomerId = customer.customerId;
-        this.selectCustomer(customer);
-      }
-    });
+
     this.intercom.subscribeComponentState('lib-customer-selection-dropdown').subscribe((newState) => {
       this.componentState = newState;
     });
@@ -68,16 +75,16 @@ export class CustomerSelectionDropdownComponent implements OnInit {
   }
 
   selectCustomer(customer) {
-    this.selectedContent = customer;
     this.dropdownToggle = false;
+    this.intercom.setPersist('selectedCustomer', customer);
+    this.selectedContent = this.intercom.getPersist('selectedCustomer');
+    this.intercom.publish('selectedCustomer', customer);
   }
 
   changeCustomer(item) {
     this.userResourceService.getCustomersByIdUsingGET(item.customerId).subscribe((d) => {
-      console.log(d);
-      this.intercom.selectedCustomer = d;
+      this.intercom.setPersist('selectedCustomer', d);
     });
-
   }
 
   getCustomerProfileLetters(name = ' ') {
@@ -87,7 +94,9 @@ export class CustomerSelectionDropdownComponent implements OnInit {
     }
     return this.getProfileLetters(result[0], result[result.length - 1]);
   }
+
   getProfileLetters(firstName = ' ', lastName = ' ') {
     return (firstName[0] + lastName[0]).trim().toUpperCase();
   }
+
 }

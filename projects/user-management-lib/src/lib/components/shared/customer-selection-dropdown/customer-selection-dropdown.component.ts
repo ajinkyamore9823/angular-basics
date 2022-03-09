@@ -17,7 +17,7 @@ export class CustomerSelectionDropdownComponent implements OnInit {
   searchModel: string;
   filteredContents;
   selectedContent;
-  componentState: COMPONENT_STATE = COMPONENT_STATE.SHOW
+  componentState: COMPONENT_STATE = COMPONENT_STATE.SHOW;
 
   constructor(
     private userResourceService: UserResourceService,
@@ -26,33 +26,36 @@ export class CustomerSelectionDropdownComponent implements OnInit {
   ) { }
 
   public customerList = [
-    { name: "NY Bus Transport", users: 1000, devices: 1000, selected: true },
-    { name: "AZ Technology Inc.", users: 1000, devices: 1000 },
-    { name: "NY Bus Transport", users: 1000, devices: 1000 },
-    { name: "NY Bus Transport", users: 1000, devices: 1000 },
-    { name: "NY Bus Transport", users: 1000, devices: 1000 },
-    { name: "NY Bus Transport", users: 1000, devices: 1000 },
-    { name: "NY Bus Transport", users: 1000, devices: 1000 },
-    { name: "NY Bus Transport", users: 1000, devices: 1000 },
-    { name: "NY Bus Transport", users: 1000, devices: 1000 },
-    { name: "NY Bus Transport", users: 1000, devices: 1000 },
-  ]
+    { name: 'NY Bus Transport', users: 1000, devices: 1000, selected: true },
+    { name: 'AZ Technology Inc.', users: 1000, devices: 1000 },
+    { name: 'NY Bus Transport', users: 1000, devices: 1000 },
+    { name: 'NY Bus Transport', users: 1000, devices: 1000 },
+    { name: 'NY Bus Transport', users: 1000, devices: 1000 },
+    { name: 'NY Bus Transport', users: 1000, devices: 1000 },
+    { name: 'NY Bus Transport', users: 1000, devices: 1000 },
+    { name: 'NY Bus Transport', users: 1000, devices: 1000 },
+    { name: 'NY Bus Transport', users: 1000, devices: 1000 },
+    { name: 'NY Bus Transport', users: 1000, devices: 1000 },
+  ];
 
   ngOnInit(): void {
     this.userResourceService.getSpecificDetailsForCustomerUsingGET(this.authService.userDTO.id).subscribe((c: any) => {
-      console.log('all',c);
+      console.log('all', c);
       this.allCustomers = c.content;
     });
-    this.intercom.getISub('selectedCustomer').subscribe((customer) => {
-      if (customer) {
-        this.selectedCustomerId = customer.customerId;
-        this.selectCustomer(customer)
-      }
-    });
+    this.selectedContent = this.intercom.getPersist('selectedCustomer');
+    this.selectedCustomerId = this.selectedContent.customerId;
+    this.selectCustomer(this.selectedContent);
+    // this.intercom.getISub('selectedCustomer').subscribe((customer) => {
+    //   if (customer) {
+    //     this.selectedCustomerId = customer.customerId;
+    //     this.selectCustomer(customer)
+    //   }
+    // });
     this.intercom.subscribeComponentState('lib-customer-selection-dropdown').subscribe((newState) => {
       this.componentState = newState;
-      console.log("componentState11", this.componentState)
-    })
+      console.log('componentState11', this.componentState);
+    });
   }
 
   toggle() {
@@ -71,12 +74,16 @@ export class CustomerSelectionDropdownComponent implements OnInit {
   selectCustomer(customer) {
     this.selectedContent = customer;
     this.dropdownToggle = false;
+    this.intercom.setPersist('selectedCustomer', customer);
+    this.intercom.publish('selectedCustomer', customer);
   }
+
   changeCustomer(item) {
     this.userResourceService.getCustomersByIdUsingGET(item.customerId).subscribe((d) => {
       console.log(d);
-      this.intercom.setSelectedCustomer(d);
+      this.intercom.setPersist('selectedCustomer', d);
+      // this.intercom.setSelectedCustomer(d);
     });
-
   }
+
 }

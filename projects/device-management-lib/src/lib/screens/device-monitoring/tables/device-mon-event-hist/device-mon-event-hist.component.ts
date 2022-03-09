@@ -27,19 +27,16 @@ export class DeviceMonEventHistComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.intercom.getISub('selectedDevice').subscribe(device => {
-      console.log('selected device is ', device);
-      this.selectedDevice = device;
-      this.httpClient.post(EVENT_HIST_URL, { deviceId: device.deviceId }).subscribe(
-        (data: any) => {
-          this.content = data.value;
-          this.dataSource = new MatTableDataSource<any>(data.value);
-        },
-        (err) => {
-          console.log('EERS: ', err);
-        }
-      );
-    });
+    this.selectedDevice = this.intercom.getPersist('selectedDevice');
+    this.httpClient.post(EVENT_HIST_URL, { deviceId: this.selectedDevice.serialNo }).subscribe(
+      (data: any) => {
+        this.content = data.value;
+        console.log(this.content);
+        this.dataSource = new MatTableDataSource<any>(data.value);
+      },
+      (err) => {
+        console.log('EERS: ', err);
+      });
   }
 
   afterPageSelected(page) {

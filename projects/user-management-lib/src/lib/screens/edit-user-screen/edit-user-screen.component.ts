@@ -26,7 +26,7 @@ export class EditUserScreenComponent implements OnInit {
   selectedUser;
 
   contentOptions = {
-    createBtn: 'Edit User',
+    createBtn: 'Save',
     cancleBtn: 'Cancel',
     tab: ['Edit User'],
     onCreateClicked: this.updateUser.bind(this),
@@ -40,8 +40,9 @@ export class EditUserScreenComponent implements OnInit {
     public errorHandlingService: ErrorHandlingService, private activatedRoute: ActivatedRoute) { }
 
   ngOnInit(): void {
+    this.selectedUser = this.intercom.getPersist('selectedUser');
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.DISABLED);
-    this.intercom.selectedUser.subscribe(d => { this.selectedUser = d; });
+    // this.intercom.selectedUser.subscribe(d => { this.selectedUser = d; });
     this.intercom.setSelectedModule('user-mgmt');
     this.updateUserForm = new FormGroup({
       firstName: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
@@ -63,11 +64,11 @@ export class EditUserScreenComponent implements OnInit {
       this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
         const userId = +params.get('userId');
         if (userId === 0) {
-          this.router.navigateByUrl('/screens/user-mgmt/customer-selection');
+          // this.router.navigateByUrl('/screens/user-mgmt/customer-selection');
         } else {
 
           this.userResourceService.getUserDetailsByIdUsingGET(userId).subscribe((userDetails: any) => {
-            this.intercom.setSelectedUser(userDetails);
+            this.intercom.setPersist('selectedUser', userDetails);
             console.log('next', userDetails);
             this.customers = userDetails.customers;
           });
@@ -128,7 +129,7 @@ export class EditUserScreenComponent implements OnInit {
       setTimeout(() => {
         if (this.userModel) {
           this.userResourceService.getUserDetailsByIdUsingGET(this.userModel.userId).subscribe((userDetails: any) => {
-            this.intercom.setSelectedUser(userDetails);
+            this.intercom.setPersist('selectedUser', userDetails);
             console.log('next', userDetails);
           });
         }

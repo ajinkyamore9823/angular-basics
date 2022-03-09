@@ -12,7 +12,7 @@
 
 
 export interface CommandParam { 
+    defaultValue?: string;
     paramName?: string;
     paramType?: string;
-    paramValue?: string;
 }

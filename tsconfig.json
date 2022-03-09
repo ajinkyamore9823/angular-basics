@@ -71,6 +71,10 @@
       "over-the-air-updates-lib/*": [
         "dist/over-the-air-updates-lib/*"
       ],
+      "software-management-lib": [
+        "dist/software-management-lib/software-management-lib",
+        "dist/software-management-lib"
+      ],
       "user-management-lib": [
          "dist/user-management-lib"
       ]

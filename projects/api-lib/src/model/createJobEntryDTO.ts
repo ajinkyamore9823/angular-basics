@@ -12,7 +12,7 @@
 
 
 export interface CreateJobEntryDTO { 
-    applyCampaign?: boolean;
+    customerId?: number;
     fileUploadRequestUuid: string;
     jobType: CreateJobEntryDTO.JobTypeEnum;
     version: string;

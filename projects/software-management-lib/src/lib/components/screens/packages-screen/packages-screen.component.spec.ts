@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { UserListSidebarComponent } from './user-list-sidebar.component';
+import { PackagesScreenComponent } from './packages-screen.component';
 
-describe('UserListSidebarComponent', () => {
-  let component: UserListSidebarComponent;
-  let fixture: ComponentFixture<UserListSidebarComponent>;
+describe('PackagesScreenComponent', () => {
+  let component: PackagesScreenComponent;
+  let fixture: ComponentFixture<PackagesScreenComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ UserListSidebarComponent ]
+      declarations: [ PackagesScreenComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(UserListSidebarComponent);
+    fixture = TestBed.createComponent(PackagesScreenComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

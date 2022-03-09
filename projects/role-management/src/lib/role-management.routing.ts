@@ -8,8 +8,6 @@ const routes = [
   { path: 'new-role', component: NewRoleScreenComponent, data: { breadcrumb: 'New Role' } },
   { path: 'edit-role', component: EditRoleScreenComponent, data: { breadcrumb: 'Edit Role' } },
   { path: 'role-privileges', component: RolePrivilegesScreenComponent, data: { breadcrumb: 'Role Privileges' } },
-//   { path: 'edit-privileges', component: 'EditPrivilegesScreenComponent', data: { breadcrumb: 'Edit Privileges' } },
-//   { path: '**', component: '/screens/user-mgmt/customer-selection' }
 ];
 
 @NgModule({

@@ -64,6 +64,58 @@ export class FileUploadRequestResourceService {
 
 
     /**
+     * createBackendJobEntryForPackageProcessing
+     * 
+     * @param createJobEntryDto createJobEntryDto
+     * @param id id
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public createBackendJobEntryForPackageProcessingUsingPOST(createJobEntryDto: CreateJobEntryDTO, id: number, observe?: 'body', reportProgress?: boolean): Observable<BackendJobDetailsDTO>;
+    public createBackendJobEntryForPackageProcessingUsingPOST(createJobEntryDto: CreateJobEntryDTO, id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<BackendJobDetailsDTO>>;
+    public createBackendJobEntryForPackageProcessingUsingPOST(createJobEntryDto: CreateJobEntryDTO, id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<BackendJobDetailsDTO>>;
+    public createBackendJobEntryForPackageProcessingUsingPOST(createJobEntryDto: CreateJobEntryDTO, id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (createJobEntryDto === null || createJobEntryDto === undefined) {
+            throw new Error('Required parameter createJobEntryDto was null or undefined when calling createBackendJobEntryForPackageProcessingUsingPOST.');
+        }
+
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling createBackendJobEntryForPackageProcessingUsingPOST.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<BackendJobDetailsDTO>(`${this.basePath}/api/device-type/${encodeURIComponent(String(id))}/device-config`,
+            createJobEntryDto,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * createBackendJobEntry
      * 
      * @param createJobEntryDto createJobEntryDto
@@ -104,7 +156,7 @@ export class FileUploadRequestResourceService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.post<BackendJobDetailsDTO>(`${this.basePath}/api/device-type/${encodeURIComponent(String(id))}/initial-config/software-bundle-details`,
+        return this.httpClient.post<BackendJobDetailsDTO>(`${this.basePath}/api/device-type/${encodeURIComponent(String(id))}/initial-config`,
             createJobEntryDto,
             {
                 withCredentials: this.configuration.withCredentials,

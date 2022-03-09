@@ -10,6 +10,7 @@ import { IntercomService, PopupComponent } from 'common-lib';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { ExecuteCommandPopupComponent } from '../../../components/execute-command-popup/execute-command-popup.component';
+import { COMPONENT_STATE } from 'common-lib';
 
 
 declare let FullscreenControl;
@@ -280,16 +281,15 @@ export class ViewDeviceGroupComponent implements OnInit {
       this.loadMap();
     }, 500);
     this.intercom.setSelectedModule('device-mgmt');
-
+    this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.intercom.getISub('selectedDeviceGroup').subscribe(d => {
       this.selectedDeviceGroup = d;
     });
-
-    this.intercom.getISub('selectedCustomer').subscribe(customer => {
-      this.selectedCustomer = customer;
-    });
-
-    this.deviceGroupControllerService.getDeviceGroupsUsingGET().subscribe((resp) => {
+    this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
+    // this.intercom.getISub('selectedCustomer').subscribe(customer => {
+    //   this.selectedCustomer = customer;
+    // });
+    this.deviceGroupControllerService.getDeviceGroupsUsingGET(1, 100).subscribe((resp) => {
       this.listOptions = { ...this.listOptions, list: resp.content };
       this.deviceGroupList = [...resp.content];
       if (this.deviceGroupList.length > 0) {
@@ -829,9 +829,9 @@ export class ViewDeviceGroupComponent implements OnInit {
             version: 'string'
           };
           console.log("SSS: ", params, this.selectedDeviceGroup, this.selectedDevice);
-          this.commandExceService.executeCommandUsingPOST(params).subscribe(a => {
-            console.log(a);
-          });
+          // this.commandExceService.executeCommandUsingPOST(params).subscribe(a => {
+          //   console.log(a);
+          // });
         }
       });
     });

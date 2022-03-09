@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { DeviceTypeControllerService,} from 'api-lib';
+import { DeviceControllerService, DeviceTypeControllerService, } from 'api-lib';
 import { COMPONENT_STATE } from '../../kpit-component/models/all.enum';
 import { IntercomService } from '../../services/intercom.service';
 import { LocalStorageService } from '../../services/local-storage.service';
 
-export var multi = [
+export let multi = [
   {
     name: 'Jan',
     series: [
@@ -216,19 +216,19 @@ export var multi = [
 var single1 = [
   {
     "name": " ",
-    "value": 15478,
+    "value": 0,
   },
 ];
 var single2 = [
   {
     "name": " ",
-    "value": 46829,
+    "value": 0,
   },
 ];
 var single3 = [
   {
     "name": " ",
-    "value": 5087,
+    "value": 0,
   },
 ];
 @Component({
@@ -240,16 +240,20 @@ var single3 = [
 
 export class DashboardComponent implements OnInit {
 
-  constructor( private deviceTypeController: DeviceTypeControllerService,private localStorageService: LocalStorageService,
-    private interCom:IntercomService  ) { 
-    
-  }
-  loggedinName:any;
-  totalDevice='';
+  constructor(
+    private deviceTypeController: DeviceTypeControllerService,
+    private deviceController: DeviceControllerService,
+    private localStorageService: LocalStorageService,
+    private interCom: IntercomService
+  ) {  }
+
+
+  loggedinName: any;
+  totalDevice = '';
   deviceTypeOptions: object[] = [];
   hardwareComponentsOptions: object[] = [];
   deviceType: any = false;
-  
+  selectedCustomer;
 
   // element for pie graph 1
   single1: any[];
@@ -257,7 +261,7 @@ export class DashboardComponent implements OnInit {
   colorScheme1 = {
     domain: ['#76E9A1']
   };
-  designatedTotal = 67394;
+  designatedTotal = 0;
   Connlabel='Connection Status';
    
   // element for pie graph 2
@@ -290,17 +294,26 @@ export class DashboardComponent implements OnInit {
     domain: ['#6672FB', '#F8B849','#E1E1E1'],
   };
 
+  isAdmin = false;
+  activeDeviceType;
+
   ngOnInit(): void {
- this.interCom.setSelectedModule('dashboard')
+    this.interCom.setSelectedModule('dashboard');
 
     if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
-      this.loggedinName  = JSON.parse(this.localStorageService.getItem('userData'));
-      console.log(this.loggedinName)
+      this.loggedinName = JSON.parse(this.localStorageService.getItem('userData'));
+      console.log(this.loggedinName);
+      if (this.loggedinName) {
+        if (this.loggedinName.userRoles && this.loggedinName.userRoles.length > 0) {
+          this.isAdmin = this.loggedinName.userRoles.includes('ROLE_ADMIN');
+        }
+      }
     }
     this.interCom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.HIDE);
-    this.totalDevice='67,394'
+    this.totalDevice = '67,394';
     this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;
+      this.activeDeviceType = this.deviceTypeOptions[0];
     });
     //data assigend to pie graph
  Object.assign(this, { single1 });
@@ -308,18 +321,66 @@ export class DashboardComponent implements OnInit {
  Object.assign(this, { single3 });
     //data assigend to stacked graph 
     Object.assign(this, { multi });
+
+    this.interCom.getISub('customerChangeEvent').subscribe((data) => {
+      const params = {
+        "customerId": data.customerId,
+        "deviceTypeId": this.activeDeviceType.deviceTypeId
+      }
+      console.log('Parameter being passed', params);
+      this.deviceController.getGraphSummaryForDevicesUsingPOST(params).subscribe(resp => {
+        console.log(resp);
+        // connectedDevices: 0
+        // deviceCount: 0
+        // faultyDevices: 0
+        // operationalDevices: 0
+        this.single1[0].value = resp.connectedDevices;
+        this.single2[0].value = resp.faultyDevices;
+        this.single3[0].value = resp.operationalDevices;
+        this.designatedTotal = resp.deviceCount;
+
+        console.log('Connection status', this.single1);
+        console.log('Connection status', this.single2);
+        console.log('Connection status', this.single3);
+        console.log('designatedTotal ', this.designatedTotal);
+      });
+    });
+
   }
   afterSelectingDeviceType(label) {
     this.deviceType = label;
-    this.deviceTypeController
-      .getHardwareComponentsForDeviceTypeUsingGET(label.deviceTypeId)
-      .subscribe(d => {
-        this.hardwareComponentsOptions = d;
-      });
+    this.selectedCustomer = this.interCom.getPersist('selectedCustomer');
+    this.interCom.setPersist('dashboardDeviceType', this.deviceType);
+    // this.interCom.setPersist('selectedCustomer', this.deviceType);
+    console.log('selected customer', this.selectedCustomer, this.deviceType);
+    const params = {
+      "customerId": this.selectedCustomer.customerId,
+      "deviceTypeId": this.deviceType.deviceTypeId
+    }
+    console.log('Parameter being passed', params);
+    this.deviceController.getGraphSummaryForDevicesUsingPOST(params).subscribe(resp => {
+      console.log(resp);
+      this.single1[0].value = resp.connectedDevices;
+      this.single2[0].value = resp.faultyDevices;
+      this.single3[0].value = resp.operationalDevices;
+      this.designatedTotal = resp.deviceCount;
+
+      console.log('Connection status', this.single1);
+      console.log('Connection status', this.single2);
+      console.log('Connection status', this.single3);
+      console.log('designatedTotal ', this.designatedTotal);
+
+    });
+    // this.deviceTypeController
+    //   .getHardwareComponentsForDeviceTypeUsingGET(label.deviceTypeId)
+    //   .subscribe(d => {
+    //     this.hardwareComponentsOptions = d;
+    //   });
   }
-  onSelect(event){
+
+  onSelect(event) {
 
   }
 
 
-}
+  }

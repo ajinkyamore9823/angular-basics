@@ -18,7 +18,9 @@ import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
 import { Observable }                                        from 'rxjs';
 
+import { CmdExeRequestDTO } from '../model/cmdExeRequestDTO';
 import { CommandExeDTO } from '../model/commandExeDTO';
+import { CommandExeResDTO } from '../model/commandExeResDTO';
 import { CommandExecutionDTO } from '../model/commandExecutionDTO';
 import { CommandExecutionRequestDTO } from '../model/commandExecutionRequestDTO';
 import { CommandRequestDTO } from '../model/commandRequestDTO';
@@ -30,7 +32,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class CommandExecutionResourceService {
 
-    protected basePath = 'https://52.172.229.43:8080/services/writebackcommands-v1';
+    protected basePath = 'https://dms-dev-api.azurefd.net/services/writebackcommands-v1';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -61,19 +63,24 @@ export class CommandExecutionResourceService {
 
 
     /**
-     * executeCommand
+     * executeCommandOnDevices
      * 
-     * @param commandExecutionRequestDTO commandExecutionRequestDTO
+     * @param cmdExeRequestDTO cmdExeRequestDTO
+     * @param commandId command-id
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public executeCommandUsingPOST(commandExecutionRequestDTO: CommandExecutionRequestDTO, observe?: 'body', reportProgress?: boolean): Observable<CommandExecutionDTO>;
-    public executeCommandUsingPOST(commandExecutionRequestDTO: CommandExecutionRequestDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<CommandExecutionDTO>>;
-    public executeCommandUsingPOST(commandExecutionRequestDTO: CommandExecutionRequestDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<CommandExecutionDTO>>;
-    public executeCommandUsingPOST(commandExecutionRequestDTO: CommandExecutionRequestDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public executeCommandOnDevicesUsingPOST(cmdExeRequestDTO: CmdExeRequestDTO, commandId: number, observe?: 'body', reportProgress?: boolean): Observable<CommandExeResDTO>;
+    public executeCommandOnDevicesUsingPOST(cmdExeRequestDTO: CmdExeRequestDTO, commandId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<CommandExeResDTO>>;
+    public executeCommandOnDevicesUsingPOST(cmdExeRequestDTO: CmdExeRequestDTO, commandId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<CommandExeResDTO>>;
+    public executeCommandOnDevicesUsingPOST(cmdExeRequestDTO: CmdExeRequestDTO, commandId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
-        if (commandExecutionRequestDTO === null || commandExecutionRequestDTO === undefined) {
-            throw new Error('Required parameter commandExecutionRequestDTO was null or undefined when calling executeCommandUsingPOST.');
+        if (cmdExeRequestDTO === null || cmdExeRequestDTO === undefined) {
+            throw new Error('Required parameter cmdExeRequestDTO was null or undefined when calling executeCommandOnDevicesUsingPOST.');
+        }
+
+        if (commandId === null || commandId === undefined) {
+            throw new Error('Required parameter commandId was null or undefined when calling executeCommandOnDevicesUsingPOST.');
         }
 
         let headers = this.defaultHeaders;
@@ -96,7 +103,64 @@ export class CommandExecutionResourceService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.post<CommandExecutionDTO>(`${this.basePath}/api/writeback-commands-execution`,
+        return this.httpClient.post<CommandExeResDTO>(`${this.basePath}/api/v1/command-executions/${encodeURIComponent(String(commandId))}/devices`,
+            cmdExeRequestDTO,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * executeCommand
+     * 
+     * @param commandId command-id
+     * @param commandExecutionRequestDTO commandExecutionRequestDTO
+     * @param deviceId device-id
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public executeCommandUsingPOST(commandId: number, commandExecutionRequestDTO: CommandExecutionRequestDTO, deviceId: number, observe?: 'body', reportProgress?: boolean): Observable<CommandExeResDTO>;
+    public executeCommandUsingPOST(commandId: number, commandExecutionRequestDTO: CommandExecutionRequestDTO, deviceId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<CommandExeResDTO>>;
+    public executeCommandUsingPOST(commandId: number, commandExecutionRequestDTO: CommandExecutionRequestDTO, deviceId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<CommandExeResDTO>>;
+    public executeCommandUsingPOST(commandId: number, commandExecutionRequestDTO: CommandExecutionRequestDTO, deviceId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (commandId === null || commandId === undefined) {
+            throw new Error('Required parameter commandId was null or undefined when calling executeCommandUsingPOST.');
+        }
+
+        if (commandExecutionRequestDTO === null || commandExecutionRequestDTO === undefined) {
+            throw new Error('Required parameter commandExecutionRequestDTO was null or undefined when calling executeCommandUsingPOST.');
+        }
+
+        if (deviceId === null || deviceId === undefined) {
+            throw new Error('Required parameter deviceId was null or undefined when calling executeCommandUsingPOST.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<CommandExeResDTO>(`${this.basePath}/api/v1/command-executions/${encodeURIComponent(String(commandId))}/devices/${encodeURIComponent(String(deviceId))}`,
             commandExecutionRequestDTO,
             {
                 withCredentials: this.configuration.withCredentials,

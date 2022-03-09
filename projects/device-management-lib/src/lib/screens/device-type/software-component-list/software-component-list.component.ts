@@ -3,8 +3,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES } from 'common-lib';
 import { DeviceTypeControllerService, FileUploadRequestResourceService } from 'api-lib';
 import { Router } from '@angular/router';
-
 import { HttpClient } from '@angular/common/http';
+
 @Component({
   selector: 'lib-software-component-list',
   templateUrl: './software-component-list.component.html',
@@ -13,7 +13,7 @@ import { HttpClient } from '@angular/common/http';
 export class SoftwareComponentListComponent implements OnInit {
   public file: any;
   public loading = false;
-  public dataSource: any = {};
+  public dataSource: any = [];
   device: any;
   isUploading = false;
   public selectedDevice;
@@ -21,7 +21,7 @@ export class SoftwareComponentListComponent implements OnInit {
   contentOptions = {
     createBtn: 'Save',
     cancleBtn: 'Cancel',
-    tab: ['Hardware Components'],
+    tab: ['Software Components List'],
     onCreateClicked: this.createNewGroup.bind(this),
     onCancleClicked: this.cancleClicked.bind(this)
   };
@@ -31,7 +31,7 @@ export class SoftwareComponentListComponent implements OnInit {
   }
 
   createNewGroup() {
-    this.onUploadClicked();
+    this.uploadSoftwareFile();
   }
 
   constructor(
@@ -46,9 +46,7 @@ export class SoftwareComponentListComponent implements OnInit {
 
 
   ngOnInit(): void {
-    this.intercom.selectedDevice.subscribe(d => {
-      this.selectedDevice = d
-    })
+    this.selectedDevice = this.intercom.getPersist('selectedDevice');
     if (!this.selectedDevice.deviceTypeId) {
       this.router.navigate(['/screens/device-mgmt/device-type']);
     } else {
@@ -58,7 +56,7 @@ export class SoftwareComponentListComponent implements OnInit {
   }
 
   onUploadClicked() {
-    if (this.isUploading) { this.intercom.showToaster("Please wait...", "Please wait while file is uploading", TOASTER_TYPES.WARNING); return; }
+    if (this.isUploading) { this.intercom.showToaster('Please wait...', 'Please wait while file is uploading', TOASTER_TYPES.WARNING); return; }
     const inp = document.getElementById('file_input') as any;
     inp.click();
     inp.onchange = (event) => {
@@ -74,23 +72,11 @@ export class SoftwareComponentListComponent implements OnInit {
               progressTitle: this.file.name,
               showLoading: true,
             }
-
           });
-
           this.loading = true;
           this.fileParser
             .parseFileData(fileList)
             .subscribe(arg => {
-
-              console.log(arg)
-              if (!arg) {
-                this.loading = false;
-                dialogRef.close();
-                setTimeout(() => {
-                  this.intercom.showToaster('Invalid file uploaded', 'please select valid zip file', TOASTER_TYPES.ERROR)
-                }, 1000);
-                return;
-              }
               this.dataSource = arg;
               this.isUploading = false;
 
@@ -106,7 +92,7 @@ export class SoftwareComponentListComponent implements OnInit {
 
   public uploadSoftwareFile() {
     if (!this.file) {
-      this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR)
+      this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR);
       return;
     }
     const uploadReq = {

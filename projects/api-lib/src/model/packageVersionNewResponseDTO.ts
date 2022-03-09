@@ -13,16 +13,41 @@
 
 export interface PackageVersionNewResponseDTO { 
     activationTime?: Date;
-    contentFormat?: string;
-    contentType?: string;
+    contentFormat?: PackageVersionNewResponseDTO.ContentFormatEnum;
+    contentType?: PackageVersionNewResponseDTO.ContentTypeEnum;
+    cubicFileUrl?: string;
     fileSize?: number;
-    fileType?: string;
+    fileType?: PackageVersionNewResponseDTO.FileTypeEnum;
+    fileUrl?: string;
     filename?: string;
     packageDataId?: number;
+    packageDataMetadata?: any;
     packageVersionId?: number;
-    target?: string;
+    target?: PackageVersionNewResponseDTO.TargetEnum;
     targetType?: string;
     targetTypeId?: number;
     title?: string;
     version?: string;
+}
+export namespace PackageVersionNewResponseDTO {
+    export type ContentFormatEnum = 'BINARY' | 'OSTREE';
+    export const ContentFormatEnum = {
+        BINARY: 'BINARY' as ContentFormatEnum,
+        OSTREE: 'OSTREE' as ContentFormatEnum
+    };
+    export type ContentTypeEnum = 'SOFTWARE' | 'CONFIG';
+    export const ContentTypeEnum = {
+        SOFTWARE: 'SOFTWARE' as ContentTypeEnum,
+        CONFIG: 'CONFIG' as ContentTypeEnum
+    };
+    export type FileTypeEnum = 'FULL' | 'DELTA';
+    export const FileTypeEnum = {
+        FULL: 'FULL' as FileTypeEnum,
+        DELTA: 'DELTA' as FileTypeEnum
+    };
+    export type TargetEnum = 'VEHICLE' | 'DEVICE';
+    export const TargetEnum = {
+        VEHICLE: 'VEHICLE' as TargetEnum,
+        DEVICE: 'DEVICE' as TargetEnum
+    };
 }

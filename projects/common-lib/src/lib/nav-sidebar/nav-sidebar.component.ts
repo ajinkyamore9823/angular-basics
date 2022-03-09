@@ -29,16 +29,16 @@ export class NavSidebarComponent implements OnInit {
     {
       mode: 'user-mgmt',
       tooltip: 'User Management',
-      link: '/screens/user-mgmt/user-details/1',
+      link: '/screens/user-mgmt/user-details',
       img: 'assets/img/user-management-Icon.svg',
-      onClick: () => {}
+      onClick: () => { }
     },
     {
       mode: 'role-mgmt',
       tooltip: 'Role Management',
       link: '/screens/role-mgmt/role-privileges',
       img: 'assets/img/roles-management-icon.svg',
-      onClick: () => {}
+      onClick: () => { }
     },
     {
       mode: 'device-mgmt',
@@ -46,44 +46,46 @@ export class NavSidebarComponent implements OnInit {
       link: '',
       img: 'assets/img/device-management-logo.svg',
       onClick: () => {
-          this.showMenu = !this.showMenu;
+        this.showMenu = !this.showMenu;
       },
       children: [{
-          name: 'Device Type Management',
-          link: '/screens/device-mgmt/device-type'
-        },
-        {
-          name: 'Device Group Management',
-          link: '/screens/device-mgmt/view-device-group'
-        },
-        {
-          name: 'Device Monitoring',
-          link: '/screens/device-mgmt/view-device-monitoring'
-        },
+        name: 'Device Type Management',
+        link: '/screens/device-mgmt/device-type'
+      },
+      {
+        name: 'Device Group Management',
+        link: '/screens/device-mgmt/view-device-group'
+      },
+      {
+        name: 'Device Monitoring',
+        link: '/screens/device-mgmt/view-device-monitoring'
+      },
       ]
     },
     {
       mode: 'software-mgmt',
       tooltip: 'Software Management',
-      link: '[]',
+      link: '/screens/software-management/packages',
       img: 'assets/img/software-management-logo.svg',
-      onClick: () => {}
+      onClick: () => { }
     },
     {
       mode: 'campaign-mgmt',
       tooltip: 'Campaign Management',
-      link: '[]',
+      link: '',
       img: 'assets/img/campaign-management-logo.svg',
-      onClick: () => {}
+      onClick: () => { }
     },
     {
       mode: 'customer-mgmt',
       tooltip: 'Customer Management',
       link: '/screens/user-mgmt/customer-details',
       img: 'assets/img/Customer-Management.svg',
-      onClick: () => {}
-    }
+      onClick: () => { }
+    },
   ];
+
+
 
   constructor(private intercom: IntercomService, private localStorageService: LocalStorageService) {
   }
@@ -93,7 +95,7 @@ export class NavSidebarComponent implements OnInit {
       if (this.menuElement && this.menuElement.nativeElement.contains(e.target)) {
         this.showMenu = false;
       } else {
-        if (this.navElement && !this.navElement.nativeElement.contains(e.target)){
+        if (this.navElement && !this.navElement.nativeElement.contains(e.target)) {
           this.showMenu = false;
         }
       }

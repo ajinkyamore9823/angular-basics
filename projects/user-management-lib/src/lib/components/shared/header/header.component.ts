@@ -26,17 +26,17 @@ export class HeaderComponent implements OnInit {
   ) { }
 
   public customerList = [
-    { name: "NY Bus Transport", users: 1000, devices: 1000, selected: true },
-    { name: "AZ Technology Inc.", users: 1000, devices: 1000 },
-    { name: "NY Bus Transport", users: 1000, devices: 1000 },
-    { name: "NY Bus Transport", users: 1000, devices: 1000 },
-    { name: "NY Bus Transport", users: 1000, devices: 1000 },
-    { name: "NY Bus Transport", users: 1000, devices: 1000 },
-    { name: "NY Bus Transport", users: 1000, devices: 1000 },
-    { name: "NY Bus Transport", users: 1000, devices: 1000 },
-    { name: "NY Bus Transport", users: 1000, devices: 1000 },
-    { name: "NY Bus Transport", users: 1000, devices: 1000 },
-  ]
+    { name: 'NY Bus Transport', users: 1000, devices: 1000, selected: true },
+    { name: 'AZ Technology Inc.', users: 1000, devices: 1000 },
+    { name: 'NY Bus Transport', users: 1000, devices: 1000 },
+    { name: 'NY Bus Transport', users: 1000, devices: 1000 },
+    { name: 'NY Bus Transport', users: 1000, devices: 1000 },
+    { name: 'NY Bus Transport', users: 1000, devices: 1000 },
+    { name: 'NY Bus Transport', users: 1000, devices: 1000 },
+    { name: 'NY Bus Transport', users: 1000, devices: 1000 },
+    { name: 'NY Bus Transport', users: 1000, devices: 1000 },
+    { name: 'NY Bus Transport', users: 1000, devices: 1000 },
+  ];
 
   ngOnInit(): void {
     this.userResourceService.getSpecificDetailsForCustomerUsingGET(this.authService.userDTO.id).subscribe((c: any) => {
@@ -46,14 +46,18 @@ export class HeaderComponent implements OnInit {
       // console.log('selected customer', this.selectedCustomer)
       // this.intercom.setSelectedCustomer(this.selectedCustomer);
       // this.router.navigateByUrl(`/screens/user-mgmt/user-details/${this.selectedCustomer.customerId}`);
-      this.intercom.publish('allCustomers', this.allCustomers)
+      this.intercom.publish('allCustomers', this.allCustomers);
     });
-    this.intercom.getISub('selectedCustomer').subscribe((customer) => {
-      if (customer) {
-        this.selectedCustomerId = customer.customerId;
-        this.selectedCustomer = customer;
-      }
-    });
+
+    this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
+    this.selectedCustomerId = this.selectedCustomer.customerId;
+
+    // this.intercom.getISub('selectedCustomer').subscribe((customer) => {
+    //   if (customer) {
+    //     this.selectedCustomerId = customer.customerId;
+    //     this.selectedCustomer = customer;
+    //   }
+    // });
 
   }
 
@@ -73,7 +77,7 @@ export class HeaderComponent implements OnInit {
   selectCustomer(customer) {
     this.selectedCustomer = customer;
     this.dropdownToggle = false;
-    this.changeCustomer(customer.customerId)
+    this.changeCustomer(customer.customerId);
   }
   logout() {
     this.authService.signOut();
@@ -81,7 +85,7 @@ export class HeaderComponent implements OnInit {
   changeCustomer(customerId) {
     this.userResourceService.getCustomersByIdUsingGET(customerId).subscribe((d) => {
       console.log(d);
-      this.intercom.setSelectedCustomer(d);
+      this.intercom.setPersist('selectedCustomer', d)
       this.router.navigateByUrl(`/screens/user-mgmt/user-details/${d.customerId}`);
     });
 

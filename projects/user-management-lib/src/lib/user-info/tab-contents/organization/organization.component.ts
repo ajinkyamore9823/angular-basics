@@ -24,28 +24,26 @@ export class OrganizationComponent implements OnInit {
       ]
     }
   ];
+  selectedUser;
 
   constructor(private userResourceService: UserResourceService, private intercom: IntercomService) { }
 
   ngOnInit(): void {
-    this.intercom.getISub('selectedUser').subscribe((user) => {
-      console.log("user data in org",user)
-      if (user) {
-        this.nodes = [{
-          name: `${user.firstName} ${user.lastName}`,
-          cssClass: 'ngx-org-ceo',
-          image: `${user.firstName.charAt(0).toUpperCase() + user.lastName.charAt(0).toUpperCase()}`,
-          childs: []
-        }]
-        if (user.userId)
-          this.userResourceService.getOrganizationUsingGET(user.userId).subscribe((d) => {
-            this.nodes[0].childs = d.roleUserCountDTOs.map(u => { return { name: u.roleName, cssClass: '', title: u.usercount + ' users' } })
-                      console.log("org data>>>>>>>>>>>>>>>>>",d,this.nodes)
-
-          })
+    this.selectedUser = this.intercom.getPersist('selectedUser');
+    if (this.selectedUser) {
+      this.nodes = [{
+        name: `${this.selectedUser.firstName} ${this.selectedUser.lastName}`,
+        cssClass: 'ngx-org-ceo',
+        image: `${this.selectedUser.firstName.charAt(0).toUpperCase() + this.selectedUser.lastName.charAt(0).toUpperCase()}`,
+        childs: []
+      }];
+      if (this.selectedUser.userId) {
+        this.userResourceService.getOrganizationUsingGET(this.selectedUser.userId).subscribe((d) => {
+          this.nodes[0].childs = d.roleUserCountDTOs.map(u => {
+            return { name: u.roleName, cssClass: '', title: u.usercount + ' users' }; });
+        });
       }
-    })
-
+    }
   }
   test($event) { }
 }

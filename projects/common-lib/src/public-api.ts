@@ -18,9 +18,9 @@ export * from './lib/kpit-component/breadcrumb/breadcrumb.component';
 export * from './lib/services/local-storage.service';
 export * from './lib/layout/layout.component';
 export * from './lib/generics/generic-list-sidebar/generic-list-sidebar.component';
-export * from './lib/generics/generic-collapsible-table/generic-collapsible-table.component'
-export * from './lib/generics/generic-json-editor/generic-json-editor.component'
-export * from './lib/generics/generic-json-editor/generic-json-editor-row/generic-json-editor-row.component'
+export * from './lib/generics/generic-collapsible-table/generic-collapsible-table.component';
+export * from './lib/generics/generic-json-editor/generic-json-editor.component';
+export * from './lib/generics/generic-json-editor/generic-json-editor-row/generic-json-editor-row.component';
 
 export * from './lib/kpit-component/data-table/data-table-config.service';
 export * from './lib/services/local-storage.service';
@@ -95,4 +95,5 @@ export * from './lib/layouts/listing-content-area/listing-content-area.component
 export * from './lib/layouts/tabs-content-area/tabs-content-area.component';
 export * from './lib/simple-popup/simple-popup.component';
 export * from './lib/screens/dashboard/dashboard.component';
-export * from './lib/screens/dashbord-dropdwon/dashbord-dropdwon.component'
+export * from './lib/screens/dashbord-dropdwon/dashbord-dropdwon.component';
+export * from './lib/atoms/alert-message/alert-message.component';
