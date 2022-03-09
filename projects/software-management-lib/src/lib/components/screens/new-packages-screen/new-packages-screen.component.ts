@@ -85,7 +85,28 @@ export class NewPackagesScreenComponent implements OnInit {
             }
 
           });
+          this.loading = true;
+          this.fileParser
+            .parseFileData(fileList)
+            .subscribe(arg => {
 
+              console.log(arg)
+              if (!arg) {
+                this.loading = false;
+                dialogRef.close();
+                setTimeout(() => {
+                  this.intercom.showToaster('Invalid file uploaded', 'please select valid zip file', TOASTER_TYPES.ERROR)
+                }, 1000);
+                return;
+              }
+              this.dataSource = arg;
+              this.isUploading = false;
+
+              setTimeout(() => {
+                this.loading = false;
+                dialogRef.close();
+              }, 1000);
+            });
           this.loading = true;
 
         }
@@ -133,6 +154,9 @@ export class NewPackagesScreenComponent implements OnInit {
             jobType: 'SW_BUNDLE_PARSER',
             version: 1
           };
+          //createBackendJobEntryForPackageProcessing
+          //{"customerId": 0,"fileUploadRequestUuid": "3fa85f64-5717-4562-b3fc-2c963f66afa6","jobType": "SW_BUNDLE_PARSER","version": "string"}
+
           this.fileUploadResource.createBackendJobEntryUsingPOST(payload as any, this.device.deviceTypeId).subscribe((d => {
             uploadingPopup.close();
             const successPopup = this.dialog.open(PopupComponent, {

@@ -1,6 +1,7 @@
 .json-row {
-  margin-left: 1rem;
-  border: 1px solid #606060;
+  margin-left: 0px;
+  //padding: 1em 0;
+  border: 0.25px solid #606060;
   display: flex;
   .json-row {
     padding: 0;
@@ -10,8 +11,13 @@
 }
 
 .seperator{
-      flex: 1;
-    border-right: solid 1px #606060;
+    flex: 1;
+    border-right: solid 0.25px #606060;
+    border-left: solid 0.25px #606060;
     line-height: 40px;
     padding: 10px;
+}
+
+.child-title{
+  padding-left: 40px !important;
 }
