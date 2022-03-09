@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CustomerDetailsDTO, CustomerDTO, CustomerInfoDTO, CustomerSummaryDTO, UserResourceService } from 'api-lib';
-import { IntercomService } from 'common-lib';
+import { COMPONENT_STATE, IntercomService } from 'common-lib';
 import { Utility } from '../../utility';
 
 @Component({
@@ -55,6 +55,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
 
   ngOnInit(): void {
     this.selectionCustomer = this.intercom.getPersist('selectionCustomer');
+    this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.intercom.setSelectedModule('customer-mgmt');
     if (this.selectionCustomer && Object.keys(this.selectionCustomer).length > 0) {
       this.updateCustomerContent(this.selectionCustomer);
