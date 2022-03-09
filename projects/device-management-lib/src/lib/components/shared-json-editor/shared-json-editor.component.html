@@ -1,21 +1,38 @@
-<div class="row mb-2">
-    <div class="col-md-6" style="padding-left: 3%;">
-        <div class="search-bar-container">
-            <div class="search-filter">
-                <div class="search-input">
-                    <div class="search-wrapper">
-                        <input class="search-input" placeholder="Search Device" type="search" [ngModel]="searchModel"
-                            (ngModelChange)="updateDeviceList($event)">
-                        <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+<div class="container">
+
+
+    <div class="row mb-2" style="align-items: center;">
+        <div class="col-md-10">
+            <div style="background: rgba(0,84,143,0.3);border-radius: 20px;align-items: center;padding: 4px 0px 4px 0px;"
+                class="row">
+                <div class="col-md-1" style="text-align: center;">Items</div>
+                <div class="col-md-6">
+                    <div class="search-bar-container">
+                        <div class="search-filter">
+                            <div class="search-input">
+                                <div class="search-wrapper">
+                                    <input class="search-input" placeholder="Search Device" type="search"
+                                        [ngModel]="searchModel" (ngModelChange)="updateDeviceList($event)">
+                                    <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
+                <div style="margin-left: 4%;" class="col-md-2">Reported Values</div>
+                <div class="col-md-2">Desired Values</div>
             </div>
         </div>
+
+
+        <div class="col-md-2"><button mat-flat-button color="primary" (click)="save()">Update</button>
+        </div>
     </div>
-    <div class="col-md-2">Reported Values</div>
-    <div class="col-md-2">Desired Values</div>
-    <div class="col-md-2"><button mat-flat-button color="primary" (click)="save()">Update</button>
-    </div>
+
+
+
+
+    <lib-json-row (deleteRow)="deleteRow($event)" [jsonObject]="jsonObject" [jsonRow]="t" *ngFor="let t of treeObject">
+    </lib-json-row>
+
 </div>
-<lib-json-row (deleteRow)="deleteRow($event)" [jsonObject]="jsonObject" [jsonRow]="t" *ngFor="let t of treeObject">
-</lib-json-row>
