@@ -51,14 +51,14 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
   restoreInObject(rowObject, obj) {
     rowObject.forEach(o => {
       if (!obj) {
-        if (isNaN(o.key)) { obj = {} } else { obj = [] }
+        if (typeof o.key == 'string') { obj = {} } else { obj = [] }
       }
       console.log(o.key, o.newValue)
       if (o.editable) {
         obj[o.key] = o.newValue || ''
       } else {
         if (o.children) {
-          if (!isNaN(o.key)) {
+          if (typeof o.key != 'string') {
             obj.push(this.restoreInObject(o.children, obj[o]))
           } else {
             obj[o.key] = this.restoreInObject(o.children, obj[o])
@@ -66,7 +66,7 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
 
 
         } else {
-          if (!isNaN(o.key)) {
+          if (typeof o.key != 'string') {
             obj.push(o.newValue)
           } else {
             obj[o.key] = o.newValue
