@@ -99,10 +99,20 @@ updateDeviceList(event){
 
 deleteRow(key){
   const index = this.treeObject.findIndex(item => item.key === key);
-  this.treeObject.splice (index,1);
+  if(index != -1){
+      this.treeObject.splice (index,1);
     //   this.restoreInObject(this.treeObject, {})
     // this.onSaved.emit(this.jsonObject)
   console.log("delete key event ",key,index,this.treeObject);
+  }else{
+      const childIndex = this.treeObject[0].children.findIndex(item => item.key === key);
+
+   this.treeObject[0].children.splice (childIndex,1);
+  //   //   this.restoreInObject(this.treeObject, {})
+  //   // this.onSaved.emit(this.jsonObject)
+  console.log("delete key event else",key,childIndex,this.treeObject);
+  }
+
   
 }
 

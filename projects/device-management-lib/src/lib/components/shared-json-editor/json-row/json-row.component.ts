@@ -12,6 +12,7 @@ import { IntercomService } from 'common-lib';
 })
 export class JsonRowComponent implements OnInit {
   @Input() jsonRow: any;
+  @Input() isChild : any;
   @Input() jsonObject: any;
   @Output() deleteRow: EventEmitter<any> = new EventEmitter();
   @Output() deleteChildRow: EventEmitter<any> = new EventEmitter();
@@ -28,7 +29,7 @@ export class JsonRowComponent implements OnInit {
   }
   remove(key) {
 this.deleteRow.emit(key);
-// this.deleteChildRow.emit(key);
+ this.deleteChildRow.emit(key);
   }
 
   deleteChildRowEvent(key){
