@@ -34,7 +34,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class CommandResourceService {
 
-    protected basePath = 'https://52.172.229.43:8080/services/writebackcommands-v1';
+    protected basePath = 'https://dms-dev-api.azurefd.net/services/writebackcommands-v1';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 

@@ -13,6 +13,7 @@
 
 export interface PackageRespDTO { 
     contentType?: PackageRespDTO.ContentTypeEnum;
+    expiryOn?: Date;
     metadata?: any;
     packageDataId?: number;
     target?: PackageRespDTO.TargetEnum;

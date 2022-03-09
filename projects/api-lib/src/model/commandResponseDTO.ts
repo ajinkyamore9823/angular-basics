@@ -15,6 +15,7 @@ export interface CommandResponseDTO {
     commandName?: string;
     createdBy?: string;
     createdOn?: Date;
+    customerId?: number;
     description?: string;
     deviceTypeId?: number;
     id?: number;

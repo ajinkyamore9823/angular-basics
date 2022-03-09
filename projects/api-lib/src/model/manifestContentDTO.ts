@@ -9,17 +9,21 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
+import { Digest } from './digest';
 
 
 export interface ManifestContentDTO { 
     activationTime?: Date;
     contentDataId?: number;
+    contentDataMetadata?: any;
     contentFormat?: ManifestContentDTO.ContentFormatEnum;
     contentType?: ManifestContentDTO.ContentTypeEnum;
     contentVersionId?: number;
+    digest?: Digest;
     fileName?: string;
     fileSize?: number;
     fileType?: ManifestContentDTO.FileTypeEnum;
+    fileUrl?: string;
     target?: ManifestContentDTO.TargetEnum;
     targetType?: string;
     targetTypeId?: number;

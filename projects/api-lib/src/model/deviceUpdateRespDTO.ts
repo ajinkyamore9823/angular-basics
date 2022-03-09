@@ -13,9 +13,10 @@ import { StatusHistory } from './statusHistory';
 
 
 export interface DeviceUpdateRespDTO { 
+    activationTime?: Date;
     activeUpdate?: boolean;
     campaignId?: number;
-    campaignTitle?: number;
+    campaignTitle?: string;
     deviceId?: number;
     expiryOn?: Date;
     manifestId?: number;
