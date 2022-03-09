@@ -49,7 +49,7 @@ export class RolePrivilegesScreenComponent implements OnInit {
       this.listOptions = { ...this.listOptions, list: roles };
       this.rolesList = roles;
 
-      if (!this.selectedRole.name) {
+      if (!this.selectedRole || Object.keys(this.selectedRole).length == 0) {
         console.log('No Selected Role', this.selectedRole, this.intercom.getPersist('selectedRole'));
         this.selectedRole = this.rolesList[0];
         this.intercom.setPersist('selectedRole', this.rolesList[0]);
