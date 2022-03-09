@@ -39,12 +39,12 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
   public innerDisplayedColumns = ['Component File Name', 'Version No.', 'Activation Time'];
   public expandedElement: any;
 
-  toggleRow(element: any) {
+  toggleRow(element: any, index: number) {
     if (this.forSoftware) {
       element.submanifest && (element.submanifest as any).length ? (this.expandedElement = this.expandedElement === element ? null : element) : null;
     }
     element.children && (element.children as any).length ? (this.expandedElement = this.expandedElement === element ? null : element) : null;
-    this.rowClicked.emit(element);
+    this.rowClicked.emit({element, index});
   }
 
   constructor() { }
@@ -62,6 +62,7 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
       this.dataSource = this.processSW(this.dataSource);
     } else {
       this.process(this.dataSource);
+      console.log('Changed');
     }
   }
 
@@ -104,10 +105,15 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
     console.log(labels, labels.indexOf('children'));
     if (labels.indexOf('children') > -1) {
       labels.splice(labels.indexOf('children'), 1);
+      if (labels.indexOf('data') > -1) {
+        labels.splice(labels.indexOf('data'), 1);
+      }
       this.displayedColumns = [...labels, '#'];
       console.log(this.displayedColumns);
-      this.innerDisplayedColumns = Object.keys(data[0].children[0]);
-      console.log('INNER: ', this.innerDisplayedColumns);
+      if (data[0].children.length > 0) {
+        this.innerDisplayedColumns = Object.keys(data[0].children[0]);
+        console.log('INNER: ', this.innerDisplayedColumns);
+      }
     } else {
       this.displayedColumns = labels;
     }

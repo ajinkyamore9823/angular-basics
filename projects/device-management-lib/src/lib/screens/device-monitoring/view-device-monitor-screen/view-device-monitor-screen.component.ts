@@ -10,6 +10,7 @@ import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
 import { UpdateResourceService } from 'api-lib';
 import { COMPONENT_STATE } from 'common-lib';
+import { MatTableDataSource } from '@angular/material/table';
 
 declare let FullscreenControl;
 
@@ -111,7 +112,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   activeTab = 'Update';
 
   dataSoftwareSource = [];
-  softwareManifestDataSource = [];
+  softwareManifestDataSource = new MatTableDataSource<any>();
   hardwareManifestDataSource = [];
 
   softwareColumns = ['CAMPAIGN NAME AND ID', 'UPDATE STATUS', 'TIMESTAMP', '#'];
@@ -510,7 +511,14 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   }
 
   softwareRowClicked(row) {
-    console.log("Row: ", row);
+    const rowData = row.element.data[row.index];
+    console.log(rowData);
+    this.manifestResourceService.getAllContentVersionByManifestVersionIdUsingGET(rowData.manifestVersionId).subscribe(data => {
+      const dataContent = data.content.map(d => { return { "COMPONENT FILE NAME": d.fileName, "VERSION NUMBER": d.version,} })
+      this.softwareManifestDataSource.data[row.index] = { ...this.softwareManifestDataSource.data[row.index], children: dataContent };
+      // this.softwareManifestDataSource.data = { ...this.softwareManifestDataSource.data }; // did intentonally to update the view
+      console.log("Changed: ", this.softwareManifestDataSource.data);
+    })
   }
 
   selectDeviceConfigurationTab(text: string) {
@@ -519,25 +527,24 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       this.manifestResourceService.getContentVersionBySearchCriteriaUsingGET1('Bus_Validator', 'SOFTWARE')
         .subscribe((data: any) => {
           console.log("DA: ", data);
-          this.softwareManifestDataSource = data;
-        const l = [];
-        data.forEach(d => {
-          const x = {
-            'SOFTWARE MANIFEST FILENAME': d.fileName,
-            'VERSION NUMBER': d.version,
-            'DEVICE TYPE': d.version,
-            'REVISION NUMBER': d.version,
-            children: [
-              { "COMPONENT FILE NAME": 23 , "VERSION NO.": 34 },
-              { "COMPONENT FILE NAME": 123 , "VERSION NO.": 312 },
-              { "COMPONENT FILE NAME": 223 , "VERSION NO.": 314 },
-            ]
-          };
-          l.push(x);
+          this.softwareManifestDataSource.data = data;
+          const l = [];
+          data.forEach(d => {
+            const x = {
+              'SOFTWARE MANIFEST FILENAME': d.fileName,
+              'VERSION NUMBER': d.version,
+              'DEVICE TYPE': d.version,
+              'REVISION NUMBER': d.version,
+              children: [
+                { "COMPONENT FILE NAME": "", "VERSION NUMBER": "",}
+              ],
+              data,
+            };
+            l.push(x);
+          });
+          this.softwareManifestDataSource.data = l;
+          console.log('Processed data ', this.softwareManifestDataSource.data);
         });
-        this.softwareManifestDataSource = l;
-        console.log('Processed data ', this.softwareManifestDataSource);
-      });
     }
     if (text === this.deviceConfigurationTabs[1]){
       this.deviceController.getAllHardwareComponentsByDeviceIdUsingGET(this.selectedDevice.deviceId)
@@ -552,7 +559,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
             }
           })
           console.log(this.hardwareManifestDataSource);
-          // this.softwareManifestDataSource = data.content;
+          // this.softwareManifestDataSource.data = data.content;
       });
       // this.deviceTypeController
       // .getHardwareComponentsForDeviceTypeUsingGET(this.selectedDevice.deviceId)

@@ -18,7 +18,7 @@
         COMMAND DATA </mat-header-cell>
       <mat-cell *matCellDef="let element"
         style="color: #DADDE0; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0px; line-height: 19px">
-        {{element.commandData}} </mat-cell>
+        {{element.description}} </mat-cell>
     </ng-container>
 
     <!-- Weight Column -->
@@ -28,7 +28,7 @@
         TIMESTAMP </mat-header-cell>
       <mat-cell *matCellDef="let element"
         style="color: #DADDE0; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
-        {{element.timeStamp}} </mat-cell>
+        {{element.statusOn}} </mat-cell>
     </ng-container>
 
     <mat-header-row *matHeaderRowDef="displayedColumns"
