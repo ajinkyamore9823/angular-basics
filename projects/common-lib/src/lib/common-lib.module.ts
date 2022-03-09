@@ -77,6 +77,7 @@ import { NgxChartDesignerModule } from 'ngx-org-chart/lib/ngx-chart-designer/ngx
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { DashbordDropdwonComponent } from './screens/dashbord-dropdwon/dashbord-dropdwon.component';
 import { AlertMessageComponent } from './atoms/alert-message/alert-message.component';
+import { NestedTableComponent } from './nested-table/nested-table.component';
 
 @NgModule({
   declarations: [
@@ -143,6 +144,7 @@ import { AlertMessageComponent } from './atoms/alert-message/alert-message.compo
     DashboardComponent,
     DashbordDropdwonComponent,
     AlertMessageComponent,
+    NestedTableComponent,
   ],
   imports: [
     ModalModule.forRoot(),

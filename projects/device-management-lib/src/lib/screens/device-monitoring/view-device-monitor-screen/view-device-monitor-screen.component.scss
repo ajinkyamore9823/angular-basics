@@ -176,17 +176,7 @@
   padding: 2px;
 }
 
-.menu-btn {
-  background-color: #5b5f63 !important;
-  color: white;
-  font-size: small;
-}
 
-::ng-deep .mat-menu-content {
-  background-color: #202e38 !important;
-  color: white;
-  font-size: small;
-}
 
 button>span {
   font-family: 'Futura Medium' !important;
@@ -195,4 +185,19 @@ button>span {
 
 ::ng-deep .list-wrapper{
   height: 180vh !important;
+}
+
+.menu-btn {
+  background-color: transparent !important;
+  color: white;
+  font-size: small;
+}
+
+::ng-deep .mat-menu-content {
+  background-color: #202e38 !important;
+  color: white;
+  font-size: small;
+  padding: 0;
+  border: 1px solid var(--yellow);
+  border-radius: 8px;
 }

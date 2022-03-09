@@ -43,8 +43,15 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
     if (this.forSoftware) {
       element.submanifest && (element.submanifest as any).length ? (this.expandedElement = this.expandedElement === element ? null : element) : null;
     }
-    element.children && (element.children as any).length ? (this.expandedElement = this.expandedElement === element ? null : element) : null;
     this.rowClicked.emit({element, index});
+    if (element && element.children.length > 0) {
+      if (this.expandedElement == index) {
+        this.expandedElement = null;
+      } else {
+        this.expandedElement = index;
+      }
+    }
+    // element.children && (element.children as any).length ? (this.expandedElement = this.expandedElement === element ? null : element) : null;
   }
 
   constructor() { }
@@ -62,12 +69,10 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
       this.dataSource = this.processSW(this.dataSource);
     } else {
       this.process(this.dataSource);
-      console.log('Changed');
     }
   }
 
   processSW(data) {
-    console.log('DATA: ', data);
     const z = [];
     if (!data || !data.length) {
       return;
@@ -100,9 +105,7 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
 
   process(data) {
     if (!data || !data.length) { return; }
-    console.log('DATA: ', data);
     const labels = Object.keys(data[0]);
-    console.log(labels, labels.indexOf('children'));
     if (labels.indexOf('children') > -1) {
       labels.splice(labels.indexOf('children'), 1);
       if (labels.indexOf('data') > -1) {
@@ -112,11 +115,11 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
       console.log(this.displayedColumns);
       if (data[0].children.length > 0) {
         this.innerDisplayedColumns = Object.keys(data[0].children[0]);
-        console.log('INNER: ', this.innerDisplayedColumns);
       }
     } else {
       this.displayedColumns = labels;
     }
+    return data;
   }
 
 }

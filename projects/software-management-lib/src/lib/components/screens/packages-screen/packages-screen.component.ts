@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
-import { ErrorHandlingService } from 'common-lib';
+import { ErrorHandlingService, IntercomService } from 'common-lib';
 
 @Component({
   selector: 'lib-packages-screen',
@@ -26,14 +26,19 @@ export class PackagesScreenComponent implements OnInit {
 
   constructor(
     private router: Router,
-    public errorHandlingService: ErrorHandlingService
+    public errorHandlingService: ErrorHandlingService,
+    private intercom: IntercomService
   ) { }
-  createNewPackage() {
-    this.router.navigateByUrl('/screens/software-management/new')
-  }
-  ngOnInit(): void {
 
-    this.dataSource.data = [{ Name: 783, Description: 'asd234sdwe', 'Target Device': 'Target', 'Effective Date': new Date(), 'Upload Information': 'Joe Allen' }]
+  createNewPackage() {
+    this.router.navigateByUrl('/screens/software-management/new');
+  }
+
+  ngOnInit(): void {
+    this.intercom.setSelectedModule('software-mgmt');
+    this.dataSource.data = [
+      { Name: 783, Description: 'asd234sdwe', 'Target Device': 'Target', 'Effective Date': new Date(), 'Upload Information': 'Joe Allen' }
+    ];
   }
 
   afterPageSelected(page) {
