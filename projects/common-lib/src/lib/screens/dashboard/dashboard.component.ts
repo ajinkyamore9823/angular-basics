@@ -213,22 +213,22 @@ export let multi = [
 
 ];
 
-let single1 = [
+const single1 = [
   {
-    'name': ' ',
-    'value': 15478,
+    name: ' ',
+    value: 15478,
   },
 ];
-let single2 = [
+const single2 = [
   {
-    'name': ' ',
-    'value': 46829,
+    name: ' ',
+    value: 46829,
   },
 ];
-let single3 = [
+const single3 = [
   {
-    'name': ' ',
-    'value': 5087,
+    name: ' ',
+    value: 5087,
   },
 ];
 @Component({
@@ -240,13 +240,10 @@ let single3 = [
 
 export class DashboardComponent implements OnInit {
 
-  constructor(
-    private deviceTypeController: DeviceTypeControllerService,
-    private localStorageService: LocalStorageService,
-    private interCom: IntercomService
-  ) {  }
+  constructor( private deviceTypeController: DeviceTypeControllerService, private localStorageService: LocalStorageService,
+               private interCom: IntercomService  ) {
 
-
+  }
   loggedinName: any;
   totalDevice = '';
   deviceTypeOptions: object[] = [];
@@ -293,32 +290,26 @@ export class DashboardComponent implements OnInit {
     domain: ['#6672FB', '#F8B849', '#E1E1E1'],
   };
 
-  isAdmin = false;
-
   ngOnInit(): void {
-    this.interCom.setSelectedModule('dashboard');
+   this.interCom.setSelectedModule('dashboard');
 
-    if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
-      this.loggedinName = JSON.parse(this.localStorageService.getItem('userData'));
+   if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
+      this.loggedinName  = JSON.parse(this.localStorageService.getItem('userData'));
       console.log(this.loggedinName);
-      if (this.loggedinName) {
-        if (this.loggedinName.userRoles && this.loggedinName.userRoles.length > 0) {
-          this.isAdmin = this.loggedinName.userRoles.includes('ROLE_ADMIN');
-        }
-      }
     }
-    this.interCom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.HIDE);
-    this.totalDevice = '67,394';
-    this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
+   this.interCom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.HIDE);
+   this.totalDevice = '67,394';
+   this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;
     });
     // data assigend to pie graph
-    Object.assign(this, { single1 });
-    Object.assign(this, { single2 });
-    Object.assign(this, { single3 });
-    // data assigend to stacked graph
-    Object.assign(this, { multi });
+   Object.assign(this, { single1 });
+   Object.assign(this, { single2 });
+   Object.assign(this, { single3 });
+   // data assigend to stacked graph
+   Object.assign(this, { multi });
   }
+
   afterSelectingDeviceType(label) {
     this.deviceType = label;
     this.deviceTypeController
@@ -333,4 +324,4 @@ export class DashboardComponent implements OnInit {
   }
 
 
-  }
+}

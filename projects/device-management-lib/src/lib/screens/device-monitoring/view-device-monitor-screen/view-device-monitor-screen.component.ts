@@ -28,7 +28,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     private deviceController: DeviceControllerService,
     private updatemgmtService: UpdateResourceService
   ) {
-    this.updateDeviceList('');
+
   }
 
   map: Atlas.Map;
@@ -70,7 +70,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   commandSelected = false;
   searchModel: string;
-  filteredContents: any = [];
+  filteredContents: any = false;
 
   selectedDevice;
   selectedDeviceDetails;
@@ -223,6 +223,16 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
         {
           subTitle: 'Latest Event:',
           title: 'Event Code Hardware ID',
+          createdOn: new Date().toDateString()
+        },
+        {
+          subTitle: 'Device Groups:',
+          title: '4 GROUPS',
+          createdOn: new Date().toDateString()
+        },
+        {
+          subTitle: 'Latest Command:',
+          title: 'COMMAND CODE',
           createdOn: new Date().toDateString()
         },
         {
@@ -428,21 +438,27 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     this.commandSelected = false;
   }
 
-  updateDeviceList(text: string) {
-    text = text.toLowerCase();
-    if (text) {
-      this.filteredContents = this.commandList.filter(user => {
-        let isMatched = false;
-        Object.keys(this.commandList[0]).forEach(fdk => {
-          if ((user[fdk] || '').toString().toLowerCase().includes(text)) {
-            isMatched = true;
-          }
-        });
-        return isMatched;
-      });
+  updateDeviceList({ search, value }) {
+    this.searchModel = search;
+    if (this.searchModel === '') {
+      this.filteredContents = this.commandList;
     } else {
-      this.filteredContents = null;
+      this.filteredContents = value;
     }
+    // text = text.toLowerCase();
+    // if (text) {
+    //   this.filteredContents = this.commandList.filter(user => {
+    //     let isMatched = false;
+    //     Object.keys(this.commandList[0]).forEach(fdk => {
+    //       if ((user[fdk] || '').toString().toLowerCase().includes(text)) {
+    //         isMatched = true;
+    //       }
+    //     });
+    //     return isMatched;
+    //   });
+    // } else {
+    //   this.filteredContents = null;
+    // }
   }
 
   initJSONEditor() {

@@ -5,6 +5,10 @@
   margin-top: 7%;
 }
 
+::ng-deep .list-wrapper{
+  height: 100vh !important;
+}
+
 .snakebar-lable {
   color: #F7A700;
   font-size: 16px;

@@ -926,3 +926,7 @@
   letter-spacing: 0;
   line-height: 19px;
 }
+
+::ng-deep .list-wrapper{
+  height: 100vh !important;
+}
