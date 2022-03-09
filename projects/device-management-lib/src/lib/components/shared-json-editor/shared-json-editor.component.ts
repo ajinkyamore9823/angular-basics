@@ -50,7 +50,7 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
     console.log(this.treeObject, this.jsonObject)
     const obj = this.restoreInObject(this.treeObject, {})
     console.log('>>>> restored object >>> ', this.treeObject, obj)
-    // this.onSaved.emit(this.jsonObject)
+    this.onSaved.emit(this.jsonObject)
   }
   restoreInObject(rowObject, obj) {
     rowObject.forEach(o => {
