@@ -1,6 +1,5 @@
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { UserManagementLibComponent } from './user-management-lib.component';
-import { BaseLayoutComponent } from './base-layout/base-layout.component';
 import { CustomerCardComponent } from './cards/customer-card/customer-card.component';
 import { CustomerAutosuggestMiniCardComponent } from './cards/customer-autosuggest-mini-card/customer-autosuggest-mini-card.component';
 
@@ -12,16 +11,12 @@ import { UserManagementRoutingModule } from './user-management-lib.routing';
 import { MatTabsModule } from '@angular/material/tabs';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
-import { MainContentComponent } from './components/shared/main-content/main-content.component';
-import { SidebarComponent } from './components/shared/sidebar/sidebar.component';
-import { HeaderComponent } from './components/shared/header/header.component';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 
 import { NgxOrgChartModule } from 'ngx-org-chart';
-import { SearchBarComponent } from './components/shared/search-bar/search-bar.component';
 import { NewUserScreenComponent } from './screens/new-user-screen/new-user-screen.component';
 import { EditUserScreenComponent } from './screens/edit-user-screen/edit-user-screen.component';
 import { MatDialogModule } from '@angular/material/dialog';
@@ -29,7 +24,6 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatMenuModule } from '@angular/material/menu';
 
-import { CustomerSelectionDropdownComponent } from './components/shared/customer-selection-dropdown/customer-selection-dropdown.component';
 import { CustomerDetailsScreenComponent } from './screens/customer-details-screen/customer-details-screen.component';
 import { NewCustomerScreenComponent } from './screens/new-customer-screen/new-customer-screen.component';
 import { CommonLibModule } from 'common-lib';
@@ -40,20 +34,14 @@ import { CustomerAccountComponent } from './user-info/tab-contents/customer-acco
 @NgModule({
   declarations: [
     UserManagementLibComponent,
-    BaseLayoutComponent,
     CustomerCardComponent,
     CustomerAutosuggestMiniCardComponent,
     CustomerSelectionPopupComponent,
     RolesSelectionPopupComponent,
     CustomerSelectionScreenComponent,
     UserDetailsScreenComponent,
-    SearchBarComponent,
-    MainContentComponent,
-    SidebarComponent,
-    HeaderComponent,
     NewUserScreenComponent,
     EditUserScreenComponent,
-    CustomerSelectionDropdownComponent,
     CustomerDetailsScreenComponent,
     NewCustomerScreenComponent,
     OrganizationComponent,
