@@ -235,7 +235,9 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     });
 
     this.deviceController.getAllDeviceTwinReportedPropertiesUsingGET(device.deviceId).subscribe(reportedData => {
-      this.nonUpdatedJson = reportedData[0].value;
+      this.nonUpdatedJson = reportedData;
+
+      console.log(reportedData)
 
     }, e => {
       this.nonUpdatedJson = {
@@ -409,17 +411,13 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   updateDesiredProperties(updatedPropsJson = null) {
 
     if (updatedPropsJson != null) {
-      const keys = Object.keys(updatedPropsJson);
-      keys.forEach(key => {
-        if (updatedPropsJson[key].desired != null) {
-          const d = updatedPropsJson[key].desired;
-          this.deviceController.updateDeviceTwinPropertiesUsingPOST(d as any, this.selectedDevice.deviceId, key).subscribe((x) => {
-            alert('Updatd Device Twin Desired Properties.');
-          });
-          // this.httpClient.post<any>("https://dms-dev-api.azurefd.net/services/device-management/api/v1/device/" + this.selectedDeviceId + "/desired/" + key, { propertyName: key, value: updatedPropsJson[key]['desired'] }).subscribe(data => {
-          //   alert("Updatd Device Twin Desired Properties.")
-          // });
-        }
+
+      updatedPropsJson.forEach(o => {
+
+        this.deviceController.updateDeviceTwinPropertiesUsingPOST(o.value, this.selectedDevice.deviceId, o.propertyName).subscribe((x) => {
+          alert('Updatd Device Twin Desired Properties.');
+        });
+
       });
     }
   }
@@ -700,7 +698,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     const map2 = this.map;
 
     // Add a hover event to the symbol layer.
-    this.map.events.add('mouseover', symbolLayer, function(e: any) {
+    this.map.events.add('mouseover', symbolLayer, function (e: any) {
       // Make sure that the point exists.
       if (e.shapes && e.shapes.length > 0) {
         let content, coordinate;
@@ -721,7 +719,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       }
     });
 
-    this.map.events.add('mouseleave', symbolLayer, function() {
+    this.map.events.add('mouseleave', symbolLayer, function () {
       popup.close();
     });
     this.map.setCamera({

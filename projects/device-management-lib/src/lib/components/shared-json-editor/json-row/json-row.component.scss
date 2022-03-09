@@ -1,7 +1,7 @@
 .json-row {
-  margin-left: 1rem;
+  margin-left: 0px;
   //padding: 1em 0;
-  border: 1px solid #606060;
+  border: 0.25px solid #606060;
   display: flex;
   align-items: center;
   font-size: 18px;
@@ -15,8 +15,9 @@
 }
 
 .seperator{
-      flex: 1;
-    border-right: solid 1px #606060;
+    flex: 1;
+    border-right: solid 0.25px #606060;
+    border-left: solid 0.25px #606060;
     line-height: 40px;
     padding: 10px;
 }

@@ -1,0 +1,36 @@
+import { NgModule } from '@angular/core';
+import { SoftwareManagementLibComponent } from './software-management-lib.component';
+import { PackagesScreenComponent } from './components/screens/packages-screen/packages-screen.component';
+import { NewPackagesScreenComponent } from './components/screens/new-packages-screen/new-packages-screen.component';
+import { SoftwareManagementRoutingModule } from './software-management-lib.routing';
+import { CommonModule } from '@angular/common';
+import { CommonLibModule } from 'common-lib';
+import { MatTableModule } from '@angular/material/table';
+import { DeviceManagementLibModule } from 'device-management-lib';
+import { SharedTableComponent } from './components/shared-table/shared-table.component';
+import { MatIconModule } from '@angular/material/icon';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+
+
+
+@NgModule({
+  declarations: [
+    SoftwareManagementLibComponent,
+    PackagesScreenComponent,
+    NewPackagesScreenComponent,
+    SharedTableComponent
+  ],
+  imports: [
+    SoftwareManagementRoutingModule,
+    FormsModule,
+    ReactiveFormsModule,
+    CommonModule,
+    CommonLibModule,
+    MatTableModule,
+    MatIconModule
+  ],
+  exports: [
+    SoftwareManagementLibComponent
+  ]
+})
+export class SoftwareManagementLibModule { }

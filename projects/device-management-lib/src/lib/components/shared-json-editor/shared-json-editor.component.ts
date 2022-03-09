@@ -57,14 +57,14 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
   restoreInObject(rowObject, obj) {
     rowObject.forEach(o => {
       if (!obj) {
-        if (isNaN(o.key)) { obj = {} } else { obj = [] }
+        if (typeof o.key == 'string') { obj = {} } else { obj = [] }
       }
       console.log(o.key, o.newValue)
       if (o.editable) {
         obj[o.key] = o.newValue || ''
       } else {
         if (o.children) {
-          if (!isNaN(o.key)) {
+          if (typeof o.key != 'string') {
             obj.push(this.restoreInObject(o.children, obj[o]))
           } else {
             obj[o.key] = this.restoreInObject(o.children, obj[o])
@@ -72,7 +72,7 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
 
 
         } else {
-          if (!isNaN(o.key)) {
+          if (typeof o.key != 'string') {
             obj.push(o.newValue)
           } else {
             obj[o.key] = o.newValue
@@ -100,10 +100,21 @@ updateDeviceList(event){
 deleteRow(key){
   const index = this.treeObject.findIndex(item => item.key === key);
   this.treeObject.splice (index,1);
-      this.restoreInObject(this.treeObject, {})
-    this.onSaved.emit(this.jsonObject)
+    //   this.restoreInObject(this.treeObject, {})
+    // this.onSaved.emit(this.jsonObject)
   console.log("delete key event ",key,index,this.treeObject);
   
 }
+
+// deleteChildRowEvent(key){
+//   const index = this.treeObject.findIndex(item => item.key === key);
+//   this.treeObject.splice (index,1);
+//       this.restoreInObject(this.treeObject, {})
+//     this.onSaved.emit(this.jsonObject)
+//   console.log("delete child key event ",key,index,this.treeObject);
+  
+// }
+
+
   
 }

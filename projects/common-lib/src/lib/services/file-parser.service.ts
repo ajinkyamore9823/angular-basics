@@ -64,10 +64,10 @@ export class FileParserService {
                 zip.files[filename].async('string').then((fileData) => {
                   var x2js = new X2JS();
                   try {
-                    let parsedFileData = x2js.xml2js(fileData);
+                    let parsedFileData = x2js.xml2js(fileData) as any;
                     console.log("SW Manifest JSON : ", parsedFileData);
                     parsedFiles.push(parsedFileData);
-                    if (!parsedFileData || !parsedFileData[0] || !parsedFileData[0].OpSoftwareManifestCollection) {
+                    if (!parsedFileData || !parsedFileData.OpSoftwareManifestCollection) {
                       this.intercom.showToaster('Invalid file uploaded', 'please select valid zip file', TOASTER_TYPES.ERROR)
                       return;
                     }

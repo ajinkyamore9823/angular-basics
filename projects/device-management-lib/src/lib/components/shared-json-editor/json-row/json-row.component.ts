@@ -14,10 +14,11 @@ export class JsonRowComponent implements OnInit {
   @Input() jsonRow: any;
   @Input() jsonObject: any;
   @Output() deleteRow: EventEmitter<any> = new EventEmitter();
+  @Output() deleteChildRow: EventEmitter<any> = new EventEmitter();
+
   constructor(private intercom: IntercomService) { }
 
   ngOnInit(): void {
-    console.log("jsonRow>>>>>>>",this.jsonObject)
   }
   
   add() {
@@ -26,7 +27,13 @@ export class JsonRowComponent implements OnInit {
     this.jsonRow.children.push({ key: null, value: null, newValue: null, editable: true, parentKey: this.jsonRow.parentKey })
   }
   remove(key) {
-this.deleteRow.emit(key)
+this.deleteRow.emit(key);
+// this.deleteChildRow.emit(key);
+  }
+
+  deleteChildRowEvent(key){
+    this.deleteRow.emit(key);
+
   }
 
    }
