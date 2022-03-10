@@ -1,0 +1,10 @@
+::ng-deep .mat-row {
+  border: none;
+}
+
+.row-details {
+
+  &:hover {
+    background: rgba(183,226,255,0.1);
+  }
+}

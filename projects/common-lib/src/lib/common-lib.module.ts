@@ -220,7 +220,8 @@ import { NestedTableComponent } from './nested-table/nested-table.component';
     GenericJsonEditorRowComponent,
     SimplePopupComponent,
     DashboardComponent,
-    AlertMessageComponent
+    AlertMessageComponent,
+    TruncatePipe
   ],
   entryComponents: [
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,
@@ -230,7 +231,7 @@ import { NestedTableComponent } from './nested-table/nested-table.component';
     BaseLayoutComponent, CreationContentAreaComponent, ButtonComponent,
     ListingSidebarComponent, SearchbarComponent, ListingContentAreaComponent,
     TabsContentAreaComponent, SimplePopupComponent, AlertComponent, DashboardComponent,
-    AlertMessageComponent
+    AlertMessageComponent, TruncatePipe
   ],
   providers: [
     BsModalRef,
