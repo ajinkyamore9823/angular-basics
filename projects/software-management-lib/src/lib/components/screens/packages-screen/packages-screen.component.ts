@@ -10,15 +10,6 @@ import { ErrorHandlingService, IntercomService } from 'common-lib';
   styleUrls: ['./packages-screen.component.scss']
 })
 export class PackagesScreenComponent implements OnInit {
-
-  contentOptions = {
-    createBtn: 'New Package',
-    cancleBtn: false,
-    tab: ['Packages'],
-    onCreateClicked: this.createNewPackage.bind(this),
-    onCancleClicked: () => { },
-  };
-
   displayedColumns: string[] = ['Name', 'Description', 'Target Device', 'Effective Date', 'Upload Information'];
 
   dataSource = new MatTableDataSource<any>();
@@ -35,7 +26,7 @@ export class PackagesScreenComponent implements OnInit {
     public packageService: PackageVersionResourceService
   ) { }
 
-  createNewPackage() {
+  onPackageClicked() {
     this.router.navigateByUrl('/screens/software-management/new');
   }
 
@@ -49,12 +40,12 @@ export class PackagesScreenComponent implements OnInit {
     console.log(page);
   }
 
-  onPackageClicked() {
-
+  onAddToCampaignClicked() {
+    
   }
 
-  onAddToCampaignClicked() {
-
+  onExternalLinkClicked() {
+    this.router.navigateByUrl('/screens/software-management/details')
   }
 
   mouseEnter(row) {

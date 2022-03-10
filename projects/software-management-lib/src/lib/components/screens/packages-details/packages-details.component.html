@@ -2,8 +2,10 @@
     <div class="container-fluid p-5">
         <creation-content-area [contentOptions]="contentOptions">
             <div>
-                <lib-shared-table [dataSource]="dataSource" [displayedColumns]="displayedColumns"
-                    [innerDisplayedColumns]="innerDisplayedColumns"></lib-shared-table>
+                <app-nested-collapsible-table [dataSource]="dataSource.data" [forSoftware]='false'></app-nested-collapsible-table>
+                
+                <!-- <lib-shared-table [dataSource]="dataSource" [displayedColumns]="displayedColumns"
+                    [innerDisplayedColumns]="innerDisplayedColumns"></lib-shared-table> -->
 
                 <!-- <mat-table [dataSource]="dataSource">
 

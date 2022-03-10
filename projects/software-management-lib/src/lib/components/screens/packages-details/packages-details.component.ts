@@ -14,31 +14,32 @@ export class PackagesDetailsComponent implements OnInit {
     tab: ['Package Details'],
     onCancleClicked: () => { },
   };
+
   innerDisplayedColumns = ['Component File Name', 'Version No.'];
   displayedColumns: string[] = ['Name', 'Description', 'Target Device', 'Effective Date', 'Upload Information'];
- innerDataSource = [];
+  innerDataSource = [];
   dataSource = new MatTableDataSource<any>();
-  constructor(
-        public packageService : PackageVersionResourceService
 
-  ) { }
+  constructor(public packageService: PackageVersionResourceService) { }
 
   ngOnInit(): void {
     this.getPackageData();
-        this.dataSource.data = [{ Name: 783, Description: 'asd234sdwe', 'Target Device': 'Target', 'Effective Date': new Date(), 'Upload Information': 'Joe Allen' }]
-
   }
 
-    getPackageData(){
-    
-    this.packageService.getPackageVersionBySearchCriteriaUsingPOST({
-  "filter_criteria": "{\"content_type\":\"SOFTWARE\"}"
-} as any).subscribe((data:any)=>{
-      console.log("sw data",data);
-      this.dataSource.data = data.content.map(x=>{
-        return {Name : x.title, Description : x.description || x.targetType,'Target Device' : x.target, 'Effective Date': x.activationTime, 'Upload Information': x.uploadInformation || x.version}
+  getPackageData() {
+    const params = {filter_criteria: '{"content_type":"SOFTWARE"}'};
+    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any).subscribe((data: any) => {
+      console.log('sw data', data);
+      this.dataSource.data = data.content.map(x => {
+        return {
+          Name : x.title,
+          Description : x.description || x.targetType,
+          'Target Device' : x.target,
+          'Effective Date': x.activationTime,
+          'Upload Information': x.uploadInformation || x.version
+        };
       });
-    }) 
+    });
   }
 
 }

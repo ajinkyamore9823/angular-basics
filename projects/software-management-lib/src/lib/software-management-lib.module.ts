@@ -10,11 +10,12 @@ import { DeviceManagementLibModule } from 'device-management-lib';
 import { SharedTableComponent } from './components/shared-table/shared-table.component';
 import { MatIconModule } from '@angular/material/icon';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-
+import { PackagesDetailsComponent } from './components/screens/packages-details/packages-details.component';
 
 
 @NgModule({
   declarations: [
+    PackagesDetailsComponent,
     SoftwareManagementLibComponent,
     PackagesScreenComponent,
     NewPackagesScreenComponent,
