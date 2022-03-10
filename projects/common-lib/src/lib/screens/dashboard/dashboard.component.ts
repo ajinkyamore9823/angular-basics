@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { DeviceTypeControllerService, } from 'api-lib';
+import { DeviceControllerService, DeviceTypeControllerService, } from 'api-lib';
 import { COMPONENT_STATE } from '../../kpit-component/models/all.enum';
 import { IntercomService } from '../../services/intercom.service';
 import { LocalStorageService } from '../../services/local-storage.service';
@@ -213,19 +213,23 @@ export let multi = [
 
 ];
 
-const single = [
+var single1 = [
   {
-    name: 'U',
-    value: 15478,
+    "name": " ",
+    "value": 0,
   },
+];
+var single2 = [
   {
-    name: 'K',
-    value: 46829
+    "name": " ",
+    "value": 0,
   },
+];
+var single3 = [
   {
-    name: 'L',
-    value: 5087
-  }
+    "name": " ",
+    "value": 0,
+  },
 ];
 @Component({
   selector: 'lib-dashboard',
@@ -238,6 +242,7 @@ export class DashboardComponent implements OnInit {
 
   constructor(
     private deviceTypeController: DeviceTypeControllerService,
+    private deviceController: DeviceControllerService,
     private localStorageService: LocalStorageService,
     private interCom: IntercomService
   ) {  }
@@ -248,32 +253,49 @@ export class DashboardComponent implements OnInit {
   deviceTypeOptions: object[] = [];
   hardwareComponentsOptions: object[] = [];
   deviceType: any = false;
+  selectedCustomer;
 
-  connectionValue = '';
-  faultsValue = '';
-  operationalValue = '';
-  // element for pie graph
-  single: any[];
-  view: any[] = [1000, 200];
+  // element for pie graph 1
+  single1: any[];
+  view: any[] = [200, 200];
   colorScheme1 = {
-    domain: ['#76E9A1', '#F67570', '#FFD38B']
+    domain: ['#76E9A1']
+  };
+  designatedTotal = 0;
+  Connlabel='Connection Status';
+   
+  // element for pie graph 2
+  single2: any[];
+
+  colorScheme2 = {
+    domain: ['#F67570']
   };
 
-  // element for stacked graph
+  Faultlabel = 'Fault Status';
+
+  // element for pie graph 3
+  single3: any[];
+  colorScheme3 = {
+    domain: ['#FFD38B']
+  };
+ 
+  Opelabel = 'Operational Status';
+  //element for stacked graph
   multi: any[];
   views: any[] = [450, 200];
 
   // options
-  showXAxis = true;
-  showYAxis = true;
-  gradient = false;
-  showLegend = true;
-  animations = true;
-  colorScheme2 = {
-    domain: ['#6672FB', '#F8B849', '#E1E1E1'],
+  showXAxis: boolean = true;
+  showYAxis: boolean = true;
+  gradient: boolean = false;
+  showLegend: boolean = true;
+  animations: boolean = true;
+  colorScheme = {
+    domain: ['#6672FB', '#F8B849','#E1E1E1'],
   };
 
   isAdmin = false;
+  activeDeviceType;
 
   ngOnInit(): void {
     this.interCom.setSelectedModule('dashboard');
@@ -291,26 +313,69 @@ export class DashboardComponent implements OnInit {
     this.totalDevice = '67,394';
     this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;
+      this.activeDeviceType = this.deviceTypeOptions[0];
     });
-    // data assigend to pie graph
-    Object.assign(this, {
-      single
+    //data assigend to pie graph
+ Object.assign(this, { single1 });
+ Object.assign(this, { single2 });
+ Object.assign(this, { single3 });
+    //data assigend to stacked graph 
+    Object.assign(this, { multi });
+
+    this.interCom.getISub('customerChangeEvent').subscribe((data) => {
+      const params = {
+        "customerId": data.customerId,
+        "deviceTypeId": this.activeDeviceType.deviceTypeId
+      }
+      console.log('Parameter being passed', params);
+      this.deviceController.getGraphSummaryForDevicesUsingPOST(params).subscribe(resp => {
+        console.log(resp);
+        // connectedDevices: 0
+        // deviceCount: 0
+        // faultyDevices: 0
+        // operationalDevices: 0
+        this.single1[0].value = resp.connectedDevices;
+        this.single2[0].value = resp.faultyDevices;
+        this.single3[0].value = resp.operationalDevices;
+        this.designatedTotal = resp.deviceCount;
+
+        console.log('Connection status', this.single1);
+        console.log('Connection status', this.single2);
+        console.log('Connection status', this.single3);
+        console.log('designatedTotal ', this.designatedTotal);
+      });
     });
-    this.faultsValue = '46,829';
-    this.operationalValue = '5,087';
-    this.connectionValue = '15,478';
-    // data assigend to stacked graph
-    Object.assign(this, {
-      multi
-    });
+
   }
   afterSelectingDeviceType(label) {
     this.deviceType = label;
-    this.deviceTypeController
-      .getHardwareComponentsForDeviceTypeUsingGET(label.deviceTypeId)
-      .subscribe(d => {
-        this.hardwareComponentsOptions = d;
-      });
+    this.selectedCustomer = this.interCom.getPersist('selectedCustomer');
+    this.interCom.setPersist('dashboardDeviceType', this.deviceType);
+    // this.interCom.setPersist('selectedCustomer', this.deviceType);
+    console.log('selected customer', this.selectedCustomer, this.deviceType);
+    const params = {
+      "customerId": this.selectedCustomer.customerId,
+      "deviceTypeId": this.deviceType.deviceTypeId
+    }
+    console.log('Parameter being passed', params);
+    this.deviceController.getGraphSummaryForDevicesUsingPOST(params).subscribe(resp => {
+      console.log(resp);
+      this.single1[0].value = resp.connectedDevices;
+      this.single2[0].value = resp.faultyDevices;
+      this.single3[0].value = resp.operationalDevices;
+      this.designatedTotal = resp.deviceCount;
+
+      console.log('Connection status', this.single1);
+      console.log('Connection status', this.single2);
+      console.log('Connection status', this.single3);
+      console.log('designatedTotal ', this.designatedTotal);
+
+    });
+    // this.deviceTypeController
+    //   .getHardwareComponentsForDeviceTypeUsingGET(label.deviceTypeId)
+    //   .subscribe(d => {
+    //     this.hardwareComponentsOptions = d;
+    //   });
   }
 
   onSelect(event) {

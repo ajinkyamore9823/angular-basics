@@ -71,11 +71,13 @@ export class DashbordDropdwonComponent implements OnInit {
   selectCustomer(customer) {
     this.selectedContent = customer;
     this.dropdownToggle = false;
+    this.changeCustomer(customer);
   }
 
   changeCustomer(item) {
     this.userResourceService.getCustomersByIdUsingGET(item.customerId).subscribe((d) => {
       this.intercom.setPersist('selectedCustomer', d);
+      this.intercom.publish('customerChangeEvent', item);
     });
   }
 
