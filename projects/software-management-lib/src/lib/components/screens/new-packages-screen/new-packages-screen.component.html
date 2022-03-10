@@ -1,63 +1,40 @@
 <base-layout pageTitle="Software Management" breadcrumb="Software Management > New Package">
-    <div class="container-fluid p-5">
-        <creation-content-area [contentOptions]="contentOptions">
-            <div *ngIf="!fileData">
-                <div style="display: flex;">
-                    <div style="flex: 5;">
-                        <div class="mb-3 w-50">{{fileUploadMessage}}</div>
-                    </div>
-                </div>
-                <div class="container text-center" style="padding: 10%;
-                margin-top: 4%;border: dotted #57627B 2px;">
-                    <div>
-                        <img src="assets/img/upload-doc.svg">
-                    </div>
-                    <div>
-                        <h3>Select New Packages</h3>
-                        <p>Drag and drop or <a (click)="onUploadClicked()"
-                                style="cursor: pointer;color: #009AFF;">browse</a> your
-                            package
-                            here</p>
-                    </div>
-                </div>
-
-                <input type="file" name="file" id="file_input" hidden accept=".zip">
-
+  <div class="container-fluid p-5">
+    <creation-content-area [contentOptions]="contentOptions">
+      <div *ngIf="!fileData">
+        <div class="p-4 px-5">
+          <div class="row-vc mb-3">
+            <div class="mx-2">
+              <mat-icon color="#0096E5" style="color: #0096E5;">upload_file</mat-icon>
             </div>
-
-            <div *ngIf="fileData">
-                <lib-shared-table [fileData]="fileData" [innerDisplayedColumns]="innerDisplayedColumns"
-                    [displayedColumns]="displayedColumns" [dataSource]="dataSource"></lib-shared-table>
-
+            <div style="color: #FFFFFF; font-size: 16px; letter-spacing: 0.1px; line-height: 19px;">
+              Upload an attachment
             </div>
+          </div>
 
+          <div class="text-center" style="background: rgba(0,84,143,0.16); padding: 10%; border: dotted #57627B 2px;">
+            <div class="mb-4">
+              <img src="assets/img/upload-doc.svg">
+            </div>
+            <div>
+              <h3 class="mb-1">Select New Packages</h3>
+              <p>Drag and drop or <a (click)="onUploadClicked()" style="cursor: pointer;color: #009AFF;">browse</a> your
+                package
+                here</p>
+            </div>
+          </div>
 
-            <!-- <div *ngIf="data.length == 0;" style="background-color: #252F38; padding: 2em 4em;margin: 1em 0;
-             border-radius: 8px;box-shadow: 0 1px 4px 0 rgba(0,0,0,0.2);">
-                <div style="display: flex;">
-                    <div style="flex: 5;">
-                        <div class="mb-3 w-50">{{fileUploadMessage}}</div>
-                        <div style="display: flex;align-items: center;justify-content: center; text-align: center;
-                        min-height: 200px; width: 100%;border-radius: 8px;background-color: rgba(216,216,216,0.29);">
-                            <span> Animation/Graphics </span>
-                        </div>
-                    </div>
-                    <div style="flex: 2;display: flex;align-items: center;justify-content: center;text-align: center;">
-                        <div (click)="onUploadClicked()"
-                            style="display: flex;flex-direction: column;align-items: center;justify-content: center;cursor: pointer;">
-                            <div class="mb-3" style="height: 74px; width: 74px;margin: 0 auto;">
-                                <img src="assets/img/File-Upload-Image.svg" />
-                            </div>
-                            <div class="w-75">{{componentFileUploadMessage}}</div>
-                        </div>
-                        <input type="file" name="file" id="file_input" hidden accept=".zip">
-                    </div>
-                </div>
-            </div> -->
+          <input type="file" name="file" id="file_input" hidden accept=".zip">
+        </div>
 
+      </div>
 
+      <div *ngIf="fileData">
+        <lib-shared-table [fileData]="fileData" [innerDisplayedColumns]="innerDisplayedColumns"
+          [displayedColumns]="displayedColumns" [dataSource]="dataSource"></lib-shared-table>
 
+      </div>
 
-        </creation-content-area>
-    </div>
+    </creation-content-area>
+  </div>
 </base-layout>

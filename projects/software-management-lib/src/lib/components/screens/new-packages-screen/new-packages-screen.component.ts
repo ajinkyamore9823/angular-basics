@@ -22,27 +22,27 @@ export class NewPackagesScreenComponent implements OnInit {
     private router: Router,
     private dialog: MatDialog,
     private fileParser: FileParserService,
-    private packageService : PackageVersionResourceService,
+    private packageService: PackageVersionResourceService,
     private fileUploadResource: FileUploadRequestResourceService,
     private httpClient: HttpClient,
-    private packageDataResourceService : PackageDataResourceService,
+    private packageDataResourceService: PackageDataResourceService,
 
   ) { }
 
 
   uploadInfo = {
-    contentType: "SOFTWARE",
-     target: "DEVICE",
-            applyCampaign: false,
-            fileUploadRequestUuid: null,
-            jobType: 'SW_BUNDLE_PARSER',
-            version: 1,
-            deviceType: '',
-            activationDate: new Date(), // from form
-            title: '', // from form
-            description: '', // from form
-            customerId: this.intercom.model['selectedCustomer'].customerId
-  }
+    contentType: 'SOFTWARE',
+     target: 'DEVICE',
+      applyCampaign: false,
+      fileUploadRequestUuid: null,
+      jobType: 'SW_BUNDLE_PARSER',
+      version: 1,
+      deviceType: '',
+      activationDate: new Date(), // from form
+      title: '', // from form
+      description: '', // from form
+      customerId: this.intercom.model.selectedCustomer.customerId
+  };
 
   contentOptions = {
     createBtn: 'Upload',
@@ -54,7 +54,7 @@ export class NewPackagesScreenComponent implements OnInit {
 
   componentSelected = 'software-component';
   device: any;
-  fileUploadMessage: string = 'Upload an attachment';
+  fileUploadMessage = 'Upload an attachment';
   fileUploadLink = '/screens/device-mgmt/software-component-list';
   componentFileUploadMessage: string;
   data = [];
@@ -67,7 +67,7 @@ export class NewPackagesScreenComponent implements OnInit {
   selectedDevice;
   public file: any;
   public loading = false;
-  fileData :any;
+  fileData: any;
   dataSource = new MatTableDataSource<any>();
 
   isUploading = false;
@@ -83,14 +83,17 @@ export class NewPackagesScreenComponent implements OnInit {
   updateComponents(str: string) { }
 
   ngOnInit(): void {
-    console.log("datasource",this.dataSource)
+    console.log('datasource', this.dataSource);
     this.data = [];
     this.intercom.setSelectedModule('software-mgmt');
 
   }
 
   onUploadClicked() {
-    if (this.isUploading) { this.intercom.showToaster("Please wait...", "Please wait while file is uploading", TOASTER_TYPES.WARNING); return; }
+    if (this.isUploading) {
+      this.intercom.showToaster('Please wait...', 'Please wait while file is uploading', TOASTER_TYPES.WARNING);
+      return;
+    }
     const inp = document.getElementById('file_input') as any;
     inp.click();
     inp.onchange = (event) => {
@@ -112,7 +115,7 @@ export class NewPackagesScreenComponent implements OnInit {
           this.fileParser
             .parseFileData(fileList, true)
             .subscribe(arg => {
-this.fileData = arg;
+              this.fileData = arg;
               // if (!arg) {
               //   this.loading = false;
               //   dialogRef.close();
@@ -121,16 +124,17 @@ this.fileData = arg;
               //   }, 1000);
               //   return;
               // }
-              if(arg){
-          this.dataSource.data = arg.map(x=>{
-                return {'SOFTWARE MANIFEST FILE' : x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'], 'VERSION NUMBER' : x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'], 'COMPONENT COUNT' : x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest?.length}
-              });
-              console.log("args",arg,this.dataSource.data)
-
+              if (arg) {
+                this.dataSource.data = arg.map(x => {
+                  return {
+                    'SOFTWARE MANIFEST FILE' : x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'],
+                    'VERSION NUMBER' : x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'],
+                    'COMPONENT COUNT' : x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest?.length
+                  };
+                });
+                console.log('args', arg, this.dataSource.data);
               }
-            
-            
-         
+
               this.isUploading = false;
               // this.buildFileContentsAsDataSource(arg)
               setTimeout(() => {
@@ -146,20 +150,20 @@ this.fileData = arg;
   }
 
   buildFileContentsAsDataSource(parsedFile) {
-    parsedFile = parsedFile[0]
+    parsedFile = parsedFile[0];
     if (parsedFile) {
-      const bundleRow = parsedFile.OpSoftwareManifestCollection && parsedFile.OpSoftwareManifestCollection.OpSoftwareManifest
-      console.log('bundleRow', bundleRow)
+      const bundleRow = parsedFile.OpSoftwareManifestCollection && parsedFile.OpSoftwareManifestCollection.OpSoftwareManifest;
+      console.log('bundleRow', bundleRow);
       const row = {
         'SOFTWARE MANIFEST FILE': bundleRow['component-file-name'],
         'VERSION NUMBER': bundleRow['version-num'],
-        'COMPONENT COUNT': bundleRow['submanifest']['OpSoftwareSubmanifest'].length
-      }
+        'COMPONENT COUNT': bundleRow.submanifest.OpSoftwareSubmanifest.length
+      };
     }
   }
   public uploadSoftwareFile() {
     if (!this.file) {
-      this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR)
+      this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR);
       return;
     }
     const uploadReq = {
@@ -189,9 +193,7 @@ this.fileData = arg;
           'x-ms-version': '2021-02-12',
           'Access-Control-Allow-Origin': '*'
         }
-      }).subscribe(
-        data => {
-
+      }).subscribe(data => {
           const payload = {
             applyCampaign: false,
             fileUploadRequestUuid: x.uuid,
@@ -201,9 +203,9 @@ this.fileData = arg;
             activationDate: new Date(), // from form
             title: '', // from form
             description: '', // from form
-            customerId: this.intercom.model['selectedCustomer'].customerId
+            customerId: this.intercom.model.selectedCustomer.customerId
           };
-          const deviceTypeId = 55// should come from form
+          const deviceTypeId = 55; // should come from form
           this.fileUploadResource.createBackendJobEntryForPackageProcessingUsingPOST(payload as any, deviceTypeId).subscribe((d => {
             uploadingPopup.close();
             const successPopup = this.dialog.open(PopupComponent, {
@@ -234,48 +236,47 @@ this.fileData = arg;
     });
   }
 
-  searchPackage(){
-    this.packageService.getPackageVersionBySearchCriteriaUsingGET(this.uploadInfo.deviceType,this.uploadInfo.contentType,this.uploadInfo.target).subscribe((data:any)=>{
-              console.log("data",data)
-
-      if(!data || !data.id){
-        this.createPackage()
-      }
-    })
+  searchPackage() {
+    this.packageService
+      .getPackageVersionBySearchCriteriaUsingGET(this.uploadInfo.deviceType, this.uploadInfo.contentType, this.uploadInfo.target)
+      .subscribe((data: any) => {
+        console.log('data', data);
+        if (!data || !data.id) {
+          this.createPackage();
+        }
+      });
   }
 
-createPackage(){
- let createPackagePayload = {
-"contentType": this.uploadInfo.contentType,
-"expiryOn": "2022-03- 09T12:17:28.398Z",
-"metadata": {hardwerType: 'xml-devicetype'},
-"target": this.uploadInfo.target,
-"targetType": "Name of device type",
-"title": this.uploadInfo.title
-}
-this.packageDataResourceService.createPackageDataUsingPOST(createPackagePayload as any).subscribe((data:any)=>{
-  console.log("create package data",data);
-  this.createPackageVersion();
-})
-}
+  createPackage() {
+    const createPackagePayload = {
+      contentType: this.uploadInfo.contentType,
+      expiryOn: '2022-03- 09T12:17:28.398Z',
+      metadata: {hardwerType: 'xml-devicetype'},
+      target: this.uploadInfo.target,
+      targetType: 'Name of device type',
+      title: this.uploadInfo.title
+    };
 
-createPackageVersion(){
-  let payload ={
-"expiryOn": "2022-03-09T13:29:08.356Z",
-"fileUrl": "ota storage url",
-"metadata": {},
-"packageDataId": 0,
-"targetCriteria": "string",
-"targetType": "string",
-"version": "string"
-}
+    this.packageDataResourceService.createPackageDataUsingPOST(createPackagePayload as any).subscribe((data: any) => {
+      console.log('create package data', data);
+      this.createPackageVersion();
+    });
+  }
 
-this.packageService.createPackageVersionUsingPOST(payload as any).subscribe((data:any)=>{
-  console.log("package version",data)
-})
+  createPackageVersion() {
+    const payload = {
+      expiryOn: '2022-03-09T13:29:08.356Z',
+      fileUrl: 'ota storage url',
+      metadata: {},
+      packageDataId: 0,
+      targetCriteria: 'string',
+      targetType: 'string',
+      version: 'string'
+    };
 
-}
-
-
+    this.packageService.createPackageVersionUsingPOST(payload as any).subscribe((data: any) => {
+      console.log('package version', data);
+    });
+  }
 
 }
