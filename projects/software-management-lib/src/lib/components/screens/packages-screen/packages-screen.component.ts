@@ -44,8 +44,8 @@ export class PackagesScreenComponent implements OnInit {
     
   }
 
-  onExternalLinkClicked() {
-    this.router.navigateByUrl('/screens/software-management/details')
+  onExternalLinkClicked(element) {
+  this.router.navigateByUrl(`/screens/software-management/details/${element['Id']}`)
   }
 
   mouseEnter(row) {
@@ -67,7 +67,8 @@ export class PackagesScreenComponent implements OnInit {
           Description : x.description || x.targetType,
           'Target Device' : x.target,
           'Effective Date': x.activationTime,
-          'Upload Information': x.uploadInformation || x.version
+          'Upload Information': x.uploadInformation || x.version,
+          Id : x.packageDataId
         };
       });
     });

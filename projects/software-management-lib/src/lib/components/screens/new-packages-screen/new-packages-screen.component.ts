@@ -225,7 +225,7 @@ export class NewPackagesScreenComponent implements OnInit {
             }
           });
           successPopup.afterClosed().subscribe(() => {
-            this.router.navigate(['/screens/device-mgmt/device-type']);
+            this.router.navigate(['/screens/software-management/packages']);
           });
         }));
       },

@@ -13,8 +13,8 @@
         <div class="form-group form-flat">
           <div class="w-100">
             <label for="first_name">Software package name</label>
-            <input placeholder="Enter Package Name" id="first_name" formControlName="softwarePackageName"
-              class="form-control" type="text">
+            <input placeholder="Enter Package Name" name="swName" [(ngModel)]="formData.title" id="first_name"
+              formControlName="softwarePackageName" class="form-control" type="text">
             <small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('firstName')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('firstName')).getErrorMsg }}
@@ -25,8 +25,8 @@
         <div class="form-group form-flat">
           <div class="w-100">
             <label for="last_name">Software package description</label>
-            <input placeholder="Enter Package Description" id="last_name" formControlName="softwarePackageName"
-              class="form-control" type="text">
+            <input placeholder="Enter Package Description" id="last_name" name="decs" [(ngModel)]="formData.description"
+              formControlName="softwarePackageDescription" class="form-control" type="text">
             <small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('lastName')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('lastName')).getErrorMsg }}
@@ -58,11 +58,12 @@
               Effective Date
             </label>
             <div class="input-group mb-2">
-              <input disabled="true" formControlName="selectedRoleInput" id="password_input" style="border-right: none;"
-                class="form-control" type="text" placeholder="Existing Roles">
-              <div class="input-group-append">
+              <input formControlName="effectiveDate" name="date" [(ngModel)]="formData.activationDate"
+                id="password_input" style="border-right: none;" class="form-control" type="date"
+                placeholder="Select date">
+              <!-- <div class="input-group-append">
                 <img src="assets/img/calender.svg" />
-              </div>
+              </div> -->
             </div>
           </div>
         </div>
