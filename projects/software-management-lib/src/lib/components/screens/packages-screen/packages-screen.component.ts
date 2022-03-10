@@ -50,7 +50,6 @@ export class PackagesScreenComponent implements OnInit {
   }
 
     getPackageData(){
-    
     this.packageService.getPackageVersionBySearchCriteriaUsingPOST({
   "filter_criteria": "{\"content_type\":\"SOFTWARE\"}"
 } as any).subscribe((data:any)=>{

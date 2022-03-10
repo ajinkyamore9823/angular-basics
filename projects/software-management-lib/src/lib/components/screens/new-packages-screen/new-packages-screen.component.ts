@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 
 import { DeviceTypeControllerService, FileUploadRequestResourceService } from 'api-lib';
 import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
+import { PackageVersionResourceService, PackageDataResourceService} from 'api-lib';
 
 @Component({
   selector: 'lib-new-packages-screen',
@@ -21,10 +22,27 @@ export class NewPackagesScreenComponent implements OnInit {
     private router: Router,
     private dialog: MatDialog,
     private fileParser: FileParserService,
-
+    private packageService : PackageVersionResourceService,
     private fileUploadResource: FileUploadRequestResourceService,
-    private httpClient: HttpClient
+    private httpClient: HttpClient,
+    private packageDataResourceService : PackageDataResourceService,
+
   ) { }
+
+
+  uploadInfo = {
+    contentType: "SOFTWARE",
+     target: "DEVICE",
+            applyCampaign: false,
+            fileUploadRequestUuid: null,
+            jobType: 'SW_BUNDLE_PARSER',
+            version: 1,
+            deviceType: '',
+            activationDate: new Date(), // from form
+            title: '', // from form
+            description: '', // from form
+            customerId: this.intercom.model['selectedCustomer'].customerId
+  }
 
   contentOptions = {
     createBtn: 'Upload',
@@ -215,5 +233,49 @@ this.fileData = arg;
       );
     });
   }
+
+  searchPackage(){
+    this.packageService.getPackageVersionBySearchCriteriaUsingGET(this.uploadInfo.deviceType,this.uploadInfo.contentType,this.uploadInfo.target).subscribe((data:any)=>{
+              console.log("data",data)
+
+      if(!data || !data.id){
+        this.createPackage()
+      }
+    })
+  }
+
+createPackage(){
+ let createPackagePayload = {
+"contentType": this.uploadInfo.contentType,
+"expiryOn": "2022-03- 09T12:17:28.398Z",
+"metadata": {hardwerType: 'xml-devicetype'},
+"target": this.uploadInfo.target,
+"targetType": "Name of device type",
+"title": this.uploadInfo.title
+}
+this.packageDataResourceService.createPackageDataUsingPOST(createPackagePayload as any).subscribe((data:any)=>{
+  console.log("create package data",data);
+  this.createPackageVersion();
+})
+}
+
+createPackageVersion(){
+  let payload ={
+"expiryOn": "2022-03-09T13:29:08.356Z",
+"fileUrl": "ota storage url",
+"metadata": {},
+"packageDataId": 0,
+"targetCriteria": "string",
+"targetType": "string",
+"version": "string"
+}
+
+this.packageService.createPackageVersionUsingPOST(payload as any).subscribe((data:any)=>{
+  console.log("package version",data)
+})
+
+}
+
+
 
 }

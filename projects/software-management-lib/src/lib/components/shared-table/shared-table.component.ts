@@ -79,17 +79,21 @@ export class SharedTableComponent implements OnInit {
     });
   }
   updateUser() { }
-  selectedTab(tab,element) {
+  selectedTab(tab) {
     this.activeTab = tab;
-    let filteredData = this.fileData.filter((x:any)=>{
-      if(x.OpSoftwareManifestCollection.OpSoftwareManifest['component-file-name'] === element['SOFTWARE MANIFEST FILE']){
-        return x;
-      }
-    })
-    this.innerDataSource =  this.fileData[0]?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((x:any)=>{
-      return {'Component File Name' : x['component-file-name'], 'Version No' : x['version-number']}
-    });
-    console.log("selected element",element,filteredData,this.innerDataSource)
+    // let filteredData = this.fileData.filter((x:any)=>{
+    //   if(x.OpSoftwareManifestCollection.OpSoftwareManifest['component-file-name'] === element['SOFTWARE MANIFEST FILE']){
+    //     return x;
+    //   }
+    // })
+    // this.innerDataSource =  this.fileData[0]?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((x:any)=>{
+    //   return {'Component File Name' : x['component-file-name'], 'Version No' : x['version-number']}
+    // });
+    // console.log("selected element",element,filteredData,this.innerDataSource)
+  }
+
+  onUploadClicked(){
+    
   }
 
 }
