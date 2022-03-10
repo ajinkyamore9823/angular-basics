@@ -15,7 +15,7 @@ export class FileParserService {
 
   constructor(private intercom: IntercomService) { }
 
-  public parseFileData(inputFile: any[]): any {
+  public parseFileData(inputFile: any[], skipFileCheck = false): any {
     this.files = [];
     this.files = inputFile;
     if (this.files != undefined && this.files[0] != undefined) {
@@ -65,12 +65,14 @@ export class FileParserService {
                   var x2js = new X2JS();
                   try {
                     let parsedFileData = x2js.xml2js(fileData) as any;
+
                     console.log("SW Manifest JSON : ", parsedFileData);
                     parsedFiles.push(parsedFileData);
-                    if (!parsedFileData || !parsedFileData.OpSoftwareManifestCollection) {
-                      this.intercom.showToaster('Invalid file uploaded', 'please select valid zip file', TOASTER_TYPES.ERROR)
-                      return;
-                    }
+                    if (!skipFileCheck)
+                      if (!parsedFileData || !parsedFileData.OpSoftwareManifestCollection) {
+                        this.intercom.showToaster('Invalid file uploaded', 'please select valid zip file', TOASTER_TYPES.ERROR)
+                        return;
+                      }
                     observer.next(parsedFiles);
                   } catch {
                     observer.error("error parsing file");

@@ -65,7 +65,7 @@ export class NavSidebarComponent implements OnInit {
     {
       mode: 'software-mgmt',
       tooltip: 'Software Management',
-      link: '[]',
+      link: '/screens/software-management/packages',
       img: 'assets/img/software-management-logo.svg',
       onClick: () => { }
     },

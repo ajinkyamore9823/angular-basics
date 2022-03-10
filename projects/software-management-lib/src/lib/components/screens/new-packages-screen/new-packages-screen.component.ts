@@ -87,18 +87,18 @@ export class NewPackagesScreenComponent implements OnInit {
           });
           this.loading = true;
           this.fileParser
-            .parseFileData(fileList)
+            .parseFileData(fileList, true)
             .subscribe(arg => {
 
               console.log(arg)
-              if (!arg) {
-                this.loading = false;
-                dialogRef.close();
-                setTimeout(() => {
-                  this.intercom.showToaster('Invalid file uploaded', 'please select valid zip file', TOASTER_TYPES.ERROR)
-                }, 1000);
-                return;
-              }
+              // if (!arg) {
+              //   this.loading = false;
+              //   dialogRef.close();
+              //   setTimeout(() => {
+              //     this.intercom.showToaster('Invalid file uploaded', 'please select valid zip file', TOASTER_TYPES.ERROR)
+              //   }, 1000);
+              //   return;
+              // }
               this.dataSource = arg;
               this.isUploading = false;
 
