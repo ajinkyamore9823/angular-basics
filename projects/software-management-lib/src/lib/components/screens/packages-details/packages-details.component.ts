@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
+import { Router } from '@angular/router';
 import { PackageVersionResourceService } from 'api-lib';
+import { IntercomService } from 'common-lib';
 
 @Component({
   selector: 'lib-packages-details',
@@ -20,10 +22,19 @@ export class PackagesDetailsComponent implements OnInit {
   innerDataSource = [];
   dataSource = new MatTableDataSource<any>();
 
-  constructor(public packageService: PackageVersionResourceService) { }
+  constructor(
+    public intercom: IntercomService,
+    public router: Router,
+    public packageService: PackageVersionResourceService
+  ) { }
 
   ngOnInit(): void {
     this.getPackageData();
+    this.intercom.setSelectedModule('software-mgmt');
+  }
+
+  onPackageClicked() {
+    this.router.navigateByUrl('/screens/software-management/new');
   }
 
   getPackageData() {
@@ -36,7 +47,8 @@ export class PackagesDetailsComponent implements OnInit {
           Description : x.description || x.targetType,
           'Target Device' : x.target,
           'Effective Date': x.activationTime,
-          'Upload Information': x.uploadInformation || x.version
+          'Upload Information': x.uploadInformation || x.version,
+          children: []
         };
       });
     });

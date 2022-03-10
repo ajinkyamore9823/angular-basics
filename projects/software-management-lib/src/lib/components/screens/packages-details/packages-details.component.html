@@ -1,35 +1,20 @@
 <base-layout pageTitle="Software Management" breadcrumb="Software Management > Details">
-    <div class="container-fluid p-5">
-        <creation-content-area [contentOptions]="contentOptions">
-            <div>
-                <app-nested-collapsible-table [dataSource]="dataSource.data" [forSoftware]='false'></app-nested-collapsible-table>
-                
-                <!-- <lib-shared-table [dataSource]="dataSource" [displayedColumns]="displayedColumns"
-                    [innerDisplayedColumns]="innerDisplayedColumns"></lib-shared-table> -->
+  <div class="container-fluid p-5">
+    <div style="position: relative;">
 
-                <!-- <mat-table [dataSource]="dataSource">
+      <div style="position: absolute;right: 0;z-index: 10000;">
+        <app-button style="margin-left: 10px;" (click)="onPackageClicked()">New Package</app-button>
+      </div>
 
-                    <ng-container *ngFor="let c of displayedColumns" [matColumnDef]="c">
-                        <mat-header-cell *matHeaderCellDef
-                            style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                            {{c | uppercase}} </mat-header-cell>
-                        <mat-cell *matCellDef="let element"> {{element[c]}} </mat-cell>
-                        <ng-container *ngIf="c =='Upload Information'">
-                            <button mat-button>Create Campaign</button>
-                        </ng-container>
-                    </ng-container>
-
-
-
-                    <mat-header-row *matHeaderRowDef="displayedColumns"
-                        style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;">
-                    </mat-header-row>
-                    <mat-row *matRowDef="let row; columns: displayedColumns;" style="padding: 0 1em;"></mat-row>
-                </mat-table> -->
-                <h3 *ngIf="dataSource.data.length === 0" class="p-1 px-5" style="align-content: center;">No records
-                    found</h3>
-            </div>
-
-        </creation-content-area>
+      <tabs [tabs]='["Packages Details"]' style="display: block;margin: 0 10px;"></tabs>
+      <div class="py-3">
+        <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;overflow: auto;">
+          <app-nested-collapsible-table [dataSource]="dataSource.data" [forSoftware]='false'>
+          </app-nested-collapsible-table>
+          <h3 *ngIf="dataSource.data.length === 0" class="p-1 px-5" style="align-content: center;">No records
+            found</h3>
+        </div>
+      </div>
     </div>
+  </div>
 </base-layout>
