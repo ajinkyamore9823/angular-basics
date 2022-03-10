@@ -23,6 +23,7 @@ import { ContentVersion } from '../model/contentVersion';
 import { ContentVersionInfoDTO } from '../model/contentVersionInfoDTO';
 import { ContentVersionRespDTO } from '../model/contentVersionRespDTO';
 import { ContentVersionSearchDTO } from '../model/contentVersionSearchDTO';
+import { ContentVersionSearchParamDTO } from '../model/contentVersionSearchParamDTO';
 import { CreateContentVersionDTO } from '../model/createContentVersionDTO';
 import { IContentVersion } from '../model/iContentVersion';
 import { PageOfContentVersionFilterDTO } from '../model/pageOfContentVersionFilterDTO';
@@ -37,7 +38,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class ContentVersionResourceService {
 
-    protected basePath = 'https://52.172.229.43:8080/services/packaging-v1';
+    protected basePath = 'https://52.172.229.40:9502';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -147,6 +148,92 @@ export class ContentVersionResourceService {
 
         return this.httpClient.delete<any>(`${this.basePath}/api/content-version/${encodeURIComponent(String(id))}`,
             {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To search content by search parameters and return the content details if present
+     * 
+     * @param configurationType configurationType
+     * @param contentType contentType
+     * @param filename filename
+     * @param filesize filesize
+     * @param version version
+     * @param title title
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getContentBySearchParamUsingPOST(configurationType: string, contentType: string, filename: string, filesize: number, version: string, title?: string, observe?: 'body', reportProgress?: boolean): Observable<ContentVersionSearchParamDTO>;
+    public getContentBySearchParamUsingPOST(configurationType: string, contentType: string, filename: string, filesize: number, version: string, title?: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ContentVersionSearchParamDTO>>;
+    public getContentBySearchParamUsingPOST(configurationType: string, contentType: string, filename: string, filesize: number, version: string, title?: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ContentVersionSearchParamDTO>>;
+    public getContentBySearchParamUsingPOST(configurationType: string, contentType: string, filename: string, filesize: number, version: string, title?: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (configurationType === null || configurationType === undefined) {
+            throw new Error('Required parameter configurationType was null or undefined when calling getContentBySearchParamUsingPOST.');
+        }
+
+        if (contentType === null || contentType === undefined) {
+            throw new Error('Required parameter contentType was null or undefined when calling getContentBySearchParamUsingPOST.');
+        }
+
+        if (filename === null || filename === undefined) {
+            throw new Error('Required parameter filename was null or undefined when calling getContentBySearchParamUsingPOST.');
+        }
+
+        if (filesize === null || filesize === undefined) {
+            throw new Error('Required parameter filesize was null or undefined when calling getContentBySearchParamUsingPOST.');
+        }
+
+        if (version === null || version === undefined) {
+            throw new Error('Required parameter version was null or undefined when calling getContentBySearchParamUsingPOST.');
+        }
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (configurationType !== undefined && configurationType !== null) {
+            queryParameters = queryParameters.set('configurationType', <any>configurationType);
+        }
+        if (contentType !== undefined && contentType !== null) {
+            queryParameters = queryParameters.set('contentType', <any>contentType);
+        }
+        if (filename !== undefined && filename !== null) {
+            queryParameters = queryParameters.set('filename', <any>filename);
+        }
+        if (filesize !== undefined && filesize !== null) {
+            queryParameters = queryParameters.set('filesize', <any>filesize);
+        }
+        if (title !== undefined && title !== null) {
+            queryParameters = queryParameters.set('title', <any>title);
+        }
+        if (version !== undefined && version !== null) {
+            queryParameters = queryParameters.set('version', <any>version);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+
+        return this.httpClient.post<ContentVersionSearchParamDTO>(`${this.basePath}/api/content-versions/search-criteria`,
+            null,
+            {
+                params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,

@@ -1,6 +1,6 @@
 /**
- * updatemgmt service API
- * updatemgmt service API documentation
+ * packaging API
+ * packaging API documentation
  *
  * OpenAPI spec version: 0.0.1
  * 

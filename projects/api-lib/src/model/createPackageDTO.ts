@@ -12,12 +12,12 @@
 
 
 export interface CreatePackageDTO { 
-    contentType?: CreatePackageDTO.ContentTypeEnum;
+    contentType: CreatePackageDTO.ContentTypeEnum;
     expiryOn?: Date;
-    metadata?: any;
+    metadata: any;
     target?: CreatePackageDTO.TargetEnum;
-    targetType?: string;
-    title?: string;
+    targetType: string;
+    title: string;
 }
 export namespace CreatePackageDTO {
     export type ContentTypeEnum = 'SOFTWARE' | 'CONFIG';

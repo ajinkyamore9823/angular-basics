@@ -30,7 +30,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class ContentDataMappingResourceService {
 
-    protected basePath = 'https://52.172.229.43:8080/services/packaging-v1';
+    protected basePath = 'https://52.172.229.40:9502';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 

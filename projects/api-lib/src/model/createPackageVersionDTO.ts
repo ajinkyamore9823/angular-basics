@@ -17,11 +17,19 @@ export interface CreatePackageVersionDTO {
     cubicFileUrl?: string;
     description: string;
     digest?: Digest;
-    expiryOn: Date;
+    expiryOn?: Date;
     fileUrl?: string;
     metadata?: any;
     packageDataId: number;
-    targetCriteria: string;
-    targetType?: string;
+    securityData?: string;
+    securityType?: CreatePackageVersionDTO.SecurityTypeEnum;
+    targetCriteria?: string;
     version: string;
+}
+export namespace CreatePackageVersionDTO {
+    export type SecurityTypeEnum = 'SAS_TOKEN' | 'AUTHENTICATOR_TOKEN';
+    export const SecurityTypeEnum = {
+        SASTOKEN: 'SAS_TOKEN' as SecurityTypeEnum,
+        AUTHENTICATORTOKEN: 'AUTHENTICATOR_TOKEN' as SecurityTypeEnum
+    };
 }

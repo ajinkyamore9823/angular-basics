@@ -14,9 +14,9 @@
 export interface UpdatePackageVersionDTO { 
     cubicFileUrl?: string;
     deprecated?: boolean;
-    description?: string;
+    description: string;
     fileUrl?: string;
     metadata?: any;
-    packageVersionId?: number;
+    packageVersionId: number;
     targetCriteria?: string;
 }

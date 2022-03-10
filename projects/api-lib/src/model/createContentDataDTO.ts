@@ -12,12 +12,9 @@
 
 
 export interface CreateContentDataDTO { 
+    contentDataMetadata?: any;
     contentType?: CreateContentDataDTO.ContentTypeEnum;
     expiryOn?: Date;
-    metadata?: any;
-    target?: CreateContentDataDTO.TargetEnum;
-    targetType?: string;
-    targetTypeId?: number;
     title?: string;
 }
 export namespace CreateContentDataDTO {
@@ -25,10 +22,5 @@ export namespace CreateContentDataDTO {
     export const ContentTypeEnum = {
         SOFTWARE: 'SOFTWARE' as ContentTypeEnum,
         CONFIG: 'CONFIG' as ContentTypeEnum
-    };
-    export type TargetEnum = 'VEHICLE' | 'DEVICE';
-    export const TargetEnum = {
-        VEHICLE: 'VEHICLE' as TargetEnum,
-        DEVICE: 'DEVICE' as TargetEnum
     };
 }

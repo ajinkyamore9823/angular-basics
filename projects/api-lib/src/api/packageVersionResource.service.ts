@@ -21,10 +21,10 @@ import { Observable }                                        from 'rxjs';
 import { CreatePackageVersionDTO } from '../model/createPackageVersionDTO';
 import { IPackageSearchVersion } from '../model/iPackageSearchVersion';
 import { IPackageVersion } from '../model/iPackageVersion';
-import { IPackageVersionSearchResp } from '../model/iPackageVersionSearchResp';
 import { PackageVersionFilterDTO } from '../model/packageVersionFilterDTO';
 import { PackageVersionInfoDTO } from '../model/packageVersionInfoDTO';
 import { PackageVersionResultDTO } from '../model/packageVersionResultDTO';
+import { PackageVersionSearchParamDTO } from '../model/packageVersionSearchParamDTO';
 import { PageOfPackageVersionInfoDTO } from '../model/pageOfPackageVersionInfoDTO';
 import { PageOfPackageVersionNewResponseDTO } from '../model/pageOfPackageVersionNewResponseDTO';
 import { PageOfPackagesVersionDTO } from '../model/pageOfPackagesVersionDTO';
@@ -38,7 +38,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class PackageVersionResourceService {
 
-    protected basePath = 'https://52.172.229.43:8080/services/packaging-v1';
+    protected basePath = 'https://52.172.229.40:9502';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -390,13 +390,14 @@ export class PackageVersionResourceService {
      * @param filename filename
      * @param hardwareType hardwareType
      * @param version version
+     * @param title title
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getPackageVersionBySearchParamUsingPOST(contentType: string, dmsTargetType: string, filename: string, hardwareType: string, version: string, observe?: 'body', reportProgress?: boolean): Observable<Array<IPackageVersionSearchResp>>;
-    public getPackageVersionBySearchParamUsingPOST(contentType: string, dmsTargetType: string, filename: string, hardwareType: string, version: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<IPackageVersionSearchResp>>>;
-    public getPackageVersionBySearchParamUsingPOST(contentType: string, dmsTargetType: string, filename: string, hardwareType: string, version: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<IPackageVersionSearchResp>>>;
-    public getPackageVersionBySearchParamUsingPOST(contentType: string, dmsTargetType: string, filename: string, hardwareType: string, version: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getPackageVersionBySearchParamUsingPOST(contentType: string, dmsTargetType: string, filename: string, hardwareType: string, version: string, title?: string, observe?: 'body', reportProgress?: boolean): Observable<PackageVersionSearchParamDTO>;
+    public getPackageVersionBySearchParamUsingPOST(contentType: string, dmsTargetType: string, filename: string, hardwareType: string, version: string, title?: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PackageVersionSearchParamDTO>>;
+    public getPackageVersionBySearchParamUsingPOST(contentType: string, dmsTargetType: string, filename: string, hardwareType: string, version: string, title?: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PackageVersionSearchParamDTO>>;
+    public getPackageVersionBySearchParamUsingPOST(contentType: string, dmsTargetType: string, filename: string, hardwareType: string, version: string, title?: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (contentType === null || contentType === undefined) {
             throw new Error('Required parameter contentType was null or undefined when calling getPackageVersionBySearchParamUsingPOST.');
@@ -418,6 +419,7 @@ export class PackageVersionResourceService {
             throw new Error('Required parameter version was null or undefined when calling getPackageVersionBySearchParamUsingPOST.');
         }
 
+
         let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
         if (contentType !== undefined && contentType !== null) {
             queryParameters = queryParameters.set('contentType', <any>contentType);
@@ -430,6 +432,9 @@ export class PackageVersionResourceService {
         }
         if (hardwareType !== undefined && hardwareType !== null) {
             queryParameters = queryParameters.set('hardwareType', <any>hardwareType);
+        }
+        if (title !== undefined && title !== null) {
+            queryParameters = queryParameters.set('title', <any>title);
         }
         if (version !== undefined && version !== null) {
             queryParameters = queryParameters.set('version', <any>version);
@@ -451,7 +456,7 @@ export class PackageVersionResourceService {
             'application/json'
         ];
 
-        return this.httpClient.post<Array<IPackageVersionSearchResp>>(`${this.basePath}/api/package-versions/search-criteria`,
+        return this.httpClient.post<PackageVersionSearchParamDTO>(`${this.basePath}/api/package-versions/search-criteria`,
             null,
             {
                 params: queryParameters,

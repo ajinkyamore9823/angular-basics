@@ -12,9 +12,13 @@
 
 
 export interface CreateJobEntryDTO { 
+    activationDate?: string;
     customerId?: number;
+    description?: string;
+    deviceType: string;
     fileUploadRequestUuid: string;
     jobType: CreateJobEntryDTO.JobTypeEnum;
+    title?: string;
     version: string;
 }
 export namespace CreateJobEntryDTO {

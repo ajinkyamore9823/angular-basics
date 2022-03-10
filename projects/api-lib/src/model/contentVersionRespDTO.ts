@@ -9,27 +9,26 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
-import { Digest } from './digest';
 
 
 export interface ContentVersionRespDTO { 
     activationTime?: Date;
+    contentDataId?: number;
     contentFormat?: ContentVersionRespDTO.ContentFormatEnum;
-    contentId?: number;
+    contentVersionId?: number;
+    contentVersionMetadata?: any;
     createdBy?: string;
     createdOn?: Date;
     deprecated?: boolean;
-    description?: string;
-    digest?: Digest;
     expiryOn?: Date;
-    id?: number;
-    major?: number;
-    metadata?: any;
-    minor?: number;
-    patch?: number;
-    release?: number;
+    fileName?: string;
+    fileSize?: number;
+    fileSource?: ContentVersionRespDTO.FileSourceEnum;
+    fileType?: ContentVersionRespDTO.FileTypeEnum;
+    fileUrl?: string;
+    securityData?: string;
+    securityType?: ContentVersionRespDTO.SecurityTypeEnum;
     targetCriteria?: string;
-    targetType?: string;
     version?: string;
 }
 export namespace ContentVersionRespDTO {
@@ -37,5 +36,22 @@ export namespace ContentVersionRespDTO {
     export const ContentFormatEnum = {
         BINARY: 'BINARY' as ContentFormatEnum,
         OSTREE: 'OSTREE' as ContentFormatEnum
+    };
+    export type FileSourceEnum = 'DB' | 'AZURE_CDN' | 'AZURE_BLOB_STORAGE' | 'OEM';
+    export const FileSourceEnum = {
+        DB: 'DB' as FileSourceEnum,
+        AZURECDN: 'AZURE_CDN' as FileSourceEnum,
+        AZUREBLOBSTORAGE: 'AZURE_BLOB_STORAGE' as FileSourceEnum,
+        OEM: 'OEM' as FileSourceEnum
+    };
+    export type FileTypeEnum = 'FULL' | 'DELTA';
+    export const FileTypeEnum = {
+        FULL: 'FULL' as FileTypeEnum,
+        DELTA: 'DELTA' as FileTypeEnum
+    };
+    export type SecurityTypeEnum = 'SAS_TOKEN' | 'AUTHENTICATOR_TOKEN';
+    export const SecurityTypeEnum = {
+        SASTOKEN: 'SAS_TOKEN' as SecurityTypeEnum,
+        AUTHENTICATORTOKEN: 'AUTHENTICATOR_TOKEN' as SecurityTypeEnum
     };
 }

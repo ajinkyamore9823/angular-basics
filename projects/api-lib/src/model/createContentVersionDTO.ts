@@ -14,15 +14,15 @@ import { Digest } from './digest';
 
 export interface CreateContentVersionDTO { 
     activationTime: Date;
-    contentId: number;
-    description?: string;
-    digest: Digest;
-    expiryOn: Date;
-    major?: number;
+    contentDataId: number;
+    description: string;
+    digest?: Digest;
+    expiryOn?: Date;
+    fileName?: string;
+    fileSize?: number;
+    fileUrl?: string;
     metadata?: any;
-    minor?: number;
-    patch?: number;
-    release?: number;
-    targetCriteria: string;
+    securityData?: string;
+    targetCriteria?: string;
     version: string;
 }

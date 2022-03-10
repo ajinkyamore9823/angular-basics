@@ -12,18 +12,13 @@
 
 
 export interface ContentDetResponseDTO { 
+    contentDataId?: number;
+    contentDataMetadata?: any;
     contentType?: ContentDetResponseDTO.ContentTypeEnum;
     createdBy?: string;
     createdOn?: Date;
-    deletedBy?: string;
-    deletedOn?: Date;
     expiryOn?: Date;
-    id?: number;
     isDeleted?: boolean;
-    metadata?: any;
-    target?: ContentDetResponseDTO.TargetEnum;
-    targetType?: string;
-    targetTypeId?: number;
     title?: string;
 }
 export namespace ContentDetResponseDTO {
@@ -31,10 +26,5 @@ export namespace ContentDetResponseDTO {
     export const ContentTypeEnum = {
         SOFTWARE: 'SOFTWARE' as ContentTypeEnum,
         CONFIG: 'CONFIG' as ContentTypeEnum
-    };
-    export type TargetEnum = 'VEHICLE' | 'DEVICE';
-    export const TargetEnum = {
-        VEHICLE: 'VEHICLE' as TargetEnum,
-        DEVICE: 'DEVICE' as TargetEnum
     };
 }

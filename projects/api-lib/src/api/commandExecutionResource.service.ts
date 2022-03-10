@@ -32,7 +32,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class CommandExecutionResourceService {
 
-    protected basePath = 'https://dms-dev-api.azurefd.net/services/writebackcommands-v1';
+    protected basePath = 'https://52.172.229.43:8080/services/writebackcommands-v1';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -282,7 +282,7 @@ export class CommandExecutionResourceService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.post<Array<CommandExecutionDTO>>(`${this.basePath}/api/writeback-command-Execution-filter`,
+        return this.httpClient.post<Array<CommandExecutionDTO>>(`${this.basePath}/api/writeback-commands-execution-filter`,
             filterCriteria,
             {
                 params: queryParameters,
