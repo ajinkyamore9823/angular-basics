@@ -1,6 +1,7 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { Component, Input, OnChanges, OnInit, Output, ViewChildren,EventEmitter } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { DeviceTypeControllerService } from 'api-lib';
 import { emailValidator, ErrorHandlingService } from 'common-lib';
 
 @Component({
@@ -36,7 +37,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
   @Input() activeTab = 'Package Components';
   @Input() fileData : any;
   updateUserForm: FormGroup;
-  constructor(public errorHandlingService: ErrorHandlingService) { }
+  constructor(public deviceTypeController: DeviceTypeControllerService, public errorHandlingService: ErrorHandlingService) { }
 
   dummyData = {
     'SOFTWARE MANIFEST FILE': 'keys-4-11-test-ncs_OpSoftwareManifest.xml',
@@ -56,6 +57,9 @@ formData = {
   description : "",
   activationDate : new Date()
 }
+
+deviceType;
+deviceTypeOptions = [];
 
   toggleRow(element: any) {
     this.expandedElement = this.expandedElement === element ? null : element;
@@ -88,6 +92,11 @@ this.formDataChanged.emit(this.formData)
     //     this.dataSource.push({ ...this.dummyData });
     //   }
     // }
+
+   this.deviceTypeController.getDeviceTypesUsingGET(1, 1000).subscribe((resp: any) => {
+      this.deviceTypeOptions = resp.content;
+    });
+
     this.updateUserForm = new FormGroup({
       softwarePackageName: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
       lastName: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
@@ -117,6 +126,10 @@ this.formDataChanged.emit(this.formData)
   }
 
   onUploadClicked(){
+
+  }
+
+   afterSelectingDeviceType(data) {
 
   }
 

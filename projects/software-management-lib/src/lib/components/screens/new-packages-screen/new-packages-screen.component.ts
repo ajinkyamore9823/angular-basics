@@ -97,7 +97,10 @@ formData : any;
       return;
     }
     const inp = document.getElementById('file_input') as any;
+    inp.value = "";
     inp.click();
+        console.log("on file upload click",inp)
+
     inp.onchange = (event) => {
       if (inp.files && event.target.value !== '') {
         this.file = null;
