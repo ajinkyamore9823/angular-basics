@@ -82,7 +82,7 @@ export class DeviceTypeScreenComponent implements OnInit {
     this.data = [];
     this.setUpSoftwareComponents();
     // });
-    this.deviceTypeController.getDeviceTypesUsingGET().subscribe((resp: any) => {
+    this.deviceTypeController.getDeviceTypesUsingGET(1, 1000).subscribe((resp: any) => {
       this.listOptions = { ...this.listOptions, list: resp.content };
       this.deviceTypeListData = resp.content;
       this.intercom.setPersist('selectedDevice', resp.content[0])

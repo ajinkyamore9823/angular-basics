@@ -213,19 +213,19 @@ export let multi = [
 
 ];
 
-const single1 = [
+let single1 = [
   {
     name: ' ',
     value: 0,
   },
 ];
-const single2 = [
+let single2 = [
   {
     name: ' ',
     value: 0,
   },
 ];
-const single3 = [
+let single3 = [
   {
     name: ' ',
     value: 0,
@@ -293,7 +293,7 @@ colorScheme = {
   };
 
 isAdmin = false;
-  activeDeviceType;
+activeDeviceType;
 
 ngOnInit(): void {
    this.interCom.setSelectedModule('dashboard');
@@ -306,7 +306,9 @@ ngOnInit(): void {
    this.totalDevice = '67,394';
    this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;
-      this.activeDeviceType = this.deviceTypeOptions[0];
+      // this.activeDeviceType = this.deviceTypeOptions[0];
+      this.activeDeviceType = this.deviceTypeOptions[this.deviceTypeOptions.findIndex(d => d['deviceTypeId'] == 55)]
+      console.log('active device selected', this.activeDeviceType);
     });
     // data assigend to pie graph
    Object.assign(this, { single1 });
@@ -316,22 +318,22 @@ ngOnInit(): void {
    Object.assign(this, { multi });
 
    this.interCom.getISub('customerChangeEvent').subscribe((data) => {
+     //this.activeDeviceType.deviceTypeId -- hard-coded as per Omkar's req
       const params = {
-        customerId: data.customerId,
-        deviceTypeId: this.activeDeviceType.deviceTypeId
+        customerId: 1,
+        deviceTypeId: 55
       };
       console.log('Parameter being passed', params);
       this.deviceController.getGraphSummaryForDevicesUsingPOST(params).subscribe(resp => {
         console.log(resp);
-        // connectedDevices: 0
-        // deviceCount: 0
-        // faultyDevices: 0
-        // operationalDevices: 0
         this.single1[0].value = resp.connectedDevices;
         this.single2[0].value = resp.faultyDevices;
         this.single3[0].value = resp.operationalDevices;
         this.designatedTotal = resp.deviceCount;
 
+        this.single1 = [...this.single1];
+        this.single2 = [...this.single2];
+        this.single3 = [...this.single3];
         console.log('Connection status', this.single1);
         console.log('Connection status', this.single2);
         console.log('Connection status', this.single3);
@@ -352,13 +354,16 @@ afterSelectingDeviceType(label) {
       deviceTypeId: this.deviceType.deviceTypeId
     };
     console.log('Parameter being passed', params);
+
     this.deviceController.getGraphSummaryForDevicesUsingPOST(params).subscribe(resp => {
       console.log(resp);
       this.single1[0].value = resp.connectedDevices;
       this.single2[0].value = resp.faultyDevices;
       this.single3[0].value = resp.operationalDevices;
       this.designatedTotal = resp.deviceCount;
-
+      this.single1 = [...this.single1];
+      this.single2 = [...this.single2];
+      this.single3 = [...this.single3];
       console.log('Connection status', this.single1);
       console.log('Connection status', this.single2);
       console.log('Connection status', this.single3);

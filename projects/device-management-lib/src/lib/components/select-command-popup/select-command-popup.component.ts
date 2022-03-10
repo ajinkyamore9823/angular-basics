@@ -1,6 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { CommandExecutionResourceService, CommandResourceService } from 'api-lib';
+import { IntercomService } from 'common-lib';
 
 @Component({
   selector: 'lib-select-command-popup',
@@ -12,9 +13,13 @@ export class SelectCommandPopupComponent implements OnInit {
   commandOptions: object[] = [];
   command: any = false;
   wbCommands;
+  commandParams: any;
+  commandDetails: any;
 
   constructor(
     private commandResourceService: CommandResourceService,
+    private commandExecutionService: CommandExecutionResourceService,
+    private intercom: IntercomService,
     public dialogRef: MatDialogRef<SelectCommandPopupComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
   ) { }
@@ -31,11 +36,33 @@ export class SelectCommandPopupComponent implements OnInit {
   }
 
   onCreateClicked() {
+    let selectedCustomer = this.intercom.getPersist('selectedCustomer');
+    let selectedDevice = this.intercom.getPersist('selectedDevice');
+    console.log('selected customer is ', selectedCustomer);
+    console.log('selected Device is ', selectedDevice);
+    let param = {
+      "commandParam": this.commandParams, 
+      "cutomerId": this.command.customerId,
+      "deviceTypeId": this.command.deviceTypeId
+    }
+    let deviceId = 0;
+    // device ID and command ID to be passed
+    console.log('Executing commands with payload', param, this.commandParams);
+    this.commandExecutionService.executeCommandUsingPOST(this.commandDetails.id, param, selectedDevice.deviceId).subscribe(resp => {
+      console.log('Command Executed successfully', resp);
+    });
     this.dialogRef.close(this.command);
   }
 
   afterSelectingDeviceType(value) {
     this.command = value;
+    console.log('Command selected is', this.command);
+    this.commandResourceService.getCommandByIDUsingGET(this.command.id).subscribe( resp => {
+      console.log('Selected Command details', resp);
+      this.commandDetails = resp[0];
+      this.commandParams = resp[0].commandParam;
+      console.log('Command Params ', this.commandParams);
+    });
   }
 
 }

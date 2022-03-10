@@ -203,19 +203,20 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     console.log("Device: ", device);
     this.deviceController.getDeviceByIdUsingGET(device.deviceId).subscribe(resp => {
       this.selectedDeviceDetails = resp;
+      console.log('selectedDeviceDetails', this.selectedDeviceDetails);
       this.commandList = [{
           subTitle: 'Opreational State',
-          title: 'NOT IN OPREATION',
+          title: this.selectedDeviceDetails.operationalStatus,
           createdOn: this.selectedDeviceDetails.operationalStatusAt
         },
         {
           subTitle: 'Connection State:',
-          title: 'CONNECTED',
+          title: this.selectedDeviceDetails.connectionState,
           createdOn: this.selectedDeviceDetails.connectionStateAt
         },
         {
           subTitle: 'Fault Status:',
-          title: 'FAULTY',
+          title: this.selectedDeviceDetails.faultStatus,
           createdOn: this.selectedDeviceDetails.faultStatusAt
         },
         {

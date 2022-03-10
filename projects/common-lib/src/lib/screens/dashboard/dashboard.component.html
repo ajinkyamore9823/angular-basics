@@ -51,7 +51,7 @@
                         <div>
                             <div style="font-size: 14px;color:#BBBDC0 ;font-family: 'Roboto Regular';">Device Type</div>
                             <app-dropdown style="width: 180px;" [options]="deviceTypeOptions" [key]="'deviceType'"
-                                (afterSelected)="afterSelectingDeviceType($event)"></app-dropdown>
+                             (afterSelected)="afterSelectingDeviceType($event)" [value]="activeDeviceType.deviceType"></app-dropdown>
                         </div>
                     </div>
                 </div>
@@ -91,7 +91,7 @@
                     
                 </div>
                 <div>
-                    <div class="row total-campaigns-graph-text" style="position: absolute; bottom: 0; padding-bottom: 1%;padding-left: 4%;">
+                    <div class="row total-campaigns-graph-text" style="position: absolute; bottom: 0; padding-left: 4%;">
                         <div class="col-md-1 circle-total-campaigns ">
                             <p class="circle" style="background-color:#6672FB ;"></p>
                         </div>
@@ -147,7 +147,7 @@
                     <div class="col-md-3 p-0">
                         <div class="col">
                             <span><img src="/assets/img/icon/Software Management logo.svg" alt=""></span>
-                            <button [routerLink]='["/screens/device-mgmt/view-device-monitoring"]' mat-raised-button
+                            <button [routerLink]='["/screens/software-management/packages"]' mat-raised-button
                                 class="dashbord-button"><span class="button-text">Software Package
                                     Management</span></button>
 
@@ -205,7 +205,7 @@
                     <div class="col-md-3 p-0">
                         <div class="col">
                             <span><img src="/assets/img/Device Management Logo.svg" alt=""></span>
-                            <button routerLink='["/screens/device-mgmt/view-device-monitoring"]' mat-raised-button class="dashbord-button"><span class="button-text">Device
+                            <button [routerLink]='["/screens/device-mgmt/view-device-monitoring"]' mat-raised-button class="dashbord-button"><span class="button-text">Device
                                     Monitoring</span></button>
 
                         </div>
