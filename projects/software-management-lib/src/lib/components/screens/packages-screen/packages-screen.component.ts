@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
+import { PackageVersionResourceService } from 'api-lib';
 import { ErrorHandlingService, IntercomService } from 'common-lib';
 
 @Component({
@@ -27,7 +28,8 @@ export class PackagesScreenComponent implements OnInit {
   constructor(
     private router: Router,
     public errorHandlingService: ErrorHandlingService,
-    private intercom: IntercomService
+    private intercom: IntercomService,
+    private packageService: PackageVersionResourceService
   ) { }
 
   createNewPackage() {
@@ -37,12 +39,31 @@ export class PackagesScreenComponent implements OnInit {
   ngOnInit(): void {
     this.intercom.setSelectedModule('software-mgmt');
     this.dataSource.data = [
-      { Name: 783, Description: 'asd234sdwe', 'Target Device': 'Target', 'Effective Date': new Date(), 'Upload Information': 'Joe Allen' }
+
     ];
+    this.getPackageData()
   }
 
   afterPageSelected(page) {
     console.log(page);
   }
+
+  getPackageData() {
+    this.packageService.getPackageVersionBySearchCriteriaUsingPOST({ "filter_criteria": "{\"content_type\":\"SOFTWARE\"}" } as any).subscribe((data: any) => {
+      this.dataSource.data = data.content.map(x => {
+        console.log(x)
+        return {
+          Name: x.title,
+          Description: x.description || x.targetType,
+          TargetDevice: x.targetType,
+          EffectiveDate: x.activationTime,
+          UploadInformation: x.createdBy || x.version
+        }
+      });
+      console.log("sw data", data, this.dataSource.data);
+
+    })
+  }
+
 
 }

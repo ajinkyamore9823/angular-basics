@@ -29,7 +29,7 @@ export class NewPackagesScreenComponent implements OnInit {
     createBtn: 'Upload',
     cancleBtn: 'Cancel',
     tab: ['New Package'],
-    onCreateClicked: () => { },
+    onCreateClicked: this.uploadSoftwareFile.bind(this),
     onCancleClicked: () => { },
   };
 
@@ -40,8 +40,10 @@ export class NewPackagesScreenComponent implements OnInit {
   componentFileUploadMessage: string;
   data = [];
   displayedColumns: string[] = null;
-  WBColumns = ['Target Type', 'Command', 'Description', 'Parameter Count'];
-  HWColumns = ['Hardware Id', 'Description', 'Hardware Position', 'Version'];
+  fileUploadMainCols = ['SOFTWARE MANIFEST FILE', 'VERSION NUMBER', 'COMPONENT COUNT']
+  fileUploadInnerCols = ['Component File Name', 'Version No', 'Activation Time']
+  mainDataSource: any = {}
+  innerDataSource: any = {}
   deviceTypeListData = [];
 
   selectedDevice;
@@ -100,9 +102,10 @@ export class NewPackagesScreenComponent implements OnInit {
               //   }, 1000);
               //   return;
               // }
+
               this.dataSource = arg;
               this.isUploading = false;
-
+              this.buildFileContentsAsDataSource(arg)
               setTimeout(() => {
                 this.loading = false;
                 dialogRef.close();
@@ -115,13 +118,25 @@ export class NewPackagesScreenComponent implements OnInit {
     };
   }
 
+  buildFileContentsAsDataSource(parsedFile) {
+    parsedFile = parsedFile[0]
+    if (parsedFile) {
+      const bundleRow = parsedFile.OpSoftwareManifestCollection && parsedFile.OpSoftwareManifestCollection.OpSoftwareManifest
+      console.log('bundleRow', bundleRow)
+      const row = {
+        'SOFTWARE MANIFEST FILE': bundleRow['component-file-name'],
+        'VERSION NUMBER': bundleRow['version-num'],
+        'COMPONENT COUNT': bundleRow['submanifest']['OpSoftwareSubmanifest'].length
+      }
+    }
+  }
   public uploadSoftwareFile() {
     if (!this.file) {
       this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR)
       return;
     }
     const uploadReq = {
-      blobPath: this.device.deviceTypeName + '/',
+      blobPath: 'sw-manifests/',
       createdOn: new Date(),
       fileSize: this.file.size,
       fileType: 'SW_BUNDLE_FILE',
@@ -149,16 +164,20 @@ export class NewPackagesScreenComponent implements OnInit {
         }
       }).subscribe(
         data => {
+
           const payload = {
             applyCampaign: false,
             fileUploadRequestUuid: x.uuid,
             jobType: 'SW_BUNDLE_PARSER',
-            version: 1
+            version: 1,
+            deviceType: '',
+            activationDate: new Date(), // from form
+            title: '', // from form
+            description: '', // from form
+            customerId: this.intercom.model['selectedCustomer'].customerId
           };
-          //createBackendJobEntryForPackageProcessing
-          //{"customerId": 0,"fileUploadRequestUuid": "3fa85f64-5717-4562-b3fc-2c963f66afa6","jobType": "SW_BUNDLE_PARSER","version": "string"}
-
-          this.fileUploadResource.createBackendJobEntryUsingPOST(payload as any, this.device.deviceTypeId).subscribe((d => {
+          const deviceTypeId = 55// should come from form
+          this.fileUploadResource.createBackendJobEntryForPackageProcessingUsingPOST(payload as any, deviceTypeId).subscribe((d => {
             uploadingPopup.close();
             const successPopup = this.dialog.open(PopupComponent, {
               data: {

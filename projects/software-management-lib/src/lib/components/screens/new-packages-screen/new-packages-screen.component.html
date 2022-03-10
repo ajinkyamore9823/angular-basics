@@ -28,7 +28,9 @@
             </div>
 
 
-            <lib-shared-table></lib-shared-table>
+            <lib-shared-table *ngIf="mainDataSource.data" [mainDisplayedColumns]="fileUploadMainCols"
+                [mainDataSource]="mainDataSource" [innerDataSource]="innerDataSource"
+                [innerDisplayedColumns]="fileUploadInnerCols"></lib-shared-table>
 
 
         </creation-content-area>
