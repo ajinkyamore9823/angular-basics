@@ -1,10 +1,12 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 
 import { DeviceTypeControllerService, FileUploadRequestResourceService } from 'api-lib';
 import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
+import { PackageVersionResourceService, PackageDataResourceService} from 'api-lib';
 
 @Component({
   selector: 'lib-new-packages-screen',
@@ -20,16 +22,33 @@ export class NewPackagesScreenComponent implements OnInit {
     private router: Router,
     private dialog: MatDialog,
     private fileParser: FileParserService,
-
+    private packageService : PackageVersionResourceService,
     private fileUploadResource: FileUploadRequestResourceService,
-    private httpClient: HttpClient
+    private httpClient: HttpClient,
+    private packageDataResourceService : PackageDataResourceService,
+
   ) { }
+
+
+  uploadInfo = {
+    contentType: "SOFTWARE",
+     target: "DEVICE",
+            applyCampaign: false,
+            fileUploadRequestUuid: null,
+            jobType: 'SW_BUNDLE_PARSER',
+            version: 1,
+            deviceType: '',
+            activationDate: new Date(), // from form
+            title: '', // from form
+            description: '', // from form
+            customerId: this.intercom.model['selectedCustomer'].customerId
+  }
 
   contentOptions = {
     createBtn: 'Upload',
     cancleBtn: 'Cancel',
     tab: ['New Package'],
-    onCreateClicked: () => { },
+    onCreateClicked: this.uploadSoftwareFile.bind(this),
     onCancleClicked: () => { },
   };
 
@@ -39,7 +58,8 @@ export class NewPackagesScreenComponent implements OnInit {
   fileUploadLink = '/screens/device-mgmt/software-component-list';
   componentFileUploadMessage: string;
   data = [];
-  displayedColumns: string[] = null;
+  displayedColumns = ['SOFTWARE MANIFEST FILE', 'VERSION NUMBER', 'COMPONENT COUNT'];
+  innerDisplayedColumns = ['Component File Name', 'Version No'];
   WBColumns = ['Target Type', 'Command', 'Description', 'Parameter Count'];
   HWColumns = ['Hardware Id', 'Description', 'Hardware Position', 'Version'];
   deviceTypeListData = [];
@@ -47,7 +67,8 @@ export class NewPackagesScreenComponent implements OnInit {
   selectedDevice;
   public file: any;
   public loading = false;
-  public dataSource: any = {};
+  fileData :any;
+  dataSource = new MatTableDataSource<any>();
 
   isUploading = false;
 
@@ -62,6 +83,7 @@ export class NewPackagesScreenComponent implements OnInit {
   updateComponents(str: string) { }
 
   ngOnInit(): void {
+    console.log("datasource",this.dataSource)
     this.data = [];
     this.intercom.setSelectedModule('software-mgmt');
 
@@ -90,8 +112,7 @@ export class NewPackagesScreenComponent implements OnInit {
           this.fileParser
             .parseFileData(fileList, true)
             .subscribe(arg => {
-
-              console.log(arg)
+this.fileData = arg;
               // if (!arg) {
               //   this.loading = false;
               //   dialogRef.close();
@@ -100,9 +121,18 @@ export class NewPackagesScreenComponent implements OnInit {
               //   }, 1000);
               //   return;
               // }
-              this.dataSource = arg;
-              this.isUploading = false;
+              if(arg){
+          this.dataSource.data = arg.map(x=>{
+                return {'SOFTWARE MANIFEST FILE' : x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'], 'VERSION NUMBER' : x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'], 'COMPONENT COUNT' : x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest?.length}
+              });
+              console.log("args",arg,this.dataSource.data)
 
+              }
+            
+            
+         
+              this.isUploading = false;
+              // this.buildFileContentsAsDataSource(arg)
               setTimeout(() => {
                 this.loading = false;
                 dialogRef.close();
@@ -115,13 +145,25 @@ export class NewPackagesScreenComponent implements OnInit {
     };
   }
 
+  buildFileContentsAsDataSource(parsedFile) {
+    parsedFile = parsedFile[0]
+    if (parsedFile) {
+      const bundleRow = parsedFile.OpSoftwareManifestCollection && parsedFile.OpSoftwareManifestCollection.OpSoftwareManifest
+      console.log('bundleRow', bundleRow)
+      const row = {
+        'SOFTWARE MANIFEST FILE': bundleRow['component-file-name'],
+        'VERSION NUMBER': bundleRow['version-num'],
+        'COMPONENT COUNT': bundleRow['submanifest']['OpSoftwareSubmanifest'].length
+      }
+    }
+  }
   public uploadSoftwareFile() {
     if (!this.file) {
       this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR)
       return;
     }
     const uploadReq = {
-      blobPath: this.device.deviceTypeName + '/',
+      blobPath: 'sw-manifests/',
       createdOn: new Date(),
       fileSize: this.file.size,
       fileType: 'SW_BUNDLE_FILE',
@@ -149,16 +191,20 @@ export class NewPackagesScreenComponent implements OnInit {
         }
       }).subscribe(
         data => {
+
           const payload = {
             applyCampaign: false,
             fileUploadRequestUuid: x.uuid,
             jobType: 'SW_BUNDLE_PARSER',
-            version: 1
+            version: 1,
+            deviceType: '',
+            activationDate: new Date(), // from form
+            title: '', // from form
+            description: '', // from form
+            customerId: this.intercom.model['selectedCustomer'].customerId
           };
-          //createBackendJobEntryForPackageProcessing
-          //{"customerId": 0,"fileUploadRequestUuid": "3fa85f64-5717-4562-b3fc-2c963f66afa6","jobType": "SW_BUNDLE_PARSER","version": "string"}
-
-          this.fileUploadResource.createBackendJobEntryUsingPOST(payload as any, this.device.deviceTypeId).subscribe((d => {
+          const deviceTypeId = 55// should come from form
+          this.fileUploadResource.createBackendJobEntryForPackageProcessingUsingPOST(payload as any, deviceTypeId).subscribe((d => {
             uploadingPopup.close();
             const successPopup = this.dialog.open(PopupComponent, {
               data: {
@@ -187,5 +233,49 @@ export class NewPackagesScreenComponent implements OnInit {
       );
     });
   }
+
+  searchPackage(){
+    this.packageService.getPackageVersionBySearchCriteriaUsingGET(this.uploadInfo.deviceType,this.uploadInfo.contentType,this.uploadInfo.target).subscribe((data:any)=>{
+              console.log("data",data)
+
+      if(!data || !data.id){
+        this.createPackage()
+      }
+    })
+  }
+
+createPackage(){
+ let createPackagePayload = {
+"contentType": this.uploadInfo.contentType,
+"expiryOn": "2022-03- 09T12:17:28.398Z",
+"metadata": {hardwerType: 'xml-devicetype'},
+"target": this.uploadInfo.target,
+"targetType": "Name of device type",
+"title": this.uploadInfo.title
+}
+this.packageDataResourceService.createPackageDataUsingPOST(createPackagePayload as any).subscribe((data:any)=>{
+  console.log("create package data",data);
+  this.createPackageVersion();
+})
+}
+
+createPackageVersion(){
+  let payload ={
+"expiryOn": "2022-03-09T13:29:08.356Z",
+"fileUrl": "ota storage url",
+"metadata": {},
+"packageDataId": 0,
+"targetCriteria": "string",
+"targetType": "string",
+"version": "string"
+}
+
+this.packageService.createPackageVersionUsingPOST(payload as any).subscribe((data:any)=>{
+  console.log("package version",data)
+})
+
+}
+
+
 
 }

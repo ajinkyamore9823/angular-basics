@@ -1,10 +1,38 @@
 <base-layout pageTitle="Software Management" breadcrumb="Software Management > New Package">
     <div class="container-fluid p-5">
         <creation-content-area [contentOptions]="contentOptions">
+            <div *ngIf="!fileData">
+                <div style="display: flex;">
+                    <div style="flex: 5;">
+                        <div class="mb-3 w-50">{{fileUploadMessage}}</div>
+                    </div>
+                </div>
+                <div class="container text-center" style="padding: 10%;
+                margin-top: 4%;border: dotted #57627B 2px;">
+                    <div>
+                        <img src="assets/img/upload-doc.svg">
+                    </div>
+                    <div>
+                        <h3>Select New Packages</h3>
+                        <p>Drag and drop or <a (click)="onUploadClicked()"
+                                style="cursor: pointer;color: #009AFF;">browse</a> your
+                            package
+                            here</p>
+                    </div>
+                </div>
+
+                <input type="file" name="file" id="file_input" hidden accept=".zip">
+
+            </div>
+
+            <div *ngIf="fileData">
+                <lib-shared-table [fileData]="fileData" [innerDisplayedColumns]="innerDisplayedColumns"
+                    [displayedColumns]="displayedColumns" [dataSource]="dataSource"></lib-shared-table>
+
+            </div>
 
 
-
-            <div *ngIf="data.length == 0;" style="background-color: #252F38; padding: 2em 4em;margin: 1em 0;
+            <!-- <div *ngIf="data.length == 0;" style="background-color: #252F38; padding: 2em 4em;margin: 1em 0;
              border-radius: 8px;box-shadow: 0 1px 4px 0 rgba(0,0,0,0.2);">
                 <div style="display: flex;">
                     <div style="flex: 5;">
@@ -25,10 +53,9 @@
                         <input type="file" name="file" id="file_input" hidden accept=".zip">
                     </div>
                 </div>
-            </div>
+            </div> -->
 
 
-            <lib-shared-table></lib-shared-table>
 
 
         </creation-content-area>

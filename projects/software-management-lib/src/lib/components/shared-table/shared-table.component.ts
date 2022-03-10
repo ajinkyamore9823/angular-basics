@@ -26,13 +26,15 @@ export class SharedTableComponent implements OnInit {
 
   @ViewChildren('innerTables') innerTables: any;
   @Input() dataSource: any;
+  @Input() innerDataSource: any;
 
   // public displayedColumns = ['Software components file name', 'Version No.', 'Collection Name', 'Device Type', '#'];
-  public innerDisplayedColumns = ['Component File Name', 'Version No.', 'Activation Time'];
+  @Input() innerDisplayedColumns = ['Component File Name', 'Version No.', 'Activation Time'];
   @Input() displayedColumns = ['SOFTWARE MANIFEST FILE', 'VERSION NUMBER', 'COMPONENT COUNT'];
   public expandedElement: any;
   @Input() tabs = ['Package Components', 'Upload File'];
   @Input() activeTab = 'Package Components';
+  @Input() fileData : any;
   updateUserForm: FormGroup;
   constructor(public errorHandlingService: ErrorHandlingService) { }
 
@@ -47,19 +49,21 @@ export class SharedTableComponent implements OnInit {
     ],
     'Upload File': [{ 'COMPONENT FILE NAME': 'Config table Download accepted', 'VERSION NUMBER': '04.11' },]
   }
-  innerDataSource = []
   toggleRow(element: any) {
     this.expandedElement = this.expandedElement === element ? null : element;
   }
+  getColumn(c) {
+    return c.replace(/ /g, '')
+  }
 
   ngOnInit(): void {
-    if (!this.dataSource) {
-      this.dataSource = [];
-      this.innerDataSource = [{ ...this.dummyData }]
-      for (let index = 0; index < 20; index++) {
-        this.dataSource.push({ ...this.dummyData });
-      }
-    }
+    // if (!this.dataSource) {
+    //   this.dataSource = [];
+    //   this.innerDataSource = [{ ...this.dummyData }]
+    //   for (let index = 0; index < 20; index++) {
+    //     this.dataSource.push({ ...this.dummyData });
+    //   }
+    // }
     this.updateUserForm = new FormGroup({
       softwarePackageName: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
       lastName: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
@@ -77,7 +81,19 @@ export class SharedTableComponent implements OnInit {
   updateUser() { }
   selectedTab(tab) {
     this.activeTab = tab;
-    console.log(this.activeTab)
+    // let filteredData = this.fileData.filter((x:any)=>{
+    //   if(x.OpSoftwareManifestCollection.OpSoftwareManifest['component-file-name'] === element['SOFTWARE MANIFEST FILE']){
+    //     return x;
+    //   }
+    // })
+    // this.innerDataSource =  this.fileData[0]?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((x:any)=>{
+    //   return {'Component File Name' : x['component-file-name'], 'Version No' : x['version-number']}
+    // });
+    // console.log("selected element",element,filteredData,this.innerDataSource)
+  }
+
+  onUploadClicked(){
+    
   }
 
 }
