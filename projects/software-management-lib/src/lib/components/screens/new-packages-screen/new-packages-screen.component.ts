@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 
 import { DeviceTypeControllerService, FileUploadRequestResourceService } from 'api-lib';
@@ -39,17 +40,17 @@ export class NewPackagesScreenComponent implements OnInit {
   fileUploadLink = '/screens/device-mgmt/software-component-list';
   componentFileUploadMessage: string;
   data = [];
-  displayedColumns: string[] = null;
-  fileUploadMainCols = ['SOFTWARE MANIFEST FILE', 'VERSION NUMBER', 'COMPONENT COUNT']
-  fileUploadInnerCols = ['Component File Name', 'Version No', 'Activation Time']
-  mainDataSource: any = {}
-  innerDataSource: any = {}
+  displayedColumns = ['SOFTWARE MANIFEST FILE', 'VERSION NUMBER', 'COMPONENT COUNT'];
+  innerDisplayedColumns = ['Component File Name', 'Version No'];
+  WBColumns = ['Target Type', 'Command', 'Description', 'Parameter Count'];
+  HWColumns = ['Hardware Id', 'Description', 'Hardware Position', 'Version'];
   deviceTypeListData = [];
 
   selectedDevice;
   public file: any;
   public loading = false;
-  public dataSource: any = {};
+  fileData :any;
+  dataSource = new MatTableDataSource<any>();
 
   isUploading = false;
 
@@ -64,6 +65,7 @@ export class NewPackagesScreenComponent implements OnInit {
   updateComponents(str: string) { }
 
   ngOnInit(): void {
+    console.log("datasource",this.dataSource)
     this.data = [];
     this.intercom.setSelectedModule('software-mgmt');
 
@@ -92,8 +94,7 @@ export class NewPackagesScreenComponent implements OnInit {
           this.fileParser
             .parseFileData(fileList, true)
             .subscribe(arg => {
-
-              console.log(arg)
+this.fileData = arg;
               // if (!arg) {
               //   this.loading = false;
               //   dialogRef.close();
@@ -102,10 +103,18 @@ export class NewPackagesScreenComponent implements OnInit {
               //   }, 1000);
               //   return;
               // }
+              if(arg){
+          this.dataSource.data = arg.map(x=>{
+                return {'SOFTWARE MANIFEST FILE' : x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'], 'VERSION NUMBER' : x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'], 'COMPONENT COUNT' : x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest?.length}
+              });
+              console.log("args",arg,this.dataSource.data)
 
-              this.dataSource = arg;
+              }
+            
+            
+         
               this.isUploading = false;
-              this.buildFileContentsAsDataSource(arg)
+              // this.buildFileContentsAsDataSource(arg)
               setTimeout(() => {
                 this.loading = false;
                 dialogRef.close();

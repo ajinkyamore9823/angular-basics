@@ -25,15 +25,16 @@ import { emailValidator, ErrorHandlingService } from 'common-lib';
 export class SharedTableComponent implements OnInit {
 
   @ViewChildren('innerTables') innerTables: any;
-  @Input() mainDataSource: any;
+  @Input() dataSource: any;
   @Input() innerDataSource: any;
 
   // public displayedColumns = ['Software components file name', 'Version No.', 'Collection Name', 'Device Type', '#'];
-  @Input() innerDisplayedColumns = ['Component File Name', 'Version No', 'Activation Time'];
-  @Input() mainDisplayedColumns = ['SOFTWARE MANIFEST FILE', 'VERSION NUMBER', 'COMPONENT COUNT'];
+  @Input() innerDisplayedColumns = ['Component File Name', 'Version No.', 'Activation Time'];
+  @Input() displayedColumns = ['SOFTWARE MANIFEST FILE', 'VERSION NUMBER', 'COMPONENT COUNT'];
   public expandedElement: any;
   @Input() tabs = ['Package Components', 'Upload File'];
   @Input() activeTab = 'Package Components';
+  @Input() fileData : any;
   updateUserForm: FormGroup;
   constructor(public errorHandlingService: ErrorHandlingService) { }
 
@@ -78,9 +79,17 @@ export class SharedTableComponent implements OnInit {
     });
   }
   updateUser() { }
-  selectedTab(tab) {
+  selectedTab(tab,element) {
     this.activeTab = tab;
-    console.log(this.activeTab)
+    let filteredData = this.fileData.filter((x:any)=>{
+      if(x.OpSoftwareManifestCollection.OpSoftwareManifest['component-file-name'] === element['SOFTWARE MANIFEST FILE']){
+        return x;
+      }
+    })
+    this.innerDataSource =  this.fileData[0]?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((x:any)=>{
+      return {'Component File Name' : x['component-file-name'], 'Version No' : x['version-number']}
+    });
+    console.log("selected element",element,filteredData,this.innerDataSource)
   }
 
 }

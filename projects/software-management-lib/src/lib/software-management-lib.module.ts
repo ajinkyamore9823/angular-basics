@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { SoftwareManagementLibComponent } from './software-management-lib.component';
 import { PackagesScreenComponent } from './components/screens/packages-screen/packages-screen.component';
 import { NewPackagesScreenComponent } from './components/screens/new-packages-screen/new-packages-screen.component';
@@ -31,6 +31,8 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
   ],
   exports: [
     SoftwareManagementLibComponent
-  ]
+  ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA]
+
 })
 export class SoftwareManagementLibModule { }

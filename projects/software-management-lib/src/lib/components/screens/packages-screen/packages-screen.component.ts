@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
-import { PackageVersionResourceService } from 'api-lib';
 import { ErrorHandlingService, IntercomService } from 'common-lib';
+import { PackageVersionResourceService } from 'api-lib';
 
 @Component({
   selector: 'lib-packages-screen',
@@ -29,7 +29,7 @@ export class PackagesScreenComponent implements OnInit {
     private router: Router,
     public errorHandlingService: ErrorHandlingService,
     private intercom: IntercomService,
-    private packageService: PackageVersionResourceService
+    private packageService : PackageVersionResourceService
   ) { }
 
   createNewPackage() {
@@ -37,6 +37,7 @@ export class PackagesScreenComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.getPackageData();
     this.intercom.setSelectedModule('software-mgmt');
     this.dataSource.data = [
 
@@ -48,21 +49,16 @@ export class PackagesScreenComponent implements OnInit {
     console.log(page);
   }
 
-  getPackageData() {
-    this.packageService.getPackageVersionBySearchCriteriaUsingPOST({ "filter_criteria": "{\"content_type\":\"SOFTWARE\"}" } as any).subscribe((data: any) => {
-      this.dataSource.data = data.content.map(x => {
-        console.log(x)
-        return {
-          Name: x.title,
-          Description: x.description || x.targetType,
-          TargetDevice: x.targetType,
-          EffectiveDate: x.activationTime,
-          UploadInformation: x.createdBy || x.version
-        }
+    getPackageData(){
+    
+    this.packageService.getPackageVersionBySearchCriteriaUsingPOST({
+  "filter_criteria": "{\"content_type\":\"SOFTWARE\"}"
+} as any).subscribe((data:any)=>{
+      console.log("sw data",data);
+      this.dataSource.data = data.content.map(x=>{
+        return {Name : x.title, Description : x.description || x.targetType,'Target Device' : x.target, 'Effective Date': x.activationTime, 'Upload Information': x.uploadInformation || x.version}
       });
-      console.log("sw data", data, this.dataSource.data);
-
-    })
+    }) 
   }
 
 
