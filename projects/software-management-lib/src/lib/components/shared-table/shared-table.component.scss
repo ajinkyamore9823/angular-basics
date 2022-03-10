@@ -1,3 +1,30 @@
+.form-flat {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 20px 0;
+}
+
+::ng-deep .form-control, input:disabled, .ng-touched .ng-dirty .ng-valid {
+  background-color: transparent;
+  color: #FFF;
+  border: 1px solid #7B7B7B;
+  border-radius: 8px;
+
+  &:focus {
+    background-color: transparent;
+    color: #FFF;
+    border: 1px solid #7B7B7B;
+  }
+}
+
+
+.form-group{
+  label{
+      font-size: 12px;
+  }
+}
+
 .mat-row {
   border: none !important;
 }

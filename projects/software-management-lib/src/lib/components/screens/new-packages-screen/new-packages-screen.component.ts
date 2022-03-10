@@ -71,6 +71,7 @@ export class NewPackagesScreenComponent implements OnInit {
   dataSource = new MatTableDataSource<any>();
 
   isUploading = false;
+  fileName
 
 
   afterTabSelected() { }
@@ -109,8 +110,8 @@ export class NewPackagesScreenComponent implements OnInit {
               progressTitle: this.file.name,
               showLoading: true,
             }
-
           });
+          this.fileName = this.file.name
           this.loading = true;
           this.fileParser
             .parseFileData(fileList, true)

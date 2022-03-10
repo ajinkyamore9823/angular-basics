@@ -30,7 +30,10 @@
       </div>
 
       <div *ngIf="fileData">
-        <lib-shared-table [fileData]="fileData" [innerDisplayedColumns]="innerDisplayedColumns"
+        <!-- <app-nested-collapsible-table [dataSource]="dataSource.data" [forSoftware]='true'>
+        </app-nested-collapsible-table> -->
+
+        <lib-shared-table [fileData]="fileName" [innerDisplayedColumns]="innerDisplayedColumns"
           [displayedColumns]="displayedColumns" [dataSource]="dataSource"></lib-shared-table>
 
       </div>

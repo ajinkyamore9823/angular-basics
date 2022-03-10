@@ -6,7 +6,7 @@ import { emailValidator, ErrorHandlingService } from 'common-lib';
 @Component({
   selector: 'lib-shared-table',
   templateUrl: './shared-table.component.html',
-  styleUrls: ['./shared-table.component.css'],
+  styleUrls: ['./shared-table.component.scss'],
   animations: [
     trigger('detailExpand', [
       state('collapsed', style({
