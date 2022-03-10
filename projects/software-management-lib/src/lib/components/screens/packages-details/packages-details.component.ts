@@ -1,6 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
+import { ActivatedRoute, Router } from '@angular/router';
 import { PackageVersionResourceService } from 'api-lib';
+import { IntercomService } from 'common-lib';
+import { ContentDataMappingResourceService } from 'api-lib';
 
 @Component({
   selector: 'lib-packages-details',
@@ -14,31 +17,64 @@ export class PackagesDetailsComponent implements OnInit {
     tab: ['Package Details'],
     onCancleClicked: () => { },
   };
+
   innerDisplayedColumns = ['Component File Name', 'Version No.'];
   displayedColumns: string[] = ['Name', 'Description', 'Target Device', 'Effective Date', 'Upload Information'];
- innerDataSource = [];
+  innerDataSource = [];
   dataSource = new MatTableDataSource<any>();
-  constructor(
-        public packageService : PackageVersionResourceService
 
+  constructor(
+    public intercom: IntercomService,
+    public router: Router,
+    public packageService: PackageVersionResourceService,
+    private contentDataMappingResourceService : ContentDataMappingResourceService,
+    private route: ActivatedRoute
   ) { }
 
-  ngOnInit(): void {
-    this.getPackageData();
-        this.dataSource.data = [{ Name: 783, Description: 'asd234sdwe', 'Target Device': 'Target', 'Effective Date': new Date(), 'Upload Information': 'Joe Allen' }]
+  id:any;
 
+  ngOnInit(): void {
+        this.id = this.route.snapshot.paramMap.get('id')
+this.getContentData();
+    //this.getPackageData();
+    this.intercom.setSelectedModule('software-mgmt');
   }
 
-    getPackageData(){
-    
-    this.packageService.getPackageVersionBySearchCriteriaUsingPOST({
-  "filter_criteria": "{\"content_type\":\"SOFTWARE\"}"
-} as any).subscribe((data:any)=>{
-      console.log("sw data",data);
-      this.dataSource.data = data.content.map(x=>{
-        return {Name : x.title, Description : x.description || x.targetType,'Target Device' : x.target, 'Effective Date': x.activationTime, 'Upload Information': x.uploadInformation || x.version}
+  onPackageClicked() {
+    this.router.navigateByUrl('/screens/software-management/new');
+  }
+
+  getPackageData() {
+    const params = {filter_criteria: '{"content_type":"SOFTWARE"}'};
+    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any).subscribe((data: any) => {
+      console.log('sw data', data);
+      this.dataSource.data = data.content.map(x => {
+        return {
+          Name : x.title,
+          Description : x.description || x.targetType,
+          'Target Device' : x.target,
+          'Effective Date': x.activationTime,
+          'Upload Information': x.uploadInformation || x.version,
+          children: []
+        };
       });
-    }) 
+    });
+  }
+
+  getContentData(){
+    this.contentDataMappingResourceService.getAllContentVersionByPackageVersionIdUsingGET(this.id).subscribe((data:any)=>{
+      console.log("contebt data",data);
+         this.dataSource.data = data.content.map(x => {
+        return {
+          Name : x.title,
+          Description : x.description || x.targetType,
+          'Target Device' : x.target,
+          'Effective Date': x.activationTime,
+          'Upload Information': x.uploadInformation || x.version,
+          children: []
+        };
+      });
+    })
   }
 
 }

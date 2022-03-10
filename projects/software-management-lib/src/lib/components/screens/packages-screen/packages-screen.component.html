@@ -1,27 +1,104 @@
 <base-layout pageTitle="Software Management" breadcrumb="Software Management > Packages">
-    <div class="container-fluid p-5">
-        <creation-content-area [contentOptions]="contentOptions">
+  <div class="container-fluid p-5">
+    <div style="position: relative;">
+
+      <div style="position: absolute;right: 0;z-index: 10000;">
+        <app-button style="margin-left: 10px;" (click)="onPackageClicked()">New Package</app-button>
+      </div>
+
+      <tabs [tabs]='["Packages"]' style="display: block;margin: 0 10px;"></tabs>
+
+      <div class="py-3">
+        <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;overflow: auto;">
+
+          <mat-table [dataSource]="dataSource">
+
+            <ng-container [matColumnDef]="displayedColumns[0]">
+              <mat-header-cell *matHeaderCellDef
+                style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); 
+                      font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                {{ displayedColumns[0] | uppercase}}
+              </mat-header-cell>
+              <mat-cell *matCellDef="let element"> {{ element[displayedColumns[0]] | truncate:[30] }} </mat-cell>
+            </ng-container>
+
+            <ng-container [matColumnDef]="displayedColumns[1]">
+              <mat-header-cell *matHeaderCellDef
+                style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); 
+                        font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                {{ displayedColumns[1] | uppercase}}
+              </mat-header-cell>
+              <mat-cell *matCellDef="let element"> {{ element[displayedColumns[1]] | truncate:[30] }} </mat-cell>
+            </ng-container>
+
+            <ng-container [matColumnDef]="displayedColumns[2]">
+              <mat-header-cell *matHeaderCellDef
+                style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); 
+                        font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                {{ displayedColumns[2] | uppercase}}
+              </mat-header-cell>
+              <mat-cell *matCellDef="let element"> {{ element[displayedColumns[2]] | truncate:[30] }} </mat-cell>
+            </ng-container>
+
+            <ng-container [matColumnDef]="displayedColumns[3]">
+              <mat-header-cell *matHeaderCellDef
+                style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); 
+                        font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                {{ displayedColumns[3] | uppercase}}
+              </mat-header-cell>
+              <mat-cell *matCellDef="let element">
+                <div class="row-sb w-100 p-3">
+                  <div>{{ element[displayedColumns[3]] | truncate:[30] }}</div>
+                  <img *ngIf="selectedRow == element" src="assets/img/calender.svg" alt="Calender" />
+                </div>
+              </mat-cell>
+            </ng-container>
+
+            <ng-container [matColumnDef]="displayedColumns[4]">
+              <mat-header-cell *matHeaderCellDef
+                style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); 
+                        font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                {{ displayedColumns[4] | uppercase}}
+              </mat-header-cell>
+              <mat-cell *matCellDef="let element">
+                <div *ngIf="selectedRow !== element; else showBtn">
+                  {{ element[displayedColumns[4]] | truncate:[30] }}
+                </div>
+                <ng-template #showBtn>
+                  <div class="row-sb vcenter w-100" style="padding: 10px 20px;">
+                    <button (click)="onAddToCampaignClicked()" style="border: none; padding: 5px 20px; color: #FFF; font-family: 'Futura Medium'; font-size: 12px;
+                        background: #455C6C; border-radius: 4px;">ADD TO CAMPAIGN</button>
+                    <div>
+                      <img (click)="onExternalLinkClicked(element)" src="assets/img/extend.png" alt="External Link" />
+                    </div>
+                  </div>
+                </ng-template>
+              </mat-cell>
+            </ng-container>
+
+            <mat-header-row *matHeaderRowDef="displayedColumns"
+              style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;border-radius: 12px;">
+            </mat-header-row>
+            <mat-row class="row-details" *matRowDef="let row; columns: displayedColumns;" (mouseenter)="mouseEnter(row)"
+              (mouseleave)="mouseLeave(row)" style="padding: 0 1em;"></mat-row>
+
+          </mat-table>
+
+          <h3 *ngIf="dataSource.data.length === 0" class="p-1 px-5" style="align-content: center;">No records
+            found
+          </h3>
+
+          <div class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
             <div>
-                <mat-table [dataSource]="dataSource">
-
-                    <ng-container *ngFor="let c of displayedColumns" [matColumnDef]="c">
-                        <mat-header-cell *matHeaderCellDef
-                            style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                            {{c | uppercase}} </mat-header-cell>
-                        <mat-cell *matCellDef="let element"> {{element[c]}} </mat-cell>
-                    </ng-container>
-
-
-
-                    <mat-header-row *matHeaderRowDef="displayedColumns"
-                        style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;">
-                    </mat-header-row>
-                    <mat-row *matRowDef="let row; columns: displayedColumns;" style="padding: 0 1em;"></mat-row>
-                </mat-table>
-                <h3 *ngIf="dataSource.data.length === 0" class="p-1 px-5" style="align-content: center;">No records
-                    found</h3>
             </div>
+            <div class="px-3">
+              <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
+              </pagination>
+            </div>
+          </div>
 
-        </creation-content-area>
+        </div>
+      </div>
     </div>
+  </div>
 </base-layout>

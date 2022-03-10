@@ -1,10 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 
 import { DeviceTypeControllerService, FileUploadRequestResourceService } from 'api-lib';
 import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
+import { PackageVersionResourceService, PackageDataResourceService } from 'api-lib';
+import { Pipe, PipeTransform } from '@angular/core';
 
 @Component({
   selector: 'lib-new-packages-screen',
@@ -20,26 +23,54 @@ export class NewPackagesScreenComponent implements OnInit {
     private router: Router,
     private dialog: MatDialog,
     private fileParser: FileParserService,
-
+    private packageService: PackageVersionResourceService,
     private fileUploadResource: FileUploadRequestResourceService,
-    private httpClient: HttpClient
+    private httpClient: HttpClient,
+    private packageDataResourceService: PackageDataResourceService,
+
   ) { }
+
+  formData: any;
+
+  uploadInfo = {
+    contentType: "SOFTWARE",
+    target: "DEVICE",
+    fileUrl: null,
+    applyCampaign: false,
+    fileUploadRequestUuid: null,
+    jobType: 'SW_BUNDLE_PARSER',
+    version: 1,
+    packageDataId: null,
+    deviceType: '',
+    activationDate: new Date(), // from form
+    title: 'test_' + new Date().getTime(), // from form
+    description: '', // from form
+    customerId: this.intercom.model && this.intercom.model['selectedCustomer'] && this.intercom.model['selectedCustomer'].customerId,
+    blobPath: 'sw-manifests/',
+    createdOn: new Date(),
+    fileType: 'SW_BUNDLE_FILE',
+    signingAgent: 'CLIENT_SIGNED',
+    targetType: '',
+    metaData: null,
+    deviceTypeId: 55//remove
+  }
 
   contentOptions = {
     createBtn: 'Upload',
     cancleBtn: 'Cancel',
     tab: ['New Package'],
-    onCreateClicked: () => { },
+    onCreateClicked: this.startUploadFlow.bind(this),
     onCancleClicked: () => { },
   };
 
   componentSelected = 'software-component';
   device: any;
-  fileUploadMessage: string = 'Upload an attachment';
+  fileUploadMessage = 'Upload an attachment';
   fileUploadLink = '/screens/device-mgmt/software-component-list';
   componentFileUploadMessage: string;
   data = [];
-  displayedColumns: string[] = null;
+  displayedColumns = ['SOFTWARE MANIFEST FILE', 'VERSION NUMBER', 'COMPONENT COUNT'];
+  innerDisplayedColumns = ['Component File Name', 'Version No'];
   WBColumns = ['Target Type', 'Command', 'Description', 'Parameter Count'];
   HWColumns = ['Hardware Id', 'Description', 'Hardware Position', 'Version'];
   deviceTypeListData = [];
@@ -47,9 +78,11 @@ export class NewPackagesScreenComponent implements OnInit {
   selectedDevice;
   public file: any;
   public loading = false;
-  public dataSource: any = {};
+  fileData: any;
+  dataSource = new MatTableDataSource<any>();
 
   isUploading = false;
+  fileName
 
 
   afterTabSelected() { }
@@ -62,15 +95,23 @@ export class NewPackagesScreenComponent implements OnInit {
   updateComponents(str: string) { }
 
   ngOnInit(): void {
+    console.log('datasource', this.dataSource);
     this.data = [];
     this.intercom.setSelectedModule('software-mgmt');
 
   }
 
   onUploadClicked() {
-    if (this.isUploading) { this.intercom.showToaster("Please wait...", "Please wait while file is uploading", TOASTER_TYPES.WARNING); return; }
+
+    if (this.isUploading) {
+      this.intercom.showToaster('Please wait...', 'Please wait while file is uploading', TOASTER_TYPES.WARNING);
+      return;
+    }
     const inp = document.getElementById('file_input') as any;
+    inp.value = "";
     inp.click();
+        console.log("on file upload click",inp)
+
     inp.onchange = (event) => {
       if (inp.files && event.target.value !== '') {
         this.file = null;
@@ -84,14 +125,13 @@ export class NewPackagesScreenComponent implements OnInit {
               progressTitle: this.file.name,
               showLoading: true,
             }
-
           });
+          this.fileName = this.file.name
           this.loading = true;
           this.fileParser
             .parseFileData(fileList, true)
             .subscribe(arg => {
-
-              console.log(arg)
+              this.fileData = arg;
               // if (!arg) {
               //   this.loading = false;
               //   dialogRef.close();
@@ -100,9 +140,21 @@ export class NewPackagesScreenComponent implements OnInit {
               //   }, 1000);
               //   return;
               // }
-              this.dataSource = arg;
-              this.isUploading = false;
 
+              if (arg) {
+                this.dataSource.data = arg.map(x => {
+                  this.uploadInfo.metaData = { 'device-type': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'] }
+                  return {
+                    'SOFTWARE MANIFEST FILE': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'],
+                    'VERSION NUMBER': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'],
+                    'COMPONENT COUNT': x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest?.length
+                  };
+                });
+                console.log('args', arg, this.dataSource.data);
+              }
+
+              this.isUploading = false;
+              // this.buildFileContentsAsDataSource(arg)
               setTimeout(() => {
                 this.loading = false;
                 dialogRef.close();
@@ -117,16 +169,16 @@ export class NewPackagesScreenComponent implements OnInit {
 
   public uploadSoftwareFile() {
     if (!this.file) {
-      this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR)
+      this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR);
       return;
     }
     const uploadReq = {
-      blobPath: this.device.deviceTypeName + '/',
+      blobPath: this.uploadInfo.blobPath,
       createdOn: new Date(),
       fileSize: this.file.size,
-      fileType: 'SW_BUNDLE_FILE',
+      fileType: this.uploadInfo.fileType,
       filename: this.file.name,
-      signingAgent: 'CLIENT_SIGNED'
+      signingAgent: this.uploadInfo.signingAgent
     };
     this.fileUploadResource.createFlUpldReqUsingPOST(uploadReq as any).subscribe((x: any) => {
       const url = x.fileStorageUrl + '?' + x.uploadSecurityData;
@@ -140,6 +192,7 @@ export class NewPackagesScreenComponent implements OnInit {
           showLoading: true,
         }
       });
+      this.uploadInfo.fileUrl = x.fileStorageUrl
       uploadingPopup.disableClose = true;
       this.httpClient.put(url, this.file, {
         headers: {
@@ -147,30 +200,35 @@ export class NewPackagesScreenComponent implements OnInit {
           'x-ms-version': '2021-02-12',
           'Access-Control-Allow-Origin': '*'
         }
-      }).subscribe(
-        data => {
-          const payload = {
-            applyCampaign: false,
-            fileUploadRequestUuid: x.uuid,
-            jobType: 'SW_BUNDLE_PARSER',
-            version: 1
-          };
-          //createBackendJobEntryForPackageProcessing
-          //{"customerId": 0,"fileUploadRequestUuid": "3fa85f64-5717-4562-b3fc-2c963f66afa6","jobType": "SW_BUNDLE_PARSER","version": "string"}
+      }).subscribe(data => {
+        const payload = {
+          applyCampaign: false,
+          fileUploadRequestUuid: x.uuid,
+          jobType: this.uploadInfo.jobType,
+          version: this.uploadInfo.version,
+          deviceType: this.uploadInfo.deviceType,
+          activationDate: new Date(), // from form
+          title: this.uploadInfo.title, // from form
+          description: this.uploadInfo.description, // from form
+          customerId: this.uploadInfo.customerId
+        };
 
-          this.fileUploadResource.createBackendJobEntryUsingPOST(payload as any, this.device.deviceTypeId).subscribe((d => {
-            uploadingPopup.close();
-            const successPopup = this.dialog.open(PopupComponent, {
-              data: {
-                title: 'File Uploaded Succesfully',
-                description: `Your file is succesfully uploaded you can now see it on listing screen.`,
-              }
-            });
-            successPopup.afterClosed().subscribe(() => {
-              this.router.navigate(['/screens/device-mgmt/device-type']);
-            });
-          }));
-        },
+        console.log(data)
+        const deviceTypeId = this.uploadInfo.deviceTypeId; // should come from form
+        this.fileUploadResource.createBackendJobEntryForPackageProcessingUsingPOST(payload as any, deviceTypeId).subscribe((d => {
+          this.createPackageVersion()
+          uploadingPopup.close();
+          const successPopup = this.dialog.open(PopupComponent, {
+            data: {
+              title: 'File Uploaded Succesfully',
+              description: `Your file is succesfully uploaded you can now see it on listing screen.`,
+            }
+          });
+          successPopup.afterClosed().subscribe(() => {
+            this.router.navigate(['/screens/software-management/packages']);
+          });
+        }));
+      },
         error => {
           uploadingPopup.close();
           const failPopup = this.dialog.open(PopupComponent, {
@@ -187,5 +245,63 @@ export class NewPackagesScreenComponent implements OnInit {
       );
     });
   }
+
+  searchPackage() {
+    this.packageService
+      .getPackageVersionBySearchCriteriaUsingGET(this.uploadInfo.deviceType, this.uploadInfo.contentType, this.uploadInfo.target)
+      .subscribe((data: any) => {
+        console.log('searchPackage data', data);
+        if (!data || !data.id) {
+          this.createPackage();
+        }
+      });
+  }
+
+  createPackage() {
+    const createPackagePayload = {
+      contentType: this.uploadInfo.contentType,
+      expiryOn: new Date(),
+      metadata: this.uploadInfo.metaData,
+      target: this.uploadInfo.target,
+      targetType: this.uploadInfo.targetType,
+      title: this.uploadInfo.title
+    };
+
+    this.packageDataResourceService.createPackageDataUsingPOST(createPackagePayload as any).subscribe((data: any) => {
+      console.log('create package data', data);
+      this.uploadInfo.packageDataId = data.packageDataId
+      this.uploadSoftwareFile();
+    });
+  }
+
+  createPackageVersion() {
+    const payload = {
+      expiryOn: '2022-03-09T13:29:08.356Z',
+      fileUrl: this.uploadInfo.fileUrl,
+      metadata: this.uploadInfo.metaData,
+      packageDataId: this.uploadInfo.packageDataId,
+      targetCriteria: 'string',
+      targetType: this.uploadInfo.targetType,
+      version: this.uploadInfo.version
+    };
+
+    this.packageService.createPackageVersionUsingPOST(payload as any).subscribe((data: any) => {
+      console.log('package version', data);
+    });
+  }
+
+  startUploadFlow() {
+    this.uploadInfo.customerId = this.intercom.model && this.intercom.model['selectedCustomer'] && this.intercom.model['selectedCustomer'].customerId
+    this.searchPackage()
+  }
+
+  formDataChanged(event) {
+    this.formData = event;
+    console.log("formdata event from child", this.formData)
+    this.uploadInfo.title = this.formData.title
+    this.uploadInfo.description = this.formData.description
+  }
+
+
 
 }

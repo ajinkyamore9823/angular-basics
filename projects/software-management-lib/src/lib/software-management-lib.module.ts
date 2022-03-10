@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { SoftwareManagementLibComponent } from './software-management-lib.component';
 import { PackagesScreenComponent } from './components/screens/packages-screen/packages-screen.component';
 import { NewPackagesScreenComponent } from './components/screens/new-packages-screen/new-packages-screen.component';
@@ -10,11 +10,12 @@ import { DeviceManagementLibModule } from 'device-management-lib';
 import { SharedTableComponent } from './components/shared-table/shared-table.component';
 import { MatIconModule } from '@angular/material/icon';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-
+import { PackagesDetailsComponent } from './components/screens/packages-details/packages-details.component';
 
 
 @NgModule({
   declarations: [
+    PackagesDetailsComponent,
     SoftwareManagementLibComponent,
     PackagesScreenComponent,
     NewPackagesScreenComponent,
@@ -31,6 +32,8 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
   ],
   exports: [
     SoftwareManagementLibComponent
-  ]
+  ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA]
+
 })
 export class SoftwareManagementLibModule { }
