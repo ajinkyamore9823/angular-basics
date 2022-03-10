@@ -213,31 +213,30 @@ export let multi = [
 
 ];
 
-var single1 = [
+const single1 = [
   {
-    "name": " ",
-    "value": 0,
+    name: ' ',
+    value: 0,
   },
 ];
-var single2 = [
+const single2 = [
   {
-    "name": " ",
-    "value": 0,
+    name: ' ',
+    value: 0,
   },
 ];
-var single3 = [
+const single3 = [
   {
-    "name": " ",
-    "value": 0,
+    name: ' ',
+    value: 0,
   },
 ];
+
 @Component({
   selector: 'lib-dashboard',
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss']
 })
-
-
 export class DashboardComponent implements OnInit {
 
   constructor(
@@ -247,7 +246,6 @@ export class DashboardComponent implements OnInit {
     private interCom: IntercomService
   ) {  }
 
-
   loggedinName: any;
   totalDevice = '';
   deviceTypeOptions: object[] = [];
@@ -256,77 +254,72 @@ export class DashboardComponent implements OnInit {
   selectedCustomer;
 
   // element for pie graph 1
-  single1: any[];
-  view: any[] = [200, 200];
-  colorScheme1 = {
+single1: any[];
+view: any[] = [200, 200];
+colorScheme1 = {
     domain: ['#76E9A1']
   };
-  designatedTotal = 0;
-  Connlabel='Connection Status';
-   
-  // element for pie graph 2
-  single2: any[];
+designatedTotal = 0;
+Connlabel = 'Connection Status';
 
-  colorScheme2 = {
+  // element for pie graph 2
+single2: any[];
+
+colorScheme2 = {
     domain: ['#F67570']
   };
 
-  Faultlabel = 'Fault Status';
+Faultlabel = 'Fault Status';
 
   // element for pie graph 3
-  single3: any[];
-  colorScheme3 = {
+single3: any[];
+colorScheme3 = {
     domain: ['#FFD38B']
   };
- 
-  Opelabel = 'Operational Status';
-  //element for stacked graph
-  multi: any[];
-  views: any[] = [450, 200];
+
+Opelabel = 'Operational Status';
+  // element for stacked graph
+multi: any[];
+views: any[] = [450, 200];
 
   // options
-  showXAxis: boolean = true;
-  showYAxis: boolean = true;
-  gradient: boolean = false;
-  showLegend: boolean = true;
-  animations: boolean = true;
-  colorScheme = {
-    domain: ['#6672FB', '#F8B849','#E1E1E1'],
+showXAxis = true;
+showYAxis = true;
+gradient = false;
+showLegend = true;
+animations = true;
+colorScheme = {
+    domain: ['#6672FB', '#F8B849', '#E1E1E1'],
   };
 
-  isAdmin = false;
+isAdmin = false;
   activeDeviceType;
 
-  ngOnInit(): void {
-    this.interCom.setSelectedModule('dashboard');
+ngOnInit(): void {
+   this.interCom.setSelectedModule('dashboard');
 
-    if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
-      this.loggedinName = JSON.parse(this.localStorageService.getItem('userData'));
+   if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {; } {
+      this.loggedinName  = JSON.parse(this.localStorageService.getItem('userData'));
       console.log(this.loggedinName);
-      if (this.loggedinName) {
-        if (this.loggedinName.userRoles && this.loggedinName.userRoles.length > 0) {
-          this.isAdmin = this.loggedinName.userRoles.includes('ROLE_ADMIN');
-        }
-      }
     }
-    this.interCom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.HIDE);
-    this.totalDevice = '67,394';
-    this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
+   this.interCom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.HIDE);
+   this.totalDevice = '67,394';
+   this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;
       this.activeDeviceType = this.deviceTypeOptions[0];
     });
-    //data assigend to pie graph
- Object.assign(this, { single1 });
- Object.assign(this, { single2 });
- Object.assign(this, { single3 });
-    //data assigend to stacked graph 
-    Object.assign(this, { multi });
+    // data assigend to pie graph
+   Object.assign(this, { single1 });
+   Object.assign(this, { single2 });
+   Object.assign(this, { single3 });
+    // data assigend to stacked graph
+   Object.assign(this, { multi });
 
-    this.interCom.getISub('customerChangeEvent').subscribe((data) => {
+   this.interCom.getISub('customerChangeEvent').subscribe((data) => {
       const params = {
-        "customerId": data.customerId,
-        "deviceTypeId": this.activeDeviceType.deviceTypeId
-      }
+        customerId: data.customerId,
+        deviceTypeId: this.activeDeviceType.deviceTypeId
+      };
       console.log('Parameter being passed', params);
       this.deviceController.getGraphSummaryForDevicesUsingPOST(params).subscribe(resp => {
         console.log(resp);
@@ -347,16 +340,17 @@ export class DashboardComponent implements OnInit {
     });
 
   }
-  afterSelectingDeviceType(label) {
+
+afterSelectingDeviceType(label) {
     this.deviceType = label;
     this.selectedCustomer = this.interCom.getPersist('selectedCustomer');
     this.interCom.setPersist('dashboardDeviceType', this.deviceType);
     // this.interCom.setPersist('selectedCustomer', this.deviceType);
     console.log('selected customer', this.selectedCustomer, this.deviceType);
     const params = {
-      "customerId": this.selectedCustomer.customerId,
-      "deviceTypeId": this.deviceType.deviceTypeId
-    }
+      customerId: this.selectedCustomer.customerId,
+      deviceTypeId: this.deviceType.deviceTypeId
+    };
     console.log('Parameter being passed', params);
     this.deviceController.getGraphSummaryForDevicesUsingPOST(params).subscribe(resp => {
       console.log(resp);
@@ -380,7 +374,7 @@ export class DashboardComponent implements OnInit {
 
   onSelect(event) {
 
-  }
+    }
 
 
-  }
+}

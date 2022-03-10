@@ -58,6 +58,7 @@
   letter-spacing: 0;
   line-height: 16px;
 }
+
 .listing-head-data {
   color: #FFFFFF;
   font-family: 'Roboto Bold';
@@ -120,7 +121,7 @@
 
 .list-container {
   background: #252F38;
-  max-height: 500px;
+  max-height: 650px;
   overflow: auto;
 
   &::-webkit-scrollbar {
@@ -140,35 +141,16 @@
 }
 
 .list-item {
-  padding: 0.5em 1em;
+  padding: 1em 2em;
   border-bottom: 1px solid #636465;
+  
+  &:hover {
+    background-color: rgba(183,226,255,0.1);
+  }
 
   &.active {
     background-color: rgba(183, 226, 255, 0.1);
   }
-}
-
-.search-wrapper {
-  display: flex;
-  border: 1px solid #7B7B7B;
-  border-radius: 5px;
-  padding: 8px 10px;
-  align-items: center;
-
-  .search-icon {
-    height: 16px;
-    width: 16px;
-    margin: 0px 4px 0px 0px;
-  }
-
-  .search-input {
-    background: transparent;
-    outline: none;
-    border: none;
-    color: var(--text);
-    width: 100%;
-  }
-
 }
 
 .map-container-ota-group {
@@ -194,8 +176,19 @@
   padding: 2px;
 }
 
+
+
+button>span {
+  font-family: 'Futura Medium' !important;
+}
+
+
+::ng-deep .list-wrapper{
+  height: 180vh !important;
+}
+
 .menu-btn {
-  background-color: #5b5f63 !important;
+  background-color: transparent !important;
   color: white;
   font-size: small;
 }
@@ -204,8 +197,7 @@
   background-color: #202e38 !important;
   color: white;
   font-size: small;
-}
-
-button>span {
-  font-family: 'Futura Medium' !important;
+  padding: 0;
+  border: 1px solid var(--yellow);
+  border-radius: 8px;
 }

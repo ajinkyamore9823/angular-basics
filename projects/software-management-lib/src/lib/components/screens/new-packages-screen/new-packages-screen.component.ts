@@ -63,6 +63,7 @@ export class NewPackagesScreenComponent implements OnInit {
 
   ngOnInit(): void {
     this.data = [];
+    this.intercom.setSelectedModule('software-mgmt');
 
   }
 

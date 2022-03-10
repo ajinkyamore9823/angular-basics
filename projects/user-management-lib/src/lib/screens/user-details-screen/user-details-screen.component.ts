@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
-import { UserManagementModel } from '../../models/uml.model';
-import { COMPONENT_STATE, IntercomService, TOASTER_TYPES } from 'common-lib';
+import { COMPONENT_STATE, IntercomService } from 'common-lib';
 import { Utility } from '../../utility';
 import { UserResourceService } from 'api-lib';
 
@@ -76,22 +75,10 @@ export class UserDetailsScreenComponent implements OnInit {
           });
         });
         this.listOptions = { ...this.listOptions, list: usersList };
-        if (!this.selectedUser){
+        if (!this.selectedUser) {
           this.selectedUser = usersList[0];
           this.intercom.setPersist('selectedUser', usersList[0]);
         }
-        // const userId = Utility.getWindowQueryParams().userId;
-        // let selectedUser = usersList[0];
-        // if (userId) {
-        //   selectedUser = usersList.find(x => x.userId == +userId);
-        //   console.log('found', userId, selectedUser);
-        //   if (!selectedUser) {
-        //     selectedUser = usersList[0];
-        //     if (userId) {
-        //       this.intercom.showToaster('User not found with userId ' + userId, `Please check if its created and mapped to selected customer ${customer.customerId}`, TOASTER_TYPES.ERROR);
-        //     }
-        //   }
-        // }
         this.selectSidebarItem(this.selectedUser);
       } else {
         this.selectSidebarItem({});
@@ -126,7 +113,7 @@ export class UserDetailsScreenComponent implements OnInit {
       if (this.selectedCustomer && Object.keys(this.selectedCustomer).length > 0) {
         this.updateUserContent(this.selectedCustomer);
       }
-    })
+    });
   }
 
   updateUserContent(customer) {

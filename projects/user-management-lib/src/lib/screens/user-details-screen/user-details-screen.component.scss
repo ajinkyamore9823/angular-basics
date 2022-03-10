@@ -15,6 +15,9 @@
   }
 }
 
+::ng-deep .list-wrapper{
+  height: 100vh !important;
+}
 
 .user-fab {
   border-radius: 500px;

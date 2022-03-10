@@ -84,3 +84,18 @@ mat-header-cell:last-child,
 mat-footer-cell:last-child {
   flex: 1;
 }
+
+.page-item {
+  height: 32px;
+  width: 32px;
+  text-align: center;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin: 0 4px;
+  padding: 2px;
+  border-radius: 80px;
+  border: 1.5px solid #6A7987;
+}

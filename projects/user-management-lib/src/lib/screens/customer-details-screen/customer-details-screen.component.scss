@@ -17,6 +17,10 @@
   text-align: center;
 }
 
+::ng-deep .list-wrapper{
+  height: 100vh !important;
+}
+
 .fab-lg {
   height: 120px;
   width: 120px;

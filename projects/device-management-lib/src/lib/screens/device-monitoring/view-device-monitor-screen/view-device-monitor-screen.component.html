@@ -118,20 +118,10 @@
         <!-- MAP & LIST -->
         <ng-template #notSelected>
           <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px;margin: 2em 0; padding: 0;">
-            <div class="p-3"
-              style="display: flex; flex-direction: row; align-items: center; justify-content: space-between; margin: 0; background: #252F38; border-bottom: 2px solid #15191C; z-index: 1000;">
-
-              <div class="search-bar-container" style="width: 35%;">
-                <div class="search-filter">
-                  <div class="search-input">
-                    <div class="search-wrapper">
-                      <input class="search-input" placeholder="Search Device" type="search" [ngModel]="searchModel"
-                        (ngModelChange)="updateDeviceList($event)">
-                      <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div class="p-3 row-sb vcenter" style="margin: 0; background: #252F38; border-bottom: 2px solid #15191C; z-index: 1000;">
+              <!-- Searchbar needs to replace with the generic one -->
+              <searchbar [content]="commandList" [searchLabels]="['title', 'subTitle']" [(searchModel)]="searchModel" (afterSearch)="updateDeviceList($event)" style="display: inline-block;width: 35%;">
+              </searchbar>
               <div>
                 <app-button (click)="viewHistory({})">
                   VIEW HISTORY
@@ -144,29 +134,31 @@
             </div>
 
             <!-- List & MAP -->
-            <div class="row mt-1" style="margin: 0;">
+            <div class="row-sb mt-1" style="margin: 0;">
+
               <!-- List -->
-              <div class="col-4 p-0">
+              <div class="p-0" style="flex: 4;">
                 <div class="list-container">
                   <!-- Command Card -->
-                  <div class="list-item" *ngFor="let device of filteredContents || commandList">
-                    <h5 class="mb-0 list-heading">{{ device.subTitle }}</h5>
-                    <h2 class="listing-head-data">{{ device.title }}</h2>
+                  <div class="list-item " *ngFor="let device of filteredContents || commandList">
+                    <h5 class="mb-1 list-heading">{{ device.subTitle }}</h5>
+                    <h2 class="listing-head-data pb-3">{{ device.title }}</h2>
                     <div class="row-sb listing-timestamp">
-                      <h6>{{ device.createdOn }}</h6>
+                      <h6 class="m-0">{{ device.createdOn }}</h6>
                     </div>
                   </div>
                 </div>
-                <div class="p-3"></div>
               </div>
+
               <!-- MAP -->
-              <div class="col-8">
+              <div class="py-4" style="flex: 8;">
                 <div class="map-container">
                   <div class="map-container-ota-group" (resized)="onResized($event)">
                     <div id="geoFenceMap"></div>
                   </div>
                 </div>
               </div>
+
             </div>
           </div>
         </ng-template>
@@ -185,7 +177,11 @@
           </div>
           <div class="p-2" style=" overflow: auto;">
             <ng-container *ngIf="activeDeviceConfSlide == 'Software Manifest'">
-              <app-nested-collapsible-table [dataSource]="softwareManifestDataSource.data" (rowClicked)="softwareRowClicked($event)" [forSoftware]='false'>
+              <app-nested-collapsible-table [dataSource]="softwareManifestDataSource.data"
+                (rowClicked)="softwareRowClicked($event)" [forSoftware]='false'>
+                <div style="background: rgba(0,169,255,0.06); padding: 1em; border-radius: 8px;">
+                  Lorem, ipsum dolor sit amet consectetur adipisicing elit. Rerum similique doloremque ex suscipit deleniti mollitia ut itaque. Ipsam quos ipsa non dolorem commodi accusantium adipisci quia nam provident exercitationem ipsum eos dignissimos repudiandae, ad molestias culpa harum. Nihil aliquam dolorum ad rerum fugit magnam magni odit, reprehenderit velit. Eos tempora laborum perspiciatis cupiditate eligendi necessitatibus exercitationem esse rerum ipsa illum?
+                </div>
               </app-nested-collapsible-table>
             </ng-container>
             <ng-container *ngIf="activeDeviceConfSlide == 'Hardware Components'">

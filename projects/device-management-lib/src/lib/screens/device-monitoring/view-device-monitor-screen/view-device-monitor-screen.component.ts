@@ -28,7 +28,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     private deviceController: DeviceControllerService,
     private updatemgmtService: UpdateResourceService
   ) {
-    this.updateDeviceList('');
+
   }
 
   map: Atlas.Map;
@@ -70,7 +70,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   commandSelected = false;
   searchModel: string;
-  filteredContents: any = [];
+  filteredContents: any = false;
 
   selectedDevice;
   selectedDeviceDetails;
@@ -188,7 +188,6 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
           this.intercom.setPersist('selectedDevice', resp)
           this.selectedDevice = resp;
           this.fetchInfo(this.selectedDevice);
-          // this.intercom.publish('selectedDevice', resp);
           setTimeout(() => {
             this.loadMap();
           }, 500);
@@ -197,7 +196,6 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       this.selectedDevice = device;
       this.intercom.setPersist('selectedDevice', device);
       this.fetchInfo(this.selectedDevice);
-      // this.intercom.publish('selectedDevice', device);
     }
   }
 
@@ -223,6 +221,16 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
         {
           subTitle: 'Latest Event:',
           title: 'Event Code Hardware ID',
+          createdOn: new Date().toDateString()
+        },
+        {
+          subTitle: 'Device Groups:',
+          title: '4 GROUPS',
+          createdOn: new Date().toDateString()
+        },
+        {
+          subTitle: 'Latest Command:',
+          title: 'COMMAND CODE',
           createdOn: new Date().toDateString()
         },
         {
@@ -267,34 +275,6 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   selectedTab(tab: string) {
     this.activeStatusSlide = tab;
-    if (tab === this.statusTabs[0]) {
-      // this.updatemgmtService.getAllCampaignUsingGET(this.selectedDevice.deviceId).subscribe(
-      //   (data) => {
-      //     console.log('DATA: ', data);
-      //     this.dataSoftwareContent = data.content;
-      //     this.dataSoftwareSource.data = data.content;
-      //     this.PER_PAGE = data.size;
-      //     this.PAGES = data.totalPages;
-      //   },
-      //   (err) => {
-      //     console.log('ERRL ', err);
-      //   }
-      // );
-    }
-    if (tab === this.statusTabs[1]) {
-      // this.updatemgmtService.getAllCampaignUsingGET(this.selectedDevice.deviceId).subscribe(
-      //   (data) => {
-      //     console.log('DATA: ', data);
-      //     this.dataSoftwareContent = data.content;
-      //     this.dataSoftwareSource.data = data.content;
-      //     this.PER_PAGE = data.size;
-      //     this.PAGES = data.totalPages;
-      //   },
-      //   (err) => {
-      //     console.log('ERRL ', err);
-      //   }
-      // );
-    }
     if (tab === this.statusTabs[2]) {
       this.updatemgmtService.getAllCampaignUsingGET(this.selectedDevice.deviceId).subscribe(
         (data) => {
@@ -334,67 +314,6 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     if (tab === this.statusTabs[3]) {
       this.dataSoftwareContent = [];
       this.dataSource = [];
-
-      // this.updatemgmtService.getAllCampaignUsingGET(5001).subscribe(
-      //   (data) => {
-      //     console.log('DATA: ', data);
-      //     const da = data.content.map(d => {
-      //       return {
-      //         'CAMPAIGN NAME AND ID': `${d.campaignTitle} ${d.campaignId}`,
-      //         'UPDATE STATUS': `${d.status}`,
-      //         TIMESTAMP: d.expiryOn,
-      //         Update: d.statusHistory.map((z: any) => {
-      //           return { stepName: z['update_status'], status: 'COMPLETED', statusOn: z['status_on'] };
-      //         }),
-      //         'Configuration tables': d.statusHistory.map(z => {
-      //           return { stepName: z['update_status'], status: 'COMPLETED', statusOn: z['status_on'] };
-      //         })
-      //       };
-      //     });
-      //     console.log("DXS: ", da);
-      //     this.dataSoftwareContent = da;
-      //     this.dataSource = da;
-      //     this.PER_PAGE = data.size;
-      //     this.PAGES = data.totalPages;
-      //   },
-      //   (err) => {
-      //     this.dataSoftwareContent = [];
-      //     this.dataSource = [];
-      //     console.log('ERRL ', err);
-      //   }
-      // );
-      // this.manifestResourceService.getContentVersionBySearchCriteriaUsingGET1("Bus_Validator", "SOFTWARE").subscribe(d => {
-      //   console.log("CDATA: ", d);
-      // })
-      // Software Manifest Inner Content
-      // this.manifestResourceService.getManifestDetailsByIdUsingGET(2).subscribe(
-      //   (data) => {
-      //     console.log('MDATA: ', data);
-          // const da = data.content.map(d => {
-          //   return {
-          //     'CAMPAIGN NAME AND ID': `${d.campaignTitle} ${d.campaignId}`,
-          //     'UPDATE STATUS': `${d.status}`,
-          //     TIMESTAMP: d.expiryOn,
-          //     Update: d.statusHistory.map((z: any) => {
-          //       return { stepName: z['update_status'], status: 'COMPLETED', statusOn: z['status_on'] };
-          //     }),
-          //     'Configuration tables': d.statusHistory.map(z => {
-          //       return { stepName: z['update_status'], status: 'COMPLETED', statusOn: z['status_on'] };
-          //     })
-          //   };
-          // });
-          // console.log("DXS: ", da);
-          // this.dataSoftwareContent = da;
-          // this.dataSoftwareSource = da;
-          // this.PER_PAGE = data.size;
-          // this.PAGES = data.totalPages;
-      //   },
-      //   (err) => {
-      //     this.dataSoftwareContent = [];
-      //     this.dataSoftwareSource = [];
-      //     console.log('ERRL ', err);
-      //   }
-      // );
     }
   }
 
@@ -413,13 +332,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   updateDesiredProperties(updatedPropsJson = null) {
     if (updatedPropsJson != null) {
-
       updatedPropsJson.forEach(o => {
-
-        this.deviceController.updateDeviceTwinPropertiesUsingPOST(o.value, this.selectedDevice.deviceId, o.propertyName).subscribe((x) => {
-          alert('Updatd Device Twin Desired Properties.');
-        });
-
+        this.deviceController.updateDeviceTwinPropertiesUsingPOST(o.value, this.selectedDevice.deviceId, o.propertyName)
+          .subscribe((x) => {
+            alert('Updatd Device Twin Desired Properties.');
+          });
       });
     }
   }
@@ -428,20 +345,12 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     this.commandSelected = false;
   }
 
-  updateDeviceList(text: string) {
-    text = text.toLowerCase();
-    if (text) {
-      this.filteredContents = this.commandList.filter(user => {
-        let isMatched = false;
-        Object.keys(this.commandList[0]).forEach(fdk => {
-          if ((user[fdk] || '').toString().toLowerCase().includes(text)) {
-            isMatched = true;
-          }
-        });
-        return isMatched;
-      });
+  updateDeviceList({ search, value }) {
+    this.searchModel = search;
+    if (this.searchModel === '') {
+      this.filteredContents = this.commandList;
     } else {
-      this.filteredContents = null;
+      this.filteredContents = value;
     }
   }
 
@@ -512,7 +421,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     this.manifestResourceService.getAllContentVersionByManifestVersionIdUsingGET(rowData.manifestVersionId).subscribe(data => {
       const dataContent = data.content.map(d => { return { "COMPONENT FILE NAME": d.fileName, "VERSION NUMBER": d.version,} })
       this.softwareManifestDataSource.data[row.index] = { ...this.softwareManifestDataSource.data[row.index], children: dataContent };
-      // this.softwareManifestDataSource.data = { ...this.softwareManifestDataSource.data }; // did intentonally to update the view
+      this.softwareManifestDataSource.data = [ ...this.softwareManifestDataSource.data ]; // did intentonally to update the view
       console.log("Changed: ", this.softwareManifestDataSource.data);
     })
   }
