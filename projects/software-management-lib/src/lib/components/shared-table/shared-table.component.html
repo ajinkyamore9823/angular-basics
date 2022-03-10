@@ -79,7 +79,7 @@
                       <mat-header-cell *matHeaderCellDef
                         style="color: #FFFFFF;font-family: 'Futura Medium';font-size: 12px;letter-spacing: 0.42px;line-height: 15px;">
                         {{
-                      column }} </mat-header-cell>
+                        column }} </mat-header-cell>
                       <mat-cell *matCellDef="let element"
                         style="font-size: 16px; color: #DADDE0; font-family: 'Roboto';">
                         {{element[column]}} </mat-cell>
@@ -162,8 +162,8 @@
         <div class="mx-2">
           <mat-icon color="#0096E5" style="color: #0096E5;">upload_file</mat-icon>
         </div>
-        <div style="color: #FFFFFF; font-size: 16px; letter-spacing: 0.1px; line-height: 19px;">
-          {{ fileData }}
+        <div title="{{fileData}}" style="color: #FFFFFF; font-size: 16px; letter-spacing: 0.1px; line-height: 19px;">
+          {{ fileData | truncate:[20]}}
         </div>
       </div>
 

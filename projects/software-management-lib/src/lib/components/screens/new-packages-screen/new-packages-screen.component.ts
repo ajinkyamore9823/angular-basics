@@ -29,6 +29,7 @@ export class NewPackagesScreenComponent implements OnInit {
 
   ) { }
 
+formData : any;
 
   uploadInfo = {
     contentType: 'SOFTWARE',
@@ -279,5 +280,9 @@ export class NewPackagesScreenComponent implements OnInit {
       console.log('package version', data);
     });
   }
+formDataChanged(event){
+  this.formData = event;
+  console.log("formdata event from child",this.formData)
+}
 
 }
