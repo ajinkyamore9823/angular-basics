@@ -5,7 +5,9 @@
   padding: 20px 0;
 }
 
-::ng-deep .form-control, input:disabled, .ng-touched .ng-dirty .ng-valid {
+::ng-deep .form-control,
+input:disabled,
+.ng-touched .ng-dirty .ng-valid {
   background-color: transparent;
   color: #FFF;
   border: 1px solid #7B7B7B;
@@ -18,10 +20,35 @@
   }
 }
 
+::ng-deep .input-group-append {
+  border: 1px solid #7B7B7B;
+  border-left: none;
+  border-radius: 0 8px 8px 0;
+}
 
-.form-group{
-  label{
-      font-size: 12px;
+::ng-deep .form-control,
+input:disabled,
+.form-select {
+  background-color: transparent !important;
+  color: #FFF;
+  border: 1px solid #7B7B7B;
+  border-radius: 8px 8px 8px 8px;
+
+  &:focus {
+    background-color: transparent;
+    color: #FFF;
+    border: 1px solid #7B7B7B;
+  }
+}
+
+
+.form-group {
+  label {
+    color: #BBBDC0;
+    font-size: 14px;
+    letter-spacing: 0;
+    line-height: 16px;
+
   }
 }
 

@@ -4,7 +4,6 @@ import { DeviceManagementRoutingModule } from './device-management-routing.modul
 import { SharedMaterialLibModule } from 'shared-material-lib';
 import { CommonLibModule } from 'common-lib';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
-import { VehicleListComponent } from './vehicle-list/vehicle-list.component';
 import { SoftwareComponentListComponent } from './screens/device-type/software-component-list/software-component-list.component';
 import { MatTableModule } from '@angular/material/table';
 import { HardwareComponentListComponent } from './screens/device-type/hardware-component-list/hardware-component-list.component';
@@ -25,10 +24,9 @@ import { MatMenuModule } from '@angular/material/menu';
 import { AzureMapsModule } from 'ng-azure-maps';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { NewDeviceGroupScreenComponent } from './screens/device-group/new-device-group-screen/new-device-group-screen.component';
-// import { AzureMapsModule } from 'ng-azure-maps';
+
 import * as atlas from 'azure-maps-control';
 import { ViewDeviceGroupComponent } from './screens/device-group/view-device-group/view-device-group.component';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { EditDeviceGroupScreenComponent } from './screens/device-group/edit-device-group-screen/edit-device-group-screen.component';
 import { ViewDeviceMonitorScreenComponent } from './screens/device-monitoring/view-device-monitor-screen/view-device-monitor-screen.component';
@@ -43,7 +41,6 @@ import { ExecuteCommandPopupComponent } from './components/execute-command-popup
 
 @NgModule({
   declarations: [
-    VehicleListComponent,
     DeviceManagementLibComponent,
     NewDeviceScreenComponent,
     DeviceTypeScreenComponent,
@@ -86,21 +83,13 @@ import { ExecuteCommandPopupComponent } from './components/execute-command-popup
     MatCheckboxModule,
     MatRadioModule,
     MatMenuModule,
-    // AzureMapsModule.forRoot({
-    //   authOptions:{
-    //     authType: atlas.AuthenticationType.subscriptionKey,
-    //     subscriptionKey: "3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA"
-    //   }
-    // })
     AzureMapsModule.forRoot({
-
       authOptions: {
         authType: atlas.AuthenticationType.subscriptionKey,
         subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
       }
     }),
     NgxChartsModule,
-    // BrowserAnimationsModule
   ],
   exports: [
     DeviceManagementLibComponent
