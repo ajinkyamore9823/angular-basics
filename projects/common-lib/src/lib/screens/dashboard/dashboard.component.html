@@ -1,11 +1,11 @@
-<base-layout [pageTitle]="'Dashboard'" [breadcrumb]="'dashboard'">
+<base-layout [pageTitle]="'Dashboard'" [breadcrumb]="'Dashboard'">
     <div class="container-fluid main-tab">
         <div class="row" style="background-color:rgba(41,61,74,0.46) ;border-radius: 10px;">
             <div class="col-md-9">
                 <div class="row">
                     <div class="col-md-7" style="padding-left: 3%; padding-top: 2%;padding-bottom: 2%;">
                         <div class="hello-text"><span>Hello</span>&nbsp;{{loggedinName.firstName }}!</div>
-                        <div class="row" style="font-family: 'Roboto Light'; font-size: 16px;color:#c4c7c9 ;">
+                        <div class="row" style="font-family: 'Roboto'; font-size: 18px; color:#FFFFFF; letter-spacing: 0.68px; line-height: 22px;">
                             <div>
                                 Let's take a look at what's happening with your
                             </div>
@@ -13,24 +13,23 @@
                                 customer accounts and devices.
                             </div>
                         </div>
-                        <div class="row" style="font-family: 'Roboto Medium';font-size: 18px;font-style: italic;">
+                        <div class="row" style="font-family: 'Roboto'; font-size: 18px; color:#FFFFFF; letter-spacing: 0.68px; line-height: 22px; font-style: italic;">
                             <div>
                                 Select Customer Account to view the Devices
                             </div>
                             <div>
-
                                 and Software status.
                             </div>
                         </div>
                     </div>
-                    <div class="col">
-                        <img src="/assets/img/Dashboard-Vector.svg" alt="">
+                    <div class="col-md-3" >
+                        <img style="vertical-align: bottom;" src="/assets/img/Dashboard-Vector.svg" alt="">
                     </div>
                 </div>
 
             </div>
-            <div class="col-md-3" style="padding:2%;border-left: solid 2px #505152;">
-                <span class="f-18-FB"><b>Customer Accounts</b></span>
+            <div class="col-md-3" style="padding:2%;border-left: solid 1px #505152;">
+                <span class="f-18-FB card-heading"><b>Customer Accounts</b></span>
                 <div style="margin-top: 6%;">
                     <lib-dashbord-dropdwon></lib-dashbord-dropdwon>
                 </div>
@@ -41,15 +40,15 @@
         </div>
         <div class="row" style="position: relative;">
 
-            <div class="col-md-8 dashbord-rows " style="margin-right: 3%;">
+            <div class="col-md-8 dashbord-rows" style="margin-right: 3%;">
                 <div class="row dashbord-inside-row">
                     <div class="col-md-9">
-                        <p class="f-18-FB">Devices Information</p>
-                        <p style="color: #BBBDC0; font-size: 16px;">View all Devices <span>{{designatedTotal}}</span></p>
+                        <p class="f-18-FB card-heading">Devices Information</p>
+                        <p style="color: #BBBDC0; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0.86px; line-height: 22px;">View all Devices <span>{{designatedTotal}}</span></p>
                     </div>
                     <div class="col">
                         <div>
-                            <div style="font-size: 14px;color:#BBBDC0 ;font-family: 'Roboto Regular';">Device Type</div>
+                            <div style="color: #BBBDC0; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">Device Type</div>
                             <app-dropdown style="width: 180px;" [options]="deviceTypeOptions" [key]="'deviceType'"
                              (afterSelected)="afterSelectingDeviceType($event)" [value]="activeDeviceType.deviceType"></app-dropdown>
                         </div>
@@ -77,10 +76,13 @@
             <div class="col dashbord-rows">
                 <div class="row dashbord-inside-row" style="padding: 6%;">
                     <div class="col-md-9">
-                        <p class="f-18-FB">Total Campaigns</p>
+                        <p class="f-18-FB card-heading">Total Campaigns</p>
                     </div>
-                    <div class="col" style="border:solid 1px #6D6E70;">
-                        <div style="font-size: 14px;margin-top: 10%; font-family: 'Futura';">Year 2022 </div>
+                    <div class="col" style="border:solid 1px #6D6E70; display: flex; justify-content: center;">
+                        <div style="display: flex; justify-content: center; color: #FFFFFF; font-family: 'Futura Medium'; font-size: 14px; letter-spacing: 0; line-height: 19px;">
+                            Year 2022&nbsp;
+                            <span><img src="/assets/img/icon/dash_calendar.svg"></span>
+                        </div>
                     </div>
                 </div>
                 <div>
@@ -118,9 +120,9 @@
 
         </div>
 
-        <div class="row dashbord-rows">
+        <div class="row dashbord-rows" *ngIf="isAdmin">
             <div class="row dashbord-inside-row">
-                <div class="row f-18-FB">
+                <div class="row f-18-FB card-heading">
                     Cubic Functions
                 </div>
                 <div class="row" style="padding: 1%;padding-top: 2%;">
@@ -136,7 +138,7 @@
 
                     <div class="col-md-3 p-0">
                         <div class="col">
-                            <span><img src="/assets/img/Device Management Logo.svg" alt=""></span>
+                            <span><img src="/assets/img/icon/dash_customer_mgmt.svg" alt=""></span>
                             <button [routerLink]='["/screens/user-mgmt/customer-details"]' mat-raised-button
                                 class="dashbord-button"><span class="button-text">Customer Account
                                     Management</span></button>
@@ -169,7 +171,7 @@
 
         <div class="row dashbord-rows">
             <div class="row dashbord-inside-row">
-                <div class="row row f-18-FB">
+                <div class="row row f-18-FB card-heading">
                     Customer Functions
                 </div>
                 <div class="row" style="padding: 1%;padding-top: 2%;">

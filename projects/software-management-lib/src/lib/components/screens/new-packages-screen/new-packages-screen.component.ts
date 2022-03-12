@@ -60,7 +60,7 @@ export class NewPackagesScreenComponent implements OnInit {
     cancleBtn: 'Cancel',
     tab: ['New Package'],
     onCreateClicked: this.startUploadFlow.bind(this),
-    onCancleClicked: () => { },
+    onCancleClicked: () => { this.router.navigateByUrl('/screens/software-management/packages') },
   };
 
   componentSelected = 'software-component';

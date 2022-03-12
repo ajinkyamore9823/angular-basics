@@ -3,14 +3,23 @@
     padding-top: 5%;
     padding-right: 2%;
 }
+.card-heading{
+  color: #FFFFFF;
+  font-family: 'Futura Bold';
+  font-size: 18px;
+  letter-spacing: 0;
+  line-height: 25px;
+}
 .dashbord-button{
     background-color:#F7A700; 
     text-align: center;
+    height: 41px;
     width: 227px;
     margin-left: 7%;
+    padding: 0;
 }
 .dashbord-rows{
-    background-color:rgba(41,61,74,0.46) ; margin-top: 2%; border-radius: 10px;
+    background-color:rgba(41,61,74,0.46) ; margin-top: 2%; border-radius: 12px;
 }
 .dashbord-inside-row{
     padding: 2%;
@@ -20,12 +29,17 @@
     font-family: 'Futura Bold';
     font-size: 30px;
     color: #F7A700;
-    margin-bottom: 4%;
+    letter-spacing: 1.28px;
+    line-height: 48px;
+    margin-bottom: 0.5em;
 }
 .button-text{
-    color:#232E37; 
+    font-family: 'Roboto';
+    color: #232E37;
     font-size: 14px;
-    font-family: 'Roboto Medium';
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 16px;
 }
 
 
@@ -41,12 +55,22 @@
 //     opacity: 0.4;
 // }
 ::ng-deep .pie-grid .percent-label {
-  fill: white;
+  // fill: white;
+  color: #FFFFFF;
+  font-family: 'Roboto Bold';
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 24px;
+  text-align: center;
 }
 ::ng-deep .ngx-charts .label{
     fill:#BBBDC0 !important;
     font-size: 16px !important;
     font-family: 'Roboto';
+    font-size: 16px;
+    letter-spacing: 0.86px;
+    line-height: 22px;
   }
 
 ::ng-deep .tick text {

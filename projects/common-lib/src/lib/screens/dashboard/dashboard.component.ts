@@ -301,6 +301,12 @@ ngOnInit(): void {
    if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {; } {
       this.loggedinName  = JSON.parse(this.localStorageService.getItem('userData'));
       console.log(this.loggedinName);
+      if (this.loggedinName) {
+        if (this.loggedinName.userRoles && this.loggedinName.userRoles.length > 0) {
+          this.isAdmin = this.loggedinName.userRoles.includes('ROLE_ADMIN');
+        }
+      }
+
     }
    this.interCom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.HIDE);
    this.totalDevice = '67,394';
