@@ -3,7 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { AccountResourceService, CustomerDTO } from 'api-lib';
 import { AuthenticationService } from 'authentication-lib';
-import { IntercomService, emailValidator, ErrorHandlingService } from 'common-lib';
+import { IntercomService, emailValidator, ErrorHandlingService, TOASTER_TYPES } from 'common-lib';
 import { UserResourceService } from 'api-lib';
 import { CustomerSelectionPopupComponent } from '../../popups/customer-selection-popup/customer-selection-popup.component';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
@@ -27,6 +27,7 @@ export class NewCustomerScreenComponent implements OnInit {
     onCreateClicked: this.saveCustomer.bind(this),
     onCancleClicked: this.goBack.bind(this)
   };
+  missedFields = [];
 
   constructor(
     private intercom: IntercomService,
@@ -47,7 +48,31 @@ export class NewCustomerScreenComponent implements OnInit {
     return this.newCustomerForm.controls;
   }
 
+  validate() {
+    this.missedFields = [];
+    this.newCustomerForm.markAllAsTouched();
+    if (this.getVal('customerName').length === 0 || this.getVal('email').length === 0 || this.getVal('phoneNumber').length === 0 ) {
+      return false;
+    }
+    return true;
+  }
+
+  getVal(key) {
+    const v = this.newCustomerForm.get(key).value || '';
+    console.log(key, v);
+    if (v.length === 0) { this.missedFields.push(key); }
+    return v;
+  }
+
+
   saveCustomer() {
+    if (!this.validate()) {
+      console.log(this.newCustomerForm.hasError);
+      this.intercom.showToaster('Please fill missing details', `Please fill information for ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
+      return;
+    }
+
+    this.intercom.showToaster('Please wait', `Creating new Customer !`, TOASTER_TYPES.LOADING, 20);
     this.newCustomerForm.markAllAsTouched();
     if (this.newCustomerForm.invalid) {
       return;

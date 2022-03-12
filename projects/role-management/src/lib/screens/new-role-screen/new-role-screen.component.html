@@ -6,7 +6,7 @@
           <img src="assets/img/customer-icon.svg" alt="user-icon" style="margin-top: 1em;">
           <div class="p-2"></div>
           <div class="w-100">
-            <label for="role_name">Role Name</label>
+            <label for="role_name" class="new-role-text" >Role Name</label>
             <input
               [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError}"
               formControlName="roleInput" placeholder="Enter New Role Name" id="role_name" class="form-control"
@@ -21,7 +21,7 @@
           </div>
         </div>
         <div class="ribbon-wrapper my-4">
-          <div style="max-width: 60%;flex: 1;margin: auto;">
+          <div style="max-width: 60%;flex: 1;margin: auto;color: #DADDE0; font-family: 'Roboto Bold'; font-size: 16px;">
             Assign Privileges
           </div>
         </div>
@@ -29,7 +29,7 @@
           <img src="assets/img/customer-icon.svg" alt="user-icon" style="margin-top: 1em;visibility: hidden;">
           <div class="p-2"></div>
           <div class="w-100">
-            <label for="first_name">Duplicate privileges from existing roles
+            <label for="first_name" class="new-role-text">Duplicate privileges from existing roles
             </label>
             <div class="input-group mb-2" (click)="onRolesClicked()">
               <input disabled="true" formControlName="selectedRoleInput" id="password_input" style="border-right: none;"

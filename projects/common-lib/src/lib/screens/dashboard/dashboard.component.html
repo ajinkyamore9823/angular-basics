@@ -1,9 +1,9 @@
 <base-layout [pageTitle]="'Dashboard'" [breadcrumb]="'Dashboard'">
     <div class="container-fluid main-tab">
-        <div class="row" style="background-color:rgba(41,61,74,0.46) ;border-radius: 10px;">
-            <div class="col-md-9">
-                <div class="row">
-                    <div class="col-md-7" style="padding-left: 3%; padding-top: 2%;padding-bottom: 2%;">
+        <div class="row-vc" style="background-color:rgba(41,61,74,0.46) ;border-radius: 10px;">
+            <div style="flex: 9;">
+                <div class="row-vc" style="position:relative">
+                    <div style="padding-left: 3em; padding-top: 1.5em;padding-bottom: 1.5em; flex: 7;">
                         <div class="hello-text"><span>Hello</span>&nbsp;{{loggedinName.firstName }}!</div>
                         <div class="row" style="font-family: 'Roboto'; font-size: 18px; color:#FFFFFF; letter-spacing: 0.68px; line-height: 22px;">
                             <div>
@@ -22,31 +22,32 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-3" >
-                        <img style="vertical-align: bottom;" src="/assets/img/Dashboard-Vector.svg" alt="">
+                    <div style="flex:5;">
+                        <img  src="/assets/img/Dashboard-Vector.svg" alt="" style="position: absolute; bottom: 0; vertical-align: bottom;">
                     </div>
                 </div>
 
             </div>
-            <div class="col-md-3" style="padding:2%;border-left: solid 1px #505152;">
+            <div  style="padding:2em;border-left: solid 1px #505152; flex: 3;">
                 <span class="f-18-FB card-heading"><b>Customer Accounts</b></span>
                 <div style="margin-top: 6%;">
-                    <lib-dashbord-dropdwon></lib-dashbord-dropdwon>
+                    <lib-dashbord-dropdwon (afterSelected)="afterSelectingCustomerAccounts($event)"></lib-dashbord-dropdwon>
                 </div>
 
             </div>
 
 
         </div>
-        <div class="row" style="position: relative;">
 
-            <div class="col-md-8 dashbord-rows" style="margin-right: 3%;">
-                <div class="row dashbord-inside-row">
-                    <div class="col-md-9">
+        <div class="row-vc" style="position: relative;">
+
+            <div class=" dashbord-rows" style="margin-right: 3%;flex: 8;">
+                <div class="row-vc dashbord-inside-row">
+                    <div style="flex: 9;">
                         <p class="f-18-FB card-heading">Devices Information</p>
                         <p style="color: #BBBDC0; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0.86px; line-height: 22px;">View all Devices <span>{{designatedTotal}}</span></p>
                     </div>
-                    <div class="col">
+                    <div style="flex: 2.5;">
                         <div>
                             <div style="color: #BBBDC0; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">Device Type</div>
                             <app-dropdown style="width: 180px;" [options]="deviceTypeOptions" [key]="'deviceType'"
@@ -54,16 +55,16 @@
                         </div>
                     </div>
                 </div>
-                <div class="row" style="position: relative;">
-                    <div class="col-md-4" style="text-align: -webkit-right;">
+                <div class="row-vc" style="position: relative;">
+                    <div  style="text-align: -webkit-right;flex: 4;">
                         <ngx-charts-pie-grid [view]="view" [label]="Connlabel" [designatedTotal]="designatedTotal"  [scheme]="colorScheme1" [results]="single1">
                         </ngx-charts-pie-grid>
                     </div>
-                    <div class="col-md-4" style="text-align: -webkit-center;">
+                    <div  style="text-align: -webkit-center;flex: 4;">
                         <ngx-charts-pie-grid [view]="view" [label]="Faultlabel" [designatedTotal]="designatedTotal"  [scheme]="colorScheme2" [results]="single2">
                         </ngx-charts-pie-grid>
                     </div>
-                    <div class="col-md-4" style=" text-align: -webkit-left;">
+                    <div style=" text-align: -webkit-left;flex: 4;">
                         <ngx-charts-pie-grid [view]="view" [label]="Opelabel" [designatedTotal]="designatedTotal"  [scheme]="colorScheme3" [results]="single3">
                         </ngx-charts-pie-grid>
                     </div>
@@ -125,8 +126,8 @@
                 <div class="row f-18-FB card-heading">
                     Cubic Functions
                 </div>
-                <div class="row" style="padding: 1%;padding-top: 2%;">
-                    <div class="col-md-3">
+                <div class="row-vc" style="padding: 0.5em;padding-top: 3em;">
+                    <div style="flex: 3;">
                         <div class="col">
                             <span><img src="/assets/img/Device Management Logo.svg" alt=""></span>
                             <button [routerLink]='["/screens/device-mgmt/device-type"]' mat-raised-button
@@ -136,7 +137,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-3 p-0">
+                    <div class=" p-0" style="flex: 3;">
                         <div class="col">
                             <span><img src="/assets/img/icon/dash_customer_mgmt.svg" alt=""></span>
                             <button [routerLink]='["/screens/user-mgmt/customer-details"]' mat-raised-button
@@ -146,7 +147,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-3 p-0">
+                    <div class=" p-0" style="flex: 3;">
                         <div class="col">
                             <span><img src="/assets/img/icon/Software Management logo.svg" alt=""></span>
                             <button [routerLink]='["/screens/software-management/packages"]' mat-raised-button
@@ -156,7 +157,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-3 p-0">
+                    <div class=" p-0" style="flex: 3;">
                         <div class="col">
                             <span><img src="/assets/img/icon/Roles Management Icon.svg" alt=""></span>
                             <button [routerLink]='["/screens/role-mgmt/role-privileges"]' mat-raised-button
@@ -174,8 +175,8 @@
                 <div class="row row f-18-FB card-heading">
                     Customer Functions
                 </div>
-                <div class="row" style="padding: 1%;padding-top: 2%;">
-                    <div class="col-md-3">
+                <div class="row-vc" style="padding: 0.5em;padding-top: 3em;">
+                    <div style="flex: 3;">
                         <div class="col">
                             <span><img src="/assets/img/icon/Software Management logo.svg" alt=""></span>
                             <button [routerLink]="" mat-raised-button class="dashbord-button"><span
@@ -185,7 +186,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-3 p-0">
+                    <div class=" p-0" style="flex: 3;">
                         <div class="col">
                             <span><img src="/assets/img/icon/Campaign management logo-1.svg" alt=""></span>
                             <button [routerLink]="" mat-raised-button class="dashbord-button"><span
@@ -195,7 +196,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-3 p-0">
+                    <div class=" p-0" style="flex: 3;">
                         <div class="col">
                             <span><img src="/assets/img/icon/User management Icon.svg" alt=""></span>
                             <button [routerLink]='["/screens/user-mgmt/user-details/1"]' mat-raised-button class="dashbord-button"><span
@@ -204,7 +205,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-3 p-0">
+                    <div class="p-0" style="flex: 3;">
                         <div class="col">
                             <span><img src="/assets/img/Device Management Logo.svg" alt=""></span>
                             <button [routerLink]='["/screens/device-mgmt/view-device-monitoring"]' mat-raised-button class="dashbord-button"><span class="button-text">Device
@@ -238,6 +239,6 @@
                 </div>
             </div>
         </div>
-
+        <div style="padding: 3em;"></div>
     </div>
 </base-layout>

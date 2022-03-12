@@ -3,7 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { AccountResourceService, AuthorityGroupDTO, CreateRoleDTO, RoleDTO, UpdateRoleRequestDTO, UserResourceService } from 'api-lib';
-import { ErrorHandlingService, IntercomService } from 'common-lib';
+import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib';
 import { Subscription } from 'rxjs';
 import * as _ from 'lodash';
 import { RolesSelectionPopupComponent } from '../../components/roles-selection-popup/roles-selection-popup.component';
@@ -77,12 +77,15 @@ export class EditRoleScreenComponent implements OnInit {
     if (this.newRoleForm.value.roleInput !== null && this.newRoleForm.errors == null) {
       this.accountService.updateRoleUsingPUT(newRole).subscribe(
         (resp) => {
+          this.intercom.showToaster('Role updated', 'Role has been updated', TOASTER_TYPES.SUCCESS);
           this.intercom.setPersist('selectedRole', resp)
           this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
           console.log('Edited: ', resp);
+
           return resp;
         },
         (err) => {
+          this.intercom.showToaster('Failed to update role.', 'There is an error while updating role, please try again later.', TOASTER_TYPES.ERROR);
           this.newRoleError = true;
         }
       );
