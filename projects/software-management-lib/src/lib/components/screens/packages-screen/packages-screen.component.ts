@@ -3,6 +3,8 @@ import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { PackageVersionResourceService } from 'api-lib';
 import { ErrorHandlingService, IntercomService } from 'common-lib';
+import * as moment_ from 'moment';
+
 
 @Component({
   selector: 'lib-packages-screen',
@@ -11,7 +13,7 @@ import { ErrorHandlingService, IntercomService } from 'common-lib';
 })
 export class PackagesScreenComponent implements OnInit {
   displayedColumns: string[] = ['Name', 'Description', 'Target Device', 'Effective Date', 'Upload Information'];
-
+  moment: any = moment_;
   dataSource = new MatTableDataSource<any>();
   selectedDevice;
   content;
@@ -30,6 +32,14 @@ export class PackagesScreenComponent implements OnInit {
     this.router.navigateByUrl('/screens/software-management/new');
   }
 
+  showCalender(element) {
+    if (this.selectedRow === element) { 
+      this.showC = element
+    }
+  }
+
+  showC = false
+
   ngOnInit(): void {
     this.getPackageData();
     this.intercom.setSelectedModule('software-mgmt');
@@ -41,11 +51,11 @@ export class PackagesScreenComponent implements OnInit {
   }
 
   onAddToCampaignClicked() {
-    
+
   }
 
   onExternalLinkClicked() {
-    this.router.navigateByUrl('/screens/software-management/details')
+    this.router.navigateByUrl('/screens/software-management/details');
   }
 
   mouseEnter(row) {

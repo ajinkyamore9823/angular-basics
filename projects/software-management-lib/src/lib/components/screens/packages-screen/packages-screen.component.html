@@ -48,8 +48,9 @@
               </mat-header-cell>
               <mat-cell *matCellDef="let element">
                 <div class="row-sb w-100 p-3">
-                  <div>{{ element[displayedColumns[3]] | truncate:[30] }}</div>
-                  <img *ngIf="selectedRow == element" src="assets/img/calender.svg" alt="Calender" />
+                  <div>{{ moment(element[displayedColumns[3]]).format('DD MMM YYYY')  }}</div>
+                  <img *ngIf="selectedRow == element" style="cursor: pointer;" (click)="showCalender(element)" src="assets/img/calender.svg" alt="Calender" />
+                  <calender [show]="showC == element" description="Are you sure, do you want to change the package effective date?" style="display: block; position: absolute;"></calender>
                 </div>
               </mat-cell>
             </ng-container>
@@ -101,5 +102,7 @@
       </div>
     </div>
   </div>
-  <calender></calender>
+  <div class="p-5 m-5"></div>
+  <div class="p-2 m-2"></div> 
+
 </base-layout>
