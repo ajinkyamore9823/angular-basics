@@ -17,13 +17,32 @@ export class NavSidebarComponent implements OnInit {
   public mode;
   private user: UserDTO | any;
   public isAdmin: boolean;
+  public inActiveIcons = {
+    dashboard: 'assets/img/Dashboard Icon (1).svg',
+    'user-mgmt': 'assets/img/user-mgmt-icon-inactive.svg',
+    'role-mgmt': 'assets/img/role-mgmt-icon-inactive.svg',
+    'device-mgmt': 'assets/img/device-mgmt-icon-inactive.svg',
+    'software-mgmt': 'assets/img/software-mgmt-icon-inactive.svg',
+    'campaign-mgmt': 'assets/img/campaign-mgmt-icon-inactive.svg',
+    'customer-mgmt': 'assets/img/Customer-Management.svg',
+  };
+
+  public activeIcons = {
+    dashboard: 'assets/img/Dashboard Icon (1).svg',
+    'user-mgmt': 'assets/img/user-management-Icon.svg',
+    'role-mgmt': 'assets/img/roles-management-icon.svg',
+    'device-mgmt': 'assets/img/device-management-logo.svg',
+    'software-mgmt': 'assets/img/software-management-logo.svg',
+    'campaign-mgmt': 'assets/img/campaign-management-logo.svg',
+    'customer-mgmt': 'assets/img/Customer-Management.svg',
+  };
 
   public navItems = [
     {
       mode: 'dashboard',
       tooltip: 'Dashboard',
       link: '/screens/dashboard',
-      img: 'assets/img/Dashboard Icon (1).svg',
+      img: 'assets/img/dashboard-icon-inactive.svg',
       onClick: () => {}
     },
     {
@@ -75,14 +94,7 @@ export class NavSidebarComponent implements OnInit {
       link: '',
       img: 'assets/img/campaign-management-logo.svg',
       onClick: () => { }
-    },
-    {
-      mode: 'customer-mgmt',
-      tooltip: 'Customer Management',
-      link: '/screens/user-mgmt/customer-details',
-      img: 'assets/img/Customer-Management.svg',
-      onClick: () => { }
-    },
+    }
   ];
 
 
@@ -92,6 +104,7 @@ export class NavSidebarComponent implements OnInit {
 
   ngOnInit(): void {
     document.addEventListener('click', (e) => {
+      e.preventDefault();
       if (this.menuElement && this.menuElement.nativeElement.contains(e.target)) {
         this.showMenu = false;
       } else {
@@ -100,16 +113,18 @@ export class NavSidebarComponent implements OnInit {
         }
       }
     });
-    this.intercom.getISub('selectedModule').subscribe(module => {
-      this.mode = module;
-      if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
-        this.user = JSON.parse(this.localStorageService.getItem('userData'));
-        if (this.user) {
-          if (this.user.userRoles && this.user.userRoles.length > 0) {
-            this.isAdmin = this.user.userRoles.includes('ROLE_ADMIN');
-          }
+    if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
+      this.user = JSON.parse(this.localStorageService.getItem('userData'));
+      if (this.user) {
+        if (this.user.userRoles && this.user.userRoles.length > 0) {
+          this.isAdmin = this.user.userRoles.includes('ROLE_ADMIN');
         }
       }
+    }
+    this.intercom.getISub('selectedModule').subscribe(module => {
+      this.mode = module;
+      this.navItems.forEach(d => d.img = this.inActiveIcons[d.mode]);
+      this.navItems[this.navItems.findIndex(d => d.mode === module)].img = this.activeIcons[module];
     });
   }
 }

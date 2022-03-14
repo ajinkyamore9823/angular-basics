@@ -1,10 +1,10 @@
 <div class="nav-sidebar" #nav>
 
-  <div *ngFor="let item of navItems" class="nav-sidebar-icon-wrapper" 
-    [class.active]="mode == item.mode" [routerLink]="item.children ? [] : [item.link]" #tooltip="matTooltip"
-    matTooltip="{{ item.tooltip }}" matTooltipPosition="right" matTooltipHideDelay="200">
+  <div *ngFor="let item of navItems" class="nav-sidebar-icon-wrapper" [class.active]="mode == item.mode"
+    [routerLink]="item.children ? [] : [item.link]" #tooltip="matTooltip" matTooltip="{{ item.tooltip }}"
+    matTooltipPosition="right" matTooltipHideDelay="200" (click)="item.onClick()">
 
-    <div #menu 
+    <div #menu
       style="position: absolute;width: max-content; left: 100px; background-color: #16191C;border: 0.5px solid #FFAD09;border-radius: 8px;z-index: 1000000;text-align: left;"
       [ngStyle]="{'visibility': item.children && showMenu ? 'visible' : 'hidden', 'z-index': item.children && showMenu ? 1000000: 0}">
       <div *ngFor="let item of item.children" [routerLink]="[item.link]">
@@ -13,24 +13,27 @@
     </div>
 
 
-    <div *ngIf="item.mode !== 'customer-mgmt'; else adminOnly" (click)="item.onClick()">
+    <div>
       <div *ngIf="mode == item.mode" class="active-snack-bar"></div>
       <div class="nav-sidebar-icon" [class.active]="mode == item.mode">
         <img src="{{ item.img }}" />
       </div>
     </div>
 
-    <ng-template #adminOnly >
-      <div *ngIf="isAdmin" >
-        <div *ngIf="mode == item.mode" class="active-snack-bar"></div>
-        <div class="nav-sidebar-icon" [class.active]="mode == item.mode">
-          <img src="{{ item.img }}" />
-        </div>
+  </div>
+
+  <!-- Customer mgmt -->
+  <div *ngIf="isAdmin" class="nav-sidebar-icon-wrapper" [class.active]="mode == 'customer-mgmt'"
+    [routerLink]="['/screens/user-mgmt/customer-details']" #tooltip="matTooltip" 
+    matTooltip="Customer Managment"
+    matTooltipPosition="right"
+    matTooltipHideDelay="200">
+    <div>
+      <div *ngIf="mode == 'customer-mgmt'" class="active-snack-bar"></div>
+      <div class="nav-sidebar-icon" [class.active]="mode == 'customer-mgmt'">
+        <img src="assets/img/Customer-Management.svg" />
       </div>
-    </ng-template>
-
-
-
+    </div>
   </div>
 
 </div>
