@@ -1,11 +1,12 @@
 <base-layout [pageTitle]="'Dashboard'" [breadcrumb]="'Dashboard'">
     <div class="container-fluid main-tab">
-        <div class="row" style="background-color:rgba(41,61,74,0.46) ;border-radius: 10px;">
-            <div class="col-md-9">
-                <div class="row">
-                    <div class="col-md-7" style="padding-left: 3%; padding-top: 2%;padding-bottom: 2%;">
+        <div class="row-vc" style="background-color:rgba(41,61,74,0.46) ;border-radius: 10px;">
+            <div style="flex: 9;">
+                <div class="row-vc" style="position:relative">
+                    <div style="padding-left: 3em; padding-top: 1.5em;padding-bottom: 1.5em; flex: 7;">
                         <div class="hello-text"><span>Hello</span>&nbsp;{{loggedinName.firstName }}!</div>
-                        <div class="row" style="font-family: 'Roboto'; font-size: 18px; color:#FFFFFF; letter-spacing: 0.68px; line-height: 22px;">
+                        <div class="row"
+                            style="font-family: 'Roboto'; font-size: 18px; color:#FFFFFF; letter-spacing: 0.68px; line-height: 22px;">
                             <div>
                                 Let's take a look at what's happening with your
                             </div>
@@ -13,7 +14,8 @@
                                 customer accounts and devices.
                             </div>
                         </div>
-                        <div class="row" style="font-family: 'Roboto'; font-size: 18px; color:#FFFFFF; letter-spacing: 0.68px; line-height: 22px; font-style: italic;">
+                        <div class="row"
+                            style="font-family: 'Roboto'; font-size: 18px; color:#FFFFFF; letter-spacing: 0.68px; line-height: 22px; font-style: italic;">
                             <div>
                                 Select Customer Account to view the Devices
                             </div>
@@ -22,16 +24,17 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-3" >
-                        <img style="vertical-align: bottom;" src="/assets/img/Dashboard-Vector.svg" alt="">
+                    <div style="flex:5;align-self: flex-end;">
+                        <img src="/assets/img/Dashboard-Vector.svg" alt="" style="width: 100%;">
                     </div>
                 </div>
 
             </div>
-            <div class="col-md-3" style="padding:2%;border-left: solid 1px #505152;">
+            <div style="padding:2em;border-left: solid 1px #505152; flex: 3;">
                 <span class="f-18-FB card-heading"><b>Customer Accounts</b></span>
                 <div style="margin-top: 6%;">
-                    <lib-dashbord-dropdwon></lib-dashbord-dropdwon>
+                    <lib-dashbord-dropdwon (afterSelected)="afterSelectingCustomerAccounts($event)">
+                    </lib-dashbord-dropdwon>
                 </div>
 
   <div class="container-fluid main-tab">
@@ -111,56 +114,47 @@
 
         </div>
 
+        <div class="row-vc" style="position: relative;">
 
-      </div>
-      <div class="col dashbord-rows">
-        <div class="row dashbord-inside-row" style="padding: 6%;">
-          <div class="col-md-9">
-            <p class="f-18-FB">Total Campaigns</p>
-          </div>
-          <div class="row-sb vcenter" style="border:solid 1px #6D6E70;">
-            <div style="font-size: 14px;margin-top: 10%; font-family: 'Futura';">Year 2022 </div>
-          </div>
-        </div>
-        <div>
-          <ngx-charts-bar-vertical-stacked [view]="views" [scheme]="colorScheme" [results]="multi" [gradient]="gradient"
-            [xAxis]="showXAxis" [yAxis]="showYAxis" [animations]="animations" (select)="onSelect($event)">
-          </ngx-charts-bar-vertical-stacked>
-
-        </div>
-        <div class="row" style="position: relative;">
-
-            <div class="col-md-8 dashbord-rows" style="margin-right: 3%;">
-                <div class="row dashbord-inside-row">
-                    <div class="col-md-9">
+            <div class=" dashbord-rows" style="margin-right: 3%;flex: 8;">
+                <div class="row-vc dashbord-inside-row">
+                    <div style="flex: 9;">
                         <p class="f-18-FB card-heading">Devices Information</p>
-                        <p style="color: #BBBDC0; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0.86px; line-height: 22px;">View all Devices <span>{{designatedTotal}}</span></p>
+                        <p
+                            style="color: #BBBDC0; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0.86px; line-height: 22px;">
+                            View all Devices <span>{{designatedTotal}}</span></p>
                     </div>
-                    <div class="col">
+                    <div style="flex: 2.5;">
                         <div>
-                            <div style="color: #BBBDC0; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">Device Type</div>
+                            <div
+                                style="color: #BBBDC0; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
+                                Device Type</div>
                             <app-dropdown style="width: 180px;" [options]="deviceTypeOptions" [key]="'deviceType'"
-                             (afterSelected)="afterSelectingDeviceType($event)" [value]="activeDeviceType.deviceType"></app-dropdown>
+                                (afterSelected)="afterSelectingDeviceType($event)"
+                                [value]="activeDeviceType.deviceType"></app-dropdown>
                         </div>
                     </div>
                 </div>
-                <div class="row" style="position: relative;">
-                    <div class="col-md-4" style="text-align: -webkit-right;">
-                        <ngx-charts-pie-grid [view]="view" [label]="Connlabel" [designatedTotal]="designatedTotal"  [scheme]="colorScheme1" [results]="single1">
+                <div class="row-vc" style="position: relative;">
+                    <div style="text-align: -webkit-right;flex: 4;">
+                        <ngx-charts-pie-grid [view]="view" [label]="Connlabel" [designatedTotal]="designatedTotal"
+                            [scheme]="colorScheme1" [results]="single1">
                         </ngx-charts-pie-grid>
                     </div>
-                    <div class="col-md-4" style="text-align: -webkit-center;">
-                        <ngx-charts-pie-grid [view]="view" [label]="Faultlabel" [designatedTotal]="designatedTotal"  [scheme]="colorScheme2" [results]="single2">
+                    <div style="text-align: -webkit-center;flex: 4;">
+                        <ngx-charts-pie-grid [view]="view" [label]="Faultlabel" [designatedTotal]="designatedTotal"
+                            [scheme]="colorScheme2" [results]="single2">
                         </ngx-charts-pie-grid>
                     </div>
-                    <div class="col-md-4" style=" text-align: -webkit-left;">
-                        <ngx-charts-pie-grid [view]="view" [label]="Opelabel" [designatedTotal]="designatedTotal"  [scheme]="colorScheme3" [results]="single3">
+                    <div style=" text-align: -webkit-left;flex: 4;">
+                        <ngx-charts-pie-grid [view]="view" [label]="Opelabel" [designatedTotal]="designatedTotal"
+                            [scheme]="colorScheme3" [results]="single3">
                         </ngx-charts-pie-grid>
                     </div>
 
-                  
+
                 </div>
-           
+
 
             </div>
             <div class="col dashbord-rows">
@@ -169,7 +163,8 @@
                         <p class="f-18-FB card-heading">Total Campaigns</p>
                     </div>
                     <div class="col" style="border:solid 1px #6D6E70; display: flex; justify-content: center;">
-                        <div style="display: flex; justify-content: center; color: #FFFFFF; font-family: 'Futura Medium'; font-size: 14px; letter-spacing: 0; line-height: 19px;">
+                        <div
+                            style="display: flex; justify-content: center; color: #FFFFFF; font-family: 'Futura Medium'; font-size: 14px; letter-spacing: 0; line-height: 19px;">
                             Year 2022&nbsp;
                             <span><img src="/assets/img/icon/dash_calendar.svg"></span>
                         </div>
@@ -180,10 +175,11 @@
                         [gradient]="gradient" [xAxis]="showXAxis" [yAxis]="showYAxis" [animations]="animations"
                         (select)="onSelect($event)">
                     </ngx-charts-bar-vertical-stacked>
-                    
+
                 </div>
                 <div>
-                    <div class="row total-campaigns-graph-text" style="position: absolute; bottom: 0; padding-left: 4%;">
+                    <div class="row total-campaigns-graph-text"
+                        style="position: absolute; bottom: 0; padding-left: 4%;">
                         <div class="col-md-1 circle-total-campaigns ">
                             <p class="circle" style="background-color:#6672FB ;"></p>
                         </div>
@@ -204,7 +200,7 @@
                         </div>
                     </div>
                 </div>
-             
+
             </div>
             <div class="col-md-1 circle-total-campaigns ">
               <p class="circle" style="background-color:#E1E1E1 ;"></p>
@@ -231,42 +227,42 @@
                 <div class="row f-18-FB card-heading">
                     Cubic Functions
                 </div>
-                <div class="row" style="padding: 1%;padding-top: 2%;">
-                    <div class="col-md-3">
-                        <div class="col">
-                            <span><img src="/assets/img/Device Management Logo.svg" alt=""></span>
+                <div class="row-vc" style="padding: 0.5em;padding-top: 3em;">
+                    <div style="padding: 0 1em; flex: 1;">
+                        <div class="row-sb vcenter">
+                            <span class="mx-2"><img src="/assets/img/Device Management Logo.svg" alt=""></span>
                             <button [routerLink]='["/screens/device-mgmt/device-type"]' mat-raised-button
-                                class="dashbord-button"><span class="button-text">Device Type
+                                class="mx-2 dashbord-button"><span class="button-text">Device Type
                                     Management</span></button>
-
                         </div>
+
                     </div>
 
-                    <div class="col-md-3 p-0">
-                        <div class="col">
-                            <span><img src="/assets/img/icon/dash_customer_mgmt.svg" alt=""></span>
+                    <div class=" p-0" style="padding: 0 1em; flex: 1;">
+                        <div class="row-sb vcenter">
+                            <span class="mx-2"><img src="/assets/img/icon/dash_customer_mgmt.svg" alt=""></span>
                             <button [routerLink]='["/screens/user-mgmt/customer-details"]' mat-raised-button
-                                class="dashbord-button"><span class="button-text">Customer Account
+                                class="mx-2 dashbord-button"><span class="button-text">Customer Account
                                     Management</span></button>
 
                         </div>
                     </div>
 
-                    <div class="col-md-3 p-0">
-                        <div class="col">
-                            <span><img src="/assets/img/icon/Software Management logo.svg" alt=""></span>
+                    <div class=" p-0" style="padding: 0 1em; flex: 1;">
+                        <div class="row-sb vcenter">
+                            <span class="mx-2"><img src="/assets/img/icon/Software Management logo.svg" alt=""></span>
                             <button [routerLink]='["/screens/software-management/packages"]' mat-raised-button
-                                class="dashbord-button"><span class="button-text">Software Package
+                                class="mx-2 dashbord-button"><span class="button-text">Software Package
                                     Management</span></button>
 
                         </div>
                     </div>
 
-                    <div class="col-md-3 p-0">
-                        <div class="col">
-                            <span><img src="/assets/img/icon/Roles Management Icon.svg" alt=""></span>
+                    <div class=" p-0" style="flex: 1;padding: 0 1em;">
+                        <div class="row-sb vcenter">
+                            <span class="mx-2"><img src="/assets/img/icon/Roles Management Icon.svg" alt=""></span>
                             <button [routerLink]='["/screens/role-mgmt/role-privileges"]' mat-raised-button
-                                class="dashbord-button"><span class="button-text">Manage Roles</span></button>
+                                class="mx-2 dashbord-button"><span class="button-text">Manage Roles</span></button>
 
                         </div>
                     </div>
@@ -351,65 +347,74 @@
                 <div class="row row f-18-FB card-heading">
                     Customer Functions
                 </div>
-                <div class="row" style="padding: 1%;padding-top: 2%;">
-                    <div class="col-md-3">
-                        <div class="col">
-                            <span><img src="/assets/img/icon/Software Management logo.svg" alt=""></span>
-                            <button [routerLink]="" mat-raised-button class="dashbord-button"><span
-                                    class="button-text">New Software
+                <div class="row-vc" style="padding: 0.5em;padding-top: 3em;">
+                    <div style="padding: 0 1em; flex: 1;" >
+                        <div class="row-sb vcenter" >
+                            <span class="mx-2"><img src="/assets/img/icon/Software Management logo.svg" alt=""></span>
+                            <button [routerLink]="" mat-raised-button class="mx-2 dashbord-button"><span
+                                    class=" button-text">New Software
                                     Campaign</span></button>
 
                         </div>
                     </div>
 
-                    <div class="col-md-3 p-0">
-                        <div class="col">
-                            <span><img src="/assets/img/icon/Campaign management logo-1.svg" alt=""></span>
-                            <button [routerLink]="" mat-raised-button class="dashbord-button"><span
+                    <div class=" p-0" style="padding: 0 1em; flex: 1;">
+                        <div class="row-sb vcenter">
+                            <span class="mx-2"><img src="/assets/img/icon/Campaign management logo-1.svg" alt=""></span>
+                            <button [routerLink]="" mat-raised-button class="mx-2 dashbord-button"><span
                                     class="button-text">New Configuration
                                     Campaign</span></button>
 
                         </div>
                     </div>
 
-                    <div class="col-md-3 p-0">
-                        <div class="col">
-                            <span><img src="/assets/img/icon/User management Icon.svg" alt=""></span>
-                            <button [routerLink]='["/screens/user-mgmt/user-details/1"]' mat-raised-button class="dashbord-button"><span
-                                    class="button-text">Manage Users</span></button>
+                    <div class=" p-0" style="padding: 0 1em; flex: 1; ">
+                        <div class="row-sb vcenter">
+                            <span class="mx-2"><img src="/assets/img/icon/User management Icon.svg" alt=""></span>
+                            <button [routerLink]='["/screens/user-mgmt/user-details/1"]' mat-raised-button
+                                class="mx-2 dashbord-button"><span class="button-text">Manage Users</span></button>
 
                         </div>
                     </div>
 
-                    <div class="col-md-3 p-0">
-                        <div class="col">
-                            <span><img src="/assets/img/Device Management Logo.svg" alt=""></span>
-                            <button [routerLink]='["/screens/device-mgmt/view-device-monitoring"]' mat-raised-button class="dashbord-button"><span class="button-text">Device
+                    <div class="p-0" style="padding: 0 1em; flex: 1; ">
+                        <div class="row-sb vcenter">
+                            <span class="mx-2"><img src="/assets/img/Device Management Logo.svg" alt=""></span>
+                            <button [routerLink]='["/screens/device-mgmt/view-device-monitoring"]' mat-raised-button
+                                class="mx-2 dashbord-button"><span class="button-text">Device
                                     Monitoring</span></button>
 
                         </div>
                     </div>
 
                 </div>
-                <div class="row" style="padding: 1%;padding-top: 2%;">
-                    <div class="col-md-3">
-                        <div class="col">
-                            <span><img src="/assets/img/Device Management Logo.svg" alt=""></span>
-                            <button [routerLink]='["/screens/device-mgmt/view-device-group"]' mat-raised-button class="dashbord-button"><span
-                                    class="button-text">Manage Device
+                <div class="row-vc" style="padding: 1%;padding-top: 2%;">
+                    <div style="padding: 0 1em; flex: 1">
+                        <div class="row-sb vcenter">
+                            <span class="mx-2"><img src="/assets/img/Device Management Logo.svg" alt=""></span>
+                            <button [routerLink]='["/screens/device-mgmt/view-device-group"]' mat-raised-button
+                                class="mx-2 dashbord-button"><span class="button-text">Manage Device
                                     Groups</span></button>
 
                         </div>
                     </div>
 
-                    <div class="col-md-3 p-0">
-                        <div class="col">
-                            <span><img src="/assets/img/icon/Campaign management logo-1.svg" alt=""></span>
-                            <button [routerLink]="" mat-raised-button class="dashbord-button"><span
+                    <div class="p-0" style="padding: 0 1em; flex: 1; " >
+                        <div class="row-sb vcenter">
+                            <span class="mx-2"><img src="/assets/img/icon/Campaign management logo-1.svg" alt=""></span>
+                            <button [routerLink]="" mat-raised-button class="mx-2 dashbord-button"><span
                                     class="button-text">Config Tables
                                     Management</span></button>
 
                         </div>
+                    </div>
+                    
+                    <div class="p-0" style="padding: 0 1em; flex: 1; " >
+                       
+                    </div>
+                    
+                    <div class="p-0" style="padding: 0 1em; flex: 1; " >
+                     
                     </div>
 
                 </div>
@@ -417,27 +422,7 @@
           </div>
 
         </div>
-        <div class="row-vc" style="padding: 1%;padding-top: 2%;">
-          <div style="flex: 1;">
-            <div class="row-sb vcenter">
-              <span class="mx-2"><img src="/assets/img/Device Management Logo.svg" alt=""></span>
-              <button [routerLink]='["/screens/device-mgmt/view-device-group"]' mat-raised-button
-                class="mx-2 dashbord-button"><span class="button-text">Manage Device
-                  Groups</span></button>
-
-            </div>
-          </div>
-
-          <div style="padding: 0 1em; flex: 1">
-            <div class="row-sb vcenter">
-              <span class="mx-2"><img src="/assets/img/icon/Campaign management logo-1.svg" alt=""></span>
-              <button [routerLink]="" mat-raised-button class="dashbord-button"><span class="button-text">Config Tables
-                  Management</span></button>
-            </div>
-          </div>
-
-        </div>
-      </div>
+        <div style="padding: 3em;"></div>
     </div>
 
   </div>

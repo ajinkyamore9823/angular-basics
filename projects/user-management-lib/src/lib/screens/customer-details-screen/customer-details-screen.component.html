@@ -10,14 +10,14 @@
             <div class="d-flex ">
               <div class="user-fab fab-lg pr-5">{{selectionCustomer?.imageUrl}}</div>
               <div>
-                <label style="color: #DADDE0;">Customer Name:</label>
-                <h1 style="font-family: 'Futura Bold';" class="mb-3">{{selectionCustomer?.name}}</h1>
+                <label >Customer Name:</label>
+                <h1 style="font-family: 'Futura Bold'; font-size: 30px;" class="mb-3">{{selectionCustomer?.name}}</h1>
                 <div style="display: flex;padding-bottom: 1em;">
                   <div class="d-flex center" style="flex: 1;">
                     <div class="cell-i" style="margin-left: 10px; align-items: center;">
                       <img style="width: 18px;" src="../../../assets/img/user-icon.svg" alt="">
                       <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                        <h4>Users:</h4>
+                        <h4 class="customer-text">Users:</h4>
                         <div style="margin: 0;">{{selectionCustomer?.userCount}}</div>
                       </div>
                     </div>
@@ -25,7 +25,7 @@
                     <div class="cell-i" style="margin-left: 10px; align-items: center;">
                       <img style="width: 18px;" src="../../../assets/img/device-management-logo.svg" alt="">
                       <div style="display: flex; flex-direction: column;align-items: center; justify-content: center;">
-                        <h4>Devices:</h4>
+                        <h4 class="customer-text">Devices:</h4>
                         <div style="margin: 0;">{{selectionCustomer?.deviceCount}}</div>
                       </div>
                     </div>
@@ -42,7 +42,7 @@
               <img style="height: 25px;width: 25px;" src="../../../assets/img/email-icon.svg" alt="">
               <div>
                 <label>Email</label>
-                <h4>{{selectionCustomer?.email}}</h4>
+                <h4 class="customer-info">{{selectionCustomer?.email}}</h4>
               </div>
             </div>
           </div>
@@ -51,7 +51,7 @@
               <img style="height: 25px;width: 25px;" src="../../../assets/img/city.svg" alt="">
               <div>
                 <label>Location</label>
-                <h4>{{selectionCustomer?.location}}</h4>
+                <h4 class="customer-info">{{selectionCustomer?.location}}</h4>
               </div>
             </div>
           </div>
@@ -63,7 +63,7 @@
               <img style="height: 25px;width: 25px;" src="../../../assets/img/setting-icon.svg" alt="">
               <div>
                 <label>Account Status:</label>
-                <h4>{{selectionCustomer?.isActive ? 'Activated' : 'Not Active'}}</h4>
+                <h4 class="customer-info">{{selectionCustomer?.isActive ? 'Activated' : 'Not Active'}}</h4>
               </div>
             </div>
           </div>
@@ -72,7 +72,7 @@
               <img style="height: 25px;width: 25px;" src="../../../assets/img/date-of-creation-icon.svg" alt="">
               <div>
                 <label>Date of Creation</label>
-                <h4>{{selectionCustomer?.createdOn | date: 'dd MMM yyyy'}}</h4>
+                <h4 class="customer-info">{{selectionCustomer?.createdOn | date: 'dd MMM yyyy'}}</h4>
               </div>
             </div>
           </div>

@@ -386,6 +386,32 @@ afterSelectingDeviceType(label) {
   onSelect(event) {
 
     }
-
+    afterSelectingCustomerAccounts(customer){
+      this.deviceType =this.interCom.getPersist('dashboardDeviceType')
+      this.selectedCustomer = customer;
+      this.interCom.setPersist('selectedCustomer', this.deviceType);
+      console.log('selected customer', this.selectedCustomer, this.deviceType);
+      const params = {
+        customerId: this.selectedCustomer.customerId,
+        deviceTypeId: this.deviceType.deviceTypeId
+      };
+      console.log('Parameter being passed', params);
+  
+      this.deviceController.getGraphSummaryForDevicesUsingPOST(params).subscribe(resp => {
+        console.log(resp);
+        this.single1[0].value = resp.connectedDevices;
+        this.single2[0].value = resp.faultyDevices;
+        this.single3[0].value = resp.operationalDevices;
+        this.designatedTotal = resp.deviceCount;
+        this.single1 = [...this.single1];
+        this.single2 = [...this.single2];
+        this.single3 = [...this.single3];
+        console.log('Connection status', this.single1);
+        console.log('Connection status', this.single2);
+        console.log('Connection status', this.single3);
+        console.log('designatedTotal ', this.designatedTotal);
+  
+      });
+    }
 
 }
