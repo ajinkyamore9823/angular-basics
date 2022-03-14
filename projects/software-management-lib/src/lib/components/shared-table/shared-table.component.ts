@@ -37,7 +37,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
   @Input() activeTab = 'Package Components';
   @Input() fileData: any;
   updateUserForm: FormGroup;
-  deciveType:any;
+  deciveType: any;
   constructor(public deviceTypeController: DeviceTypeControllerService, public errorHandlingService: ErrorHandlingService) { }
 
   dummyData = {
@@ -52,16 +52,16 @@ export class SharedTableComponent implements OnInit, OnChanges {
     'Upload File': [{ 'COMPONENT FILE NAME': 'Config table Download accepted', 'VERSION NUMBER': '04.11' }, ]
   };
 
-@Input() formData = {
-  title : "",
-  target : "",
-  description : "",
-  deviceType : "",
-  activationDate : null
-}
+  @Input() formData: any = {
+    title: '',
+    target: '',
+    description: '',
+    deviceType: '',
+    activationDate: null
+  };
 
-deviceType;
-deviceTypeOptions = [];
+  deviceType;
+  deviceTypeOptions = [];
 
   toggleRow(element: any) {
     this.expandedElement = this.expandedElement === element ? null : element;
@@ -70,25 +70,21 @@ deviceTypeOptions = [];
         return x;
       }
     });
-    this.innerDataSource =  this.fileData[0]?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((x: any) => {
-      return {'Component File Name' : x['component-file-name'], 'Version No' : x['version-number']};
+    this.innerDataSource = this.fileData[0]?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((x: any) => {
+      return { 'Component File Name': x['component-file-name'], 'Version No': x['version-number'] };
     });
     console.log('selected element', element, filteredData, this.innerDataSource);
-   }
+  }
   getColumn(c) {
     return c.replace(/ /g, '');
   }
 
-  afterSelectingDeviceType(data) {
-
+  ngOnChanges() {
+    if (this.formData) {
+      console.log('formdata changed', this.formData);
+      this.formDataChanged.emit(this.formData);
+    }
   }
-
-ngOnChanges() {
-  if (this.formData) {
-    console.log('formdata changed', this.formData);
-    this.formDataChanged.emit(this.formData);
-  }
-}
 
   ngOnInit(): void {
     this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
@@ -102,34 +98,22 @@ ngOnChanges() {
     //   }
     // }
 
-   this.deviceTypeController.getDeviceTypesUsingGET(1, 1000).subscribe((resp: any) => {
+    this.deviceTypeController.getDeviceTypesUsingGET(1, 1000).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;
     });
 
-    this.updateUserForm = new FormGroup({
-      softwarePackageName: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
-      effectiveDate: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
-      softwarePackageDescription: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
-
-    });
   }
   updateUser() { }
-  selectedTab(tab) {
-    this.activeTab = tab;
-    // let filteredData = this.fileData.filter((x:any)=>{
-    //   if(x.OpSoftwareManifestCollection.OpSoftwareManifest['component-file-name'] === element['SOFTWARE MANIFEST FILE']){
-    //     return x;
-    //   }
-    // })
-    // this.innerDataSource =  this.fileData[0]?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((x:any)=>{
-    //   return {'Component File Name' : x['component-file-name'], 'Version No' : x['version-number']}
-    // });
-    // console.log("selected element",element,filteredData,this.innerDataSource)
+  selectedTab(tab) { this.activeTab = tab; }
+
+  onUploadClicked() { }
+
+  afterSelectingDeviceType(data) {
+    console.log(data);
+    this.formData.hardwareType = data.deviceType;
+    this.formData.deviceType = data.deviceType; // name
+
+    this.formData.deviceTypeId = data.deviceTypeId;
   }
-
-  onUploadClicked() {
-
-  }
-
 
 }

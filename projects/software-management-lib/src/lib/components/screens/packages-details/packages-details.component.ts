@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
-import { PackageVersionResourceService } from 'api-lib';
+import { PackageDataResourceService, PackageVersionResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { ContentDataMappingResourceService } from 'api-lib';
 
@@ -26,17 +26,18 @@ export class PackagesDetailsComponent implements OnInit {
   constructor(
     public intercom: IntercomService,
     public router: Router,
+    public packageDataService: PackageDataResourceService,
     public packageService: PackageVersionResourceService,
-    private contentDataMappingResourceService : ContentDataMappingResourceService,
+    private contentDataMappingResourceService: ContentDataMappingResourceService,
     private route: ActivatedRoute
   ) { }
 
-  id:any;
+  id: any;
 
   ngOnInit(): void {
-        this.id = this.route.snapshot.paramMap.get('id')
-this.getContentData();
-    //this.getPackageData();
+    this.id = this.route.snapshot.paramMap.get('id')
+    this.getContentData();
+    this.getPackageData();
     this.intercom.setSelectedModule('software-mgmt');
   }
 
@@ -45,35 +46,36 @@ this.getContentData();
   }
 
   getPackageData() {
-    const params = {filter_criteria: '{"content_type":"SOFTWARE"}'};
-    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any).subscribe((data: any) => {
+
+    this.packageDataService.getPackageDataByIdUsingGET(this.id).subscribe((data: any) => {
       console.log('sw data', data);
-      this.dataSource.data = data.content.map(x => {
-        return {
-          Name : x.title,
-          Description : x.description || x.targetType,
-          'Target Device' : x.target,
-          'Effective Date': x.activationTime,
-          'Upload Information': x.uploadInformation || x.version,
-          children: []
-        };
-      });
+      this.dataSource.data = [{
+        Name: data.title,
+        Description: data.description,
+        'Target Device': data.target,
+        'Effective Date': data.activationTime,
+        'Upload Information': data.uploadedBy,
+        children: []
+      }];
     });
   }
 
-  getContentData(){
-    this.contentDataMappingResourceService.getAllContentVersionByPackageVersionIdUsingGET(this.id).subscribe((data:any)=>{
-      console.log("contebt data",data);
-         this.dataSource.data = data.content.map(x => {
-        return {
-          Name : x.title,
-          Description : x.description || x.targetType,
-          'Target Device' : x.target,
-          'Effective Date': x.activationTime,
-          'Upload Information': x.uploadInformation || x.version,
-          children: []
-        };
-      });
+  getContentData() {
+    this.contentDataMappingResourceService.getAllContentVersionByPackageVersionIdUsingGET(this.id).subscribe((data: any) => {
+      console.log("contebt data", data);
+      // this.dataSource.data = data.content.map(x => {
+
+
+      //   return {
+      //     Name: data.title,
+      //     Description: data.description,
+      //     'Target Device': data.target,
+      //     'Effective Date': data.activationTime,
+      //     'Upload Information': data.uploadedBy,
+      //     children: []
+      //   }
+      // });
+
     })
   }
 

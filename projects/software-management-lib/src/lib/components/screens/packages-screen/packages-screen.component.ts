@@ -5,6 +5,7 @@ import { PackageVersionResourceService } from 'api-lib';
 import { ErrorHandlingService, IntercomService } from 'common-lib';
 import * as moment_ from 'moment';
 
+import { TOASTER_TYPES } from 'common-lib';
 
 @Component({
   selector: 'lib-packages-screen',
@@ -51,7 +52,7 @@ export class PackagesScreenComponent implements OnInit {
   }
 
   onAddToCampaignClicked() {
-
+    this.intercom.showToaster(' ', 'Thank you for adding the package for campaign creation. This feature is not available right now, This will be available super soon! Thanks you !', TOASTER_TYPES.ERROR)
   }
 
   onExternalLinkClicked(element) {
@@ -73,9 +74,9 @@ export class PackagesScreenComponent implements OnInit {
       console.log('sw data', data);
       this.dataSource.data = data.content.map(x => {
         return {
-          Name : x.title,
-          Description : x.description || x.targetType,
-          'Target Device' : x.target,
+          Name: x.title,
+          Description: x.description || x.targetType,
+          'Target Device': x.target,
           'Effective Date': x.activationTime,
           'Upload Information': x.uploadInformation || x.version,
           Id : x.packageDataId

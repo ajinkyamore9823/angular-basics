@@ -19,7 +19,8 @@
                       font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                 {{ displayedColumns[0] | uppercase}}
               </mat-header-cell>
-              <mat-cell *matCellDef="let element"> {{ element[displayedColumns[0]] | truncate:[30] }} </mat-cell>
+              <mat-cell *matCellDef="let element"> {{ element[displayedColumns[0]] | truncate:[30] }}
+              </mat-cell>
             </ng-container>
 
             <ng-container [matColumnDef]="displayedColumns[1]">
@@ -28,7 +29,8 @@
                         font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                 {{ displayedColumns[1] | uppercase}}
               </mat-header-cell>
-              <mat-cell *matCellDef="let element"> {{ element[displayedColumns[1]] | truncate:[30] }} </mat-cell>
+              <mat-cell *matCellDef="let element"> {{ element[displayedColumns[1]] | truncate:[30] }}
+              </mat-cell>
             </ng-container>
 
             <ng-container [matColumnDef]="displayedColumns[2]">
@@ -37,7 +39,8 @@
                         font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                 {{ displayedColumns[2] | uppercase}}
               </mat-header-cell>
-              <mat-cell *matCellDef="let element"> {{ element[displayedColumns[2]] | truncate:[30] }} </mat-cell>
+              <mat-cell *matCellDef="let element"> {{ element[displayedColumns[2]] | truncate:[30] }}
+              </mat-cell>
             </ng-container>
 
             <ng-container [matColumnDef]="displayedColumns[3]">
@@ -49,8 +52,11 @@
               <mat-cell *matCellDef="let element">
                 <div class="row-sb w-100 p-3">
                   <div>{{ moment(element[displayedColumns[3]]).format('DD MMM YYYY')  }}</div>
-                  <img *ngIf="selectedRow == element" style="cursor: pointer;" (click)="showCalender(element)" src="assets/img/calender.svg" alt="Calender" />
-                  <calender [show]="showC == element" description="Are you sure, do you want to change the package effective date?" style="display: block; position: absolute;"></calender>
+                  <img *ngIf="selectedRow == element" style="cursor: pointer;" (click)="showCalender(element)"
+                    src="assets/img/calender.svg" alt="Calender" />
+                  <calender [show]="showC == element"
+                    description="Are you sure, do you want to change the package effective date?"
+                    style="display: block; position: absolute;"></calender>
                 </div>
               </mat-cell>
             </ng-container>
@@ -81,7 +87,8 @@
               style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;border-radius: 12px;">
             </mat-header-row>
             <mat-row class="row-details" *matRowDef="let row; columns: displayedColumns;" (mouseenter)="mouseEnter(row)"
-              (mouseleave)="mouseLeave(row)" style="padding: 0 1em;"></mat-row>
+              (mouseleave)="mouseLeave(row)" style="padding: 0 1em;">
+            </mat-row>
 
           </mat-table>
 
@@ -102,7 +109,8 @@
       </div>
     </div>
   </div>
+  </div>
   <div class="p-5 m-5"></div>
-  <div class="p-2 m-2"></div> 
+  <div class="p-2 m-2"></div>
 
 </base-layout>
