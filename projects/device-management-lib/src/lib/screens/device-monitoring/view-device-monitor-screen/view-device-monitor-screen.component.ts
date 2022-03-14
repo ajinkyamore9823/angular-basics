@@ -90,17 +90,17 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   displayedColumns = ['CAMPAIGN NAME AND ID', 'UPDATE STATUS', 'TIMESTAMP', '#'];
   updateItems = [{
-      stepName: 'Download accepted',
-      status: 'COMMPLETED'
-    },
-    {
-      stepName: 'Package Updated',
-      status: 'COMMPLETED'
-    },
-    {
-      stepName: 'Manifest updated',
-      status: 'COMMPLETED'
-    }
+    stepName: 'Download accepted',
+    status: 'COMMPLETED'
+  },
+  {
+    stepName: 'Package Updated',
+    status: 'COMMPLETED'
+  },
+  {
+    stepName: 'Manifest updated',
+    status: 'COMMPLETED'
+  }
   ];
 
   public expandedElement: any;
@@ -114,17 +114,17 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   softwareColumns = ['CAMPAIGN NAME AND ID', 'UPDATE STATUS', 'TIMESTAMP', '#'];
   updateSoftwareItems = [{
-      stepName: 'Download accepted',
-      status: 'COMMPLETED'
-    },
-    {
-      stepName: 'Package Updated',
-      status: 'COMMPLETED'
-    },
-    {
-      stepName: 'Manifest updated',
-      status: 'COMMPLETED'
-    }
+    stepName: 'Download accepted',
+    status: 'COMMPLETED'
+  },
+  {
+    stepName: 'Package Updated',
+    status: 'COMMPLETED'
+  },
+  {
+    stepName: 'Manifest updated',
+    status: 'COMMPLETED'
+  }
   ];
 
   softwareTabs = ['Update', 'Software Details'];
@@ -171,7 +171,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       }
     });
 
-    if (this.selectedDevice.deviceId){
+    if (this.selectedDevice.deviceId) {
       this.fetchInfo(this.selectedDevice);
     }
 
@@ -200,19 +200,20 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     console.log("Device: ", device);
     this.deviceController.getDeviceByIdUsingGET(device.deviceId).subscribe(resp => {
       this.selectedDeviceDetails = resp;
+      console.log('selectedDeviceDetails', this.selectedDeviceDetails);
       this.commandList = [{
           subTitle: 'Opreational State',
-          title: 'NOT IN OPREATION',
+          title: this.selectedDeviceDetails.operationalStatus,
           createdOn: this.selectedDeviceDetails.operationalStatusAt
         },
         {
           subTitle: 'Connection State:',
-          title: 'CONNECTED',
+          title: this.selectedDeviceDetails.connectionState,
           createdOn: this.selectedDeviceDetails.connectionStateAt
         },
         {
           subTitle: 'Fault Status:',
-          title: 'FAULTY',
+          title: this.selectedDeviceDetails.faultStatus,
           createdOn: this.selectedDeviceDetails.faultStatusAt
         },
         {
@@ -239,7 +240,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     });
 
     this.deviceController.getAllDeviceTwinReportedPropertiesUsingGET(this.selectedDevice.deviceId).subscribe(reportedData => {
-      this.nonUpdatedJson = reportedData[0].value;
+      this.nonUpdatedJson = reportedData;//[0].value;
 
     }, e => {
       this.nonUpdatedJson = {
@@ -412,16 +413,16 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     const rowData = row.element.data[row.index];
     console.log(rowData);
     this.manifestResourceService.getAllContentVersionByManifestVersionIdUsingGET(rowData.manifestVersionId).subscribe(data => {
-      const dataContent = data.content.map(d => { return { "COMPONENT FILE NAME": d.fileName, "VERSION NUMBER": d.version,} })
+      const dataContent = data.content.map(d => { return { "COMPONENT FILE NAME": d.fileName, "VERSION NUMBER": d.version, } })
       this.softwareManifestDataSource.data[row.index] = { ...this.softwareManifestDataSource.data[row.index], children: dataContent };
-      this.softwareManifestDataSource.data = [ ...this.softwareManifestDataSource.data ]; // did intentonally to update the view
+      this.softwareManifestDataSource.data = [...this.softwareManifestDataSource.data]; // did intentonally to update the view
       console.log("Changed: ", this.softwareManifestDataSource.data);
     })
   }
 
   selectDeviceConfigurationTab(text: string) {
     this.activeDeviceConfSlide = text;
-    if (text === this.deviceConfigurationTabs[0]){
+    if (text === this.deviceConfigurationTabs[0]) {
       this.manifestResourceService.getContentVersionBySearchCriteriaUsingGET1('Bus_Validator', 'SOFTWARE')
         .subscribe((data: any) => {
           console.log("DA: ", data);
@@ -434,7 +435,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
               'DEVICE TYPE': d.version,
               'REVISION NUMBER': d.version,
               children: [
-                { "COMPONENT FILE NAME": "", "VERSION NUMBER": "",}
+                { "COMPONENT FILE NAME": "", "VERSION NUMBER": "", }
               ],
               data,
             };
@@ -444,7 +445,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
           console.log('Processed data ', this.softwareManifestDataSource.data);
         });
     }
-    if (text === this.deviceConfigurationTabs[1]){
+    if (text === this.deviceConfigurationTabs[1]) {
       this.deviceController.getAllHardwareComponentsByDeviceIdUsingGET(this.selectedDevice.deviceId)
         .subscribe((data: any) => {
           this.hardwareManifestDataSource = data.content.map(d => {
@@ -457,7 +458,23 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
             }
           })
           console.log(this.hardwareManifestDataSource);
-      });
+          // this.softwareManifestDataSource.data = data.content;
+        });
+      // this.deviceTypeController
+      // .getHardwareComponentsForDeviceTypeUsingGET(this.selectedDevice.deviceId)
+      // .subscribe(data => {
+      //   console.log("DD: ", data);
+      //   const l = [];
+      //   data.forEach(d => {
+      //     const x = {
+      //       'HARDWARE MANIFEST FILENAME': "Loremipsum dolar",
+      //       'Hardware Id': d.hardwareId,
+      //       Version: d.version,
+      //       Serial: d.serial,
+      //       'Hardware Position': d.hardwarePosition,
+      //     };
+      //     l.push(x);
+      // this.hardwareManifestDataSource = l;
     }
   }
 

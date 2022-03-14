@@ -9,6 +9,21 @@
   overflow: auto;
 }
 
+.mat-header-cell-wrapper {
+  color: #FFFFFF;
+  font-family: 'Futura Medium';
+  font-size: 12px;
+  letter-spacing: 0.42px;
+  line-height: 15px;
+  border-right: 1px solid rgba(0,154,255,0.15);
+  justify-content: flex-start; 
+  margin: 0 10px; 
+  padding: 0;
+}
+.mat-header-cell-wrapper:last-child{
+  border: none !important;
+}
+
 .element-row {
   position: relative;
 }

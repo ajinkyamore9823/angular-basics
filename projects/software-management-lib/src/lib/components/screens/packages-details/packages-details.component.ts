@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { PackageVersionResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
+import { ContentDataMappingResourceService } from 'api-lib';
 
 @Component({
   selector: 'lib-packages-details',
@@ -25,11 +26,17 @@ export class PackagesDetailsComponent implements OnInit {
   constructor(
     public intercom: IntercomService,
     public router: Router,
-    public packageService: PackageVersionResourceService
+    public packageService: PackageVersionResourceService,
+    private contentDataMappingResourceService : ContentDataMappingResourceService,
+    private route: ActivatedRoute
   ) { }
 
+  id:any;
+
   ngOnInit(): void {
-    this.getPackageData();
+        this.id = this.route.snapshot.paramMap.get('id')
+this.getContentData();
+    //this.getPackageData();
     this.intercom.setSelectedModule('software-mgmt');
   }
 
@@ -52,6 +59,22 @@ export class PackagesDetailsComponent implements OnInit {
         };
       });
     });
+  }
+
+  getContentData(){
+    this.contentDataMappingResourceService.getAllContentVersionByPackageVersionIdUsingGET(this.id).subscribe((data:any)=>{
+      console.log("contebt data",data);
+         this.dataSource.data = data.content.map(x => {
+        return {
+          Name : x.title,
+          Description : x.description || x.targetType,
+          'Target Device' : x.target,
+          'Effective Date': x.activationTime,
+          'Upload Information': x.uploadInformation || x.version,
+          children: []
+        };
+      });
+    })
   }
 
 }

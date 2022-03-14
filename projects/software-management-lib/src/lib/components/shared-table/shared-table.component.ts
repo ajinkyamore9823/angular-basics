@@ -37,7 +37,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
   @Input() activeTab = 'Package Components';
   @Input() fileData: any;
   updateUserForm: FormGroup;
-
+  deciveType:any;
   constructor(public deviceTypeController: DeviceTypeControllerService, public errorHandlingService: ErrorHandlingService) { }
 
   dummyData = {
@@ -52,12 +52,13 @@ export class SharedTableComponent implements OnInit, OnChanges {
     'Upload File': [{ 'COMPONENT FILE NAME': 'Config table Download accepted', 'VERSION NUMBER': '04.11' }, ]
   };
 
-formData = {
-  title : '',
-  target : '',
-  description : '',
-  activationDate : new Date()
-};
+@Input() formData = {
+  title : "",
+  target : "",
+  description : "",
+  deviceType : "",
+  activationDate : null
+}
 
 deviceType;
 deviceTypeOptions = [];
@@ -100,18 +101,16 @@ ngOnChanges() {
     //     this.dataSource.push({ ...this.dummyData });
     //   }
     // }
+
+   this.deviceTypeController.getDeviceTypesUsingGET(1, 1000).subscribe((resp: any) => {
+      this.deviceTypeOptions = resp.content;
+    });
+
     this.updateUserForm = new FormGroup({
       softwarePackageName: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
-      lastName: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
-      email: new FormControl(null,
-        [Validators.email, Validators.required, emailValidator, Validators.maxLength(50), Validators.minLength(3)]),
-      phoneNo: new FormControl(null, [Validators.maxLength(10), Validators.minLength(3)]),
-      imageUrl: new FormControl('https://cdn-icons-png.flaticon.com/512/147/147144.png',
-        [Validators.required, Validators.maxLength(10), Validators.minLength(3)]),
-      userDetails: new FormControl(null, [Validators.required, Validators.maxLength(100), Validators.minLength(3)]),
-      roles: new FormControl(''),
-      customers: new FormControl(null, [Validators.required]),
-      tenantId: new FormControl(4)
+      effectiveDate: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
+      softwarePackageDescription: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
+
     });
   }
   updateUser() { }
@@ -131,5 +130,6 @@ ngOnChanges() {
   onUploadClicked() {
 
   }
+
 
 }

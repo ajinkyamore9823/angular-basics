@@ -1,9 +1,11 @@
-<div style="display: flex;width: 310px;position: relative;">
-  <div (click)='toggle()' style="display: flex;width: 100%;border: 1px solid rgba(151,151,151,0.4);">
+<div style="display: flex; position: relative; ">
+  <div (click)='toggle()' style="display: flex;width: 100%; box-sizing: border-box; border-radius: 4px; border: 1px solid #6D6E70;">
 
     <div style="flex: 12;display: flex;justify-content: space-between;padding: 8px 5px;cursor: pointer;">
       <div style="display: flex;flex-direction: row;align-items: center;padding: 10px 20px;">
-        <div class="user-fab">AB</div>
+        <div class="user-fab">
+          {{ getCustomerProfileLetters(selectedContent?.name) }}
+        </div>
         <div style="font-family: 'Futura Medium';width: 100%;">
           {{ selectedContent?.name }}
         </div>
@@ -35,7 +37,9 @@
       <div (click)="changeCustomer(item)" *ngFor="let item of filteredContents || allCustomers"
         style="display: flex;flex-direction: row;align-items: center; padding: 10px 20px; border-top: 1px solid #6D6E70;"
         (click)='selectCustomer(item)'>
-        <div class="user-fab">AB</div>
+        <div class="user-fab">
+          {{ getCustomerProfileLetters(item?.name) }}
+        </div>
         <div style="width: 100%;">
           <div style="font-family: 'Futura Medium';">
             {{ item.name }}

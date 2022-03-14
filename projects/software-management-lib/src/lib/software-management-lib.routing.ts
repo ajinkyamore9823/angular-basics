@@ -7,7 +7,7 @@ import { PackagesScreenComponent } from './components/screens/packages-screen/pa
 const routes = [
     { path: 'packages', component: PackagesScreenComponent },
     { path: 'new', component: NewPackagesScreenComponent },
-    { path: 'details', component: PackagesDetailsComponent },
+    { path: 'details/:id', component: PackagesDetailsComponent },
     { path: '**', redirectTo: '/screens/software-management/packages', pathMath: 'full' },
 ];
 
