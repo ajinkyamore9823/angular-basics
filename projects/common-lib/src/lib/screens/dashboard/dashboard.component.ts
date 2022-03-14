@@ -3,6 +3,9 @@ import { DeviceControllerService, DeviceTypeControllerService, } from 'api-lib';
 import { COMPONENT_STATE } from '../../kpit-component/models/all.enum';
 import { IntercomService } from '../../services/intercom.service';
 import { LocalStorageService } from '../../services/local-storage.service';
+import * as moment_ from 'moment';
+
+const moment = moment_;
 
 export let multi = [
   {
@@ -213,19 +216,19 @@ export let multi = [
 
 ];
 
-let single1 = [
+const single1 = [
   {
     name: ' ',
     value: 0,
   },
 ];
-let single2 = [
+const single2 = [
   {
     name: ' ',
     value: 0,
   },
 ];
-let single3 = [
+const single3 = [
   {
     name: ' ',
     value: 0,
@@ -295,10 +298,21 @@ colorScheme = {
 isAdmin = false;
 activeDeviceType;
 
+showC = false;
+selectedDate = moment();
+
+showCalender() {
+  this.showC = !this.showC;
+}
+
+afterDateSelected(date) {
+  this.selectedDate = date;
+}
+
 ngOnInit(): void {
    this.interCom.setSelectedModule('dashboard');
 
-   if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {; } {
+   if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) { } {
       this.loggedinName  = JSON.parse(this.localStorageService.getItem('userData'));
       console.log(this.loggedinName);
       if (this.loggedinName) {
@@ -313,7 +327,7 @@ ngOnInit(): void {
    this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;
       // this.activeDeviceType = this.deviceTypeOptions[0];
-      this.activeDeviceType = this.deviceTypeOptions[this.deviceTypeOptions.findIndex(d => d['deviceTypeId'] == 55)]
+      this.activeDeviceType = this.deviceTypeOptions[this.deviceTypeOptions.findIndex(d => d['deviceTypeId'] == 55)];
       console.log('active device selected', this.activeDeviceType);
     });
     // data assigend to pie graph
@@ -324,7 +338,7 @@ ngOnInit(): void {
    Object.assign(this, { multi });
 
    this.interCom.getISub('customerChangeEvent').subscribe((data) => {
-     //this.activeDeviceType.deviceTypeId -- hard-coded as per Omkar's req
+     // this.activeDeviceType.deviceTypeId -- hard-coded as per Omkar's req
       const params = {
         customerId: 1,
         deviceTypeId: 55
@@ -386,8 +400,8 @@ afterSelectingDeviceType(label) {
   onSelect(event) {
 
     }
-    afterSelectingCustomerAccounts(customer){
-      this.deviceType =this.interCom.getPersist('dashboardDeviceType')
+    afterSelectingCustomerAccounts(customer) {
+      this.deviceType = this.interCom.getPersist('dashboardDeviceType');
       this.selectedCustomer = customer;
       this.interCom.setPersist('selectedCustomer', this.deviceType);
       console.log('selected customer', this.selectedCustomer, this.deviceType);
@@ -396,7 +410,7 @@ afterSelectingDeviceType(label) {
         deviceTypeId: this.deviceType.deviceTypeId
       };
       console.log('Parameter being passed', params);
-  
+
       this.deviceController.getGraphSummaryForDevicesUsingPOST(params).subscribe(resp => {
         console.log(resp);
         this.single1[0].value = resp.connectedDevices;
@@ -410,7 +424,7 @@ afterSelectingDeviceType(label) {
         console.log('Connection status', this.single2);
         console.log('Connection status', this.single3);
         console.log('designatedTotal ', this.designatedTotal);
-  
+
       });
     }
 

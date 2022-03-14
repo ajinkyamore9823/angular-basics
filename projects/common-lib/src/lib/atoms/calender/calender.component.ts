@@ -70,6 +70,7 @@ export class CalenderComponent implements OnInit {
     } else {
       this.afterDateSelected.emit(this.currentDay);
     }
+    this.showCal = false;
   }
 
   initCalender() {
