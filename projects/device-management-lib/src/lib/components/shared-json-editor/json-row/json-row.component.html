@@ -1,42 +1,43 @@
 <div class="row json-row">
-  <div class="col-md-6">
-    <div class="row" style="align-items: center;">
-      <div class="col-md-8 " [ngClass]="{'child-title': isChild === true}">
-        <span *ngIf="!jsonRow.editable">
-          {{jsonRow.key}}
-        </span>
-        <input class="form-control" style="background-color: transparent;
+    <div class="col-md-6">
+        <div class="row" style="align-items: center;">
+            <div class="col-md-8 " [ngClass]="{'child-title': isChild === true}">
+                <span *ngIf="!jsonRow.editable">
+                    {{jsonRow.key}}
+                </span>
+                <input class="form-control" style="background-color: transparent;
               color: white;" type="text" *ngIf="jsonRow.editable" [(ngModel)]="jsonRow.key">
-        {{jsonRow.parentKey}}
-      </div>
-      <div class="col-md-2 seperator">
-        <span style="text-align: center;"><button style="background-color: transparent;" mat-flat-button
-            (click)="remove(jsonRow.key)"><img src="assets/img/remove-row.svg"></button></span>
-      </div>
-      <div class="col-md-2 seperator">
-        <span style="text-align: center;"><button style="background-color: transparent;" mat-flat-button
-            (click)="add()"><img src="assets/img/add-row.svg"></button>
-        </span>
-      </div>
+
+                <!-- {{jsonRow.isArr}} -->
+            </div>
+            <div class="col-md-2 seperator">
+                <span style="text-align: center;"><button style="background-color: transparent;" mat-flat-button
+                        (click)="remove(jsonRow.key)"><img src="assets/img/remove-row.svg"></button></span>
+            </div>
+            <div class="col-md-2 seperator">
+                <span style="text-align: center;"><button style="background-color: transparent;" mat-flat-button
+                        (click)="add()"><img src="assets/img/add-row.svg"></button>
+                </span>
+            </div>
 
 
+        </div>
     </div>
-  </div>
-  <ng-container *ngFor="let r of jsonRow.children">
-    <lib-json-row style="padding-left: 0px;" [isChild]="true" (deleteChildRow)="deleteChildRowEvent($event)"
-      [jsonObject]="jsonObject" [parentKey]="jsonRow.key" [jsonRow]="r">
-    </lib-json-row>
-  </ng-container>
-  <ng-container *ngIf="!jsonRow.children">
-    <div class="col-md-2"> <input type="text" style="background-color: transparent;
+    <ng-container *ngFor="let r of jsonRow.children">
+        <lib-json-row style="padding-left: 0px;" [isChild]="true" (deleteChildRow)="deleteChildRowEvent($event)"
+            [jsonObject]="jsonObject" [parentKey]="jsonRow.key" [jsonRow]="r">
+        </lib-json-row>
+    </ng-container>
+    <ng-container *ngIf="!jsonRow.children">
+        <div class="col-md-2"> <input type="text" style="background-color: transparent;
         color: white;
         " class="form-control" [(ngModel)]="jsonRow.value"> </div>
-    <div class="col-md-2"><input style="background-color: transparent;
+        <div class="col-md-2"><input style="background-color: transparent;
         color: white;
         " type="text" class="form-control" [(ngModel)]="jsonRow.newValue"> </div>
-  </ng-container>
+    </ng-container>
 
-  <div class="col-md-2"></div>
+    <div class="col-md-2"></div>
 
 </div>
 <!-- <div class="row json-row">

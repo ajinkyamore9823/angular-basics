@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output ,} from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, } from '@angular/core';
 import { isArray } from 'util';
 
 @Component({
@@ -29,6 +29,7 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
     console.log('treeObject', this.treeObject)
   }
   buildTreeObject(object, parentKey) {
+
     return Object.keys(object).forEach((j) => {
       const isArr = isArray(object[j])
       if (typeof object[j] === 'object') {
@@ -103,38 +104,38 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
       }
     }
   }
-updateDeviceList(event){
+  updateDeviceList(event) {
 
-}
-
-deleteRow(key){
-  const index = this.treeObject.findIndex(item => item.key === key);
-  if(index != -1){
-      this.treeObject.splice (index,1);
-    //   this.restoreInObject(this.treeObject, {})
-    // this.onSaved.emit(this.jsonObject)
-  console.log("delete key event ",key,index,this.treeObject);
-  }else{
-      const childIndex = this.treeObject[0].children.findIndex(item => item.key === key);
-
-   this.treeObject[0].children.splice (childIndex,1);
-  //   //   this.restoreInObject(this.treeObject, {})
-  //   // this.onSaved.emit(this.jsonObject)
-  console.log("delete key event else",key,childIndex,this.treeObject);
   }
 
-  
-}
+  deleteRow(key) {
+    const index = this.treeObject.findIndex(item => item.key === key);
+    if (index != -1) {
+      this.treeObject.splice(index, 1);
+      //   this.restoreInObject(this.treeObject, {})
+      // this.onSaved.emit(this.jsonObject)
+      console.log("delete key event ", key, index, this.treeObject);
+    } else {
+      const childIndex = this.treeObject[0].children.findIndex(item => item.key === key);
 
-// deleteChildRowEvent(key){
-//   const index = this.treeObject.findIndex(item => item.key === key);
-//   this.treeObject.splice (index,1);
-//       this.restoreInObject(this.treeObject, {})
-//     this.onSaved.emit(this.jsonObject)
-//   console.log("delete child key event ",key,index,this.treeObject);
-  
-// }
+      this.treeObject[0].children.splice(childIndex, 1);
+      //   //   this.restoreInObject(this.treeObject, {})
+      //   // this.onSaved.emit(this.jsonObject)
+      console.log("delete key event else", key, childIndex, this.treeObject);
+    }
 
 
-  
+  }
+
+  // deleteChildRowEvent(key){
+  //   const index = this.treeObject.findIndex(item => item.key === key);
+  //   this.treeObject.splice (index,1);
+  //       this.restoreInObject(this.treeObject, {})
+  //     this.onSaved.emit(this.jsonObject)
+  //   console.log("delete child key event ",key,index,this.treeObject);
+
+  // }
+
+
+
 }

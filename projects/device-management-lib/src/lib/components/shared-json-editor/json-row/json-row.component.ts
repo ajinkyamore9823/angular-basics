@@ -28,8 +28,8 @@ export class JsonRowComponent implements OnInit {
     this.jsonRow.children.push({ key: null, value: null, newValue: null, editable: true, parentKey: this.jsonRow.parentKey });
   }
   remove(key) {
-this.deleteRow.emit(key);
-this.deleteChildRow.emit(key);
+    this.deleteRow.emit(key);
+    this.deleteChildRow.emit(key);
   }
 
   deleteChildRowEvent(key) {
@@ -37,4 +37,4 @@ this.deleteChildRow.emit(key);
 
   }
 
-   }
+}
