@@ -5,18 +5,18 @@
         <div class="device-groups-tabs-container">
           <div class="device-group-upper-card">
             <div class="device-name-desc">
-              <div class="dg-name">
+              <div class="dg-name" style="padding-top: 3rem;">
                 <div class="dg-label">
-                  <p class="upper-card-label">Device Group:</p>
+                  <p class="upper-card-label" style="color: #DADDE0;">Device Group:</p>
                 </div>
                 <div class="dg-name-value">
                   <strong class="upper-status-values" style="font-size: 30px;">{{selectedDeviceGroup.groupName |
-                      uppercase}}</strong>
+                    uppercase}}</strong>
                 </div>
               </div>
-              <div class="dg-desc">
+              <div class="dg-desc" style="padding-top: 3rem;">
                 <div class="dg-desc-label">
-                  <p class="upper-card-label">Device Description:</p>
+                  <p class="upper-card-label" style="color: #DADDE0;">Device Description:</p>
                 </div>
                 <div class="dg-desc-label-value">
                   <p class="upper-card-label">{{selectedDeviceGroup.description}}</p>
@@ -29,7 +29,7 @@
                     src="../../../assets/img/Customer-Management.svg"></div>
                 <div class="dg-cust-details">
                   <div class="cust-label">
-                    <p class="upper-card-label">Customer Name:</p>
+                    <p class="upper-card-label" style="color: #DADDE0;">Customer Name:</p>
                   </div>
                   <div class="cust-value">
                     <p class="upper-card-label label-F16">{{selectedDeviceGroup.customerName}}</p>
@@ -41,7 +41,7 @@
                     src="../../../assets/img/device-management-logo.svg"></div>
                 <div class="dg-device-type-details">
                   <div class="device-type-lavel">
-                    <p class="upper-card-label">Device Type:</p>
+                    <p class="upper-card-label" style="color: #DADDE0;">Device Type:</p>
                   </div>
                   <div class="device-type-val">
                     <p class="upper-card-label label-F16">{{selectedDeviceGroup.deviceTypeName}}</p>
@@ -52,7 +52,7 @@
             <div class="dg-graph-details">
               <div class="dg-total-devices">
                 <div class="total-devices-label">
-                  <p class="upper-card-label">Device Count:</p>
+                  <p class="upper-card-label" style="color: #DADDE0;">Total Devices</p>
                 </div>
                 <div class="total-devices-count"><strong
                     class="upper-status-values">{{selectedDeviceGroup.totalDeviceCount}}</strong></div>
@@ -60,7 +60,7 @@
               <div class="con-status-container">
                 <div class="graph">
                   <div class="status-label">
-                    <p class="upper-card-label">Connected Devices</p>
+                    <p class="upper-card-label" style="color: #DADDE0;">Connection Status</p>
                   </div>
                   <div class="states">
                     <div class="positive">
@@ -112,7 +112,7 @@
               <div class="fault-staus-container">
                 <div class="graph">
                   <div class="status-label">
-                    <p class="upper-card-label">Faulty Devices</p>
+                    <p class="upper-card-label" style="color: #DADDE0;">Fault Devices Count</p>
                   </div>
                   <div class="states">
                     <div class="positive">
@@ -164,7 +164,7 @@
               <div class="operation-status-container">
                 <div class="graph">
                   <div class="status-label">
-                    <p class="upper-card-label">Operational Devices</p>
+                    <p class="upper-card-label" style="color: #DADDE0;">Operational Devices Count</p>
                   </div>
                   <div class="states">
                     <div class="positive">
@@ -294,8 +294,8 @@
                   <p class="upper-card-label">Device Group:</p>
                 </div>
                 <div class="dg-name-value">
-                  <strong class="upper-status-values"
-                    style="font-size: 30px;">{{selectedDeviceGroup.groupName | uppercase}}</strong>
+                  <strong class="upper-status-values" style="font-size: 30px;">{{selectedDeviceGroup.groupName |
+                    uppercase}}</strong>
                 </div>
               </div>
               <div class="dg-desc">
@@ -498,14 +498,11 @@
                 </div>
               </div>
             </div>
-          </div> 
+          </div>
           <div class="device-group-lower-card">
             <div class="search-bar-container-2 p-3">
-              <searchbar [content]="dataSource.data" 
-                [searchLabels]="displayedColumns" 
-                [(searchModel)]="searchCommand" 
-                (afterSearch)="updateCommandList($event)" 
-                style="display: inline-block;width: 100%;"></searchbar>
+              <searchbar [content]="dataSource.data" [searchLabels]="displayedColumns" [(searchModel)]="searchCommand"
+                (afterSearch)="updateCommandList($event)" style="display: inline-block;width: 100%;"></searchbar>
             </div>
             <div class="device-commands-container">
               <div class="list-container">

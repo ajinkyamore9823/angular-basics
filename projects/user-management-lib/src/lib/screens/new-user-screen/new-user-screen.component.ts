@@ -89,7 +89,7 @@ export class NewUserScreenComponent implements OnInit {
       setTimeout(() => {
         this.intercom.publish('updateUserList', null);
         if (this.intercom.model.selectedModule === 'user-mgmt') {
-          this.router.navigateByUrl('/screens/user-mgmt/user-details/' + this.intercom.model['selectedCustomer'].customerId + '?userId=' + r['id']);
+          this.router.navigateByUrl('/screens/user-mgmt/user-details');
         }
       }, 1000);
     }, (err) => {

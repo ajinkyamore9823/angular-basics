@@ -930,3 +930,14 @@
 ::ng-deep .list-wrapper{
   height: 100vh !important;
 }
+
+::ng-deep .positve-legend{
+  display: none !important;
+}
+
+::ng-deep .legends{
+      text-align: center;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+}
