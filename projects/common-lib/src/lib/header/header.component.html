@@ -13,14 +13,16 @@
     <div style="padding: 6px 0;">
       <div [matMenuTriggerFor]="menu" class="row-sb vcenter p-2"
         style="cursor: pointer; border-left: 1px solid rgba(151,151,151,0.4); border-right: 1px solid rgba(151,151,151,0.4);">
-        <div class="profile-round">
-          <img src="assets/img/user-profile-placeholder.svg" height="100%" width="100%" alt="User Profile">
+        <div *ngIf="loggedInUser.imageUrl" class="profile-round">
+          <img  src="assets/img/user-profile-placeholder.svg" height="100%" width="100%" alt="User Profile">
+        </div>
+        <div *ngIf="!loggedInUser.imageUrl" class="user-fab">
+          {{ getCustomerProfileLetters(loggedInUser.firstName + ' ' + loggedInUser.lastName) }}
         </div>
         <mat-icon class="mx-1" style="color: #6D6E70;" >expand_more</mat-icon>
       </div>
       <mat-menu #menu="matMenu">
-        <button style="background-color: #202e38;
-          color: white;" mat-menu-item (click)="logout()">Logout</button>
+        <button style="background-color: #202e38; color: white;" mat-menu-item (click)="logout()">Logout</button>
       </mat-menu>
     </div>
   </div>

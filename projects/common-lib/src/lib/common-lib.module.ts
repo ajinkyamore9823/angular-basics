@@ -78,6 +78,7 @@ import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { DashbordDropdwonComponent } from './screens/dashbord-dropdwon/dashbord-dropdwon.component';
 import { AlertMessageComponent } from './atoms/alert-message/alert-message.component';
 import { NestedTableComponent } from './nested-table/nested-table.component';
+import { CalenderComponent } from './atoms/calender/calender.component';
 
 @NgModule({
   declarations: [
@@ -145,6 +146,7 @@ import { NestedTableComponent } from './nested-table/nested-table.component';
     DashbordDropdwonComponent,
     AlertMessageComponent,
     NestedTableComponent,
+    CalenderComponent,
   ],
   imports: [
     ModalModule.forRoot(),
@@ -221,7 +223,8 @@ import { NestedTableComponent } from './nested-table/nested-table.component';
     SimplePopupComponent,
     DashboardComponent,
     AlertMessageComponent,
-    TruncatePipe
+    TruncatePipe,
+    CalenderComponent
   ],
   entryComponents: [
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,
@@ -231,7 +234,7 @@ import { NestedTableComponent } from './nested-table/nested-table.component';
     BaseLayoutComponent, CreationContentAreaComponent, ButtonComponent,
     ListingSidebarComponent, SearchbarComponent, ListingContentAreaComponent,
     TabsContentAreaComponent, SimplePopupComponent, AlertComponent, DashboardComponent,
-    AlertMessageComponent, TruncatePipe
+    AlertMessageComponent, TruncatePipe, CalenderComponent
   ],
   providers: [
     BsModalRef,

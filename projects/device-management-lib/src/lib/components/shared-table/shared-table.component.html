@@ -36,7 +36,7 @@
           </div>
 
           <!-- 3rd row -->
-          <div class="privilages-options" style="max-height: 50vh;overflow-y: auto;overflow-x: hidden;">
+          <div *ngIf="activeTab == 'Update'" class="privilages-options" style="max-height: 50vh;overflow-y: auto;overflow-x: hidden;">
             <div class="p-3"></div>
             <div class="row-vc mb-4 px-4" *ngFor="let one of expandedElement[activeTab]">
               <div class="px-4">
@@ -50,6 +50,22 @@
               </div>
             </div>
           </div>
+
+          <div *ngIf="activeTab == 'Software Details'" class="privilages-options" style="max-height: 50vh;overflow-y: auto;overflow-x: hidden;">
+            <div class="p-3"></div>
+            <div class="row-vc mb-4 px-4" *ngFor="let one of expandedElement[activeTab] || []">
+              <div class="px-4">
+                <img [src]='"assets/img/check-grey-icon.svg"'>
+              </div>
+              <div style="font-family: 'Roboto Bold'; font-size: 16px; font-weight: 500;margin-bottom: 0.5%;">
+                {{one.stepName }}
+                <div style="font-family: Roboto; font-size: 14px;margin-top: 1%;">
+                  {{ one.description }}
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </mat-cell>

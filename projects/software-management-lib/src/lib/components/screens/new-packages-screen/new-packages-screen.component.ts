@@ -39,20 +39,23 @@ export class NewPackagesScreenComponent implements OnInit {
     applyCampaign: false,
     fileUploadRequestUuid: null,
     jobType: 'SW_BUNDLE_PARSER',
-    version: 1,
+    version: '1',
     packageDataId: null,
     deviceType: '',
     activationDate: new Date(), // from form
-    title: 'test_' + new Date().getTime(), // from form
+    title: '', // from form
     description: '', // from form
     customerId: this.intercom.model && this.intercom.model['selectedCustomer'] && this.intercom.model['selectedCustomer'].customerId,
     blobPath: 'sw-manifests/',
     createdOn: new Date(),
     fileType: 'SW_BUNDLE_FILE',
     signingAgent: 'CLIENT_SIGNED',
-    targetType: '',
+    targetType: 'DEVICE',
     metaData: null,
-    deviceTypeId: 55//remove
+    hardwareType: null,
+    fileName: '',
+    deviceTypeId: 55, //remove
+    expiryOn: null
   }
 
   contentOptions = {
@@ -60,7 +63,7 @@ export class NewPackagesScreenComponent implements OnInit {
     cancleBtn: 'Cancel',
     tab: ['New Package'],
     onCreateClicked: this.startUploadFlow.bind(this),
-    onCancleClicked: () => { this.router.navigateByUrl('/screens/software-management/packages') },
+    onCancleClicked: this.goBack.bind(this),
   };
 
   componentSelected = 'software-component';
@@ -100,7 +103,9 @@ export class NewPackagesScreenComponent implements OnInit {
     this.intercom.setSelectedModule('software-mgmt');
 
   }
-
+  goBack() {
+    this.router.navigateByUrl('/screens/software-management/packages')
+  }
   onUploadClicked() {
 
     if (this.isUploading) {
@@ -110,7 +115,7 @@ export class NewPackagesScreenComponent implements OnInit {
     const inp = document.getElementById('file_input') as any;
     inp.value = "";
     inp.click();
-        console.log("on file upload click",inp)
+    console.log("on file upload click", inp)
 
     inp.onchange = (event) => {
       if (inp.files && event.target.value !== '') {
@@ -118,6 +123,7 @@ export class NewPackagesScreenComponent implements OnInit {
         const fileList = inp.files;
         this.file = fileList[0];
         if (this.file) {
+          this.uploadInfo.fileName = this.file.name.replace('.zip', '')
           const dialogRef = this.dialog.open(PopupComponent, {
             data: {
               title: 'Processing…',
@@ -144,12 +150,15 @@ export class NewPackagesScreenComponent implements OnInit {
               if (arg) {
                 this.dataSource.data = arg.map(x => {
                   this.uploadInfo.metaData = { 'device-type': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'] }
+                  this.uploadInfo.version = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'];
                   return {
                     'SOFTWARE MANIFEST FILE': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'],
                     'VERSION NUMBER': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'],
                     'COMPONENT COUNT': x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest?.length
                   };
+
                 });
+
                 console.log('args', arg, this.dataSource.data);
               }
 
@@ -180,6 +189,7 @@ export class NewPackagesScreenComponent implements OnInit {
       filename: this.file.name,
       signingAgent: this.uploadInfo.signingAgent
     };
+
     this.fileUploadResource.createFlUpldReqUsingPOST(uploadReq as any).subscribe((x: any) => {
       const url = x.fileStorageUrl + '?' + x.uploadSecurityData;
       const formData: FormData = new FormData();
@@ -247,24 +257,38 @@ export class NewPackagesScreenComponent implements OnInit {
   }
 
   searchPackage() {
+    if (!this.file) {
+      this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR);
+      return;
+    }
     this.packageService
-      .getPackageVersionBySearchCriteriaUsingGET(this.uploadInfo.deviceType, this.uploadInfo.contentType, this.uploadInfo.target)
+      .getPackageVersionBySearchParamUsingPOST(this.uploadInfo.contentType, this.uploadInfo.deviceType, this.uploadInfo.fileName.trim(), this.uploadInfo.hardwareType, this.uploadInfo.version, this.uploadInfo.title.trim())
       .subscribe((data: any) => {
         console.log('searchPackage data', data);
-        if (!data || !data.id) {
+        this.uploadInfo.packageDataId = data.packageDataId
+
+        if (!data && (!data.packageDataId || !data.packageVersionId)) {
           this.createPackage();
+        } else {
+          if (data.packageDataId)
+            this.updatePackage(data)
+          if (data.packageVersionId)
+            this.updatePackageVersion(data)
+          else
+            this.createPackageVersion(true)
         }
       });
   }
 
   createPackage() {
+
     const createPackagePayload = {
       contentType: this.uploadInfo.contentType,
       expiryOn: new Date(),
       metadata: this.uploadInfo.metaData,
       target: this.uploadInfo.target,
-      targetType: this.uploadInfo.targetType,
-      title: this.uploadInfo.title
+      targetType: 'DEVICE',
+      title: this.uploadInfo.title,
     };
 
     this.packageDataResourceService.createPackageDataUsingPOST(createPackagePayload as any).subscribe((data: any) => {
@@ -274,9 +298,9 @@ export class NewPackagesScreenComponent implements OnInit {
     });
   }
 
-  createPackageVersion() {
+  createPackageVersion(isUploadFile = false) {
     const payload = {
-      expiryOn: '2022-03-09T13:29:08.356Z',
+      expiryOn: this.uploadInfo.expiryOn,
       fileUrl: this.uploadInfo.fileUrl,
       metadata: this.uploadInfo.metaData,
       packageDataId: this.uploadInfo.packageDataId,
@@ -287,6 +311,8 @@ export class NewPackagesScreenComponent implements OnInit {
 
     this.packageService.createPackageVersionUsingPOST(payload as any).subscribe((data: any) => {
       console.log('package version', data);
+      if (isUploadFile)
+        this.uploadSoftwareFile()
     });
   }
 
@@ -300,8 +326,32 @@ export class NewPackagesScreenComponent implements OnInit {
     console.log("formdata event from child", this.formData)
     this.uploadInfo.title = this.formData.title
     this.uploadInfo.description = this.formData.description
-  }
+    this.uploadInfo.activationDate = this.formData.activationDate
 
+  }
+  updatePackage(data) {
+    const payload = {
+      id: this.uploadInfo.packageDataId,
+      metadata: this.uploadInfo.metaData,
+      title: this.uploadInfo.title
+    };
+
+    this.packageDataResourceService.updatePackageDataUsingPUT(payload as any).subscribe((data: any) => {
+      console.log('package update', data);
+    });
+  }
+  updatePackageVersion(data) {
+    const payload = {
+
+      description: this.uploadInfo.description,
+      metadata: this.uploadInfo.metaData,
+      packageVersionId: data.packageDataId,
+
+    }
+    this.packageService.updatePackageVersionUsingPUT(payload as any).subscribe((data: any) => {
+      console.log('package update', data);
+    });
+  }
 
 
 }

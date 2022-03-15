@@ -1,13 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { CommandExecutionResourceService, CommandResourceService, DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService, ManifestContentDTO, ManifestVersionResourceService, PackageDataResourceService, PackageVersionResourceService } from 'api-lib';
-import { IntercomService, Page, PaginationComponent } from 'common-lib';
-import { SearchService, WeatherService } from 'ng-azure-maps';
+import { DeviceControllerService, ManifestContentDTO, ManifestVersionResourceService, TblActionStatusHistoryResourceService } from 'api-lib';
+import { IntercomService, PaginationComponent } from 'common-lib';
 import * as JSONEditor from 'jsoneditor';
-import { ActivatedRoute, Router } from '@angular/router';
 import { SelectCommandPopupComponent } from '../../../components/select-command-popup/select-command-popup.component';
 import * as Atlas from 'azure-maps-control';
-import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
 import { UpdateResourceService } from 'api-lib';
 import { COMPONENT_STATE } from 'common-lib';
 import { MatTableDataSource } from '@angular/material/table';
@@ -152,6 +149,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     //this.selectSidebarItem(this.selectedDevice);
     this.activeSlide = this.tabs[0];
     this.Breadcrumb = this.tabs[0];
+    this.activeStatusSlide = '';
   }
 
   ngOnInit(): void {
@@ -272,9 +270,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   }
 
   afterTabSelected(tab: string) {
+    this.activeStatusSlide = null;
     this.activeSlide = tab;
     this.Breadcrumb = tab;
     if ('Device Properties' === this.activeSlide) {
+      this.activeStatusSlide = null;
       setTimeout(() => {
         this.initJSONEditor();
       }, 1000);
@@ -287,30 +287,26 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       this.updatemgmtService.getAllCampaignUsingGET(this.selectedDevice.deviceId).subscribe(
         (data) => {
           console.log('DATA: ', data);
-          const da = data.content.map(d => {
-            return {
-              'CAMPAIGN NAME AND ID': `${d.campaignTitle} ${d.campaignId}`,
-              'UPDATE STATUS': `${d.status}`,
-              TIMESTAMP: d.expiryOn,
-              Update: d.statusHistory.map((z: any) => {
-                return { stepName: z['update_status'], status: 'COMPLETED', statusOn: z['status_on'] };
-              }),
-              'Software Details': this.manifestResourceService.getAllContentVersionByManifestVersionIdUsingGET(1).subscribe(resp => {
-                let z: ManifestContentDTO | any;
-                z = resp.content;
-                console.log('s/w manifest details resp', z);
-                z.map((d: any) => {
-                  console.log('filename is ', d.fileName);
-                  return { stepName: d.fileName, status: 'COMPLETED', statusOn: d.fileName };
-                });
-              })
-            };
+          this.manifestResourceService.getAllContentVersionByManifestVersionIdUsingGET(1).subscribe(resp => {
+            let z: ManifestContentDTO | any;
+            z = resp.content;
+            const da = data.content.map(d => {
+              return {
+                'CAMPAIGN NAME AND ID': `${d.campaignTitle} ${d.campaignId}`,
+                'UPDATE STATUS': `${d.status}`,
+                TIMESTAMP: d.expiryOn,
+                Update: d.statusHistory.map((z: any) => {
+                  return { stepName: z['update_status'], status: 'COMPLETED', statusOn: z['status_on'] };
+                }),
+                'Software Details': z.map((d: any) => ({ stepName: d.fileName, status: 'COMPLETED', statusOn: d.fileName }))
+              };
+            });
+            console.log("DXS: ", da);
+            this.dataSoftwareContent = da;
+            this.dataSoftwareSource = da;
+            this.PER_PAGE = data.size;
+            this.PAGES = data.totalPages;
           });
-          console.log("DXS: ", da);
-          this.dataSoftwareContent = da;
-          this.dataSoftwareSource = da;
-          this.PER_PAGE = data.size;
-          this.PAGES = data.totalPages;
         },
         (err) => {
           this.dataSoftwareContent = [];
@@ -671,6 +667,5 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       this.map.layers.remove('symbol-layer');
     }
   }
-
 
 }

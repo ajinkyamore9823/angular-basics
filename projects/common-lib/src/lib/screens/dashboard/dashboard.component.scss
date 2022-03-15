@@ -13,10 +13,10 @@
 .dashbord-button{
     background-color:#F7A700; 
     text-align: center;
-    height: 41px;
-    width: 227px;
-    margin-left: 7%;
-    padding: 0;
+    // height: 41px;
+    width: 100%;
+    margin-right: 3em !important;
+    margin-left: 1em !important;
 }
 .dashbord-rows{
     background-color:rgba(41,61,74,0.46) ; margin-top: 2%; border-radius: 12px;
@@ -87,9 +87,10 @@
   color: #BBBDC0;
   font-size: 16px;
 }
-.circle-position{
-    padding-left: 21%;
-    margin-top: 2%;
+
+.circle-position {
+  padding-left: 21%;
+  margin-top: 2%;
 }
 
 .lable-text {

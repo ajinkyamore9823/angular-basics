@@ -3,7 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { AccountResourceService, AuthorityGroupDTO, CreateRoleDTO, RoleDTO, UserResourceService } from 'api-lib';
-import { ErrorHandlingService, IntercomService } from 'common-lib';
+import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib';
 import * as _ from 'lodash';
 import { RolesSelectionPopupComponent } from '../../components/roles-selection-popup/roles-selection-popup.component';
 
@@ -19,7 +19,7 @@ export class NewRoleScreenComponent implements OnInit {
   public newRoleError = false;
 
   roles: RoleDTO[] | any;
-
+  missedFields = [];
   public privilegesOptions: any = {};
   public rolesPrivilages: any = {};
 
@@ -48,8 +48,34 @@ export class NewRoleScreenComponent implements OnInit {
   cancleClicked() {
     this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
   }
+  validate() {
+    this.missedFields = [];
+    this.newRoleForm.markAllAsTouched();
+    if (this.getVal('roleInput').length === 0 || this.getVal('selectedRoleInput').length === 0 ) {
+      return false;
+    }
+    return true;
+  }
+
+  getVal(key) {
+    const v = this.newRoleForm.get(key).value || '';
+    console.log(key, v);
+    if (v.length === 0) { this.missedFields.push(key); }
+    return v;
+  }
+
+
+
 
   createRole() {
+    if (!this.validate()) {
+      console.log(this.newRoleForm.hasError);
+      this.intercom.showToaster('Please fill missing details', `Please fill information for ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
+      return;
+    }
+
+    this.intercom.showToaster('Please wait', `Creating new role !`, TOASTER_TYPES.LOADING, 20);
+
     let acceptedAuthorities = [];
     Object.values(this.privilegesOptions).forEach((privilegeGroup: any) => {
       const l = [];

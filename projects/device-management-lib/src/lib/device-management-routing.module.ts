@@ -5,7 +5,6 @@ import { HardwareComponentListComponent } from './screens/device-type/hardware-c
 import { WritebackCommandListComponent } from './screens/device-type/writeback-command-list/writeback-command-list.component';
 import { NewDeviceScreenComponent } from './screens/device-type/new-device-screen/new-device-screen.component';
 import { DeviceTypeScreenComponent } from './screens/device-type/device-type-screen/device-type-screen.component';
-import { VehicleListComponent } from './vehicle-list/vehicle-list.component';
 import { NewDeviceGroupScreenComponent } from './screens/device-group/new-device-group-screen/new-device-group-screen.component';
 import { ViewDeviceGroupComponent } from './screens/device-group/view-device-group/view-device-group.component';
 import { EditDeviceGroupScreenComponent } from './screens/device-group/edit-device-group-screen/edit-device-group-screen.component';
@@ -13,9 +12,8 @@ import { ViewDeviceMonitorScreenComponent } from './screens/device-monitoring/vi
 
 
 const routes = [
-  { path: 'vehicle-list', component: VehicleListComponent },
-  { path: 'new-device', component: NewDeviceScreenComponent, data: { breadcrumb: 'New Device' } },
-  { path: 'device-type', component: DeviceTypeScreenComponent, data: { breadcrumb: 'Device Type' } },
+  { path: 'new-device', component: NewDeviceScreenComponent },
+  { path: 'device-type', component: DeviceTypeScreenComponent },
   { path: 'new-device-group', component: NewDeviceGroupScreenComponent },
   { path: 'edit-device-group', component: EditDeviceGroupScreenComponent },
   { path: 'view-device-group', component: ViewDeviceGroupComponent },
@@ -23,7 +21,6 @@ const routes = [
   { path: 'hardware-component-list', component: HardwareComponentListComponent },
   { path: 'writeback-commands-list', component: WritebackCommandListComponent },
   { path: 'view-device-monitoring', component: ViewDeviceMonitorScreenComponent },
-  { path: '', redirectTo: 'vehicle-list', pathMatch: 'full' },
   { path: '**', redirectTo: '/screens/device-mgmt/device-type', pathMath: 'full' },
 ];
 
