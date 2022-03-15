@@ -941,3 +941,15 @@
     align-items: center;
     justify-content: center;
 }
+
+::ng-deep mat-row{
+  border-bottom: solid 1px #636465 !important;
+}
+
+::ng-deep .mat-tooltip {
+  border: 1px solid var(--yellow);
+  border-radius: 4px;
+  background-color: #16191C;
+  font-size: 14px;
+  font-family: 'Futura Medium';
+}

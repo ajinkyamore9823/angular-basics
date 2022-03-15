@@ -240,6 +240,7 @@ export class ViewDeviceGroupComponent implements OnInit {
 
   redirectToMonitor(item: any) {
     console.log('Deivce: ', item);
+    this.intercom.setPersist('selectedDevice',item);
     this.router.navigateByUrl(`/screens/device-mgmt/view-device-monitoring?deviceId=${item.deviceId}`);
   }
 

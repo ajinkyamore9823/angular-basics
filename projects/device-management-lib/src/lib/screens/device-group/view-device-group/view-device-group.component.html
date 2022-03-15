@@ -264,9 +264,12 @@
                     <div class="icons-container">
                       <div class="explore-device" style="z-index: 100;" (click)="redirectToMonitor(device)"><img
                           style="height: 25px;width: 25px;cursor:pointer" src="../../../assets/img/icon/logout.svg"
-                          title="Monitor Device"></div>
+                          #tooltip="matTooltip" matTooltip="Monitor Device" matTooltipPosition="right"
+                          matTooltipHideDelay="200"></div>
                       <div class="view-timestamp"><img style="height: 25px;width: 25px;"
-                          src="../../../assets/img/icon/clock.svg" title="{{device.updatedAt | date:'fullTime'}}"></div>
+                          src="../../../assets/img/icon/clock.svg" #tooltip="matTooltip"
+                          matTooltip="{{device.updatedAt | date:'fullTime'}}" matTooltipPosition="right"
+                          matTooltipHideDelay="200"></div>
                     </div>
                   </div>
                 </div>
@@ -525,9 +528,10 @@
                       <!-- Weight Column -->
                       <ng-container matColumnDef="action">
                         <mat-header-cell *matHeaderCellDef style="font-size: 18px;"> Action </mat-header-cell>
-                        <mat-cell *matCellDef="let element" style="cursor:pointer;"> <button
-                            (click)="executeCommand(element)" mat-raised-button color="primary">Execute
-                            Command</button>
+                        <mat-cell *matCellDef="let element" style="cursor:pointer;">
+
+                          <app-button (click)="executeCommand(element)">Execute
+                            Command</app-button>
                         </mat-cell>
                       </ng-container>
 

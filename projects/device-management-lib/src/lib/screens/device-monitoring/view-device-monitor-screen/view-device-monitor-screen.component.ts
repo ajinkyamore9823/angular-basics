@@ -148,7 +148,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   }
 
   refreshContent() {
-    this.selectSidebarItem(this.selectedDevice);
+    console.log("on refresh")
+    //this.selectSidebarItem(this.selectedDevice);
     this.activeSlide = this.tabs[0];
     this.Breadcrumb = this.tabs[0];
   }
@@ -166,7 +167,10 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
         ...this.listOptions,
         list: resp
       };
+
       if (!this.selectedDevice || Object.keys(this.selectedDevice).length == 0) {
+                      console.log("fail in loading",this.selectedDevice)
+
         this.selectSidebarItem(this.deviceMonitoringListData[0]);
         this.intercom.setPersist('selectedDevice', this.deviceMonitoringListData[0]);
         this.selectedDevice = this.deviceMonitoringListData[0];
@@ -175,6 +179,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     });
 
     if (this.selectedDevice.deviceId) {
+   console.log("success in loading",this.selectedDevice ,Object.keys(this.selectedDevice))
+
       this.fetchInfo(this.selectedDevice);
     }
 
@@ -193,8 +199,9 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
           }, 500);
         });
     } else {
-      this.selectedDevice = device;
-      this.intercom.setPersist('selectedDevice', device);
+      console.log("1>>>>>>>>>>>>>>",this.selectedDevice,device)
+      this.selectedDevice = device[0];
+      this.intercom.setPersist('selectedDevice', this.selectedDevice);
       this.fetchInfo(this.selectedDevice);
     }
   }
