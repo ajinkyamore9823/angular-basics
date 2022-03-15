@@ -2,7 +2,7 @@
 
   <div *ngFor="let item of navItems" class="nav-sidebar-icon-wrapper" [class.active]="mode == item.mode"
     [routerLink]="item.children ? [] : [item.link]" #tooltip="matTooltip" matTooltip="{{ item.tooltip }}"
-    matTooltipPosition="right" matTooltipHideDelay="200" (click)="item.onClick()">
+    matTooltipPosition="right" matTooltipHideDelay="100" (click)="item.onClick()">
 
     <div #menu
       style="position: absolute;width: max-content; left: 100px; background-color: #16191C;border: 0.5px solid #FFAD09;border-radius: 8px;z-index: 1000000;text-align: left;"

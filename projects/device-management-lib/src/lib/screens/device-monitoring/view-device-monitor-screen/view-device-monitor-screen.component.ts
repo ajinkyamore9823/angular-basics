@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { DeviceControllerService, ManifestContentDTO, ManifestVersionResourceService } from 'api-lib';
+import { DeviceControllerService, ManifestContentDTO, ManifestVersionResourceService, TblActionStatusHistoryResourceService } from 'api-lib';
 import { IntercomService, PaginationComponent } from 'common-lib';
 import * as JSONEditor from 'jsoneditor';
 import { SelectCommandPopupComponent } from '../../../components/select-command-popup/select-command-popup.component';
@@ -148,6 +148,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     this.selectSidebarItem(this.selectedDevice);
     this.activeSlide = this.tabs[0];
     this.Breadcrumb = this.tabs[0];
+    this.activeStatusSlide = '';
   }
 
   ngOnInit(): void {
@@ -262,9 +263,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   }
 
   afterTabSelected(tab: string) {
+    this.activeStatusSlide = null;
     this.activeSlide = tab;
     this.Breadcrumb = tab;
     if ('Device Properties' === this.activeSlide) {
+      this.activeStatusSlide = null;
       setTimeout(() => {
         this.initJSONEditor();
       }, 1000);
@@ -657,6 +660,5 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       this.map.layers.remove('symbol-layer');
     }
   }
-
 
 }

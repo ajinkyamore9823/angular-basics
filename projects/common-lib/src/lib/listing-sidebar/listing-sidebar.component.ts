@@ -1,4 +1,5 @@
-import { Component, Input, OnChanges, OnInit, SimpleChange, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { PaginationComponent } from '../pagination/pagination.component';
 
 @Component({
   selector: 'listing-sidebar',
@@ -21,7 +22,12 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   searchModel: string; // Search Value
   selectedItem = {};   // Selected Item
   content = []; // Rendred Content
+  paginatedContent = [];
 
+  // Pagination VARIABLES
+  CURR_PAGE = 1;
+  PER_PAGE = 20;
+  PAGES = 1;
 
   constructor() { }
 
@@ -32,12 +38,16 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     if (Object.keys(this.content[0]).length !== 0) {
       this.selectSidebarItem(this.content[0]);
     }
+    this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
+    this.PAGES = this.paginatedContent.length;
   }
 
   ngOnInit(): void {
     this.content = this.listOptions.list;
     this.sort(0);
     this.selectSidebarItem(this.content[0]);
+    this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
+    this.PAGES = this.paginatedContent.length;
   }
 
   sort(i) {
@@ -69,6 +79,12 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     } catch (error) {
 
     }
+  }
+
+  afterPageSelected(page) {
+    this.CURR_PAGE = page;
+    this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
+    this.PAGES = this.paginatedContent.length;
   }
 
   selectSidebarItem(item) {
