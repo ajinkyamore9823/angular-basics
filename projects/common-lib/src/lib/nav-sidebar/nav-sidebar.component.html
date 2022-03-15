@@ -31,7 +31,12 @@
     <div>
       <div *ngIf="mode == 'customer-mgmt'" class="active-snack-bar"></div>
       <div class="nav-sidebar-icon" [class.active]="mode == 'customer-mgmt'">
-        <img src="assets/img/Customer-Management.svg" />
+        <div *ngIf="mode == 'customer-mgmt'">
+          <img src="assets/img/Customer-Management.svg" />
+        </div>
+        <div *ngIf="mode != 'customer-mgmt'">
+          <img src="assets/img/Customer-Management-inactive.svg" />
+        </div>
       </div>
     </div>
   </div>
