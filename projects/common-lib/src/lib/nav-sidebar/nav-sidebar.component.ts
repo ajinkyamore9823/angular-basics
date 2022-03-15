@@ -18,13 +18,13 @@ export class NavSidebarComponent implements OnInit {
   private user: UserDTO | any;
   public isAdmin: boolean;
   public inActiveIcons = {
-    dashboard: 'assets/img/Dashboard Icon (1).svg',
+    dashboard: 'assets/img/Dashboard-Icon-inactive.svg',
     'user-mgmt': 'assets/img/user-mgmt-icon-inactive.svg',
     'role-mgmt': 'assets/img/role-mgmt-icon-inactive.svg',
     'device-mgmt': 'assets/img/device-mgmt-icon-inactive.svg',
     'software-mgmt': 'assets/img/software-mgmt-icon-inactive.svg',
     'campaign-mgmt': 'assets/img/campaign-mgmt-icon-inactive.svg',
-    'customer-mgmt': 'assets/img/Customer-Management.svg',
+    'customer-mgmt': 'assets/img/Customer-Icon-inactive.svg',
   };
 
   public activeIcons = {
