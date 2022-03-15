@@ -95,11 +95,11 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   afterSearch({ search, value }) {
     this.searchModel = search;
     if (this.searchModel === '') {
-      this.content = this.listOptions.list;
+      this.paginatedContent[this.CURR_PAGE - 1] = PaginationComponent.processPages(this.listOptions.list, this.PAGES, this.PER_PAGE)[this.CURR_PAGE - 1];
       this.sortOrder = true;
       this.sortAlphabateically(this.content, Object.keys(this.content[0])[this.sortIndex]);
     } else {
-      this.content = value;
+      this.paginatedContent[this.CURR_PAGE - 1] = value;
     }
   }
 }
