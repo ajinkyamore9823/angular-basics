@@ -270,9 +270,15 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   }
 
   afterTabSelected(tab: string) {
+    console.log("tab selected",tab)
     this.activeStatusSlide = null;
     this.activeSlide = tab;
     this.Breadcrumb = tab;
+    if(tab === "Status"){
+      setTimeout(() => {
+        this.loadMap();
+      }, 500);
+    }
     if ('Device Properties' === this.activeSlide) {
       this.activeStatusSlide = null;
       setTimeout(() => {
@@ -347,6 +353,9 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   onPrevClick() {
     this.commandSelected = false;
+    setTimeout(() => {
+      this.loadMap();
+    }, 500);
   }
 
   updateDeviceList({ search, value }) {
