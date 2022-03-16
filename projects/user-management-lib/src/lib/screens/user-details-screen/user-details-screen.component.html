@@ -13,7 +13,7 @@
             <div class="cell-lg" style="display: flex;align-items: center;">
               <div class="d-flex vcenter" style="position:relative;margin-left: 2em;">
 
-                <div class="user-fab fab-lg">AB</div>
+                <div class="user-fab fab-lg">{{ getProfileLetters(selectedUser?.firstName, selectedUser?.lastName) }}</div>
                 <div>
                   <label>User Name:</label>
 
@@ -35,7 +35,7 @@
 
                   <div>
                     <label>Customer:</label>
-                    <h4>{{selectedUser?.customers?.join(', ') | slice:0:50}}</h4>
+                    <h4>{{ selectedUser?.customers?.join(', ') }}</h4>
                   </div>
 
                 </div>

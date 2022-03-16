@@ -86,6 +86,19 @@ export class UserDetailsScreenComponent implements OnInit {
     });
   }
 
+  getCustomerProfileLetters(name = ' ') {
+    const result = name.split(' ');
+    if (result.length === 1) {
+      return this.getProfileLetters(name, name);
+    }
+    return this.getProfileLetters(result[0], result[result.length - 1]);
+  }
+
+  getProfileLetters(firstName = ' ', lastName = ' ') {
+    return (firstName[0] + lastName[0]).trim().toUpperCase();
+  }
+
+
   selectSidebarItem(user) {
     if (user.userId) {
       this.userService.getUserDetailsByIdUsingGET(user.userId).subscribe((userDetails: any) => {
