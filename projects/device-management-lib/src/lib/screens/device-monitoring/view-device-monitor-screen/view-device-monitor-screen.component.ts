@@ -145,11 +145,27 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   }
 
   refreshContent() {
-    console.log("on refresh")
-    //this.selectSidebarItem(this.selectedDevice);
-    this.activeSlide = this.tabs[0];
+   if(!this.activeSlide || this.activeSlide === '' || this.activeSlide === 'Status'){
+         console.log("on refresh",this.activeSlide);
+
+          this.activeSlide = this.tabs[0];
     this.Breadcrumb = this.tabs[0];
     this.activeStatusSlide = '';
+    }else if(this.activeSlide === 'Device Properties'){
+          console.log("on refresh",this.activeSlide);
+
+        setTimeout(() => {
+        this.initJSONEditor();
+      }, 1000);
+
+    }else if(this.activeSlide === 'Device Configuration'){
+          console.log("on refresh",this.activeSlide);
+
+
+    }else if(this.activeSlide === 'Configuration Tables'){
+    console.log("on refresh",this.activeSlide);
+
+    }
   }
 
   ngOnInit(): void {
@@ -270,9 +286,15 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   }
 
   afterTabSelected(tab: string) {
+    console.log("tab selected",tab)
     this.activeStatusSlide = null;
     this.activeSlide = tab;
     this.Breadcrumb = tab;
+    if(tab === "Status"){
+      setTimeout(() => {
+        this.loadMap();
+      }, 500);
+    }
     if ('Device Properties' === this.activeSlide) {
       this.activeStatusSlide = null;
       setTimeout(() => {
@@ -347,6 +369,9 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   onPrevClick() {
     this.commandSelected = false;
+    setTimeout(() => {
+      this.loadMap();
+    }, 500);
   }
 
   updateDeviceList({ search, value }) {
