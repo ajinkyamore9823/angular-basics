@@ -128,8 +128,11 @@ export class SoftwareComponentListComponent implements OnInit {
             applyCampaign: false,
             fileUploadRequestUuid: x.uuid,
             jobType: 'SW_BUNDLE_PARSER',
-            version: 1
+            version: 1,
+            deviceType: this.selectedDevice.deviceType
           };
+          console.log('Device type id ', this.selectedDevice);
+
           this.fileUploadResource.createBackendJobEntryUsingPOST(payload as any, this.device.deviceTypeId).subscribe((d => {
             uploadingPopup.close();
             const successPopup = this.dialog.open(PopupComponent, {
@@ -156,7 +159,7 @@ export class SoftwareComponentListComponent implements OnInit {
           });
           console.log('Error: ', error);
         }
-      );
+      );  
     });
   }
 

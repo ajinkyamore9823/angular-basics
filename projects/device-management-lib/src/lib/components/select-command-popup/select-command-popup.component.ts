@@ -42,7 +42,7 @@ export class SelectCommandPopupComponent implements OnInit {
     console.log('selected Device is ', selectedDevice);
     let param = {
       "commandParam": this.commandParams, 
-      "cutomerId": this.command.customerId,
+      "customerId": this.command.customerId,
       "deviceTypeId": this.command.deviceTypeId
     }
     let deviceId = 0;
