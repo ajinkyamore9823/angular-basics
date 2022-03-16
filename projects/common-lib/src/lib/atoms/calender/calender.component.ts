@@ -23,6 +23,7 @@ export class CalenderComponent implements OnInit {
   @Input() description;
   @Output() afterDateSelected: EventEmitter<any> = new EventEmitter<any>();
   currentDay: any = null;
+  @Input() viewOnly = false;
 
 
   firstDayOfMonth = () => Number(moment(this.dateObject).startOf('month').format('d'));
