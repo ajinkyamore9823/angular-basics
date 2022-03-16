@@ -145,11 +145,27 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   }
 
   refreshContent() {
-    console.log("on refresh")
-    //this.selectSidebarItem(this.selectedDevice);
-    this.activeSlide = this.tabs[0];
+   if(!this.activeSlide || this.activeSlide === '' || this.activeSlide === 'Status'){
+         console.log("on refresh",this.activeSlide);
+
+          this.activeSlide = this.tabs[0];
     this.Breadcrumb = this.tabs[0];
     this.activeStatusSlide = '';
+    }else if(this.activeSlide === 'Device Properties'){
+          console.log("on refresh",this.activeSlide);
+
+        setTimeout(() => {
+        this.initJSONEditor();
+      }, 1000);
+
+    }else if(this.activeSlide === 'Device Configuration'){
+          console.log("on refresh",this.activeSlide);
+
+
+    }else if(this.activeSlide === 'Configuration Tables'){
+    console.log("on refresh",this.activeSlide);
+
+    }
   }
 
   ngOnInit(): void {

@@ -77,7 +77,7 @@
     "cust-device-type"
     "dg-graph-details";
   grid-area: device-group-upper-card;
-  background-color: #202b37;
+  background-color: rgba(41,61,74,0.46);
   border-radius: 5px;
 }
 
@@ -305,7 +305,7 @@
     "search-bar-container"
     "device-list-map-container";
   grid-area: device-group-lower-card;
-  background-color: #202b37;
+  background-color: rgba(41,61,74,0.46);
   border-radius: 5px;
   max-height: 90%;
   margin: 1em 0;
