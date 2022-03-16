@@ -104,7 +104,7 @@ export class NavSidebarComponent implements OnInit {
 
   ngOnInit(): void {
     document.addEventListener('click', (e) => {
-      e.preventDefault();
+      // e.preventDefault();
       if (this.menuElement && this.menuElement.nativeElement.contains(e.target)) {
         this.showMenu = false;
       } else {
