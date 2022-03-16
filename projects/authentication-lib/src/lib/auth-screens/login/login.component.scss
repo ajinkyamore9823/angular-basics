@@ -10,7 +10,7 @@
 .login {
     display: flex;
     flex-direction: column;
-    color: var(--white);
+    color: #DADDE0;
     border-radius: 5px;
     background-color: var(--bg-dark);
     padding: 20px;
@@ -21,7 +21,7 @@
     display: flex;
  
     div{
-        margin-left: 1em;
+        // margin-left: 1em;
         display: flex;
         flex-direction: column;
 
@@ -59,7 +59,7 @@
     height: 16px;
     width: 206px;
     color: #FFFFFF;
-    font-family: Roboto;
+    font-family: 'Roboto';
     font-size: 14px;
     letter-spacing: 0;
     line-height: 16px;
@@ -205,7 +205,7 @@ span#loader-signin {
 .login-error-msg {
 height: 14px;
 color: #DE350B;
-font-family: Roboto;
+font-family: 'Roboto';
 font-size: 12px;
 letter-spacing: 0;
 line-height: 14px;
@@ -216,7 +216,7 @@ padding-left: 5px;
     .login {
         display: flex;
         flex-direction: column;
-        color: var(--white);
+        color: #DADDE0;
         border-radius: 5px;
         background-color: var(--bg-dark);
         padding: 20px;
@@ -239,7 +239,7 @@ padding-left: 5px;
         display: flex;
      
         div{
-            margin-left: 1em;
+            // margin-left: 1em;
             display: flex;
             flex-direction: column;
     
@@ -264,7 +264,7 @@ padding-left: 5px;
         height: 16px;
         width: 206px;
         color: #FFFFFF;
-        font-family: Roboto;
+        font-family: 'Roboto';
         font-size: 14px;
         letter-spacing: 0;
         line-height: 16px;        
