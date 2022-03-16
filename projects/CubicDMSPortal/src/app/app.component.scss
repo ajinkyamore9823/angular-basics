@@ -3,3 +3,9 @@
     font-family: var(--font-family-default);
     height: 100%;
 }
+
+@media screen and (width: 1232px), screen and (height: 308px) {
+    .custom-wrapper {
+      width: 1327px !important;
+    }
+  }

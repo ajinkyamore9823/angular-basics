@@ -13,9 +13,10 @@
 .dashbord-button{
     background-color:#F7A700; 
     text-align: center;
-    // height: 41px;
+    height: 41px;
+    // width: 227px;
     width: 100%;
-    margin-right: 3em !important;
+    // margin-right: 3em !important;
     margin-left: 1em !important;
 }
 .dashbord-rows{
@@ -111,4 +112,7 @@
 .circle-total-campaigns {
   margin-top: 1%;
   padding-left: 5%;
+}
+.button-container{
+  margin-right: 1em !important;
 }
