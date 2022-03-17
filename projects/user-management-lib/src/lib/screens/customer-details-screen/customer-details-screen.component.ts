@@ -17,7 +17,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
     sortKeys: ['name'],
     sortLabels: ['Customer Name'],
     list: [{}],
-    onSelectItem: this.onSelectItem.bind(this)
+    onSelectItem: this.onSelectItem.bind(this),
+    paginationEnabled: true
   };
 
   mainContentOptions = {

@@ -43,7 +43,11 @@ export class NewUserScreenComponent implements OnInit {
   validate() {
     this.missedFields = [];
     this.newUserForm.markAllAsTouched();
-    if (this.getVal('firstName').length === 0 || this.getVal('lastName').length === 0 || this.getVal('email').length === 0 || this.getVal('selectedCustomers').length === 0 || this.getVal('userRoles').length === 0) {
+    if (this.getVal('firstName').length === 0 ||
+        this.getVal('lastName').length === 0 ||
+        this.getVal('email').length === 0 ||
+        this.getVal('selectedCustomers').length === 0 ||
+        this.getVal('userRoles').length === 0) {
       return false;
     }
     return true;

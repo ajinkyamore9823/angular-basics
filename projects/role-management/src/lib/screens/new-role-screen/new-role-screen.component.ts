@@ -51,7 +51,7 @@ export class NewRoleScreenComponent implements OnInit {
   validate() {
     this.missedFields = [];
     this.newRoleForm.markAllAsTouched();
-    if (this.getVal('roleInput').length === 0 || this.getVal('selectedRoleInput').length === 0 ) {
+    if (this.getVal('roleInput').length === 0 ) {
       return false;
     }
     return true;
@@ -97,6 +97,7 @@ export class NewRoleScreenComponent implements OnInit {
       this.accountService.createNewRoleUsingPOST(newRole).subscribe(
         (resp) => {
           this.intercom.setPersist('selectedRole', resp);
+          this.intercom.showToaster('Success', `Role created successfully !`, TOASTER_TYPES.SUCCESS);
           this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
           return resp;
         },

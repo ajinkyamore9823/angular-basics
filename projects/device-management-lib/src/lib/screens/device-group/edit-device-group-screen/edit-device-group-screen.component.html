@@ -56,7 +56,7 @@
 
         <div>
           <div style="font-size: 12px;">Device Type</div>
-          <app-dropdown style="width: 240px;" [value]="deviceTypeId" [label]="deviceTypeId" [options]="deviceTypeOptions" [disabled]='true'
+          <app-dropdown style="width: 240px;" [value]="deviceType.deviceType" [label]="deviceType.deviceType" [options]="deviceTypeOptions" [disabled]='true'
             (afterSelected)="afterSelectingDeviceType($event)"></app-dropdown>
         </div>
 

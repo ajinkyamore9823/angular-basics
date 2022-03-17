@@ -42,7 +42,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     sortKeys: ['title', 'serialNo'],
     sortLabels: ['Device Name', 'Serial Number'],
     list: [{}],
-    onSelectItem: this.selectSidebarItem.bind(this)
+    onSelectItem: this.selectSidebarItem.bind(this),
+    paginationEnabled: true
   };
 
   mainContentOptions = {

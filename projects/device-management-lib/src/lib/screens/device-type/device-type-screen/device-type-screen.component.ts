@@ -21,7 +21,8 @@ export class DeviceTypeScreenComponent implements OnInit {
     sortKeys: ['deviceTypeName', 'deviceTypeId'],
     sortLabels: ['Device Type Name', 'Device Type Id'],
     list: [{}],
-    onSelectItem: this.onSelectItem.bind(this)
+    onSelectItem: this.onSelectItem.bind(this),
+    paginationEnabled: false
   };
 
   mainContentOptions = {

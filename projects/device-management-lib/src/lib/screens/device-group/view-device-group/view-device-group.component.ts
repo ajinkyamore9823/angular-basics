@@ -22,62 +22,6 @@ declare let FullscreenControl;
 })
 export class ViewDeviceGroupComponent implements OnInit {
 
-  // constructor(
-  //   private intercom: IntercomService,
-  //   private deviceGroupController: DeviceGroupControllerService
-  // ) {
-  //   super();
-  //   this.createNewBtnRouterLink = '/screens/device-mgmt/new-device-group';
-  //   this.createNewBtnText = 'New Device Group';
-  //   this.genListHeaders = ['Device Group Name', 'Device Count'];
-  //   this.dataDisplayKeys = ['deviceGroupName', 'deviceCount'];
-  //   this.filterDataKeys = ['deviceGroupName', 'deviceCount'];
-  // }
-
-  // ngOnInit(): void {
-  //   this.deviceGroupController.getDeviceGroupsUsingGET().subscribe((resp) => {
-  //     console.log('device groups', resp.content);
-  //     this.deviceTypeListData = resp.content;
-  //     if (this.deviceTypeListData.length > 0) {
-  //       // this.deviceTypeListData.forEach(d => {
-  //       //   this.deviceTypeList.push({
-  //       //     deviceGroupName: d.groupName,
-  //       //     deviceCount: d.deviceCount,
-  //       //     deviceGroupId: d.deviceGroupId,
-  //       //     data: d
-  //       //   });
-  //       // });
-  //       // this.allContents = this.sortAlphabateically(this.deviceTypeList, 'deviceGroupName');
-  //       // this.selectSidebarItem(this.allContents[0]);
-  //       // this.selectedSessionIndex = this.allContents[0];
-  //       // let selectedDevice;
-  //       this.intercom.getISub('selectedDeviceGroup').subscribe((d) => {
-  //         console.log('>>>>>>>>>>>>>>>>', d);
-  //         selectedDevice = d;
-  //       });
-  //       if (!selectedDevice) {
-  //         selectedDevice = this.allContents[0];
-  //       }
-  //       this.selectSidebarItem(selectedDevice);
-  //     } else {
-  //       this.selectSidebarItem({});
-  //     }
-  //   });
-  // }
-
-  // // method overridding
-  // selectSidebarItem(device) {
-  //   if (device.deviceGroupId) {
-  //     this.deviceGroupController.getDeviceGroupByIdUsingGET(device.deviceGroupId)
-  //       .subscribe((resp) => {
-  //         this.intercom.publish('selectedDeviceGroup', resp);
-  //       });
-  //   } else {
-  //     this.intercom.publish('selectedDeviceGroup', device);
-  //   }
-  // }
-
-
   constructor(
     private dialog: MatDialog,
     private deviceTypeController: DeviceTypeControllerService,
@@ -102,7 +46,8 @@ export class ViewDeviceGroupComponent implements OnInit {
     sortKeys: ['groupName', 'deviceCount'],
     sortLabels: ['Device Group Name', 'Device Group Count'],
     list: [{}],
-    onSelectItem: this.onSelectItem.bind(this)
+    onSelectItem: this.onSelectItem.bind(this),
+    paginationEnabled: true
   };
 
   mainContentOptions = {
