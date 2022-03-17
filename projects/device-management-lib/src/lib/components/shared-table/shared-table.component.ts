@@ -1,5 +1,5 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
-import { Component, Input, OnInit, ViewChildren } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChildren } from '@angular/core';
 
 @Component({
   selector: 'lib-shared-table',
@@ -36,6 +36,7 @@ export class SharedTableComponent implements OnInit {
 
   @Input() tabs = ['Update', 'Configuration tables'];
   @Input() activeTab = 'Update';
+  @Output() rowClicked = new EventEmitter<any>();
 
   constructor() {}
 
@@ -51,7 +52,8 @@ export class SharedTableComponent implements OnInit {
     ]
   };
 
-  toggleRow(element: any) {
+  toggleRow(element: any, index) {
+    this.rowClicked.emit({element, index});
     this.expandedElement = this.expandedElement === element ? null : element;
   }
 

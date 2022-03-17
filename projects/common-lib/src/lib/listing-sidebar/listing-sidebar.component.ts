@@ -38,7 +38,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
       this.selectSidebarItem(this.content[0]);
     }
     this.selectSidebarItem(this.content[0]);
-    if (this.listOptions.paginationEnabled){
+    if (this.listOptions.paginationEnabled) {
       this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
       this.PAGES = this.paginatedContent.length;
       this.selectSidebarItem(this.paginatedContent[0][0]);
@@ -50,7 +50,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     this.content = this.listOptions.list;
     this.selectSidebarItem(this.content[0]);
     this.sort(0);
-    if (this.listOptions.paginationEnabled){
+    if (this.listOptions.paginationEnabled) {
       this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
       this.PAGES = this.paginatedContent.length;
       this.selectSidebarItem(this.paginatedContent[0][0]);
@@ -62,19 +62,21 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
       this.sortOrder = !this.sortOrder;
     }
     this.sortIndex = i;
-    if (this.listOptions.paginationEnabled){
-      this.sortAlphabateically(this.paginatedContent[this.CURR_PAGE - 1], this.listOptions.sortKeys[this.sortIndex], this.sortOrder);
+    if (this.listOptions.paginationEnabled) {
+      this.sortAlphabateically(this.content, this.listOptions.sortKeys[this.sortIndex], this.sortOrder);
+      this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
     } else {
       this.sortAlphabateically(this.content, this.listOptions.sortKeys[this.sortIndex], this.sortOrder);
     }
   }
 
   sortAlphabateically(data, key, sortOrder = true) {
+    this.CURR_PAGE = 1;
     try {
       this.sortKey = key;
       if (sortOrder) {
         return data.sort((a, b) => {
-          if (parseInt(a[key], 0)){
+          if (parseInt(a[key], 0)) {
             if (a[key] && b[key]) {
               if (parseInt(a[key], 0) < parseInt(b[key], 0)) { return -1; }
               if (parseInt(a[key], 0) > parseInt(b[key], 0)) { return 1; }
@@ -88,7 +90,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
         });
       } else {
         return data.sort((a, b) => {
-          if (parseInt(a[key], 0)){
+          if (parseInt(a[key], 0)) {
             if (a[key] && b[key]) {
               if (parseInt(a[key], 0) > parseInt(b[key], 0)) { return -1; }
               if (parseInt(a[key], 0) < parseInt(b[key], 0)) { return 1; }
@@ -119,15 +121,16 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
 
   afterSearch({ search, value }) {
     this.searchModel = search;
-    if (this.listOptions.paginationEnabled){
+    if (this.listOptions.paginationEnabled) {
+      this.sortOrder = true;
       if (this.searchModel === '') {
-        this.paginatedContent = PaginationComponent.processPages(this.listOptions.list, this.PAGES, this.PER_PAGE);
+        this.sortAlphabateically(this.content, Object.keys(this.content[0])[this.sortIndex]);
+        this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
       } else {
+        this.sortAlphabateically(value, Object.keys(value[0])[this.sortIndex]);
         this.paginatedContent = PaginationComponent.processPages(value, this.PAGES, this.PER_PAGE);
       }
-      this.sortOrder = true;
       this.PAGES = this.paginatedContent.length;
-      this.sortAlphabateically(this.paginatedContent[this.CURR_PAGE - 1], Object.keys(this.content[0])[this.sortIndex]);
     } else {
       if (this.searchModel === '') {
         this.content = this.listOptions.list;
