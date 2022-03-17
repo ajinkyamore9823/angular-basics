@@ -89,11 +89,11 @@
           <div class="col-md-9">
             <p class="f-18-FB card-heading">Total Campaigns</p>
           </div>
-          <div class="col" style="border:solid 1px #6D6E70; display: flex; justify-content: center;position: relative;">
+          <div class="col" style="border-radius: 4px;align-items: center; padding: 5px; border:solid 1px #6D6E70; display: flex; justify-content: center;position: relative;">
             <div (click)="showCalender()"
-              style="display: flex; justify-content: center; color: #FFFFFF; font-family: 'Futura Medium'; font-size: 14px; letter-spacing: 0; line-height: 19px;">
-              Year {{ selectedDate.format('YYYY') }} &nbsp;
-              <span><img src="/assets/img/icon/dash_calendar.svg"></span>
+              style="display: flex; justify-content: center; cursor: pointer; align-items: center; justify-content: center; text-align: center; color: #FFFFFF; font-family: 'Futura Medium'; font-size: 14px; letter-spacing: 0; line-height: 19px;">
+              <span> Year {{ selectedDate.format('YYYY') }} </span>
+              <span class="mx-1"><img src="/assets/img/icon/dash_calendar.svg"></span>
             </div>
             <calender [(show)]="showC" (afterDateSelected)="afterDateSelected($event)" [viewOnly]='true'
               style="display: block; position: absolute; right: 0em; top: 3em;z-index: 10000;"></calender>
