@@ -92,6 +92,8 @@ export class EditUserScreenComponent implements OnInit {
     });
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed', result);
+            this.intercom.setPersist('selectedRoleId',result.roleId)
+
       this.updateUserForm.patchValue({
         roles: [result.name]
       });

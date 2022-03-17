@@ -137,6 +137,7 @@ export class NewUserScreenComponent implements OnInit {
     const dialogRef = this.dialog.open(RolesSelectionPopupComponent, { data: { roles: this.roles } });
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed', result);
+      this.intercom.setPersist('selectedRoleId',result.roleId)
       this.newUserForm.patchValue({
         userRoles: result.name
       });
@@ -147,9 +148,12 @@ export class NewUserScreenComponent implements OnInit {
   onCustomerClicked() {
     const dialogRef = this.dialog.open(CustomerSelectionPopupComponent, {});
     dialogRef.afterClosed().subscribe(result => {
+
       console.log('The dialog was closed', result);
+      // this.intercom.setPersist('customersVal',result);
       this.selectedCustomers = result;
       this.newUserForm.patchValue({ selectedCustomers: result.map(r => r.name).join(', ') });
+
     });
   }
 
