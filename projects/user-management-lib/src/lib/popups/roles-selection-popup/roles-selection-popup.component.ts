@@ -23,14 +23,25 @@ export class RolesSelectionPopupComponent implements OnInit {
 
     this.roles = data.roles;
     this.show = data.show || false;
-    this.intercom.getISub('selectedUser').subscribe(user => {
-      console.log("selected user", user)
-      this.radioOptions = this.roles.find((r) => r.name === user.roles[0])
-    })
+ 
+    if(this.intercom.getPersist('selectedUser') != undefined){
+      console.log("on edit user",this.intercom.getPersist('selectedUser'))
+       let user = this.intercom.getPersist('selectedUser')
+       this.radioOptions = this.roles.find((r) => r.name === user.roles[0])
+
+    }
+     if(this.intercom.getPersist('selectedRoleId') != undefined){
+      this.radioOptions = this.roles.find((r) => r.roleId === this.intercom.getPersist('selectedRoleId'))
+             console.log("selected user", this.radioOptions,this.intercom.getPersist('selectedRoleId'))
+
+    }
+
+
   }
 
   ngOnInit(): void {
     this.selectedRoles = [];
+
   }
 
   onCancleClicked() {
