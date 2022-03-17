@@ -1,110 +1,108 @@
 .calendar-wrapper {
-    border: 1px solid #FFA400;
-    border-radius: 8px;
-    background-color: #1C2E39;
-    width: 300px;
-    box-shadow: 0 35px 40px 0 rgba(255, 164, 0, 0.07);
-  
-    .calendar-inner-wrapper {
-      padding: 1em;
-    }
-  
-    .calendar-bottom-wrapper {
-      padding: 1em;
-      padding-top: 0;
-      border-top: 1px solid #FFF;
-    }
-  
+  border: 1px solid #FFA400;
+  border-radius: 8px;
+  background-color: #1C2E39;
+  width: 400px;
+  box-shadow: 0 35px 40px 0 rgba(255, 164, 0, 0.07);
+
+  .calendar-inner-wrapper {
+    padding: 2em;
   }
-  
-  .calender-row {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
+
+  .calendar-bottom-wrapper {
+    padding: 2em;
+    border-top: 1px solid #FFF;
   }
-  
-  .calender-title {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    font-family: 'Futura Bold';
-    justify-content: space-between;
-    margin: 0 0 .5em 0;
+
+}
+
+.calender-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.calender-title {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  font-family: 'Futura Bold';
+  justify-content: space-between;
+  margin: 0 0 .5em 0;
+}
+
+.calendar-day {
+  flex: 1;
+
+  &.empty {
+    background-color: rgba($color: #F00, $alpha: 0.5);
   }
-  
-  .calendar-day {
-    flex: 1;
-  
-    &.empty {
-      background-color: rgba($color: #F00, $alpha: 0.5);
-    }
-  }
-  
-  .d {
-    display: flex;
-    color: #FFFFFF;
-    font-size: 15px;
-    font-weight: bold;
-    letter-spacing: 0.59px;
-    line-height: 24px;
-    text-align: center;
-    margin: 0 .5em;
-  }
-  
-  .calender-btn {
-    border-radius: 4px;
-    margin: 0 5px;
-    height: 24px;
-    width: 24px;
-    color: #7b7b7b;
-    border: 1px solid #7B7B7B;
-    border-radius: 8px;
-    background-color: transparent;
-    cursor: pointer;
-  }
-  
-  .calender-week-cell {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 40px;
-    width: 100%;
-    color: #009AFF;
-    font-size: 15.65px;
+}
+
+.d {
+  display: flex;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 0.59px;
+  line-height: 24px;
+  text-align: center;
+  margin: 0 .5em;
+}
+
+.calender-btn {
+  border-radius: 4px;
+  margin: 0 5px;
+  height: 24px;
+  width: 24px;
+  color: #7b7b7b;
+  border: 1px solid #7B7B7B;
+  border-radius: 8px;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.calender-week-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  width: 100%;
+  color: #009AFF;
+  font-size: 15.65px;
+  letter-spacing: 0;
+  line-height: 19.01px;
+  text-align: center;
+
+}
+
+.calender-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  width: 100%;
+  color: #BBBDC0;
+  cursor: pointer;
+
+  &.disabled {
+    color: #6D6E70;
+    font-size: 14.54px;
     letter-spacing: 0;
-    line-height: 19.01px;
+    line-height: 17px;
     text-align: center;
-  
+
   }
-  
-  .calender-cell {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 40px;
-    width: 100%;
-    color: #BBBDC0;
-    cursor: pointer;
-  
-    &.disabled {
-      color: #6D6E70;
-      font-size: 14.54px;
-      letter-spacing: 0;
-      line-height: 17px;
-      text-align: center;
-  
-    }
-  
-    &.active {
-      border-radius: 4px;
-      background-color: #2695DF;
-    }
-  
-    &:hover {
-      border-radius: 4px;
-      background-color: #2695DF99;
-    }
-  
+
+  &.active {
+    border-radius: 4px;
+    background-color: #2695DF;
   }
-  
+
+  &:hover {
+    border-radius: 4px;
+    background-color: #2695DF99;
+  }
+
+}

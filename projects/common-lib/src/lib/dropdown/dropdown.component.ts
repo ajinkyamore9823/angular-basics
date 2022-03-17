@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ViewChildren } from '@angular/core';
 
 @Component({
   selector: 'app-dropdown',
@@ -6,6 +6,7 @@ import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output } from '@
   styleUrls: ['./dropdown.component.scss']
 })
 export class DropdownComponent implements OnInit {
+  @ViewChild('menuWrapper') menuWrapper;
   @Input() public label: string;
   @Input() public value: string;
   @Input() public options: string[] | object[];
@@ -17,12 +18,16 @@ export class DropdownComponent implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
-    console.log(this.value);
     if (this.value) {
       this.label = this.value;
     } else {
       this.label = 'Select';
     }
+    console.log(
+      "Menu",
+      this.menuWrapper.nativeElement,
+      this.menuWrapper.nativeElement.width
+    );
   }
 
   public onClick(label) {
