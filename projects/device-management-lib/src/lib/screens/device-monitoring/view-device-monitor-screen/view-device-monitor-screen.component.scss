@@ -198,3 +198,11 @@ button>span {
   border: 1px solid var(--yellow);
   border-radius: 8px;
 }
+
+@media screen and (min-width: 1920px)
+              and (min-height: 836px) {
+   .list-container{
+     max-height: 820px !important;
+   }
+}
+

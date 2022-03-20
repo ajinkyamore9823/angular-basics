@@ -328,7 +328,7 @@ export class ViewDeviceGroupComponent implements OnInit {
             name: 'Not Faulty',
             value: this.graphSummary.notFaulty
           }, {
-            name: 'Faulty',
+            name: 'Fault',
             value: this.graphSummary.faulty
           });
         } else {
@@ -338,7 +338,7 @@ export class ViewDeviceGroupComponent implements OnInit {
             name: 'Not Faulty',
             value: this.graphSummary.notFaulty
           }, {
-            name: 'Faulty',
+            name: 'Fault',
             value: this.graphSummary.faulty
           });
         }
@@ -495,7 +495,7 @@ export class ViewDeviceGroupComponent implements OnInit {
         // if(f>no>nc>healty)
         if (device.faultStatus != 'No Fault') {
           iconName = 'orange-vehicle-icon';
-          status = 'Faulty';
+          status = 'Fault';
         } else if (device.operationalStatus != 'In Operation') {
           iconName = 'red-vehicle-icon';
           status = 'Not In Operation';
