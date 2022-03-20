@@ -1,5 +1,6 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { PaginationComponent } from '../pagination/pagination.component';
+import { IntercomService } from '../services/intercom.service';
 
 @Component({
   selector: 'listing-sidebar',
@@ -7,6 +8,8 @@ import { PaginationComponent } from '../pagination/pagination.component';
   styleUrls: ['./listing-sidebar.component.scss']
 })
 export class ListingSidebarComponent implements OnInit, OnChanges {
+
+  constructor(private intercom: IntercomService) { }
   @Input() listOptions = {
     sortKeys: [],
     sortLabels: [],
@@ -18,47 +21,65 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   // Sorting Variables
   sortKey = null;
   sortIndex = 0;
-  sortOrder = false; // false = 'desc' & true = 'asc'
+  sortOrder = true; // false = 'desc' & true = 'asc'
 
-  searchModel: string; // Search Value
-  selectedItem = {};   // Selected Item
-  content = []; // Rendred Content
+  searchModel: string;  // Search Value
+  selectedItem = {};    // Selected Item
+  content = [];         // Rendred Content
   paginatedContent = [];
 
   // Pagination VARIABLES
   CURR_PAGE = 1;
   PER_PAGE = 20;
   PAGES = 1;
+  selectedModule;
 
-  constructor() { }
+  sItem = {
+    'user-mgmt': 'selectedUser',
+    'role-mgmt': 'selectedRole',
+    'customer-mgmt': 'selectedCustomer',
+    // 'role-mgmt': 'selectedRole',
+    // 'role-mgmt': 'selectedRole'
+  };
 
   ngOnChanges(changes: SimpleChanges) {
     this.content = changes.listOptions.currentValue.list;
-    if (Object.keys(this.content[0]).length !== 0) {
-      this.selectSidebarItem(this.content[0]);
-    }
-    this.selectSidebarItem(this.content[0]);
+    // const sel = this.intercom.getPersist(this.sItem[this.selectedModule]);
+    // console.log("Sel: ", sel);
     if (this.listOptions.paginationEnabled) {
+      this.sort(0, false);
       this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
       this.PAGES = this.paginatedContent.length;
-      this.selectSidebarItem(this.paginatedContent[0][0]);
+      if (Object.keys(this.paginatedContent[0][0]).length > 0) {
+        this.selectSidebarItem(this.paginatedContent[0][0]);
+      }
+    } else {
+      this.sort(0, false);
+      if (Object.keys(this.content[0]).length > 0) {
+        this.selectSidebarItem(this.content[0]);
+      }
     }
-    this.sort(0);
   }
 
   ngOnInit(): void {
     this.content = this.listOptions.list;
-    this.selectSidebarItem(this.content[0]);
-    this.sort(0);
-    if (this.listOptions.paginationEnabled) {
-      this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
-      this.PAGES = this.paginatedContent.length;
-      this.selectSidebarItem(this.paginatedContent[0][0]);
-    }
+    this.sortIndex = 0;
+    this.sortOrder = true;
+    this.intercom.getISub('selectedModule').subscribe(data => {
+      this.selectedModule = data; ;
+    });
+    // this.sort(0);
+    // console.log("First: ", this.content[0]);
+    // this.selectSidebarItem(this.content[0]);
+    // if (this.listOptions.paginationEnabled) {
+    //   this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
+    //   this.PAGES = this.paginatedContent.length;
+    //   this.selectSidebarItem(this.paginatedContent[0][0]);
+    // }
   }
 
-  sort(i) {
-    if (this.sortIndex === i) {
+  sort(i , stric = true) {
+    if (this.sortIndex === i && stric) {
       this.sortOrder = !this.sortOrder;
     }
     this.sortIndex = i;

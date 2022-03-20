@@ -78,7 +78,7 @@ export class EditRoleScreenComponent implements OnInit {
       this.accountService.updateRoleUsingPUT(newRole).subscribe(
         (resp) => {
           this.intercom.showToaster('Role updated', 'Role has been updated', TOASTER_TYPES.SUCCESS);
-          this.intercom.setPersist('selectedRole', resp)
+          this.intercom.setPersist('selectedRole', resp);
           this.intercom.showToaster('Success', 'Role updated successfully !', TOASTER_TYPES.SUCCESS);
           this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
           console.log('Edited: ', resp);
@@ -108,10 +108,11 @@ export class EditRoleScreenComponent implements OnInit {
 
     // assigning default all master role privileages
     this.accountService.getAuthorityGroupsUsingGET().subscribe((masterRoles) => {
+      console.log('Master Roles: ', masterRoles);
       this.allRolesPrivilages = masterRoles;
       this.rolesPrivilages = this.allRolesPrivilages;
 
-      this.intercom.setSelectedModule('roles');
+      this.intercom.setSelectedModule('role-mgmt');
       this.processOnData(this.allRolesPrivilages.authorityGroups);
 
       this.userService.authorityGroupsByRoleUsingGET(this.selectedRole.name).subscribe((userAuthorityGroups) => {
