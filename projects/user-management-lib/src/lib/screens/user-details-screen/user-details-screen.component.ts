@@ -28,7 +28,8 @@ export class UserDetailsScreenComponent implements OnInit {
     sortKeys: ['displayText', 'userRoles'],
     sortLabels: ['Name', 'Role'],
     list: [{}],
-    onSelectItem: this.onSelectedItem.bind(this)
+    onSelectItem: this.onSelectedItem.bind(this),
+    paginationEnabled: true
   };
 
   mainContentOptions = {

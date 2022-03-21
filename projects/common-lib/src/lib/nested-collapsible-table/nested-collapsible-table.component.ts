@@ -1,14 +1,5 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
-import {
-  Component,
-  EventEmitter,
-  Input,
-  OnChanges,
-  OnInit,
-  Output,
-  SimpleChanges,
-  ViewChildren
-} from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChildren } from '@angular/core';
 
 @Component({
   selector: 'app-nested-collapsible-table',

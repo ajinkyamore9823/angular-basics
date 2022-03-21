@@ -92,6 +92,8 @@ export class EditUserScreenComponent implements OnInit {
     });
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed', result);
+            this.intercom.setPersist('selectedRoleId',result.roleId)
+
       this.updateUserForm.patchValue({
         roles: [result.name]
       });
@@ -130,6 +132,7 @@ export class EditUserScreenComponent implements OnInit {
         if (this.userModel) {
           this.userResourceService.getUserDetailsByIdUsingGET(this.userModel.userId).subscribe((userDetails: any) => {
             this.intercom.setPersist('selectedUser', userDetails);
+            this.intercom.showToaster('Success', 'User updated successfully !', TOASTER_TYPES.SUCCESS);
             console.log('next', userDetails);
           });
         }

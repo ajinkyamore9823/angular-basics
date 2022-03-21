@@ -43,7 +43,11 @@ export class NewUserScreenComponent implements OnInit {
   validate() {
     this.missedFields = [];
     this.newUserForm.markAllAsTouched();
-    if (this.getVal('firstName').length === 0 || this.getVal('lastName').length === 0 || this.getVal('email').length === 0 || this.getVal('selectedCustomers').length === 0 || this.getVal('userRoles').length === 0) {
+    if (this.getVal('firstName').length === 0 ||
+        this.getVal('lastName').length === 0 ||
+        this.getVal('email').length === 0 ||
+        this.getVal('selectedCustomers').length === 0 ||
+        this.getVal('userRoles').length === 0) {
       return false;
     }
     return true;
@@ -133,6 +137,7 @@ export class NewUserScreenComponent implements OnInit {
     const dialogRef = this.dialog.open(RolesSelectionPopupComponent, { data: { roles: this.roles } });
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed', result);
+      this.intercom.setPersist('selectedRoleId',result.roleId)
       this.newUserForm.patchValue({
         userRoles: result.name
       });
@@ -143,9 +148,12 @@ export class NewUserScreenComponent implements OnInit {
   onCustomerClicked() {
     const dialogRef = this.dialog.open(CustomerSelectionPopupComponent, {});
     dialogRef.afterClosed().subscribe(result => {
+
       console.log('The dialog was closed', result);
+      // this.intercom.setPersist('customersVal',result);
       this.selectedCustomers = result;
       this.newUserForm.patchValue({ selectedCustomers: result.map(r => r.name).join(', ') });
+
     });
   }
 

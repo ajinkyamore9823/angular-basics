@@ -3,6 +3,10 @@ import { Component, Input, OnChanges, OnInit, Output, ViewChildren, EventEmitter
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { DeviceTypeControllerService } from 'api-lib';
 import { emailValidator, ErrorHandlingService } from 'common-lib';
+import * as moment_ from 'moment';
+
+const moment = moment_;
+
 
 @Component({
   selector: 'lib-shared-table',
@@ -24,6 +28,7 @@ import { emailValidator, ErrorHandlingService } from 'common-lib';
   ],
 })
 export class SharedTableComponent implements OnInit, OnChanges {
+  constructor(public deviceTypeController: DeviceTypeControllerService, public errorHandlingService: ErrorHandlingService) { }
 
   @ViewChildren('innerTables') innerTables: any;
   @Input() dataSource: any;
@@ -38,7 +43,6 @@ export class SharedTableComponent implements OnInit, OnChanges {
   @Input() fileData: any;
   updateUserForm: FormGroup;
   deciveType: any;
-  constructor(public deviceTypeController: DeviceTypeControllerService, public errorHandlingService: ErrorHandlingService) { }
 
   dummyData = {
     'SOFTWARE MANIFEST FILE': 'keys-4-11-test-ncs_OpSoftwareManifest.xml',
@@ -62,6 +66,8 @@ export class SharedTableComponent implements OnInit, OnChanges {
 
   deviceType;
   deviceTypeOptions = [];
+  showC = false;
+  selectedDate = null;
 
   toggleRow(element: any) {
     this.expandedElement = this.expandedElement === element ? null : element;
@@ -79,6 +85,14 @@ export class SharedTableComponent implements OnInit, OnChanges {
     return c.replace(/ /g, '');
   }
 
+  showCalender() {
+    this.showC = !this.showC;
+  }
+
+  afterDateSelected(date) {
+    this.selectedDate = date;
+    this.formData.activationDate = date;
+  }
   ngOnChanges() {
     if (this.formData) {
       console.log('formdata changed', this.formData);

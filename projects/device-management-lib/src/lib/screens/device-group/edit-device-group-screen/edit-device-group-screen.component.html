@@ -1,5 +1,5 @@
 <base-layout pageTitle="Device Groups" breadcrumb="Device Groups > Edit Group">
-  <div class="container-fluid p-5">
+  <div class="container-fluid py-4 px-5">
     <creation-content-area [contentOptions]="contentOptions">
       <form [formGroup]="editDeviceForm" (ngSubmit)="saveDevice()" style="max-width: 60%;flex: 1;margin: 0 auto;">
 
@@ -56,7 +56,7 @@
 
         <div>
           <div style="font-size: 12px;">Device Type</div>
-          <app-dropdown style="width: 240px;" [value]="deviceTypeId" [label]="deviceTypeId" [options]="deviceTypeOptions" [disabled]='true'
+          <app-dropdown style="width: 240px;" [value]="deviceType.deviceType" [label]="deviceType.deviceType" [options]="deviceTypeOptions" [disabled]='true'
             (afterSelected)="afterSelectingDeviceType($event)"></app-dropdown>
         </div>
 

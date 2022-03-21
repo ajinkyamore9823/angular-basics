@@ -283,7 +283,7 @@ colorScheme3 = {
 Opelabel = 'Operational Status';
   // element for stacked graph
 multi: any[];
-views: any[] = [450, 200];
+views: any[] = [450, 210];
 
   // options
 showXAxis = true;

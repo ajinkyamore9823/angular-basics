@@ -9,14 +9,14 @@
         border-radius: 8px; margin: 1em 0; flex-direction: column; padding: 0;">
         <div class="row" style="border-bottom: 1px solid #7B7B7B;margin: 0;">
           <div class="col-6 p-5" style="border-right: 1px solid #7B7B7B;">
-            <h5 class="mb-1 content-heading">Device Name</h5>
+            <h5 class="mb-1 content-heading">Device Name:</h5>
             <h1 class="mb-0 f-16-FB content-heading-data">{{selectedDeviceDetails?.title}}</h1>
           </div>
           <div class="col-3 p-5" style="border-right: 1px solid #7B7B7B;">
             <div class="row-vc">
               <div style="margin-right: 10px;"><img src="assets/img/corg-icon.svg" alt="Corg Icon"></div>
               <div>
-                <h5 class="mb-1" style="font-size: 14px; font-family: Roboto; color: #BBBDC0;">Device Status</h5>
+                <h5 class="mb-1" style="font-size: 14px; font-family: Roboto; color: #BBBDC0;">Device Status:</h5>
                 <h3 class="mb-0 other-heading-data">{{selectedDeviceDetails?.operationalStatus}}</h3>
               </div>
             </div>
@@ -25,7 +25,7 @@
             <div class="row-vc">
               <div style="margin-right: 10px;"><img src="assets/img/corg-icon.svg" alt="Corg Icon"></div>
               <div>
-                <h5 class="mb-1 other-heading">Fault Status</h5>
+                <h5 class="mb-1 other-heading">Fault Status:</h5>
                 <h3 class="mb-0 other-heading-data">{{selectedDeviceDetails?.faultStatus}}</h3>
               </div>
             </div>
@@ -36,7 +36,7 @@
             <div class="row-vc">
               <div style="margin-right: 10px;"><img src="assets/img/corg-icon.svg" alt="Corg Icon"></div>
               <div>
-                <h5 class="mb-1 other-heading">Serial Number</h5>
+                <h5 class="mb-1 other-heading">Serial Number:</h5>
                 <h3 class="mb-0 other-heading-data">{{selectedDeviceDetails?.serialNo}}</h3>
               </div>
             </div>
@@ -45,7 +45,7 @@
             <div class="row-vc">
               <div style="margin-right: 10px;"><img src="assets/img/corg-icon.svg" alt="Corg Icon"></div>
               <div>
-                <h5 class="mb-1 other-heading">Logical ID</h5>
+                <h5 class="mb-1 other-heading">Logical ID:</h5>
                 <h3 class="mb-0 other-heading-data">{{selectedDeviceDetails?.logicalDeviceId}}</h3>
               </div>
             </div>
@@ -119,7 +119,7 @@
         <ng-template #notSelected>
           <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px;margin: 2em 0; padding: 0;">
             <div class="p-3 row-sb vcenter"
-              style="margin: 0; background: #252F38; border-bottom: 2px solid #15191C; z-index: 1000;">
+              style="margin: 0; background: transparent; border-bottom: 2px solid #15191C; z-index: 1000;">
               <!-- Searchbar needs to replace with the generic one -->
               <searchbar [content]="commandList" [searchLabels]="['title', 'subTitle']" [(searchModel)]="searchModel"
                 (afterSearch)="updateDeviceList($event)" style="display: inline-block;width: 30%;">
@@ -139,7 +139,7 @@
             <div class="row-sb mt-1" style="margin: 0;">
 
               <!-- List -->
-              <div class="p-0" style="flex: 4;">
+              <div class="p-0 pb-2" style="flex: 4;background: transparent;">
                 <div class="list-container">
                   <!-- Command Card -->
                   <div class="list-item " *ngFor="let device of filteredContents || commandList">

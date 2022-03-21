@@ -3,7 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService, IntercomService, Page, PaginationComponent } from 'common-lib';
 import { Router } from '@angular/router';
 import { DeviceControllerService, DeviceTypeControllerService,
-         DeviceGroupControllerService, DeviceGroupDTO, UpdateDeviceGroupDTO } from 'api-lib';
+         DeviceGroupControllerService, DeviceGroupDTO } from 'api-lib';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
 import * as Atlas from 'azure-maps-control';
@@ -152,14 +152,11 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     this.intercom.getISub('selectedCustomer').subscribe(customer => {
       this.selectedCustomer = customer;
     });
-    this.intercom.getISub('selectedDeviceGroup').subscribe(d => {
-      if (Object.keys(d).length === 0) {
-        this.router.navigateByUrl('/screens/device-mgmt/view-device-group');
-      } else {
-        this.selectedDeviceGroup = d;
-      }
-      console.log('DDD:: ', d);
-    });
+    this.selectedDeviceGroup = this.intercom.getPersist('selectedDeviceGroup');
+    if (!this.selectedDeviceGroup && Object.keys(this.selectedDeviceGroup).length === 0){
+      this.router.navigateByUrl('/screens/device-mgmt/view-device-group');
+    }
+    console.log('DDD:: ', this.selectedDeviceGroup);
     this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;
     });
@@ -169,30 +166,24 @@ export class EditDeviceGroupScreenComponent implements OnInit {
       deviceGroupDescription: new FormControl(null,
         [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(250), Validators.minLength(3)]),
     });
-    this.intercom.getISub('breadcrumb').subscribe(resps => {
-      this.intercom.getISub('selectedDeviceGroup').subscribe((selectedDG: any) => {
-        this.editDeviceForm.patchValue({
-          deviceTypeName: selectedDG.groupName,
-          deviceGroupDescription: selectedDG.description
-        });
-        this.value = selectedDG.description;
-        this.valueChange(selectedDG.description);
-        this.groupCount = selectedDG.totalDeviceCount;
-        this.selectedDeviceGroupId = selectedDG.deviceGroupId;
-        setTimeout(() => {
-          if (this.selectedDeviceGroupId != null) {
-            this.deviceGroupController.getDeviceGroupSummaryUsingGET(selectedDG.deviceGroupId).subscribe((respd: any) => {
-              console.log('DADSXC: ', respd, respd.content[0].deviceTypeId);
-              this.deviceType = respd.content[0];
-              this.deviceTypeId = respd.content[0].deviceTypeId;
-              this.preExitendDevices = respd.content;
-              this.selectedDevicesId = respd.content.map(d => d.logicalDeviceId);
-              this.onGoClicked(true);
-            });
-          }
-        }, 500);
-      });
+    this.editDeviceForm.patchValue({
+      deviceTypeName: this.selectedDeviceGroup.groupName,
+      deviceGroupDescription: this.selectedDeviceGroup.description
     });
+    this.value = this.selectedDeviceGroup.description;
+    this.valueChange(this.selectedDeviceGroup.description);
+    this.groupCount = this.selectedDeviceGroup.totalDeviceCount;
+    this.selectedDeviceGroupId = this.selectedDeviceGroup.deviceGroupId;
+    if (this.selectedDeviceGroupId != null) {
+      this.deviceGroupController.getDeviceGroupSummaryUsingGET(this.selectedDeviceGroup.deviceGroupId).subscribe((respd: any) => {
+        console.log('DADSXC: ', respd, respd.content[0].deviceTypeId);
+        this.deviceType = respd.content[0];
+        this.deviceTypeId = respd.content[0].deviceTypeId;
+        this.preExitendDevices = respd.content;
+        this.selectedDevicesId = respd.content.map(d => d.logicalDeviceId);
+        this.onGoClicked(true);
+      });
+    }
   }
 
   getformControls() {
@@ -283,6 +274,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
         this.dataSource = new MatTableDataSource<any>(d.content);
         if (auto === true) {
           this.preExitendDevices = this.preExitendDevices.map(d => Object({ ...d, completed: true}));
+          console.log("PRE: ", this.preExitendDevices);
           this.dataSource.data = _.merge(this.dataSource.data, this.preExitendDevices);
           console.log('After: ', this.dataSource.data);
           // this.dataSource.data.forEach(t => {

@@ -42,7 +42,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     sortKeys: ['title', 'serialNo'],
     sortLabels: ['Device Name', 'Serial Number'],
     list: [{}],
-    onSelectItem: this.selectSidebarItem.bind(this)
+    onSelectItem: this.selectSidebarItem.bind(this),
+    paginationEnabled: true
   };
 
   mainContentOptions = {
@@ -303,6 +304,70 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     }
   }
 
+  softwareRowClicked(row) {
+    const rowData = row.element.data[row.index];
+    console.log(rowData);
+    this.manifestResourceService.getAllContentVersionByManifestVersionIdUsingGET(rowData.manifestVersionId).subscribe(data => {
+      const dataContent = data.content.map(d => { return { "COMPONENT FILE NAME": d.fileName, "VERSION NUMBER": d.version, } })
+      this.softwareManifestDataSource.data[row.index] = { ...this.softwareManifestDataSource.data[row.index], children: dataContent };
+      this.softwareManifestDataSource.data = [...this.softwareManifestDataSource.data]; // did intentonally to update the view
+      console.log("Changed: ", this.softwareManifestDataSource.data);
+    })
+  }
+
+  selectDeviceConfigurationTab(text: string) {
+    this.activeDeviceConfSlide = text;
+    if (text === this.deviceConfigurationTabs[0]) {
+      this.manifestResourceService.getContentVersionBySearchCriteriaUsingGET1('Bus_Validator', 'SOFTWARE')
+        .subscribe((data: any) => {
+          console.log("DA: ", data);
+          this.softwareManifestDataSource.data = data;
+          const l = [];
+          data.forEach(d => {
+            const x = {
+              'SOFTWARE MANIFEST FILENAME': d.fileName,
+              'VERSION NUMBER': d.version,
+              'DEVICE TYPE': d.version,
+              'REVISION NUMBER': d.version,
+              children: [
+                { "COMPONENT FILE NAME": "", "VERSION NUMBER": "", }
+              ],
+              data,
+            };
+            l.push(x);
+          });
+          this.softwareManifestDataSource.data = l;
+          console.log('Processed data ', this.softwareManifestDataSource.data);
+        });
+    }
+    if (text === this.deviceConfigurationTabs[1]) {
+      this.deviceController.getAllHardwareComponentsByDeviceIdUsingGET(this.selectedDevice.deviceId)
+        .subscribe((data: any) => {
+          this.hardwareManifestDataSource = data.content.map(d => {
+            return {
+              'HARDWARE MANIFEST FILENAME': d.description,
+              'Hardware Id': d.hardwareId,
+              Version: d.version,
+              Serial: d.serial,
+              'Hardware Position': d.hardwarePosition,
+            }
+          })
+          console.log(this.hardwareManifestDataSource);
+        });
+    }
+  }
+
+  updateRowClicked(row) {
+    const rowData = row.element.data[row.index];
+    console.log(rowData);
+    this.manifestResourceService.getAllContentVersionByManifestVersionIdUsingGET(rowData.manifestVersionId).subscribe(data => {
+      const dataContent = data.content.map(d => { return { "COMPONENT FILE NAME": d.fileName, "VERSION NUMBER": d.version, } })
+      this.softwareManifestDataSource.data[row.index] = { ...this.softwareManifestDataSource.data[row.index], children: dataContent };
+      this.softwareManifestDataSource.data = [...this.softwareManifestDataSource.data]; // did intentonally to update the view
+      console.log("Changed: ", this.softwareManifestDataSource.data);
+    })
+  }
+
   selectedTab(tab: string) {
     this.activeStatusSlide = tab;
     if (tab === this.statusTabs[2]) {
@@ -316,11 +381,12 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
               return {
                 'CAMPAIGN NAME AND ID': `${d.campaignTitle} ${d.campaignId}`,
                 'UPDATE STATUS': `${d.status}`,
-                TIMESTAMP: d.expiryOn,
+                TIMESTAMP: d.activationTime,
                 Update: d.statusHistory.map((z: any) => {
                   return { stepName: z['update_status'], status: 'COMPLETED', statusOn: z['status_on'] };
                 }),
-                'Software Details': z.map((d: any) => ({ stepName: d.fileName, status: 'COMPLETED', statusOn: d.fileName }))
+                'Software Details': z.map((d: any) => ({ stepName: d.fileName, status: 'COMPLETED', statusOn: d.fileName })),
+                data
               };
             });
             console.log("DXS: ", da);
@@ -442,75 +508,6 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
         //   });
       }
     });
-  }
-
-  softwareRowClicked(row) {
-    const rowData = row.element.data[row.index];
-    console.log(rowData);
-    this.manifestResourceService.getAllContentVersionByManifestVersionIdUsingGET(rowData.manifestVersionId).subscribe(data => {
-      const dataContent = data.content.map(d => { return { "COMPONENT FILE NAME": d.fileName, "VERSION NUMBER": d.version, } })
-      this.softwareManifestDataSource.data[row.index] = { ...this.softwareManifestDataSource.data[row.index], children: dataContent };
-      this.softwareManifestDataSource.data = [...this.softwareManifestDataSource.data]; // did intentonally to update the view
-      console.log("Changed: ", this.softwareManifestDataSource.data);
-    })
-  }
-
-  selectDeviceConfigurationTab(text: string) {
-    this.activeDeviceConfSlide = text;
-    if (text === this.deviceConfigurationTabs[0]) {
-      this.manifestResourceService.getContentVersionBySearchCriteriaUsingGET1('Bus_Validator', 'SOFTWARE')
-        .subscribe((data: any) => {
-          console.log("DA: ", data);
-          this.softwareManifestDataSource.data = data;
-          const l = [];
-          data.forEach(d => {
-            const x = {
-              'SOFTWARE MANIFEST FILENAME': d.fileName,
-              'VERSION NUMBER': d.version,
-              'DEVICE TYPE': d.version,
-              'REVISION NUMBER': d.version,
-              children: [
-                { "COMPONENT FILE NAME": "", "VERSION NUMBER": "", }
-              ],
-              data,
-            };
-            l.push(x);
-          });
-          this.softwareManifestDataSource.data = l;
-          console.log('Processed data ', this.softwareManifestDataSource.data);
-        });
-    }
-    if (text === this.deviceConfigurationTabs[1]) {
-      this.deviceController.getAllHardwareComponentsByDeviceIdUsingGET(this.selectedDevice.deviceId)
-        .subscribe((data: any) => {
-          this.hardwareManifestDataSource = data.content.map(d => {
-            return {
-              'HARDWARE MANIFEST FILENAME': d.description,
-              'Hardware Id': d.hardwareId,
-              Version: d.version,
-              Serial: d.serial,
-              'Hardware Position': d.hardwarePosition,
-            }
-          })
-          console.log(this.hardwareManifestDataSource);
-          // this.softwareManifestDataSource.data = data.content;
-        });
-      // this.deviceTypeController
-      // .getHardwareComponentsForDeviceTypeUsingGET(this.selectedDevice.deviceId)
-      // .subscribe(data => {
-      //   console.log("DD: ", data);
-      //   const l = [];
-      //   data.forEach(d => {
-      //     const x = {
-      //       'HARDWARE MANIFEST FILENAME': "Loremipsum dolar",
-      //       'Hardware Id': d.hardwareId,
-      //       Version: d.version,
-      //       Serial: d.serial,
-      //       'Hardware Position': d.hardwarePosition,
-      //     };
-      //     l.push(x);
-      // this.hardwareManifestDataSource = l;
-    }
   }
 
   onResized(event) {

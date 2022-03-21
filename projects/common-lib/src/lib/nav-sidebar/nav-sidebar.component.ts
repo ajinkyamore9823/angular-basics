@@ -17,6 +17,7 @@ export class NavSidebarComponent implements OnInit {
   public mode;
   private user: UserDTO | any;
   public isAdmin: boolean;
+
   public inActiveIcons = {
     dashboard: 'assets/img/Dashboard-Icon-inactive.svg',
     'user-mgmt': 'assets/img/user-mgmt-icon-inactive.svg',
@@ -97,14 +98,13 @@ export class NavSidebarComponent implements OnInit {
     }
   ];
 
-
-
-  constructor(private intercom: IntercomService, private localStorageService: LocalStorageService) {
-  }
+  constructor(
+    private intercom: IntercomService,
+    private localStorageService: LocalStorageService
+  ) { }
 
   ngOnInit(): void {
     document.addEventListener('click', (e) => {
-      // e.preventDefault();
       if (this.menuElement && this.menuElement.nativeElement.contains(e.target)) {
         this.showMenu = false;
       } else {

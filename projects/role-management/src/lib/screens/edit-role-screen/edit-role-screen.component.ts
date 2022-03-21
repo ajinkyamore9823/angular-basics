@@ -79,6 +79,7 @@ export class EditRoleScreenComponent implements OnInit {
         (resp) => {
           this.intercom.showToaster('Role updated', 'Role has been updated', TOASTER_TYPES.SUCCESS);
           this.intercom.setPersist('selectedRole', resp)
+          this.intercom.showToaster('Success', 'Role updated successfully !', TOASTER_TYPES.SUCCESS);
           this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
           console.log('Edited: ', resp);
 

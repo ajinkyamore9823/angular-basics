@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { RoleGroupAuthoritiesDTO, UserResourceService } from 'api-lib';
+import { UserResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { COMPONENT_STATE } from 'common-lib';
 
@@ -22,7 +22,8 @@ export class RolePrivilegesScreenComponent implements OnInit {
     sortKeys: ['name'],
     sortLabels: ['Role'],
     list: [{}],
-    onSelectItem: this.onSelectItem.bind(this)
+    onSelectItem: this.onSelectItem.bind(this),
+    paginationEnabled: false
   };
 
   mainContentOptions = {
@@ -35,7 +36,6 @@ export class RolePrivilegesScreenComponent implements OnInit {
   };
 
   constructor(public router: Router, private intercom: IntercomService, private userService: UserResourceService) { }
-
 
   ngOnInit(): void {
     this.selectedRole = this.intercom.getPersist('selectedRole');

@@ -7,7 +7,7 @@
             <div class="device-name-desc">
               <div class="dg-name" style="padding-top: 3rem;">
                 <div class="dg-label">
-                  <p class="upper-card-label" style="color: #DADDE0;">Device Group:</p>
+                  <p class="upper-card-label" style="color: #DADDE0;">Device Groups:</p>
                 </div>
                 <div class="dg-name-value">
                   <strong class="upper-status-values" style="font-size: 30px;">{{selectedDeviceGroup.groupName |
@@ -16,7 +16,7 @@
               </div>
               <div class="dg-desc" style="padding-top: 3rem;">
                 <div class="dg-desc-label">
-                  <p class="upper-card-label" style="color: #DADDE0;">Device Description:</p>
+                  <p class="upper-card-label" style="color: #DADDE0;">Device Groups Description:</p>
                 </div>
                 <div class="dg-desc-label-value">
                   <p class="upper-card-label">{{selectedDeviceGroup.description}}</p>
@@ -29,7 +29,7 @@
                     src="assets/img/tenant-icon.svg"></div>
                 <div class="dg-cust-details">
                   <div class="cust-label">
-                    <p class="upper-card-label" style="color: #DADDE0;">Customer Name:</p>
+                    <p class="upper-card-label" style="color: #DADDE0;">Customer:</p>
                   </div>
                   <div class="cust-value">
                     <p class="upper-card-label label-F16">{{selectedDeviceGroup.customerName}}</p>
@@ -76,7 +76,7 @@
                         <p class="circle" style="background-color: #555"></p>
                       </div>
                       <div class="nvalue">
-                        <p class="upper-card-label">{{graphSummary.notConnected}}</p>
+                        <p class="upper-card-label" style="color: #555;">{{graphSummary.notConnected}}</p>
                       </div>
                     </div>
                   </div>
@@ -103,7 +103,7 @@
                         <p class="circle" style="background-color: #555"></p>
                       </div>
                       <div class="n-l-value">
-                        <p class="upper-card-label">Not Connected</p>
+                        <p class="upper-card-label" style="color:#555">Not Connected</p>
                       </div>
                     </div>
                   </div>
@@ -128,7 +128,7 @@
                         <p class="circle" style="background-color: #F77C00"></p>
                       </div>
                       <div class="nvalue">
-                        <p class="upper-card-label">{{graphSummary.faulty}}</p>
+                        <p class="upper-card-label" style="color: #F77C00;">{{graphSummary.faulty}}</p>
                       </div>
                     </div>
                   </div>
@@ -155,7 +155,7 @@
                         <p class="circle" style="background-color: #F77C00"></p>
                       </div>
                       <div class="n-l-value">
-                        <p class="upper-card-label">Faulty</p>
+                        <p class="upper-card-label" style="color: #F77C00;">Fault</p>
                       </div>
                     </div>
                   </div>
@@ -180,7 +180,7 @@
                         <p class="circle" style="background-color: #DF1E16"></p>
                       </div>
                       <div class="nvalue">
-                        <p class="upper-card-label">{{graphSummary.notOperational}}</p>
+                        <p class="upper-card-label" style="color: #DF1E16;">{{graphSummary.notOperational}}</p>
                       </div>
                     </div>
                   </div>
@@ -207,7 +207,7 @@
                         <p class="circle" style="background-color: #DF1E16"></p>
                       </div>
                       <div class="n-l-value">
-                        <p class="upper-card-label">Not In Operation</p>
+                        <p class="upper-card-label" style="color: #DF1E16;">Not In Operation</p>
                       </div>
                     </div>
                   </div>
@@ -294,7 +294,7 @@
             <div class="device-name-desc">
               <div class="dg-name" style="padding-top: 3rem;">
                 <div class="dg-label">
-                  <p class="upper-card-label" style="color: #DADDE0;">Device Group:</p>
+                  <p class="upper-card-label" style="color: #DADDE0;">Device Groups:</p>
                 </div>
                 <div class="dg-name-value">
                   <strong class="upper-status-values" style="font-size: 30px;">{{selectedDeviceGroup.groupName |
@@ -303,7 +303,7 @@
               </div>
               <div class="dg-desc" style="padding-top: 3rem;">
                 <div class="dg-desc-label">
-                  <p class="upper-card-label" style="color: #DADDE0;">Device Description:</p>
+                  <p class="upper-card-label" style="color: #DADDE0;">Device Groups Description:</p>
                 </div>
                 <div class="dg-desc-label-value">
                   <p class="upper-card-label">{{selectedDeviceGroup.description}}</p>
@@ -316,7 +316,7 @@
                     src="assets/img/tenant-icon.svg"></div>
                 <div class="dg-cust-details">
                   <div class="cust-label">
-                    <p class="upper-card-label">Customer Name:</p>
+                    <p class="upper-card-label">Customer:</p>
                   </div>
                   <div class="cust-value">
                     <p class="upper-card-label label-F16">{{selectedDeviceGroup.customerName}}</p>
@@ -363,7 +363,7 @@
                         <p class="circle" style="background-color: #555"></p>
                       </div>
                       <div class="nvalue">
-                        <p class="upper-card-label">{{graphSummary.notConnected}}</p>
+                        <p class="upper-card-label" style="color: #555;">{{graphSummary.notConnected}}</p>
                       </div>
                     </div>
                   </div>
@@ -390,7 +390,7 @@
                         <p class="circle" style="background-color: #555"></p>
                       </div>
                       <div class="n-l-value">
-                        <p class="upper-card-label">Not Connected</p>
+                        <p class="upper-card-label" style="color: #555;">Not Connected</p>
                       </div>
                     </div>
                   </div>
@@ -415,7 +415,7 @@
                         <p class="circle" style="background-color: #F77C00"></p>
                       </div>
                       <div class="nvalue">
-                        <p class="upper-card-label">{{graphSummary.faulty}}</p>
+                        <p class="upper-card-label" style="color: #F77C00;">{{graphSummary.faulty}}</p>
                       </div>
                     </div>
                   </div>
@@ -442,7 +442,7 @@
                         <p class="circle" style="background-color: #F77C00"></p>
                       </div>
                       <div class="n-l-value">
-                        <p class="upper-card-label">Fault</p>
+                        <p class="upper-card-label" style="color: #F77C00;">Fault</p>
                       </div>
                     </div>
                   </div>
@@ -467,7 +467,7 @@
                         <p class="circle" style="background-color: #DF1E16"></p>
                       </div>
                       <div class="nvalue">
-                        <p class="upper-card-label">{{graphSummary.notOperational}}</p>
+                        <p class="upper-card-label" style="color: #DF1E16;">{{graphSummary.notOperational}}</p>
                       </div>
                     </div>
                   </div>
@@ -494,7 +494,7 @@
                         <p class="circle" style="background-color: #DF1E16"></p>
                       </div>
                       <div class="n-l-value">
-                        <p class="upper-card-label">Not In Operation</p>
+                        <p class="upper-card-label" style="color: #DF1E16;">Not In Operation</p>
                       </div>
                     </div>
                   </div>

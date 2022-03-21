@@ -1,4 +1,4 @@
-<div [matMenuTriggerFor]="!disabled && menu" class="menu-container" [ngStyle]="{opacity: disabled ? 0.5 : 1}">
+<div [matMenuTriggerFor]="!disabled && menu" #menuWrapper class="menu-container" [ngStyle]="{opacity: disabled ? 0.5 : 1}">
   <div>{{ label }}</div>
   <mat-icon>expand_more</mat-icon>
 </div>

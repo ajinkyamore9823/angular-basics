@@ -89,10 +89,11 @@
           <div class="col-md-9">
             <p class="f-18-FB card-heading">Total Campaigns</p>
           </div>
-          <div class="col" style="border:solid 1px #6D6E70; display: flex; justify-content: center;position: relative;">
-            <div (click)="showCalender()" style="display: flex; justify-content: center; color: #FFFFFF; font-family: 'Futura Medium'; font-size: 14px; letter-spacing: 0; line-height: 19px;">
-              Year {{ selectedDate.format('YYYY') }} &nbsp;
-              <span><img src="/assets/img/icon/dash_calendar.svg"></span>
+          <div class="col" style="border-radius: 4px;align-items: center; padding: 5px; border:solid 1px #6D6E70; display: flex; justify-content: center;position: relative;">
+            <div (click)="showCalender()"
+              style="display: flex; justify-content: center; cursor: pointer; align-items: center; justify-content: center; text-align: center; color: #FFFFFF; font-family: 'Futura Medium'; font-size: 14px; letter-spacing: 0; line-height: 19px;">
+              <span> Year {{ selectedDate.format('YYYY') }} </span>
+              <span class="mx-1"><img src="/assets/img/icon/dash_calendar.svg"></span>
             </div>
             <calender [(show)]="showC" (afterDateSelected)="afterDateSelected($event)" [viewOnly]='true'
               style="display: block; position: absolute; right: 0em; top: 3em;z-index: 10000;"></calender>
@@ -132,7 +133,7 @@
 
     </div>
 
-    <div class="row dashbord-rows" *ngIf="isAdmin">
+    <div class="row dashbord-rows button-rows " *ngIf="isAdmin">
       <div class="row dashbord-inside-row">
         <div class="row f-18-FB card-heading">
           Cubic Functions
@@ -181,7 +182,7 @@
       </div>
     </div>
 
-    <div class="row dashbord-rows">
+    <div class="row dashbord-rows button-rows ">
       <div class="row dashbord-inside-row">
         <div class="row row f-18-FB card-heading">
           Customer Functions
@@ -190,29 +191,27 @@
           <div style="flex: 1;" class="button-container">
             <div class="row-sb vcenter">
               <span class="mx-2"><img src="/assets/img/icon/Software Management logo.svg" alt=""></span>
-              <button [routerLink]="" mat-raised-button class="mx-2 dashbord-button"><span class=" button-text">New
-                  Software
-                  Campaign</span></button>
-
+              <button [routerLink]="" mat-raised-button class="mx-2 dashbord-button">
+                <span class=" button-text">New Software Campaign</span>
+              </button>
             </div>
           </div>
 
           <div class=" p-0 button-container" style="padding: 0 1em; flex: 1;">
             <div class="row-sb vcenter">
               <span class="mx-2"><img src="/assets/img/icon/Campaign management logo-1.svg" alt=""></span>
-              <button [routerLink]="" mat-raised-button class="mx-2 dashbord-button"><span class="button-text">New
-                  Configuration
-                  Campaign</span></button>
-
+              <button [routerLink]="" mat-raised-button class="mx-2 dashbord-button">
+                <span class="button-text">New Configuration Campaign</span>
+              </button>
             </div>
           </div>
 
           <div class=" p-0 button-container " style="padding: 0 1em; flex: 1; ">
             <div class="row-sb vcenter">
               <span class="mx-2"><img src="/assets/img/icon/User management Icon.svg" alt=""></span>
-              <button [routerLink]='["/screens/user-mgmt/user-details/1"]' mat-raised-button
-                class="mx-2 dashbord-button"><span class="button-text">Manage Users</span></button>
-
+              <button [routerLink]='["/screens/user-mgmt/user-details"]' mat-raised-button class="mx-2 dashbord-button">
+                <span class="button-text">Manage Users</span>
+              </button>
             </div>
           </div>
 
@@ -220,9 +219,9 @@
             <div class="row-sb vcenter">
               <span class="mx-2"><img src="/assets/img/Device Management Logo.svg" alt=""></span>
               <button [routerLink]='["/screens/device-mgmt/view-device-monitoring"]' mat-raised-button
-                class="mx-2 dashbord-button"><span class="button-text">Device
-                  Monitoring</span></button>
-
+                class="mx-2 dashbord-button">
+                <span class="button-text">Device Monitoring</span>
+              </button>
             </div>
           </div>
 
@@ -232,19 +231,18 @@
             <div class="row-sb vcenter">
               <span class="mx-2"><img src="/assets/img/Device Management Logo.svg" alt=""></span>
               <button [routerLink]='["/screens/device-mgmt/view-device-group"]' mat-raised-button
-                class="mx-2 dashbord-button"><span class="button-text">Manage Device
-                  Groups</span></button>
-
+                class="mx-2 dashbord-button">
+                <span class="button-text">Manage Device Groups</span>
+              </button>
             </div>
           </div>
 
           <div class="p-0 button-container" style="padding: 0 1em; flex: 1; ">
             <div class="row-sb vcenter">
               <span class="mx-2"><img src="/assets/img/icon/Campaign management logo-1.svg" alt=""></span>
-              <button [routerLink]="" mat-raised-button class="mx-2 dashbord-button"><span class="button-text">Config
-                  Tables
-                  Management</span></button>
-
+              <button [routerLink]="" mat-raised-button class="mx-2 dashbord-button">
+                <span class="button-text">Config Tables Management</span>
+              </button>
             </div>
           </div>
 
