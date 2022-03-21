@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 
 @Component({
   selector: 'pagination',
@@ -20,7 +20,6 @@ export class PaginationComponent implements OnInit {
     const newList = [];
     pages = Math.ceil(list.length / perPage);
     Array.from(Array(pages).keys()).forEach((d, i) => {
-      console.log('Frag: ', list.slice(perPage * i, perPage * (i + 1)));
       newList.push(list.slice(perPage * i, perPage * (i + 1)));
     });
     return newList;

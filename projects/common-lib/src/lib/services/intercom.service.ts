@@ -18,7 +18,12 @@ export class IntercomService {
   componentState: any = {};
   singleDialoagRef = null;
 
-  constructor(private localStorage: LocalStorageService, private dialog: MatDialog, private router: Router, private route: ActivatedRoute) {
+  constructor(
+    private localStorage: LocalStorageService,
+    private dialog: MatDialog,
+    private router: Router,
+    private route: ActivatedRoute
+  ) {
     this.toasterHook();
     this.retainState();
     // setInterval(() => { console.log('model state', this.model) }, 1000)

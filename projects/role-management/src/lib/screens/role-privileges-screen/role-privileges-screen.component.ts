@@ -1,8 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { UserResourceService } from 'api-lib';
-import { IntercomService } from 'common-lib';
-import { COMPONENT_STATE } from 'common-lib';
+import { IntercomService, COMPONENT_STATE } from 'common-lib';
 
 
 @Component({
@@ -46,7 +45,6 @@ export class RolePrivilegesScreenComponent implements OnInit {
 
     // Roles Sidebar Data
     this.userService.getAllRolesUsingGET().subscribe((roles) => { // Fetching All Rows for Sidebar
-      this.listOptions = { ...this.listOptions, list: roles };
       this.rolesList = roles;
 
       if (!this.selectedRole || Object.keys(this.selectedRole).length == 0) {
@@ -59,9 +57,15 @@ export class RolePrivilegesScreenComponent implements OnInit {
       if (this.selectedRole.name) {
         this.updateContent(this.selectedRole.name);
       }
-
+      const d = { ...this.selectedRole };
       // Selecting Role From Sidebar
       this.onSelectItem(this.selectedRole);
+      this.listOptions = { ...this.listOptions, list: roles };
+      setTimeout(() => {
+        if (Object.keys(d).length > 0) {
+          this.onSelectItem(d);
+        }
+      }, 1000);
 
     });
   }
@@ -89,6 +93,7 @@ export class RolePrivilegesScreenComponent implements OnInit {
   onSelectItem(item) {
     this.intercom.setPersist('selectedRole', item);
     this.selectedRole = item;
+    console.log('Item: ', item);
     if (this.selectedRole.name) {
       this.updateContent(this.selectedRole.name);
     }
