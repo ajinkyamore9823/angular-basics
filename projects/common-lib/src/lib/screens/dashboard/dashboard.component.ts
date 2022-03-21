@@ -328,6 +328,7 @@ ngOnInit(): void {
       this.deviceTypeOptions = resp.content;
       // this.activeDeviceType = this.deviceTypeOptions[0];
       this.activeDeviceType = this.deviceTypeOptions[this.deviceTypeOptions.findIndex(d => d['deviceTypeId'] == 55)];
+      this.interCom.setPersist('dashboardDeviceType', this.activeDeviceType);
       console.log('active device selected', this.activeDeviceType);
     });
     // data assigend to pie graph
@@ -338,12 +339,22 @@ ngOnInit(): void {
    Object.assign(this, { multi });
 
    this.interCom.getISub('customerChangeEvent').subscribe((data) => {
-     // this.activeDeviceType.deviceTypeId -- hard-coded as per Omkar's req
-      const params = {
-        customerId: 1,
-        deviceTypeId: 55
-      };
-      console.log('Parameter being passed', params);
+     console.log('Customer change event data', data);
+     // hard-coded as per Omkar's req
+      let params;
+      if (!data) {
+        params = {
+          customerId: 1,
+          deviceTypeId: 55
+        };
+      } else {
+        params = {
+          customerId: data.customerId,
+          deviceTypeId: this.activeDeviceType.deviceTypeId
+        };
+      }
+
+      console.log('Parameter being passed in ngoninit', params);
       this.deviceController.getGraphSummaryForDevicesUsingPOST(params).subscribe(resp => {
         console.log(resp);
         this.single1[0].value = resp.connectedDevices;
@@ -367,13 +378,12 @@ afterSelectingDeviceType(label) {
     this.deviceType = label;
     this.selectedCustomer = this.interCom.getPersist('selectedCustomer');
     this.interCom.setPersist('dashboardDeviceType', this.deviceType);
-    // this.interCom.setPersist('selectedCustomer', this.deviceType);
     console.log('selected customer', this.selectedCustomer, this.deviceType);
     const params = {
       customerId: this.selectedCustomer.customerId,
       deviceTypeId: this.deviceType.deviceTypeId
     };
-    console.log('Parameter being passed', params);
+    console.log('Parameter being passed in device type selection', params);
 
     this.deviceController.getGraphSummaryForDevicesUsingPOST(params).subscribe(resp => {
       console.log(resp);
@@ -390,26 +400,22 @@ afterSelectingDeviceType(label) {
       console.log('designatedTotal ', this.designatedTotal);
 
     });
-    // this.deviceTypeController
-    //   .getHardwareComponentsForDeviceTypeUsingGET(label.deviceTypeId)
-    //   .subscribe(d => {
-    //     this.hardwareComponentsOptions = d;
-    //   });
   }
 
   onSelect(event) {
 
     }
     afterSelectingCustomerAccounts(customer) {
+      console.log('Customer selected from dropdown');
       this.deviceType = this.interCom.getPersist('dashboardDeviceType');
       this.selectedCustomer = customer;
-      this.interCom.setPersist('selectedCustomer', this.deviceType);
-      console.log('selected customer', this.selectedCustomer, this.deviceType);
+      this.interCom.setPersist('selectedCustomer', this.selectedCustomer);
+      console.log('selected customer, device type', this.selectedCustomer, this.deviceType);
       const params = {
         customerId: this.selectedCustomer.customerId,
         deviceTypeId: this.deviceType.deviceTypeId
       };
-      console.log('Parameter being passed', params);
+      console.log('Parameter being passed in customer selection', params);
 
       this.deviceController.getGraphSummaryForDevicesUsingPOST(params).subscribe(resp => {
         console.log(resp);
