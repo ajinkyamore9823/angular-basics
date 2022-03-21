@@ -12,7 +12,7 @@
                         </div>
                     </div>
 
-                    <div class="text-center"
+                    <div libDnd (fileDropped)="onFileDropped($event)" class="text-center drag-area"
                         style="background: rgba(0,84,143,0.16); padding: 10%; border: dotted #57627B 2px;">
                         <div class="mb-4">
                             <img src="assets/img/upload-doc.svg">
@@ -52,7 +52,7 @@
                             </div>
                         </div>
 
-                        <div class="mt-3 mx-2 text-center"
+                        <div libDnd (fileDropped)="onFileDropped($event)" class="mt-3 mx-2 text-center drag-area"
                             style="padding: 10%; background: rgba(0,84,143,0.16); border: dotted #57627B 2px; min-height: 500px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
                             <div>
                                 <img src="assets/img/upload-doc.svg">

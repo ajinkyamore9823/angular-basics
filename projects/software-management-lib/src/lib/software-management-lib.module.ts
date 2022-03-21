@@ -11,6 +11,7 @@ import { SharedTableComponent } from './components/shared-table/shared-table.com
 import { MatIconModule } from '@angular/material/icon';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { PackagesDetailsComponent } from './components/screens/packages-details/packages-details.component';
+import { DndDirective } from './directives/dnd.directive';
 
 
 @NgModule({
@@ -19,7 +20,8 @@ import { PackagesDetailsComponent } from './components/screens/packages-details/
     SoftwareManagementLibComponent,
     PackagesScreenComponent,
     NewPackagesScreenComponent,
-    SharedTableComponent
+    SharedTableComponent,
+    DndDirective
   ],
   imports: [
     SoftwareManagementRoutingModule,

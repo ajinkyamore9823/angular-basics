@@ -98,6 +98,7 @@ export class NewPackagesScreenComponent implements OnInit {
   updateComponents(str: string) { }
 
   ngOnInit(): void {
+    
     console.log('datasource', this.dataSource);
     this.data = [];
     this.intercom.setSelectedModule('software-mgmt');
@@ -353,5 +354,60 @@ export class NewPackagesScreenComponent implements OnInit {
     });
   }
 
+  onFileDropped(event){
+    console.log("on file drop",event);
+      const fileList = event;
+        this.file = fileList[0];
+        if (this.file) {
+          this.uploadInfo.fileName = this.file.name.replace('.zip', '')
+          const dialogRef = this.dialog.open(PopupComponent, {
+            data: {
+              title: 'Processing…',
+              description: `The file is extracting please wait Do not cancel the action.`,
+              progressTitle: this.file.name,
+              showLoading: true,
+            }
+          });
+          this.fileName = this.file.name
+          this.loading = true;
+          this.fileParser
+            .parseFileData(fileList, true)
+            .subscribe(arg => {
+              this.fileData = arg;
+              // if (!arg) {
+              //   this.loading = false;
+              //   dialogRef.close();
+              //   setTimeout(() => {
+              //     this.intercom.showToaster('Invalid file uploaded', 'please select valid zip file', TOASTER_TYPES.ERROR)
+              //   }, 1000);
+              //   return;
+              // }
+
+              if (arg) {
+                this.dataSource.data = arg.map(x => {
+                  this.uploadInfo.metaData = { 'device-type': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'] }
+                  this.uploadInfo.version = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'];
+                  return {
+                    'SOFTWARE MANIFEST FILE': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'],
+                    'VERSION NUMBER': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'],
+                    'COMPONENT COUNT': x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest?.length
+                  };
+
+                });
+
+                console.log('args', arg, this.dataSource.data);
+              }
+
+              this.isUploading = false;
+              // this.buildFileContentsAsDataSource(arg)
+              setTimeout(() => {
+                this.loading = false;
+                dialogRef.close();
+              }, 1000);
+            });
+          this.loading = true;
+
+        }
+  }
 
 }
