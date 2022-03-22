@@ -104,7 +104,7 @@ export class EditUserScreenComponent implements OnInit {
   onCustomerClicked() {
     const dialogRef = this.dialog.open(CustomerSelectionPopupComponent, {
       data: {
-        customers: this.customers
+        customers: this.customers || this.selectedUser.customers
       }
     });
     dialogRef.afterClosed().subscribe(result => {

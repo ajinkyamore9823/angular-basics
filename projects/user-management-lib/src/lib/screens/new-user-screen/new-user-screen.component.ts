@@ -146,7 +146,11 @@ export class NewUserScreenComponent implements OnInit {
   }
 
   onCustomerClicked() {
-    const dialogRef = this.dialog.open(CustomerSelectionPopupComponent, {});
+    const dialogRef = this.dialog.open(CustomerSelectionPopupComponent, {
+        data: {
+        customers: this.selectedCustomers || []
+      }
+    });
     dialogRef.afterClosed().subscribe(result => {
 
       console.log('The dialog was closed', result);

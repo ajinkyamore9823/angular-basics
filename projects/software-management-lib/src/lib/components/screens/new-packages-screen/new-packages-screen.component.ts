@@ -268,7 +268,7 @@ export class NewPackagesScreenComponent implements OnInit {
         console.log('searchPackage data', data);
         this.uploadInfo.packageDataId = data.packageDataId
 
-        if (data && (!data.packageDataId || !data.packageVersionId)) {
+        if ((!data.packageDataId || !data.packageVersionId)) {
           this.createPackage();
         } else {
           if (data.packageDataId)
