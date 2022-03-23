@@ -501,6 +501,37 @@
           }
         }
       }
+    },
+    "CampaignManagementLib": {
+      "projectType": "library",
+      "root": "projects/campaign-management-lib",
+      "sourceRoot": "projects/campaign-management-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/campaign-management-lib/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/campaign-management-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/campaign-management-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/campaign-management-lib/src/test.ts",
+            "tsConfig": "projects/campaign-management-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/campaign-management-lib/karma.conf.js"
+          }
+        }
+      }
     }
   },
   "defaultProject": "CubicDMSPortal"
