@@ -247,7 +247,6 @@ export class ViewDeviceGroupComponent implements OnInit {
       this.deviceGroupControllerService
         .getDeviceGroupSummaryUsingGET(this.deviceGroupList[0].deviceGroupId)
         .subscribe((resp: any): void => {
-          console.log('resp>>>>>>>>>>>>>>>', resp);
           if (resp.content != null) {
             this.devicesList = [...resp.content];
           } else {
@@ -257,6 +256,7 @@ export class ViewDeviceGroupComponent implements OnInit {
             this.dataSource.data = data;
           });
           this.filteredContents = PaginationComponent.processPages(this.devicesList, this.PAGES, this.PER_PAGE);
+          this.PAGES = this.filteredContents.length;
           this.getDevicessByGeofence();
         });
     });
@@ -352,6 +352,7 @@ export class ViewDeviceGroupComponent implements OnInit {
           this.devicesList = [...resp];
         }
         this.filteredContents = PaginationComponent.processPages(this.devicesList, this.PAGES, this.PER_PAGE);
+        this.PAGES = this.filteredContents.length;
         this.getDevicessByGeofence();
         this.getWriteBackCommands(this.devicesList[0].deviceTypeId);
       });
@@ -362,6 +363,7 @@ export class ViewDeviceGroupComponent implements OnInit {
     text = text.toLowerCase();
     if (isInitialized) {
       this.filteredContents = PaginationComponent.processPages(this.devicesList, this.PAGES, this.PER_PAGE);
+      this.PAGES = this.filteredContents.length;
     } else {
       const filteredContent = this.devicesList.filter(user => {
         let isMatched = false;
@@ -371,6 +373,7 @@ export class ViewDeviceGroupComponent implements OnInit {
         return isMatched;
       });
       this.filteredContents = PaginationComponent.processPages(filteredContent, this.PAGES, this.PER_PAGE);
+      this.PAGES = this.filteredContents.length;
     }
   }
 

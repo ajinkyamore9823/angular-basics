@@ -73,10 +73,10 @@
       <ng-template #showE>
         <mat-header-cell *matHeaderCellDef></mat-header-cell>
         <mat-cell *matCellDef="let element;let j = index;">
-          <div *ngIf="expandedElement != j" class="page-item">
+          <div *ngIf="expandedElement == j" class="page-item">
             <mat-icon style="color: #6A7987;">expand_more</mat-icon>
           </div>
-          <div *ngIf="expandedElement == j" class="page-item">
+          <div *ngIf="expandedElement != j" class="page-item">
             <mat-icon style="color: #6A7987;">expand_less</mat-icon>
           </div>
         </mat-cell>

@@ -1,7 +1,7 @@
 <div style="position: relative;">
 
   <div *ngIf="!mainContentOptions.refreshBtn; else showRefresh;" style="position: absolute;right: 0;z-index: 10000;">
-    <app-button *ngIf="mainContentOptions.createBtn" style="margin-right: 10px;" (click)="onCreateClicked()">
+    <app-button *ngIf="mainContentOptions.createBtn" [ngStyle]="{'margin-right': mainContentOptions.cancleBtn ? '10px' : '0px' }" style="margin-right: 10px;" (click)="onCreateClicked()">
       {{ mainContentOptions.createBtn }}</app-button>
     <app-button *ngIf="mainContentOptions.cancleBtn" (click)="onEditClicked()">{{ mainContentOptions.cancleBtn }}
     </app-button>
