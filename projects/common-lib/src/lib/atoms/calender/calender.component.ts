@@ -51,7 +51,6 @@ export class CalenderComponent implements OnInit {
       this.dateObject = moment(this.value);
     }
     this.currentDay = this.dateObject;
-    console.log(this.dateObject);
     this.initCalender();
   }
 
@@ -62,7 +61,6 @@ export class CalenderComponent implements OnInit {
   onDaySelect(day: string) {
     this.currentDay = null;
     this.selectedDay = day;
-    console.log(day);
   }
 
   afterDateSaved() {
@@ -84,7 +82,6 @@ export class CalenderComponent implements OnInit {
     this.weekdayshort = moment.weekdaysMin().map(d => d[0]);
     this.daysInMonth = new Array(this.dateObject.daysInMonth()).keys();
     this.daysInMonth = [...this.daysInMonth].map(d => moment(`${this.dateObject.year()}-${this.dateObject.month() + 1}-${++d}`) );
-    console.log(this.daysInMonth);
     this.blanks = new Array(this.firstDayOfMonth()).keys();
     this.blanks = [...this.blanks].reverse().map(d => ({ prev: true, date: this.dateObject.daysInMonth() - d}));
     this.totalSlots = [...this.blanks , ...this.daysInMonth];
