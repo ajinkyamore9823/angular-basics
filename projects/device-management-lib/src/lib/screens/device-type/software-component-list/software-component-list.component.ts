@@ -31,6 +31,7 @@ export class SoftwareComponentListComponent implements OnInit {
   }
 
   createNewGroup() {
+    // document.getElementsByClassName('app-btn').item(1).disabled = true;
     this.uploadSoftwareFile();
   }
 
@@ -59,6 +60,7 @@ export class SoftwareComponentListComponent implements OnInit {
       this.intercom.showToaster('Please wait...', 'Please wait while file is uploading', TOASTER_TYPES.WARNING);
       return;
     }
+    
     const inp = document.getElementById('file_input') as any;
     inp.click();
     inp.onchange = (event) => {

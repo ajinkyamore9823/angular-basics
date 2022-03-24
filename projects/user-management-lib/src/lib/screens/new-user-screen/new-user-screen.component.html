@@ -8,7 +8,7 @@
           <div class="p-2"></div>
           <div class="w-100">
             <label for="first_name">First Name</label>
-            <input placeholder="John" id="first_name" formControlName="firstName" class="form-control" type="text">
+            <input placeholder="John" id="first_name" formControlName="firstName" class="form-control" type="text" autocomplete="off">
             <small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('firstName')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('firstName')).getErrorMsg }}
@@ -18,7 +18,7 @@
           <div class="p-2"></div>
           <div class="w-100">
             <label for="last_name">Last Name</label>
-            <input placeholder="Doe" formControlName="lastName" id="last_name" class="form-control" type="text">
+            <input placeholder="Doe" formControlName="lastName" id="last_name" class="form-control" type="text" autocomplete="off">
             <small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('lastName')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('lastName')).getErrorMsg }}
@@ -31,7 +31,7 @@
           <div class="p-2"></div>
           <div class="w-100">
             <label for="email">Email ID:</label>
-            <input placeholder="xyz@abcd.com" formControlName="email" id="email" class="form-control" type="email">
+            <input placeholder="xyz@abcd.com" formControlName="email" id="email" class="form-control" type="email" autocomplete="off">
             <small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('email')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('email')).getErrorMsg }}
@@ -46,7 +46,7 @@
           <div class="w-100">
             <label for="phone">Phone</label>
             <input placeholder="+1 7877229900" formControlName="phoneNumber" id="phone" class="form-control"
-              type="text">
+            autocomplete="off">
             <small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('phoneNumber')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('phoneNumber')).getErrorMsg }}
@@ -60,7 +60,7 @@
           <div class="w-100">
             <label for="userDetails">User Details</label>
             <input placeholder="+1 7877229900" formControlName="userDetails" id="userDetails" class="form-control"
-              type="text">
+              type="text" autocomplete="off">
             <small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('userDetails')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('userDetails')).getErrorMsg }}
@@ -76,7 +76,7 @@
             <label for="first_name">Role</label>
             <div class="input-group mb-2" (click)="onRolesClicked()">
               <input disabled="true" id="password_input" style="border-right: none;" formControlName="userRoles"
-                class="form-control" type="text" placeholder="Select User Role">
+                class="form-control" type="text" placeholder="Select User Role" autocomplete="off">
               <div class="input-group-append">
                 <button class="mr-2" type="button" mat-icon-button matSuffix>
                   <mat-icon class="eye-grey">menu</mat-icon>
@@ -96,7 +96,7 @@
             <label for="selectedCustomers">Customers</label>
             <div class="input-group mb-2" (click)="onCustomerClicked()">
               <input disabled="true" id="selectedCustomers" style="border-right: none;"
-                formControlName="selectedCustomers" class="form-control" type="text" placeholder="Select Customers">
+                formControlName="selectedCustomers" class="form-control" type="text" autocomplete="off" placeholder="Select Customers">
               <div class="input-group-append">
                 <button class="mr-2" type="button" mat-icon-button matSuffix>
                   <mat-icon class="eye-grey">menu</mat-icon>

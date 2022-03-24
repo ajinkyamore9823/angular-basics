@@ -11,7 +11,7 @@
               <div class="w-100">
                 <label for="customer_name">Customer Name:</label>
                 <input placeholder="Enter Customer Name" id="customer_name" formControlName="customerName"
-                  class="form-control" type="text">
+                  class="form-control" type="text" autocomplete="off">
                 <small style="font-size: 12px;" class="form-text text-danger"
                   *ngIf="errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('customerName')).hasError">
                   {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('customerName')).getErrorMsg }}
@@ -46,7 +46,7 @@
               <div class="w-100">
                 <label for="phone">Phone:</label>
                 <input placeholder="+1 7877229900" formControlName="phoneNumber" id="phone" class="form-control"
-                  type="text">
+                  type="text" autocomplete="off">
                 <small style="font-size: 12px;" class="form-text text-danger"
                   *ngIf="errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('phoneNumber')).hasError">
                   {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('phoneNumber')).getErrorMsg }}
@@ -65,7 +65,7 @@
               <div class="w-100">
                 <label for="location">Location:</label>
                 <input placeholder="Select Location" formControlName="location" id="location" class="form-control"
-                  type="text">
+                  type="text" autocomplete="off">
                 <small style="font-size: 12px;" class="form-text text-danger"
                   *ngIf="errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('location')).hasError">
                   {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('location')).getErrorMsg }}
