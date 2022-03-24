@@ -32,7 +32,7 @@ export class EditRoleScreenComponent implements OnInit {
   allRolesPrivilages: AuthorityGroupDTO | any;
 
   contentOptions = {
-    createBtn: 'Edit Role',
+    createBtn: 'Save',
     cancleBtn: 'Cancel',
     tab: ['Edit Role'],
     onCreateClicked: this.createRole.bind(this),
