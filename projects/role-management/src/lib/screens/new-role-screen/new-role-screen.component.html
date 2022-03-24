@@ -10,7 +10,7 @@
             <input
               [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError}"
               formControlName="roleInput" placeholder="Enter New Role Name" id="role_name" class="form-control"
-              type="text">
+              type="text" autocomplete="off">
             <small style="font-size: 12px;" class="form-text text-danger" *ngIf="newRoleError">
               Unable to create new role
             </small>
@@ -33,7 +33,7 @@
             </label>
             <div class="input-group mb-2" (click)="onRolesClicked()">
               <input disabled="true" formControlName="selectedRoleInput" id="password_input" style="border-right: none;"
-                class="form-control" type="text" placeholder="Existing Roles">
+                class="form-control" type="text" placeholder="Existing Roles" autocomplete="off">
               <div class="input-group-append">
                 <button class="mr-2" type="button" mat-icon-button matSuffix>
                   <mat-icon class="eye-grey">menu</mat-icon>
