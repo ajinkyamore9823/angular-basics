@@ -58,7 +58,7 @@
                 style="color: #BBBDC0; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                 Device Type</div>
               <app-dropdown style="width: 180px;" [options]="deviceTypeOptions" [key]="'deviceType'"
-                (afterSelected)="afterSelectingDeviceType($event)" [value]="activeDeviceType.deviceType"></app-dropdown>
+                (afterSelected)="afterSelectingDeviceType($event)" [(showMenu)]="showMenu" [value]="activeDeviceType.deviceType"></app-dropdown>
             </div>
           </div>
         </div>

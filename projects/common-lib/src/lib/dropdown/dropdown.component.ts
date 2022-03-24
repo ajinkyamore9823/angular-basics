@@ -6,28 +6,31 @@ import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ViewChildren
   styleUrls: ['./dropdown.component.scss']
 })
 export class DropdownComponent implements OnInit {
-  @ViewChild('menuWrapper') menuWrapper;
+  @ViewChild('menu') menu;
   @Input() public label: string;
   @Input() public value: string;
   @Input() public options: string[] | object[];
   @Input() public key: string;
   @Input() public disabled = false;
+  @Input() public showMenu = false;
 
   @Output() public afterSelected: EventEmitter<any> = new EventEmitter();
 
   constructor() { }
 
   ngOnInit(): void {
+    document.addEventListener('click', (e) => {
+      if (this.menu && !this.menu.nativeElement.contains(e.target)) {
+        this.showMenu = false;
+      } else {
+        // this.showMenu = false;
+      }
+    });
     if (this.value) {
       this.label = this.value;
     } else {
       this.label = 'Select';
     }
-    console.log(
-      "Menu",
-      this.menuWrapper.nativeElement,
-      this.menuWrapper.nativeElement.width
-    );
   }
 
   public onClick(label) {
@@ -39,6 +42,7 @@ export class DropdownComponent implements OnInit {
         this.value = label;
         this.label = label;
       }
+      this.showMenu = false;
       this.afterSelected.emit(label);
     }
   }

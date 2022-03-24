@@ -15,24 +15,28 @@
   </div>
 
   <div class="list-wrapper">
-    <div class="list-item" style="cursor: pointer;" (click)="selectSidebarItem(item)" *ngFor="let item of paginatedContent[CURR_PAGE - 1] || content"
+    <div class="list-item" style="cursor: pointer;" (click)="selectSidebarItem(item)"
+      *ngFor="let item of paginatedContent[CURR_PAGE - 1] || content"
       [ngClass]="selectedItem === item ? 'onclick-active' : 'item-item'">
       <span>
         <ng-container *ngIf="item.imageUrl">
           <div *ngIf="item.imageUrl.length===2" class="user-fab fab-sm">{{ item.imageUrl }}</div>
           <img *ngIf="item.imageUrl.length > 2" [src]="item.imageUrl" class="user-fab fab-sm">
         </ng-container>
-        <span [ngClass]="selectedItem === item ? 'active-txt' : 'other-txt'"
-          title="{{ item[listOptions.sortKeys[0]] }}">{{ item[listOptions.sortKeys[0]] | truncate:[18] }}</span>
+        <span style="word-break: break-all;" [ngClass]="selectedItem === item ? 'active-txt' : 'other-txt'"
+          title="{{ item[listOptions.sortKeys[0]] }}">{{ item[listOptions.sortKeys[0]] | truncate:[14] }}</span>
       </span>
       <span *ngIf="item[listOptions.sortKeys[1]]" style="font-size: 14px;"
-        title="{{ item[listOptions.sortKeys[0]] }}">{{ item[listOptions.sortKeys[1]] | truncate:[18] }}</span>
+        title="{{ item[listOptions.sortKeys[0]] }}">{{ item[listOptions.sortKeys[1]] | truncate:[14] }}</span>
+      <span *ngIf="item.showPending" style="display: flex; align-items: center; justify-content: center; height: 14px;width: 44px; position: absolute;bottom: 0;right: 0; color: #FFFFFF;border-radius: 8px 0 8px 0;
+      background-color: #E76C6C;font-family: Roboto;font-size: 8px;letter-spacing: 0;line-height: 9px;">Pending</span>
     </div>
     <div *ngIf="content?.length === 0">
       No Entries Found with Text <br /> <b>{{ searchModel }}</b>
     </div>
-  </div>  
-  <div class="px-4 py-2" style="background: #293746;" *ngIf="listOptions.paginationEnabled" >
-    <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)"></pagination>
+  </div>
+  <div class="px-4 py-2" style="background: #293746;" *ngIf="listOptions.paginationEnabled">
+    <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
+    </pagination>
   </div>
 </div>

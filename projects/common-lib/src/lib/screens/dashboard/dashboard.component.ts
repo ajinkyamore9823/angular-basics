@@ -297,7 +297,7 @@ colorScheme = {
 
 isAdmin = false;
 activeDeviceType;
-
+showMenu = false;
 showC = false;
 selectedDate = moment();
 

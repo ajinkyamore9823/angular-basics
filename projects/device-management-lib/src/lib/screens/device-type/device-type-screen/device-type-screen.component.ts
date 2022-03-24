@@ -48,6 +48,7 @@ export class DeviceTypeScreenComponent implements OnInit {
 
   // method overridding
   selectSidebarItem(device) {
+    this.intercom.publish('selectedDevice', device);
     if (device.deviceTypeId) {
       this.deviceTypeController.getDeviceTypeByIdUsingGET(device.deviceTypeId)
         .subscribe((resp) => {
@@ -71,22 +72,29 @@ export class DeviceTypeScreenComponent implements OnInit {
     this.router.navigateByUrl('/screens/device-mgmt/new-device');
   }
 
-
   ngOnInit(): void {
     this.data = [];
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.componentSelected = 'software-component';
     this.componentFileUploadMessage = 'Upload Software Components list';
     this.fileUploadMessage = 'Software components is not selected please upload Software components files';
-    this.selectedDevice = this.intercom.getPersist('selectedDevice')
-    // this.intercom.selectedDevice.subscribe(d => {
-    this.data = [];
+    this.selectedDevice = this.intercom.getPersist('selectedDevice');
+    this.intercom.getISub('selectedDevice').subscribe(d => {
+      this.data = [];
+      this.updateComponents('software-component');
+    });
     this.setUpSoftwareComponents();
-    // });
     this.deviceTypeController.getDeviceTypesUsingGET(1, 1000).subscribe((resp: any) => {
-      this.listOptions = { ...this.listOptions, list: resp.content };
-      this.deviceTypeListData = resp.content;
-      this.intercom.setPersist('selectedDevice', resp.content[0])
+      console.log('RESP: ', resp.content);
+      const content = resp.content.map(d => {
+        return {
+          ...d,
+          showPending: d.status ? true : false
+        };
+      });
+      this.listOptions = { ...this.listOptions, list: content };
+      this.deviceTypeListData = content;
+      this.intercom.setPersist('selectedDevice', content[0]);
       // this.intercom.selectedDevice.next(resp.content[0]);
     });
     this.intercom.setSelectedModule('device-mgmt');

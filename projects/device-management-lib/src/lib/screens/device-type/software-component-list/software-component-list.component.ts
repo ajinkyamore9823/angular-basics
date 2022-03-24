@@ -83,7 +83,6 @@ export class SoftwareComponentListComponent implements OnInit {
               console.log("XDATA: ", this.dataSource);
               this.isUploading = false;
               console.log(!arg, !arg.length);
-              // setTimeout(() => {
               this.loading = false;
               dialogRef.close();
               if (!arg || !arg.length){
@@ -91,7 +90,6 @@ export class SoftwareComponentListComponent implements OnInit {
                 this.dataSource = [];
                 this.intercom.showToaster('Invalid file selected', 'Please select a valid file', TOASTER_TYPES.ERROR);
               }
-              // }, 1000);
             });
         }
       }
