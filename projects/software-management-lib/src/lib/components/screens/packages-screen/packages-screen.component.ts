@@ -64,6 +64,7 @@ export class PackagesScreenComponent implements OnInit {
 
   onExternalLinkClicked(element) {
     console.log(element);
+    this.intercom.setPersist('selectedPackage', element);
     this.router.navigateByUrl(`/screens/software-management/details/${element.Id}`);
   }
 
@@ -79,14 +80,14 @@ export class PackagesScreenComponent implements OnInit {
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
     this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any).subscribe((data: any) => {
       this.content = data.content.map(x => {
-        console.log(x);
         return {
           Name: x.title,
           Description: x.description || x.targetType,
           'Target Device': x.target,
           'Effective Date': x.activationTime,
           'Upload Information': x.uploadInformation || x.version,
-          Id: x.packageVersionId
+          Id: x.packageVersionId,
+          data: x
         };
       });
       this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
