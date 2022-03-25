@@ -109,7 +109,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   };
 
 
-  drawingManager: AtlasDrawingTools.drawing.DrawingManager;
+  //drawingManager: AtlasDrawingTools.drawing.DrawingManager;
   lng: any = [];
   lat: any = [];
 
@@ -382,9 +382,10 @@ export class ViewDeviceGroupComponent implements OnInit {
   }
 
   loadMap() {
-    this.map = new Atlas.Map('geoFenceMap', {
+   
+ this.map = new Atlas.Map('geoFenceMap', {
       center: [11.267991, 44.514372],
-      zoom: 8,
+      zoom: 15,
       language: 'en-US',
       view: 'Auto',
       keyboardInteraction: true,
@@ -395,7 +396,6 @@ export class ViewDeviceGroupComponent implements OnInit {
         subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
       }
     });
-
     this.map.events.add('load', () => {
       this.map.imageSprite.add('green-vehicle-icon', 'assets/img/icon/connectedvehicle.svg');
       this.map.imageSprite.add('red-vehicle-icon', 'assets/img/icon/notinoperationvehicle.svg');
@@ -414,14 +414,14 @@ export class ViewDeviceGroupComponent implements OnInit {
       });
 
       // Create an instance of the drawing manager and set drawing mode.
-      this.drawingManager = new AtlasDrawingTools.drawing.DrawingManager(this.map, {
-        toolbar: new AtlasDrawingTools.control.DrawingToolbar({
-          position: 'top-right',
-          style: 'light',
-          // buttons: ['draw-circle']
-          buttons: ['draw-circle', 'edit-geometry']
-        })
-      });
+      // this.drawingManager = new AtlasDrawingTools.drawing.DrawingManager(this.map, {
+      //   toolbar: new AtlasDrawingTools.control.DrawingToolbar({
+      //     position: 'top-right',
+      //     style: 'light',
+      //     // buttons: ['draw-circle']
+      //     buttons: ['draw-circle', 'edit-geometry']
+      //   })
+      // });
 
       this.getDevicessByGeofence();
       // this.map.events.add('drawingcomplete', this.drawingManager, (e: any) => {
@@ -687,17 +687,17 @@ export class ViewDeviceGroupComponent implements OnInit {
 
   onClear(isIdle?: boolean) {
     // code to clear drawn shapes
-    if (this.drawingManager) {
+    //if (this.drawingManager) {
       // if (isIdle) {
       //   this.drawingManager.setOptions({ mode: AtlasDrawingTools.drawing.DrawingMode.idle });
       // } else {
       //   this.drawingManager.setOptions({ mode: AtlasDrawingTools.drawing.DrawingMode.drawCircle });
       // }
-      this.drawingManager.setOptions({
-        mode: AtlasDrawingTools.drawing.DrawingMode.idle
-      });
-      this.drawingManager.getSource().clear();
-    }
+      // this.drawingManager.setOptions({
+      //   mode: AtlasDrawingTools.drawing.DrawingMode.idle
+      // });
+      // this.drawingManager.getSource().clear();
+   // }
   }
 
   onResized(event) {

@@ -33,7 +33,7 @@ export class CustomerSelectionPopupComponent implements OnInit {
 //     }
     this.userResourceService.getCustomersUsingGET().subscribe((customers: any) => {
       customers.forEach((ac) => {
-        if (this.data && this.data.length) {
+        if (this.data && this.data.customers.length) {
                 console.log("cust 11",customers,this.data)
 
           const c = (this.data || {}).customers.find((a) => (a.name || a) == ac.name);
@@ -54,7 +54,7 @@ export class CustomerSelectionPopupComponent implements OnInit {
   }
   onSelection(item, fromLeftToRight) {
     const ind = this.selectedCustomers.findIndex(c => c.customerId === item.customerId);
-    console.log(item, ind);
+    console.log("on item select",item, ind,this.selectedCustomers);
 
     if (ind === -1) {
       this.selectedCustomers.push(item);
