@@ -87,7 +87,6 @@ export class NewCustomerScreenComponent implements OnInit {
     };
     this.userResourceService.createCustomerUsingPOST(requestObj).subscribe((resp) => {
       console.log('Customer Created Successfully.', resp);
-      this.intercom.showToaster('Success', `Customer created successfully !`, TOASTER_TYPES.SUCCESS);
       let newCustomer;
       newCustomer = {
         contactNo: resp.contactNo,
