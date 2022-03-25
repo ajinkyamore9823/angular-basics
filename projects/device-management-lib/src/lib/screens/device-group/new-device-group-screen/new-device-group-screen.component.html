@@ -51,7 +51,7 @@
         style="border-bottom: 1px solid #636465; border-top: 1px solid #636465;display: flex;flex-direction: row;align-items: center;justify-content: space-around;">
 
         <!-- Search Bar -->
-        <div class="search-wrapper mt-4">
+        <div class="search-wrapper mt-3">
           <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel"
             (ngModelChange)="updateSearchModel($event)">
           <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
@@ -59,11 +59,11 @@
 
         <div>
           <div style="font-size: 12px;">Device Type</div>
-          <app-dropdown style="width: 240px;" [options]="deviceTypeOptions" [key]="'deviceType'"
+          <app-dropdown style="width: 20%; height: 41px;" [options]="deviceTypeOptions" [key]="'deviceType'"
             (afterSelected)="afterSelectingDeviceType($event)"></app-dropdown>
         </div>
 
-        <div *ngIf="false">
+        <!-- <div *ngIf="false">
           <div style="font-size: 12px;" *ngIf="false">Hardware Component</div>
           <app-dropdown [disabled]='!deviceType' style="width: 240px;" [key]="'description'"
             [options]="hardwareComponentsOptions" (afterSelected)="afterSelectingHardwareComponent($event)">
@@ -75,7 +75,7 @@
           <app-dropdown [disabled]='!deviceType' style="width: 240px;" [key]="'hardwarePosition'"
             [options]="hardwareComponentsOptions" (afterSelected)="afterSelectingHardwarePosition($event)">
           </app-dropdown>
-        </div>
+        </div> -->
 
         <button class="blue-btn mt-3" mat-button (click)="onGoClicked()">Go</button>
 
