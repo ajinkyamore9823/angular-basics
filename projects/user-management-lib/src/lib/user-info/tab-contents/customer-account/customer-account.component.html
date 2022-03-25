@@ -2,7 +2,7 @@
 
   <div>
     <h3 *ngIf="customers?.content.length === 0">There are no customers for this user.</h3>
-    <div class="row-vc" *ngFor="let c of customers?.content" style="background-color: rgba(41,61,74,0.46); border-radius: 4px; position: relative;">
+    <div class="row-vc" *ngFor="let c of customers?.content" style="margin-bottom: 1em; background-color: rgba(41,61,74,0.46); border-radius: 4px; position: relative;">
 
       <div class="p-4" style="flex: 8;">
         <div class="row" style="align-items: center;">

@@ -1,5 +1,5 @@
 <div class="listing-sidebar-wrapper">
-  <searchbar [content]="content" [searchLabels]="listOptions.sortKeys" [(searchModel)]="searchModel"
+  <searchbar [content]="listOptions.list" [searchLabels]="listOptions.sortKeys" [(searchModel)]="searchModel"
     (afterSearch)="afterSearch($event)" style="display: inline-block;padding: 5%;padding-bottom: 30px;width: 100%;">
   </searchbar>
 
