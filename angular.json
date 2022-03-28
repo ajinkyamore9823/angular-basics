@@ -220,6 +220,7 @@
             ],
             "scripts": [
               "node_modules/jquery/dist/jquery.js",
+              "projects/CubicDMSPortal/src/assets/js/json-viewer.js",
               "node_modules/datatables.net/js/jquery.dataTables.js",
               "node_modules/datatables.net-responsive/js/dataTables.responsive.js",
               "projects/CubicDMSPortal/src/assets/js/highstocks.js",

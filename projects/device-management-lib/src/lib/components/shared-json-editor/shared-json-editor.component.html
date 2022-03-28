@@ -30,7 +30,7 @@
     </div>
 
     <div id="jsonFormDIV"></div>
-    <div id="jsonFormDataDIV"></div>
+    <div style="display: none;" id="jsonFormDataDIV"></div>
     <div id="fj_DIV" style="display:none; ">
         <img id="fj_wait_IMG" src="/img/ajax-loader.gif" style="position: absolute; display:none; " />
 
@@ -53,6 +53,11 @@
             <span class="fj_server_SPAN"></span>
         </div>
     </div>
+    <div id="messageDIV" class="messageCloseDIV " style="display:none; ">
+        <img id="messageCloseIMG" src="/img/je/popupClose.gif" onclick="jR.messageClose(); " title="Close">
+        <div id="messageContentDIV"></div>
+    </div>
+
     <!-- 
     <lib-json-row (deleteRow)="deleteRow($event)" [cbFun]="setKeyValue" [jsonObject]="jsonObject" [jsonRow]="t"
         *ngFor="let t of treeObject">

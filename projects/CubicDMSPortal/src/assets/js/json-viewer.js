@@ -90,13 +90,14 @@ johnsonRod = {
                     + "<span onclick='jR.expandCollapseAllFormItems(false); ' class='clickable'>Collapse all nodes</span>"
                     + "<br/><div id='jsonFormDataDIV'>" + jR.jsonToForm_step("", jR.json_obj, flag) + "</div><br/>"
                     ;
-                for (var L = jR.format_str_arr.length, i = 0; i < L; i++) {
-                    if (i < 2 || jR.xml_flag) html_str += "<input type='button' class='buttonINPUT' onclick='jR.formToJson(" + i + "); ' value='Convert Form to " + jR.format_str_arr[i] + "'> ";
-                }
-                html_str += "<br/><textarea id='newJsonTEXTAREA' cols='120' rows='10'></textarea>";
-                html_str += "<br/><input id='evalButtonINPUT' type='button' class='buttonINPUT' onclick='jR.evalNewJson(); ' value='Eval' style='display:none; '> ";
+                // for (var L = jR.format_str_arr.length, i = 0; i < L; i++) {
+                //     if (i < 2 || jR.xml_flag) html_str += "<input type='button' class='buttonINPUT' onclick='jR.formToJson(" + i + "); ' value='Convert Form to " + jR.format_str_arr[i] + "'> ";
+                // }
+                // html_str += "<br/><textarea id='newJsonTEXTAREA' cols='120' rows='10'></textarea>";
+                // html_str += "<br/><input id='evalButtonINPUT' type='button' class='buttonINPUT' onclick='jR.evalNewJson(); ' value='Eval' style='display:none; '> ";
                 jR.jsonFormDIV_JQ.html(html_str);
                 jR.jsonFormDataDIV_JQ = $("#jsonFormDataDIV");
+
 
             } else {
                 jR.jsonFormDIV_JQ.text("");
@@ -181,7 +182,7 @@ johnsonRod = {
         if (!jR.xml_flag || a.indexOf("arrayIndex") >= 0) {
             html_str += "<img src='/assets/img/je/up.gif' class='clickable' data-a='u' title='Move Node Up'>"
                 + " <img src='/assets/img/je/down.gif' class='clickable' data-a='d' title='Move Node Down'>"
-                + " <img src='/assets/img/je/copy.gif' class='clickable' data-a='c' title='Copy Node'>"
+                // + " <img src='/assets/img/je/copy.gif' class='clickable' data-a='c' title='Copy Node'>"
                 + " <img src='/assets/img/je/close.gif' class='clickable' data-a='r' title='Delete Node (Safe)'> ";
         }
         return html_str; // kunals8 : no actions given
@@ -351,7 +352,7 @@ johnsonRod = {
             var b = span_JQ.data("b");
             var c = span_JQ.data("c");
 
-            var li_JQ = $("<LI>"); // style='background:transparent; border: 1px solid #383a3c; list-style:none;'  
+            var li_JQ = $("<li style='background:transparent; border: 1px solid #383a3c; list-style:none;'  >");
             var f = false;
             var g = true;
             var h;
