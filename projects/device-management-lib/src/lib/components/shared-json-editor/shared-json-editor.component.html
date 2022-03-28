@@ -29,10 +29,33 @@
         </div>
     </div>
 
+    <div id="jsonFormDIV"></div>
+    <div id="jsonFormDataDIV"></div>
+    <div id="fj_DIV" style="display:none; ">
+        <img id="fj_wait_IMG" src="/img/ajax-loader.gif" style="position: absolute; display:none; " />
 
+        <span id="fj_dir_path_SPAN" class="bold"></span><br />
 
-
-    <lib-json-row (deleteRow)="deleteRow($event)" [jsonObject]="jsonObject" [jsonRow]="t" *ngFor="let t of treeObject">
-    </lib-json-row>
+        <form id="fj_login_FORM" style="display:none; ">
+            Server: <input name="fj_server_INPUT" />
+            Username: <input name="fj_username_INPUT" />
+            Password: <input type="password" name="fj_password_INPUT" />
+            <a href="johnsonRod_readme.htm" target="readme">want to automate?</a>
+            <br />
+            <br />
+            <button>Connect FTP</button> Note: this app doesnt use secure (encrypted) protocols but never saves your
+            credentials to file, session only.
+        </form>
+        <div id="fj_files_DIV"></div>
+        <div id="fj_logout_DIV" style="display:none; ">
+            <br />
+            <button id="fj_disconnect_button">Disconnect FTP</button>
+            <span class="fj_server_SPAN"></span>
+        </div>
+    </div>
+    <!-- 
+    <lib-json-row (deleteRow)="deleteRow($event)" [cbFun]="setKeyValue" [jsonObject]="jsonObject" [jsonRow]="t"
+        *ngFor="let t of treeObject">
+    </lib-json-row> -->
 
 </div>

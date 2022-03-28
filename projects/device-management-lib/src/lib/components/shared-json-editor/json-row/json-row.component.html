@@ -24,8 +24,9 @@
         </div>
     </div>
     <ng-container *ngFor="let r of jsonRow.children">
-        <lib-json-row style="padding-left: 0px;" [isChild]="true" (deleteChildRow)="deleteChildRowEvent($event)"
-            [jsonObject]="jsonObject" [parentKey]="jsonRow.key" [jsonRow]="r">
+        <lib-json-row [cbFun]="cbFun" style="padding-left: 0px;" [isChild]="true"
+            (deleteChildRow)="deleteChildRowEvent($event)" [jsonObject]="jsonObject" [parentKey]="jsonRow.key"
+            [jsonRow]="r">
         </lib-json-row>
     </ng-container>
     <ng-container *ngIf="!jsonRow.children">
