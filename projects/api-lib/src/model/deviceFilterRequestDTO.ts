@@ -1,6 +1,6 @@
 /**
- * device management API
- * device management API documentation
+ * campaignmgmt service API
+ * campaignmgmt service API documentation
  *
  * OpenAPI spec version: 0.0.1
  * 
