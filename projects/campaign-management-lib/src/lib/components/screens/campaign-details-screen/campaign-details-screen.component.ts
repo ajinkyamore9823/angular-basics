@@ -4,7 +4,7 @@ import { MatTableDataSource } from '@angular/material/table';
 @Component({
   selector: 'lib-campaign-details-screen',
   templateUrl: './campaign-details-screen.component.html',
-  styleUrls: ['./campaign-details-screen.component.css']
+  styleUrls: ['./campaign-details-screen.component.scss']
 })
 export class CampaignDetailsScreenComponent implements OnInit {
 
@@ -82,6 +82,28 @@ campaignDetails =[
   }
 ];
 
+campaignDevices = [
+  {
+    "activationTime": "2022-03-29T07:31:40.352Z",
+    "activeUpdate": true,
+    "campaignId": 0,
+    "deviceId": 0,
+    "deviceUpdateId": "string",
+    "expiryOn": "2022-03-29T07:31:40.352Z",
+    "iotDeviceId": "string",
+    "logicalDeviceId": "string",
+    "manifestId": 0,
+    "manifestTemplateId": 0,
+    "scheduled": true,
+    "srNo": "string",
+    "startOn": "2022-03-29T07:31:40.352Z",
+    "statusOn": "2022-03-29T07:31:40.352Z",
+    "updateProcessed": true,
+    "updateStatus": "UPDATE_AVAILABLE",
+    "version": "string"
+  }
+]
+
   mainContentOptions = {
     createBtn: 'New Campaign',
     tabs: ['Campaign Devices', 'Configuration Tables'],
@@ -94,7 +116,7 @@ campaignDetails =[
   ngOnInit(): void {
   this.activeSlide = this.mainContentOptions.tabs[0];
   this.dataSource.data = this.campaignDetails.map(x=>{
-    return {"NAME" : x.title, "TARGET DEVICE TYPE":x.targetType, "DEVICE COUNT" : x.count, "CAMPAIGN STATUS" : x.status, "CREATED BY" : x.createdBy, "DATE" : new Date(x.createdOn).toLocaleDateString('en-us', { year:"numeric", month:"short", day:"numeric"}), children: []}
+    return {data : {id : x.campaignId},"NAME" : x.title, "TARGET DEVICE TYPE":x.targetType, "DEVICE COUNT" : x.count, "CAMPAIGN STATUS" : x.status, "CREATED BY" : x.createdBy, "DATE" : new Date(x.createdOn).toLocaleDateString('en-us', { year:"numeric", month:"short", day:"numeric"}), children: []}
   });
   }
 
@@ -104,6 +126,22 @@ campaignDetails =[
 
     afterTabSelected(label) {
     this.activeSlide = label;
+  }
+
+  campaignDeviceRowClicked(event){
+    this.dataSource.data.forEach(x => {
+         if(x.data['id'] === event.element.data.id){
+              console.log("filter>>>>>>>>>>",x.data['id'],event.element.data.id)
+
+        x.children = this.campaignDevices.map((x:any)=>{
+          return  {"DEVICE ID" : x.deviceId , "UPDATE STATUS" : x.updateStatus, "TIMESTAMP" : x.activationTime}
+        });
+      }
+    });
+   
+this.dataSource.data = [...this.dataSource.data]
+
+    console.log("datasource",this.dataSource.data)
   }
 
 }
