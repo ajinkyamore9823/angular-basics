@@ -1,5 +1,5 @@
 <base-layout pageTitle="Role Management" breadcrumb="Role Management > Edit Role">
-  <div class="container-fluid py-4 px-5">
+  <div class="container-fluid py-4 px-5" style="padding-right: 24px !important;">
     <creation-content-area [contentOptions]="contentOptions">
       <form class="needs-validation" [formGroup]="newRoleForm" (ngSubmit)='createRole()'>
         <div class="ribbon-wrapper" style="background-color: rgba(97,151,187,0.5);">
@@ -25,7 +25,7 @@
             </label>
             <div class="input-group mb-2" (click)="onRolesClicked()">
               <input disabled="true" formControlName="selectedRoleInput" id="password_input" style="border-right: none;"
-                class="form-control" type="text" placeholder="Existing Roles">
+                class="form-control" type="text" placeholder="Existing Roles" autocomplete="off">
               <div class="input-group-append">
                 <button class="mr-2" type="button" mat-icon-button matSuffix>
                   <mat-icon class="eye-grey">menu</mat-icon>

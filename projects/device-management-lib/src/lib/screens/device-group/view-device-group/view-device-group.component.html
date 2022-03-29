@@ -10,8 +10,9 @@
                   <p class="upper-card-label" style="color: #DADDE0;">Device Groups:</p>
                 </div>
                 <div class="dg-name-value">
-                  <strong class="upper-status-values" style="font-size: 30px;">{{selectedDeviceGroup.groupName |
-                    uppercase}}</strong>
+                  <strong class="upper-status-values" style="font-size: 30px;">
+                    {{selectedDeviceGroup.groupName | uppercase}}
+                  </strong>
                 </div>
               </div>
               <div class="dg-desc" style="padding-top: 3rem;">
@@ -215,6 +216,7 @@
               </div>
             </div>
           </div>
+
           <div class="device-group-lower-card">
             <div class="search-bar-container p-3">
               <div class="search-filter">
@@ -231,8 +233,8 @@
                   src="../../../assets/img/icon/nav-globe.svg"></div>
               <div class="gap"></div>
             </div>
-            <div class="device-list-map-container">
-              <div>
+            <div class="row-sb">
+              <div style="flex: 4;">
                 <div class="list-container">
                   <div class="device-details-continer"
                     [ngClass]="{'selected-device': device.deviceId == selectedDevice.deviceId}"
@@ -274,11 +276,11 @@
                   </div>
                 </div>
                 <nav class="mx-auto d-flex">
-                  <pagination [pageCount]="PAGES" [visiblePages]="4" (afterPageSelected)="afterPageSelected($event)">
+                  <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
                   </pagination>
                 </nav>
               </div>
-              <div class="map-container">
+              <div style="flex: 8;">
                 <div class="map-container-ota-group" (resized)="onResized($event)">
                   <div id="geoFenceMap"></div>
                 </div>
@@ -511,7 +513,7 @@
               <div class="list-container">
                 <div class="data-table-container">
                   <div class="data-table">
-                    <mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+                    <mat-table [dataSource]="dataSource">
 
                       <!-- Position Column -->
                       <ng-container matColumnDef="command">

@@ -1,5 +1,5 @@
 <base-layout pageTitle="User Management" breadcrumb="User Management > Edit User">
-  <div class="container-fluid py-4 px-5">
+  <div class="container-fluid py-4 px-5" style="padding-right: 24px !important;">
     <creation-content-area [contentOptions]="contentOptions">
       <form [formGroup]="updateUserForm" (ngSubmit)="updateUser()" style="max-width: 60%;flex: 1;margin: 0 auto;">
 
@@ -8,7 +8,7 @@
           <div class="p-2"></div>
           <div class="w-100">
             <label for="first_name">First Name</label>
-            <input placeholder="John" id="first_name" formControlName="firstName" class="form-control" type="text">
+            <input placeholder="John" id="first_name" formControlName="firstName" class="form-control"  autocomplete="off">
             <small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('firstName')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('firstName')).getErrorMsg }}
@@ -17,7 +17,7 @@
           <div class="p-2"></div>
           <div class="w-100">
             <label for="last_name">Last Name</label>
-            <input placeholder="Doe" formControlName="lastName" id="last_name" class="form-control" type="text">
+            <input placeholder="Doe" formControlName="lastName" id="last_name" class="form-control" type="text" autocomplete="off">
             <small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('lastName')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('lastName')).getErrorMsg }}
@@ -30,7 +30,7 @@
           <div class="p-2"></div>
           <div class="w-100">
             <label for="email">Email ID:</label>
-            <input placeholder="xyz@abcd.com" formControlName="email" id="email" class="form-control" type="text">
+            <input placeholder="xyz@abcd.com" formControlName="email" id="email" class="form-control" type="text" autocomplete="off">
             <small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('email')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('email')).getErrorMsg }}
@@ -43,7 +43,7 @@
           <div class="p-2"></div>
           <div class="w-100">
             <label for="phone">Phone</label>
-            <input placeholder="+1 7877229900" formControlName="phoneNo" id="phone" class="form-control" type="text">
+            <input placeholder="+1 7877229900" formControlName="phoneNo" id="phone" class="form-control" type="text" autocomplete="off">
             <small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('phoneNo')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('phoneNo')).getErrorMsg }}
@@ -73,7 +73,7 @@
             <label for="first_name">Role</label>
             <div class="input-group mb-2" (click)="onRolesClicked()">
               <input disabled="true" id="password_input" style="border-right: none;" formControlName="roles"
-                class="form-control" type="text" placeholder="Select User Role">
+                class="form-control" type="text" placeholder="Select User Role" autocomplete="off">
               <div class="input-group-append">
                 <button class="mr-2" type="button" mat-icon-button matSuffix>
                   <mat-icon class="eye-grey">menu</mat-icon>
@@ -93,7 +93,7 @@
             <label for="customers">Customers</label>
             <div class="input-group mb-2" (click)="onCustomerClicked()">
               <input disabled="true" id="customers" style="border-right: none;" formControlName="customers"
-                class="form-control" type="text" placeholder="Select Customers">
+                class="form-control" type="text" placeholder="Select Customers" autocomplete="off">
               <div class="input-group-append">
                 <button class="mr-2" type="button" mat-icon-button matSuffix>
                   <mat-icon class="eye-grey">menu</mat-icon>
@@ -118,12 +118,15 @@
             <div class="p-2"></div>
             <div class="w-100">
               <label for="phone">Account Status</label>
-              <select class="form-select" aria-label="Default select example">
+              <!-- <select class="form-select" aria-label="Default select example">
                 <option selected>Active</option>
                 <option value="1">One</option>
                 <option value="2">Two</option>
                 <option value="3">Three</option>
-              </select>
+              </select> -->
+              <div style="font-weight: bolder;font-size: 14px;">{{userModel?.active ? "Active" : "Inactive"}}</div>
+
+
               <!-- <input placeholder="+1 7877229900" id="phone" class="form-control" type="text"> -->
             </div>
           </div>

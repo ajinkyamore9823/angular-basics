@@ -16,6 +16,7 @@
   vertical-align: middle;
   text-align: center;
 }
+
 .fab-md {
   height: 60px;
   width: 60px;
@@ -25,10 +26,11 @@
 
 .vl {
   display: flex;
-    border-left: 1px solid rgba(224,223,223,0.29);
-    height: 100%;
+  border-left: 1px solid rgba(224, 223, 223, 0.29);
+  height: 100%;
 }
 
-.seperator{
-  border-right: solid 1px rgba(224,223,223,0.29);
+.seperator {
+  border-right: solid 1px rgba(224, 223, 223, 0.29);
+  border-left: solid 1px rgba(224, 223, 223, 0.29);
 }

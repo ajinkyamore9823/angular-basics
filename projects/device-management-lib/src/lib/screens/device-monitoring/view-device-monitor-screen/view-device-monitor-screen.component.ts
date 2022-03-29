@@ -358,13 +358,19 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   }
 
   updateRowClicked(row) {
-    const rowData = row.element.data[row.index];
-    console.log(rowData);
-    this.manifestResourceService.getAllContentVersionByManifestVersionIdUsingGET(rowData.manifestVersionId).subscribe(data => {
-      const dataContent = data.content.map(d => { return { "COMPONENT FILE NAME": d.fileName, "VERSION NUMBER": d.version, } })
-      this.softwareManifestDataSource.data[row.index] = { ...this.softwareManifestDataSource.data[row.index], children: dataContent };
-      this.softwareManifestDataSource.data = [...this.softwareManifestDataSource.data]; // did intentonally to update the view
-      console.log("Changed: ", this.softwareManifestDataSource.data);
+    const rowData = row.element.data.content[row.index];
+    console.log(rowData, row);
+    this.manifestResourceService.getAllContentVersionByManifestVersionIdUsingGET(rowData.manifestId).subscribe(data => {
+      const z = data.content;
+      const dataContent = {
+        Update: rowData.statusHistory.map((z: any) => {
+          return { stepName: z['update_status'], status: 'COMPLETED', statusOn: z['status_on'] };
+         }),
+         'Software Details': z.map((d: any) => ({ stepName: d.fileName, status: 'COMPLETED', statusOn: d.fileName }))
+      };
+      this.dataSoftwareSource[row.index] = { ...this.dataSoftwareSource[row.index], children: dataContent };
+      this.dataSoftwareSource = [...this.dataSoftwareSource]; // did intentonally to update the view
+      console.log("Changed: ", this.dataSoftwareSource);
     })
   }
 
@@ -373,28 +379,22 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     if (tab === this.statusTabs[2]) {
       this.updatemgmtService.getAllCampaignUsingGET(this.selectedDevice.deviceId).subscribe(
         (data) => {
-          console.log('DATA: ', data);
-          this.manifestResourceService.getAllContentVersionByManifestVersionIdUsingGET(1).subscribe(resp => {
-            let z: ManifestContentDTO | any;
-            z = resp.content;
-            const da = data.content.map(d => {
-              return {
-                'CAMPAIGN NAME AND ID': `${d.campaignTitle} ${d.campaignId}`,
-                'UPDATE STATUS': `${d.status}`,
-                TIMESTAMP: d.activationTime,
-                Update: d.statusHistory.map((z: any) => {
-                  return { stepName: z['update_status'], status: 'COMPLETED', statusOn: z['status_on'] };
-                }),
-                'Software Details': z.map((d: any) => ({ stepName: d.fileName, status: 'COMPLETED', statusOn: d.fileName })),
-                data
-              };
-            });
-            console.log("DXS: ", da);
-            this.dataSoftwareContent = da;
-            this.dataSoftwareSource = da;
-            this.PER_PAGE = data.size;
-            this.PAGES = data.totalPages;
+          const da = data.content.map(d => {
+            return {
+              'CAMPAIGN NAME AND ID': `${d.campaignTitle} ${d.campaignId}`,
+              'UPDATE STATUS': `${d.status}`,
+              TIMESTAMP: d.activationTime,
+              children: {
+                Update: [],
+                'Software Details':[],
+              },
+              data
+            };
           });
+          this.dataSoftwareContent = da;
+          this.dataSoftwareSource = da;
+          this.PER_PAGE = data.size;
+          this.PAGES = data.totalPages;
         },
         (err) => {
           this.dataSoftwareContent = [];

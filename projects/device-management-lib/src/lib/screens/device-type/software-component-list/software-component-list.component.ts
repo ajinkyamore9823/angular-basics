@@ -31,6 +31,7 @@ export class SoftwareComponentListComponent implements OnInit {
   }
 
   createNewGroup() {
+    // document.getElementsByClassName('app-btn').item(1).disabled = true;
     this.uploadSoftwareFile();
   }
 
@@ -39,7 +40,6 @@ export class SoftwareComponentListComponent implements OnInit {
     private router: Router,
     private dialog: MatDialog,
     private fileParser: FileParserService,
-    private deviceTypeService: DeviceTypeControllerService,
     private fileUploadResource: FileUploadRequestResourceService,
     private httpClient: HttpClient
   ) { }
@@ -56,7 +56,11 @@ export class SoftwareComponentListComponent implements OnInit {
   }
 
   onUploadClicked() {
-    if (this.isUploading) { this.intercom.showToaster('Please wait...', 'Please wait while file is uploading', TOASTER_TYPES.WARNING); return; }
+    if (this.isUploading) { 
+      this.intercom.showToaster('Please wait...', 'Please wait while file is uploading', TOASTER_TYPES.WARNING);
+      return;
+    }
+    
     const inp = document.getElementById('file_input') as any;
     inp.click();
     inp.onchange = (event) => {
@@ -78,12 +82,16 @@ export class SoftwareComponentListComponent implements OnInit {
             .parseFileData(fileList)
             .subscribe(arg => {
               this.dataSource = arg;
+              console.log("XDATA: ", this.dataSource);
               this.isUploading = false;
-
-              setTimeout(() => {
-                this.loading = false;
-                dialogRef.close();
-              }, 1000);
+              console.log(!arg, !arg.length);
+              this.loading = false;
+              dialogRef.close();
+              if (!arg || !arg.length){
+                this.file = null;
+                this.dataSource = [];
+                this.intercom.showToaster('Invalid file selected', 'Please select a valid file', TOASTER_TYPES.ERROR);
+              }
             });
         }
       }
@@ -131,7 +139,6 @@ export class SoftwareComponentListComponent implements OnInit {
             version: 1,
             deviceType: this.selectedDevice.deviceType
           };
-          console.log('Device type id ', this.selectedDevice);
 
           this.fileUploadResource.createBackendJobEntryUsingPOST(payload as any, this.device.deviceTypeId).subscribe((d => {
             uploadingPopup.close();

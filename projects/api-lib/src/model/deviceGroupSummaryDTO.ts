@@ -13,6 +13,7 @@ import { Timestamp } from './timestamp';
 
 
 export interface DeviceGroupSummaryDTO { 
+    connString?: string;
     connectionState?: string;
     createdAt?: Timestamp;
     customerId?: number;
@@ -21,6 +22,7 @@ export interface DeviceGroupSummaryDTO {
     deviceTypeId?: number;
     deviceTypeName?: string;
     faultStatus?: string;
+    hubName?: string;
     isDeleted?: boolean;
     latitude?: number;
     logicalDeviceId?: string;

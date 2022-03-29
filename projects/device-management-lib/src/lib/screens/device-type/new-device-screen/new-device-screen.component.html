@@ -1,5 +1,5 @@
 <base-layout pageTitle="Device Type Management" breadcrumb="Device Type Management > New Device Type">
-  <div class="container-fluid py-4 px-5">
+  <div class="container-fluid py-4 px-5" style="padding-right: 24px !important;">
     <creation-content-area [contentOptions]="contentOptions">
 
       <form [formGroup]="newDeviceForm" (ngSubmit)="saveDevice()" style="max-width: 60%;flex: 1;margin: 0 auto;">
@@ -12,7 +12,7 @@
             <div class="w-100">
               <label for="email">Device Type Name:</label>
               <input placeholder="Enter Device Type Name, eg : Bus Validator" formControlName="deviceTypeName"
-                id="deviceTypeName" class="form-control" type="text">
+                id="deviceTypeName" class="form-control" type="text" autocomplete="off">
             </div>
           </div>
         </div>
@@ -23,7 +23,7 @@
               style="margin-top: 1em;  height: 44px; width: 22px;">
             <div class="p-2"></div>
             <div class="w-100">
-              <label for="phone">Device Type</label>
+              <label for="phone">Device Type:</label>
               <input placeholder="Enter Device Type" formControlName="deviceType" id="deviceType" class="form-control"
                 type="text">
             </div>

@@ -103,7 +103,6 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
         labels.splice(labels.indexOf('data'), 1);
       }
       this.displayedColumns = [...labels, '#'];
-      console.log(this.displayedColumns);
       if (data[0].children.length > 0) {
         this.innerDisplayedColumns = Object.keys(data[0].children[0]);
       }

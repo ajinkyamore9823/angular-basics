@@ -1,5 +1,5 @@
 <base-layout pageTitle="Device Groups" breadcrumb="Device Groups > Edit Group">
-  <div class="container-fluid py-4 px-5">
+  <div class="container-fluid py-4 px-5" style="padding-right: 24px !important;">
     <creation-content-area [contentOptions]="contentOptions">
       <form [formGroup]="editDeviceForm" (ngSubmit)="saveDevice()" style="max-width: 60%;flex: 1;margin: 0 auto;">
 
@@ -11,7 +11,7 @@
             <div class="w-100">
               <label for="email">Device Group Name:</label>
               <input placeholder="Enter Device Group Name" formControlName="deviceTypeName" id="deviceTypeName"
-                class="form-control" type="text">
+                class="form-control" type="text" autocomplete="off">
             </div>
           </div>
         </div>
@@ -51,31 +51,24 @@
 
         <!-- Search Bar -->
         <searchbar [content]="dataSource.data" class="pt-3" [searchLabels]="displayedColumns"
-          [(searchModel)]="searchModel" (afterSearch)="updateSearchModel($event)" style="padding: 0;width: 280px;">
+          [(searchModel)]="searchModel" (afterSearch)="updateSearchModel($event)" style="padding: 0;width: 100%;">
         </searchbar>
 
+        <div class="px-2"></div>
+        
         <div>
           <div style="font-size: 12px;">Device Type</div>
-          <app-dropdown style="width: 240px;" [value]="deviceType.deviceType" [label]="deviceType.deviceType" [options]="deviceTypeOptions" [disabled]='true'
-            (afterSelected)="afterSelectingDeviceType($event)"></app-dropdown>
-        </div>
-
-        <div *ngIf="false">
-          <div style="font-size: 12px;" *ngIf="false">Hardware Component</div>
-          <app-dropdown [disabled]='!deviceType' style="width: 240px;" [key]="'description'"
-            [options]="hardwareComponentsOptions" (afterSelected)="afterSelectingHardwareComponent($event)">
+          <app-dropdown style="width: 240px;" [value]="deviceType.deviceType" [label]="deviceType.deviceType"
+            [options]="deviceTypeOptions" [disabled]='true' (afterSelected)="afterSelectingDeviceType($event)">
           </app-dropdown>
         </div>
-
-        <div *ngIf="false">
-          <div style="font-size: 12px;">Hardware Position</div>
-          <app-dropdown [disabled]='!deviceType' style="width: 240px;" [key]="'hardwarePosition'"
-            [options]="hardwareComponentsOptions" (afterSelected)="afterSelectingHardwarePosition($event)">
-          </app-dropdown>
-        </div>
-
+        
+        <div class="px-2"></div>
+        
         <button class="blue-btn mt-3" mat-button (click)="onGoClicked(false)">Go</button>
-
+        
+        <div class="px-2"></div>
+        
         <button class="blue-btn mt-3" mat-button (click)="onMapClicked()"
           [ngStyle]="{background: !mapEnabled ? '#344754': '#2695DF'}">
           <img src="assets/img/globe.svg" alt="Globe Icon">
@@ -156,9 +149,9 @@
       </div>
 
       <ng-template #showAnimation>
-        <div class="p-4">
+        <div class="p-4 px-5">
           <div
-            style="background: rgba(216,216,216,0.29);border-radius: 8px;height: 50vh;width: 90%;margin: 0 auto;display: flex;align-items: center;justify-content: center;">
+            style="background: rgba(216,216,216,0.29);border-radius: 8px;height: 50vh;width: 100%;margin: 0 auto;display: flex;align-items: center;justify-content: center;">
             Animation / Graphics
           </div>
         </div>

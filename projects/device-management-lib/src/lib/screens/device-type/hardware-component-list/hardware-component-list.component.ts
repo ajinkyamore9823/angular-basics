@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { DeviceTypeControllerService } from 'api-lib';
-import { FileParserService, PopupComponent, IntercomService } from 'common-lib';
+import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES } from 'common-lib';
 
 
 @Component({
@@ -103,6 +103,10 @@ export class HardwareComponentListComponent implements OnInit {
   }
 
   public uploadHWFile() {
+    if (!this.file) {
+      this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR);
+      return;
+    }
     if (this.data) {
       const z = [];
       const uploadingPopup = this.dialog.open(PopupComponent, {

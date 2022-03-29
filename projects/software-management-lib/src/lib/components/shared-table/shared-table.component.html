@@ -13,7 +13,7 @@
           <div class="w-100">
             <label for="first_name">Software package name</label>
             <input placeholder="Enter Package Name" name="swName" [(ngModel)]="formData.title" id="first_name"
-              class="form-control" type="text">
+              class="form-control" type="text" autocomplete="off">
 
           </div>
         </div>
@@ -22,7 +22,7 @@
           <div class="w-100">
             <label for="last_name">Software package description</label>
             <input placeholder="Enter Package Description" name="decs" [(ngModel)]="formData.description"
-              class="form-control" type="text">
+              class="form-control" type="text" autocomplete="off">
 
           </div>
         </div>
@@ -171,7 +171,7 @@
           </mat-cell>
         </ng-container>
 
-        <mat-header-row style="background: rgba(8,80,128,0.3);
+        <mat-header-row style="background: #004373;
     margin: 1em;
     border-bottom: none;
     font-size: 18px;

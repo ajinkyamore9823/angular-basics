@@ -1,5 +1,5 @@
 <base-layout pageTitle="Role Management" breadcrumb="Role Management > New Role">
-  <div class="container-fluid py-4 px-5">
+  <div class="container-fluid py-4 px-5" style="padding-right: 24px !important;">
     <creation-content-area [contentOptions]="contentOptions">
       <form class="needs-validation" [formGroup]="newRoleForm" (ngSubmit)='createRole()'>
         <div class="form-group form-flat" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;">
@@ -10,7 +10,7 @@
             <input
               [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError}"
               formControlName="roleInput" placeholder="Enter New Role Name" id="role_name" class="form-control"
-              type="text">
+              type="text" autocomplete="off">
             <small style="font-size: 12px;" class="form-text text-danger" *ngIf="newRoleError">
               Unable to create new role
             </small>
@@ -33,7 +33,7 @@
             </label>
             <div class="input-group mb-2" (click)="onRolesClicked()">
               <input disabled="true" formControlName="selectedRoleInput" id="password_input" style="border-right: none;"
-                class="form-control" type="text" placeholder="Existing Roles">
+                class="form-control" type="text" placeholder="Existing Roles" autocomplete="off">
               <div class="input-group-append">
                 <button class="mr-2" type="button" mat-icon-button matSuffix>
                   <mat-icon class="eye-grey">menu</mat-icon>

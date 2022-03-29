@@ -98,6 +98,7 @@ export class NewCustomerScreenComponent implements OnInit {
       };
       this.intercom.setPersist('selectionCustomer', newCustomer)
       // this.intercom.selectionCustomer = newCustomer;
+      this.intercom.showToaster('Success', `Customer created successfully !`, TOASTER_TYPES.SUCCESS);
       this.router.navigate(['screens/user-mgmt/customer-details']);
     });
     console.log('Final object to be sent to backend.', requestObj);

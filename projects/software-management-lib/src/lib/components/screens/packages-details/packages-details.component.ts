@@ -35,7 +35,7 @@ export class PackagesDetailsComponent implements OnInit {
   id: any;
 
   ngOnInit(): void {
-    this.id = this.route.snapshot.paramMap.get('id')
+    this.id = this.route.snapshot.paramMap.get('id');
     this.getContentData();
     this.getPackageData();
     this.intercom.setSelectedModule('software-mgmt');
@@ -46,8 +46,8 @@ export class PackagesDetailsComponent implements OnInit {
   }
 
   getPackageData() {
-
-    this.packageDataService.getPackageDataByIdUsingGET(this.id).subscribe((data: any) => {
+    const selectedPackage = this.intercom.getPersist('selectedPackage');
+    this.packageDataService.getPackageDataByIdUsingGET(selectedPackage.data.packageDataId).subscribe((data: any) => {
       console.log('sw data', data);
       this.dataSource.data = [{
         Name: data.title,
@@ -61,22 +61,22 @@ export class PackagesDetailsComponent implements OnInit {
   }
 
   getContentData() {
-    this.contentDataMappingResourceService.getAllContentVersionByPackageVersionIdUsingGET(this.id).subscribe((data: any) => {
-      console.log("contebt data", data);
-      // this.dataSource.data = data.content.map(x => {
-
-
-      //   return {
-      //     Name: data.title,
-      //     Description: data.description,
-      //     'Target Device': data.target,
-      //     'Effective Date': data.activationTime,
-      //     'Upload Information': data.uploadedBy,
-      //     children: []
-      //   }
-      // });
-
-    })
+    this.contentDataMappingResourceService
+      .getAllContentVersionByPackageVersionIdUsingGET(this.id)
+      .subscribe(
+        (data: any) => {
+          console.log('contebt data', data);
+          const children = data.content.map(x => {
+            return {
+              'COMPONENT FILE NAME' : x.fileName,
+              'VERSION NUMBER': x.version,
+            };
+          });
+          this.dataSource.data = [{
+            ...this.dataSource.data[0],
+            children
+          }];
+      });
   }
 
 }

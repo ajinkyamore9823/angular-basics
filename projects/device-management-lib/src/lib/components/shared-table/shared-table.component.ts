@@ -71,4 +71,6 @@ export class SharedTableComponent implements OnInit {
     this.activeTab = tab;
   }
 
+
+
 }

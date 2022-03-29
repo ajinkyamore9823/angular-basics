@@ -10,21 +10,18 @@ export class SearchbarComponent implements OnInit {
   @Input() searchLabels: Array<any> ;
   @Input() searchModel: string;
   @Input() filterDataKeys: Array<string>;
-
-  filteredContents = null;
-
   @Output() afterSearch = new EventEmitter();
+  filteredContents = null;
 
   constructor() {}
 
   ngOnInit(): void {
-    if (this.searchLabels.length == 0){
+    if (this.searchLabels.length === 0){
       this.filterDataKeys = Object.keys(this.content[0]);
     } else {
       this.filterDataKeys = this.searchLabels;
     }
   }
-
 
   updateSearchModel(text: string) {
     if (this.searchLabels.length === 0){

@@ -20,7 +20,7 @@
     <div class="mb-3" *ngFor="let param of commandParams;">
       <div class="w-100">
         {{param.paramName}}:
-        <input placeholder="Enter Default Value" [(ngModel)]="param.defaultValue" class="form-control" type="text">
+        <input placeholder="Enter Default Value" [(ngModel)]="param.defaultValue" class="form-control" type="text" autocomplete="off">
       </div>
     </div>
   </div>

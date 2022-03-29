@@ -79,6 +79,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   }
 
   sort(i , stric = true) {
+    this.CURR_PAGE = 1;
     if (this.sortIndex === i && stric) {
       this.sortOrder = !this.sortOrder;
     }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { UserResourceService } from 'api-lib';
 import { COMPONENT_STATE } from '../../kpit-component/models/all.enum';
 import { IntercomService } from '../../services/intercom.service';
@@ -9,6 +9,7 @@ import { LocalStorageService } from '../../services/local-storage.service';
   styleUrls: ['./dashbord-dropdwon.component.scss']
 })
 export class DashbordDropdwonComponent implements OnInit {
+  @ViewChild('menu') menuElement: ElementRef;
   allCustomers = [];
   filteredCustomers = [];
   selectedCustomerId = null;
@@ -27,6 +28,11 @@ export class DashbordDropdwonComponent implements OnInit {
 
 
   ngOnInit(): void {
+    document.addEventListener('click', (e) => {
+      if (this.menuElement && !this.menuElement.nativeElement.contains(e.target)) {
+        this.dropdownToggle = false;
+      }
+    });
     if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
       this.loggedUser = JSON.parse(this.localStorageService.getItem('userData'));
     }

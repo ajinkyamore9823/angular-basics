@@ -25,7 +25,7 @@ export class NavSidebarComponent implements OnInit {
     'device-mgmt': 'assets/img/device-mgmt-icon-inactive.svg',
     'software-mgmt': 'assets/img/software-mgmt-icon-inactive.svg',
     'campaign-mgmt': 'assets/img/campaign-mgmt-icon-inactive.svg',
-    'customer-mgmt': 'assets/img/Customer-Icon-inactive.svg',
+    'customer-mgmt': 'assets/img/customer-mgmt-icon-inactive.svg',
   };
 
   public activeIcons = {

@@ -13,7 +13,8 @@
             <div class="cell-lg" style="display: flex;align-items: center;">
               <div class="d-flex vcenter" style="position:relative;margin-left: 2em;">
 
-                <div class="user-fab fab-lg">{{ getProfileLetters(selectedUser?.firstName, selectedUser?.lastName) }}</div>
+                <div class="user-fab fab-lg">{{ getProfileLetters(selectedUser?.firstName, selectedUser?.lastName) }}
+                </div>
                 <div>
                   <label>User Name:</label>
 
@@ -93,7 +94,7 @@
           <!-- 3rd row -->
           <div class="flex-row">
 
-            <div class="cell-wrapper">
+            <div class="cell-wrapper" style="border-bottom: none !important;">
               <div class="flex-row">
                 <div class="cell-icon">
                   <img src="../../../assets/img/setting-icon.svg" alt="">
@@ -102,11 +103,10 @@
                   <label>Account Status:</label>
                   <h4>{{selectedUser?.active ? 'Activated' : 'Not Active'}}</h4>
                 </div>
-
               </div>
-
             </div>
-            <div class="cell-wrapper">
+
+            <div class="cell-wrapper" style="border-bottom: none !important;">
               <div class="flex-row">
                 <div class=" cell-icon">
                   <img src="../../../assets/img/date-of-creation-icon.svg" alt="">

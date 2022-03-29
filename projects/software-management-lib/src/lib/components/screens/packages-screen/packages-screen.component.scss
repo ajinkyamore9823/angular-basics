@@ -1,5 +1,5 @@
 ::ng-deep .mat-row {
-  border: none;
+  border: none !important;
 }
 
 .row-details {
@@ -7,4 +7,9 @@
   &:hover {
     background: rgba(183,226,255,0.1);
   }
+}
+
+
+::ng-deep .mat-cell, .mat-footer-cell{
+  font-size: 16px !important;
 }

@@ -1,5 +1,5 @@
 <base-layout pageTitle="User Management" breadcrumb="User Management > New User">
-  <div class="container-fluid py-4 px-5">
+  <div class="container-fluid py-4 px-5" style="padding-right: 24px !important;">
     <creation-content-area [contentOptions]="contentOptions">
       <form [formGroup]="newCustomerForm" (ngSubmit)="saveCustomer()" style="max-width: 60%;flex: 1;margin: 0 auto;">
 
@@ -10,8 +10,8 @@
               <div class="p-2"></div>
               <div class="w-100">
                 <label for="customer_name">Customer Name:</label>
-                <input placeholder="Enter Customer Name" id="customer_name" formControlName="customerName"
-                  class="form-control" type="text">
+                <input autocomplete='off'  placeholder="Enter Customer Name" id="customer_name" formControlName="customerName"
+                  class="form-control" type="text" autocomplete="off">
                 <small style="font-size: 12px;" class="form-text text-danger"
                   *ngIf="errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('customerName')).hasError">
                   {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('customerName')).getErrorMsg }}
@@ -28,7 +28,7 @@
               <div class="p-2"></div>
               <div class="w-100">
                 <label for="email">Email ID:</label>
-                <input placeholder="xyz@abcd.com" formControlName="email" id="email" class="form-control" type="email">
+                <input autocomplete='off' placeholder="xyz@abcd.com" formControlName="email" id="email" class="form-control" type="email">
                 <small style="font-size: 12px;" class="form-text text-danger"
                   *ngIf="errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('email')).hasError">
                   {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('email')).getErrorMsg }}
@@ -45,8 +45,8 @@
               <div class="p-2"></div>
               <div class="w-100">
                 <label for="phone">Phone:</label>
-                <input placeholder="+1 7877229900" formControlName="phoneNumber" id="phone" class="form-control"
-                  type="text">
+                <input autocomplete='off' placeholder="+1 7877229900" formControlName="phoneNumber" id="phone" class="form-control"
+                  type="text" autocomplete="off">
                 <small style="font-size: 12px;" class="form-text text-danger"
                   *ngIf="errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('phoneNumber')).hasError">
                   {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('phoneNumber')).getErrorMsg }}
@@ -64,8 +64,8 @@
               <div class="p-2"></div>
               <div class="w-100">
                 <label for="location">Location:</label>
-                <input placeholder="Select Location" formControlName="location" id="location" class="form-control"
-                  type="text">
+                <input autocomplete='off' placeholder="Select Location" formControlName="location" id="location" class="form-control"
+                  type="text" autocomplete="off">
                 <small style="font-size: 12px;" class="form-text text-danger"
                   *ngIf="errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('location')).hasError">
                   {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('location')).getErrorMsg }}

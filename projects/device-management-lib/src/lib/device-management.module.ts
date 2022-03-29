@@ -38,6 +38,7 @@ import { SharedTableComponent } from './components/shared-table/shared-table.com
 import { SelectCommandPopupComponent } from './components/select-command-popup/select-command-popup.component';
 import { ExecuteCommandPopupComponent } from './components/execute-command-popup/execute-command-popup.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { NestedTabTableComponent } from './screens/device-monitoring/tables/nested-tab-table/nested-tab-table.component';
 
 
 @NgModule({
@@ -58,7 +59,8 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     JsonRowComponent,
     SharedTableComponent,
     SelectCommandPopupComponent,
-    ExecuteCommandPopupComponent
+    ExecuteCommandPopupComponent,
+    NestedTabTableComponent
   ],
   imports: [
     NgxDatatableModule.forRoot({
