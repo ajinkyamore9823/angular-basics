@@ -327,9 +327,11 @@ ngOnInit(): void {
    this.interCom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.HIDE);
    this.totalDevice = '67,394';
    this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
-      this.deviceTypeOptions = resp.content;
-      // this.activeDeviceType = this.deviceTypeOptions[0];
+      this.deviceTypeOptions = resp.content;      
       this.activeDeviceType = this.deviceTypeOptions[this.deviceTypeOptions.findIndex(d => d['deviceTypeId'] == 55)];
+      if(this.activeDeviceType === null || this.activeDeviceType === undefined){
+        this.activeDeviceType = this.activeDeviceType = this.deviceTypeOptions[0];
+      }
       this.interCom.setPersist('dashboardDeviceType', this.activeDeviceType);
       console.log('active device selected', this.activeDeviceType);
     });

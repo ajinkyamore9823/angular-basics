@@ -13,7 +13,7 @@
 
 export interface UpdateDeviceGroupDetailsDTO { 
     description?: string;
+    deviceIds?: Array<number>;
     groupId?: number;
     groupName?: string;
-    logicalDeviceId?: Array<string>;
 }

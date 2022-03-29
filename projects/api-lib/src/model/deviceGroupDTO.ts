@@ -15,8 +15,8 @@ import { JsonNode } from './jsonNode';
 export interface DeviceGroupDTO { 
     customerId?: number;
     description?: string;
+    deviceIds?: Array<number>;
     deviceTypeId?: number;
-    devices?: Array<string>;
     groupName?: string;
     searchCriteria?: JsonNode;
 }
