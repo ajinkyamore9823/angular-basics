@@ -4,6 +4,7 @@ import { COMPONENT_STATE } from '../../kpit-component/models/all.enum';
 import { IntercomService } from '../../services/intercom.service';
 import { LocalStorageService } from '../../services/local-storage.service';
 import * as moment_ from 'moment';
+import { Router } from '@angular/router';
 
 const moment = moment_;
 
@@ -246,6 +247,7 @@ export class DashboardComponent implements OnInit {
     private deviceTypeController: DeviceTypeControllerService,
     private deviceController: DeviceControllerService,
     private localStorageService: LocalStorageService,
+    private router: Router,
     private interCom: IntercomService
   ) {  }
 
@@ -432,6 +434,36 @@ afterSelectingDeviceType(label) {
         console.log('designatedTotal ', this.designatedTotal);
 
       });
+    }
+
+    onClickConnectionStatus() {
+      this.selectedCustomer = this.interCom.getPersist('selectedCustomer');
+      this.deviceType = this.interCom.getPersist('dashboardDeviceType');
+      let customerId = this.selectedCustomer.customerId;
+      let deviceTypeId = this.deviceType.deviceTypeId;
+      let url = 'screens/device-mgmt/view-device-monitoring?custId='+customerId+'&deviceTypeId='+deviceTypeId+'&type=connection_state&deviceStatus=Connected';
+      this.router.navigateByUrl(url);
+      console.log('Connection status clicked', deviceTypeId, customerId);
+    }
+
+    onClickFaultStatus() {
+      this.selectedCustomer = this.interCom.getPersist('selectedCustomer');
+      this.deviceType = this.interCom.getPersist('dashboardDeviceType');
+      let customerId = this.selectedCustomer.customerId;
+      let deviceTypeId = this.deviceType.deviceTypeId;
+      let url = 'screens/device-mgmt/view-device-monitoring?custId='+customerId+'&deviceTypeId='+deviceTypeId+'&type=fault_status&deviceStatus=Fault';
+      this.router.navigateByUrl(url);
+      console.log('Fault status clicked', deviceTypeId, customerId);
+    }
+
+    onClickOperationalStatus() {
+      this.selectedCustomer = this.interCom.getPersist('selectedCustomer');
+      this.deviceType = this.interCom.getPersist('dashboardDeviceType');
+      let customerId = this.selectedCustomer.customerId;
+      let deviceTypeId = this.deviceType.deviceTypeId;
+      let url = 'screens/device-mgmt/view-device-monitoring?custId='+customerId+'&deviceTypeId='+deviceTypeId+'&type=operational_status&deviceStatus=In+Operation';
+      this.router.navigateByUrl(url);
+      console.log('Operational status clicked', deviceTypeId, customerId);
     }
 
 }

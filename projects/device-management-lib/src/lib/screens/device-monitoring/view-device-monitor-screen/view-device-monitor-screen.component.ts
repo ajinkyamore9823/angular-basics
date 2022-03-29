@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { DeviceControllerService, ManifestContentDTO, ManifestVersionResourceService, TblActionStatusHistoryResourceService } from 'api-lib';
+import { DeviceControllerService, DeviceGroupControllerService, FilterCriteriaReqDTO, ManifestContentDTO, ManifestVersionResourceService, TblActionStatusHistoryResourceService } from 'api-lib';
 import { IntercomService, PaginationComponent } from 'common-lib';
 import * as JSONEditor from 'jsoneditor';
 import { SelectCommandPopupComponent } from '../../../components/select-command-popup/select-command-popup.component';
@@ -8,6 +8,7 @@ import * as Atlas from 'azure-maps-control';
 import { UpdateResourceService } from 'api-lib';
 import { COMPONENT_STATE } from 'common-lib';
 import { MatTableDataSource } from '@angular/material/table';
+import { ActivatedRoute, Router } from '@angular/router';
 
 declare let FullscreenControl;
 
@@ -23,7 +24,10 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     private intercom: IntercomService,
     private manifestResourceService: ManifestVersionResourceService,
     private deviceController: DeviceControllerService,
-    private updatemgmtService: UpdateResourceService
+    private route: ActivatedRoute,
+    private router: Router,
+    private updatemgmtService: UpdateResourceService,
+    private deviceGroupControllerService: DeviceGroupControllerService,
   ) {
 
   }
@@ -176,23 +180,56 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     this.intercom.setSelectedModule('device-mgmt');
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
 
-    this.deviceController.getDeviceListUsingGET(0, 100).subscribe((resp: any) => {
-      this.deviceMonitoringListData = PaginationComponent.processPages(resp, this.PAGES, this.PER_PAGE);
-      this.listOptions = {
-        ...this.listOptions,
-        list: resp
-      };
+    this.route.queryParams.subscribe(queryParams => {
+      
+      if (queryParams && queryParams.deviceStatus && queryParams.custId && queryParams.deviceTypeId && queryParams.type) {
+        let deviceStatus = queryParams.deviceStatus;
+        let type = queryParams.type;
+        let customerId =  queryParams.custId;
+        let deviceTypeId =  queryParams.deviceTypeId;
+        console.log('parsed params', deviceStatus,customerId,deviceTypeId);
+        let searchCriteria: FilterCriteriaReqDTO;
+        searchCriteria = {
+          filterCriteria: "{\"$and\":[{\"device_type_id\":" + deviceTypeId + "},{\"" + type + "\":\""+ deviceStatus + "\"}]}"
+        }
+        console.log('search criteria ', searchCriteria);
+        this.deviceGroupControllerService.searchDevicesByFiterCriteriaUsingPOST(searchCriteria).subscribe(resp => {
+          console.log('response for device based on status', resp);
+          this.deviceMonitoringListData = PaginationComponent.processPages(resp, this.PAGES, this.PER_PAGE);
+          this.listOptions = {
+            ...this.listOptions,
+            list: resp
+          };
 
-      if (!this.selectedDevice || Object.keys(this.selectedDevice).length == 0) {
-                      console.log("fail in loading",this.selectedDevice)
+          if (!this.selectedDevice || Object.keys(this.selectedDevice).length == 0) {
+                          console.log("fail in loading",this.selectedDevice)
 
-        this.selectSidebarItem(this.deviceMonitoringListData[0]);
-        this.intercom.setPersist('selectedDevice', this.deviceMonitoringListData[0]);
-        this.selectedDevice = this.deviceMonitoringListData[0];
-        this.fetchInfo(this.selectedDevice);
+            this.selectSidebarItem(this.deviceMonitoringListData[0]);
+            this.intercom.setPersist('selectedDevice', this.deviceMonitoringListData[0]);
+            this.selectedDevice = this.deviceMonitoringListData[0];
+            this.fetchInfo(this.selectedDevice);
+          }        
+        });
+      } else {
+        this.deviceController.getDeviceListUsingGET(0, 100).subscribe((resp: any) => {
+          console.log('get all devices response', resp);
+          this.deviceMonitoringListData = PaginationComponent.processPages(resp, this.PAGES, this.PER_PAGE);
+          this.listOptions = {
+            ...this.listOptions,
+            list: resp
+          };
+
+          if (!this.selectedDevice || Object.keys(this.selectedDevice).length == 0) {
+                          console.log("fail in loading",this.selectedDevice)
+
+            this.selectSidebarItem(this.deviceMonitoringListData[0]);
+            this.intercom.setPersist('selectedDevice', this.deviceMonitoringListData[0]);
+            this.selectedDevice = this.deviceMonitoringListData[0];
+            this.fetchInfo(this.selectedDevice);
+          }
+        });
       }
     });
-
     if (this.selectedDevice.deviceId) {
    console.log("success in loading",this.selectedDevice ,Object.keys(this.selectedDevice))
 
