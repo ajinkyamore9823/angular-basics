@@ -77,6 +77,7 @@ export class NewPackagesScreenComponent implements OnInit {
   WBColumns = ['Target Type', 'Command', 'Description', 'Parameter Count'];
   HWColumns = ['Hardware Id', 'Description', 'Hardware Position', 'Version'];
   deviceTypeListData = [];
+  versionNumber : any;
 
   selectedDevice;
   public file: any;
@@ -155,7 +156,10 @@ export class NewPackagesScreenComponent implements OnInit {
                   return {
                     'SOFTWARE MANIFEST FILE': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'],
                     'VERSION NUMBER': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'],
-                    'COMPONENT COUNT': x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest?.length
+                    'COMPONENT COUNT': x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest?.length,
+                    children : x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((y:any)=>{
+                      return {"COMPONENT FILE NAME" : y['component-file-name'], "VERSION NUMBER" : y['version-number']}
+                    })
                   };
 
                 });
@@ -390,7 +394,11 @@ export class NewPackagesScreenComponent implements OnInit {
                   return {
                     'SOFTWARE MANIFEST FILE': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'],
                     'VERSION NUMBER': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'],
-                    'COMPONENT COUNT': x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest?.length
+                    'COMPONENT COUNT': x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest?.length,
+                    children : x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((y:any)=>{
+                      return {"COMPONENT FILE NAME" : y['component-file-name'], "VERSION NUMBER" : y['version-number']}
+                    })
+
                   };
 
                 });

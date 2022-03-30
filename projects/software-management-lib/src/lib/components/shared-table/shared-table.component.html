@@ -32,7 +32,7 @@
             <label for="last_name">Package Version #</label>
             <div style=" color: #FFFFFF; font-size: 16px; font-weight: bold; letter-spacing: 0; line-height: 19px">
               <!-- {{ dataSource.data.OpSoftwareManifest['version-num'] }} -->
-              4.012
+              {{versionNumber || "NA"}}
             </div>
           </div>
         </div>
@@ -53,8 +53,8 @@
             <div class="input-group mb-2" (click)="showCalender()" style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;
                      border: 1px solid #6D6E70; padding: 0.5em 1em;border-radius: 8px;">
               <div>
-                <span *ngIf="selectedDate"
-                  style="color: #FFF;font-size: 16px;line-height: 19px;">{{ selectedDate.format("DD MMM YYYY") }}</span>
+                <span *ngIf="selectedDate" style="color: #FFF;font-size: 16px;line-height: 19px;">{{
+                  selectedDate.format("DD MMM YYYY") }}</span>
                 <span *ngIf="!selectedDate" style="color: #6D6E70;font-size: 16px;line-height: 19px;">Add Effective
                   Date</span>
               </div>
@@ -70,7 +70,7 @@
 
       </div>
 
-      <mat-table *ngIf="activeTab == 'Package Components'" #table id="parentTable" [dataSource]="dataSource"
+      <!-- <mat-table *ngIf="activeTab == 'Package Components'" #table id="parentTable" [dataSource]="dataSource"
         style="margin: 2em 0;max-height: 500px;" multiTemplateDataRows>
 
         <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
@@ -183,7 +183,15 @@
         <mat-row *matRowDef="let row; columns: ['expandedDetail']" style="margin: 1em;" class="example-detail-row"
           [ngStyle]="{'display': expandedElement === row ? 'block' : 'none'}"></mat-row>
 
-      </mat-table>
+      </mat-table> -->
+      <div *ngIf="activeTab == 'Package Components'">
+        <app-nested-collapsible-table [forSoftware]='false' [dataSource]='dataSource.data'>
+        </app-nested-collapsible-table>
+
+      </div>
+
+
+
     </div>
 
 

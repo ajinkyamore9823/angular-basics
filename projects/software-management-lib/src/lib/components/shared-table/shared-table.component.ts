@@ -34,6 +34,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
   @Input() dataSource: any;
   @Input() innerDataSource: any;
   @Output() formDataChanged: EventEmitter<any> = new EventEmitter();
+  @Input() versionNumber : any;
   // public displayedColumns = ['Software components file name', 'Version No.', 'Collection Name', 'Device Type', '#'];
   innerDisplayedColumns = ['Component File Name', 'Version No'];
   @Input() displayedColumns = ['SOFTWARE MANIFEST FILE', 'VERSION NUMBER', 'COMPONENT COUNT'];
@@ -104,6 +105,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
     this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;
     });
+    console.log("datasource>>>>>>>>>>.",this.dataSource)
     // if (!this.dataSource) {
     //   this.dataSource = [];
     //   this.innerDataSource = [{ ...this.dummyData }]
