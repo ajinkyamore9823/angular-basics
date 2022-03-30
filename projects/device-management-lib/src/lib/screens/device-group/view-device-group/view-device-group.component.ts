@@ -66,7 +66,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   filteredDeviceGroupList: any = [];
   deviceGroupList: any = [];
   selectedDeviceGroupId: any;
-  selectedDeviceGroup: any = {};
+  selectedDeviceGroup: any ;
   graphSummary: any = {};
   devicesList: any = [];
   paginatedDeviceList: any = [];
