@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
+import { CampaignRequestResourceService } from 'api-lib';
+import { IntercomService } from 'common-lib';
 
 @Component({
   selector: 'lib-campaign-details-screen',
@@ -8,7 +10,7 @@ import { MatTableDataSource } from '@angular/material/table';
 })
 export class CampaignDetailsScreenComponent implements OnInit {
 
-  constructor() { }
+  constructor(private campaignResourceService : CampaignRequestResourceService,private intercom : IntercomService) { }
   dataSource = new MatTableDataSource<any>();
 
 campaignDetails =[
@@ -111,9 +113,12 @@ campaignDevices = [
     //onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
   };
+  selectedCustomer : any;
   activeSlide : any;
 
   ngOnInit(): void {
+        this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
+    this.getAllCampaigns();
   this.activeSlide = this.mainContentOptions.tabs[0];
   this.dataSource.data = this.campaignDetails.map(x=>{
     return {data : {id : x.campaignId},"NAME" : x.title, "TARGET DEVICE TYPE":x.targetType, "DEVICE COUNT" : x.count, "CAMPAIGN STATUS" : x.status, "CREATED BY" : x.createdBy, "DATE" : new Date(x.createdOn).toLocaleDateString('en-us', { year:"numeric", month:"short", day:"numeric"}), children: []}
@@ -143,5 +148,18 @@ this.dataSource.data = [...this.dataSource.data]
 
     console.log("datasource",this.dataSource.data)
   }
+
+getAllCampaigns(){
+  let customerId;
+  if(this.selectedCustomer.customerId){
+customerId = this.selectedCustomer.customerId;
+  }
+  this.campaignResourceService.getAllCampaignReqWithFilterUsingPOST(
+ {
+  filter_criteria: `{\"customer_id\":${customerId}}`
+}).subscribe((x:any)=>{
+    console.log("get all campaign data",x)
+  })
+}
 
 }
