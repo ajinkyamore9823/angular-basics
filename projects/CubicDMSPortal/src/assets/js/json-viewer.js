@@ -86,7 +86,7 @@ johnsonRod = {
                 var flag = jR.json_obj.length != undefined;
                 var html_str = jR.xml_flag ? "XML Root:<br><input id='xmlRootINPUT' value='" + jR.xml_root_str + "'> " : "";
                 html_str +=
-                    "Form | <span onclick='jR.expandCollapseAllFormItems(true); ' class='clickable'>Expand all nodes</span> | "
+                    " <span onclick='jR.expandCollapseAllFormItems(true); ' class='clickable'>Expand all nodes</span> | "
                     + "<span onclick='jR.expandCollapseAllFormItems(false); ' class='clickable'>Collapse all nodes</span>"
                     + "<br/><div id='jsonFormDataDIV'>" + jR.jsonToForm_step("", jR.json_obj, flag) + "</div><br/>"
                     ;
@@ -120,17 +120,17 @@ johnsonRod = {
 
         var f = jR.xml_flag ? jR.get_readonly_flag(a) : false;
         var g = jR.input_html(a, "leftINPUT " + e, true, f) + ":";
-        g += "\n<ol style='padding-left: 0.2rem; display:inline;' " + (d ? " class='arrayOL'" : "") + ">" + jR.addActions_html(a, d);
+        g += "\n<ol style='padding-left: 0.2rem; display:inline;' " + (d ? " class='arrayOL actions'" : "class='actions'") + ">" + jR.addActions_html(a, d);
         for (var a in b) {
             if (typeof (b[a]) == "object" && b[a] != null) {
                 if (b[a].length == undefined) {
-                    g += "<li style='background:transparent; border: 1px solid #383a3c; list-style:none;' >"
+                    g += "<li style='background:transparent; border: 1px solid transparent; list-style:none;' >"
                 } else {
-                    g += "<li style='background:transparent; border: 1px solid #383a3c; list-style:none;'  class='arrayLI'>"
+                    g += "<li style='background:transparent; border: 1px solid transparent; list-style:none;'  class='arrayLI'>"
                 }
                 g += jR.jsonToForm_step(a, b[a], d);
             } else {
-                g += "<li style='background:transparent; border: 1px solid #383a3c; list-style:none;' >";
+                g += "<li style='background:transparent; border: 1px solid transparent; list-style:none;' >";
                 var e;
                 if (d) {
                     e = "arrayIndex";
@@ -177,7 +177,7 @@ johnsonRod = {
         var html_str = "";
 
         if (b) html_str += "<img src='/assets/img/je/collapse.gif' class='clickable expandCollapseIMG' data-a='x' title='Expand/Collapse Node'> ";
-        else html_str += "<img src='/assets/img/je/blank.gif'> ";
+        else html_str += "<img style='height: 16px; margin-top: 14px;' src='/assets/img/je/blank.gif'> ";
 
         if (!jR.xml_flag || a.indexOf("arrayIndex") >= 0) {
             html_str += "<img src='/assets/img/je/up.gif' class='clickable' data-a='u' title='Move Node Up'>"
@@ -206,7 +206,7 @@ johnsonRod = {
     checkbox_html: function (a) {
         var b = "";
         if (!jR.xml_flag) {
-            b = "<label><input type='checkbox' class='checkbox'";
+            b = "<label style='margin-top: 14px;'><input type='checkbox' class='checkbox'";
             if (a && a.indexOf("stringTEXTAREA") >= 0) b += " checked ";
             b += "><i>string</i></label>";
         }
@@ -352,7 +352,7 @@ johnsonRod = {
             var b = span_JQ.data("b");
             var c = span_JQ.data("c");
 
-            var li_JQ = $("<li style='background:transparent; border: 1px solid #383a3c; list-style:none;'  >");
+            var li_JQ = $("<li style='background:transparent; border: 1px solid transparent; list-style:none;'  >");
             var f = false;
             var g = true;
             var h;
@@ -371,22 +371,22 @@ johnsonRod = {
                 html_str += jR.textarea_html() + jR.checkbox_html("stringTEXTAREA");
             } else {
                 if (c == 2) {
-                    html_str += "<ol style='padding-left: 0.2rem; display:inline;'  class='arrayOL'>" + jR.addActions_html("", true) + "</ol>"
+                    html_str += "<ol style='padding-left: 0.2rem; display:inline;'  class='actions arrayOL'>" + jR.addActions_html("", true) + "</ol>"
                 } else {
                     if (jR.xml_flag) {
                         var xmlDefaultNodesStr =
-                            "<li style='background:transparent; border: 1px solid #383a3c; list-style:none;' >" + jR.leftActions_html("", true) + "<input class='leftINPUT objectNameINPUT readonlyINPUT' readonly='' value='attributes'/>:"
-                            + " <ol style='padding-left: 0.2rem; display:inline;'  class='arrayOL'>" + jR.addActions_html("attributes") + " </ol>" + "</li>"
-                            + "<li style='background:transparent; border: 1px solid #383a3c; list-style:none;' >" + jR.leftActions_html("", true) + "<input class='leftINPUT objectNameINPUT readonlyINPUT' readonly='' value='childNodes'/>:"
-                            + " <ol style='padding-left: 0.2rem; display:inline;'  class='arrayOL'>" + jR.addActions_html("childNodes") + " </ol></li>"
+                            "<li style='background:transparent; border: 1px solid transparent; list-style:none;' >" + jR.leftActions_html("", true) + "<input class='leftINPUT objectNameINPUT readonlyINPUT' readonly='' value='attributes'/>:"
+                            + " <ol style='padding-left: 0.2rem; display:inline;'  class='arrayOL actions'>" + jR.addActions_html("attributes") + " </ol>" + "</li>"
+                            + "<li style='background:transparent; border: 1px solid transparent; list-style:none;' >" + jR.leftActions_html("", true) + "<input class='leftINPUT objectNameINPUT readonlyINPUT' readonly='' value='childNodes'/>:"
+                            + " <ol style='padding-left: 0.2rem; display:inline;'  class='arrayOL actions'>" + jR.addActions_html("childNodes") + " </ol></li>"
                             ;
-                        html_str += "<ol style='padding-left: 0.2rem; display:inline;' >" + jR.addActions_html() + xmlDefaultNodesStr + "</ol>";
+                        html_str += "<ol style='padding-left: 0.2rem; display:inline;' class='actions' >" + jR.addActions_html() + xmlDefaultNodesStr + "</ol>";
                     } else {
-                        html_str += "<ol style='padding-left: 0.2rem; display:inline;' >" + jR.addActions_html("", false) + "</ol>";
+                        html_str += "<ol style='padding-left: 0.2rem; display:inline;' class='actions' >" + jR.addActions_html("", false) + "</ol>";
                     }
                 }
             }
-            if (jR.xml_flag) html_str = jR.leftActions_html("arrayIndex", false) + "<input type='hidden' class='leftINPUT'>[*]:<ol style='padding-left: 0.2rem; display:inline;' ><li style='background:transparent; border: 1px solid #383a3c; list-style:none;' >" + html_str + "</li></ol>"
+            if (jR.xml_flag) html_str = jR.leftActions_html("arrayIndex", false) + "<input type='hidden' class='leftINPUT'>[*]:<ol style='padding-left: 0.2rem; display:inline;' ><li style='background:transparent; border: 1px solid transparent; list-style:none;' >" + html_str + "</li></ol>"
 
             if (c == 2) li_JQ.addClass("arrayLI");
             li_JQ.html(html_str);

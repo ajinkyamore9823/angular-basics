@@ -29,6 +29,8 @@ IMG.pasteChildnodesIMG {
 .clickable {
 	color:#748FB2;
 	cursor:pointer;
+    height: 16px;
+    margin-top: 14px;
 }
 .clickable:hover {
   background:#ddd;
@@ -85,10 +87,22 @@ TEXTAREA {
 }
 
 TEXTAREA.rightTEXTAREA {
-  height:24px;
+  /* height:24px;
   margin:0;
   border:1px solid #748FB2;
-  width:200px;
+  width:200px; */
+    background: #ddf;
+    background-color: transparent;
+    color: #fff;
+    border: 1px solid #7b7b7b;
+    border-radius: 8px;
+    height: 41px;
+    /* display: block; */
+    /* width: 100%; */
+    padding: 0.375rem 0.75rem;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
 }
 TEXTAREA.expandedTEXTAREA {
   height:180px;
@@ -96,13 +110,27 @@ TEXTAREA.expandedTEXTAREA {
 }
 
 INPUT {	
-	border:1px solid #748FB2;
+	/* border:1px solid #748FB2;
 	margin-bottom:2px;
-	color:#000;
+	color:#000; */
+    
 }
+
 INPUT.readOnlyINPUT{
     color:#999;
     pointer-events: none;
+    background: #ddf;
+    background-color: transparent;
+    /* color: #fff; */
+    border: 1px solid #7b7b7b;
+    border-radius: 8px;
+    height: 41px;
+    /* display: block; */
+    /* width: 100%; */
+    padding: 0.375rem 0.75rem;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
 }
 INPUT.buttonINPUT {
   color:#748FB2;
@@ -114,11 +142,34 @@ INPUT.checkbox {
 }
 INPUT.leftINPUT {
   background:#ddf;
+  /* background: #ddf; */
+    background-color: transparent;
+    color: #fff;
+    border: 1px solid #7b7b7b;
+    border-radius: 8px;
+    height: 41px;
+    /* display: block; */
+    width: 20%;
+    padding: 0.375rem 0.75rem;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
 }
 INPUT.readonlyINPUT {
   color:#999;
+  background: #ddf;
+    background-color: transparent;
+    /* color: #fff; */
+    border: 1px solid #7b7b7b;
+    border-radius: 8px;
+    height: 41px;
+    /* display: block; */
+    /* width: 100%; */
+    padding: 0.375rem 0.75rem;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
 }
-
 LI.activeLI {
 	border:1px solid orange;
 }

@@ -64,12 +64,13 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
     // console.log(this.treeObject, this.jsonObject)
     // const obj = this.restoreInObject(this.treeObject, {})
     // console.log('>>>> restored object >>> ', this.treeObject, obj)
-    console.log(this.jr.formToJson(0))
+    const json = this.jr.formToJson(0)
 
     this.jr.formToJson_end_hook = function () {
 
     };
-    // this.onSaved.emit(this.jsonObject)
+    console.log(json)
+    this.onSaved.emit(JSON.parse(json))
   }
   restoreInObject(rowObject, obj) {
     rowObject.forEach(o => {
