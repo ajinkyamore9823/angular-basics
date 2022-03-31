@@ -3,7 +3,7 @@ import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
 import { Page, PaginationComponent } from 'common-lib';
 import { IMapEvent, SearchService, WeatherService } from 'ng-azure-maps';
-import { CommandExecutionResourceService, DeviceGroupControllerService, DeviceGroupResponseDTO, DeviceTypeControllerService } from 'api-lib';
+import { CommandExecutionResourceService, DeviceGroupControllerService, DeviceGroupResponseDTO, DeviceTypeControllerService, CommandResourceService} from 'api-lib';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
 import { IntercomService, PopupComponent } from 'common-lib';
@@ -30,7 +30,8 @@ export class ViewDeviceGroupComponent implements OnInit {
     private weatherService: WeatherService,
     private commandExceService: CommandExecutionResourceService,
     private deviceGroupControllerService: DeviceGroupControllerService,
-    private router: Router
+    private router: Router,
+    private cmdResourceService: CommandResourceService
   ) {
     Object.assign(this, {
       ...this.single
@@ -353,8 +354,8 @@ export class ViewDeviceGroupComponent implements OnInit {
         }
         this.filteredContents = PaginationComponent.processPages(this.devicesList, this.PAGES, this.PER_PAGE);
         this.PAGES = this.filteredContents.length;
-        this.getDevicessByGeofence();
         this.getWriteBackCommands(this.devicesList[0].deviceTypeId);
+        this.getDevicessByGeofence();        
       });
     });
   }
@@ -736,7 +737,12 @@ export class ViewDeviceGroupComponent implements OnInit {
   }
 
   getWriteBackCommands(deviceTypeId) {
-    this.deviceTypeController.getWbCommandsForDeviceTypeUsingGET(deviceTypeId).subscribe((data: any) => {
+    // this.deviceTypeController.getWbCommandsForDeviceTypeUsingGET(deviceTypeId).subscribe((data: any) => {
+    //   this.dataSource = new MatTableDataSource<any>(data);
+    //   this.content = this.dataSource.data;
+    //   console.log('writeback commands', data);
+    // });
+    this.cmdResourceService.getByDeviceTypeIDUsingGET(deviceTypeId).subscribe((data: any) => {
       this.dataSource = new MatTableDataSource<any>(data);
       this.content = this.dataSource.data;
       console.log('writeback commands', data);
@@ -761,23 +767,23 @@ export class ViewDeviceGroupComponent implements OnInit {
           d = d.executeCommandData;
           const params = {
             deviceTypeId: d.deviceTypeId,
-            filterCriteria: [
-              {
-                customerId: d.customerId,
-                device: this.selectedDevice.deviceId,
-                deviceGroup: this.selectedDeviceGroup.deviceGroupId
-              }
-            ],
-            param: d.parameters.map(s => { return {
-              paramName: s.name,
-              paramType: s.data_type,
-              paramValue: s.default_value
+            customerId: this.selectedDeviceGroup.customerId,
+            filterCriteria: 
+              JSON.stringify({              
+                device_group_id: this.selectedDeviceGroup.id
+              })
+            ,
+            commandParam: d.commandParam.map(s => { return {
+              paramName: s.paramName,
+              paramType: s.paramType,
+              defaultValue: s.defaultValue
               };
             })
-            ,
-            version: 'string'
           };
-          console.log("SSS: ", params, this.selectedDeviceGroup, this.selectedDevice);
+          console.log("SSS: ", params, this.selectedDeviceGroup, params);
+          this.commandExceService.executeCommandOnDevicesUsingPOST(params as any,d.id).subscribe(data =>{
+            console.log(data);
+          });
           // this.commandExceService.executeCommandUsingPOST(params).subscribe(a => {
           //   console.log(a);
           // });
