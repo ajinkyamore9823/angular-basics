@@ -9,6 +9,10 @@ import { PackageManagementRoutingModule } from './campaign-management-lib.routin
 import { CampaignDetailsScreenComponent } from './components/screens/campaign-details-screen/campaign-details-screen.component';
 import { NewCampaignScreenComponent } from './components/screens/new-campaign-screen/new-campaign-screen.component';
 import { ConfigTableComponent } from './components/shared/config-table/config-table.component';
+import { ConfigTableViewComponent } from './components/screens/config-table/config-table-view/config-table-view.component';
+import { ConfigTableDetailsComponent } from './components/screens/config-table/config-table-details/config-table-details.component';
+import { UploadTablePackagesComponent } from './components/screens/config-table/upload-table-packages/upload-table-packages.component';
+import { SharedTableComponent } from './components/shared-table/shared-table.component';
 
 
 
@@ -17,7 +21,11 @@ import { ConfigTableComponent } from './components/shared/config-table/config-ta
     CampaignManagementLibComponent,
     CampaignDetailsScreenComponent,
     NewCampaignScreenComponent,
-    ConfigTableComponent
+    ConfigTableComponent,
+    ConfigTableViewComponent,
+    ConfigTableDetailsComponent,
+    UploadTablePackagesComponent,
+    SharedTableComponent
   ],
   imports: [
     CommonModule,

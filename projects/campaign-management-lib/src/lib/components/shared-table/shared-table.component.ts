@@ -1,0 +1,117 @@
+import { animate, state, style, transition, trigger } from '@angular/animations';
+import { Component, Input, OnChanges, OnInit, Output, ViewChildren, EventEmitter } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { DeviceTypeControllerService } from 'api-lib';
+import { emailValidator, ErrorHandlingService } from 'common-lib';
+import * as moment_ from 'moment';
+
+const moment = moment_;
+
+
+@Component({
+  selector: 'lib-shared-table',
+  templateUrl: './shared-table.component.html',
+  styleUrls: ['./shared-table.component.scss'],
+  animations: [
+    trigger('detailExpand', [
+      state('collapsed', style({
+        height: '0px',
+        minHeight: '0',
+        visibility: 'hidden'
+      })),
+      state('expanded', style({
+        height: '*',
+        visibility: 'visible'
+      })),
+      transition('expanded <=> collapsed', animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
+    ]),
+  ],
+})
+export class SharedTableComponent implements OnInit, OnChanges {
+  constructor(public deviceTypeController: DeviceTypeControllerService, public errorHandlingService: ErrorHandlingService) { }
+
+  @ViewChildren('innerTables') innerTables: any;
+  @Input() dataSource: any;
+  @Input() innerDataSource: any;
+  @Output() formDataChanged: EventEmitter<any> = new EventEmitter();
+  @Input() versionNumber : any;
+  innerDisplayedColumns = ['Table File Name', 'Version Number'];
+  @Input() displayedColumns = ['CONFIGURATION PACKAGE MANIFEST FILE', 'VERSION NUMBER', 'DATE'];
+  public expandedElement: any;
+  @Input() tabs = ['Configuration Tables', 'Upload File'];
+  @Input() activeTab = 'Configuration Tables';
+  @Input() fileData: any;
+  @Input() fileName: any;
+  updateUserForm: FormGroup;
+  deciveType: any;
+
+  @Input() formData: any = {
+    title: '',
+    target: '',
+    description: '',
+    deviceType: '',
+    activationDate: null
+  };
+
+  deviceType;
+  deviceTypeOptions = [];
+  showC = false;
+  selectedDate = null;
+
+  toggleRow(element: any) {
+    this.expandedElement = this.expandedElement === element ? null : element;
+    const filteredData = this.fileData.filter((x: any) => {
+      if (x.OpSoftwareManifestCollection.OpSoftwareManifest['component-file-name'] === element['CONFIGURATION PACKAGE MANIFEST FILE']) {
+        return x;
+      }
+    });
+    this.innerDataSource = this.fileData[0]?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((x: any) => {
+      return { 'Table File Name': x['component-file-name'], 'Version Number': x['version-number'] };
+    });
+    console.log('selected element', element, filteredData, this.innerDataSource);
+  }
+  getColumn(c) {
+    return c.replace(/ /g, '');
+  }
+
+  showCalender() {
+    this.showC = !this.showC;
+  }
+
+  afterDateSelected(date) {
+    this.selectedDate = date;
+    this.formData.activationDate = date;
+  }
+  ngOnChanges() {
+    if (this.formData) {
+      console.log('formdata changed', this.formData);
+      this.formDataChanged.emit(this.formData);
+    }
+  }
+
+  ngOnInit(): void {
+    this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
+      this.deviceTypeOptions = resp.content;
+    });
+    console.log("datasource>>>>>>>>>>.",this.dataSource);
+    this.formData.title = this.dataSource.data[0]['CONFIGURATION PACKAGE MANIFEST FILENAME'];
+    console.log('Form title used', this.formData.title);
+    this.deviceTypeController.getDeviceTypesUsingGET(1, 1000).subscribe((resp: any) => {
+      this.deviceTypeOptions = resp.content;
+    });
+
+  }
+  updateUser() { }
+  selectedTab(tab) { this.activeTab = tab; }
+
+  onUploadClicked() { }
+
+  afterSelectingDeviceType(data) {
+    console.log(data);
+    this.formData.hardwareType = data.deviceType;
+    this.formData.deviceType = data.deviceType; // name
+
+    this.formData.deviceTypeId = data.deviceTypeId;
+  }
+
+}

@@ -1,0 +1,21 @@
+::ng-deep .mat-row {
+    border: none !important;
+  }
+  
+  .row-details {
+  
+    &:hover {
+      background: rgba(183,226,255,0.1);
+    }
+  }
+  table {
+    width: 100%;
+  }
+  
+  th.mat-sort-header-sorted {
+    color: black;
+  }
+
+  ::ng-deep .mat-cell, .mat-footer-cell{
+    font-size: 16px !important;
+  }
