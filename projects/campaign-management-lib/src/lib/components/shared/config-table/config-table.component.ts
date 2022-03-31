@@ -97,6 +97,10 @@ export class ConfigTableComponent implements OnInit, OnChanges {
   process(data) {
     if (!data || !data.length) { return; }
     const labels = Object.keys(data[0]);
+    console.log("labels>>>>>>>",labels,labels.indexOf('data'))
+      if (labels.indexOf('data') > -1) {
+        labels.splice(labels.indexOf('data'), 1);
+      }
     if (labels.indexOf('children') > -1) {
       labels.splice(labels.indexOf('children'), 1);
       if (labels.indexOf('data') > -1) {
