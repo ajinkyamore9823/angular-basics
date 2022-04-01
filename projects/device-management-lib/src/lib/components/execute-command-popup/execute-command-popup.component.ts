@@ -19,7 +19,7 @@ export class ExecuteCommandPopupComponent implements OnInit, OnChanges {
 
   ngOnInit(): void {
       console.log('popup data on init', this.data);
-      this.commandOptions = this.data.options;
+      //this.commandOptions = this.data.options;
   }
 
   ngOnChanges() {
