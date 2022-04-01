@@ -1,0 +1,42 @@
+.search-wrapper {
+  display: flex;
+  border: 1px solid #7B7B7B;
+  border-radius: 5px;
+  padding: 10px 12px;
+  align-items: center;
+  // width: 470px;
+  width: 55%;
+  height: 48px;
+
+  .search-icon {
+    height: 16px;
+    width: 16px;
+    margin: 0px 4px 0px 0px;
+  }
+
+  .search-input {
+    background: transparent;
+    outline: none;
+    border: none;
+    color: var(--text);
+    width: 100%;
+  }
+
+}
+
+::ng-deep .blue-btn {
+  background: #2695DF;
+  border-radius: 8px;
+  font-size: 16px;
+  min-width: auto;
+  width: auto;
+  height: 45px;
+  margin-top: 1em;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1em 1.5em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}

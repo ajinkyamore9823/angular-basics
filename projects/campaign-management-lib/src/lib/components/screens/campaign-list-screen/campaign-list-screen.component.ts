@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
-import { CampaignRequestResourceService } from 'api-lib';
+import { Router } from '@angular/router';
+import { CampaignRequestResourceService,PackageVersionResourceService } from 'api-lib';
+import { ControlStyle } from 'azure-maps-control';
 import { IntercomService } from 'common-lib';
 
 @Component({
@@ -10,11 +12,12 @@ import { IntercomService } from 'common-lib';
 })
 export class CampaignListScreenComponent implements OnInit {
 
-  constructor(private campaignResourceService : CampaignRequestResourceService,private intercom : IntercomService) { }
+  constructor(private router: Router,private packageVersionResourceService : PackageVersionResourceService,private campaignResourceService : CampaignRequestResourceService,private intercom : IntercomService) { }
   packageDataSource = new MatTableDataSource<any>();
   campaignDataSource = new MatTableDataSource<any>();
 
 campaignDetails=[];
+packageDetails=[];
 
 campaignDevices = [
   {
@@ -50,35 +53,33 @@ campaignDevices = [
 
   ngOnInit(): void {
         this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
-    this.getAllCampaigns();
+    this.getAllPackages();
   this.activeSlide = this.mainContentOptions.tabs[0];
 
   }
 
   onNewCampaignClicked(){
-
+this.router.navigateByUrl("/screens/campaign-management/new-campaign");
   }
 
     afterTabSelected(label) {
     this.activeSlide = label;
+    if(this.activeSlide === "Campaign"){
+      this.getAllCampaigns();
+    }
       this.campaignDataSource.data = [...this.campaignDataSource.data]
 
   }
 
-  campaignDeviceRowClicked(event){
-    // this.campaignDataSource.data.forEach(x => {
-    //      if(x.data['id'] === event.element.data.id){
-    //           console.log("filter>>>>>>>>>>",x.data['id'],event.element.data.id)
+  campaignRowClicked(event){
+    console.log("campaignRowClicked",event)
 
-    //     x.children = this.campaignDevices.map((x:any)=>{
-    //       return  {"DEVICE ID" : x.deviceId , "UPDATE STATUS" : x.updateStatus, "TIMESTAMP" : x.activationTime}
-    //     });
-    //   }
-    // });
    
 this.campaignDataSource.data = [...this.campaignDataSource.data]
 
-    console.log("datasource",this.campaignDataSource.data)
+    console.log("datasource",this.campaignDataSource.data);
+    this.router.navigateByUrl(`/screens/campaign-management/details/${event.element.data.id}`);
+    
   }
 
 getAllCampaigns(){
@@ -92,13 +93,22 @@ customerId = this.selectedCustomer.customerId;
 }).subscribe((x:any)=>{
     console.log("get all campaign data",x);
     this.campaignDetails = x;
-      this.packageDataSource.data = this.campaignDetails.map(x=>{
-    return {"NAME" : x.title, "TARGET DEVICE TYPE":x.targetType, "EFFECTIVE DATE" : new Date(x.createdOn).toLocaleDateString('en-us', { year:"numeric", month:"short", day:"numeric"}), "CREATED BY" : x.createdBy}
-  });
+
     this.campaignDataSource.data = this.campaignDetails.map(x=>{
     return {data : {id : x.campaignId},"NAME" : x.title,"DESCRIPTION" :  "NA", "TARGET DEVICE TYPE":x.targetType, "DEVICE COUNT" : x.count, "CAMPAIGN STATUS" : x.status, "CREATED BY" : x.createdBy, "DATE" : new Date(x.createdOn).toLocaleDateString('en-us', { year:"numeric", month:"short", day:"numeric"})}
   });
   this.campaignDataSource.data = [...this.campaignDataSource.data]
+  })
+}
+
+getAllPackages(){
+  this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({filter_criteria:"{\"content_type\":\"CONFIG\"}"} as any).subscribe((x:any)=>{
+    console.log("package data",x);
+    this.packageDetails = x.content;
+    this.packageDataSource.data = this.packageDetails.map((x:any)=>{
+          return {"NAME" : x.filename, "TARGET DEVICE TYPE":x.targetType, "EFFECTIVE DATE" : new Date(x.activationTime).toLocaleDateString('en-us', { year:"numeric", month:"short", day:"numeric"}), "CREATED BY" : x.createdBy}
+
+    })
   })
 }
 }

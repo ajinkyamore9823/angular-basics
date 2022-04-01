@@ -10,6 +10,7 @@ import { CampaignDetailsScreenComponent } from './components/screens/campaign-de
 import { NewCampaignScreenComponent } from './components/screens/new-campaign-screen/new-campaign-screen.component';
 import { ConfigTableComponent } from './components/shared/config-table/config-table.component';
 import { CampaignListScreenComponent } from './components/screens/campaign-list-screen/campaign-list-screen.component';
+import { MatRadioModule } from '@angular/material/radio';
 
 
 
@@ -29,7 +30,8 @@ import { CampaignListScreenComponent } from './components/screens/campaign-list-
     CommonModule,
     CommonLibModule,
     MatTableModule,
-    MatIconModule
+    MatIconModule,
+    MatRadioModule
   ],
   exports: [
     CampaignManagementLibComponent

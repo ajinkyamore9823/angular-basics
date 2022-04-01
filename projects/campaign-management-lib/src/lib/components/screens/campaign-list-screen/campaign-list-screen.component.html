@@ -24,9 +24,9 @@
                         <div class="py-3">
                             <div
                                 style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;overflow: auto;">
-                                <app-nested-collapsible-table [dataSource]="campaignDataSource.data"
-                                    [forSoftware]='false'>
-                                </app-nested-collapsible-table>
+                                <lib-config-table (rowClicked)="campaignRowClicked($event)"
+                                    [dataSource]="campaignDataSource.data" [forSoftware]='false'>
+                                </lib-config-table>
                                 <h3 *ngIf="campaignDataSource.data.length === 0" class="p-1 px-5"
                                     style="align-content: center;">No
                                     records

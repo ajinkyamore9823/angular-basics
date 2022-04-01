@@ -6,7 +6,7 @@ import { NewCampaignScreenComponent } from "./components/screens/new-campaign-sc
 
 const routes = [
     {path : 'list', component : CampaignListScreenComponent},
-    { path: 'details', component: CampaignDetailsScreenComponent },
+    { path: 'details/:id', component: CampaignDetailsScreenComponent },
     { path: 'new-campaign', component: NewCampaignScreenComponent },
     { path: '**', redirectTo: '/screens/campaign-management/list', pathMath: 'full' },
 ];
