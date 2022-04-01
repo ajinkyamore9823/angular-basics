@@ -77,6 +77,7 @@ export class NewPackagesScreenComponent implements OnInit {
   WBColumns = ['Target Type', 'Command', 'Description', 'Parameter Count'];
   HWColumns = ['Hardware Id', 'Description', 'Hardware Position', 'Version'];
   deviceTypeListData = [];
+  versionNumber : any;
 
   selectedDevice;
   public file: any;
@@ -150,12 +151,16 @@ export class NewPackagesScreenComponent implements OnInit {
 
               if (arg) {
                 this.dataSource.data = arg.map(x => {
-                  this.uploadInfo.metaData = { 'device-type': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'] }
+                  this.uploadInfo.metaData = { 'hardwareType': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'],
+                "revision-num": x?.OpSoftwareManifestCollection?.OpSoftwareManifest['revision-num'] }
                   this.uploadInfo.version = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'];
                   return {
                     'SOFTWARE MANIFEST FILE': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'],
                     'VERSION NUMBER': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'],
-                    'COMPONENT COUNT': x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest?.length
+                    'COMPONENT COUNT': x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest?.length,
+                    children : x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((y:any)=>{
+                      return {"COMPONENT FILE NAME" : y['component-file-name'], "VERSION NUMBER" : y['version-number']}
+                    })
                   };
 
                 });
@@ -263,7 +268,7 @@ export class NewPackagesScreenComponent implements OnInit {
       return;
     }
     this.packageService
-      .getPackageVersionBySearchParamUsingPOST(this.uploadInfo.contentType, this.uploadInfo.deviceType, this.uploadInfo.fileName.trim(), this.uploadInfo.hardwareType, this.uploadInfo.version, this.uploadInfo.title.trim())
+      .getPackageVersionBySearchParamUsingPOST(this.uploadInfo.contentType, this.uploadInfo.deviceType, this.uploadInfo.fileName.trim()+".zip", this.uploadInfo.hardwareType, this.uploadInfo.version, this.uploadInfo.title.trim())
       .subscribe((data: any) => {
         console.log('searchPackage data', data);
         this.uploadInfo.packageDataId = data.packageDataId
@@ -283,16 +288,22 @@ export class NewPackagesScreenComponent implements OnInit {
 
   createPackage() {
 
+    // const createPackagePayload = {
+    //   contentType: this.uploadInfo.contentType,
+    //   metadata: this.uploadInfo.metaData,
+    //   target: this.uploadInfo.target,
+    //   targetType: 'DEVICE',
+    //   title: this.uploadInfo.title,
+    // };
     const createPackagePayload = {
-      contentType: this.uploadInfo.contentType,
-      expiryOn: new Date(),
-      metadata: this.uploadInfo.metaData,
-      target: this.uploadInfo.target,
-      targetType: 'DEVICE',
-      title: this.uploadInfo.title,
-    };
+        contentType: this.uploadInfo.contentType,
+        metadata: this.uploadInfo.metaData,
+        target: "DEVICE",
+        targetType: this.uploadInfo.metaData["hardwareType"],
+        title: this.uploadInfo.title
+      }
 
-    this.packageDataResourceService.createPackageDataUsingPOST(createPackagePayload as any).subscribe((data: any) => {
+    this.packageDataResourceService.createPackageDataNewUsingPOST(createPackagePayload as any).subscribe((data: any) => {
       console.log('create package data', data);
       this.uploadInfo.packageDataId = data.packageDataId
       this.uploadSoftwareFile();
@@ -301,13 +312,13 @@ export class NewPackagesScreenComponent implements OnInit {
 
   createPackageVersion(isUploadFile = false) {
     const payload = {
-      expiryOn: this.uploadInfo.expiryOn,
-      fileUrl: this.uploadInfo.fileUrl,
       metadata: this.uploadInfo.metaData,
       packageDataId: this.uploadInfo.packageDataId,
-      targetCriteria: 'string',
-      targetType: this.uploadInfo.targetType,
-      version: this.uploadInfo.version
+      targetType: this.uploadInfo.target,
+      version: this.uploadInfo.version,
+      filename: this.uploadInfo.fileName.trim()+".zip",
+      description: this.uploadInfo.description,
+      activationTime : this.uploadInfo.activationDate
     };
 
     this.packageService.createPackageVersionUsingPOST(payload as any).subscribe((data: any) => {
@@ -390,7 +401,11 @@ export class NewPackagesScreenComponent implements OnInit {
                   return {
                     'SOFTWARE MANIFEST FILE': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'],
                     'VERSION NUMBER': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'],
-                    'COMPONENT COUNT': x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest?.length
+                    'COMPONENT COUNT': x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest?.length,
+                    children : x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((y:any)=>{
+                      return {"COMPONENT FILE NAME" : y['component-file-name'], "VERSION NUMBER" : y['version-number']}
+                    })
+
                   };
 
                 });

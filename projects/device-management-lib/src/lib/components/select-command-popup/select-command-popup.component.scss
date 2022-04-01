@@ -19,3 +19,11 @@ input:disabled,
   width: 21rem !important;
   max-width: 400px !important;
 }
+
+::ng-deep .mat-dialog-container{
+  overflow: hidden !important;
+}
+
+::ng-deep .menu-option-wrapper{
+  max-height: 120px !important;
+}

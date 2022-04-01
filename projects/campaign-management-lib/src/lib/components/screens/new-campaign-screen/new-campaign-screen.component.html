@@ -1,0 +1,18 @@
+<base-layout pageTitle="Configuration Tables Campaign Management"
+    breadcrumb="Configuration Tables Campaign Management > New Campaign">
+    <div class="container-fluid py-4 px-5">
+        <creation-content-area [contentOptions]="contentOptions">
+            <div style="justify-content: center;" class="row-vc">
+                <app-scrollabel-tabs [showBtn]="false" [scrollable]='false' [tabs]="tabs"
+                    (emitSelectedTab)="selectedTab($event)">
+                </app-scrollabel-tabs>
+            </div>
+
+            <div *ngIf="activeTab === 'Packages'">
+                <!-- <app-nested-collapsible-table [dataSource]="dataSource.data" [forSoftware]='false'>
+                </app-nested-collapsible-table> -->
+            </div>
+            <div *ngIf="activeTab === 'Devices'"></div>
+
+
+        </creation-content-area>

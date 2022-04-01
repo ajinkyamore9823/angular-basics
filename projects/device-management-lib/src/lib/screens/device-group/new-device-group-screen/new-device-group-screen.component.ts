@@ -126,12 +126,12 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     console.log('in save device', this.getformControls);
     if (this.getformControls()) {
       let params: DeviceGroupDTO | any;
-      const logicalDeviceIds = (this.dataSource.data.filter(device => device.completed === true)).map(device => device.logicalDeviceId);
+      const deviceIds = (this.dataSource.data.filter(device => device.completed === true)).map(device => device.deviceId);
       params = {
         customerId: this.selectedCustomer.customerId,
         description: this.getformControls().deviceGroupDescription.value,
         deviceTypeId: parseInt(this.deviceType.deviceTypeId, 0),
-        devices: [...logicalDeviceIds],
+        deviceIds: [...deviceIds],
         groupName: this.getformControls().deviceTypeName.value,
         searchCriteria: {
           hardwareId: this.harwareComponent.hardwareId,

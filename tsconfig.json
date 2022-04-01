@@ -43,6 +43,10 @@
       "common-lib/*": [
         "dist/common-lib/*"
       ],
+      "campaign-management-lib": [
+        "dist/campaign-management-lib/campaign-management-lib",
+        "dist/campaign-management-lib"
+      ],
       "api-lib": [
         "dist/api-lib"
       ],

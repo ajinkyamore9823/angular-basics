@@ -92,7 +92,7 @@ export class NavSidebarComponent implements OnInit {
     {
       mode: 'campaign-mgmt',
       tooltip: 'Campaign Management',
-      link: '',
+      link: '/screens/campaign-management/details',
       img: 'assets/img/campaign-management-logo.svg',
       onClick: () => { }
     }

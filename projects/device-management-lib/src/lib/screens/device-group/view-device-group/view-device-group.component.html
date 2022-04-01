@@ -2,7 +2,7 @@
   <tabs-content-area [mainContentOptions]="mainContentOptions">
     <div class="py-3">
       <div *ngIf="activeSlide === 'Group Details'">
-        <div class="device-groups-tabs-container">
+        <div class="device-groups-tabs-container" *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null">
           <div class="device-group-upper-card">
             <div class="device-name-desc">
               <div class="dg-name" style="padding-top: 3rem;">
@@ -518,7 +518,7 @@
                       <!-- Position Column -->
                       <ng-container matColumnDef="command">
                         <mat-header-cell *matHeaderCellDef style="font-size: 18px;"> Command </mat-header-cell>
-                        <mat-cell *matCellDef="let element"> {{element.command}} </mat-cell>
+                        <mat-cell *matCellDef="let element"> {{element.commandName}} </mat-cell>
                       </ng-container>
 
                       <!-- Name Column -->
