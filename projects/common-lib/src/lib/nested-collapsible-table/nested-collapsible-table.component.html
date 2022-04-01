@@ -46,7 +46,7 @@
   </ng-container>
 
   <mat-header-row
-    style="background: #004373; margin: 1em; border-bottom: none; font-size: 18px; border-radius: 5px;"
+    style="background: #004373; border-bottom: none; font-size: 18px; border-radius: 5px;"
     *matHeaderRowDef="displayedColumns"></mat-header-row>
   <mat-row *matRowDef="let element; let i = dataIndex; columns: displayedColumns;" [class.example-element-row]="4"
     [class.example-expanded-row]="expandedElement === element" (click)="toggleRow(element, i)">
@@ -66,7 +66,8 @@
           class="mat-header-cell-wrapper">
           {{ column | uppercase }}
         </mat-header-cell>
-        <mat-cell *matCellDef="let element" title="{{ element[column] }}" style="font-size: 16px; color: #DADDE0; font-family: 'Roboto';padding: 10px;">
+        <mat-cell *matCellDef="let element" title="{{ element[column] }}" 
+          style="font-size: 16px; color: #DADDE0; font-family: 'Roboto';padding: 10px;">
           {{ element[column] | truncate:[25] }} 
         </mat-cell>
       </div>
@@ -105,7 +106,7 @@
     </ng-container>
 
     <mat-header-row
-      style="background: #004373; margin: 1em; border-bottom: none; font-size: 18px; border-radius: 5px;"
+      style="background: #004373; border-bottom: none; font-size: 18px; border-radius: 5px;"
       *matHeaderRowDef="displayedColumns"></mat-header-row>
     <mat-row *matRowDef="let element; columns: displayedColumns;let i = dataIndex" [class.example-element-row]="4"
       [class.example-expanded-row]="expandedElement === i" (click)="toggleRow(element, i)">

@@ -21,7 +21,7 @@ export class SoftwareComponentListComponent implements OnInit {
   contentOptions = {
     createBtn: 'Save',
     cancleBtn: 'Cancel',
-    tab: ['Software Components List'],
+    tab: ['Software Components'],
     onCreateClicked: this.createNewGroup.bind(this),
     onCancleClicked: this.cancleClicked.bind(this)
   };
@@ -55,12 +55,73 @@ export class SoftwareComponentListComponent implements OnInit {
     this.intercom.setSelectedModule('device-mgmt');
   }
 
+  onFileDropped(event) {
+    console.log('on file drop', event);
+    const fileList = event;
+    this.file = fileList[0];
+    if (this.file) {
+          // this.uploadInfo.fileName = this.file.name.replace('.zip', '');
+          const dialogRef = this.dialog.open(PopupComponent, {
+            data: {
+              title: 'Processing…',
+              description: `The file is extracting please wait Do not cancel the action.`,
+              progressTitle: this.file.name,
+              showLoading: true,
+            }
+          });
+          // this.fileName = this.file.name;
+          this.loading = true;
+          this.fileParser
+            .parseFileData(fileList, true)
+            .subscribe(arg => {
+              // this.fileData = arg;
+              // if (!arg) {
+              //   this.loading = false;
+              //   dialogRef.close();
+              //   setTimeout(() => {
+              //     this.intercom.showToaster('Invalid file uploaded', 'please select valid zip file', TOASTER_TYPES.ERROR)
+              //   }, 1000);
+              //   return;
+              // }
+
+              if (arg) {
+                this.dataSource.data = arg.map(x => {
+                  // this.uploadInfo.metaData = { 'device-type': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'] };
+                  // this.uploadInfo.version = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'];
+                  return {
+                    'SOFTWARE MANIFEST FILE': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'],
+                    'VERSION NUMBER': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'],
+                    'COMPONENT COUNT': x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest?.length,
+                    children : x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((y: any) => {
+                      return {'COMPONENT FILE NAME' : y['component-file-name'], 'VERSION NUMBER' : y['version-number']};
+                    })
+
+                  };
+
+                });
+
+                console.log('args', arg, this.dataSource.data);
+              }
+
+              this.isUploading = false;
+              // this.buildFileContentsAsDataSource(arg)
+              setTimeout(() => {
+                this.loading = false;
+                dialogRef.close();
+              }, 1000);
+            });
+          this.loading = true;
+
+        }
+  }
+
   onUploadClicked() {
-    if (this.isUploading) { 
+    this.file = null;
+    if (this.isUploading) {
       this.intercom.showToaster('Please wait...', 'Please wait while file is uploading', TOASTER_TYPES.WARNING);
       return;
     }
-    
+
     const inp = document.getElementById('file_input') as any;
     inp.click();
     inp.onchange = (event) => {
@@ -68,6 +129,7 @@ export class SoftwareComponentListComponent implements OnInit {
         this.file = null;
         const fileList = inp.files;
         this.file = fileList[0];
+        console.log("File: ", this.file);
         if (this.file) {
           const dialogRef = this.dialog.open(PopupComponent, {
             data: {
@@ -82,12 +144,12 @@ export class SoftwareComponentListComponent implements OnInit {
             .parseFileData(fileList)
             .subscribe(arg => {
               this.dataSource = arg;
-              console.log("XDATA: ", this.dataSource);
+              console.log('XDATA: ', this.dataSource);
               this.isUploading = false;
               console.log(!arg, !arg.length);
               this.loading = false;
               dialogRef.close();
-              if (!arg || !arg.length){
+              if (!arg || !arg.length) {
                 this.file = null;
                 this.dataSource = [];
                 this.intercom.showToaster('Invalid file selected', 'Please select a valid file', TOASTER_TYPES.ERROR);
@@ -166,7 +228,7 @@ export class SoftwareComponentListComponent implements OnInit {
           });
           console.log('Error: ', error);
         }
-      );  
+      );
     });
   }
 
