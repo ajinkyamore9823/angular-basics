@@ -9,6 +9,8 @@ import { PackageManagementRoutingModule } from './campaign-management-lib.routin
 import { CampaignDetailsScreenComponent } from './components/screens/campaign-details-screen/campaign-details-screen.component';
 import { NewCampaignScreenComponent } from './components/screens/new-campaign-screen/new-campaign-screen.component';
 import { ConfigTableComponent } from './components/shared/config-table/config-table.component';
+import { CampaignListScreenComponent } from './components/screens/campaign-list-screen/campaign-list-screen.component';
+import { MatRadioModule } from '@angular/material/radio';
 
 
 
@@ -17,7 +19,8 @@ import { ConfigTableComponent } from './components/shared/config-table/config-ta
     CampaignManagementLibComponent,
     CampaignDetailsScreenComponent,
     NewCampaignScreenComponent,
-    ConfigTableComponent
+    ConfigTableComponent,
+    CampaignListScreenComponent
   ],
   imports: [
     CommonModule,
@@ -27,7 +30,8 @@ import { ConfigTableComponent } from './components/shared/config-table/config-ta
     CommonModule,
     CommonLibModule,
     MatTableModule,
-    MatIconModule
+    MatIconModule,
+    MatRadioModule
   ],
   exports: [
     CampaignManagementLibComponent
