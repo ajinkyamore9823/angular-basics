@@ -13,6 +13,8 @@ import { ConfigTableViewComponent } from './components/screens/config-table/conf
 import { ConfigTableDetailsComponent } from './components/screens/config-table/config-table-details/config-table-details.component';
 import { UploadTablePackagesComponent } from './components/screens/config-table/upload-table-packages/upload-table-packages.component';
 import { SharedTableComponent } from './components/shared-table/shared-table.component';
+import { CampaignListScreenComponent } from './components/screens/campaign-list-screen/campaign-list-screen.component';
+import { MatRadioModule } from '@angular/material/radio';
 
 
 
@@ -25,7 +27,8 @@ import { SharedTableComponent } from './components/shared-table/shared-table.com
     ConfigTableViewComponent,
     ConfigTableDetailsComponent,
     UploadTablePackagesComponent,
-    SharedTableComponent
+    SharedTableComponent,
+    CampaignListScreenComponent
   ],
   imports: [
     CommonModule,
@@ -35,7 +38,8 @@ import { SharedTableComponent } from './components/shared-table/shared-table.com
     CommonModule,
     CommonLibModule,
     MatTableModule,
-    MatIconModule
+    MatIconModule,
+    MatRadioModule
   ],
   exports: [
     CampaignManagementLibComponent

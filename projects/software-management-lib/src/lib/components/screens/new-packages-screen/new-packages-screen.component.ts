@@ -343,6 +343,7 @@ export class NewPackagesScreenComponent implements OnInit {
     this.uploadInfo.activationDate = this.formData.activationDate
 
   }
+
   updatePackage(data) {
     const payload = {
       id: this.uploadInfo.packageDataId,
@@ -354,6 +355,7 @@ export class NewPackagesScreenComponent implements OnInit {
       console.log('package update', data);
     });
   }
+  
   updatePackageVersion(data) {
     const payload = {
 
