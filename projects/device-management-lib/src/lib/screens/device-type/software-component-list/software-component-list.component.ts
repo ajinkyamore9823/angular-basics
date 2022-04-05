@@ -63,9 +63,9 @@ export class SoftwareComponentListComponent implements OnInit {
           // this.uploadInfo.fileName = this.file.name.replace('.zip', '');
           const dialogRef = this.dialog.open(PopupComponent, {
             data: {
-              title: 'Processing…',
-              description: `The file is extracting please wait Do not cancel the action.`,
-              progressTitle: this.file.name,
+              title: this.file.name,
+              description: 'Processing…',
+              progressTitle: '',
               showLoading: true,
             }
           });
@@ -133,9 +133,9 @@ export class SoftwareComponentListComponent implements OnInit {
         if (this.file) {
           const dialogRef = this.dialog.open(PopupComponent, {
             data: {
-              title: 'Processing…',
-              description: `The file is extracting please wait Do not cancel the action.`,
-              progressTitle: this.file.name,
+              title: this.file.name,
+              description: 'Processing…',
+              progressTitle: '',
               showLoading: true,
             }
           });
@@ -179,9 +179,9 @@ export class SoftwareComponentListComponent implements OnInit {
       formData.append('file', this.file);
       const uploadingPopup = this.dialog.open(PopupComponent, {
         data: {
-          title: 'Uploading...',
-          description: `Your ${this.file.name} file is being uploading please wait while uploading process fully completed.`,
-          progressTitle: this.file.name,
+          title: this.file.name,
+          description: 'The file is Uploading please wait…',
+          progressTitle: '',
           showLoading: true,
         }
       });
@@ -206,8 +206,11 @@ export class SoftwareComponentListComponent implements OnInit {
             uploadingPopup.close();
             const successPopup = this.dialog.open(PopupComponent, {
               data: {
-                title: 'File Uploaded Succesfully',
-                description: `Your file is succesfully uploaded you can now see it on listing screen.`,
+                title: this.file.name,
+                description: 'The file is Uploaded Successfully…',
+                progressTitle: '',
+                showLoading: false,
+                showCompleted: true
               }
             });
             successPopup.afterClosed().subscribe(() => {

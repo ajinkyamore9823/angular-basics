@@ -14,10 +14,10 @@
           <mat-table [dataSource]="dataSource[CURR_PAGE - 1]">
 
             <ng-container [matColumnDef]="displayedColumns[0]">
-              <mat-header-cell *matHeaderCellDef (click)="sort('-Name')"
+              <mat-header-cell *matHeaderCellDef
                 style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); 
                       font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                {{ displayedColumns[0] | uppercase}}
+                {{ displayedColumns[0] | uppercase}} &nbsp; <img (click)="sort('Name')" src="assets/img/sort.svg" />
               </mat-header-cell>
               <mat-cell style="cursor: pointer;" *matCellDef="let element" (click)="onRowClicked(element)" title="{{element[displayedColumns[0]]}}"> {{ element[displayedColumns[0]] | truncate:[30] }}
               </mat-cell>

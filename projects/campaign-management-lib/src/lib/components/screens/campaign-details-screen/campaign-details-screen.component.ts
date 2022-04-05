@@ -111,7 +111,7 @@ customerId = this.selectedCustomer.customerId;
   }
     this.campaignResourceService.getAllCampaignReqWithFilterUsingPOST(
  {
-  filterCriteria: `{\"customer_id\":${customerId}}`
+  filter_criteria: `{\"customer_id\":${customerId}}`
 }).subscribe((x: any) => {
     this.campaignDetails = x.filter((y: any) => {
       if (y.campaignId === parseInt(this.id)) {
