@@ -4,6 +4,9 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { PackageDataResourceService, PackageVersionResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { ContentDataMappingResourceService } from 'api-lib';
+import * as moment_ from 'moment';
+
+const moment = moment_;
 
 @Component({
   selector: 'lib-config-table-details',
@@ -53,16 +56,17 @@ export class ConfigTableDetailsComponent implements OnInit {
 
   getPackageData() {
     const selectedPackage = this.intercom.getPersist('selectedPackage');
-    this.packageDataService.getPackageDataByIdUsingGET(selectedPackage.data.packageDataId).subscribe((data: any) => {
-      console.log('sw data', data);
+    console.log('selectedPackage in config table is ', selectedPackage);
+    if (selectedPackage) {
+      console.log('sw data', selectedPackage);
       this.dataSource.data = [{
-        Name: data.title,
-        'Target Device Type': data.targetType,
-        'Effective Date': data.activationTime,
-        'Created By': data.createdBy,
+        Name: selectedPackage.Name,
+        'Target Device Type': selectedPackage['Target Device Type'],
+        'Effective Date': moment(new Date(selectedPackage['Effective Date'])).format('DD MMM YYYY'),
+        'Created By': selectedPackage['Created By'],
         children: []
       }];
-    });
+    }
   }
 
   getContentData() {

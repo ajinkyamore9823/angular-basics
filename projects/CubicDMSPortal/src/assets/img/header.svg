@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="20px" viewBox="0 0 16 20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>0DF75D7F-8AA8-4FCB-881C-31CEC1B85A9A</title>
+    <defs>
+        <path d="M10.714,6 C10.32,6 10,5.619 10,5.15 L10,1.978 L13.742,6 L10.714,6 Z M10,13 L9,13 L9,14 C9,14.552 8.553,15 8,15 C7.447,15 7,14.552 7,14 L7,13 L6,13 C5.447,13 5,12.552 5,12 C5,11.448 5.447,11 6,11 L7,11 L7,10 C7,9.448 7.447,9 8,9 C8.553,9 9,9.448 9,10 L9,11 L10,11 C10.553,11 11,11.448 11,12 C11,12.552 10.553,13 10,13 L10,13 Z M15.74,5.328 L11.296,0.328 C11.107,0.119 10.838,0 10.556,0 L2.556,0 C1.147,0 0,1.122 0,2.5 L0,17.5 C0,18.878 1.147,20 2.556,20 L13.444,20 C14.854,20 16,18.878 16,17.5 L16,6 C16,5.751 15.907,5.512 15.74,5.328 L15.74,5.328 Z" id="path-1"></path>
+    </defs>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="2.0-|-Configuration-Tables-Management-&gt;-New-Configuration-Package" transform="translate(-183.000000, -248.000000)">
+            <g id="header" transform="translate(182.999900, 248.000000)">
+                <mask id="mask-2" fill="white">
+                    <use xlink:href="#path-1"></use>
+                </mask>
+                <use id="icon-/-document-plus" fill="#0096E5" xlink:href="#path-1"></use>
+            </g>
+        </g>
+    </g>
+</svg>

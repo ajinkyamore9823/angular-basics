@@ -7,7 +7,9 @@ import { Router } from '@angular/router';
 import { DeviceTypeControllerService, FileUploadRequestResourceService } from 'api-lib';
 import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { PackageVersionResourceService, PackageDataResourceService } from 'api-lib';
-import { Pipe, PipeTransform } from '@angular/core';
+import * as moment_ from 'moment';
+
+const moment = moment_;
 
 @Component({
   selector: 'lib-upload-table-packages',
@@ -86,7 +88,8 @@ export class UploadTablePackagesComponent implements OnInit {
   dataSource = new MatTableDataSource<any>();
 
   isUploading = false;
-  fileName
+  fileName;
+  deviceType: string;
 
 
   afterTabSelected() { }
@@ -128,11 +131,12 @@ export class UploadTablePackagesComponent implements OnInit {
           this.uploadInfo.fileName = this.file.name.replace('.zip', '')
           const dialogRef = this.dialog.open(PopupComponent, {
             data: {
-              title: 'Processing…',
-              description: `The file is extracting please wait Do not cancel the action.`,
-              progressTitle: this.file.name,
+              title: this.file.name,
+              description: 'Processing....',
+              progressTitle: '',
               showLoading: true,
             }
+
           });
           this.fileName = this.file.name
           this.loading = true;
@@ -140,45 +144,33 @@ export class UploadTablePackagesComponent implements OnInit {
             .parseFileData(fileList, true)
             .subscribe(arg => {
               this.fileData = arg;
-              // if (!arg) {
-                //   this.loading = false;
-                //   dialogRef.close();
-                //   setTimeout(() => {
-                  //     this.intercom.showToaster('Invalid file uploaded', 'please select valid zip file', TOASTER_TYPES.ERROR)
-                  //   }, 1000);
-                  //   return;
-                  // }
-                  
                 if (arg) {
                   this.dataSource.data = arg.map(x => {
                   this.fileName = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'];
                   this.uploadInfo.metaData = { 'hardwareType': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'] }
                   this.uploadInfo.version = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'];
+                  this.deviceType = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'];
+                  this.uploadInfo.hardwareType = this.deviceType;
                   return {
                     'CONFIGURATION PACKAGE MANIFEST FILENAME': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'],
-                    // 'VERSION NUMBER': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'],
                     'VERSION NUMBER': Date.now(),
-                    // 'DATE': x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest?.length,
-                    'DATE': new Date().toLocaleDateString(),
+                    'DATE': moment().format('DD MMM YYYY'),
                     children : x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((y:any)=>{
                       return {"TABLE FILE NAME" : y['component-file-name'], "VERSION NUMBER" : y['version-number']}
                     })
                   };
-
+                  
                 });
 
                 console.log('args', arg, this.dataSource.data);
               }
-
               this.isUploading = false;
-              // this.buildFileContentsAsDataSource(arg)
               setTimeout(() => {
                 this.loading = false;
                 dialogRef.close();
               }, 1000);
             });
           this.loading = true;
-
         }
       }
     };
@@ -204,11 +196,12 @@ export class UploadTablePackagesComponent implements OnInit {
       formData.append('file', this.file);
       const uploadingPopup = this.dialog.open(PopupComponent, {
         data: {
-          title: 'Uploading...',
-          description: `Your ${this.file.name} file is being uploading please wait while uploading process fully completed.`,
-          progressTitle: this.file.name,
+          title: this.uploadInfo.title,
+          description: 'Configuration Package Uploading...',
+          progressTitle: '',
           showLoading: true,
         }
+
       });
       this.uploadInfo.fileUrl = x.fileStorageUrl
       uploadingPopup.disableClose = true;
@@ -238,8 +231,11 @@ export class UploadTablePackagesComponent implements OnInit {
           uploadingPopup.close();
           const successPopup = this.dialog.open(PopupComponent, {
             data: {
-              title: 'File Uploaded Succesfully',
-              description: `Your file is succesfully uploaded you can now see it on listing screen.`,
+              title: this.uploadInfo.title,
+              description: 'Configuration Package Uploaded Successfully...',
+              progressTitle: '',
+              showLoading: false,
+              showCompleted: true
             }
           });
           successPopup.afterClosed().subscribe(() => {
@@ -272,7 +268,6 @@ export class UploadTablePackagesComponent implements OnInit {
     this.packageService
       .getPackageVersionBySearchParamUsingPOST(this.uploadInfo.contentType, this.uploadInfo.deviceType, this.uploadInfo.fileName.trim()+".zip", this.uploadInfo.hardwareType, this.uploadInfo.version, this.uploadInfo.title.trim())
       .subscribe((data: any) => {
-        console.log('searchPackage data', data);
         this.uploadInfo.packageDataId = data.packageDataId
 
         if ((!data.packageDataId || !data.packageVersionId)) {
@@ -289,14 +284,6 @@ export class UploadTablePackagesComponent implements OnInit {
   }
 
   createPackage() {
-
-    // const createPackagePayload = {
-    //   contentType: this.uploadInfo.contentType,
-    //   metadata: this.uploadInfo.metaData,
-    //   target: this.uploadInfo.target,
-    //   targetType: 'DEVICE',
-    //   title: this.uploadInfo.title,
-    // };
     const createPackagePayload = {
         contentType: this.uploadInfo.contentType,
         metadata: this.uploadInfo.metaData,
@@ -307,7 +294,6 @@ export class UploadTablePackagesComponent implements OnInit {
       }
 
     this.packageDataResourceService.createPackageDataNewUsingPOST(createPackagePayload as any).subscribe((data: any) => {
-      console.log('create package data', data);
       this.uploadInfo.packageDataId = data.packageDataId
       this.uploadSoftwareFile();
     });
@@ -325,7 +311,6 @@ export class UploadTablePackagesComponent implements OnInit {
     };
 
     this.packageService.createPackageVersionUsingPOST(payload as any).subscribe((data: any) => {
-      console.log('package version', data);
       if (isUploadFile)
         this.uploadSoftwareFile()
     });
@@ -338,11 +323,10 @@ export class UploadTablePackagesComponent implements OnInit {
 
   formDataChanged(event) {
     this.formData = event;
-    console.log("formdata event from child", this.formData)
-    this.uploadInfo.title = this.formData.title
-    this.uploadInfo.description = this.formData.description
-    this.uploadInfo.activationDate = this.formData.activationDate
-
+    this.uploadInfo.title = this.formData.title;
+    this.uploadInfo.description = this.formData.description;
+    this.uploadInfo.activationDate = this.formData.activationDate;
+    this.uploadInfo.hardwareType = this.formData.deviceType;
   }
   updatePackage(data) {
     const payload = {
@@ -376,11 +360,12 @@ export class UploadTablePackagesComponent implements OnInit {
           this.uploadInfo.fileName = this.file.name.replace('.zip', '')
           const dialogRef = this.dialog.open(PopupComponent, {
             data: {
-              title: 'Processing…',
-              description: `The file is extracting please wait Do not cancel the action.`,
-              progressTitle: this.file.name,
+              title: this.file.name,
+              description: 'Processing....',
+              progressTitle: '',
               showLoading: true,
             }
+
           });
           this.fileName = this.file.name
           this.loading = true;
@@ -388,25 +373,17 @@ export class UploadTablePackagesComponent implements OnInit {
             .parseFileData(fileList, true)
             .subscribe(arg => {
               this.fileData = arg;
-              // if (!arg) {
-              //   this.loading = false;
-              //   dialogRef.close();
-              //   setTimeout(() => {
-              //     this.intercom.showToaster('Invalid file uploaded', 'please select valid zip file', TOASTER_TYPES.ERROR)
-              //   }, 1000);
-              //   return;
-              // }
-
               if (arg) {
                 this.dataSource.data = arg.map(x => {
+                  this.fileName = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'];
                   this.uploadInfo.metaData = { 'hardwareType': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'] }
                   this.uploadInfo.version = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'];
+                  this.deviceType = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'];
+                  this.uploadInfo.hardwareType = this.deviceType;
                   return {
                     'CONFIGURATION PACKAGE MANIFEST FILENAME': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'],
-                    // 'VERSION NUMBER': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'],
                     'VERSION NUMBER': Date.now(),
-                    // 'DATE': x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest?.length,
-                    'DATE': new Date().toLocaleDateString(),
+                    'DATE': moment().format('DD MMM YYYY'),
                     children : x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((y:any)=>{
                       return {"TABLE FILE NAME" : y['component-file-name'], "VERSION NUMBER" : y['version-number']}
                     })
@@ -419,7 +396,6 @@ export class UploadTablePackagesComponent implements OnInit {
               }
 
               this.isUploading = false;
-              // this.buildFileContentsAsDataSource(arg)
               setTimeout(() => {
                 this.loading = false;
                 dialogRef.close();
@@ -429,5 +405,4 @@ export class UploadTablePackagesComponent implements OnInit {
 
         }
   }
-
 }

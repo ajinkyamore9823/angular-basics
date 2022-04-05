@@ -43,7 +43,9 @@ export class SharedTableComponent implements OnInit, OnChanges {
   @Input() fileData: any;
   @Input() fileName: any;
   updateUserForm: FormGroup;
-  deciveType: any;
+  @Input('deviceType') childDeviceType: string;
+  @Input() deviceTypeId: any;
+  deviceType;
 
   @Input() formData: any = {
     title: '',
@@ -53,7 +55,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
     activationDate: null
   };
 
-  deviceType;
+  
   deviceTypeOptions = [];
   showC = false;
   selectedDate = null;
@@ -84,22 +86,27 @@ export class SharedTableComponent implements OnInit, OnChanges {
   }
   ngOnChanges() {
     if (this.formData) {
-      console.log('formdata changed', this.formData);
+      this.deviceType = this.formData.metaData.hardwareType;
+      console.log(this.deviceType, 'formdata changed', this.formData);
       this.formDataChanged.emit(this.formData);
     }
   }
 
   ngOnInit(): void {
-    this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
-      this.deviceTypeOptions = resp.content;
-    });
-    console.log("datasource>>>>>>>>>>.",this.dataSource);
+
+    console.log(this.deviceType, this.deviceTypeId , "datasource>>>>>>>>>>.",this.dataSource, this.fileName, this.fileData);
     this.formData.title = this.dataSource.data[0]['CONFIGURATION PACKAGE MANIFEST FILENAME'];
-    console.log('Form title used', this.formData.title);
+    // this.deviceType = '47';
+    // this.deviceTypeId = '55';
+    console.log('Form title used', this.formData.title, this.deviceType);
     this.deviceTypeController.getDeviceTypesUsingGET(1, 1000).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;
+      this.deviceType = this.deviceTypeOptions[this.deviceTypeOptions.findIndex(d => d['deviceType'] == this.deviceType)];
+      console.log('device type from file.....', this.deviceType);
+      if(this.deviceType){
+        this.deviceType = this.deviceType.deviceType;
+      }
     });
-
   }
   updateUser() { }
   selectedTab(tab) { this.activeTab = tab; }

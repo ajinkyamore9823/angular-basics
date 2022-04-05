@@ -1,17 +1,27 @@
 <div style="color: white;" [ngClass]="showLExecuteCommand == true ? 'extra-height' : ''" class="roles-select-wrapper">
   <div class="roles-select-header">
     <div style="display: flex;">
-      <div class="x-icon-wrapper" (click)="onClose()">
-        <mat-icon>close</mat-icon>
+      <div (click)="onClose()">
+        <!-- <mat-icon>close</mat-icon> -->
+        <img src="assets/img/delete.svg" alt="Cancel Icon" style="height: 25px; width: 25px; position: absolute; top: 20px; right: 20px;"/>
       </div>
     </div>
   </div>
   <div style="color: white;" class="roles-select-body">
-    <h3 class="popup-title">{{ title }}</h3>
+    <div style="display: flex; align-items: center;padding-bottom: 22px;">
+      <img src="assets/img/upload-cloud.svg" />
+      <span style="padding-left: 1em; color: #2695DF; font-family: 'Roboto'; font-size: 14px; color: white">{{ title }}</span>
+    </div>
     <div *ngIf="showLoading">
       <small style="color: #2695DF; font-size: 9px;">{{ progressTitle }}</small>
       <div id="disabledBackgroundContainer">
         <progress id="progressBar" max="100" value="60" style="width: 100%;"></progress>
+      </div>
+    </div>
+    <div *ngIf="showCompleted">
+      <small style="color: #2695DF; font-size: 9px;">{{ progressTitle }}</small>
+      <div id="disabledBackgroundContainer">
+        <progress id="progressBar" max="100" value="100" style="width: 100%;"></progress>
       </div>
     </div>
 

@@ -14,12 +14,12 @@
           <mat-table [dataSource]="dataSource[CURR_PAGE - 1]">
 
             <ng-container [matColumnDef]="displayedColumns[0]">
-              <mat-header-cell *matHeaderCellDef
+              <mat-header-cell *matHeaderCellDef (click)="sort('-Name')"
                 style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); 
                       font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                 {{ displayedColumns[0] | uppercase}}
               </mat-header-cell>
-              <mat-cell *matCellDef="let element"> {{ element[displayedColumns[0]] | truncate:[30] }}
+              <mat-cell style="cursor: pointer;" *matCellDef="let element" (click)="onRowClicked(element)" title="{{element[displayedColumns[0]]}}"> {{ element[displayedColumns[0]] | truncate:[30] }}
               </mat-cell>
             </ng-container>
 
@@ -29,12 +29,12 @@
                         font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                 {{ displayedColumns[1] | uppercase}}
               </mat-header-cell>
-              <mat-cell *matCellDef="let element"> {{ element[displayedColumns[1]] | truncate:[30] }}
+              <mat-cell *matCellDef="let element" > {{ element[displayedColumns[1]] | truncate:[30] }}
               </mat-cell>
             </ng-container>
 
             <ng-container [matColumnDef]="displayedColumns[2]">
-              <mat-header-cell *matHeaderCellDef
+              <mat-header-cell *matHeaderCellDef 
                 style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); 
                         font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                 {{ displayedColumns[2] | uppercase}}
@@ -58,27 +58,15 @@
                 {{ displayedColumns[3] | uppercase}}
               </mat-header-cell>
               <mat-cell *matCellDef="let element">
-                <div *ngIf="selectedRow !== element; else showBtn">
+                <div style="padding: 10px 20px;">
                   {{ element[displayedColumns[3]] | truncate:[30] }}
                 </div>
-                <ng-template #showBtn>
-                  <div class="row-sb vcenter w-100" style="padding: 10px 20px;">
-                    <!-- <button (click)="onAddToCampaignClicked()" style="border: none; padding: 5px 20px; color: #FFF; font-family: 'Futura Medium'; font-size: 12px;
-                        background: #455C6C; border-radius: 4px;">ADD TO CAMPAIGN</button> -->
-                    <div>
-                      <img  src="assets/img/extend.png" alt="External Link" (click)="onRowClicked(element)"/>
-                    </div>
-                  </div>
-                </ng-template>
               </mat-cell>
             </ng-container>
 
-            <mat-header-row *matHeaderRowDef="displayedColumns"
+            <mat-header-row *matHeaderRowDef="displayedColumns" 
               style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;border-radius: 12px;">
             </mat-header-row>
-            <!-- <mat-row class="row-details" *matRowDef="let row; columns: displayedColumns;" 
-              style="padding: 0 1em;" [routerLink]="['/screens/campaign-management/config-table-details']">
-            </mat-row> -->
             <mat-row class="row-details" *matRowDef="let row; columns: displayedColumns;" 
             style="padding: 0 1em;" (mouseenter)="mouseEnter(row)"
             (mouseleave)="mouseLeave(row)" >
@@ -102,7 +90,4 @@
       </div>
     </div>
   </div>
-  <div class="p-5 m-5"></div>
-  <div class="p-2 m-2"></div>
-
 </base-layout>

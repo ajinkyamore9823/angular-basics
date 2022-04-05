@@ -1,11 +1,12 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { PackageVersionResourceService } from 'api-lib';
 import { ErrorHandlingService, IntercomService, PaginationComponent } from 'common-lib';
 import * as moment_ from 'moment';
 
 import { TOASTER_TYPES } from 'common-lib';
+import { forEach } from 'jszip';
+import { concat } from 'rxjs';
 @Component({
   selector: 'lib-config-table-view',
   templateUrl: './config-table-view.component.html',
@@ -19,9 +20,11 @@ export class ConfigTableViewComponent implements OnInit {
     private intercom: IntercomService,
     public packageService: PackageVersionResourceService
   ) { }
+
   displayedColumns: string[] = ['Name', 'Target Device Type', 'Effective Date', 'Created By'];
   moment: any = moment_;
   dataSource = [];
+  dataSource1 = [];
   selectedDevice;
   content;;
   CURR_PAGE = 1;
@@ -30,6 +33,8 @@ export class ConfigTableViewComponent implements OnInit {
   selectedRow = null;
 
   showC = false;
+  isDesc: boolean = false;
+  // column: string = 'Name';
 
   onPackageClicked() {
     this.router.navigateByUrl('/screens/campaign-management/upload-table-package');
@@ -88,9 +93,29 @@ export class ConfigTableViewComponent implements OnInit {
           data: x
         };
       });
+      this.dataSource1 = this.content; // Stored for sorting
       this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
       this.PAGES = this.dataSource.length;
     });
+  }
+
+  sort(property) {
+    this.isDesc = !this.isDesc; //change the direction    
+    // this.column = property;
+    let direction = this.isDesc ? 1 : -1;
+    this.dataSource1.sort(function (a, b) {
+      if (a.Name < b.Name) {
+        return -1 * direction;
+      }
+      else if (a.Name > b.Name) {
+        return 1 * direction;
+      }
+      else {
+        return 0;
+      }
+    });
+    this.dataSource1 = [...this.dataSource1];
+    this.dataSource = PaginationComponent.processPages(this.dataSource1, this.PAGES, this.PER_PAGE)
   }
 
 }

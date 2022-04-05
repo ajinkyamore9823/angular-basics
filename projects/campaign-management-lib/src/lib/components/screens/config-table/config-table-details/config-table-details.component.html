@@ -6,10 +6,10 @@
         <app-button style="margin-left: 10px;" (click)="onPackageClicked()">Upload Table Packages</app-button>
       </div>
 
-      <tabs [tabs]='["Packages Details"]' style="display: block;margin: 0 10px;"></tabs>
+      <tabs [tabs]='["Package Details"]' style="display: block;margin: 0 10px;"></tabs>
       <div class="py-3">
         <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;overflow: auto;">
-          <app-nested-collapsible-table [dataSource]="dataSource.data" [forSoftware]='false'>
+          <app-nested-collapsible-table [dataSource]="dataSource.data" [forSoftware]='false' [openedElement]='0'>
           </app-nested-collapsible-table>
           <h3 *ngIf="dataSource.data.length === 0" class="p-1 px-5" style="align-content: center;">No records
             found</h3>
