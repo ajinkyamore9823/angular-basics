@@ -17,9 +17,9 @@
               <mat-header-cell *matHeaderCellDef
                 style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); 
                       font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                {{ displayedColumns[0] | uppercase}}
+                {{ displayedColumns[0] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[0])" src="assets/img/sort.svg" />
               </mat-header-cell>
-              <mat-cell *matCellDef="let element"> {{ element[displayedColumns[0]] | truncate:[30] }}
+              <mat-cell *matCellDef="let element" style="padding-left: 1em !important;"> {{ element[displayedColumns[0]] | truncate:[30] }}
               </mat-cell>
             </ng-container>
 
@@ -29,7 +29,7 @@
                         font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                 {{ displayedColumns[1] | uppercase}}
               </mat-header-cell>
-              <mat-cell *matCellDef="let element"> {{ element[displayedColumns[1]] | truncate:[30] }}
+              <mat-cell *matCellDef="let element" style="padding-left: 2em !important;"> {{ element[displayedColumns[1]] | truncate:[30] }}
               </mat-cell>
             </ng-container>
 
@@ -39,7 +39,7 @@
                         font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                 {{ displayedColumns[2] | uppercase}}
               </mat-header-cell>
-              <mat-cell *matCellDef="let element"> {{ element[displayedColumns[2]] | truncate:[30] }}
+              <mat-cell *matCellDef="let element" style="padding-left: 2em !important;"> {{ element[displayedColumns[2]] | truncate:[30] }}
               </mat-cell>
             </ng-container>
 
@@ -49,10 +49,10 @@
                         font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                 {{ displayedColumns[3] | uppercase}}
               </mat-header-cell>
-              <mat-cell *matCellDef="let element">
-                <div class="row-sb w-100 p-3">
-                  <div>{{ moment(element[displayedColumns[3]]).format('DD MMM YYYY')  }}</div>
-                  <img *ngIf="selectedRow == element" style="cursor: pointer;" (click)="showCalender(element)"
+              <mat-cell *matCellDef="let element" style="padding-left: 1em !important;">
+                <div class="w-100">
+                  <span style="padding-right: 12px;padding-left: 1em !important;">{{ moment(element[displayedColumns[3]]).format('DD MMM YYYY')  }}</span>
+                  <img *ngIf="selectedRow == element" style="cursor: pointer;padding: 0;height: 20.53px; width: 23.23px;" (click)="showCalender(element)"
                     src="assets/img/calender.svg" alt="Calender" />
                   <calender [show]="showC == element"
                     description="Are you sure, do you want to change the package effective date?"
@@ -67,17 +67,15 @@
                         font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                 {{ displayedColumns[4] | uppercase}}
               </mat-header-cell>
-              <mat-cell *matCellDef="let element">
+              <mat-cell *matCellDef="let element" style="padding-left: 3em !important;">
                 <div *ngIf="selectedRow !== element; else showBtn">
                   {{ element[displayedColumns[4]] | truncate:[30] }}
                 </div>
                 <ng-template #showBtn>
-                  <div class="row-sb vcenter w-100" style="padding: 10px 20px;">
+                  <div class="vcenter w-100" style="display:flex; padding: 10px 20px;flex-wrap: nowrap;">
                     <button (click)="onAddToCampaignClicked()" style="border: none; padding: 5px 20px; color: #FFF; font-family: 'Futura Medium'; font-size: 12px;
-                        background: #455C6C; border-radius: 4px;">ADD TO CAMPAIGN</button>
-                    <div>
+                        background: #455C6C; border-radius: 4px;">ADD TO CAMPAIGN</button>&nbsp;&nbsp;
                       <img (click)="onExternalLinkClicked(element)" src="assets/img/extend.png" alt="External Link" />
-                    </div>
                   </div>
                 </ng-template>
               </mat-cell>

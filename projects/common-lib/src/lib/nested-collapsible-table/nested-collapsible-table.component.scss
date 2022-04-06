@@ -73,6 +73,7 @@
 #parentTable>mat-footer-row>mat-footer-cell:last-child {
   display: flex;
   flex: 0 0 10%;
+  border: none !important;
 }
 
 .inner-row {
@@ -99,6 +100,8 @@ mat-cell:last-child,
 mat-header-cell:last-child,
 mat-footer-cell:last-child {
   flex: 1;
+  border: none !important;
+  overflow: visible;
 }
 
 .page-item {
