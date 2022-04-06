@@ -27,11 +27,13 @@ export class ConfigTableComponent implements OnInit, OnChanges {
   @Input() forNewCampaign = true;
 
   @Output() rowClicked = new EventEmitter<any>();
+  @Output() packageSelectedEvent = new EventEmitter<any>();
 
   public displayedColumns = ['Software components file name', 'Version No.', 'Collection Name', 'Device Type', '#'];
   public innerDisplayedColumns = ['Component File Name', 'Version No.', 'Activation Time'];
   public expandedElement: any;
   public selectedRow : any;
+  public selectedPackage : any;
 
   toggleRow(element: any, index: number) {
     if (this.forSoftware) {
@@ -51,51 +53,17 @@ export class ConfigTableComponent implements OnInit, OnChanges {
   constructor() { }
 
   ngOnInit(): void {
-    if (this.forSoftware) {
-      this.dataSource = this.processSW(this.dataSource);
-    } else {
       this.process(this.dataSource);
-    }
+
   }
 
   ngOnChanges(changes: SimpleChanges) {
-    if (this.forSoftware) {
-      this.dataSource = this.processSW(this.dataSource);
-    } else {
+    if (this.forNewCampaign) {
       this.process(this.dataSource);
     }
   }
 
-  processSW(data) {
-    const z = [];
-    if (!data || !data.length) {
-      return;
-    }
-    data.forEach(element => {
-      const labels = Object.keys(element.OpSoftwareManifestCollection);
-      labels.forEach(label => {
-        const subs = [];
-        const submanifests: Array<object> = element.OpSoftwareManifestCollection[label].submanifest.OpSoftwareSubmanifest;
-        submanifests.forEach(sub => {
-          const d = {};
-          d['Activation Time'] = '';
-          d['Version No.'] = sub['version-number'];
-          d['Component File Name'] = sub['component-file-name'];
-          subs.push(d);
-        });
-        const c = {
-          'Collection Name': label,
-          'Device Type': element.OpSoftwareManifestCollection.OpSoftwareManifest['device-type'],
-          'Version No.': element.OpSoftwareManifestCollection.OpSoftwareManifest['version-num'],
-          'Software components file name': element.OpSoftwareManifestCollection.OpSoftwareManifest['component-file-name'],
-          submanifest: subs
-        };
-        z.push(c);
-      });
-    //  console.log('Z: ', z);
-    });
-    return z;
-  }
+ 
 
   process(data) {
     if (!data || !data.length) { return; }
@@ -133,5 +101,11 @@ export class ConfigTableComponent implements OnInit, OnChanges {
     this.selectedRow = null;
 
     }  }
+
+    packageSelected(element){
+      //console.log("selected Package",element);
+      this.selectedPackage = element;
+      this.packageSelectedEvent.emit(this.selectedPackage)
+    }
 }
 

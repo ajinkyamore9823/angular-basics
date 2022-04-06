@@ -89,8 +89,8 @@ customerId = this.selectedCustomer.customerId;
   }
   this.campaignResourceService.getAllCampaignReqWithFilterUsingPOST(
  {
-  filter_criteria: `{\"customer_id\":${customerId}}`
-}).subscribe((x:any)=>{
+  filterCriteria: `{\"customer_id\":${customerId}}`
+} as any).subscribe((x:any)=>{
     console.log("get all campaign data",x);
     this.campaignDetails = x;
 

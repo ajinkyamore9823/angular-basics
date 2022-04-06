@@ -1,6 +1,11 @@
 import { Component, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
-import { CampaignRequestResourceService,PackageVersionResourceService } from 'api-lib';
+import { CampaignRequestResourceService,PackageVersionResourceService,DeviceTypeControllerService,DeviceGroupControllerService } from 'api-lib';
+import * as Atlas from 'azure-maps-control';
+import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
+import { CreateCampaignPopupComponent } from '../../shared/create-campaign-popup/create-campaign-popup.component';
+declare let FullscreenControl;
 
 @Component({
   selector: 'lib-new-campaign-screen',
@@ -17,8 +22,15 @@ export class NewCampaignScreenComponent implements OnInit {
     onCancleClicked: this.goBack.bind(this),
   };
 
+  
+  map: Atlas.Map;
+  mapKey: string;
+  mapCenter: any;
+  drawingManager: AtlasDrawingTools.drawing.DrawingManager;
+  lng: any = [];
+  lat: any = [];
   activeTab : any;
-  tabs = ['Devices','Packages'];
+  tabs = ['Packages','Devices'];
   packageDetails=[];
   deviceOptions = [
     {
@@ -28,21 +40,59 @@ export class NewCampaignScreenComponent implements OnInit {
       device : "Device Groups"
     }
   ];
-  selectedConnectionStatus : any;
+  devices = [];
+  filteredDevices : any;
+  deviceGroups = []
+  selectedConnectionStatus : string = "Offline";
   selectedFaultsStatus : any;
   selectedOperationalStatus : any;
   searchModel: string;
   mapEnabled = false;
+  checked : any;
+  deviceTypes = [];
   packageDataSource = new MatTableDataSource<any>();
+  filterCriteria = {
+    deviceTypeId : null
+  };
+  selectedDevice = "Devices";
+listOptions = {
+    sortKeys: ['groupName', 'deviceCount'],
+    sortLabels: ['Device Group Name', 'Device Group Count'],
+    list: [{}],
+    onSelectItem: this.onSelectItem.bind(this),
+    paginationEnabled: true
+  };
+  rows = [];
+  theme: any;
 
-  constructor(private packageVersionResourceService : PackageVersionResourceService) { }
+  createCampaignData = {
+packageName : "",
+devices : [],
+packageData : {},
+deviceGroupId : null
+}
+
+
+
+  constructor(private dialog: MatDialog
+,private deviceGroupControllerService : DeviceGroupControllerService,private packageVersionResourceService : PackageVersionResourceService,private deviceTypeControllerService : DeviceTypeControllerService) { }
 
   ngOnInit(): void {
-    this.getAllPackages()
+    this.getAllPackages();
+    this.getDeviceTypes();
+    this.getDeviceGroups();
   }
 
   createCampaign(){
-
+  const dialogRef = this.dialog.open(CreateCampaignPopupComponent, {
+        data: {
+         ...this.createCampaignData,
+        
+        }
+      });
+      dialogRef.afterClosed().subscribe(d => {
+   
+      });
   }
 
 goBack(){}
@@ -54,18 +104,368 @@ getAllPackages(){
     console.log("package data",x);
     this.packageDetails = x.content;
     this.packageDataSource.data = this.packageDetails.map((x:any)=>{
-          return {"NAME" : x.filename, "TARGET DEVICE TYPE":x.targetType, "EFFECTIVE DATE" : new Date(x.activationTime).toLocaleDateString('en-us', { year:"numeric", month:"short", day:"numeric"}), "CREATED BY" : x.createdBy}
+          return {"NAME" : x.filename, "TARGET DEVICE TYPE":x.targetType, "EFFECTIVE DATE" : new Date(x.activationTime).toLocaleDateString('en-us', { year:"numeric", month:"short", day:"numeric"}), "CREATED BY" : x.createdBy,data : x}
 
     })
   })
 }
 
 afterSelectingDevice(event){
-  console.log("device selected",event)
+  console.log("device selected",event.device);
+  this.selectedDevice = event.device;
+  if(event.device === 'Device Groups'){
+      this.createCampaignData.deviceGroupId = null;
+
+  }
 }
-  updateSearchModel($event: string) {}
+afterSelectingDeviceType(event){
+  console.log("device type selected",event);
+  this.filterCriteria.deviceTypeId = event.deviceTypeId;
+  this.searchDevices(this.filterCriteria);
+  
+}
+  updateSearchModel($event: string) {
+        const text = $event.toLowerCase();
+    if (text) {
+this.filteredDevices = this.devices.filter((x:any)=>{
+  if(x.serialNo.toLowerCase().includes(text)){
+   return x;
+  }
+})
+console.log("filtered devices on search text",this.devices,this.filteredDevices)
+    }
+  }
 
   onGoClicked(){}
 
-  onMapClicked(){}
+  onMapClicked(){
+        this.mapEnabled = !this.mapEnabled;
+
+      setTimeout(() => {
+      this.loadMap();
+    }, 500);
+  }
+
+  getDeviceTypes(){
+    this.deviceTypeControllerService.getDeviceTypesUsingGET(1,100).subscribe((x:any)=>{
+      this.deviceTypes = x.content;
+            console.log("deviceTypes",this.deviceTypes);
+
+    })
+  }
+
+  getDeviceGroups(){
+    this.deviceGroupControllerService.getDeviceGroupsUsingGET(1,100).subscribe((x:any)=>{
+      console.log("device groups",x);
+      this.deviceGroups = x.content;
+      this.listOptions.list = this.deviceGroups;
+    })
+  }
+
+  searchDevices(filterCriteria){
+    this.deviceGroupControllerService.searchDevicesByFiterCriteriaUsingPOST({
+"filterCriteria": `{\"device_type_id\":${filterCriteria.deviceTypeId}}`
+}).subscribe((x:any)=>{
+  this.devices = x.map((y:any)=>{
+    return { ...y, isChecked : false}
+  });
+  this.createCampaignData.devices = this.devices;
+    console.log("search devices",this.devices);
+
+})
+  }
+
+  getDeviceByGroupId(deviceId){
+    this.deviceGroupControllerService.getDeviceGroupSummaryUsingGET(deviceId).subscribe((x:any)=>{
+      console.log("devices by groupId",x);
+      this.devices = x.content;
+      this.createCampaignData.devices = this.devices;
+      setTimeout(() => {
+        this.loadMap();
+      }, 500);
+    })
+  }
+
+  onSelectItem(item){
+    if(this.selectedDevice === "Device Groups"){
+    console.log("selected device group",item.deviceGroupId);
+    this.getDeviceByGroupId(item.deviceGroupId);
+    this.createCampaignData.deviceGroupId = item.deviceGroupId;
+    }
+
+  }
+
+    loadMap() {
+    this.map = new Atlas.Map('geoFenceMap', {
+      center: [-100.000000, 41.500000],
+      zoom: 2,
+      language: 'en-US',
+      view: 'Auto',
+      keyboardInteraction: true,
+      showFeedbackLink: false,
+      autoResize: true,
+      // style: 'grayscale_light',
+      authOptions: {
+        authType: Atlas.AuthenticationType.subscriptionKey,
+        subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+      }
+    });
+
+    this.map.events.add('load', () => {
+      this.map.imageSprite.add('green-vehicle-icon', 'assets/img/icon/connectedvehicle.svg');
+      this.map.imageSprite.add('red-vehicle-icon', 'assets/img/icon/notinoperationvehicle.svg');
+      this.map.imageSprite.add('orange-vehicle-icon', 'assets/img/icon/faultyvehicle.svg');
+      this.map.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/disconnectedvehicle.svg');
+
+      // Construct a zoom control and add it to the map.
+      this.map.controls.add(new Atlas.control.ZoomControl(), {
+        position: Atlas.ControlPosition.BottomLeft
+      });
+
+      this.map.controls.add(new FullscreenControl({
+        style: 'auto'
+      }), {
+        position: Atlas.ControlPosition.BottomLeft
+      });
+
+      // Create an instance of the drawing manager and set drawing mode.
+      this.drawingManager = new AtlasDrawingTools.drawing.DrawingManager(this.map, {
+        toolbar: new AtlasDrawingTools.control.DrawingToolbar({
+          position: 'top-right',
+          style: 'light',
+          // buttons: ['draw-circle']
+          buttons: ['draw-circle', 'edit-geometry']
+        })
+      });
+
+      this.getDevicessByGeofence();
+      // this.map.events.add('drawingcomplete', this.drawingManager, (e: any) => {
+      //   if (e.data.geometry.coordinates) {
+      //     this.filterCriteria.location.lat = e.data.geometry.coordinates[1];
+      //     this.filterCriteria.location.long = e.data.geometry.coordinates[0];
+      //   }
+      //   if (e.data.properties.radius) {
+      //     this.filterCriteria.location.radius = e.data.properties.radius;
+      //   }
+      // });
+    });
+  }
+
+ getDevicessByGeofence() {
+    this.onClear();
+    // Remove custom map layers if exists
+    this.removeMapLayers();
+    // this.isLoading = true;
+    console.log(this.filterCriteria);
+    // this.vehicleListSubscription = this.vehicleCampaignResourceService.
+    //   viewApplicableVehiclesUsingPOST({ filter_criteria: JSON.stringify(this.filterCriteria) },
+    //     this.page.page, this.page.size, null, 'response')
+    //   .subscribe((response) => {
+    //     const responseData = response.body;
+    //     if (responseData && (responseData.length > 0)) {
+    //       // fetch the X-Total-Count header from response headers since we don't get this total record count in response body
+    //       if (response.headers.get('X-Total-Count')) {
+    //         this.page.totalElements = +response.headers.get('X-Total-Count');
+    //       } else {
+    //         this.page.totalElements = 50; // fallback count
+    //       }
+    //       this.rows = responseData;
+    //       this.addMarker();
+    //     } else {
+    //       this.rows = [];
+    //     }
+    //     this.isLoading = false;
+    //   }, (error) => {
+    //     this.rows = [];
+    //     //this.errorHandlingService.errorHandling(error.status, '', 'No vehicles found');
+    //     this.isLoading = false;
+    //   });
+
+    const responseData = [...this.devices];
+    const response = {};
+    if (responseData && (responseData.length > 0)) {
+      // fetch the X-Total-Count header from response headers since we don't get this total record count in response body
+      // if (response != null && response.headers.get('X-Total-Count')) {
+      //   this.page.totalElements = +response.headers.get('X-Total-Count');
+      // } else {
+      //this.page.totalElements = 50; // fallback count
+      // }
+      this.rows = responseData;
+      this.addMarker();
+    } else {
+      this.rows = [];
+    }
+  }
+
+  onClear(isIdle?: boolean) {
+    // code to clear drawn shapes
+    if (this.drawingManager) {
+      // if (isIdle) {
+      //   this.drawingManager.setOptions({ mode: AtlasDrawingTools.drawing.DrawingMode.idle });
+      // } else {
+      //   this.drawingManager.setOptions({ mode: AtlasDrawingTools.drawing.DrawingMode.drawCircle });
+      // }
+      this.drawingManager.setOptions({ mode: AtlasDrawingTools.drawing.DrawingMode.idle });
+      this.drawingManager.getSource().clear();
+    }
+  }
+
+    removeMapLayers() {
+    if (this.map.layers.getLayerById('icon-marker')) {
+      this.map.layers.remove('icon-marker');
+    }
+    if (this.map.layers.getLayerById('symbol-layer')) {
+      this.map.layers.remove('symbol-layer');
+    }
+    if (this.map.layers.getLayerById('cluster-bubble')) {
+      this.map.layers.remove('cluster-bubble');
+    }
+  }
+    addMarker() {
+    this.lng = [];
+    this.lat = [];
+
+    /*Create a data source and add it to the map*/
+    const dataSource = new Atlas.source.DataSource(null, {
+      cluster: true,
+      // The radius in pixels to cluster points together.
+      clusterRadius: 50,
+    });
+    this.map.sources.add(dataSource);
+
+    this.rows.forEach(device => {
+      if (device.latitude !== null && device.longitude !== null) {
+        const longitude = device.longitude;
+        const latitude = device.latitude;
+
+        this.lng.push(longitude);
+        this.lat.push(latitude);
+
+        let iconName = '';
+        // if(f>no>nc>healty)
+        if (device.faultStatus != 'No Fault') {
+          iconName = 'orange-vehicle-icon';
+        } else if (device.operationalStatus != 'In Operation') {
+          iconName = 'red-vehicle-icon';
+        } else if (device.connectionState == 'Disconnected') {
+          iconName = 'grey-vehicle-icon';
+        } else {
+          iconName = 'green-vehicle-icon';
+        }
+        const point = new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Point([longitude, latitude]), {
+          id: device.deviceId,
+          icon: iconName
+        }));
+
+        // Add the symbol to the dataSource
+        dataSource.add([point]);
+      }
+    });
+
+    let clusterColor = '#23036A';
+    if (this.theme === 'old') {
+      clusterColor = '#3F51B5';
+    }
+    // Create a bubble layer for rendering clustered data points.
+    const clusterBubbleLayer = new Atlas.layer.BubbleLayer(dataSource, 'cluster-bubble', {
+      radius: 20,
+      color: clusterColor,
+      strokeWidth: 0,
+      filter: ['has', 'point_count'] // Only rendered data points which have a point_count property, which clusters do.
+    });
+
+    const symbolLayer = new Atlas.layer.SymbolLayer(dataSource, 'icon-marker', {
+      iconOptions: {
+        image: ['get', 'icon'],
+        // rotation: vehicle.heading,
+        anchor: 'center',
+        ignorePlacement: true,
+        // For smoother animation, allow symbol to overlap all other symbols on the map.
+        allowOverlap: true,
+        size: 1
+      }, textOptions: {
+        // For smoother animation, ignore the placement of the text. This skips the label collision calculations.
+        ignorePlacement: true,
+
+        // For smoother animation, allow text to overlap all other symbols on the map.
+        allowOverlap: true
+      },
+      fadeDuration: 0,
+      filter: ['!', ['has', 'point_count']] // Filter out clustered points from this layer.
+    });
+
+    // Add a layer for rendering point data as symbols.
+    this.map.layers.add([
+      clusterBubbleLayer,
+      // Create a symbol layer to render the count of locations in a cluster.
+      new Atlas.layer.SymbolLayer(dataSource, 'symbol-layer', {
+        iconOptions: {
+          image: 'none' // Hide the icon image.
+        },
+        textOptions: {
+          textField: ['get', 'point_count_abbreviated'],
+          offset: [0, 0.4],
+          color: 'white'
+        }
+      }),
+      symbolLayer
+    ]);
+
+    this.updateMapCenter();
+  }
+
+    updateMapCenter() {
+    if (this.lng.length > 1) {
+      const mapBounds = this.calculateBounds();
+      this.map.setCamera({
+        bounds: mapBounds,
+        padding: 125,
+        duration: 200,
+        type: 'fly'
+      });
+    } else if (this.lng.length === 1) {
+      this.map.setCamera({
+        center: [this.lng[0], this.lat[0]],
+        zoom: 10,
+        duration: 200,
+        type: 'fly'
+      });
+    }
+  }
+
+  calculateBounds() {
+    const deviceWithTrackingInfo = this.rows.filter(item => item.latitude !== null);
+
+    let north = deviceWithTrackingInfo[0].latitude;
+    let south = deviceWithTrackingInfo[0].latitude;
+    let east = deviceWithTrackingInfo[0].longitude;
+    let west = deviceWithTrackingInfo[0].longitude;
+
+    deviceWithTrackingInfo.forEach(element => {
+      if (element.latitude > north) {
+        north = element.latitude;
+      }
+      if (element.latitude < south) {
+        south = element.latitude;
+      }
+      if (element.longitude > east) {
+        east = element.longitude;
+      }
+      if (element.longitude < west) {
+        west = element.longitude;
+      }
+    });
+
+    return [west, south, east, north];
+  }
+
+    onResized(event) {
+    this.map.resize();
+  }
+
+  packageSelectedEvent(event){
+    // console.log("package selected",event['NAME']);
+    this.createCampaignData.packageData = event.data;
+  }
+
 }
