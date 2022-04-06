@@ -1,0 +1,93 @@
+<base-layout pageTitle="Configuration Tables Management" breadcrumb="Configuration Tables Management > Packages">
+  <div class="container-fluid py-4 px-5">
+    <div style="position: relative;">
+
+      <div style="position: absolute;right: 0;z-index: 10000;">
+        <app-button style="margin-left: 10px;" (click)="onPackageClicked()">Upload Table Packages</app-button>
+      </div>
+
+      <tabs [tabs]='["Packages"]' style="display: block;margin: 0 10px;"></tabs>
+
+      <div class="py-3">
+        <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;overflow: auto;">
+
+          <mat-table [dataSource]="dataSource[CURR_PAGE - 1]">
+
+            <ng-container [matColumnDef]="displayedColumns[0]">
+              <mat-header-cell *matHeaderCellDef
+                style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); 
+                      font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                {{ displayedColumns[0] | uppercase}} &nbsp; <img (click)="sort('Name')" src="assets/img/sort.svg" />
+              </mat-header-cell>
+              <mat-cell style="cursor: pointer;" *matCellDef="let element" (click)="onRowClicked(element)" title="{{element[displayedColumns[0]]}}"> {{ element[displayedColumns[0]] | truncate:[30] }}
+              </mat-cell>
+            </ng-container>
+
+            <ng-container [matColumnDef]="displayedColumns[1]">
+              <mat-header-cell *matHeaderCellDef
+                style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); 
+                        font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                {{ displayedColumns[1] | uppercase}}
+              </mat-header-cell>
+              <mat-cell *matCellDef="let element" > {{ element[displayedColumns[1]] | truncate:[30] }}
+              </mat-cell>
+            </ng-container>
+
+            <ng-container [matColumnDef]="displayedColumns[2]">
+              <mat-header-cell *matHeaderCellDef 
+                style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); 
+                        font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                {{ displayedColumns[2] | uppercase}}
+              </mat-header-cell>
+              <mat-cell *matCellDef="let element">
+                <div class="row-sb w-100 p-3">
+                  <div>{{ moment(element[displayedColumns[2]]).format('DD MMM YYYY')  }}</div>
+                  <img *ngIf="selectedRow == element" style="cursor: pointer;" (click)="showCalender(element)"
+                    src="assets/img/calender.svg" alt="Calender" />
+                  <calender [show]="showC == element"
+                    description="Are you sure, do you want to change the package effective date?"
+                    style="display: block; position: absolute;"></calender>
+                </div>
+              </mat-cell>
+            </ng-container>
+
+            <ng-container [matColumnDef]="displayedColumns[3]">
+              <mat-header-cell *matHeaderCellDef
+                style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); 
+                        font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                {{ displayedColumns[3] | uppercase}}
+              </mat-header-cell>
+              <mat-cell *matCellDef="let element">
+                <div style="padding: 10px 20px;">
+                  {{ element[displayedColumns[3]] | truncate:[30] }}
+                </div>
+              </mat-cell>
+            </ng-container>
+
+            <mat-header-row *matHeaderRowDef="displayedColumns" 
+              style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;border-radius: 12px;">
+            </mat-header-row>
+            <mat-row class="row-details" *matRowDef="let row; columns: displayedColumns;" 
+            style="padding: 0 1em;" (mouseenter)="mouseEnter(row)"
+            (mouseleave)="mouseLeave(row)" >
+          </mat-row>
+          </mat-table>
+
+          <h3 *ngIf="!dataSource[0]" class="p-1 px-5" style="align-content: center;">No records
+            found
+          </h3>
+
+          <div class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
+            <div>
+            </div>
+            <div class="px-3">
+              <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
+              </pagination>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</base-layout>

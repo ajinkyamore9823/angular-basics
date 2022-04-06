@@ -64,19 +64,25 @@
         </div>
         <div class="row-vc" style="position: relative;">
           <div style="text-align: -webkit-right;flex: 4;">
+            <a (click)="onClickConnectionStatus()" style="cursor:pointer">
             <ngx-charts-pie-grid [view]="view" [label]="Connlabel" [designatedTotal]="designatedTotal"
               [scheme]="colorScheme1" [results]="single1">
             </ngx-charts-pie-grid>
+            </a>
           </div>
           <div style="text-align: -webkit-center;flex: 4;">
+            <a (click)="onClickFaultStatus()" style="cursor:pointer">
             <ngx-charts-pie-grid [view]="view" [label]="Faultlabel" [designatedTotal]="designatedTotal"
-              [scheme]="colorScheme2" [results]="single2">
+              [scheme]="colorScheme2" [results]="single2" (onclick)="onClickFaultStatus()">
             </ngx-charts-pie-grid>
+            </a>
           </div>
           <div style=" text-align: -webkit-left;flex: 4;">
+            <a (click)="onClickOperationalStatus()" style="cursor:pointer">
             <ngx-charts-pie-grid [view]="view" [label]="Opelabel" [designatedTotal]="designatedTotal"
-              [scheme]="colorScheme3" [results]="single3">
+              [scheme]="colorScheme3" [results]="single3" (onclick)="onClickOperationalStatus()">
             </ngx-charts-pie-grid>
+            </a>
           </div>
 
 
@@ -240,7 +246,7 @@
           <div class="p-0 button-container" style="padding: 0 1em; flex: 1; ">
             <div class="row-sb vcenter">
               <span class="mx-2"><img src="/assets/img/icon/Campaign management logo-1.svg" alt=""></span>
-              <button [routerLink]="" mat-raised-button class="mx-2 dashbord-button">
+              <button [routerLink]='["/screens/campaign-management/config-table-view"]' mat-raised-button class="mx-2 dashbord-button">
                 <span class="button-text">Config Tables Management</span>
               </button>
             </div>

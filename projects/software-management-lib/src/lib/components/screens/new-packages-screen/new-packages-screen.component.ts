@@ -128,9 +128,9 @@ export class NewPackagesScreenComponent implements OnInit {
           this.uploadInfo.fileName = this.file.name.replace('.zip', '')
           const dialogRef = this.dialog.open(PopupComponent, {
             data: {
-              title: 'Processing…',
-              description: `The file is extracting please wait Do not cancel the action.`,
-              progressTitle: this.file.name,
+              title: this.file.name,
+              description: 'Processing….',
+              progressTitle: '',
               showLoading: true,
             }
           });
@@ -202,9 +202,9 @@ export class NewPackagesScreenComponent implements OnInit {
       formData.append('file', this.file);
       const uploadingPopup = this.dialog.open(PopupComponent, {
         data: {
-          title: 'Uploading...',
-          description: `Your ${this.file.name} file is being uploading please wait while uploading process fully completed.`,
-          progressTitle: this.file.name,
+          title: this.uploadInfo.title,
+          description: 'Software Package Uploading...',
+          progressTitle: '',
           showLoading: true,
         }
       });
@@ -236,8 +236,10 @@ export class NewPackagesScreenComponent implements OnInit {
           uploadingPopup.close();
           const successPopup = this.dialog.open(PopupComponent, {
             data: {
-              title: 'File Uploaded Succesfully',
-              description: `Your file is succesfully uploaded you can now see it on listing screen.`,
+              title: this.uploadInfo.title,
+              description: 'Software Package Uploaded Successfully...',
+              showLoading: false,
+              showCompleted: true              
             }
           });
           successPopup.afterClosed().subscribe(() => {
@@ -341,6 +343,7 @@ export class NewPackagesScreenComponent implements OnInit {
     this.uploadInfo.activationDate = this.formData.activationDate
 
   }
+
   updatePackage(data) {
     const payload = {
       id: this.uploadInfo.packageDataId,
@@ -352,6 +355,7 @@ export class NewPackagesScreenComponent implements OnInit {
       console.log('package update', data);
     });
   }
+  
   updatePackageVersion(data) {
     const payload = {
 

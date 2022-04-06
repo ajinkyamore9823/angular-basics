@@ -5,7 +5,7 @@
                 <div class="p-4 px-5">
                     <div class="row-vc mb-3">
                         <div class="mx-2">
-                            <mat-icon color="#0096E5" style="color: #0096E5;">upload_file</mat-icon>
+                            <img src="assets/img/header.svg" />
                         </div>
                         <div style="color: #FFFFFF; font-size: 16px; letter-spacing: 0.1px; line-height: 19px;">
                             Upload an attachment
@@ -17,7 +17,7 @@
                         <div class="mb-4">
                             <img src="assets/img/upload-doc.svg">
                         </div>
-                        <div>
+                        <div style="color: #BBBDC0;">
                             <h3 class="mb-1">Select New Packages</h3>
                             <p>Drag and drop or <a (click)="onUploadClicked()"
                                     style="cursor: pointer;color: #009AFF;">browse</a> your
@@ -26,13 +26,13 @@
                         </div>
                     </div>
 
-                </div>
+        </div>
 
-            </div>
-            <input type="file" name="file" id="file_input" hidden accept=".zip">
+      </div>
+      <input type="file" name="file" id="file_input" hidden accept=".zip">
 
-            <div *ngIf="fileData">
-                <!-- <app-nested-collapsible-table [dataSource]="dataSource.data" [forSoftware]='true'>
+      <div *ngIf="fileData">
+        <!-- <app-nested-collapsible-table [dataSource]="dataSource.data" [forSoftware]='true'>
         </app-nested-collapsible-table> -->
 
                 <div class="row">
@@ -45,7 +45,7 @@
                     <div class="col-md-3 py-3 px-3" style="display: flex;flex-direction: column;">
                         <div class="row-vc mb-3">
                             <div class="mx-2">
-                                <mat-icon color="#0096E5" style="color: #0096E5;">upload_file</mat-icon>
+                                <img src="assets/img/header.svg" />
                             </div>
                             <div title="{{fileName}}"
                                 style="color: #FFFFFF; font-size: 16px; letter-spacing: 0.1px; line-height: 19px;">
@@ -58,7 +58,7 @@
                             <div>
                                 <img src="assets/img/upload-doc.svg">
                             </div>
-                            <div>
+                            <div style="color: #BBBDC0;">
                                 <h3>Select New Packages</h3>
                                 <p>
                                     Drag and drop or <a (click)="onUploadClicked()"
@@ -74,8 +74,8 @@
 
 
 
-            </div>
+      </div>
 
-        </creation-content-area>
-    </div>
+    </creation-content-area>
+  </div>
 </base-layout>

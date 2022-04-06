@@ -24,7 +24,10 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
   @ViewChildren('innerTables') innerTables: any;
   @Input() dataSource: any;
   @Input() forSoftware = true;
+  @Input() openedElement: any = false;
   @Output() rowClicked = new EventEmitter<any>();
+
+  fontStyleBold = 'font-weight: normal';
 
   public displayedColumns = ['Software components file name', 'Version No.', 'Collection Name', 'Device Type', '#'];
   public innerDisplayedColumns = ['Component File Name', 'Version No.', 'Activation Time'];
@@ -36,13 +39,12 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
     }
     this.rowClicked.emit({element, index});
     if (element && element.children.length > 0) {
-      if (this.expandedElement == index) {
+      if (this.expandedElement === index) {
         this.expandedElement = null;
       } else {
         this.expandedElement = index;
       }
     }
-    // element.children && (element.children as any).length ? (this.expandedElement = this.expandedElement === element ? null : element) : null;
   }
 
   constructor() { }
@@ -53,6 +55,11 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
     } else {
       this.process(this.dataSource);
     }
+    if (typeof this.openedElement === 'number') {
+      this.expandedElement =  0; // this.openedElement; // parseInt(this.openedElement, 0);
+      this.fontStyleBold = 'font-weight: bold';
+    }
+    console.log('Opened Element: ', typeof this.openedElement);
   }
 
   ngOnChanges(changes: SimpleChanges) {
@@ -60,6 +67,9 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
       this.dataSource = this.processSW(this.dataSource);
     } else {
       this.process(this.dataSource);
+    }
+    if (typeof this.openedElement === 'number') {
+      this.expandedElement =  0; // this.openedElement; // parseInt(this.openedElement, 0);
     }
   }
 
@@ -102,7 +112,11 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
       if (labels.indexOf('data') > -1) {
         labels.splice(labels.indexOf('data'), 1);
       }
-      this.displayedColumns = [...labels, '#'];
+      if (typeof this.openedElement === 'number') {
+        this.displayedColumns = [...labels];
+      } else {
+        this.displayedColumns = [...labels, '#'];
+      }
       if (data[0].children.length > 0) {
         this.innerDisplayedColumns = Object.keys(data[0].children[0]);
       }

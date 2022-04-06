@@ -25,6 +25,8 @@ export class DeviceTypeScreenComponent implements OnInit {
     paginationEnabled: false
   };
 
+  tabs = ['Software Components', 'Hardware Components', 'Writeback Commands'];
+
   mainContentOptions = {
     createBtn: 'New Device Type',
     cancleBtn: false,
@@ -45,6 +47,13 @@ export class DeviceTypeScreenComponent implements OnInit {
   HWColumns = ['Hardware Id', 'Description', 'Hardware Position', 'Version'];
   deviceTypeListData = [];
   selectedDevice;
+
+  activeTab: string;
+
+  selectedTab(tab) {
+    this.activeTab = tab;
+    this.updateComponents(tab);
+  }
 
   // method overridding
   selectSidebarItem(device) {
@@ -70,6 +79,16 @@ export class DeviceTypeScreenComponent implements OnInit {
 
   onCreateClicked() {
     this.router.navigateByUrl('/screens/device-mgmt/new-device');
+  }
+
+  onFileDropped(e) {
+    e.preventDefault();
+    console.log('File: ', e);
+    this.router.navigateByUrl(this.fileUploadLink);
+  }
+
+  onUploadClicked() {
+    this.router.navigateByUrl(this.fileUploadLink);
   }
 
   ngOnInit(): void {
@@ -163,9 +182,9 @@ export class DeviceTypeScreenComponent implements OnInit {
   public updateComponents(name) {
     this.data = [];
     this.componentSelected = name;
-    if (name === 'hardware-component') {
+    if (name === 'Hardware Components') {
       this.setUpHWComponents();
-    } else if (name === 'writeback-component') {
+    } else if (name === 'Writeback Commands') {
       this.setUpWBCommands();
     } else {
       this.setUpSoftwareComponents();

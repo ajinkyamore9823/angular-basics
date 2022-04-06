@@ -15,6 +15,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
   @Input() description: string;
   @Input() showLoading = false;
   @Input() showLExecuteCommand = false;
+  @Input() showCompleted: false;
 
   @Input() type: TOASTER_TYPES;
   @Output() OnSelectionDone: EventEmitter < any > = new EventEmitter();
@@ -38,6 +39,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     this.description = data.description || '';
     this.progressTitle = data.progressTitle || '';
     this.showLoading = data.showLoading || false;
+    this.showCompleted = data.showCompleted || false;
     this.showLExecuteCommand = data.showLExecuteCommand || false;
     this.type = data.type || TOASTER_TYPES.SUCCESS;
     if (this.type === TOASTER_TYPES.LOADING) {
@@ -45,13 +47,13 @@ export class PopupComponent implements OnInit, AfterViewInit {
       this.infiniteLoading = false;
       this.progressPercent = data.progressPercent || -1;
 
-      if (this.progressPercent >= 100) {
-        this.onCancleClicked();
-      } else {
-        setTimeout(() => {
-          this.serverCall();
-        }, 100);
-      }
+      // if (this.progressPercent >= 100) {
+      //   this.onCancleClicked();
+      // } else {
+      //   setTimeout(() => {
+      //     this.serverCall();
+      //   }, 100);
+      // }
     }
     if (this.type === TOASTER_TYPES.EXECUTE_COMMAND) {
       this.showLExecuteCommand = true;
@@ -61,7 +63,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-
+    console.log('showCompleted', this.showCompleted);
   }
 
   ngAfterViewInit() {

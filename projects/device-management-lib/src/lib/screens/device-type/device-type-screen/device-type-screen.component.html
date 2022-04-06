@@ -3,82 +3,47 @@
   <tabs-content-area [mainContentOptions]="mainContentOptions">
 
     <div class="py-3">
-      <div>
-        <div class="display-device-type-name">
-          {{selectedDevice?.deviceTypeName}}
-          <span style="margin-left: 20px;">{{selectedDevice?.deviceType}}</span>
+      <div style="border-radius: 8px; background-color: rgba(41,61,74,0.46); box-shadow: 0 1px 4px 0 rgba(0,0,0,0.2);">
+        <div class="p-3 px-4" style="border-bottom: 0.5px solid #7B7B7B;">
+          <h2 class="mb-0"
+            style="color: #FFFFFF; font-family: 'Futura Bold'; font-size: 20px; letter-spacing: 0; line-height: 27px;">
+            {{selectedDevice?.deviceTypeName}}</h2>
         </div>
-        <div
-          style="display: flex;justify-content: space-around;padding: 2em;background-color: rgba(41,61,74,0.46); border-radius: 0 0 8px 8px;">
-          <div class="oval-wrapper" (click)="updateComponents('software-component')"
-            [ngClass]="{'oval-active': componentSelected == 'software-component'}">
-            <div class="oval">
-              <img class="icons-8-software-80" src="assets/img/software-component.svg">
+        <div class="p-4">
+          <app-scrollabel-tabs [showBtn]="false" [scrollable]='false' [tabs]="tabs"
+            (emitSelectedTab)="selectedTab($event)"></app-scrollabel-tabs>
+          <div *ngIf="data.length == 0;else onData">
+            <div class="my-4">
+              <p class="pt-3">
+                {{ fileUploadMessage }}
+              </p>
             </div>
-            <span class="components" id="software-component">
-              Software Component List
-            </span>
-          </div>
-          <div class="oval-wrapper" (click)="updateComponents('hardware-component')"
-            [ngClass]="{'oval-active': componentSelected == 'hardware-component'}">
-            <div class="oval">
-              <img class="icons-8-software-80" src="assets/img/hardware-component-logo.svg">
+            <div>
+              <div (ondragover)="onFileDropped($event)" class="text-center drag-area"
+                style="background: rgba(0,84,143,0.16); padding: 10%; border: dotted #57627B 2px;">
+                <div class="mb-4">
+                  <img src="assets/img/upload-doc.svg">
+                </div>
+                <div>
+                  <h3 class="mb-1">Upload the Components</h3>
+                  <p>
+                    Drag and drop or <a (click)="onUploadClicked()" style="cursor: pointer;color: #009AFF;">browse</a>
+                    your package here
+                  </p>
+                </div>
+              </div>
             </div>
-            <span class="components" id="hardware-component">
-              Hardware Component
-            </span>
           </div>
-          <div class="oval-wrapper" (click)="updateComponents('writeback-component')"
-            [ngClass]="{'oval-active': componentSelected == 'writeback-component'}">
-            <div class="oval">
-              <img class="icons-8-software-80" src="assets/img/writeback-command-logo.svg">
-            </div>
-            <span class="components" id="writeback-command">
-              Writeback Commands
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <div *ngIf="data.length == 0;else onData"
-      style="background-color: #252F38; padding: 2em 4em;margin: 1em 0;
-             border-radius: 8px;box-shadow: 0 1px 4px 0 rgba(0,0,0,0.2);">
-      <div style="display: flex;">
-        <div style="flex: 5;">
-          <div class="mb-3 w-50">{{fileUploadMessage}}</div>
-          <div style="display: flex;align-items: center;justify-content: center; text-align: center;
-                        min-height: 200px; width: 100%;border-radius: 8px;background-color: rgba(216,216,216,0.29);">
-            <span> Animation/Graphics </span>
-          </div>
-        </div>
-        <div style="flex: 2;display: flex;align-items: center;justify-content: center;text-align: center;">
-          <div style="display: flex;flex-direction: column;align-items: center;justify-content: center;cursor: pointer;"
-            [routerLink]="[fileUploadLink]">
-            <div class="mb-3" style="height: 74px; width: 74px;margin: 0 auto;">
-              <img src="assets/img/File-Upload-Image.svg" />
+          <ng-template #onData>
+            <div class="my-5">
+              <app-nested-collapsible-table [dataSource]="data" [forSoftware]='false'></app-nested-collapsible-table>
             </div>
-            <div class="w-75">{{componentFileUploadMessage}}</div>
-          </div>
+          </ng-template>
+
         </div>
       </div>
     </div>
-
-    <ng-template #onData>
-      <table mat-table #table id="parentTable" [dataSource]="data" class="w-100 mt-5 mat-elevation-z8"
-        style="margin: 2em 0;max-height: 500px;background-color: #252F38;">
-
-        <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
-          <th mat-header-cell *matHeaderCellDef>{{ column }} </th>
-          <td mat-cell *matCellDef="let element"> {{element[column]}} </td>
-        </ng-container>
-
-        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-        <tr mat-row *matRowDef="let element; columns: displayedColumns;"></tr>
-
-      </table>
-
-    </ng-template>
 
   </tabs-content-area>
 </listing-content-area>

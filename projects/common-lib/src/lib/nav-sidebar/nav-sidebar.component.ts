@@ -13,7 +13,7 @@ export class NavSidebarComponent implements OnInit {
   @ViewChild('nav') navElement: ElementRef;
   changeDetectorRef: ChangeDetectorRef;
 
-  public showMenu = false;
+  // public showMenu = false;
   public mode;
   private user: UserDTO | any;
   public isAdmin: boolean;
@@ -65,8 +65,9 @@ export class NavSidebarComponent implements OnInit {
       tooltip: 'Device Management',
       link: '',
       img: 'assets/img/device-management-logo.svg',
+      showMenu: false,
       onClick: () => {
-        this.showMenu = !this.showMenu;
+        // showMenu = !showMenu;
       },
       children: [{
         name: 'Device Type Management',
@@ -92,9 +93,23 @@ export class NavSidebarComponent implements OnInit {
     {
       mode: 'campaign-mgmt',
       tooltip: 'Campaign Management',
-      link: '/screens/campaign-management/details',
+      link: '',
       img: 'assets/img/campaign-management-logo.svg',
-      onClick: () => { }
+      showMenu: false,
+      onClick: () => {  },
+      children: [{
+        name: 'Software Campaign Management',
+        link: ''
+      },
+      {
+        name: 'Configuration Tables Management',
+        link: '/screens/campaign-management/config-table-view'
+      },
+      {
+        name: 'Configuration Tables Campaign Management',
+        link: '/screens/campaign-management/details'
+      },
+      ]
     }
   ];
 
@@ -105,11 +120,23 @@ export class NavSidebarComponent implements OnInit {
 
   ngOnInit(): void {
     document.addEventListener('click', (e) => {
+      e.stopPropagation();
       if (this.menuElement && this.menuElement.nativeElement.contains(e.target)) {
-        this.showMenu = false;
+        this.navItems.forEach(e=>e.showMenu = false);
+        
       } else {
         if (this.navElement && !this.navElement.nativeElement.contains(e.target)) {
-          this.showMenu = false;
+          // this.showMenu = false;
+          this.navItems.forEach(e=>e.showMenu = false);
+        } else {
+          if (document.querySelector('#campaign-mgmt').contains(e.target as any)) {
+            this.navItems[3].showMenu = false;
+            this.navItems[5].showMenu = true;
+          }
+          if (document.querySelector('#device-mgmt').contains(e.target as any)) {
+            this.navItems[5].showMenu = false;
+            this.navItems[3].showMenu = true;
+          }
         }
       }
     });

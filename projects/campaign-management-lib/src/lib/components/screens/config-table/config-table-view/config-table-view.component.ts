@@ -1,0 +1,121 @@
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { PackageVersionResourceService } from 'api-lib';
+import { ErrorHandlingService, IntercomService, PaginationComponent } from 'common-lib';
+import * as moment_ from 'moment';
+
+import { TOASTER_TYPES } from 'common-lib';
+import { forEach } from 'jszip';
+import { concat } from 'rxjs';
+@Component({
+  selector: 'lib-config-table-view',
+  templateUrl: './config-table-view.component.html',
+  styleUrls: ['./config-table-view.component.scss']
+})
+export class ConfigTableViewComponent implements OnInit {
+
+  constructor(
+    private router: Router,
+    public errorHandlingService: ErrorHandlingService,
+    private intercom: IntercomService,
+    public packageService: PackageVersionResourceService
+  ) { }
+
+  displayedColumns: string[] = ['Name', 'Target Device Type', 'Effective Date', 'Created By'];
+  moment: any = moment_;
+  dataSource = [];
+  dataSource1 = [];
+  selectedDevice;
+  content;;
+  CURR_PAGE = 1;
+  PAGES = 1;
+  PER_PAGE = 10;
+  selectedRow = null;
+
+  showC = false;
+  isDesc: boolean = false;
+  // column: string = 'Name';
+
+  onPackageClicked() {
+    this.router.navigateByUrl('/screens/campaign-management/upload-table-package');
+  }
+
+  showCalender(element) {
+    if (this.selectedRow === element) {
+      this.showC = element;
+    }
+  }
+
+  ngOnInit(): void {
+    this.intercom.setSelectedModule('campaign-mgmt');
+    this.getPackageData();
+  }
+
+  afterPageSelected(page) {
+    console.log(page);
+    this.CURR_PAGE = page;
+  }
+
+  onAddToCampaignClicked() {
+    this.intercom
+      .showToaster(
+        ' ',
+        `Thank you for adding the package for campaign creation.
+         This feature is not available right now,
+         This will be available super soon! Thanks you !`,
+        TOASTER_TYPES.ERROR);
+  }
+
+  onRowClicked(element) {
+    console.log('Row clicked', element);
+    this.intercom.setPersist('selectedPackage', element);
+    this.router.navigateByUrl(`/screens/campaign-management/config-table-details?id=${element.Id}`);
+  }
+
+  mouseEnter(row) {
+    this.selectedRow = row;
+  }
+
+  mouseLeave(row) {
+    this.selectedRow = null;
+  }
+
+  getPackageData() {
+    const params = { filter_criteria: '{"content_type":"CONFIG"}' };
+    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, 0, 1000).subscribe((data: any) => {
+      this.content = data.content.map(x => {
+        return {
+          Name: x.title,
+          'Target Device Type': x.targetType,
+          'Effective Date': x.activationTime,
+          'Created By': x.createdBy,
+          Id: x.packageVersionId,
+          data: x
+        };
+      });
+      this.dataSource1 = this.content; // Stored for sorting
+      this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
+      this.PAGES = this.dataSource.length;
+    });
+  }
+
+  sort(property) {
+    this.isDesc = !this.isDesc; //change the direction    
+    // this.column = property;
+    let direction = this.isDesc ? 1 : -1;
+    this.dataSource1.sort(function (a, b) {
+      if (a.Name < b.Name) {
+        return -1 * direction;
+      }
+      else if (a.Name > b.Name) {
+        return 1 * direction;
+      }
+      else {
+        return 0;
+      }
+    });
+    this.dataSource1 = [...this.dataSource1];
+    this.dataSource = PaginationComponent.processPages(this.dataSource1, this.PAGES, this.PER_PAGE)
+  }
+
+}
