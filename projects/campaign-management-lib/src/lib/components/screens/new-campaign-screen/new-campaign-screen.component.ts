@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnChanges, OnInit, SimpleChange, SimpleChanges } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
@@ -13,7 +13,7 @@ declare let FullscreenControl;
   templateUrl: './new-campaign-screen.component.html',
   styleUrls: ['./new-campaign-screen.component.scss']
 })
-export class NewCampaignScreenComponent implements OnInit {
+export class NewCampaignScreenComponent implements OnInit,OnChanges {
 
     contentOptions = {
     createBtn: 'Create Campaign',
@@ -31,7 +31,7 @@ export class NewCampaignScreenComponent implements OnInit {
   lng: any = [];
   lat: any = [];
   activeTab : any;
-  tabs = ['Packages','Devices'];
+  tabs = ['Devices','Packages'];
   packageDetails=[];
   deviceOptions = [
     {
@@ -44,7 +44,7 @@ export class NewCampaignScreenComponent implements OnInit {
   devices = [];
   filteredDevices : any;
   deviceGroups = []
-  selectedConnectionStatus : string = "Offline";
+  selectedConnectionStatus : any;
   selectedFaultsStatus : any;
   selectedOperationalStatus : any;
   searchModel: string;
@@ -53,7 +53,10 @@ export class NewCampaignScreenComponent implements OnInit {
   deviceTypes = [];
   packageDataSource = new MatTableDataSource<any>();
   filterCriteria = {
-    deviceTypeId : null
+    deviceTypeId : "",
+  selectedConnectionStatus : "",
+  selectedFaultsStatus : "",
+  selectedOperationalStatus : ""
   };
   selectedDevice = "Devices";
 listOptions = {
@@ -80,6 +83,7 @@ packageSelectedCheck : boolean = false;
 
 
 
+
   constructor(private router : Router,private dialog: MatDialog
 ,private deviceGroupControllerService : DeviceGroupControllerService,private packageVersionResourceService : PackageVersionResourceService,private deviceTypeControllerService : DeviceTypeControllerService) { }
 
@@ -87,6 +91,48 @@ packageSelectedCheck : boolean = false;
     this.getAllPackages();
     this.getDeviceTypes();
     this.getDeviceGroups();
+  }
+  
+  ngOnChanges(changes : SimpleChanges){
+
+
+  }
+
+  changeRadioButton(val,type){
+    if(type === 'selectedConnectionStatus'){
+        console.log("selectedConnectionStatus changed",val)
+        this.filterCriteria.selectedConnectionStatus = val;
+    }    
+    if(type === 'selectedFaultsStatus'){
+        console.log("selectedFaultsStatus changed",val)
+                this.filterCriteria.selectedFaultsStatus = val;
+
+    }
+    if(type === 'selectedOperationalStatus'){
+        console.log("selectedOperationalStatus changed",val)
+                this.filterCriteria.selectedOperationalStatus = val;
+
+    }
+  }
+
+  clickedRadioButton(val,type){
+     if(type === 'selectedConnectionStatus' && val === this.filterCriteria.selectedConnectionStatus){
+        console.log("selectedConnectionStatus clicked",val)
+        this.filterCriteria.selectedConnectionStatus = "";
+          this.selectedConnectionStatus = undefined;
+    }    
+    if(type === 'selectedFaultsStatus'  && val === this.filterCriteria.selectedFaultsStatus){
+        console.log("selectedFaultsStatus clicked",val)
+                this.filterCriteria.selectedFaultsStatus = "";
+  this.selectedFaultsStatus =undefined;
+
+    }
+    if(type === 'selectedOperationalStatus'  && val === this.filterCriteria.selectedOperationalStatus){
+        console.log("selectedOperationalStatus clicked",val)
+                this.filterCriteria.selectedOperationalStatus = "";
+                this.selectedOperationalStatus = undefined;
+
+    }
   }
 
   createCampaign(){
@@ -128,8 +174,8 @@ afterSelectingDevice(event){
 }
 afterSelectingDeviceType(event){
   console.log("device type selected",event);
-  this.filterCriteria.deviceTypeId = event.deviceTypeId;
-  this.searchDevices(this.filterCriteria);
+  this.filterCriteria.deviceTypeId = "" + event.deviceTypeId;
+  this.searchDevices();
   
 }
   updateSearchModel($event: string) {
@@ -170,10 +216,37 @@ console.log("filtered devices on search text",this.devices,this.filteredDevices)
     })
   }
 
-  searchDevices(filterCriteria){
-    this.deviceGroupControllerService.searchDevicesByFiterCriteriaUsingPOST({
-"filterCriteria": `{\"device_type_id\":${filterCriteria.deviceTypeId}}`
-}).subscribe((x:any)=>{
+  searchDevices(){
+    var filter : any
+    let selectedFaultsStatus = `{\"fault_status\":\"${this.filterCriteria.selectedFaultsStatus}\"}`;
+    let selectedOperationalStatus = `{\"operational_status\":\"${this.filterCriteria.selectedOperationalStatus}\"}`;
+    let selectedConnectionStatus = `{\"connection_state\":\"${this.filterCriteria.selectedConnectionStatus}\"}`;
+    let deviceTypeId = `{\"device_type_id\":${parseInt(this.filterCriteria.deviceTypeId)}}`;
+    let queryArr = []
+
+  for (const property in this.filterCriteria) {
+    if(this.filterCriteria[property] !== ''){
+      if(property === 'selectedFaultsStatus'){
+        queryArr.push(selectedFaultsStatus)
+      }
+       if(property === 'selectedOperationalStatus'){
+        queryArr.push(selectedOperationalStatus)
+      }
+       if(property === 'selectedConnectionStatus'){
+        queryArr.push(selectedConnectionStatus)
+      }
+       if(property === 'deviceTypeId'){
+        queryArr.push(deviceTypeId)
+      }
+    }
+}
+
+if(queryArr.length){
+filter = {
+"filterCriteria": `{\"$and\":[${queryArr}]}`
+}
+      console.log("query array",filter);
+  this.deviceGroupControllerService.searchDevicesByFiterCriteriaUsingPOST(filter).subscribe((x:any)=>{
   this.devices = x.map((y:any)=>{
     return { ...y, isChecked : false}
   });
@@ -181,6 +254,10 @@ console.log("filtered devices on search text",this.devices,this.filteredDevices)
     console.log("search devices",this.devices);
 
 })
+}else{
+  this.devices = []
+}
+
   }
 
   getDeviceByGroupId(deviceId){
