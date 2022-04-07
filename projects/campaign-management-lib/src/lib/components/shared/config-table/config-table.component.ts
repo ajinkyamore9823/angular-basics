@@ -24,14 +24,19 @@ export class ConfigTableComponent implements OnInit, OnChanges {
   @ViewChildren('innerTables') innerTables: any;
   @Input() dataSource: any;
   @Input() forSoftware = true;
-  @Input() forNewCampaign = true;
-
+  @Input() forNewCampaign = false;
+  @Input() openedElement: any = false;
   @Output() rowClicked = new EventEmitter<any>();
+  @Output() packageSelectedEvent = new EventEmitter<any>();
 
   public displayedColumns = ['Software components file name', 'Version No.', 'Collection Name', 'Device Type', '#'];
   public innerDisplayedColumns = ['Component File Name', 'Version No.', 'Activation Time'];
   public expandedElement: any;
   public selectedRow : any;
+  public selectedPackage : any;
+  isDesc: boolean = false;
+
+  fontStyleBold = 'font-weight: normal';
 
   toggleRow(element: any, index: number) {
     if (this.forSoftware) {
@@ -51,51 +56,26 @@ export class ConfigTableComponent implements OnInit, OnChanges {
   constructor() { }
 
   ngOnInit(): void {
-    if (this.forSoftware) {
-      this.dataSource = this.processSW(this.dataSource);
-    } else {
+   // console.log("datasource",this.dataSource)
       this.process(this.dataSource);
+    if (typeof this.openedElement === 'number') {
+      this.expandedElement =  0; // this.openedElement; // parseInt(this.openedElement, 0);
+      this.fontStyleBold = 'font-weight: bold';
     }
+    console.log('Opened Element: ', typeof this.openedElement);
   }
 
   ngOnChanges(changes: SimpleChanges) {
-    if (this.forSoftware) {
-      this.dataSource = this.processSW(this.dataSource);
-    } else {
+    //console.log("datasource changed",this.dataSource)
+    //if (this.forNewCampaign) {
       this.process(this.dataSource);
+    //}
+       if (typeof this.openedElement === 'number') {
+      this.expandedElement =  0; // this.openedElement; // parseInt(this.openedElement, 0);
     }
   }
 
-  processSW(data) {
-    const z = [];
-    if (!data || !data.length) {
-      return;
-    }
-    data.forEach(element => {
-      const labels = Object.keys(element.OpSoftwareManifestCollection);
-      labels.forEach(label => {
-        const subs = [];
-        const submanifests: Array<object> = element.OpSoftwareManifestCollection[label].submanifest.OpSoftwareSubmanifest;
-        submanifests.forEach(sub => {
-          const d = {};
-          d['Activation Time'] = '';
-          d['Version No.'] = sub['version-number'];
-          d['Component File Name'] = sub['component-file-name'];
-          subs.push(d);
-        });
-        const c = {
-          'Collection Name': label,
-          'Device Type': element.OpSoftwareManifestCollection.OpSoftwareManifest['device-type'],
-          'Version No.': element.OpSoftwareManifestCollection.OpSoftwareManifest['version-num'],
-          'Software components file name': element.OpSoftwareManifestCollection.OpSoftwareManifest['component-file-name'],
-          submanifest: subs
-        };
-        z.push(c);
-      });
-    //  console.log('Z: ', z);
-    });
-    return z;
-  }
+ 
 
   process(data) {
     if (!data || !data.length) { return; }
@@ -109,8 +89,11 @@ export class ConfigTableComponent implements OnInit, OnChanges {
       if (labels.indexOf('data') > -1) {
         labels.splice(labels.indexOf('data'), 1);
       }
-      this.displayedColumns = [...labels, '#'];
-      if (data[0].children.length > 0) {
+ if (typeof this.openedElement === 'number') {
+        this.displayedColumns = [...labels];
+      } else {
+        this.displayedColumns = [...labels, '#'];
+      }      if (data[0].children.length > 0) {
         this.innerDisplayedColumns = Object.keys(data[0].children[0]);
       }
           //  console.log(this.displayedColumns,this.innerDisplayedColumns);
@@ -133,5 +116,39 @@ export class ConfigTableComponent implements OnInit, OnChanges {
     this.selectedRow = null;
 
     }  }
+
+    packageSelected(element){
+      if(this.selectedPackage != element){
+      this.selectedPackage = element;
+      this.packageSelectedEvent.emit(this.selectedPackage)
+      }else{
+        this.selectedRow = null;
+        this.selectedPackage = null;
+              this.packageSelectedEvent.emit()
+
+      }
+      //console.log("selected Package",element);
+
+    }
+
+    sort(property){
+         this.isDesc = !this.isDesc; //change the direction    
+    // this.column = property;
+    let direction = this.isDesc ? 1 : -1;
+    this.dataSource.sort(function (a, b) {
+      if (a[property] < b[property]) {
+        return -1 * direction;
+      }
+      else if (a[property] > b[property]) {
+        return 1 * direction;
+      }
+      else {
+        return 0;
+      }
+    });
+//          console.log("sort",this.dataSource)
+
+    this.dataSource = [...this.dataSource]
+    }
 }
 

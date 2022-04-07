@@ -15,6 +15,10 @@ import { UploadTablePackagesComponent } from './components/screens/config-table/
 import { SharedTableComponent } from './components/shared-table/shared-table.component';
 import { CampaignListScreenComponent } from './components/screens/campaign-list-screen/campaign-list-screen.component';
 import { MatRadioModule } from '@angular/material/radio';
+import {MatCardModule} from '@angular/material/card';
+import {MatDividerModule} from '@angular/material/divider';
+import {MatCheckboxModule} from '@angular/material/checkbox';
+import { CreateCampaignPopupComponent } from './components/shared/create-campaign-popup/create-campaign-popup.component';
 
 
 
@@ -24,6 +28,8 @@ import { MatRadioModule } from '@angular/material/radio';
     CampaignDetailsScreenComponent,
     NewCampaignScreenComponent,
     ConfigTableComponent,
+    CampaignListScreenComponent,
+    CreateCampaignPopupComponent,
     ConfigTableViewComponent,
     ConfigTableDetailsComponent,
     UploadTablePackagesComponent,
@@ -39,7 +45,10 @@ import { MatRadioModule } from '@angular/material/radio';
     CommonLibModule,
     MatTableModule,
     MatIconModule,
-    MatRadioModule
+    MatRadioModule,
+    MatCardModule,
+    MatDividerModule,
+    MatCheckboxModule
   ],
   exports: [
     CampaignManagementLibComponent

@@ -107,7 +107,7 @@ export class NavSidebarComponent implements OnInit {
       },
       {
         name: 'Configuration Tables Campaign Management',
-        link: '/screens/campaign-management/details'
+        link: '/screens/campaign-management/list'
       },
       ]
     }
