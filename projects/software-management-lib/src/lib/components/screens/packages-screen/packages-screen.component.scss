@@ -13,3 +13,10 @@
 ::ng-deep .mat-cell, .mat-footer-cell{
   font-size: 16px !important;
 }
+
+mat-cell:last-child,
+mat-header-cell:last-child,
+mat-footer-cell:last-child {
+  flex: 1;
+  border: none !important;
+}

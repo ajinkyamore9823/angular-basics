@@ -63,7 +63,7 @@
     <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
       <div *ngIf="column != '#';else showE">
         <mat-header-cell *matHeaderCellDef
-          class="mat-header-cell-wrapper">
+          class="mat-header-cell-wrapper" style="padding-left: 1em !important;">
           {{ column | uppercase }}
         </mat-header-cell>
         <mat-cell *matCellDef="let element" title="{{ element[column] }}" 
@@ -88,15 +88,15 @@
     <ng-container matColumnDef="expandedDetail">
       <mat-cell *matCellDef="let element; let j = index" [attr.colspan]="displayedColumns?.length"
         style="flex: 0 0 100%;width: 100%;padding: 0;display: flex;">
-        <div style="width: 100%; border-radius: 8px; background: rgba(0,169,255,0.06);" class="p-2 example-element-detail" *ngIf="element?.children?.length > 0"
+        <div style="width: 100%; border-radius: 8px; background-color: rgba(41,61,74,0.46);" class="p-2 example-element-detail" *ngIf="element?.children?.length > 0"
           [@detailExpand]="expandedElement >= 0 ? 'expanded' : 'collapsed'">
           <div class="inner-table">
             <mat-table #innerTables [dataSource]="element.children">
               <ng-container matColumnDef="{{innerColumn}}" *ngFor="let innerColumn of innerDisplayedColumns">
-                <mat-header-cell style="flex: 1;" *matHeaderCellDef mat-sort-header> {{innerColumn}} </mat-header-cell>
-                <mat-cell style="flex: 1;" *matCellDef="let element"> {{element[innerColumn]}} </mat-cell>
+                <mat-header-cell style="flex: 1; border-right: 1px solid #3A4F5F; padding: 0 1.8em;" *matHeaderCellDef mat-sort-header> {{innerColumn}} </mat-header-cell>
+                <mat-cell style="flex: 1; padding-left: 2.2em !important;" *matCellDef="let element"> {{element[innerColumn]}} </mat-cell>
               </ng-container>
-              <mat-header-row style="background-color: transparent; border: 1px solid #535558; border-radius: 12px;" *matHeaderRowDef="innerDisplayedColumns"></mat-header-row>
+              <mat-header-row style="background-color: rgba(156,211,250,0.3); border: 1px solid #535558; border-radius: 12px;" *matHeaderRowDef="innerDisplayedColumns"></mat-header-row>
               <mat-row style="margin: 0 !important;"
                 *matRowDef="let row; columns: innerDisplayedColumns;"></mat-row>
             </mat-table>

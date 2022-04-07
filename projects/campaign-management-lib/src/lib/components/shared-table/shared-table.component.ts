@@ -77,7 +77,9 @@ export class SharedTableComponent implements OnInit, OnChanges {
   }
 
   showCalender() {
+    console.log('this.showC is', this.showC);
     this.showC = !this.showC;
+    console.log('this.showC is', this.showC);
   }
 
   afterDateSelected(date) {

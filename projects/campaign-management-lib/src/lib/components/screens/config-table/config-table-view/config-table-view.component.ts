@@ -34,7 +34,6 @@ export class ConfigTableViewComponent implements OnInit {
 
   showC = false;
   isDesc: boolean = false;
-  // column: string = 'Name';
 
   onPackageClicked() {
     this.router.navigateByUrl('/screens/campaign-management/upload-table-package');
@@ -101,13 +100,12 @@ export class ConfigTableViewComponent implements OnInit {
 
   sort(property) {
     this.isDesc = !this.isDesc; //change the direction    
-    // this.column = property;
     let direction = this.isDesc ? 1 : -1;
     this.dataSource1.sort(function (a, b) {
-      if (a.Name < b.Name) {
+      if (a[property] < b[property]) {
         return -1 * direction;
       }
-      else if (a.Name > b.Name) {
+      else if (a[property] > b[property]) {
         return 1 * direction;
       }
       else {
