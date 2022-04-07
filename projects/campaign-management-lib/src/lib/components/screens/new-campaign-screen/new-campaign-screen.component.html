@@ -88,8 +88,11 @@
 
                                                 <div *ngFor="let one of ['Connected', 'Offline']" class="form-check">
                                                     <input class="form-check-input"
-                                                        [(ngModel)]="selectedConnectionStatus" [value]="one"
-                                                        type="radio" name="flexRadioDefault" id="flexRadioDefault1">
+                                                        [(ngModel)]="selectedConnectionStatus"
+                                                        (click)="clickedRadioButton(selectedConnectionStatus,'selectedConnectionStatus')"
+                                                        (change)="changeRadioButton(selectedConnectionStatus,'selectedConnectionStatus')"
+                                                        [value]="one" type="radio" name="flexRadioDefault"
+                                                        id="flexRadioDefault1">
                                                     <label class="form-check-label" for="flexRadioDefault1">
                                                         {{one}}
                                                     </label>
@@ -117,10 +120,12 @@
                                                 </p>
                                                 <div *ngFor="let one of ['None', 'Degraded', 'Out of Service']"
                                                     class="form-check">
-                                                    <input class="form-check-input" [(ngModel)]="selectedFaultsStatus"
-                                                        [value]="one" type="radio" name="flexRadioDefault"
-                                                        id="flexRadioDefault1">
-                                                    <label class="form-check-label" for="flexRadioDefault1">
+                                                    <input class="form-check-input"
+                                                        (click)="clickedRadioButton(selectedFaultsStatus,'selectedFaultsStatus')"
+                                                        (change)="changeRadioButton(selectedFaultsStatus,'selectedFaultsStatus')"
+                                                        [(ngModel)]="selectedFaultsStatus" [value]="one" type="radio"
+                                                        name="flexRadioDefault2" id="flexRadioDefault2">
+                                                    <label class="form-check-label" for="flexRadioDefault2">
                                                         {{one}}
                                                     </label>
                                                 </div>
@@ -137,9 +142,11 @@
                                                 <div *ngFor="let one of ['In Operation', 'Not in operation']"
                                                     class="form-check">
                                                     <input class="form-check-input"
+                                                        (click)="clickedRadioButton(selectedOperationalStatus,'selectedOperationalStatus')"
+                                                        (change)="changeRadioButton(selectedOperationalStatus,'selectedOperationalStatus')"
                                                         [(ngModel)]="selectedOperationalStatus" [value]="one"
-                                                        type="radio" name="flexRadioDefault" id="flexRadioDefault1">
-                                                    <label class="form-check-label" for="flexRadioDefault1">
+                                                        type="radio" name="flexRadioDefault3" id="flexRadioDefault3">
+                                                    <label class="form-check-label" for="flexRadioDefault3">
                                                         {{one}}
                                                     </label>
                                                 </div>
@@ -178,7 +185,8 @@
                                             [ngStyle]="{background: !mapEnabled ? '#344754': '#2695DF'}">
                                             <img src="assets/img/globe.svg" alt="Globe Icon">
                                         </button>
-                                        <button class="blue-btn mt-3" mat-button (click)="onGoClicked()">Go</button>
+                                        <button class="blue-btn mt-3" [disabled]="selectedDevice === 'Device Groups'"
+                                            mat-button (click)="searchDevices()">Go</button>
                                     </div>
 
                                     <div *ngIf="!mapEnabled" class="row">

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
-import { CampaignRequestResourceService , DeviceUpdateResourceService} from 'api-lib';
+import { CampaignRequestResourceService , DeviceUpdateResourceService,ManifestVersionResourceService} from 'api-lib';
 import { IntercomService } from 'common-lib';
 
 @Component({
@@ -11,7 +11,7 @@ import { IntercomService } from 'common-lib';
 })
 export class CampaignDetailsScreenComponent implements OnInit {
 
-  constructor(private router: Router, private activatedRoute: ActivatedRoute, private deviceUpdateResourceService: DeviceUpdateResourceService, private campaignResourceService: CampaignRequestResourceService, private intercom: IntercomService) { }
+  constructor(private manifestVersionResourceService : ManifestVersionResourceService,private router: Router, private activatedRoute: ActivatedRoute, private deviceUpdateResourceService: DeviceUpdateResourceService, private campaignResourceService: CampaignRequestResourceService, private intercom: IntercomService) { }
 
 campaignDetails = [];
 
@@ -30,6 +30,7 @@ campaignDevices = [];
   PER_PAGE = 5;
    CURR_PAGE = 1;
   campaignDataSource = new MatTableDataSource<any>();
+  configTableDataSource = new MatTableDataSource<any>();
 
   ngOnInit(): void {
         this.id = this.activatedRoute.snapshot.paramMap.get('id');
@@ -50,20 +51,6 @@ campaignDevices = [];
 
   campaignDeviceRowClicked(event) {
    this.getCampaignDevices(event.element.data.id);
-
-//     this.campaignDataSource.data.forEach(x => {
-//          if(x.data['id'] === event.element.data.id){
-//               console.log("filter>>>>>>>>>>",x.data['id'],event.element.data.id)
-
-//         x.children = this.campaignDevices.map((x:any)=>{
-//           return  {"DEVICE ID" : x.deviceId , "UPDATE STATUS" : x.updateStatus, "TIMESTAMP" : x.activationTime}
-//         });
-//       }
-//     });
-
-// this.campaignDataSource.data = [...this.campaignDataSource.data]
-
-//     console.log("datasource",this.campaignDataSource.data)
   }
 
 getAllCampaigns() {
@@ -86,8 +73,14 @@ customerId = this.selectedCustomer.customerId;
     this.campaignDataSource.data = this.campaignDetails.map(x => {
     return {data : {id : x.campaignId},'NAME' : x.title,'DESCRIPTION' :  'NA', 'TARGET DEVICE TYPE': x.targetType, 'DEVICE COUNT' : x.count, 'CAMPAIGN STATUS' : x.status, 'CREATED BY' : x.createdBy, 'DATE' : new Date(x.createdOn).toLocaleDateString('en-us', { year:'numeric', month:'short', day:'numeric'}), children : []};
   });
+
+      this.configTableDataSource.data = this.campaignDetails.map(x => {
+    return {data : {id : x.campaignId},'NAME' : x.title,'DESCRIPTION' :  'NA', 'TARGET DEVICE TYPE': x.targetType, 'DEVICE COUNT' : x.count, 'CAMPAIGN STATUS' : x.status, 'CREATED BY' : x.createdBy, 'DATE' : new Date(x.createdOn).toLocaleDateString('en-us', { year:'numeric', month:'short', day:'numeric'}), children : []};
+  });
+
     this.campaignDataSource.data = [...this.campaignDataSource.data];
-    this.getCampaignDevices(this.id)
+    this.getCampaignDevices(this.id);
+    this.getConfigPackageVersionsByManifest(this.campaignDetails[0]?.manifestVersionId)
   });
 }
 
@@ -99,7 +92,6 @@ getCampaignDevices(id) {
               x.children = this.campaignDevices.map((x: any) => {
           return  {'DEVICE ID' : x.deviceId , 'UPDATE STATUS' : x.updateStatus, 'TIMESTAMP' : x.activationTime};
         });
-
     });
 
       this.campaignDataSource.data = [...this.campaignDataSource.data];
@@ -114,6 +106,19 @@ getCampaignDevices(id) {
 
   onPrevClick() {
     this.router.navigateByUrl('/screens/campaign-management/list');
+  }
+
+  getConfigPackageVersionsByManifest(manifestVersionId : number){
+    this.manifestVersionResourceService.getAllContentVersionByManifestVersionIdUsingGET(manifestVersionId).subscribe((y:any)=>{
+      console.log("manifest version by id",y);
+      let configData = y.content
+          this.configTableDataSource.data.forEach(x => {
+              x.children = configData.map((x: any) => {
+          return  {'TABLE FILE NAME' : x.fileName , 'VERSION NUMBER' : x.version};
+        });
+    });
+    this.configTableDataSource.data = [...this.configTableDataSource.data];
+    })
   }
 
 }
