@@ -17,9 +17,9 @@
               <mat-header-cell *matHeaderCellDef
                 style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); 
                       font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                {{ displayedColumns[0] | uppercase}} &nbsp; <img (click)="sort('Name')" src="assets/img/sort.svg" />
+                {{ displayedColumns[0] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[0])" src="assets/img/sort.svg" />
               </mat-header-cell>
-              <mat-cell style="cursor: pointer;" *matCellDef="let element" (click)="onRowClicked(element)" title="{{element[displayedColumns[0]]}}"> {{ element[displayedColumns[0]] | truncate:[30] }}
+              <mat-cell style="cursor: pointer; padding-left: 1em !important;" *matCellDef="let element" (click)="onRowClicked(element)" title="{{element[displayedColumns[0]]}}"> {{ element[displayedColumns[0]] | truncate:[30] }}
               </mat-cell>
             </ng-container>
 
@@ -29,7 +29,7 @@
                         font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                 {{ displayedColumns[1] | uppercase}}
               </mat-header-cell>
-              <mat-cell *matCellDef="let element" > {{ element[displayedColumns[1]] | truncate:[30] }}
+              <mat-cell *matCellDef="let element" style="padding-left: 1em !important;"> {{ element[displayedColumns[1]] | truncate:[30] }}
               </mat-cell>
             </ng-container>
 
@@ -39,14 +39,14 @@
                         font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                 {{ displayedColumns[2] | uppercase}}
               </mat-header-cell>
-              <mat-cell *matCellDef="let element">
-                <div class="row-sb w-100 p-3">
-                  <div>{{ moment(element[displayedColumns[2]]).format('DD MMM YYYY')  }}</div>
+              <mat-cell *matCellDef="let element" >
+                <div class="w-100">
+                  <span style="padding-right: 12px;padding-left: 0.7em !important;">{{ moment(element[displayedColumns[2]]).format('DD MMM YYYY')  }}</span>
                   <img *ngIf="selectedRow == element" style="cursor: pointer;" (click)="showCalender(element)"
-                    src="assets/img/calender.svg" alt="Calender" />
+                    src="assets/img/calender.svg" alt="Calender" style="padding: 0;height: 20.53px; width: 23.23px;" />
                   <calender [show]="showC == element"
                     description="Are you sure, do you want to change the package effective date?"
-                    style="display: block; position: absolute;"></calender>
+                    style="display: flex; position: absolute;"></calender>
                 </div>
               </mat-cell>
             </ng-container>
@@ -58,7 +58,7 @@
                 {{ displayedColumns[3] | uppercase}}
               </mat-header-cell>
               <mat-cell *matCellDef="let element">
-                <div style="padding: 10px 20px;">
+                <div style="padding: 10px 20px;padding-left: 1.5em !important;">
                   {{ element[displayedColumns[3]] | truncate:[30] }}
                 </div>
               </mat-cell>

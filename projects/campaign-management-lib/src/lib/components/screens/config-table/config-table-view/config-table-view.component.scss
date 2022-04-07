@@ -3,7 +3,7 @@
   }
   
   .row-details {
-  
+    height: 44px;
     &:hover {
       background: rgba(183,226,255,0.1);
     }
@@ -19,3 +19,10 @@
   ::ng-deep .td, .mat-footer-cell{
     font-size: 16px !important;
   }
+
+mat-cell:last-child,
+mat-header-cell:last-child,
+mat-footer-cell:last-child {
+  flex: 1;
+  border: none !important;
+}

@@ -23,6 +23,7 @@ export class PackagesScreenComponent implements OnInit {
   displayedColumns: string[] = ['Name', 'Description', 'Target Device', 'Effective Date', 'Upload Information'];
   moment: any = moment_;
   dataSource = [];
+  dataSource1 = [];
   selectedDevice;
   content;
   CURR_PAGE = 1;
@@ -31,6 +32,7 @@ export class PackagesScreenComponent implements OnInit {
   selectedRow = null;
 
   showC = false;
+  isDesc: boolean = false;
 
   onPackageClicked() {
     this.router.navigateByUrl('/screens/software-management/new');
@@ -90,9 +92,27 @@ export class PackagesScreenComponent implements OnInit {
           data: x
         };
       });
+      this.dataSource1 = this.content; // Stored for sorting
       this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
       this.PAGES = this.dataSource.length;
     });
   }
 
+  sort(property) {
+    this.isDesc = !this.isDesc; //change the direction    
+    let direction = this.isDesc ? 1 : -1;
+    this.dataSource1.sort(function (a, b) {
+      if (a[property] < b[property]) {
+        return -1 * direction;
+      }
+      else if (a[property] > b[property]) {
+        return 1 * direction;
+      }
+      else {
+        return 0;
+      }
+    });
+    this.dataSource1 = [...this.dataSource1];
+    this.dataSource = PaginationComponent.processPages(this.dataSource1, this.PAGES, this.PER_PAGE)
+  }
 }

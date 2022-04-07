@@ -55,7 +55,7 @@
       {{ description }}
     </p>
     <div style="display: flex;flex-direction: row;align-items: center;justify-content: flex-end;">
-      <app-button color='secondary' (click)="showCal = false">CANCLE</app-button>
+      <app-button color='secondary' (click)="showCal = false; showCal=false;">CANCEL</app-button>
       <div class="p-2"></div>
       <app-button (click)="afterDateSaved()">SAVE</app-button>
     </div>
