@@ -333,10 +333,13 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   updateDesiredProperties(updatedPropsJson = null) {
     if (updatedPropsJson != null) {
+      const updatedProps = []
       updatedPropsJson.forEach(o => {
         this.deviceController.updateDeviceTwinPropertiesUsingPOST({ propertyName: o.propertyName, value: o.value }, this.selectedDevice.deviceId, o.propertyName)
           .subscribe((x) => {
-            this.intercom.showToaster('Updated properties for ' + o.propertyName)
+            updatedProps.push(o.propertyName)
+            this.intercom.showToaster('Updated properties', updatedProps.join(', '), 'INFO')
+
           });
       });
     }

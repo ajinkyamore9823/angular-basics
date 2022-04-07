@@ -124,13 +124,13 @@ johnsonRod = {
         for (var a in b) {
             if (typeof (b[a]) == "object" && b[a] != null) {
                 if (b[a].length == undefined) {
-                    g += "<li style='background:transparent; border: 1px solid transparent; list-style:none;' >"
+                    g += "<li style='background:transparent; border: 1px solid transparent; padding: 0.587rem; list-style:none;' >"
                 } else {
-                    g += "<li style='background:transparent; border: 1px solid transparent; list-style:none;'  class='arrayLI'>"
+                    g += "<li style='background:transparent; border: 1px solid transparent; padding: 0.587rem; list-style:none;'  class='arrayLI'>"
                 }
                 g += jR.jsonToForm_step(a, b[a], d);
             } else {
-                g += "<li style='background:transparent; border: 1px solid transparent; list-style:none;' >";
+                g += "<li style='background:transparent; border: 1px solid transparent; padding: 0.587rem; list-style:none;' >";
                 var e;
                 if (d) {
                     e = "arrayIndex";
@@ -165,7 +165,7 @@ johnsonRod = {
                     return jR.leftActions_html(b, c) + "<input value='" + a + "'" + f + "><span class='indexSPAN'></span>";
                 } else if (b.indexOf("readOnlyINPUT") >= 0) {
                     if (d) f += " readonly";
-                    return "<input value='" + a + "'" + f + "><span class='indexSPAN'></span>";
+                    return `<span style="padding-left: 5rem;padding-right: 3rem;margin-top: 12rem;line-height: 34px;">"` + a + '"</span>';// "<input value='" + a + "'" + f + "><span class='indexSPAN'></span>";
                 } else {
                     return jR.textarea_html(a) + jR.checkbox_html(b);
                 }
@@ -176,14 +176,14 @@ johnsonRod = {
         if (!a) a = "";
         var html_str = "";
 
-        if (b) html_str += "<img src='/assets/img/je/collapse.gif' class='clickable expandCollapseIMG' data-a='x' title='Expand/Collapse Node'> ";
-        else html_str += "<img style='height: 16px; margin-top: 14px;' src='/assets/img/je/blank.gif'> ";
+        if (b) html_str += "<img src='/assets/img/collapse-circle-thin.svg' class='clickable expandCollapseIMG' data-a='x' title='Expand/Collapse Node'> ";
+        else html_str += "<img style='height: 16px; margin-top: 9px; margin-left: 5px;' src='/assets/img/je/blank.gif'> ";
 
         if (!jR.xml_flag || a.indexOf("arrayIndex") >= 0) {
-            html_str += "<img src='/assets/img/je/up.gif' class='clickable' data-a='u' title='Move Node Up'>"
-                + " <img src='/assets/img/je/down.gif' class='clickable' data-a='d' title='Move Node Down'>"
+            html_str += "<img src='/assets/img/angel-up-circle-thin.svg' class='clickable' data-a='u' title='Move Node Up'>"
+                + " <img src='/assets/img/angel-down-circle-thin.svg' class='clickable' data-a='d' title='Move Node Down'>"
                 // + " <img src='/assets/img/je/copy.gif' class='clickable' data-a='c' title='Copy Node'>"
-                + " <img src='/assets/img/je/close.gif' class='clickable' data-a='r' title='Delete Node (Safe)'> ";
+                + " <img src='/assets/img/x-mark-circle-thin.svg' class='clickable' data-a='r' title='Delete Node (Safe)'> ";
         }
         return html_str; // kunals8 : no actions given
     },
@@ -206,7 +206,7 @@ johnsonRod = {
     checkbox_html: function (a) {
         var b = "";
         if (!jR.xml_flag) {
-            b = "<label style='margin-top: 14px;'><input type='checkbox' class='checkbox'";
+            b = "<label style='margin-top: 9px; margin-left: 5px;'><input type='checkbox' class='checkbox'";
             if (a && a.indexOf("stringTEXTAREA") >= 0) b += " checked ";
             b += "><i>string</i></label>";
         }
@@ -240,7 +240,7 @@ johnsonRod = {
             }
         }
         if (d) d += " <img src='/assets/img/je/paste.gif' class='clickable pasteIMG" + c + "' data-a='p' title='Paste'>";
-        return d;
+        return "<span style='line-height: 34px;'>" + d + "</span>";
     },
 
     xmlToJs: function (a) {
@@ -309,6 +309,7 @@ johnsonRod = {
 
     expandCollapseAllFormItems: function (flag) {
         $("IMG.expandCollapseIMG", jR.jsonFormDataDIV_JQ).each(function (i, el) {
+            console.log(i, el)
             jR.expandCollapseFormItem($(el), flag);
         });
     },
@@ -318,7 +319,7 @@ johnsonRod = {
             var el = img_JQ[0];
             if (flag == undefined) flag = el.src.indexOf("collapse") < 0;
             ol_JQ.displayer(flag);
-            el.src = "/assets/img/je/" + (flag ? "collapse" : "expand") + ".gif";
+            el.src = "/assets/img/" + (flag ? "collapse-circle-thin" : "expand-circle-thin") + ".svg";
         }
     },
     deleteFormItem: function (img_JQ) {
@@ -327,8 +328,8 @@ johnsonRod = {
             if (li_JQ.hasClass("deleted")) {
                 jR.globalRestoreLI_JQ = li_JQ;
                 var html_str =
-                    "<input type='button' class='buttonINPUT' onclick='jR.restoreFormItem(); ' value='Restore THIS Node'>"
-                    + "<br><br><input id='removeAllDeletedINPUT' type='button' onclick='jR.allDeletedFormItems(); ' value='Remove ALL Marked Nodes'>"
+                    "<input type='button' class='buttonINPUT mat-focus-indicator mat-flat-button mat-button-base mat-secondary' onclick='jR.restoreFormItem(); ' value='Restore THIS Node'>"
+                    + "<br><br><input class='mat-focus-indicator mat-flat-button mat-button-base mat-primary' id='removeAllDeletedINPUT' type='button' onclick='jR.allDeletedFormItems(); ' value='Remove ALL Marked Nodes'>"
                     ;
                 jR.messageRight(img_JQ, html_str, 0);
             } else {
@@ -352,7 +353,7 @@ johnsonRod = {
             var b = span_JQ.data("b");
             var c = span_JQ.data("c");
 
-            var li_JQ = $("<li style='background:transparent; border: 1px solid transparent; list-style:none;'  >");
+            var li_JQ = $("<li style='background:transparent; border: 1px solid transparent; padding: 0.587rem; list-style:none;'  >");
             var f = false;
             var g = true;
             var h;
@@ -375,9 +376,9 @@ johnsonRod = {
                 } else {
                     if (jR.xml_flag) {
                         var xmlDefaultNodesStr =
-                            "<li style='background:transparent; border: 1px solid transparent; list-style:none;' >" + jR.leftActions_html("", true) + "<input class='leftINPUT objectNameINPUT readonlyINPUT' readonly='' value='attributes'/>:"
+                            "<li style='background:transparent; border: 1px solid transparent; padding: 0.587rem; list-style:none;' >" + jR.leftActions_html("", true) + "<input class='leftINPUT objectNameINPUT readonlyINPUT' readonly='' value='attributes'/>:"
                             + " <ol style='padding-left: 0.2rem; display:inline;'  class='arrayOL actions'>" + jR.addActions_html("attributes") + " </ol>" + "</li>"
-                            + "<li style='background:transparent; border: 1px solid transparent; list-style:none;' >" + jR.leftActions_html("", true) + "<input class='leftINPUT objectNameINPUT readonlyINPUT' readonly='' value='childNodes'/>:"
+                            + "<li style='background:transparent; border: 1px solid transparent; padding: 0.587rem; list-style:none;' >" + jR.leftActions_html("", true) + "<input class='leftINPUT objectNameINPUT readonlyINPUT' readonly='' value='childNodes'/>:"
                             + " <ol style='padding-left: 0.2rem; display:inline;'  class='arrayOL actions'>" + jR.addActions_html("childNodes") + " </ol></li>"
                             ;
                         html_str += "<ol style='padding-left: 0.2rem; display:inline;' class='actions' >" + jR.addActions_html() + xmlDefaultNodesStr + "</ol>";
@@ -386,7 +387,7 @@ johnsonRod = {
                     }
                 }
             }
-            if (jR.xml_flag) html_str = jR.leftActions_html("arrayIndex", false) + "<input type='hidden' class='leftINPUT'>[*]:<ol style='padding-left: 0.2rem; display:inline;' ><li style='background:transparent; border: 1px solid transparent; list-style:none;' >" + html_str + "</li></ol>"
+            if (jR.xml_flag) html_str = jR.leftActions_html("arrayIndex", false) + "<input type='hidden' class='leftINPUT'>[*]:<ol style='padding-left: 0.2rem; display:inline;' ><li style='background:transparent; border: 1px solid transparent; padding: 0.587rem; list-style:none;' >" + html_str + "</li></ol>"
 
             if (c == 2) li_JQ.addClass("arrayLI");
             li_JQ.html(html_str);
@@ -494,7 +495,7 @@ johnsonRod = {
         var el = evt.target;
         var JQ = $(el);
         jR.liActive(JQ.closest("LI"));
-
+        console.log(evt)
         if (JQ.hasClass("clickable")) jR.liActions[JQ.data("a")](JQ);
     },
     liActions: {
