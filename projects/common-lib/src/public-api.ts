@@ -99,3 +99,4 @@ export * from './lib/screens/dashbord-dropdwon/dashbord-dropdwon.component';
 export * from './lib/atoms/alert-message/alert-message.component';
 export * from './lib/pipes/truncate.pipe';
 export * from './lib/atoms/calender/calender.component';
+export * from './lib/directives/dnd.directive'

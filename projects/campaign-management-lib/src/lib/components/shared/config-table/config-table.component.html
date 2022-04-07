@@ -3,14 +3,23 @@
     <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
         <div *ngIf="column != '#';else showE">
             <mat-header-cell *matHeaderCellDef class="mat-header-cell-wrapper">
+                <mat-checkbox style="padding: 5px;
+                    padding-right: 10px;" *ngIf="column === 'NAME' && forNewCampaign">
+                </mat-checkbox>
                 {{ column | uppercase }}
+                <img style="padding-left: 10px;" *ngIf="column === 'NAME'" (click)="sort('NAME')"
+                    src="assets/img/sort.svg" />
             </mat-header-cell>
             <mat-cell *matCellDef="let element;let i = dataIndex;" title="{{ element[column] }}"
                 style="font-size: 16px; color: #DADDE0; font-family: 'Roboto';padding: 10px;">
-                <mat-checkbox (click)="packageSelected(element)"
+                <mat-checkbox style="padding: 5px;
+    padding-right: 10px;" (click)="packageSelected(element)"
                     *ngIf="column === 'NAME' && (selectedRow === element || selectedPackage === element)">
                 </mat-checkbox>
+
                 {{ element[column] | truncate:[25] }}
+
+
             </mat-cell>
         </div>
         <ng-template #showE>

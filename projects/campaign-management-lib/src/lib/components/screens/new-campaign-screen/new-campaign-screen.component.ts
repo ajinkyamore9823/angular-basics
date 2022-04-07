@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
+import { Router } from '@angular/router';
 import { CampaignRequestResourceService,PackageVersionResourceService,DeviceTypeControllerService,DeviceGroupControllerService } from 'api-lib';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
@@ -17,7 +18,7 @@ export class NewCampaignScreenComponent implements OnInit {
     contentOptions = {
     createBtn: 'Create Campaign',
     cancleBtn: 'Cancel',
-    tab: ['New Package'],
+    tab: ['New Campaign'],
     onCreateClicked: this.createCampaign.bind(this),
     onCancleClicked: this.goBack.bind(this),
   };
@@ -71,10 +72,15 @@ devices : [],
 packageData : {},
 deviceGroupId : null
 }
+packageDataCount : number = null;
+  PAGES = 1;
+  PER_PAGE = 5;
+  CURR_PAGE = 1;
+packageSelectedCheck : boolean = false;
 
 
 
-  constructor(private dialog: MatDialog
+  constructor(private router : Router,private dialog: MatDialog
 ,private deviceGroupControllerService : DeviceGroupControllerService,private packageVersionResourceService : PackageVersionResourceService,private deviceTypeControllerService : DeviceTypeControllerService) { }
 
   ngOnInit(): void {
@@ -95,7 +101,9 @@ deviceGroupId : null
       });
   }
 
-goBack(){}
+goBack(){
+  this.router.navigateByUrl("/screens/campaign-management/list");
+}
 
 selectedTab(tab) { this.activeTab = tab; }
 
@@ -464,8 +472,19 @@ console.log("filtered devices on search text",this.devices,this.filteredDevices)
   }
 
   packageSelectedEvent(event){
-    // console.log("package selected",event['NAME']);
-    this.createCampaignData.packageData = event.data;
+    if(event != undefined){
+        this.createCampaignData.packageData = event?.data;
+this.packageDataCount = [event].length;
+  console.log("package selected",this.packageDataCount,event);
+  this.packageSelectedCheck = true;
+    }else{
+      this.packageSelectedCheck = false;
+      this.packageDataCount = 0;
+    }
+  }
+
+    afterPageSelected(page: any) {
+    this.CURR_PAGE = page;
   }
 
 }

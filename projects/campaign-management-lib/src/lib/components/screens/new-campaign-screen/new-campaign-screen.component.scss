@@ -5,7 +5,7 @@
   padding: 10px 12px;
   align-items: center;
   // width: 470px;
-  width: 55%;
+  width: 80%;
   height: 48px;
 
   .search-icon {
@@ -83,3 +83,27 @@
     background-color: #FFAD09;
     border-color: #FFAD09;
 }
+
+.status1{
+    border-left: solid 3px #00B918;
+}
+
+.status2-upper{
+    border-left: solid 3px #FFD600
+;   
+}
+.status2-lower{
+    border-left: solid 3px #00B918;   
+}
+.status3-upper{
+    border-left: solid 3px orange
+;   
+}
+.status3-lower{
+    border-left: solid 3px #ff7f00;   
+}
+
+.status4{
+    border-left: solid 3px #DF1E16;
+}
+

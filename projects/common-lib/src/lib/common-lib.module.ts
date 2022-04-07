@@ -79,6 +79,7 @@ import { DashbordDropdwonComponent } from './screens/dashbord-dropdwon/dashbord-
 import { AlertMessageComponent } from './atoms/alert-message/alert-message.component';
 import { NestedTableComponent } from './nested-table/nested-table.component';
 import { CalenderComponent } from './atoms/calender/calender.component';
+import { DndDirective } from './directives/dnd.directive';
 
 @NgModule({
   declarations: [
@@ -147,6 +148,7 @@ import { CalenderComponent } from './atoms/calender/calender.component';
     AlertMessageComponent,
     NestedTableComponent,
     CalenderComponent,
+    DndDirective
   ],
   imports: [
     ModalModule.forRoot(),
@@ -224,7 +226,8 @@ import { CalenderComponent } from './atoms/calender/calender.component';
     DashboardComponent,
     AlertMessageComponent,
     TruncatePipe,
-    CalenderComponent
+    CalenderComponent,
+    DndDirective
   ],
   entryComponents: [
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,

@@ -2,8 +2,23 @@
     breadcrumb="Configuration Tables Campaign Management > New Campaign">
     <div class="container-fluid py-4 px-5">
         <creation-content-area [contentOptions]="contentOptions">
-            <div style="justify-content: center;" class="row-vc pt-4">
-                <app-scrollabel-tabs [showBtn]="false" [scrollable]='false' [tabs]="tabs"
+            <div class="row-vc pt-4 px-4">
+                <div style="position: absolute;" *ngIf="activeTab === 'Packages' && packageDataCount > 0">
+                    <mat-checkbox [checked]="packageSelectedCheck" style="justify-content: left;    background-color: #344754;
+    padding-left: 10px;
+    padding-right: 10px;
+    border-radius: 8px;
+    border: solid 1px #636465;"><span
+                            style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">{{packageDataCount}}
+                            Package is selected out of {{packageDataSource.data.length}}</span></mat-checkbox>
+                    <br>
+                    <div style="justify-content: left;"><span
+                            style="color: #BBBDC0; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0; line-height: 30px;">Please
+                            select the package and devices to create a campaign</span>
+                    </div>
+                </div>
+
+                <app-scrollabel-tabs style="margin: 0px auto;" [showBtn]="false" [scrollable]='false' [tabs]="tabs"
                     (emitSelectedTab)="selectedTab($event)">
                 </app-scrollabel-tabs>
             </div>
@@ -21,6 +36,18 @@
                                     style="align-content: center;">No
                                     records
                                     found</h3>
+                                <div class="row-sb p-3 vcenter" style="border-top: 1px solid #636465;">
+                                    <div>
+                                        <div class="page-item act-btn">
+                                            <mat-icon style="color: #7B7B7B;">chevron_left</mat-icon>
+                                        </div>
+                                    </div>
+                                    <div class="px-3">
+                                        <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE"
+                                            (afterPageSelected)="afterPageSelected($event)">
+                                        </pagination>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -139,7 +166,7 @@
                                 </div>
                                 <div class="col-md-8">
                                     <div class="py-2"
-                                        style="display: flex;flex-direction: row;align-items: center;justify-content: space-around;">
+                                        style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;">
 
                                         <!-- Search Bar -->
                                         <div class="search-wrapper mt-3">
@@ -157,8 +184,8 @@
                                     <div *ngIf="!mapEnabled" class="row">
                                         <div *ngFor="let one of filteredDevices || devices" class="col-md-4 mt-2 mb-2">
                                             <mat-card style="background-color: #13496D; padding: 0px;">
-                                                <div style="border-left: solid 3px red;
-    padding-left: 10px;color: #FFFFFF; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px;">
+                                                <div [ngClass]="one.operationalStatus === 'In Operation' && one.faultStatus === 'None' ? 'status1' : one.operationalStatus === 'Not in Operation' && one.faultStatus === 'None' ? 'status2-upper' : (one.operationalStatus === 'In Operation' || one.operationalStatus === 'Not in Operation') && one.faultStatus === 'Degraded' ? 'status3-upper' :   (one.operationalStatus === 'Not in Operation' || one.operationalStatus === 'In Operation') && one.faultStatus === 'Out of Service' ? 'status4' : ''"
+                                                    style="padding-left: 10px;color: #FFFFFF; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px;">
                                                     <mat-checkbox *ngIf="selectedDevice === 'Devices'"
                                                         class="example-margin" [(ngModel)]="one.isChecked">
                                                         <span class="text-wrap">{{one.serialNo}}</span>
@@ -169,8 +196,8 @@
                                                 </div>
 
                                                 <mat-divider></mat-divider>
-                                                <div style="border-left: solid 3px green;
-    padding-left: 10px;display: flex;align-items: center;text-align: center;">
+                                                <div [ngClass]="one.operationalStatus === 'In Operation' && one.faultStatus === 'None' ? 'status1' : one.operationalStatus === 'Not in Operation' && one.faultStatus === 'None' ? 'status2-lower' : (one.operationalStatus === 'In Operation' || one.operationalStatus === 'Not in Operation') && one.faultStatus === 'Degraded' ? 'status3-lower' :   (one.operationalStatus === 'Not in Operation' || one.operationalStatus === 'In Operation') && one.faultStatus === 'Out of Service' ? 'status4' : ''"
+                                                    style="padding-left: 10px;display: flex;align-items: center;text-align: center;">
                                                     <div style="flex: 1;">
                                                         <div
                                                             style="color: #FFFFFF; font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 30px;">

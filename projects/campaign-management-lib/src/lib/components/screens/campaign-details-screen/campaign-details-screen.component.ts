@@ -15,46 +15,7 @@ export class CampaignDetailsScreenComponent implements OnInit {
 
 campaignDetails = [];
 
-campaignDevices = [
-  {
-    'version': 'v234',
-    'deviceId': 5001,
-    'activeUpdate': true,
-    'manifestId': 152,
-    'campaignId': 7662993566459625000,
-    'startOn': null,
-    'updateStatus': 'UPDATE_AVAILABLE',
-    'statusOn': '2022-03-28T17:24:16.910618Z',
-    'srNo': 'BusValidator01',
-    'logicalDeviceId': 'ussanqnycncs101',
-    'expiryOn': '2022-03-28T05:22:56.506Z',
-    'manifestTemplateId': 153,
-    'scheduled': null,
-    'updateProcessed': false,
-    'activationTime': null,
-    'iotDeviceId': 'BusValidator01',
-    'deviceUpdateId': 'e2825952-aebb-11ec-9152-23cda17fcd60'
-  },
-  {
-    'version': 'v234',
-    'deviceId': 5002,
-    'activeUpdate': true,
-    'manifestId': 152,
-    'campaignId': 7662993566459625000,
-    'startOn': null,
-    'updateStatus': 'MANIFEST_DOWNLOADED',
-    'statusOn': '2022-03-28T17:24:22.612081Z',
-    'srNo': 'BusValidator02',
-    'logicalDeviceId': 'ussanqnycncs102',
-    'expiryOn': '2022-03-28T05:22:56.506Z',
-    'manifestTemplateId': 153,
-    'scheduled': null,
-    'updateProcessed': true,
-    'activationTime': null,
-    'iotDeviceId': 'BusValidator02',
-    'deviceUpdateId': 'e69ec188-aebb-11ec-9152-23cda17fcd60'
-  }
-];
+campaignDevices = [];
   mainContentOptions = {
     // createBtn: 'New Campaign',
     tabs: ['Campaign Devices', 'Configuration Tables'],
@@ -72,6 +33,7 @@ campaignDevices = [
 
   ngOnInit(): void {
         this.id = this.activatedRoute.snapshot.paramMap.get('id');
+       // this.getCampaignDevices(this.id);
         this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
         this.getAllCampaigns();
         this.activeSlide = this.mainContentOptions.tabs[0];
@@ -112,7 +74,7 @@ customerId = this.selectedCustomer.customerId;
     this.campaignResourceService.getAllCampaignReqWithFilterUsingPOST(
  {
   filterCriteria: `{\"customer_id\":${customerId}}`
-} as any).subscribe((x:any)=>{
+} as any,1,100).subscribe((x:any)=>{
     this.campaignDetails = x.filter((y:any)=>{
       if(y.campaignId === parseInt(this.id)){
         return x;
@@ -122,21 +84,22 @@ customerId = this.selectedCustomer.customerId;
 
 
     this.campaignDataSource.data = this.campaignDetails.map(x => {
-    return {data : {id : x.campaignId},'NAME' : x.title,'DESCRIPTION' :  'NA', 'TARGET DEVICE TYPE': x.targetType, 'DEVICE COUNT' : x.count, 'CAMPAIGN STATUS' : x.status, 'CREATED BY' : x.createdBy, 'DATE' : new Date(x.createdOn).toLocaleDateString('en-us', { year:'numeric', month:'short', day:'numeric'})};
+    return {data : {id : x.campaignId},'NAME' : x.title,'DESCRIPTION' :  'NA', 'TARGET DEVICE TYPE': x.targetType, 'DEVICE COUNT' : x.count, 'CAMPAIGN STATUS' : x.status, 'CREATED BY' : x.createdBy, 'DATE' : new Date(x.createdOn).toLocaleDateString('en-us', { year:'numeric', month:'short', day:'numeric'}), children : []};
   });
     this.campaignDataSource.data = [...this.campaignDataSource.data];
+    this.getCampaignDevices(this.id)
   });
 }
 
 getCampaignDevices(id) {
   this.deviceUpdateResourceService.getDeviceCampaignsByCampaignIdUsingGET(id).subscribe((y: any) => {
-      this.campaignDataSource.data.forEach(x => {
-         if (x.data.id === id) {
-              console.log('filter>>>>>>>>>>', x.data.id, id);
+         this.campaignDevices = y;
+  
+    this.campaignDataSource.data.forEach(x => {
               x.children = this.campaignDevices.map((x: any) => {
           return  {'DEVICE ID' : x.deviceId , 'UPDATE STATUS' : x.updateStatus, 'TIMESTAMP' : x.activationTime};
         });
-      }
+
     });
 
       this.campaignDataSource.data = [...this.campaignDataSource.data];

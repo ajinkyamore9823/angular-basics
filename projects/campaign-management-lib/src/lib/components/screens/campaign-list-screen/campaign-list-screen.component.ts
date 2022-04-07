@@ -15,7 +15,8 @@ export class CampaignListScreenComponent implements OnInit {
   constructor(private router: Router,private packageVersionResourceService : PackageVersionResourceService,private campaignResourceService : CampaignRequestResourceService,private intercom : IntercomService) { }
   packageDataSource = new MatTableDataSource<any>();
   campaignDataSource = new MatTableDataSource<any>();
-
+  filteredPackageDataSource :any;
+  filteredCampaignDataSource :any;
 campaignDetails=[];
 packageDetails=[];
 
@@ -50,6 +51,11 @@ campaignDevices = [
   };
   selectedCustomer : any;
   activeSlide : any;
+  PAGES = 1;
+  PER_PAGE = 5;
+  CURR_PAGE = 1;
+  packageSearchModel : string;
+  campaignSearchModel : string;
 
   ngOnInit(): void {
         this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
@@ -67,7 +73,8 @@ this.router.navigateByUrl("/screens/campaign-management/new-campaign");
     if(this.activeSlide === "Campaign"){
       this.getAllCampaigns();
     }
-      this.campaignDataSource.data = [...this.campaignDataSource.data]
+      this.campaignDataSource.data = [...this.campaignDataSource.data];
+      this.packageDataSource.data = [...this.packageDataSource.data]
 
   }
 
@@ -90,7 +97,7 @@ customerId = this.selectedCustomer.customerId;
   this.campaignResourceService.getAllCampaignReqWithFilterUsingPOST(
  {
   filterCriteria: `{\"customer_id\":${customerId}}`
-} as any).subscribe((x:any)=>{
+} as any,1,100).subscribe((x:any)=>{
     console.log("get all campaign data",x);
     this.campaignDetails = x;
 
@@ -109,6 +116,31 @@ getAllPackages(){
           return {"NAME" : x.filename, "TARGET DEVICE TYPE":x.targetType, "EFFECTIVE DATE" : new Date(x.activationTime).toLocaleDateString('en-us', { year:"numeric", month:"short", day:"numeric"}), "CREATED BY" : x.createdBy}
 
     })
+          this.packageDataSource.data = [...this.packageDataSource.data]
+
   })
 }
+
+  afterPageSelected(page: any) {
+    this.CURR_PAGE = page;
+  }
+
+    updateSearchModel($event: string, type) {
+        const text = $event.toLowerCase();
+        if (text) {
+        if(type === 'campaign'){
+this.filteredCampaignDataSource = this.campaignDataSource.data.filter((x:any)=>{
+  if(x["NAME"].toLowerCase().includes(text)){
+    return x;
+  }
+})
+        }else if(type === 'package'){
+this.filteredPackageDataSource = this.packageDataSource.data.filter((x:any)=>{
+  if(x["NAME"].toLowerCase().includes(text)){
+    return x;
+  }
+})
+        }
+    }
+  }
 }
