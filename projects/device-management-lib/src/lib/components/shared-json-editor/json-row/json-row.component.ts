@@ -16,7 +16,7 @@ export class JsonRowComponent implements OnInit {
   @Input() jsonObject: any;
   @Output() deleteRow: EventEmitter<any> = new EventEmitter();
   @Output() deleteChildRow: EventEmitter<any> = new EventEmitter();
-
+  @Input() cbFun;
   constructor(private intercom: IntercomService) { }
 
   ngOnInit(): void {
@@ -26,15 +26,17 @@ export class JsonRowComponent implements OnInit {
     this.intercom.publish('JSON_EDITOR', this.jsonObject);
     if (!this.jsonRow.children) { this.jsonRow.children = []; }
     this.jsonRow.children.push({ key: null, value: null, newValue: null, editable: true, parentKey: this.jsonRow.parentKey });
+    this.cbFun(this.jsonRow, null, "ADD")
   }
   remove(key) {
-    this.deleteRow.emit(key);
-    this.deleteChildRow.emit(key);
+    // this.deleteRow.emit(key);
+    // this.deleteChildRow.emit(key);
+    this.cbFun(this.jsonRow, key, "DELETE")
   }
 
   deleteChildRowEvent(key) {
-    this.deleteRow.emit(key);
-
+    //this.deleteRow.emit(key);
+    this.cbFun(this.jsonRow, key, "DELETE")
   }
 
 }

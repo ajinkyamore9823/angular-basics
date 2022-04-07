@@ -264,40 +264,40 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       this.selectedDeviceDetails = resp;
       console.log('selectedDeviceDetails', this.selectedDeviceDetails);
       this.commandList = [{
-          subTitle: 'Opreational State',
-          title: this.selectedDeviceDetails.operationalStatus,
-          createdOn: this.selectedDeviceDetails.operationalStatusAt
-        },
-        {
-          subTitle: 'Connection State:',
-          title: this.selectedDeviceDetails.connectionState,
-          createdOn: this.selectedDeviceDetails.connectionStateAt
-        },
-        {
-          subTitle: 'Fault Status:',
-          title: this.selectedDeviceDetails.faultStatus,
-          createdOn: this.selectedDeviceDetails.faultStatusAt
-        },
-        {
-          subTitle: 'Latest Event:',
-          title: 'Event Code Hardware ID',
-          createdOn: new Date().toDateString()
-        },
-        {
-          subTitle: 'Device Groups:',
-          title: '4 GROUPS',
-          createdOn: new Date().toDateString()
-        },
-        {
-          subTitle: 'Latest Command:',
-          title: 'COMMAND CODE',
-          createdOn: new Date().toDateString()
-        },
-        {
-          subTitle: 'Software Update Status:',
-          title: 'SUCCESS',
-          createdOn: new Date().toDateString()
-        }
+        subTitle: 'Opreational State',
+        title: this.selectedDeviceDetails.operationalStatus,
+        createdOn: this.selectedDeviceDetails.operationalStatusAt
+      },
+      {
+        subTitle: 'Connection State:',
+        title: this.selectedDeviceDetails.connectionState,
+        createdOn: this.selectedDeviceDetails.connectionStateAt
+      },
+      {
+        subTitle: 'Fault Status:',
+        title: this.selectedDeviceDetails.faultStatus,
+        createdOn: this.selectedDeviceDetails.faultStatusAt
+      },
+      {
+        subTitle: 'Latest Event:',
+        title: 'Event Code Hardware ID',
+        createdOn: new Date().toDateString()
+      },
+      {
+        subTitle: 'Device Groups:',
+        title: '4 GROUPS',
+        createdOn: new Date().toDateString()
+      },
+      {
+        subTitle: 'Latest Command:',
+        title: 'COMMAND CODE',
+        createdOn: new Date().toDateString()
+      },
+      {
+        subTitle: 'Software Update Status:',
+        title: 'SUCCESS',
+        createdOn: new Date().toDateString()
+      }
       ];
     });
 
@@ -461,10 +461,13 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   updateDesiredProperties(updatedPropsJson = null) {
     if (updatedPropsJson != null) {
+      const updatedProps = []
       updatedPropsJson.forEach(o => {
-        this.deviceController.updateDeviceTwinPropertiesUsingPOST(o.value, this.selectedDevice.deviceId, o.propertyName)
+        this.deviceController.updateDeviceTwinPropertiesUsingPOST({ propertyName: o.propertyName, value: o.value }, this.selectedDevice.deviceId, o.propertyName)
           .subscribe((x) => {
-            alert('Updatd Device Twin Desired Properties.');
+            updatedProps.push(o.propertyName)
+            this.intercom.showToaster('Updated properties', updatedProps.join(', '), 'INFO')
+
           });
       });
     }

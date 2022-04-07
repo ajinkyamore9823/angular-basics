@@ -12,7 +12,7 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
   treeObject = []
   searchModel: string;
 
-
+  jr = (window as any).jR;
 
 
   constructor() { }
@@ -21,7 +21,14 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
 
   }
   ngOnChanges(): void {
-    this.produceJSONEditorFormat()
+
+    this.jr.init()
+    this.jr.jsonToForm(JSON.stringify(this.jsonObject))
+
+    // this.produceJSONEditorFormat()
+  }
+  setKeyValue(obj, newValue) {
+    console.log(obj, newValue)
   }
   produceJSONEditorFormat() {
     this.buildTreeObject(this.jsonObject, '')
@@ -54,10 +61,16 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
     })
   }
   save() {
-    console.log(this.treeObject, this.jsonObject)
-    const obj = this.restoreInObject(this.treeObject, {})
-    console.log('>>>> restored object >>> ', this.treeObject, obj)
-    this.onSaved.emit(this.jsonObject)
+    // console.log(this.treeObject, this.jsonObject)
+    // const obj = this.restoreInObject(this.treeObject, {})
+    // console.log('>>>> restored object >>> ', this.treeObject, obj)
+    const json = this.jr.formToJson(0)
+
+    this.jr.formToJson_end_hook = function () {
+
+    };
+    console.log(json)
+    this.onSaved.emit(JSON.parse(json))
   }
   restoreInObject(rowObject, obj) {
     rowObject.forEach(o => {
