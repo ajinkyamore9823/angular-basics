@@ -14,9 +14,17 @@
           </div>
         </div>
 
-        <div class="p-4" style="margin: 0;">
-          <div style="margin: 0 4em;" *ngIf="file == null;else showTable">
-            <div (ondragover)="onFileDropped($event)" class="text-center drag-area"
+        <div class="p-4" style="margin: 0;" *ngIf="file == null;else showTable">
+          <div class="row-vc mb-3" style="margin: 0 4em;" >
+            <div class="mx-2">
+                <img src="assets/img/header.svg" />
+            </div>
+            <div style="color: #FFFFFF; font-size: 16px; letter-spacing: 0.1px; line-height: 19px;">
+                Upload an attachment
+            </div>
+          </div>
+          <div style="margin: 10px 4em;">
+            <div libDnd (fileDropped)="onFileDropped($event)" class="text-center drag-area"
               style="background: rgba(0,84,143,0.16); padding: 10%; border-radius: 8px; border: dotted #57627B 2px;">
               <div class="mb-4">
                 <img src="assets/img/upload-doc.svg">
@@ -27,17 +35,18 @@
                   Drag and drop or <a (click)="onUploadClicked()" style="cursor: pointer;color: #009AFF;">browse</a>
                   your package here
                 </p>
-                <input type="file" name="file" id="file_input" hidden accept=".zip">
               </div>
             </div>
-
+            
           </div>
         </div>
+        <input type="file" name="file" id="file_input" hidden accept=".zip">
 
         <ng-template style="margin: 0 1em;" #showTable>
           <div class="row-sb"
-            style="background: rgba(0,84,143,0.16); padding: 2em 1em; border-radius: 8px; border: dotted #57627B 2px;">
+            style="background: rgba(0,84,143,0.16); padding: 2em 1em; border-radius: 8px; border: dotted #57627B 2px; margin: 2em;">
             <div class="row-vc">
+
               <div class="mx-2">
                 <img src="assets/img/header.svg" />
               </div>
@@ -60,7 +69,9 @@
               </div>
             </div>
           </div>
-          <app-nested-collapsible-table [dataSource]='dataSource'></app-nested-collapsible-table>
+          <div style="margin: 2em;">
+            <app-nested-collapsible-table [forSoftware]="false" [dataSource]='dataSource.data'></app-nested-collapsible-table>
+          </div>
         </ng-template>
       </form>
     </creation-content-area>

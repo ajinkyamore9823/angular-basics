@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES } from 'common-lib';
-import { DeviceTypeControllerService, FileUploadRequestResourceService } from 'api-lib';
+import { FileUploadRequestResourceService } from 'api-lib';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 
@@ -42,7 +42,7 @@ export class SoftwareComponentListComponent implements OnInit {
     private fileParser: FileParserService,
     private fileUploadResource: FileUploadRequestResourceService,
     private httpClient: HttpClient
-  ) { }
+  ) {}
 
 
   ngOnInit(): void {
@@ -60,59 +60,43 @@ export class SoftwareComponentListComponent implements OnInit {
     const fileList = event;
     this.file = fileList[0];
     if (this.file) {
-          // this.uploadInfo.fileName = this.file.name.replace('.zip', '');
-          const dialogRef = this.dialog.open(PopupComponent, {
-            data: {
-              title: this.file.name,
-              description: 'Processing…',
-              progressTitle: '',
-              showLoading: true,
-            }
-          });
-          // this.fileName = this.file.name;
-          this.loading = true;
-          this.fileParser
-            .parseFileData(fileList, true)
-            .subscribe(arg => {
-              // this.fileData = arg;
-              // if (!arg) {
-              //   this.loading = false;
-              //   dialogRef.close();
-              //   setTimeout(() => {
-              //     this.intercom.showToaster('Invalid file uploaded', 'please select valid zip file', TOASTER_TYPES.ERROR)
-              //   }, 1000);
-              //   return;
-              // }
-
-              if (arg) {
-                this.dataSource.data = arg.map(x => {
-                  // this.uploadInfo.metaData = { 'device-type': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'] };
-                  // this.uploadInfo.version = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'];
-                  return {
-                    'SOFTWARE MANIFEST FILE': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'],
-                    'VERSION NUMBER': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'],
-                    'COMPONENT COUNT': x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest?.length,
-                    children : x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((y: any) => {
-                      return {'COMPONENT FILE NAME' : y['component-file-name'], 'VERSION NUMBER' : y['version-number']};
-                    })
-
-                  };
-
-                });
-
-                console.log('args', arg, this.dataSource.data);
-              }
-
-              this.isUploading = false;
-              // this.buildFileContentsAsDataSource(arg)
-              setTimeout(() => {
-                this.loading = false;
-                dialogRef.close();
-              }, 1000);
-            });
-          this.loading = true;
-
+      // this.uploadInfo.fileName = this.file.name.replace('.zip', '');
+      const dialogRef = this.dialog.open(PopupComponent, {
+        data: {
+          title: 'Processing…',
+          description: `The file is extracting please wait Do not cancel the action.`,
+          progressTitle: this.file.name,
+          showLoading: true,
         }
+      });
+      // this.fileName = this.file.name;
+      this.loading = true;
+      this.fileParser.parseFileData(fileList, true).subscribe(arg => {
+        if (arg) {
+          this.dataSource.data = arg.map(x => {
+            return {
+              'COLLECTION NAME': 'OpSoftwareManifestCollection',
+              'DEVICE TYPE': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'],
+              'VERSION NUMBER': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'],
+              'SOFTWARE MANIFEST FILE': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'],
+              children: x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((y: any) => {
+                return {
+                  'COMPONENT FILE NAME': y['component-file-name'],
+                  'VERSION NUMBER': y['version-number']
+                };
+              })
+            };
+          });
+          console.log('args', arg, this.dataSource.data);
+        }
+        this.isUploading = false;
+        setTimeout(() => {
+          this.loading = false;
+          dialogRef.close();
+        }, 1000);
+      });
+      this.loading = true;
+    }
   }
 
   onUploadClicked() {
@@ -129,7 +113,7 @@ export class SoftwareComponentListComponent implements OnInit {
         this.file = null;
         const fileList = inp.files;
         this.file = fileList[0];
-        console.log("File: ", this.file);
+        console.log('File: ', this.file);
         if (this.file) {
           const dialogRef = this.dialog.open(PopupComponent, {
             data: {
@@ -143,17 +127,29 @@ export class SoftwareComponentListComponent implements OnInit {
           this.fileParser
             .parseFileData(fileList)
             .subscribe(arg => {
-              this.dataSource = arg;
-              console.log('XDATA: ', this.dataSource);
-              this.isUploading = false;
-              console.log(!arg, !arg.length);
-              this.loading = false;
-              dialogRef.close();
-              if (!arg || !arg.length) {
-                this.file = null;
-                this.dataSource = [];
-                this.intercom.showToaster('Invalid file selected', 'Please select a valid file', TOASTER_TYPES.ERROR);
+              if (arg) {
+                this.dataSource.data = arg.map(x => {
+                  return {
+                    'COLLECTION NAME': 'OpSoftwareManifestCollection',
+                    'DEVICE TYPE': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'],
+                    'VERSION NUMBER': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'],
+                    'SOFTWARE MANIFEST FILE': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'],
+                    children: x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((y: any) => {
+                      return {
+                        'COMPONENT FILE NAME': y['component-file-name'],
+                        'VERSION NUMBER': y['version-number']
+                      };
+                    })
+                  };
+                });
+                console.log('args', arg, this.dataSource.data);
               }
+              this.isUploading = false;
+              setTimeout(() => {
+                this.loading = false;
+                dialogRef.close();
+              }, 1000);
+              this.loading = true;
             });
         }
       }

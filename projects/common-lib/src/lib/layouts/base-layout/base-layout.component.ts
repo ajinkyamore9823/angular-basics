@@ -1,4 +1,5 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, ViewChild, ViewChildren } from '@angular/core';
+import { IntercomService } from '../../services/intercom.service';
 
 @Component({
   selector: 'base-layout',
@@ -10,8 +11,22 @@ export class BaseLayoutComponent implements OnInit {
   @Input() breadcrumb = 'Page / Breadcrumb / Will / Go / Here';
   @Input() hideNav = false;
 
-  constructor() { }
+  @ViewChild('header') header: ElementRef;
+  headHeight = '0px';
+  toolbarHeight = 'calc(100vh - 0px)';
 
-  ngOnInit(): void {}
+  constructor(
+    public intercom: IntercomService
+  ) { }
+
+  ngOnInit(): void {
+    setTimeout(() => {
+      const headElement = this.header.nativeElement as HTMLElement;
+      this.headHeight = `${headElement.clientHeight}px`;
+      console.log(this.headHeight);
+      this.toolbarHeight = `calc(100vh - ${this.headHeight})`;
+      this.intercom.setPersist('headerHeight', this.headHeight);
+    });
+  }
 
 }

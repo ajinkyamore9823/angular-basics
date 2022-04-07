@@ -19,17 +19,13 @@
               </p>
             </div>
             <div>
-              <div (ondragover)="onFileDropped($event)" class="text-center drag-area"
-                style="background: rgba(0,84,143,0.16); padding: 10%; border: dotted #57627B 2px;">
+              <div class="text-center drag-area" (click)="onUploadClicked()"
+                style="background: rgba(0,84,143,0.16); cursor: pointer; padding: 10%; border: dotted #57627B 2px;border-radius: 4px;">
                 <div class="mb-4">
-                  <img src="assets/img/upload-doc.svg">
+                  <img src="assets/img/upload-cloud2.svg">
                 </div>
                 <div>
                   <h3 class="mb-1">Upload the Components</h3>
-                  <p>
-                    Drag and drop or <a (click)="onUploadClicked()" style="cursor: pointer;color: #009AFF;">browse</a>
-                    your package here
-                  </p>
                 </div>
               </div>
             </div>

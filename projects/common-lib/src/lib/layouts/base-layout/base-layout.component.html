@@ -1,9 +1,11 @@
 <div class="app-wrapper">
-  <app-header></app-header>
+  <div #header style="display: block;position: sticky;top: 0;z-index: 100000000;">
+    <app-header></app-header>
+  </div>
   <div class="content-wrapper">
-    <app-nav-sidebar *ngIf="!hideNav" ></app-nav-sidebar>
+    <app-nav-sidebar *ngIf="!hideNav" style="display: block;position: sticky;z-index: 100000;top: 0px;" [ngStyle]="{'top': headHeight, 'height': toolbarHeight}" ></app-nav-sidebar>
     <div class="main-content-wrapper" style="flex: 10;">
-      <div *ngIf="pageTitle || breadcrumb" class="notification-bar">
+      <div *ngIf="pageTitle || breadcrumb"  class="notification-bar" style="display: block;position: sticky;z-index: 100000;top: 0;" [ngStyle]="{'top': headHeight}">
         <div class="f-18-FB">{{ pageTitle }}</div>
         <div class="breadcrumbs">{{ breadcrumb }}</div>
       </div>

@@ -1,58 +1,81 @@
 <base-layout pageTitle="Device Type Management" breadcrumb="Device Type Management > Writeback Command List">
   <div class="container-fluid py-4 px-5" style="padding-right: 24px !important;">
     <creation-content-area [contentOptions]="contentOptions">
-      <form class="needs-validation">
 
+      <form class="needs-validation" style="background-color: rgba(41,61,74,0.46);">
 
-        <div class="ribbon-wrapper" style="background-color: rgba(97,151,187,0.5); padding: 0;">
+        <div class="ribbon-wrapper"
+          style="border-radius: 8px 8px 0 0;background-color: rgba(41,61,74,0.46);border-bottom: 1px solid #7b7b7b;">
           <div style="display: flex;">
-            <span class="p-3" style="border-right: 1px solid #979797;padding-right: 8em !important;">
+            <span class="p-2"
+              style="color: #FFFFFF;font-family: 'Futura Bold';font-size: 16px;letter-spacing: 0;line-height: 25px;">
               {{device?.deviceTypeName}}
-            </span>
-            <span class="p-3">
-              Device ID: {{device?.deviceType}}
             </span>
           </div>
         </div>
-        <div class="p-4" style="margin: 0 4em;">
-          <div>
-            <div
-              style="border: 1px dashed #8B8B8B;border-radius: 8px;display: flex;width: 100%;cursor: pointer;align-items: center;justify-content: center;"
-              (click)="onUploadClicked()">
-              <div style="flex: 1; padding: 1em;text-align: center;"
-                [style.background-color]="file ? 'rgba(12,127,204,0.2)' : null">
-                <div *ngIf="file">
-                  {{ file.name }}
-                </div>
+
+        <div class="p-4" style="margin: 0;" *ngIf="file == null;else showTable">
+          <div class="row-vc mb-3" style="margin: 0 4em;">
+            <div class="mx-2">
+              <img src="assets/img/header.svg" />
+            </div>
+            <div style="color: #FFFFFF; font-size: 16px; letter-spacing: 0.1px; line-height: 19px;">
+              Upload an attachment
+            </div>
+          </div>
+          <div style="margin: 10px 4em;">
+            <div libDnd (fileDropped)="onFileDropped($event)" class="text-center drag-area"
+              style="background: rgba(0,84,143,0.16); padding: 10%; border-radius: 8px; border: dotted #57627B 2px;">
+              <div class="mb-4">
+                <img src="assets/img/upload-doc.svg">
               </div>
-              <div style="flex: 2;padding: 1em;align-items: center;justify-content: center;text-align: center;">
-                <input type="file" name="file" id="file_input" hidden accept=".csv">
-                <span class="mx-3"><img src="assets/img/upload-icon.svg" alt="upload icon"></span>
-                <h4 style="display: inline-block;margin: 0;">SELECT WRITEBACK COMMAND FILE</h4>
+              <div>
+                <h3 class="mb-1">Upload the Components</h3>
+                <p>
+                  Drag and drop or <a (click)="onUploadClicked()" style="cursor: pointer;color: #009AFF;">browse</a>
+                  your package here
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <input type="file" name="file" id="file_input" hidden accept=".csv">
+        <ng-template style="margin: 0 1em;" #showTable>
+          <div class="row-sb"
+            style="background: rgba(0,84,143,0.16); padding: 2em 1em; border-radius: 8px; border: dotted #57627B 2px; margin: 2em;">
+            <div class="row-vc">
+
+              <div class="mx-2">
+                <img src="assets/img/header.svg" />
+              </div>
+              <div
+                style="color: #FFFFFF;font-family: 'Futura Medium';font-size: 16px;letter-spacing: 0;line-height: 21px;">
+                {{ file.name }}
+              </div>
+            </div>
+            <div class="row-vc">
+              <div class="mx-2">
+                <img style="height: 70px; width: 55px;" height="70px" width="55px" src="assets/img/upload-doc.svg">
+              </div>
+              <div style="margin-right: 2em;">
+                <div class="mb-2" style="color: #BBBDC0;font-size: 16px;letter-spacing: 0.1px;line-height: 19px;">
+                  SELECT WRITEBACK COMMANDS
+                </div>
+                <span
+                  style="color: #BBBDC0;font-size: 12px;letter-spacing: 0.07px;line-height: 14px;text-align: center;">
+                  Drag & drop or <span (click)="onUploadClicked()" style="cursor: pointer;color: #009AFF;">browse</span>
+                  your
+                  file here
+                </span>
               </div>
             </div>
           </div>
-        </div>
-
-        <div *ngIf="file == null;else showTable"
-          style="background: #3F3F3F;margin: 3em 6em;border: 1px solid #979797;border-radius: 8px;">
-          <div style="min-height: 50vh; display: flex; align-items: center; justify-content: center;">
-            Animation / Graphics
+          <div style="margin: 2em;">
+            <app-nested-collapsible-table [forSoftware]="false" [dataSource]='dataSource'>
+            </app-nested-collapsible-table>
           </div>
-        </div>
-
-        <ng-template style="margin: 0 4em;" #showTable>
-          <mat-table id="parentTable" [dataSource]="dataSource" class="mat-elevation-z8">
-
-            <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
-              <mat-header-cell *matHeaderCellDef>{{ column }} </mat-header-cell>
-              <mat-cell *matCellDef="let element"> {{ element[column] }} </mat-cell>
-            </ng-container>
-
-            <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-            <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
-          </mat-table>
-
         </ng-template>
       </form>
     </creation-content-area>

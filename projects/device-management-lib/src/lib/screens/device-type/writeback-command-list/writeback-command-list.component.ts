@@ -67,6 +67,36 @@ export class WritebackCommandListComponent implements OnInit {
     });
     return z;
   }
+  onFileDropped(event) {
+    console.log('on file drop', event);
+    const fileList = event;
+    this.file = fileList[0];
+    if (this.file) {
+      // this.uploadInfo.fileName = this.file.name.replace('.zip', '');
+      const dialogRef = this.dialog.open(PopupComponent, {
+        data: {
+          title: 'Processing…',
+          description: `The file is extracting please wait Do not cancel the action.`,
+          progressTitle: this.file.name,
+          showLoading: true,
+        }
+      });
+      // this.fileName = this.file.name;
+      this.loading = true;
+      this.fileParser.parseFileData(fileList, true).subscribe(arg => {
+        console.log('Arg: ', arg);
+        this.data = arg;
+        this.dataSource = this.process(arg);
+        console.log('s: ', this.dataSource);
+        setTimeout(() => {
+          this.loading = false;
+          dialogRef.close();
+        }, 1000);
+      });
+      this.loading = true;
+    }
+  }
+
 
   onUploadClicked() {
     const inp = document.getElementById('file_input') as any;
