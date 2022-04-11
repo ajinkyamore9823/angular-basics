@@ -42,6 +42,8 @@ campaignDevices = [
   }
 ]
 
+breadcrumb = "Configuration Tables Campaign Management > Packages"
+
   mainContentOptions = {
     createBtn: 'New Campaign',
     tabs: ['Packages', 'Campaign'],
@@ -72,6 +74,10 @@ this.router.navigateByUrl("/screens/campaign-management/new-campaign");
     this.activeSlide = label;
     if(this.activeSlide === "Campaign"){
       this.getAllCampaigns();
+      this.breadcrumb = "Configuration Tables Campaign Management > Campaign"
+    }else{
+      this.breadcrumb = "Configuration Tables Campaign Management > Packages"
+
     }
       this.campaignDataSource.data = [...this.campaignDataSource.data];
       this.packageDataSource.data = [...this.packageDataSource.data]

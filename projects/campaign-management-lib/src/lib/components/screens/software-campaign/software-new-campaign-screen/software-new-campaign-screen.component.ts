@@ -5,15 +5,15 @@ import { Router } from '@angular/router';
 import { CampaignRequestResourceService,PackageVersionResourceService,DeviceTypeControllerService,DeviceGroupControllerService } from 'api-lib';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
-import { CreateCampaignPopupComponent } from '../../shared/create-campaign-popup/create-campaign-popup.component';
+import { CreateCampaignPopupComponent } from '../../../shared/create-campaign-popup/create-campaign-popup.component';
 declare let FullscreenControl;
 
 @Component({
-  selector: 'lib-new-campaign-screen',
-  templateUrl: './new-campaign-screen.component.html',
-  styleUrls: ['./new-campaign-screen.component.scss']
+  selector: 'lib-soft-new-campaign-screen',
+  templateUrl: './software-new-campaign-screen.component.html',
+  styleUrls: ['./software-new-campaign-screen.component.scss']
 })
-export class NewCampaignScreenComponent implements OnInit,OnChanges {
+export class SoftwareNewCampaignScreenComponent implements OnInit,OnChanges {
 
     contentOptions = {
     createBtn: 'Create Campaign',
@@ -31,7 +31,7 @@ export class NewCampaignScreenComponent implements OnInit,OnChanges {
   lng: any = [];
   lat: any = [];
   activeTab : any;
-  tabs = ['Devices','Packages'];
+  tabs = ['Packages','Devices'];
   packageDetails=[];
   deviceOptions = [
     {

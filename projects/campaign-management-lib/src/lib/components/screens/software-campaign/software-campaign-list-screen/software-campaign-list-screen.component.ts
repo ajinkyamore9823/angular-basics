@@ -1,0 +1,152 @@
+import { Component, OnInit } from '@angular/core';
+import { MatTableDataSource } from '@angular/material/table';
+import { Router } from '@angular/router';
+import { CampaignRequestResourceService,PackageVersionResourceService } from 'api-lib';
+import { ControlStyle } from 'azure-maps-control';
+import { IntercomService } from 'common-lib';
+
+@Component({
+  selector: 'lib-soft-campaign-list-screen',
+  templateUrl: './software-campaign-list-screen.component.html',
+  styleUrls: ['./software-campaign-list-screen.component.scss']
+})
+export class SoftwareCampaignListScreenComponent implements OnInit {
+
+  constructor(private router: Router,private packageVersionResourceService : PackageVersionResourceService,private campaignResourceService : CampaignRequestResourceService,private intercom : IntercomService) { }
+  packageDataSource = new MatTableDataSource<any>();
+  campaignDataSource = new MatTableDataSource<any>();
+  filteredPackageDataSource :any;
+  filteredCampaignDataSource :any;
+campaignDetails=[];
+packageDetails=[];
+
+campaignDevices = [
+  {
+    "activationTime": "2022-03-29T07:31:40.352Z",
+    "activeUpdate": true,
+    "campaignId": 0,
+    "deviceId": 0,
+    "deviceUpdateId": "string",
+    "expiryOn": "2022-03-29T07:31:40.352Z",
+    "iotDeviceId": "string",
+    "logicalDeviceId": "string",
+    "manifestId": 0,
+    "manifestTemplateId": 0,
+    "scheduled": true,
+    "srNo": "string",
+    "startOn": "2022-03-29T07:31:40.352Z",
+    "statusOn": "2022-03-29T07:31:40.352Z",
+    "updateProcessed": true,
+    "updateStatus": "UPDATE_AVAILABLE",
+    "version": "string"
+  }
+]
+
+breadcrumb = "Configuration Tables Campaign Management > Packages"
+
+  mainContentOptions = {
+    createBtn: 'New Campaign',
+    tabs: ['Packages', 'Campaign'],
+    onCreateClicked: this.onNewCampaignClicked.bind(this),
+    //onEditClicked: this.onEditClicked.bind(this),
+    afterTabSelected: this.afterTabSelected.bind(this),
+  };
+  selectedCustomer : any;
+  activeSlide : any;
+  PAGES = 1;
+  PER_PAGE = 5;
+  CURR_PAGE = 1;
+  packageSearchModel : string;
+  campaignSearchModel : string;
+
+  ngOnInit(): void {
+        this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
+    this.getAllPackages();
+  this.activeSlide = this.mainContentOptions.tabs[0];
+
+  }
+
+  onNewCampaignClicked(){
+this.router.navigateByUrl("/screens/campaign-management/new-campaign");
+  }
+
+    afterTabSelected(label) {
+    this.activeSlide = label;
+    if(this.activeSlide === "Campaign"){
+      this.getAllCampaigns();
+      this.breadcrumb = "Configuration Tables Campaign Management > Campaign"
+    }else{
+      this.breadcrumb = "Configuration Tables Campaign Management > Packages"
+
+    }
+      this.campaignDataSource.data = [...this.campaignDataSource.data];
+      this.packageDataSource.data = [...this.packageDataSource.data]
+
+  }
+
+  campaignRowClicked(event){
+    console.log("campaignRowClicked",event)
+
+   
+this.campaignDataSource.data = [...this.campaignDataSource.data]
+
+    console.log("datasource",this.campaignDataSource.data);
+    this.router.navigateByUrl(`/screens/campaign-management/details/${event.element.data.id}`);
+    
+  }
+
+getAllCampaigns(){
+  let customerId;
+  if(this.selectedCustomer.customerId){
+customerId = this.selectedCustomer.customerId;
+  }
+  this.campaignResourceService.getAllCampaignReqWithFilterUsingPOST(
+ {
+  filterCriteria: `{\"customer_id\":${customerId}}`
+} as any,1,100).subscribe((x:any)=>{
+    console.log("get all campaign data",x);
+    this.campaignDetails = x;
+
+    this.campaignDataSource.data = this.campaignDetails.map(x=>{
+    return {data : {id : x.campaignId},"NAME" : x.title,"DESCRIPTION" :  "NA", "TARGET DEVICE TYPE":x.targetType, "DEVICE COUNT" : x.count, "CAMPAIGN STATUS" : x.status, "CREATED BY" : x.createdBy, "DATE" : new Date(x.createdOn).toLocaleDateString('en-us', { year:"numeric", month:"short", day:"numeric"})}
+  });
+  this.campaignDataSource.data = [...this.campaignDataSource.data]
+  })
+}
+
+getAllPackages(){
+  this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({filter_criteria:"{\"content_type\":\"CONFIG\"}"} as any).subscribe((x:any)=>{
+    console.log("package data",x);
+    this.packageDetails = x.content;
+    this.packageDataSource.data = this.packageDetails.map((x:any)=>{
+          return {"NAME" : x.filename, "TARGET DEVICE TYPE":x.targetType, "EFFECTIVE DATE" : new Date(x.activationTime).toLocaleDateString('en-us', { year:"numeric", month:"short", day:"numeric"}), "CREATED BY" : x.createdBy}
+
+    })
+          this.packageDataSource.data = [...this.packageDataSource.data]
+
+  })
+}
+
+  afterPageSelected(page: any) {
+    this.CURR_PAGE = page;
+  }
+
+    updateSearchModel($event: string, type) {
+        const text = $event.toLowerCase();
+        if (text) {
+        if(type === 'campaign'){
+this.filteredCampaignDataSource = this.campaignDataSource.data.filter((x:any)=>{
+  if(x["NAME"].toLowerCase().includes(text)){
+    return x;
+  }
+})
+        }else if(type === 'package'){
+this.filteredPackageDataSource = this.packageDataSource.data.filter((x:any)=>{
+  if(x["NAME"].toLowerCase().includes(text)){
+    return x;
+  }
+})
+        }
+    }
+  }
+}

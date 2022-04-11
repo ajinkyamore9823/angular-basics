@@ -1,3 +1,4 @@
+
 .example-container {
   display: flex;
   flex-direction: column;
@@ -46,7 +47,7 @@
   position: sticky;
   left: 0;
   top: 0;
-  z-index: 10000;
+  z-index: 100;
 }
 
 ::ng-deep #parentTable mat-row,
@@ -73,6 +74,7 @@
 #parentTable>mat-footer-row>mat-footer-cell:last-child {
   display: flex;
   flex: 0 0 10%;
+  border: none !important;
 }
 
 .inner-row {
@@ -99,6 +101,8 @@ mat-cell:last-child,
 mat-header-cell:last-child,
 mat-footer-cell:last-child {
   flex: 1;
+  border: none !important;
+  overflow: visible;
 }
 
 .page-item {
