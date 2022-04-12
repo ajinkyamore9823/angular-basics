@@ -1,12 +1,14 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { IntercomService } from 'common-lib';
 import { CampaignRequestResourceService } from 'api-lib';
+import { PopupComponent } from 'common-lib';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'lib-create-campaign-popup',
   templateUrl: './create-campaign-popup.component.html',
-  styleUrls: ['./create-campaign-popup.component.css']
+  styleUrls: ['./create-campaign-popup.component.scss']
 })
 export class CreateCampaignPopupComponent implements OnInit {
 createCampaignPayload ={
@@ -21,7 +23,7 @@ title: "",
 version: ""
 }
 selectedCustomer : any;
-  constructor(private campaignResourceService : CampaignRequestResourceService,private intercom : IntercomService,public dialogRef: MatDialogRef<CreateCampaignPopupComponent>,
+  constructor(private router : Router,private dialog: MatDialog,private campaignResourceService : CampaignRequestResourceService,private intercom : IntercomService,public dialogRef: MatDialogRef<CreateCampaignPopupComponent>,public commonPopup : MatDialogRef<PopupComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any) { }
 
   ngOnInit(): void {
@@ -63,12 +65,26 @@ this.createCampaignUsingDevices(this.createCampaignPayload);
   createCampaignUsingDevices(payload){
 this.campaignResourceService.createCampaignRequestDevicesUsingPOST(payload).subscribe((x:any)=>{
   console.log("campaign created using devices",x)
+  this.router.navigateByUrl("screens/campaign-management/list")
+},(err:any)=>{
+if(err){
+  // this.dialogRef.close();
+  const errDialog = this.dialog.open(PopupComponent,{
+            data: {
+              title: 'Failed to create campaign',
+              description: `It was not possible to create campaign at momment please try again later.`,
+            }
+          }
+      );
+}
 })
   }
 
   createCampaignUsingGroup(id,payload){
     this.campaignResourceService.createCampaignRequestGroupUsingPOST(id,payload).subscribe((x:any)=>{
   console.log("campaign created using group",x)
+    this.router.navigateByUrl("screens/campaign-management/list")
+
 })
   }
 

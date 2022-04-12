@@ -6,18 +6,20 @@
                 <mat-checkbox style="padding: 5px;
                     padding-right: 10px;" *ngIf="column === 'NAME' && forNewCampaign">
                 </mat-checkbox>
-                {{ column | uppercase }}
+                <div>
+                    {{ column | uppercase }}
+                </div>
                 <img style="padding-left: 10px;" *ngIf="column === 'NAME'" (click)="sort('NAME')"
                     src="assets/img/sort.svg" />
             </mat-header-cell>
             <mat-cell *matCellDef="let element;let i = dataIndex;" title="{{ element[column] }}"
                 style="font-size: 16px; color: #DADDE0; font-family: 'Roboto';padding: 10px;">
-                <mat-checkbox style="padding: 5px;
+                <mat-checkbox style="position: absolute;padding: 5px;
     padding-right: 10px;" (click)="packageSelected(element)"
                     *ngIf="column === 'NAME' && (selectedRow === element || selectedPackage === element)">
                 </mat-checkbox>
-
-                {{ element[column] | truncate:[25] }}
+                <div style="position: relative;left: 2em;">{{ element[column] | truncate:[25] }}
+                </div>
 
 
             </mat-cell>
@@ -35,14 +37,20 @@
         </ng-template>
     </ng-container>
 
+    <ng-container *ngIf="forDetails">
+        <div class="row">
+            <h1>Configuration Tables Package Component Details:</h1>
+        </div>
+    </ng-container>
     <!-- Expandable Table -->
     <ng-container matColumnDef="expandedDetail">
+
         <mat-cell *matCellDef="let element; let j = index" [attr.colspan]="displayedColumns?.length"
             style="flex: 0 0 100%;width: 100%;padding: 0;display: flex;">
-            <div style="width: 100%; border-radius: 8px; background: rgba(0,169,255,0.06);"
-                class="p-2 example-element-detail" *ngIf="element?.children?.length > 0"
-                [@detailExpand]="expandedElement >= 0 ? 'expanded' : 'collapsed'">
+            <div style="width: 100%; border-radius: 8px; background: transparent;" class="p-2 example-element-detail"
+                *ngIf="element?.children?.length > 0" [@detailExpand]="expandedElement >= 0 ? 'expanded' : 'collapsed'">
                 <div class="inner-table">
+                    <ng-content></ng-content>
                     <mat-table #innerTables [dataSource]="element.children">
                         <ng-container matColumnDef="{{innerColumn}}" *ngFor="let innerColumn of innerDisplayedColumns">
                             <mat-header-cell style="flex: 1;" *matHeaderCellDef mat-sort-header> {{innerColumn}}
@@ -51,7 +59,7 @@
                             </mat-cell>
                         </ng-container>
                         <mat-header-row
-                            style="background-color: transparent; border: 1px solid #535558; border-radius: 12px;"
+                            style="background-color: rgba(156,211,250,0.3); border: 1px solid #535558; border-radius: 12px;"
                             *matHeaderRowDef="innerDisplayedColumns"></mat-header-row>
                         <mat-row style="margin: 0 !important;" *matRowDef="let row; columns: innerDisplayedColumns;">
                         </mat-row>
@@ -61,13 +69,14 @@
         </mat-cell>
     </ng-container>
 
-    <mat-header-row
-        style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px; border-radius: 5px;"
+    <mat-header-row style="background:#004373; margin: 1em; border-bottom: none; font-size: 18px; border-radius: 5px;"
         *matHeaderRowDef="displayedColumns"></mat-header-row>
-    <mat-row *matRowDef="let element; columns: displayedColumns;let i = dataIndex" (mouseenter)="mouseEnter(element)"
+    <mat-row [ngClass]="forNewCampaign ? 'row-details' : ''"
+        *matRowDef="let element; columns: displayedColumns;let i = dataIndex" (mouseenter)="mouseEnter(element)"
         (mouseleave)="mouseLeave(element)" [class.example-element-row]="4"
         [class.example-expanded-row]="expandedElement === i" (click)="toggleRow(element, i)">
     </mat-row>
+
     <mat-row *matRowDef="let row; columns: ['expandedDetail'];let i = dataIndex"
         [ngStyle]="{'display': expandedElement === i ? 'block' : 'none'}" class="example-detail-row">
     </mat-row>

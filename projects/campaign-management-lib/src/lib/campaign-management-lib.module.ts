@@ -22,6 +22,7 @@ import { CreateCampaignPopupComponent } from './components/shared/create-campaig
 import { SoftwareCampaignDetailsScreenComponent } from './components/screens/software-campaign/software-campaign-details-screen/software-campaign-details-screen.component';
 import { SoftwareCampaignListScreenComponent } from './components/screens/software-campaign/software-campaign-list-screen/software-campaign-list-screen.component';
 import { SoftwareNewCampaignScreenComponent } from './components/screens/software-campaign/software-new-campaign-screen/software-new-campaign-screen.component';
+import { MultipleSelectionPopupComponent } from './components/shared/multiple-selection-popup/multiple-selection-popup.component';
 
 
 
@@ -40,7 +41,8 @@ import { SoftwareNewCampaignScreenComponent } from './components/screens/softwar
     CampaignListScreenComponent,
     SoftwareCampaignDetailsScreenComponent,
     SoftwareCampaignListScreenComponent,
-    SoftwareNewCampaignScreenComponent
+    SoftwareNewCampaignScreenComponent,
+    MultipleSelectionPopupComponent
   ],
   imports: [
     CommonModule,

@@ -122,3 +122,11 @@ mat-footer-cell:last-child {
 
 .not-selected-row{
 padding-left: 46px !important;}
+
+
+.row-details {
+
+  &:hover {
+    background: rgba(183,226,255,0.1);
+  }
+}

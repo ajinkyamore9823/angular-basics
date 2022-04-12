@@ -12,6 +12,7 @@ import { IntercomService } from 'common-lib';
 })
 export class SoftwareCampaignListScreenComponent implements OnInit {
 
+
   constructor(private router: Router,private packageVersionResourceService : PackageVersionResourceService,private campaignResourceService : CampaignRequestResourceService,private intercom : IntercomService) { }
   packageDataSource = new MatTableDataSource<any>();
   campaignDataSource = new MatTableDataSource<any>();

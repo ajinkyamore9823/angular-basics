@@ -25,7 +25,7 @@ export class ConfigTableDetailsComponent implements OnInit {
   displayedColumns: string[] = ['Name', 'Target Device Type', 'Effective Date', 'Created By'];
   innerDataSource = [];
   dataSource = new MatTableDataSource<any>();
-
+  breadcrumb = "Configuration Tables Campaign Management > Campaign > Campaign Devices"
   constructor(
     public intercom: IntercomService,
     public router: Router,

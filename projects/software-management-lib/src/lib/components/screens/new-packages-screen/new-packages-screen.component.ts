@@ -394,14 +394,14 @@ export class NewPackagesScreenComponent implements OnInit {
         if (arg) {
           this.dataSource.data = arg.map(x => {
             this.uploadInfo.metaData = {
-              'device-type': x ? .OpSoftwareManifestCollection ? .OpSoftwareManifest['device-type']
+              'device-type': x ?.OpSoftwareManifestCollection ?.OpSoftwareManifest['device-type']
             };
-            this.uploadInfo.version = x ? .OpSoftwareManifestCollection ? .OpSoftwareManifest['version-num'];
+            this.uploadInfo.version = x ?.OpSoftwareManifestCollection ?.OpSoftwareManifest['version-num'];
             return {
-              'SOFTWARE MANIFEST FILE': x ? .OpSoftwareManifestCollection ? .OpSoftwareManifest['component-file-name'],
-              'VERSION NUMBER': x ? .OpSoftwareManifestCollection ? .OpSoftwareManifest['version-num'],
-              'COMPONENT COUNT': x ? .OpSoftwareManifestCollection ? .OpSoftwareManifest ? .submanifest ? .OpSoftwareSubmanifest ? .length,
-              children: x ? .OpSoftwareManifestCollection ? .OpSoftwareManifest ? .submanifest ? .OpSoftwareSubmanifest.map((y: any) => {
+              'SOFTWARE MANIFEST FILE': x ?.OpSoftwareManifestCollection ?.OpSoftwareManifest['component-file-name'],
+              'VERSION NUMBER': x ?.OpSoftwareManifestCollection ?.OpSoftwareManifest['version-num'],
+              'COMPONENT COUNT': x ?.OpSoftwareManifestCollection ?.OpSoftwareManifest ?.submanifest ?.OpSoftwareSubmanifest ?.length,
+              children: x ?.OpSoftwareManifestCollection ?.OpSoftwareManifest ?.submanifest ?.OpSoftwareSubmanifest.map((y: any) => {
                 return {
                   'COMPONENT FILE NAME': y['component-file-name'],
                   'VERSION NUMBER': y['version-number']

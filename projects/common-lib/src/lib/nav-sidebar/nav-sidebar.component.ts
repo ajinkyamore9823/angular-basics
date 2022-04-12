@@ -86,9 +86,18 @@ export class NavSidebarComponent implements OnInit {
     {
       mode: 'software-mgmt',
       tooltip: 'Software Management',
-      link: '/screens/software-management/packages',
+      link: '',
       img: 'assets/img/software-management-logo.svg',
-      onClick: () => { }
+      onClick: () => { },
+      children :[
+        {
+        name: 'Software Management',
+        link: '/screens/software-management/packages'
+      },{
+        name: 'Software Campaign Management',
+        link: '/screens/campaign-management/software-list'
+      },
+      ]
     },
     {
       mode: 'campaign-mgmt',
@@ -97,10 +106,7 @@ export class NavSidebarComponent implements OnInit {
       img: 'assets/img/campaign-management-logo.svg',
       showMenu: false,
       onClick: () => {  },
-      children: [{
-        name: 'Software Campaign Management',
-        link: ''
-      },
+      children: [
       {
         name: 'Configuration Tables Management',
         link: '/screens/campaign-management/config-table-view'

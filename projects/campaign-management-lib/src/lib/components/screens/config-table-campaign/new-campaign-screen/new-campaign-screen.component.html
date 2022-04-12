@@ -3,16 +3,19 @@
     <div class="container-fluid py-4 px-5">
         <creation-content-area [contentOptions]="contentOptions">
             <div class="row-vc pt-4 px-4">
-                <div style="position: absolute;" *ngIf="activeTab === 'Packages' && packageDataCount > 0">
-                    <mat-checkbox [checked]="packageSelectedCheck" style="justify-content: left;    background-color: #344754;
-    padding-left: 10px;
-    padding-right: 10px;
-    border-radius: 8px;
-    border: solid 1px #636465;"><span
-                            style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">{{packageDataCount}}
-                            Package is selected out of {{packageDataSource.data.length}}</span></mat-checkbox>
-                    <br>
-                    <div style="justify-content: left;"><span
+                <div *ngIf="activeTab === 'Packages'">
+                    <div style="position: absolute;" class="mt-3" *ngIf="packageDataCount > 0">
+                        <mat-checkbox [checked]="packageSelectedCheck" style="justify-content: left;    background-color: #344754;
+                        padding-left: 10px;
+                        padding-right: 10px;
+                        border-radius: 8px;
+                        border: solid 1px #636465;"><span
+                                style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">{{packageDataCount}}
+                                Package is selected out of {{packageDataSource.data.length}}</span></mat-checkbox>
+                    </div>
+
+                    <br><br><br>
+                    <div style="justify-content: left;position:absolute;"><span
                             style="color: #BBBDC0; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0; line-height: 30px;">Please
                             select the package and devices to create a campaign</span>
                     </div>
@@ -57,10 +60,16 @@
                 <div class="">
                     <div style="position: relative;">
                         <div class="py-3">
+                            <div style="font-family: 'Futura Bold' !important;border-radius: 12px;background-color: #004373;margin: 3vh;"
+                                class="row">
+                                <div style="padding: 2vh;" class="col-md-4">FILTERS</div>
+                                <div style="border-left: solid 0.5px rgba(0,154,255,0.15);padding: 2vh;"
+                                    class="col-md-8">DEVICES FILTER LIST</div>
+                            </div>
                             <div class="row" style="padding-left: 1.5%;padding-right: 1.5%;">
-                                <div class="col-md-4">
-                                    <div class="p-3" style="background-color: #24354A;">
-                                        <div class="pt-3 pb-3">
+                                <div style="background-color: #24354A;" class="px-0 col-md-4">
+                                    <div style="background-color: #24354A;">
+                                        <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                                             <div
                                                 style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
                                                 View Devices</div>
@@ -68,7 +77,7 @@
                                                 [key]="'device'" (afterSelected)="afterSelectingDevice($event)">
                                             </app-dropdown>
                                         </div>
-                                        <div class="pt-3 pb-3">
+                                        <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                                             <div
                                                 style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
                                                 Device Types</div>
@@ -77,7 +86,7 @@
                                             </app-dropdown>
                                         </div>
                                         <div *ngIf="selectedDevice === 'Devices'">
-                                            <div class="pt-3 pb-3">
+                                            <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                                                 <div
                                                     style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
                                                     Connection Status</div>
@@ -86,7 +95,18 @@
                                                     Filter the Device List based on the Connection Status of the device
                                                 </p>
 
-                                                <div *ngFor="let one of ['Connected', 'Offline']" class="form-check">
+                                                <div *ngFor="let one of ['Connected', 'Offline']" class="radio">
+                                                    <div>
+                                                        <input [(ngModel)]="selectedConnectionStatus"
+                                                            (click)="clickedRadioButton(selectedConnectionStatus,'selectedConnectionStatus')"
+                                                            (change)="changeRadioButton(selectedConnectionStatus,'selectedConnectionStatus')"
+                                                            [value]="one" type="radio" name="flexRadioDefault"
+                                                            [id]="one" class="radio__input">
+                                                        <label [for]="one" class="radio__label">{{one}}</label>
+                                                    </div>
+                                                    <br>
+                                                </div>
+                                                <!-- <div *ngFor="let one of ['Connected', 'Offline']" class="form-check">
                                                     <input class="form-check-input"
                                                         [(ngModel)]="selectedConnectionStatus"
                                                         (click)="clickedRadioButton(selectedConnectionStatus,'selectedConnectionStatus')"
@@ -96,7 +116,7 @@
                                                     <label class="form-check-label" for="flexRadioDefault1">
                                                         {{one}}
                                                     </label>
-                                                </div>
+                                                </div> -->
 
 
                                                 <!-- <mat-radio-group [(ngModel)]="selectedConnectionStatus"
@@ -110,7 +130,7 @@
 
 
                                             </div>
-                                            <div class="pt-3 pb-3">
+                                            <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                                                 <div
                                                     style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
                                                     Faults Status</div>
@@ -119,7 +139,21 @@
                                                     Filter the Device List based on the Connection Status of the device
                                                 </p>
                                                 <div *ngFor="let one of ['None', 'Degraded', 'Out of Service']"
-                                                    class="form-check">
+                                                    class="radio">
+                                                    <div>
+                                                        <input class="radio__input"
+                                                            (click)="clickedRadioButton(selectedFaultsStatus,'selectedFaultsStatus')"
+                                                            (change)="changeRadioButton(selectedFaultsStatus,'selectedFaultsStatus')"
+                                                            [(ngModel)]="selectedFaultsStatus" [value]="one"
+                                                            type="radio" name="flexRadioDefault2" [id]="one">
+                                                        <label class="radio__label" [for]="one">
+                                                            {{one}}
+                                                        </label>
+                                                    </div>
+                                                    <br>
+                                                </div>
+                                                <!-- <div *ngFor="let one of ['None', 'Degraded', 'Out of Service']"
+                                                    class="radio">
                                                     <input class="form-check-input"
                                                         (click)="clickedRadioButton(selectedFaultsStatus,'selectedFaultsStatus')"
                                                         (change)="changeRadioButton(selectedFaultsStatus,'selectedFaultsStatus')"
@@ -128,10 +162,10 @@
                                                     <label class="form-check-label" for="flexRadioDefault2">
                                                         {{one}}
                                                     </label>
-                                                </div>
+                                                </div> -->
 
                                             </div>
-                                            <div class="pt-3 pb-3">
+                                            <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                                                 <div
                                                     style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
                                                     Operational Status</div>
@@ -139,7 +173,23 @@
                                                     style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
                                                     Filter the Device List based on the Connection Status of the device
                                                 </p>
+
                                                 <div *ngFor="let one of ['In Operation', 'Not in operation']"
+                                                    class="radio">
+                                                    <div>
+                                                        <input class="radio__input"
+                                                            (click)="clickedRadioButton(selectedOperationalStatus,'selectedOperationalStatus')"
+                                                            (change)="changeRadioButton(selectedOperationalStatus,'selectedOperationalStatus')"
+                                                            [(ngModel)]="selectedOperationalStatus" [value]="one"
+                                                            type="radio" name="flexRadioDefault3" [id]="one">
+                                                        <label class="radio__label" [for]="one">
+                                                            {{one}}
+                                                        </label>
+                                                    </div>
+                                                    <br>
+                                                </div>
+
+                                                <!-- <div *ngFor="let one of ['In Operation', 'Not in operation']"
                                                     class="form-check">
                                                     <input class="form-check-input"
                                                         (click)="clickedRadioButton(selectedOperationalStatus,'selectedOperationalStatus')"
@@ -149,7 +199,7 @@
                                                     <label class="form-check-label" for="flexRadioDefault3">
                                                         {{one}}
                                                     </label>
-                                                </div>
+                                                </div> -->
                                                 <!-- <mat-radio-group [(ngModel)]="selectedConnectionStatus"
                                                     aria-label="Select an option">
                                                     <mat-radio-button style="padding: 1em 0.5em;" value="InOperation">In
@@ -163,65 +213,75 @@
                                                 </mat-radio-group> -->
                                             </div>
                                         </div>
+
                                     </div>
-                                    <div class="p-3" style="background-color: #24354A;">
-                                        <div *ngIf="selectedDevice === 'Device Groups'">
+                                    <div *ngIf="selectedDevice === 'Device Groups'" class="p-3"
+                                        style="background-color: #24354A;">
+                                        <div>
                                             <listing-sidebar [listOptions]="listOptions"></listing-sidebar>
                                         </div>
                                     </div>
 
+                                    <div style="background-color: #24354A;float: right;" class="p-3">
+                                        <app-button>RESET</app-button>
+                                    </div>
                                 </div>
-                                <div class="col-md-8">
+                                <div class="col-md-8" style="overflow: hidden;">
                                     <div class="py-2"
                                         style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;">
 
                                         <!-- Search Bar -->
-                                        <div class="search-wrapper mt-3">
+                                        <div class="search-wrapper" style="margin-right: 1em;">
                                             <input class="search-input" placeholder="Search" type="search"
                                                 [ngModel]="searchModel" (ngModelChange)="updateSearchModel($event)">
                                             <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
                                         </div>
-                                        <button class="blue-btn mt-3" mat-button (click)="onMapClicked()"
+                                        <button class="blue-btn" style="margin-right: 1em;" mat-button
+                                            (click)="onMapClicked()"
                                             [ngStyle]="{background: !mapEnabled ? '#344754': '#2695DF'}">
                                             <img src="assets/img/globe.svg" alt="Globe Icon">
                                         </button>
-                                        <button class="blue-btn mt-3" [disabled]="selectedDevice === 'Device Groups'"
+                                        <button class="blue-btn" [disabled]="selectedDevice === 'Device Groups'"
                                             mat-button (click)="searchDevices()">Go</button>
                                     </div>
 
                                     <div *ngIf="!mapEnabled" class="row">
                                         <div *ngFor="let one of filteredDevices || devices" class="col-md-4 mt-2 mb-2">
-                                            <mat-card style="background-color: #13496D; padding: 0px;">
-                                                <div [ngClass]="one.operationalStatus === 'In Operation' && one.faultStatus === 'None' ? 'status1' : one.operationalStatus === 'Not in Operation' && one.faultStatus === 'None' ? 'status2-upper' : (one.operationalStatus === 'In Operation' || one.operationalStatus === 'Not in Operation') && one.faultStatus === 'Degraded' ? 'status3-upper' :   (one.operationalStatus === 'Not in Operation' || one.operationalStatus === 'In Operation') && one.faultStatus === 'Out of Service' ? 'status4' : ''"
-                                                    style="padding-left: 10px;color: #FFFFFF; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px;">
-                                                    <mat-checkbox *ngIf="selectedDevice === 'Devices'"
-                                                        class="example-margin" [(ngModel)]="one.isChecked">
-                                                        <span class="text-wrap">{{one.serialNo}}</span>
+                                            <mat-card
+                                                [ngClass]="one.connectionState === 'Connected' ? 'connected-card' : 'offline-card'"
+                                                style="padding: 0px;border-radius: 8px;">
+                                                <div
+                                                    style="padding: 16px; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px;">
+                                                    <mat-checkbox title="{{one.serialNo}}" (click)="onSelectDevice(one)"
+                                                        *ngIf="selectedDevice === 'Devices'" class="example-margin"
+                                                        [(ngModel)]="one.isChecked">
+                                                        <span class="text-wrap">{{one.serialNo | truncate:[12] ||
+                                                            "NA"}}</span>
                                                     </mat-checkbox>
-                                                    <span
-                                                        *ngIf="selectedDevice === 'Device Groups'">{{one.serialNo}}</span>
+                                                    <span *ngIf="selectedDevice === 'Device Groups'">{{one.serialNo |
+                                                        truncate:[12] || "NA"}}</span>
 
                                                 </div>
 
                                                 <mat-divider></mat-divider>
                                                 <div [ngClass]="one.operationalStatus === 'In Operation' && one.faultStatus === 'None' ? 'status1' : one.operationalStatus === 'Not in Operation' && one.faultStatus === 'None' ? 'status2-lower' : (one.operationalStatus === 'In Operation' || one.operationalStatus === 'Not in Operation') && one.faultStatus === 'Degraded' ? 'status3-lower' :   (one.operationalStatus === 'Not in Operation' || one.operationalStatus === 'In Operation') && one.faultStatus === 'Out of Service' ? 'status4' : ''"
-                                                    style="padding-left: 10px;display: flex;align-items: center;text-align: center;">
+                                                    style="padding-left: 10px;display: flex;align-items: center;text-align: center;border-bottom-left-radius: 8px;">
                                                     <div style="flex: 1;">
                                                         <div
-                                                            style="color: #FFFFFF; font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 30px;">
+                                                            style="font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 30px;">
                                                             Operational Status</div>
                                                         <div
-                                                            style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                                                            {{one.operationalStatus}}</div>
+                                                            style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                                                            {{one.operationalStatus || "NA"}}</div>
                                                     </div>
                                                     <div style="flex: 1;">
                                                         <div
-                                                            style="color: #FFFFFF; font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 30px;">
+                                                            style=" font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 30px;">
                                                             Faults
                                                             Status</div>
                                                         <div
-                                                            style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                                                            {{one.faultStatus}}</div>
+                                                            style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                                                            {{one.faultStatus || "NA"}}</div>
                                                     </div>
                                                 </div>
 
@@ -238,7 +298,18 @@
                                     </div>
 
                                 </div>
-
+                                <div class="row-sb p-3 vcenter" style="border-top: 1px solid #636465;">
+                                    <div>
+                                        <div class="page-item act-btn">
+                                            <!-- <mat-icon style="color: #7B7B7B;">chevron_left</mat-icon> -->
+                                        </div>
+                                    </div>
+                                    <div class="px-3">
+                                        <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE"
+                                            (afterPageSelected)="afterPageSelected($event)">
+                                        </pagination>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>

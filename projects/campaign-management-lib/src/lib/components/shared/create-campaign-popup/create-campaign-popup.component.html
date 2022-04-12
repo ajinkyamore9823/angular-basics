@@ -1,5 +1,5 @@
 <div
-    style="border-radius: 20px; background-color: #202E38; box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);padding: 2em 4em;color: #FFF; position: relative;">
+    style="border: solid 1px#009AFF;border-radius: 20px; background-color: #202E38; box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);padding: 2em 2em;color: #FFF; position: relative;">
     <!-- <div (click)="onCancleClicked();">
         <img src="assets/img/delete.svg" alt="Cancel Icon"
             style="height: 25px;width: 25px;position: absolute;top: 20px;right: 20px;">
@@ -8,7 +8,7 @@
         <h2>Create Configuration Tables Campaign</h2>
         <div class="mt-2">
             <div style="font-size: 12px;">Target Package Details:</div>
-            <h3>{{data?.packageData.fileName ? data?.packageData.fileName : ""}}</h3>
+            <h3>{{data?.packageData.filename ? data?.packageData.filename : ""}}</h3>
         </div>
         <div class="mt-2">
             <div style="font-size: 12px;">Device Counts:</div>
@@ -17,14 +17,14 @@
 
         <div class="mt-2">
             <div style="font-size: 12px;">Campaign Name:</div>
-            <input placeholder="Enter Campaign Name" [(ngModel)]="createCampaignPayload.title" class="form-control"
-                type="text" autocomplete="off">
+            <input placeholder="Enter Campaign Name" [(ngModel)]="createCampaignPayload.title"
+                class="form-control popup-input" type="text" autocomplete="off">
         </div>
 
         <div class="mt-2">
             <div style="font-size: 12px;">Campaign Description:</div>
-            <input placeholder="Enter Campaign Description" [(ngModel)]="data.campaignDescription" class="form-control"
-                type="text" autocomplete="off">
+            <input placeholder="Enter Campaign Description" [(ngModel)]="data.campaignDescription"
+                class="form-control popup-input" type="text" autocomplete="off">
         </div>
 
         <div class="mt-2">

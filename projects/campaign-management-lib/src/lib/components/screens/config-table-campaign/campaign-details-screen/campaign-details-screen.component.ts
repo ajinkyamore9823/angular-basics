@@ -31,6 +31,7 @@ campaignDevices = [];
    CURR_PAGE = 1;
   campaignDataSource = new MatTableDataSource<any>();
   configTableDataSource = new MatTableDataSource<any>();
+  breadcrumb = "Configuration Tables Campaign Management > Campaign > Campaign Devices"
 
   ngOnInit(): void {
         this.id = this.activatedRoute.snapshot.paramMap.get('id');
@@ -47,6 +48,12 @@ campaignDevices = [];
 
     afterTabSelected(label) {
     this.activeSlide = label;
+   if(label === 'Campaign Devices'){
+     this.breadcrumb = "Configuration Tables Campaign Management > Campaign > Campaign Devices"
+   }else{
+    this.breadcrumb = "Configuration Tables Campaign Management > Campaign > Configuration Tables"
+
+   }
   }
 
   campaignDeviceRowClicked(event) {
@@ -96,7 +103,7 @@ getCampaignDevices(id) {
 
       this.campaignDataSource.data = [...this.campaignDataSource.data];
 
-      console.log('datasource', this.campaignDataSource.data);
+      console.log("campaign devices",this.campaignDevices);
 });
 }
 

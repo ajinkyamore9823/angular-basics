@@ -1,4 +1,4 @@
-<base-layout pageTitle="Campaign Management" breadcrumb="Campaign Management > Campaign Details">
+<base-layout pageTitle="Configuration Tables Campaign Management" [breadcrumb]="breadcrumb">
     <div class="container-fluid py-4 px-5">
         <tabs-content-area [mainContentOptions]="mainContentOptions">
             <div *ngIf="activeSlide == 'Campaign Devices'">
@@ -9,6 +9,25 @@
                                 style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;overflow: auto;">
                                 <lib-config-table [openedElement]='0' (rowClicked)="campaignDeviceRowClicked($event)"
                                     [dataSource]="campaignDataSource.data" [forSoftware]='false'>
+
+                                    <div class="row" style="padding-bottom: 2em;">
+                                        <div class="col-md-6">
+                                            <div style="    font-family: 'Roboto Regular';
+    font-size: 14px;
+    color: #DADDE0;">Configuration Tables Package Component Details:</div>
+                                            <div style="font-family: 'Roboto Regular';
+    font-size: 16px;
+    font-weight: bold;">BC Transit Configuration Package Bus Validator</div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div style="    font-family: 'Roboto Regular';
+    font-size: 14px;
+    color: #DADDE0;">Group Campaign</div>
+                                            <div style="font-family: 'Roboto Regular';
+    font-size: 16px;
+    font-weight: bold;">group name</div>
+                                        </div>
+                                    </div>
                                 </lib-config-table>
                                 <h3 *ngIf="campaignDataSource.data.length === 0" class="p-1 px-5"
                                     style="align-content: center;">No
@@ -39,6 +58,24 @@
                                 style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;overflow: auto;">
                                 <lib-config-table [openedElement]='0' [dataSource]="configTableDataSource.data"
                                     [forSoftware]='false'>
+                                    <div class="row" style="padding-bottom: 2em;">
+                                        <div class="col-md-6">
+                                            <div style="    font-family: 'Roboto Regular';
+                                        font-size: 14px;
+                                        color: #DADDE0;">Configuration Tables Package Component Details:</div>
+                                            <div style="font-family: 'Roboto Regular';
+                                        font-size: 16px;
+                                        font-weight: bold;">BC Transit Configuration Package Bus Validator</div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div style="    font-family: 'Roboto Regular';
+                                        font-size: 14px;
+                                        color: #DADDE0;">Group Campaign</div>
+                                            <div style="font-family: 'Roboto Regular';
+                                        font-size: 16px;
+                                        font-weight: bold;">group name</div>
+                                        </div>
+                                    </div>
                                 </lib-config-table>
                                 <h3 *ngIf="configTableDataSource.data.length === 0" class="p-1 px-5"
                                     style="align-content: center;">No

@@ -151,7 +151,12 @@ goBack(){
   this.router.navigateByUrl("/screens/campaign-management/list");
 }
 
-selectedTab(tab) { this.activeTab = tab; }
+selectedTab(tab) { this.activeTab = tab;
+if(tab === "Devices"){
+  this.packageDataCount = 0;
+  this.createCampaignData.devices = []
+}
+}
 
 getAllPackages(){
   this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({filter_criteria:"{\"content_type\":\"CONFIG\"}"} as any).subscribe((x:any)=>{
@@ -165,12 +170,13 @@ getAllPackages(){
 }
 
 afterSelectingDevice(event){
-  console.log("device selected",event.device);
   this.selectedDevice = event.device;
-  if(event.device === 'Device Groups'){
+  if(event.device !== 'Device Groups'){
       this.createCampaignData.deviceGroupId = null;
 
   }
+    console.log("device selected",event.device,this.createCampaignData.deviceGroupId);
+
 }
 afterSelectingDeviceType(event){
   console.log("device type selected",event);
@@ -250,7 +256,7 @@ filter = {
   this.devices = x.map((y:any)=>{
     return { ...y, isChecked : false}
   });
-  this.createCampaignData.devices = this.devices;
+  //this.createCampaignData.devices = this.devices;
     console.log("search devices",this.devices);
 
 })
@@ -258,6 +264,11 @@ filter = {
   this.devices = []
 }
 
+  }
+
+  onSelectDevice(device){
+    this.createCampaignData.devices.push(device);
+    console.log("device selected",this.createCampaignData.devices)
   }
 
   getDeviceByGroupId(deviceId){

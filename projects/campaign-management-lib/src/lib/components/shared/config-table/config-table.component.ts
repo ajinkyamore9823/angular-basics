@@ -1,5 +1,7 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChildren } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { MultipleSelectionPopupComponent } from '../multiple-selection-popup/multiple-selection-popup.component';
 
 @Component({
   selector: 'lib-config-table',
@@ -24,6 +26,7 @@ export class ConfigTableComponent implements OnInit, OnChanges {
   @ViewChildren('innerTables') innerTables: any;
   @Input() dataSource: any;
   @Input() forSoftware = true;
+  @Input() forDetails = true;
   @Input() forNewCampaign = false;
   @Input() openedElement: any = false;
   @Output() rowClicked = new EventEmitter<any>();
@@ -53,7 +56,7 @@ export class ConfigTableComponent implements OnInit, OnChanges {
     // element.children && (element.children as any).length ? (this.expandedElement = this.expandedElement === element ? null : element) : null;
   }
 
-  constructor() { }
+  constructor(private dialog: MatDialog) { }
 
   ngOnInit(): void {
    // console.log("datasource",this.dataSource)
@@ -118,17 +121,19 @@ export class ConfigTableComponent implements OnInit, OnChanges {
     }  }
 
     packageSelected(element){
-      if(this.selectedPackage != element){
+      if(!this.selectedPackage && this.selectedPackage != element){
       this.selectedPackage = element;
       this.packageSelectedEvent.emit(this.selectedPackage)
+      console.log("single selected")
       }else{
-        this.selectedRow = null;
-        this.selectedPackage = null;
-              this.packageSelectedEvent.emit()
+        if(this.selectedPackage != element){
+      console.log("multiple selected",this.selectedPackage)
+ const dialogRef = this.dialog.open(MultipleSelectionPopupComponent);
+        }else{
+          this.packageSelectedEvent.emit()
+        }
 
       }
-      //console.log("selected Package",element);
-
     }
 
     sort(property){
