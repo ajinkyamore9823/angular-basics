@@ -49,6 +49,7 @@ export class NewCampaignScreenComponent implements OnInit,OnChanges {
   selectedOperationalStatus : any;
   searchModel: string;
   mapEnabled = false;
+  goClicked = false;
   checked : any;
   deviceTypes = [];
   packageDataSource = new MatTableDataSource<any>();
@@ -61,7 +62,7 @@ export class NewCampaignScreenComponent implements OnInit,OnChanges {
   selectedDevice = "Devices";
 listOptions = {
     sortKeys: ['groupName', 'deviceCount'],
-    sortLabels: ['Device Group Name', 'Device Group Count'],
+    sortLabels: ['DEVICE GROUP NAME', 'DEVICE COUNT'],
     list: [{}],
     onSelectItem: this.onSelectItem.bind(this),
     paginationEnabled: true
@@ -117,20 +118,21 @@ packageSelectedCheck : boolean = false;
 
   clickedRadioButton(val,type){
      if(type === 'selectedConnectionStatus' && val === this.filterCriteria.selectedConnectionStatus){
-        console.log("selectedConnectionStatus clicked",val)
         this.filterCriteria.selectedConnectionStatus = "";
           this.selectedConnectionStatus = undefined;
+                  console.log("selectedConnectionStatus clicked",this.filterCriteria.selectedConnectionStatus)
+
     }    
     if(type === 'selectedFaultsStatus'  && val === this.filterCriteria.selectedFaultsStatus){
-        console.log("selectedFaultsStatus clicked",val)
                 this.filterCriteria.selectedFaultsStatus = "";
   this.selectedFaultsStatus =undefined;
+        console.log("selectedFaultsStatus clicked",this.filterCriteria.selectedFaultsStatus)
 
     }
     if(type === 'selectedOperationalStatus'  && val === this.filterCriteria.selectedOperationalStatus){
-        console.log("selectedOperationalStatus clicked",val)
                 this.filterCriteria.selectedOperationalStatus = "";
                 this.selectedOperationalStatus = undefined;
+        console.log("selectedOperationalStatus clicked",this.filterCriteria.selectedOperationalStatus)
 
     }
   }
@@ -163,7 +165,7 @@ getAllPackages(){
     console.log("package data",x);
     this.packageDetails = x.content;
     this.packageDataSource.data = this.packageDetails.map((x:any)=>{
-          return {"NAME" : x.filename, "TARGET DEVICE TYPE":x.targetType, "EFFECTIVE DATE" : new Date(x.activationTime).toLocaleDateString('en-us', { year:"numeric", month:"short", day:"numeric"}), "CREATED BY" : x.createdBy,data : x}
+          return {"NAME" : x.filename, "DESCRIPTION" : "Lorem ipsum dolor sit..","DEVICE TYPE":x.targetType, "EFFECTIVE DATE" : new Date(x.activationTime).toLocaleDateString('en-us', { year:"numeric", month:"short", day:"numeric"}), "UPLOADED BY" : x.createdBy,data : x}
 
     })
   })
@@ -173,7 +175,9 @@ afterSelectingDevice(event){
   this.selectedDevice = event.device;
   if(event.device !== 'Device Groups'){
       this.createCampaignData.deviceGroupId = null;
-
+this.devices = [];
+  }else{
+    this.devices = [];
   }
     console.log("device selected",event.device,this.createCampaignData.deviceGroupId);
 

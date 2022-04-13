@@ -23,6 +23,7 @@ import { SoftwareCampaignDetailsScreenComponent } from './components/screens/sof
 import { SoftwareCampaignListScreenComponent } from './components/screens/software-campaign/software-campaign-list-screen/software-campaign-list-screen.component';
 import { SoftwareNewCampaignScreenComponent } from './components/screens/software-campaign/software-new-campaign-screen/software-new-campaign-screen.component';
 import { MultipleSelectionPopupComponent } from './components/shared/multiple-selection-popup/multiple-selection-popup.component';
+import { ConfigListingSidebarComponent } from './components/shared/config-listing-sidebar/config-listing-sidebar.component';
 
 
 
@@ -42,7 +43,8 @@ import { MultipleSelectionPopupComponent } from './components/shared/multiple-se
     SoftwareCampaignDetailsScreenComponent,
     SoftwareCampaignListScreenComponent,
     SoftwareNewCampaignScreenComponent,
-    MultipleSelectionPopupComponent
+    MultipleSelectionPopupComponent,
+    ConfigListingSidebarComponent
   ],
   imports: [
     CommonModule,

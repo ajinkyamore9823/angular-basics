@@ -6,7 +6,7 @@
                 <mat-checkbox style="padding: 5px;
                     padding-right: 10px;" *ngIf="column === 'NAME' && forNewCampaign">
                 </mat-checkbox>
-                <div>
+                <div [ngClass]="column === 'NAME' && !forNewCampaign ? 'first-header' : ''">
                     {{ column | uppercase }}
                 </div>
                 <img style="padding-left: 10px;" *ngIf="column === 'NAME'" (click)="sort('NAME')"
@@ -18,7 +18,7 @@
     padding-right: 10px;" (click)="packageSelected(element)"
                     *ngIf="column === 'NAME' && (selectedRow === element || selectedPackage === element)">
                 </mat-checkbox>
-                <div style="position: relative;left: 2em;">{{ element[column] | truncate:[25] }}
+                <div>{{ element[column] | truncate:[25] }}
                 </div>
 
 

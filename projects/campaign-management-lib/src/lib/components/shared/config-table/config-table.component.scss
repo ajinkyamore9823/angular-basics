@@ -130,3 +130,11 @@ padding-left: 46px !important;}
     background: rgba(183,226,255,0.1);
   }
 }
+
+#parentTable > mat-row > mat-cell:first-child > div{
+position: relative;left: 2em;
+}
+
+.first-header{
+padding: 5px 10px 5px 29px !important;
+}
