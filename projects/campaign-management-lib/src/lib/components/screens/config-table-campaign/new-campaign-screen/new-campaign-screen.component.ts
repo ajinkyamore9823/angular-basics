@@ -297,6 +297,8 @@ filter = {
     this.deviceGroupControllerService.getDeviceGroupSummaryUsingGET(deviceId).subscribe((x:any)=>{
       console.log("devices by groupId",x);
       this.devices = x.content;
+         this.devices  = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
+        this.PAGES = this.devices.length;
       this.createCampaignData.devices = this.devices;
       setTimeout(() => {
         this.loadMap();
