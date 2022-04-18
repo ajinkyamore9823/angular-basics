@@ -67,6 +67,7 @@ export class ErrorHandlingService {
     const alphaPattern2 = '/^[a-zA-Z ]+$/';
     const firstAlphanumericPattern = '/^(?=[a-zA-Z])([a-zA-Z0-9]+[a-zA-Z])?$/';//'/^(?=[a-zA-Z])[a-zA-Z]*$/';
     const alphaSpaceDotDashAmpersand = '/^(?=[a-zA-Z])([-. &a-zA-Z0-9]+[a-zA-Z])?$/';
+    const alphaDotDashUnderscore = '/^(?=[a-zA-Z])([-._a-zA-Z0-9]+[a-zA-Z])?$/';
     const alphaSpaceDotDashAmpersandUnderscore = '/^(?=[a-zA-Z])([-. &_a-zA-Z]+[a-zA-Z])?$/';
     const emailPattern = /^(?:(?:[\w`~!#$%^&*\-=+;:{}'|,?\/]+(?:(?:\.(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)*"|[\w`~!#$%^&*\-=+;:{}'|,?\/]+))*\.[\w`~!#$%^&*\-=+;:{}'|,?\/]+)?)|(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)+"))@(?:[a-zA-Z\d\-]+(?:\.\w[a-zA-Z\d\-]+)*|\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\])$/gm
     const returnValue = {
@@ -115,6 +116,8 @@ export class ErrorHandlingService {
         returnValue.getErrorMsg = 'only letters & numbers';
       } else if (pattern.requiredPattern === emailPattern) {
         returnValue.getErrorMsg = 'Email validation failed';
+      } else if (pattern.requiredPattern === alphaDotDashUnderscore) {
+        returnValue.getErrorMsg = 'Alphanumeric and Special characters (Dot, Hyfen) and Underscore are allowed';
       } else if (pattern.requiredPattern === firstAlphanumericPattern) {
         returnValue.getErrorMsg = 'Must starts & ends with Alphanumeric contains numbers';
       } else if (pattern.requiredPattern === alphaSpaceDotDashAmpersand) {

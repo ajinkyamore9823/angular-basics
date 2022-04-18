@@ -5,7 +5,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 
 import { DeviceTypeControllerService, FileUploadRequestResourceService } from 'api-lib';
-import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
+import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES, ErrorHandlingService } from 'common-lib';
 import { PackageVersionResourceService, PackageDataResourceService } from 'api-lib';
 import { Pipe, PipeTransform } from '@angular/core';
 
@@ -27,7 +27,7 @@ export class NewPackagesScreenComponent implements OnInit {
     private fileUploadResource: FileUploadRequestResourceService,
     private httpClient: HttpClient,
     private packageDataResourceService: PackageDataResourceService,
-
+    public errorHandlingService: ErrorHandlingService
   ) { }
 
   formData: any;
@@ -42,7 +42,7 @@ export class NewPackagesScreenComponent implements OnInit {
     version: '1',
     packageDataId: null,
     deviceType: '',
-    activationDate: new Date(), // from form
+    activationDate: null, // from form
     title: '', // from form
     description: '', // from form
     customerId: this.intercom.model && this.intercom.model.selectedCustomer && this.intercom.model.selectedCustomer.customerId,
@@ -337,7 +337,35 @@ export class NewPackagesScreenComponent implements OnInit {
   startUploadFlow() {
     this.uploadInfo.customerId = this.intercom.model && this.intercom.model.selectedCustomer && this.intercom.model.selectedCustomer.customerId;
     console.log(this.uploadInfo.title, this.uploadInfo.description, this.uploadInfo.activationDate, this.uploadInfo.deviceType);
-    // this.searchPackage();
+    if (!this.uploadInfo.title) {
+      this.intercom.showToaster('No Package Name provided', 'Please enter software package name', TOASTER_TYPES.ERROR);
+      return;
+    } else {
+      const pattern=/^(?=[a-zA-Z])([-._a-zA-Z0-9]+[a-zA-Z])?$/;
+      if (!pattern.test(this.uploadInfo.title)) {
+        this.intercom.showToaster('Invalid Package Name provided', 'Please enter valid software package name', TOASTER_TYPES.ERROR);
+        return;
+      }
+    }
+    if (!this.uploadInfo.description) {
+      this.intercom.showToaster('No Package Description provided', 'Please enter software package description', TOASTER_TYPES.ERROR);
+      return;
+    } else {
+      if (this.uploadInfo.description.length < 3 || this.uploadInfo.description.length > 500) {
+        this.intercom.showToaster('Invalid Package Description provided', 'Please enter valid software package description minimum 3 and maximum 500 characters', TOASTER_TYPES.ERROR);
+        return;
+      }
+    }
+    if (!this.uploadInfo.deviceType) {
+      this.intercom.showToaster('No Device Type selected', 'Please select device type', TOASTER_TYPES.ERROR);
+      return;
+    }
+    if (!this.uploadInfo.activationDate) {
+      this.intercom.showToaster('No Activation Date selected', 'Please select activation date', TOASTER_TYPES.ERROR);
+      return;
+    }
+    console.log('form clear no error');
+    this.searchPackage();
   }
 
   formDataChanged(event) {

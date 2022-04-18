@@ -44,7 +44,7 @@ export class UploadTablePackagesComponent implements OnInit {
     version: '1',
     packageDataId: null,
     deviceType: '',
-    activationDate: new Date(), // from form
+    activationDate: null, // from form
     title: '', // from form
     description: '', // from form
     customerId: this.intercom.model && this.intercom.model['selectedCustomer'] && this.intercom.model['selectedCustomer'].customerId,
@@ -318,7 +318,37 @@ export class UploadTablePackagesComponent implements OnInit {
 
   startUploadFlow() {
     this.uploadInfo.customerId = this.intercom.model && this.intercom.model['selectedCustomer'] && this.intercom.model['selectedCustomer'].customerId
-    this.searchPackage()
+    console.log(this.uploadInfo.title, this.uploadInfo.description, this.uploadInfo.activationDate, this.uploadInfo.deviceType);
+    if (!this.uploadInfo.title) {
+      this.intercom.showToaster('No Config Table Package Name provided', 'Please enter config table package name', TOASTER_TYPES.ERROR);
+      return;
+    } else {
+      const pattern=/^(?=[a-zA-Z])([-._a-zA-Z0-9]+[a-zA-Z])?$/;
+      if (!pattern.test(this.uploadInfo.title)) {
+        this.intercom.showToaster('Invalid Config Table Package Name provided', 'Please correct the file and upload valid config table package name', TOASTER_TYPES.ERROR);
+        return;
+      }
+    }
+    if (!this.uploadInfo.description) {
+      this.intercom.showToaster('No Package Description provided', 'Please enter config table package description', TOASTER_TYPES.ERROR);
+      return;
+    } else {
+      if (this.uploadInfo.description.length < 3 || this.uploadInfo.description.length > 500) {
+        this.intercom.showToaster('Invalid Package Description provided', 'Please enter valid config table package description minimum 3 and maximum 500 characters', TOASTER_TYPES.ERROR);
+        return;
+      }
+    }
+    if (!this.uploadInfo.hardwareType) {
+      this.intercom.showToaster('No Device Type selected', 'Please select device type', TOASTER_TYPES.ERROR);
+      return;
+    }
+    if (!this.uploadInfo.activationDate) {
+      this.intercom.showToaster('No Activation Date selected', 'Please select activation date', TOASTER_TYPES.ERROR);
+      return;
+    }
+    console.log('form clear no error');
+
+    this.searchPackage();
   }
 
   formDataChanged(event) {

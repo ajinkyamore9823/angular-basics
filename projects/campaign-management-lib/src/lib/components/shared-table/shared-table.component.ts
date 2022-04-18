@@ -55,7 +55,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
     activationDate: null
   };
 
-  
+  public newConfigTblPkgForm: FormGroup;
   deviceTypeOptions = [];
   showC = false;
   selectedDate = null;
@@ -95,6 +95,11 @@ export class SharedTableComponent implements OnInit, OnChanges {
   }
 
   ngOnInit(): void {
+    this.newConfigTblPkgForm = new FormGroup({
+      swName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([-._a-zA-Z0-9]+[a-zA-Z])?$/)),Validators.maxLength(250), Validators.minLength(3)]),
+      description: new FormControl(null, [Validators.required, Validators.maxLength(500), Validators.minLength(3)]),
+    });
+    this.newConfigTblPkgForm.markAllAsTouched();
 
     console.log(this.deviceType, this.deviceTypeId , "datasource>>>>>>>>>>.",this.dataSource, this.fileName, this.fileData);
     this.formData.title = this.dataSource.data[0]['CONFIGURATION PACKAGE MANIFEST FILENAME'];
@@ -119,7 +124,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
     console.log(data);
     this.formData.hardwareType = data.deviceType;
     this.formData.deviceType = data.deviceType; // name
-
+    this.formData.activationDate = data.selectedDate;
     this.formData.deviceTypeId = data.deviceTypeId;
   }
 
