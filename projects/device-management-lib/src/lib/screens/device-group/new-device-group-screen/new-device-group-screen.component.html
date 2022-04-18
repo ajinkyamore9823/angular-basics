@@ -13,6 +13,11 @@
               <label for="email">Device Group Name:</label>
               <input placeholder="Enter Device Group Name" formControlName="deviceTypeName" id="deviceTypeName"
                 class="form-control" type="text" autocomplete="off">
+                &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+                *ngIf="errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceTypeName')).hasError">
+                {{ errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceTypeName')).getErrorMsg }}
+              </small>
+
             </div>
           </div>
         </div>
@@ -29,6 +34,10 @@
                 cols="30" rows="4"></textarea>
                 <span class="remaning">/{{remainingText}}ch</span>
                 </div>
+                &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+                *ngIf="errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceGroupDescription')).hasError">
+                {{ errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceGroupDescription')).getErrorMsg }}
+              </small>
             </div>
           </div>
         </div>

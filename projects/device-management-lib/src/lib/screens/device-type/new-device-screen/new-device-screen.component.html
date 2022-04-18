@@ -6,25 +6,33 @@
         <div style="padding: 20px 0;">
           <div class="form-group form-flat">
             <img src="assets/img/device-management-logo.svg" alt="device-management-logo"
-              style="margin-top: 1em; height: 44px; width: 22px;">
+              style="margin-top: 0.25em; height: 44px; width: 22px;">
             <div class="p-2"></div>
             <div class="w-100">
               <label for="email">Device Type Name:</label>
               <input placeholder="Enter Device Type Name, eg : Bus Validator" formControlName="deviceTypeName"
                 id="deviceTypeName" class="form-control" type="text" autocomplete="off">
+                &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+                *ngIf="errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceTypeName')).hasError">
+                {{ errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceTypeName')).getErrorMsg }}
+              </small>
             </div>
           </div>
         </div>
 
-        <div style="padding: 20px 0;">
+        <div style="padding: 10px 0;">
           <div class="form-group form-flat">
             <img src="assets/img/device-management-logo.svg" alt="user-icon"
-              style="margin-top: 1em;  height: 44px; width: 22px;">
+              style="margin-top: 0.25em;  height: 44px; width: 22px;">
             <div class="p-2"></div>
             <div class="w-100">
               <label for="phone">Device Type:</label>
               <input placeholder="Enter Device Type" formControlName="deviceType" id="deviceType" class="form-control"
-                type="text">
+                type="text" autocomplete="off">
+                &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+                *ngIf="errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceType')).hasError">
+                {{ errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceType')).getErrorMsg }}
+              </small>
             </div>
           </div>
         </div>

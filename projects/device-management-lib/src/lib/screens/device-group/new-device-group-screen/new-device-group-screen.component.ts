@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ErrorHandlingService, IntercomService, Page } from 'common-lib';
+import { ErrorHandlingService, IntercomService, Page, TOASTER_TYPES } from 'common-lib';
 import { Router } from '@angular/router';
 import { DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService } from 'api-lib';
 import { SelectionModel } from '@angular/cdk/collections';
@@ -44,7 +44,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
 
   deviceTypeOptions: object[] = [];
   deviceType: any = false;
-
+  missedFields = [];
   hardwareComponentsOptions: object[] = [];
   harwareComponent: any = false;
   harwarePosition: any = false;
@@ -57,7 +57,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   selection = new SelectionModel<any>(true, []);
   selectedCustomer;
   allComplete = false;
-  remainingText = 250;
+  remainingText = 500;
   value = '';
 
   map: Atlas.Map;
@@ -123,6 +123,16 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   }
 
   saveDevice() {
+    if (!this.validate()) {
+      console.log(this.newDeviceForm.hasError);
+      this.intercom.showToaster('Please fill missing details', `Please fill information for ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
+      return;
+    }
+    if (this.newDeviceForm.invalid) {
+      this.intercom.showToaster('Form validation failed', 'Please enter valid data for input fields', TOASTER_TYPES.ERROR);
+      return;
+    }
+
     console.log('in save device', this.getformControls);
     if (this.getformControls()) {
       let params: DeviceGroupDTO | any;
@@ -156,9 +166,9 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     });
     this.newDeviceForm = new FormGroup({
       deviceTypeName: new FormControl(null,
-        [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
+        [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([-. &_a-zA-Z]+[a-zA-Z])?$/)), Validators.maxLength(255), Validators.minLength(3)]),
       deviceGroupDescription: new FormControl(null,
-        [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(250), Validators.minLength(3)]),
+        [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([-. &_a-zA-Z]+[a-zA-Z])?$/)), Validators.maxLength(500), Validators.minLength(3)]),
     });
     this.intercom.setSelectedModule('device-mgmt');
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
@@ -170,6 +180,22 @@ export class NewDeviceGroupScreenComponent implements OnInit {
 
   getformControls() {
     return this.newDeviceForm.controls;
+  }
+
+  validate() {
+    this.missedFields = [];
+    this.newDeviceForm.markAllAsTouched();
+    if (this.getVal('deviceTypeName').length === 0 || this.getVal('deviceGroupDescription').length === 0) {
+      return false;
+    }
+    return true;
+  }
+  getVal(key) {
+
+    const v = this.newDeviceForm.get(key).value || '';
+    console.log(key, v);
+    if (v.length === 0) { this.missedFields.push(key); }
+    return v;
   }
 
   onMapClicked() {
@@ -531,7 +557,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   }
 
   valueChange(value) {
-    this.remainingText = 250 - value.length;
+    this.remainingText = 500 - value.length;
    }
 
   onClear(isIdle?: boolean) {

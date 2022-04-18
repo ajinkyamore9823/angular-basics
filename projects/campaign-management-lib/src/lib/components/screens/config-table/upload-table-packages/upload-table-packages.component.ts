@@ -375,7 +375,7 @@ export class UploadTablePackagesComponent implements OnInit {
               this.fileData = arg;
               if (arg) {
                 this.dataSource.data = arg.map(x => {
-                  this.fileName = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'];
+                  this.fileName = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'];
                   this.uploadInfo.metaData = { 'hardwareType': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'] }
                   this.uploadInfo.version = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'];
                   this.deviceType = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'];

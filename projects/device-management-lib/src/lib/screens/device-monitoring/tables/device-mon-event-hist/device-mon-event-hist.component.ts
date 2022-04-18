@@ -14,8 +14,17 @@ const EVENT_HIST_URL = 'https://prod-31.centralindia.logic.azure.com:443/workflo
 })
 export class DeviceMonEventHistComponent implements OnInit {
 
-  displayedColumns: string[] = [ 'eventCode', 'reasonCode', 'hardwareId', 'hardwarePosition', 'dateTime', 'employeeId', 'message' ];
-  ELEMENT_DATA = [];
+  displayedColumns: string[] = [ 'dateTime', 'eventCode', 'message', 'reasonCode', 'hardwareId', 'hardwarePosition' ];
+  // ELEMENT_DATA = [
+  //   {
+  //     'dateTime': '2022-04-13T16:57',
+  //     'eventCode': 101,
+  //     'data': 'Voltage Dropout',
+  //     'reasonCode': 12,
+  //     'hardwareId': 1858185,
+  //     'hardwarePosition': 1
+  //   }
+  // ];
   dataSource = new MatTableDataSource<any>();
   content;
   selectedDevice;
@@ -32,7 +41,7 @@ export class DeviceMonEventHistComponent implements OnInit {
       (data: any) => {
         this.content = data.value;
         console.log(this.content);
-        this.dataSource = new MatTableDataSource<any>(data.value);
+        this.dataSource = new MatTableDataSource<any>(this.content);
       },
       (err) => {
         console.log('EERS: ', err);

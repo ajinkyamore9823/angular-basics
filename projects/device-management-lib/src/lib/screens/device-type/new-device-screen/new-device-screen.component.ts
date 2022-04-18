@@ -40,6 +40,11 @@ export class NewDeviceScreenComponent implements OnInit {
       this.intercom.showToaster('Please fill missing details', `Please fill information for ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
       return;
     }
+    if (this.newDeviceForm.invalid) {
+      this.intercom.showToaster('Form validation failed', 'Please enter valid data for input fields', TOASTER_TYPES.ERROR);
+      return;
+    }
+
 
     this.intercom.showToaster('Please wait', `Creating new device type !`, TOASTER_TYPES.LOADING, 30);
     if (this.getformControls()) {
@@ -78,9 +83,9 @@ export class NewDeviceScreenComponent implements OnInit {
   ngOnInit(): void {
     this.newDeviceForm = new FormGroup({
       deviceTypeName: new FormControl(null,
-        [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
+        [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([-. &_a-zA-Z]+[a-zA-Z])?$/)), Validators.maxLength(255), Validators.minLength(3)]),
       deviceType: new FormControl(null,
-        [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
+        [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([-. &_a-zA-Z]+[a-zA-Z])?$/)), Validators.maxLength(20), Validators.minLength(3)]),
     });
     this.intercom.setSelectedModule('device-mgmt');
   }

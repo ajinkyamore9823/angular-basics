@@ -14,7 +14,7 @@
             <small style="font-size: 12px;" class="form-text text-danger" *ngIf="newRoleError">
               Unable to create new role
             </small>
-            <small style="font-size: 12px;" class="form-text text-danger"
+            &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).getErrorMsg }}
             </small>

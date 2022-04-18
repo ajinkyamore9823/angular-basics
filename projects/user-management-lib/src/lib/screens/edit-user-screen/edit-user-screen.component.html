@@ -9,7 +9,7 @@
           <div class="w-100">
             <label for="first_name">First Name</label>
             <input placeholder="John" id="first_name" formControlName="firstName" class="form-control"  autocomplete="off">
-            <small style="font-size: 12px;" class="form-text text-danger"
+            &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('firstName')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('firstName')).getErrorMsg }}
             </small>
@@ -18,7 +18,7 @@
           <div class="w-100">
             <label for="last_name">Last Name</label>
             <input placeholder="Doe" formControlName="lastName" id="last_name" class="form-control" type="text" autocomplete="off">
-            <small style="font-size: 12px;" class="form-text text-danger"
+            &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('lastName')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('lastName')).getErrorMsg }}
             </small>
@@ -31,7 +31,7 @@
           <div class="w-100">
             <label for="email">Email ID:</label>
             <input placeholder="xyz@abcd.com" formControlName="email" id="email" class="form-control" type="text" autocomplete="off">
-            <small style="font-size: 12px;" class="form-text text-danger"
+            &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('email')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('email')).getErrorMsg }}
             </small>
@@ -44,7 +44,7 @@
           <div class="w-100">
             <label for="phone">Phone</label>
             <input placeholder="+1 7877229900" formControlName="phoneNo" id="phone" class="form-control" type="text" autocomplete="off">
-            <small style="font-size: 12px;" class="form-text text-danger"
+            &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('phoneNo')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('phoneNo')).getErrorMsg }}
             </small>
@@ -58,7 +58,7 @@
             <label for="userDetails">User Details</label>
             <input placeholder="+1 7877229900" formControlName="userDetails" id="userDetails" class="form-control"
               type="text">
-            <small style="font-size: 12px;" class="form-text text-danger"
+              &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('userDetails')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('userDetails')).getErrorMsg }}
             </small>
@@ -72,14 +72,14 @@
           <div class="w-100">
             <label for="first_name">Role</label>
             <div class="input-group mb-2" (click)="onRolesClicked()">
-              <input disabled="true" id="password_input" style="border-right: none;" formControlName="roles"
+              <input disabled="true" id="roles" style="border-right: none;" formControlName="roles"
                 class="form-control" type="text" placeholder="Select User Role" autocomplete="off">
               <div class="input-group-append">
                 <button class="mr-2" type="button" mat-icon-button matSuffix>
                   <mat-icon class="eye-grey">menu</mat-icon>
                 </button>
               </div>
-              <small style="font-size: 12px;" class="form-text text-danger"
+              &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('roles')).hasError">
                 {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('roles')).getErrorMsg }}
               </small>
@@ -99,12 +99,12 @@
                   <mat-icon class="eye-grey">menu</mat-icon>
                 </button>
               </div>
-              <small style="font-size: 12px;" class="form-text text-danger"
-                *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('customers')).hasError">
-                {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('customers')).getErrorMsg
-                }}
-              </small>
             </div>
+            &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+              *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('customers')).hasError">
+              {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('customers')).getErrorMsg
+              }}
+            </small>
           </div>
         </div>
 

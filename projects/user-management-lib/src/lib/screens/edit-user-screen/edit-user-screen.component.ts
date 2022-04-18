@@ -19,11 +19,12 @@ export class EditUserScreenComponent implements OnInit {
   showCustomers = false;
   userModel: any;
   updateUserForm: FormGroup;
-  newUserForm: FormGroup;
+  // newUserForm: FormGroup;
   roles: RoleGroupAuthoritiesDTO[];
   customers: any;
   selectedRoles: any;
   selectedUser;
+  missedFields = [];
 
   contentOptions = {
     createBtn: 'Save',
@@ -45,15 +46,15 @@ export class EditUserScreenComponent implements OnInit {
     // this.intercom.selectedUser.subscribe(d => { this.selectedUser = d; });
     this.intercom.setSelectedModule('user-mgmt');
     this.updateUserForm = new FormGroup({
-      firstName: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
-      lastName: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
+      firstName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([a-zA-Z0-9]+[a-zA-Z])?$/)), Validators.maxLength(255), Validators.minLength(3)]),
+      lastName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([a-zA-Z0-9]+[a-zA-Z])?$/)), Validators.maxLength(255), Validators.minLength(3)]),
       email: new FormControl(null,
         [Validators.email, Validators.required, emailValidator, Validators.maxLength(50), Validators.minLength(3)]),
       phoneNo: new FormControl(null, [Validators.maxLength(10), Validators.minLength(3)]),
-      imageUrl: new FormControl('https://cdn-icons-png.flaticon.com/512/147/147144.png',
-        [Validators.required, Validators.maxLength(10), Validators.minLength(3)]),
-      userDetails: new FormControl(null, [Validators.required, Validators.maxLength(100), Validators.minLength(3)]),
-      roles: new FormControl(''),
+      // imageUrl: new FormControl('https://cdn-icons-png.flaticon.com/512/147/147144.png',
+      //   [Validators.required, Validators.maxLength(10), Validators.minLength(3)]),
+      // userDetails: new FormControl(null, [Validators.required, Validators.maxLength(100), Validators.minLength(3)]),
+      roles: new FormControl(null, [Validators.required]),
       customers: new FormControl(null, [Validators.required]),
       tenantId: new FormControl(4)
     });
@@ -118,7 +119,41 @@ export class EditUserScreenComponent implements OnInit {
     });
   }
 
+  validate() {
+    this.missedFields = [];
+    this.updateUserForm.markAllAsTouched();
+    if (this.getVal('firstName').length === 0 ||
+        this.getVal('lastName').length === 0 ||
+        this.getVal('email').length === 0 ||
+        this.getVal('customers').length === 0 ||
+        this.getVal('roles').length === 0) {
+      return false;
+    }
+    return true;
+  }
+
+  getVal(key) {
+    const v = this.updateUserForm.get(key).value || '';
+    console.log(key, v);
+    if (v.length === 0) { this.missedFields.push(key); }
+    return v;
+  }
+
   updateUser() {
+    if (!this.validate()) {
+
+      console.log(this.updateUserForm.hasError);
+      this.intercom.showToaster('Please fill missing details', `Please fill information for ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
+      return;
+    }
+    this.updateUserForm.markAllAsTouched();
+    console.log(this.updateUserForm);
+    if (this.updateUserForm.invalid) {
+      this.intercom.showToaster('Form validation failed', 'Please enter valid data for input fields', TOASTER_TYPES.ERROR);
+      return;
+    }
+
+
     this.userResourceService.updateUserUsingPUT(this.userModel.userId, {
       ...this.userModel,
       ...this.updateUserForm.value

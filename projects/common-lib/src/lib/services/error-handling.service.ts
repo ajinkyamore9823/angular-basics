@@ -65,6 +65,9 @@ export class ErrorHandlingService {
     const alphaNumericPattern = '/^[a-zA-Z0-9]+$/';
     const alphaPattern = '/^[a-zA-Z]+$/';
     const alphaPattern2 = '/^[a-zA-Z ]+$/';
+    const firstAlphanumericPattern = '/^(?=[a-zA-Z])([a-zA-Z0-9]+[a-zA-Z])?$/';//'/^(?=[a-zA-Z])[a-zA-Z]*$/';
+    const alphaSpaceDotDashAmpersand = '/^(?=[a-zA-Z])([-. &a-zA-Z0-9]+[a-zA-Z])?$/';
+    const alphaSpaceDotDashAmpersandUnderscore = '/^(?=[a-zA-Z])([-. &_a-zA-Z]+[a-zA-Z])?$/';
     const emailPattern = /^(?:(?:[\w`~!#$%^&*\-=+;:{}'|,?\/]+(?:(?:\.(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)*"|[\w`~!#$%^&*\-=+;:{}'|,?\/]+))*\.[\w`~!#$%^&*\-=+;:{}'|,?\/]+)?)|(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)+"))@(?:[a-zA-Z\d\-]+(?:\.\w[a-zA-Z\d\-]+)*|\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\])$/gm
     const returnValue = {
       hasError: false,
@@ -77,7 +80,7 @@ export class ErrorHandlingService {
 
     returnValue.hasError = true;
     if (formControl.hasError('required')) {
-      returnValue.getErrorMsg = 'Can not be left blank';
+      returnValue.getErrorMsg = 'Cannot be left blank';
     } else if (formControl.hasError('maxlength') && formControl.hasError('minlength')) {
       returnValue.getErrorMsg = 'Must be between ' + formControl.getError('minlength').requiredLength + ' and ' +
         formControl.getError('maxlength').requiredLength + ' characters';
@@ -89,9 +92,11 @@ export class ErrorHandlingService {
       returnValue.getErrorMsg = 'Password mismatch';
     } else if (formControl.hasError('email') || formControl.hasError('invalidEmail')) {
       returnValue.getErrorMsg = 'invalid email';
+    } else if (formControl.hasError('Username') || formControl.hasError('Username')) {
+      returnValue.getErrorMsg = 'Username requirements not matching';
     } else if (formControl.hasError('pattern')) {
       const pattern = formControl.getError('pattern');
-      console.log(alphaPattern, pattern)
+      console.log(alphaSpaceDotDashAmpersand, pattern)
       if (pattern.requiredPattern === passwordPattern) {
         returnValue.getErrorMsg = 'Password requirements not matching';
       } else if (pattern.requiredPattern === alphaNumericSpaceHyphenPattern) {
@@ -108,13 +113,20 @@ export class ErrorHandlingService {
         returnValue.getErrorMsg = 'only numbers & "."';
       } else if (pattern.requiredPattern === alphaNumericPattern) {
         returnValue.getErrorMsg = 'only letters & numbers';
+      } else if (pattern.requiredPattern === emailPattern) {
+        returnValue.getErrorMsg = 'Email validation failed';
+      } else if (pattern.requiredPattern === firstAlphanumericPattern) {
+        returnValue.getErrorMsg = 'Must starts & ends with Alphanumeric contains numbers';
+      } else if (pattern.requiredPattern === alphaSpaceDotDashAmpersand) {
+        returnValue.getErrorMsg = 'Must starts & ends with Alphanumeric. Contains space, dot, dash and ampersand';
+      } else if (pattern.requiredPattern === alphaSpaceDotDashAmpersandUnderscore) {
+        returnValue.getErrorMsg = 'Must starts & ends with Alphanumeric. Contains space, dot, dash, underscore and ampersand';
       } else if (pattern.requiredPattern === alphaPattern) {
         returnValue.getErrorMsg = 'only letters are allowed';
       } else if (pattern.requiredPattern === alphaPattern2) {
         returnValue.getErrorMsg = 'only letters are allowed';
-      } else if (pattern.requiredPattern === emailPattern) {
-        returnValue.getErrorMsg = 'Email validation failed';
       }
+      
     } else {
       returnValue.getErrorMsg = '';
       returnValue.hasError = false;

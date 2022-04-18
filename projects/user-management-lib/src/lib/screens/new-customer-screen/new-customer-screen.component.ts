@@ -1,12 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { AccountResourceService, CustomerDTO } from 'api-lib';
-import { AuthenticationService } from 'authentication-lib';
+import { CustomerDTO } from 'api-lib';
 import { IntercomService, emailValidator, ErrorHandlingService, TOASTER_TYPES } from 'common-lib';
 import { UserResourceService } from 'api-lib';
-import { CustomerSelectionPopupComponent } from '../../popups/customer-selection-popup/customer-selection-popup.component';
-import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
 import { Router } from '@angular/router';
 
 
@@ -37,7 +34,7 @@ export class NewCustomerScreenComponent implements OnInit {
 
   ngOnInit(): void {
     this.newCustomerForm = new FormGroup({
-      customerName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
+      customerName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([-. &a-zA-Z0-9]+[a-zA-Z])?$/)), Validators.maxLength(255), Validators.minLength(3)]),
       email: new FormControl(null, [Validators.email, Validators.required, emailValidator]),
       phoneNumber: new FormControl(null, [Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
       location: new FormControl(null, [Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(100)])
@@ -51,7 +48,7 @@ export class NewCustomerScreenComponent implements OnInit {
   validate() {
     this.missedFields = [];
     this.newCustomerForm.markAllAsTouched();
-    if (this.getVal('customerName').length === 0 || this.getVal('email').length === 0 || this.getVal('phoneNumber').length === 0 ) {
+    if (this.getVal('customerName').length === 0 || this.getVal('email').length === 0 ) {
       return false;
     }
     return true;
@@ -71,6 +68,11 @@ export class NewCustomerScreenComponent implements OnInit {
       this.intercom.showToaster('Please fill missing details', `Please fill information for ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
       return;
     }
+    if (this.newCustomerForm.invalid) {
+      this.intercom.showToaster('Form validation failed', 'Please enter valid data for input fields', TOASTER_TYPES.ERROR);
+      return;
+    }
+
 
     this.intercom.showToaster('Please wait', `Creating new Customer !`, TOASTER_TYPES.LOADING, 20);
     this.newCustomerForm.markAllAsTouched();

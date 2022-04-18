@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ErrorHandlingService, IntercomService, Page, PaginationComponent } from 'common-lib';
+import { ErrorHandlingService, IntercomService, Page, PaginationComponent, TOASTER_TYPES } from 'common-lib';
 import { Router } from '@angular/router';
 import { DeviceControllerService, DeviceTypeControllerService,
          DeviceGroupControllerService, DeviceGroupDTO } from 'api-lib';
@@ -41,7 +41,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   selectedDeviceGroupId: any;
   searchModel: string;
   content = []; // Rendred Content
-
+  missedFields = [];
   filteredContents = null;
 
   deviceTypeOptions: object[] = [];
@@ -128,6 +128,16 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   }
 
   saveDevice() {
+    if (!this.validate()) {
+      console.log(this.editDeviceForm.hasError);
+      this.intercom.showToaster('Please fill missing details', `Please fill information for ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
+      return;
+    }
+    if (this.editDeviceForm.invalid) {
+      this.intercom.showToaster('Form validation failed', 'Please enter valid data for input fields', TOASTER_TYPES.ERROR);
+      return;
+    }
+
     if (this.getformControls()) {
       let params: DeviceGroupDTO | any;
       const logicalDeviceIds = (this.dataSource.data.filter(device => device.completed === true)).map(device => device.logicalDeviceId);
@@ -162,9 +172,9 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     });
     this.editDeviceForm = new FormGroup({
       deviceTypeName: new FormControl(null,
-        [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
+        [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([-. &_a-zA-Z]+[a-zA-Z])?$/)), Validators.maxLength(255), Validators.minLength(3)]),
       deviceGroupDescription: new FormControl(null,
-        [Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z]+$/)), Validators.maxLength(250), Validators.minLength(3)]),
+        [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([-. &_a-zA-Z]+[a-zA-Z])?$/)), Validators.maxLength(500), Validators.minLength(3)]),
     });
     this.editDeviceForm.patchValue({
       deviceTypeName: this.selectedDeviceGroup.groupName,
@@ -188,6 +198,22 @@ export class EditDeviceGroupScreenComponent implements OnInit {
 
   getformControls() {
     return this.editDeviceForm.controls;
+  }
+
+  validate() {
+    this.missedFields = [];
+    this.editDeviceForm.markAllAsTouched();
+    if (this.getVal('deviceTypeName').length === 0 || this.getVal('deviceGroupDescription').length === 0) {
+      return false;
+    }
+    return true;
+  }
+  getVal(key) {
+
+    const v = this.editDeviceForm.get(key).value || '';
+    console.log(key, v);
+    if (v.length === 0) { this.missedFields.push(key); }
+    return v;
   }
 
   onMapClicked() {
