@@ -43,6 +43,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
   @Input() activeTab = 'Package Components';
   @Input() fileData: any;
   updateUserForm: FormGroup;
+  public newSWPkgForm: FormGroup;
   deciveType: any;
 
   dummyData = {
@@ -102,22 +103,21 @@ export class SharedTableComponent implements OnInit, OnChanges {
   }
 
   ngOnInit(): void {
-    this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
-      this.deviceTypeOptions = resp.content;
+    this.newSWPkgForm = new FormGroup({
+      swName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([-._a-zA-Z0-9]+[a-zA-Z])?$/)),Validators.maxLength(250), Validators.minLength(3)]),
+      description: new FormControl(null, [Validators.required, Validators.maxLength(500), Validators.minLength(3)]),
     });
-    console.log("datasource>>>>>>>>>>.",this.dataSource)
-    // if (!this.dataSource) {
-    //   this.dataSource = [];
-    //   this.innerDataSource = [{ ...this.dummyData }]
-    //   for (let index = 0; index < 20; index++) {
-    //     this.dataSource.push({ ...this.dummyData });
-    //   }
-    // }
+    this.newSWPkgForm.markAllAsTouched();
 
+    console.log("datasource>>>>>>>>>>.",this.dataSource)
     this.deviceTypeController.getDeviceTypesUsingGET(1, 1000).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;
     });
 
+  }
+
+  createPackage() {
+    console.log('clicked');
   }
   updateUser() { }
   selectedTab(tab) { this.activeTab = tab; }

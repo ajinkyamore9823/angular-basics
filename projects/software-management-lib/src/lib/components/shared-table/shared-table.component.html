@@ -8,22 +8,28 @@
       </div>
 
       <div *ngIf="activeTab === 'Upload File'" style="max-width: 60%;flex: 1;margin: 2em auto;">
-
+        <form class="needs-validation" [formGroup]="newSWPkgForm">
         <div class="form-group form-flat">
           <div class="w-100">
             <label for="first_name" style="padding-bottom: 9px;">Software package name</label>
-            <input placeholder="Enter Package Name" name="swName" [(ngModel)]="formData.title" id="first_name"
+            <input placeholder="Enter Package Name" formControlName="swName" name="swName" [(ngModel)]="formData.title" id="first_name"
               class="form-control" type="text" autocomplete="off">
-
+              &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+              *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('swName')).hasError">
+              {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('swName')).getErrorMsg }}
+            </small>
           </div>
         </div>
 
         <div class="form-group form-flat">
           <div class="w-100">
             <label for="last_name" style="padding-bottom: 9px;">Software package description</label>
-            <input placeholder="Enter Package Description" name="decs" [(ngModel)]="formData.description"
+            <input formControlName="description" placeholder="Enter Package Description" name="decs" [(ngModel)]="formData.description"
               class="form-control" type="text" autocomplete="off">
-
+              &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+              *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('description')).hasError">
+              {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('description')).getErrorMsg }}
+            </small>
           </div>
         </div>
 
@@ -40,8 +46,13 @@
         <div class="form-group form-flat">
           <div class="w-100">
             <label for="last_name" style="padding-bottom: 9px;">Target Device Types</label>
-            <app-dropdown [key]="'deviceType'" style="width: 240px;" [value]="deviceType" [label]="deviceType"
+            <app-dropdown formControlName="deviceType" [key]="'deviceType'" style="width: 240px;" [value]="deviceType" [label]="deviceType"
               [options]="deviceTypeOptions" (afterSelected)="afterSelectingDeviceType($event)"></app-dropdown>
+              &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+              *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('deviceType')).hasError">
+              {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('deviceType')).getErrorMsg }}
+            </small>
+  
           </div>
         </div>
 
@@ -60,12 +71,18 @@
               </div>
               <img src="assets/img/calender.svg" alt="">
             </div>
+            &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+            *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('selectedDate')).hasError">
+            {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('selectedDate')).getErrorMsg }}
+          </small>
+
             <calender [(show)]="showC" (afterDateSelected)="afterDateSelected($event)"
               description="Are you sure, do you want to add the package effective date ?"
               style="display: block; position: absolute; left: 30vw; top: 30vh;z-index: 10000;">
             </calender>
           </div>
         </div>
+        </form>
       </div>
       <div *ngIf="activeTab == 'Package Components'">
         <app-nested-collapsible-table [forSoftware]='false' [dataSource]='dataSource.data' [openedElement]='0'>
