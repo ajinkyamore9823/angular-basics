@@ -4,44 +4,57 @@
         <img src="assets/img/delete.svg" alt="Cancel Icon"
             style="height: 25px;width: 25px;position: absolute;top: 20px;right: 20px;">
     </div> -->
-    <div class="container px-5 mb-4 py-2">
-        <h2>Create Configuration Tables Campaign</h2>
-        <div class="mt-2">
-            <div style="font-size: 12px;">Target Package Details:</div>
-            <h3>{{data?.packageData.filename ? data?.packageData.filename : ""}}</h3>
-        </div>
-        <div class="mt-2">
-            <div style="font-size: 12px;">Device Counts:</div>
-            <h3>{{data?.devices ? data?.devices.length : ""}}</h3>
-        </div>
+    <form [formGroup]="newCampaignForm">
+        <div class="container px-5 mb-4 py-2">
+            <h2>Create Configuration Tables Campaign</h2>
+            <div class="mt-2">
+                <div style="font-size: 12px;">Target Package Details:</div>
+                <h3>{{data?.packageData.filename ? data?.packageData.filename : ""}}</h3>
+            </div>
+            <div class="mt-2">
+                <div style="font-size: 12px;">Device Counts:</div>
+                <h3>{{data?.devices ? data?.devices.length : ""}}</h3>
+            </div>
 
-        <div class="mt-2">
-            <div style="font-size: 12px;">Campaign Name:</div>
-            <input placeholder="Enter Campaign Name" [(ngModel)]="createCampaignPayload.title"
-                class="form-control popup-input" type="text" autocomplete="off">
-        </div>
+            <div class="mt-2">
+                <div style="font-size: 12px;">Campaign Name:</div>
+                <input placeholder="Enter Campaign Name" formControlName="campaignName" id="campaignName"
+                    name="campaignName" [(ngModel)]="createCampaignPayload.title" class="form-control popup-input"
+                    type="text" autocomplete="off">
+                &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                    *ngIf="errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignName')).hasError">
+                    {{ errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignName')).getErrorMsg }}
+                </small>
+            </div>
 
-        <div class="mt-2">
-            <div style="font-size: 12px;">Campaign Description:</div>
-            <input placeholder="Enter Campaign Description" [(ngModel)]="data.campaignDescription"
-                class="form-control popup-input" type="text" autocomplete="off">
-        </div>
+            <div class="mt-2">
+                <div style="font-size: 12px;">Campaign Description:</div>
+                <input formControlName="campaignDescription" id="campaignDesc" name="campaignDesc"
+                    placeholder="Enter Campaign Description" [(ngModel)]="data.campaignDescription"
+                    class="form-control popup-input" type="text" autocomplete="off">
+                &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                    *ngIf="errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignDescription')).hasError">
+                    {{
+                    errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignDescription')).getErrorMsg
+                    }}
+                </small>
+            </div>
 
-        <div class="mt-2">
-            <div style="font-size: 16px;">Do you want to create the campaign from selected Packages & Devices?
+            <div class="mt-2">
+                <div style="font-size: 16px;">Do you want to create the campaign from selected Packages & Devices?
+                </div>
+
             </div>
 
         </div>
 
-    </div>
 
-
-    <div style="text-align: right;">
-        <div style="display: inline-block;">
-            <app-button color="secondary" (click)="onCancleClicked()">Cancel</app-button>
-            <app-button style="margin-left: 10px;" (click)="onCreateCampaignClicked()">Create Campaign</app-button>
+        <div style="text-align: right;">
+            <div style="display: inline-block;">
+                <app-button color="secondary" (click)="onCancleClicked()">Cancel</app-button>
+                <app-button style="margin-left: 10px;" (click)="onCreateCampaignClicked()">Create Campaign</app-button>
+            </div>
         </div>
-    </div>
-
+    </form>
 
 </div>

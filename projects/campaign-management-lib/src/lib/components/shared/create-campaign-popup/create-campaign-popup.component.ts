@@ -4,6 +4,8 @@ import { IntercomService } from 'common-lib';
 import { CampaignRequestResourceService } from 'api-lib';
 import { PopupComponent } from 'common-lib';
 import { Router } from '@angular/router';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { ErrorHandlingService } from 'common-lib';
 
 @Component({
   selector: 'lib-create-campaign-popup',
@@ -22,11 +24,19 @@ targetTypeId: null,
 title: "",
 version: ""
 }
+missedFields = [];
+newCampaignForm: FormGroup;
+
 selectedCustomer : any;
-  constructor(private router : Router,private dialog: MatDialog,private campaignResourceService : CampaignRequestResourceService,private intercom : IntercomService,public dialogRef: MatDialogRef<CreateCampaignPopupComponent>,public commonPopup : MatDialogRef<PopupComponent>,
+  constructor(public errorHandlingService: ErrorHandlingService,private router : Router,private dialog: MatDialog,private campaignResourceService : CampaignRequestResourceService,private intercom : IntercomService,public dialogRef: MatDialogRef<CreateCampaignPopupComponent>,public commonPopup : MatDialogRef<PopupComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any) { }
 
   ngOnInit(): void {
+            this.newCampaignForm = new FormGroup({
+      campaignName: new FormControl(null, [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
+      campaignDescription: new FormControl(null, [Validators.required,Validators.maxLength(250), Validators.minLength(3)]),
+      
+    });
             this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
 this.createCampaignPayload.contentType = this.data.contentType;
           console.log('popup data on init', this.data,this.createCampaignPayload);
@@ -38,10 +48,12 @@ this.createCampaignPayload.contentType = this.data.contentType;
   }
 
   onCreateCampaignClicked() {
+    console.log(">>>>>>>>>>>>>>>>>>>>",this.validate())
+  if (this.validate()){
     let deviceIds = this.data.devices.map((x:any)=>{
       return x.deviceId
     })
-   
+   if(deviceIds.length && this.data.packageData.packageVersionId){
   if(this.selectedCustomer.customerId){
 this.createCampaignPayload.customerId = this.selectedCustomer.customerId;
   }
@@ -60,6 +72,8 @@ this.createCampaignUsingDevices(this.createCampaignPayload);
     }
     console.log('create campaign clicked', this.createCampaignPayload,this.data);
     this.dialogRef.close(this.data);
+  }
+}
   }
 
   createCampaignUsingDevices(payload){
@@ -130,5 +144,25 @@ if(err){
 })
   }
 
+
+    validate() {
+      console.log("in validate",this.getVal('campaignName'),this.getVal('campaignDescription'))
+    this.missedFields = [];
+    this.newCampaignForm.markAllAsTouched();
+    console.log(this.newCampaignForm.invalid, this.newCampaignForm.valid)
+    // this.getVal('campaignName').length === 0 ||
+    //     this.getVal('campaignDescription').length === 0
+    if (this.newCampaignForm.invalid) {
+      return false;
+    }
+    return true;
+  }
+
+  getVal(key) {
+    const v = this.newCampaignForm.get(key).value || '';
+    console.log(key, v);
+    if (v.length === 0) { this.missedFields.push(key); }
+    return v;
+  }
 
 }
