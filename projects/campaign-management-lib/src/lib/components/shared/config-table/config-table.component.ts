@@ -38,7 +38,7 @@ export class ConfigTableComponent implements OnInit, OnChanges {
   public selectedRow : any;
   public selectedPackage : any;
   isDesc: boolean = false;
-
+allPackageSelectedCheck : boolean=false;
   fontStyleBold = 'font-weight: normal';
 
   toggleRow(element: any, index: number) {
@@ -124,6 +124,7 @@ export class ConfigTableComponent implements OnInit, OnChanges {
             console.log("package checked",this.selectedPackage,element)
 
             if(this.selectedPackage === element){
+              this.allPackageSelectedCheck = false;
                         this.packageSelectedEvent.emit()
 console.log("1",this.selectedPackage,element);
 this.selectedPackage = undefined
@@ -133,12 +134,14 @@ this.selectedPackage = undefined
       this.selectedPackage = element;
       this.packageSelectedEvent.emit(this.selectedPackage)
       console.log("single selected")
+      this.allPackageSelectedCheck = true;
       }else{
         if(this.selectedPackage != element){
       console.log("multiple selected",this.selectedPackage)
  const dialogRef = this.dialog.open(MultipleSelectionPopupComponent);
         }else{
-          this.packageSelectedEvent.emit()
+          this.packageSelectedEvent.emit();
+          this.allPackageSelectedCheck = false;
         }
 
       }
@@ -162,6 +165,20 @@ this.selectedPackage = undefined
 //          console.log("sort",this.dataSource)
 
     this.dataSource = [...this.dataSource]
+    }
+
+    showCheckbox : boolean = false
+    showCheckboxEvent(show){
+      if(show === false){
+        setTimeout(() => {
+          this.showCheckbox = show;
+
+        }, 100);
+      }else{
+        this.showCheckbox = show;
+
+      }
+console.log("show checkbox",this.showCheckbox)
     }
 }
 

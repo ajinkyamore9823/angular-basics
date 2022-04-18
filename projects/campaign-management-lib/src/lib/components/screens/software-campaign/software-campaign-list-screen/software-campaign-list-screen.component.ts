@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { CampaignRequestResourceService,PackageVersionResourceService } from 'api-lib';
 import { ControlStyle } from 'azure-maps-control';
 import { IntercomService } from 'common-lib';
+import { PaginationComponent } from 'common-lib';
 
 @Component({
   selector: 'lib-soft-campaign-list-screen',
@@ -53,12 +54,14 @@ breadcrumb = "Software Campaign Management > Campaign"
   selectedCustomer : any;
   activeSlide : any;
   PAGES = 1;
-  PER_PAGE = 5;
+  PER_PAGE = 10;
   CURR_PAGE = 1;
   packageSearchModel : string;
   campaignSearchModel : string;
 
   ngOnInit(): void {
+            this.intercom.setSelectedModule("software-mgmt")
+
         this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
    // this.getAllPackages();
    this.getAllCampaigns();
@@ -105,11 +108,15 @@ customerId = this.selectedCustomer.customerId;
   filterCriteria: `{\"customer_id\":${customerId}}`
 } as any,0,1000).subscribe((x:any)=>{
     console.log("get all campaign data",x);
-    this.campaignDetails = x;
+   
 
-    this.campaignDataSource.data = this.campaignDetails.map(x=>{
+    this.campaignDataSource.data = x.map(x=>{
     return {data : {id : x.campaignId},"NAME" : x.title,"DESCRIPTION" :  "NA", "TARGET DEVICE TYPE":x.targetType, "DEVICE COUNT" : x.count, "CAMPAIGN STATUS" : x.status, "CREATED BY" : x.createdBy, "DATE" : new Date(x.createdOn).toLocaleDateString('en-us', { year:"numeric", month:"short", day:"numeric"})}
   });
+  this.campaignDetails = this.campaignDataSource.data;
+
+   this.PAGES = this.campaignDataSource.data.length;
+   this.campaignDataSource.data  = PaginationComponent.processPages(this.campaignDataSource.data, this.PAGES, this.PER_PAGE)
   this.campaignDataSource.data = [...this.campaignDataSource.data]
   })
 }
@@ -135,18 +142,21 @@ getAllPackages(){
         const text = $event.toLowerCase();
         if (text) {
         if(type === 'campaign'){
-this.filteredCampaignDataSource = this.campaignDataSource.data.filter((x:any)=>{
-  if(x["NAME"].toLowerCase().includes(text)){
-    return x;
-  }
-})
-        }else if(type === 'package'){
-this.filteredPackageDataSource = this.packageDataSource.data.filter((x:any)=>{
+this.filteredCampaignDataSource = this.campaignDetails.filter((x:any)=>{
   if(x["NAME"].toLowerCase().includes(text)){
     return x;
   }
 })
         }
+//         else if(type === 'package'){
+// this.filteredPackageDataSource = this.packageDataSource.data.filter((x:any)=>{
+//   if(x["NAME"].toLowerCase().includes(text)){
+//     return x;
+//   }
+// })
+//         }
+    }else{
+      this.filteredCampaignDataSource = undefined
     }
   }
 }

@@ -12,7 +12,9 @@ export class BaseLayoutComponent implements OnInit {
   @Input() hideNav = false;
 
   @ViewChild('header') header: ElementRef;
+  @ViewChild('breadcrumbEl') breadcrumbEl: ElementRef;
   headHeight = '0px';
+  breadHeight = '0px';
   toolbarHeight = 'calc(100vh - 0px)';
 
   constructor(
@@ -22,10 +24,13 @@ export class BaseLayoutComponent implements OnInit {
   ngOnInit(): void {
     setTimeout(() => {
       const headElement = this.header.nativeElement as HTMLElement;
+      const breadcrumbElement = this.breadcrumbEl.nativeElement as HTMLElement;
       this.headHeight = `${headElement.clientHeight}px`;
+      this.breadHeight = `${breadcrumbElement.clientHeight + headElement.clientHeight}px`;
       console.log(this.headHeight);
       this.toolbarHeight = `calc(100vh - ${this.headHeight})`;
       this.intercom.setPersist('headerHeight', this.headHeight);
+      this.intercom.setPersist('breadHeight', this.breadHeight);
     });
   }
 

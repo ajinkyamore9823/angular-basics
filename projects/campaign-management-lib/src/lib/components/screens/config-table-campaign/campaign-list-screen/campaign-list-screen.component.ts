@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { CampaignRequestResourceService,PackageVersionResourceService } from 'api-lib';
 import { ControlStyle } from 'azure-maps-control';
 import { IntercomService } from 'common-lib';
+import { PaginationComponent } from 'common-lib';
 
 @Component({
   selector: 'lib-campaign-list-screen',
@@ -54,7 +55,7 @@ breadcrumb = "Configuration Tables Campaign Management > Packages"
   selectedCustomer : any;
   activeSlide : any;
   PAGES = 1;
-  PER_PAGE = 5;
+  PER_PAGE = 10;
   CURR_PAGE = 1;
   packageSearchModel : string;
   campaignSearchModel : string;
@@ -63,7 +64,7 @@ breadcrumb = "Configuration Tables Campaign Management > Packages"
         this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
     this.getAllPackages();
   this.activeSlide = this.mainContentOptions.tabs[0];
-
+this.intercom.setSelectedModule("campaign-mgmt")
   }
 
   onNewCampaignClicked(){
@@ -105,25 +106,32 @@ customerId = this.selectedCustomer.customerId;
   filterCriteria: `{\"customer_id\":${customerId}}`
 } as any,0,1000).subscribe((x:any)=>{
     console.log("get all campaign data",x);
-    this.campaignDetails = x;
+    
 
-    this.campaignDataSource.data = this.campaignDetails.map(x=>{
+    this.campaignDataSource.data = x.map(x=>{
     return {data : {id : x.campaignId},"NAME" : x.title,"DESCRIPTION" :  "NA", "TARGET DEVICE TYPE":x.targetType, "DEVICE COUNT" : x.count, "CAMPAIGN STATUS" : x.status, "CREATED BY" : x.createdBy, "DATE" : new Date(x.createdOn).toLocaleDateString('en-us', { year:"numeric", month:"short", day:"numeric"})}
   });
-  this.campaignDataSource.data = [...this.campaignDataSource.data]
+    this.campaignDetails = this.campaignDataSource.data;
+
+        this.campaignDataSource.data  = PaginationComponent.processPages(this.campaignDataSource.data, this.PAGES, this.PER_PAGE)
+     this.PAGES = this.campaignDataSource.data.length;
+
+        this.campaignDataSource.data = [...this.campaignDataSource.data]
   })
 }
 
 getAllPackages(){
   this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({filter_criteria:"{\"content_type\":\"CONFIG\"}"} as any).subscribe((x:any)=>{
     console.log("package data",x);
-    this.packageDetails = x.content;
-    this.packageDataSource.data = this.packageDetails.map((x:any)=>{
+
+    this.packageDataSource.data = x.content.map((x:any)=>{
           return {"NAME" : x.filename, "TARGET DEVICE TYPE":x.targetType, "EFFECTIVE DATE" : new Date(x.activationTime).toLocaleDateString('en-us', { year:"numeric", month:"short", day:"numeric"}), "CREATED BY" : x.createdBy}
-
     })
-          this.packageDataSource.data = [...this.packageDataSource.data]
+        this.packageDetails = this.packageDataSource.data;
+        this.packageDataSource.data  = PaginationComponent.processPages(this.packageDataSource.data, this.PAGES, this.PER_PAGE)
+        this.PAGES = this.packageDataSource.data.length;
 
+          this.packageDataSource.data = [...this.packageDataSource.data]
   })
 }
 
@@ -135,18 +143,27 @@ getAllPackages(){
         const text = $event.toLowerCase();
         if (text) {
         if(type === 'campaign'){
-this.filteredCampaignDataSource = this.campaignDataSource.data.filter((x:any)=>{
+this.filteredCampaignDataSource = this.campaignDetails.filter((x:any)=>{
   if(x["NAME"].toLowerCase().includes(text)){
     return x;
   }
 })
         }else if(type === 'package'){
-this.filteredPackageDataSource = this.packageDataSource.data.filter((x:any)=>{
+this.filteredPackageDataSource = this.packageDetails.filter((x:any)=>{
   if(x["NAME"].toLowerCase().includes(text)){
     return x;
   }
 })
+
+console.log("filteredPackageDataSource",this.filteredPackageDataSource)
         }
+    }else{
+         if(type === 'campaign'){
+this.filteredCampaignDataSource = undefined
+         }else if(type === 'package'){
+this.filteredPackageDataSource = undefined
+          }
+      console.log("no text")
     }
   }
 }

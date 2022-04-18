@@ -14,3 +14,7 @@
     padding: 8px !important;
     color: #7B7B7B !important;
 }
+
+::ng-deep .cdk-global-overlay-wrapper, .cdk-overlay-container {
+    z-index: 100000 !important;
+}

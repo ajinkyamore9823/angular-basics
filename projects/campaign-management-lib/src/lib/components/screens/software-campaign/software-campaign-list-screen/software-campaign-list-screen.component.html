@@ -50,7 +50,7 @@
                                     <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
                                 </div>
                                 <lib-config-table (rowClicked)="campaignRowClicked($event)"
-                                    [dataSource]="filteredCampaignDataSource || campaignDataSource.data"
+                                    [dataSource]="filteredCampaignDataSource || campaignDataSource.data[CURR_PAGE - 1]"
                                     [forSoftware]='false'>
                                 </lib-config-table>
                                 <h3 *ngIf="campaignDataSource.data.length === 0" class="p-1 px-5"

@@ -34,6 +34,8 @@ campaignDevices = [];
   packageDetails : any;
 
   ngOnInit(): void {
+        this.intercom.setSelectedModule("software-mgmt")
+
         this.id = this.activatedRoute.snapshot.paramMap.get('id');
        // this.getCampaignDevices(this.id);
         this.selectedCustomer = this.intercom.getPersist('selectedCustomer');

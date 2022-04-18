@@ -1,19 +1,23 @@
-<mat-table #table id="parentTable" [dataSource]="dataSource" style="margin: 0;max-height: 500px;" multiTemplateDataRows>
+<mat-table #table id="parentTable" [dataSource]="dataSource" style="overflow-x: hidden;margin: 0;max-height: 500px;"
+    multiTemplateDataRows>
 
     <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
         <div *ngIf="column != '#';else showE">
             <mat-header-cell *matHeaderCellDef class="mat-header-cell-wrapper">
-                <mat-checkbox style="padding: 5px;
-                    padding-right: 10px;" *ngIf="column === 'NAME' && forNewCampaign">
+                <mat-checkbox [checked]="allPackageSelectedCheck" (mouseenter)="showCheckboxEvent(true)"
+                    (mouseleave)="showCheckboxEvent(false)" style="position:absolute;padding: 5px;
+                    padding-right: 10px;"
+                    *ngIf="column === 'NAME' && forNewCampaign && (showCheckbox || allPackageSelectedCheck)">
                 </mat-checkbox>
-                <div [ngClass]="column === 'NAME' && !forNewCampaign ? 'first-header' : ''">
+                <div (mouseenter)="showCheckboxEvent(true)" (mouseleave)="showCheckboxEvent(false)"
+                    [ngClass]="column === 'NAME' ? 'first-header' : ''">
                     {{ column | uppercase }}
                 </div>
                 <img style="padding-left: 10px;" *ngIf="column === 'NAME'" (click)="sort('NAME')"
                     src="assets/img/sort.svg" />
             </mat-header-cell>
             <mat-cell *matCellDef="let element;let i = dataIndex;" title="{{ element[column] }}"
-                style="font-size: 16px; color: #DADDE0; font-family: 'Roboto';padding: 10px;">
+                style="font-size: 16px; color: #DADDE0; font-family: 'Roboto';padding: 10px;position: relative;">
                 <mat-checkbox style="position: absolute;padding: 5px;
     padding-right: 10px;" (click)="packageSelected(element)"
                     *ngIf="column === 'NAME' && (selectedRow === element || selectedPackage === element)">
@@ -51,7 +55,7 @@
                 *ngIf="element?.children?.length > 0" [@detailExpand]="expandedElement >= 0 ? 'expanded' : 'collapsed'">
                 <div class="inner-table">
                     <ng-content></ng-content>
-                    <mat-table #innerTables [dataSource]="element.children">
+                    <mat-table style="width: 96% !important;" #innerTables [dataSource]="element.children">
                         <ng-container matColumnDef="{{innerColumn}}" *ngFor="let innerColumn of innerDisplayedColumns">
                             <mat-header-cell style="flex: 1;" *matHeaderCellDef mat-sort-header> {{innerColumn}}
                             </mat-header-cell>
@@ -69,7 +73,8 @@
         </mat-cell>
     </ng-container>
 
-    <mat-header-row style="background:#004373; margin: 1em; border-bottom: none; font-size: 18px; border-radius: 5px;"
+    <mat-header-row
+        style="position: sticky;top: 0;background:#004373; margin: 1em; border-bottom: none; font-size: 18px; border-radius: 5px;"
         *matHeaderRowDef="displayedColumns"></mat-header-row>
     <mat-row [ngClass]="forNewCampaign ? 'row-details' : ''"
         *matRowDef="let element; columns: displayedColumns;let i = dataIndex" (mouseenter)="mouseEnter(element)"

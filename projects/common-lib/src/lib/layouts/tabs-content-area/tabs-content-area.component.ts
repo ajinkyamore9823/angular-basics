@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { IntercomService } from '../../services/intercom.service';
 
 @Component({
   selector: 'tabs-content-area',
@@ -17,11 +18,12 @@ export class TabsContentAreaComponent implements OnInit {
     onRefreshBtn: () => {}
   };
   tabs = [];
+  breadHeight = 0
 
-  constructor() { }
+  constructor(public intercom: IntercomService) { }
 
   ngOnInit(): void {
-
+    this.breadHeight = this.intercom.getPersist('breadHeight')
   }
 
   afterTabSelected(label: string) {

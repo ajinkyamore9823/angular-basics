@@ -5,6 +5,8 @@ import { Router } from '@angular/router';
 import { CampaignRequestResourceService,PackageVersionResourceService,DeviceTypeControllerService,DeviceGroupControllerService } from 'api-lib';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
+import { PaginationComponent } from 'common-lib';
+import { IntercomService } from 'common-lib';
 import { CreateCampaignPopupComponent } from '../../../shared/create-campaign-popup/create-campaign-popup.component';
 declare let FullscreenControl;
 
@@ -79,17 +81,19 @@ deviceGroupId : null
 }
 packageDataCount : number = null;
   PAGES = 1;
-  PER_PAGE = 5;
+  PER_PAGE = 10;
   CURR_PAGE = 1;
 packageSelectedCheck : boolean = false;
 
 
 
 
-  constructor(private router : Router,private dialog: MatDialog
+  constructor(private intercom : IntercomService,private router : Router,private dialog: MatDialog
 ,private deviceGroupControllerService : DeviceGroupControllerService,private packageVersionResourceService : PackageVersionResourceService,private deviceTypeControllerService : DeviceTypeControllerService) { }
 
   ngOnInit(): void {
+    this.intercom.setSelectedModule("campaign-mgmt")
+
     this.getAllPackages();
     this.getDeviceTypes();
     this.getDeviceGroups();
@@ -101,9 +105,11 @@ packageSelectedCheck : boolean = false;
   }
 
   changeRadioButton(val,type){
+
     if(type === 'selectedConnectionStatus'){
         console.log("selectedConnectionStatus changed",val)
         this.filterCriteria.selectedConnectionStatus = val;
+        
     }    
     if(type === 'selectedFaultsStatus'){
         console.log("selectedFaultsStatus changed",val)
@@ -115,6 +121,8 @@ packageSelectedCheck : boolean = false;
                 this.filterCriteria.selectedOperationalStatus = val;
 
     }
+        this.searchDevices();
+
   }
 
   clickedRadioButton(val,type){
@@ -136,6 +144,8 @@ packageSelectedCheck : boolean = false;
         console.log("selectedOperationalStatus clicked",this.filterCriteria.selectedOperationalStatus)
 
     }
+        this.searchDevices();
+
   }
 
   createCampaign(){
@@ -167,8 +177,9 @@ getAllPackages(){
     this.packageDetails = x.content;
     this.packageDataSource.data = this.packageDetails.map((x:any)=>{
           return {"NAME" : x.filename, "DESCRIPTION" : "Lorem ipsum dolor sit..","DEVICE TYPE":x.targetType, "EFFECTIVE DATE" : new Date(x.activationTime).toLocaleDateString('en-us', { year:"numeric", month:"short", day:"numeric"}), "UPLOADED BY" : x.createdBy,data : x}
-
     })
+            this.packageDataSource.data  = PaginationComponent.processPages(this.packageDataSource.data, this.PAGES, this.PER_PAGE)
+        this.PAGES = this.packageDataSource.data.length;
   })
 }
 
@@ -192,7 +203,7 @@ afterSelectingDeviceType(event){
   updateSearchModel($event: string) {
         const text = $event.toLowerCase();
     if (text) {
-this.filteredDevices = this.devices.filter((x:any)=>{
+this.filteredDevices = this.devicesForFilter.filter((x:any)=>{
   if(x.serialNo.toLowerCase().includes(text)){
    return x;
   }
@@ -227,6 +238,7 @@ console.log("filtered devices on search text",this.devices,this.filteredDevices)
     })
   }
 
+  devicesForFilter : any;
   searchDevices(){
     var filter : any
     let selectedFaultsStatus = `{\"fault_status\":\"${this.filterCriteria.selectedFaultsStatus}\"}`;
@@ -258,9 +270,14 @@ filter = {
 }
       console.log("query array",filter);
   this.deviceGroupControllerService.searchDevicesByFiterCriteriaUsingPOST(filter).subscribe((x:any)=>{
-  this.devices = x.map((y:any)=>{
+  let devicesForfilter = x.map((y:any)=>{
     return { ...y, isChecked : false}
   });
+
+  this.devices = devicesForfilter;
+  this.devicesForFilter = devicesForfilter;
+          this.devices  = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
+        this.PAGES = this.devices.length;
   //this.createCampaignData.devices = this.devices;
     console.log("search devices",this.devices);
 
@@ -579,5 +596,13 @@ this.packageDataCount = [event].length;
     afterPageSelected(page: any) {
     this.CURR_PAGE = page;
   }
-
+  resetFilter(){
+    this.filterCriteria.selectedConnectionStatus = "";
+    this.filterCriteria.selectedFaultsStatus = "";
+    this.filterCriteria.selectedOperationalStatus = "";
+    this.selectedConnectionStatus = undefined;
+    this.selectedFaultsStatus = undefined;
+    this.selectedOperationalStatus = undefined;
+    this.searchDevices();
+  }
 }
