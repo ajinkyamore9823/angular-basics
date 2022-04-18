@@ -13,7 +13,7 @@ import { Router } from '@angular/router';
 export class CreateCampaignPopupComponent implements OnInit {
 createCampaignPayload ={
 activationTime: "2022-03-28T05:22:56.506Z",
-contentType: "CONFIG",
+contentType: "",
 customerId: null,
 filterCriteria: "",
 packageId: [],
@@ -28,8 +28,8 @@ selectedCustomer : any;
 
   ngOnInit(): void {
             this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
-
-          console.log('popup data on init', this.data);
+this.createCampaignPayload.contentType = this.data.contentType;
+          console.log('popup data on init', this.data,this.createCampaignPayload);
 
   }
 
@@ -65,7 +65,23 @@ this.createCampaignUsingDevices(this.createCampaignPayload);
   createCampaignUsingDevices(payload){
 this.campaignResourceService.createCampaignRequestDevicesUsingPOST(payload).subscribe((x:any)=>{
   console.log("campaign created using devices",x)
-  this.router.navigateByUrl("screens/campaign-management/list")
+
+   const successDiaglo = this.dialog.open(PopupComponent,{
+            data: {
+              title: 'Campaign Creation Successful!',
+              description: `Campaign Has been created successfully`,
+            }
+          }
+      );
+      setTimeout(() => {
+        successDiaglo.close();
+        if(this.createCampaignPayload.contentType === "CONFIG"){
+            this.router.navigateByUrl("screens/campaign-management/list")
+        }else if(this.createCampaignPayload.contentType === "SOFTWARE"){
+                      this.router.navigateByUrl("screens/campaign-management/software-list")
+
+        }
+      }, 600);
 },(err:any)=>{
 if(err){
   // this.dialogRef.close();
@@ -83,8 +99,34 @@ if(err){
   createCampaignUsingGroup(id,payload){
     this.campaignResourceService.createCampaignRequestGroupUsingPOST(id,payload).subscribe((x:any)=>{
   console.log("campaign created using group",x)
-    this.router.navigateByUrl("screens/campaign-management/list")
+   const successDiaglo = this.dialog.open(PopupComponent,{
+            data: {
+              title: 'Campaign Creation Successful!',
+              description: `Campaign Has been created successfully`,
+            }
+          }
+      );
+      setTimeout(() => {
+        successDiaglo.close();
+    if(this.createCampaignPayload.contentType === "CONFIG"){
+            this.router.navigateByUrl("screens/campaign-management/list")
+        }else if(this.createCampaignPayload.contentType === "SOFTWARE"){
+                      this.router.navigateByUrl("screens/campaign-management/software-list")
 
+        }
+      }, 600);
+
+},(err:any)=>{
+if(err){
+  // this.dialogRef.close();
+  const errDialog = this.dialog.open(PopupComponent,{
+            data: {
+              title: 'Failed to create campaign',
+              description: `It was not possible to create campaign at momment please try again later.`,
+            }
+          }
+      );
+}
 })
   }
 

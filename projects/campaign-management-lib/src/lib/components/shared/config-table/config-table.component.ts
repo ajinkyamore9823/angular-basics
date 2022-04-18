@@ -121,7 +121,15 @@ export class ConfigTableComponent implements OnInit, OnChanges {
     }  }
 
     packageSelected(element){
-      if(!this.selectedPackage && this.selectedPackage != element){
+            console.log("package checked",this.selectedPackage,element)
+
+            if(this.selectedPackage === element){
+                        this.packageSelectedEvent.emit()
+console.log("1",this.selectedPackage,element);
+this.selectedPackage = undefined
+            }
+
+      else if(!this.selectedPackage && this.selectedPackage != element){
       this.selectedPackage = element;
       this.packageSelectedEvent.emit(this.selectedPackage)
       console.log("single selected")

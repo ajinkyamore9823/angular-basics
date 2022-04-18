@@ -10,16 +10,14 @@ import { IntercomService } from 'common-lib';
   styleUrls: ['./software-campaign-details-screen.component.scss']
 })
 export class SoftwareCampaignDetailsScreenComponent implements OnInit {
-
-  
-  constructor(private manifestVersionResourceService : ManifestVersionResourceService,private router: Router, private activatedRoute: ActivatedRoute, private deviceUpdateResourceService: DeviceUpdateResourceService, private campaignResourceService: CampaignRequestResourceService, private intercom: IntercomService) { }
+ constructor(private manifestVersionResourceService : ManifestVersionResourceService,private router: Router, private activatedRoute: ActivatedRoute, private deviceUpdateResourceService: DeviceUpdateResourceService, private campaignResourceService: CampaignRequestResourceService, private intercom: IntercomService) { }
 
 campaignDetails = [];
 
 campaignDevices = [];
   mainContentOptions = {
-    // createBtn: 'New Campaign',
-    tabs: ['Campaign Devices', 'Configuration Tables'],
+    createBtn: 'New Campaign',
+    tabs: ['Campaign Details'],
     onCreateClicked: this.onNewCampaignClicked.bind(this),
     // onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
@@ -32,7 +30,8 @@ campaignDevices = [];
    CURR_PAGE = 1;
   campaignDataSource = new MatTableDataSource<any>();
   configTableDataSource = new MatTableDataSource<any>();
-  breadcrumb = "Configuration Tables Campaign Management > Campaign > Campaign Devices"
+  breadcrumb = "Software Campaign Management > Campaign Details";
+  packageDetails : any;
 
   ngOnInit(): void {
         this.id = this.activatedRoute.snapshot.paramMap.get('id');
@@ -44,15 +43,16 @@ campaignDevices = [];
   }
 
   onNewCampaignClicked() {
+this.router.navigateByUrl("/screens/campaign-management/software-new-campaign");
 
   }
 
     afterTabSelected(label) {
     this.activeSlide = label;
    if(label === 'Campaign Devices'){
-     this.breadcrumb = "Configuration Tables Campaign Management > Campaign > Campaign Devices"
+     //this.breadcrumb = "Configuration Tables Campaign Management > Campaign > Campaign Devices"
    }else{
-    this.breadcrumb = "Configuration Tables Campaign Management > Campaign > Configuration Tables"
+    //this.breadcrumb = "Configuration Tables Campaign Management > Campaign > Configuration Tables"
 
    }
   }
@@ -69,7 +69,7 @@ customerId = this.selectedCustomer.customerId;
     this.campaignResourceService.getAllCampaignReqWithFilterUsingPOST(
  {
   filterCriteria: `{\"customer_id\":${customerId}}`
-} as any,1,100).subscribe((x:any)=>{
+} as any,0,1000).subscribe((x:any)=>{
     this.campaignDetails = x.filter((y:any)=>{
       if(y.campaignId === parseInt(this.id)){
         return x;
@@ -89,6 +89,7 @@ customerId = this.selectedCustomer.customerId;
     this.campaignDataSource.data = [...this.campaignDataSource.data];
     this.getCampaignDevices(this.id);
     this.getConfigPackageVersionsByManifest(this.campaignDetails[0]?.manifestVersionId)
+    this.getPackageDetailsByManifestId(this.campaignDetails[0]?.manifestVersionId)
   });
 }
 
@@ -113,7 +114,7 @@ getCampaignDevices(id) {
   }
 
   onPrevClick() {
-    this.router.navigateByUrl('/screens/campaign-management/list');
+    this.router.navigateByUrl('/screens/campaign-management/software-list');
   }
 
   getConfigPackageVersionsByManifest(manifestVersionId : number){
@@ -126,6 +127,13 @@ getCampaignDevices(id) {
         });
     });
     this.configTableDataSource.data = [...this.configTableDataSource.data];
+    })
+  }
+
+  getPackageDetailsByManifestId(id){
+    this.manifestVersionResourceService.getAllPackagesInManifestUsingGET(id).subscribe((x:any)=>{
+      console.log("package version details by manifest id",x);
+      this.packageDetails = x[0];
     })
   }
 

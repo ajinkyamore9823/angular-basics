@@ -31,7 +31,8 @@ campaignDevices = [];
    CURR_PAGE = 1;
   campaignDataSource = new MatTableDataSource<any>();
   configTableDataSource = new MatTableDataSource<any>();
-  breadcrumb = "Configuration Tables Campaign Management > Campaign > Campaign Devices"
+  breadcrumb = "Configuration Tables Campaign Management > Campaign > Campaign Devices";
+  packageDetails : any;
 
   ngOnInit(): void {
         this.id = this.activatedRoute.snapshot.paramMap.get('id');
@@ -68,7 +69,7 @@ customerId = this.selectedCustomer.customerId;
     this.campaignResourceService.getAllCampaignReqWithFilterUsingPOST(
  {
   filterCriteria: `{\"customer_id\":${customerId}}`
-} as any,1,100).subscribe((x:any)=>{
+} as any,0,1000).subscribe((x:any)=>{
     this.campaignDetails = x.filter((y:any)=>{
       if(y.campaignId === parseInt(this.id)){
         return x;
@@ -88,6 +89,7 @@ customerId = this.selectedCustomer.customerId;
     this.campaignDataSource.data = [...this.campaignDataSource.data];
     this.getCampaignDevices(this.id);
     this.getConfigPackageVersionsByManifest(this.campaignDetails[0]?.manifestVersionId)
+    this.getPackageDetailsByManifestId(this.campaignDetails[0]?.manifestVersionId)
   });
 }
 
@@ -125,6 +127,13 @@ getCampaignDevices(id) {
         });
     });
     this.configTableDataSource.data = [...this.configTableDataSource.data];
+    })
+  }
+
+  getPackageDetailsByManifestId(id){
+    this.manifestVersionResourceService.getAllPackagesInManifestUsingGET(id).subscribe((x:any)=>{
+      console.log("package version details by manifest id",x);
+      this.packageDetails = x[0];
     })
   }
 

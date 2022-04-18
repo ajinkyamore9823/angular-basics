@@ -1,7 +1,7 @@
-<base-layout pageTitle="Configuration Tables Campaign Management" [breadcrumb]="breadcrumb">
+<base-layout pageTitle="Software Campaign Management" [breadcrumb]="breadcrumb">
     <div class="container-fluid py-4 px-5">
         <tabs-content-area [mainContentOptions]="mainContentOptions">
-            <div *ngIf="activeSlide == 'Campaign Devices'">
+            <div *ngIf="activeSlide == 'Campaign Details'">
                 <div class="">
                     <div style="position: relative;">
                         <div class="py-3">
@@ -17,15 +17,15 @@
     color: #DADDE0;">Configuration Tables Package Component Details:</div>
                                             <div style="font-family: 'Roboto Regular';
     font-size: 16px;
-    font-weight: bold;">BC Transit Configuration Package Bus Validator</div>
+    font-weight: bold;">{{packageDetails.title}}</div>
                                         </div>
                                         <div class="col-md-6">
-                                            <div style="    font-family: 'Roboto Regular';
+                                            <!-- <div style="    font-family: 'Roboto Regular';
     font-size: 14px;
     color: #DADDE0;">Group Campaign</div>
                                             <div style="font-family: 'Roboto Regular';
     font-size: 16px;
-    font-weight: bold;">group name</div>
+    font-weight: bold;">group name</div> -->
                                         </div>
                                     </div>
                                 </lib-config-table>
@@ -65,15 +65,15 @@
                                         color: #DADDE0;">Configuration Tables Package Component Details:</div>
                                             <div style="font-family: 'Roboto Regular';
                                         font-size: 16px;
-                                        font-weight: bold;">BC Transit Configuration Package Bus Validator</div>
+                                        font-weight: bold;">{{packageDetails.title}}</div>
                                         </div>
                                         <div class="col-md-6">
-                                            <div style="    font-family: 'Roboto Regular';
+                                            <!-- <div style="    font-family: 'Roboto Regular';
                                         font-size: 14px;
                                         color: #DADDE0;">Group Campaign</div>
                                             <div style="font-family: 'Roboto Regular';
                                         font-size: 16px;
-                                        font-weight: bold;">group name</div>
+                                        font-weight: bold;">group name</div> -->
                                         </div>
                                     </div>
                                 </lib-config-table>

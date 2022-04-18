@@ -71,6 +71,7 @@ listOptions = {
   theme: any;
 
   createCampaignData = {
+    contentType : "CONFIG",
 packageName : "",
 devices : [],
 packageData : {},

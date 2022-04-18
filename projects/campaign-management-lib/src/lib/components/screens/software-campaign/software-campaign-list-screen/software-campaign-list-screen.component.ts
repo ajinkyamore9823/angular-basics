@@ -11,9 +11,7 @@ import { IntercomService } from 'common-lib';
   styleUrls: ['./software-campaign-list-screen.component.scss']
 })
 export class SoftwareCampaignListScreenComponent implements OnInit {
-
-
-  constructor(private router: Router,private packageVersionResourceService : PackageVersionResourceService,private campaignResourceService : CampaignRequestResourceService,private intercom : IntercomService) { }
+ constructor(private router: Router,private packageVersionResourceService : PackageVersionResourceService,private campaignResourceService : CampaignRequestResourceService,private intercom : IntercomService) { }
   packageDataSource = new MatTableDataSource<any>();
   campaignDataSource = new MatTableDataSource<any>();
   filteredPackageDataSource :any;
@@ -43,11 +41,11 @@ campaignDevices = [
   }
 ]
 
-breadcrumb = "Configuration Tables Campaign Management > Packages"
+breadcrumb = "Software Campaign Management > Campaign"
 
   mainContentOptions = {
     createBtn: 'New Campaign',
-    tabs: ['Packages', 'Campaign'],
+    tabs: ['Campaigns'],
     onCreateClicked: this.onNewCampaignClicked.bind(this),
     //onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
@@ -62,22 +60,23 @@ breadcrumb = "Configuration Tables Campaign Management > Packages"
 
   ngOnInit(): void {
         this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
-    this.getAllPackages();
+   // this.getAllPackages();
+   this.getAllCampaigns();
   this.activeSlide = this.mainContentOptions.tabs[0];
 
   }
 
   onNewCampaignClicked(){
-this.router.navigateByUrl("/screens/campaign-management/new-campaign");
+this.router.navigateByUrl("/screens/campaign-management/software-new-campaign");
   }
 
     afterTabSelected(label) {
     this.activeSlide = label;
     if(this.activeSlide === "Campaign"){
       this.getAllCampaigns();
-      this.breadcrumb = "Configuration Tables Campaign Management > Campaign"
+     // this.breadcrumb = "Configuration Tables Campaign Management > Campaign"
     }else{
-      this.breadcrumb = "Configuration Tables Campaign Management > Packages"
+      //this.breadcrumb = "Configuration Tables Campaign Management > Packages"
 
     }
       this.campaignDataSource.data = [...this.campaignDataSource.data];
@@ -92,7 +91,7 @@ this.router.navigateByUrl("/screens/campaign-management/new-campaign");
 this.campaignDataSource.data = [...this.campaignDataSource.data]
 
     console.log("datasource",this.campaignDataSource.data);
-    this.router.navigateByUrl(`/screens/campaign-management/details/${event.element.data.id}`);
+    this.router.navigateByUrl(`/screens/campaign-management/software-details/${event.element.data.id}`);
     
   }
 
@@ -104,7 +103,7 @@ customerId = this.selectedCustomer.customerId;
   this.campaignResourceService.getAllCampaignReqWithFilterUsingPOST(
  {
   filterCriteria: `{\"customer_id\":${customerId}}`
-} as any,1,100).subscribe((x:any)=>{
+} as any,0,1000).subscribe((x:any)=>{
     console.log("get all campaign data",x);
     this.campaignDetails = x;
 
@@ -116,7 +115,7 @@ customerId = this.selectedCustomer.customerId;
 }
 
 getAllPackages(){
-  this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({filter_criteria:"{\"content_type\":\"CONFIG\"}"} as any).subscribe((x:any)=>{
+  this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({filter_criteria:"{\"content_type\":\"SOFTWARE\"}"} as any).subscribe((x:any)=>{
     console.log("package data",x);
     this.packageDetails = x.content;
     this.packageDataSource.data = this.packageDetails.map((x:any)=>{
