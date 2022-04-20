@@ -10,10 +10,18 @@
             <div class="mt-2">
                 <div style="font-size: 12px;">Target Package Details:</div>
                 <h3>{{data?.packageData.filename ? data?.packageData.filename : ""}}</h3>
+                &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                    *ngIf="!data?.packageData?.filename">
+                    Please select package
+                </small>
             </div>
             <div class="mt-2">
                 <div style="font-size: 12px;">Device Counts:</div>
                 <h3>{{data?.devices ? data?.devices.length : ""}}</h3>
+                &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                    *ngIf="!data?.devices.length">
+                    Please select device
+                </small>
             </div>
 
             <div class="mt-2">

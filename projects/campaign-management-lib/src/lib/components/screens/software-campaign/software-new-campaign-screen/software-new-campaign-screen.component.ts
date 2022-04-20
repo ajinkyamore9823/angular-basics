@@ -188,10 +188,12 @@ afterSelectingDevice(event){
   if(event.device !== 'Device Groups'){
       this.createCampaignData.deviceGroupId = null;
 this.devices = [];
+this.createCampaignData.devices = []
   }else{
     this.devices = [];
+    this.createCampaignData.devices = []
   }
-    console.log("device selected",event.device,this.createCampaignData.deviceGroupId);
+   // console.log("device selected",event.device,this.createCampaignData.deviceGroupId);
 
 }
 afterSelectingDeviceType(event){
@@ -289,17 +291,24 @@ filter = {
   }
 
   onSelectDevice(device){
-    this.createCampaignData.devices.push(device);
-    console.log("device selected",this.createCampaignData.devices)
+  if(this.createCampaignData.devices.length && this.createCampaignData.devices.some(e => e.deviceId !== device.deviceId)){
+   this.createCampaignData.devices.push(device);
+    console.log("device selected",this.createCampaignData.devices,">>>>>>>>>>>>",device)
+    }else if(!this.createCampaignData.devices.length){
+         this.createCampaignData.devices.push(device);
+    console.log("device selected1",this.createCampaignData.devices,">>>>>>>>>>>>",device)
+
+    }
+ 
   }
 
   getDeviceByGroupId(deviceId){
     this.deviceGroupControllerService.getDeviceGroupSummaryUsingGET(deviceId).subscribe((x:any)=>{
       console.log("devices by groupId",x);
       this.devices = x.content;
+            this.createCampaignData.devices = [...this.devices];
             this.devices  = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
         this.PAGES = this.devices.length;
-      this.createCampaignData.devices = this.devices;
       setTimeout(() => {
         this.loadMap();
       }, 500);
@@ -308,9 +317,13 @@ filter = {
 
   onSelectItem(item){
     if(this.selectedDevice === "Device Groups"){
+      this.createCampaignData.devices = [];
     console.log("selected device group",item.deviceGroupId);
     this.getDeviceByGroupId(item.deviceGroupId);
     this.createCampaignData.deviceGroupId = item.deviceGroupId;
+    }else{
+            this.createCampaignData.devices = [];
+
     }
 
   }
