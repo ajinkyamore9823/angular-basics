@@ -9,12 +9,12 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
-import { ParamValues } from './paramValues';
+import { CommandParam } from './commandParam';
 
 
 export interface CmdExeRequestDTO { 
+    commandParam?: Array<CommandParam>;
     customerId?: number;
     deviceTypeId?: number;
     filterCriteria?: string;
-    param?: Array<ParamValues>;
 }

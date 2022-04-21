@@ -22,6 +22,7 @@ import { CmdRequestDTO } from '../model/cmdRequestDTO';
 import { CommandRequestDTO } from '../model/commandRequestDTO';
 import { CommandResponseAllDTO } from '../model/commandResponseAllDTO';
 import { CommandResponseDTO } from '../model/commandResponseDTO';
+import { PageOfCommandStatusDTO } from '../model/pageOfCommandStatusDTO';
 import { RequestDTO } from '../model/requestDTO';
 import { RequestPutDTO } from '../model/requestPutDTO';
 import { ResponseDTO } from '../model/responseDTO';
@@ -34,7 +35,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class CommandResourceService {
 
-    protected basePath = 'https://52.172.229.43:8080/services/writebackcommands-v1';
+    protected basePath = 'https://dms-test-api.z01.azurefd.net/services/writebackcommands-v1';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -47,6 +48,7 @@ export class CommandResourceService {
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
         this.basePath = 'https://dms-dev-api.azurefd.net/services/writebackcommands-v1';
+        // this.basePath = 'https://dms-test-api.z01.azurefd.net/services/writebackcommands-v1';
     }
 
     /**
@@ -343,26 +345,43 @@ export class CommandResourceService {
     }
 
     /**
-     * getCommandsStatus
+     * getCommandStatus
      * 
-     * @param filterCriteria filterCriteria
-     * @param customerId Customer-Id
+     * @param customerId customer_id
+     * @param deviceTypeId device_type_id
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getCommandsStatusUsingPOST(filterCriteria: CommandRequestDTO, customerId?: number, observe?: 'body', reportProgress?: boolean): Observable<Array<StatusResponseDTO>>;
-    public getCommandsStatusUsingPOST(filterCriteria: CommandRequestDTO, customerId?: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<StatusResponseDTO>>>;
-    public getCommandsStatusUsingPOST(filterCriteria: CommandRequestDTO, customerId?: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<StatusResponseDTO>>>;
-    public getCommandsStatusUsingPOST(filterCriteria: CommandRequestDTO, customerId?: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getCommandStatusUsingGET(customerId: number, deviceTypeId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfCommandStatusDTO>;
+    public getCommandStatusUsingGET(customerId: number, deviceTypeId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfCommandStatusDTO>>;
+    public getCommandStatusUsingGET(customerId: number, deviceTypeId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfCommandStatusDTO>>;
+    public getCommandStatusUsingGET(customerId: number, deviceTypeId: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
-        if (filterCriteria === null || filterCriteria === undefined) {
-            throw new Error('Required parameter filterCriteria was null or undefined when calling getCommandsStatusUsingPOST.');
+        if (customerId === null || customerId === undefined) {
+            throw new Error('Required parameter customerId was null or undefined when calling getCommandStatusUsingGET.');
+        }
+
+        if (deviceTypeId === null || deviceTypeId === undefined) {
+            throw new Error('Required parameter deviceTypeId was null or undefined when calling getCommandStatusUsingGET.');
         }
 
 
+
+
         let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
-        if (customerId !== undefined && customerId !== null) {
-            queryParameters = queryParameters.set('Customer-Id', <any>customerId);
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
         }
 
         let headers = this.defaultHeaders;
@@ -378,15 +397,9 @@ export class CommandResourceService {
 
         // to determine the Content-Type header
         const consumes: string[] = [
-            'application/json'
         ];
-        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
-        if (httpContentTypeSelected != undefined) {
-            headers = headers.set('Content-Type', httpContentTypeSelected);
-        }
 
-        return this.httpClient.post<Array<StatusResponseDTO>>(`${this.basePath}/api/writeback-commands/status`,
-            filterCriteria,
+        return this.httpClient.get<PageOfCommandStatusDTO>(`${this.basePath}/api/writeback-commmands/${encodeURIComponent(String(customerId))}/${encodeURIComponent(String(deviceTypeId))}/status`,
             {
                 params: queryParameters,
                 withCredentials: this.configuration.withCredentials,

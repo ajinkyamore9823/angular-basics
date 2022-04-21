@@ -20,7 +20,7 @@
 }
 
 .user-fab {
-  border-radius: 500px;
+  border-radius: 50%;
   font-size: 12px;
   margin-right: 8px;
   display: inline-block;
@@ -28,7 +28,7 @@
   width: 25px;
   background-color: #BEBEBE;
   color: #293746;
-  border-radius: 500;
+  // border-radius: 500;
   text-align: center;
   padding: 4px;
   display: inline-flex;
@@ -43,4 +43,5 @@
   width: 120px;
   font-size: 38px;
   margin-right: 0.8em;
+  border-radius: 50%;
 }

@@ -32,6 +32,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   }
 
+  showDeviceMessage = true;
   map: Atlas.Map;
   mapKey: string;
   mapCenter: any;
@@ -54,7 +55,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     createBtn: false,
     cancleBtn: false,
     refreshBtn: true,
-    tabs: ['Status', 'Device Properties', 'Device Configuration', 'Configuration Tables'],
+    tabs: ['Status', 'Device Properties', 'Device Manifest', 'Configuration Tables', 'Key Status'],
     onCreateClicked: this.onCreateClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
@@ -62,10 +63,18 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   };
 
   activeSlide: string;
-  tabs: string[] = ['Status', 'Device Properties', 'Device Configuration', 'Configuration Tables'];
+  tabs: string[] = ['Status', 'Device Properties', 'Device Manifest', 'Configuration Tables', 'Key Status'];
 
   deviceConfigurationTabs = ['Software Manifest', 'Hardware Components'];
   activeDeviceConfSlide: string;
+
+  keyStatusTabs = ['Application Keys', 'p2PEKeys', 'Closed Loop Keys'];
+  activeKeyStatusSlide: string;
+  applicationKeysDataSource = [];
+  p2PEKeysDataSource = [];
+  closedLoopKeysDataSource = [];
+
+  configTablesDataSource = [];
 
   statusTabs = ['Command History', 'Event History', 'Software Update History', 'Configuration Table Update History'];
   activeStatusSlide = '';
@@ -339,6 +348,19 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
         this.initJSONEditor();
       }, 1000);
     }
+    if ('Configuration Tables' === this.activeSlide) {
+      this.configTablesDataSource = [];
+      const l = [];
+      // data.forEach(d => {
+        const x = {
+          'TABLEFILE NAME': 'Dummy',
+          'VERSION NUMBER': '01.10'
+        };
+        l.push(x);
+      // });
+      this.configTablesDataSource = l;
+
+    }
   }
 
   softwareRowClicked(row) {
@@ -350,6 +372,86 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       this.softwareManifestDataSource.data = [...this.softwareManifestDataSource.data]; // did intentonally to update the view
       console.log("Changed: ", this.softwareManifestDataSource.data);
     })
+  }
+
+  selectKeyStatusTab(text: string) {
+    this.activeKeyStatusSlide = text;
+    let keyStatusElement;
+    console.log('Tab selected ', this.activeKeyStatusSlide);
+    console.log(this.nonUpdatedJson);
+    if (this.nonUpdatedJson && !this.nonUpdatedJson.error ) {
+      this.nonUpdatedJson.forEach(element => {
+        if (element['propertyName'] === 'keyStatus' ) {
+          keyStatusElement = element;
+          console.log('Key Status Values 1', element.value['applicationKeys']);
+          console.log('Key Status Values 2', element.value['p2PEKeys']);
+          console.log('Key Status Values 3', element.value['closedLoopKeys']);
+        }
+      });
+    } else {
+      // Initialize default values in case of not defined for the device
+      let obj = {propertyName: 'keyStatus', value: {applicationKeys: [], p2PEKeys: [], closedLoopKeys: []}}
+      const val = [{'KEY ID': '', 'KEY VERSION': '', 'KEY STATE': '', 'KEY CHECK VALUE': '', 'ERROR MESSAGE': '' } ];
+      obj.value['applicationKeys'] = val;
+      obj.value['p2PEKeys'] = val;
+      obj.value['closedLoopKeys'] = val;
+      keyStatusElement = obj;
+    }
+    if (text === this.keyStatusTabs[0]) {
+      console.log('application tab');
+      this.applicationKeysDataSource = [];
+      let data = keyStatusElement.value['applicationKeys']
+      this.applicationKeysDataSource = [];
+      const arrValues = [];
+      data.forEach(ele => {
+        const x = {
+          'KEY ID': ele['keyID'],
+          'KEY VERSION': ele['keyVersion'],
+          'KEY STATE': ele['keyState'],
+          'KEY CHECK VALUE': ele['keyCheckValue'],
+          'ERROR MESSAGE': ele['errorMessage'],
+        };
+        arrValues.push(x);
+      });
+      this.applicationKeysDataSource = arrValues;
+      console.log('Processed data ', this.applicationKeysDataSource);
+    }
+    if (text === this.keyStatusTabs[1]) {
+      console.log('p2PEKeys tab');
+      let data = keyStatusElement.value['p2PEKeys']
+      this.p2PEKeysDataSource = [];
+      const arrValues = [];
+      data.forEach(ele => {
+        const x = {
+          'KEY ID': ele['keyID'],
+          'KEY VERSION': ele['keyVersion'],
+          'KEY STATE': ele['keyState'],
+          'KEY CHECK VALUE': ele['keyCheckValue'],
+          'ERROR MESSAGE': ele['errorMessage'],
+        };
+        arrValues.push(x);
+      });
+      this.p2PEKeysDataSource = arrValues;
+      console.log('Processed data ', this.p2PEKeysDataSource);
+    }
+    if (text === this.keyStatusTabs[2]) {
+      console.log('third tab');
+        let data = keyStatusElement.value['closedLoopKeys']
+        this.closedLoopKeysDataSource = [];
+        const arrValues = [];
+        data.forEach(ele => {
+          const x = {
+            'KEY ID': ele['keyID'],
+            'KEY VERSION': ele['keyVersion'],
+            'KEY STATE': ele['keyState'],
+            'KEY CHECK VALUE': ele['keyCheckValue'],
+            'ERROR MESSAGE': ele['errorMessage'],
+          };
+          arrValues.push(x);
+        });
+        this.closedLoopKeysDataSource = arrValues;
+        console.log('Processed data ', this.closedLoopKeysDataSource);
+    }
   }
 
   selectDeviceConfigurationTab(text: string) {
