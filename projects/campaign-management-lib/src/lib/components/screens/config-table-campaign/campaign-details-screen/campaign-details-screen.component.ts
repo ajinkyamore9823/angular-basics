@@ -98,7 +98,7 @@ customerId = this.selectedCustomer.customerId;
 getCampaignDevices(id) {
   this.deviceUpdateResourceService.getDeviceCampaignsByCampaignIdUsingGET(id).subscribe((y: any) => {
          this.campaignDevices = y;
-  
+  if(this.campaignDevices.length){
     this.campaignDataSource.data.forEach(x => {
               x.children = this.campaignDevices.map((x: any) => {
           return  {'DEVICE ID' : x.deviceId , 'UPDATE STATUS' : x.updateStatus, 'TIMESTAMP' : x.activationTime};
@@ -108,6 +108,9 @@ getCampaignDevices(id) {
       this.campaignDataSource.data = [...this.campaignDataSource.data];
 
       console.log("campaign devices",this.campaignDevices);
+  }
+},(err:any)=>{
+console.log("failed to get campaign devices")
 });
 }
 
@@ -124,10 +127,11 @@ getCampaignDevices(id) {
       console.log("manifest version by id",y);
       let configData = y.content
           this.configTableDataSource.data.forEach(x => {
-              x.children = configData.map((x: any) => {
-          return  {'TABLE FILE NAME' : x.fileName , 'VERSION NUMBER' : x.version};
+              x.children = configData.map((z: any) => {
+          return  {'TABLE FILE NAME' : z.fileName , 'VERSION NUMBER' : z.version};
         });
     });
+     // console.log("this.configTableDataSource.data",this.configTableDataSource.data);
     this.configTableDataSource.data = [...this.configTableDataSource.data];
     })
   }

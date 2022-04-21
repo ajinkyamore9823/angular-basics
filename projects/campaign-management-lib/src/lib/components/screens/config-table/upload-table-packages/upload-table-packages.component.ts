@@ -249,6 +249,7 @@ export class UploadTablePackagesComponent implements OnInit {
             data: {
               title: 'Failed to upload file',
               description: `It was not possible to upload this file at momment please try again later.`,
+              type : "ERROR"
             }
           });
           failPopup.afterClosed().subscribe(() => {
@@ -257,7 +258,19 @@ export class UploadTablePackagesComponent implements OnInit {
           console.log('Error: ', error);
         }
       );
-    });
+    },error => {
+          const failPopup = this.dialog.open(PopupComponent, {
+            data: {
+              title: 'Failed to upload file',
+              description: `It was not possible to upload this file at momment please try again later.`,
+              type : "ERROR"
+            }
+          });
+          failPopup.afterClosed().subscribe(() => {
+            this.file = null;
+          });
+          console.log('Error: ', error);
+        });
   }
 
   searchPackage() {

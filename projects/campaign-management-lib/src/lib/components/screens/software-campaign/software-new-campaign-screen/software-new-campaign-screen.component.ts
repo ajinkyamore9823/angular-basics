@@ -59,7 +59,8 @@ export class SoftwareNewCampaignScreenComponent implements OnInit,OnChanges {
     deviceTypeId : "",
   selectedConnectionStatus : "",
   selectedFaultsStatus : "",
-  selectedOperationalStatus : ""
+  selectedOperationalStatus : "",
+  location: {}
   };
   selectedDevice = "Devices";
 listOptions = {
@@ -77,7 +78,9 @@ packageName : "",
 contentType : "SOFTWARE",
 devices : [],
 packageData : {},
-deviceGroupId : null
+deviceGroupId : null,
+targetType : "",
+targetTypeId : null
 }
 packageDataCount : number = null;
   PAGES = 1;
@@ -170,7 +173,7 @@ if(tab === "Devices"){
 }
 
 getAllPackages(){
-  this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({filter_criteria:"{\"content_type\":\"SOFTWARE\"}"} as any).subscribe((x:any)=>{
+  this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({filter_criteria:"{\"content_type\":\"SOFTWARE\"}"} as any,0,1000).subscribe((x:any)=>{
     console.log("package data",x);
     this.packageDetails = x.content;
     this.packageDataSource.data = this.packageDetails.map((x:any)=>{
@@ -198,6 +201,9 @@ this.createCampaignData.devices = []
 }
 afterSelectingDeviceType(event){
   console.log("device type selected",event);
+  this.filterCriteria.location = {}
+  this.createCampaignData.targetType = event.deviceType;
+  this.createCampaignData.targetTypeId = event.deviceTypeId;
   this.filterCriteria.deviceTypeId = "" + event.deviceTypeId;
   this.searchDevices();
   
@@ -214,7 +220,9 @@ console.log("filtered devices on search text",this.devices,this.filteredDevices)
     }
   }
 
-  onGoClicked(){}
+  onGoClicked(){
+    this.onFilter()
+  }
 
   onMapClicked(){
         this.mapEnabled = !this.mapEnabled;
@@ -233,14 +241,28 @@ console.log("filtered devices on search text",this.devices,this.filteredDevices)
   }
 
   getDeviceGroups(){
-    this.deviceGroupControllerService.getDeviceGroupsUsingGET(1,100).subscribe((x:any)=>{
-      console.log("device groups",x);
+    this.deviceGroupControllerService.getDeviceGroupsUsingGET(1,1000).subscribe((x:any)=>{
+      console.log("device groups>>>>>>>>>>>>>>>>>>>>>>",x);
       this.deviceGroups = x.content;
       this.listOptions.list = this.deviceGroups;
     })
   }
 
  devicesForFilter : any;
+   locationQueryGen(loc){
+    let qeuryArr = []
+      if(loc.long != null){
+        qeuryArr.push(`\"long\":${loc.long}`)
+        }  
+    if(loc.lat != null){
+        qeuryArr.push(`\"lat\":${loc.lat}`)
+        }
+        if(loc.radius != null){
+        qeuryArr.push(`\"radius\":${loc.radius}`)
+        }
+        return `{\"location\":{${qeuryArr.join(',')}}}`
+        
+    }
   searchDevices(){
     var filter : any
     let selectedFaultsStatus = `{\"fault_status\":\"${this.filterCriteria.selectedFaultsStatus}\"}`;
@@ -250,7 +272,7 @@ console.log("filtered devices on search text",this.devices,this.filteredDevices)
     let queryArr = []
 
   for (const property in this.filterCriteria) {
-    if(this.filterCriteria[property] !== ''){
+    if(typeof(this.filterCriteria[property]) !== 'object' && this.filterCriteria[property] !== ''){
       if(property === 'selectedFaultsStatus'){
         queryArr.push(selectedFaultsStatus)
       }
@@ -263,6 +285,9 @@ console.log("filtered devices on search text",this.devices,this.filteredDevices)
        if(property === 'deviceTypeId'){
         queryArr.push(deviceTypeId)
       }
+    }
+    if(typeof(this.filterCriteria[property]) === 'object' && Object.keys(this.filterCriteria[property]).length){
+      queryArr.push(this.locationQueryGen(this.filterCriteria[property]))
     }
 }
 
@@ -306,6 +331,11 @@ filter = {
     this.deviceGroupControllerService.getDeviceGroupSummaryUsingGET(deviceId).subscribe((x:any)=>{
       console.log("devices by groupId",x);
       this.devices = x.content;
+      this.devicesForFilter = x.content;
+      if(this.devices.length){
+        this.createCampaignData.targetType = this.devices[0].deviceType;
+        this.createCampaignData.targetTypeId = this.devices[0].deviceTypeId;
+      }
             this.createCampaignData.devices = [...this.devices];
             this.devices  = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
         this.PAGES = this.devices.length;
@@ -318,7 +348,7 @@ filter = {
   onSelectItem(item){
     if(this.selectedDevice === "Device Groups"){
       this.createCampaignData.devices = [];
-    console.log("selected device group",item.deviceGroupId);
+    console.log("selected device group",item);
     this.getDeviceByGroupId(item.deviceGroupId);
     this.createCampaignData.deviceGroupId = item.deviceGroupId;
     }else{
@@ -414,7 +444,7 @@ filter = {
     //     this.isLoading = false;
     //   });
 
-    const responseData = [...this.devices];
+    const responseData = [...this.devicesForFilter];
     const response = {};
     if (responseData && (responseData.length > 0)) {
       // fetch the X-Total-Count header from response headers since we don't get this total record count in response body
@@ -621,4 +651,27 @@ this.packageDataCount = [event].length;
     this.selectedOperationalStatus = undefined;
     this.searchDevices();
   }
+  onFilter() {
+    const source = this.drawingManager.getSource().toJson();
+    console.log("on filter",source.features);
+    if (source.features.length > 0) {
+      const data = source.features[source.features.length - 1];
+      console.log(data);
+
+      if (data.geometry.coordinates) {
+        this.filterCriteria.location['lat'] = Number(data.geometry.coordinates[1]);
+        this.filterCriteria.location['long'] = Number(data.geometry.coordinates[0]);
+      }
+      if (data.properties.radius) {
+        this.filterCriteria.location['radius'] = data.properties.radius;
+      }
+      console.log(this.filterCriteria);
+      // this.getVehiclesByGeofence();
+      this.searchDevices();
+    } else {
+      // this.snackBarService.openSnackBar('Please select geo-fence in the map', 'error');
+    }
+  }
+
+
 }

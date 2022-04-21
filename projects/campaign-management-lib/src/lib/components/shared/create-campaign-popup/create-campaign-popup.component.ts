@@ -59,8 +59,8 @@ this.createCampaignPayload.customerId = this.selectedCustomer.customerId;
   }
     this.createCampaignPayload.packageId = [this.data.packageData.packageVersionId];
     this.createCampaignPayload.filterCriteria = `{\"device_id\":{\"$in\":[${deviceIds}]}}`;
-        this.createCampaignPayload.targetType = this.data.packageData.targetType;
-    this.createCampaignPayload.targetTypeId = this.data.packageData.targetTypeId;
+        this.createCampaignPayload.targetType = this.data.targetType;
+    this.createCampaignPayload.targetTypeId = this.data.targetTypeId;
     this.createCampaignPayload.version = this.data.packageData.version;
     this.createCampaignPayload.activationTime = this.data.packageData.activationTime;
     if(this.data.deviceGroupId !== null){
