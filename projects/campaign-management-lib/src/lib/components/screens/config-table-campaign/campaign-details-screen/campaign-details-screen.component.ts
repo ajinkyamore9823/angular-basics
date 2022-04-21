@@ -4,6 +4,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { CampaignRequestResourceService , DeviceUpdateResourceService,ManifestVersionResourceService} from 'api-lib';
 import { IntercomService } from 'common-lib';
 
+declare var bigInt;
+
 @Component({
   selector: 'lib-campaign-details-screen',
   templateUrl: './campaign-details-screen.component.html',
@@ -38,6 +40,7 @@ campaignDevices = [];
     this.intercom.setSelectedModule("campaign-mgmt")
 
         this.id = this.activatedRoute.snapshot.paramMap.get('id');
+        //this.id = "" + bigInt(parseInt(this.id)).value;
        // this.getCampaignDevices(this.id);
         this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
         this.getAllCampaigns();
@@ -96,12 +99,13 @@ customerId = this.selectedCustomer.customerId;
 }
 
 getCampaignDevices(id) {
+ id = "" + bigInt(parseInt(id)).value;
   this.deviceUpdateResourceService.getDeviceCampaignsByCampaignIdUsingGET(id).subscribe((y: any) => {
          this.campaignDevices = y;
   if(this.campaignDevices.length){
     this.campaignDataSource.data.forEach(x => {
               x.children = this.campaignDevices.map((x: any) => {
-          return  {'DEVICE ID' : x.deviceId , 'UPDATE STATUS' : x.updateStatus, 'TIMESTAMP' : x.activationTime};
+          return  {'DEVICE ID' : x.deviceId , 'UPDATE STATUS' : x.updateStatus, 'TIMESTAMP' : x.statusOn};
         });
     });
 
