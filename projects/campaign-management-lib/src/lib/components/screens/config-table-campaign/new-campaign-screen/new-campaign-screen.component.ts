@@ -169,6 +169,11 @@ selectedTab(tab) { this.activeTab = tab;
 if(tab === "Devices"){
   this.packageDataCount = 0;
   this.createCampaignData.devices = []
+  this.PAGES = this.devices.length;
+  this.CURR_PAGE = 1;
+}else{
+  this.CURR_PAGE = 1;
+  this.PAGES = this.packageDataSource.data.length;
 }
 }
 
@@ -303,10 +308,16 @@ filter = {
   this.devicesForFilter = devicesForfilter;
           this.devices  = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
         this.PAGES = this.devices.length;
+        this.CURR_PAGE = 1;
   //this.createCampaignData.devices = this.devices;
     console.log("search devices",this.devices);
 
 })
+if(this.mapEnabled){
+setTimeout(() => {
+  this.loadMap();
+}, 500);
+}
 }else{
   this.devices = []
 }
@@ -337,9 +348,11 @@ filter = {
         this.createCampaignData.devices = [...this.devices];
         this.devices  = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
         this.PAGES = this.devices.length;
+        if(this.mapEnabled){
       setTimeout(() => {
         this.loadMap();
       }, 500);
+    }
     })
   }
 

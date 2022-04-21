@@ -169,12 +169,16 @@ selectedTab(tab) { this.activeTab = tab;
 if(tab === "Devices"){
   this.packageDataCount = 0;
   this.createCampaignData.devices = []
+  this.PAGES = this.devices.length;
+  this.CURR_PAGE = 1;
+}else{
+  this.CURR_PAGE = 1;
+  this.PAGES = this.packageDataSource.data.length;
 }
 }
 
 getAllPackages(){
   this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({filter_criteria:"{\"content_type\":\"SOFTWARE\"}"} as any,0,1000).subscribe((x:any)=>{
-    console.log("package data",x);
     this.packageDetails = x.content;
     this.packageDataSource.data = this.packageDetails.map((x:any)=>{
           return {"NAME" : x.filename, "DESCRIPTION" : "Lorem ipsum dolor sit..","DEVICE TYPE":x.targetType, "EFFECTIVE DATE" : new Date(x.activationTime).toLocaleDateString('en-us', { year:"numeric", month:"short", day:"numeric"}), "UPLOADED BY" : x.createdBy,data : x}
@@ -182,6 +186,8 @@ getAllPackages(){
     });
      this.packageDataSource.data  = PaginationComponent.processPages(this.packageDataSource.data, this.PAGES, this.PER_PAGE)
      this.PAGES = this.packageDataSource.data.length;
+         console.log("package data",x,this.packageDataSource.data );
+
 
   })
 }
@@ -305,10 +311,16 @@ filter = {
   this.devicesForFilter = devicesForfilter;
           this.devices  = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
         this.PAGES = this.devices.length;
+        this.CURR_PAGE = 1;
   //this.createCampaignData.devices = this.devices;
-    console.log("search devices",this.devices);
+    console.log("search devices",this.devices,this.mapEnabled,this.CURR_PAGE);
 
 })
+if(this.mapEnabled){
+setTimeout(() => {
+  this.loadMap();
+}, 500);
+}
 }else{
   this.devices = []
 }
@@ -339,9 +351,12 @@ filter = {
             this.createCampaignData.devices = [...this.devices];
             this.devices  = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
         this.PAGES = this.devices.length;
+        if(this.mapEnabled){
       setTimeout(() => {
         this.loadMap();
       }, 500);
+        }
+
     })
   }
 
