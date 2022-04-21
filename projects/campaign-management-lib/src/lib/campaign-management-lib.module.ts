@@ -10,7 +10,6 @@ import { CampaignDetailsScreenComponent } from './components/screens/config-tabl
 import { NewCampaignScreenComponent } from './components/screens/config-table-campaign/new-campaign-screen/new-campaign-screen.component';
 import { ConfigTableComponent } from './components/shared/config-table/config-table.component';
 import { ConfigTableViewComponent } from './components/screens/config-table/config-table-view/config-table-view.component';
-import { ConfigTableDetailsComponent } from './components/screens/config-table-campaign/config-table-details/config-table-details.component';
 import { UploadTablePackagesComponent } from './components/screens/config-table/upload-table-packages/upload-table-packages.component';
 import { SharedTableComponent } from './components/shared-table/shared-table.component';
 import { CampaignListScreenComponent } from './components/screens/config-table-campaign/campaign-list-screen/campaign-list-screen.component';
@@ -36,7 +35,6 @@ import { ConfigListingSidebarComponent } from './components/shared/config-listin
     CampaignListScreenComponent,
     CreateCampaignPopupComponent,
     ConfigTableViewComponent,
-    ConfigTableDetailsComponent,
     UploadTablePackagesComponent,
     SharedTableComponent,
     CampaignListScreenComponent,

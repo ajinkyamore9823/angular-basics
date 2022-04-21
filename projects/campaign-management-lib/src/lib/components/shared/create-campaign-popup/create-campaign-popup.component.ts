@@ -59,8 +59,8 @@ this.createCampaignPayload.customerId = this.selectedCustomer.customerId;
   }
     this.createCampaignPayload.packageId = [this.data.packageData.packageVersionId];
     this.createCampaignPayload.filterCriteria = `{\"device_id\":{\"$in\":[${deviceIds}]}}`;
-        this.createCampaignPayload.targetType = this.data.packageData.targetType;
-    this.createCampaignPayload.targetTypeId = this.data.packageData.targetTypeId;
+        this.createCampaignPayload.targetType = this.data.targetType;
+    this.createCampaignPayload.targetTypeId = this.data.targetTypeId;
     this.createCampaignPayload.version = this.data.packageData.version;
     this.createCampaignPayload.activationTime = this.data.packageData.activationTime;
     if(this.data.deviceGroupId !== null){
@@ -73,7 +73,7 @@ this.createCampaignUsingDevices(this.createCampaignPayload);
     console.log('create campaign clicked', this.createCampaignPayload,this.data);
     this.dialogRef.close(this.data);
   }
-}
+ }
   }
 
   createCampaignUsingDevices(payload){
@@ -82,8 +82,9 @@ this.campaignResourceService.createCampaignRequestDevicesUsingPOST(payload).subs
 
    const successDiaglo = this.dialog.open(PopupComponent,{
             data: {
-              title: 'Campaign Creation Successful!',
-              description: `Campaign Has been created successfully`,
+              title: 'New Campaign Created',
+              description: `New campaign has been created`,
+              type : "SUCCESS"
             }
           }
       );
@@ -98,11 +99,20 @@ this.campaignResourceService.createCampaignRequestDevicesUsingPOST(payload).subs
       }, 600);
 },(err:any)=>{
 if(err){
+    console.log("err2",err)
+let title = "Failed To Create Campaign";
+let desc = "It was not possible to create campaign at momment please try again later.";
+if(err.status === 403){
+  title = "Access Denied"
+  desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
+}
   // this.dialogRef.close();
   const errDialog = this.dialog.open(PopupComponent,{
             data: {
-              title: 'Failed to create campaign',
-              description: `It was not possible to create campaign at momment please try again later.`,
+              title: title,
+              description: desc,
+              type : "ERROR"
+
             }
           }
       );
@@ -115,8 +125,9 @@ if(err){
   console.log("campaign created using group",x)
    const successDiaglo = this.dialog.open(PopupComponent,{
             data: {
-              title: 'Campaign Creation Successful!',
-              description: `Campaign Has been created successfully`,
+              title: 'New Campaign Created',
+              description: `New campaign has been created`,
+              type : "SUCCESS"
             }
           }
       );
@@ -132,11 +143,19 @@ if(err){
 
 },(err:any)=>{
 if(err){
+  console.log("err1",err)
+let title = "Failed To Create Campaign";
+let desc = "It was not possible to create campaign at momment please try again later.";
+if(err.status === 403){
+  title = "Access Denied"
+  desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
+}
   // this.dialogRef.close();
   const errDialog = this.dialog.open(PopupComponent,{
             data: {
-              title: 'Failed to create campaign',
-              description: `It was not possible to create campaign at momment please try again later.`,
+              title:title,
+              description: desc,
+              type : "ERROR"
             }
           }
       );

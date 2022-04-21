@@ -225,7 +225,8 @@
               "node_modules/datatables.net-responsive/js/dataTables.responsive.js",
               "projects/CubicDMSPortal/src/assets/js/highstocks.js",
               "node_modules/moment/moment.js",
-              "projects/CubicDMSPortal/src/assets/dist/tavo-calendar.js"
+              "projects/CubicDMSPortal/src/assets/dist/tavo-calendar.js",
+              "projects/CubicDMSPortal/src/assets/js/BigInteger.min.js"
             ]
           },
           "configurations": {
