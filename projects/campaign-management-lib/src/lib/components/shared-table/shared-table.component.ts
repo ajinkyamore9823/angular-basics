@@ -43,9 +43,9 @@ export class SharedTableComponent implements OnInit, OnChanges {
   @Input() fileData: any;
   @Input() fileName: any;
   updateUserForm: FormGroup;
-  @Input('deviceType') childDeviceType: string;
+  @Input('deviceType') deviceType: string;
   @Input() deviceTypeId: any;
-  deviceType;
+  // deviceType;
 
   @Input() formData: any = {
     title: '',
@@ -102,17 +102,18 @@ export class SharedTableComponent implements OnInit, OnChanges {
     this.newConfigTblPkgForm.markAllAsTouched();
 
     console.log(this.deviceType, this.deviceTypeId , "datasource>>>>>>>>>>.",this.dataSource, this.fileName, this.fileData);
-    this.formData.title = this.dataSource.data[0]['CONFIGURATION PACKAGE MANIFEST FILENAME'];
-    // this.deviceType = '47';
-    // this.deviceTypeId = '55';
+    this.fileName = this.fileData;
+    this.formData.title = this.fileName;//this.dataSource.data[0]['CONFIGURATION PACKAGE MANIFEST FILENAME'];
     console.log('Form title used', this.formData.title, this.deviceType);
     this.deviceTypeController.getDeviceTypesUsingGET(1, 1000).subscribe((resp: any) => {
-      this.deviceTypeOptions = resp.content;
-      this.deviceType = this.deviceTypeOptions[this.deviceTypeOptions.findIndex(d => d['deviceType'] == this.deviceType)];
+      console.log('resp', resp);
+      this.deviceTypeOptions = [...resp.content];
+      this.deviceTypeOptions[this.deviceTypeOptions.findIndex(d => d['deviceType'] == this.deviceType)];
+      console.log('deviceTypeOptions', this.deviceTypeOptions[0]);
       console.log('device type from file.....', this.deviceType);
-      if(this.deviceType){
-        this.deviceType = this.deviceType.deviceType;
-      }
+      // if(this.deviceType){
+      //   this.deviceType = this.deviceType;
+      // }
     });
   }
   updateUser() { }

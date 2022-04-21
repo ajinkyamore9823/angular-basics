@@ -15,7 +15,7 @@
             <input formControlName="swName" placeholder="Enter Package Name" name="swName" [(ngModel)]="formData.title" id="first_name"
               class="form-control" type="hidden" autocomplete="off">
               <div style=" color: #FFFFFF; font-size: 16px; font-weight: bold; letter-spacing: 0; padding-top: 16px; line-height: 19px">
-                {{dataSource.data[0]['CONFIGURATION PACKAGE MANIFEST FILENAME'] || "NA"}}
+                {{this.formData.title || "NA"}}
               </div>  
           </div>
         </div>
@@ -44,7 +44,7 @@
         <div class="form-group form-flat">
           <div class="w-100">
             <label for="last_name" style="padding-bottom: 9px;">Target Device Types</label>
-            <app-dropdown [key]="deviceType" style="width: 240px;" [value]="deviceType" [label]="deviceTypeId"
+            <app-dropdown [key]="'deviceType'" style="width: 240px;" [value]="deviceType" [label]="deviceTypeId"
               [options]="deviceTypeOptions" (afterSelected)="afterSelectingDeviceType($event)"></app-dropdown>
           </div>
         </div>
