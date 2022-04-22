@@ -122,7 +122,7 @@ customerId = this.selectedCustomer.customerId;
 }
 
 getAllPackages(){
-  this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({filter_criteria:"{\"content_type\":\"SOFTWARE\"}"} as any).subscribe((x:any)=>{
+  this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({filter_criteria:"{\"content_type\":\"SOFTWARE\"}"} as any,0, 1000).subscribe((x:any)=>{
     console.log("package data",x);
     this.packageDetails = x.content;
     this.packageDataSource.data = this.packageDetails.map((x:any)=>{

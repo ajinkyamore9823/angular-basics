@@ -60,7 +60,7 @@ export class FileParserService {
           zipFile.loadAsync(this.files[0]).then((zip) => {
             const parsedFiles: any = [];
             Object.keys(zip.files).forEach((filename) => {
-              if (filename.includes('.xml')) {
+              if ((filename.includes('ConfigurationManifest') || filename.includes('SoftwareManifest')) &&  filename.includes('.xml')) {
                 zip.files[filename].async('string').then((fileData) => {
                   let x2js = new X2JS();
                   try {

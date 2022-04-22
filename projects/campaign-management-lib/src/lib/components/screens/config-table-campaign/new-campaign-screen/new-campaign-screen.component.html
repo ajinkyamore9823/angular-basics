@@ -250,7 +250,7 @@
 
                                         <button style="box-shadow: none;"
                                             [ngClass]="selectedDevice !== 'Device Groups' ? 'blue-btn' : 'btn-disabled'"
-                                            [disabled]="selectedDevice === 'Device Groups'" mat-button>Go</button>
+                                            mat-button (click)="onGoClicked()">Go</button>
                                     </div>
 
                                     <div *ngIf="!mapEnabled" class="row">

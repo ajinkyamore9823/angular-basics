@@ -13,16 +13,16 @@ export let multi = [
     name: 'Jan',
     series: [
       {
-        name: '2010',
-        value: 40,
+        name: 'Software',
+        value: 0,
       },
       {
-        name: '2011',
-        value: 40,
+        name: 'Configuration',
+        value: 0,
       },
       {
-        name: '2012',
-        value: 20,
+        name: 'Completed',
+        value: 0,
       },
     ],
   },
@@ -31,16 +31,16 @@ export let multi = [
     name: 'Feb',
     series: [
       {
-        name: '2010',
-        value: 40,
+        name: 'Software',
+        value: 0,
       },
       {
-        name: '2011',
-        value: 60,
+        name: 'Configuration',
+        value: 0,
       },
       {
-        name: '2012',
-        value: 80,
+        name: 'Completed',
+        value: 0,
       },
     ],
   },
@@ -49,16 +49,16 @@ export let multi = [
     name: 'Mar',
     series: [
       {
-        name: '2010',
-        value: 50,
+        name: 'Software',
+        value: 0,
       },
       {
-        name: '2011',
-        value: 70,
+        name: 'Configuration',
+        value: 0,
       },
       {
-        name: '2012',
-        value: 78,
+        name: 'Completed',
+        value: 0,
       },
     ],
   },
@@ -66,16 +66,16 @@ export let multi = [
     name: 'Apr',
     series: [
       {
-        name: '2010',
-        value: 20,
+        name: 'Software',
+        value: 2,
       },
       {
-        name: '2011',
-        value: 45,
+        name: 'Configuration',
+        value: 1,
       },
       {
-        name: '2012',
-        value: 60,
+        name: 'Completed',
+        value: 3,
       },
     ],
   },
@@ -83,16 +83,16 @@ export let multi = [
     name: 'May',
     series: [
       {
-        name: '2010',
-        value: 20,
+        name: 'Software',
+        value: 0,
       },
       {
-        name: '2011',
-        value: 55,
+        name: 'Configuration',
+        value: 0,
       },
       {
-        name: '2012',
-        value: 20,
+        name: 'Completed',
+        value: 0,
       },
     ],
   },
@@ -100,16 +100,16 @@ export let multi = [
     name: 'Jun',
     series: [
       {
-        name: '2010',
-        value: 25,
+        name: 'Software',
+        value: 0,
       },
       {
-        name: '2011',
-        value: 48,
+        name: 'Configuration',
+        value: 0,
       },
       {
-        name: '2012',
-        value: 60,
+        name: 'Completed',
+        value: 0,
       },
     ],
   },
@@ -117,32 +117,32 @@ export let multi = [
     name: 'Jul',
     series: [
       {
-        name: '2010',
-        value: 21,
+        name: 'Software',
+        value: 0,
       },
       {
-        name: '2011',
-        value: 12,
+        name: 'Configuration',
+        value: 0,
       },
       {
-        name: '2012',
-        value: 57,
+        name: 'Completed',
+        value: 0,
       },
     ],
   },  {
     name: 'Aug',
     series: [
       {
-        name: '2010',
-        value: 10,
+        name: 'Software',
+        value: 0,
       },
       {
-        name: '2011',
-        value: 33,
+        name: 'Configuration',
+        value: 0,
       },
       {
-        name: '2012',
-        value: 15,
+        name: 'Completed',
+        value: 0,
       },
     ],
   },
@@ -150,16 +150,16 @@ export let multi = [
     name: 'Sep',
     series: [
       {
-        name: '2010',
-        value: 21,
+        name: 'Software',
+        value: 0,
       },
       {
-        name: '2011',
-        value: 13,
+        name: 'Configuration',
+        value: 0,
       },
       {
-        name: '2012',
-        value: 25,
+        name: 'Completed',
+        value: 0,
       },
     ],
   },
@@ -167,16 +167,16 @@ export let multi = [
     name: 'Oct',
     series: [
       {
-        name: '2010',
-        value: 15,
+        name: 'Software',
+        value: 0,
       },
       {
-        name: '2011',
-        value: 35,
+        name: 'Configuration',
+        value: 0,
       },
       {
-        name: '2012',
-        value: 38,
+        name: 'Completed',
+        value: 0,
       },
     ],
   },
@@ -184,16 +184,16 @@ export let multi = [
     name: 'Nov',
     series: [
       {
-        name: '2010',
-        value: 35,
+        name: 'Software',
+        value: 0,
       },
       {
-        name: '2011',
-        value: 5,
+        name: 'Configuration',
+        value: 0,
       },
       {
-        name: '2012',
-        value: 7,
+        name: 'Completed',
+        value: 0,
       },
     ],
   },
@@ -201,16 +201,16 @@ export let multi = [
     name: 'Dec',
     series: [
       {
-        name: '2010',
-        value: 50,
+        name: 'Software',
+        value: 0,
       },
       {
-        name: '2011',
-        value: 8,
+        name: 'Configuration',
+        value: 0,
       },
       {
-        name: '2012',
-        value: 8,
+        name: 'Completed',
+        value: 0,
       },
     ],
   },

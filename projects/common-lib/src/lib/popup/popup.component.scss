@@ -7,8 +7,8 @@
 
 .popup-description{
   font-size: 14px;
-  padding-top: 14px;
-  color: #BBBDC0;
+  color: #FFFFFF;
+  font-family: 'Roboto Regular';
 }
 
 .x-icon-wrapper {
@@ -71,7 +71,7 @@
   }
 
   .roles-select-body {
-    padding: 2em;
+    padding: 0 3em 2em !important;
     display: flex;
     flex-direction: column;
     overflow: auto;
@@ -174,3 +174,23 @@ select>option{
   color: white;
   border: solid 1px grey;
 }
+
+
+.error-title{
+  font-family: 'Futura Bold';
+    font-size: 16px;
+    color: #DF1E16;
+}
+
+.success-title{
+  font-family: 'Futura Bold';
+    font-size: 16px;
+    color: #F7A700;
+}
+
+.regular-title{
+    font-family: 'Futura Bold';
+    font-size: 16px;
+    color: white
+}
+

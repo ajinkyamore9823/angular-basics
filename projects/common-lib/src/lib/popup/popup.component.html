@@ -3,14 +3,17 @@
     <div style="display: flex;">
       <div (click)="onClose()">
         <!-- <mat-icon>close</mat-icon> -->
-        <img src="assets/img/delete.svg" alt="Cancel Icon" style="height: 25px; width: 25px; position: absolute; top: 20px; right: 20px;"/>
+        <img src="assets/img/delete.svg" alt="Cancel Icon"
+          style="height: 25px; width: 25px; position: absolute; top: 20px; right: 20px;" />
       </div>
     </div>
   </div>
   <div style="color: white;" class="roles-select-body">
     <div style="display: flex; align-items: center;padding-bottom: 22px;">
-      <img src="assets/img/upload-cloud.svg" />
-      <span style="padding-left: 1em; color: #2695DF; font-family: 'Roboto'; font-size: 14px; color: white">{{ title }}</span>
+      <img *ngIf="type !== 'ERROR' && type !== 'SUCCESS'" src="assets/img/upload-cloud.svg" />
+      <span [ngClass]="type === 'ERROR' ? 'error-title' : type === 'SUCCESS' ? 'success-title' : 'regular-title'">{{
+        title
+        }}</span>
     </div>
     <div *ngIf="showLoading">
       <small style="color: #2695DF; font-size: 9px;">{{ progressTitle }}</small>

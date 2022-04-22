@@ -40,7 +40,7 @@ export class UploadTablePackagesComponent implements OnInit {
     fileUrl: null,
     applyCampaign: false,
     fileUploadRequestUuid: null,
-    jobType: 'SW_BUNDLE_PARSER',
+    jobType: 'CONFIG_BUNDLE_PARSER',
     version: '1',
     packageDataId: null,
     deviceType: '',
@@ -48,7 +48,7 @@ export class UploadTablePackagesComponent implements OnInit {
     title: '', // from form
     description: '', // from form
     customerId: this.intercom.model && this.intercom.model['selectedCustomer'] && this.intercom.model['selectedCustomer'].customerId,
-    blobPath: 'sw-manifests/',
+    blobPath: 'config-manifests/',
     createdOn: new Date(),
     fileType: 'SW_BUNDLE_FILE',
     signingAgent: 'CLIENT_SIGNED',
@@ -249,12 +249,20 @@ export class UploadTablePackagesComponent implements OnInit {
           });
         }));
       },
+      
         error => {
+let title = "Failed to upload file";
+let desc = "It was not possible to upload this file at momment please try again later.";
+          if(error.status === 403){
+  title = "Access Denied"
+  desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
+}
           uploadingPopup.close();
           const failPopup = this.dialog.open(PopupComponent, {
             data: {
-              title: 'Failed to upload file',
-              description: `It was not possible to upload this file at momment please try again later.`,
+              title: title,
+              description: desc,
+              type : "ERROR"
             }
           });
           failPopup.afterClosed().subscribe(() => {
@@ -263,7 +271,25 @@ export class UploadTablePackagesComponent implements OnInit {
           console.log('Error: ', error);
         }
       );
-    });
+    },error => {
+      let title = "Failed to upload file";
+let desc = "It was not possible to upload this file at momment please try again later.";
+          if(error.status === 403){
+  title = "Access Denied"
+  desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
+}
+          const failPopup = this.dialog.open(PopupComponent, {
+            data: {
+              title: title,
+              description: desc,
+              type : "ERROR"
+            }
+          });
+          failPopup.afterClosed().subscribe(() => {
+            this.file = null;
+          });
+          console.log('Error: ', error);
+        });
   }
 
   searchPackage() {
