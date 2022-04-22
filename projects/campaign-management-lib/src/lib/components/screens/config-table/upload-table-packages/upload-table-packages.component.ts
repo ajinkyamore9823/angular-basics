@@ -129,6 +129,7 @@ export class UploadTablePackagesComponent implements OnInit {
         this.file = fileList[0];
         if (this.file) {
           this.uploadInfo.fileName = this.file.name.replace('.zip', '')
+          this.fileName = this.uploadInfo.fileName;
           const dialogRef = this.dialog.open(PopupComponent, {
             data: {
               title: this.file.name,
@@ -146,22 +147,27 @@ export class UploadTablePackagesComponent implements OnInit {
               this.fileData = arg;
                 if (arg) {
                   this.dataSource.data = arg.map(x => {
-                  this.fileName = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'];
-                  this.uploadInfo.metaData = { 'hardwareType': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'] }
-                  this.uploadInfo.version = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'];
-                  this.deviceType = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'];
+                  this.fileName = this.uploadInfo.fileName;
+                  this.uploadInfo.metaData = { 'hardwareType': x?.OpConfigurationManifestCollection?.OpConfigurationManifest['device-type'] }
+                  this.uploadInfo.version = ''+Date.now();
+                  this.deviceType = x?.OpConfigurationManifestCollection?.OpConfigurationManifest['device-type'];
                   this.uploadInfo.hardwareType = this.deviceType;
                   return {
-                    'CONFIGURATION PACKAGE MANIFEST FILENAME': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'],
+                    'CONFIGURATION PACKAGE MANIFEST FILE': this.uploadInfo.fileName,
                     'VERSION NUMBER': Date.now(),
                     'DATE': moment().format('DD MMM YYYY'),
-                    children : x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((y:any)=>{
-                      return {"TABLE FILE NAME" : y['component-file-name'], "VERSION NUMBER" : y['version-number']}
-                    })
+                    children : []
                   };
                   
                 });
-
+                const children = [];
+                arg.map(x => { x?.OpConfigurationManifestCollection?.OpConfigurationManifest?.submanifest.OpConfigurationSubmanifest.forEach((y:any)=>{
+                  children.push({"TABLE FILE NAME" : y['file-name'], "VERSION NUMBER" : y['version']});
+                }) });
+                this.dataSource.data = [{
+                  ...this.dataSource.data[0],
+                  children
+                }];
                 console.log('args', arg, this.dataSource.data);
               }
               this.isUploading = false;
@@ -314,7 +320,7 @@ let desc = "It was not possible to upload this file at momment please try again 
         contentType: this.uploadInfo.contentType,
         metadata: this.uploadInfo.metaData,
         target: "DEVICE",
-        targetType: this.uploadInfo.metaData["hardwareType"],
+        targetType: this.uploadInfo.metaData["hardwareType"]? this.uploadInfo.metaData["hardwareType"] :this.uploadInfo.deviceType,
         title: this.uploadInfo.title,
         expiryOn: new Date()
       }
@@ -429,28 +435,32 @@ let desc = "It was not possible to upload this file at momment please try again 
             .parseFileData(fileList, true)
             .subscribe(arg => {
               this.fileData = arg;
+              
               if (arg) {
                 this.dataSource.data = arg.map(x => {
-                  this.fileName = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'];
-                  this.uploadInfo.metaData = { 'hardwareType': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'] }
-                  this.uploadInfo.version = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'];
-                  this.deviceType = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'];
-                  this.uploadInfo.hardwareType = this.deviceType;
-                  return {
-                    'CONFIGURATION PACKAGE MANIFEST FILENAME': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'],
-                    'VERSION NUMBER': Date.now(),
-                    'DATE': moment().format('DD MMM YYYY'),
-                    children : x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((y:any)=>{
-                      return {"TABLE FILE NAME" : y['component-file-name'], "VERSION NUMBER" : y['version-number']}
-                    })
-
-                  };
-
-                });
-
-                console.log('args', arg, this.dataSource.data);
-              }
-
+                this.fileName = this.uploadInfo.fileName;
+                this.uploadInfo.metaData = { 'hardwareType': x?.OpConfigurationManifestCollection?.OpConfigurationManifest['device-type'] }
+                this.uploadInfo.version = ''+Date.now();
+                this.deviceType = x?.OpConfigurationManifestCollection?.OpConfigurationManifest['device-type'];
+                this.uploadInfo.hardwareType = this.deviceType;
+                return {
+                  'CONFIGURATION PACKAGE MANIFEST FILE': this.uploadInfo.fileName,
+                  'VERSION NUMBER': Date.now(),
+                  'DATE': moment().format('DD MMM YYYY'),
+                  children : []
+                };
+                
+              });
+              const children = [];
+              arg.map(x => { x?.OpConfigurationManifestCollection?.OpConfigurationManifest?.submanifest.OpConfigurationSubmanifest.forEach((y:any)=>{
+                children.push({"TABLE FILE NAME" : y['file-name'], "VERSION NUMBER" : y['version']});
+              }) });
+              this.dataSource.data = [{
+                ...this.dataSource.data[0],
+                children
+              }];
+              console.log('args', arg, this.dataSource.data);
+            }
               this.isUploading = false;
               setTimeout(() => {
                 this.loading = false;
