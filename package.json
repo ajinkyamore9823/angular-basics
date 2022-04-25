@@ -12,6 +12,7 @@
     "build-user": "ng build UserManagementLib --watch",
     "build-device": "ng build DeviceManagementLib --watch",
     "build-sw": "ng build SoftwareManagementLib --watch",
+    "build-camp": "ng build CampaignManagementLib --watch",
     "build-libs": "ng build SharedMaterialLib &&  ng build ApiLib && ng build CommonLib && ng build AuthenticationLib && ng build AccessControlLib && ng build UserManagementLib && ng build RoleManagementLib && ng build DeviceManagementLib && ng build SoftwareManagementLib && ng build CampaignManagementLib",
     "bl": "ng build SharedMaterialLib &&  ng build ApiLib && ng build CommonLib && ng build AuthenticationLib && ng build AccessControlLib && ng build UserManagementLib && ng build RoleManagementLib && ng build DeviceManagementLib && ng build SoftwareManagementLib",
     "b": "ng build CubicDMSPortal --configuration production --aot --build-optimizer",

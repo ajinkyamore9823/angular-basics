@@ -20,20 +20,21 @@ export class ConfigTableViewComponent implements OnInit {
     private intercom: IntercomService,
     public packageService: PackageVersionResourceService
   ) { }
+;
 
   displayedColumns: string[] = ['Name', 'Target Device Type', 'Effective Date', 'Created By'];
   moment: any = moment_;
   dataSource = [];
   dataSource1 = [];
   selectedDevice;
-  content;;
-  CURR_PAGE = 1;
+  content;  CURR_PAGE = 1;
   PAGES = 1;
   PER_PAGE = 10;
   selectedRow = null;
 
   showC = false;
   isDesc: boolean = false;
+  breadHeight = 0;
 
   onPackageClicked() {
     this.router.navigateByUrl('/screens/campaign-management/upload-table-package');
@@ -48,6 +49,7 @@ export class ConfigTableViewComponent implements OnInit {
   ngOnInit(): void {
     this.intercom.setSelectedModule('campaign-mgmt');
     this.getPackageData();
+    this.breadHeight = this.intercom.getPersist('breadHeight');
   }
 
   afterPageSelected(page) {
