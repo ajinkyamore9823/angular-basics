@@ -102,6 +102,16 @@ export class NewCustomerScreenComponent implements OnInit {
       // this.intercom.selectionCustomer = newCustomer;
       this.intercom.showToaster('Success', `Customer created successfully !`, TOASTER_TYPES.SUCCESS);
       this.router.navigate(['screens/user-mgmt/customer-details']);
+    }
+    , (err) => {
+            let title = err?.error?.status;
+let desc = `Customer creation failed due to "${err?.error?.message}"`;
+if(err.status === 403){
+  title = "Access Denied"
+  desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+}
+      this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+      // console.log("err in creating customer",err)
     });
     console.log('Final object to be sent to backend.', requestObj);
   }
