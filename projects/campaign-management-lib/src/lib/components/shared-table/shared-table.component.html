@@ -16,9 +16,10 @@
                 [(ngModel)]="formData.title" id="first_name" class="form-control" type="hidden" autocomplete="off">
               <div
                 style=" color: #FFFFFF; font-size: 16px; font-weight: bold; letter-spacing: 0; padding-top: 16px; line-height: 19px">
-                {{this.formData.title || "NA"}}
+                {{dataSource.data[0]['CONFIGURATION PACKAGE MANIFEST FILE'] || "NA"}}
               </div>
             </div>
+          </div>
 
             <div class="form-group form-flat">
               <div class="w-100">
@@ -43,12 +44,13 @@
               </div>
             </div>
 
-            <div class="form-group form-flat">
-              <div class="w-100">
-                <label for="last_name" style="padding-bottom: 9px;">Target Device Types</label>
-                <app-dropdown [key]="'deviceType'" style="width: 240px;" [value]="deviceType" [label]="deviceTypeId"
-                  [options]="deviceTypeOptions" (afterSelected)="afterSelectingDeviceType($event)"></app-dropdown>
-              </div>
+          <div class="form-group form-flat">
+            <div class="w-100">
+              <label for="last_name" style="padding-bottom: 9px;">Target Device Types</label>
+              <app-dropdown [key]="'deviceType'" style="width: 240px;" [value]="deviceType" [label]="deviceTypeId"
+                [options]="deviceTypeOptions" (afterSelected)="afterSelectingDeviceType($event)"></app-dropdown>
+            </div>
+          </div>
 
               <div class="form-group form-flat mt-4" style="flex: 1;margin: 0 auto;">
                 <div class="w-100">

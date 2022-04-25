@@ -106,10 +106,9 @@ export class SharedTableComponent implements OnInit, OnChanges {
     this.formData.title = this.fileName;//this.dataSource.data[0]['CONFIGURATION PACKAGE MANIFEST FILENAME'];
     console.log('Form title used', this.formData.title, this.deviceType);
     this.deviceTypeController.getDeviceTypesUsingGET(1, 1000).subscribe((resp: any) => {
-      console.log('resp', resp);
-      this.deviceTypeOptions = [...resp.content];
-      this.deviceTypeOptions[this.deviceTypeOptions.findIndex(d => d['deviceType'] == this.deviceType)];
-      console.log('deviceTypeOptions', this.deviceTypeOptions[0]);
+      this.deviceTypeOptions = resp.content;
+      console.log("deviceTypeOptions",this.deviceTypeOptions)
+      this.deviceType = this.deviceTypeOptions[this.deviceTypeOptions.findIndex(d => d['deviceType'] == this.deviceType)];
       console.log('device type from file.....', this.deviceType);
       // if(this.deviceType){
       //   this.deviceType = this.deviceType;

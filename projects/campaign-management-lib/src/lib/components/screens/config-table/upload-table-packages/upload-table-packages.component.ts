@@ -40,7 +40,7 @@ export class UploadTablePackagesComponent implements OnInit {
     fileUrl: null,
     applyCampaign: false,
     fileUploadRequestUuid: null,
-    jobType: 'SW_BUNDLE_PARSER',
+    jobType: 'CONFIG_BUNDLE_PARSER',
     version: '1',
     packageDataId: null,
     deviceType: '',
@@ -48,7 +48,7 @@ export class UploadTablePackagesComponent implements OnInit {
     title: '', // from form
     description: '', // from form
     customerId: this.intercom.model && this.intercom.model['selectedCustomer'] && this.intercom.model['selectedCustomer'].customerId,
-    blobPath: 'sw-manifests/',
+    blobPath: 'config-manifests/',
     createdOn: new Date(),
     fileType: 'SW_BUNDLE_FILE',
     signingAgent: 'CLIENT_SIGNED',
