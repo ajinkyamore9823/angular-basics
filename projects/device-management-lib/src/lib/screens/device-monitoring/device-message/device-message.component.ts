@@ -18,7 +18,7 @@ export class DeviceMessageComponent implements OnInit {
   ) { }
   showDeviceMessage = true;
   showC = true;
-  displayedColumns: string[] = [ 'commandName', 'commandData', 'timeStamp' ];
+  displayedColumns: string[] = [ 'calendar', 'fileName', 'download' ];
   dataSource: any [];
 
   @Input() selectedDevice;
@@ -53,9 +53,8 @@ export class DeviceMessageComponent implements OnInit {
   afterDateSelected(event) {
     console.log(event);
   }
-  onPrevClick() {
-    this.showDeviceMessage = false;
-    console.log('prev clicked');
+  downloadFile(file) {
+    console.log('download clicked', file);
   }
 
   dateObject = moment(moment().toISOString().split('T')[0]);

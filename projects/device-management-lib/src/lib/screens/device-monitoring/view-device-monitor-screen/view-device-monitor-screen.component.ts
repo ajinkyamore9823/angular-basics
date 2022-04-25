@@ -32,7 +32,9 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   }
 
-  showDeviceMessage = true;
+  showDeviceMessage: boolean = false;
+  showDeviceGroupsList: boolean = false;
+  showDefaultView: boolean = true;
   map: Atlas.Map;
   mapKey: string;
   mapCenter: any;
@@ -79,7 +81,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   statusTabs = ['Command History', 'Event History', 'Software Update History', 'Configuration Table Update History'];
   activeStatusSlide = '';
 
-  commandSelected = false;
+  commandSelected: boolean = false;
   searchModel: string;
   filteredContents: any = false;
 
@@ -183,6 +185,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.showDeviceMessage = false;
+    this.showDeviceGroupsList = false;
+    this.commandSelected = false;  
+    this.showDefaultView = true;
+
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
     this.activeSlide = this.tabs[0];
     this.Breadcrumb = this.tabs[0];
@@ -290,22 +297,37 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       {
         subTitle: 'Latest Event:',
         title: 'Event Code Hardware ID',
-        createdOn: new Date().toDateString()
+        createdOn: new Date().toDateString(),
+        link: 'assets/img/Password_check_Icon.svg',
+        eventname: 'EventHistory'
       },
       {
         subTitle: 'Device Groups:',
         title: '4 GROUPS',
-        createdOn: new Date().toDateString()
+        createdOn: new Date().toDateString(),
+        link: 'assets/img/Password_check_Icon.svg',
+        eventname: 'DeviceGroupList'
       },
       {
         subTitle: 'Latest Command:',
         title: 'COMMAND CODE',
-        createdOn: new Date().toDateString()
+        createdOn: new Date().toDateString(),
+        link: 'assets/img/Password_check_Icon.svg',
+        eventname: 'CommandHistory'
       },
       {
         subTitle: 'Software Update Status:',
         title: 'SUCCESS',
-        createdOn: new Date().toDateString()
+        createdOn: new Date().toDateString(),
+        link: 'assets/img/Password_check_Icon.svg',
+        eventname: 'SoftwareUpdateHistory'
+      },
+      {
+        subTitle: 'Configuration Table Update Status:',
+        title: 'CONNECTED',
+        createdOn: new Date().toDateString(),
+        link: 'assets/img/Password_check_Icon.svg',
+        eventname: 'ConfigurationTableUpdateHistory'
       }
       ];
     });
@@ -319,6 +341,65 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       };
       console.warn('Not able to get reported properties');
     });
+  }
+
+  deviceCardClick(item) {
+    console.log('device card clicked', item);
+    this.activeStatusSlide = null;
+    if (item && item.eventname === 'DeviceGroupList') {
+      this.deviceGroupList();
+    }
+    if (item && item.eventname === 'ShowDeviceMessages') {
+      this.showDeviceMessage = true;
+      this.showDeviceGroupsList = false;
+      this.commandSelected = false;  
+      this.showDefaultView = false;
+    }
+    if (item && item.eventname === 'CommandHistory') {
+      this.activeStatusSlide = 'Command History';
+      this.showDeviceMessage = false;
+      this.showDeviceGroupsList = false;
+      this.commandSelected = true;  
+      this.showDefaultView = false;
+    }
+    if (item && item.eventname === 'EventHistory') {
+      this.activeStatusSlide = 'Event History';
+      this.showDeviceMessage = false;
+      this.showDeviceGroupsList = false;
+      this.commandSelected = true;  
+      this.showDefaultView = false;
+    }
+    if (item && item.eventname === 'SoftwareUpdateHistory') {
+      this.activeStatusSlide = 'Software Update History';
+      console.log('active slide', this.activeStatusSlide);
+      this.showDeviceMessage = false;
+      this.showDeviceGroupsList = false;
+      this.showDefaultView = false;
+      this.commandSelected = true;  
+    }
+    if (item && item.eventname === 'ConfigurationTableUpdateHistory') {
+      this.activeStatusSlide = 'Configuration Table Update History';
+      this.showDeviceMessage = false;
+      this.showDeviceGroupsList = false;
+      this.commandSelected = true;  
+      this.showDefaultView = false;
+    }
+  }
+  
+  deviceMessages() {
+    console.log('device messages clicked');
+    this.showDeviceMessage = true;
+    this.commandSelected = false;
+    this.showDeviceGroupsList = false;
+    this.showDefaultView = false;
+}
+
+  deviceGroupList() {
+    console.log('devicegroup list clicked');
+    this.showDeviceGroupsList = true;
+    this.showDeviceMessage = false;
+    this.commandSelected = false;
+    this.showDefaultView = false;
   }
 
   onJSONSaved(newJson) {
@@ -338,6 +419,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     this.activeSlide = tab;
     this.Breadcrumb = tab;
     if(tab === "Status"){
+      this.showDeviceGroupsList = false;
+      this.showDeviceMessage = false;
+      this.commandSelected = false;
+      this.showDefaultView = true;
+  
       setTimeout(() => {
         this.loadMap();
       }, 500);
@@ -576,6 +662,10 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   }
 
   onPrevClick() {
+    console.log('prev clicked');
+    this.showDeviceGroupsList = false;
+    this.showDeviceMessage = false;
+    this.showDefaultView = true;
     this.commandSelected = false;
     setTimeout(() => {
       this.loadMap();
@@ -624,15 +714,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   viewHistory(element: any) {
     this.commandSelected = element;
-    // const dialogRef = this.dialog.open(PopupComponent, {
-    //   data: {
-    //     title: 'Send command to selected device',
-    //     showLExecuteCommand: true,
-    //     type: 'EXECUTE_COMMAND',
-    //     executeCommandData: element
-    //   }
-    // });
-  }
+    this.showDeviceGroupsList = false;
+    this.showDeviceMessage = false;
+    // this.commandSelected = true;
+    this.showDefaultView = false;
+}
 
   sendCommand() {
     const dialogRef = this.dialog.open(SelectCommandPopupComponent);

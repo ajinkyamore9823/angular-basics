@@ -16,14 +16,14 @@
   
   }
   
-  .calender-row {
+  .calendar-row {
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
   }
   
-  .calender-title {
+  .calendar-title {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -51,7 +51,7 @@
     margin: 0 .5em;
   }
   
-  .calender-btn {
+  .calendar-btn {
     border-radius: 4px;
     margin: 0 5px;
     height: 24px;
@@ -63,7 +63,7 @@
     cursor: pointer;
   }
   
-  .calender-week-cell {
+  .calendar-week-cell {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -77,7 +77,7 @@
   
   }
   
-  .calender-cell {
+  .calendar-cell {
     display: flex;
     align-items: center;
     justify-content: center;

@@ -8,12 +8,14 @@ import { NewCampaignScreenComponent } from "./components/screens/config-table-ca
 import { SoftwareCampaignListScreenComponent } from "./components/screens/software-campaign/software-campaign-list-screen/software-campaign-list-screen.component";
 import { SoftwareCampaignDetailsScreenComponent } from "./components/screens/software-campaign/software-campaign-details-screen/software-campaign-details-screen.component";
 import { SoftwareNewCampaignScreenComponent } from "./components/screens/software-campaign/software-new-campaign-screen/software-new-campaign-screen.component";
+import { ConfigTableDetailsComponent } from "./components/screens/config-table/config-table-details/config-table-details.component";
 
 const routes = [
     {path : 'list', component : CampaignListScreenComponent},
     { path: 'details/:id', component: CampaignDetailsScreenComponent },
     { path: 'new-campaign', component: NewCampaignScreenComponent },
     { path: 'config-table-view', component: ConfigTableViewComponent },
+    { path: 'config-table-details', component: ConfigTableDetailsComponent },
     { path: 'upload-table-package', component: UploadTablePackagesComponent },
     {path : 'software-list', component : SoftwareCampaignListScreenComponent},
     { path: 'software-details/:id', component: SoftwareCampaignDetailsScreenComponent },
