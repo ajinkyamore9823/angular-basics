@@ -39,6 +39,7 @@ import { SelectCommandPopupComponent } from './components/select-command-popup/s
 import { ExecuteCommandPopupComponent } from './components/execute-command-popup/execute-command-popup.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { NestedTabTableComponent } from './screens/device-monitoring/tables/nested-tab-table/nested-tab-table.component';
+import { DeviceMessageComponent } from './screens/device-monitoring/device-message/device-message.component';
 
 
 @NgModule({
@@ -60,7 +61,8 @@ import { NestedTabTableComponent } from './screens/device-monitoring/tables/nest
     SharedTableComponent,
     SelectCommandPopupComponent,
     ExecuteCommandPopupComponent,
-    NestedTabTableComponent
+    NestedTabTableComponent,
+    DeviceMessageComponent
   ],
   imports: [
     NgxDatatableModule.forRoot({

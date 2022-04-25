@@ -1,6 +1,6 @@
 /**
- * device management API
- * device management API documentation
+ * Writeback Commands API
+ * Writeback Commands API documentation
  *
  * OpenAPI spec version: 0.0.1
  * 

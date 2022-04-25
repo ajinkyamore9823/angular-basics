@@ -4,6 +4,9 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { PackageDataResourceService, PackageVersionResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { ContentDataMappingResourceService } from 'api-lib';
+import * as moment_ from 'moment';
+
+const moment = moment_;
 
 @Component({
   selector: 'lib-packages-details',
@@ -47,17 +50,16 @@ export class PackagesDetailsComponent implements OnInit {
 
   getPackageData() {
     const selectedPackage = this.intercom.getPersist('selectedPackage');
-    this.packageDataService.getPackageDataByIdUsingGET(selectedPackage.data.packageDataId).subscribe((data: any) => {
-      console.log('sw data', data);
-      this.dataSource.data = [{
-        Name: data.title,
-        Description: data.description,
-        'Target Device': data.target,
-        'Effective Date': data.activationTime,
-        'Upload Information': data.uploadedBy,
-        children: []
-      }];
-    });
+    console.log('selectedPackage', selectedPackage);
+    // Reuse the data from listing API
+    this.dataSource.data = [{
+      Name: selectedPackage['Name'],
+      Description: selectedPackage['Description'],
+      'Target Device': selectedPackage['Target Device'],
+      'Effective Date': moment(new Date(selectedPackage['Effective Date'])).format('DD MMM YYYY'),
+      'Upload Information': selectedPackage['Upload Information'],
+      children: []
+    }];
   }
 
   getContentData() {
