@@ -40,7 +40,7 @@ export class UploadTablePackagesComponent implements OnInit {
     fileUrl: null,
     applyCampaign: false,
     fileUploadRequestUuid: null,
-    jobType: 'SW_BUNDLE_PARSER',
+    jobType: 'CONFIG_BUNDLE_PARSER',
     version: '1',
     packageDataId: null,
     deviceType: '',
@@ -48,7 +48,7 @@ export class UploadTablePackagesComponent implements OnInit {
     title: '', // from form
     description: '', // from form
     customerId: this.intercom.model && this.intercom.model['selectedCustomer'] && this.intercom.model['selectedCustomer'].customerId,
-    blobPath: 'sw-manifests/',
+    blobPath: 'config-manifests/',
     createdOn: new Date(),
     fileType: 'SW_BUNDLE_FILE',
     signingAgent: 'CLIENT_SIGNED',
@@ -355,8 +355,8 @@ let desc = "It was not possible to upload this file at momment please try again 
       this.intercom.showToaster('No Config Table Package Name provided', 'Please enter config table package name', TOASTER_TYPES.ERROR);
       return;
     } else {
-      const pattern=/^(?=[a-zA-Z])([-._a-zA-Z0-9]+[a-zA-Z])?$/;
-      if (!pattern.test(this.uploadInfo.title)) {
+  
+      if (!this.uploadInfo.title) {
         this.intercom.showToaster('Invalid Config Table Package Name provided', 'Please correct the file and upload valid config table package name', TOASTER_TYPES.ERROR);
         return;
       }

@@ -16,62 +16,64 @@
                 [(ngModel)]="formData.title" id="first_name" class="form-control" type="hidden" autocomplete="off">
               <div
                 style=" color: #FFFFFF; font-size: 16px; font-weight: bold; letter-spacing: 0; padding-top: 16px; line-height: 19px">
-                {{this.formData.title || "NA"}}
+                {{dataSource.data[0]['CONFIGURATION PACKAGE MANIFEST FILE'] || "NA"}}
               </div>
             </div>
+          </div>
 
-            <div class="form-group form-flat">
-              <div class="w-100">
-                <label for="last_name" style="padding-bottom: 9px;">Configuration Tables Package description:</label>
-                <input formControlName="description" placeholder="Enter Configuration Tables Package description:"
-                  name="description" [(ngModel)]="formData.description" class="form-control" type="text"
-                  autocomplete="off">
-                &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
-                  *ngIf="errorHandlingService.getErrorMsgsForFields(newConfigTblPkgForm.get('description')).hasError">
-                  {{ errorHandlingService.getErrorMsgsForFields(newConfigTblPkgForm.get('description')).getErrorMsg }}
-                </small>
+          <div class="form-group form-flat">
+            <div class="w-100">
+              <label for="last_name" style="padding-bottom: 9px;">Configuration Tables Package description:</label>
+              <input formControlName="description" placeholder="Enter Configuration Tables Package description:"
+                name="description" [(ngModel)]="formData.description" class="form-control" type="text"
+                autocomplete="off">
+              &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+                *ngIf="errorHandlingService.getErrorMsgsForFields(newConfigTblPkgForm.get('description')).hasError">
+                {{ errorHandlingService.getErrorMsgsForFields(newConfigTblPkgForm.get('description')).getErrorMsg }}
+              </small>
+            </div>
+          </div>
+
+          <div class="form-group form-flat">
+            <div class="w-100">
+              <label for="last_name">Package Version #</label>
+              <div
+                style=" color: #FFFFFF; font-size: 16px; font-weight: bold; padding-top: 16px; letter-spacing: 0; line-height: 19px">
+                {{versionNumber || "NA"}}
               </div>
             </div>
+          </div>
 
-            <div class="form-group form-flat">
-              <div class="w-100">
-                <label for="last_name">Package Version #</label>
-                <div
-                  style=" color: #FFFFFF; font-size: 16px; font-weight: bold; padding-top: 16px; letter-spacing: 0; line-height: 19px">
-                  {{versionNumber || "NA"}}
-                </div>
-              </div>
+          <div class="form-group form-flat">
+            <div class="w-100">
+              <label for="last_name" style="padding-bottom: 9px;">Target Device Types</label>
+              <app-dropdown [key]="'deviceType'" style="width: 240px;" [value]="deviceType" [label]="deviceTypeId"
+                [options]="deviceTypeOptions" (afterSelected)="afterSelectingDeviceType($event)"></app-dropdown>
             </div>
+          </div>
 
-            <div class="form-group form-flat">
-              <div class="w-100">
-                <label for="last_name" style="padding-bottom: 9px;">Target Device Types</label>
-                <app-dropdown [key]="'deviceType'" style="width: 240px;" [value]="deviceType" [label]="deviceTypeId"
-                  [options]="deviceTypeOptions" (afterSelected)="afterSelectingDeviceType($event)"></app-dropdown>
-              </div>
-
-              <div class="form-group form-flat mt-4" style="flex: 1;margin: 0 auto;">
-                <div class="w-100">
-                  <label for="first_name" style="padding-bottom: 9px;">
-                    Effective Date
-                  </label>
-                  <div class="input-group mb-2" (click)="showCalender()" style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;
+          <div class="form-group form-flat mt-4" style="flex: 1;margin: 0 auto;">
+            <div class="w-100">
+              <label for="first_name" style="padding-bottom: 9px;">
+                Effective Date
+              </label>
+              <div class="input-group mb-2" (click)="showCalender()" style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;
                      border: 1px solid #6D6E70; padding: 0.5em 1em;border-radius: 8px;">
-                    <div>
-                      <span *ngIf="selectedDate" style="color: #FFF;font-size: 16px;line-height: 19px;">{{
-                        selectedDate.format("DD MMM YYYY") }}</span>
-                      <span *ngIf="!selectedDate" style="color: #6D6E70;font-size: 16px;line-height: 19px;">Add
-                        Effective
-                        Date</span>
-                    </div>
-                    <img src="assets/img/calender.svg" alt="">
-                  </div>
-                  <calender [(show)]="showC" (afterDateSelected)="afterDateSelected($event)"
-                    description="Are you sure, do you want to add the package effective date ?"
-                    style="display: block; position: absolute; left: 30vw; top: 30vh;z-index: 10000;">
-                  </calender>
+                <div>
+                  <span *ngIf="selectedDate" style="color: #FFF;font-size: 16px;line-height: 19px;">{{
+                    selectedDate.format("DD MMM YYYY") }}</span>
+                  <span *ngIf="!selectedDate" style="color: #6D6E70;font-size: 16px;line-height: 19px;">Add
+                    Effective
+                    Date</span>
                 </div>
+                <img src="assets/img/calender.svg" alt="">
               </div>
+              <calender [(show)]="showC" (afterDateSelected)="afterDateSelected($event)"
+                description="Are you sure, do you want to add the package effective date ?"
+                style="display: block; position: absolute; left: 30vw; top: 30vh;z-index: 10000;">
+              </calender>
+            </div>
+          </div>
 
         </form>
       </div>
