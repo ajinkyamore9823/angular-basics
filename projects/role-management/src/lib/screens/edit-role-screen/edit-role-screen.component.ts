@@ -86,7 +86,13 @@ export class EditRoleScreenComponent implements OnInit {
           return resp;
         },
         (err) => {
-          this.intercom.showToaster('Failed to update role.', 'There is an error while updating role, please try again later.', TOASTER_TYPES.ERROR);
+                      let title = 'Failed to update role.';
+let desc = 'There is an error while updating role, please try again later.';
+if(err.status === 403){
+  title = "Access Denied"
+  desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+}
+          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
           this.newRoleError = true;
         }
       );

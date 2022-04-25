@@ -355,8 +355,8 @@ let desc = "It was not possible to upload this file at momment please try again 
       this.intercom.showToaster('No Config Table Package Name provided', 'Please enter config table package name', TOASTER_TYPES.ERROR);
       return;
     } else {
-      const pattern=/^(?=[a-zA-Z])([-._a-zA-Z0-9]+[a-zA-Z])?$/;
-      if (!pattern.test(this.uploadInfo.title)) {
+  
+      if (!this.uploadInfo.title) {
         this.intercom.showToaster('Invalid Config Table Package Name provided', 'Please correct the file and upload valid config table package name', TOASTER_TYPES.ERROR);
         return;
       }

@@ -177,7 +177,13 @@ export class EditUserScreenComponent implements OnInit {
 
       }, 1000);
     }, e => {
-      this.intercom.showToaster('Failed to update user.', 'There is an error while updating user, please try again later.', TOASTER_TYPES.ERROR);
+      let title = "Failed to update user.";
+let desc = "There is an error while updating user, please try again later.";
+if(e.status === 403){
+  title = "Access Denied"
+  desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+}
+      this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
     });
   }
   goBack() {
