@@ -18,6 +18,5 @@ export interface CommandExeDTO {
     deviceTypeId?: number;
     filterCriteria?: string;
     id?: number;
-    paramValues?: string;
     version?: string;
 }

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="36px" height="23px" viewBox="0 0 36 23" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>4C1CAEE2-09F0-449A-A1FA-89E281EAEBF8</title>
+    <g id="MONITORING" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="1.2-|-Device-Monitoring-&gt;-Status" transform="translate(-952.000000, -409.000000)" stroke="#6D6E70">
+            <g id="Status-Panel---Device-Group-" transform="translate(505.000000, 247.000000)">
+                <g id="Logical-ID-symbol" transform="translate(447.000000, 164.000000)">
+                    <rect id="Rectangle" x="0.5" y="2.15599268" width="35" height="15" rx="5"></rect>
+                    <circle id="Oval" cx="9.5" cy="9.5" r="4"></circle>
+                    <g id="Delet" transform="translate(20.344007, 0.000000)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+                        <polygon id="Line-5-Copy" transform="translate(5.655993, 9.655993) scale(-1, 1) rotate(-44.000000) translate(-5.655993, -9.655993) " points="1.65599268 5.65599268 3.61516649 7.61516649 7.89281408 11.8928141 9.65599268 13.6559927"></polygon>
+                        <polygon id="Line-5-Copy" transform="translate(5.655993, 5.655993) scale(-1, 1) rotate(-44.000000) translate(-5.655993, -5.655993) " points="1.65599268 1.65599268 3.61516649 3.61516649 7.89281408 7.89281408 9.65599268 9.65599268"></polygon>
+                        <polygon id="Line-5-Copy" transform="translate(5.655993, 13.655993) scale(-1, 1) rotate(-44.000000) translate(-5.655993, -13.655993) " points="1.65599268 9.65599268 3.61516649 11.6151665 7.89281408 15.8928141 9.65599268 17.6559927"></polygon>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

@@ -9,6 +9,8 @@ import { NewDeviceGroupScreenComponent } from './screens/device-group/new-device
 import { ViewDeviceGroupComponent } from './screens/device-group/view-device-group/view-device-group.component';
 import { EditDeviceGroupScreenComponent } from './screens/device-group/edit-device-group-screen/edit-device-group-screen.component';
 import { ViewDeviceMonitorScreenComponent } from './screens/device-monitoring/view-device-monitor-screen/view-device-monitor-screen.component';
+import { DeviceMessageComponent } from './screens/device-monitoring/device-message/device-message.component';
+import { DeviceGroupListComponent } from './screens/device-monitoring/device-group-list/device-group-list.component';
 
 
 const routes = [
@@ -21,6 +23,8 @@ const routes = [
   { path: 'hardware-component-list', component: HardwareComponentListComponent },
   { path: 'writeback-commands-list', component: WritebackCommandListComponent },
   { path: 'view-device-monitoring', component: ViewDeviceMonitorScreenComponent },
+  { path: 'device-message', component: DeviceMessageComponent},
+  { path: 'device-groups-list', component: DeviceGroupListComponent},
   { path: '**', redirectTo: '/screens/device-mgmt/device-type', pathMath: 'full' },
 ];
 

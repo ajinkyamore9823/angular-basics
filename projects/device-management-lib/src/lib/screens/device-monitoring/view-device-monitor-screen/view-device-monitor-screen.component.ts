@@ -32,6 +32,9 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   }
 
+  showDeviceMessage: boolean = false;
+  showDeviceGroupsList: boolean = false;
+  showDefaultView: boolean = true;
   map: Atlas.Map;
   mapKey: string;
   mapCenter: any;
@@ -54,7 +57,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     createBtn: false,
     cancleBtn: false,
     refreshBtn: true,
-    tabs: ['Status', 'Device Properties', 'Device Configuration', 'Configuration Tables'],
+    tabs: ['Status', 'Device Properties', 'Device Manifest', 'Configuration Tables', 'Key Status'],
     onCreateClicked: this.onCreateClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
@@ -62,15 +65,23 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   };
 
   activeSlide: string;
-  tabs: string[] = ['Status', 'Device Properties', 'Device Configuration', 'Configuration Tables'];
+  tabs: string[] = ['Status', 'Device Properties', 'Device Manifest', 'Configuration Tables', 'Key Status'];
 
   deviceConfigurationTabs = ['Software Manifest', 'Hardware Components'];
   activeDeviceConfSlide: string;
 
+  keyStatusTabs = ['Application Keys', 'p2PEKeys', 'Closed Loop Keys'];
+  activeKeyStatusSlide: string;
+  applicationKeysDataSource = [];
+  p2PEKeysDataSource = [];
+  closedLoopKeysDataSource = [];
+
+  configTablesDataSource = [];
+
   statusTabs = ['Command History', 'Event History', 'Software Update History', 'Configuration Table Update History'];
   activeStatusSlide = '';
 
-  commandSelected = false;
+  commandSelected: boolean = false;
   searchModel: string;
   filteredContents: any = false;
 
@@ -174,6 +185,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.showDeviceMessage = false;
+    this.showDeviceGroupsList = false;
+    this.commandSelected = false;  
+    this.showDefaultView = true;
+
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
     this.activeSlide = this.tabs[0];
     this.Breadcrumb = this.tabs[0];
@@ -281,22 +297,37 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       {
         subTitle: 'Latest Event:',
         title: 'Event Code Hardware ID',
-        createdOn: new Date().toDateString()
+        createdOn: new Date().toDateString(),
+        link: 'assets/img/Password_check_Icon.svg',
+        eventname: 'EventHistory'
       },
       {
         subTitle: 'Device Groups:',
         title: '4 GROUPS',
-        createdOn: new Date().toDateString()
+        createdOn: new Date().toDateString(),
+        link: 'assets/img/Password_check_Icon.svg',
+        eventname: 'DeviceGroupList'
       },
       {
         subTitle: 'Latest Command:',
         title: 'COMMAND CODE',
-        createdOn: new Date().toDateString()
+        createdOn: new Date().toDateString(),
+        link: 'assets/img/Password_check_Icon.svg',
+        eventname: 'CommandHistory'
       },
       {
         subTitle: 'Software Update Status:',
         title: 'SUCCESS',
-        createdOn: new Date().toDateString()
+        createdOn: new Date().toDateString(),
+        link: 'assets/img/Password_check_Icon.svg',
+        eventname: 'SoftwareUpdateHistory'
+      },
+      {
+        subTitle: 'Configuration Table Update Status:',
+        title: 'CONNECTED',
+        createdOn: new Date().toDateString(),
+        link: 'assets/img/Password_check_Icon.svg',
+        eventname: 'ConfigurationTableUpdateHistory'
       }
       ];
     });
@@ -310,6 +341,65 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       };
       console.warn('Not able to get reported properties');
     });
+  }
+
+  deviceCardClick(item) {
+    console.log('device card clicked', item);
+    this.activeStatusSlide = null;
+    if (item && item.eventname === 'DeviceGroupList') {
+      this.deviceGroupList();
+    }
+    if (item && item.eventname === 'ShowDeviceMessages') {
+      this.showDeviceMessage = true;
+      this.showDeviceGroupsList = false;
+      this.commandSelected = false;  
+      this.showDefaultView = false;
+    }
+    if (item && item.eventname === 'CommandHistory') {
+      this.activeStatusSlide = 'Command History';
+      this.showDeviceMessage = false;
+      this.showDeviceGroupsList = false;
+      this.commandSelected = true;  
+      this.showDefaultView = false;
+    }
+    if (item && item.eventname === 'EventHistory') {
+      this.activeStatusSlide = 'Event History';
+      this.showDeviceMessage = false;
+      this.showDeviceGroupsList = false;
+      this.commandSelected = true;  
+      this.showDefaultView = false;
+    }
+    if (item && item.eventname === 'SoftwareUpdateHistory') {
+      this.activeStatusSlide = 'Software Update History';
+      console.log('active slide', this.activeStatusSlide);
+      this.showDeviceMessage = false;
+      this.showDeviceGroupsList = false;
+      this.showDefaultView = false;
+      this.commandSelected = true;  
+    }
+    if (item && item.eventname === 'ConfigurationTableUpdateHistory') {
+      this.activeStatusSlide = 'Configuration Table Update History';
+      this.showDeviceMessage = false;
+      this.showDeviceGroupsList = false;
+      this.commandSelected = true;  
+      this.showDefaultView = false;
+    }
+  }
+  
+  deviceMessages() {
+    console.log('device messages clicked');
+    this.showDeviceMessage = true;
+    this.commandSelected = false;
+    this.showDeviceGroupsList = false;
+    this.showDefaultView = false;
+}
+
+  deviceGroupList() {
+    console.log('devicegroup list clicked');
+    this.showDeviceGroupsList = true;
+    this.showDeviceMessage = false;
+    this.commandSelected = false;
+    this.showDefaultView = false;
   }
 
   onJSONSaved(newJson) {
@@ -329,6 +419,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     this.activeSlide = tab;
     this.Breadcrumb = tab;
     if(tab === "Status"){
+      this.showDeviceGroupsList = false;
+      this.showDeviceMessage = false;
+      this.commandSelected = false;
+      this.showDefaultView = true;
+  
       setTimeout(() => {
         this.loadMap();
       }, 500);
@@ -338,6 +433,19 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       setTimeout(() => {
         this.initJSONEditor();
       }, 1000);
+    }
+    if ('Configuration Tables' === this.activeSlide) {
+      this.configTablesDataSource = [];
+      const l = [];
+      // data.forEach(d => {
+        const x = {
+          'TABLEFILE NAME': 'Dummy',
+          'VERSION NUMBER': '01.10'
+        };
+        l.push(x);
+      // });
+      this.configTablesDataSource = l;
+
     }
   }
 
@@ -350,6 +458,86 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       this.softwareManifestDataSource.data = [...this.softwareManifestDataSource.data]; // did intentonally to update the view
       console.log("Changed: ", this.softwareManifestDataSource.data);
     })
+  }
+
+  selectKeyStatusTab(text: string) {
+    this.activeKeyStatusSlide = text;
+    let keyStatusElement;
+    console.log('Tab selected ', this.activeKeyStatusSlide);
+    console.log(this.nonUpdatedJson);
+    if (this.nonUpdatedJson && !this.nonUpdatedJson.error ) {
+      this.nonUpdatedJson.forEach(element => {
+        if (element['propertyName'] === 'keyStatus' ) {
+          keyStatusElement = element;
+          console.log('Key Status Values 1', element.value['applicationKeys']);
+          console.log('Key Status Values 2', element.value['p2PEKeys']);
+          console.log('Key Status Values 3', element.value['closedLoopKeys']);
+        }
+      });
+    } else {
+      // Initialize default values in case of not defined for the device
+      let obj = {propertyName: 'keyStatus', value: {applicationKeys: [], p2PEKeys: [], closedLoopKeys: []}}
+      const val = [{'KEY ID': '', 'KEY VERSION': '', 'KEY STATE': '', 'KEY CHECK VALUE': '', 'ERROR MESSAGE': '' } ];
+      obj.value['applicationKeys'] = val;
+      obj.value['p2PEKeys'] = val;
+      obj.value['closedLoopKeys'] = val;
+      keyStatusElement = obj;
+    }
+    if (text === this.keyStatusTabs[0]) {
+      console.log('application tab');
+      this.applicationKeysDataSource = [];
+      let data = keyStatusElement.value['applicationKeys']
+      this.applicationKeysDataSource = [];
+      const arrValues = [];
+      data.forEach(ele => {
+        const x = {
+          'KEY ID': ele['keyID'],
+          'KEY VERSION': ele['keyVersion'],
+          'KEY STATE': ele['keyState'],
+          'KEY CHECK VALUE': ele['keyCheckValue'],
+          'ERROR MESSAGE': ele['errorMessage'],
+        };
+        arrValues.push(x);
+      });
+      this.applicationKeysDataSource = arrValues;
+      console.log('Processed data ', this.applicationKeysDataSource);
+    }
+    if (text === this.keyStatusTabs[1]) {
+      console.log('p2PEKeys tab');
+      let data = keyStatusElement.value['p2PEKeys']
+      this.p2PEKeysDataSource = [];
+      const arrValues = [];
+      data.forEach(ele => {
+        const x = {
+          'KEY ID': ele['keyID'],
+          'KEY VERSION': ele['keyVersion'],
+          'KEY STATE': ele['keyState'],
+          'KEY CHECK VALUE': ele['keyCheckValue'],
+          'ERROR MESSAGE': ele['errorMessage'],
+        };
+        arrValues.push(x);
+      });
+      this.p2PEKeysDataSource = arrValues;
+      console.log('Processed data ', this.p2PEKeysDataSource);
+    }
+    if (text === this.keyStatusTabs[2]) {
+      console.log('third tab');
+        let data = keyStatusElement.value['closedLoopKeys']
+        this.closedLoopKeysDataSource = [];
+        const arrValues = [];
+        data.forEach(ele => {
+          const x = {
+            'KEY ID': ele['keyID'],
+            'KEY VERSION': ele['keyVersion'],
+            'KEY STATE': ele['keyState'],
+            'KEY CHECK VALUE': ele['keyCheckValue'],
+            'ERROR MESSAGE': ele['errorMessage'],
+          };
+          arrValues.push(x);
+        });
+        this.closedLoopKeysDataSource = arrValues;
+        console.log('Processed data ', this.closedLoopKeysDataSource);
+    }
   }
 
   selectDeviceConfigurationTab(text: string) {
@@ -474,6 +662,10 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   }
 
   onPrevClick() {
+    console.log('prev clicked');
+    this.showDeviceGroupsList = false;
+    this.showDeviceMessage = false;
+    this.showDefaultView = true;
     this.commandSelected = false;
     setTimeout(() => {
       this.loadMap();
@@ -522,15 +714,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   viewHistory(element: any) {
     this.commandSelected = element;
-    // const dialogRef = this.dialog.open(PopupComponent, {
-    //   data: {
-    //     title: 'Send command to selected device',
-    //     showLExecuteCommand: true,
-    //     type: 'EXECUTE_COMMAND',
-    //     executeCommandData: element
-    //   }
-    // });
-  }
+    this.showDeviceGroupsList = false;
+    this.showDeviceMessage = false;
+    // this.commandSelected = true;
+    this.showDefaultView = false;
+}
 
   sendCommand() {
     const dialogRef = this.dialog.open(SelectCommandPopupComponent);
