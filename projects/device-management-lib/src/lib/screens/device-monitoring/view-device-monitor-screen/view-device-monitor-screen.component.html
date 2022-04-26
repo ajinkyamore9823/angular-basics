@@ -1,4 +1,4 @@
-<listing-content-area [listOptions]="listOptions" pageTitle="Device Monitoring"
+<listing-content-area [forDeviceMonitoring]="true" [listOptions]="listOptions" pageTitle="Device Monitoring"
   [breadcrumb]="createBreadcrumb(Breadcrumb, activeStatusSlide)">
   <tabs-content-area [mainContentOptions]="mainContentOptions">
 
@@ -94,12 +94,14 @@
               <lib-device-mon-event-hist></lib-device-mon-event-hist>
             </ng-container>
             <ng-container *ngIf="activeStatusSlide == 'Software Update History'">
-              <lib-nested-tab-table [activeTab]="activeSoftwareTab" [dataSource]="dataSoftwareSource" [tabs]="softwareTabs"
-                [updateItems]="updateSoftwareItems" (rowClicked)="updateRowClicked($event)" [displayedColumns]="softwareColumns"></lib-nested-tab-table>
+              <lib-nested-tab-table [activeTab]="activeSoftwareTab" [dataSource]="dataSoftwareSource"
+                [tabs]="softwareTabs" [updateItems]="updateSoftwareItems" (rowClicked)="updateRowClicked($event)"
+                [displayedColumns]="softwareColumns"></lib-nested-tab-table>
             </ng-container>
             <ng-container *ngIf="activeStatusSlide == 'Configuration Table Update History'">
               <lib-nested-tab-table [activeTab]="activeTab" [dataSource]="dataSource" [tabs]="dtabs"
-                [updateItems]="updateItems" (rowClicked)="updateRowClicked($event)" [displayedColumns]="displayedColumns"></lib-nested-tab-table>
+                [updateItems]="updateItems" (rowClicked)="updateRowClicked($event)"
+                [displayedColumns]="displayedColumns"></lib-nested-tab-table>
             </ng-container>
           </div>
           <div class="row-sb p-3 vcenter" style="border-top: 1px solid #636465;">
