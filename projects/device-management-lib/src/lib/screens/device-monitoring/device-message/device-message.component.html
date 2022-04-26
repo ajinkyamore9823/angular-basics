@@ -1,34 +1,20 @@
-<div>
-  <mat-table>
-
-    <!-- Calendar Column -->
-    <ng-container matColumnDef="calendar">
-      <mat-header-cell style="width: 50%;" *matHeaderCellDef
-        style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-        CALENDAR </mat-header-cell>
-    </ng-container>
-
-    <!-- File Name Column -->
-    <ng-container matColumnDef="fileName">
-      <mat-header-cell *matHeaderCellDef
-        style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-        FILE NAME </mat-header-cell>
-    </ng-container>
-
-    <!-- Download Column -->
-    <ng-container matColumnDef="download">
-      <mat-header-cell *matHeaderCellDef
-        style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-        DOWNLOAD </mat-header-cell>
-    </ng-container>
-
-    <mat-header-row *matHeaderRowDef="displayedColumns"
-      style="background: #004373; border-radius: 8px; margin: 1em; border-bottom: none; font-size: 18px;"></mat-header-row>
-    <mat-row *matRowDef="let row; columns: displayedColumns;" style="padding: 0 1em;"></mat-row>
-  </mat-table>
+<div style="padding-bottom: 1.5em;">
+  <span class="device-message">Device Message</span>
+</div>
+<div style="display: flex; height: 50px; width: 98%; align-items: stretch; padding-left: 2em; flex-wrap: nowrap; background-color: #004373; border-radius: 9px;">
+  <div style="padding-top: 1em; width: 50%; height: 100%; border-right: 1px solid rgba(0,154,255,0.15);">
+    <span>CALENDAR</span>
+  </div>
+  <div style="padding-top: 1em; width: 35%; height: 100%; padding-left: 1em; border-right: 2px solid rgba(0,154,255,0.15);">
+    <span>FILE NAME</span>
+  </div>
+  <div style="padding-top: 1em; width: 15%; height: 100%;  padding-left: 1em;">
+    <span >DOWNLOAD</span>
+  </div>
 </div>
 <ng-container>
-    <div fxLayout="row" fxLayoutAlign="space-between none" style="margin: 2em 0; padding: 1.2em;">
+  <div>
+    <div fxLayout="row" fxLayoutAlign="space-between none" style="margin: 2em 0; padding: 1.2em; height: 370px;">
       <div style="width: 50%; border: 1px solid #304758; border-radius: 9px; padding: 1em">
         <div class="calendar-inner-wrapper">
           <div class="calendar-title">
@@ -85,20 +71,23 @@
       <div style="width: 50%; padding: 1em">
         <div style="padding-bottom: 20px;">
           <div class="message-type" style="padding-bottom: 25px;">Message Type</div>
-          <app-dropdown style="width: 20%; height: 41px;" [options]="deviceTypeOptions" [key]="'messageType'"
-            (afterSelected)="afterSelectingMessageType($event)" [value]="'Message Types'"></app-dropdown>
+          <app-dropdown style="width: 20%; height: 41px;" [options]="messageTypeOptions" [key]="'messageType'"
+            (afterSelected)="afterSelectingMessageType($event)" [value]="defaultMessageType"></app-dropdown>
         </div>
-        <div style="display: flex;flex-direction: column;">
+        <div style="height: 280px; overflow: auto; display: flex;flex-direction: column; align-items: stretch;">
           <div *ngFor="let file of fileDetails">
-            <div style="display: flex;flex-direction: row;justify-content: space-between; padding-bottom: 20px;">
-              <div style="padding-left: 16px;">
-                <div class="file-name">{{file.filename}}</div>
-                <div class="date">{{file.date}}</div>
+            <div style="display: flex;flex-direction: row;padding-bottom: 20px;">
+              <div style="padding-left: 16px; word-wrap: break-word; float: left;">
+                <div class="file-name">{{parseFileName(file.url)}}</div>
+                <div class="date">{{ file.createdTime | date:'dd MMM yyyy' }}</div>
               </div>
               <div style="align-items: flex-end; padding-right: 15px;" (click)='downloadFile(file)'><img src="assets/img/Upload_File.svg"/></div>
             </div>
           </div>
+          <h3 *ngIf="fileDetails.length === 0" class="p-1 px-5" style="align-content: center;">No records found</h3>
         </div>
       </div>
     </div>
+    <div>&nbsp;</div>
+  </div>
   </ng-container>

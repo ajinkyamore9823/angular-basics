@@ -46,8 +46,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   lat: any = [];
 
   listOptions = {
-    sortKeys: ['title', 'serialNo'],
-    sortLabels: ['Device Name', 'Serial Number'],
+    sortKeys: ['title'],
+    sortLabels: ['Device Name'],
     list: [{}],
     onSelectItem: this.selectSidebarItem.bind(this),
     paginationEnabled: true
@@ -206,15 +206,15 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
         console.log('parsed params', deviceStatus,customerId,deviceTypeId);
         let searchCriteria: FilterCriteriaReqDTO;
         searchCriteria = {
-          filterCriteria: "{\"$and\":[{\"device_type_id\":" + deviceTypeId + "},{\"" + type + "\":\""+ deviceStatus + "\"}]}"
+          filterCriteria: "{\"$and\":[{\"customer_id\":" + customerId + "},{\"" + type + "\":\""+ deviceStatus + "\"}]}"
         }
         console.log('search criteria ', searchCriteria);
-        this.deviceGroupControllerService.searchDevicesByFiterCriteriaUsingPOST(searchCriteria).subscribe(resp => {
+        this.deviceController.getDeviceDetailsBySearchUsingPOST(searchCriteria, 0, 200).subscribe(resp => {
           console.log('response for device based on status', resp);
-          this.deviceMonitoringListData = PaginationComponent.processPages(resp, this.PAGES, this.PER_PAGE);
+          this.deviceMonitoringListData = PaginationComponent.processPages(resp.content, this.PAGES, this.PER_PAGE);
           this.listOptions = {
             ...this.listOptions,
-            list: resp
+            list: resp.content
           };
 
           if (!this.selectedDevice || Object.keys(this.selectedDevice).length == 0) {

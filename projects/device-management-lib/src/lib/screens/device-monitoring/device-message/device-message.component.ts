@@ -1,5 +1,6 @@
+import { HttpClient } from '@angular/common/http';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { DeviceResourcesService } from 'api-lib';
+import { DeviceResourcesService, MessageDataReqDTO } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import * as moment_ from 'moment';
 
@@ -14,7 +15,8 @@ export class DeviceMessageComponent implements OnInit {
 
   constructor(
     private intercom: IntercomService,
-    // private deviceResourcesService: DeviceResourcesService,
+    private deviceResourcesService: DeviceResourcesService,
+    private httpClient: HttpClient
   ) { }
   showDeviceMessage = true;
   showC = true;
@@ -23,38 +25,103 @@ export class DeviceMessageComponent implements OnInit {
 
   @Input() selectedDevice;
 
-  deviceTypeOptions = [
+  messageTypeOptions = [
     {value: 'applicationlogs', messageType: 'Application Logs'},
     {value: 'configuration', messageType: 'Configuration Logs'},
     {value: 'c3emetrics', messageType: 'C3E Metrics Logs'},
   ];
+  messageType = {value: 'applicationlogs', messageType: 'Application Logs'};
+  defaultMessageType = 'Application Logs'
 
-  fileDetails = [
-    {filename: 'File Name1', date: '25 Dec 2022', url: 'link'},
-    {filename: 'File Name2', date: '25 Dec 2022', url: 'link'},
-    {filename: 'File Name3', date: '25 Dec 2022', url: 'link'},
-    {filename: 'File Name4', date: '25 Dec 2022', url: 'link'}
+  parseFileName(val:string) {
+    let retval = '';
+    if (val) {
+      retval = val.substring(val.lastIndexOf('/')+1);
+    }
+    return retval;
+  }
+  fileDetails: any = [
+      {
+      "id": "device00012022-03-29 16:47:25.324638",
+      "deviceID": "device0001",
+      "url": "https://sadmsstgwestus01.blob.core.windows.net/applicationlogs/device0001/applicationlogs_device0001_2022-03-29 16:32:21.239505.json",
+      "createdTime": "2022-03-29 16:47:25.324647",
+      "messageType": "applicationlogs"
+      },
+      {
+      "id": "device00012022-03-29 17:02:21.044747",
+      "deviceID": "device0001",
+      "url": "https://sadmsstgwestus01.blob.core.windows.net/applicationlogs/device0001/applicationlogs_device0001_2022-03-29 16:47:21.543425.json",
+      "createdTime": "2022-03-29 17:02:21.044759",
+      "messageType": "applicationlogs"
+      },
+      {
+      "id": "device00012022-03-29 17:17:31.913584",
+      "deviceID": "device0001",
+      "url": "https://sadmsstgwestus01.blob.core.windows.net/applicationlogs/device0001/applicationlogs_device0001_2022-03-29 17:02:22.022528.json",
+      "createdTime": "2022-03-29 17:17:31.913609",
+      "messageType": "applicationlogs"
+      },
+      {
+      "id": "device00012022-03-29 17:32:31.696636",
+      "deviceID": "device0001",
+      "url": "https://sadmsstgwestus01.blob.core.windows.net/applicationlogs/device0001/applicationlogs_device0001_2022-03-29 17:17:22.322509.json",
+      "createdTime": "2022-03-29 17:32:31.696647",
+      "messageType": "applicationlogs"
+      }
   ];
 
   afterSelectingMessageType(event) {
     // console.log('selected day', this.selectedDay?.format('YYYY-MM-DD'));
     // console.log('current day', this.currentDay?.format('YYYY-MM-DD'));
+    this.messageType = event;
     let selDate = (this.selectedDay?this.selectedDay:this.currentDay).format('YYYY-MM-DD');
     console.log('Selected message type:', event.value);
     console.log('Selected device', this.selectedDevice);
     console.log('Selected Date is ', selDate)
-    // this.deviceResourcesService.getWithFilterCriteriaUsingGET(selDate, this.selectedDevice.serialNo, event.value).subscribe(resp => {
+    this.deviceResourcesService.getWithFilterCriteriaUsingGET(selDate, this.selectedDevice.serialNo, this.messageType.value).subscribe(resp => {
     // set values for 'fileDetails' from resp
-    // console.log('response', resp);
-    // });
+    // this.processFileData(this.fileDetails);
+    console.log('response', resp);
+    this.fileDetails = [...resp];
+    this.processFileData(this.fileDetails);
+  });
     console.log(event);
   }
 
   afterDateSelected(event) {
     console.log(event);
   }
+
   downloadFile(file) {
+    console.log('file download url', file);
+    this.httpClient.get(file.downloadUrl, {
+      headers: {
+        'x-ms-blob-type': 'BlockBlob',
+        'x-ms-version': '2021-02-12',
+        'Access-Control-Allow-Origin': '*'
+      }
+    }).subscribe(resp => {
+      console.log(resp);
+    });
+    console.log('File download completed');
+  }
+
+  downloadFileUrl(file) {
     console.log('download clicked', file);
+    let downloadReq: MessageDataReqDTO | any;
+    downloadReq = {
+      fileUrl: file.url
+    };
+    this.deviceResourcesService.getDownlaodUrlForFileUsingPOST(downloadReq, file.deviceID, file.messageType).subscribe(resp => {
+      console.log('response from download file', resp);
+      return resp;
+    }, error => {
+      console.log('error ', error, error.error.text);
+      if (error.error) {
+        file.downloadUrl = error.error.text;
+      }
+    });
   }
 
   dateObject = moment(moment().toISOString().split('T')[0]);
@@ -69,7 +136,6 @@ export class DeviceMessageComponent implements OnInit {
   @Input('show') showCal = true;
   @Input() value: any = false;
   @Input() description;
-  // @Output() afterDateSelected: EventEmitter<any> = new EventEmitter<any>();
   currentDay: any = null;
   @Input() viewOnly = false;
 
@@ -97,10 +163,31 @@ export class DeviceMessageComponent implements OnInit {
     if (this.value) {
       this.dateObject = moment(this.value);
     }
-    this.selectedDevice = this.intercom.getPersist('selectedDevice');
-
     this.currentDay = this.dateObject;
     this.initCalender();
+
+    this.selectedDevice = this.intercom.getPersist('selectedDevice');
+    let selDate = (this.selectedDay?this.selectedDay:this.currentDay).format('YYYY-MM-DD');
+    // console.log('Selected message type:', this.messageType);
+    // console.log('Selected device', this.selectedDevice);
+    // console.log('Selected Date is ', selDate)
+    this.deviceResourcesService.getWithFilterCriteriaUsingGET(selDate, this.selectedDevice.serialNo, this.messageType.value).subscribe(resp => {
+      // set values for 'fileDetails' from resp
+      console.log('response', resp);
+      // this.processFileData(this.fileDetails);
+      this.fileDetails = [...resp];
+      this.processFileData(this.fileDetails);
+    });
+
+  }
+
+  processFileData(fileData) {
+    if (fileData && fileData.length > 0) {
+      fileData.forEach(element => {
+        element.downloadUrl = this.downloadFileUrl(element);
+      });
+      fileData = [...fileData];
+    }
   }
 
   lastBlanks(lastRow: any[]) {
@@ -111,14 +198,17 @@ export class DeviceMessageComponent implements OnInit {
     this.currentDay = null;
     this.selectedDay = day;
     console.log('selected day ', day);
+    let selDate = (this.selectedDay?this.selectedDay:this.currentDay).format('YYYY-MM-DD');
+    this.deviceResourcesService.getWithFilterCriteriaUsingGET(selDate, this.selectedDevice.serialNo, this.messageType.value).subscribe(resp => {
+    // set values for 'fileDetails' from resp
+      console.log('response', resp);
+      this.fileDetails = [...resp];
+      this.processFileData(this.fileDetails);
+    });
+
   }
 
   afterDateSaved() {
-    // if (this.selectedDay) {
-    //   this.afterDateSelected.emit(this.selectedDay);
-    // } else {
-    //   this.afterDateSelected.emit(this.currentDay);
-    // }
     this.showCal = false;
   }
 
