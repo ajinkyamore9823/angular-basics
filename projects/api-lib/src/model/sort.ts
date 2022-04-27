@@ -1,6 +1,6 @@
 /**
- * Writeback Commands API
- * Writeback Commands API documentation
+ * updatemgmt service API
+ * updatemgmt service API documentation
  *
  * OpenAPI spec version: 0.0.1
  * 

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { DeviceControllerService, DeviceTypeControllerService, } from 'api-lib';
+import { CampaignDataResourceService, DeviceControllerService, DeviceTypeControllerService, } from 'api-lib';
 import { COMPONENT_STATE } from '../../kpit-component/models/all.enum';
 import { IntercomService } from '../../services/intercom.service';
 import { LocalStorageService } from '../../services/local-storage.service';
@@ -248,6 +248,7 @@ export class DashboardComponent implements OnInit {
     private deviceController: DeviceControllerService,
     private localStorageService: LocalStorageService,
     private router: Router,
+    private campaignDataResourceService: CampaignDataResourceService,
     private interCom: IntercomService
   ) {  }
 
@@ -374,11 +375,24 @@ ngOnInit(): void {
         console.log('Connection status', this.single3);
         console.log('designatedTotal ', this.designatedTotal);
       });
+
+      //CampaignDataResourceService.getCampaignSummaryGraphUsingGET
+      // this.campaignDataResourceService.getCampaignSummaryGraphUsingGET(2022).subscribe(resp => {
+      //   console.log(resp);
+      //   this.processCampaignGraphResponse(resp);
+      // });
+
     });
 
   }
 
-afterSelectingDeviceType(label) {
+  // processCampaignGraphResponse(data) {
+  //   if (data) {
+
+  //   }
+  // }
+
+  afterSelectingDeviceType(label) {
     this.deviceType = label;
     this.selectedCustomer = this.interCom.getPersist('selectedCustomer');
     this.interCom.setPersist('dashboardDeviceType', this.deviceType);
@@ -453,7 +467,7 @@ afterSelectingDeviceType(label) {
       this.deviceType = this.interCom.getPersist('dashboardDeviceType');
       let customerId = this.selectedCustomer.customerId;
       let deviceTypeId = this.deviceType.deviceTypeId;
-      let url = 'screens/device-mgmt/view-device-monitoring?custId='+customerId+'&deviceTypeId='+deviceTypeId+'&type=fault_status&deviceStatus=Fault';
+      let url = 'screens/device-mgmt/view-device-monitoring?custId='+customerId+'&deviceTypeId='+deviceTypeId+'&type=fault_status&deviceStatus=None';
       this.router.navigateByUrl(url);
       console.log('Fault status clicked', deviceTypeId, customerId);
     }

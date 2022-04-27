@@ -1,5 +1,4 @@
-import { HttpClient } from '@angular/common/http';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, Renderer2 } from '@angular/core';
 import { DeviceResourcesService, MessageDataReqDTO } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import * as moment_ from 'moment';
@@ -16,7 +15,7 @@ export class DeviceMessageComponent implements OnInit {
   constructor(
     private intercom: IntercomService,
     private deviceResourcesService: DeviceResourcesService,
-    private httpClient: HttpClient
+    private renderer: Renderer2
   ) { }
   showDeviceMessage = true;
   showC = true;
@@ -84,7 +83,7 @@ export class DeviceMessageComponent implements OnInit {
     // this.processFileData(this.fileDetails);
     console.log('response', resp);
     this.fileDetails = [...resp];
-    this.processFileData(this.fileDetails);
+    // this.processFileData(this.fileDetails);
   });
     console.log(event);
   }
@@ -95,16 +94,16 @@ export class DeviceMessageComponent implements OnInit {
 
   downloadFile(file) {
     console.log('file download url', file);
-    this.httpClient.get(file.downloadUrl, {
-      headers: {
-        'x-ms-blob-type': 'BlockBlob',
-        'x-ms-version': '2021-02-12',
-        'Access-Control-Allow-Origin': '*'
-      }
-    }).subscribe(resp => {
-      console.log(resp);
-    });
-    console.log('File download completed');
+    if (file && file.url) {
+      this.downloadFileUrl(file);
+      // console.log('file download url', file.downloadUrl);
+      // const link = this.renderer.createElement('a');
+      //   link.setAttribute('target', '_blank');
+      //   link.setAttribute('href', file.downloadUrl);
+      //   link.click();
+      //   link.remove();
+      //   console.log('File download completed');
+    }
   }
 
   downloadFileUrl(file) {
@@ -114,13 +113,18 @@ export class DeviceMessageComponent implements OnInit {
       fileUrl: file.url
     };
     this.deviceResourcesService.getDownlaodUrlForFileUsingPOST(downloadReq, file.deviceID, file.messageType).subscribe(resp => {
-      console.log('response from download file', resp);
-      return resp;
+      console.log('response from download file', resp.downloadUrl);
+      // console.log(typeof resp);
+      // file.downloadUrl = resp.downloadUrl;
+      const link = this.renderer.createElement('a');
+        link.setAttribute('target', '_blank');
+        link.setAttribute('href', resp.downloadUrl);
+        link.setAttribute('download', this.parseFileName(file.url))
+        link.click();
+        link.remove();
+        console.log('File download completed');
     }, error => {
-      console.log('error ', error, error.error.text);
-      if (error.error) {
-        file.downloadUrl = error.error.text;
-      }
+      console.log('error ', error);
     });
   }
 
@@ -176,19 +180,19 @@ export class DeviceMessageComponent implements OnInit {
       console.log('response', resp);
       // this.processFileData(this.fileDetails);
       this.fileDetails = [...resp];
-      this.processFileData(this.fileDetails);
+      // this.processFileData(this.fileDetails);
     });
 
   }
 
-  processFileData(fileData) {
-    if (fileData && fileData.length > 0) {
-      fileData.forEach(element => {
-        element.downloadUrl = this.downloadFileUrl(element);
-      });
-      fileData = [...fileData];
-    }
-  }
+  // processFileData(fileData) {
+  //   if (fileData && fileData.length > 0) {
+  //     fileData.forEach(element => {
+  //       element.downloadUrl = this.downloadFileUrl(element);
+  //     });
+  //     fileData = [...fileData];
+  //   }
+  // }
 
   lastBlanks(lastRow: any[]) {
     return new Array(7 - lastRow.length);
@@ -203,7 +207,7 @@ export class DeviceMessageComponent implements OnInit {
     // set values for 'fileDetails' from resp
       console.log('response', resp);
       this.fileDetails = [...resp];
-      this.processFileData(this.fileDetails);
+      // this.processFileData(this.fileDetails);
     });
 
   }

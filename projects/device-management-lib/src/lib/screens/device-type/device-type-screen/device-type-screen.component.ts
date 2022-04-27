@@ -96,7 +96,7 @@ export class DeviceTypeScreenComponent implements OnInit {
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.componentSelected = 'software-component';
     this.componentFileUploadMessage = 'Upload Software Components list';
-    this.fileUploadMessage = 'Software components is not selected please upload Software components files';
+    this.fileUploadMessage = 'Software components are not selected please upload Software components files';
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
     this.intercom.getISub('selectedDevice').subscribe(d => {
       this.data = [];
@@ -150,7 +150,7 @@ export class DeviceTypeScreenComponent implements OnInit {
   setUpHWComponents() {
     this.displayedColumns = this.HWColumns;
     this.componentFileUploadMessage = 'Upload Hardware Components list';
-    this.fileUploadMessage = 'Hardware components is not selected please upload Hardware components files';
+    this.fileUploadMessage = 'Hardware components are not selected please upload Hardware components files';
     this.fileUploadLink = '/screens/device-mgmt/hardware-component-list';
     this.deviceTypeController
       .getHardwareComponentsForDeviceTypeUsingGET(this.selectedDevice.deviceTypeId)

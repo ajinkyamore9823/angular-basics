@@ -32,7 +32,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class CommandExecutionResourceService {
 
-    protected basePath = 'https://dms-test-api.z01.azurefd.net/services/writebackcommands-v1';
+    protected basePath = 'https://52.172.229.43:8080/services/writebackcommands-v1';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -45,7 +45,6 @@ export class CommandExecutionResourceService {
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
         this.basePath = 'https://dms-dev-api.azurefd.net/services/writebackcommands-v1';
-        // this.basePath = 'https://dms-test-api.z01.azurefd.net/services/writebackcommands-v1';
     }
 
     /**

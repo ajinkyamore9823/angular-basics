@@ -18,12 +18,9 @@ import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
 import { Observable }                                        from 'rxjs';
 
-import { CampaignUpdateDTO } from '../model/campaignUpdateDTO';
+import { ApiAuthorityMapDTO } from '../model/apiAuthorityMapDTO';
 import { DeviceUpdateRespDTO } from '../model/deviceUpdateRespDTO';
-import { OTAUpdateStatusRespDTO } from '../model/oTAUpdateStatusRespDTO';
 import { PageOfDeviceUpdateRespDTO } from '../model/pageOfDeviceUpdateRespDTO';
-import { StatusUpdateDTO } from '../model/statusUpdateDTO';
-import { StatusUpdateListDTO } from '../model/statusUpdateListDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
@@ -61,102 +58,6 @@ export class UpdateResourceService {
         return false;
     }
 
-
-    /**
-     * changeCampignStatus
-     * 
-     * @param statusUpdateDTO DTO for updating Device Update status
-     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
-     * @param reportProgress flag to report request and response progress.
-     */
-    public changeCampignStatusUsingPOST(statusUpdateDTO: CampaignUpdateDTO, observe?: 'body', reportProgress?: boolean): Observable<OTAUpdateStatusRespDTO>;
-    public changeCampignStatusUsingPOST(statusUpdateDTO: CampaignUpdateDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<OTAUpdateStatusRespDTO>>;
-    public changeCampignStatusUsingPOST(statusUpdateDTO: CampaignUpdateDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<OTAUpdateStatusRespDTO>>;
-    public changeCampignStatusUsingPOST(statusUpdateDTO: CampaignUpdateDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
-
-        if (statusUpdateDTO === null || statusUpdateDTO === undefined) {
-            throw new Error('Required parameter statusUpdateDTO was null or undefined when calling changeCampignStatusUsingPOST.');
-        }
-
-        let headers = this.defaultHeaders;
-
-        // to determine the Accept header
-        let httpHeaderAccepts: string[] = [
-            'application/json',
-            'application/problem+json'
-        ];
-        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
-        if (httpHeaderAcceptSelected != undefined) {
-            headers = headers.set('Accept', httpHeaderAcceptSelected);
-        }
-
-        // to determine the Content-Type header
-        const consumes: string[] = [
-            'application/json'
-        ];
-        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
-        if (httpContentTypeSelected != undefined) {
-            headers = headers.set('Content-Type', httpContentTypeSelected);
-        }
-
-        return this.httpClient.post<OTAUpdateStatusRespDTO>(`${this.basePath}/api/updates/devices/status/update`,
-            statusUpdateDTO,
-            {
-                withCredentials: this.configuration.withCredentials,
-                headers: headers,
-                observe: observe,
-                reportProgress: reportProgress
-            }
-        );
-    }
-
-    /**
-     * changeUpdateStatus
-     * 
-     * @param statusUpdateDTO DTO for updating Device Update status
-     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
-     * @param reportProgress flag to report request and response progress.
-     */
-    public changeUpdateStatusUsingPOST(statusUpdateDTO: StatusUpdateDTO, observe?: 'body', reportProgress?: boolean): Observable<OTAUpdateStatusRespDTO>;
-    public changeUpdateStatusUsingPOST(statusUpdateDTO: StatusUpdateDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<OTAUpdateStatusRespDTO>>;
-    public changeUpdateStatusUsingPOST(statusUpdateDTO: StatusUpdateDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<OTAUpdateStatusRespDTO>>;
-    public changeUpdateStatusUsingPOST(statusUpdateDTO: StatusUpdateDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
-
-        if (statusUpdateDTO === null || statusUpdateDTO === undefined) {
-            throw new Error('Required parameter statusUpdateDTO was null or undefined when calling changeUpdateStatusUsingPOST.');
-        }
-
-        let headers = this.defaultHeaders;
-
-        // to determine the Accept header
-        let httpHeaderAccepts: string[] = [
-            'application/json',
-            'application/problem+json'
-        ];
-        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
-        if (httpHeaderAcceptSelected != undefined) {
-            headers = headers.set('Accept', httpHeaderAcceptSelected);
-        }
-
-        // to determine the Content-Type header
-        const consumes: string[] = [
-            'application/json'
-        ];
-        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
-        if (httpContentTypeSelected != undefined) {
-            headers = headers.set('Content-Type', httpContentTypeSelected);
-        }
-
-        return this.httpClient.post<OTAUpdateStatusRespDTO>(`${this.basePath}/api/updates/devices/status/initiate`,
-            statusUpdateDTO,
-            {
-                withCredentials: this.configuration.withCredentials,
-                headers: headers,
-                observe: observe,
-                reportProgress: reportProgress
-            }
-        );
-    }
 
     /**
      * getAllCampaign
@@ -263,27 +164,21 @@ export class UpdateResourceService {
     }
 
     /**
-     * updateDevicesOTAStatus
+     * getApiAuthorities
      * 
-     * @param statusUpdateListDTO DTO for updating Device Update status
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public updateDevicesOTAStatusUsingPOST(statusUpdateListDTO: StatusUpdateListDTO, observe?: 'body', reportProgress?: boolean): Observable<Array<OTAUpdateStatusRespDTO>>;
-    public updateDevicesOTAStatusUsingPOST(statusUpdateListDTO: StatusUpdateListDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<OTAUpdateStatusRespDTO>>>;
-    public updateDevicesOTAStatusUsingPOST(statusUpdateListDTO: StatusUpdateListDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<OTAUpdateStatusRespDTO>>>;
-    public updateDevicesOTAStatusUsingPOST(statusUpdateListDTO: StatusUpdateListDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
-
-        if (statusUpdateListDTO === null || statusUpdateListDTO === undefined) {
-            throw new Error('Required parameter statusUpdateListDTO was null or undefined when calling updateDevicesOTAStatusUsingPOST.');
-        }
+    public getApiAuthoritiesUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<ApiAuthorityMapDTO>>;
+    public getApiAuthoritiesUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<ApiAuthorityMapDTO>>>;
+    public getApiAuthoritiesUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<ApiAuthorityMapDTO>>>;
+    public getApiAuthoritiesUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         let headers = this.defaultHeaders;
 
         // to determine the Accept header
         let httpHeaderAccepts: string[] = [
-            'application/json',
-            'application/problem+json'
+            '*/*'
         ];
         const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
         if (httpHeaderAcceptSelected != undefined) {
@@ -292,15 +187,9 @@ export class UpdateResourceService {
 
         // to determine the Content-Type header
         const consumes: string[] = [
-            'application/json'
         ];
-        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
-        if (httpContentTypeSelected != undefined) {
-            headers = headers.set('Content-Type', httpContentTypeSelected);
-        }
 
-        return this.httpClient.post<Array<OTAUpdateStatusRespDTO>>(`${this.basePath}/api/updates/devices/status/initiate/list`,
-            statusUpdateListDTO,
+        return this.httpClient.get<Array<ApiAuthorityMapDTO>>(`${this.basePath}/api/api-authorities`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,

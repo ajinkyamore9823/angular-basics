@@ -252,7 +252,7 @@ export class UploadTablePackagesComponent implements OnInit {
       
         error => {
 let title = "Failed to upload file";
-let desc = "It was not possible to upload this file at momment please try again later.";
+let desc = "It was not possible to upload this file at moment please try again later.";
           if(error.status === 403){
   title = "Access Denied"
   desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
@@ -273,7 +273,7 @@ let desc = "It was not possible to upload this file at momment please try again 
       );
     },error => {
       let title = "Failed to upload file";
-let desc = "It was not possible to upload this file at momment please try again later.";
+let desc = "It was not possible to upload this file at moment please try again later.";
           if(error.status === 403){
   title = "Access Denied"
   desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
