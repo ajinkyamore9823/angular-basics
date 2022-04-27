@@ -16,5 +16,6 @@ export interface DeviceTypeResponseDTO {
     deviceType?: string;
     deviceTypeId?: number;
     deviceTypeName?: string;
+    packageVersionId?: number;
     status?: DeviceTypeInitConfigStatusDTO;
 }
