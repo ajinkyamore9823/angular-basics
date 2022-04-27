@@ -18,6 +18,7 @@ import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
 import { Observable }                                        from 'rxjs';
 
+import { DownloadDataDTO } from '../model/downloadDataDTO';
 import { EventsDto } from '../model/eventsDto';
 import { MessageDTO } from '../model/messageDTO';
 import { MessageDataReqDTO } from '../model/messageDataReqDTO';
@@ -29,7 +30,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class DeviceResourcesService {
 
-    protected basePath = 'https://dms-test-api.z01.azurefd.net/services/writebackcommands-v1';
+    protected basePath = 'https://52.172.229.43:8080/services/writebackcommands-v1';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -42,7 +43,6 @@ export class DeviceResourcesService {
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
         this.basePath = 'https://dms-dev-api.azurefd.net/services/writebackcommands-v1';
-        // this.basePath = 'https://dms-test-api.z01.azurefd.net/services/writebackcommands-v1';
     }
 
     /**
@@ -132,9 +132,9 @@ export class DeviceResourcesService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getDownlaodUrlForFileUsingPOST(msgReq: MessageDataReqDTO, serialNumber: string, type: string, observe?: 'body', reportProgress?: boolean): Observable<string>;
-    public getDownlaodUrlForFileUsingPOST(msgReq: MessageDataReqDTO, serialNumber: string, type: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<string>>;
-    public getDownlaodUrlForFileUsingPOST(msgReq: MessageDataReqDTO, serialNumber: string, type: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<string>>;
+    public getDownlaodUrlForFileUsingPOST(msgReq: MessageDataReqDTO, serialNumber: string, type: string, observe?: 'body', reportProgress?: boolean): Observable<DownloadDataDTO>;
+    public getDownlaodUrlForFileUsingPOST(msgReq: MessageDataReqDTO, serialNumber: string, type: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<DownloadDataDTO>>;
+    public getDownlaodUrlForFileUsingPOST(msgReq: MessageDataReqDTO, serialNumber: string, type: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<DownloadDataDTO>>;
     public getDownlaodUrlForFileUsingPOST(msgReq: MessageDataReqDTO, serialNumber: string, type: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (msgReq === null || msgReq === undefined) {
@@ -169,7 +169,7 @@ export class DeviceResourcesService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.post<string>(`${this.basePath}/api/device/${encodeURIComponent(String(serialNumber))}/messages/${encodeURIComponent(String(type))}/download-url`,
+        return this.httpClient.post<DownloadDataDTO>(`${this.basePath}/api/device/${encodeURIComponent(String(serialNumber))}/messages/${encodeURIComponent(String(type))}/download-url`,
             msgReq,
             {
                 withCredentials: this.configuration.withCredentials,

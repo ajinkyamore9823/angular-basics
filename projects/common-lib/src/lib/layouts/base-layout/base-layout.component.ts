@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, OnInit, ViewChild, ViewChildren } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild, ViewChildren } from '@angular/core';
 import { IntercomService } from '../../services/intercom.service';
 
 @Component({
@@ -6,7 +6,7 @@ import { IntercomService } from '../../services/intercom.service';
   templateUrl: './base-layout.component.html',
   styleUrls: ['./base-layout.component.scss']
 })
-export class BaseLayoutComponent implements OnInit {
+export class BaseLayoutComponent implements OnInit, AfterViewInit {
   @Input() pageTitle = 'Page Title';
   @Input() breadcrumb = 'Page / Breadcrumb / Will / Go / Here';
   @Input() hideNav = false;
@@ -21,16 +21,20 @@ export class BaseLayoutComponent implements OnInit {
     public intercom: IntercomService
   ) { }
 
+  ngAfterViewInit(){
+    const headElement = this.header.nativeElement as HTMLElement;
+    console.log('head El: ', headElement);
+    const breadcrumbElement = this.breadcrumbEl.nativeElement as HTMLElement;
+    console.log('bread El: ', breadcrumbElement);
+    this.headHeight = `${headElement.scrollHeight}px`;
+    this.breadHeight = `${breadcrumbElement.scrollHeight + headElement.scrollHeight}px`;
+    this.toolbarHeight = `calc(100vh - ${this.headHeight})`;
+    this.intercom.setPersist('headerHeight', this.headHeight);
+    this.intercom.setPersist('breadHeight', this.breadHeight);
+  }
+
   ngOnInit(): void {
     setTimeout(() => {
-      const headElement = this.header.nativeElement as HTMLElement;
-      const breadcrumbElement = this.breadcrumbEl.nativeElement as HTMLElement;
-      this.headHeight = `${headElement.clientHeight}px`;
-      this.breadHeight = `${breadcrumbElement.clientHeight + headElement.clientHeight}px`;
-      console.log(this.headHeight);
-      this.toolbarHeight = `calc(100vh - ${this.headHeight})`;
-      this.intercom.setPersist('headerHeight', this.headHeight);
-      this.intercom.setPersist('breadHeight', this.breadHeight);
     });
   }
 

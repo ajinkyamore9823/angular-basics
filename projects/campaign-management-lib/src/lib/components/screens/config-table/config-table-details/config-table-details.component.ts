@@ -37,12 +37,14 @@ export class ConfigTableDetailsComponent implements OnInit {
 
   id: any;
 
+  breadHeight = 0;
+
   ngOnInit(): void {
     console.log('param map ', this.route.queryParams);
-    
     this.route.queryParams.subscribe(queryParams => {
-      this.id = queryParams.id;    
+      this.id = queryParams.id;
     });
+    this.breadHeight = this.intercom.getPersist('breadHeight');
     // this.id = this.route.snapshot.paramMap.get('id');
     console.log('ID being passed to details screen is ', this.id);
     this.getContentData();
