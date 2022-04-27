@@ -252,7 +252,7 @@ export class UploadTablePackagesComponent implements OnInit {
       
         error => {
 let title = "Failed to upload file";
-let desc = "It was not possible to upload this file at momment please try again later.";
+let desc = "It was not possible to upload this file at moment please try again later.";
           if(error.status === 403){
   title = "Access Denied"
   desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
@@ -273,7 +273,7 @@ let desc = "It was not possible to upload this file at momment please try again 
       );
     },error => {
       let title = "Failed to upload file";
-let desc = "It was not possible to upload this file at momment please try again later.";
+let desc = "It was not possible to upload this file at moment please try again later.";
           if(error.status === 403){
   title = "Access Denied"
   desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
@@ -355,8 +355,8 @@ let desc = "It was not possible to upload this file at momment please try again 
       this.intercom.showToaster('No Config Table Package Name provided', 'Please enter config table package name', TOASTER_TYPES.ERROR);
       return;
     } else {
-      const pattern=/^(?=[a-zA-Z])([-._a-zA-Z0-9]+[a-zA-Z])?$/;
-      if (!pattern.test(this.uploadInfo.title)) {
+  
+      if (!this.uploadInfo.title) {
         this.intercom.showToaster('Invalid Config Table Package Name provided', 'Please correct the file and upload valid config table package name', TOASTER_TYPES.ERROR);
         return;
       }

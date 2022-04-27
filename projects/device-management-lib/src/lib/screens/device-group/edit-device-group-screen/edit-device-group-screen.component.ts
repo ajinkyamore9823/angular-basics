@@ -152,7 +152,18 @@ export class EditDeviceGroupScreenComponent implements OnInit {
       // updateDeviceGroupUsingPost
       this.deviceGroupController.updateDeviceGroupUsingPOST(params).subscribe((resp) => {
         this.intercom.publish('selectedDeviceGroup', resp);
+          let title = "Device Updated";
+let desc = `Device updated successfully`;
+      this.intercom.showToaster(title, desc, TOASTER_TYPES.SUCCESS);
         this.onCancel();
+      },(err)=>{
+                    let title = err?.error?.status;
+let desc = `Update device failed due to "${err?.error?.message}"`;
+if(err.status === 403){
+  title = "Access Denied"
+  desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+}
+      this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
       });
     }
   }

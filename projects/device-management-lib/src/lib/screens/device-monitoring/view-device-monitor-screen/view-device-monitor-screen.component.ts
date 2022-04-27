@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { DeviceControllerService, DeviceGroupControllerService, FilterCriteriaReqDTO, ManifestContentDTO, ManifestVersionResourceService, TblActionStatusHistoryResourceService } from 'api-lib';
+import { DeviceControllerService, DeviceGroupControllerService, DeviceResourceService, FilterCriteriaReqDTO, ManifestContentDTO, ManifestVersionResourceService, TblActionStatusHistoryResourceService } from 'api-lib';
 import { IntercomService, PaginationComponent } from 'common-lib';
 import * as JSONEditor from 'jsoneditor';
 import { SelectCommandPopupComponent } from '../../../components/select-command-popup/select-command-popup.component';
@@ -27,12 +27,15 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private updatemgmtService: UpdateResourceService,
+    private deviceResourceService: DeviceResourceService,
     private deviceGroupControllerService: DeviceGroupControllerService,
   ) {
 
   }
 
-  showDeviceMessage = true;
+  showDeviceMessage: boolean = false;
+  showDeviceGroupsList: boolean = false;
+  showDefaultView: boolean = true;
   map: Atlas.Map;
   mapKey: string;
   mapCenter: any;
@@ -44,8 +47,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   lat: any = [];
 
   listOptions = {
-    sortKeys: ['title', 'serialNo'],
-    sortLabels: ['Device Name', 'Serial Number'],
+    sortKeys: ['title'],
+    sortLabels: ['Device Name'],
     list: [{}],
     onSelectItem: this.selectSidebarItem.bind(this),
     paginationEnabled: true
@@ -79,7 +82,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   statusTabs = ['Command History', 'Event History', 'Software Update History', 'Configuration Table Update History'];
   activeStatusSlide = '';
 
-  commandSelected = false;
+  commandSelected: boolean = false;
   searchModel: string;
   filteredContents: any = false;
 
@@ -183,6 +186,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.showDeviceMessage = false;
+    this.showDeviceGroupsList = false;
+    this.commandSelected = false;  
+    this.showDefaultView = true;
+
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
     this.activeSlide = this.tabs[0];
     this.Breadcrumb = this.tabs[0];
@@ -198,16 +206,22 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
         let deviceTypeId =  queryParams.deviceTypeId;
         console.log('parsed params', deviceStatus,customerId,deviceTypeId);
         let searchCriteria: FilterCriteriaReqDTO;
-        searchCriteria = {
-          filterCriteria: "{\"$and\":[{\"device_type_id\":" + deviceTypeId + "},{\"" + type + "\":\""+ deviceStatus + "\"}]}"
+       if (type === 'fault_status') {
+          searchCriteria = {
+            filterCriteria: "{\"$and\":[{\"customer_id\":" + customerId + "},{\"td.device_type_id\":" + deviceTypeId + "},{\"is_deleted\":\"false\"},{\"$not\":[{\""+ type + "\":\""+ deviceStatus +"\"}]}]}"
+          }
+        } else {
+          searchCriteria = {
+            filterCriteria: "{\"$and\":[{\"customer_id\":" + customerId + "},{\"td.device_type_id\":" + deviceTypeId + "},{\"is_deleted\":\"false\"},{\"" + type + "\":\""+ deviceStatus + "\"}]}"
+          }
         }
         console.log('search criteria ', searchCriteria);
-        this.deviceGroupControllerService.searchDevicesByFiterCriteriaUsingPOST(searchCriteria).subscribe(resp => {
+        this.deviceController.getDeviceDetailsBySearchUsingPOST(searchCriteria, 0, 1000).subscribe(resp => {
           console.log('response for device based on status', resp);
-          this.deviceMonitoringListData = PaginationComponent.processPages(resp, this.PAGES, this.PER_PAGE);
+          this.deviceMonitoringListData = PaginationComponent.processPages(resp.content, this.PAGES, this.PER_PAGE);
           this.listOptions = {
             ...this.listOptions,
-            list: resp
+            list: resp.content
           };
 
           if (!this.selectedDevice || Object.keys(this.selectedDevice).length == 0) {
@@ -220,7 +234,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
           }        
         });
       } else {
-        this.deviceController.getDeviceListUsingGET(0, 100).subscribe((resp: any) => {
+        this.deviceController.getDeviceListUsingGET(0, 1000).subscribe((resp: any) => {
           console.log('get all devices response', resp);
           this.deviceMonitoringListData = PaginationComponent.processPages(resp, this.PAGES, this.PER_PAGE);
           this.listOptions = {
@@ -290,22 +304,37 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       {
         subTitle: 'Latest Event:',
         title: 'Event Code Hardware ID',
-        createdOn: new Date().toDateString()
+        createdOn: new Date().toDateString(),
+        link: 'assets/img/Password_check_Icon.svg',
+        eventname: 'EventHistory'
       },
       {
         subTitle: 'Device Groups:',
         title: '4 GROUPS',
-        createdOn: new Date().toDateString()
+        createdOn: new Date().toDateString(),
+        link: 'assets/img/Password_check_Icon.svg',
+        eventname: 'DeviceGroupList'
       },
       {
         subTitle: 'Latest Command:',
         title: 'COMMAND CODE',
-        createdOn: new Date().toDateString()
+        createdOn: new Date().toDateString(),
+        link: 'assets/img/Password_check_Icon.svg',
+        eventname: 'CommandHistory'
       },
       {
         subTitle: 'Software Update Status:',
         title: 'SUCCESS',
-        createdOn: new Date().toDateString()
+        createdOn: new Date().toDateString(),
+        link: 'assets/img/Password_check_Icon.svg',
+        eventname: 'SoftwareUpdateHistory'
+      },
+      {
+        subTitle: 'Configuration Table Update Status:',
+        title: 'CONNECTED',
+        createdOn: new Date().toDateString(),
+        link: 'assets/img/Password_check_Icon.svg',
+        eventname: 'ConfigurationTableUpdateHistory'
       }
       ];
     });
@@ -319,6 +348,65 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       };
       console.warn('Not able to get reported properties');
     });
+  }
+
+  deviceCardClick(item) {
+    console.log('device card clicked', item);
+    this.activeStatusSlide = null;
+    if (item && item.eventname === 'DeviceGroupList') {
+      this.deviceGroupList();
+    }
+    if (item && item.eventname === 'ShowDeviceMessages') {
+      this.showDeviceMessage = true;
+      this.showDeviceGroupsList = false;
+      this.commandSelected = false;  
+      this.showDefaultView = false;
+    }
+    if (item && item.eventname === 'CommandHistory') {
+      this.activeStatusSlide = 'Command History';
+      this.showDeviceMessage = false;
+      this.showDeviceGroupsList = false;
+      this.commandSelected = true;  
+      this.showDefaultView = false;
+    }
+    if (item && item.eventname === 'EventHistory') {
+      this.activeStatusSlide = 'Event History';
+      this.showDeviceMessage = false;
+      this.showDeviceGroupsList = false;
+      this.commandSelected = true;  
+      this.showDefaultView = false;
+    }
+    if (item && item.eventname === 'SoftwareUpdateHistory') {
+      this.activeStatusSlide = 'Software Update History';
+      console.log('active slide', this.activeStatusSlide);
+      this.showDeviceMessage = false;
+      this.showDeviceGroupsList = false;
+      this.showDefaultView = false;
+      this.commandSelected = true;  
+    }
+    if (item && item.eventname === 'ConfigurationTableUpdateHistory') {
+      this.activeStatusSlide = 'Configuration Table Update History';
+      this.showDeviceMessage = false;
+      this.showDeviceGroupsList = false;
+      this.commandSelected = true;  
+      this.showDefaultView = false;
+    }
+  }
+  
+  deviceMessages() {
+    console.log('device messages clicked');
+    this.showDeviceMessage = true;
+    this.commandSelected = false;
+    this.showDeviceGroupsList = false;
+    this.showDefaultView = false;
+}
+
+  deviceGroupList() {
+    console.log('devicegroup list clicked');
+    this.showDeviceGroupsList = true;
+    this.showDeviceMessage = false;
+    this.commandSelected = false;
+    this.showDefaultView = false;
   }
 
   onJSONSaved(newJson) {
@@ -338,6 +426,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     this.activeSlide = tab;
     this.Breadcrumb = tab;
     if(tab === "Status"){
+      this.showDeviceGroupsList = false;
+      this.showDeviceMessage = false;
+      this.commandSelected = false;
+      this.showDefaultView = true;
+  
       setTimeout(() => {
         this.loadMap();
       }, 500);
@@ -351,22 +444,40 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     if ('Configuration Tables' === this.activeSlide) {
       this.configTablesDataSource = [];
       const l = [];
-      // data.forEach(d => {
-        const x = {
-          'TABLEFILE NAME': 'Dummy',
-          'VERSION NUMBER': '01.10'
-        };
-        l.push(x);
-      // });
-      this.configTablesDataSource = l;
-
+      this.deviceResourceService.getAllCurrentDeviceConfigUsingGET(this.selectedDevice.deviceId, 'CONFIG', 0, 1000).subscribe(resp => {
+        console.log('device config tables', resp);
+        if (resp.content && resp.content.length > 0) {
+          let data = resp.content;
+          data.forEach(el => {
+            const x = {
+              'TABLEFILE NAME': el.title,
+              'VERSION NUMBER': el.version
+            };
+            l.push(x);
+          });
+        } else {
+          const x = {
+            'TABLEFILE NAME': '',
+            'VERSION NUMBER': ''
+          };
+          l.push(x);
+        }
+        this.configTablesDataSource = l;
+        }, error => {
+          const x = {
+            'TABLEFILE NAME': '',
+            'VERSION NUMBER': ''
+          };
+          l.push(x);
+          this.configTablesDataSource = l;
+        });
     }
   }
 
   softwareRowClicked(row) {
     const rowData = row.element.data[row.index];
     console.log(rowData);
-    this.manifestResourceService.getAllContentVersionByManifestVersionIdUsingGET(rowData.manifestVersionId).subscribe(data => {
+    this.manifestResourceService.getAllContentVersionByManifestVersionIdUsingGET(rowData.packageVersionId).subscribe(data => {
       const dataContent = data.content.map(d => { return { "COMPONENT FILE NAME": d.fileName, "VERSION NUMBER": d.version, } })
       this.softwareManifestDataSource.data[row.index] = { ...this.softwareManifestDataSource.data[row.index], children: dataContent };
       this.softwareManifestDataSource.data = [...this.softwareManifestDataSource.data]; // did intentonally to update the view
@@ -457,26 +568,56 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   selectDeviceConfigurationTab(text: string) {
     this.activeDeviceConfSlide = text;
     if (text === this.deviceConfigurationTabs[0]) {
-      this.manifestResourceService.getContentVersionBySearchCriteriaUsingGET1('Bus_Validator', 'SOFTWARE')
-        .subscribe((data: any) => {
-          console.log("DA: ", data);
-          this.softwareManifestDataSource.data = data;
-          const l = [];
-          data.forEach(d => {
+      // this.manifestResourceService.getContentVersionBySearchCriteriaUsingGET1('Bus_Validator', 'SOFTWARE')
+      //   .subscribe((data: any) => {
+        console.log('invoking software current configurations');
+        const l = [];
+        this.deviceResourceService.getAllCurrentDeviceConfigUsingGET(this.selectedDevice.deviceId, 'SOFTWARE', 0, 1000).subscribe(resp => {
+          console.log("DA: ", resp);
+          this.softwareManifestDataSource.data = resp.content;
+          
+          if (resp.content && resp.content.length > 0) {
+          resp.content.forEach(d => {
             const x = {
-              'SOFTWARE MANIFEST FILENAME': d.fileName,
+              'SOFTWARE MANIFEST FILENAME': d.title,
               'VERSION NUMBER': d.version,
-              'DEVICE TYPE': d.version,
+              'DEVICE TYPE': d.type,
               'REVISION NUMBER': d.version,
               children: [
                 { "COMPONENT FILE NAME": "", "VERSION NUMBER": "", }
               ],
-              data,
+              data: resp.content,
             };
             l.push(x);
           });
+        } else {
+          const x = {
+            'SOFTWARE MANIFEST FILENAME': '',
+            'VERSION NUMBER': '',
+            'DEVICE TYPE': '',
+            'REVISION NUMBER': '',
+            children: [
+              { "COMPONENT FILE NAME": "", "VERSION NUMBER": "", }
+            ],
+            data: resp.content,
+          };
+          l.push(x);
+        }
           this.softwareManifestDataSource.data = l;
           console.log('Processed data ', this.softwareManifestDataSource.data);
+        }, error => {
+          const x = {
+            'SOFTWARE MANIFEST FILENAME': '',
+            'VERSION NUMBER': '',
+            'DEVICE TYPE': '',
+            'REVISION NUMBER': '',
+            children: [
+              { "COMPONENT FILE NAME": "", "VERSION NUMBER": "", }
+            ],
+            data: undefined,
+          };
+          l.push(x);
+          this.softwareManifestDataSource.data = l;
         });
     }
     if (text === this.deviceConfigurationTabs[1]) {
@@ -576,6 +717,10 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   }
 
   onPrevClick() {
+    console.log('prev clicked');
+    this.showDeviceGroupsList = false;
+    this.showDeviceMessage = false;
+    this.showDefaultView = true;
     this.commandSelected = false;
     setTimeout(() => {
       this.loadMap();
@@ -624,15 +769,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   viewHistory(element: any) {
     this.commandSelected = element;
-    // const dialogRef = this.dialog.open(PopupComponent, {
-    //   data: {
-    //     title: 'Send command to selected device',
-    //     showLExecuteCommand: true,
-    //     type: 'EXECUTE_COMMAND',
-    //     executeCommandData: element
-    //   }
-    // });
-  }
+    this.showDeviceGroupsList = false;
+    this.showDeviceMessage = false;
+    // this.commandSelected = true;
+    this.showDefaultView = false;
+}
 
   sendCommand() {
     const dialogRef = this.dialog.open(SelectCommandPopupComponent);

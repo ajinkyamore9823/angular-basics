@@ -103,7 +103,13 @@ export class NewUserScreenComponent implements OnInit {
       }, 1000);
     }, (err) => {
       this.isBusy = false;
-      this.intercom.showToaster(err?.error?.status, `User creation failed due to "${err?.error?.message}"`, TOASTER_TYPES.ERROR);
+            let title = err?.error?.status;
+let desc = `User creation failed due to "${err?.error?.message}"`;
+if(err.status === 403){
+  title = "Access Denied"
+  desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+}
+      this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
       // console.log("err in creating customer",err)
     });
   }

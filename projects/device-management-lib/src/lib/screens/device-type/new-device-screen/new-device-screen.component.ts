@@ -62,7 +62,16 @@ export class NewDeviceScreenComponent implements OnInit {
         this.intercom.showToaster('Device type created!', `Device Type is created successfully`, TOASTER_TYPES.SUCCESS);
         this.intercom.publish('selectedDevice', createdDeviceType);
         this.router.navigateByUrl('/screens/device-mgmt/device-type/' + resp.deviceTypeId);
-      });
+      }, (err) => {
+            let title = "Failed to create device type";
+let desc = `Device type creation failed`;
+if(err.status === 403){
+  title = "Access Denied"
+  desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+}
+      this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+      // console.log("err in creating customer",err)
+    });
     }
   }
   validate() {

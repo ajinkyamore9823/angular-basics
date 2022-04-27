@@ -13,7 +13,7 @@
 
 export interface StatusHistory { 
     reportedBy?: string;
-    statusOn: Date;
+    statusOn: string;
     updateStatus: StatusHistory.UpdateStatusEnum;
 }
 export namespace StatusHistory {

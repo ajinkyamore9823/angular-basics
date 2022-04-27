@@ -9,6 +9,7 @@ export class ListingContentAreaComponent implements OnInit {
   @Input() listOptions;
   @Input() pageTitle;
   @Input() breadcrumb;
+  @Input() forDeviceMonitoring;
   
 
   constructor() { }

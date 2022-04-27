@@ -102,6 +102,13 @@ export class NewRoleScreenComponent implements OnInit {
           return resp;
         },
         (err) => {
+let title = "Failed to create role";
+let desc = 'There is an error while creating role, please try again later.';
+if(err.status === 403){
+  title = "Access Denied"
+  desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+}
+      this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
           this.newRoleError = true;
         }
       );

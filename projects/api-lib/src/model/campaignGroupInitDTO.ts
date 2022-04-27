@@ -15,6 +15,7 @@ export interface CampaignGroupInitDTO {
     activationTime?: Date;
     contentType?: CampaignGroupInitDTO.ContentTypeEnum;
     customerId?: number;
+    description?: string;
     packageId?: Array<number>;
     targetType?: string;
     targetTypeId?: number;

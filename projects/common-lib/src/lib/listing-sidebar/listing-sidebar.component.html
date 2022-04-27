@@ -15,22 +15,96 @@
   </div>
 
   <div class="list-wrapper">
-    <div class="list-item" style="cursor: pointer;" (click)="selectSidebarItem(item)"
-      *ngFor="let item of paginatedContent[CURR_PAGE - 1] || content"
-      [ngClass]="selectedItem === item ? 'onclick-active' : 'item-item'">
-      <span>
-        <ng-container *ngIf="item.imageUrl">
-          <div *ngIf="item.imageUrl.length===2" class="user-fab fab-sm">{{ item.imageUrl }}</div>
-          <img *ngIf="item.imageUrl.length > 2" [src]="item.imageUrl" class="user-fab fab-sm">
-        </ng-container>
-        <span style="word-break: break-all;" [ngClass]="selectedItem === item ? 'active-txt' : 'other-txt'"
-          title="{{ item[listOptions.sortKeys[0]] }}">{{ item[listOptions.sortKeys[0]] | truncate:[14] }}</span>
-      </span>
-      <span *ngIf="item[listOptions.sortKeys[1]]" style="font-size: 14px;"
-        title="{{ item[listOptions.sortKeys[0]] }}">{{ item[listOptions.sortKeys[1]] | truncate:[14] }}</span>
-      <span *ngIf="item.showPending" style="display: flex; align-items: center; justify-content: center; height: 14px;width: 44px; position: absolute;bottom: 0;right: 0; color: #FFFFFF;border-radius: 8px 0 8px 0;
+    <div *ngIf="!forDeviceMonitoring">
+      <div class="list-item" style="cursor: pointer;" (click)="selectSidebarItem(item)"
+        *ngFor="let item of paginatedContent[CURR_PAGE - 1] || content"
+        [ngClass]="selectedItem === item ? 'onclick-active' : 'item-item'">
+
+        <span>
+          <ng-container *ngIf="item.imageUrl">
+            <div *ngIf="item.imageUrl.length===2" class="user-fab fab-sm">{{ item.imageUrl }}</div>
+            <img *ngIf="item.imageUrl.length > 2" [src]="item.imageUrl" class="user-fab fab-sm">
+          </ng-container>
+          <span style="word-break: break-all;" [ngClass]="selectedItem === item ? 'active-txt' : 'other-txt'"
+            title="{{ item[listOptions.sortKeys[0]] }}">{{ item[listOptions.sortKeys[0]] | truncate:[14] }}</span>
+        </span>
+        <span *ngIf="item[listOptions.sortKeys[1]]" style="font-size: 14px;"
+          title="{{ item[listOptions.sortKeys[0]] }}">{{ item[listOptions.sortKeys[1]] | truncate:[14] }}</span>
+        <span *ngIf="item.showPending" style="display: flex; align-items: center; justify-content: center; height: 14px;width: 44px; position: absolute;bottom: 0;right: 0; color: #FFFFFF;border-radius: 8px 0 8px 0;
       background-color: #E76C6C;font-family: Roboto;font-size: 8px;letter-spacing: 0;line-height: 9px;">Pending</span>
+
+      </div>
     </div>
+    <div *ngIf="forDeviceMonitoring">
+      <!-- <mat-card style="padding:0px;background-color:#293746;border-radius: 8px;">
+        <div style="margin-left: 1.5em; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px;">
+
+          <span>{{ "NA"}}</span>
+
+        </div>
+
+        <mat-divider style="color: #7B7B7B;
+    border-top-width: 0.5px;"></mat-divider>
+        <div class="row">
+          <div class="col-md-6">
+            <span>
+              <span style="font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 30px;">
+                Operational Status</span>
+              <br>
+              <span style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                {{ "NA"}}</span>
+            </span>
+          </div>
+          <div class="col-md-6">
+            <span>
+              <span style=" font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 30px;">
+                Faults
+                Status</span>
+              <br> <span style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                {{ "NA"}}</span>
+            </span>
+
+          </div>
+
+        </div>
+
+
+      </mat-card> -->
+
+      <div style="cursor: pointer;" (click)="selectSidebarItem(item)"
+        *ngFor="let item of paginatedContent[CURR_PAGE - 1] || content">
+
+        <div
+          [ngClass]="selectedItem === item ? 'active-monitor-card' : item.connectionState === 'Disconnected'? 'disconnected-monitor-card':'monitor-card'"
+          style="
+              border-radius: 8px;" class="card bg-primary text-white h-100 mb-3">
+          <div class="card-header" style=" font-family: 'Roboto'; font-size: 14px; letter-spacing: 0;">{{
+            (item[listOptions.sortKeys[0]] | truncate:[14]) || "NA" }}</div>
+          <div style="padding: 5px !important;" class="card-header"
+            [ngClass]="item.operationalStatus === 'In Operation' && (item.faultStatus === 'No Fault' ||item.faultStatus === 'None')  ? 'status1' : item.operationalStatus === 'Not in Operation' && (item.faultStatus === 'No Fault' || item.faultStatus === 'None') ? 'status2-lower' : (item.operationalStatus === 'In Operation' || item.operationalStatus === 'Not in Operation') && item.faultStatus === 'Degraded' ? 'status3-lower' :   (item.operationalStatus === 'Not in Operation' || item.operationalStatus === 'In Operation') && item.faultStatus === 'Out of Service' ? 'status4' : ''">
+            <div id="content">
+              <div id="left" style="padding-left: 1em;">
+                <div
+                  style="font-family: 'Roboto'; font-size: 10px; letter-spacing: 0;line-height: 25px;font-weight: lighter;">
+                  Operational
+                  Status</div>
+                <div style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0;">{{item.operationalStatus}}
+                </div>
+              </div>
+
+              <div id="right">
+                <div
+                  style="font-family: 'Roboto'; font-size: 10px; letter-spacing: 0;line-height: 25px;font-weight: lighter;">
+                  Faults Status
+                </div>
+                <div style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0;">{{item.faultStatus}}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div *ngIf="content?.length === 0">
       No Entries Found with Text <br /> <b>{{ searchModel }}</b>
     </div>

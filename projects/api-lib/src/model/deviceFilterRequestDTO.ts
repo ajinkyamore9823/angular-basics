@@ -12,5 +12,5 @@
 
 
 export interface DeviceFilterRequestDTO { 
-    filter_criteria?: string;
+    filterCriteria?: string;
 }

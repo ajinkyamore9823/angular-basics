@@ -17,6 +17,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     onSelectItem: (item) => { },
     paginationEnabled: true,
   }; // default settings
+@Input() forDeviceMonitoring : boolean = false;
 
   // Sorting Variables
   sortKey = null;

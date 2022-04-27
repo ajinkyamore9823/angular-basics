@@ -39,6 +39,7 @@ import { TblStatusMasterResourceService } from './api/tblStatusMasterResource.se
 
 import { CommandExecutionResourceService } from './api/commandExecutionResource.service';
 import { CommandResourceService } from './api/commandResource.service';
+import { DeviceResourcesService } from './api/deviceResources.service';
 
 import { CampaignResourceService } from './api/campaignResource.service';
 import { DeviceResourceService } from './api/deviceResource.service';
@@ -86,6 +87,7 @@ import { CampaignRequestResourceService } from './api/campaignRequestResource.se
     TblStatusMasterResourceService,
 	CommandExecutionResourceService,
     CommandResourceService,
+    DeviceResourcesService,
 	CampaignResourceService,
     DeviceResourceService,
     DeviceUpdateResourceService,
