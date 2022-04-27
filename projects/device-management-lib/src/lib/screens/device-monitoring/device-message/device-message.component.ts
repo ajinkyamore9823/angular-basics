@@ -113,12 +113,12 @@ export class DeviceMessageComponent implements OnInit {
       fileUrl: file.url
     };
     this.deviceResourcesService.getDownlaodUrlForFileUsingPOST(downloadReq, file.deviceID, file.messageType).subscribe(resp => {
-      console.log('response from download file', resp.downloadUrl);
+      console.log('response from download file', resp["downloadUrl"]);
       // console.log(typeof resp);
       // file.downloadUrl = resp.downloadUrl;
       const link = this.renderer.createElement('a');
         link.setAttribute('target', '_blank');
-        link.setAttribute('href', resp.downloadUrl);
+        link.setAttribute('href', resp["downloadUrl"]);
         link.setAttribute('download', this.parseFileName(file.url))
         link.click();
         link.remove();
