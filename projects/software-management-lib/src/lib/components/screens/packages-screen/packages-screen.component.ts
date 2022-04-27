@@ -33,6 +33,7 @@ export class PackagesScreenComponent implements OnInit {
 
   showC = false;
   isDesc: boolean = false;
+  breadHeight = 0;
 
   onPackageClicked() {
     this.router.navigateByUrl('/screens/software-management/new');
@@ -47,6 +48,7 @@ export class PackagesScreenComponent implements OnInit {
   ngOnInit(): void {
     this.intercom.setSelectedModule('software-mgmt');
     this.getPackageData();
+    this.breadHeight = this.intercom.getPersist('breadHeight');
   }
 
   afterPageSelected(page) {

@@ -1,5 +1,7 @@
 <base-layout [pageTitle]="'Dashboard'" [breadcrumb]="'Dashboard'">
+
   <div class="container-fluid main-tab">
+
     <div class="row-vc" style="background-color:rgba(41,61,74,0.46) ;border-radius: 10px;">
       <div style="flex: 9;">
         <div class="row-vc" style="position:relative">
@@ -30,6 +32,7 @@
         </div>
 
       </div>
+
       <div style="padding:2em;border-left: solid 1px #505152; flex: 3;">
         <span class="f-18-FB card-heading"><b>Customer Accounts</b></span>
         <div style="margin-top: 6%;">
@@ -44,7 +47,7 @@
 
     <div class="row-vc" style="position: relative;">
 
-      <div class=" dashbord-rows" style="margin-right: 3%;flex: 8;">
+      <div class="dashbord-rows" style="margin-right: 3%;flex: 8;">
         <div class="row-vc dashbord-inside-row">
           <div style="flex: 9;">
             <p class="f-18-FB card-heading">Devices Information</p>
@@ -58,30 +61,31 @@
                 style="color: #BBBDC0; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                 Device Type</div>
               <app-dropdown style="width: 180px;" [options]="deviceTypeOptions" [key]="'deviceType'"
-                (afterSelected)="afterSelectingDeviceType($event)" [(showMenu)]="showMenu" [value]="activeDeviceType.deviceType"></app-dropdown>
+                (afterSelected)="afterSelectingDeviceType($event)" [(showMenu)]="showMenu"
+                [value]="activeDeviceType.deviceType"></app-dropdown>
             </div>
           </div>
         </div>
         <div class="row-vc" style="position: relative;">
           <div style="text-align: -webkit-right;flex: 4;">
             <a (click)="onClickConnectionStatus()" style="cursor:pointer">
-            <ngx-charts-pie-grid [view]="view" [label]="Connlabel" [designatedTotal]="designatedTotal"
-              [scheme]="colorScheme1" [results]="single1">
-            </ngx-charts-pie-grid>
+              <ngx-charts-pie-grid [view]="view" [label]="Connlabel" [designatedTotal]="designatedTotal"
+                [scheme]="colorScheme1" [results]="single1">
+              </ngx-charts-pie-grid>
             </a>
           </div>
           <div style="text-align: -webkit-center;flex: 4;">
             <a (click)="onClickFaultStatus()" style="cursor:pointer">
-            <ngx-charts-pie-grid [view]="view" [label]="Faultlabel" [designatedTotal]="designatedTotal"
-              [scheme]="colorScheme2" [results]="single2" (onclick)="onClickFaultStatus()">
-            </ngx-charts-pie-grid>
+              <ngx-charts-pie-grid [view]="view" [label]="Faultlabel" [designatedTotal]="designatedTotal"
+                [scheme]="colorScheme2" [results]="single2" (onclick)="onClickFaultStatus()">
+              </ngx-charts-pie-grid>
             </a>
           </div>
           <div style=" text-align: -webkit-left;flex: 4;">
             <a (click)="onClickOperationalStatus()" style="cursor:pointer">
-            <ngx-charts-pie-grid [view]="view" [label]="Opelabel" [designatedTotal]="designatedTotal"
-              [scheme]="colorScheme3" [results]="single3" (onclick)="onClickOperationalStatus()">
-            </ngx-charts-pie-grid>
+              <ngx-charts-pie-grid [view]="view" [label]="Opelabel" [designatedTotal]="designatedTotal"
+                [scheme]="colorScheme3" [results]="single3" (onclick)="onClickOperationalStatus()">
+              </ngx-charts-pie-grid>
             </a>
           </div>
 
@@ -90,12 +94,14 @@
 
 
       </div>
+
       <div class="col dashbord-rows">
         <div class="row dashbord-inside-row" style="padding: 6%;">
           <div class="col-md-9">
             <p class="f-18-FB card-heading">Total Campaigns</p>
           </div>
-          <div class="col" style="border-radius: 4px;align-items: center; padding: 5px; border:solid 1px #6D6E70; display: flex; justify-content: center;position: relative;">
+          <div class="col"
+            style="border-radius: 4px;align-items: center; padding: 5px; border:solid 1px #6D6E70; display: flex; justify-content: center;position: relative;">
             <div (click)="showCalender()"
               style="display: flex; justify-content: center; cursor: pointer; align-items: center; justify-content: center; text-align: center; color: #FFFFFF; font-family: 'Futura Medium'; font-size: 14px; letter-spacing: 0;">
               <div style="line-height: 21px;"> Year {{ selectedDate.format('YYYY') }} </div>
@@ -246,7 +252,8 @@
           <div class="p-0 button-container" style="padding: 0 1em; flex: 1; ">
             <div class="row-sb vcenter">
               <span class="mx-2"><img src="/assets/img/icon/Campaign management logo-1.svg" alt=""></span>
-              <button [routerLink]='["/screens/campaign-management/config-table-view"]' mat-raised-button class="mx-2 dashbord-button">
+              <button [routerLink]='["/screens/campaign-management/config-table-view"]' mat-raised-button
+                class="mx-2 dashbord-button">
                 <span class="button-text">Config Tables Management</span>
               </button>
             </div>

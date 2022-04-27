@@ -1,4 +1,5 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
+import { IntercomService } from '../../services/intercom.service';
 
 @Component({
   selector: 'creation-content-area',
@@ -6,22 +7,25 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
   styleUrls: ['./creation-content-area.component.scss']
 })
 export class CreationContentAreaComponent implements OnInit {
-  @Input() contentOptions : any = {
+  @Input() contentOptions: any = {
     createBtn: 'Create New',
     cancleBtn: 'Cancel',
     tab: ['New Something'],
   };
 
   tabs = [];
+  breadHeight = 0;
 
-  constructor() { }
+  constructor(
+    public intercom: IntercomService
+  ) { }
 
   ngOnInit(): void {
-
+    this.breadHeight = this.intercom.getPersist('breadHeight');
   }
 
   onCancleClicked() {
-    if (this.contentOptions && this.contentOptions.onCancleClicked){
+    if (this.contentOptions && this.contentOptions.onCancleClicked) {
       this.contentOptions.onCancleClicked();
     }
   }

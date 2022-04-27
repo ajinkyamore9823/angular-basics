@@ -36,12 +36,14 @@ export class PackagesDetailsComponent implements OnInit {
   ) { }
 
   id: any;
+  breadHeight = 0;
 
   ngOnInit(): void {
     this.id = this.route.snapshot.paramMap.get('id');
     this.getContentData();
     this.getPackageData();
     this.intercom.setSelectedModule('software-mgmt');
+    this.breadHeight = this.intercom.getPersist('breadHeight');
   }
 
   onPackageClicked() {
@@ -53,8 +55,8 @@ export class PackagesDetailsComponent implements OnInit {
     console.log('selectedPackage', selectedPackage);
     // Reuse the data from listing API
     this.dataSource.data = [{
-      Name: selectedPackage['Name'],
-      Description: selectedPackage['Description'],
+      Name: selectedPackage.Name,
+      Description: selectedPackage.Description,
       'Target Device': selectedPackage['Target Device'],
       'Effective Date': moment(new Date(selectedPackage['Effective Date'])).format('DD MMM YYYY'),
       'Upload Information': selectedPackage['Upload Information'],
