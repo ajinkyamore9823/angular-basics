@@ -24,24 +24,21 @@ export class ScrollabelTabsComponent implements OnInit {
 
   selectTab(index) {
     this.selectedIndex = index;
-    console.log("Index: ", this.selectedIndex);
     this.emitSelectedTab.emit(this.tabs[index]);
-    console.log(this.tabs.length, this.leftTabIdx);
-    // if (this.tabs.length !== this.leftTabIdx - 1){
-    if (this.scrollable){
+    if (this.scrollable && index < this.tabs.length - 1 ){
       this.scrollTab(index - this.leftTabIdx - 1);
     }
-    // }
   }
 
   scrollTab(x) {
-    if (this.atStart && x < 0 || this.atEnd && x > 0) {
+    if ((this.atStart && x < 0) || (this.atEnd && x > 0)) {
       return;
+    } else {
+      this.leftTabIdx = this.leftTabIdx + x;
+      this.abc = `translateX(${(this.leftTabIdx) * - 270}px)`;
+      this.atStart = this.leftTabIdx === 0;
+      this.atEnd = this.leftTabIdx >= this.tabs.length - 3;
     }
-    this.leftTabIdx = this.leftTabIdx + x;
-    this.abc = `translateX(${(this.leftTabIdx) * -160}px)`;
-    this.atStart = this.leftTabIdx === 0;
-    this.atEnd = this.leftTabIdx === this.tabs.length - 2;
   }
 
 }

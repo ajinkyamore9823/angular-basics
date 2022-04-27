@@ -26,8 +26,8 @@ export class BaseLayoutComponent implements OnInit, AfterViewInit {
     console.log('head El: ', headElement);
     const breadcrumbElement = this.breadcrumbEl.nativeElement as HTMLElement;
     console.log('bread El: ', breadcrumbElement);
-    this.headHeight = `${headElement.clientHeight}px`;
-    this.breadHeight = `${breadcrumbElement.clientHeight + headElement.clientHeight}px`;
+    this.headHeight = `${headElement.scrollHeight}px`;
+    this.breadHeight = `${breadcrumbElement.scrollHeight + headElement.scrollHeight}px`;
     this.toolbarHeight = `calc(100vh - ${this.headHeight})`;
     this.intercom.setPersist('headerHeight', this.headHeight);
     this.intercom.setPersist('breadHeight', this.breadHeight);
