@@ -252,7 +252,7 @@ export class NewPackagesScreenComponent implements OnInit {
           const failPopup = this.dialog.open(PopupComponent, {
             data: {
               title: 'Failed to upload file',
-              description: `It was not possible to upload this file at momment please try again later.`,
+              description: `It was not possible to upload this file at moment please try again later.`,
             }
           });
           failPopup.afterClosed().subscribe(() => {

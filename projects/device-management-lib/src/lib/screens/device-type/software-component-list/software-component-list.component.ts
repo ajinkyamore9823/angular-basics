@@ -17,6 +17,7 @@ export class SoftwareComponentListComponent implements OnInit {
   device: any;
   isUploading = false;
   public selectedDevice;
+  public swVersion;
 
   contentOptions = {
     createBtn: 'Save',
@@ -74,6 +75,7 @@ export class SoftwareComponentListComponent implements OnInit {
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
         if (arg) {
           this.dataSource.data = arg.map(x => {
+            this.swVersion = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'];
             return {
               'COLLECTION NAME': 'OpSoftwareManifestCollection',
               'DEVICE TYPE': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'],
@@ -129,6 +131,7 @@ export class SoftwareComponentListComponent implements OnInit {
             .subscribe(arg => {
               if (arg) {
                 this.dataSource.data = arg.map(x => {
+                  this.swVersion = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'];
                   return {
                     'COLLECTION NAME': 'OpSoftwareManifestCollection',
                     'DEVICE TYPE': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'],
@@ -193,9 +196,13 @@ export class SoftwareComponentListComponent implements OnInit {
           const payload = {
             applyCampaign: false,
             fileUploadRequestUuid: x.uuid,
+            title: this.file.name.slice(0,this.file.name.indexOf(".zip")),
+            filename: this.file.name,
             jobType: 'SW_BUNDLE_PARSER',
-            version: 1,
-            deviceType: this.selectedDevice.deviceType
+            version: this.swVersion,
+            deviceType: this.selectedDevice.deviceType,
+            initialConfig: true,
+            description: "Initial Device Type Configuration"
           };
 
           this.fileUploadResource.createBackendJobEntryUsingPOST(payload as any, this.device.deviceTypeId).subscribe((d => {
@@ -219,7 +226,7 @@ export class SoftwareComponentListComponent implements OnInit {
           const failPopup = this.dialog.open(PopupComponent, {
             data: {
               title: 'Failed to upload file',
-              description: `It was not possible to upload this file at momment please try again later.`,
+              description: `It was not possible to upload this file at moment please try again later.`,
             }
           });
           failPopup.afterClosed().subscribe(() => {

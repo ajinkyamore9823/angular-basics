@@ -16,11 +16,15 @@ export interface CampaignReportResponseDTO {
     active?: boolean;
     campaignId?: number;
     campaignType?: CampaignReportResponseDTO.CampaignTypeEnum;
+    contentType?: CampaignReportResponseDTO.ContentTypeEnum;
     count?: number;
     createdBy?: string;
     createdOn?: Date;
     customerId?: number;
+    description?: string;
     manifestId?: number;
+    manifestVersion?: string;
+    manifestVersionId?: number;
     requestId?: number;
     status?: CampaignReportResponseDTO.StatusEnum;
     statusOn?: Date;
@@ -32,6 +36,11 @@ export namespace CampaignReportResponseDTO {
     export type CampaignTypeEnum = 'CRITERIA_BASED';
     export const CampaignTypeEnum = {
         CRITERIABASED: 'CRITERIA_BASED' as CampaignTypeEnum
+    };
+    export type ContentTypeEnum = 'SOFTWARE' | 'CONFIG';
+    export const ContentTypeEnum = {
+        SOFTWARE: 'SOFTWARE' as ContentTypeEnum,
+        CONFIG: 'CONFIG' as ContentTypeEnum
     };
     export type StatusEnum = 'CREATED' | 'STARTED' | 'IN_PROGRESS' | 'FINISHED' | 'PAUSED' | 'RESUMED' | 'CANCELLED' | 'FAILED';
     export const StatusEnum = {

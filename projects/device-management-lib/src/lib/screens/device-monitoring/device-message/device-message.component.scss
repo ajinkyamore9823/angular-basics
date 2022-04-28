@@ -106,6 +106,22 @@
     }
   
   }
+  .device-message {
+    color: #DADDE0;
+    font-family: 'Roboto';
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 0;
+    line-height: 24px;  
+  }
+  .top-card-div {
+    display: flex;
+    background-color: rgba(41,61,74,0.46);
+    border-radius: 8px;
+    flex-direction: column;
+    align-content: center;
+    padding-left: 1em;
+  }
   .message-type {
     height: 16px;
     color: #BBBDC0;
@@ -131,4 +147,6 @@
     font-size: 11px;
     letter-spacing: 0;
     line-height: 13px;
+    padding-top: 2em;
   }
+  

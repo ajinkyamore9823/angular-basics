@@ -18,7 +18,7 @@ import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
 import { Observable }                                        from 'rxjs';
 
-import { DeviceTypesDTO } from '../model/deviceTypesDTO';
+import { PageOfCurrentDeviceConfigRespDTO } from '../model/pageOfCurrentDeviceConfigRespDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
@@ -58,15 +58,44 @@ export class DeviceResourceService {
 
 
     /**
-     * getAllDeviceTypes
+     * getAllCurrentDeviceConfig
      * 
+     * @param deviceId device_id
+     * @param contentType contentType
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getAllDeviceTypesUsingGET(observe?: 'body', reportProgress?: boolean): Observable<DeviceTypesDTO>;
-    public getAllDeviceTypesUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<DeviceTypesDTO>>;
-    public getAllDeviceTypesUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<DeviceTypesDTO>>;
-    public getAllDeviceTypesUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getAllCurrentDeviceConfigUsingGET(deviceId: number, contentType?: string, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfCurrentDeviceConfigRespDTO>;
+    public getAllCurrentDeviceConfigUsingGET(deviceId: number, contentType?: string, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfCurrentDeviceConfigRespDTO>>;
+    public getAllCurrentDeviceConfigUsingGET(deviceId: number, contentType?: string, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfCurrentDeviceConfigRespDTO>>;
+    public getAllCurrentDeviceConfigUsingGET(deviceId: number, contentType?: string, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (deviceId === null || deviceId === undefined) {
+            throw new Error('Required parameter deviceId was null or undefined when calling getAllCurrentDeviceConfigUsingGET.');
+        }
+
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (contentType !== undefined && contentType !== null) {
+            queryParameters = queryParameters.set('contentType', <any>contentType);
+        }
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
 
         let headers = this.defaultHeaders;
 
@@ -83,8 +112,9 @@ export class DeviceResourceService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<DeviceTypesDTO>(`${this.basePath}/api/devices/types/models`,
+        return this.httpClient.get<PageOfCurrentDeviceConfigRespDTO>(`${this.basePath}/api/device/${encodeURIComponent(String(deviceId))}/device-config/current`,
             {
+                params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,

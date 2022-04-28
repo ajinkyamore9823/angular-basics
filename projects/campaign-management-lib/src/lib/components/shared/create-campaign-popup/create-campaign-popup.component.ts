@@ -101,7 +101,7 @@ this.campaignResourceService.createCampaignRequestDevicesUsingPOST(payload).subs
 if(err){
     console.log("err2",err)
 let title = "Failed To Create Campaign";
-let desc = "It was not possible to create campaign at momment please try again later.";
+let desc = "It was not possible to create campaign at moment please try again later.";
 if(err.status === 403){
   title = "Access Denied"
   desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
@@ -145,7 +145,7 @@ if(err.status === 403){
 if(err){
   console.log("err1",err)
 let title = "Failed To Create Campaign";
-let desc = "It was not possible to create campaign at momment please try again later.";
+let desc = "It was not possible to create campaign at moment please try again later.";
 if(err.status === 403){
   title = "Access Denied"
   desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"

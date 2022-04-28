@@ -30,10 +30,11 @@
 
   .tab {
     height: 50px;
+    width: 255px;
     padding: 0.5em 0 !important;
     text-align: center;
     cursor: pointer;
-    width: max-content;
+    // width: max-content;
     display: flex !important;
     align-items: center;
     justify-content: center;

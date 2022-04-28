@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { DeviceTypeControllerService } from 'api-lib';
+import { DeviceTypeControllerService, ContentDataMappingResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
 import { COMPONENT_STATE } from 'common-lib';
@@ -15,6 +15,7 @@ export class DeviceTypeScreenComponent implements OnInit {
     private intercom: IntercomService,
     private deviceTypeController: DeviceTypeControllerService,
     private router: Router,
+    private contentDataMappingResourceService: ContentDataMappingResourceService
   ) { }
 
   listOptions = {
@@ -45,6 +46,7 @@ export class DeviceTypeScreenComponent implements OnInit {
   displayedColumns: string[] = null;
   WBColumns = ['Target Type', 'Command', 'Description', 'Parameter Count'];
   HWColumns = ['Hardware Id', 'Description', 'Hardware Position', 'Version'];
+  SWColumns = ['Component File Name', 'Version'];
   deviceTypeListData = [];
   selectedDevice;
 
@@ -63,6 +65,8 @@ export class DeviceTypeScreenComponent implements OnInit {
         .subscribe((resp) => {
           this.intercom.setPersist('selectedDevice', resp);
           this.selectedDevice = resp;
+          this.data = [];
+          this.updateComponents('software-component');
         });
     } else {
       this.intercom.setPersist('selectedDevice', device);
@@ -96,11 +100,11 @@ export class DeviceTypeScreenComponent implements OnInit {
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.componentSelected = 'software-component';
     this.componentFileUploadMessage = 'Upload Software Components list';
-    this.fileUploadMessage = 'Software components is not selected please upload Software components files';
+    this.fileUploadMessage = 'Software components are not selected please upload Software components files';
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
     this.intercom.getISub('selectedDevice').subscribe(d => {
       this.data = [];
-      this.updateComponents('software-component');
+      //this.updateComponents('software-component');
     });
     this.setUpSoftwareComponents();
     this.deviceTypeController.getDeviceTypesUsingGET(1, 1000).subscribe((resp: any) => {
@@ -147,10 +151,22 @@ export class DeviceTypeScreenComponent implements OnInit {
     return l;
   }
 
+  public SWprocess(data) {
+    const l = [];
+    data.forEach(d => {
+      const x = {
+        'Component File Name': d.fileName,
+        Version: d.version
+      };
+      l.push(x);
+    });
+    return l;
+  }
+
   setUpHWComponents() {
     this.displayedColumns = this.HWColumns;
     this.componentFileUploadMessage = 'Upload Hardware Components list';
-    this.fileUploadMessage = 'Hardware components is not selected please upload Hardware components files';
+    this.fileUploadMessage = 'Hardware components are not selected please upload Hardware components files';
     this.fileUploadLink = '/screens/device-mgmt/hardware-component-list';
     this.deviceTypeController
       .getHardwareComponentsForDeviceTypeUsingGET(this.selectedDevice.deviceTypeId)
@@ -177,6 +193,12 @@ export class DeviceTypeScreenComponent implements OnInit {
     this.componentFileUploadMessage = 'Upload Software Components list';
     this.fileUploadMessage = 'Software components is not selected please upload Software components files';
     this.fileUploadLink = '/screens/device-mgmt/software-component-list';
+    if(this.selectedDevice.packageVersionId != null){
+      this.contentDataMappingResourceService.getAllContentVersionByPackageVersionIdUsingGET(this.selectedDevice.packageVersionId).subscribe(d=>{
+        this.data = this.SWprocess(d?.content);
+          console.log(this.data, d);
+      })
+    }
   }
 
   public updateComponents(name) {

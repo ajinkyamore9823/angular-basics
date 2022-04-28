@@ -15,6 +15,7 @@ export interface CampaignInitReqDTO {
     activationTime?: Date;
     contentType?: CampaignInitReqDTO.ContentTypeEnum;
     customerId?: number;
+    description?: string;
     /**
      * search criteria object in json string format
      */

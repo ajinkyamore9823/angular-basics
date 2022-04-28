@@ -18,7 +18,9 @@ import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
 import { Observable }                                        from 'rxjs';
 
+import { ApiAuthorityMapDTO } from '../model/apiAuthorityMapDTO';
 import { CampaignDataRespDTO } from '../model/campaignDataRespDTO';
+import { CampaignGraphResponseDTO } from '../model/campaignGraphResponseDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
@@ -58,6 +60,42 @@ export class CampaignDataResourceService {
 
 
     /**
+     * getApiAuthorities
+     * 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getApiAuthoritiesUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<ApiAuthorityMapDTO>>;
+    public getApiAuthoritiesUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<ApiAuthorityMapDTO>>>;
+    public getApiAuthoritiesUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<ApiAuthorityMapDTO>>>;
+    public getApiAuthoritiesUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<Array<ApiAuthorityMapDTO>>(`${this.basePath}/api/campaign/api-authorities`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * getCampaignData
      * 
      * @param campaignId campaign_id
@@ -89,6 +127,47 @@ export class CampaignDataResourceService {
         ];
 
         return this.httpClient.get<CampaignDataRespDTO>(`${this.basePath}/api/campaigns/${encodeURIComponent(String(campaignId))}`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getCampaignSummaryGraph
+     * 
+     * @param year year
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getCampaignSummaryGraphUsingGET(year: number, observe?: 'body', reportProgress?: boolean): Observable<CampaignGraphResponseDTO>;
+    public getCampaignSummaryGraphUsingGET(year: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<CampaignGraphResponseDTO>>;
+    public getCampaignSummaryGraphUsingGET(year: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<CampaignGraphResponseDTO>>;
+    public getCampaignSummaryGraphUsingGET(year: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (year === null || year === undefined) {
+            throw new Error('Required parameter year was null or undefined when calling getCampaignSummaryGraphUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<CampaignGraphResponseDTO>(`${this.basePath}/api/campaigns/summary/graph/${encodeURIComponent(String(year))}`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,

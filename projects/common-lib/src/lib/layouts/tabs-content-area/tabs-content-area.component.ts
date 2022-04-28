@@ -18,12 +18,12 @@ export class TabsContentAreaComponent implements OnInit {
     onRefreshBtn: () => {}
   };
   tabs = [];
-  breadHeight = 0
+  breadHeight = 0;
 
   constructor(public intercom: IntercomService) { }
 
   ngOnInit(): void {
-    this.breadHeight = this.intercom.getPersist('breadHeight')
+    this.breadHeight = this.intercom.getPersist('breadHeight');
   }
 
   afterTabSelected(label: string) {

@@ -155,12 +155,12 @@
                 (afterSearch)="updateDeviceList($event)" style="display: inline-block;width: 30%;">
               </searchbar>
               <div>
-                <app-button (click)="viewHistory({})">
+                <!-- <app-button (click)="viewHistory({})">
                   VIEW HISTORY
-                </app-button>
-                <!-- <app-button (click)="deviceMessages()">
-                  DEVICE MESSAGES
                 </app-button> -->
+                <app-button (click)="deviceMessages()">
+                  DEVICE MESSAGES
+                </app-button>
                 <span class="p-2"></span>
                 <app-button (click)="sendCommand()">
                   SEND COMMAND
