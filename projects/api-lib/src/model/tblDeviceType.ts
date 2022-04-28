@@ -20,6 +20,7 @@ export interface TblDeviceType {
     deviceTypeId?: number;
     deviceTypeName?: string;
     initConfigStatus?: JsonNode;
+    packageVersionId?: number;
     updatedAt?: Timestamp;
     updatedBy?: string;
 }

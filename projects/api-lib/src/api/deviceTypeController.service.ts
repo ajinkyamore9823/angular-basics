@@ -27,6 +27,7 @@ import { HardwareManifestJson } from '../model/hardwareManifestJson';
 import { PageOfDeviceTypeResponseDTO } from '../model/pageOfDeviceTypeResponseDTO';
 import { TblDeviceHwComponent } from '../model/tblDeviceHwComponent';
 import { TblDeviceType } from '../model/tblDeviceType';
+import { UpdateDeviceTypeDTO } from '../model/updateDeviceTypeDTO';
 import { WriteBackCommandsDTO } from '../model/writeBackCommandsDTO';
 import { WriteBackCommandsResponseDTO } from '../model/writeBackCommandsResponseDTO';
 
@@ -435,6 +436,58 @@ export class DeviceTypeControllerService {
 
         return this.httpClient.post<Array<WriteBackCommandsResponseDTO>>(`${this.basePath}/api/v1/device-types/${encodeURIComponent(String(id))}/initial-config/writeback-commands`,
             writeBackCommand,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * updateDeviceType
+     * 
+     * @param id id
+     * @param updateDto updateDto
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public updateDeviceTypeUsingPOST(id: number, updateDto: UpdateDeviceTypeDTO, observe?: 'body', reportProgress?: boolean): Observable<DeviceTypeResponseDTO>;
+    public updateDeviceTypeUsingPOST(id: number, updateDto: UpdateDeviceTypeDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<DeviceTypeResponseDTO>>;
+    public updateDeviceTypeUsingPOST(id: number, updateDto: UpdateDeviceTypeDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<DeviceTypeResponseDTO>>;
+    public updateDeviceTypeUsingPOST(id: number, updateDto: UpdateDeviceTypeDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling updateDeviceTypeUsingPOST.');
+        }
+
+        if (updateDto === null || updateDto === undefined) {
+            throw new Error('Required parameter updateDto was null or undefined when calling updateDeviceTypeUsingPOST.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<DeviceTypeResponseDTO>(`${this.basePath}/api/v1/device-types/update-device-type/${encodeURIComponent(String(id))}`,
+            updateDto,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,

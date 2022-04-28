@@ -113,6 +113,7 @@ export * from './tblDeviceType';
 export * from './timestamp';
 export * from './updateDeviceGroupDTO';
 export * from './updateDeviceGroupDetailsDTO';
+export * from './updateDeviceTypeDTO';
 export * from './vehicleRequestDTO';
 export * from './writeBackCommandsDTO';
 export * from './writeBackCommandsParameter';

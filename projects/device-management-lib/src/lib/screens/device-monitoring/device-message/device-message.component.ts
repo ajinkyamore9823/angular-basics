@@ -39,36 +39,7 @@ export class DeviceMessageComponent implements OnInit {
     }
     return retval;
   }
-  fileDetails: any = [
-      {
-      "id": "device00012022-03-29 16:47:25.324638",
-      "deviceID": "device0001",
-      "url": "https://sadmsstgwestus01.blob.core.windows.net/applicationlogs/device0001/applicationlogs_device0001_2022-03-29 16:32:21.239505.json",
-      "createdTime": "2022-03-29 16:47:25.324647",
-      "messageType": "applicationlogs"
-      },
-      {
-      "id": "device00012022-03-29 17:02:21.044747",
-      "deviceID": "device0001",
-      "url": "https://sadmsstgwestus01.blob.core.windows.net/applicationlogs/device0001/applicationlogs_device0001_2022-03-29 16:47:21.543425.json",
-      "createdTime": "2022-03-29 17:02:21.044759",
-      "messageType": "applicationlogs"
-      },
-      {
-      "id": "device00012022-03-29 17:17:31.913584",
-      "deviceID": "device0001",
-      "url": "https://sadmsstgwestus01.blob.core.windows.net/applicationlogs/device0001/applicationlogs_device0001_2022-03-29 17:02:22.022528.json",
-      "createdTime": "2022-03-29 17:17:31.913609",
-      "messageType": "applicationlogs"
-      },
-      {
-      "id": "device00012022-03-29 17:32:31.696636",
-      "deviceID": "device0001",
-      "url": "https://sadmsstgwestus01.blob.core.windows.net/applicationlogs/device0001/applicationlogs_device0001_2022-03-29 17:17:22.322509.json",
-      "createdTime": "2022-03-29 17:32:31.696647",
-      "messageType": "applicationlogs"
-      }
-  ];
+  fileDetails: any = [];
 
   afterSelectingMessageType(event) {
     // console.log('selected day', this.selectedDay?.format('YYYY-MM-DD'));
@@ -113,12 +84,12 @@ export class DeviceMessageComponent implements OnInit {
       fileUrl: file.url
     };
     this.deviceResourcesService.getDownlaodUrlForFileUsingPOST(downloadReq, file.deviceID, file.messageType).subscribe(resp => {
-      console.log('response from download file', resp.downloadUrl);
+      console.log('response from download file', resp["downloadUrl"]);
       // console.log(typeof resp);
       // file.downloadUrl = resp.downloadUrl;
       const link = this.renderer.createElement('a');
         link.setAttribute('target', '_blank');
-        link.setAttribute('href', resp.downloadUrl);
+        link.setAttribute('href', resp["downloadUrl"]);
         link.setAttribute('download', this.parseFileName(file.url))
         link.click();
         link.remove();

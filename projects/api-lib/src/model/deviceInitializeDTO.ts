@@ -14,5 +14,6 @@
 export interface DeviceInitializeDTO { 
     cnName?: string;
     deviceType?: string;
+    logicalDeviceId?: string;
     serialNo?: string;
 }
