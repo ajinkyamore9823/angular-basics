@@ -377,11 +377,11 @@ ngOnInit(): void {
       });
 
       // Fetching campaign graph data
-      this.campaignDataResourceService.getCampaignSummaryGraphUsingGET(2022).subscribe(resp => {
-        console.log('data', resp);
+      // Current year is used to fetch the data as there is no UI screen as per new requirement
+      let currentYear: number = new Date().getFullYear();
+      this.campaignDataResourceService.getCampaignSummaryGraphUsingGET(currentYear).subscribe(resp => {
         this.processCampaignGraphResponse(resp);
       });
-
     });
 
   }
