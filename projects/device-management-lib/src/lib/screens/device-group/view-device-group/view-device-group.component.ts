@@ -818,8 +818,11 @@ export class ViewDeviceGroupComponent implements OnInit {
       return 'green';
     }
   }
+  selectedItem = {};    // Selected Item
 
   zoomCamera(device: any) {
+        this.selectedItem = device;
+
     this.selectedDevice = { ...device };
     this.map.setCamera({
       center: [device.longitude, device.latitude],
