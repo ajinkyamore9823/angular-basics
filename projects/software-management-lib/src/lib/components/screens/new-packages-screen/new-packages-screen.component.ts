@@ -223,10 +223,12 @@ export class NewPackagesScreenComponent implements OnInit {
           jobType: this.uploadInfo.jobType,
           version: this.uploadInfo.version,
           deviceType: this.uploadInfo.deviceType,
-          activationDate: new Date(), // from form
+          activationDate: this.uploadInfo.activationDate, // from form
           title: this.uploadInfo.title, // from form
           description: this.uploadInfo.description, // from form
-          customerId: this.uploadInfo.customerId
+          customerId: this.uploadInfo.customerId,
+          filename: this.file.name,
+          initialConfig: false
         };
 
         console.log(data);
@@ -342,10 +344,10 @@ export class NewPackagesScreenComponent implements OnInit {
       return;
     } else {
       const pattern=/^(?=[a-zA-Z])([-._a-zA-Z0-9]+[a-zA-Z])?$/;
-      if (!pattern.test(this.uploadInfo.title)) {
-        this.intercom.showToaster('Invalid Package Name provided', 'Please enter valid software package name', TOASTER_TYPES.ERROR);
-        return;
-      }
+      // if (!pattern.test(this.uploadInfo.title)) {
+      //   this.intercom.showToaster('Invalid Package Name provided', 'Please enter valid software package name', TOASTER_TYPES.ERROR);
+      //   return;
+      // }
     }
     if (!this.uploadInfo.description) {
       this.intercom.showToaster('No Package Description provided', 'Please enter software package description', TOASTER_TYPES.ERROR);
@@ -394,11 +396,33 @@ export class NewPackagesScreenComponent implements OnInit {
 
       description: this.uploadInfo.description,
       metadata: this.uploadInfo.metaData,
-      packageVersionId: data.packageDataId,
+      packageVersionId: data.packageVersionId,
 
     };
     this.packageService.updatePackageVersionUsingPUT(payload as any).subscribe((data: any) => {
       console.log('package update', data);
+      const successPopup = this.dialog.open(PopupComponent, {
+        data: {
+          title: this.uploadInfo.title,
+          description: 'Software Package Updated Successfully...',
+          showLoading: false,
+          showCompleted: true
+        }
+      });
+      successPopup.afterClosed().subscribe(() => {
+        this.router.navigate(['/screens/software-management/packages']);
+      });
+    }, error => {
+      const failPopup = this.dialog.open(PopupComponent, {
+        data: {
+          title: 'Failed to update package',
+          description: `Found exisitng software package but failed to update it please retry later.`,
+        }
+      });
+      failPopup.afterClosed().subscribe(() => {
+        this.file = null;
+      });
+      console.log('Error: ', error);
     });
   }
 
