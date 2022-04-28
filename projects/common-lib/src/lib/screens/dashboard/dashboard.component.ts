@@ -67,15 +67,15 @@ export let multi = [
     series: [
       {
         name: 'Software',
-        value: 2,
+        value: 0,
       },
       {
         name: 'Configuration',
-        value: 1,
+        value: 0,
       },
       {
         name: 'Completed',
-        value: 3,
+        value: 0,
       },
     ],
   },
@@ -376,21 +376,47 @@ ngOnInit(): void {
         console.log('designatedTotal ', this.designatedTotal);
       });
 
-      //CampaignDataResourceService.getCampaignSummaryGraphUsingGET
-      // this.campaignDataResourceService.getCampaignSummaryGraphUsingGET(2022).subscribe(resp => {
-      //   console.log(resp);
-      //   this.processCampaignGraphResponse(resp);
-      // });
+      // Fetching campaign graph data
+      this.campaignDataResourceService.getCampaignSummaryGraphUsingGET(2022).subscribe(resp => {
+        console.log('data', resp);
+        this.processCampaignGraphResponse(resp);
+      });
 
     });
 
   }
 
-  // processCampaignGraphResponse(data) {
-  //   if (data) {
-
-  //   }
-  // }
+  processCampaignGraphResponse(data) {
+    if (data && (Object.keys(data).length > 0)) {
+      const monthName = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      let resp = new Array<Object>();
+      monthName.forEach((val, index) => {
+        let swObj = data['software'].find(o=> o.month === (index+1));
+        let configObj = data['config'].find(o=> o.month === (index+1));
+        let completedCntObj = data['completedCampaignCount'].find(o=> o.month === (index+1));
+        const obj =
+        {
+          name: val,
+          series: [
+            {
+              name: 'Software',
+              value: swObj?swObj['count']:0,
+            },
+            {
+              name: 'Configuration',
+              value: configObj?configObj['count']:0,
+            },
+            {
+              name: 'Completed',
+              value: completedCntObj?completedCntObj['count']:0,
+            },
+          ],
+        }
+        resp.push(obj);
+      });
+      this.multi = [...resp];
+    }
+  }
 
   afterSelectingDeviceType(label) {
     this.deviceType = label;
