@@ -44,6 +44,7 @@ export class NavSidebarComponent implements OnInit {
       tooltip: 'Dashboard',
       link: '/screens/dashboard',
       img: 'assets/img/dashboard-icon-inactive.svg',
+      showMenu: false,
       onClick: () => {}
     },
     {
@@ -51,6 +52,7 @@ export class NavSidebarComponent implements OnInit {
       tooltip: 'User Management',
       link: '/screens/user-mgmt/user-details',
       img: 'assets/img/user-management-Icon.svg',
+      showMenu: false,
       onClick: () => { }
     },
     {
@@ -58,6 +60,7 @@ export class NavSidebarComponent implements OnInit {
       tooltip: 'Role Management',
       link: '/screens/role-mgmt/role-privileges',
       img: 'assets/img/roles-management-icon.svg',
+      showMenu: false,
       onClick: () => { }
     },
     {
@@ -88,6 +91,7 @@ export class NavSidebarComponent implements OnInit {
       tooltip: 'Software Management',
       link: '',
       img: 'assets/img/software-management-logo.svg',
+      showMenu: false,
       onClick: () => { },
       children :[
         {
@@ -126,22 +130,33 @@ export class NavSidebarComponent implements OnInit {
 
   ngOnInit(): void {
     document.addEventListener('click', (e) => {
-      e.stopPropagation();
+      // e.stopPropagation();
+      console.log('event menu,nav ', e, this.menuElement, this.navElement);
       if (this.menuElement && this.menuElement.nativeElement.contains(e.target)) {
         this.navItems.forEach(e=>e.showMenu = false);
-        
+        console.log('event target matched', e);
       } else {
+        console.log('event target not matched');
         if (this.navElement && !this.navElement.nativeElement.contains(e.target)) {
           // this.showMenu = false;
+          console.log('nav element but target not matched true');
           this.navItems.forEach(e=>e.showMenu = false);
         } else {
+          console.log('nav element but target matched', e.target);
           if (document.querySelector('#campaign-mgmt').contains(e.target as any)) {
             this.navItems[3].showMenu = false;
+            this.navItems[4].showMenu = false;
             this.navItems[5].showMenu = true;
           }
           if (document.querySelector('#device-mgmt').contains(e.target as any)) {
             this.navItems[5].showMenu = false;
+            this.navItems[4].showMenu = false;
             this.navItems[3].showMenu = true;
+          }
+          if (document.querySelector('#software-mgmt').contains(e.target as any)) {
+            this.navItems[5].showMenu = false;
+            this.navItems[4].showMenu = true;
+            this.navItems[3].showMenu = false;
           }
         }
       }

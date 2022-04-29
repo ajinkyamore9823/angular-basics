@@ -41,6 +41,9 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { NestedTabTableComponent } from './screens/device-monitoring/tables/nested-tab-table/nested-tab-table.component';
 import { DeviceMessageComponent } from './screens/device-monitoring/device-message/device-message.component';
 import { DeviceGroupListComponent } from './screens/device-monitoring/device-group-list/device-group-list.component';
+import { ConfirmationPopupComponent } from './components/confirmation-popup/confirmation-popup.component';
+import { DeviceMonitoringMapComponent } from './components/device-monitoring-map/device-monitoring-map.component';
+import { DeviceMonitoringFilterComponent } from './components/device-monitoring-filter/device-monitoring-filter.component';
 
 
 @NgModule({
@@ -64,7 +67,10 @@ import { DeviceGroupListComponent } from './screens/device-monitoring/device-gro
     ExecuteCommandPopupComponent,
     NestedTabTableComponent,
     DeviceMessageComponent,
-    DeviceGroupListComponent
+    DeviceGroupListComponent,
+    ConfirmationPopupComponent,
+    DeviceMonitoringMapComponent,
+    DeviceMonitoringFilterComponent
   ],
   imports: [
     NgxDatatableModule.forRoot({

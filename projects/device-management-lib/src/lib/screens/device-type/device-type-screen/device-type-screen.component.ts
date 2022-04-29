@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { DeviceTypeControllerService, ContentDataMappingResourceService } from 'api-lib';
+import { DeviceTypeControllerService, ContentDataMappingResourceService, PackageVersionResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
 import { COMPONENT_STATE } from 'common-lib';
@@ -15,7 +15,8 @@ export class DeviceTypeScreenComponent implements OnInit {
     private intercom: IntercomService,
     private deviceTypeController: DeviceTypeControllerService,
     private router: Router,
-    private contentDataMappingResourceService: ContentDataMappingResourceService
+    private contentDataMappingResourceService: ContentDataMappingResourceService,
+    private packageVersionResourceService: PackageVersionResourceService
   ) { }
 
   listOptions = {
@@ -42,7 +43,7 @@ export class DeviceTypeScreenComponent implements OnInit {
   fileUploadMessage: string;
   fileUploadLink = '/screens/device-mgmt/software-component-list';
   componentFileUploadMessage: string;
-  data = [];
+  data: any = [];
   displayedColumns: string[] = null;
   WBColumns = ['Target Type', 'Command', 'Description', 'Parameter Count'];
   HWColumns = ['Hardware Id', 'Description', 'Hardware Position', 'Version'];
@@ -112,7 +113,7 @@ export class DeviceTypeScreenComponent implements OnInit {
       const content = resp.content.map(d => {
         return {
           ...d,
-          showPending: d.status ? true : false
+          showPending: d.status != null && d.status["initHwCompStatus"] === "AVAILABLE" && d.status["initSwCompStatus"] === "AVAILABLE"  ? false : true
         };
       });
       this.listOptions = { ...this.listOptions, list: content };
@@ -193,11 +194,21 @@ export class DeviceTypeScreenComponent implements OnInit {
     this.componentFileUploadMessage = 'Upload Software Components list';
     this.fileUploadMessage = 'Software components is not selected please upload Software components files';
     this.fileUploadLink = '/screens/device-mgmt/software-component-list';
-    if(this.selectedDevice.packageVersionId != null){
-      this.contentDataMappingResourceService.getAllContentVersionByPackageVersionIdUsingGET(this.selectedDevice.packageVersionId).subscribe(d=>{
-        this.data = this.SWprocess(d?.content);
+    if(this.selectedDevice != null && this.selectedDevice.packageVersionId != null){     
+      let packageData = {};
+    this.packageVersionResourceService.getPackageVersionByIdUsingGET(3).subscribe(data => {
+      packageData = {
+        'COLLECTION NAME': data?.title,
+        'DEVICE TYPE': this.selectedDevice.deviceTypeId,
+        'VERSION NUMBER': data.version,
+        'SOFTWARE MANIFEST FILE': data.filename
+      }
+      this.contentDataMappingResourceService.getAllContentVersionByPackageVersionIdUsingGET(this.selectedDevice.packageVersionId).subscribe(d=>{        
+        packageData["children"] = this.SWprocess(d?.content);
+        this.data = [packageData];
           console.log(this.data, d);
       })
+    })
     }
   }
 

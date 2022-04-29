@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, Renderer2 } from '@angular/core';
+import { Component, Input, OnInit, Renderer2 } from '@angular/core';
 import { DeviceResourcesService, MessageDataReqDTO } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import * as moment_ from 'moment';
@@ -57,20 +57,12 @@ export class DeviceMessageComponent implements OnInit {
   }
 
   afterSelectingMessageType(event) {
-    // console.log('selected day', this.selectedDay?.format('YYYY-MM-DD'));
-    // console.log('current day', this.currentDay?.format('YYYY-MM-DD'));
     this.messageType = event;
-    const selDate = (this.selectedDay ? this.selectedDay : this.currentDay).format('YYYY-MM-DD');
-    console.log('Selected message type:', event.value);
-    console.log('Selected device', this.selectedDevice);
-    console.log('Selected Date is ', selDate);
+    let selDate = (this.selectedDay?this.selectedDay:this.currentDay).format('YYYY-MM-DD');
     this.deviceResourcesService.getWithFilterCriteriaUsingGET(selDate, this.selectedDevice.serialNo, this.messageType.value).subscribe(resp => {
-    // set values for 'fileDetails' from resp
-    // this.processFileData(this.fileDetails);
-    console.log('response', resp);
-    this.fileDetails = [...resp];
-    // this.processFileData(this.fileDetails);
-  });
+      // set values for 'fileDetails' from resp
+      this.fileDetails = [...resp];
+    });
     console.log(event);
   }
 
@@ -79,35 +71,20 @@ export class DeviceMessageComponent implements OnInit {
   }
 
   downloadFile(file) {
-    console.log('file download url', file);
     if (file && file.url) {
       this.downloadFileUrl(file);
-      // console.log('file download url', file.downloadUrl);
-      // const link = this.renderer.createElement('a');
-      //   link.setAttribute('target', '_blank');
-      //   link.setAttribute('href', file.downloadUrl);
-      //   link.click();
-      //   link.remove();
-      //   console.log('File download completed');
     }
   }
 
   downloadFileUrl(file) {
-    console.log('download clicked', file);
     let downloadReq: MessageDataReqDTO | any;
     downloadReq = {
       fileUrl: file.url
     };
     this.deviceResourcesService.getDownlaodUrlForFileUsingPOST(downloadReq, file.deviceID, file.messageType).subscribe(resp => {
-      console.log('response from download file', resp['downloadUrl']);
-      // console.log(typeof resp);
-      // file.downloadUrl = resp.downloadUrl;
       const link = this.renderer.createElement('a');
       link.setAttribute('target', '_blank');
       link.setAttribute('href', resp['downloadUrl']);
-      link.setAttribute('download', this.parseFileName(file.url));
-      link.click();
-      link.remove();
       console.log('File download completed');
     }, error => {
       console.log('error ', error);
@@ -142,28 +119,14 @@ export class DeviceMessageComponent implements OnInit {
     this.initCalender();
 
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
-    const selDate = (this.selectedDay ? this.selectedDay : this.currentDay).format('YYYY-MM-DD');
-    // console.log('Selected message type:', this.messageType);
-    // console.log('Selected device', this.selectedDevice);
-    // console.log('Selected Date is ', selDate)
+    let selDate = (this.selectedDay?this.selectedDay:this.currentDay).format('YYYY-MM-DD');
     this.deviceResourcesService.getWithFilterCriteriaUsingGET(selDate, this.selectedDevice.serialNo, this.messageType.value).subscribe(resp => {
       // set values for 'fileDetails' from resp
       console.log('response', resp);
-      // this.processFileData(this.fileDetails);
       this.fileDetails = [...resp];
-      // this.processFileData(this.fileDetails);
     });
 
   }
-
-  // processFileData(fileData) {
-  //   if (fileData && fileData.length > 0) {
-  //     fileData.forEach(element => {
-  //       element.downloadUrl = this.downloadFileUrl(element);
-  //     });
-  //     fileData = [...fileData];
-  //   }
-  // }
 
   lastBlanks(lastRow: any[]) {
     return new Array(7 - lastRow.length);
@@ -172,13 +135,9 @@ export class DeviceMessageComponent implements OnInit {
   onDaySelect(day: string) {
     this.currentDay = null;
     this.selectedDay = day;
-    console.log('selected day ', day);
-    const selDate = (this.selectedDay ? this.selectedDay : this.currentDay).format('YYYY-MM-DD');
+    let selDate = (this.selectedDay?this.selectedDay:this.currentDay).format('YYYY-MM-DD');
     this.deviceResourcesService.getWithFilterCriteriaUsingGET(selDate, this.selectedDevice.serialNo, this.messageType.value).subscribe(resp => {
-    // set values for 'fileDetails' from resp
-      console.log('response', resp);
       this.fileDetails = [...resp];
-      // this.processFileData(this.fileDetails);
     });
 
   }

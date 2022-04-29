@@ -82,7 +82,7 @@ export class PackagesScreenComponent implements OnInit {
 
   getPackageData() {
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
-    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any).subscribe((data: any) => {
+    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any,0,1000).subscribe((data: any) => {
       this.content = data.content.map(x => {
         return {
           Name: x.title,

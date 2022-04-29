@@ -1,0 +1,103 @@
+<div class="">
+    <div style="position: relative;">
+        <div class="py-3">
+
+            <div class="row" style="padding-left: 1.5%;padding-right: 1.5%;">
+
+                <div class="col-md-12" style="overflow: hidden;">
+                    <div class="py-2"
+                        style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;">
+
+                        <!-- Search Bar -->
+
+                        <div class="search-wrapper" style="flex:8;margin-right: 1em;">
+                            <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel"
+                                (ngModelChange)="updateSearchModel($event)">
+                            <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+                        </div>
+                        <app-dropdown style="display: block;flex: 2;width: 100%;" [options]="sortOptions" [key]="'key'"
+                            (afterSelected)="afterSelectingSortKey($event)">
+                        </app-dropdown>
+                    </div>
+
+                    <div class="row">
+                        <div *ngFor="let one of filteredDevices || paginatedDevices[CURR_PAGE - 1]"
+                            style="padding: 1.5em;" class="col-md-4 mt-2 mb-2">
+                            <mat-card
+                                [ngClass]="one.connectionState === 'Connected' ? 'connected-card' : 'offline-card'"
+                                style="padding: 0px;border-radius: 8px;">
+                                <div
+                                    style="padding: 16px; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px;">
+
+                                    <span>{{one.serialNo |
+                                        truncate:[12] || "NA"}}</span>
+
+                                </div>
+
+                                <mat-divider></mat-divider>
+                                <div [ngClass]="one.operationalStatus === 'In Operation' && one.faultStatus === 'None' ? 'status1' : one.operationalStatus === 'Not in Operation' && one.faultStatus === 'None' ? 'status2-lower' : (one.operationalStatus === 'In Operation' || one.operationalStatus === 'Not in Operation') && one.faultStatus === 'Degraded' ? 'status3-lower' :   (one.operationalStatus === 'Not in Operation' || one.operationalStatus === 'In Operation') && one.faultStatus === 'Out of Service' ? 'status4' : ''"
+                                    style="padding-left: 10px;display: flex;align-items: center;text-align: start;border-bottom-left-radius: 8px;">
+                                    <div style="flex: 1;margin-left: 1em;">
+                                        <div
+                                            style="font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 30px;">
+                                            Operational Status</div>
+                                        <div
+                                            style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                                            {{one.operationalStatus || "NA"}}</div>
+                                    </div>
+                                    <div style="flex: 1;">
+                                        <div
+                                            style=" font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 30px;">
+                                            Faults
+                                            Status</div>
+                                        <div
+                                            style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                                            {{one.faultStatus || "NA"}}</div>
+                                    </div>
+                                </div>
+
+                            </mat-card>
+                        </div>
+                        <div *ngIf="!devices.length">
+                            <div style="height: 100vh;">
+                                <div style="text-align: center;
+    margin-top: 10em;">
+                                    <img src="assets/img/no_devices.svg">
+                                    <br>
+                                    <div
+                                        style="font-family: 'Roboto Regular';font-size: 18px;width: 35%;margin: 0px auto;font-weight: bold;">
+                                        Please select
+                                        View
+                                        Devices & Device Type filtres to view the device
+                                        list.</div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- <div *ngIf="mapEnabled">
+                        <div style="height: 550px;width: 90%;border-radius: 8px;margin: 1em auto;">
+                            <div class="map-container-ota-group" (resized)="onResized($event)">
+                                <div id="geoFenceMap"></div>
+                            </div>
+                        </div>
+                    </div> -->
+
+                </div>
+                <div class="row-sb p-3 vcenter" style="border-top: 1px solid #636465;">
+                    <div>
+                        <div class="page-item act-btn">
+                            <!-- <mat-icon style="color: #7B7B7B;">chevron_left</mat-icon> -->
+                        </div>
+                    </div>
+                    <div class="px-3">
+                        <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE"
+                            (afterPageSelected)="afterPageSelected($event)">
+                        </pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

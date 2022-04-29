@@ -953,3 +953,73 @@
   font-size: 14px;
   font-family: 'Futura Medium';
 }
+
+#content {
+ // padding: 0.5rem;
+  display: flex;
+}
+
+#left,
+#right {
+  flex-grow: 1;
+  color: #fff;
+  
+}
+.menu-btn {
+  background-color: transparent !important;
+  color: white;
+  font-size: 14px;
+  font-family: 'Roboto';
+}
+::ng-deep .mat-menu-content {
+  background-color: #202e38 !important;
+  color: white;
+  font-size: small;
+  padding: 0;
+  border: 1px solid var(--yellow);
+  border-radius: 8px;
+}
+
+.status1{
+    border-left: solid 5px #00B918 !important;
+    border-bottom-left-radius:8px;
+
+}
+
+.status2-upper{
+    border-left: solid 5px #FFD600 !important;
+    border-bottom-left-radius:8px;   
+}
+.status2-lower{
+    border-left: solid 5px #00B918 !important;
+    border-bottom-left-radius:8px;   
+}
+.status3-upper{
+    border-left: solid 5px orange !important;
+    border-bottom-left-radius:8px;   
+}
+.status3-lower{
+    border-left: solid 5px #ff7f00 !important;
+    border-bottom-left-radius:8px;   
+}
+
+.status4{
+    border-left: solid 5px #DF1E16 !important;
+    border-bottom-left-radius:8px;
+}
+
+
+.monitor-card{
+ background-color:  #293746 !important
+}
+.disconnected-monitor-card{
+ background-color:  rgba(69,69,69,0.5) !important
+}
+.active-monitor-card{
+  background-color: #135686!important;
+}
+
+// ::ng-deep .mat-flat-button.mat-primary{
+//   background-color: transparent !important;
+//   color: #c2c4c7;
+// }
