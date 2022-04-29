@@ -76,7 +76,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   selection = new SelectionModel<any>(true, []);
   selectedCustomer;
   allComplete = false;
-  remainingText = 250;
+  remainingText = 500;
   value = '';
 
   map: Atlas.Map;
@@ -128,7 +128,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   }
 
   valueChange(value) {
-    this.remainingText = 250 - value.length;
+    this.remainingText = 500 - value.length;
   }
 
   updateAllComplete() {
@@ -223,9 +223,9 @@ if(err.status === 403){
     });
     this.editDeviceForm = new FormGroup({
       deviceTypeName: new FormControl(null,
-        [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([-. &_a-zA-Z]+[a-zA-Z])?$/)), Validators.maxLength(255), Validators.minLength(3)]),
+        [Validators.required, Validators.pattern(new RegExp(/^([-. &_a-zA-Z0-9])+$/)), Validators.maxLength(255), Validators.minLength(3)]),
       deviceGroupDescription: new FormControl(null,
-        [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([-. &_a-zA-Z]+[a-zA-Z])?$/)), Validators.maxLength(500), Validators.minLength(3)]),
+        [Validators.required, Validators.maxLength(500), Validators.minLength(3)]),
     });
     this.editDeviceForm.patchValue({
       deviceTypeName: this.selectedDeviceGroup.groupName,

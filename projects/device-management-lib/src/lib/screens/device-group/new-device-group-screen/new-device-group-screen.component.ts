@@ -222,9 +222,9 @@ if(err.status === 403){
     });
     this.newDeviceForm = new FormGroup({
       deviceTypeName: new FormControl(null,
-        [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([-. &_a-zA-Z]+[a-zA-Z])?$/)), Validators.maxLength(255), Validators.minLength(3)]),
+        [Validators.required, Validators.pattern(new RegExp(/^([-. &_a-zA-Z0-9])+$/)), Validators.maxLength(255), Validators.minLength(3)]),
       deviceGroupDescription: new FormControl(null,
-        [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([-. &_a-zA-Z]+[a-zA-Z])?$/)), Validators.maxLength(500), Validators.minLength(3)]),
+        [Validators.required, Validators.maxLength(500), Validators.minLength(3)]),
     });
     this.intercom.setSelectedModule('device-mgmt');
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
