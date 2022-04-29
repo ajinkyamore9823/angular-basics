@@ -110,7 +110,7 @@
     </div>
   </div>
   <div class="px-4 py-2" style="background: #293746;" *ngIf="listOptions.paginationEnabled">
-    <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
+    <pagination [pageCount]="PAGES" [visiblePages]="5" (afterPageSelected)="afterPageSelected($event)">
     </pagination>
   </div>
 </div>

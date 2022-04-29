@@ -30,9 +30,9 @@ export class PaginationComponent implements OnInit {
 
   renderVisiblePages() {
     const arr = Array.from(Array(this.pageCount).keys()).map(d => d + 1);
-    const startCount = this.currentPage - 2 <= 2 ? 0 : this.currentPage - 2;
+    const startCount = this.currentPage - this.visiblePages <= this.visiblePages ? 0 : this.currentPage - this.visiblePages;
     const endCount = this.currentPage + 1 >= this.pageCount ? this.pageCount : this.currentPage + 1;
-    return arr.splice(startCount, endCount);
+    return arr.slice(startCount, endCount);
   }
 
   onNextClick() {

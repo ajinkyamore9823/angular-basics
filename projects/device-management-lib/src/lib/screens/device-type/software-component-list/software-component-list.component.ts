@@ -18,6 +18,7 @@ export class SoftwareComponentListComponent implements OnInit {
   isUploading = false;
   public selectedDevice;
   public swVersion;
+  disableSaveBtn = false;
 
   contentOptions = {
     createBtn: 'Save',

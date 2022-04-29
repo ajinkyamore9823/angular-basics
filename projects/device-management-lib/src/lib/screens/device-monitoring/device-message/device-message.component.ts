@@ -30,25 +30,40 @@ export class DeviceMessageComponent implements OnInit {
     {value: 'c3emetrics', messageType: 'C3E Metrics Logs'},
   ];
   messageType = {value: 'applicationlogs', messageType: 'Application Logs'};
-  defaultMessageType = 'Application Logs'
+  defaultMessageType = 'Application Logs';
+  fileDetails: any = [];
 
-  parseFileName(val:string) {
+  dateObject = moment(moment().toISOString().split('T')[0]);
+  weekdayshort: any = [];
+  daysInMonth: any = [];
+  blanks: any = [];
+  totalSlots: any = [];
+  rows: any = [];
+  cells: any = [];
+  showMonthTable = false;
+  selectedDay: any = null;
+  @Input('show') showCal = true;
+  @Input() value: any = false;
+  @Input() description;
+  currentDay: any = null;
+  @Input() viewOnly = false;
+
+  parseFileName(val: string) {
     let retval = '';
     if (val) {
-      retval = val.substring(val.lastIndexOf('/')+1);
+      retval = val.substring(val.lastIndexOf('/') + 1);
     }
     return retval;
   }
-  fileDetails: any = [];
 
   afterSelectingMessageType(event) {
     // console.log('selected day', this.selectedDay?.format('YYYY-MM-DD'));
     // console.log('current day', this.currentDay?.format('YYYY-MM-DD'));
     this.messageType = event;
-    let selDate = (this.selectedDay?this.selectedDay:this.currentDay).format('YYYY-MM-DD');
+    const selDate = (this.selectedDay ? this.selectedDay : this.currentDay).format('YYYY-MM-DD');
     console.log('Selected message type:', event.value);
     console.log('Selected device', this.selectedDevice);
-    console.log('Selected Date is ', selDate)
+    console.log('Selected Date is ', selDate);
     this.deviceResourcesService.getWithFilterCriteriaUsingGET(selDate, this.selectedDevice.serialNo, this.messageType.value).subscribe(resp => {
     // set values for 'fileDetails' from resp
     // this.processFileData(this.fileDetails);
@@ -84,35 +99,20 @@ export class DeviceMessageComponent implements OnInit {
       fileUrl: file.url
     };
     this.deviceResourcesService.getDownlaodUrlForFileUsingPOST(downloadReq, file.deviceID, file.messageType).subscribe(resp => {
-      console.log('response from download file', resp["downloadUrl"]);
+      console.log('response from download file', resp['downloadUrl']);
       // console.log(typeof resp);
       // file.downloadUrl = resp.downloadUrl;
       const link = this.renderer.createElement('a');
-        link.setAttribute('target', '_blank');
-        link.setAttribute('href', resp["downloadUrl"]);
-        link.setAttribute('download', this.parseFileName(file.url))
-        link.click();
-        link.remove();
-        console.log('File download completed');
+      link.setAttribute('target', '_blank');
+      link.setAttribute('href', resp['downloadUrl']);
+      link.setAttribute('download', this.parseFileName(file.url));
+      link.click();
+      link.remove();
+      console.log('File download completed');
     }, error => {
       console.log('error ', error);
     });
   }
-
-  dateObject = moment(moment().toISOString().split('T')[0]);
-  weekdayshort: any = [];
-  daysInMonth: any = [];
-  blanks: any = [];
-  totalSlots: any = [];
-  rows: any = [];
-  cells: any = [];
-  showMonthTable = false;
-  selectedDay: any = null;
-  @Input('show') showCal = true;
-  @Input() value: any = false;
-  @Input() description;
-  currentDay: any = null;
-  @Input() viewOnly = false;
 
 
   firstDayOfMonth = () => Number(moment(this.dateObject).startOf('month').format('d'));
@@ -142,7 +142,7 @@ export class DeviceMessageComponent implements OnInit {
     this.initCalender();
 
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
-    let selDate = (this.selectedDay?this.selectedDay:this.currentDay).format('YYYY-MM-DD');
+    const selDate = (this.selectedDay ? this.selectedDay : this.currentDay).format('YYYY-MM-DD');
     // console.log('Selected message type:', this.messageType);
     // console.log('Selected device', this.selectedDevice);
     // console.log('Selected Date is ', selDate)
@@ -173,7 +173,7 @@ export class DeviceMessageComponent implements OnInit {
     this.currentDay = null;
     this.selectedDay = day;
     console.log('selected day ', day);
-    let selDate = (this.selectedDay?this.selectedDay:this.currentDay).format('YYYY-MM-DD');
+    const selDate = (this.selectedDay ? this.selectedDay : this.currentDay).format('YYYY-MM-DD');
     this.deviceResourcesService.getWithFilterCriteriaUsingGET(selDate, this.selectedDevice.serialNo, this.messageType.value).subscribe(resp => {
     // set values for 'fileDetails' from resp
       console.log('response', resp);
