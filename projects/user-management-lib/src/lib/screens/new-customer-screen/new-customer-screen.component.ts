@@ -34,7 +34,7 @@ export class NewCustomerScreenComponent implements OnInit {
 
   ngOnInit(): void {
     this.newCustomerForm = new FormGroup({
-      customerName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([-. &a-zA-Z0-9]+[a-zA-Z])?$/)), Validators.maxLength(255), Validators.minLength(3)]),
+      customerName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z0-9])([-. &a-zA-Z0-9]+[a-zA-Z0-9])?$/)), Validators.maxLength(255), Validators.minLength(3)]),
       email: new FormControl(null, [Validators.email, Validators.required, emailValidator]),
       phoneNumber: new FormControl(null, [Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
       location: new FormControl(null, [Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(100)])
@@ -51,7 +51,12 @@ export class NewCustomerScreenComponent implements OnInit {
     if (this.getVal('customerName').length === 0 || this.getVal('email').length === 0 ) {
       return false;
     }
+    // this.formControls.customerName.value = this.formControls.customerName.value.replace(/ {2,}/g, ' ').trim();
     return true;
+  }
+
+  checkMultipleSpace(ele) {
+    ele.value = ele.value.replace(/ {2,}/g, ' ').trim();
   }
 
   getVal(key) {

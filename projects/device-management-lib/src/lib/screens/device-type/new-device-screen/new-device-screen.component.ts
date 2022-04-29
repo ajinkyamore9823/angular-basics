@@ -92,9 +92,9 @@ if(err.status === 403){
   ngOnInit(): void {
     this.newDeviceForm = new FormGroup({
       deviceTypeName: new FormControl(null,
-        [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([-. &_a-zA-Z]+[a-zA-Z])?$/)), Validators.maxLength(255), Validators.minLength(3)]),
+        [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z0-9])([-. &_a-zA-Z0-9]+[a-zA-Z0-9])?$/)), Validators.maxLength(255), Validators.minLength(3)]),
       deviceType: new FormControl(null,
-        [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([-. &_a-zA-Z]+[a-zA-Z])?$/)), Validators.maxLength(20), Validators.minLength(3)]),
+        [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z0-9])([_a-zA-Z0-9]+[a-zA-Z0-9])?$/)), Validators.maxLength(20), Validators.minLength(3)]),
     });
     this.intercom.setSelectedModule('device-mgmt');
   }

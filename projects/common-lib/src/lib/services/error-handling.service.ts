@@ -65,10 +65,12 @@ export class ErrorHandlingService {
     const alphaNumericPattern = '/^[a-zA-Z0-9]+$/';
     const alphaPattern = '/^[a-zA-Z]+$/';
     const alphaPattern2 = '/^[a-zA-Z ]+$/';
-    const firstAlphanumericPattern = '/^(?=[a-zA-Z])([a-zA-Z0-9]+[a-zA-Z])?$/';//'/^(?=[a-zA-Z])[a-zA-Z]*$/';
-    const alphaSpaceDotDashAmpersand = '/^(?=[a-zA-Z])([-. &a-zA-Z0-9]+[a-zA-Z])?$/';
-    const alphaDotDashUnderscore = '/^(?=[a-zA-Z])([-._a-zA-Z0-9]+[a-zA-Z])?$/';
-    const alphaSpaceDotDashAmpersandUnderscore = '/^(?=[a-zA-Z])([-. &_a-zA-Z]+[a-zA-Z])?$/';
+    const firstAlphanumericPattern = '/^(?=[a-zA-Z0-9])([a-zA-Z0-9]+[a-zA-Z0-9])?$/';
+    const alphaSpaceDotDashAmpersand = '/^(?=[a-zA-Z0-9])([-. &a-zA-Z0-9]+[a-zA-Z0-9])?$/';
+    const alphaDotDashUnderscore = '/^(?=[a-zA-Z0-9])([-._a-zA-Z0-9]+[a-zA-Z0-9])?$/';
+    const alphaSpaceDotDashAmpersandUnderscore = '/^([-. &_a-zA-Z0-9])+$/';
+    const alphaNumericUnderscore = '/^(?=[a-zA-Z0-9])([_a-zA-Z0-9]+[a-zA-Z0-9])?$/';
+    const alphabetsSpaceOnly = '/^(?=[a-zA-Z])([ a-zA-Z]+[a-zA-Z])?$/';
     const emailPattern = /^(?:(?:[\w`~!#$%^&*\-=+;:{}'|,?\/]+(?:(?:\.(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)*"|[\w`~!#$%^&*\-=+;:{}'|,?\/]+))*\.[\w`~!#$%^&*\-=+;:{}'|,?\/]+)?)|(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)+"))@(?:[a-zA-Z\d\-]+(?:\.\w[a-zA-Z\d\-]+)*|\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\])$/gm
     const returnValue = {
       hasError: false,
@@ -116,6 +118,10 @@ export class ErrorHandlingService {
         returnValue.getErrorMsg = 'only letters & numbers';
       } else if (pattern.requiredPattern === emailPattern) {
         returnValue.getErrorMsg = 'Email validation failed';
+      } else if (pattern.requiredPattern === alphabetsSpaceOnly) {
+        returnValue.getErrorMsg = 'Must starts & ends with Alphabets and Space are allowed';
+      } else if (pattern.requiredPattern === alphaNumericUnderscore) {
+        returnValue.getErrorMsg = 'Alphanumeric and Underscore are allowed';
       } else if (pattern.requiredPattern === alphaDotDashUnderscore) {
         returnValue.getErrorMsg = 'Alphanumeric and Special characters (Dot, Hyfen) and Underscore are allowed';
       } else if (pattern.requiredPattern === firstAlphanumericPattern) {
@@ -123,13 +129,12 @@ export class ErrorHandlingService {
       } else if (pattern.requiredPattern === alphaSpaceDotDashAmpersand) {
         returnValue.getErrorMsg = 'Must starts & ends with Alphanumeric. Contains space, dot, dash and ampersand';
       } else if (pattern.requiredPattern === alphaSpaceDotDashAmpersandUnderscore) {
-        returnValue.getErrorMsg = 'Must starts & ends with Alphanumeric. Contains space, dot, dash, underscore and ampersand';
+        returnValue.getErrorMsg = 'Alphanumeric, space, dot, dash, underscore and ampersand are allowed';
       } else if (pattern.requiredPattern === alphaPattern) {
         returnValue.getErrorMsg = 'only letters are allowed';
       } else if (pattern.requiredPattern === alphaPattern2) {
         returnValue.getErrorMsg = 'only letters are allowed';
       }
-      
     } else {
       returnValue.getErrorMsg = '';
       returnValue.hasError = false;

@@ -11,7 +11,7 @@
               <div class="w-100">
                 <label for="customer_name">Customer Name:</label>
                 <input autocomplete='off'  placeholder="Enter Customer Name" id="customer_name" formControlName="customerName"
-                  class="form-control" type="text" autocomplete="off">
+                  class="form-control" type="text" autocomplete="off" (change)="checkMultipleSpace($event.target)">
                   &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                   *ngIf="errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('customerName')).hasError">
                   {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('customerName')).getErrorMsg }}

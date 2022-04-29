@@ -8,7 +8,7 @@
           <div class="p-2"></div>
           <div class="w-100">
             <label for="first_name">First Name</label>
-            <input placeholder="John" id="first_name" formControlName="firstName" class="form-control"  autocomplete="off">
+            <input placeholder="John" id="first_name" formControlName="firstName" class="form-control"  autocomplete="off" (change)="checkMultipleSpace($event.target)">
             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('firstName')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('firstName')).getErrorMsg }}
@@ -17,7 +17,7 @@
           <div class="p-2"></div>
           <div class="w-100">
             <label for="last_name">Last Name</label>
-            <input placeholder="Doe" formControlName="lastName" id="last_name" class="form-control" type="text" autocomplete="off">
+            <input placeholder="Doe" formControlName="lastName" id="last_name" class="form-control" type="text" autocomplete="off" (change)="checkMultipleSpace($event.target)">
             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('lastName')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('lastName')).getErrorMsg }}
