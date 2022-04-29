@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 
 @Component({
   selector: 'listing-content-area',
@@ -10,11 +10,28 @@ export class ListingContentAreaComponent implements OnInit {
   @Input() pageTitle;
   @Input() breadcrumb;
   @Input() forDeviceMonitoring;
-  
+  @Output() filterClicked = new EventEmitter<any>();
+  @Output() mapClicked = new EventEmitter<any>();
+  @Output() updatedDevices = new EventEmitter<any>();
 
   constructor() { }
 
   ngOnInit(): void {
   }
+
+  mapClickedEvent(event){
+    console.log("map event in listing content",event);
+    this.mapClicked.emit(event);
+  }
+
+  filterClickedEvent(event){
+    console.log("filter event in listing content",event)
+    this.filterClicked.emit(event)
+  }
+
+  updatedDevicesEvent(event){
+    this.updatedDevices.emit(event)
+    console.log("devices event in content",event)
+}
 
 }

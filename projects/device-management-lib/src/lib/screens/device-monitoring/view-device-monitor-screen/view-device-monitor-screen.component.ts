@@ -41,7 +41,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   mapCenter: any;
   theme: any;
   isLoading = false;
-
+  showFilter : boolean = false;
+  showMap : boolean =false;
   rows = [];
   lng: any = [];
   lat: any = [];
@@ -63,6 +64,22 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
     onRefreshBtn: this.refreshContent.bind(this)
+  };
+
+    mainContentOptionsForFilter = {
+    createBtn: false,
+    cancleBtn: false,
+    refreshBtn: true,
+    tabs: ['Device Filtering'],
+
+  };
+
+    mainContentOptionsForMap = {
+    createBtn: false,
+    cancleBtn: false,
+    refreshBtn: true,
+    tabs: ['Location'],
+
   };
 
   activeSlide: string;
@@ -236,6 +253,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       } else {
         this.deviceController.getDeviceListUsingGET(0, 1000).subscribe((resp: any) => {
           console.log('get all devices response', resp);
+          this.devices = resp;
           this.deviceMonitoringListData = PaginationComponent.processPages(resp, this.PAGES, this.PER_PAGE);
           this.listOptions = {
             ...this.listOptions,
@@ -972,5 +990,37 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       this.map.layers.remove('symbol-layer');
     }
   }
+
+mapClickedEvent(event){
+  console.log("map clicked event in dm",event);
+  this.showMap = event;
+  this.showFilter = false;
+}
+
+filterClickedEvent(event){
+  this.showFilter = event;
+  this.showMap = false;
+  console.log("filter clicked event in dm",event)
+}
+devices :any = [];
+updatedDevicesEvent(event){
+      this.devices = event;
+           this.listOptions = {
+            ...this.listOptions,
+            list: this.devices
+          };
+ 
+    console.log("devices event in dm",event)
+}
+
+updatedDevicesFromMap(event){
+        this.devices = event;
+           this.listOptions = {
+            ...this.listOptions,
+            list: this.devices
+          };
+ 
+    console.log("devices event in dm from map",event)
+}
 
 }

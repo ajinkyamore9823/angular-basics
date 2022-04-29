@@ -1,4 +1,5 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { DeviceGroupControllerService,DeviceTypeControllerService } from 'api-lib';
 import { PaginationComponent } from '../pagination/pagination.component';
 import { IntercomService } from '../services/intercom.service';
 
@@ -9,7 +10,7 @@ import { IntercomService } from '../services/intercom.service';
 })
 export class ListingSidebarComponent implements OnInit, OnChanges {
 
-  constructor(private intercom: IntercomService) { }
+  constructor(private deviceTypeControllerService : DeviceTypeControllerService,private intercom: IntercomService,private deviceGroupControllerService : DeviceGroupControllerService) { }
   @Input() listOptions = {
     sortKeys: [],
     sortLabels: [],
@@ -18,6 +19,9 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     paginationEnabled: true,
   }; // default settings
 @Input() forDeviceMonitoring : boolean = false;
+@Output() mapClicked = new EventEmitter<any>();
+@Output() filterClicked = new EventEmitter<any>();
+@Output() updatedDevices = new EventEmitter<any>();
 
   // Sorting Variables
   sortKey = null;
@@ -28,7 +32,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   selectedItem = {};    // Selected Item
   content = [];         // Rendred Content
   paginatedContent = [];
-
+mapEnabled : boolean = false;
   // Pagination VARIABLES
   CURR_PAGE = 1;
   PER_PAGE = 20;
@@ -43,6 +47,30 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     // 'role-mgmt': 'selectedRole'
   };
 
+  deviceOptions = [
+    {
+      device : "Devices"
+    },
+    {
+      device : "Device Groups"
+    }
+  ];
+
+  devices : any = [];
+  deviceTypes : any = [];
+
+
+filterCriteria = {
+  deviceTypeId : "",
+  selectedConnectionStatus : "",
+  selectedFaultsStatus : "",
+  selectedOperationalStatus : "",
+  location: {}
+  };
+  selectedConnectionStatus : any;
+  selectedFaultsStatus : any;
+  selectedOperationalStatus : any;
+
   ngOnChanges(changes: SimpleChanges) {
     this.content = changes.listOptions.currentValue.list;
     // const sel = this.intercom.getPersist(this.sItem[this.selectedModule]);
@@ -51,7 +79,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
       this.sort(0, false);
       this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
       this.PAGES = this.paginatedContent.length;
-      if (Object.keys(this.paginatedContent[0][0]).length > 0) {
+      if (this.paginatedContent && Object.keys(this.paginatedContent[0][0]).length > 0) {
         this.selectSidebarItem(this.paginatedContent[0][0]);
       }
     } else {
@@ -63,6 +91,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   }
 
   ngOnInit(): void {
+    this.getDeviceTypes();
     this.content = this.listOptions.list;
     this.sortIndex = 0;
     this.sortOrder = true;
@@ -164,5 +193,162 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
       this.sortAlphabateically(this.content, Object.keys(this.content[0])[this.sortIndex]);
     }
 
+  }
+showFilter : boolean = false;
+showMap : boolean =false;
+  onMapClicked(){
+    this.showMap = !this.showMap;
+    console.log("showMap",this.showMap)
+    this.mapClicked.emit(this.showMap);
+  }
+
+  onFilterClicked(){
+     this.showFilter = !this.showFilter;
+     console.log("show filter",this.showFilter)
+    this.filterClicked.emit(this.showFilter);
+  }
+
+  afterSelectingDevice(event){
+  if(event.device !== 'Device Groups'){
+this.devices = [];
+  }else{
+    this.devices = [];
+  }
+    console.log("device selected",event.device);
+
+}
+afterSelectingDeviceType(event){
+  console.log("device type selected",event);
+  this.filterCriteria.location = {};
+  this.filterCriteria.deviceTypeId = "" + event.deviceTypeId;
+  this.searchDevices();
+}
+
+  locationQueryGen(loc){
+    let qeuryArr = []
+      if(loc.long != null){
+        qeuryArr.push(`\"long\":${loc.long}`)
+        }  
+    if(loc.lat != null){
+        qeuryArr.push(`\"lat\":${loc.lat}`)
+        }
+        if(loc.radius != null){
+        qeuryArr.push(`\"radius\":${loc.radius}`)
+        }
+        return `{\"location\":{${qeuryArr.join(',')}}}`
+        
+    }
+  searchDevices(){
+    var filter : any
+    let selectedFaultsStatus = `{\"fault_status\":\"${this.filterCriteria.selectedFaultsStatus}\"}`;
+    let selectedOperationalStatus = `{\"operational_status\":\"${this.filterCriteria.selectedOperationalStatus}\"}`;
+    let selectedConnectionStatus = `{\"connection_state\":\"${this.filterCriteria.selectedConnectionStatus}\"}`;
+    let deviceTypeId = `{\"device_type_id\":${parseInt(this.filterCriteria.deviceTypeId)}}`;
+    let queryArr = []
+
+  for (const property in this.filterCriteria) {
+    if(typeof(this.filterCriteria[property]) !== 'object' && this.filterCriteria[property] !== ''){
+      if(property === 'selectedFaultsStatus'){
+        queryArr.push(selectedFaultsStatus)
+      }
+       if(property === 'selectedOperationalStatus'){
+        queryArr.push(selectedOperationalStatus)
+      }
+       if(property === 'selectedConnectionStatus'){
+        queryArr.push(selectedConnectionStatus)
+      }
+       if(property === 'deviceTypeId'){
+        queryArr.push(deviceTypeId)
+      }
+    }
+    if(typeof(this.filterCriteria[property]) === 'object' && Object.keys(this.filterCriteria[property]).length){
+      queryArr.push(this.locationQueryGen(this.filterCriteria[property]))
+    }
+}
+
+if(queryArr.length){
+filter = {
+"filterCriteria": `{\"$and\":[${queryArr}]}`
+}
+      console.log("query array",filter);
+  this.deviceGroupControllerService.searchDevicesByFiterCriteriaUsingPOST(filter).subscribe((x:any)=>{
+  let devicesForfilter = x.map((y:any)=>{
+    return { ...y, isChecked : false}
+  });
+
+  this.devices = devicesForfilter;
+  this.updatedDevices.emit(this.devices)
+  //this.devicesForFilter = devicesForfilter;
+        //   this.devices  = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
+        // this.PAGES = this.devices.length;
+        // this.CURR_PAGE = 1;
+  //this.createCampaignData.devices = this.devices;
+    console.log("search devices",this.devices,this.listOptions.list );
+
+})
+
+}else{
+  this.devices = []
+}
+
+  }
+
+      resetFilter(){
+    this.filterCriteria.selectedConnectionStatus = "";
+    this.filterCriteria.selectedFaultsStatus = "";
+    this.filterCriteria.selectedOperationalStatus = "";
+    this.selectedConnectionStatus = undefined;
+    this.selectedFaultsStatus = undefined;
+    this.selectedOperationalStatus = undefined;
+    this.searchDevices();
+  }
+
+    clickedRadioButton(val,type){
+     if(type === 'selectedConnectionStatus' && val === this.filterCriteria.selectedConnectionStatus){
+        this.filterCriteria.selectedConnectionStatus = "";
+          this.selectedConnectionStatus = undefined;
+                  console.log("selectedConnectionStatus clicked",this.filterCriteria.selectedConnectionStatus)
+
+    }    
+    if(type === 'selectedFaultsStatus'  && val === this.filterCriteria.selectedFaultsStatus){
+                this.filterCriteria.selectedFaultsStatus = "";
+  this.selectedFaultsStatus =undefined;
+        console.log("selectedFaultsStatus clicked",this.filterCriteria.selectedFaultsStatus)
+
+    }
+    if(type === 'selectedOperationalStatus'  && val === this.filterCriteria.selectedOperationalStatus){
+                this.filterCriteria.selectedOperationalStatus = "";
+                this.selectedOperationalStatus = undefined;
+        console.log("selectedOperationalStatus clicked",this.filterCriteria.selectedOperationalStatus)
+
+    }
+        this.searchDevices();
+
+  }
+
+  changeRadioButton(val,type){
+    if(type === 'selectedConnectionStatus'){
+        console.log("selectedConnectionStatus changed",val)
+        this.filterCriteria.selectedConnectionStatus = val;      
+    }    
+    if(type === 'selectedFaultsStatus'){
+        console.log("selectedFaultsStatus changed",val)
+                this.filterCriteria.selectedFaultsStatus = val;
+
+    }
+    if(type === 'selectedOperationalStatus'){
+        console.log("selectedOperationalStatus changed",val)
+                this.filterCriteria.selectedOperationalStatus = val;
+
+    }
+        this.searchDevices();
+
+  }
+    getDeviceTypes(){
+    this.deviceTypeControllerService.getDeviceTypesUsingGET(1,100).subscribe((x:any)=>{
+      this.deviceTypes = x.content;
+            console.log("deviceTypes",this.deviceTypes);
+
+    })
   }
 }

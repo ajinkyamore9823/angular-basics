@@ -1,48 +1,153 @@
 <div class="listing-sidebar-wrapper">
-  <searchbar [content]="listOptions.list" [searchLabels]="listOptions.sortKeys" [(searchModel)]="searchModel"
-    (afterSearch)="afterSearch($event)" style="display: inline-block;padding: 5%;padding-bottom: 30px;width: 100%;">
-  </searchbar>
+  <div *ngIf="!forDeviceMonitoring">
+    <searchbar [content]="listOptions.list" [searchLabels]="listOptions.sortKeys" [(searchModel)]="searchModel"
+      (afterSearch)="afterSearch($event)" style="display: inline-block;padding: 5%;padding-bottom: 30px;width: 100%;">
+    </searchbar>
+  </div>
+  <div *ngIf="forDeviceMonitoring">
+    <searchbar [content]="listOptions.list" [searchLabels]="listOptions.sortKeys" [(searchModel)]="searchModel"
+      (afterSearch)="afterSearch($event)"
+      style="padding:0.6em !important;display: inline-block;padding: 5%;padding-bottom: 30px;width: 65%;">
+    </searchbar>
+    <button [ngClass]="showFilter ? 'active-filter-btn' : ''"
+      style="min-width: 40px !important;padding:0px;border: 1px solid #7B7B7B;" (click)="onFilterClicked()"
+      class="sort-button mx-1" mat-button>
+      <img *ngIf="!showFilter" style="height: 20px;" src="assets/img/sort-icon.png">
+      <img style="height: 38px;" *ngIf="showFilter" src="assets/img/filter-icon.svg">
 
-  <div class="sort-wrapper">
-    <div class="sort-key" *ngFor="let key of listOptions.sortLabels;let i=index;" (click)='sort(i)'>
-      <div>{{ key }} </div>
-      <div *ngIf="sortIndex == i"
-        style="display: flex; align-items: center; justify-content: center; margin-left: 5px;">
-        <mat-icon *ngIf="!sortOrder" style="font-size: 14px;height: auto;width: auto;">south</mat-icon>
-        <mat-icon *ngIf="sortOrder" style="font-size: 14px;height: auto;width: auto;">north</mat-icon>
-      </div>
-    </div>
+    </button>
+    <button [ngClass]="showMap ? 'active-map-btn' : ''"
+      style="min-width: 40px !important;padding:0px;border: 1px solid #7B7B7B;" (click)="onMapClicked()"
+      class="sort-button mx-1" mat-button>
+      <img *ngIf="!showMap" style="height: 20px;" src="assets/img/map_inactive.svg">
+      <img *ngIf="showMap" style="height: 20px;" src="assets/img/globe.svg"></button>
   </div>
 
-  <div class="list-wrapper">
-    <div *ngIf="!forDeviceMonitoring">
-      <div class="list-item" style="cursor: pointer;" (click)="selectSidebarItem(item)"
-        *ngFor="let item of paginatedContent[CURR_PAGE - 1] || content"
-        [ngClass]="selectedItem === item ? 'onclick-active' : 'item-item'">
-
-        <span>
-          <ng-container *ngIf="item.imageUrl">
-            <div *ngIf="item.imageUrl.length===2" class="user-fab fab-sm">{{ item.imageUrl }}</div>
-            <img *ngIf="item.imageUrl.length > 2" [src]="item.imageUrl" class="user-fab fab-sm">
-          </ng-container>
-          <span style="word-break: break-all;" [ngClass]="selectedItem === item ? 'active-txt' : 'other-txt'"
-            title="{{ item[listOptions.sortKeys[0]] }}">{{ item[listOptions.sortKeys[0]] | truncate:[14] }}</span>
-        </span>
-        <span *ngIf="item[listOptions.sortKeys[1]]" style="font-size: 14px;"
-          title="{{ item[listOptions.sortKeys[0]] }}">{{ item[listOptions.sortKeys[1]] | truncate:[14] }}</span>
-        <span *ngIf="item.showPending" style="display: flex; align-items: center; justify-content: center; height: 14px;width: 44px; position: absolute;bottom: 0;right: 0; color: #FFFFFF;border-radius: 8px 0 8px 0;
-      background-color: #E76C6C;font-family: Roboto;font-size: 8px;letter-spacing: 0;line-height: 9px;">Pending</span>
-
+  <div class="filter" *ngIf="showFilter">
+    <div style="background-color: #24354A;">
+      <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+        <div style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+          View Devices</div>
+        <app-dropdown style="display: block; width: 100%;" [options]="deviceOptions" [key]="'device'"
+          (afterSelected)="afterSelectingDevice($event)">
+        </app-dropdown>
       </div>
-    </div>
-    <div *ngIf="forDeviceMonitoring">
-      <!-- <mat-card style="padding:0px;background-color:#293746;border-radius: 8px;">
-        <div style="margin-left: 1.5em; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px;">
+      <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+        <div style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+          Device Types</div>
+        <app-dropdown style="display: block; width: 100%;" [options]="deviceTypes" [key]="'deviceType'"
+          (afterSelected)="afterSelectingDeviceType($event)">
+        </app-dropdown>
+      </div>
+      <div>
+        <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+          <div style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+            Connection Status</div>
+          <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
+            Filter the Device List based on the Connection Status of the device
+          </p>
 
-          <span>{{ "NA"}}</span>
+          <div *ngFor="let one of ['Connected', 'Offline']" class="radio">
+            <div>
+              <input [(ngModel)]="selectedConnectionStatus"
+                (click)="clickedRadioButton(selectedConnectionStatus,'selectedConnectionStatus')"
+                (change)="changeRadioButton(selectedConnectionStatus,'selectedConnectionStatus')" [value]="one"
+                type="radio" name="flexRadioDefault" [id]="one" class="radio__input">
+              <label [for]="one" class="radio__label">{{one}}</label>
+            </div>
+            <br>
+          </div>
 
         </div>
+        <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+          <div style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+            Faults Status</div>
+          <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
+            Filter the Device List based on the Connection Status of the device
+          </p>
+          <div *ngFor="let one of ['None', 'Degraded', 'Out of Service']" class="radio">
+            <div>
+              <input class="radio__input" (click)="clickedRadioButton(selectedFaultsStatus,'selectedFaultsStatus')"
+                (change)="changeRadioButton(selectedFaultsStatus,'selectedFaultsStatus')"
+                [(ngModel)]="selectedFaultsStatus" [value]="one" type="radio" name="flexRadioDefault2" [id]="one">
+              <label class="radio__label" [for]="one">
+                {{one}}
+              </label>
+            </div>
+            <br>
+          </div>
 
+
+        </div>
+        <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+          <div style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+            Operational Status</div>
+          <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
+            Filter the Device List based on the Connection Status of the device
+          </p>
+
+          <div *ngFor="let one of ['In Operation', 'Not in operation']" class="radio">
+            <div>
+              <input class="radio__input"
+                (click)="clickedRadioButton(selectedOperationalStatus,'selectedOperationalStatus')"
+                (change)="changeRadioButton(selectedOperationalStatus,'selectedOperationalStatus')"
+                [(ngModel)]="selectedOperationalStatus" [value]="one" type="radio" name="flexRadioDefault3" [id]="one">
+              <label class="radio__label" [for]="one">
+                {{one}}
+              </label>
+            </div>
+            <br>
+          </div>
+
+        </div>
+        <div style="background-color: #24354A;float: right;" class="p-3">
+          <app-button (click)="resetFilter()">RESET</app-button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="listing" *ngIf="!showFilter">
+    <div class="sort-wrapper">
+      <div class="sort-key" *ngFor="let key of listOptions.sortLabels;let i=index;" (click)='sort(i)'>
+        <div>{{ key }} </div>
+        <div *ngIf="sortIndex == i"
+          style="display: flex; align-items: center; justify-content: center; margin-left: 5px;">
+          <mat-icon *ngIf="!sortOrder" style="font-size: 14px;height: auto;width: auto;">south</mat-icon>
+          <mat-icon *ngIf="sortOrder" style="font-size: 14px;height: auto;width: auto;">north</mat-icon>
+        </div>
+      </div>
+    </div>
+
+    <div class="list-wrapper">
+      <div *ngIf="!forDeviceMonitoring">
+        <div class="list-item" style="cursor: pointer;" (click)="selectSidebarItem(item)"
+          *ngFor="let item of paginatedContent[CURR_PAGE - 1] || content"
+          [ngClass]="selectedItem === item ? 'onclick-active' : 'item-item'">
+
+          <span>
+            <ng-container *ngIf="item.imageUrl">
+              <div *ngIf="item.imageUrl.length===2" class="user-fab fab-sm">{{ item.imageUrl }}</div>
+              <img *ngIf="item.imageUrl.length > 2" [src]="item.imageUrl" class="user-fab fab-sm">
+            </ng-container>
+            <span style="word-break: break-all;" [ngClass]="selectedItem === item ? 'active-txt' : 'other-txt'"
+              title="{{ item[listOptions.sortKeys[0]] }}">{{ item[listOptions.sortKeys[0]] | truncate:[14] }}</span>
+          </span>
+          <span *ngIf="item[listOptions.sortKeys[1]]" style="font-size: 14px;"
+            title="{{ item[listOptions.sortKeys[0]] }}">{{ item[listOptions.sortKeys[1]] | truncate:[14] }}</span>
+          <span *ngIf="item.showPending" style="display: flex; align-items: center; justify-content: center; height: 14px;width: 44px; position: absolute;bottom: 0;right: 0; color: #FFFFFF;border-radius: 8px 0 8px 0;
+      background-color: #E76C6C;font-family: Roboto;font-size: 8px;letter-spacing: 0;line-height: 9px;">Pending</span>
+
+        </div>
+      </div>
+      <div *ngIf="forDeviceMonitoring">
+        <!-- <mat-card style="padding:0px;background-color:#293746;border-radius: 8px;">
+        <div style="margin-left: 1.5em; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px;">
+  
+          <span>{{ "NA"}}</span>
+  
+        </div>
+  
         <mat-divider style="color: #7B7B7B;
     border-top-width: 0.5px;"></mat-divider>
         <div class="row">
@@ -63,54 +168,56 @@
               <br> <span style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
                 {{ "NA"}}</span>
             </span>
-
+  
           </div>
-
+  
         </div>
-
-
+  
+  
       </mat-card> -->
 
-      <div style="cursor: pointer;" (click)="selectSidebarItem(item)"
-        *ngFor="let item of paginatedContent[CURR_PAGE - 1] || content">
+        <div style="cursor: pointer;" (click)="selectSidebarItem(item)"
+          *ngFor="let item of paginatedContent[CURR_PAGE - 1] || content">
 
-        <div
-          [ngClass]="selectedItem === item ? 'active-monitor-card' : item.connectionState === 'Disconnected'? 'disconnected-monitor-card':'monitor-card'"
-          style="
+          <div
+            [ngClass]="selectedItem === item ? 'active-monitor-card' : item.connectionState === 'Disconnected'? 'disconnected-monitor-card':'monitor-card'"
+            style="
               border-radius: 8px;" class="card bg-primary text-white h-100 mb-3">
-          <div class="card-header" style=" font-family: 'Roboto'; font-size: 14px; letter-spacing: 0;">{{
-            (item[listOptions.sortKeys[0]] | truncate:[14]) || "NA" }}</div>
-          <div style="padding: 5px !important;" class="card-header"
-            [ngClass]="item.operationalStatus === 'In Operation' && (item.faultStatus === 'No Fault' ||item.faultStatus === 'None')  ? 'status1' : item.operationalStatus === 'Not in Operation' && (item.faultStatus === 'No Fault' || item.faultStatus === 'None') ? 'status2-lower' : (item.operationalStatus === 'In Operation' || item.operationalStatus === 'Not in Operation') && item.faultStatus === 'Degraded' ? 'status3-lower' :   (item.operationalStatus === 'Not in Operation' || item.operationalStatus === 'In Operation') && item.faultStatus === 'Out of Service' ? 'status4' : ''">
-            <div id="content">
-              <div id="left" style="padding-left: 1em;">
-                <div
-                  style="font-family: 'Roboto'; font-size: 10px; letter-spacing: 0;line-height: 25px;font-weight: lighter;">
-                  Operational
-                  Status</div>
-                <div style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0;">{{item.operationalStatus}}
+            <div class="card-header" style=" font-family: 'Roboto'; font-size: 14px; letter-spacing: 0;">{{
+              (item[listOptions.sortKeys[0]] | truncate:[14]) || "NA" }}</div>
+            <div style="padding: 5px !important;" class="card-header"
+              [ngClass]="item.operationalStatus === 'In Operation' && (item.faultStatus === 'No Fault' ||item.faultStatus === 'None')  ? 'status1' : item.operationalStatus === 'Not in Operation' && (item.faultStatus === 'No Fault' || item.faultStatus === 'None') ? 'status2-lower' : (item.operationalStatus === 'In Operation' || item.operationalStatus === 'Not in Operation') && item.faultStatus === 'Degraded' ? 'status3-lower' :   (item.operationalStatus === 'Not in Operation' || item.operationalStatus === 'In Operation') && item.faultStatus === 'Out of Service' ? 'status4' : ''">
+              <div id="content">
+                <div id="left" style="padding-left: 1em;">
+                  <div
+                    style="font-family: 'Roboto'; font-size: 10px; letter-spacing: 0;line-height: 25px;font-weight: lighter;">
+                    Operational
+                    Status</div>
+                  <div style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0;">{{item.operationalStatus}}
+                  </div>
                 </div>
-              </div>
 
-              <div id="right">
-                <div
-                  style="font-family: 'Roboto'; font-size: 10px; letter-spacing: 0;line-height: 25px;font-weight: lighter;">
-                  Faults Status
+                <div id="right">
+                  <div
+                    style="font-family: 'Roboto'; font-size: 10px; letter-spacing: 0;line-height: 25px;font-weight: lighter;">
+                    Faults Status
+                  </div>
+                  <div style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0;">{{item.faultStatus}}</div>
                 </div>
-                <div style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0;">{{item.faultStatus}}</div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <div *ngIf="content?.length === 0">
-      No Entries Found with Text <br /> <b>{{ searchModel }}</b>
+      <div *ngIf="content?.length === 0">
+        No Entries Found with Text <br /> <b>{{ searchModel }}</b>
+      </div>
+    </div>
+    <div class="px-4 py-2" style="background: #293746;" *ngIf="listOptions.paginationEnabled">
+      <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
+      </pagination>
     </div>
   </div>
-  <div class="px-4 py-2" style="background: #293746;" *ngIf="listOptions.paginationEnabled">
-    <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
-    </pagination>
-  </div>
+
 </div>
