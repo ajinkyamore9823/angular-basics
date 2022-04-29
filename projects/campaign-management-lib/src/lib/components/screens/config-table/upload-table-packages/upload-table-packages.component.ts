@@ -227,7 +227,9 @@ export class UploadTablePackagesComponent implements OnInit {
           activationDate: this.uploadInfo.activationDate, // from form
           title: this.uploadInfo.title, // from form
           description: this.uploadInfo.description, // from form
-          customerId: this.uploadInfo.customerId
+          customerId: this.uploadInfo.customerId,
+          filename: this.uploadInfo.fileName.trim()+".zip",
+          initialConfig: false
         };
 
         console.log(data)
@@ -302,7 +304,7 @@ let desc = "It was not possible to upload this file at moment please try again l
       .subscribe((data: any) => {
         this.uploadInfo.packageDataId = data.packageDataId
 
-        if ((!data.packageDataId || !data.packageVersionId)) {
+        if ((!data.packageDataId && !data.packageVersionId)) {
           this.createPackage();
         } else {
           if (data.packageDataId)
@@ -318,7 +320,9 @@ let desc = "It was not possible to upload this file at moment please try again l
   createPackage() {
     const createPackagePayload = {
         contentType: this.uploadInfo.contentType,
-        metadata: this.uploadInfo.metaData,
+        metadata: {
+          "hardwareType": this.uploadInfo.deviceType
+          },
         target: "DEVICE",
         targetType: this.uploadInfo.metaData["hardwareType"]? this.uploadInfo.metaData["hardwareType"] :this.uploadInfo.deviceType,
         title: this.uploadInfo.title,

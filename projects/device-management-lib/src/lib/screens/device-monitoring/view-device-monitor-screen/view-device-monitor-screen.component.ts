@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { DeviceControllerService, DeviceGroupControllerService, DeviceResourceService, FilterCriteriaReqDTO, ManifestContentDTO, ManifestVersionResourceService, TblActionStatusHistoryResourceService } from 'api-lib';
+import { DeviceControllerService, DeviceGroupControllerService, DeviceResourceService, FilterCriteriaReqDTO, ManifestContentDTO, ManifestVersionResourceService, TblActionStatusHistoryResourceService, PackageVersionResourceService } from 'api-lib';
 import { IntercomService, PaginationComponent } from 'common-lib';
 import * as JSONEditor from 'jsoneditor';
 import { SelectCommandPopupComponent } from '../../../components/select-command-popup/select-command-popup.component';
@@ -29,6 +29,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     private updatemgmtService: UpdateResourceService,
     private deviceResourceService: DeviceResourceService,
     private deviceGroupControllerService: DeviceGroupControllerService,
+    private packageVersionResourceService: PackageVersionResourceService
   ) {
 
   }
@@ -495,12 +496,30 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   softwareRowClicked(row) {
     const rowData = row.element.data[row.index];
     console.log(rowData);
-    this.manifestResourceService.getAllContentVersionByManifestVersionIdUsingGET(rowData.packageVersionId).subscribe(data => {
-      const dataContent = data.content.map(d => { return { "COMPONENT FILE NAME": d.fileName, "VERSION NUMBER": d.version, } })
-      this.softwareManifestDataSource.data[row.index] = { ...this.softwareManifestDataSource.data[row.index], children: dataContent };
-      this.softwareManifestDataSource.data = [...this.softwareManifestDataSource.data]; // did intentonally to update the view
-      console.log("Changed: ", this.softwareManifestDataSource.data);
-    })
+    //filter_criteria: JSON.stringify({$and:[{content_type:"SOFTWARE"},{title:"TestSWPackageCE"},{version:"3.13.22-b41_master_ny"}]})
+    let filterCriteria = {
+      filter_criteria: JSON.stringify({$and:[{content_type:"SOFTWARE"},{title:rowData.title},{version:rowData.version}]})      
+    }
+    this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST(filterCriteria as any).subscribe(packageVersionData =>{
+      if(packageVersionData.content.length>0){
+        this.manifestResourceService.getAllContentVersionByManifestVersionIdUsingGET(packageVersionData.content[0].packageVersionId).subscribe(data => {
+          let dataContent = []
+          if(data.content.length === 0){
+             dataContent = [{ "COMPONENT FILE NAME": "DATA UNAVAILABLE", "VERSION NUMBER": "DATA UNAVAILABLE" }]
+          }else{
+            dataContent = data.content.map(d => { return { "COMPONENT FILE NAME": d.fileName, "VERSION NUMBER": d.version, } })
+          }          
+          this.softwareManifestDataSource.data[row.index] = { ...this.softwareManifestDataSource.data[row.index], children: dataContent };
+          this.softwareManifestDataSource.data = [...this.softwareManifestDataSource.data]; // did intentonally to update the view
+          console.log("Changed: ", this.softwareManifestDataSource.data);
+        })
+      }else{
+        const dataContent = [{ "COMPONENT FILE NAME": "DATA UNAVAILABLE", "VERSION NUMBER": "DATA UNAVAILABLE" }]
+        this.softwareManifestDataSource.data[row.index] = { ...this.softwareManifestDataSource.data[row.index], children: dataContent };
+        this.softwareManifestDataSource.data = [...this.softwareManifestDataSource.data];
+      }      
+    });
+    
   }
 
   selectKeyStatusTab(text: string) {

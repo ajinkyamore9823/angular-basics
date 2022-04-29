@@ -104,7 +104,8 @@ export class SharedTableComponent implements OnInit, OnChanges {
 
   ngOnInit(): void {
     this.newSWPkgForm = new FormGroup({
-      swName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([-._a-zA-Z0-9]+[a-zA-Z])?$/)),Validators.maxLength(250), Validators.minLength(3)]),
+      //Validators.pattern(new RegExp(/^(?=[a-zA-Z])([-._a-zA-Z0-9]+[a-zA-Z])?$/))
+      swName: new FormControl(null, [Validators.required,Validators.maxLength(250), Validators.minLength(3)]),
       description: new FormControl(null, [Validators.required, Validators.maxLength(500), Validators.minLength(3)]),
     });
     this.newSWPkgForm.markAllAsTouched();

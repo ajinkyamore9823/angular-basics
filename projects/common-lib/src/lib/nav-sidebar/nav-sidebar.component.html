@@ -2,13 +2,13 @@
 
   <div *ngFor="let item of navItems" class="nav-sidebar-icon-wrapper" [class.active]="mode == item.mode"
     [routerLink]="item.children ? [] : [item.link]" #tooltip="matTooltip" matTooltip="{{ item.tooltip }}"
-    matTooltipPosition="right" matTooltipHideDelay="100" (click)="item.showMenu = !item.showMenu">
+    matTooltipPosition="right" matTooltipHideDelay="100" >
 
     <div #menu
       style="position: absolute;width: max-content; left: 100px; background-color: #16191C;border: 0.5px solid #FFAD09;border-radius: 8px;z-index: 1000000;text-align: left;"
       [ngStyle]="{'visibility': item.children && item.showMenu ? 'visible' : 'hidden', 'z-index': item.children && item.showMenu ? 1000000: 0}">
-      <div *ngFor="let item of item.children" [routerLink]="[item.link]">
-        <div class="f-18-F p-2 px-4" style="border-bottom: 0.5px solid #7B7B7B;">{{ item.name }}</div>
+      <div *ngFor="let item of item.children" >
+        <div class="f-18-F p-2 px-4" style="border-bottom: 0.5px solid #7B7B7B;" [routerLink]="[item.link]">{{ item.name }}</div>
       </div>
     </div>
 
