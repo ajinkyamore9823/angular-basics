@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { DeviceControllerService, DeviceGroupControllerService, DeviceResourceService, FilterCriteriaReqDTO, ManifestContentDTO, ManifestVersionResourceService, TblActionStatusHistoryResourceService, PackageVersionResourceService } from 'api-lib';
+import { DeviceControllerService, DeviceGroupControllerService, DeviceResourceService, FilterCriteriaReqDTO, ManifestContentDTO, ManifestVersionResourceService, TblActionStatusHistoryResourceService, PackageVersionResourceService, ContentDataMappingResourceService } from 'api-lib';
 import { IntercomService, PaginationComponent } from 'common-lib';
 import * as JSONEditor from 'jsoneditor';
 import { SelectCommandPopupComponent } from '../../../components/select-command-popup/select-command-popup.component';
@@ -29,7 +29,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     private updatemgmtService: UpdateResourceService,
     private deviceResourceService: DeviceResourceService,
     private deviceGroupControllerService: DeviceGroupControllerService,
-    private packageVersionResourceService: PackageVersionResourceService
+    private packageVersionResourceService: PackageVersionResourceService,
+    private contentDataMappingResourceService:  ContentDataMappingResourceService
   ) {
 
   }
@@ -47,6 +48,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   rows = [];
   lng: any = [];
   lat: any = [];
+
+  currentActiveTabIndex: number = 0;
 
   listOptions = {
     sortKeys: ['title'],
@@ -252,7 +255,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
           }        
         });
       } else {
-        this.deviceController.getDeviceListUsingGET(0, 1000).subscribe((resp: any) => {
+        this.deviceController.getDeviceListUsingGET(0, 5000).subscribe((resp: any) => {
           console.log('get all devices response', resp);
           this.devices = resp;
           this.deviceMonitoringListData = PaginationComponent.processPages(resp, this.PAGES, this.PER_PAGE);
@@ -387,6 +390,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       this.showDeviceGroupsList = false;
       this.commandSelected = true;  
       this.showDefaultView = false;
+      this.currentActiveTabIndex = 0;
     }
     if (item && item.eventname === 'EventHistory') {
       this.activeStatusSlide = 'Event History';
@@ -394,6 +398,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       this.showDeviceGroupsList = false;
       this.commandSelected = true;  
       this.showDefaultView = false;
+      this.currentActiveTabIndex = 1;
+      setTimeout(() => {        
+        this.selectedTab("Event History");
+      }, 200);
+      
     }
     if (item && item.eventname === 'SoftwareUpdateHistory') {
       this.activeStatusSlide = 'Software Update History';
@@ -402,6 +411,10 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       this.showDeviceGroupsList = false;
       this.showDefaultView = false;
       this.commandSelected = true;  
+      this.currentActiveTabIndex = 2;
+      setTimeout(() => {        
+        this.selectedTab("Software Update History");
+      }, 200);
     }
     if (item && item.eventname === 'ConfigurationTableUpdateHistory') {
       this.activeStatusSlide = 'Configuration Table Update History';
@@ -409,6 +422,10 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       this.showDeviceGroupsList = false;
       this.commandSelected = true;  
       this.showDefaultView = false;
+      this.currentActiveTabIndex = 3;
+      setTimeout(() => {        
+        this.selectedTab("Configuration Table Update History");
+      }, 200);
     }
   }
   
@@ -502,7 +519,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     }
     this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST(filterCriteria as any).subscribe(packageVersionData =>{
       if(packageVersionData.content.length>0){
-        this.manifestResourceService.getAllContentVersionByManifestVersionIdUsingGET(packageVersionData.content[0].packageVersionId).subscribe(data => {
+        this.contentDataMappingResourceService.getAllContentVersionByPackageVersionIdUsingGET(packageVersionData.content[0].packageVersionId).subscribe(data => {
           let dataContent = []
           if(data.content.length === 0){
              dataContent = [{ "COMPONENT FILE NAME": "DATA UNAVAILABLE", "VERSION NUMBER": "DATA UNAVAILABLE" }]
@@ -694,6 +711,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   selectedTab(tab: string) {
     this.activeStatusSlide = tab;
     if (tab === this.statusTabs[2]) {
+      this.currentActiveTabIndex = 2;
       this.updatemgmtService.getAllCampaignUsingGET(this.selectedDevice.deviceId).subscribe(
         (data) => {
           const da = data.content.map(d => {
@@ -708,6 +726,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
               data
             };
           });
+          this.currentActiveTabIndex = 2;
           this.dataSoftwareContent = da;
           this.dataSoftwareSource = da;
           this.PER_PAGE = data.size;
@@ -723,6 +742,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     if (tab === this.statusTabs[3]) {
       this.dataSoftwareContent = [];
       this.dataSource = [];
+      this.currentActiveTabIndex = 3;
     }
   }
 

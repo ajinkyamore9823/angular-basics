@@ -41,7 +41,7 @@ export class DeviceMonEventHistComponent implements OnInit {
     // this.httpClient.post(EVENT_HIST_URL, { deviceId: this.selectedDevice.serialNo }).subscribe(
     this.deviceResourcesService.getDeviceEventsUsingPOST(this.selectedDevice.serialNo).subscribe(
       (data: any) => {
-        this.content = data.value;
+        this.content = data;
         console.log('Content received for events', this.content);
         this.dataSource = new MatTableDataSource<any>(this.content);
       },

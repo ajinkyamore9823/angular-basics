@@ -85,7 +85,7 @@
             <div class="p-3" style="border-bottom: 2px solid #15191C !important;">
               <div style="display: flex;flex-direction: row;align-items: center;justify-content: center;">
                 <div class="row-vc">
-                  <app-scrollabel-tabs [tabs]="statusTabs" (emitSelectedTab)="selectedTab($event)" [showBtn]="false"
+                  <app-scrollabel-tabs [tabs]="statusTabs" [activeTabIndex]="currentActiveTabIndex" (emitSelectedTab)="selectedTab($event)" [showBtn]="false"
                     [scrollable]='false'></app-scrollabel-tabs>
                   <div class="mx-3">
                     <button style="min-width: 40px !important;padding:0px;border: 1px solid #7B7B7B;"

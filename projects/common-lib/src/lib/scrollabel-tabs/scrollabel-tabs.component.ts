@@ -15,10 +15,12 @@ export class ScrollabelTabsComponent implements OnInit {
   @Input() showBtn = true;
   @Input() scrollable = true;
   @Output() emitSelectedTab = new EventEmitter();
+  @Input() activeTabIndex = 0;
   constructor() { }
 
   ngOnInit() {
     this.emitSelectedTab.emit(this.tabs[0]);
+    this.selectedIndex = this.activeTabIndex;
     this.abc = `translateX(0px)`;
   }
 
