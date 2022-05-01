@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { DeviceGroupControllerService,DeviceTypeControllerService } from 'api-lib';
+import { TOASTER_TYPES } from '../kpit-component/models/all.enum';
 import { PaginationComponent } from '../pagination/pagination.component';
 import { IntercomService } from '../services/intercom.service';
 
@@ -266,7 +267,7 @@ afterSelectingDeviceType(event){
     }
 }
 
-if(queryArr.length){
+if(queryArr.length && this.filterCriteria.deviceTypeId != ""){
 filter = {
 "filterCriteria": `{\"$and\":[${queryArr}]}`
 }
@@ -288,6 +289,8 @@ filter = {
 })
 
 }else{
+    this.intercom.showToaster('Please select Device Type', `Please select Device Type for filtering`, TOASTER_TYPES.ERROR);
+
   this.devices = []
 }
 

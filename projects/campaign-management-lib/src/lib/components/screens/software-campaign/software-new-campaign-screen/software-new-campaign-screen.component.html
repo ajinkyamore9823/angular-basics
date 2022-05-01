@@ -135,7 +135,7 @@
                                                     Faults Status</div>
                                                 <p
                                                     style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
-                                                    Filter the Device List based on the Connection Status of the device
+                                                    Filter the Device List based on the Faults Status of the device
                                                 </p>
                                                 <div *ngFor="let one of ['None', 'Degraded', 'Out of Service']"
                                                     class="radio">
@@ -170,7 +170,7 @@
                                                     Operational Status</div>
                                                 <p
                                                     style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
-                                                    Filter the Device List based on the Connection Status of the device
+                                                    Filter the Device List based on the Operational Status of the device
                                                 </p>
 
                                                 <div *ngFor="let one of ['In Operation', 'Not in operation']"
@@ -272,7 +272,7 @@
                                                 </div>
 
                                                 <mat-divider></mat-divider>
-                                                <div [ngClass]="one.operationalStatus === 'In Operation' && one.faultStatus === 'None' ? 'status1' : one.operationalStatus === 'Not in Operation' && one.faultStatus === 'None' ? 'status2-lower' : (one.operationalStatus === 'In Operation' || one.operationalStatus === 'Not in Operation') && one.faultStatus === 'Degraded' ? 'status3-lower' :   (one.operationalStatus === 'Not in Operation' || one.operationalStatus === 'In Operation') && one.faultStatus === 'Out of Service' ? 'status4' : ''"
+                                                <div [ngClass]="one.operationalStatus === 'In Operation' && (one.faultStatus === 'No Fault' || one.faultStatus === 'None') ? 'status1' : one.operationalStatus === 'Not in Operation' && (one.faultStatus === 'No Fault' || one.faultStatus === 'None') ? 'status2-lower' : (one.operationalStatus === 'In Operation' || one.operationalStatus === 'Not in Operation') && one.faultStatus === 'Degraded' ? 'status3-lower' :   (one.operationalStatus === 'Not in Operation' || one.operationalStatus === 'In Operation') && one.faultStatus === 'Out of Service' ? 'status4' : ''"
                                                     style="padding-left: 10px;display: flex;align-items: center;text-align: start;border-bottom-left-radius: 8px;">
                                                     <div style="flex: 1;margin-left: 1em;">
                                                         <div
@@ -285,7 +285,7 @@
                                                     <div style="flex: 1;">
                                                         <div
                                                             style=" font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 30px;">
-                                                            Faults
+                                                            Fault
                                                             Status</div>
                                                         <div
                                                             style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">

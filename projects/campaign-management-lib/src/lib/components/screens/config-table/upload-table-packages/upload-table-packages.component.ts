@@ -332,6 +332,22 @@ let desc = "It was not possible to upload this file at moment please try again l
     this.packageDataResourceService.createPackageDataNewUsingPOST(createPackagePayload as any).subscribe((data: any) => {
       this.uploadInfo.packageDataId = data.packageDataId
       this.uploadSoftwareFile();
+    },(err)=>{
+      if(err){
+         let title = "Failed to upload file";
+let desc = "It was not possible to upload this file at moment please try again later.";
+          if(err.status === 403){
+  title = "Access Denied"
+  desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
+}
+          const failPopup = this.dialog.open(PopupComponent, {
+            data: {
+              title: title,
+              description: desc,
+              type : "ERROR"
+            }
+          });
+      }
     });
   }
 

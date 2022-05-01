@@ -130,19 +130,19 @@ export class NavSidebarComponent implements OnInit {
 
   ngOnInit(): void {
     document.addEventListener('click', (e) => {
-      e.stopPropagation();
-      console.log('event menu,nav ', e, this.menuElement, this.navElement);
+      // e.stopPropagation();
+     // console.log('event menu,nav ', e, this.menuElement, this.navElement);
       if (this.menuElement && this.menuElement.nativeElement.contains(e.target)) {
         this.navItems.forEach(e=>e.showMenu = false);
-        console.log('event target matched', e);
+        //console.log('event target matched', e);
       } else {
-        console.log('event target not matched');
+        //console.log('event target not matched');
         if (this.navElement && !this.navElement.nativeElement.contains(e.target)) {
           // this.showMenu = false;
-          console.log('nav element but target not matched true');
+          //console.log('nav element but target not matched true');
           this.navItems.forEach(e=>e.showMenu = false);
         } else {
-          console.log('nav element but target matched', e.target);
+        //  console.log('nav element but target matched', e.target);
           if (document.querySelector('#campaign-mgmt').contains(e.target as any)) {
             this.navItems[3].showMenu = false;
             this.navItems[4].showMenu = false;
