@@ -817,7 +817,7 @@ if(this.selectedDevices.length){
     }
 }
 
-if(queryArr.length){
+if(queryArr.length && this.filterCriteriaForDevices.deviceTypeId != ""){
 filter = {
 "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomer.customerId}},${queryArr}]}`
 }
@@ -849,6 +849,7 @@ setTimeout(() => {
 }, 500);
 }
 }else{
+  this.intercom.showToaster('Please select Device Type', `Please select Device Type for filtering`, TOASTER_TYPES.ERROR);
   this.devices = []
 }
 
