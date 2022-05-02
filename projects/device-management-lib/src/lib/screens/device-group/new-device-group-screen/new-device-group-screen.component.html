@@ -20,7 +20,9 @@
                   class="form-control" type="text" autocomplete="off">
                 &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                   *ngIf="errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceTypeName')).hasError">
-                  {{ errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceTypeName')).getErrorMsg }}
+                  {{ errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceTypeName')).getErrorMsg ===
+                  'Cannot be left blank' ? 'Please enter device group name' :
+                  errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceTypeName')).getErrorMsg }}
                 </small>
 
               </div>
@@ -35,14 +37,16 @@
               <div class="w-100">
                 <label for="email">Device Group Description:</label>
                 <div class="textarea-wrapper">
-                  <textarea style="height: 81px;" [(ngModel)]="value" (ngModelChange)="valueChange(value)"
-                    maxlength="250" formControlName="deviceGroupDescription" id="deviceGroupDescription"
-                    class="form-control" cols="30" rows="4"></textarea>
-                  <span class="remaning">/{{remainingText}}ch</span>
+                  <input [(ngModel)]="value" placeholder="Enter Device Group Description"
+                    (ngModelChange)="valueChange(value)" formControlName="deviceGroupDescription"
+                    id="deviceGroupDescription" class="form-control" autocomplete="off" type="text">
+                  <!-- <span class="remaning">/{{remainingText}}ch</span> -->
                 </div>
                 &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                   *ngIf="errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceGroupDescription')).hasError">
                   {{ errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceGroupDescription')).getErrorMsg
+                  === 'Cannot be left blank' ? "Please enter device group description" :
+                  errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceGroupDescription')).getErrorMsg
                   }}
                 </small>
               </div>

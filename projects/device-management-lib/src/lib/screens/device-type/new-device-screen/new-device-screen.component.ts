@@ -46,13 +46,14 @@ export class NewDeviceScreenComponent implements OnInit {
     }
 
 
-    this.intercom.showToaster('Please wait', `Creating new device type !`, TOASTER_TYPES.LOADING, 30);
     if (this.getformControls()) {
       const newDeviceType = {
         deviceType: this.getformControls().deviceType.value,
         deviceTypeName: this.getformControls().deviceTypeName.value
       };
       this.deviceTypeController.createDeviceTypeUsingPOST(newDeviceType).subscribe((resp) => {
+            this.intercom.showToaster('Please wait', `Creating new device type !`, TOASTER_TYPES.LOADING, 30);
+
         const createdDeviceType = {
           deviceType: resp.deviceType,
           deviceTypeId: resp.deviceTypeId,
@@ -63,14 +64,15 @@ export class NewDeviceScreenComponent implements OnInit {
         this.intercom.publish('selectedDevice', createdDeviceType);
         this.router.navigateByUrl('/screens/device-mgmt/device-type/' + resp.deviceTypeId);
       }, (err) => {
+        console.log("err creating device type",err)
             let title = "Failed to create device type";
-let desc = `Device type creation failed`;
+let desc = err?.error?.title.split('_').map(w => w[0].toUpperCase() + w.substring(1).toLowerCase()).join(' ') || `Device type creation failed`;
 if(err.status === 403){
   title = "Access Denied"
   desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
 }
       this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
-      // console.log("err in creating customer",err)
+       console.log("err in creating new device",err)
     });
     }
   }
