@@ -23,7 +23,7 @@
   </div>
 
   <!-- Customer mgmt -->
-  <div *ngIf="isAdmin" class="nav-sidebar-icon-wrapper" [class.active]="mode == 'customer-mgmt'"
+  <div class="nav-sidebar-icon-wrapper" [class.active]="mode == 'customer-mgmt'"
     [routerLink]="['/screens/user-mgmt/customer-details']" #tooltip="matTooltip" matTooltip="Customer Managment"
     matTooltipPosition="right" matTooltipHideDelay="200">
     <div>
