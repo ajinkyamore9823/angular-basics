@@ -7,6 +7,7 @@ import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
 import { PaginationComponent } from 'common-lib';
 import { IntercomService } from 'common-lib';
+import { TOASTER_TYPES } from 'common-lib';
 import { CreateCampaignPopupComponent } from '../../../shared/create-campaign-popup/create-campaign-popup.component';
 declare let FullscreenControl;
 
@@ -297,7 +298,7 @@ console.log("filtered devices on search text",this.devices,this.filteredDevices)
     }
 }
 
-if(queryArr.length){
+if(queryArr.length && this.filterCriteria.deviceTypeId !== ""){
 filter = {
 "filterCriteria": `{\"$and\":[${queryArr}]}`
 }
@@ -322,6 +323,7 @@ setTimeout(() => {
 }, 500);
 }
 }else{
+    this.intercom.showToaster('Please select Device Type', `Please select Device Type for filtering`, TOASTER_TYPES.ERROR);
   this.devices = []
 }
 
