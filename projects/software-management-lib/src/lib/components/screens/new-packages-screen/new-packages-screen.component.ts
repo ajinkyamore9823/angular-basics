@@ -272,6 +272,7 @@ export class NewPackagesScreenComponent implements OnInit {
       return;
     }
     this.packageService
+      //.getPackageVersionBySearchParamUsingPOST(this.uploadInfo.contentType, this.uploadInfo.deviceType, this.uploadInfo.fileName.trim() +'.zip', this.uploadInfo.metaData['hardwareType'], this.uploadInfo.version, this.uploadInfo.title.trim())
       .getPackageVersionBySearchParamUsingPOST(this.uploadInfo.contentType, this.uploadInfo.deviceType, this.uploadInfo.fileName.trim() +'.zip', this.uploadInfo.hardwareType, this.uploadInfo.version, this.uploadInfo.title.trim())
       .subscribe((data: any) => {
         console.log('searchPackage data', data);
@@ -306,7 +307,7 @@ export class NewPackagesScreenComponent implements OnInit {
         contentType: this.uploadInfo.contentType,
         metadata: this.uploadInfo.metaData,
         target: 'DEVICE',
-        targetType: this.uploadInfo.metaData['hardwareType'],
+        targetType: this.uploadInfo.deviceType,
         title: this.uploadInfo.title
       };
 
