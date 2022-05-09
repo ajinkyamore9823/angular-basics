@@ -46,7 +46,8 @@
                   <span style="padding-right: 12px;padding-left: 0.7em !important;">{{ moment(element[displayedColumns[2]]).format('DD MMM YYYY')  }}</span>
                   <img *ngIf="selectedRow == element" style="cursor: pointer;" (click)="showCalender(element)"
                     src="assets/img/calender.svg" alt="Calender" style="padding: 0;height: 20.53px; width: 23.23px;" />
-                  <calender [show]="showC == element"
+                  <calender [show]="this.show == element.Id" (afterDateSelected)="afterDateSelected($event)"
+                  (afterCancleClicked)="closeCalc($event)"
                     description="Are you sure, do you want to change the package effective date?"
                     style="display: flex; position: absolute;"></calender>
                 </div>

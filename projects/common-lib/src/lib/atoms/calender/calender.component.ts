@@ -22,6 +22,7 @@ export class CalenderComponent implements OnInit {
   @Input() value: any = false;
   @Input() description;
   @Output() afterDateSelected: EventEmitter<any> = new EventEmitter<any>();
+  @Output() afterCancleClicked: EventEmitter<any> = new EventEmitter<any>();
   currentDay: any = null;
   @Input() viewOnly = false;
 
@@ -99,6 +100,11 @@ export class CalenderComponent implements OnInit {
         this.rows.push(this.cells);
       }
     });
+  }
+
+  onCancleClicked(){
+    this.afterCancleClicked.emit(true);
+    this.showCal = false;
   }
 
 }

@@ -31,6 +31,7 @@ export class ConfigTableViewComponent implements OnInit {
   PAGES = 1;
   PER_PAGE = 10;
   selectedRow = null;
+  show: number;
 
   showC = false;
   isDesc: boolean = false;
@@ -42,7 +43,9 @@ export class ConfigTableViewComponent implements OnInit {
 
   showCalender(element) {
     if (this.selectedRow === element) {
-      this.showC = element;
+      this.show =  element.Id;
+    }else{
+      this.show = 0;
     }
   }
 
@@ -118,4 +121,33 @@ export class ConfigTableViewComponent implements OnInit {
     this.dataSource = PaginationComponent.processPages(this.dataSource1, this.PAGES, this.PER_PAGE)
   }
 
+  afterDateSelected(event:any){
+    console.log(event);
+    console.log(this.selectedRow);
+    let payload = {
+      "activationTime": event,//event+"T18:12:05.415Z",
+      "description": this.selectedRow.Description,
+      "packageVersionId": this.selectedRow.Id
+    }
+    this.packageService.updatePackageVersionUsingPUT(payload).subscribe(data =>{
+      console.log("Updated date for : "+ payload.packageVersionId);
+      this.intercom
+      .showToaster(
+        'Packge Version Updated',
+        `The package activation date updated successfully`,
+        TOASTER_TYPES.SUCCESS);
+        this.show = 0;
+      this.getPackageData();
+    },error =>{
+      this.intercom
+      .showToaster(
+        'Packge Version Update',
+        `The package activation date update failed`,
+        TOASTER_TYPES.ERROR);
+    });
+  }
+
+  closeCalc(event:any){
+    this.show = 0;
+  }
 }
