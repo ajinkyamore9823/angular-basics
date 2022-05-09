@@ -5,7 +5,7 @@
         <div *ngIf="column != '#';else showE">
             <mat-header-cell *matHeaderCellDef class="mat-header-cell-wrapper">
                 <mat-checkbox [checked]="allPackageSelectedCheck" (mouseenter)="showCheckboxEvent(true)"
-                    (mouseleave)="showCheckboxEvent(false)" style="position:absolute;padding: 5px;
+                    (mouseleave)="showCheckboxEvent(false)" (click)="selectAllToggle()" style="position:absolute;padding: 0px !important;
                     padding-right: 10px;"
                     *ngIf="column === 'NAME' && forNewCampaign && (showCheckbox || allPackageSelectedCheck)">
                 </mat-checkbox>
@@ -18,7 +18,7 @@
             </mat-header-cell>
             <mat-cell *matCellDef="let element;let i = dataIndex;" title="{{ element[column] }}"
                 style="font-size: 16px; color: #DADDE0; font-family: 'Roboto';padding: 10px;position: relative;">
-                <mat-checkbox style="position: absolute;padding: 5px;
+                <mat-checkbox style="position: absolute;padding: 0px !important;
     padding-right: 10px;" (click)="packageSelected(element)"
                     *ngIf="column === 'NAME' && (selectedRow === element || selectedPackage === element)">
                 </mat-checkbox>

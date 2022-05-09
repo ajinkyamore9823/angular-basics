@@ -644,7 +644,7 @@ setTimeout(() => {
     if(event != undefined){
         this.createCampaignData.packageData = event?.data;
 this.packageDataCount = [event].length;
-  console.log("package selected",this.packageDataCount,event);
+  //console.log("package selected>>>>>>",this.packageDataCount,event);
   this.packageSelectedCheck = true;
     }else{
       this.packageSelectedCheck = false;

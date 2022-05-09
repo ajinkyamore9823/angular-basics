@@ -1,6 +1,7 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChildren } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { IntercomService,TOASTER_TYPES } from 'common-lib';
 import { MultipleSelectionPopupComponent } from '../multiple-selection-popup/multiple-selection-popup.component';
 
 @Component({
@@ -56,7 +57,7 @@ allPackageSelectedCheck : boolean=false;
     // element.children && (element.children as any).length ? (this.expandedElement = this.expandedElement === element ? null : element) : null;
   }
 
-  constructor(private dialog: MatDialog) { }
+  constructor(private dialog: MatDialog, public intercom : IntercomService) { }
 
   ngOnInit(): void {
    // console.log("datasource",this.dataSource)
@@ -133,11 +134,11 @@ this.selectedPackage = undefined
       else if(!this.selectedPackage && this.selectedPackage != element){
       this.selectedPackage = element;
       this.packageSelectedEvent.emit(this.selectedPackage)
-      console.log("single selected")
+      console.log("single selected>>",this.selectedPackage)
       this.allPackageSelectedCheck = true;
       }else{
         if(this.selectedPackage != element){
-      console.log("multiple selected",this.selectedPackage)
+      console.log("multiple selected>>",this.selectedPackage)
  const dialogRef = this.dialog.open(MultipleSelectionPopupComponent);
         }else{
           this.packageSelectedEvent.emit();
@@ -178,7 +179,24 @@ this.selectedPackage = undefined
         this.showCheckbox = show;
 
       }
-console.log("show checkbox",this.showCheckbox)
+//console.log("show checkbox",this.showCheckbox)
+    }
+
+    selectAllToggle(){
+      if(this.selectedPackage){
+      this.allPackageSelectedCheck = !this.allPackageSelectedCheck;
+      if(this.allPackageSelectedCheck === false){
+      this.packageSelectedEvent.emit();
+this.selectedPackage = undefined
+      }
+      }else{
+              console.log("select all toggle error",this.selectedPackage)
+
+     this.intercom.showToaster('Multiple selection not available', `Multiple package selection feature is coming soon..`, TOASTER_TYPES.ERROR);
+
+      }
+
+      console.log("select all toggle",this.selectedPackage)
     }
 }
 
