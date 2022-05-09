@@ -196,7 +196,7 @@ export class DeviceTypeScreenComponent implements OnInit {
     this.fileUploadLink = '/screens/device-mgmt/software-component-list';
     if(this.selectedDevice != null && this.selectedDevice.packageVersionId != null){     
       let packageData = {};
-    this.packageVersionResourceService.getPackageVersionByIdUsingGET(3).subscribe(data => {
+    this.packageVersionResourceService.getPackageVersionByIdUsingGET(this.selectedDevice.packageVersionId).subscribe(data => {
       packageData = {
         'COLLECTION NAME': data?.title,
         'DEVICE TYPE': this.selectedDevice.deviceTypeId,
