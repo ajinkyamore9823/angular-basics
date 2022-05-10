@@ -161,7 +161,19 @@ deviceSelectCheck : boolean = false;
     
     if (!this.validate()) {
       console.log(this.newDeviceForm.hasError);
-      this.intercom.showToaster('Please fill missing details', `Please fill information for ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
+    let errorField1 = "device group name"
+      let errorField2 = "device group description"
+      let errText = ""
+      this.missedFields.forEach(el => {
+        if(el === "deviceGroupDescription"){
+          errText += " "+errorField2
+        }
+if(el === "deviceTypeName"){
+          errText += " "+errorField1
+        }
+      });
+
+      this.intercom.showToaster('Please fill missing details', `Please fill information for ${errText} `, TOASTER_TYPES.ERROR);      
       return;
     }
     if (this.newDeviceForm.invalid) {

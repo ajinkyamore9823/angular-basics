@@ -163,7 +163,20 @@ export class EditDeviceGroupScreenComponent implements OnInit {
 
     if (!this.validate()) {
       console.log(this.editDeviceForm.hasError);
-      this.intercom.showToaster('Please fill missing details', `Please fill information for ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
+      console.log("missed fields>>>>>>>>>",this.missedFields);
+      let errorField1 = "device group name"
+      let errorField2 = "device group description"
+      let errText = ""
+      this.missedFields.forEach(el => {
+        if(el === "deviceGroupDescription"){
+          errText += " "+errorField2
+        }
+if(el === "deviceTypeName"){
+          errText += " "+errorField1
+        }
+      });
+
+      this.intercom.showToaster('Please fill missing details', `Please fill information for ${errText} `, TOASTER_TYPES.ERROR);
       return;
     }
     if (this.editDeviceForm.invalid) {
