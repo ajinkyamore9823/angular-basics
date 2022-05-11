@@ -400,7 +400,8 @@ filter = {
       this.map.imageSprite.add('red-vehicle-icon', 'assets/img/icon/notinoperationvehicle.svg');
       this.map.imageSprite.add('orange-vehicle-icon', 'assets/img/icon/faultyvehicle.svg');
       this.map.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/disconnectedvehicle.svg');
-
+      let mapControls  = this.map.controls.getControls();
+      this.map.controls.remove(mapControls);
       // Construct a zoom control and add it to the map.
       this.map.controls.add(new Atlas.control.ZoomControl(), {
         position: Atlas.ControlPosition.BottomLeft
