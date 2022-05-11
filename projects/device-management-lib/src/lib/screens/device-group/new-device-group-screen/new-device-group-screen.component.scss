@@ -462,3 +462,7 @@ $border-color: #7B7B7B;
 }
 
 
+::ng-deep .mat-checkbox-inner-container {
+    margin-right: 5px !important;
+}
+
