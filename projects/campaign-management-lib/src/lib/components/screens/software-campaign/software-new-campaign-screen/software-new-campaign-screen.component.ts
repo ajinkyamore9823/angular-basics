@@ -1,3 +1,4 @@
+import { ThrowStmt } from '@angular/compiler';
 import { Component, OnChanges, OnInit, SimpleChange, SimpleChanges } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
@@ -304,6 +305,7 @@ filter = {
 }
       console.log("query array",filter);
   this.deviceGroupControllerService.searchDevicesByFiterCriteriaUsingPOST(filter).subscribe((x:any)=>{
+    //this.mapEnabled = false;
   let devicesForfilter = x.map((y:any)=>{
     return { ...y, isChecked : false}
   });
@@ -315,13 +317,18 @@ filter = {
         this.CURR_PAGE = 1;
   //this.createCampaignData.devices = this.devices;
     console.log("search devices",this.devices,this.mapEnabled,this.CURR_PAGE);
-
+    
+    if(this.mapEnabled){
+      this.mapEnabled = false;
+      setTimeout(() => {
+        this.mapEnabled = true;
+        setTimeout(()=>{
+          this.loadMap();
+        },100)        
+      }, 50);
+      }
 })
-if(this.mapEnabled){
-setTimeout(() => {
-  this.loadMap();
-}, 500);
-}
+
 }else{
     this.intercom.showToaster('Please select Device Type', `Please select Device Type for filtering`, TOASTER_TYPES.ERROR);
   this.devices = []
@@ -354,10 +361,14 @@ setTimeout(() => {
             this.devices  = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
         this.PAGES = this.devices.length;
         if(this.mapEnabled){
-      setTimeout(() => {
-        this.loadMap();
-      }, 500);
-        }
+          this.mapEnabled = false;
+          setTimeout(() => {
+            this.mapEnabled = true;
+            setTimeout(()=>{
+              this.loadMap();
+            },100)        
+          }, 50);
+          }
 
     })
   }
@@ -396,7 +407,8 @@ setTimeout(() => {
       this.map.imageSprite.add('red-vehicle-icon', 'assets/img/icon/notinoperationvehicle.svg');
       this.map.imageSprite.add('orange-vehicle-icon', 'assets/img/icon/faultyvehicle.svg');
       this.map.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/disconnectedvehicle.svg');
-
+      let mapControls  = this.map.controls.getControls();
+      this.map.controls.remove(mapControls);
       // Construct a zoom control and add it to the map.
       this.map.controls.add(new Atlas.control.ZoomControl(), {
         position: Atlas.ControlPosition.BottomLeft
@@ -504,7 +516,7 @@ setTimeout(() => {
     addMarker() {
     this.lng = [];
     this.lat = [];
-
+    const popupTemplate = '<div class="customInfobox" style="padding: 10px"><div class="name">Device ID: {id}</div> Status: {description}</div>';
     /*Create a data source and add it to the map*/
     const dataSource = new Atlas.source.DataSource(null, {
       cluster: true,
@@ -522,19 +534,25 @@ setTimeout(() => {
         this.lat.push(latitude);
 
         let iconName = '';
+        let description = '';
         // if(f>no>nc>healty)
-        if (device.faultStatus != 'No Fault') {
+        if (device.faultStatus != 'None') {
           iconName = 'orange-vehicle-icon';
+          description = device.faultStatus;
         } else if (device.operationalStatus != 'In Operation') {
           iconName = 'red-vehicle-icon';
+          description = device.operationalStatus;
         } else if (device.connectionState == 'Disconnected') {
           iconName = 'grey-vehicle-icon';
+          description =  device.connectionState;
         } else {
           iconName = 'green-vehicle-icon';
+          description = 'Healthy'
         }
         const point = new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Point([longitude, latitude]), {
           id: device.deviceId,
-          icon: iconName
+          icon: iconName,
+          description: description
         }));
 
         // Add the symbol to the dataSource
@@ -590,6 +608,40 @@ setTimeout(() => {
       }),
       symbolLayer
     ]);
+
+    const popup = new Atlas.Popup({
+      pixelOffset: [0, -18],
+      fillColor: '#172A3F',
+      closeButton: false
+    });
+
+    const map2 = this.map;
+
+    // Add a hover event to the symbol layer.
+    this.map.events.add('mouseover', symbolLayer, function(e: any) {
+      // Make sure that the point exists.
+      if (e.shapes && e.shapes.length > 0) {
+        let content, coordinate;
+        const properties = e.shapes[0].getProperties();
+        content = popupTemplate.replace(/{id}/g, properties.id).replace(/{description}/g, properties.description);
+        coordinate = e.shapes[0].getCoordinates();
+
+        popup.setOptions({
+          // Update the content of the popup.
+          content,
+
+          // Update the popup's position with the symbol's coordinate.
+          position: coordinate
+
+        });
+        // Open the popup.
+        popup.open(map2);
+      }
+    });
+
+    this.map.events.add('mouseleave', symbolLayer, function() {
+      popup.close();
+    });
 
     this.updateMapCenter();
   }
