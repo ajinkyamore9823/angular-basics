@@ -89,6 +89,7 @@ this.campaignResourceService.createCampaignRequestDevicesUsingPOST(payload).subs
           }
       );
       setTimeout(() => {
+        localStorage.removeItem('selectedPackageVersionId');
         successDiaglo.close();
         if(this.createCampaignPayload.contentType === "CONFIG"){
             this.router.navigateByUrl("screens/campaign-management/list")
@@ -132,6 +133,7 @@ if(err.status === 403){
           }
       );
       setTimeout(() => {
+        localStorage.removeItem('selectedPackageVersionId');
         successDiaglo.close();
     if(this.createCampaignPayload.contentType === "CONFIG"){
             this.router.navigateByUrl("screens/campaign-management/list")

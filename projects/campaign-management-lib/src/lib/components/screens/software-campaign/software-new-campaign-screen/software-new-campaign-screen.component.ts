@@ -1,5 +1,5 @@
 import { ThrowStmt } from '@angular/compiler';
-import { Component, OnChanges, OnInit, SimpleChange, SimpleChanges } from '@angular/core';
+import { AfterViewInit, Component, OnChanges, OnInit, SimpleChange, SimpleChanges } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
@@ -17,7 +17,7 @@ declare let FullscreenControl;
   templateUrl: './software-new-campaign-screen.component.html',
   styleUrls: ['./software-new-campaign-screen.component.scss']
 })
-export class SoftwareNewCampaignScreenComponent implements OnInit,OnChanges {
+export class SoftwareNewCampaignScreenComponent implements OnInit,OnChanges,AfterViewInit {
 
     contentOptions = {
     createBtn: 'Create Campaign',
@@ -95,6 +95,12 @@ packageSelectedCheck : boolean = false;
 
   constructor(private intercom : IntercomService,private router : Router,private dialog: MatDialog
 ,private deviceGroupControllerService : DeviceGroupControllerService,private packageVersionResourceService : PackageVersionResourceService,private deviceTypeControllerService : DeviceTypeControllerService) { }
+  ngAfterViewInit(): void {
+    if(localStorage.getItem('selectedPackageVersionId') !== undefined){
+      this.createCampaignData["packageData"] = JSON.parse(localStorage.getItem('selectedPackageVersionId'))['data'];
+      this.packageDataCount = 1;
+    }
+  }
 
   ngOnInit(): void {
             this.intercom.setSelectedModule("software-mgmt")
@@ -700,10 +706,12 @@ filter = {
         this.createCampaignData.packageData = event?.data;
 this.packageDataCount = [event].length;
   console.log("package selected",this.packageDataCount,event);
+  localStorage.setItem("selectedPackageVersionId",JSON.stringify(event));
   this.packageSelectedCheck = true;
     }else{
       this.packageSelectedCheck = false;
       this.packageDataCount = 0;
+      localStorage.removeItem("selectedPackageVersionId");
     }
   }
 
