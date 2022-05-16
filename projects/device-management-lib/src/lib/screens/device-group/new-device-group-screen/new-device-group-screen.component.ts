@@ -346,7 +346,7 @@ console.log("filtered devices on search text",this.devices,this.filteredDevices)
   }
 
   afterPageSelected(page) {
-    console.log(page);
+    this.CURR_PAGE = page;
   }
 
   onCancel() {
@@ -769,7 +769,7 @@ filter = {
 "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomer.customerId}},${queryArr}]}`
 }
       console.log("query array",filter);
-  this.deviceController.getDeviceDetailsBySearchUsingPOST(filter).subscribe((x:any)=>{
+  this.deviceController.getDeviceDetailsBySearchUsingPOST(filter,0,2000).subscribe((x:any)=>{
   let devicesForfilter = x.content.map((y:any)=>{
     return { ...y, isChecked : false}
   });
