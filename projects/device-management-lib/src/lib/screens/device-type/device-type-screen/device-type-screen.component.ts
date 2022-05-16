@@ -67,7 +67,12 @@ export class DeviceTypeScreenComponent implements OnInit {
           this.intercom.setPersist('selectedDevice', resp);
           this.selectedDevice = resp;
           this.data = [];
-          this.updateComponents('software-component');
+          if(this.componentSelected === undefined){
+            this.updateComponents('software-component');
+          }else{
+            this.updateComponents(this.componentSelected);
+          }
+          
         });
     } else {
       this.intercom.setPersist('selectedDevice', device);
