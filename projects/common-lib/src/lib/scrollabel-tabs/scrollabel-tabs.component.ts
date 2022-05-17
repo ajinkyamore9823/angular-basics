@@ -1,11 +1,13 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Observable, Subscription } from 'rxjs';
+//import { IntercomService } from 'common-lib';
 
 @Component({
   selector: 'app-scrollabel-tabs',
   templateUrl: './scrollabel-tabs.component.html',
   styleUrls: ['./scrollabel-tabs.component.scss']
 })
-export class ScrollabelTabsComponent implements OnInit {
+export class ScrollabelTabsComponent implements OnInit,OnDestroy {
   @Input() tabs;
   selectedIndex = 0;
   abc: string;
@@ -16,16 +18,28 @@ export class ScrollabelTabsComponent implements OnInit {
   @Input() scrollable = true;
   @Output() emitSelectedTab = new EventEmitter();
   @Input() activeTabIndex = 0;
-  constructor() { }
+  private eventsSubscription: Subscription;
+
+@Input() events: Observable<number>;
+  constructor() { } 
 
   ngOnInit() {
     this.emitSelectedTab.emit(this.tabs[0]);
     this.selectedIndex = this.activeTabIndex;
+    if(this.events !== undefined){
+      this.eventsSubscription = this.events.subscribe((d) => {
+        if(d !== null){
+           this.selectTab(d);
+        }
+        } 
+      );
+    }    
     this.abc = `translateX(0px)`;
   }
 
   selectTab(index) {
     this.selectedIndex = index;
+    this.activeTabIndex = index;
     this.emitSelectedTab.emit(this.tabs[index]);
     if (this.scrollable && index < this.tabs.length - 1 ){
       this.scrollTab(index - this.leftTabIdx - 1);
@@ -41,6 +55,13 @@ export class ScrollabelTabsComponent implements OnInit {
       this.atStart = this.leftTabIdx === 0;
       this.atEnd = this.leftTabIdx >= this.tabs.length - 3;
     }
+
   }
+
+ngOnDestroy(): void {
+  if(this.eventsSubscription !== undefined){
+    this.eventsSubscription.unsubscribe();
+  }  
+}
 
 }
