@@ -22,7 +22,8 @@ packageId: [],
 targetType: "",
 targetTypeId: null,
 title: "",
-version: ""
+version: "",
+description:""
 }
 missedFields = [];
 newCampaignForm: FormGroup;
@@ -57,6 +58,7 @@ this.createCampaignPayload.contentType = this.data.contentType;
   if(this.selectedCustomer.customerId){
 this.createCampaignPayload.customerId = this.selectedCustomer.customerId;
   }
+  this.createCampaignPayload.description = this.newCampaignForm.get('campaignDescription').value;
     this.createCampaignPayload.packageId = [this.data.packageData.packageVersionId];
     this.createCampaignPayload.filterCriteria = `{\"device_id\":{\"$in\":[${deviceIds}]}}`;
         this.createCampaignPayload.targetType = this.data.targetType;
