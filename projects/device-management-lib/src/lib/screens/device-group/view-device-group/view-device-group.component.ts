@@ -75,7 +75,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   searchCommand: any;
   selectedCustomer = {};
   content = [];
-
+  filteredDevices : any =[];
   map: Atlas.Map;
   mapKey: string;
   mapCenter: any;
@@ -831,5 +831,197 @@ export class ViewDeviceGroupComponent implements OnInit {
       type: 'fly'
     });
   }
+
+  filterCriteriaForDevices = {
+  selectedConnectionStatus : "",
+  selectedFaultsStatus : "",
+  selectedOperationalStatus : ""
+  };
+
+  filter = {
+    connected : false,
+    notConnected : false,
+    noFaults : false,
+    faulty : false,
+    inOperation : false,
+    notInOperation : false
+  }
+  filterChanged(val,type){
+
+const isFilterNotAvailable = Object.values(this.filter).every(
+  value => value === false
+);
+if(isFilterNotAvailable){
+    this.filteredContents = PaginationComponent.processPages(this.devicesList, this.PAGES, this.PER_PAGE);
+    this.PAGES = this.filteredContents.length;
+    //console.log("no filter available",this.filteredContents,this.devicesList);
+}
+  }
+
+joinArrWithoutDupes = (A, B) => {
+  const a = new Set(A.map(x => x.deviceId))
+  return [...A, ...B.filter(x => !a.has(x.deviceId))]
+}
+
+filterToggle(val,type){
+
+  if(type === "connected"){
+    this.filter.connected = val
+  }
+  else if(type === "notConnected"){
+    this.filter.notConnected = val
+  }
+  else if(type === "noFaults"){
+    this.filter.noFaults = val
+  }
+  else if(type === "faulty"){
+    this.filter.faulty = val
+  }
+  else if(type === "inOperation"){
+    this.filter.inOperation = val
+  }
+  else if(type === "notInOperation"){
+    this.filter.notInOperation = val
+  }else{
+    console.log("no filter")
+  }
+
+setTimeout(() => {
+     for (const property in this.filter) {
+    if(this.filter[property] !== false){
+ 
+let filteredData: any;
+
+  if(property === "connected"){
+    if(this.filteredDevices.length){
+    filteredData = this.devicesList.filter((x:any)=>{
+      if(x.connectionState === "Connected"){
+        return x;
+      }
+    })  
+    this.filteredDevices = this.joinArrWithoutDupes(this.filteredDevices.filter((x:any)=>{
+      if(x.connectionState === "Connected"){
+        return x;
+      }
+    }) ,filteredData)  
+  }else{
+      this.filteredDevices = this.devicesList.filter((x:any)=>{
+      if(x.connectionState === "Connected"){
+        return x;
+      }
+    }) 
+  }
+
+  }
+   if(property === "notConnected"){
+     if(this.filteredDevices.length){
+    filteredData = this.devicesList.filter((x:any)=>{
+      if(x.connectionState === "Disconnected"){
+        return x;
+      }
+    })  
+    this.filteredDevices = this.joinArrWithoutDupes(this.filteredDevices.filter((x:any)=>{
+      if(x.connectionState === "Disconnected"){
+        return x;
+      }
+    }) ,filteredData) 
+     }else{
+       this.filteredDevices = this.devicesList.filter((x:any)=>{
+       if(x.connectionState === "Disconnected"){
+         return x;
+       }
+     })
+     }
+  }
+   if(property === "noFaults"){
+     if(this.filteredDevices.length){
+    filteredData = this.devicesList.filter((x:any)=>{
+      if(x.faultStatus === "None"){
+        return x;
+      }
+    })  
+    this.filteredDevices = this.joinArrWithoutDupes(this.filteredDevices.filter((x:any)=>{
+      if(x.faultStatus === "None"){
+        return x;
+      }
+    })  ,filteredData) 
+     }else{
+       this.filteredDevices = this.devicesList.filter((x:any)=>{
+       if(x.faultStatus === "None"){
+         return x;
+       }
+     })
+     }
+  }
+   if(property === "faulty"){
+     if(this.filteredDevices.length){
+    filteredData = this.devicesList.filter((x:any)=>{
+      if(x.faultStatus === "Fault"){
+        return x;
+      }
+    })  
+    this.filteredDevices = this.joinArrWithoutDupes(this.filteredDevices.filter((x:any)=>{
+      if(x.faultStatus === "Fault"){
+        return x;
+      }
+    })  ,filteredData) 
+     }else{
+       this.filteredDevices = this.devicesList.filter((x:any)=>{
+       if(x.faultStatus === "Fault"){
+         return x;
+       }
+     })
+     }
+  }
+   if(property === "inOperation"){
+     if(this.filteredDevices.length){
+    filteredData = this.devicesList.filter((x:any)=>{
+      if(x.operationalStatus === "In Operation"){
+        return x;
+      }
+    })  
+    this.filteredDevices = this.joinArrWithoutDupes(this.filteredDevices.filter((x:any)=>{
+      if(x.operationalStatus === "In Operation"){
+        return x;
+      }
+    })  ,filteredData) 
+     }else{
+       this.filteredDevices = this.devicesList.filter((x:any)=>{
+       if(x.operationalStatus === "In Operation"){
+         return x;
+       }
+     })
+     }
+  }
+   if(property === "notInOperation"){
+     if(this.filteredDevices.length){
+  filteredData = this.devicesList.filter((x:any)=>{
+      if(x.operationalStatus === "Not in Operation"){
+        return x;
+      }
+    })  
+    this.filteredDevices = this.joinArrWithoutDupes(this.filteredDevices.filter((x:any)=>{
+      if(x.operationalStatus === "Not in Operation"){
+        return x;
+      }
+    })  ,filteredData) 
+     }else{
+       this.filteredDevices = this.devicesList.filter((x:any)=>{
+           if(x.operationalStatus === "Not in Operation"){
+             return x;
+           }
+         })  }
+     }
+
+       this.filteredContents = PaginationComponent.processPages(this.filteredDevices, this.PAGES, this.PER_PAGE);
+       this.PAGES = this.filteredContents.length;
+   // console.log("filter toggle >>>>>>>>>>>>>>",this.filteredDevices,this.devicesList);
+
+    }
+  }
+}, 50);
+
+}
+
 
 }
