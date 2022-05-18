@@ -14,7 +14,7 @@
                                     <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
                                 </div>
                                 <lib-config-table [dataSource]="filteredPackageDataSource || packageDataSource.data"
-                                    [forSoftware]='false'>
+                                    [forSoftware]='false' [showSelection]="true">
                                 </lib-config-table>
                                 <h3 *ngIf="packageDataSource.data.length === 0" class="p-1 px-5"
                                     style="align-content: center;">No

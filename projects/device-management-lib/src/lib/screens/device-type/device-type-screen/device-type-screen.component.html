@@ -11,7 +11,7 @@
         </div>
         <div class="p-4">
           <app-scrollabel-tabs [showBtn]="false" [scrollable]='false' [tabs]="tabs"
-            (emitSelectedTab)="selectedTab($event)"></app-scrollabel-tabs>
+            (emitSelectedTab)="selectedTab($event)" [events]="eventsSubject.asObservable()"></app-scrollabel-tabs>
           <div *ngIf="data.length == 0;else onData">
             <div class="my-4">
               <p class="pt-3">

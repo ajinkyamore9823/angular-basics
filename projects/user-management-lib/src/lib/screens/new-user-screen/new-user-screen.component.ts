@@ -118,8 +118,8 @@ if(err.status === 403){
     this.intercom.setSelectedModule('user-mgmt');
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.DISABLED);
     this.newUserForm = new FormGroup({
-      firstName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([ a-zA-Z]+[a-zA-Z])?$/)), Validators.maxLength(255), Validators.minLength(3)]),
-      lastName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([ a-zA-Z]+[a-zA-Z])?$/)), Validators.maxLength(255), Validators.minLength(3)]),
+      firstName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)), Validators.maxLength(255), Validators.minLength(3)]),
+      lastName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)), Validators.maxLength(255), Validators.minLength(3)]),
       email: new FormControl(null, [Validators.email, Validators.required, emailValidator, Validators.maxLength(50), Validators.minLength(3)]),
       phoneNumber: new FormControl(null, [Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
       // imageUrl: new FormControl('https://cdn-icons-png.flaticon.com/512/147/147144.png', [Validators.maxLength(10), Validators.minLength(3)]),

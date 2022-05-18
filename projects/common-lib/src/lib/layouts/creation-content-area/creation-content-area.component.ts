@@ -27,6 +27,7 @@ export class CreationContentAreaComponent implements OnInit {
   onCancleClicked() {
     if (this.contentOptions && this.contentOptions.onCancleClicked) {
       this.contentOptions.onCancleClicked();
+      localStorage.removeItem('selectedPackageVersionId');
     }
   }
 

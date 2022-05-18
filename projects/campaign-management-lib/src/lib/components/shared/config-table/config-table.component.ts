@@ -1,5 +1,5 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChildren } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChildren } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { IntercomService,TOASTER_TYPES } from 'common-lib';
 import { MultipleSelectionPopupComponent } from '../multiple-selection-popup/multiple-selection-popup.component';
@@ -23,7 +23,7 @@ import { MultipleSelectionPopupComponent } from '../multiple-selection-popup/mul
     ]),
   ],
 })
-export class ConfigTableComponent implements OnInit, OnChanges {
+export class ConfigTableComponent implements OnInit, OnChanges,AfterViewInit {
   @ViewChildren('innerTables') innerTables: any;
   @Input() dataSource: any;
   @Input() forSoftware = true;
@@ -32,6 +32,8 @@ export class ConfigTableComponent implements OnInit, OnChanges {
   @Input() openedElement: any = false;
   @Output() rowClicked = new EventEmitter<any>();
   @Output() packageSelectedEvent = new EventEmitter<any>();
+  @Input() showSelection: boolean = false; 
+  selectedPackageVersion:number;  
 
   public displayedColumns = ['Software components file name', 'Version No.', 'Collection Name', 'Device Type', '#'];
   public innerDisplayedColumns = ['Component File Name', 'Version No.', 'Activation Time'];
@@ -58,6 +60,12 @@ allPackageSelectedCheck : boolean=false;
   }
 
   constructor(private dialog: MatDialog, public intercom : IntercomService) { }
+  ngAfterViewInit(): void {
+   if(localStorage.getItem('selectedPackageVersionId') !== undefined){
+     this.selectedPackageVersion = JSON.parse(localStorage.getItem('selectedPackageVersionId'))['data']['packageVersionId'];
+     this.packageSelected(JSON.parse(localStorage.getItem('selectedPackageVersionId')));
+   }
+  }
 
   ngOnInit(): void {
    // console.log("datasource",this.dataSource)
@@ -124,28 +132,32 @@ allPackageSelectedCheck : boolean=false;
     packageSelected(element){
             console.log("package checked",this.selectedPackage,element)
 
-            if(this.selectedPackage === element){
-              this.allPackageSelectedCheck = false;
-                        this.packageSelectedEvent.emit()
-console.log("1",this.selectedPackage,element);
-this.selectedPackage = undefined
-            }
+            this.selectedPackageVersion = element.data.packageVersionId;
+            this.packageSelectedEvent.emit(element);
 
-      else if(!this.selectedPackage && this.selectedPackage != element){
-      this.selectedPackage = element;
-      this.packageSelectedEvent.emit(this.selectedPackage)
-      console.log("single selected>>",this.selectedPackage)
-      this.allPackageSelectedCheck = true;
-      }else{
-        if(this.selectedPackage != element){
-      console.log("multiple selected>>",this.selectedPackage)
- const dialogRef = this.dialog.open(MultipleSelectionPopupComponent);
-        }else{
-          this.packageSelectedEvent.emit();
-          this.allPackageSelectedCheck = false;
-        }
 
-      }
+//             if(this.selectedPackage === element){
+//               this.allPackageSelectedCheck = false;
+//                         this.packageSelectedEvent.emit()
+// console.log("1",this.selectedPackage,element);
+// this.selectedPackage = undefined
+//             }
+
+//       else if(!this.selectedPackage && this.selectedPackage != element){
+//       this.selectedPackage = element;
+//       this.packageSelectedEvent.emit(this.selectedPackage)
+//       console.log("single selected>>",this.selectedPackage)
+//       this.allPackageSelectedCheck = true;
+//       }else{
+//         if(this.selectedPackage != element){
+//       console.log("multiple selected>>",this.selectedPackage)
+//  const dialogRef = this.dialog.open(MultipleSelectionPopupComponent);
+//         }else{
+//           this.packageSelectedEvent.emit();
+//           this.allPackageSelectedCheck = false;
+//         }
+
+//       }
     }
 
     sort(property){

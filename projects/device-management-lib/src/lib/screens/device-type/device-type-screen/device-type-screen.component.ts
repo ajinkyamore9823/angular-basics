@@ -3,6 +3,7 @@ import { DeviceTypeControllerService, ContentDataMappingResourceService, Package
 import { IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
 import { COMPONENT_STATE } from 'common-lib';
+import { Subject } from 'rxjs';
 
 @Component({
   selector: 'lib-device-type-screen',
@@ -28,6 +29,8 @@ export class DeviceTypeScreenComponent implements OnInit {
   };
 
   tabs = ['Software Components', 'Hardware Components', 'Writeback Commands'];
+  curActiveTabIndex:number;
+  eventsSubject: Subject<number> = new Subject<number>();
 
   mainContentOptions = {
     createBtn: 'New Device Type',
@@ -66,7 +69,8 @@ export class DeviceTypeScreenComponent implements OnInit {
         .subscribe((resp) => {
           this.intercom.setPersist('selectedDevice', resp);
           this.selectedDevice = resp;
-          this.data = [];
+          this.data = [];        
+          this.eventsSubject.next(0);
           this.updateComponents('software-component');
         });
     } else {

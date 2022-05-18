@@ -1,4 +1,4 @@
-import { Component, OnChanges, OnInit, SimpleChange, SimpleChanges } from '@angular/core';
+import { AfterViewInit, Component, OnChanges, OnInit, SimpleChange, SimpleChanges } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
@@ -15,7 +15,7 @@ declare let FullscreenControl;
   templateUrl: './new-campaign-screen.component.html',
   styleUrls: ['./new-campaign-screen.component.scss']
 })
-export class NewCampaignScreenComponent implements OnInit,OnChanges {
+export class NewCampaignScreenComponent implements OnInit,OnChanges,AfterViewInit {
 
     contentOptions = {
     createBtn: 'Create Campaign',
@@ -93,6 +93,12 @@ packageSelectedCheck : boolean = false;
 
   constructor(private intercom : IntercomService,private router : Router,private dialog: MatDialog
 ,private deviceGroupControllerService : DeviceGroupControllerService,private packageVersionResourceService : PackageVersionResourceService,private deviceTypeControllerService : DeviceTypeControllerService) { }
+ngAfterViewInit(): void {
+  if(localStorage.getItem('selectedPackageVersionId') !== undefined){
+    this.createCampaignData["packageData"] = JSON.parse(localStorage.getItem('selectedPackageVersionId'))['data'];
+    this.packageDataCount = 1;
+  }
+}
 
   ngOnInit(): void {
     this.intercom.setSelectedModule("campaign-mgmt")
@@ -178,11 +184,11 @@ if(tab === "Devices"){
 }
 
 getAllPackages(){
-  this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({filter_criteria:"{\"content_type\":\"CONFIG\"}"} as any,0, 1000).subscribe((x:any)=>{
+  this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({filter_criteria:"{\"content_type\":\"CONFIG\"}"} as any,0, 2000).subscribe((x:any)=>{
     console.log("package data",x);
     this.packageDetails = x.content;
     this.packageDataSource.data = this.packageDetails.map((x:any)=>{
-          return {"NAME" : x.filename, "DESCRIPTION" : "Lorem ipsum dolor sit..","DEVICE TYPE":x.targetType, "EFFECTIVE DATE" : new Date(x.activationTime).toLocaleDateString('en-us', { year:"numeric", month:"short", day:"numeric"}), "UPLOADED BY" : x.createdBy,data : x}
+          return {"NAME" : x.filename, "DESCRIPTION" : (x.description === null || x.description === undefined)?'NA':x.description,"DEVICE TYPE":x.targetType, "EFFECTIVE DATE" : new Date(x.activationTime).toLocaleDateString('en-us', { year:"numeric", month:"short", day:"numeric"}), "UPLOADED BY" : x.createdBy,data : x}
     })
             this.packageDataSource.data  = PaginationComponent.processPages(this.packageDataSource.data, this.PAGES, this.PER_PAGE)
         this.PAGES = this.packageDataSource.data.length;
@@ -313,13 +319,16 @@ filter = {
         this.CURR_PAGE = 1;
   //this.createCampaignData.devices = this.devices;
     console.log("search devices",this.devices);
-
+    if(this.mapEnabled){
+      this.mapEnabled = false;
+      setTimeout(() => {
+        this.mapEnabled = true;
+        setTimeout(()=>{
+          this.loadMap();
+        },100)        
+      }, 50);
+      }
 })
-if(this.mapEnabled){
-setTimeout(() => {
-  this.loadMap();
-}, 500);
-}
 }else{
   this.intercom.showToaster('Please select Device Type', `Please select Device Type for filtering`, TOASTER_TYPES.ERROR);
   this.devices = []
@@ -352,10 +361,14 @@ setTimeout(() => {
         this.devices  = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
         this.PAGES = this.devices.length;
         if(this.mapEnabled){
-      setTimeout(() => {
-        this.loadMap();
-      }, 500);
-    }
+          this.mapEnabled = false;
+          setTimeout(() => {
+            this.mapEnabled = true;
+            setTimeout(()=>{
+              this.loadMap();
+            },100)        
+          }, 50);
+          }
     })
   }
 
@@ -393,7 +406,8 @@ setTimeout(() => {
       this.map.imageSprite.add('red-vehicle-icon', 'assets/img/icon/notinoperationvehicle.svg');
       this.map.imageSprite.add('orange-vehicle-icon', 'assets/img/icon/faultyvehicle.svg');
       this.map.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/disconnectedvehicle.svg');
-
+      let mapControls  = this.map.controls.getControls();
+      this.map.controls.remove(mapControls);
       // Construct a zoom control and add it to the map.
       this.map.controls.add(new Atlas.control.ZoomControl(), {
         position: Atlas.ControlPosition.BottomLeft
@@ -501,7 +515,7 @@ setTimeout(() => {
     addMarker() {
     this.lng = [];
     this.lat = [];
-
+    const popupTemplate = '<div class="customInfobox" style="padding: 10px"><div class="name">Device ID: {id}</div> Status: {description}</div>';
     /*Create a data source and add it to the map*/
     const dataSource = new Atlas.source.DataSource(null, {
       cluster: true,
@@ -519,19 +533,25 @@ setTimeout(() => {
         this.lat.push(latitude);
 
         let iconName = '';
+        let description = '';
         // if(f>no>nc>healty)
-        if (device.faultStatus != 'No Fault') {
+        if (device.faultStatus != 'None') {
           iconName = 'orange-vehicle-icon';
+          description = device.faultStatus;
         } else if (device.operationalStatus != 'In Operation') {
           iconName = 'red-vehicle-icon';
+          description = device.operationalStatus;
         } else if (device.connectionState == 'Disconnected') {
           iconName = 'grey-vehicle-icon';
+          description =  device.connectionState;
         } else {
           iconName = 'green-vehicle-icon';
+          description = 'Healthy'
         }
         const point = new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Point([longitude, latitude]), {
           id: device.deviceId,
-          icon: iconName
+          icon: iconName,
+          description: description
         }));
 
         // Add the symbol to the dataSource
@@ -587,6 +607,40 @@ setTimeout(() => {
       }),
       symbolLayer
     ]);
+
+    const popup = new Atlas.Popup({
+      pixelOffset: [0, -18],
+      fillColor: '#172A3F',
+      closeButton: false
+    });
+
+    const map2 = this.map;
+
+    // Add a hover event to the symbol layer.
+    this.map.events.add('mouseover', symbolLayer, function(e: any) {
+      // Make sure that the point exists.
+      if (e.shapes && e.shapes.length > 0) {
+        let content, coordinate;
+        const properties = e.shapes[0].getProperties();
+        content = popupTemplate.replace(/{id}/g, properties.id).replace(/{description}/g, properties.description);
+        coordinate = e.shapes[0].getCoordinates();
+
+        popup.setOptions({
+          // Update the content of the popup.
+          content,
+
+          // Update the popup's position with the symbol's coordinate.
+          position: coordinate
+
+        });
+        // Open the popup.
+        popup.open(map2);
+      }
+    });
+
+    this.map.events.add('mouseleave', symbolLayer, function() {
+      popup.close();
+    });
 
     this.updateMapCenter();
   }
@@ -644,11 +698,13 @@ setTimeout(() => {
     if(event != undefined){
         this.createCampaignData.packageData = event?.data;
 this.packageDataCount = [event].length;
+localStorage.setItem("selectedPackageVersionId",JSON.stringify(event));
   //console.log("package selected>>>>>>",this.packageDataCount,event);
   this.packageSelectedCheck = true;
     }else{
       this.packageSelectedCheck = false;
       this.packageDataCount = 0;
+      localStorage.removeItem("selectedPackageVersionId");
     }
   }
 

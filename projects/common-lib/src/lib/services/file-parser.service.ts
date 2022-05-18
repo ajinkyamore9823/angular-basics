@@ -59,8 +59,10 @@ export class FileParserService {
         return Observable.create(observer => {
           zipFile.loadAsync(this.files[0]).then((zip) => {
             const parsedFiles: any = [];
+            let xmlFound = false;
             Object.keys(zip.files).forEach((filename) => {
               if ((filename.includes('ConfigurationManifest') || filename.includes('SoftwareManifest')) &&  filename.includes('.xml')) {
+                xmlFound = true;
                 zip.files[filename].async('string').then((fileData) => {
                   let x2js = new X2JS();
                   try {
@@ -80,8 +82,13 @@ export class FileParserService {
                   observer.complete();
                 });
               }
-            });
+            }                        
+            );
             if (!parsedFiles.length) {
+              observer.next(null);
+            }
+            if(xmlFound === false){
+              this.intercom.showToaster('Invalid File', 'Please select valid zip file with OpSoftwareManifest or OpConfigurationManifest XML file', TOASTER_TYPES.ERROR);            
               observer.next(null);
             }
           });
