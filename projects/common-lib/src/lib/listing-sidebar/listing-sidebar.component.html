@@ -131,10 +131,10 @@
               <img *ngIf="item.imageUrl.length > 2" [src]="item.imageUrl" class="user-fab fab-sm">
             </ng-container>
             <span style="word-break: break-all;" [ngClass]="selectedItem === item ? 'active-txt' : 'other-txt'"
-              title="{{ item[listOptions.sortKeys[0]] }}">{{ item[listOptions.sortKeys[0]] | truncate:[14] }}</span>
+              title="{{ item[listOptions.sortKeys[0]] }}">{{ item[listOptions.sortKeys[0]] | truncate:[8] }}</span>
           </span>
           <span *ngIf="item[listOptions.sortKeys[1]]" style="font-size: 14px;"
-            title="{{ item[listOptions.sortKeys[0]] }}">{{ item[listOptions.sortKeys[1]] | truncate:[14] }}</span>
+            title="{{ item[listOptions.sortKeys[1]] }}">{{ item[listOptions.sortKeys[1]] | truncate:[8] }}</span>
           <span *ngIf="item.showPending" style="display: flex; align-items: center; justify-content: center; height: 14px;width: 44px; position: absolute;bottom: 0;right: 0; color: #FFFFFF;border-radius: 8px 0 8px 0;
       background-color: #E76C6C;font-family: Roboto;font-size: 8px;letter-spacing: 0;line-height: 9px;">Pending</span>
 
