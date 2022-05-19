@@ -70,6 +70,10 @@ export class HardwareComponentListComponent implements OnInit {
   onFileDropped(event) {
     console.log('on file drop', event);
     const fileList = event;
+    if(fileList !== undefined && fileList[0].type !== "application/json"){
+      this.intercom.showToaster('Invalid File', 'Please select a valid JSON file that contains valid  device hardware configuration details.', TOASTER_TYPES.ERROR);
+      return false;
+    }
     this.file = fileList[0];
     if (this.file) {
       // this.uploadInfo.fileName = this.file.name.replace('.zip', '');

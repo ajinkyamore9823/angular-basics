@@ -70,6 +70,10 @@ export class WritebackCommandListComponent implements OnInit {
   onFileDropped(event) {
     console.log('on file drop', event);
     const fileList = event;
+    if(fileList[0] !== undefined && fileList[0].type !== "text/csv"){
+      this.intercom.showToaster('Invalid File', 'Please select a valid csv file that contains valid writeback command details.', TOASTER_TYPES.ERROR);
+      return false;
+    }
     this.file = fileList[0];
     if (this.file) {
       // this.uploadInfo.fileName = this.file.name.replace('.zip', '');

@@ -42,9 +42,9 @@
         
         <input type="file" name="file" id="file_input" hidden accept="application/json">
         <ng-template style="margin: 0 1em;" #showTable>
-          <div class="row-sb"
+          <div class="row-sb" libDnd (fileDropped)="onFileDropped($event)"
             style="background: rgba(0,84,143,0.16); padding: 2em 1em; border-radius: 8px; border: dotted #57627B 2px; margin: 2em;">
-            <div class="row-vc">
+            <div class="row-vc" >
 
               <div class="mx-2">
                 <img src="assets/img/header.svg" />

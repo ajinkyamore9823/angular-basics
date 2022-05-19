@@ -60,6 +60,10 @@ export class SoftwareComponentListComponent implements OnInit {
   onFileDropped(event) {
     console.log('on file drop', event);
     const fileList = event;
+    if(fileList !== undefined && fileList[0].type !== "application/zip"){
+      this.intercom.showToaster('Invalid File', 'Please select a valid software bundle zip file that contains valid  software manifest details.', TOASTER_TYPES.ERROR);
+      return false;
+    }
     this.file = fileList[0];
     if (this.file) {
       // this.uploadInfo.fileName = this.file.name.replace('.zip', '');
@@ -77,12 +81,18 @@ export class SoftwareComponentListComponent implements OnInit {
         if (arg) {
           this.dataSource.data = arg.map(x => {
             this.swVersion = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'];
+            let submanifest;
+            if(Array.isArray(x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest)){
+              submanifest = x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest;
+            }else if(typeof x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest === 'object'){
+              submanifest = [x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest];
+            }
             return {
               'COLLECTION NAME': 'OpSoftwareManifestCollection',
               'DEVICE TYPE': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'],
               'VERSION NUMBER': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'],
               'SOFTWARE MANIFEST FILE': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'],
-              children: x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((y: any) => {
+              children: submanifest.map((y: any) => {
                 return {
                   'COMPONENT FILE NAME': y['component-file-name'],
                   'VERSION NUMBER': y['version-number']
