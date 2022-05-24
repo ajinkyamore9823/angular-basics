@@ -259,7 +259,7 @@ export class ViewDeviceGroupComponent implements OnInit {
           this.filteredContents = PaginationComponent.processPages(this.devicesList, this.PAGES, this.PER_PAGE);
           this.PAGES = this.filteredContents.length;
           this.CURR_PAGE = 1;
-          console.log("device list on init>>>>>>>",this.filteredContents)
+         // console.log("device list on init>>>>>>>",this.filteredContents)
           this.getDevicessByGeofence();
         });
     });
@@ -357,7 +357,7 @@ export class ViewDeviceGroupComponent implements OnInit {
         this.filteredContents = PaginationComponent.processPages(this.devicesList, this.PAGES, this.PER_PAGE);
         this.PAGES = this.filteredContents.length;
         this.CURR_PAGE = 1;
-        console.log("on device selected devices>>>>>>>",this.filteredContents)
+        //console.log("on device selected devices>>>>>>>",this.filteredContents)
         this.getWriteBackCommands(this.devicesList[0].deviceTypeId);
         this.getDevicessByGeofence();        
       });
@@ -370,7 +370,7 @@ export class ViewDeviceGroupComponent implements OnInit {
       this.filteredContents = PaginationComponent.processPages(this.devicesList, this.PAGES, this.PER_PAGE);
       this.PAGES = this.filteredContents.length;
       this.CURR_PAGE = 1;
-              console.log("on device update devices>>>>>>>",this.filteredContents)
+      //console.log("on device update devices>>>>>>>",this.filteredContents)
 
     } else {
       const filteredContent = this.devicesList.filter(user => {
@@ -383,7 +383,7 @@ export class ViewDeviceGroupComponent implements OnInit {
       this.filteredContents = PaginationComponent.processPages(filteredContent, this.PAGES, this.PER_PAGE);
       this.PAGES = this.filteredContents.length;
       this.CURR_PAGE = 1;
-                    console.log("on device update devices else>>>>>>>",this.filteredContents)
+                    //console.log("on device update devices else>>>>>>>",this.filteredContents)
 
     }
   }
