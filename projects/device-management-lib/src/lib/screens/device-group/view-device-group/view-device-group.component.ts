@@ -258,6 +258,8 @@ export class ViewDeviceGroupComponent implements OnInit {
           });
           this.filteredContents = PaginationComponent.processPages(this.devicesList, this.PAGES, this.PER_PAGE);
           this.PAGES = this.filteredContents.length;
+          this.CURR_PAGE = 1;
+          console.log("device list on init>>>>>>>",this.filteredContents)
           this.getDevicessByGeofence();
         });
     });
@@ -354,6 +356,8 @@ export class ViewDeviceGroupComponent implements OnInit {
         }
         this.filteredContents = PaginationComponent.processPages(this.devicesList, this.PAGES, this.PER_PAGE);
         this.PAGES = this.filteredContents.length;
+        this.CURR_PAGE = 1;
+        console.log("on device selected devices>>>>>>>",this.filteredContents)
         this.getWriteBackCommands(this.devicesList[0].deviceTypeId);
         this.getDevicessByGeofence();        
       });
@@ -365,6 +369,9 @@ export class ViewDeviceGroupComponent implements OnInit {
     if (isInitialized) {
       this.filteredContents = PaginationComponent.processPages(this.devicesList, this.PAGES, this.PER_PAGE);
       this.PAGES = this.filteredContents.length;
+      this.CURR_PAGE = 1;
+              console.log("on device update devices>>>>>>>",this.filteredContents)
+
     } else {
       const filteredContent = this.devicesList.filter(user => {
         let isMatched = false;
@@ -375,6 +382,9 @@ export class ViewDeviceGroupComponent implements OnInit {
       });
       this.filteredContents = PaginationComponent.processPages(filteredContent, this.PAGES, this.PER_PAGE);
       this.PAGES = this.filteredContents.length;
+      this.CURR_PAGE = 1;
+                    console.log("on device update devices else>>>>>>>",this.filteredContents)
+
     }
   }
 
@@ -854,6 +864,7 @@ const isFilterNotAvailable = Object.values(this.filter).every(
 if(isFilterNotAvailable){
     this.filteredContents = PaginationComponent.processPages(this.devicesList, this.PAGES, this.PER_PAGE);
     this.PAGES = this.filteredContents.length;
+    this.CURR_PAGE = 1;
     //console.log("no filter available",this.filteredContents,this.devicesList);
 }
   }
@@ -1015,6 +1026,7 @@ let filteredData: any;
 
        this.filteredContents = PaginationComponent.processPages(this.filteredDevices, this.PAGES, this.PER_PAGE);
        this.PAGES = this.filteredContents.length;
+       this.CURR_PAGE = 1;
    // console.log("filter toggle >>>>>>>>>>>>>>",this.filteredDevices,this.devicesList);
 
     }

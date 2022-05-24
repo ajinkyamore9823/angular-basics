@@ -103,8 +103,8 @@ export class NewUserScreenComponent implements OnInit {
       }, 1000);
     }, (err) => {
       this.isBusy = false;
-            let title = err?.error?.status;
-let desc = `User creation failed due to "${err?.error?.message}"`;
+            let title = "User creation failed";
+let desc = `${err?.error?.detail}`;
 if(err.status === 403){
   title = "Access Denied"
   desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"

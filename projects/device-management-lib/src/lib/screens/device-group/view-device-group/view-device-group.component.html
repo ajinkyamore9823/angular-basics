@@ -371,7 +371,7 @@
                   </div> -->
                 </div>
                 <nav class="mx-auto d-flex">
-                  <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE"
+                  <pagination [currentPage]="CURR_PAGE" [pageCount]="PAGES" [visiblePages]="PER_PAGE"
                     (afterPageSelected)="afterPageSelected($event)">
                   </pagination>
                 </nav>

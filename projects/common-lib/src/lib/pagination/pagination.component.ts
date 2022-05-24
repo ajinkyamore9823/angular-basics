@@ -11,7 +11,7 @@ export class PaginationComponent implements OnInit {
   @Input() pageCount: number;
   @Input() visiblePages: number;
 
-  currentPage = 1;
+  @Input() currentPage = 1;
 
   @Output() afterPageSelected: EventEmitter<any> = new EventEmitter();
 
