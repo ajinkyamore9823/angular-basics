@@ -196,7 +196,7 @@ export class DeviceTypeScreenComponent implements OnInit {
   setUpSoftwareComponents() {
     this.componentSelected = 'software-component';
     this.componentFileUploadMessage = 'Upload Software Components list';
-    this.fileUploadMessage = 'Software components is not selected please upload Software components files';
+    this.fileUploadMessage = 'Software Components are not selected please upload Software component files';
     this.fileUploadLink = '/screens/device-mgmt/software-component-list';
     if(this.selectedDevice != null && this.selectedDevice.packageVersionId != null){     
       let packageData = {};
