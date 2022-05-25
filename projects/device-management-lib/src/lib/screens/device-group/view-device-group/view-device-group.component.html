@@ -162,6 +162,7 @@
                     </div>
                   </div>
                 </div>
+
               </div>
               <div class="operation-status-container">
                 <div class="graph">
@@ -219,11 +220,11 @@
           </div>
 
           <div class="device-group-lower-card">
-            <div class="search-bar-container p-3">
-              <div class="search-filter">
+            <div class="search-bar-container px-2 p-3">
+              <div class="search-filter" style="padding-left: 0px;">
                 <div class="search-input">
                   <div class="search-wrapper">
-                    <input class="search-input" placeholder="Search Device" type="search" [ngModel]="searchDevice"
+                    <input class="search-input" placeholder="Search" type="search" [ngModel]="searchDevice"
                       (ngModelChange)="updateDeviceList($event)">
                     <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
                   </div>
