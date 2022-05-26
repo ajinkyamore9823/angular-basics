@@ -1,5 +1,5 @@
-<mat-table #table id="parentTable" [dataSource]="dataSource" style="overflow-x: hidden;margin: 0;max-height: 500px;"
-    multiTemplateDataRows>
+<mat-table #table id="parentTable" [ngClass]="!forNewCampaign ? 'notForCampaign' : ''" [dataSource]="dataSource"
+    style="overflow-x: hidden;margin: 0;max-height: 500px;" multiTemplateDataRows>
 
     <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
         <div *ngIf="column != '#';else showE">
@@ -16,17 +16,17 @@
                 <img style="padding-left: 10px;" *ngIf="column === 'NAME'" (click)="sort('NAME')"
                     src="assets/img/sort.svg" />
             </mat-header-cell>
-            <mat-cell *matCellDef="let element;let i = dataIndex;"  title="{{ element[column] }}"
+            <mat-cell *matCellDef="let element;let i = dataIndex;" title="{{ element[column] }}"
                 style="align-items:initial;font-size: 16px; color: #DADDE0; font-family: 'Roboto';padding: 10px;position: relative;">
-                <mat-radio-group [(ngModel)]="selectedPackageVersion" (change)="packageSelected(element)" *ngIf="showSelection">
-                <mat-radio-button style="position: absolute;padding: 0px !important;
-    padding-right: 10px;" [value]="element.data.packageVersionId"
-                    *ngIf="column === 'NAME'"> 
-                    <!-- && (selectedRow === element || selectedPackage === element) -->
-                </mat-radio-button>
-            </mat-radio-group>
+                <mat-radio-group [(ngModel)]="selectedPackageVersion" (change)="packageSelected(element)"
+                    *ngIf="showSelection">
+                    <mat-radio-button style="position: absolute;padding: 0px !important;
+    padding-right: 10px;" [value]="element.data.packageVersionId" *ngIf="column === 'NAME'">
+                        <!-- && (selectedRow === element || selectedPackage === element) -->
+                    </mat-radio-button>
+                </mat-radio-group>
                 <div>{{ element[column] | truncate:[25] }}
-                </div> 
+                </div>
                 <!-- {{element.data.packageVersionId}}| {{selectedPackageVersion}} | {{element.chk}} -->
 
 

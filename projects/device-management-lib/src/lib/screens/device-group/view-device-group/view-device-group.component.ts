@@ -224,9 +224,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    setTimeout(() => {
-      this.loadMap();
-    }, 500);
+
     this.intercom.setSelectedModule('device-mgmt');
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.intercom.getISub('selectedDeviceGroup').subscribe(d => {
@@ -259,6 +257,9 @@ export class ViewDeviceGroupComponent implements OnInit {
           this.filteredContents = PaginationComponent.processPages(this.devicesList, this.PAGES, this.PER_PAGE);
           this.PAGES = this.filteredContents.length;
           this.CURR_PAGE = 1;
+          setTimeout(() => {
+            this.loadMap();
+          }, 300);
          // console.log("device list on init>>>>>>>",this.filteredContents)
           this.getDevicessByGeofence();
         });

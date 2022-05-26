@@ -135,9 +135,15 @@ padding-left: 46px !important;}
 position: relative;left: 2em;
 }
 
+.notForCampaign{
+mat-row > mat-cell:first-child > div{
+position: relative;left: 1em !important;
+}
+}
+
 .first-header{
 
-padding: 5px 10px 5px 29px !important;
+padding: 5px 10px 5px 10px !important;
 }
 
 .example-radio-group {
