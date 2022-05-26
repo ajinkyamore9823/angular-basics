@@ -43,6 +43,8 @@ export class NewCampaignScreenComponent implements OnInit,OnChanges,AfterViewIni
       device : "Device Groups"
     }
   ];
+  selectedDeviceOption: string;
+  selectedDeviceType:string;
   devices = [];
   filteredDevices : any;
   deviceGroups = []
@@ -198,10 +200,12 @@ getAllPackages(){
 afterSelectingDevice(event){
   this.selectedDevice = event.device;
   if(event.device !== 'Device Groups'){
+    this.selectedDeviceOption = event.device;
       this.createCampaignData.deviceGroupId = null;
 this.devices = [];
 this.createCampaignData.devices = []
   }else{
+    this.selectedDeviceOption = event.device;
     this.devices = [];
     this.createCampaignData.devices = []
   }
@@ -210,6 +214,7 @@ this.createCampaignData.devices = []
 }
 afterSelectingDeviceType(event){
   console.log("device type selected",event);
+  this.selectedDeviceType = event.deviceType;
   this.filterCriteria.location = {};
   this.createCampaignData.targetType = event.deviceType;
   this.createCampaignData.targetTypeId = event.deviceTypeId;
@@ -279,7 +284,7 @@ console.log("filtered devices on search text",this.devices,this.filteredDevices)
     let selectedConnectionStatus = `{\"connection_state\":\"${this.filterCriteria.selectedConnectionStatus}\"}`;
     let deviceTypeId = `{\"device_type_id\":${parseInt(this.filterCriteria.deviceTypeId)}}`;
     let queryArr = []
-
+    this.createCampaignData.devices = [];
   for (const property in this.filterCriteria) {
     if(typeof(this.filterCriteria[property]) !== 'object' && this.filterCriteria[property] !== ''){
       if(property === 'selectedFaultsStatus'){
@@ -337,7 +342,10 @@ filter = {
   }
 
   onSelectDevice(device){
-    if(this.createCampaignData.devices.length && this.createCampaignData.devices.some(e => e.deviceId !== device.deviceId)){
+    if(this.createCampaignData.devices.length && this.createCampaignData.devices.some(e => e.deviceId === device.deviceId)){
+      this.createCampaignData.devices = this.createCampaignData.devices.filter(e => e.deviceId !== device.deviceId);
+    }
+  else if(this.createCampaignData.devices.length && this.createCampaignData.devices.some(e => e.deviceId !== device.deviceId)){
    this.createCampaignData.devices.push(device);
     console.log("device selected",this.createCampaignData.devices)
     }else if(!this.createCampaignData.devices.length){
@@ -741,6 +749,10 @@ localStorage.setItem("selectedPackageVersionId",JSON.stringify(event));
     } else {
       // this.snackBarService.openSnackBar('Please select geo-fence in the map', 'error');
     }
+  }
+  conStateChange(type:string,data:any){
+    // this.selectedConnectionStatus = data.value;
+    this.changeRadioButton(data.value,type);
   }
 
 }

@@ -95,7 +95,8 @@ export class NewDeviceGroupScreenComponent implements OnInit {
       }
     ]
   };
-
+  selectedDeviceOption: string;
+  selectedDeviceType:string;
     filterCriteriaForDevices = {
     deviceTypeId : "",
   selectedConnectionStatus : "",
@@ -743,7 +744,7 @@ console.log("filtered devices on search text",this.devices,this.filteredDevices)
     let selectedConnectionStatus = `{\"connection_state\":\"${this.filterCriteriaForDevices.selectedConnectionStatus}\"}`;
     let deviceTypeId = `{\"td.device_type_id\":${parseInt(this.filterCriteriaForDevices.deviceTypeId)}}`;
     let queryArr = []
-
+    this.selectedDevices = [];
   for (const property in this.filterCriteriaForDevices) {
     if(typeof(this.filterCriteriaForDevices[property]) !== 'object' && this.filterCriteriaForDevices[property] !== ''){
       if(property === 'selectedFaultsStatus'){
@@ -826,6 +827,7 @@ if(this.selectedDevices.length){
   }
 
   afterSelectingDeviceType(event){
+    this.selectedDeviceType = event.deviceType;
     this.deviceType = event;
   console.log("device type selected",event);
   this.filterCriteriaForDevices.location = {};
@@ -834,6 +836,11 @@ if(this.selectedDevices.length){
   this.filterCriteriaForDevices.deviceTypeId = "" + event.deviceTypeId;
   this.searchDevices();
   
+}
+
+conStateChange(type:string,data:any){
+  // this.selectedConnectionStatus = data.value;
+  this.changeRadioButton(data.value,type);
 }
 
 }

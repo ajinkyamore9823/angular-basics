@@ -115,7 +115,7 @@
                         style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
                         Device Types</div>
                       <app-dropdown style="display: block; width: 100%;" [options]="deviceTypes" [key]="'deviceType'"
-                        (afterSelected)="afterSelectingDeviceType($event)">
+                        (afterSelected)="afterSelectingDeviceType($event)"  [value]="selectedDeviceType">
                       </app-dropdown>
                     </div>
                     <div>
@@ -127,7 +127,7 @@
                           Filter the Device List based on the Connection Status of the device
                         </p>
 
-                        <div *ngFor="let one of ['Connected', 'Offline']" class="radio">
+                        <!-- <div *ngFor="let one of ['Connected', 'Offline']" class="radio">
                           <div>
                             <input [(ngModel)]="selectedConnectionStatus"
                               (click)="clickedRadioButton(selectedConnectionStatus,'selectedConnectionStatus')"
@@ -136,8 +136,15 @@
                             <label [for]="one" class="radio__label">{{one}}</label>
                           </div>
                           <br>
-                        </div>
-
+                        </div> -->
+                        <mat-radio-group
+  aria-labelledby="example-radio-group-label"
+  class="example-radio-group"
+  [(ngModel)]="selectedConnectionStatus">
+  <mat-radio-button class="example-radio-button" *ngFor="let ConnectionStatus of ['Connected', 'Offline']" [value]="ConnectionStatus" (change)="conStateChange('selectedConnectionStatus', $event)">
+    <label [for]="ConnectionStatus"> {{ConnectionStatus}} </label>
+  </mat-radio-button>
+  </mat-radio-group>
 
 
                       </div>
@@ -148,7 +155,7 @@
                         <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
                           Filter the Device List based on the Faults Status of the device
                         </p>
-                        <div *ngFor="let one of ['None', 'Degraded', 'Out of Service']" class="radio">
+                        <!-- <div *ngFor="let one of ['None', 'Degraded', 'Out of Service']" class="radio">
                           <div>
                             <input class="radio__input"
                               (click)="clickedRadioButton(selectedFaultsStatus,'selectedFaultsStatus')"
@@ -160,8 +167,15 @@
                             </label>
                           </div>
                           <br>
-                        </div>
-
+                        </div> -->
+                        <mat-radio-group
+  aria-labelledby="example-radio-group-label"
+  class="example-radio-group"
+  [(ngModel)]="selectedFaultsStatus">
+  <mat-radio-button class="example-radio-button" *ngFor="let FaultStatus of ['None', 'Degraded', 'Out of Service']" [value]="FaultStatus" (change)="conStateChange('selectedFaultsStatus', $event)">
+    <label [for]="FaultStatus"> {{FaultStatus}} </label>
+  </mat-radio-button>
+  </mat-radio-group>
 
                       </div>
                       <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
@@ -172,7 +186,7 @@
                           Filter the Device List based on the Operational Status of the device
                         </p>
 
-                        <div *ngFor="let one of ['In Operation', 'Not in operation']" class="radio">
+                        <!-- <div *ngFor="let one of ['In Operation', 'Not in operation']" class="radio">
                           <div>
                             <input class="radio__input"
                               (click)="clickedRadioButton(selectedOperationalStatus,'selectedOperationalStatus')"
@@ -184,8 +198,15 @@
                             </label>
                           </div>
                           <br>
-                        </div>
-
+                        </div> -->
+                        <mat-radio-group
+  aria-labelledby="example-radio-group-label"
+  class="example-radio-group"
+  [(ngModel)]="selectedOperationalStatus">
+  <mat-radio-button class="example-radio-button" *ngFor="let OperationalStatus of ['In Operation', 'Not in operation']" [value]="OperationalStatus" (change)="conStateChange('selectedOperationalStatus', $event)">
+    <label [for]="OperationalStatus"> {{OperationalStatus}} </label>
+  </mat-radio-button>
+  </mat-radio-group>
 
                       </div>
                       <div style="background-color: #24354A;float: right;" class="p-3">
@@ -235,7 +256,7 @@
                         style="padding: 0px;border-radius: 8px;">
                         <div
                           style="padding: 16px; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px;">
-                          <mat-checkbox title="{{one.serialNo}}" (click)="onSelectDevice(one)" class="example-margin"
+                          <mat-checkbox style="display: inline;" title="{{one.serialNo}}" (click)="onSelectDevice(one)" class="example-margin"
                             [(ngModel)]="one.isChecked">
                             <span class="text-wrap">{{one.serialNo | truncate:[12] ||
                               "NA"}}</span>
