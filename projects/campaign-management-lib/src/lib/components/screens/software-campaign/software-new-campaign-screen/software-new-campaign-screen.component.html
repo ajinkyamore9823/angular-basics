@@ -3,15 +3,15 @@
         <creation-content-area [contentOptions]="contentOptions">
             <div class="row-vc pt-4 px-4">
                 <div *ngIf="activeTab === 'Packages'">
-                    <div style="position: absolute;" class="mt-3" *ngIf="packageDataCount > 0">
-                        <!-- <mat-checkbox [checked]="packageSelectedCheck" style="justify-content: left;    background-color: #344754;
+                    <div style="position: absolute;justify-content: left;    background-color: #344754;
                         padding-left: 10px;
                         padding-right: 10px;
                         border-radius: 8px;
-                        border: solid 1px #636465;"></mat-checkbox> -->
+                        border: solid 1px #636465;" class="mt-3" *ngIf="packageDataCount > 0">
+                        <!-- <mat-checkbox [checked]="packageSelectedCheck"></mat-checkbox> -->
                         <span
-                                style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">{{packageDataCount}}
-                                Package is selected out of {{packageDetails.length}}</span>
+                            style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">{{packageDataCount}}
+                            Package is selected out of {{packageDetails.length}}</span>
                     </div>
 
                     <br><br><br>
@@ -22,7 +22,11 @@
                 </div>
 
                 <div *ngIf="activeTab === 'Devices'">
-                    <div style="position: absolute;" class="mt-3" *ngIf="createCampaignData.devices.length">
+                    <div style="position: absolute;justify-content: left;    background-color: #344754;
+                        padding-left: 10px;
+                        padding-right: 10px;
+                        border-radius: 8px;
+                        border: solid 1px #636465;" class="mt-1s" *ngIf="createCampaignData.devices.length">
                         <!-- <mat-checkbox [checked]="true" style="justify-content: left;    background-color: #344754;
                                                             padding-left: 10px;
                                                             padding-right: 10px;
@@ -30,8 +34,8 @@
                                                             border: solid 1px #636465;">
                         </mat-checkbox> -->
                         <span
-                                style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">{{createCampaignData.devices.length}}
-                                Devices are selected out of {{devicesForFilter? devicesForFilter.length : 0}}</span>
+                            style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">{{createCampaignData.devices.length}}
+                            Devices are selected out of {{devicesForFilter? devicesForFilter.length : 0}}</span>
                     </div>
                 </div>
 
