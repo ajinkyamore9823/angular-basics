@@ -160,6 +160,9 @@ export class EditDeviceGroupScreenComponent implements OnInit {
         data: this.updateData
       });
       dialogRef.afterClosed().subscribe(d => {
+        if(d === null){
+          return false;
+        }
    console.log("popup closed")
 
     if (!this.validate()) {
@@ -722,7 +725,9 @@ console.log("filtered devices on search text",this.preExitendDevices,this.filter
   onSelectDevice(device){
     console.log("device",device)
     console.log("this.selectedDevices.filter((x:any)=>{if(x.deviceId === device.deviceId){ return x}})",this.selectedDevices.filter((x:any)=>{if(x.deviceId === device.deviceId){ return x}}).length)
-if(this.selectedDevices.filter((x:any)=>{if(x.deviceId === device.deviceId){ return x}}).length){
+    if(this.selectedDevices.length && this.selectedDevices.some(e => e.deviceId === device.deviceId)){
+      this.selectedDevices = this.selectedDevices.filter(e => e.deviceId !== device.deviceId);
+    }else if(this.selectedDevices.filter((x:any)=>{if(x.deviceId === device.deviceId){ return x}}).length){
    this.selectedDevices = this.selectedDevices.filter((x:any)=>{if(x.deviceId !== device.deviceId){ return x}});
        console.log("device removed",this.selectedDevices)
 

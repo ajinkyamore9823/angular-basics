@@ -23,7 +23,10 @@
                 </div>
 
                 <div *ngIf="activeTab === 'Devices'">
-                    <div style="position: absolute;" class="mt-3" *ngIf="createCampaignData.devices.length">
+                    <div style="position: absolute; border-radius: 8px;
+                    border: solid 1px #636465;
+                    padding: 0px 5px;
+                    background-color: #344754;" class="mt-3" *ngIf="createCampaignData.devices.length">
                         <!-- <mat-checkbox [checked]="true" style="justify-content: left;    background-color: #344754;
                                         padding-left: 10px;
                                         padding-right: 10px;
@@ -77,7 +80,7 @@
                         <div class="py-3">
                             <div style="font-family: 'Futura Bold' !important;border-radius: 12px;background-color: #004373;margin: 3vh;"
                                 class="row">
-                                <div style="padding: 2vh;" class="col-md-4">FILTERS</div>
+                                <div style="padding: 2vh;" class="col-md-4">{{selectedDeviceOption !== 'Device Groups'?'FILTERS':'DEVICE GROUP LIST'}}</div>
                                 <div style="border-left: solid 0.5px rgba(0,154,255,0.15);padding: 2vh;"
                                     class="col-md-8">DEVICES FILTER LIST</div>
                             </div>
@@ -288,7 +291,7 @@
 
 
                                         <button style="box-shadow: none;"
-                                            [ngClass]="selectedDevice !== 'Device Groups' ? 'blue-btn' : 'btn-disabled'"
+                                        [ngClass]="mapEnabled === false?'btn-disabled':'btn-primary'" [disabled]="!mapEnabled"
                                             mat-button (click)="onGoClicked()">Filter</button>
                                     </div>
 

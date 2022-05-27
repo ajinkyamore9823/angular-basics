@@ -24,7 +24,7 @@ cardTitle = ""
   }
 
   onBtnClicked(){
- this.dialogRef.close(null);
+ this.dialogRef.close(true);
   }
 
   onCancleClicked(){

@@ -284,7 +284,25 @@ table {
   color: #FFFFFF;
 }
 
- .btn-disabled {
+ .btn-primary {
+  background: #2695DF;
+  border: solid 1px #2695DF;
+  border-radius: 8px;
+  font-size: 16px;
+  min-width: auto;
+  width: auto;
+  height: 45px;
+  margin-top: 0em;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1em 1.5em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+.btn-disabled {
   background: transparent;
   border: solid 1px #7b7b7b;
   border-radius: 8px;

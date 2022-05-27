@@ -80,7 +80,7 @@
                         <div class="py-3">
                             <div style="font-family: 'Futura Bold' !important;border-radius: 12px;background-color: #004373;margin: 3vh;"
                                 class="row">
-                                <div style="padding: 2vh;" class="col-md-4">FILTERS</div>
+                                <div style="padding: 2vh;" class="col-md-4">{{selectedDeviceOption !== 'Device Groups'?'FILTERS':'DEVICE GROUP LIST'}}</div>
                                 <div style="border-left: solid 0.5px rgba(0,154,255,0.15);padding: 2vh;"
                                     class="col-md-8">DEVICES FILTER LIST</div>
                             </div>
@@ -292,7 +292,7 @@
 
 
                                         <button style="box-shadow: none;"
-                                            [ngClass]="selectedDevice !== 'Device Groups' ? 'blue-btn' : 'btn-disabled'"
+                                        [ngClass]="mapEnabled === false?'btn-disabled':'btn-primary'" [disabled]="!mapEnabled"
                                             mat-button (click)="onGoClicked()">Filter</button>
                                     </div>
 

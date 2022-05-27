@@ -76,7 +76,10 @@
 
             </div>
             <div style="position: absolute;left: 10em;
-          top: -6.5em;" class="mt-3" *ngIf="selectedDevices.length > 0">
+          top: -6.5em; border-radius: 8px;
+    border: solid 1px #636465;
+    padding: 0px 5px;
+    background-color: #344754;" class="mt-3" *ngIf="selectedDevices.length > 0">
               <!-- <mat-checkbox [checked]="deviceSelectCheck" style="justify-content: left;    background-color: #344754;
                                           padding-left: 10px;
                                           padding-right: 10px;
@@ -242,8 +245,8 @@
                     </button>
 
 
-                    <button style="box-shadow: none;" class="btn-disabled" mat-button
-                      (click)="onGoClicked(false)">Go</button>
+                    <button style="box-shadow: none;" [ngClass]="mapEnabled === false?'btn-disabled':'btn-primary'" mat-button
+                      (click)="onGoClicked(false)" [disabled]="!mapEnabled">Go</button>
                   </div>
 
                   <div *ngIf="!mapEnabled" class="row">
