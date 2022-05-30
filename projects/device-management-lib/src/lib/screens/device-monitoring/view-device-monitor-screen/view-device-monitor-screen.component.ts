@@ -44,11 +44,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   theme: any;
   isLoading = false;
   showFilter : boolean = false;
-  showMap : boolean =false;
+  showMap : boolean = false;
+  showMap1 : boolean = false;
   rows = [];
   lng: any = [];
   lat: any = [];
-
   currentActiveTabIndex: number = 0;
 
   listOptions = {
@@ -243,7 +243,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
           this.listOptions = {
             ...this.listOptions,
             list: resp.content
-          };
+          };          
 
           if (!this.selectedDevice || Object.keys(this.selectedDevice).length == 0) {
                           console.log("fail in loading",this.selectedDevice)
@@ -291,9 +291,15 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
           this.intercom.setPersist('selectedDevice', resp)
           this.selectedDevice = resp;
           this.fetchInfo(this.selectedDevice);
-          setTimeout(() => {
-            this.loadMap();
-          }, 500);
+          this.showMap1 = false;
+          setTimeout(()=>{
+            this.showMap1 = true;
+            setTimeout(() => {
+            
+              this.loadMap();
+            }, 200);
+          },100)
+          
         });
     } else {
       console.log("1>>>>>>>>>>>>>>",this.selectedDevice,device)
@@ -469,7 +475,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   
       setTimeout(() => {
         this.loadMap();
-      }, 500);
+      }, 200);
     }
     if ('Device Properties' === this.activeSlide) {
       this.activeStatusSlide = null;

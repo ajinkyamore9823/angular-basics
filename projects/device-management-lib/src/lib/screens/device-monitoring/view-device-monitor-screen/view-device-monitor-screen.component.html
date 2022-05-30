@@ -229,7 +229,7 @@
                 <!-- MAP -->
                 <div class="py-4" style="flex: 8;">
                   <div class="map-container">
-                    <div class="map-container-ota-group" (resized)="onResized($event)">
+                    <div *ngIf="showMap1" class="map-container-ota-group" (resized)="onResized($event)">
                       <div id="geoFenceMap"></div>
                     </div>
                   </div>
