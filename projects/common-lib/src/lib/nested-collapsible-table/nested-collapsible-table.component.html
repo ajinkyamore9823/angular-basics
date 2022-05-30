@@ -86,8 +86,7 @@
 
     <!-- Expandable Table -->
     <ng-container matColumnDef="expandedDetail">
-      <mat-cell *matCellDef="let element; let j = index" [attr.colspan]="displayedColumns?.length"
-        >
+      <mat-cell *matCellDef="let element; let j = index" [attr.colspan]="displayedColumns?.length" >
         <div style="width: 100%; border-radius: 8px; background-color: rgba(41,61,74,0.46);" class="p-2 example-element-detail" *ngIf="element?.children?.length > 0"
           [@detailExpand]="expandedElement >= 0 ? 'expanded' : 'collapsed'">
           <div class="inner-table">
@@ -112,7 +111,7 @@
       [class.example-expanded-row]="expandedElement === i" (click)="toggleRow(element, i)">
     </mat-row>
     <mat-row *matRowDef="let row; columns: ['expandedDetail'];let i = dataIndex"
-      [ngStyle]="{'display': expandedElement === i ? 'block' : 'none'}" class="example-detail-row">
+      [ngStyle]="{'display': expandedElement === i ? 'block' : 'none'}" [class.having-child]="true" class="example-detail-row">
     </mat-row>
   </mat-table>
 </ng-template>
