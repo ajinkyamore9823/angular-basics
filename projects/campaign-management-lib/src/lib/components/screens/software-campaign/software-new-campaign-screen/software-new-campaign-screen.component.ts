@@ -177,8 +177,8 @@ goBack(){
 
 selectedTab(tab) { this.activeTab = tab;
 if(tab === "Devices"){
-  this.packageDataCount = 0;
-  this.createCampaignData.devices = []
+  //this.packageDataCount = 0;
+  //this.createCampaignData.devices = []
   this.PAGES = this.devices.length;
   this.CURR_PAGE = 1;
 }else{
@@ -426,13 +426,13 @@ filter = {
       this.map.controls.remove(mapControls);
       // Construct a zoom control and add it to the map.
       this.map.controls.add(new Atlas.control.ZoomControl(), {
-        position: Atlas.ControlPosition.BottomLeft
+        position: Atlas.ControlPosition.BottomRight
       });
 
       this.map.controls.add(new FullscreenControl({
         style: 'auto'
       }), {
-        position: Atlas.ControlPosition.BottomLeft
+        position: Atlas.ControlPosition.BottomRight
       });
 
       // Create an instance of the drawing manager and set drawing mode.
