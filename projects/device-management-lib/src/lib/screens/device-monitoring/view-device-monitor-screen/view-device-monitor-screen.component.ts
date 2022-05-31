@@ -63,7 +63,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     createBtn: false,
     cancleBtn: false,
     refreshBtn: true,
-    tabs: ['Status', 'Device Properties', 'Device Manifest', 'Configuration Tables', 'Key Status'],
+    tabs: ['Status', 'Device Properties', 'Device Manifest', 'Configuration Tables'],
     onCreateClicked: this.onCreateClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
@@ -87,7 +87,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   };
 
   activeSlide: string;
-  tabs: string[] = ['Status', 'Device Properties', 'Device Manifest', 'Configuration Tables', 'Key Status'];
+  tabs: string[] = ['Status', 'Device Properties', 'Device Manifest', 'Configuration Tables'];
 
   deviceConfigurationTabs = ['Software Manifest', 'Hardware Components'];
   activeDeviceConfSlide: string;
@@ -142,7 +142,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   ];
 
   public expandedElement: any;
-
+  
   dtabs = ['Update', 'Configuration tables'];
   activeTab = 'Update';
 
@@ -185,23 +185,29 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   refreshContent() {
    if(!this.activeSlide || this.activeSlide === '' || this.activeSlide === 'Status'){
          console.log("on refresh",this.activeSlide);
-
+         this.selectSidebarItem(this.selectedDevice);
           this.activeSlide = this.tabs[0];
     this.Breadcrumb = this.tabs[0];
     this.activeStatusSlide = '';
     }else if(this.activeSlide === 'Device Properties'){
           console.log("on refresh",this.activeSlide);
-
+          this.selectSidebarItem(this.selectedDevice);
         setTimeout(() => {
         this.initJSONEditor();
       }, 1000);
 
-    }else if(this.activeSlide === 'Device Configuration'){
+    }else if(this.activeSlide === 'Device Manifest'){
           console.log("on refresh",this.activeSlide);
-
-
+          if(this.activeDeviceConfSlide === "Software Manifest"){
+            this.selectDeviceConfigurationTab('Software Manifest');
+          }else{
+            this.selectDeviceConfigurationTab('Hardware Components');
+          }
+          
+          
     }else if(this.activeSlide === 'Configuration Tables'){
     console.log("on refresh",this.activeSlide);
+    this.afterTabSelected(this.activeSlide);
 
     }
   }
@@ -213,6 +219,26 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     this.showDefaultView = true;
 
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
+    this.intercom.getISub('selectedCustomer').subscribe(customer =>{
+      let sc:FilterCriteriaReqDTO  = {filterCriteria : "{\"customer_id\":"+customer.customerId+"}"};
+      this.deviceController.getDeviceDetailsBySearchUsingPOST(sc, 0, 2000).subscribe(resp => {
+        console.log('response for device based on status', resp);
+        this.deviceMonitoringListData = PaginationComponent.processPages(resp.content, this.PAGES, this.PER_PAGE);
+        this.listOptions = {
+          ...this.listOptions,
+          list: resp.content
+        };          
+
+        if (!this.selectedDevice || Object.keys(this.selectedDevice).length == 0) {
+                        console.log("fail in loading",this.selectedDevice)
+
+          this.selectSidebarItem(this.deviceMonitoringListData[0]);
+          this.intercom.setPersist('selectedDevice', this.deviceMonitoringListData[0]);
+          this.selectedDevice = this.deviceMonitoringListData[0];
+          this.fetchInfo(this.selectedDevice);
+        }        
+      });
+    })
     this.activeSlide = this.tabs[0];
     this.Breadcrumb = this.tabs[0];
     this.intercom.setSelectedModule('device-mgmt');
@@ -1049,7 +1075,11 @@ filterClickedEvent(event){
 }
 devices :any = [];
 updatedDevicesEvent(event){
-      this.devices = event;
+      this.devices = event.map(d =>{
+        let device = d;
+        device.title = d.serialNo
+        return device
+      });
            this.listOptions = {
             ...this.listOptions,
             list: this.devices
