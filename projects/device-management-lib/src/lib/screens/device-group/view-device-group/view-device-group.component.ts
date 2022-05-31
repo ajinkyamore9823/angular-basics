@@ -224,7 +224,6 @@ export class ViewDeviceGroupComponent implements OnInit {
   }
 
   ngOnInit(): void {
-
     this.intercom.setSelectedModule('device-mgmt');
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.intercom.getISub('selectedDeviceGroup').subscribe(d => {
@@ -251,9 +250,11 @@ export class ViewDeviceGroupComponent implements OnInit {
           } else {
             this.devicesList = [...resp];
           }
-          this.deviceTypeController.getWbCommandsForDeviceTypeUsingGET(this.devicesList[0].deviceTypeId).subscribe((data: any) => {
-            this.dataSource.data = data;
-          });
+          if(this.devicesList != undefined && this.devicesList.length>0){
+            this.deviceTypeController.getWbCommandsForDeviceTypeUsingGET(this.devicesList[0].deviceTypeId).subscribe((data: any) => {
+              this.dataSource.data = data;
+            });
+          }          
           this.filteredContents = PaginationComponent.processPages(this.devicesList, this.PAGES, this.PER_PAGE);
           this.PAGES = this.filteredContents.length;
           this.CURR_PAGE = 1;
@@ -359,7 +360,10 @@ export class ViewDeviceGroupComponent implements OnInit {
         this.PAGES = this.filteredContents.length;
         this.CURR_PAGE = 1;
         //console.log("on device selected devices>>>>>>>",this.filteredContents)
-        this.getWriteBackCommands(this.devicesList[0].deviceTypeId);
+        if(this.devicesList != undefined && this.devicesList.length>0){
+          this.getWriteBackCommands(this.devicesList[0].deviceTypeId);
+        }
+        
         this.getDevicessByGeofence();        
       });
     });
@@ -619,15 +623,17 @@ export class ViewDeviceGroupComponent implements OnInit {
   }
 
   removeMapLayers() {
-    if (this.map.layers.getLayerById('icon-marker')) {
-      this.map.layers.remove('icon-marker');
-    }
-    if (this.map.layers.getLayerById('symbol-layer')) {
-      this.map.layers.remove('symbol-layer');
-    }
-    if (this.map.layers.getLayerById('cluster-bubble')) {
-      this.map.layers.remove('cluster-bubble');
-    }
+    if(this.map != undefined && this.map.layers != undefined){
+      if (this.map.layers.getLayerById('icon-marker')) {
+        this.map.layers.remove('icon-marker');
+      }
+      if (this.map.layers.getLayerById('symbol-layer')) {
+        this.map.layers.remove('symbol-layer');
+      }
+      if (this.map.layers.getLayerById('cluster-bubble')) {
+        this.map.layers.remove('cluster-bubble');
+      }
+    }    
   }
 
   updateMapCenter() {
