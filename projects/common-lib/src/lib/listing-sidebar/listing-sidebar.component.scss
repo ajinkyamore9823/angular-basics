@@ -170,75 +170,75 @@ $border-color: #7B7B7B;
 
 // Radio
 .radio {
-    // display: inline-block;
-    position: relative;
-    // margin: 0 0 10px;
-    font-size: 16px;
-    line-height: 24px;
-    
-    &__input {
-        position: absolute;
-        top: 4px;
-        left: 0;
-        width: 36px;
-        height: 20px;
-        opacity: 0;
-        z-index: 0;
-    }
-    
-    // Unchecked
-    &__label {
-        display: block;
-        padding: 0 0 0 24px;
-        cursor: pointer;
-        
-        &:before {
-            content: '';
-            position: absolute;
-            top: 4px;
-            left: 0;
-            width: 16px;
-            height: 16px;
-            background-color: transparent;
-            border: 2px solid $border-color;
-            border-radius: 14px;
-            z-index: 1;
-            transition: border-color 0.28s cubic-bezier(.4, 0, .2, 1);
-        }
-         
-        &:after {
-            content: '';
-            position: absolute;
-            top: 8px;
-            left: 4px;
-            width: 8px;
-            height: 8px;
-            background-color: $accent-color;
-            border-radius: 50%;
-            z-index: 2;
-            transform: scale(0, 0);
-            transition: transform 0.28s cubic-bezier(.4, 0, .2, 1);
-        }
-    }
-    
-    // Checked
-    &__input:checked + &__label {
-        &:before {
-            border-color: $accent-color;
-        }
-        
-        &:after {
-            transform: scale(1, 1);
-        }
-    }
-    
-    // Focus
-    // Uncomment for accessible outline
-    // &__input:focus + &__label {
-    //     &:before {
-    //         outline: 1px dotted currentColor;
-    //     }
-    // }
+  // display: inline-block;
+  position: relative;
+  // margin: 0 0 10px;
+  font-size: 16px;
+  line-height: 24px;
+  
+  &__input {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      width: 36px;
+      height: 20px;
+      opacity: 0;
+      z-index: 0;
+  }
+  
+  // Unchecked
+  &__label {
+      display: block;
+      padding: 0 0 0 24px;
+      cursor: pointer;
+      
+      &:before {
+          content: '';
+          position: absolute;
+          top: 4px;
+          left: 0;
+          width: 16px;
+          height: 16px;
+          background-color: transparent;
+          border: 2px solid $border-color;
+          border-radius: 14px;
+          z-index: 1;
+          transition: border-color 0.28s cubic-bezier(.4, 0, .2, 1);
+      }
+       
+      &:after {
+          content: '';
+          position: absolute;
+          top: 8px;
+          left: 4px;
+          width: 8px;
+          height: 8px;
+          background-color: $accent-color;
+          border-radius: 50%;
+          z-index: 2;
+          transform: scale(0, 0);
+          transition: transform 0.28s cubic-bezier(.4, 0, .2, 1);
+      }
+  }
+  
+  // Checked
+  &__input:checked + &__label {
+      &:before {
+          border-color: $accent-color;
+      }
+      
+      &:after {
+          transform: scale(1, 1);
+      }
+  }
+  
+  // Focus
+  // Uncomment for accessible outline
+  // &__input:focus + &__label {
+  //     &:before {
+  //         outline: 1px dotted currentColor;
+  //     }
+  // }
 }
 
 ::ng-deep .search-wrapper{
@@ -253,4 +253,44 @@ border: none !important;
 img{
   fill: #FFA400 !important;
 }
+}
+
+.example-radio-group {
+  display: flex;
+  flex-direction: column;
+  margin: 15px 0;
+  align-items: flex-start;
+}
+
+.example-radio-button {
+  margin: 5px;
+}
+
+::ng-deep .mat-radio-outer-circle {
+  border: 1px solid var(--border) !important;
+}
+
+::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
+  border: 1px solid var(--yellow) !important;
+}
+
+::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
+.mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
+.mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
+.mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
+  background-color: var(--yellow) !important;
+}
+
+::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
+.mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
+.mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
+.mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
+  background-color: var(--yellow) !important;
+}
+
+::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
+.mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
+.mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
+.mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
+  background-color: var(--yellow) !important;
 }

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
 import { DeviceGroupControllerService,DeviceTypeControllerService } from 'api-lib';
 import { TOASTER_TYPES } from '../kpit-component/models/all.enum';
 import { PaginationComponent } from '../pagination/pagination.component';
@@ -9,9 +9,10 @@ import { IntercomService } from '../services/intercom.service';
   templateUrl: './listing-sidebar.component.html',
   styleUrls: ['./listing-sidebar.component.scss']
 })
-export class ListingSidebarComponent implements OnInit, OnChanges {
+export class ListingSidebarComponent implements OnInit, OnChanges{
 
   constructor(private deviceTypeControllerService : DeviceTypeControllerService,private intercom: IntercomService,private deviceGroupControllerService : DeviceGroupControllerService) { }
+  
   @Input() listOptions = {
     sortKeys: [],
     sortLabels: [],
@@ -23,12 +24,13 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
 @Output() mapClicked = new EventEmitter<any>();
 @Output() filterClicked = new EventEmitter<any>();
 @Output() updatedDevices = new EventEmitter<any>();
-
+conStatus:String;
   // Sorting Variables
   sortKey = null;
   sortIndex = 0;
   sortOrder = true; // false = 'desc' & true = 'asc'
-
+  favoriteSeason: string;
+  seasons: string[] = ['Winter', 'Spring', 'Summer', 'Autumn'];
   searchModel: string;  // Search Value
   selectedItem = {};    // Selected Item
   content = [];         // Rendred Content
@@ -59,7 +61,8 @@ mapEnabled : boolean = false;
 
   devices : any = [];
   deviceTypes : any = [];
-
+  selectedDeviceOption: string;
+  selectedDeviceType:string;
 
 filterCriteria = {
   deviceTypeId : "",
@@ -80,7 +83,7 @@ filterCriteria = {
       this.sort(0, false);
       this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
       this.PAGES = this.paginatedContent.length;
-      if (this.paginatedContent && Object.keys(this.paginatedContent[0][0]).length > 0) {
+      if (this.paginatedContent && this.paginatedContent[0] !== undefined && this.paginatedContent[0][0] !== undefined && Object.keys(this.paginatedContent[0][0]).length > 0) {
         this.selectSidebarItem(this.paginatedContent[0][0]);
       }
     } else {
@@ -211,8 +214,10 @@ showMap : boolean =false;
 
   afterSelectingDevice(event){
   if(event.device !== 'Device Groups'){
+    this.selectedDeviceOption = event.device;
 this.devices = [];
   }else{
+    this.selectedDeviceOption = event.device;
     this.devices = [];
   }
     console.log("device selected",event.device);
@@ -220,8 +225,10 @@ this.devices = [];
 }
 afterSelectingDeviceType(event){
   console.log("device type selected",event);
+  this.selectedDeviceType = event.deviceType;
   this.filterCriteria.location = {};
   this.filterCriteria.deviceTypeId = "" + event.deviceTypeId;
+  
   this.searchDevices();
 }
 
@@ -272,9 +279,9 @@ filter = {
 "filterCriteria": `{\"$and\":[${queryArr}]}`
 }
       console.log("query array",filter);
-  this.deviceGroupControllerService.searchDevicesByFiterCriteriaUsingPOST(filter).subscribe((x:any)=>{
+  this.deviceGroupControllerService.searchDevicesByFiterCriteriaUsingPOST(filter,0,2000).subscribe((x:any)=>{
   let devicesForfilter = x.map((y:any)=>{
-    return { ...y, isChecked : false}
+    return { ...y, isChecked : false,title : y.serialNo}
   });
 
   this.devices = devicesForfilter;
@@ -306,28 +313,28 @@ filter = {
     this.searchDevices();
   }
 
-    clickedRadioButton(val,type){
-     if(type === 'selectedConnectionStatus' && val === this.filterCriteria.selectedConnectionStatus){
-        this.filterCriteria.selectedConnectionStatus = "";
-          this.selectedConnectionStatus = undefined;
-                  console.log("selectedConnectionStatus clicked",this.filterCriteria.selectedConnectionStatus)
+  //   clickedRadioButton(val,type){
+  //    if(type === 'selectedConnectionStatus' && val === this.filterCriteria.selectedConnectionStatus){
+  //       this.filterCriteria.selectedConnectionStatus = "";
+  //         this.selectedConnectionStatus = undefined;
+  //                 console.log("selectedConnectionStatus clicked",this.filterCriteria.selectedConnectionStatus)
 
-    }    
-    if(type === 'selectedFaultsStatus'  && val === this.filterCriteria.selectedFaultsStatus){
-                this.filterCriteria.selectedFaultsStatus = "";
-  this.selectedFaultsStatus =undefined;
-        console.log("selectedFaultsStatus clicked",this.filterCriteria.selectedFaultsStatus)
+  //   }    
+  //   if(type === 'selectedFaultsStatus'  && val === this.filterCriteria.selectedFaultsStatus){
+  //               this.filterCriteria.selectedFaultsStatus = "";
+  // this.selectedFaultsStatus =undefined;
+  //       console.log("selectedFaultsStatus clicked",this.filterCriteria.selectedFaultsStatus)
 
-    }
-    if(type === 'selectedOperationalStatus'  && val === this.filterCriteria.selectedOperationalStatus){
-                this.filterCriteria.selectedOperationalStatus = "";
-                this.selectedOperationalStatus = undefined;
-        console.log("selectedOperationalStatus clicked",this.filterCriteria.selectedOperationalStatus)
+  //   }
+  //   if(type === 'selectedOperationalStatus'  && val === this.filterCriteria.selectedOperationalStatus){
+  //               this.filterCriteria.selectedOperationalStatus = "";
+  //               this.selectedOperationalStatus = undefined;
+  //       console.log("selectedOperationalStatus clicked",this.filterCriteria.selectedOperationalStatus)
 
-    }
-        this.searchDevices();
+  //   }
+  //       this.searchDevices();
 
-  }
+  // }
 
   changeRadioButton(val,type){
     if(type === 'selectedConnectionStatus'){
@@ -353,5 +360,10 @@ filter = {
             console.log("deviceTypes",this.deviceTypes);
 
     })
+  }
+
+  conStateChange(type:string,data:any){
+    // this.selectedConnectionStatus = data.value;
+    this.changeRadioButton(data.value,type);
   }
 }

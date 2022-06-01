@@ -1071,6 +1071,9 @@ mapClickedEvent(event){
 filterClickedEvent(event){
   this.showFilter = event;
   this.showMap = false;
+  setTimeout(() => {
+    this.loadMap();
+  }, 200);
   console.log("filter clicked event in dm",event)
 }
 devices :any = [];
