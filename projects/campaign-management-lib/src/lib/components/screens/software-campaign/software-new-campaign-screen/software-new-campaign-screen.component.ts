@@ -3,7 +3,7 @@ import { AfterViewInit, Component, OnChanges, OnInit, SimpleChange, SimpleChange
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
-import { CampaignRequestResourceService,PackageVersionResourceService,DeviceTypeControllerService,DeviceGroupControllerService } from 'api-lib';
+import { CampaignRequestResourceService,PackageVersionResourceService,DeviceTypeControllerService,DeviceGroupControllerService, DeviceControllerService } from 'api-lib';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
 import { PaginationComponent } from 'common-lib';
@@ -96,7 +96,7 @@ packageSelectedCheck : boolean = false;
 
 
   constructor(private intercom : IntercomService,private router : Router,private dialog: MatDialog
-,private deviceGroupControllerService : DeviceGroupControllerService,private packageVersionResourceService : PackageVersionResourceService,private deviceTypeControllerService : DeviceTypeControllerService) { }
+,private deviceGroupControllerService : DeviceGroupControllerService,private packageVersionResourceService : PackageVersionResourceService,private deviceTypeControllerService : DeviceTypeControllerService,private deviceController: DeviceControllerService) { }
   ngAfterViewInit(): void {
     if(localStorage.getItem('selectedPackageVersionId') !== undefined){
       this.createCampaignData["packageData"] = JSON.parse(localStorage.getItem('selectedPackageVersionId'))['data'];
@@ -287,7 +287,7 @@ console.log("filtered devices on search text",this.devices,this.filteredDevices)
     let selectedFaultsStatus = `{\"fault_status\":\"${this.filterCriteria.selectedFaultsStatus}\"}`;
     let selectedOperationalStatus = `{\"operational_status\":\"${this.filterCriteria.selectedOperationalStatus}\"}`;
     let selectedConnectionStatus = `{\"connection_state\":\"${this.filterCriteria.selectedConnectionStatus}\"}`;
-    let deviceTypeId = `{\"device_type_id\":${parseInt(this.filterCriteria.deviceTypeId)}}`;
+    let deviceTypeId = `{\"td.device_type_id\":${parseInt(this.filterCriteria.deviceTypeId)}}`;
     let queryArr = []
     this.createCampaignData.devices = [];
   for (const property in this.filterCriteria) {
@@ -309,15 +309,15 @@ console.log("filtered devices on search text",this.devices,this.filteredDevices)
       queryArr.push(this.locationQueryGen(this.filterCriteria[property]))
     }
 }
-
+let selectedCustomer = this.intercom.getPersist('selectedCustomer');
 if(queryArr.length && this.filterCriteria.deviceTypeId !== ""){
 filter = {
-"filterCriteria": `{\"$and\":[${queryArr}]}`
+"filterCriteria": `{\"$and\":[{\"customer_id\":${selectedCustomer.customerId}},${queryArr}]}`
 }
       console.log("query array",filter);
-  this.deviceGroupControllerService.searchDevicesByFiterCriteriaUsingPOST(filter).subscribe((x:any)=>{
+      this.deviceController.getDeviceDetailsBySearchUsingPOST(filter,0,2000).subscribe((x:any)=>{
     //this.mapEnabled = false;
-  let devicesForfilter = x.map((y:any)=>{
+  let devicesForfilter = x.content.map((y:any)=>{
     return { ...y, isChecked : false}
   });
 
@@ -338,6 +338,7 @@ filter = {
         },100)        
       }, 50);
       }
+      this.filterCriteria.location = {};
 })
 
 }else{

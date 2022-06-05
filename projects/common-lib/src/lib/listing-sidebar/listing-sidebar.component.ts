@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
-import { DeviceGroupControllerService,DeviceTypeControllerService } from 'api-lib';
+import { DeviceControllerService,DeviceTypeControllerService } from 'api-lib';
 import { TOASTER_TYPES } from '../kpit-component/models/all.enum';
 import { PaginationComponent } from '../pagination/pagination.component';
 import { IntercomService } from '../services/intercom.service';
@@ -11,7 +11,7 @@ import { IntercomService } from '../services/intercom.service';
 })
 export class ListingSidebarComponent implements OnInit, OnChanges{
 
-  constructor(private deviceTypeControllerService : DeviceTypeControllerService,private intercom: IntercomService,private deviceGroupControllerService : DeviceGroupControllerService) { }
+  constructor(private deviceTypeControllerService : DeviceTypeControllerService,private intercom: IntercomService,private deviceController: DeviceControllerService) { }
   
   @Input() listOptions = {
     sortKeys: [],
@@ -41,7 +41,7 @@ mapEnabled : boolean = false;
   PER_PAGE = 20;
   PAGES = 1;
   selectedModule;
-
+  selectedCustomer:any;
   sItem = {
     'user-mgmt': 'selectedUser',
     'role-mgmt': 'selectedRole',
@@ -84,7 +84,7 @@ filterCriteria = {
       this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
       this.PAGES = this.paginatedContent.length;
       if (this.paginatedContent && this.paginatedContent[0] !== undefined && this.paginatedContent[0][0] !== undefined && Object.keys(this.paginatedContent[0][0]).length > 0) {
-        this.selectSidebarItem(this.paginatedContent[0][0]);
+        //this.selectSidebarItem(this.paginatedContent[0][0]);
       }
     } else {
       this.sort(0, false);
@@ -102,6 +102,7 @@ filterCriteria = {
     this.intercom.getISub('selectedModule').subscribe(data => {
       this.selectedModule = data; ;
     });
+    this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
     // this.sort(0);
     // console.log("First: ", this.content[0]);
     // this.selectSidebarItem(this.content[0]);
@@ -209,6 +210,9 @@ showMap : boolean =false;
   onFilterClicked(){
      this.showFilter = !this.showFilter;
      console.log("show filter",this.showFilter)
+     if (this.paginatedContent && this.paginatedContent[0] !== undefined && this.paginatedContent[0][0] !== undefined && Object.keys(this.paginatedContent[0][0]).length > 0) {
+      this.selectSidebarItem(this.paginatedContent[0][0]);
+    }
     this.filterClicked.emit(this.showFilter);
   }
 
@@ -251,7 +255,7 @@ afterSelectingDeviceType(event){
     let selectedFaultsStatus = `{\"fault_status\":\"${this.filterCriteria.selectedFaultsStatus}\"}`;
     let selectedOperationalStatus = `{\"operational_status\":\"${this.filterCriteria.selectedOperationalStatus}\"}`;
     let selectedConnectionStatus = `{\"connection_state\":\"${this.filterCriteria.selectedConnectionStatus}\"}`;
-    let deviceTypeId = `{\"device_type_id\":${parseInt(this.filterCriteria.deviceTypeId)}}`;
+    let deviceTypeId = `{\"td.device_type_id\":${parseInt(this.filterCriteria.deviceTypeId)}}`;
     let queryArr = []
 
   for (const property in this.filterCriteria) {
@@ -275,13 +279,16 @@ afterSelectingDeviceType(event){
 }
 
 if(queryArr.length && this.filterCriteria.deviceTypeId != ""){
+  this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
 filter = {
-"filterCriteria": `{\"$and\":[${queryArr}]}`
+  "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomer.customerId}},${queryArr}]}`
 }
+
+localStorage.setItem("filterCriteria", JSON.stringify(this.filterCriteria));
       console.log("query array",filter);
-  this.deviceGroupControllerService.searchDevicesByFiterCriteriaUsingPOST(filter,0,2000).subscribe((x:any)=>{
-  let devicesForfilter = x.map((y:any)=>{
-    return { ...y, isChecked : false,title : y.serialNo}
+  this.deviceController.getDeviceDetailsBySearchUsingPOST(filter,0,2000).subscribe((x:any)=>{
+  let devicesForfilter = x.content.map((y:any)=>{
+    return { ...y, isChecked : false}
   });
 
   this.devices = devicesForfilter;

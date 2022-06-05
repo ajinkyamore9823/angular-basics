@@ -229,13 +229,13 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
           list: resp.content
         };          
 
-        if (!this.selectedDevice || Object.keys(this.selectedDevice).length == 0) {
+        if (this.deviceMonitoringListData !== undefined && this.deviceMonitoringListData.length>0) {
                         console.log("fail in loading",this.selectedDevice)
 
-          this.selectSidebarItem(this.deviceMonitoringListData[0]);
-          this.intercom.setPersist('selectedDevice', this.deviceMonitoringListData[0]);
-          this.selectedDevice = this.deviceMonitoringListData[0];
-          this.fetchInfo(this.selectedDevice);
+          this.selectSidebarItem(this.deviceMonitoringListData[0][0]);
+          this.intercom.setPersist('selectedDevice', this.deviceMonitoringListData[0][0]);
+          this.selectedDevice = this.deviceMonitoringListData[0][0];
+          //this.fetchInfo(this.selectedDevice);
         }        
       });
     })
@@ -271,34 +271,34 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
             list: resp.content
           };          
 
-          if (!this.selectedDevice || Object.keys(this.selectedDevice).length == 0) {
+          if (this.deviceMonitoringListData !== undefined && this.deviceMonitoringListData.length>0) {
                           console.log("fail in loading",this.selectedDevice)
 
             this.selectSidebarItem(this.deviceMonitoringListData[0]);
             this.intercom.setPersist('selectedDevice', this.deviceMonitoringListData[0]);
             this.selectedDevice = this.deviceMonitoringListData[0];
-            this.fetchInfo(this.selectedDevice);
+            //this.fetchInfo(this.selectedDevice);
           }        
         });
       } else {
-        this.deviceController.getDeviceListUsingGET(0, 5000).subscribe((resp: any) => {
-          console.log('get all devices response', resp);
-          this.devices = resp;
-          this.deviceMonitoringListData = PaginationComponent.processPages(resp, this.PAGES, this.PER_PAGE);
-          this.listOptions = {
-            ...this.listOptions,
-            list: resp
-          };
+        // this.deviceController.getDeviceListUsingGET(0, 5000).subscribe((resp: any) => {
+        //   console.log('get all devices response', resp);
+        //   this.devices = resp;
+        //   this.deviceMonitoringListData = PaginationComponent.processPages(resp, this.PAGES, this.PER_PAGE);
+        //   this.listOptions = {
+        //     ...this.listOptions,
+        //     list: resp
+        //   };
 
-          if (!this.selectedDevice || Object.keys(this.selectedDevice).length == 0) {
-                          console.log("fail in loading",this.selectedDevice)
+        //   if (this.deviceMonitoringListData !== undefined && this.deviceMonitoringListData.length>0) {
+        //                   console.log("fail in loading",this.selectedDevice)
 
-            this.selectSidebarItem(this.deviceMonitoringListData[0]);
-            this.intercom.setPersist('selectedDevice', this.deviceMonitoringListData[0]);
-            this.selectedDevice = this.deviceMonitoringListData[0];
-            this.fetchInfo(this.selectedDevice);
-          }
-        });
+        //     this.selectSidebarItem(this.deviceMonitoringListData[0]);
+        //     this.intercom.setPersist('selectedDevice', this.deviceMonitoringListData[0]);
+        //     this.selectedDevice = this.deviceMonitoringListData[0];
+        //     //this.fetchInfo(this.selectedDevice);
+        //   }
+        // });
       }
     });
     if (this.selectedDevice.deviceId) {
@@ -321,9 +321,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
           setTimeout(()=>{
             this.showMap1 = true;
             setTimeout(() => {
-            
               this.loadMap();
-            }, 200);
+            }, 300);
           },100)
           
         });
@@ -1065,6 +1064,9 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 mapClickedEvent(event){
   console.log("map clicked event in dm",event);
   this.showMap = event;
+  setTimeout(() => {
+    this.loadMap();
+  }, 200);
   this.showFilter = false;
 }
 

@@ -35,6 +35,8 @@ page = new Page();
   constructor(private deviceController: DeviceControllerService,private intercom : IntercomService) { }
 
   ngOnInit(): void {
+
+    this.filterCriteriaForDevices = JSON.parse(localStorage.getItem("filterCriteria"));
      this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
     setTimeout(() => {
       this.loadMap();
@@ -82,7 +84,6 @@ page = new Page();
       }), {
         position: Atlas.ControlPosition.BottomLeft
       });
-
       // Create an instance of the drawing manager and set drawing mode.
       this.drawingManager = new AtlasDrawingTools.drawing.DrawingManager(this.map, {
         toolbar: new AtlasDrawingTools.control.DrawingToolbar({
@@ -104,6 +105,10 @@ page = new Page();
       //   }
       // });
     });
+
+    
+      console.log(this.map.controls.getControls());
+    
   }
 
   getDevicessByGeofence() {
@@ -245,7 +250,7 @@ page = new Page();
     this.updateMapCenter();
   }
 
-  removeMapLayers() {
+  removeMapLayers() {    
     if (this.map.layers.getLayerById('icon-marker')) {
       this.map.layers.remove('icon-marker');
     }
@@ -392,7 +397,7 @@ filter = {
 "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomer.customerId}},${queryArr}]}`
 }
       console.log("query array",filter);
-  this.deviceController.getDeviceDetailsBySearchUsingPOST(filter).subscribe((x:any)=>{
+  this.deviceController.getDeviceDetailsBySearchUsingPOST(filter,0,2000).subscribe((x:any)=>{
   let devicesForfilter = x.content.map((y:any)=>{
     return { ...y, isChecked : false}
   });

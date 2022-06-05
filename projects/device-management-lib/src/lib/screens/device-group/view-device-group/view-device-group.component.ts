@@ -235,6 +235,7 @@ export class ViewDeviceGroupComponent implements OnInit {
     // });
     this.deviceGroupControllerService.getDeviceGroupsUsingGET(1, 100).subscribe((resp) => {
       this.listOptions = { ...this.listOptions, list: resp.content };
+      resp.content.sort((a,b) => a.groupName.localeCompare(b.groupName));
       this.deviceGroupList = [...resp.content];
       if (this.deviceGroupList.length > 0) {
         console.log('DS:', this.deviceGroupList[0]);
