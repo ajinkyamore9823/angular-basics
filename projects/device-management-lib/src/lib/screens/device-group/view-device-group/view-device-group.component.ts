@@ -276,10 +276,10 @@ export class ViewDeviceGroupComponent implements OnInit {
     this.deviceGroupControllerService.getDeviceGroupByIdUsingGET(deviceGroup.deviceGroupId).subscribe((resp: any) => {
       this.selectedDeviceGroup = resp;
       const chartData: any = [];
-      if (this.selectedDeviceGroup.countByStatus != null) {
-        if (this.selectedDeviceGroup.countByStatus[0].deviceStatus == 'Disconnected') {
-          this.graphSummary.connected = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByStatus[0].deviceCount;
-          this.graphSummary.notConnected = this.selectedDeviceGroup.countByStatus[0].deviceCount;
+      if (this.selectedDeviceGroup.countByConnectionState != null) {
+        if (this.selectedDeviceGroup.countByConnectionState[0].connectionState != undefined && this.selectedDeviceGroup.countByConnectionState[0].connectionState !== "Connected") {
+          this.graphSummary.connected = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByConnectionState[0].deviceCount;
+          this.graphSummary.notConnected = this.selectedDeviceGroup.countByConnectionState[0].deviceCount;
           chartData.push({
             name: 'Connected',
             value: this.graphSummary.connected
@@ -288,8 +288,8 @@ export class ViewDeviceGroupComponent implements OnInit {
             value: this.graphSummary.notConnected
           });
         } else {
-          this.graphSummary.connected = this.selectedDeviceGroup.countByStatus[0].deviceCount;
-          this.graphSummary.notConnected = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByStatus[0].deviceCount;
+          this.graphSummary.connected = this.selectedDeviceGroup.countByConnectionState[0].deviceCount;
+          this.graphSummary.notConnected = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByConnectionState[0].deviceCount;
           chartData.push({
             name: 'Connected',
             value: this.graphSummary.connected
@@ -327,7 +327,7 @@ export class ViewDeviceGroupComponent implements OnInit {
       }
       if (this.selectedDeviceGroup.countByFaultStatus != null) {
         chartData.length = 0;
-        if (this.selectedDeviceGroup.countByFaultStatus[0].faultStatus == 'No Fault') {
+        if (this.selectedDeviceGroup.countByFaultStatus[0].faultStatus == 'None') {
           this.graphSummary.notFaulty = this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
           this.graphSummary.faulty = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
           chartData.push({

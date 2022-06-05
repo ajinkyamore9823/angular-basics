@@ -1044,12 +1044,14 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     this.map.events.add('mouseleave', symbolLayer, function () {
       popup.close();
     });
-    this.map.setCamera({
-      center: [this.lng[0], this.lat[0]],
-      zoom: 15,
-      duration: 200,
-      type: 'fly'
-    });
+    if(this.lng[0] !== undefined && this.lat[0] !== undefined){
+      this.map.setCamera({
+        center: [this.lng[0], this.lat[0]],
+        zoom: 15,
+        duration: 200,
+        type: 'fly'
+      });
+    }    
   }
 
   removeMapLayers() {

@@ -103,7 +103,7 @@ getCampaignDevices(id) {
   
     this.campaignDataSource.data.forEach(x => {
               x.children = this.campaignDevices.map((x: any) => {
-          return  {'DEVICE ID' : x.deviceId , 'UPDATE STATUS' : x.updateStatus, 'TIMESTAMP' : x.statusOn};
+          return  {'DEVICE ID' : x.srNo , 'UPDATE STATUS' : x.updateStatus, 'TIMESTAMP' : x.statusOn};
         });
     });
 

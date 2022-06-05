@@ -97,6 +97,7 @@ export class ConfigTableViewComponent implements OnInit {
           data: x
         };
       });
+      this.content.sort((a,b) => b.data.createdOn.localeCompare(a.data.createdOn));
       this.dataSource1 = this.content; // Stored for sorting
       this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
       this.PAGES = this.dataSource.length;
