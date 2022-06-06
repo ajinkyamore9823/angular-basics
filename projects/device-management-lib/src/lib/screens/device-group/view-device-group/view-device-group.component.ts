@@ -1029,7 +1029,6 @@ let filteredData: any;
        this.PAGES = this.filteredContents.length;
        this.CURR_PAGE = 1;
    // console.log("filter toggle >>>>>>>>>>>>>>",this.filteredDevices,this.devicesList);
-
     }
   }
 }, 50);
