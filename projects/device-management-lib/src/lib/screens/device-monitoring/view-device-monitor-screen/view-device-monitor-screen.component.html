@@ -57,9 +57,11 @@
             <div class="col-3 p-5" style="border-right: 1px solid #7B7B7B;">
               <div class="row-vc">
                 <div style="margin-right: 10px;"><img src="assets/img/device_LogicalID.svg" alt="Corg Icon"></div>
-                <div style="flex-wrap: wrap;">
+                <div style="flex-wrap: wrap; width: 100%;">
                   <h5 class="mb-1 other-heading">Logical ID:</h5>
-                  <h3 class="mb-0 other-heading-data" style="word-wrap: normal;">
+                  <h3 class="mb-0 other-heading-data" style="word-wrap: normal;text-overflow: ellipsis;
+                  white-space: nowrap;
+                  overflow: hidden !important;" [title]="selectedDeviceDetails?.logicalDeviceId">
                     {{selectedDeviceDetails?.logicalDeviceId}}</h3>
                 </div>
               </div>
@@ -229,7 +231,7 @@
                 <!-- MAP -->
                 <div class="py-4" style="flex: 8;">
                   <div class="map-container">
-                    <div class="map-container-ota-group" (resized)="onResized($event)">
+                    <div *ngIf="showMap1" class="map-container-ota-group" (resized)="onResized($event)">
                       <div id="geoFenceMap"></div>
                     </div>
                   </div>
@@ -297,7 +299,7 @@
         </ng-container>
 
         <!-- Device Key Status Tab -->
-        <ng-container *ngIf="activeSlide == 'Key Status'">
+        <!-- <ng-container *ngIf="activeSlide == 'Key Status'">
           <div
             style="display: flex;background-color: rgba(41,61,74,0.46); border-radius: 8px; margin: 2em 0;flex-direction: column;">
             <div class="p-3" style="border-bottom: 2px solid #15191C !important;">
@@ -322,7 +324,7 @@
               </ng-container>
             </div>
           </div>
-        </ng-container>
+        </ng-container> -->
 
         <!-- Device Properties -->
         <ng-container *ngIf="activeSlide == 'Device Properties'">

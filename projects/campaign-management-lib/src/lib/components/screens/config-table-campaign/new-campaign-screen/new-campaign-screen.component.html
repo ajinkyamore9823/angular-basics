@@ -3,7 +3,7 @@
     <div class="container-fluid py-4 px-4">
         <creation-content-area [contentOptions]="contentOptions">
             <div class="row-vc pt-4 px-4">
-                <div *ngIf="activeTab === 'Packages'">{{packageDataCount}}
+                <div *ngIf="activeTab === 'Packages'">
                     <div style="position: absolute;" class="mt-3" *ngIf="packageDataCount > 0">
                         <!-- <mat-checkbox [checked]="packageSelectedCheck" style="justify-content: left;    background-color: #344754;
                         padding-left: 10px;
@@ -357,7 +357,7 @@
                                     </div>
 
                                     <div *ngIf="mapEnabled">
-                                        <div style="height: 550px;width: 90%;border-radius: 8px;margin: 1em auto;">
+                                        <div style="height: 725px;width: 90%;border-radius: 8px;margin: 1em auto;">
                                             <div class="map-container-ota-group" (resized)="onResized($event)">
                                                 <div id="geoFenceMap"></div>
                                             </div>

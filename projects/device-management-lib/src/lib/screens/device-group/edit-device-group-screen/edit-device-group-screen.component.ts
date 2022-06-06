@@ -470,13 +470,13 @@ console.log("filtered devices on search text",this.preExitendDevices,this.filter
 
       // Construct a zoom control and add it to the map.
       this.map.controls.add(new Atlas.control.ZoomControl(), {
-        position: Atlas.ControlPosition.BottomLeft
+        position: Atlas.ControlPosition.BottomRight
       });
 
       this.map.controls.add(new FullscreenControl({
         style: 'auto'
       }), {
-        position: Atlas.ControlPosition.BottomLeft
+        position: Atlas.ControlPosition.BottomRight
       });
 
       // Create an instance of the drawing manager and set drawing mode.
