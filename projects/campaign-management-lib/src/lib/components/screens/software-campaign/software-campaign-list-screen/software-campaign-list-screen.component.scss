@@ -29,3 +29,17 @@
   }
 
 }
+
+// ::ng-deep #parentTable>mat-row>mat-cell:last-child,
+// #parentTable>mat-header-row>mat-header-cell:last-child,
+// #parentTable>mat-footer-row>mat-footer-cell:last-child {
+//   display: flex;
+//   flex: 1 !important;
+//   border: none !important;
+// }
+
+::ng-deep lib-config-table > #parentTable > mat-row > mat-cell:last-child,
+lib-config-table > #parentTable > mat-hearder-row > mat-header-cell:last-child,
+lib-config-table > #parentTable > mat-footer-row > mat-footer-cell:last-child {
+  flex: 1 !important;
+}
