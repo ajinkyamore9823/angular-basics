@@ -147,7 +147,7 @@
 
     <div class="list-wrapper">
       <div *ngIf="!forDeviceMonitoring">
-        <div class="list-item" style="cursor: pointer;" (click)="selectSidebarItem(item)"
+        <div class="list-item" style="cursor: pointer; height: 50px;" (click)="selectSidebarItem(item)"
           *ngFor="let item of paginatedContent[CURR_PAGE - 1] || content"
           [ngClass]="selectedItem === item ? 'onclick-active' : 'item-item'">
 
@@ -216,19 +216,19 @@
               <div id="content">
                 <div id="left" style="padding-left: 1em;">
                   <div
-                    style="font-family: 'Roboto'; font-size: 10px; letter-spacing: 0;line-height: 25px;font-weight: lighter;">
+                    style="font-family: 'Roboto Light'; font-size: 10px; letter-spacing: 0;line-height: 25px;font-weight: lighter;">
                     Operational
                     Status</div>
-                  <div style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0;">{{item.operationalStatus}}
+                  <div style=" font-family: 'Roboto Regular'; font-size: 12px; letter-spacing: 0;line-height: 14px;">{{item.operationalStatus}}
                   </div>
                 </div>
 
                 <div id="right">
                   <div
-                    style="font-family: 'Roboto'; font-size: 10px; letter-spacing: 0;line-height: 25px;font-weight: lighter;">
+                    style="font-family: 'Roboto Light'; font-size: 10px; letter-spacing: 0;line-height: 25px;font-weight: lighter;">
                     Faults Status
                   </div>
-                  <div style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0;">{{item.faultStatus}}</div>
+                  <div style=" font-family: 'Roboto Regular'; font-size: 12px; letter-spacing: 0;line-height: 14px;">{{item.faultStatus}}</div>
                 </div>
               </div>
             </div>
