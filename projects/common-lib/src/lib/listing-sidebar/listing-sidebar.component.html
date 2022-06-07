@@ -121,7 +121,7 @@
 
     <div class="list-wrapper">
       <div *ngIf="!forDeviceMonitoring">
-        <div class="list-item" style="cursor: pointer;" (click)="selectSidebarItem(item)"
+        <div class="list-item" style="cursor: pointer; height: 50px;" (click)="selectSidebarItem(item)"
           *ngFor="let item of paginatedContent[CURR_PAGE - 1] || content"
           [ngClass]="selectedItem === item ? 'onclick-active' : 'item-item'">
 
