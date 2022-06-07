@@ -8,7 +8,7 @@
         {{ column }}
       </mat-header-cell>
       <mat-cell *matCellDef="let element" style="font-size: 16px; color: #DADDE0; font-family: 'Roboto';padding: 10px;">
-        {{element[column]}}
+        <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis">{{element[column]}}</div>
       </mat-cell>
     </div>
     <ng-template #showE>
@@ -27,7 +27,7 @@
   <ng-container matColumnDef="expandedDetail">
     <mat-cell *matCellDef="let element" [attr.colspan]="displayedColumns?.length"
       style="flex: 0 0 100%;width: 100%;padding: 0;display: flex;">
-      <div style="width: 100%;" class="example-element-detail" *ngIf="element?.submanifest?.length"
+      <div style="width: 100%;z-index: 0;" class="example-element-detail" *ngIf="element?.submanifest?.length"
         [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'">
         <div class="inner-table mat-elevation-z8" *ngIf="expandedElement">
           <mat-table #innerTables [dataSource]="element?.submanifest">
@@ -68,7 +68,7 @@
         </mat-header-cell>
         <mat-cell *matCellDef="let element" title="{{ element[column] }}" 
           style="font-size: 16px; color: #DADDE0; font-family: 'Roboto';padding: 10px; {{fontStyleBold}}">
-          {{ element[column] | truncate:[25] }} 
+          <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis">{{ element[column]}} </div>
         </mat-cell>
       </div>
       <ng-template #showE>
@@ -87,7 +87,7 @@
     <!-- Expandable Table -->
     <ng-container matColumnDef="expandedDetail">
       <mat-cell *matCellDef="let element; let j = index" [attr.colspan]="displayedColumns?.length" >
-        <div style="width: 100%; border-radius: 8px; background-color: rgba(41,61,74,0.46);" class="p-2 example-element-detail" *ngIf="element?.children?.length > 0"
+        <div style="width: 100%; border-radius: 8px; background-color: rgba(41,61,74,0.46); z-index: 0;" class="p-2 example-element-detail" *ngIf="element?.children?.length > 0"
           [@detailExpand]="expandedElement >= 0 ? 'expanded' : 'collapsed'">
           <div class="inner-table">
             <mat-table #innerTables [dataSource]="element.children">

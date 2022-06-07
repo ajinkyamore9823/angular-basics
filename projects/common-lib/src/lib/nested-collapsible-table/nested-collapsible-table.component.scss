@@ -17,7 +17,7 @@
   line-height: 15px;
   border-right: 1px solid rgba(0, 154, 255, 0.15);
   justify-content: flex-start;
-  margin: 0 10px;
+  //margin: 0 10px;
   padding: 0;
 }
 
@@ -66,14 +66,18 @@
   justify-content: center;
   text-align: center;
   vertical-align: middle;
+  margin-left: 10px ;
 }
 
 ::ng-deep #parentTable>mat-row>mat-cell:last-child,
 #parentTable>mat-header-row>mat-header-cell:last-child,
 #parentTable>mat-footer-row>mat-footer-cell:last-child {
   display: flex;
-  flex: 0 0 10%;
+  flex: 0.5;
   border: none !important;
+}
+::ng-deep #parentTable>mat-row>mat-cell:last-child>div{
+  margin-left: 10px;
 }
 
 .inner-row {
