@@ -181,10 +181,24 @@ filterCriteria = {
     if (this.listOptions.paginationEnabled) {
       this.sortOrder = true;
       if (this.searchModel === '') {
-        this.sortAlphabateically(this.content, Object.keys(this.content[0])[this.sortIndex]);
+        this.content = this.listOptions.list;
+        if(this.listOptions.sortKeys.length>0){
+          this.sortAlphabateically(this.content, this.listOptions.sortKeys[0]);  
+        }else{
+          this.sortAlphabateically(this.content, Object.keys(this.content[0])[this.sortIndex]);
+        }        
         this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
       } else {
-        this.sortAlphabateically(value, Object.keys(value[0])[this.sortIndex]);
+        if(value.length>0){
+          this.content = value;
+          if(this.listOptions.sortKeys.length>0){
+            this.sortAlphabateically(this.content, this.listOptions.sortKeys[0]);
+          }else{
+            this.sortAlphabateically(this.content, Object.keys(value[0])[this.sortIndex]);
+          }
+        }else{
+          this.content = [];
+        }
         this.paginatedContent = PaginationComponent.processPages(value, this.PAGES, this.PER_PAGE);
       }
       this.PAGES = this.paginatedContent.length;
@@ -195,7 +209,12 @@ filterCriteria = {
         this.content = value;
       }
       this.sortOrder = true;
-      this.sortAlphabateically(this.content, Object.keys(this.content[0])[this.sortIndex]);
+      if(this.listOptions.sortKeys.length>0){
+        this.sortAlphabateically(this.content, this.listOptions.sortKeys[0]);
+      }else{
+        this.sortAlphabateically(this.content, Object.keys(this.content[0])[this.sortIndex]);
+      }
+      
     }
 
   }
