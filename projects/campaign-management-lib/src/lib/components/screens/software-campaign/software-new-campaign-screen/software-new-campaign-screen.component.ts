@@ -554,16 +554,16 @@ filter = {
         // if(f>no>nc>healty)
         if (device.faultStatus != 'None') {
           iconName = 'orange-vehicle-icon';
-          description = device.faultStatus;
+          description = 'Faulty';
         } else if (device.operationalStatus != 'In Operation') {
           iconName = 'red-vehicle-icon';
-          description = device.operationalStatus;
-        } else if (device.connectionState == 'Disconnected') {
+          description = 'Not In Operation';
+        } else if (device.connectionState != 'Connected') {
           iconName = 'grey-vehicle-icon';
-          description =  device.connectionState;
+          description = 'Disconnected';
         } else {
           iconName = 'green-vehicle-icon';
-          description = 'Healthy'
+          description = 'Healthy';
         }
         const point = new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Point([longitude, latitude]), {
           id: device.deviceId,
@@ -736,6 +736,7 @@ this.packageDataCount = [event].length;
     this.selectedConnectionStatus = undefined;
     this.selectedFaultsStatus = undefined;
     this.selectedOperationalStatus = undefined;
+    this.filterCriteria.location = {};
     this.searchDevices();
   }
   onFilter() {

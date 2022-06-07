@@ -149,16 +149,25 @@ export class NewPackagesScreenComponent implements OnInit {
               //   return;
               // }
 
+              
               if (arg) {
                 this.dataSource.data = arg.map(x => {
                   this.uploadInfo.metaData = { hardwareType: x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'],
                 'revision-num': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['revision-num'] };
                   this.uploadInfo.version = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'];
+                  let opswm = [];
+                  if(Array.isArray(x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest) === false){
+                    opswm.push(x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest);
+                  }
                   return {
                     'SOFTWARE MANIFEST FILE': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'],
                     'VERSION NUMBER': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'],
                     'COMPONENT COUNT': x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest?.length,
-                    children : x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((y: any) => {
+                    children : Array.isArray(x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest) === false?
+                    opswm.map((y: any) => {
+                      return {'COMPONENT FILE NAME' : y['component-file-name'], 'VERSION NUMBER' : y['version-number']};
+                    }):                    
+                    x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((y: any) => {
                       return {'COMPONENT FILE NAME' : y['component-file-name'], 'VERSION NUMBER' : y['version-number']};
                     })
                   };
@@ -451,15 +460,20 @@ export class NewPackagesScreenComponent implements OnInit {
               'device-type': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type']
             };
             this.uploadInfo.version = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'];
+            let opswm = [];
+            if(Array.isArray(x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest) === false){
+              opswm.push(x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest);
+            }
             return {
               'SOFTWARE MANIFEST FILE': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'],
               'VERSION NUMBER': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'],
               'COMPONENT COUNT': x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest?.length,
-              children: x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((y: any) => {
-                return {
-                  'COMPONENT FILE NAME': y['component-file-name'],
-                  'VERSION NUMBER': y['version-number']
-                };
+              children: Array.isArray(x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest) === false?
+              opswm.map((y: any) => {
+                return {'COMPONENT FILE NAME' : y['component-file-name'], 'VERSION NUMBER' : y['version-number']};
+              }):                    
+              x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((y: any) => {
+                return {'COMPONENT FILE NAME' : y['component-file-name'], 'VERSION NUMBER' : y['version-number']};
               })
 
             };

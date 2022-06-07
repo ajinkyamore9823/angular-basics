@@ -1,5 +1,5 @@
 <base-layout pageTitle="Software Management" breadcrumb="Software Management > Packages">
-  <div class="container-fluid py-4 px-5">
+  <div class="container-fluid py-4 px-5" style="width: 93vw;">
     <div style="position: relative;">
 
       <div style="position: sticky;top: 0vh;background-color: #1f2327;z-index: 10000;" [ngStyle]="{'top': breadHeight}">
@@ -21,7 +21,7 @@
                       font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                 {{ displayedColumns[0] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[0])" src="assets/img/sort.svg" />
               </mat-header-cell>
-              <mat-cell *matCellDef="let element" style="padding-left: 1em !important;"> {{ element[displayedColumns[0]] | truncate:[30] }}
+              <mat-cell *matCellDef="let element" style="padding-left: 1em !important;"><div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0;"> {{ element[displayedColumns[0]]  }}</div>
               </mat-cell>
             </ng-container>
 
@@ -31,7 +31,7 @@
                         font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                 {{ displayedColumns[1] | uppercase}}
               </mat-header-cell>
-              <mat-cell *matCellDef="let element" style="padding-left: 2em !important;"> {{ element[displayedColumns[1]] | truncate:[30] }}
+              <mat-cell *matCellDef="let element" style="padding-left: 2em !important;"> <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0;"> {{ element[displayedColumns[1]]  }}</div>
               </mat-cell>
             </ng-container>
 
@@ -41,7 +41,7 @@
                         font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                 {{ displayedColumns[2] | uppercase}}
               </mat-header-cell>
-              <mat-cell *matCellDef="let element" style="padding-left: 2em !important;"> {{ element[displayedColumns[2]] | truncate:[30] }}
+              <mat-cell *matCellDef="let element" style="padding-left: 2em !important;"><div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0;"> {{ element[displayedColumns[2]]  }}</div>
               </mat-cell>
             </ng-container>
 
@@ -70,16 +70,16 @@
                 {{ displayedColumns[4] | uppercase}}
               </mat-header-cell>
               <mat-cell *matCellDef="let element" style="padding-left: 3em !important;">
-                <div *ngIf="selectedRow !== element; else showBtn">
-                  {{ element[displayedColumns[4]] | truncate:[30] }}
+                <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 0 0 0;">
+                  {{ element[displayedColumns[4]]  }}
                 </div>
-                <ng-template #showBtn>
+                <!-- <ng-template #showBtn>
                   <div class="vcenter w-100" style="display:flex; padding: 10px 20px;flex-wrap: nowrap;">
                     <button (click)="onAddToCampaignClicked()" style="border: none; padding: 5px 20px; color: #FFF; font-family: 'Futura Medium'; font-size: 12px;
                         background: #455C6C; border-radius: 4px;">ADD TO CAMPAIGN</button>&nbsp;&nbsp;
                       <img (click)="onExternalLinkClicked(element)" src="assets/img/extend.png" alt="External Link" />
                   </div>
-                </ng-template>
+                </ng-template> -->
               </mat-cell>
             </ng-container>
 

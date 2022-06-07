@@ -317,6 +317,7 @@ localStorage.setItem("filterCriteria", JSON.stringify(this.filterCriteria));
     this.selectedConnectionStatus = undefined;
     this.selectedFaultsStatus = undefined;
     this.selectedOperationalStatus = undefined;
+    this.filterCriteria.location = {};
     this.searchDevices();
   }
 

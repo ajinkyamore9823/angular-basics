@@ -85,6 +85,7 @@ export class DeviceMessageComponent implements OnInit {
       const link = this.renderer.createElement('a');
       link.setAttribute('target', '_blank');
       link.setAttribute('href', resp['downloadUrl']);
+      window.open(resp['downloadUrl'], "_blank");
       console.log('File download completed');
     }, error => {
       console.log('error ', error);

@@ -100,7 +100,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   configTablesDataSource = [];
 
-  statusTabs = ['Command History', 'Event History', 'Software Update History', 'Configuration Table Update History'];
+  statusTabs = ['Command History', 'Event History', 'Software Update History'];
   activeStatusSlide = '';
 
   commandSelected: boolean = false;
@@ -770,11 +770,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
         }
       );
     }
-    if (tab === this.statusTabs[3]) {
-      this.dataSoftwareContent = [];
-      this.dataSource = [];
-      this.currentActiveTabIndex = 3;
-    }
+    // if (tab === this.statusTabs[3]) {
+    //   this.dataSoftwareContent = [];
+    //   this.dataSource = [];
+    //   this.currentActiveTabIndex = 3;
+    // }
   }
 
   generateDataforJsonEditor(data: any) {
@@ -945,13 +945,13 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
         let iconName = '';
         let status = '';
         // if(f>no>nc>healty)
-        if (device.faultStatus != 'No Fault') {
+        if (device.faultStatus != 'None') {
           iconName = 'orange-vehicle-icon';
           status = 'Faulty';
         } else if (device.operationalStatus != 'In Operation') {
           iconName = 'red-vehicle-icon';
           status = 'Not In Operation';
-        } else if (device.connectionState == 'Disconnected') {
+        } else if (device.connectionState != 'Connected') {
           iconName = 'grey-vehicle-icon';
           status = 'Disconnected';
         } else {

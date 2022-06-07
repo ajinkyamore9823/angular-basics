@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnChanges, OnInit, SimpleChange, SimpleChange
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
-import { CampaignRequestResourceService,PackageVersionResourceService,DeviceTypeControllerService,DeviceGroupControllerService } from 'api-lib';
+import { CampaignRequestResourceService,PackageVersionResourceService,DeviceTypeControllerService,DeviceGroupControllerService, DeviceControllerService } from 'api-lib';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
 import { PaginationComponent,TOASTER_TYPES } from 'common-lib';
@@ -94,7 +94,7 @@ packageSelectedCheck : boolean = false;
 
 
   constructor(private intercom : IntercomService,private router : Router,private dialog: MatDialog
-,private deviceGroupControllerService : DeviceGroupControllerService,private packageVersionResourceService : PackageVersionResourceService,private deviceTypeControllerService : DeviceTypeControllerService) { }
+,private deviceGroupControllerService : DeviceGroupControllerService,private packageVersionResourceService : PackageVersionResourceService,private deviceTypeControllerService : DeviceTypeControllerService,private deviceController: DeviceControllerService) { }
 ngAfterViewInit(): void {
   if(localStorage.getItem('selectedPackageVersionId') !== undefined){
     this.createCampaignData["packageData"] = JSON.parse(localStorage.getItem('selectedPackageVersionId'))['data'];
@@ -282,7 +282,7 @@ console.log("filtered devices on search text",this.devices,this.filteredDevices)
     let selectedFaultsStatus = `{\"fault_status\":\"${this.filterCriteria.selectedFaultsStatus}\"}`;
     let selectedOperationalStatus = `{\"operational_status\":\"${this.filterCriteria.selectedOperationalStatus}\"}`;
     let selectedConnectionStatus = `{\"connection_state\":\"${this.filterCriteria.selectedConnectionStatus}\"}`;
-    let deviceTypeId = `{\"device_type_id\":${parseInt(this.filterCriteria.deviceTypeId)}}`;
+    let deviceTypeId = `{\"td.device_type_id\":${parseInt(this.filterCriteria.deviceTypeId)}}`;
     let queryArr = []
     this.createCampaignData.devices = [];
   for (const property in this.filterCriteria) {
@@ -306,14 +306,14 @@ console.log("filtered devices on search text",this.devices,this.filteredDevices)
 }
 
 console.log("filter criteria in search",this.filterCriteria)
-
+let selectedCustomer = this.intercom.getPersist('selectedCustomer');
 if(queryArr.length && this.filterCriteria.deviceTypeId != ""){
 filter = {
-"filterCriteria": `{\"$and\":[${queryArr}]}`
+  "filterCriteria": `{\"$and\":[{\"customer_id\":${selectedCustomer.customerId}},${queryArr}]}`
 }
       console.log("query array",filter);
-  this.deviceGroupControllerService.searchDevicesByFiterCriteriaUsingPOST(filter).subscribe((x:any)=>{
-  let devicesForfilter = x.map((y:any)=>{
+      this.deviceController.getDeviceDetailsBySearchUsingPOST(filter,0,2000).subscribe((x:any)=>{
+  let devicesForfilter = x.content.map((y:any)=>{
     return { ...y, isChecked : false}
   });
 
@@ -545,16 +545,16 @@ filter = {
         // if(f>no>nc>healty)
         if (device.faultStatus != 'None') {
           iconName = 'orange-vehicle-icon';
-          description = device.faultStatus;
+          description = 'Faulty';
         } else if (device.operationalStatus != 'In Operation') {
           iconName = 'red-vehicle-icon';
-          description = device.operationalStatus;
-        } else if (device.connectionState == 'Disconnected') {
+          description = 'Not In Operation';
+        } else if (device.connectionState != 'Connected') {
           iconName = 'grey-vehicle-icon';
-          description =  device.connectionState;
+          description = 'Disconnected';
         } else {
           iconName = 'green-vehicle-icon';
-          description = 'Healthy'
+          description = 'Healthy';
         }
         const point = new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Point([longitude, latitude]), {
           id: device.deviceId,
@@ -727,6 +727,7 @@ localStorage.setItem("selectedPackageVersionId",JSON.stringify(event));
     this.selectedConnectionStatus = undefined;
     this.selectedFaultsStatus = undefined;
     this.selectedOperationalStatus = undefined;
+    this.filterCriteria.location = {};
     this.searchDevices();
   }
    onFilter() {

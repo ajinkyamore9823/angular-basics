@@ -528,14 +528,19 @@ console.log("filtered devices on search text",this.preExitendDevices,this.filter
         this.lng.push(longitude);
         this.lat.push(latitude);
         let iconName = '';
-        if (device.faultStatus != 'No Fault') {
+        let description = '';
+        if (device.faultStatus != 'None') {
           iconName = 'orange-vehicle-icon';
+          description = 'Faulty';
         } else if (device.operationalStatus != 'In Operation') {
           iconName = 'red-vehicle-icon';
-        } else if (device.connectionState == 'Disconnected') {
+          description = 'Not In Operation';
+        } else if (device.connectionState != 'Connected') {
           iconName = 'grey-vehicle-icon';
+          description = 'Disconnected';
         } else {
           iconName = 'green-vehicle-icon';
+          description = 'Healthy';
         }
         const point = new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Point([longitude, latitude]), {
           id: device.deviceId,
@@ -750,6 +755,7 @@ if(this.selectedDevices.length){
     this.selectedConnectionStatus = undefined;
     this.selectedFaultsStatus = undefined;
     this.selectedOperationalStatus = undefined;
+    this.filterCriteriaForDevices.location = {};
     this.searchDevices();
   }
 

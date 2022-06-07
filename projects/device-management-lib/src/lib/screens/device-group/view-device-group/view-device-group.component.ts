@@ -513,13 +513,13 @@ export class ViewDeviceGroupComponent implements OnInit {
         let iconName = '';
         let status = '';
         // if(f>no>nc>healty)
-        if (device.faultStatus != 'No Fault') {
+        if (device.faultStatus != 'None') {
           iconName = 'orange-vehicle-icon';
-          status = 'Fault';
+          status = 'Faulty';
         } else if (device.operationalStatus != 'In Operation') {
           iconName = 'red-vehicle-icon';
           status = 'Not In Operation';
-        } else if (device.connectionState == 'Disconnected') {
+        } else if (device.connectionState != 'Connected') {
           iconName = 'grey-vehicle-icon';
           status = 'Disconnected';
         } else {
@@ -826,11 +826,11 @@ export class ViewDeviceGroupComponent implements OnInit {
   }
 
   getStatusColor(device: any) {
-    if (device.faultStatus != 'No Fault') {
+    if (device.faultStatus != 'None') {
       return 'orange';
     } else if (device.operationalStatus != 'In Operation') {
       return 'red';
-    } else if (device.connectionState == 'Disconnected') {
+    } else if (device.connectionState != 'Connected') {
       return 'grey';
     } else {
       return 'green';
