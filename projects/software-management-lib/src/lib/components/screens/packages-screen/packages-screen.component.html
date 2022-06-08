@@ -21,7 +21,7 @@
                       font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                 {{ displayedColumns[0] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[0])" src="assets/img/sort.svg" />
               </mat-header-cell>
-              <mat-cell *matCellDef="let element" style="padding-left: 1em !important;"><div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0;"> {{ element[displayedColumns[0]]  }}</div>
+              <mat-cell *matCellDef="let element" style="padding-left: 1em !important;"><div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0; cursor: pointer;" (click)="onExternalLinkClicked(element)"> {{ element[displayedColumns[0]]  }}</div>
               </mat-cell>
             </ng-container>
 
