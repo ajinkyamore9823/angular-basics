@@ -69,13 +69,13 @@
   margin-left: 10px ;
 }
 
-::ng-deep #parentTable>mat-row>mat-cell:last-child,
-#parentTable>mat-header-row>mat-header-cell:last-child,
-#parentTable>mat-footer-row>mat-footer-cell:last-child {
-  display: flex;
-  flex: 0.5;
-  border: none !important;
-}
+// ::ng-deep #parentTable>mat-row>mat-cell:last-child,
+// #parentTable>mat-header-row>mat-header-cell:last-child,
+// #parentTable>mat-footer-row>mat-footer-cell:last-child {
+//   display: flex;
+//   flex: 0.5 !important;
+//   border: none !important;
+// }
 ::ng-deep #parentTable>mat-row>mat-cell:last-child>div{
   margin-left: 10px;
 }
