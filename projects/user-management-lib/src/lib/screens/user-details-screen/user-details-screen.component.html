@@ -10,16 +10,16 @@
 
             <!-- 1st cell -->
             <div class="cell-lg" style="display: flex;align-items: center;">
-              <div class="d-flex vcenter" style="position:relative;margin-left: 2em;">
-
+              <div class="d-flex vcenter" style="position:relative;margin-left: 2em;width:353px;height: 137px;">
                 <div class="user-fab fab-lg" style="flex-shrink: 0;">{{ getProfileLetters(selectedUser?.firstName,
                   selectedUser?.lastName) }}
                 </div>
-                <div>
+                <div style="width: 50%;">
                   <label>User Name:</label>
 
                   <label style="font-size: 12px;color: #DADDE0;">{{selectedUser?.login}}</label>
-                  <h1 style="font-family: 'Futura Bold';" class="mb-0">{{selectedUser?.firstName}}
+                  <h1  title="{{selectedUser?.firstName}}
+                  {{selectedUser?.lastName}}" class="mb-0 bindWord">{{selectedUser?.firstName}}
                     {{selectedUser?.lastName}}</h1>
 
                 </div>
