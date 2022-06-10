@@ -124,6 +124,7 @@ customerId = this.selectedCustomer.customerId;
 getAllPackages(){
   this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({filter_criteria:"{\"content_type\":\"SOFTWARE\"}"} as any,0, 1000).subscribe((x:any)=>{
     console.log("package data",x);
+    x.content.sort((a,b) => b.updatedOn.localeCompare(a.updatedOn));
     this.packageDetails = x.content;
     this.packageDataSource.data = this.packageDetails.map((x:any)=>{
           return {"NAME" : x.filename, "TARGET DEVICE TYPE":x.targetType, "EFFECTIVE DATE" : new Date(x.activationTime).toLocaleDateString('en-us', { year:"numeric", month:"short", day:"numeric"}), "CREATED BY" : x.createdBy}

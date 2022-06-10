@@ -152,6 +152,7 @@ export class UploadTablePackagesComponent implements OnInit {
                   this.uploadInfo.version = ''+Date.now();
                   this.deviceType = x?.OpConfigurationManifestCollection?.OpConfigurationManifest['device-type'];
                   this.uploadInfo.hardwareType = this.deviceType;
+                  this.uploadInfo.deviceType = this.deviceType;
                   return {
                     'CONFIGURATION PACKAGE MANIFEST FILE': this.uploadInfo.fileName,
                     'VERSION NUMBER': Date.now(),
@@ -321,7 +322,7 @@ let desc = "It was not possible to upload this file at moment please try again l
     const createPackagePayload = {
         contentType: this.uploadInfo.contentType,
         metadata: {
-          "hardwareType": this.uploadInfo.deviceType
+          "hardwareType": this.uploadInfo.hardwareType
           },
         target: "DEVICE",
         targetType: this.uploadInfo.metaData["hardwareType"]? this.uploadInfo.metaData["hardwareType"] :this.uploadInfo.deviceType,
@@ -409,6 +410,7 @@ let desc = "It was not possible to upload this file at moment please try again l
     this.uploadInfo.description = this.formData.description;
     this.uploadInfo.activationDate = this.formData.activationDate;
     this.uploadInfo.hardwareType = this.formData.deviceType;
+    this.uploadInfo.deviceType = this.formData.deviceType;
   }
   updatePackage(data) {
     const payload = {
@@ -427,7 +429,7 @@ let desc = "It was not possible to upload this file at moment please try again l
       description: this.uploadInfo.description,
       metadata: this.uploadInfo.metaData,
       packageVersionId: data.packageDataId,
-
+      activationTime : this.uploadInfo.activationDate
     }
     this.packageService.updatePackageVersionUsingPUT(payload as any).subscribe((data: any) => {
       console.log('package update', data);
@@ -463,6 +465,7 @@ let desc = "It was not possible to upload this file at moment please try again l
                 this.uploadInfo.version = ''+Date.now();
                 this.deviceType = x?.OpConfigurationManifestCollection?.OpConfigurationManifest['device-type'];
                 this.uploadInfo.hardwareType = this.deviceType;
+                this.uploadInfo.deviceType = this.deviceType;
                 return {
                   'CONFIGURATION PACKAGE MANIFEST FILE': this.uploadInfo.fileName,
                   'VERSION NUMBER': Date.now(),

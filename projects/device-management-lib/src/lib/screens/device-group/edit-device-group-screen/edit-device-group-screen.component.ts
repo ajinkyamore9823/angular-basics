@@ -207,8 +207,8 @@ if(el === "deviceTypeName"){
       // updateDeviceGroupUsingPost
       this.deviceGroupController.updateDeviceGroupUsingPOST(params).subscribe((resp) => {
         this.intercom.publish('selectedDeviceGroup', resp);
-          let title = "Device Updated";
-let desc = `Device updated successfully`;
+          let title = "Device Group Updated";
+let desc = `Device Group updated successfully`;
       this.intercom.showToaster(title, desc, TOASTER_TYPES.SUCCESS);
         this.onCancel();
       },(err)=>{

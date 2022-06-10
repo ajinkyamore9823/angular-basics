@@ -407,6 +407,7 @@ export class NewPackagesScreenComponent implements OnInit {
       description: this.uploadInfo.description,
       metadata: this.uploadInfo.metaData,
       packageVersionId: data.packageVersionId,
+      activationTime : this.uploadInfo.activationDate
 
     };
     this.packageService.updatePackageVersionUsingPUT(payload as any).subscribe((data: any) => {

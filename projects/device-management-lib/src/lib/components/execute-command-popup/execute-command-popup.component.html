@@ -6,14 +6,14 @@
         <h2>Send command to Selected Device</h2>
         <div class="mt-2">
             <div style="font-size: 12px;">Command</div>
-            <h3>{{data?.executeCommandData?.id ? data?.executeCommandData?.id : ""}}</h3>
+            <h3>{{data?.executeCommandData?.commandName ? data?.executeCommandData?.commandName : data?.executeCommandData?.id}}</h3>
         </div>
         <!-- <div class="mt-2">
             <div style="font-size: 12px;">Hardware Component</div>
             <app-dropdown style="display: block; width: 100%;" [options]="commandOptions" [key]="'description'"
                 (afterSelected)="afterSelectingDeviceType($event)"></app-dropdown>
         </div> -->
-        <div class="mt-2" style="margin: 1em" *ngIf="data?.executeCommandData?.commandParam?.length > 0">
+        <div class="mt-2" *ngIf="data?.executeCommandData?.commandParam?.length > 0">
             <h2 class="mb-3">Command Parameters</h2>
             <div class="mb-3" *ngFor="let param of data?.executeCommandData?.commandParam;">
               <div class="w-100">

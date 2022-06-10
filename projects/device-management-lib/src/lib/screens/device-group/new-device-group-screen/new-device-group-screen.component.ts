@@ -213,13 +213,13 @@ if(el === "deviceTypeName"){
         this.intercom.setPersist('selectedDeviceGroup', resp);
         // this.intercom.selectedDeviceGroup.next(resp);
         this.intercom.publish('selectedDeviceGroup', resp);
-                    let title = "Device Created";
-let desc = `New device created successfully`;
+                    let title = "Device Group Created";
+let desc = `New Device Group created successfully`;
 
       this.intercom.showToaster(title, desc, TOASTER_TYPES.SUCCESS);
         this.onCancel();
       },(err)=>{
-                    let title = "Failed to create device";
+                    let title = "Failed to create Device Group";
 let desc = `Device creation failed due to "${err?.error?.message}"`;
 if(err.status === 403){
   title = "Access Denied"

@@ -189,6 +189,7 @@ if(tab === "Devices"){
 
 getAllPackages(){
   this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({filter_criteria:"{\"content_type\":\"SOFTWARE\"}"} as any,0,1000).subscribe((x:any)=>{
+    x.content.sort((a,b) => b.updatedOn.localeCompare(a.updatedOn));
     this.packageDetails = x.content;
     this.packageDataSource.data = this.packageDetails.map((x:any)=>{
           return {"NAME" : x.title, "DESCRIPTION" : x.description,"DEVICE TYPE":x.targetType, "EFFECTIVE DATE" : new Date(x.activationTime).toLocaleDateString('en-us', { year:"numeric", month:"short", day:"numeric"}), "UPLOADED BY" : x.createdBy,data : x}
