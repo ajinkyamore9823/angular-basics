@@ -105,7 +105,7 @@ export class NavSidebarComponent implements OnInit {
     },
     {
       mode: 'campaign-mgmt',
-      tooltip: 'Campaign Management',
+      tooltip: 'Configuration Tables Management',
       link: '',
       img: 'assets/img/campaign-management-logo.svg',
       showMenu: false,

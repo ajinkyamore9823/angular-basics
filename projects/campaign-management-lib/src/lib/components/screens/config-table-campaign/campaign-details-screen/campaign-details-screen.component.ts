@@ -75,6 +75,7 @@ customerId = this.selectedCustomer.customerId;
  {
   filterCriteria: `{\"customer_id\":${customerId}}`
 } as any,0,1000).subscribe((x:any)=>{
+  x.sort((a:any,b:any) => b.createdOn.localeCompare(a.createdOn));
     this.campaignDetails = x.filter((y:any)=>{
       if(y.campaignId === parseInt(this.id)){
         return x;

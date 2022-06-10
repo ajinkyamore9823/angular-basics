@@ -773,7 +773,7 @@ export class ViewDeviceGroupComponent implements OnInit {
       const dialogRef = this.dialog.open(ExecuteCommandPopupComponent, {
         data: {
           options: data,
-          title: 'Send command to selected devices',
+          title: 'Send command to the selected Device Group',
           showLExecuteCommand: true,
           type: 'EXECUTE_COMMAND',
           executeCommandData: element
