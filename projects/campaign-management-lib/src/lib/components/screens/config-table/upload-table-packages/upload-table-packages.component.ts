@@ -139,6 +139,7 @@ export class UploadTablePackagesComponent implements OnInit {
             }
 
           });
+          dialogRef.disableClose = true;
           this.fileName = this.file.name
           this.loading = true;
           this.fileParser
@@ -451,6 +452,7 @@ let desc = "It was not possible to upload this file at moment please try again l
             }
 
           });
+          dialogRef.disableClose = true;
           this.fileName = this.file.name
           this.loading = true;
           this.fileParser

@@ -1,7 +1,7 @@
 <div style="color: white;" [ngClass]="showLExecuteCommand == true ? 'extra-height' : ''" class="roles-select-wrapper">
   <div class="roles-select-header">
     <div style="display: flex;">
-      <div (click)="onClose()">
+      <div (click)="onClose()" *ngIf="!showLoading">
         <!-- <mat-icon>close</mat-icon> -->
         <img src="assets/img/delete.svg" alt="Cancel Icon"
           style="height: 25px; width: 25px; position: absolute; top: 20px; right: 20px;" />

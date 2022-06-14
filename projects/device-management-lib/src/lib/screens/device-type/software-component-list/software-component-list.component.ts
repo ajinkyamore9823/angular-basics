@@ -75,6 +75,7 @@ export class SoftwareComponentListComponent implements OnInit {
           showLoading: true,
         }
       });
+      dialogRef.disableClose = true;
       // this.fileName = this.file.name;
       this.loading = true;
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
@@ -136,6 +137,7 @@ export class SoftwareComponentListComponent implements OnInit {
               showLoading: true,
             }
           });
+          dialogRef.disableClose = true;
           this.loading = true;
           this.fileParser
             .parseFileData(fileList)

@@ -134,6 +134,7 @@ export class NewPackagesScreenComponent implements OnInit {
               showLoading: true,
             }
           });
+          dialogRef.disableClose = true;
           this.fileName = this.file.name;
           this.loading = true;
           this.fileParser
@@ -451,6 +452,7 @@ export class NewPackagesScreenComponent implements OnInit {
           showLoading: true,
         }
       });
+      dialogRef.disableClose = true;
       this.fileName = this.file.name;
       this.loading = true;
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {

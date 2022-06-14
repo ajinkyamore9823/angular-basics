@@ -85,6 +85,7 @@ export class HardwareComponentListComponent implements OnInit {
           showLoading: true,
         }
       });
+      dialogRef.disableClose = true;
       // this.fileName = this.file.name;
       this.loading = true;
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
@@ -118,6 +119,7 @@ export class HardwareComponentListComponent implements OnInit {
               showLoading: true,
             }
           });
+          dialogRef.disableClose = true;
           this.loading = true;
           this.fileParser
             .parseFileData(fileList)
@@ -151,6 +153,7 @@ export class HardwareComponentListComponent implements OnInit {
           showLoading: true,
         }
       });
+      uploadingPopup.disableClose = true;
       this.data.forEach(d => {
         const t = {
           description: d.description,
