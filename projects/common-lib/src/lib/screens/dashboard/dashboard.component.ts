@@ -236,12 +236,19 @@ const single3 = [
   },
 ];
 
+
 @Component({
   selector: 'lib-dashboard',
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss']
 })
 export class DashboardComponent implements OnInit {
+
+  calYears = []
+
+  activeYear = {
+    year: 2022
+  };
 
   constructor(
     private deviceTypeController: DeviceTypeControllerService,
@@ -314,7 +321,9 @@ afterDateSelected(date) {
 
 ngOnInit(): void {
    this.interCom.setSelectedModule('dashboard');
-
+    for(let i=2000; i<=2100;i++){
+      this.calYears.push({year: i});
+    }
    if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) { } {
       this.loggedinName  = JSON.parse(this.localStorageService.getItem('userData'));
       console.log(this.loggedinName);
@@ -379,11 +388,18 @@ ngOnInit(): void {
       // Fetching campaign graph data
       // Current year is used to fetch the data as there is no UI screen as per new requirement
       let currentYear: number = new Date().getFullYear();
+      this.activeYear.year = currentYear;
       this.campaignDataResourceService.getCampaignSummaryGraphUsingGET(currentYear).subscribe(resp => {
         this.processCampaignGraphResponse(resp);
       });
     });
 
+  }
+
+  afterSelectYear(event:any){
+    this.campaignDataResourceService.getCampaignSummaryGraphUsingGET(event.year).subscribe(resp => {
+      this.processCampaignGraphResponse(resp);
+    });
   }
 
   processCampaignGraphResponse(data) {
