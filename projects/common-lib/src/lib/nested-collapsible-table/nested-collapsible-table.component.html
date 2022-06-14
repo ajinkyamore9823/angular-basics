@@ -67,8 +67,8 @@
           {{ column | uppercase }}
         </mat-header-cell>
         <mat-cell *matCellDef="let element" title="{{ element[column] }}" 
-          style="font-size: 16px; color: #DADDE0; font-family: 'Roboto';padding: 10px; {{fontStyleBold}}">
-          <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis">{{ element[column]}} </div>
+          style="font-size: 16px; color: #DADDE0; font-family: 'Roboto';padding: 11px;align-items: initial;position: relative; {{fontStyleBold}}">
+          <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;padding-left: 3px;">{{ element[column]}} </div>
         </mat-cell>
       </div>
       <ng-template #showE>
