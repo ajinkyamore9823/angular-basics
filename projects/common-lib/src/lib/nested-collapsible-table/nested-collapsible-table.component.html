@@ -63,12 +63,12 @@
     <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
       <div *ngIf="column != '#';else showE">
         <mat-header-cell *matHeaderCellDef
-          class="mat-header-cell-wrapper" style="padding-left: 1em !important;">
+          class="mat-header-cell-wrapper" style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); font-family: Futura Medium; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;">
           {{ column | uppercase }}
         </mat-header-cell>
         <mat-cell *matCellDef="let element" title="{{ element[column] }}" 
-          style="font-size: 16px; color: #DADDE0; font-family: 'Roboto';padding: 11px;align-items: initial;position: relative; {{fontStyleBold}}">
-          <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;padding-left: 3px;">{{ element[column]}} </div>
+          style="cursor: pointer; padding-left: 1em !important; {{fontStyleBold}}">
+          <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;padding-left: 12px;">{{ element[column]}} </div>
         </mat-cell>
       </div>
       <ng-template #showE>
