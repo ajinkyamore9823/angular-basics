@@ -78,8 +78,8 @@
     </mat-cell>
   </ng-container>
 
-  <mat-header-row
-    style="background: #004373; margin: 1em; border-bottom: none; font-size: 18px; border-radius: 5px;z-index: 1;"
+  <mat-header-row class="headerIndex"
+    style="background: #004373; margin: 1em; border-bottom: none; font-size: 18px; border-radius: 5px;"
     *matHeaderRowDef="displayedColumns"></mat-header-row>
   <mat-row *matRowDef="let element; columns: displayedColumns;let i = dataIndex" [class.example-element-row]="4"
     [class.example-expanded-row]="expandedElement === i" (click)="toggleRow(element, i)">
