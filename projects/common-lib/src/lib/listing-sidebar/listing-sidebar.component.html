@@ -209,8 +209,9 @@
             [ngClass]="selectedItem === item ? 'active-monitor-card' : item.connectionState === 'Disconnected'? 'disconnected-monitor-card':'monitor-card'"
             style="
               border-radius: 8px;" class="card bg-primary text-white h-100 mb-3">
-            <div class="card-header" style=" font-family: 'Roboto'; font-size: 14px; letter-spacing: 0;">{{
-              (item[listOptions.sortKeys[0]] | truncate:[14]) || "NA" }}</div>
+            <div class="card-header" style=" font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; white-space: nowrap; overflow: hidden;text-overflow: ellipsis;"> <span title="{{
+              item[listOptions.sortKeys[0]] || 'NA' }}">{{
+              item[listOptions.sortKeys[0]] || "NA" }}</span></div>
             <div style="padding: 5px !important;" class="card-header"
               [ngClass]="item.operationalStatus === 'In Operation' && (item.faultStatus === 'No Fault' ||item.faultStatus === 'None')  ? 'status1' : item.operationalStatus === 'Not in Operation' && (item.faultStatus === 'No Fault' || item.faultStatus === 'None') ? 'status2-lower' : (item.operationalStatus === 'In Operation' || item.operationalStatus === 'Not in Operation') && item.faultStatus === 'Degraded' ? 'status3-lower' :   (item.operationalStatus === 'Not in Operation' || item.operationalStatus === 'In Operation') && item.faultStatus === 'Out of Service' ? 'status4' : ''">
               <div id="content">

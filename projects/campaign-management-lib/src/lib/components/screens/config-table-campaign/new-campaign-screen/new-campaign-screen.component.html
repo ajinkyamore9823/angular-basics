@@ -302,15 +302,14 @@
                                                 [ngClass]="one.connectionState === 'Connected' ? 'connected-card' : 'offline-card'"
                                                 style="padding: 0px;border-radius: 8px;">
                                                 <div
-                                                    style="padding: 16px; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px;">
+                                                    style="padding: 16px; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">
                                                     <mat-checkbox style="display: inline;" title="{{one.serialNo}}" (click)="onSelectDevice(one)"
                                                         *ngIf="selectedDevice === 'Devices'" class="example-margin"
                                                         [(ngModel)]="one.isChecked">
-                                                        <span class="text-wrap">{{one.serialNo | truncate:[12] ||
+                                                        <span>{{one.serialNo ||
                                                             "NA"}}</span>
                                                     </mat-checkbox>
-                                                    <span *ngIf="selectedDevice === 'Device Groups'">{{one.serialNo |
-                                                        truncate:[12] || "NA"}}</span>
+                                                    <span *ngIf="selectedDevice === 'Device Groups'">{{one.serialNo || "NA"}}</span>
 
                                                 </div>
 

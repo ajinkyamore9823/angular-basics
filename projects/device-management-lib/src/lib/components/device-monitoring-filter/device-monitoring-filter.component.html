@@ -27,10 +27,11 @@
                                 [ngClass]="one.connectionState === 'Connected' ? 'connected-card' : 'offline-card'"
                                 style="padding: 0px;border-radius: 8px;">
                                 <div
-                                    style="padding: 16px; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px;">
+                                    style="padding: 16px; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px; white-space: nowrap;
+                                    overflow: hidden;
+                                    text-overflow: ellipsis;">
 
-                                    <span>{{one.serialNo |
-                                        truncate:[12] || "NA"}}</span>
+                                    <span>{{one.serialNo || "NA"}}</span>
 
                                 </div>
 
