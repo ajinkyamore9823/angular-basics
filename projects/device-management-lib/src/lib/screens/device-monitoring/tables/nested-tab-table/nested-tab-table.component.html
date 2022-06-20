@@ -1,3 +1,4 @@
+<div>
 <mat-table #table id="parentTable" [dataSource]="dataSource" style="margin: 0;max-height: 500px;" multiTemplateDataRows>
   <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
     <div *ngIf="column != '#';else showE">
@@ -88,3 +89,6 @@
     [ngStyle]="{'display': expandedElement === i ? 'block' : 'none'}" class="example-detail-row">
   </mat-row>
 </mat-table>
+
+<h3 class="p-1 px-5" *ngIf="dataSource.length === 0" style="align-content: center;">No records found</h3>
+</div>
