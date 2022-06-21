@@ -749,7 +749,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
             return {
               'CAMPAIGN NAME AND ID': `${d.campaignTitle} ${d.campaignId}`,
               'UPDATE STATUS': `${d.status}`,
-              TIMESTAMP: d.activationTime,
+              TIMESTAMP: d.statusOn,
               children: {
                 Update: [],
                 'Software Details':[],
