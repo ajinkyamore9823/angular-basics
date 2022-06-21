@@ -1,7 +1,8 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { UserResourceService } from 'api-lib';
-import { IntercomService, COMPONENT_STATE } from 'common-lib';
+import { IntercomService, COMPONENT_STATE, PopupComponent } from 'common-lib';
 
 
 @Component({
@@ -34,7 +35,7 @@ export class RolePrivilegesScreenComponent implements OnInit {
     afterTabSelected: this.afterTabSelected.bind(this),
   };
 
-  constructor(public router: Router, private intercom: IntercomService, private userService: UserResourceService) { }
+  constructor(public router: Router, private intercom: IntercomService, private userService: UserResourceService, private dialog: MatDialog) { }
 
   ngOnInit(): void {
     this.selectedRole = this.intercom.getPersist('selectedRole');
@@ -67,6 +68,26 @@ export class RolePrivilegesScreenComponent implements OnInit {
         }
       }, 1000);
 
+    }, (err)=>{
+      if(err){
+        let title = "Failed to get all roles";
+let desc = "It was not possible to upload this file at moment please try again later.";
+         if(err.status === 403){
+ title = "Access Denied"
+ desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
+}
+         const failPopup = this.dialog.open(PopupComponent, {
+           data: {
+             title: title,
+             description: desc,
+             type : "ERROR"
+           }
+         });
+
+         failPopup.afterClosed().subscribe(data =>{
+          this.router.navigate(['/screens/dashboard']);
+         });
+     }
     });
   }
 

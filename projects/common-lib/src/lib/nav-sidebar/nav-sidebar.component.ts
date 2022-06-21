@@ -2,6 +2,7 @@ import { ChangeDetectorRef, Component, ElementRef, NgZone, OnInit, ViewChild } f
 import { LocalStorageService } from '../services/local-storage.service';
 import { IntercomService } from '../services/intercom.service';
 import { UserDTO } from 'api-lib';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-nav-sidebar',
@@ -17,6 +18,9 @@ export class NavSidebarComponent implements OnInit {
   public mode;
   private user: UserDTO | any;
   public isAdmin: boolean;
+
+  public children: any =  [];
+  public selectedItem: any = {};
 
   public inActiveIcons = {
     dashboard: 'assets/img/Dashboard-Icon-inactive.svg',
@@ -125,7 +129,8 @@ export class NavSidebarComponent implements OnInit {
 
   constructor(
     private intercom: IntercomService,
-    private localStorageService: LocalStorageService
+    private localStorageService: LocalStorageService,
+    public router: Router,
   ) { }
 
   ngOnInit(): void {
@@ -146,16 +151,16 @@ export class NavSidebarComponent implements OnInit {
           if (document.querySelector('#campaign-mgmt').contains(e.target as any)) {
             this.navItems[3].showMenu = false;
             this.navItems[4].showMenu = false;
-            this.navItems[5].showMenu = true;
+            this.navItems[5].showMenu = !this.navItems[5].showMenu;
           }
           if (document.querySelector('#device-mgmt').contains(e.target as any)) {
             this.navItems[5].showMenu = false;
             this.navItems[4].showMenu = false;
-            this.navItems[3].showMenu = true;
+            this.navItems[3].showMenu = !this.navItems[3].showMenu;
           }
           if (document.querySelector('#software-mgmt').contains(e.target as any)) {
             this.navItems[5].showMenu = false;
-            this.navItems[4].showMenu = true;
+            this.navItems[4].showMenu = !this.navItems[4].showMenu
             this.navItems[3].showMenu = false;
           }
         }
@@ -174,5 +179,15 @@ export class NavSidebarComponent implements OnInit {
       this.navItems.forEach(d => d.img = this.inActiveIcons[d.mode]);
       this.navItems[this.navItems.findIndex(d => d.mode === module)].img = this.activeIcons[module];
     });
+  }
+
+  public setChildern(item:any){
+    this.children = [...item.children];
+    this.selectedItem =  item;
+  }
+
+  routeToURL(path:string){
+     console.info("path: "+ path);
+     this.router.navigate([path]);
   }
 }
