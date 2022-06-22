@@ -66,6 +66,10 @@ export class EditRoleScreenComponent implements OnInit {
       acceptedAuthorities = acceptedAuthorities.concat(l);
     });
 
+    if(acceptedAuthorities.length == 0){
+      this.intercom.showToaster("Error in role update", "No permission selected for updating a role.", TOASTER_TYPES.ERROR);
+      return false;
+    }
     // Api Request Object (~ do not know what to pass inside desceiption)
     let newRole: UpdateRoleRequestDTO | any;
     newRole = {

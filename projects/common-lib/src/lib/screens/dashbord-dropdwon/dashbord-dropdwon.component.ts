@@ -44,7 +44,10 @@ export class DashbordDropdwonComponent implements OnInit {
             cust.imageUrl = this.getCustomerProfileLetters(cust.name);
           }
         });
-        this.selectCustomer(this.allCustomers[0])
+        if(this.selectedContent === undefined){
+          this.selectCustomer(this.allCustomers[0])
+        }
+        //this.selectCustomer(this.allCustomers[0])
       })
     }
     this.selectedContent = this.intercom.getPersist('selectedCustomer');

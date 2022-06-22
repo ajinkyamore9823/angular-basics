@@ -33,11 +33,10 @@
 
   <!-- Customer mgmt -->
   <div class="nav-sidebar-icon-wrapper" [class.active]="mode == 'customer-mgmt'"
-    [routerLink]="['/screens/user-mgmt/customer-details']" #tooltip="matTooltip" matTooltip="Customer Managment"
-    matTooltipPosition="right" matTooltipHideDelay="200">
-    <div>
+    [routerLink]="['/screens/user-mgmt/customer-details']">
+    <div style="padding:16px">
       <div *ngIf="mode == 'customer-mgmt'" class="active-snack-bar"></div>
-      <div class="nav-sidebar-icon" [class.active]="mode == 'customer-mgmt'">
+      <div class="nav-sidebar-icon" [class.active]="mode == 'customer-mgmt'" title="Customer Management">
         <img
           [src]="mode == 'customer-mgmt' ? 'assets/img/Customer-Management.svg' : 'assets/img/customer-mgmt-icon-inactive.svg'" />
       </div>

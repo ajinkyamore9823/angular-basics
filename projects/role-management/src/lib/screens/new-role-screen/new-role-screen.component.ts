@@ -92,7 +92,10 @@ export class NewRoleScreenComponent implements OnInit {
       description: this.newRoleForm.value.roleInput,
       name: this.newRoleForm.value.roleInput
     };
-
+    if(acceptedAuthorities.length == 0){
+      this.intercom.showToaster("Error in role creation", "No permission selected for creating a role.", TOASTER_TYPES.ERROR);
+      return false;
+    }
     if (this.newRoleForm.value.roleInput !== null && this.newRoleForm.errors == null) {
       this.accountService.createNewRoleUsingPOST(newRole).subscribe(
         (resp) => {
