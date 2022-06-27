@@ -33,6 +33,8 @@ campaignDevices = [];
   configTableDataSource = new MatTableDataSource<any>();
   breadcrumb = "Software Campaign Management > Campaign Details";
   packageDetails : any;
+  inprogressDevices: number = 0;
+  failedDevices: number = 0;
 
   ngOnInit(): void {
         this.intercom.setSelectedModule("software-mgmt")
@@ -40,8 +42,29 @@ campaignDevices = [];
         this.id = this.activatedRoute.snapshot.paramMap.get('id');
        // this.getCampaignDevices(this.id);
         this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
-        this.getAllCampaigns();
+        //this.getAllCampaigns();
         this.activeSlide = this.mainContentOptions.tabs[0];
+        this.deviceUpdateResourceService.getDeviceSummaryByCampaignIdUsingGET("" + bigInt(parseInt(this.id)).value as any).subscribe(data  =>{
+          console.log("summarydata: : ", data);
+          this.getAllCampaigns();
+          let manifestDownloaded = data.countByStatus.find(data => data.status === "MANIFEST_DOWNLOADED");
+          let updateAvailable = data.countByStatus.find(data => data.status === "UPDATE_AVAILABLE");
+          let updateFailed = data.countByStatus.find(data => data.status === "UPDATE_FAILED");
+          if(manifestDownloaded?.deviceCount !== undefined){
+            this.inprogressDevices += manifestDownloaded?.deviceCount;
+          }
+          if(updateAvailable?.deviceCount !== undefined){
+            this.inprogressDevices += updateAvailable?.deviceCount;
+          }
+          if(updateFailed?.deviceCount !== undefined){
+            this.failedDevices += updateFailed?.deviceCount;
+          }else{
+            this.failedDevices = 0;
+          }
+          console.log("In-progress o1 ", manifestDownloaded?.deviceCount)
+          console.log("updateAvailable o1", updateAvailable?.deviceCount)
+          console.log("updateFailed o1", updateFailed?.deviceCount)
+        })
 
   }
 
@@ -83,11 +106,11 @@ customerId = this.selectedCustomer.customerId;
 
 
     this.campaignDataSource.data = this.campaignDetails.map(x => {
-    return {data : {id : x.campaignId},'NAME' : x?.title === undefined?'NA':x.title,'DESCRIPTION' :  'NA', 'TARGET DEVICE TYPE': x.targetType, 'DEVICE COUNT' : x.count, 'CAMPAIGN STATUS' : x.status, 'CREATED BY' : x.createdBy, 'DATE' : new Date(x.createdOn).toLocaleDateString('en-us', { year:'numeric', month:'short', day:'numeric'}), children : []};
+    return {data : {id : x.campaignId},'NAME' : x?.title === undefined?'NA':x.title,'DESCRIPTION' :  'NA', 'TARGET DEVICE TYPE': x.targetType, 'DEVICE COUNT' : x.count,'IN PROGRESS': this.inprogressDevices,'FAILED': this.failedDevices, 'CAMPAIGN STATUS' : x.status, 'CREATED BY' : x.createdBy, 'DATE' : new Date(x.createdOn).toLocaleDateString('en-us', { year:'numeric', month:'short', day:'numeric'}), children : []};
   });
 
       this.configTableDataSource.data = this.campaignDetails.map(x => {
-    return {data : {id : x.campaignId},'NAME' : x?.title === undefined?'NA':x.title,'DESCRIPTION' :  'NA', 'TARGET DEVICE TYPE': x.targetType, 'DEVICE COUNT' : x.count, 'CAMPAIGN STATUS' : x.status, 'CREATED BY' : x.createdBy, 'DATE' : new Date(x.createdOn).toLocaleDateString('en-us', { year:'numeric', month:'short', day:'numeric'}), children : []};
+    return {data : {id : x.campaignId},'NAME' : x?.title === undefined?'NA':x.title,'DESCRIPTION' :  'NA', 'TARGET DEVICE TYPE': x.targetType, 'DEVICE COUNT' : x.count,'IN PROGRESS': this.inprogressDevices,'FAILED': this.failedDevices, 'CAMPAIGN STATUS' : x.status, 'CREATED BY' : x.createdBy, 'DATE' : new Date(x.createdOn).toLocaleDateString('en-us', { year:'numeric', month:'short', day:'numeric'}), children : []};
   });
 
     this.campaignDataSource.data = [...this.campaignDataSource.data];

@@ -44,8 +44,18 @@ export class DashbordDropdwonComponent implements OnInit {
             cust.imageUrl = this.getCustomerProfileLetters(cust.name);
           }
         });
-        if(this.selectedContent === undefined){
-          this.selectCustomer(this.allCustomers[0])
+        if(this.selectedContent !== undefined && this.selectedContent !== null){
+          let selectedCusotmer = this.allCustomers.find(c=>{
+            c.customerId === this.selectedContent.customerId
+          })
+          if(selectedCusotmer === undefined){
+            this.selectCustomer(this.allCustomers[0])
+          }else{
+            this.selectCustomer(selectedCusotmer[0])
+          }          
+        }
+        if(this.selectedContent === undefined || this.selectedContent === null){
+          this.selectCustomer(this.allCustomers[0]);
         }
         //this.selectCustomer(this.allCustomers[0])
       })
@@ -91,6 +101,9 @@ export class DashbordDropdwonComponent implements OnInit {
   }
 
   getCustomerProfileLetters(name = ' ') {
+    if(name === undefined || name === null ){
+      name = " ";
+    }
     const result = name.split(' ');
     if (result.length === 1) {
       return this.getProfileLetters(name, name);
@@ -98,7 +111,10 @@ export class DashbordDropdwonComponent implements OnInit {
     return this.getProfileLetters(result[0], result[result.length - 1]);
   }
 
-  getProfileLetters(firstName = ' ', lastName = ' ') {
+  getProfileLetters(firstName = " ", lastName = " ") {
+    if(firstName[0] === undefined && lastName[0] === undefined){
+      return "";
+    }
     return (firstName[0] + lastName[0]).trim().toUpperCase();
   }
 
