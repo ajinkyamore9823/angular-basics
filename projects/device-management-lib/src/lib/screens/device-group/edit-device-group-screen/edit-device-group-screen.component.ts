@@ -785,7 +785,11 @@ if(this.selectedDevices.length){
     changeRadioButton(val,type){
     if(type === 'selectedConnectionStatus'){
         console.log("selectedConnectionStatus changed",val)
-        this.filterCriteriaForDevices.selectedConnectionStatus = val;      
+        if (val === "Disconnected"){
+          this.filterCriteriaForDevices.selectedConnectionStatus = 'Offline';  
+        }else{
+          this.filterCriteriaForDevices.selectedConnectionStatus = val;
+        }
     }    
     if(type === 'selectedFaultsStatus'){
         console.log("selectedFaultsStatus changed",val)

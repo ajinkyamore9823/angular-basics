@@ -145,7 +145,7 @@
   aria-labelledby="example-radio-group-label"
   class="example-radio-group"
   [(ngModel)]="selectedConnectionStatus">
-  <mat-radio-button class="example-radio-button" *ngFor="let ConnectionStatus of ['Connected', 'Offline']" [value]="ConnectionStatus" (change)="conStateChange('selectedConnectionStatus', $event)">
+  <mat-radio-button class="example-radio-button" *ngFor="let ConnectionStatus of ['Connected', 'Disconnected']" [value]="ConnectionStatus" (change)="conStateChange('selectedConnectionStatus', $event)">
     <label [for]="ConnectionStatus"> {{ConnectionStatus}} </label>
   </mat-radio-button>
   </mat-radio-group>
