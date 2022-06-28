@@ -1,7 +1,7 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
-import { Page,IntercomService } from 'common-lib';
+import { Page, IntercomService } from 'common-lib';
 import { DeviceControllerService } from 'api-lib';
 declare let FullscreenControl;
 
@@ -10,49 +10,39 @@ declare let FullscreenControl;
   templateUrl: './device-monitoring-map.component.html',
   styleUrls: ['./device-monitoring-map.component.scss']
 })
-export class DeviceMonitoringMapComponent implements OnInit,OnChanges {
+export class DeviceMonitoringMapComponent implements OnInit {
   map: Atlas.Map;
   mapKey: string;
   mapCenter: any;
   drawingManager: AtlasDrawingTools.drawing.DrawingManager;
   lng: any = [];
   lat: any = [];
-  isLoading : any
+  isLoading: any
   remainingText = 500;
-    filterCriteriaForDevices = {
-    deviceTypeId : "",
-  selectedConnectionStatus : "",
-  selectedFaultsStatus : "",
-  selectedOperationalStatus : "",
-  location: {}
+  filterCriteriaForDevices = {
+    deviceTypeId: "",
+    selectedConnectionStatus: "",
+    selectedFaultsStatus: "",
+    selectedOperationalStatus: "",
+    location: {}
   };
-page = new Page();
- rows = [];
- theme: any;
- selectedCustomer : any;
- @Input() devices : any;
- @Output() updatedDevicesFromMap = new EventEmitter<any>();
-  constructor(private deviceController: DeviceControllerService,private intercom : IntercomService) { }
+  page = new Page();
+  rows = [];
+  theme: any;
+  selectedCustomer: any;
+  @Input() devices: any;
+  @Output() updatedDevicesFromMap = new EventEmitter<any>();
+  constructor(private deviceController: DeviceControllerService, private intercom: IntercomService) { }
 
   ngOnInit(): void {
-
     this.filterCriteriaForDevices = JSON.parse(localStorage.getItem("filterCriteria"));
-     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
+    this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
     setTimeout(() => {
       this.loadMap();
     }, 500);
   }
 
-    ngOnChanges(){
-    if(this.devices){
-      console.log("devices changed in map",this.devices)
-      setTimeout(() => {
-      this.loadMap();
-    }, 500);
-    }
-  }
-
-    loadMap() {
+  loadMap() {
     this.map = new Atlas.Map('geoFenceMap', {
       center: [-100.000000, 41.500000],
       zoom: 2,
@@ -93,6 +83,7 @@ page = new Page();
           buttons: ['draw-circle', 'edit-geometry']
         })
       });
+      console.log('draw2222----', this.drawingManager);
 
       this.getDevicessByGeofence();
       // this.map.events.add('drawingcomplete', this.drawingManager, (e: any) => {
@@ -106,9 +97,9 @@ page = new Page();
       // });
     });
 
-    
-      console.log(this.map.controls.getControls());
-    
+
+    console.log(this.map.controls.getControls());
+
   }
 
   getDevicessByGeofence() {
@@ -116,7 +107,7 @@ page = new Page();
     // Remove custom map layers if exists
     this.removeMapLayers();
     this.isLoading = true;
-   console.log("by geofence");
+    console.log("by geofence");
     // this.vehicleListSubscription = this.vehicleCampaignResourceService.
     //   viewApplicableVehiclesUsingPOST({ filter_criteria: JSON.stringify(this.filterCriteria) },
     //     this.page.page, this.page.size, null, 'response')
@@ -255,7 +246,7 @@ page = new Page();
     this.updateMapCenter();
   }
 
-  removeMapLayers() {    
+  removeMapLayers() {
     if (this.map.layers.getLayerById('icon-marker')) {
       this.map.layers.remove('icon-marker');
     }
@@ -312,10 +303,10 @@ page = new Page();
     return [west, south, east, north];
   }
 
-  
-       onFilter() {
+
+  onFilter() {
     const source = this.drawingManager.getSource().toJson();
-    console.log("on filter",source.features);
+    console.log("on filter", source.features);
     if (source.features.length > 0) {
       const data = source.features[source.features.length - 1];
       console.log(data);
@@ -327,7 +318,7 @@ page = new Page();
       if (data.properties.radius) {
         this.filterCriteriaForDevices.location['radius'] = data.properties.radius;
       }
-    
+
       this.searchDevices();
     } else {
       // this.snackBarService.openSnackBar('Please select geo-fence in the map', 'error');
@@ -336,7 +327,7 @@ page = new Page();
 
   valueChange(value) {
     this.remainingText = 500 - value.length;
-   }
+  }
 
   onClear(isIdle?: boolean) {
     // code to clear drawn shapes
@@ -355,76 +346,74 @@ page = new Page();
     this.map.resize();
   }
 
-    locationQueryGen(loc){
+  locationQueryGen(loc) {
     let qeuryArr = []
-      if(loc.long != null){
-        qeuryArr.push(`\"long\":${loc.long}`)
-        }  
-    if(loc.lat != null){
-        qeuryArr.push(`\"lat\":${loc.lat}`)
-        }
-        if(loc.radius != null){
-        qeuryArr.push(`\"radius\":${loc.radius}`)
-        }
-        return `{\"location\":{${qeuryArr.join(',')}}}`
-        
+    if (loc.long != null) {
+      qeuryArr.push(`\"long\":${loc.long}`)
     }
-  searchDevices(){
-    var filter : any
+    if (loc.lat != null) {
+      qeuryArr.push(`\"lat\":${loc.lat}`)
+    }
+    if (loc.radius != null) {
+      qeuryArr.push(`\"radius\":${loc.radius}`)
+    }
+    return `{\"location\":{${qeuryArr.join(',')}}}`
+
+  }
+  searchDevices() {
+    var filter: any
     let selectedFaultsStatus = `{\"fault_status\":\"${this.filterCriteriaForDevices.selectedFaultsStatus}\"}`;
     let selectedOperationalStatus = `{\"operational_status\":\"${this.filterCriteriaForDevices.selectedOperationalStatus}\"}`;
     let selectedConnectionStatus = `{\"connection_state\":\"${this.filterCriteriaForDevices.selectedConnectionStatus}\"}`;
     let deviceTypeId = `{\"td.device_type_id\":${parseInt(this.filterCriteriaForDevices.deviceTypeId)}}`;
     let queryArr = []
 
-  for (const property in this.filterCriteriaForDevices) {
-    if(typeof(this.filterCriteriaForDevices[property]) !== 'object' && this.filterCriteriaForDevices[property] !== ''){
-      if(property === 'selectedFaultsStatus'){
-        queryArr.push(selectedFaultsStatus)
+    for (const property in this.filterCriteriaForDevices) {
+      if (typeof (this.filterCriteriaForDevices[property]) !== 'object' && this.filterCriteriaForDevices[property] !== '') {
+        if (property === 'selectedFaultsStatus') {
+          queryArr.push(selectedFaultsStatus)
+        }
+        if (property === 'selectedOperationalStatus') {
+          queryArr.push(selectedOperationalStatus)
+        }
+        if (property === 'selectedConnectionStatus') {
+          queryArr.push(selectedConnectionStatus)
+        }
+        if (property === 'deviceTypeId') {
+          queryArr.push(deviceTypeId)
+        }
       }
-       if(property === 'selectedOperationalStatus'){
-        queryArr.push(selectedOperationalStatus)
-      }
-       if(property === 'selectedConnectionStatus'){
-        queryArr.push(selectedConnectionStatus)
-      }
-       if(property === 'deviceTypeId'){
-        queryArr.push(deviceTypeId)
+      if (typeof (this.filterCriteriaForDevices[property]) === 'object' && Object.keys(this.filterCriteriaForDevices[property]).length) {
+        queryArr.push(this.locationQueryGen(this.filterCriteriaForDevices[property]))
       }
     }
-    if(typeof(this.filterCriteriaForDevices[property]) === 'object' && Object.keys(this.filterCriteriaForDevices[property]).length){
-      queryArr.push(this.locationQueryGen(this.filterCriteriaForDevices[property]))
+
+    if (queryArr.length) {
+      filter = {
+        "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomer.customerId}},${queryArr}]}`
+      }
+      console.log("query array", filter);
+      this.deviceController.getDeviceDetailsBySearchUsingPOST(filter, 0, 2000).subscribe((x: any) => {
+        let devicesForfilter = x.content.map((y: any) => {
+          return { ...y, isChecked: false }
+        });
+
+        this.devices = devicesForfilter;
+        this.updatedDevicesFromMap.emit(this.devices)
+        console.log("search devices in map", this.devices);
+
+      })
+
+      setTimeout(() => {
+        this.loadMap();
+      }, 500);
+
+    } else {
+      this.devices = []
     }
-}
-
-if(queryArr.length){
-filter = {
-"filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomer.customerId}},${queryArr}]}`
-}
-      console.log("query array",filter);
-  this.deviceController.getDeviceDetailsBySearchUsingPOST(filter,0,2000).subscribe((x:any)=>{
-  let devicesForfilter = x.content.map((y:any)=>{
-    return { ...y, isChecked : false}
-  });
-
-    this.devices = devicesForfilter;
-    this.updatedDevicesFromMap.emit(this.devices)
-    console.log("search devices in map",this.devices);
-
-})
-
-setTimeout(() => {
-  this.loadMap();
-}, 500);
-
-}else{
-  this.devices = []
-}
-
   }
 
-  onGoClicked(){
+  onGoClicked() {
     this.onFilter();
   }
-
 }
