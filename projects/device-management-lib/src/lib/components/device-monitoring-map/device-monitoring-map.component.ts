@@ -41,6 +41,15 @@ export class DeviceMonitoringMapComponent implements OnInit {
       this.loadMap();
     }, 500);
   }
+  ngOnChanges(){
+    if(this.devices === undefined){
+      console.log("devices changed in map",this.devices)
+      setTimeout(() => {
+      this.loadMap();
+    }, 500);
+    }
+  }
+
 
   loadMap() {
     this.map = new Atlas.Map('geoFenceMap', {
