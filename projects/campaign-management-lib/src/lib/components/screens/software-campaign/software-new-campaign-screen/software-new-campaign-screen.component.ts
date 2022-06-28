@@ -120,7 +120,11 @@ packageSelectedCheck : boolean = false;
   changeRadioButton(val,type){
     if(type === 'selectedConnectionStatus'){
         console.log("selectedConnectionStatus changed",val)
-        this.filterCriteria.selectedConnectionStatus = val;
+        if(val === "Disconnected"){
+          this.filterCriteria.selectedConnectionStatus = 'Offline';  
+        }else{
+          this.filterCriteria.selectedConnectionStatus = val;
+        }        
     }    
     if(type === 'selectedFaultsStatus'){
         console.log("selectedFaultsStatus changed",val)

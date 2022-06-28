@@ -338,7 +338,7 @@ ngOnInit(): void {
    this.totalDevice = '67,394';
    this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;      
-      this.activeDeviceType = this.deviceTypeOptions[this.deviceTypeOptions.findIndex(d => d['deviceTypeId'] == 55)];
+      this.activeDeviceType = this.deviceTypeOptions[this.deviceTypeOptions.findIndex(d => d['deviceType'] == 47)];
       if(this.activeDeviceType === null || this.activeDeviceType === undefined){
         this.activeDeviceType = this.activeDeviceType = this.deviceTypeOptions[0];
       }
