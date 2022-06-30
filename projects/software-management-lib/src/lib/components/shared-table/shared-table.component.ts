@@ -34,7 +34,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
   @Input() dataSource: any;
   @Input() innerDataSource: any;
   @Output() formDataChanged: EventEmitter<any> = new EventEmitter();
-  @Input() versionNumber : any;
+  @Input() versionNumber: any;
   // public displayedColumns = ['Software components file name', 'Version No.', 'Collection Name', 'Device Type', '#'];
   innerDisplayedColumns = ['Component File Name', 'Version No'];
   @Input() displayedColumns = ['SOFTWARE MANIFEST FILE', 'VERSION NUMBER', 'COMPONENT COUNT'];
@@ -55,7 +55,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
       { 'COMPONENT FILE NAME': 'Config table Download accepted', 'VERSION NUMBER': '04.11' },
       { 'COMPONENT FILE NAME': 'Config table Download accepted', 'VERSION NUMBER': '04.11' }
     ],
-    'Upload File': [{ 'COMPONENT FILE NAME': 'Config table Download accepted', 'VERSION NUMBER': '04.11' }, ]
+    'Upload File': [{ 'COMPONENT FILE NAME': 'Config table Download accepted', 'VERSION NUMBER': '04.11' },]
   };
 
   @Input() formData: any = {
@@ -105,23 +105,27 @@ export class SharedTableComponent implements OnInit, OnChanges {
   ngOnInit(): void {
     this.newSWPkgForm = new FormGroup({
       //Validators.pattern(new RegExp(/^(?=[a-zA-Z])([-._a-zA-Z0-9]+[a-zA-Z])?$/))
-      swName: new FormControl(null, [Validators.required,Validators.maxLength(250), Validators.minLength(3)]),
+      swName: new FormControl(null, [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
       description: new FormControl(null, [Validators.required, Validators.maxLength(500), Validators.minLength(3)]),
     });
-    this.newSWPkgForm.markAllAsTouched();
+    // this.newSWPkgForm.markAllAsTouched();
 
-    console.log("datasource>>>>>>>>>>.",this.dataSource)
+    console.log("datasource>>>>>>>>>>.", this.dataSource)
     this.deviceTypeController.getDeviceTypesUsingGET(1, 1000).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;
     });
-
   }
 
   createPackage() {
     console.log('clicked');
   }
   updateUser() { }
-  selectedTab(tab) { this.activeTab = tab; }
+
+  selectedTab(tab) {
+    this.activeTab = tab;
+    this.newSWPkgForm.markAsUntouched();
+  }
+  // this.newSWPkgForm.reset(); }
 
   onUploadClicked() { }
 
