@@ -6,7 +6,7 @@
     </div> -->
     <form [formGroup]="newCampaignForm">
         <div class="container px-5 mb-4 py-2">
-            <h2>Create Configuration Tables Campaign</h2>
+            <h2>{{data?.contentType == 'SOFTWARE'?'Create Software Campaign':'Create Configuration Tables Campaign'}}</h2>
             <div class="mt-2">
                 <div style="font-size: 12px;">Target Package Details:</div>
                 <h3>{{data?.packageData.filename ? data?.packageData.filename : ""}}</h3>
