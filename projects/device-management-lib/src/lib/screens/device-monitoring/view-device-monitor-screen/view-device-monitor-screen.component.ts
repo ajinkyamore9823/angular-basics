@@ -9,6 +9,7 @@ import { UpdateResourceService } from 'api-lib';
 import { COMPONENT_STATE } from 'common-lib';
 import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
+import { timeout } from 'rxjs';
 
 declare let FullscreenControl;
 
@@ -58,6 +59,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     onSelectItem: this.selectSidebarItem.bind(this),
     paginationEnabled: true
   };
+
+  deviceGroupDevice = false;
 
   mainContentOptions = {
     createBtn: false,
@@ -217,6 +220,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     this.showDeviceGroupsList = false;
     this.commandSelected = false;  
     this.showDefaultView = true;
+    this.deviceGroupDevice = false;
 
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
     this.intercom.getISub('selectedCustomer').subscribe(customer =>{
@@ -231,8 +235,9 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
         if (this.deviceMonitoringListData !== undefined && this.deviceMonitoringListData.length>0) {
                         console.log("fail in loading",this.selectedDevice)
-
-          this.selectSidebarItem(this.deviceMonitoringListData[0][0]);
+          if(this.deviceGroupDevice === false){
+            this.selectSidebarItem(this.deviceMonitoringListData[0][0]);
+          }          
           this.intercom.setPersist('selectedDevice', this.deviceMonitoringListData[0][0]);
           this.selectedDevice = this.deviceMonitoringListData[0][0];
           //this.fetchInfo(this.selectedDevice);
@@ -245,6 +250,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
 
     this.route.queryParams.subscribe(queryParams => {
+
+      if(queryParams && queryParams.deviceId !== undefined && queryParams.deviceId !== null){
+        this.deviceGroupDevice = true;
+        this.selectSidebarItem(queryParams);
+      }
       
       if (queryParams && queryParams.deviceStatus && queryParams.custId && queryParams.deviceTypeId && queryParams.type) {
         let deviceStatus = queryParams.deviceStatus;
@@ -749,7 +759,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
             return {
               'CAMPAIGN NAME AND ID': `${d.campaignTitle} ${d.campaignId}`,
               'UPDATE STATUS': `${d.status}`,
-              TIMESTAMP: d.statusOn,
+              TIMESTAMP: d.statusHistory.filter(a => a['update_status'] === d.status).map(a => a['status_on'])[0],
               children: {
                 Update: [],
                 'Software Details':[],
@@ -905,16 +915,31 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       this.map.imageSprite.add('red-vehicle-icon', 'assets/img/icon/notinoperationvehicle.svg');
       this.map.imageSprite.add('orange-vehicle-icon', 'assets/img/icon/faultyvehicle.svg');
       this.map.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/disconnectedvehicle.svg');
-      // Construct a zoom control and add it to the map.
-      this.map.controls.add(new Atlas.control.ZoomControl(), {
-        position: Atlas.ControlPosition.BottomLeft
-      });
 
-      this.map.controls.add(new FullscreenControl({
-        style: 'auto'
-      }), {
-        position: Atlas.ControlPosition.BottomLeft
-      });
+      setTimeout(() => {
+        let vaControls = this.map.controls.getControls();
+        this.map.controls.remove(vaControls);
+        setTimeout(() =>{
+          this.map.controls.add(new Atlas.control.ZoomControl(), {
+              position: Atlas.ControlPosition.BottomLeft
+            });
+            this.map.controls.add(new FullscreenControl({
+              style: 'auto'
+            }), {
+              position: Atlas.ControlPosition.BottomLeft
+            });
+        },50)
+      }, 50);
+      // Construct a zoom control and add it to the map.
+      // this.map.controls.add(new Atlas.control.ZoomControl(), {
+      //   position: Atlas.ControlPosition.BottomLeft
+      // });
+
+      // this.map.controls.add(new FullscreenControl({
+      //   style: 'auto'
+      // }), {
+      //   position: Atlas.ControlPosition.BottomLeft
+      // });
       this.rows = [{
         ...this.selectedDeviceDetails
       }];

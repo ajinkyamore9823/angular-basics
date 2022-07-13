@@ -230,10 +230,21 @@ export class ViewDeviceGroupComponent implements OnInit {
       this.selectedDeviceGroup = d;
     });
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
-    // this.intercom.getISub('selectedCustomer').subscribe(customer => {
-    //   this.selectedCustomer = customer;
-    // });
-    this.deviceGroupControllerService.getDeviceGroupsUsingGET(1, 100).subscribe((resp) => {
+     this.intercom.getISub('selectedCustomer').subscribe(customer => {
+       this.selectedCustomer = customer;
+       this.updateDeviceGroupListing(this.selectedCustomer["customerId"]);
+    });
+
+    this.updateDeviceGroupListing(this.selectedCustomer["customerId"]);
+    
+
+  }
+
+  updateList(event: any) { }
+
+  updateDeviceGroupListing(customerId: number){
+    let dgSearchCriteria = "{\"customer_id\":"+customerId+"}";
+    this.deviceGroupControllerService.getDevicesWithFilterUsingPOST({filterCriteria:dgSearchCriteria} as any,0, 1000).subscribe((resp) => {
       this.listOptions = { ...this.listOptions, list: resp.content };
       resp.content.sort((a,b) => a.groupName.localeCompare(b.groupName));
       this.deviceGroupList = [...resp.content];
@@ -266,10 +277,7 @@ export class ViewDeviceGroupComponent implements OnInit {
           this.getDevicessByGeofence();
         });
     });
-
   }
-
-  updateList(event: any) { }
 
   selectDeviceGroup(deviceGroup: any, index: number) {
     this.clearData();
