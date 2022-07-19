@@ -7,7 +7,7 @@
       </mat-header-cell>
       <mat-cell *matCellDef="let element" title="{{ element[column] }}"
         style="font-size: 16px; color: #DADDE0; font-family: 'Roboto';padding: 10px;">
-        {{ element[column] | truncate:[25] }}
+        {{ column === 'TIMESTAMP'?(element[column] | date: 'M/d/yy h:mm:ss a zzzz'):(element[column] | truncate:[25]) }}
       </mat-cell>
     </div>
     <ng-template #showE>

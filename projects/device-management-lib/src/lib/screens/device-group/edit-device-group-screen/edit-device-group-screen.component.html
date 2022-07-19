@@ -110,12 +110,12 @@
                               (afterSelected)="afterSelectingDevice($event)">
                             </app-dropdown>
                           </div> -->
-                    <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                    <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3" aria-disabled="true">
                       <div
                         style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
                         Device Types</div>
                       <app-dropdown style="display: block; width: 100%;" [options]="deviceTypes" [key]="'deviceType'"
-                        (afterSelected)="afterSelectingDeviceType($event)" [value]="selectedDeviceType">
+                        (afterSelected)="afterSelectingDeviceType($event)" [value]="selectedDeviceType" [disabled]="true">
                       </app-dropdown>
                     </div>
                     <div>
@@ -255,10 +255,11 @@
                       <mat-card [ngClass]="one.connectionState === 'Connected' ? 'connected-card' : 'offline-card'"
                         style="padding: 0px;border-radius: 8px;">
                         <div
-                          style="padding: 16px; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px;">
+                          style="padding: 16px; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;" title="{{one.serialNo ||
+                            'NA'}}">
                           <mat-checkbox style="display: inline;" title="{{one.serialNo}}" (click)="onSelectDevice(one)" class="example-margin"
                             [(ngModel)]="one.isChecked">
-                            <span class="text-wrap">{{one.serialNo | truncate:[12] ||
+                            <span class="text-wrap">{{one.serialNo ||
                               "NA"}}</span>
                           </mat-checkbox>
 
@@ -267,7 +268,7 @@
 
                         <mat-divider></mat-divider>
                         <div
-                          [ngClass]="one.operationalStatus === 'In Operation' && (one.faultStatus === 'None' || one.faultStatus === 'No Fault') ? 'status1' : one.operationalStatus === 'Not in Operation' && (one.faultStatus === 'None' || one.faultStatus === 'No Fault') ? 'status2-lower' : (one.operationalStatus === 'In Operation' || one.operationalStatus === 'Not in Operation') && one.faultStatus === 'Degraded' ? 'status3-lower' :   (one.operationalStatus === 'Not in Operation' || one.operationalStatus === 'In Operation') && one.faultStatus === 'Out of Service' ? 'status4' : ''"
+                        [ngClass]="one.operationalStatus === 'In Operation' && (one.faultStatus === 'None' || one.faultStatus === 'No Fault') ? 'status1' : one.operationalStatus === 'Not in Operation' && (one.faultStatus === 'None' || one.faultStatus === 'No Fault') ? 'status2-lower' : (one.operationalStatus === 'In Operation' || one.operationalStatus === 'Not in Operation') && one.faultStatus === 'Degraded' ? 'status3-lower' :   (one.operationalStatus === 'Not in Operation' || one.operationalStatus === 'In Operation') && one.faultStatus === 'Out of Service' ? 'status4' : ''"
                           style="padding-left: 10px;display: flex;align-items: center;text-align: start;border-bottom-left-radius: 8px;">
                           <div style="flex: 1;margin-left: 1em;">
                             <div style="font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 30px;">

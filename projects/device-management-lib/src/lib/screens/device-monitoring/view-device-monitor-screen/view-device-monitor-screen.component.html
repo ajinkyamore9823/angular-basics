@@ -218,7 +218,7 @@
                         <h2 class="listing-head-data pb-3">{{ device.title }}</h2>
                         <div class="row-sb listing-timestamp">
                           <h6 class="m-0">{{ device.createdOn }}</h6>
-                          <div *ngIf="device.link" style="display: flex;flex-direction: column;align-items: flex-end;">
+                          <div *ngIf="device.link" style="display: flex;flex-direction: column;align-items: flex-end;cursor:pointer;">
                             <span class="view-history-icon">View History</span>
                             <span><img style="height: 18px; width: 28.51px;cursor: pointer;" src="{{device.link}}" /></span>
                           </div>

@@ -232,12 +232,12 @@ table {
 
 
 ::ng-deep .mat-checkbox-inner-container {
-  margin-right: 2em !important;
+  margin-right: 10px !important;
 }
 
-::ng-deep .mat-checkbox {
-  padding: 5px 10px;
-}
+// ::ng-deep .mat-checkbox {
+//   padding: 5px 10px;
+// }
 
 
 .search-wrapper {
@@ -478,8 +478,15 @@ $border-color: #7B7B7B;
   color: #a9a9a9 !important;
 }
 
-::ng-deep .mat-checkbox-inner-container {
-    margin-right: 5px !important;
+::ng-deep mat-checkbox>label {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block !important;    
+}
+
+::ng-deep .mat-checkbox-inner-container{
+margin: 0 auto;
 }
 
 .example-radio-group {
