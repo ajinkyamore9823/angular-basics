@@ -17,6 +17,7 @@ export interface DeviceUpdateRespDTO {
     activeUpdate?: boolean;
     campaignId?: number;
     campaignTitle?: string;
+    contentType?: string;
     deviceId?: number;
     expiryOn?: Date;
     manifestId?: number;
