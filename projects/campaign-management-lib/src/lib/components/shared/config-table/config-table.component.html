@@ -13,7 +13,7 @@
                     [ngClass]="column === 'NAME' ? 'first-header' : ''">
                     {{ column | uppercase }}
                 </div>
-                <img style="padding-left: 10px;" *ngIf="column === 'NAME'" (click)="sort('NAME')"
+                <img style="padding-left: 10px;"  (click)="sort(column)"
                     src="assets/img/sort.svg" />
             </mat-header-cell>
             <mat-cell *matCellDef="let element;let i = dataIndex;" title="{{ element[column] }}"

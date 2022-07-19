@@ -29,7 +29,7 @@
               <mat-header-cell *matHeaderCellDef
                 style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); 
                         font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                {{ displayedColumns[1] | uppercase}}
+                {{ displayedColumns[1] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[1])" src="assets/img/sort.svg" />
               </mat-header-cell>
               <mat-cell *matCellDef="let element" style="padding-left: 1em !important;"> <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0;"> {{ element[displayedColumns[1]] }} </div>
               </mat-cell>
@@ -39,7 +39,7 @@
               <mat-header-cell *matHeaderCellDef 
                 style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); 
                         font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                {{ displayedColumns[2] | uppercase}}
+                {{ displayedColumns[2] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[2])" src="assets/img/sort.svg" />
               </mat-header-cell>
               <mat-cell *matCellDef="let element" >
                 <div class="w-100">
@@ -58,7 +58,7 @@
               <mat-header-cell *matHeaderCellDef
                 style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); 
                         font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                {{ displayedColumns[3] | uppercase}}
+                {{ displayedColumns[3] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[3])" src="assets/img/sort.svg" />
               </mat-header-cell>
               <mat-cell *matCellDef="let element">
                 <div style="padding: 10px 20px;padding-left: 1.5em !important;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0;">                  
