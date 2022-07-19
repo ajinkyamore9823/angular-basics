@@ -207,6 +207,10 @@ button>span {
   border-radius: 8px;
 }
 
+::ng-deep .tab{
+  width: 210px !important;
+}
+
 @media screen and (min-width: 1920px)
               and (min-height: 836px) {
    .list-container{
