@@ -103,7 +103,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   configTablesDataSource = [];
 
-  statusTabs = ['Command History', 'Event History', 'Software Update History'];
+  statusTabs = ['Command History', 'Event History', 'Software Update History','Configuration Table Update History'];
   activeStatusSlide = '';
 
   commandSelected: boolean = false;
@@ -753,7 +753,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     this.activeStatusSlide = tab;
     if (tab === this.statusTabs[2]) {
       this.currentActiveTabIndex = 2;
-      this.updatemgmtService.getAllCampaignUsingGET(this.selectedDevice.deviceId).subscribe(
+      this.updatemgmtService.getAllCampaignUsingGET(this.selectedDevice.deviceId,'SOFTWARE').subscribe(
         (data) => {
           const da = data.content.map(d => {
             return {
@@ -780,11 +780,35 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
         }
       );
     }
-    // if (tab === this.statusTabs[3]) {
-    //   this.dataSoftwareContent = [];
-    //   this.dataSource = [];
-    //   this.currentActiveTabIndex = 3;
-    // }
+    if (tab === this.statusTabs[3]) {
+      this.currentActiveTabIndex = 3;
+      this.updatemgmtService.getAllCampaignUsingGET(this.selectedDevice.deviceId,'CONFIG').subscribe(
+        (data) => {
+          const da = data.content.map(d => {
+            return {
+              'CAMPAIGN NAME AND ID': `${d.campaignTitle} ${d.campaignId}`,
+              'UPDATE STATUS': `${d.status}`,
+              TIMESTAMP: d.statusHistory.filter(a => a['update_status'] === d.status).map(a => a['status_on'])[0],
+              children: {
+                Update: [],
+                'Software Details':[],
+              },
+              data
+            };
+          });
+          this.currentActiveTabIndex = 2;
+          this.dataSoftwareContent = da;
+          this.dataSoftwareSource = da;
+          this.PER_PAGE = data.size;
+          this.PAGES = data.totalPages;
+        },
+        (err) => {
+          this.dataSoftwareContent = [];
+          this.dataSoftwareSource = [];
+          console.log('ERRL ', err);
+        }
+      );
+    }
   }
 
   generateDataforJsonEditor(data: any) {
