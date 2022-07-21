@@ -401,15 +401,14 @@ console.log("filtered devices on search text",this.devices,this.filteredDevices)
       });
 
       this.getDevicessByGeofence();
-      // this.map.events.add('drawingcomplete', this.drawingManager, (e: any) => {
-      //   if (e.data.geometry.coordinates) {
-      //     this.filterCriteria.location.lat = e.data.geometry.coordinates[1];
-      //     this.filterCriteria.location.long = e.data.geometry.coordinates[0];
-      //   }
-      //   if (e.data.properties.radius) {
-      //     this.filterCriteria.location.radius = e.data.properties.radius;
-      //   }
-      // });
+      this.map.events.add('drawingmodechanged', this.drawingManager, (e: any) => {
+        if(e === "draw-circle"){
+          this.drawingManager.getSource().clear();
+        }
+      });
+      this.map.events.add('drawingcomplete', this.drawingManager, (e: any) => {
+        this.drawingManager.setOptions({ mode: AtlasDrawingTools.drawing.DrawingMode.idle });
+      });
     });
   }
 

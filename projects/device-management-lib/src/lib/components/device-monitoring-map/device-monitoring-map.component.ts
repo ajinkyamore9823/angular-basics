@@ -36,6 +36,15 @@ export class DeviceMonitoringMapComponent implements OnInit {
 
   ngOnInit(): void {
     this.filterCriteriaForDevices = JSON.parse(localStorage.getItem("filterCriteria"));
+    if(this.filterCriteriaForDevices === null){
+      this.filterCriteriaForDevices = {
+        deviceTypeId: "",
+        selectedConnectionStatus: "",
+        selectedFaultsStatus: "",
+        selectedOperationalStatus: "",
+        location: {}
+      }
+    }
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
     setTimeout(() => {
       this.loadMap();
@@ -95,15 +104,14 @@ export class DeviceMonitoringMapComponent implements OnInit {
       console.log('draw2222----', this.drawingManager);
 
       this.getDevicessByGeofence();
-      // this.map.events.add('drawingcomplete', this.drawingManager, (e: any) => {
-      //   if (e.data.geometry.coordinates) {
-      //     this.filterCriteria.location.lat = e.data.geometry.coordinates[1];
-      //     this.filterCriteria.location.long = e.data.geometry.coordinates[0];
-      //   }
-      //   if (e.data.properties.radius) {
-      //     this.filterCriteria.location.radius = e.data.properties.radius;
-      //   }
-      // });
+      this.map.events.add('drawingmodechanged', this.drawingManager, (e: any) => {
+        if(e === "draw-circle"){
+          this.drawingManager.getSource().clear();
+        }
+      });
+      this.map.events.add('drawingcomplete', this.drawingManager, (e: any) => {
+        this.drawingManager.setOptions({ mode: AtlasDrawingTools.drawing.DrawingMode.idle });
+      });
     });
 
 
@@ -321,11 +329,11 @@ export class DeviceMonitoringMapComponent implements OnInit {
       console.log(data);
 
       if (data.geometry.coordinates) {
-        this.filterCriteriaForDevices.location['lat'] = Number(data.geometry.coordinates[1]);
-        this.filterCriteriaForDevices.location['long'] = Number(data.geometry.coordinates[0]);
+        this.filterCriteriaForDevices['location']['lat'] = Number(data.geometry.coordinates[1]);
+        this.filterCriteriaForDevices['location']['long'] = Number(data.geometry.coordinates[0]);
       }
       if (data.properties.radius) {
-        this.filterCriteriaForDevices.location['radius'] = data.properties.radius;
+        this.filterCriteriaForDevices['location']['radius'] = data.properties.radius;
       }
 
       this.searchDevices();

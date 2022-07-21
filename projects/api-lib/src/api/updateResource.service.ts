@@ -29,7 +29,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class UpdateResourceService {
 
-    protected basePath = 'https://52.172.229.43:8080/services/updatemgmt-v1';
+    protected basePath = 'https://dms-dev-api.azurefd.net/services/updatemgmt-v1';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -63,16 +63,17 @@ export class UpdateResourceService {
      * getAllCampaign
      * 
      * @param deviceId device_id
+     * @param contentType contentType
      * @param page Page number of the requested page
      * @param size Size of a page
      * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getAllCampaignUsingGET(deviceId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfDeviceUpdateRespDTO>;
-    public getAllCampaignUsingGET(deviceId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfDeviceUpdateRespDTO>>;
-    public getAllCampaignUsingGET(deviceId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfDeviceUpdateRespDTO>>;
-    public getAllCampaignUsingGET(deviceId: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getAllCampaignUsingGET(deviceId: number, contentType?: string, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfDeviceUpdateRespDTO>;
+    public getAllCampaignUsingGET(deviceId: number, contentType?: string, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfDeviceUpdateRespDTO>>;
+    public getAllCampaignUsingGET(deviceId: number, contentType?: string, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfDeviceUpdateRespDTO>>;
+    public getAllCampaignUsingGET(deviceId: number, contentType?: string, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (deviceId === null || deviceId === undefined) {
             throw new Error('Required parameter deviceId was null or undefined when calling getAllCampaignUsingGET.');
@@ -81,7 +82,11 @@ export class UpdateResourceService {
 
 
 
+
         let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (contentType !== undefined && contentType !== null) {
+            queryParameters = queryParameters.set('contentType', <any>contentType);
+        }
         if (page !== undefined && page !== null) {
             queryParameters = queryParameters.set('page', <any>page);
         }
