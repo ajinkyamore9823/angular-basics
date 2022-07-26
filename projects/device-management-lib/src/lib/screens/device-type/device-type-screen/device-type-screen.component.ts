@@ -176,6 +176,7 @@ export class DeviceTypeScreenComponent implements OnInit {
     this.deviceTypeController
       .getHardwareComponentsForDeviceTypeUsingGET(this.selectedDevice.deviceTypeId)
       .subscribe(d => {
+        d = d.filter(d => d.deviceId === null);
         this.data = this.HWprocess(d);
       });
   }
