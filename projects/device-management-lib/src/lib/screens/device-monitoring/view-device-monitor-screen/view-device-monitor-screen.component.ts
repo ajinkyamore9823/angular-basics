@@ -387,14 +387,14 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       },
       {
         subTitle: 'Software Update Status:',
-        title: 'SUCCESS',
+        title: 'VIEW UPDATES',
         createdOn: new Date().toDateString(),
         link: 'assets/img/Password_check_Icon.svg',
         eventname: 'SoftwareUpdateHistory'
       },
       {
         subTitle: 'Configuration Table Update Status:',
-        title: 'CONNECTED',
+        title: 'VIEW UPDATES',
         createdOn: new Date().toDateString(),
         link: 'assets/img/Password_check_Icon.svg',
         eventname: 'ConfigurationTableUpdateHistory'
