@@ -46,26 +46,44 @@ export class NavSidebarComponent implements OnInit {
     {
       mode: 'dashboard',
       tooltip: 'Dashboard',
-      link: '/screens/dashboard',
+      link: '',
       img: 'assets/img/dashboard-icon-inactive.svg',
       showMenu: false,
-      onClick: () => {}
+      onClick: () => {},
+      children: [
+        {
+          name: 'Dashboard',
+          link: '/screens/dashboard'
+        }
+        ]
     },
     {
       mode: 'user-mgmt',
       tooltip: 'User Management',
-      link: '/screens/user-mgmt/user-details',
+      link: '',
       img: 'assets/img/user-management-Icon.svg',
       showMenu: false,
-      onClick: () => { }
+      onClick: () => { },
+      children: [
+        {
+          name: 'User Management',
+          link: '/screens/user-mgmt/user-details'
+        }
+        ]
     },
     {
       mode: 'role-mgmt',
       tooltip: 'Role Management',
-      link: '/screens/role-mgmt/role-privileges',
+      link: '',
       img: 'assets/img/roles-management-icon.svg',
       showMenu: false,
-      onClick: () => { }
+      onClick: () => { },
+      children: [
+        {
+          name: 'Role Management',
+          link: '/screens/role-mgmt/role-privileges'
+        }
+        ]
     },
     {
       mode: 'device-mgmt',
@@ -124,6 +142,20 @@ export class NavSidebarComponent implements OnInit {
         link: '/screens/campaign-management/list'
       },
       ]
+    },
+    {
+      mode: 'customer-mgmt',
+      tooltip: 'Customer Management',
+      link: '',
+      img: 'assets/img/Customer-Management.svg',
+      showMenu: false,
+      onClick: () => { },
+      children: [
+        {
+          name: 'Customer Management',
+          link: '/screens/user-mgmt/customer-details'
+        }
+        ]
     }
   ];
 
@@ -147,21 +179,69 @@ export class NavSidebarComponent implements OnInit {
           //console.log('nav element but target not matched true');
           this.navItems.forEach(e=>e.showMenu = false);
         } else {
+          if (document.querySelector('#dashboard').contains(e.target as any)) {
+            this.navItems[0].showMenu = !this.navItems[0].showMenu;
+            this.navItems[1].showMenu = false;
+            this.navItems[2].showMenu = false;
+            this.navItems[3].showMenu = false;
+            this.navItems[4].showMenu = false;
+            this.navItems[5].showMenu = false;
+            this.navItems[6].showMenu = false;
+          }
+          if (document.querySelector('#user-mgmt').contains(e.target as any)) {
+            this.navItems[0].showMenu = false;
+            this.navItems[1].showMenu = !this.navItems[1].showMenu;;
+            this.navItems[2].showMenu = false;
+            this.navItems[3].showMenu = false;
+            this.navItems[4].showMenu = false;
+            this.navItems[5].showMenu = false;
+            this.navItems[6].showMenu = false;
+          }
+          if (document.querySelector('#role-mgmt').contains(e.target as any)) {
+            this.navItems[0].showMenu = false;
+            this.navItems[1].showMenu = false;
+            this.navItems[2].showMenu = !this.navItems[2].showMenu;;
+            this.navItems[3].showMenu = false;
+            this.navItems[4].showMenu = false;
+            this.navItems[5].showMenu = false;
+            this.navItems[6].showMenu = false;
+          }
         //  console.log('nav element but target matched', e.target);
           if (document.querySelector('#campaign-mgmt').contains(e.target as any)) {
+            this.navItems[0].showMenu = false;
+            this.navItems[1].showMenu = false;
+            this.navItems[2].showMenu = false;
             this.navItems[3].showMenu = false;
             this.navItems[4].showMenu = false;
             this.navItems[5].showMenu = !this.navItems[5].showMenu;
+            this.navItems[6].showMenu = false;
           }
           if (document.querySelector('#device-mgmt').contains(e.target as any)) {
+            this.navItems[0].showMenu = false;
+            this.navItems[1].showMenu = false;
+            this.navItems[2].showMenu = false;
             this.navItems[5].showMenu = false;
             this.navItems[4].showMenu = false;
             this.navItems[3].showMenu = !this.navItems[3].showMenu;
+            this.navItems[6].showMenu = false;
           }
           if (document.querySelector('#software-mgmt').contains(e.target as any)) {
+            this.navItems[0].showMenu = false;
+            this.navItems[1].showMenu = false;
+            this.navItems[2].showMenu = false;
             this.navItems[5].showMenu = false;
-            this.navItems[4].showMenu = !this.navItems[4].showMenu
+            this.navItems[4].showMenu = !this.navItems[4].showMenu;
             this.navItems[3].showMenu = false;
+            this.navItems[6].showMenu = false;
+          }
+          if (document.querySelector('#customer-mgmt').contains(e.target as any)) {
+            this.navItems[0].showMenu = false;
+            this.navItems[1].showMenu = false;
+            this.navItems[2].showMenu = false;
+            this.navItems[5].showMenu = false;
+            this.navItems[4].showMenu = false;
+            this.navItems[3].showMenu = false;
+            this.navItems[6].showMenu = !this.navItems[4].showMenu;
           }
         }
       }
@@ -189,5 +269,15 @@ export class NavSidebarComponent implements OnInit {
   routeToURL(path:string){
      console.info("path: "+ path);
      this.router.navigate([path]);
+  }
+
+  showMenu(node:String){
+    this.navItems.forEach( item =>{
+      if(item.mode == node){
+        item.showMenu = true;
+      }else{
+        item.showMenu = false;
+      }
+    })
   }
 }
