@@ -66,7 +66,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     createBtn: false,
     cancleBtn: false,
     refreshBtn: true,
-    tabs: ['Status', 'Device Properties', 'Device Manifest', 'Configuration Tables'],
+    tabs: ['Status', 'Device Properties', 'Device Manifest', 'Configuration Files'],
     onCreateClicked: this.onCreateClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
@@ -90,7 +90,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   };
 
   activeSlide: string;
-  tabs: string[] = ['Status', 'Device Properties', 'Device Manifest', 'Configuration Tables'];
+  tabs: string[] = ['Status', 'Device Properties', 'Device Manifest', 'Configuration Files'];
 
   deviceConfigurationTabs = ['Software Manifest', 'Hardware Components'];
   activeDeviceConfSlide: string;
@@ -103,7 +103,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   configTablesDataSource = [];
 
-  statusTabs = ['Command History', 'Event History', 'Software Update History','Configuration Table Update History'];
+  statusTabs = ['Command History', 'Event History', 'Software Update History','Configuration Files Update History'];
   activeStatusSlide = '';
 
   commandSelected: boolean = false;
@@ -146,7 +146,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   public expandedElement: any;
   
-  dtabs = ['Update', 'Configuration tables'];
+  dtabs = ['Update', 'Configuration Files'];
   activeTab = 'Update';
 
   dataSoftwareSource = [];
@@ -208,7 +208,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
           }
           
           
-    }else if(this.activeSlide === 'Configuration Tables'){
+    }else if(this.activeSlide === 'Configuration Files'){
     console.log("on refresh",this.activeSlide);
     this.afterTabSelected(this.activeSlide);
 
@@ -387,14 +387,14 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       },
       {
         subTitle: 'Software Update Status:',
-        title: 'SUCCESS',
+        title: 'VIEW UPDATES',
         createdOn: new Date().toDateString(),
         link: 'assets/img/Password_check_Icon.svg',
         eventname: 'SoftwareUpdateHistory'
       },
       {
-        subTitle: 'Configuration Table Update Status:',
-        title: 'CONNECTED',
+        subTitle: 'Configuration Files Update Status:',
+        title: 'VIEW UPDATES',
         createdOn: new Date().toDateString(),
         link: 'assets/img/Password_check_Icon.svg',
         eventname: 'ConfigurationTableUpdateHistory'
@@ -458,14 +458,14 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       }, 200);
     }
     if (item && item.eventname === 'ConfigurationTableUpdateHistory') {
-      this.activeStatusSlide = 'Configuration Table Update History';
+      this.activeStatusSlide = 'Configuration Files Update History';
       this.showDeviceMessage = false;
       this.showDeviceGroupsList = false;
       this.commandSelected = true;  
       this.showDefaultView = false;
       this.currentActiveTabIndex = 3;
       setTimeout(() => {        
-        this.selectedTab("Configuration Table Update History");
+        this.selectedTab("Configuration Files Update History");
       }, 200);
     }
   }
@@ -518,7 +518,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
         this.initJSONEditor();
       }, 1000);
     }
-    if ('Configuration Tables' === this.activeSlide) {
+    if ('Configuration Files' === this.activeSlide) {
       this.configTablesDataSource = [];
       const l = [];
       this.deviceResourceService.getAllCurrentDeviceConfigUsingGET(this.selectedDevice.deviceId, 'CONFIG', 0, 1000).subscribe(resp => {
@@ -527,14 +527,14 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
           let data = resp.content;
           data.forEach(el => {
             const x = {
-              'TABLEFILE NAME': el.title,
+              'CONFIGURATION FILE NAME': el.title,
               'VERSION NUMBER': el.version
             };
             l.push(x);
           });
         } else {
           const x = {
-            'TABLEFILE NAME': '',
+            'CONFIGURATION FILE NAME': '',
             'VERSION NUMBER': ''
           };
           l.push(x);
@@ -542,7 +542,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
         this.configTablesDataSource = l;
         }, error => {
           const x = {
-            'TABLEFILE NAME': '',
+            'CONFIGURATION FILE NAME': '',
             'VERSION NUMBER': ''
           };
           l.push(x);

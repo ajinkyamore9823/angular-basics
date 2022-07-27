@@ -123,7 +123,7 @@
                   [tabs]="softwareTabs" [updateItems]="updateSoftwareItems" (rowClicked)="updateRowClicked($event)"
                   [displayedColumns]="softwareColumns"></lib-nested-tab-table>
               </ng-container>
-              <ng-container *ngIf="activeStatusSlide == 'Configuration Table Update History'">
+              <ng-container *ngIf="activeStatusSlide == 'Configuration Files Update History'">
                 <lib-nested-tab-table [activeTab]="activeSoftwareTab" [dataSource]="dataSoftwareSource"
                   [tabs]="softwareTabs" [updateItems]="updateSoftwareItems" (rowClicked)="updateRowClicked($event)"
                   [displayedColumns]="softwareColumns"></lib-nested-tab-table>
@@ -274,8 +274,8 @@
           </div>
         </ng-container>
 
-        <!-- Configuration Tables Tab -->
-        <ng-container *ngIf="activeSlide == 'Configuration Tables'">
+        <!-- Configuration Filess Tab -->
+        <ng-container *ngIf="activeSlide == 'Configuration Files'">
           <div
             style="display: flex;background-color: rgba(41,61,74,0.46); border-radius: 8px; margin: 2em 0;flex-direction: column;">
             <!-- <div class="p-3" style="border-bottom: 2px solid #15191C !important;">
