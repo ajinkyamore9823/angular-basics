@@ -29,6 +29,8 @@ export class PopupComponent implements OnInit, AfterViewInit {
     id: null
   };
 
+  showConfirm = false;
+
   hardwareComponents = ['HC1', 'HC2', 'HC3'];
   constructor(
     public dialogRef: MatDialogRef < PopupComponent > ,
@@ -59,7 +61,11 @@ export class PopupComponent implements OnInit, AfterViewInit {
       this.showLExecuteCommand = true;
       this.executeCommandData = data.executeCommandData
     }
-
+    if(this.data.showConfirm === true){
+      this.showConfirm = true;
+    }else{
+      this.showConfirm = false;
+    }
   }
 
   ngOnInit(): void {
@@ -82,6 +88,11 @@ export class PopupComponent implements OnInit, AfterViewInit {
 
   onClose() {
     this.dialogRef.close({});
+  }
+
+  onconfirmClicked(){
+    this.dialogRef.close({data: "success"});
+    this.OnSelectionDone.emit();
   }
 
   serverCall() {

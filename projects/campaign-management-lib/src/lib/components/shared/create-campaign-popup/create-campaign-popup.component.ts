@@ -188,4 +188,27 @@ if(err.status === 403){
     return v;
   }
 
+  confirmCreateCampaign(){
+    if(this.validate()){
+      const successPopup = this.dialog.open(PopupComponent, {
+        data: {
+          title: "Confirm Campaign Creation",
+          description: 'Do you want to proceed with campaign creation ?',
+          progressTitle: '',
+          showLoading: false,
+          showCompleted: false,
+          showConfirm: true
+        },
+        disableClose: true
+      });
+      successPopup.afterClosed().subscribe((d) => {
+        if(d?.data === "success"){
+          this.onCreateCampaignClicked()
+        }else{
+          console.log("failure");
+        }
+      });
+    }
+  }
+
 }

@@ -69,5 +69,11 @@
     </div>
 
     <p class="popup-description">{{ description }}</p>
+    <div style="text-align: right;" *ngIf="showConfirm">
+      <div style="display: inline-block;">
+          <app-button color="secondary" (click)="onCancleClicked()">Cancel</app-button>
+          <app-button style="margin-left: 10px;" (click)="onconfirmClicked()">Confirm</app-button>
+      </div>
+  </div>
   </div>
 </div>
