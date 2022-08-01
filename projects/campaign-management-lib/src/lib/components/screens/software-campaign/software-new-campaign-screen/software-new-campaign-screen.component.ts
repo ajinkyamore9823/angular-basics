@@ -447,7 +447,7 @@ filter = {
           position: 'top-right',
           style: 'light',
           // buttons: ['draw-circle']
-          buttons: ['draw-circle', 'edit-geometry']
+          buttons: ['draw-circle', 'edit-geometry','erase-geometry']
         })
       });
 
@@ -459,13 +459,21 @@ filter = {
           this.drawingManager.getSource().clear();
         }
       });
+      this.map.events.add('drawingerased', this.drawingManager, (e: any) => {
+        if(e === "erase-geometry"){
+          this.drawingManager.getSource().clear();
+        }
+      });
       this.map.events.add('drawingcomplete', this.drawingManager, (e: any) => {
         this.drawingManager.setOptions({ mode: AtlasDrawingTools.drawing.DrawingMode.idle });
       });
 
     });
   }
+  
 
+   
+   
  getDevicessByGeofence() {
     this.onClear();
     // Remove custom map layers if exists

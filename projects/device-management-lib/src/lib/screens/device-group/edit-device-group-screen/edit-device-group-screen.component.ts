@@ -484,7 +484,7 @@ console.log("filtered devices on search text",this.preExitendDevices,this.filter
         toolbar: new AtlasDrawingTools.control.DrawingToolbar({
           position: 'top-right',
           style: 'light',
-          buttons: ['draw-circle', 'edit-geometry']
+          buttons: ['draw-circle', 'edit-geometry','erase-geometry']
         })
       });
 
@@ -492,6 +492,11 @@ console.log("filtered devices on search text",this.preExitendDevices,this.filter
 
       this.map.events.add('drawingmodechanged', this.drawingManager, (e: any) => {
         if(e === "draw-circle"){
+          this.drawingManager.getSource().clear();
+        }
+      });
+      this.map.events.add('drawingerased', this.drawingManager, (e: any) => {
+        if(e === "erase-geometry"){
           this.drawingManager.getSource().clear();
         }
       });

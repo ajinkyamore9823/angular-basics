@@ -98,7 +98,7 @@ export class DeviceMonitoringMapComponent implements OnInit {
           position: 'top-right',
           style: 'light',
           // buttons: ['draw-circle']
-          buttons: ['draw-circle', 'edit-geometry']
+          buttons: ['draw-circle', 'edit-geometry','erase-geometry']
         })
       });
       console.log('draw2222----', this.drawingManager);
@@ -106,6 +106,11 @@ export class DeviceMonitoringMapComponent implements OnInit {
       this.getDevicessByGeofence();
       this.map.events.add('drawingmodechanged', this.drawingManager, (e: any) => {
         if(e === "draw-circle"){
+          this.drawingManager.getSource().clear();
+        }
+      });
+      this.map.events.add('drawingerased', this.drawingManager, (e: any) => {
+        if(e === "erase-geometry"){
           this.drawingManager.getSource().clear();
         }
       });
