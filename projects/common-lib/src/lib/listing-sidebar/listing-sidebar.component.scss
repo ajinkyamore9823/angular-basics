@@ -39,6 +39,12 @@
       span {
         flex: 1;
       }
+      .hide{
+         visibility: hidden;
+       }
+    }
+    .list-item:hover > .hide {
+      visibility: visible;
     }
   }
 }
