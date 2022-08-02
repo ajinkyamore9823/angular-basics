@@ -21,7 +21,7 @@ export class EditRoleScreenComponent implements OnInit {
   public selectedRole: any = {};
   public roleSubscription: Subscription;
   public roleAuthorities: any = {};
-
+  public roleValue ;
 
   roles: RoleDTO | any;
 
@@ -113,10 +113,10 @@ if(err.status === 403){
     });
 
     this.newRoleForm = new FormGroup({
+      roleInput: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
       selectedRoleInput: new FormControl(null)
     });
-
-    // assigning default all master role privileages
+    console.log('newRoleEdit',this.selectedRole);
     this.accountService.getAuthorityGroupsUsingGET().subscribe((masterRoles) => {
       console.log('Master Roles: ', masterRoles);
       this.allRolesPrivilages = masterRoles;
