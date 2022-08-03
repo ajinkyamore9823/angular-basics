@@ -442,21 +442,24 @@ filter = {
         })
       });
 
-      this.getDevicessByGeofence();
-      
+
       this.map.events.add('drawingmodechanged', this.drawingManager, (e: any) => {
         if(e === "draw-circle"){
           this.drawingManager.getSource().clear();
         }
       });
       this.map.events.add('drawingerased', this.drawingManager, (e: any) => {
-            if(e === "erase-geometry"){
-              this.drawingManager.getSource().clear();
-            }
-          });
+        if(e === "erase-geometry"){
+          this.drawingManager.getSource().clear();
+        }
+      });
       this.map.events.add('drawingcomplete', this.drawingManager, (e: any) => {
         this.drawingManager.setOptions({ mode: AtlasDrawingTools.drawing.DrawingMode.idle });
       });
+
+      this.getDevicessByGeofence();
+      
+      
 
     });
   }
