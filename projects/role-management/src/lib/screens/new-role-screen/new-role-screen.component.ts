@@ -17,7 +17,7 @@ export class NewRoleScreenComponent implements OnInit {
   public tab = null;
   public newRoleForm: FormGroup;
   public newRoleError = false;
-
+  public roleExistsError = false;
   roles: RoleDTO[] | any;
   missedFields = [];
   public privilegesOptions: any = {};
@@ -111,8 +111,13 @@ if(err.status === 403){
   title = "Access Denied"
   desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
 }
+ else if(err.status === 409){
+  title = "Role Name Already Exists"
+  desc = "Current Role Name Already Exists"
+}
       this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
           this.newRoleError = true;
+          this.roleExistsError = true;
         }
       );
     }
