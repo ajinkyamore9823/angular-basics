@@ -18,6 +18,7 @@ import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
 import { Observable }                                        from 'rxjs';
 
+import { ApiAuthorityMapDTO } from '../model/apiAuthorityMapDTO';
 import { AssignCustomerDTO } from '../model/assignCustomerDTO';
 import { AssignRoleDTO } from '../model/assignRoleDTO';
 import { CustomerDTO } from '../model/customerDTO';
@@ -305,6 +306,42 @@ export class UserResourceService {
         return this.httpClient.get<PageOfUserDTO>(`${this.basePath}/api/v1/profile/users`,
             {
                 params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getApiAuthorities
+     * 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getApiAuthoritiesUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<ApiAuthorityMapDTO>>;
+    public getApiAuthoritiesUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<ApiAuthorityMapDTO>>>;
+    public getApiAuthoritiesUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<ApiAuthorityMapDTO>>>;
+    public getApiAuthoritiesUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<Array<ApiAuthorityMapDTO>>(`${this.basePath}/api/v1/profile/api-authorities`,
+            {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,

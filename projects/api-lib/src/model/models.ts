@@ -1,4 +1,5 @@
 export * from './accessTokenResponse';
+export * from './apiAuthorityMapDTO';
 export * from './assignCustomerDTO';
 export * from './assignRoleDTO';
 export * from './authorityDTO';

@@ -19,7 +19,10 @@ export class ListingSidebarComponent implements OnInit, OnChanges{
     list: [],
     onSelectItem: (item) => { },
     paginationEnabled: true,
-  }; // default settings
+    showDelete: false,
+    onDeleteItem: (item) => { }
+  };
+  deleteClicked = false; // default settings
 @Input() forDeviceMonitoring : boolean = false;
 @Output() mapClicked = new EventEmitter<any>();
 @Output() filterClicked = new EventEmitter<any>();
@@ -172,8 +175,17 @@ filterCriteria = {
   }
 
   selectSidebarItem(item) {
+    if(this.deleteClicked === true){
+      this.deleteClicked = false;
+      return;
+    }
     this.selectedItem = item;
     this.listOptions.onSelectItem(item);
+  }
+
+  deleteSidebarItem(item){
+    this.deleteClicked = true;
+    this.listOptions.onDeleteItem(item);
   }
 
   afterSearch({ search, value }) {
