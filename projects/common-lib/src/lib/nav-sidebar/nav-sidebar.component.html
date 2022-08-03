@@ -16,7 +16,7 @@
 
     <div id="{{item.mode}}" (mouseenter)="showMenu(item.mode)">
       <div *ngIf="mode == item.mode" class="active-snack-bar"></div>
-      <div class="nav-sidebar-icon" style="padding: 16px" [class.active]="mode == item.mode"  title="{{ item.tooltip }}">
+      <div class="nav-sidebar-icon" style="padding: 16px" [class.active]="mode == item.mode">
         <img src="{{ item.img }}" />
       </div>
     </div>
