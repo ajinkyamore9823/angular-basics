@@ -26,11 +26,14 @@ export class DropdownComponent implements OnInit {
         // this.showMenu = false;
       }
     });
-    if (this.value) {
-      this.label = this.value;
-    } else {
-      this.label = 'Select';
+    if(this.label == undefined || this.label == null){
+      if (this.value) {
+        this.label = this.value;
+      } else {
+        this.label = 'Select';
+      }
     }
+    
   }
 
   public onClick(label) {

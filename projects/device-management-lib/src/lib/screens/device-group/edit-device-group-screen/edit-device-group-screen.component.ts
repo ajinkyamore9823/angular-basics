@@ -32,7 +32,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     private dialog: MatDialog
   ) { }
 
-
+  deviceTypeName : "";
   selectedConnectionStatus : any;
   selectedFaultsStatus : any;
   selectedOperationalStatus : any;
@@ -257,6 +257,7 @@ if(err.status === 403){
         console.log('DADSXC: ', respd, respd.content[0].deviceTypeId);
         this.selectedDeviceType = respd.content[0].deviceType;
         this.deviceType = respd.content[0].deviceType;
+        this.deviceTypeName = respd.content[0].deviceTypeName
         //this.deviceType = respd.content[0];
         this.deviceTypeId = respd.content[0].deviceTypeId;
         this.filterCriteriaForDevices.deviceTypeId = this.deviceTypeId;
