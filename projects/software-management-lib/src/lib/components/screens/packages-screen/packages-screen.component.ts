@@ -104,23 +104,56 @@ export class PackagesScreenComponent implements OnInit {
     });
   }
 
-  sort(property) {
-    this.isDesc = !this.isDesc; //change the direction    
-    let direction = this.isDesc ? 1 : -1;
+  // sort(property) {
+  //   this.isDesc = !this.isDesc; //change the direction    
+  //   let direction = this.isDesc ? 1 : -1;
+  //   this.dataSource1.sort(function (a, b) {
+  //     if (a[property] < b[property]) {
+  //       return -1 * direction;
+  //     }
+  //     else if (a[property] > b[property]) {
+  //       return 1 * direction;
+  //     }
+  //     else {
+  //       return 0;
+  //     }
+  //   });
+  //   this.dataSource1 = [...this.dataSource1];
+  //   this.dataSource = PaginationComponent.processPages(this.dataSource1, this.PAGES, this.PER_PAGE)
+  // }
+
+  sort(property){
+    this.isDesc = !this.isDesc; //change the direction      
+    // this.column = property;      
+    let direction = this.isDesc ? 1 : -1;      
+    if(property == 'DATE'){      
+    this.dataSource1.sort((a,b) => {      
+    let aDate = new Date(a['DATE']).toISOString();      
+    let bDate = new Date(b['DATE']).toISOString();      
+    if(direction === -1){      
+    return bDate.localeCompare(aDate);      
+    }else{      
+    return aDate.localeCompare(bDate);      
+    }      
+    });      
+    }else{      
     this.dataSource1.sort(function (a, b) {
-      if (a[property] < b[property]) {
-        return -1 * direction;
-      }
-      else if (a[property] > b[property]) {
-        return 1 * direction;
-      }
-      else {
-        return 0;
-      }
-    });
-    this.dataSource1 = [...this.dataSource1];
-    this.dataSource = PaginationComponent.processPages(this.dataSource1, this.PAGES, this.PER_PAGE)
-  }
+          if (a[property] < b[property]) {      
+    return -1 * direction;      
+    }      
+    else if (a[property] > b[property]) {      
+    return 1 * direction;      
+    }      
+    else {      
+    return 0;      
+    }      
+    });      
+    }      
+    // console.log("sort",this.dataSource)      
+    this.dataSource1 = [...this.dataSource1]  
+    this.dataSource = PaginationComponent.processPages(this.dataSource1, this.PAGES, this.PER_PAGE)    
+    }
+
 
   afterDateSelected(event:any){
     console.log(event);
