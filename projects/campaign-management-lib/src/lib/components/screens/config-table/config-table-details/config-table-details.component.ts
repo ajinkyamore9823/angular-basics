@@ -64,7 +64,7 @@ export class ConfigTableDetailsComponent implements OnInit {
       this.dataSource.data = [{
         Name: selectedPackage.Name,
         'Target Device Type': selectedPackage['Target Device Type'],
-        'Effective Date': moment(new Date(selectedPackage['Effective Date'])).format('DD MMM YYYY'),
+        'Effective Date': moment(new Date(selectedPackage['Effective Date'])).format('DD MMM YYYY, hh:mm:ss [GMT]Z'),
         'Created By': selectedPackage['Created By'],
         children: []
       }];

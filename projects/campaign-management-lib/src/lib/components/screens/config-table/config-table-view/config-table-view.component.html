@@ -42,8 +42,8 @@
                 {{ displayedColumns[2] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[2])" src="assets/img/sort.svg" />
               </mat-header-cell>
               <mat-cell *matCellDef="let element" >
-                <div class="w-100">
-                  <span style="padding-right: 12px;padding-left: 0.7em !important;">{{ moment(element[displayedColumns[2]]).format('DD MMM YYYY')  }}</span>
+                <div class="w-100" style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">
+                  <span style="padding-right: 12px;padding-left: 0.7em !important;">{{ moment(element[displayedColumns[2]]).format('DD MMM YYYY, hh:mm:ss [GMT]Z')  }}</span>
                   <img *ngIf="selectedRow == element" style="cursor: pointer;" (click)="showCalender(element)"
                     src="assets/img/calender.svg" alt="Calender" style="padding: 0;height: 20.53px; width: 23.23px;" />
                   <calender [show]="this.show == element.Id" (afterDateSelected)="afterDateSelected($event)"
