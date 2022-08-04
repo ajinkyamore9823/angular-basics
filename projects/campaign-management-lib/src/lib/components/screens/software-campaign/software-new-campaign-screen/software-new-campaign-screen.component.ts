@@ -451,9 +451,6 @@ filter = {
         })
       });
 
-      this.getDevicessByGeofence();
-      
-
       this.map.events.add('drawingmodechanged', this.drawingManager, (e: any) => {
         if(e === "draw-circle"){
           this.drawingManager.getSource().clear();
@@ -467,6 +464,10 @@ filter = {
       this.map.events.add('drawingcomplete', this.drawingManager, (e: any) => {
         this.drawingManager.setOptions({ mode: AtlasDrawingTools.drawing.DrawingMode.idle });
       });
+
+      this.getDevicessByGeofence();
+
+      
 
     });
   }

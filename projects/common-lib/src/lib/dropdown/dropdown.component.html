@@ -4,9 +4,18 @@
     <mat-icon>expand_more</mat-icon>
   </div>
 
-  <div class="menu-option-wrapper" *ngIf="showMenu && !disabled">
+  <div class="menu-option-wrapper" *ngIf="showMenu && !disabled && key != 'deviceType'" >
     <div *ngIf="options[0] && options[0][key];else showSimpleOptions">
       <button mat-menu-item *ngFor="let option of options" (click)="onClick(option)">{{ option[key] }}</button>
+    </div>
+    <ng-template #showSimpleOptions>
+      <button mat-menu-item *ngFor="let option of options" (click)="onClick(option)">{{ option }}</button>
+    </ng-template>
+  </div>
+
+  <div class="menu-option-wrapper" *ngIf="showMenu && !disabled && key == 'deviceType'" >
+    <div *ngIf="options[0] && options[0][key];else showSimpleOptions">
+      <button mat-menu-item *ngFor="let option of options" (click)="onClick(option)">{{ option['deviceTypeName']}} - {{ option['deviceType'] }}</button>
     </div>
     <ng-template #showSimpleOptions>
       <button mat-menu-item *ngFor="let option of options" (click)="onClick(option)">{{ option }}</button>

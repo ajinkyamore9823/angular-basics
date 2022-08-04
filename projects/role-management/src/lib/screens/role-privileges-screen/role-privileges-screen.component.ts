@@ -151,7 +151,7 @@ let desc = "It was not possible to upload this file at moment please try again l
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
         title: "Confirm Role Deletion",
-        description: 'Do you want to proceed with deletion of role ?',
+        description: 'Do you want to proceed with deletion of role: '+item.name+' ?',
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
@@ -178,10 +178,18 @@ let desc = "It was not possible to upload this file at moment please try again l
           })
         },
         error=>{
+          let message = 'Failed to delete role: '+ item.name;
+
+          let count = error.error.detail.match(/\d+/)
+
+          if(count != null){
+            message = message + ' as its is asscociated with '+count[0]+''.concat( count[0] > 1 ? ' users': ' user');
+          }
+
           const deletePopup = this.dialog.open(PopupComponent, {
             data: {
               title: "Role Deletion",
-              description: error.error.detail,
+              description: message,
               progressTitle: '',
               showLoading: false,
               showCompleted: false,
