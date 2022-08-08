@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 // import { DefaultModalComponent } from './default-modal/default-modal.component';
 import { ModalModule, BsModalRef } from 'ngx-bootstrap/modal';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -80,7 +80,7 @@ import { AlertMessageComponent } from './atoms/alert-message/alert-message.compo
 import { NestedTableComponent } from './nested-table/nested-table.component';
 import { CalenderComponent } from './atoms/calender/calender.component';
 import { DndDirective } from './directives/dnd.directive';
-
+import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
 @NgModule({
   declarations: [
     // DefaultModalComponent,
@@ -166,6 +166,7 @@ import { DndDirective } from './directives/dnd.directive';
     MatTableModule,
     MatMenuModule,
     NgxChartsModule,
+    NgxMaterialTimepickerModule
   ],
   exports: [
     // DefaultModalComponent,
@@ -243,7 +244,8 @@ import { DndDirective } from './directives/dnd.directive';
     BsModalRef,
     { provide: MatDialogRef, useValue: {} },
     { provide: MAT_DIALOG_DATA, useValue: {} },
-  ]
+  ],
+  schemas: [ CUSTOM_ELEMENTS_SCHEMA ]
 })
 
 /*

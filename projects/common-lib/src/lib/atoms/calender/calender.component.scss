@@ -15,14 +15,36 @@
   }
 
 }
-
+::ng-deep .ngx-timepicker-control{
+  color: #bbbdc0;
+  width: 68px !important;
+  height: 44px !important;
+}
+::ng-deep .ngx-timepicker-control__arrows{
+  right: 6px !important;
+}
+::ng-deep .period-selector__button--active{
+  color: black !important;
+}
+.setMrgn{
+  margin-left: 10%;
+  margin-bottom: 6%;
+}
 .calender-row {
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
 }
-
+::ng-deep .ngx-timepicker-control__input {
+ background-color: rgba(38,149,223,.6) !important;
+}
+.li {
+  margin-left: 5px;
+}
+::ng-deep .period-control__button{
+  color: rgba(38,149,223,.6) !important;
+}
 .calender-title {
   display: flex;
   flex-direction: row;

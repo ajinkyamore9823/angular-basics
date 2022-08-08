@@ -70,7 +70,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
   deviceTypeOptions = [];
   showC = false;
   selectedDate = null;
-
+  selectedTime = null;
   toggleRow(element: any) {
     this.expandedElement = this.expandedElement === element ? null : element;
     const filteredData = this.fileData.filter((x: any) => {
@@ -93,7 +93,9 @@ export class SharedTableComponent implements OnInit, OnChanges {
 
   afterDateSelected(date) {
     this.selectedDate = date;
+    // this.selectedTime = time;
     this.formData.activationDate = date;
+    console.log('selected--',this.selectedDate);
   }
   ngOnChanges() {
     if (this.formData) {
