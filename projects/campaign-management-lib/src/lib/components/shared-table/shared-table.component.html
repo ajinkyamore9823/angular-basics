@@ -61,7 +61,7 @@
                      border: 1px solid #6D6E70; padding: 0.5em 1em;border-radius: 8px;">
                 <div>
                   <span *ngIf="selectedDate" style="color: #FFF;font-size: 16px;line-height: 19px;">{{
-                    selectedDate.format("DD MMM YYYY") }}</span>
+                    selectedDate | date : 'dd MM yyyy, HH:mm:ss zzzz' }}</span>
                   <span *ngIf="!selectedDate" style="color: #6D6E70;font-size: 16px;line-height: 19px;">Add
                     Effective
                     Date</span>

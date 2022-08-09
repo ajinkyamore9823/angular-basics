@@ -18,7 +18,7 @@ export class CalenderComponent implements OnInit {
   cells: any = [];
   showMonthTable = false;
   selectedDay = new Date();
-  tt = new Date();
+  finalDateTime = new Date();
   selectedTime: any;
   @Input('show') showCal = true;
   @Input() value: any = false;
@@ -58,16 +58,10 @@ export class CalenderComponent implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
-    console.log('value from', this.value);
-    // this.checkValidTime();
-    console.log("afterTime", this.afterTime);
     if (this.value) {
       this.dateObject = moment(this.value);
-      console.log('value from datepicker', this.dateObject);
     }
     this.currentDay = this.dateObject;
-    console.log('currentdayfrominit',this.currentDay);
-    // this.currentTime = this.dateObject;
     this.initCalender();
   }
 
@@ -77,52 +71,35 @@ export class CalenderComponent implements OnInit {
 
   onDaySelect(day: Date) {
     this.currentDay = null;
-    // this.currentTime = null;
     this.selectedDay = day;
-    // this.selectedTime = time;
-    console.log('timetime',this.selectedDay);
   }
 
   checkValidTime() {
-    console.log('selectedtime-->',this.selectedTime);
     this.beforeTime = this.selectedTime;
-    console.log('this.before', this.selectedTime);
     this.afterTime = this.beforeTime.split(':');
-    console.log('afterTime', this.finalTime);
     this.hours = this.afterTime[0];
     this.minutes = this.afterTime[1].split(' ');
-    console.log('minssss',this.minutes);
-    //  console.log('afterTime min', this.minutes,this.hours);
     if (this.minutes[1].includes('PM') && this.hours < 12) {
       this.finalTime = parseInt(this.hours, 10) + 12;
       return [this.finalTime, parseInt(this.minutes[0], 10)];
-      // return this.beforeTime.join(':').replace(/(am|pm)/, '');
     }
     else if (this.minutes[1].includes('AM')) {
-      this.finalTime =  parseInt(this.hours, 10);
-      console.log('this.final1--',this.finalTime);
+      this.finalTime = parseInt(this.hours, 10);
       return [this.finalTime, parseInt(this.minutes[0], 10)];
     }
 
   }
 
-  afterDateSaved() {    
+  afterDateSaved() {
     const newTime = this.checkValidTime();
-   console.log('newTime---',newTime);
-      if (this.selectedDay && this.finalTime) {     
-      console.log('selectedDay0--?',(this.selectedDay));   
-      this.tt = new Date(this.selectedDay);   
-      // this.selectedDay.setHours(newTime[0] - 5,newTime[1] - 30);
-      this.tt.setUTCHours(newTime[0] - 5,newTime[1] - 30);
-            this.afterDateSelected.emit(this.tt);
-      console.log('selectedDay1--?', (this.selectedDay));
-      console.log('value from time', newTime);
+    if (this.selectedDay && this.finalTime) {
+      this.finalDateTime = new Date(this.selectedDay);
+      this.finalDateTime.setUTCHours(newTime[0] - 5, newTime[1] - 30);
+      this.afterDateSelected.emit(this.finalDateTime);
     } else {
       this.afterDateSelected.emit({ currentDay: this.currentDay });
-      console.log('value from datepicker3', this.currentDay);
     }
     this.showCal = false;
-    console.log('value from datepicker4', this.selectedTime);
   }
 
   initCalender() {
