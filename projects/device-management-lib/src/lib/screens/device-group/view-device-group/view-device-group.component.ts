@@ -810,7 +810,7 @@ export class ViewDeviceGroupComponent implements OnInit {
           const dialogRef1 = this.dialog.open(PopupComponent, {
             data: {
               title: "Command Execution",
-              description: 'Sending command to devices.',
+              description: 'Sending command to devices...',
               progressTitle: '',
               showLoading: true,
             }

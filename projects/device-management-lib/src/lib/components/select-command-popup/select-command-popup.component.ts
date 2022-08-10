@@ -52,7 +52,7 @@ export class SelectCommandPopupComponent implements OnInit {
     const dialogRef1 = this.dialog.open(PopupComponent, {
       data: {
         title: "Command Execution",
-        description: 'Sending command to device.',
+        description: 'Sending command to device...',
         progressTitle: '',
         showLoading: true,
       }
