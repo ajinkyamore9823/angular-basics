@@ -1,7 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { CommandExecutionResourceService, CommandResourceService } from 'api-lib';
-import { IntercomService } from 'common-lib';
+import { IntercomService, TOASTER_TYPES } from 'common-lib';
 
 @Component({
   selector: 'lib-select-command-popup',
@@ -50,6 +50,10 @@ export class SelectCommandPopupComponent implements OnInit {
     console.log('Executing commands with payload', param, this.commandParams);
     this.commandExecutionService.executeCommandUsingPOST(this.commandDetails.id, param, selectedDevice.deviceId).subscribe(resp => {
       console.log('Command Executed successfully', resp);
+      this.intercom.showToaster('Command sent successfully', `Command sent to the selectedDevice ${selectedDevice.serialNo} `, TOASTER_TYPES.SUCCESS);
+    },
+    error =>{
+      this.intercom.showToaster('Failed to send command', `Failed to send command the devices selectedDevice ${selectedDevice.serialNo} `, TOASTER_TYPES.ERROR);
     });
     this.dialogRef.close(this.command);
   }
