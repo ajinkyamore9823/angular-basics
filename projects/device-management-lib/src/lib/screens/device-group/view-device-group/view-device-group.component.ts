@@ -807,10 +807,21 @@ export class ViewDeviceGroupComponent implements OnInit {
             })
           };
           console.log("SSS: ", params, this.selectedDeviceGroup, params);
+          const dialogRef1 = this.dialog.open(PopupComponent, {
+            data: {
+              title: "Command Execution",
+              description: 'Sending command to devices.',
+              progressTitle: '',
+              showLoading: true,
+            }
+          });
+          dialogRef1.disableClose = true;
           this.commandExceService.executeCommandOnDevicesUsingPOST(params as any,d.id).subscribe(data =>{
+            dialogRef1.close();
             this.intercom.showToaster('Command sent successfully', `Command sent to all the devices of device group ${this.selectedDeviceGroup.groupName} `, TOASTER_TYPES.SUCCESS);
           },
           error =>{
+            dialogRef1.close();
             this.intercom.showToaster('Failed to send command', `Failed to send command to all the devices of device group ${this.selectedDeviceGroup.groupName} `, TOASTER_TYPES.ERROR);
           });
           // this.commandExceService.executeCommandUsingPOST(params).subscribe(a => {
