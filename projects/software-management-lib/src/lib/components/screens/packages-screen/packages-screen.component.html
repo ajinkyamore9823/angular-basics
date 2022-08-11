@@ -21,7 +21,7 @@
                       font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                 {{ displayedColumns[0] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[0])" src="assets/img/sort.svg" />
               </mat-header-cell>
-              <mat-cell *matCellDef="let element" style="padding-left: 1em !important;"><div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0; cursor: pointer;" (click)="onExternalLinkClicked(element)"> {{ element[displayedColumns[0]]  }}</div>
+              <mat-cell *matCellDef="let element" style="padding-left: 1em !important;"><div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0; cursor: pointer;" (click)="onExternalLinkClicked(element)" title="{{element[displayedColumns[0]]}}"> {{ element[displayedColumns[0]]  }}</div>
               </mat-cell>
             </ng-container>
 
@@ -31,7 +31,7 @@
                         font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                 {{ displayedColumns[1] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[1])" src="assets/img/sort.svg" />
               </mat-header-cell>
-              <mat-cell *matCellDef="let element" style="padding-left: 2em !important;"> <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0;"> {{ element[displayedColumns[1]]  }}</div>
+              <mat-cell *matCellDef="let element" style="padding-left: 2em !important;"> <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0;" title="{{element[displayedColumns[1]]}}"> {{ element[displayedColumns[1]]  }}</div>
               </mat-cell>
             </ng-container>
 
@@ -41,7 +41,7 @@
                         font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                 {{ displayedColumns[2] | uppercase}}&nbsp; <img (click)="sort(displayedColumns[2])" src="assets/img/sort.svg" />
               </mat-header-cell>
-              <mat-cell *matCellDef="let element" style="padding-left: 2em !important;"><div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0;"> {{ element[displayedColumns[2]]  }}</div>
+              <mat-cell *matCellDef="let element" style="padding-left: 2em !important;"><div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0;" title="{{element[displayedColumns[2]]}}"> {{ element[displayedColumns[2]]  }}</div>
               </mat-cell>
             </ng-container>
 
@@ -52,14 +52,18 @@
                 {{ displayedColumns[3] | uppercase}}&nbsp; <img (click)="sort(displayedColumns[3])" src="assets/img/sort.svg" />
               </mat-header-cell>
               <mat-cell *matCellDef="let element" style="padding-left: 1em !important;">
-                <div class="w-100" >
-                  <span style="padding-right: 12px;padding-left: 1em !important;">{{ moment(element[displayedColumns[3]]).format('DD MMM YYYY, hh:mm:ss [GMT]Z')  }}</span>
+                <div style="width: 55%;">
+                  <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">
+                    <span style="padding-right: 12px;padding-left: 1em !important;" title="{{element[displayedColumns[3]] | date : 'dd MM yyyy, HH:mm:ss zzzz'}}">{{element[displayedColumns[3]] | date : 'dd MM yyyy, HH:mm:ss zzzz' }}</span>
+                  </div>
+                </div>
+                <span>                  
                   <img *ngIf="selectedRow == element" style="cursor: pointer;padding: 0;height: 20.53px; width: 23.23px;" (click)="showCalender(element)"
                     src="assets/img/calender.svg" alt="Calender" />
                     <calender [show]="this.show == element.Id" (afterCancleClicked)="closeCalc($event)"
                     description="Are you sure, do you want to change the package effective date?"
                     style="display: block; position: absolute;" (afterDateSelected)="afterDateSelected($event)"></calender>
-                </div>
+                </span>
               </mat-cell>
             </ng-container>
 
@@ -70,7 +74,7 @@
                 {{ displayedColumns[4] | uppercase}}&nbsp; <img (click)="sort(displayedColumns[3])" src="assets/img/sort.svg" />
               </mat-header-cell>
               <mat-cell *matCellDef="let element" style="padding-left: 3em !important;">
-                <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 0 0 0;">
+                <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 0 0 0;" title="{{element[displayedColumns[4]]}}">
                   {{ element[displayedColumns[4]]  }}
                 </div>
                 <!-- <ng-template #showBtn>
@@ -113,3 +117,4 @@
   <div class="p-2 m-2"></div>
 
 </base-layout>
+
