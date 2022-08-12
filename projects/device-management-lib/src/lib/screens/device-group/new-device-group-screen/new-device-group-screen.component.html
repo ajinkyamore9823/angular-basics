@@ -17,7 +17,7 @@
               <div class="w-100">
                 <label for="email">Device Group Name:</label>
                 <input placeholder="Enter Device Group Name" formControlName="deviceTypeName" id="deviceTypeName"
-                  class="form-control" type="text" autocomplete="off">
+                  class="form-control" type="text" autocomplete="off" (change)="checkPageValidation()">
                 &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                   *ngIf="errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceTypeName')).hasError">
                   {{ errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceTypeName')).getErrorMsg ===
@@ -37,7 +37,7 @@
               <div class="w-100">
                 <label for="email">Device Group Description:</label>
                 <div class="textarea-wrapper">
-                  <input [(ngModel)]="value" placeholder="Enter Device Group Description"
+                  <input [(ngModel)]="value" placeholder="Enter Device Group Description" (change)="checkPageValidation()"
                     (ngModelChange)="valueChange(value)" formControlName="deviceGroupDescription"
                     id="deviceGroupDescription" class="form-control" autocomplete="off" type="text">
                   <!-- <span class="remaning">/{{remainingText}}ch</span> -->
@@ -49,8 +49,9 @@
                   errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceGroupDescription')).getErrorMsg
                   }}
                 </small>
-              </div>
+              </div>            
             </div>
+            <!-- <div><app-button>Next</app-button></div>  -->
           </div>
 
           <div style="padding: 20px 0;" *ngIf="false">
@@ -72,8 +73,7 @@
       <div *ngIf="activeTab === 'Select Devices'">
         <div class="">
           <div style="position: relative;">
-            <div style="position: absolute;left: 3em;
-    top: -5.5em;">
+            <div style="position: absolute;left: 3em;top: -5.5em;">
               <div style="font-family: 'Roboto Regular';font-size: 14px;color: #BBBDC0;">
                 Device Count:</div>
               <div style="font-family: 'Roboto Regular';font-size: 16px;">{{devicesForFilter.length || 0}}</div>
@@ -90,7 +90,7 @@
                                     border-radius: 8px;
                                     border: solid 1px #636465;display: inline;">
               </mat-checkbox> -->
-              <span
+              <span 
                   style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0; line-height: 30px;">
                   {{selectedDevices.length}} devices are selected out of {{devicesForFilter.length}}</span>
             </div>

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService, IntercomService, Page, TOASTER_TYPES } from 'common-lib';
 import { Router } from '@angular/router';
@@ -30,16 +30,22 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     private deviceTypeController: DeviceTypeControllerService,
     private deviceController: DeviceControllerService,
     private deviceGroupController: DeviceGroupControllerService,
-    private deviceTypeControllerService : DeviceTypeControllerService,
+    private deviceTypeControllerService: DeviceTypeControllerService,
     private dialog: MatDialog
   ) { }
+
+  // ngOnChanges(changes: SimpleChanges): void {
+  //   this.checkPageValidation();
+  // }
+  isDisabled: boolean = true;
 
   contentOptions = {
     createBtn: 'Create New Group',
     cancleBtn: 'Cancel',
     tab: ['New Group'],
     onCreateClicked: this.saveDevice.bind(this),
-    onCancleClicked: this.cancleClicked.bind(this)
+    onCancleClicked: this.cancleClicked.bind(this),
+    isDisabled: this.isDisabled
   };
 
   newDeviceForm: FormGroup;
@@ -53,13 +59,14 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   hardwareComponentsOptions: object[] = [];
   harwareComponent: any = false;
   harwarePosition: any = false;
-
+  isDeviceDetailsVisited: boolean = false;
+  isSelectedDeviceVisited: boolean = false;
   mapEnabled = false;
   showTable = false;
 
-  selectedConnectionStatus : any;
-  selectedFaultsStatus : any;
-  selectedOperationalStatus : any;
+  selectedConnectionStatus: any;
+  selectedFaultsStatus: any;
+  selectedOperationalStatus: any;
 
   displayedColumns: string[] = ['deviceId', 'logicalDeviceId', 'serialNo', 'connectionState', 'faultStatus', 'operationalStatus'];
   dataSource = new MatTableDataSource<any>(ELEMENT_DATA);
@@ -75,9 +82,9 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   drawingManager: AtlasDrawingTools.drawing.DrawingManager;
   lng: any = [];
   lat: any = [];
-  deviceTypes : any =[];
-  devices : any = [];
-  devicesForFilter : any = [];
+  deviceTypes: any = [];
+  devices: any = [];
+  devicesForFilter: any = [];
 
   filterCriteria = {
     $and: [
@@ -96,33 +103,33 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     ]
   };
   selectedDeviceOption: string;
-  selectedDeviceType:string;
-    filterCriteriaForDevices = {
-    deviceTypeId : "",
-  selectedConnectionStatus : "",
-  selectedFaultsStatus : "",
-  selectedOperationalStatus : "",
-  location: {}
+  selectedDeviceType: string;
+  filterCriteriaForDevices = {
+    deviceTypeId: "",
+    selectedConnectionStatus: "",
+    selectedFaultsStatus: "",
+    selectedOperationalStatus: "",
+    location: {}
   };
 
   theme: any;
   isLoading = false;
   page = new Page();
   rows = [];
-
-saveData = {
-        create : true,
-        deviceGroupName : "",
-        deviceDescription : "",
-        deviceCount : 0
-        }
+  // @Output() isDisabled = new EventEmitter<boolean>();
+  saveData = {
+    create: true,
+    deviceGroupName: "",
+    deviceDescription: "",
+    deviceCount: 0
+  }
   // Pagination VARIABLES
   CURR_PAGE = 1;
   PER_PAGE = 10;
   PAGES = 1;
-  tabs = ['Device Details','Select Devices'];
-activeTab = 'Device Details';
-deviceSelectCheck : boolean = false;
+  tabs = ['Device Details', 'Select Devices'];
+  activeTab = 'Device Details';
+  deviceSelectCheck: boolean = false;
   createNewGroup() {
 
   }
@@ -150,85 +157,95 @@ deviceSelectCheck : boolean = false;
     this.dataSource.data.forEach(t => (t.completed = completed));
   }
 
-  saveDevice() {
-       this.saveData.deviceCount = this.selectedDevices.length;
+  checkPageValidation() {
+    if (this.newDeviceForm.valid && this.selectedDevices.length > 0) {
+      this.isDisabled = false;
+    }
+    else {
+      this.isDisabled = true;
+    }
+    this.contentOptions.isDisabled = this.isDisabled;
+  }
+
+  saveDevice() {     
+    this.saveData.deviceCount = this.selectedDevices.length;
     this.saveData.deviceDescription = this.getformControls().deviceGroupDescription.value;
     this.saveData.deviceGroupName = this.getformControls().deviceTypeName.value;
     const dialogRef = this.dialog.open(ConfirmationPopupComponent, {
-        data: this.saveData
-      });
-      dialogRef.afterClosed().subscribe(d => {
-        if(d === null){
-          return false;
-        }
-   console.log("popup closed")
-    
-    if (!this.validate()) {
-      console.log(this.newDeviceForm.hasError);
-    let errorField1 = "device group name"
-      let errorField2 = "device group description"
-      let errText = ""
-      this.missedFields.forEach(el => {
-        if(el === "deviceGroupDescription"){
-          errText += " "+errorField2
-        }
-if(el === "deviceTypeName"){
-          errText += " "+errorField1
-        }
-      });
+      data: this.saveData
+    });
+    dialogRef.afterClosed().subscribe(d => {
+      if (d === null) {
+        return false;
+      }
+      console.log("popup closed")
 
-      this.intercom.showToaster('Please fill missing details', `Please fill information for ${errText} `, TOASTER_TYPES.ERROR);      
-      return;
-    }
-    if (this.newDeviceForm.invalid) {
-      this.intercom.showToaster('Form validation failed', 'Please enter valid data for input fields', TOASTER_TYPES.ERROR);
-      return;
-    }
-        if (!this.selectedDevices.length) {
-      this.intercom.showToaster('No devices selected', 'Please select devices', TOASTER_TYPES.ERROR);
-      return;
-    }
+      if (!this.validate()) {
+        console.log(this.newDeviceForm.hasError);
+        let errorField1 = "device group name"
+        let errorField2 = "device group description"
+        let errText = ""
+        this.missedFields.forEach(el => {
+          if (el === "deviceGroupDescription") {
+            errText += " " + errorField2
+          }
+          if (el === "deviceTypeName") {
+            errText += " " + errorField1
+          }
+        });
 
-    console.log('in save device', this.getformControls);
-    if (this.getformControls()) {
-      let params: DeviceGroupDTO | any;
-      const deviceIds = this.selectedDevices.map(device => device.deviceId);
-      params = {
-        customerId: this.selectedCustomer.customerId,
-        description: this.getformControls().deviceGroupDescription.value,
-        deviceTypeId: parseInt(this.deviceType.deviceTypeId, 0),
-        deviceIds: [...deviceIds],
-        groupName: this.getformControls().deviceTypeName.value,
-        searchCriteria: {
-          // hardwareId: this.harwareComponent.hardwareId,
-          // hardwarePosition: this.harwarePosition.hardwarePosition,
+        this.intercom.showToaster('Please fill missing details', `Please fill information for ${errText} `, TOASTER_TYPES.ERROR);
+        return;
+      }
+      if (this.newDeviceForm.invalid) {
+        this.intercom.showToaster('Form validation failed', 'Please enter valid data for input fields', TOASTER_TYPES.ERROR);
+        return;
+      }
+      if (!this.selectedDevices.length) {
+        this.intercom.showToaster('No devices selected', 'Please select devices', TOASTER_TYPES.ERROR);
+        return;
+      }
+
+      console.log('in save device', this.getformControls);
+      if (this.getformControls()) {
+        let params: DeviceGroupDTO | any;
+        const deviceIds = this.selectedDevices.map(device => device.deviceId);
+        params = {
           customerId: this.selectedCustomer.customerId,
-          deviceTypeId: this.deviceType.deviceTypeId
-        }
-      };
-            console.log("devices in save",this.devicesForFilter,params,this.deviceType)
+          description: this.getformControls().deviceGroupDescription.value,
+          deviceTypeId: parseInt(this.deviceType.deviceTypeId, 0),
+          deviceIds: [...deviceIds],
+          groupName: this.getformControls().deviceTypeName.value,
+          searchCriteria: {
+            // hardwareId: this.harwareComponent.hardwareId,
+            // hardwarePosition: this.harwarePosition.hardwarePosition,
+            customerId: this.selectedCustomer.customerId,
+            deviceTypeId: this.deviceType.deviceTypeId
+          }
+        };
+        console.log("devices in save", this.devicesForFilter, params, this.deviceType)
 
-      this.deviceGroupController.createDeviceGroupUsingPOST(params).subscribe((resp) => {
-        console.log('RES: ', resp);
-        this.intercom.setPersist('selectedDeviceGroup', resp);
-        // this.intercom.selectedDeviceGroup.next(resp);
-        this.intercom.publish('selectedDeviceGroup', resp);
-                    let title = "Device Group Created";
-let desc = `New Device Group created successfully`;
+        this.deviceGroupController.createDeviceGroupUsingPOST(params).subscribe((resp) => {
+          console.log('RES: ', resp);
+          this.intercom.setPersist('selectedDeviceGroup', resp);
+          // this.intercom.selectedDeviceGroup.next(resp);
+          this.intercom.publish('selectedDeviceGroup', resp);
+          let title = "Device Group Created";
+          let desc = `New Device Group created successfully`;
 
-      this.intercom.showToaster(title, desc, TOASTER_TYPES.SUCCESS);
-        this.onCancel();
-      },(err)=>{
-                    let title = "Failed to create Device Group";
-let desc = `Device creation failed due to "${err?.error?.message}"`;
-if(err.status === 403){
-  title = "Access Denied"
-  desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
-}
-      this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
-      });
-    }
-      });
+          this.intercom.showToaster(title, desc, TOASTER_TYPES.SUCCESS);
+          this.onCancel();
+        }, (err) => {
+          let title = "Failed to create Device Group";
+          let desc = `Device creation failed due to "${err?.error?.message}"`;
+          if (err.status === 403) {
+            title = "Access Denied"
+            desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+          }
+          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+        });
+      }
+    });
   }
 
   ngOnInit(): void {
@@ -244,11 +261,7 @@ if(err.status === 403){
     });
     this.intercom.setSelectedModule('device-mgmt');
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
-    // this.intercom.getISub('selectedCustomer').subscribe(customer => {
-    //   this.selectedCustomer = customer;
-    //  // console.log("sel cust",this.selectedCustomer)
-    // });
-  }
+      }
 
   getformControls() {
     return this.newDeviceForm.controls;
@@ -269,6 +282,7 @@ if(err.status === 403){
     if (v.length === 0) { this.missedFields.push(key); }
     return v;
   }
+
 
   onMapClicked() {
     console.log(this.mapEnabled);
@@ -294,16 +308,16 @@ if(err.status === 403){
   //     this.filteredContents = null;
   //   }
   // }
-  filteredDevices : any;
+  filteredDevices: any;
   updateSearchModel($event: string) {
-        const text = $event.toLowerCase();
+    const text = $event.toLowerCase();
     if (text) {
-this.filteredDevices = this.devicesForFilter.filter((x:any)=>{
-  if(x.serialNo.toLowerCase().includes(text)){
-   return x;
-  }
-})
-console.log("filtered devices on search text",this.devices,this.filteredDevices)
+      this.filteredDevices = this.devicesForFilter.filter((x: any) => {
+        if (x.serialNo.toLowerCase().includes(text)) {
+          return x;
+        }
+      })
+      console.log("filtered devices on search text", this.devices, this.filteredDevices)
     }
   }
 
@@ -331,7 +345,7 @@ console.log("filtered devices on search text",this.devices,this.filteredDevices)
     //     this.getDevicessByGeofence();
     //   });
     // } else {
-  
+
     //   //console.log("selectedCustomer 123",this.selectedCustomer)
     //   const hardwareId = this.harwareComponent.hardwareId;
     //   const hardwarePosition = this.harwarePosition.hardwarePosition;
@@ -396,18 +410,18 @@ console.log("filtered devices on search text",this.devices,this.filteredDevices)
           position: 'top-right',
           style: 'light',
           // buttons: ['draw-circle']
-          buttons: ['draw-circle', 'edit-geometry','erase-geometry']
+          buttons: ['draw-circle', 'edit-geometry', 'erase-geometry']
         })
       });
 
       this.getDevicessByGeofence();
       this.map.events.add('drawingmodechanged', this.drawingManager, (e: any) => {
-        if(e === "draw-circle"){
+        if (e === "draw-circle") {
           this.drawingManager.getSource().clear();
         }
       });
       this.map.events.add('drawingerased', this.drawingManager, (e: any) => {
-        if(e === "erase-geometry"){
+        if (e === "erase-geometry") {
           this.drawingManager.getSource().clear();
         }
       });
@@ -639,9 +653,9 @@ console.log("filtered devices on search text",this.devices,this.filteredDevices)
   //   }
   // }
 
-       onFilter() {
+  onFilter() {
     const source = this.drawingManager.getSource().toJson();
-    console.log("on filter",source.features);
+    console.log("on filter", source.features);
     if (source.features.length > 0) {
       const data = source.features[source.features.length - 1];
       console.log(data);
@@ -663,7 +677,7 @@ console.log("filtered devices on search text",this.devices,this.filteredDevices)
 
   valueChange(value) {
     this.remainingText = 500 - value.length;
-   }
+  }
 
   onClear(isIdle?: boolean) {
     // code to clear drawn shapes
@@ -682,161 +696,160 @@ console.log("filtered devices on search text",this.devices,this.filteredDevices)
     this.map.resize();
   }
 
-  selectedTab(tab) { this.activeTab = tab;}
+  selectedTab(tab) { this.activeTab = tab; }
 
-  getDeviceTypes(){
-    this.deviceTypeControllerService.getDeviceTypesUsingGET(1,100).subscribe((x:any)=>{
+  getDeviceTypes() {
+    this.deviceTypeControllerService.getDeviceTypesUsingGET(1, 100).subscribe((x: any) => {
       this.deviceTypes = x.content;
-            console.log("deviceTypes",this.deviceTypes);
+      console.log("deviceTypes", this.deviceTypes);
     })
   }
 
 
-  clickedRadioButton(val,type){
-     if(type === 'selectedConnectionStatus' && val === this.filterCriteriaForDevices.selectedConnectionStatus){
-        this.filterCriteriaForDevices.selectedConnectionStatus = "";
-          this.selectedConnectionStatus = undefined;
-                  console.log("selectedConnectionStatus clicked",this.filterCriteriaForDevices.selectedConnectionStatus)
-
-    }    
-    if(type === 'selectedFaultsStatus'  && val === this.filterCriteriaForDevices.selectedFaultsStatus){
-                this.filterCriteriaForDevices.selectedFaultsStatus = "";
-  this.selectedFaultsStatus =undefined;
-        console.log("selectedFaultsStatus clicked",this.filterCriteriaForDevices.selectedFaultsStatus)
+  clickedRadioButton(val, type) {
+    if (type === 'selectedConnectionStatus' && val === this.filterCriteriaForDevices.selectedConnectionStatus) {
+      this.filterCriteriaForDevices.selectedConnectionStatus = "";
+      this.selectedConnectionStatus = undefined;
+      console.log("selectedConnectionStatus clicked", this.filterCriteriaForDevices.selectedConnectionStatus)
 
     }
-    if(type === 'selectedOperationalStatus'  && val === this.filterCriteriaForDevices.selectedOperationalStatus){
-                this.filterCriteriaForDevices.selectedOperationalStatus = "";
-                this.selectedOperationalStatus = undefined;
-        console.log("selectedOperationalStatus clicked",this.filterCriteriaForDevices.selectedOperationalStatus)
+    if (type === 'selectedFaultsStatus' && val === this.filterCriteriaForDevices.selectedFaultsStatus) {
+      this.filterCriteriaForDevices.selectedFaultsStatus = "";
+      this.selectedFaultsStatus = undefined;
+      console.log("selectedFaultsStatus clicked", this.filterCriteriaForDevices.selectedFaultsStatus)
 
     }
-        this.searchDevices();
+    if (type === 'selectedOperationalStatus' && val === this.filterCriteriaForDevices.selectedOperationalStatus) {
+      this.filterCriteriaForDevices.selectedOperationalStatus = "";
+      this.selectedOperationalStatus = undefined;
+      console.log("selectedOperationalStatus clicked", this.filterCriteriaForDevices.selectedOperationalStatus)
+
+    }
+    this.searchDevices();
 
   }
 
-    changeRadioButton(val,type){
-    if(type === 'selectedConnectionStatus'){
-        console.log("selectedConnectionStatus changed",val)
-        if (val === "Disconnected"){
-          this.filterCriteriaForDevices.selectedConnectionStatus = 'Offline';  
-        }else{
-          this.filterCriteriaForDevices.selectedConnectionStatus = val;
-        }
-    }    
-    if(type === 'selectedFaultsStatus'){
-        console.log("selectedFaultsStatus changed",val)
-                this.filterCriteriaForDevices.selectedFaultsStatus = val;
+  changeRadioButton(val, type) {
+    if (type === 'selectedConnectionStatus') {
+      console.log("selectedConnectionStatus changed", val)
+      if (val === "Disconnected") {
+        this.filterCriteriaForDevices.selectedConnectionStatus = 'Offline';
+      } else {
+        this.filterCriteriaForDevices.selectedConnectionStatus = val;
+      }
+    }
+    if (type === 'selectedFaultsStatus') {
+      console.log("selectedFaultsStatus changed", val)
+      this.filterCriteriaForDevices.selectedFaultsStatus = val;
 
     }
-    if(type === 'selectedOperationalStatus'){
-        console.log("selectedOperationalStatus changed",val)
-                this.filterCriteriaForDevices.selectedOperationalStatus = val;
+    if (type === 'selectedOperationalStatus') {
+      console.log("selectedOperationalStatus changed", val)
+      this.filterCriteriaForDevices.selectedOperationalStatus = val;
 
     }
-        this.searchDevices();
+    this.searchDevices();
 
   }
 
 
-  locationQueryGen(loc){
+  locationQueryGen(loc) {
     let qeuryArr = []
-      if(loc.long != null){
-        qeuryArr.push(`\"long\":${loc.long}`)
-        }  
-    if(loc.lat != null){
-        qeuryArr.push(`\"lat\":${loc.lat}`)
-        }
-        if(loc.radius != null){
-        qeuryArr.push(`\"radius\":${loc.radius}`)
-        }
-        return `{\"location\":{${qeuryArr.join(',')}}}`
-        
+    if (loc.long != null) {
+      qeuryArr.push(`\"long\":${loc.long}`)
     }
-  searchDevices(){
-    var filter : any
+    if (loc.lat != null) {
+      qeuryArr.push(`\"lat\":${loc.lat}`)
+    }
+    if (loc.radius != null) {
+      qeuryArr.push(`\"radius\":${loc.radius}`)
+    }
+    return `{\"location\":{${qeuryArr.join(',')}}}`
+
+  }
+  searchDevices() {
+    var filter: any
     let selectedFaultsStatus = `{\"fault_status\":\"${this.filterCriteriaForDevices.selectedFaultsStatus}\"}`;
     let selectedOperationalStatus = `{\"operational_status\":\"${this.filterCriteriaForDevices.selectedOperationalStatus}\"}`;
     let selectedConnectionStatus = `{\"connection_state\":\"${this.filterCriteriaForDevices.selectedConnectionStatus}\"}`;
     let deviceTypeId = `{\"td.device_type_id\":${parseInt(this.filterCriteriaForDevices.deviceTypeId)}}`;
     let queryArr = []
     this.selectedDevices = [];
-  for (const property in this.filterCriteriaForDevices) {
-    if(typeof(this.filterCriteriaForDevices[property]) !== 'object' && this.filterCriteriaForDevices[property] !== ''){
-      if(property === 'selectedFaultsStatus'){
-        queryArr.push(selectedFaultsStatus)
+    for (const property in this.filterCriteriaForDevices) {
+      if (typeof (this.filterCriteriaForDevices[property]) !== 'object' && this.filterCriteriaForDevices[property] !== '') {
+        if (property === 'selectedFaultsStatus') {
+          queryArr.push(selectedFaultsStatus)
+        }
+        if (property === 'selectedOperationalStatus') {
+          queryArr.push(selectedOperationalStatus)
+        }
+        if (property === 'selectedConnectionStatus') {
+          queryArr.push(selectedConnectionStatus)
+        }
+        if (property === 'deviceTypeId') {
+          queryArr.push(deviceTypeId)
+        }
       }
-       if(property === 'selectedOperationalStatus'){
-        queryArr.push(selectedOperationalStatus)
-      }
-       if(property === 'selectedConnectionStatus'){
-        queryArr.push(selectedConnectionStatus)
-      }
-       if(property === 'deviceTypeId'){
-        queryArr.push(deviceTypeId)
+      if (typeof (this.filterCriteriaForDevices[property]) === 'object' && Object.keys(this.filterCriteriaForDevices[property]).length) {
+        queryArr.push(this.locationQueryGen(this.filterCriteriaForDevices[property]))
       }
     }
-    if(typeof(this.filterCriteriaForDevices[property]) === 'object' && Object.keys(this.filterCriteriaForDevices[property]).length){
-      queryArr.push(this.locationQueryGen(this.filterCriteriaForDevices[property]))
-    }
-}
 
-if(queryArr.length && this.filterCriteriaForDevices.deviceTypeId != ""){
-filter = {
-"filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomer.customerId}},${queryArr}]}`
-}
-      console.log("query array",filter);
-  this.deviceController.getDeviceDetailsBySearchUsingPOST(filter,0,2000).subscribe((x:any)=>{
-  let devicesForfilter = x.content.map((y:any)=>{
-    return { ...y, isChecked : false}
-  });
+    if (queryArr.length && this.filterCriteriaForDevices.deviceTypeId != "") {
+      filter = {
+        "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomer.customerId}},${queryArr}]}`
+      }
+      console.log("query array", filter);
+      this.deviceController.getDeviceDetailsBySearchUsingPOST(filter, 0, 2000).subscribe((x: any) => {
+        let devicesForfilter = x.content.map((y: any) => {
+          return { ...y, isChecked: false }
+        });
 
-  this.devices = devicesForfilter;
-  this.devicesForFilter = devicesForfilter;
-          this.devices  = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
+        this.devices = devicesForfilter;
+        this.devicesForFilter = devicesForfilter;
+        this.devices = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
         this.PAGES = this.devices.length;
         this.CURR_PAGE = 1;
-  //this.selectedDevices = this.devices;
-    console.log("search devices",this.devices);
+        //this.selectedDevices = this.devices;
+        console.log("search devices", this.devices);
 
-})
-if(this.mapEnabled){
-setTimeout(() => {
-  this.loadMap();
-}, 500);
-}
-}else{
+      })
+      if (this.mapEnabled) {
+        setTimeout(() => {
+          this.loadMap();
+        }, 500);
+      }
+    } else {
       this.intercom.showToaster('Please select Device Type', `Please select Device Type for filtering`, TOASTER_TYPES.ERROR);
-  this.devices = []
-}
-
-  }
-selectedDevices : any = [];
-  onSelectDevice(device){
-    console.log("device",device)
-    console.log("this.selectedDevices.filter((x:any)=>{if(x.deviceId === device.deviceId){ return x}})",this.selectedDevices.filter((x:any)=>{if(x.deviceId === device.deviceId){ return x}}).length)
-
-    if(this.selectedDevices.length && this.selectedDevices.some(e => e.deviceId === device.deviceId)){
-      this.selectedDevices = this.selectedDevices.filter(e => e.deviceId !== device.deviceId);
+      this.devices = []
     }
-  else if(this.selectedDevices.filter((x:any)=>{if(x.deviceId === device.deviceId){ return x}}).length){
-   this.selectedDevices = this.selectedDevices.filter((x:any)=>{if(x.deviceId !== device.deviceId){ return x}});
-       console.log("device removed",this.selectedDevices)
 
-}else{
-  this.selectedDevices.push(device)
-         console.log("device added",this.selectedDevices)
+  }
+  selectedDevices: any = [];
+  onSelectDevice(device) {
+    console.log("device", device)
+    console.log("this.selectedDevices.filter((x:any)=>{if(x.deviceId === device.deviceId){ return x}})", this.selectedDevices.filter((x: any) => { if (x.deviceId === device.deviceId) { return x } }).length)
 
-}
-if(this.selectedDevices.length){
-  this.deviceSelectCheck = true;
-}else{
-  this.deviceSelectCheck = false;
-}
+    if (this.selectedDevices.length && this.selectedDevices.some(e => e.deviceId === device.deviceId)) {
+      this.selectedDevices = this.selectedDevices.filter(e => e.deviceId !== device.deviceId);
+      // this.isDisabled = false;
+    }
+    else if (this.selectedDevices.filter((x: any) => { if (x.deviceId === device.deviceId) { return x } }).length) {
+      this.selectedDevices = this.selectedDevices.filter((x: any) => { if (x.deviceId !== device.deviceId) { return x } });
+      // this.isDisabled = false;
+      console.log("device removed", this.selectedDevices)
+
+    } else {
+      this.selectedDevices.push(device)
+      console.log("device added", this.selectedDevices)
+      console.log("device added length", this.selectedDevices.length)
+
+    }
+    this.checkPageValidation();
   }
 
 
-    resetFilter(){
+  resetFilter() {
     this.filterCriteriaForDevices.selectedConnectionStatus = "";
     this.filterCriteriaForDevices.selectedFaultsStatus = "";
     this.filterCriteriaForDevices.selectedOperationalStatus = "";
@@ -847,21 +860,21 @@ if(this.selectedDevices.length){
     this.searchDevices();
   }
 
-  afterSelectingDeviceType(event){
+  afterSelectingDeviceType(event) {
     this.selectedDeviceType = event.deviceType;
     this.deviceType = event;
-  console.log("device type selected",event);
-  this.filterCriteriaForDevices.location = {};
-  // this.createCampaignData.targetType = event.deviceType;
-  // this.createCampaignData.targetTypeId = event.deviceTypeId;
-  this.filterCriteriaForDevices.deviceTypeId = "" + event.deviceTypeId;
-  this.searchDevices();
-  
-}
+    console.log("device type selected", event);
+    this.filterCriteriaForDevices.location = {};
+    // this.createCampaignData.targetType = event.deviceType;
+    // this.createCampaignData.targetTypeId = event.deviceTypeId;
+    this.filterCriteriaForDevices.deviceTypeId = "" + event.deviceTypeId;
+    this.searchDevices();
 
-conStateChange(type:string,data:any){
-  // this.selectedConnectionStatus = data.value;
-  this.changeRadioButton(data.value,type);
-}
+  }
+
+  conStateChange(type: string, data: any) {
+    // this.selectedConnectionStatus = data.value;
+    this.changeRadioButton(data.value, type);
+  }
 
 }
