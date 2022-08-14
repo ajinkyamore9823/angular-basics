@@ -21,7 +21,7 @@ export class CreationContentAreaComponent implements OnInit {
   ) { }
 
   ngOnInit(): void { 
-    if(this.contentOptions.createBtn === 'Create New Group')  {
+    if(this.contentOptions.createBtn === 'Create New Group' || this.contentOptions.createBtn === 'Upload')  {
       this.isDisabled = true;
       console.log('logged',this.isDisabled);
       console.log('logged1',this.contentOptions.createBtn.value);

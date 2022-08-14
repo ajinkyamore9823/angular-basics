@@ -37,8 +37,8 @@
 
                 <div class="row">
                     <div class="col-md-9 py-5 px-4">
-                        <lib-shared-table [fileData]="fileName" [versionNumber]="uploadInfo.version "
-                            [innerDisplayedColumns]="innerDisplayedColumns" [displayedColumns]="displayedColumns"
+                        <lib-shared-table [fileData]="fileName" [versionNumber]="uploadInfo.version " (contentop)="checkContentValueAfter($event)"
+                            [innerDisplayedColumns]="innerDisplayedColumns" [displayedColumns]="displayedColumns" 
                             [formData]="uploadInfo" [dataSource]="dataSource">
                         </lib-shared-table>
                     </div>

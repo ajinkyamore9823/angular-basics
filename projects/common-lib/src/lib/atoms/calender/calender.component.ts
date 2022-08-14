@@ -58,6 +58,7 @@ export class CalenderComponent implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
+    console.log('event from cal',)
     if (this.value) {
       this.dateObject = moment(this.value);
     }
