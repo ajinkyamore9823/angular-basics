@@ -120,9 +120,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
       console.log('formdata changed', this.formData);
       this.formDataChanged.emit(this.formData);
     }
-    console.log('date from shared',this.newSWPkgForm);
-    console.log('date from shared1',this.newSWPkgForm.controls.selectedDate.value);
-  }
+     }
 
   ngOnInit(): void {   
     this.newSWPkgForm = new FormGroup({
