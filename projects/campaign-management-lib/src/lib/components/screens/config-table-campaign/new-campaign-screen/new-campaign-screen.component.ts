@@ -17,12 +17,15 @@ declare let FullscreenControl;
 })
 export class NewCampaignScreenComponent implements OnInit,OnChanges,AfterViewInit {
 
+
+  isDisabled: boolean = true;
     contentOptions = {
     createBtn: 'Create Campaign',
     cancleBtn: 'Cancel',
     tab: ['New Campaign'],
     onCreateClicked: this.createCampaign.bind(this),
     onCancleClicked: this.goBack.bind(this),
+   isDisabled : this.isDisabled
   };
 
   
@@ -214,7 +217,7 @@ this.createCampaignData.devices = []
     this.devices = [];
     this.createCampaignData.devices = []
   }
-    console.log("device selected",event.device,this.createCampaignData.deviceGroupId);
+  this.checkPageValidation();
 
 }
 afterSelectingDeviceType(event){
@@ -225,6 +228,7 @@ afterSelectingDeviceType(event){
   this.createCampaignData.targetTypeId = event.deviceTypeId;
   this.filterCriteria.deviceTypeId = "" + event.deviceTypeId;
   this.searchDevices();
+  this.checkPageValidation();
   
 }
   updateSearchModel($event: string) {
@@ -358,7 +362,7 @@ filter = {
     console.log("device selected1",this.createCampaignData.devices)
 
     }
- 
+  this.checkPageValidation();
   }
 
   getDeviceByGroupId(deviceId){
@@ -371,6 +375,7 @@ filter = {
         this.createCampaignData.targetTypeId = this.devices[0].deviceTypeId;
       }  
         this.createCampaignData.devices = [...this.devices];
+        this.checkPageValidation();
         this.devices  = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
         this.PAGES = this.devices.length;
         if(this.mapEnabled){
@@ -528,6 +533,16 @@ filter = {
       this.drawingManager.setOptions({ mode: AtlasDrawingTools.drawing.DrawingMode.idle });
       this.drawingManager.getSource().clear();
     }
+  }
+
+  checkPageValidation() {
+    if (this.packageDataCount > 0 && this.createCampaignData.devices.length > 0) {
+      this.isDisabled = false;
+    }
+    else {
+      this.isDisabled = true;
+    }
+    this.contentOptions.isDisabled = this.isDisabled;
   }
 
     removeMapLayers() {
@@ -735,6 +750,7 @@ localStorage.setItem("selectedPackageVersionId",JSON.stringify(event));
       this.packageDataCount = 0;
       localStorage.removeItem("selectedPackageVersionId");
     }
+    this.checkPageValidation();
   }
 
     afterPageSelected(page: any) {
