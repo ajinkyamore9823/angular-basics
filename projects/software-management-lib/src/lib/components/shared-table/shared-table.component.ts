@@ -28,14 +28,14 @@ const moment = moment_;
   ],
 })
 export class SharedTableComponent implements OnInit, OnChanges {
-  // contentop: any;
+ 
   constructor(public deviceTypeController: DeviceTypeControllerService, public errorHandlingService: ErrorHandlingService) { }
 
   @ViewChildren('innerTables') innerTables: any;
   @Input() dataSource: any;
   @Input() innerDataSource: any;
   @Output() formDataChanged: EventEmitter<any> = new EventEmitter();
-  @Output() contentop: EventEmitter<any> = new EventEmitter();
+  @Output() contentOptionValue: EventEmitter<any> = new EventEmitter();
   @Input() versionNumber: any;
   // public displayedColumns = ['Software components file name', 'Version No.', 'Collection Name', 'Device Type', '#'];
   innerDisplayedColumns = ['Component File Name', 'Version No'];
@@ -112,9 +112,8 @@ export class SharedTableComponent implements OnInit, OnChanges {
       this.isDisabled = true;
     }
     this.contentOptions.isDisabled = this.isDisabled;
-    this.contentop.emit(this.contentOptions.isDisabled);
-    console.log('emit contentOption',this.contentOptions.emit({isDisabled :this.isDisabled}));
-  }
+    this.contentOptionValue.emit(this.contentOptions.isDisabled);
+     }
 
   ngOnChanges() {
     if (this.formData) {
