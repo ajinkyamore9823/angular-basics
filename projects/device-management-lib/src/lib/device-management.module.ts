@@ -44,6 +44,7 @@ import { DeviceGroupListComponent } from './screens/device-monitoring/device-gro
 import { ConfirmationPopupComponent } from './components/confirmation-popup/confirmation-popup.component';
 import { DeviceMonitoringMapComponent } from './components/device-monitoring-map/device-monitoring-map.component';
 import { DeviceMonitoringFilterComponent } from './components/device-monitoring-filter/device-monitoring-filter.component';
+import { EditDeviceTypeScreenComponent } from './screens/device-type/edit-device-type-screen/edit-device-type-screen.component';
 
 
 @NgModule({
@@ -70,7 +71,8 @@ import { DeviceMonitoringFilterComponent } from './components/device-monitoring-
     DeviceGroupListComponent,
     ConfirmationPopupComponent,
     DeviceMonitoringMapComponent,
-    DeviceMonitoringFilterComponent
+    DeviceMonitoringFilterComponent,
+    EditDeviceTypeScreenComponent
   ],
   imports: [
     NgxDatatableModule.forRoot({

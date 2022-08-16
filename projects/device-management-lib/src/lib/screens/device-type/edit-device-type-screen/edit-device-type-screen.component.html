@@ -1,0 +1,47 @@
+<base-layout pageTitle="Device Type" breadcrumb="Device Type > Edit Device Type">
+  <div class="container-fluid py-4 px-5" style="padding-right: 24px !important;">
+    <creation-content-area [contentOptions]="contentOptions">
+        <form [formGroup]="editDeviceForm" (ngSubmit)="saveDevice()" style="max-width: 60%;flex: 1;margin: 0 auto;">
+
+            <div style="padding: 20px 0;">
+                <div class="form-group form-flat">
+                <img src="assets/img/device-management-logo.svg" alt="device-management-logo"
+                    style="margin-top: 1em; height: 44px; width: 22px;">
+                <div class="p-2"></div>
+                <div class="w-100">
+                    <label for="email">Device Type Name:</label>
+                    <input placeholder="Enter Device Type Name" formControlName="deviceTypeName" id="deviceTypeName"
+                    class="form-control" type="text" autocomplete="off">
+                    &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+                    *ngIf="errorHandlingService.getErrorMsgsForFields(editDeviceForm.get('deviceTypeName')).hasError">
+                    {{ errorHandlingService.getErrorMsgsForFields(editDeviceForm.get('deviceTypeName')).getErrorMsg }}
+                    </small>
+                </div>
+                </div>
+            </div>
+
+            <div style="padding: 20px 0;">
+                <div class="form-group form-flat">
+                <img src="assets/img/device-management-logo.svg" alt="device-management-logo"
+                    style="margin-top: -2em; height: 44px; width: 22px;">
+                <div class="p-2"></div>
+                <div class="w-100">
+                    <label for="email">Device Type:</label>
+                    <input placeholder="Enter Device Type" formControlName="deviceType" id="deviceType"
+                    class="form-control" type="text" autocomplete="off">
+                    &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+                    *ngIf="errorHandlingService.getErrorMsgsForFields(editDeviceForm.get('deviceType')).hasError">
+                    {{
+                    errorHandlingService.getErrorMsgsForFields(editDeviceForm.get('deviceType')).getErrorMsg
+                    }}
+                    </small>
+                </div>
+                </div>
+            </div>
+          
+        </form>
+    </creation-content-area>
+  </div>
+
+  <div style="margin: 80px;padding: 80px;"></div>
+</base-layout>

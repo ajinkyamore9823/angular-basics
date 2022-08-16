@@ -34,7 +34,7 @@ export class DeviceTypeScreenComponent implements OnInit {
 
   mainContentOptions = {
     createBtn: 'New Device Type',
-    cancleBtn: false,
+    cancleBtn: 'Edit Device Type',
     tabs: ['Device Type Details'],
     onCreateClicked: this.onCreateClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
@@ -84,7 +84,9 @@ export class DeviceTypeScreenComponent implements OnInit {
 
   afterTabSelected() {}
 
-  onEditClicked() {}
+  onEditClicked() {
+    this.router.navigateByUrl('/screens/device-mgmt/edit-device-type');
+  }
 
   onCreateClicked() {
     this.router.navigateByUrl('/screens/device-mgmt/new-device');
