@@ -43,6 +43,7 @@ export class DeviceResourcesService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
+        this.basePath = 'https://dms-test-api.z01.azurefd.net/services/writebackcommands-v1';
     }
 
     /**
