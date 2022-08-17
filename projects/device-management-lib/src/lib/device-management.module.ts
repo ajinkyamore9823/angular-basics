@@ -39,19 +39,12 @@ import { SelectCommandPopupComponent } from './components/select-command-popup/s
 import { ExecuteCommandPopupComponent } from './components/execute-command-popup/execute-command-popup.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { NestedTabTableComponent } from './screens/device-monitoring/tables/nested-tab-table/nested-tab-table.component';
-<<<<<<< Updated upstream
 import { DeviceMessageComponent } from './screens/device-monitoring/device-message/device-message.component';
 import { DeviceGroupListComponent } from './screens/device-monitoring/device-group-list/device-group-list.component';
 import { ConfirmationPopupComponent } from './components/confirmation-popup/confirmation-popup.component';
 import { DeviceMonitoringMapComponent } from './components/device-monitoring-map/device-monitoring-map.component';
 import { DeviceMonitoringFilterComponent } from './components/device-monitoring-filter/device-monitoring-filter.component';
 import { EditDeviceTypeScreenComponent } from './screens/device-type/edit-device-type-screen/edit-device-type-screen.component';
-=======
-import { DeviceMessageComponent } from './screens/device-monitoring/device-message/device-message.component';
-import { DeviceGroupListComponent } from './screens/device-monitoring/device-group-list/device-group-list.component';
-import { ConfirmationPopupComponent } from './components/confirmation-popup/confirmation-popup.component';
-import { DeviceMonitoringMapComponent } from './components/device-monitoring-map/device-monitoring-map.component';
-import { DeviceMonitoringFilterComponent } from './components/device-monitoring-filter/device-monitoring-filter.component';
 import { DeviceMonEventHistComponent} from './screens/device-monitoring/tables/device-mon-faultcode-hist/device-mon-faultcode-hist.component';
 
 
@@ -81,8 +74,8 @@ import { DeviceMonEventHistComponent} from './screens/device-monitoring/tables/d
     ConfirmationPopupComponent,
     DeviceMonitoringMapComponent,
     DeviceMonitoringFilterComponent,
-    DeviceMonEventHistComponent
-
+    DeviceMonEventHistComponent,
+    EditDeviceTypeScreenComponent
   ],
   imports: [
     NgxDatatableModule.forRoot({
