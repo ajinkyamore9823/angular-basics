@@ -34,6 +34,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
   @Input() dataSource: any;
   @Input() innerDataSource: any;
   @Output() formDataChanged: EventEmitter<any> = new EventEmitter();
+  @Output() contentOptionValue: EventEmitter<any> = new EventEmitter();
   @Input() versionNumber : any;
   innerDisplayedColumns = ['Table File Name', 'Version Number'];
   @Input() displayedColumns = ['CONFIGURATION PACKAGE MANIFEST FILE', 'VERSION NUMBER', 'DATE'];
@@ -45,8 +46,8 @@ export class SharedTableComponent implements OnInit, OnChanges {
   updateUserForm: FormGroup;
   @Input('deviceType') deviceType: string;
   @Input() deviceTypeId: any;
-  // deviceType;
-
+  @Input() isDisabled : boolean;
+  @Input() contentOptions : any = {};
   @Input() formData: any = {
     title: '',
     target: '',
@@ -85,6 +86,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
   afterDateSelected(date) {
     this.selectedDate = date;
     this.formData.activationDate = date;
+    this.checkPageValidation();
   }
   ngOnChanges() {
     if (this.formData) {
@@ -92,6 +94,8 @@ export class SharedTableComponent implements OnInit, OnChanges {
       console.log(this.deviceType, 'formdata changed', this.formData);
       this.formDataChanged.emit(this.formData);
     }
+    console.log('date from shared',this.newConfigTblPkgForm);
+    console.log('date from shared1',this.newConfigTblPkgForm.controls.selectedDate.value);
   }
 
   ngOnInit(): void {
@@ -122,11 +126,23 @@ export class SharedTableComponent implements OnInit, OnChanges {
   onUploadClicked() { }
 
   afterSelectingDeviceType(data) {
-    console.log(data);
+    console.log('data from shared',data);
     this.formData.hardwareType = data.deviceType;
     this.formData.deviceType = data.deviceType; // name
     this.formData.activationDate = data.selectedDate;
     this.formData.deviceTypeId = data.deviceTypeId;
+    this.checkPageValidation();
   }
+
+  checkPageValidation() {
+    if (this.newConfigTblPkgForm.valid && this.selectedDate && this.formData.deviceType) {
+      this.isDisabled = false;
+    }
+    else {
+      this.isDisabled = true;
+    }
+    this.contentOptions.isDisabled = this.isDisabled;
+    this.contentOptionValue.emit(this.contentOptions.isDisabled);
+     }
 
 }

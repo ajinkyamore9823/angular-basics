@@ -10,13 +10,13 @@
                         padding-right: 10px;
                         border-radius: 8px;
                         border: solid 1px #636465;"></mat-checkbox> -->
-                        <span
-                            style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">{{packageDataCount}}
-                            Package is selected out of {{packageDetails.length}}</span>
+                        <span (change)="checkPageValidation()"
+                                style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">{{packageDataCount}}
+                                Package is selected out of {{packageDetails.length}}</span>
                     </div>
 
                     <br><br><br>
-                    <div style="justify-content: left;position:absolute;"><span
+                    <div style="justify-content: left;position:absolute;"><span 
                             style="color: #BBBDC0; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0; line-height: 30px;">Please
                             select the package and devices to create a campaign</span>
                     </div>
@@ -33,9 +33,9 @@
                                         border-radius: 8px;
                                         border: solid 1px #636465;">
                         </mat-checkbox> -->
-                        <span
-                            style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">{{createCampaignData.devices.length}}
-                            Devices are selected out of {{ devicesForFilter ? devicesForFilter.length : 0}}</span>
+                        <span (change)="checkPageValidation()"
+                                style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">{{createCampaignData.devices.length}}
+                                Devices are selected out of {{ devicesForFilter ? devicesForFilter.length : 0}}</span>
                     </div>
                 </div>
 

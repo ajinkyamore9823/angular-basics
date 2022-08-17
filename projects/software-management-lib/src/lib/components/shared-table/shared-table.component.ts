@@ -28,12 +28,14 @@ const moment = moment_;
   ],
 })
 export class SharedTableComponent implements OnInit, OnChanges {
+ 
   constructor(public deviceTypeController: DeviceTypeControllerService, public errorHandlingService: ErrorHandlingService) { }
 
   @ViewChildren('innerTables') innerTables: any;
   @Input() dataSource: any;
   @Input() innerDataSource: any;
   @Output() formDataChanged: EventEmitter<any> = new EventEmitter();
+  @Output() contentOptionValue: EventEmitter<any> = new EventEmitter();
   @Input() versionNumber: any;
   // public displayedColumns = ['Software components file name', 'Version No.', 'Collection Name', 'Device Type', '#'];
   innerDisplayedColumns = ['Component File Name', 'Version No'];
@@ -57,7 +59,9 @@ export class SharedTableComponent implements OnInit, OnChanges {
     ],
     'Upload File': [{ 'COMPONENT FILE NAME': 'Config table Download accepted', 'VERSION NUMBER': '04.11' },]
   };
-
+  @Input() isDisabled : boolean;
+  @Input() contentOptions : any = {};
+ 
   @Input() formData: any = {
     title: '',
     target: '',
@@ -95,16 +99,30 @@ export class SharedTableComponent implements OnInit, OnChanges {
     this.selectedDate = date;
     // this.selectedTime = time;
     this.formData.activationDate = date;
+    this.checkPageValidation();
     console.log('selected--',this.selectedDate);
+    console.log('newSWPkgForm',this.newSWPkgForm);
   }
+
+  checkPageValidation() {
+    if (this.newSWPkgForm.valid && this.selectedDate && this.formData.deviceType) {
+      this.isDisabled = false;
+    }
+    else {
+      this.isDisabled = true;
+    }
+    this.contentOptions.isDisabled = this.isDisabled;
+    this.contentOptionValue.emit(this.contentOptions.isDisabled);
+     }
+
   ngOnChanges() {
     if (this.formData) {
       console.log('formdata changed', this.formData);
       this.formDataChanged.emit(this.formData);
     }
-  }
+     }
 
-  ngOnInit(): void {
+  ngOnInit(): void {   
     this.newSWPkgForm = new FormGroup({
       //Validators.pattern(new RegExp(/^(?=[a-zA-Z])([-._a-zA-Z0-9]+[a-zA-Z])?$/))
       swName: new FormControl(null, [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
@@ -116,6 +134,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
     this.deviceTypeController.getDeviceTypesUsingGET(1, 1000).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;
     });
+   
   }
 
   createPackage() {
@@ -137,6 +156,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
     this.formData.deviceType = data.deviceType; // name
 
     this.formData.deviceTypeId = data.deviceTypeId;
+    this.checkPageValidation();
   }
 
 }

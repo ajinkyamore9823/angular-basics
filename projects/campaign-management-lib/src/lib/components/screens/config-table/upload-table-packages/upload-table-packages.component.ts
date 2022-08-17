@@ -33,7 +33,7 @@ export class UploadTablePackagesComponent implements OnInit {
   ) { }
 
   formData: any;
-
+  isDisabled: boolean = true;
   uploadInfo = {
     contentType: "CONFIG",
     target: "DEVICE",
@@ -66,6 +66,7 @@ export class UploadTablePackagesComponent implements OnInit {
     tab: ['New Configuration Package'],
     onCreateClicked: this.startUploadFlow.bind(this),
     onCancleClicked: this.goBack.bind(this),
+    isDisabled : this.isDisabled
   };
 
   componentSelected = 'software-component';
@@ -435,6 +436,11 @@ let desc = "It was not possible to upload this file at moment please try again l
     this.packageService.updatePackageVersionUsingPUT(payload as any).subscribe((data: any) => {
       console.log('package update', data);
     });
+  }
+
+  checkContentValueAfter(isDisabled){
+    this.contentOptions.isDisabled = isDisabled ;
+    console.log('event from-',isDisabled);
   }
 
   onFileDropped(event){

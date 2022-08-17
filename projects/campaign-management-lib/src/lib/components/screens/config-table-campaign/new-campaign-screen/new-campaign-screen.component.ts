@@ -18,12 +18,14 @@ declare let FullscreenControl;
 })
 export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewInit {
 
+  isDisabled: boolean = true;
   contentOptions = {
     createBtn: 'Create Campaign',
     cancleBtn: 'Cancel',
     tab: ['New Campaign'],
     onCreateClicked: this.createCampaign.bind(this),
     onCancleClicked: this.goBack.bind(this),
+   isDisabled : this.isDisabled
   };
 
 
@@ -89,35 +91,35 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
   PAGES = 1;
   PER_PAGE = 10;
   CURR_PAGE = 1;
-  packageSelectedCheck: boolean = false;
-  conectionStatuses = [
-    {
-      status: "Connected"
-    },
-    {
-      status: "Disconnected"
-    }
-  ];
-  operationalStatuses = [
-    {
-      status: 'In Operation'
-    },
-    {
-      status: 'Not in operation'
-    }
-  ]
-  faults = [
-    {
-      type: 'None'
-    },
-    {
-      type: 'Degraded'
-    },
-    {
-      type: 'Out of Service'
-    }
-  ]
-  faultsList: [];
+packageSelectedCheck : boolean = false;
+conectionStatuses = [
+  {
+    status: "Connected"
+  },
+  {
+    status: "Disconnected"
+  }
+];
+operationalStatuses = [
+  {
+    status: 'In Operation'
+  },
+  {
+    status: 'Not in operation'
+  }
+]
+faults = [
+  {
+    type: 'None'
+  },
+  {
+    type: 'Degraded'
+  },
+  {
+    type: 'Out of Service'
+  }
+]
+faultsList: [];
   faultSelectionArr = [
     {
       type: 'Any Fault'
@@ -137,14 +139,17 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
 
   faultSelectionType = 'Any Fault';
 
-  constructor(private intercom: IntercomService, private router: Router, private dialog: MatDialog
-    , private deviceGroupControllerService: DeviceGroupControllerService, private packageVersionResourceService: PackageVersionResourceService, private deviceTypeControllerService: DeviceTypeControllerService, private deviceController: DeviceControllerService, @Inject(MatSelect) public matSelect: MatSelect,) { }
-  ngAfterViewInit(): void {
-    if (localStorage.getItem('selectedPackageVersionId') !== undefined) {
-      this.createCampaignData["packageData"] = JSON.parse(localStorage.getItem('selectedPackageVersionId'))['data'];
-      this.packageDataCount = 1;
-    }
+
+
+
+  constructor(private intercom : IntercomService,private router : Router,private dialog: MatDialog
+,private deviceGroupControllerService : DeviceGroupControllerService,private packageVersionResourceService : PackageVersionResourceService,private deviceTypeControllerService : DeviceTypeControllerService,private deviceController: DeviceControllerService) { }
+ngAfterViewInit(): void {
+  if(localStorage.getItem('selectedPackageVersionId') !== undefined){
+    this.createCampaignData["packageData"] = JSON.parse(localStorage.getItem('selectedPackageVersionId'))['data'];
+    this.packageDataCount = 1;
   }
+}
 
   ngOnInit(): void {
     this.intercom.setSelectedModule("campaign-mgmt")
@@ -253,45 +258,47 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
     if (event.device !== 'Device Groups') {
       this.selectedDeviceOption = event.device;
       this.createCampaignData.deviceGroupId = null;
-      this.devices = [];
-      this.createCampaignData.devices = []
-    } else {
-      this.selectedDeviceOption = event.device;
-      this.devices = [];
-      this.createCampaignData.devices = []
-    }
-    console.log("device selected", event.device, this.createCampaignData.deviceGroupId);
+this.devices = [];
+this.createCampaignData.devices = []
+  }else{
+    this.selectedDeviceOption = event.device;
+    this.devices = [];
+    this.createCampaignData.devices = []
+  }
+  this.checkPageValidation();
+  console.log("device selected",event.device,this.createCampaignData.deviceGroupId);
 
+}
+afterSelectingConnection(event) {
+  this.selectedConnectionStatus = event.status
+  if (event.status === "Disconnected") {
+    this.filterCriteria.selectedConnectionStatus = 'Offline';
+  } else {
+    this.filterCriteria.selectedConnectionStatus = event.status;
   }
-  afterSelectingConnection(event) {
-    this.selectedConnectionStatus = event.status
-    if (event.status === "Disconnected") {
-      this.filterCriteria.selectedConnectionStatus = 'Offline';
-    } else {
-      this.filterCriteria.selectedConnectionStatus = event.status;
-    }
-    this.searchDevices();
-  }
-  afterFaultSelection(event) {
-    this.faultSelectionType = event.type;
-  }
-  afterSelectingFaults(event) {
-    this.filterCriteria.selectedFaultsStatus = JSON.stringify(event.split(',')); //extact selected options as per new API requirement
-    this.searchDevices();
-  }
-  afterSelectingOperationalStatus(event) {
-    this.filterCriteria.selectedOperationalStatus = event.status;
-    this.searchDevices();
-  }
-  afterSelectingDeviceType(event) {
-    this.selectedDeviceType = event.deviceType;
-    this.filterCriteria.location = {};
-    this.createCampaignData.targetType = event.deviceType;
-    this.createCampaignData.targetTypeId = event.deviceTypeId;
-    this.filterCriteria.deviceTypeId = "" + event.deviceTypeId;
-    this.searchDevices();
+  this.searchDevices();
+}
+afterFaultSelection(event) {
+  this.faultSelectionType = event.type;
+}
+afterSelectingFaults(event) {
+  this.filterCriteria.selectedFaultsStatus = JSON.stringify(event.split(',')); //extact selected options as per new API requirement
+  this.searchDevices();
+}
+afterSelectingOperationalStatus(event) {
+  this.filterCriteria.selectedOperationalStatus = event.status;
+  this.searchDevices();
+}
+afterSelectingDeviceType(event) {
+  this.selectedDeviceType = event.deviceType;
+  this.filterCriteria.location = {};
+  this.createCampaignData.targetType = event.deviceType;
+  this.createCampaignData.targetTypeId = event.deviceTypeId;
+  this.filterCriteria.deviceTypeId = "" + event.deviceTypeId;
+  this.searchDevices();
+  this.checkPageValidation();
 
-  }
+}
   updateSearchModel($event: string) {
     const text = $event.toLowerCase();
     if (text) {
@@ -319,7 +326,7 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
   getDeviceTypes() {
     this.deviceTypeControllerService.getDeviceTypesUsingGET(1, 100).subscribe((x: any) => {
       this.deviceTypes = x.content;
-      console.log("deviceTypes", this.deviceTypes);
+            console.log("deviceTypes",this.deviceTypes);
 
     })
   }
@@ -329,10 +336,10 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
       this.faultsList = x.content;
     })
   }
-
-  getDeviceGroups() {
-    this.deviceGroupControllerService.getDeviceGroupsUsingGET(1, 1000).subscribe((x: any) => {
-      console.log("device groups", x);
+  
+  getDeviceGroups(){
+    this.deviceGroupControllerService.getDeviceGroupsUsingGET(1,1000).subscribe((x:any)=>{
+      console.log("device groups",x);
       this.deviceGroups = x.content;
       this.listOptions.list = this.deviceGroups;
     })
@@ -432,7 +439,7 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
       console.log("device selected1", this.createCampaignData.devices)
 
     }
-
+  this.checkPageValidation();
   }
 
   getDeviceByGroupId(deviceId) {
@@ -443,19 +450,20 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
       if (this.devices.length) {
         this.createCampaignData.targetType = this.devices[0].deviceType;
         this.createCampaignData.targetTypeId = this.devices[0].deviceTypeId;
-      }
-      this.createCampaignData.devices = [...this.devices];
-      this.devices = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
-      this.PAGES = this.devices.length;
-      if (this.mapEnabled) {
-        this.mapEnabled = false;
-        setTimeout(() => {
-          this.mapEnabled = true;
+      }  
+        this.createCampaignData.devices = [...this.devices];
+        this.checkPageValidation();
+        this.devices  = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
+        this.PAGES = this.devices.length;
+        if(this.mapEnabled){
+          this.mapEnabled = false;
           setTimeout(() => {
-            this.loadMap();
-          }, 100)
-        }, 50);
-      }
+            this.mapEnabled = true;
+            setTimeout(()=>{
+              this.loadMap();
+            },100)        
+          }, 50);
+          }
     })
   }
 
@@ -604,7 +612,17 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
     }
   }
 
-  removeMapLayers() {
+  checkPageValidation() {
+    if (this.packageDataCount > 0 && this.createCampaignData.devices.length > 0) {
+      this.isDisabled = false;
+    }
+    else {
+      this.isDisabled = true;
+    }
+    this.contentOptions.isDisabled = this.isDisabled;
+  }
+
+    removeMapLayers() {
     if (this.map.layers.getLayerById('icon-marker')) {
       this.map.layers.remove('icon-marker');
     }
@@ -809,6 +827,7 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
       this.packageDataCount = 0;
       localStorage.removeItem("selectedPackageVersionId");
     }
+    this.checkPageValidation();
   }
 
   afterPageSelected(page: any) {

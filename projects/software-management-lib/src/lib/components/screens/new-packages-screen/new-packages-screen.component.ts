@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Output } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
@@ -31,7 +31,7 @@ export class NewPackagesScreenComponent implements OnInit {
   ) { }
 
   formData: any;
-
+  isDisabled: boolean = true;
   uploadInfo = {
     contentType: 'SOFTWARE',
     target: 'DEVICE',
@@ -64,6 +64,7 @@ export class NewPackagesScreenComponent implements OnInit {
     tab: ['New Package'],
     onCreateClicked: this.startUploadFlow.bind(this),
     onCancleClicked: this.goBack.bind(this),
+    isDisabled : this.isDisabled
   };
 
   componentSelected = 'software-component';
@@ -78,7 +79,7 @@ export class NewPackagesScreenComponent implements OnInit {
   HWColumns = ['Hardware Id', 'Description', 'Hardware Position', 'Version'];
   deviceTypeListData = [];
   versionNumber: any;
-
+  
   selectedDevice;
   public file: any;
   public loading = false;
@@ -99,7 +100,6 @@ export class NewPackagesScreenComponent implements OnInit {
   updateComponents(str: string) { }
 
   ngOnInit(): void {
-
     console.log('datasource', this.dataSource);
     this.data = [];
     this.intercom.setSelectedModule('software-mgmt');
@@ -493,6 +493,12 @@ export class NewPackagesScreenComponent implements OnInit {
       });
       this.loading = true;
     }
+  }
+  
+
+  checkContentValueAfter(isDisabled){
+    this.contentOptions.isDisabled = isDisabled ;
+    console.log('event from-',isDisabled);
   }
 
 }

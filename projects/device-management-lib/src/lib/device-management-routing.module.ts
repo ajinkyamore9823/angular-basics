@@ -11,6 +11,7 @@ import { EditDeviceGroupScreenComponent } from './screens/device-group/edit-devi
 import { ViewDeviceMonitorScreenComponent } from './screens/device-monitoring/view-device-monitor-screen/view-device-monitor-screen.component';
 import { DeviceMessageComponent } from './screens/device-monitoring/device-message/device-message.component';
 import { DeviceGroupListComponent } from './screens/device-monitoring/device-group-list/device-group-list.component';
+import { EditDeviceTypeScreenComponent } from './screens/device-type/edit-device-type-screen/edit-device-type-screen.component';
 
 
 const routes = [
@@ -25,6 +26,7 @@ const routes = [
   { path: 'view-device-monitoring', component: ViewDeviceMonitorScreenComponent },
   { path: 'device-message', component: DeviceMessageComponent},
   { path: 'device-groups-list', component: DeviceGroupListComponent},
+  { path: 'edit-device-type', component: EditDeviceTypeScreenComponent},
   { path: '**', redirectTo: '/screens/device-mgmt/device-type', pathMath: 'full' },
 ];
 
