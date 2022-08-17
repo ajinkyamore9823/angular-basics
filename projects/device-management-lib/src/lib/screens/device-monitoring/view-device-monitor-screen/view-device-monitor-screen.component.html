@@ -34,6 +34,8 @@
                 </div>
               </div>
             </div>
+
+
             <div class="col-3 p-5">
               <div class="row-vc">
                 <div style="margin-right: 10px;"><img src="assets/img/device_monitoring_gear.svg" alt="Corg Icon"></div>
@@ -44,6 +46,9 @@
               </div>
             </div>
           </div>
+
+
+
           <div class="row" style="margin: 0;">
             <div class="col-6 p-5" style="border-right: 1px solid #7B7B7B;">
               <div class="row-vc">
@@ -87,8 +92,9 @@
             <div class="p-3" style="border-bottom: 2px solid #15191C !important;">
               <div style="display: flex;flex-direction: row;align-items: center;justify-content: center;">
                 <div class="row-vc">
-                  <app-scrollabel-tabs [tabs]="statusTabs" [activeTabIndex]="currentActiveTabIndex" (emitSelectedTab)="selectedTab($event)" [showBtn]="false"
-                    [scrollable]='false'></app-scrollabel-tabs>
+                  <app-scrollabel-tabs [tabs]="statusTabs" [activeTabIndex]="currentActiveTabIndex"
+                    (emitSelectedTab)="selectedTab($event)" [showBtn]="false" [scrollable]='false'>
+                  </app-scrollabel-tabs>
                   <!-- <div class="mx-3">
                     <button style="min-width: 40px !important;padding:0px;border: 1px solid #7B7B7B;"
                       [matMenuTriggerFor]="beforeMenu" class="sort-button" mat-button><img style="height: 20px;"
@@ -114,7 +120,7 @@
             <div class="p-2" style=" overflow: auto;">
               <ng-container *ngIf="activeStatusSlide == 'Command History'">
                 <lib-device-mon-cmd-hist></lib-device-mon-cmd-hist>
-              </ng-container>
+              </ng-container> 
               <ng-container *ngIf="activeStatusSlide == 'Event History'">
                 <lib-device-mon-event-hist></lib-device-mon-event-hist>
               </ng-container>
@@ -128,6 +134,11 @@
                   [tabs]="softwareTabs" [updateItems]="updateSoftwareItems" (rowClicked)="updateRowClicked($event)"
                   [displayedColumns]="softwareColumns"></lib-nested-tab-table>
               </ng-container>
+         <!-------------------------------------------------------------------------------------------------->
+              <ng-container *ngIf="activeStatusSlide == 'Faults Codes'">
+                <lib-device-mon-faultcode-hist></lib-device-mon-faultcode-hist>
+              </ng-container>
+         <!-------------------------------------------------------------------------------------------------->
             </div>
             <div class="row-sb p-3 vcenter" style="border-top: 1px solid #636465;">
               <div>
@@ -218,9 +229,11 @@
                         <h2 class="listing-head-data pb-3">{{ device.title }}</h2>
                         <div class="row-sb listing-timestamp">
                           <h6 class="m-0">{{ device.createdOn }}</h6>
-                          <div *ngIf="device.link" style="display: flex;flex-direction: column;align-items: flex-end;cursor:pointer;">
+                          <div *ngIf="device.link"
+                            style="display: flex;flex-direction: column;align-items: flex-end;cursor:pointer;">
                             <span class="view-history-icon">View History</span>
-                            <span><img style="height: 18px; width: 28.51px;cursor: pointer;" src="{{device.link}}" /></span>
+                            <span><img style="height: 18px; width: 28.51px;cursor: pointer;"
+                                src="{{device.link}}" /></span>
                           </div>
                         </div>
                       </div>
