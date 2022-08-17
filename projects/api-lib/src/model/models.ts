@@ -312,3 +312,4 @@ export * from './iConfigCountDTO';
 export * from './iSoftwareCountDTO';
 export * from './requestStatusDTO';
 export * from './pageOfActiveFaultsDTO';
+export * from './getDeviceWithFilterDTO';
