@@ -118,7 +118,7 @@
         <div style="padding-bottom: 20px;">
           <div class="message-type" style="padding-bottom: 25px;">Message Type:</div>
           <app-dropdown style="width: 20%; height: 41px;" [options]="messageTypeOptions" [key]="'messageType'"
-            [value]="defaultMessageType"></app-dropdown>
+            [value]="defaultMessageType" (afterSelected)="setMessageType($event)"></app-dropdown>
         </div>
         <div>
           <app-button style="margin-left: 10px;" (click)="afterSelectingMessageType({'value' : defaultMessageType})">FILTER</app-button>

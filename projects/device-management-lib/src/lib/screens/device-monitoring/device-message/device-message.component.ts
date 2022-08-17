@@ -32,6 +32,7 @@ export class DeviceMessageComponent implements OnInit {
   ];
   messageType = {value: 'applicationlogs', messageType: 'Application Logs'};
   defaultMessageType = 'Application Logs';
+  selectedMessageType = 'applicationlogs';
   fileDetails: any = [];
 
   dateObject = moment(moment().toISOString().split('T')[0]);
@@ -63,7 +64,7 @@ export class DeviceMessageComponent implements OnInit {
 
   afterSelectingMessageType(event) {
     this.messageType = event;
-    let td = this.fromDate;
+    let td = this.toDate;
     let fd = this.fromDate;
     if(fd === undefined || fd === null){
       this.intercom.showToaster('Validation Error', 'Please select from date.', TOASTER_TYPES.ERROR);
@@ -73,8 +74,10 @@ export class DeviceMessageComponent implements OnInit {
       this.intercom.showToaster('Validation Error', 'Please select to date.', TOASTER_TYPES.ERROR);
       return;
     }
+    fd = moment(fd).format('YYYY-MM-DD HH:mm:ss');
+    td = moment(td).format('YYYY-MM-DD HH:mm:ss');
     //let selDate = (this.selectedDay?this.selectedDay:this.currentDay).format('YYYY-MM-DD');
-     this.deviceResourcesService.getWithFilterCriteriaUsingPOST2({ 'fromDate': fd, 'toDate': td }, this.selectedDevice.serialNo, this.messageType.value).subscribe(resp => {
+     this.deviceResourcesService.getWithFilterCriteriaUsingPOST2({ 'fromDate': fd, 'toDate': td }, this.selectedDevice.serialNo, this.selectedMessageType).subscribe(resp => {
        // set values for 'fileDetails' from resp
        this.fileDetails = [...resp];
      });
@@ -217,5 +220,9 @@ export class DeviceMessageComponent implements OnInit {
     // this.checkPageValidation();
     // console.log('selected--',this.fromDate);
     // console.log('newSWPkgForm',this.newSWPkgForm);
+  }
+
+  setMessageType(event:any){
+    this.selectedMessageType = event.value
   }
 }
