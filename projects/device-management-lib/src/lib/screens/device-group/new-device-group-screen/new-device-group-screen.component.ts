@@ -38,9 +38,9 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   //   this.checkPageValidation();
   // }
   isDisabled: boolean = true;
-
+  createDBtn = ''
   contentOptions = {
-    createBtn: 'Create New Group',
+    createBtn: this.createDBtn,
     cancleBtn: 'Cancel',
     tab: ['New Group'],
     onCreateClicked: this.saveDevice.bind(this),
@@ -266,6 +266,12 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   getformControls() {
     return this.newDeviceForm.controls;
   }
+  checkTabAfterValue(createDBtn){   
+    this.contentOptions.createBtn = createDBtn.createBtn
+    this.contentOptions.isDisabled = createDBtn.isDisabled
+      console.log('tabsss',this.contentOptions);
+  }
+
 
   validate() {
     this.missedFields = [];
