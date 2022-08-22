@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter } from '@angular/core';
+import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService, IntercomService, Page, TOASTER_TYPES } from 'common-lib';
 import { Router } from '@angular/router';
@@ -11,6 +11,8 @@ import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
 import { PaginationComponent } from 'common-lib';
 import { MatDialog } from '@angular/material/dialog';
 import { ConfirmationPopupComponent } from '../../../components/confirmation-popup/confirmation-popup.component';
+// import { ScrollabelTabsComponent } from '';
+
 
 declare let FullscreenControl;
 
@@ -19,7 +21,7 @@ const ELEMENT_DATA: any[] = [];
 @Component({
   selector: 'lib-new-device-group-screen',
   templateUrl: './new-device-group-screen.component.html',
-  styleUrls: ['./new-device-group-screen.component.scss']
+  styleUrls: ['./new-device-group-screen.component.scss'],
 })
 export class NewDeviceGroupScreenComponent implements OnInit {
 
@@ -34,9 +36,6 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     private dialog: MatDialog
   ) { }
 
-  // ngOnChanges(changes: SimpleChanges): void {
-  //   this.checkPageValidation();
-  // }
   isDisabled: boolean = true;
   createDBtn = ''
   contentOptions = {
@@ -52,7 +51,8 @@ export class NewDeviceGroupScreenComponent implements OnInit {
 
   searchModel: string;
   filteredContents = null;
-
+  @ViewChild('child') child: any;
+  @ViewChild('forBtnValue') forBtnValue : any;
   deviceTypeOptions: object[] = [];
   deviceType: any = false;
   missedFields = [];
@@ -130,6 +130,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   tabs = ['Device Details', 'Select Devices'];
   activeTab = 'Device Details';
   deviceSelectCheck: boolean = false;
+  @Input() selectedIndex : any;
   createNewGroup() {
 
   }
@@ -167,7 +168,64 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     this.contentOptions.isDisabled = this.isDisabled;
   }
 
-  saveDevice() {     
+  
+
+  ngOnInit(): void {
+    this.getDeviceTypes();
+    this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
+      this.deviceTypeOptions = resp.content;
+    });
+    this.newDeviceForm = new FormGroup({
+      deviceTypeName: new FormControl(null,
+        [Validators.required, Validators.pattern(new RegExp(/^([-. &_a-zA-Z0-9])+$/)), Validators.maxLength(255), Validators.minLength(3)]),
+      deviceGroupDescription: new FormControl(null,
+        [Validators.required, Validators.maxLength(500), Validators.minLength(3)]),
+    });
+    this.intercom.setSelectedModule('device-mgmt');
+    this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
+         }
+
+  getformControls() {
+    return this.newDeviceForm.controls;
+  }
+ 
+  checkTabAfterValue(createDBtn){   
+    this.contentOptions.createBtn = createDBtn.createBtn
+    this.contentOptions.isDisabled = createDBtn.isDisabled
+      console.log('tabsss',this.contentOptions);
+  }
+  saveDevice() {    
+    if(this.activeTab === 'Device Details'){
+      this.saveData.deviceDescription = this.getformControls().deviceGroupDescription.value;
+    this.saveData.deviceGroupName = this.getformControls().deviceTypeName.value;
+    if (!this.validate()) {
+      console.log(this.newDeviceForm.hasError);
+      let errorField1 = "device group name"
+      let errorField2 = "device group description"
+      let errText = ""
+      this.missedFields.forEach(el => {
+        if (el === "deviceGroupDescription") {
+          errText += " " + errorField2
+        }
+        if (el === "deviceTypeName") {
+          errText += " " + errorField1
+        }
+      });
+
+      this.intercom.showToaster('Please fill missing details', `Please fill information for ${errText} `, TOASTER_TYPES.ERROR);
+      return;
+    }
+    if (this.newDeviceForm.invalid) {
+      this.intercom.showToaster('Form validation failed', 'Please enter valid data for input fields', TOASTER_TYPES.ERROR);
+      return;
+    }   
+    this.contentOptions.createBtn = 'Create New Group';
+    this.child.selectTab(1);   
+    this.forBtnValue.changeTab();   
+    console.log('tab select',this.selectedIndex);
+    console.log('tab selectbtn',this.createDBtn);
+    } 
+    else {
     this.saveData.deviceCount = this.selectedDevices.length;
     this.saveData.deviceDescription = this.getformControls().deviceGroupDescription.value;
     this.saveData.deviceGroupName = this.getformControls().deviceTypeName.value;
@@ -247,29 +305,6 @@ export class NewDeviceGroupScreenComponent implements OnInit {
       }
     });
   }
-
-  ngOnInit(): void {
-    this.getDeviceTypes();
-    this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
-      this.deviceTypeOptions = resp.content;
-    });
-    this.newDeviceForm = new FormGroup({
-      deviceTypeName: new FormControl(null,
-        [Validators.required, Validators.pattern(new RegExp(/^([-. &_a-zA-Z0-9])+$/)), Validators.maxLength(255), Validators.minLength(3)]),
-      deviceGroupDescription: new FormControl(null,
-        [Validators.required, Validators.maxLength(500), Validators.minLength(3)]),
-    });
-    this.intercom.setSelectedModule('device-mgmt');
-    this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
-      }
-
-  getformControls() {
-    return this.newDeviceForm.controls;
-  }
-  checkTabAfterValue(createDBtn){   
-    this.contentOptions.createBtn = createDBtn.createBtn
-    this.contentOptions.isDisabled = createDBtn.isDisabled
-      console.log('tabsss',this.contentOptions);
   }
 
 
@@ -704,6 +739,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
 
   selectedTab(tab) { this.activeTab = tab; }
 
+  
   getDeviceTypes() {
     this.deviceTypeControllerService.getDeviceTypesUsingGET(1, 100).subscribe((x: any) => {
       this.deviceTypes = x.content;

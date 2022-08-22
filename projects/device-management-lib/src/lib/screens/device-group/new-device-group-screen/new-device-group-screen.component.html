@@ -2,12 +2,12 @@
   <div class="container-fluid py-4 px-5" style="padding-right: 24px !important;">
     <creation-content-area [contentOptions]="contentOptions">
 
-      <app-scrollabel-tabs class="py-4 px-4" style="margin: 0px auto;" [showBtn]="false" [scrollable]='false'
+      <app-scrollabel-tabs #child #forBtnValue class="py-4 px-4" style="margin: 0px auto;" [showBtn]="false" [scrollable]='false'
         [tabs]="tabs" (emitSelectedTab)="selectedTab($event)"  (tabValue)="checkTabAfterValue($event)">
-      </app-scrollabel-tabs>
+      </app-scrollabel-tabs >
 
       <div *ngIf="activeTab === 'Device Details'">
-        <form [formGroup]="newDeviceForm" (ngSubmit)="saveDevice()" style="max-width: 60%;flex: 1;margin: 0 auto;">
+        <form [formGroup]="newDeviceForm"  (ngSubmit)="saveDevice()" style="max-width: 60%;flex: 1;margin: 0 auto;">
 
           <div style="padding: 20px 0;">
             <div class="form-group form-flat">
@@ -17,7 +17,7 @@
               <div class="w-100">
                 <label for="email">Device Group Name:</label>
                 <input placeholder="Enter Device Group Name" formControlName="deviceTypeName" id="deviceTypeName"
-                  class="form-control" type="text" autocomplete="off" >
+                  class="form-control" type="text" autocomplete="off"  >
                 &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                   *ngIf="errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceTypeName')).hasError">
                   {{ errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceTypeName')).getErrorMsg ===

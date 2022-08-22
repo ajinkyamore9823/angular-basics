@@ -39,8 +39,8 @@
                     </div>
                 </div>
 
-                <app-scrollabel-tabs style="margin: 0px auto;" [showBtn]="false" [scrollable]='false' [tabs]="tabs"
-                    (emitSelectedTab)="selectedTab($event)">
+                <app-scrollabel-tabs #child #forCampBtnValue style="margin: 0px auto;" [showBtn]="false" [scrollable]='false' [tabs]="tabs"
+                    (emitSelectedTab)="selectedTab($event)"  (tabsftCampValue)="checkTabAfterValue($event)">
                 </app-scrollabel-tabs>
             </div>
 
