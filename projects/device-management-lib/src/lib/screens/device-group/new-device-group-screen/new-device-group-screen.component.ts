@@ -196,7 +196,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   }
   saveDevice() {    
     if(this.activeTab === 'Device Details'){
-      this.saveData.deviceDescription = this.getformControls().deviceGroupDescription.value;
+    this.saveData.deviceDescription = this.getformControls().deviceGroupDescription.value;
     this.saveData.deviceGroupName = this.getformControls().deviceTypeName.value;
     if (!this.validate()) {
       console.log(this.newDeviceForm.hasError);
