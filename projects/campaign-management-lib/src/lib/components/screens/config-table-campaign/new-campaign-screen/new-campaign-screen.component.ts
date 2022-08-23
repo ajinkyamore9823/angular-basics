@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnChanges, OnInit, SimpleChange, SimpleChanges, Inject } from '@angular/core';
+import { AfterViewInit, Component, OnChanges, OnInit, SimpleChange, SimpleChanges, Inject, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
@@ -19,8 +19,9 @@ declare let FullscreenControl;
 export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewInit {
 
   isDisabled: boolean = true;
-  contentOptions = {
-    createBtn: 'Create Campaign',
+  createDBtn = ''
+    contentOptions = {
+    createBtn: this.createDBtn,
     cancleBtn: 'Cancel',
     tab: ['New Campaign'],
     onCreateClicked: this.createCampaign.bind(this),
@@ -139,6 +140,8 @@ faultsList: [];
 
   faultSelectionType = 'Any Fault';
 
+ @ViewChild('child') child: any;
+  @ViewChild('forCampBtnValue') forCampBtnValue : any;
 
 
 
@@ -211,17 +214,25 @@ ngAfterViewInit(): void {
 
   }
 
-  createCampaign() {
-    const dialogRef = this.dialog.open(CreateCampaignPopupComponent, {
-      data: {
-        ...this.createCampaignData,
 
-      }
+  createCampaign() {
+    if(this.activeTab === 'Packages'){
+    // this.packageSelectedEvent(this.packageDataCount);    
+    // this.activeTab = 'Devices';
+    this.contentOptions.createBtn = 'Create Campaign';
+    this.child.selectTab(1); 
+    this.forCampBtnValue.changeSftCampBtn();
+    }
+    else{
+    const dialogRef = this.dialog.open(CreateCampaignPopupComponent, {
+    data: {
+    ...this.createCampaignData,
+    }
     });
     dialogRef.afterClosed().subscribe(d => {
-
     });
-  }
+    }
+    }
 
   goBack() {
     this.router.navigateByUrl("/screens/campaign-management/list");
@@ -827,7 +838,7 @@ afterSelectingDeviceType(event) {
       this.packageDataCount = 0;
       localStorage.removeItem("selectedPackageVersionId");
     }
-    this.checkPageValidation();
+    // this.checkPageValidation();
   }
 
   afterPageSelected(page: any) {
@@ -868,6 +879,11 @@ afterSelectingDeviceType(event) {
   conStateChange(type: string, data: any) {
     // this.selectedConnectionStatus = data.value;
     this.changeRadioButton(data.value, type);
+  }
+  checkTabAfterValue(createDBtn){   
+    this.contentOptions.createBtn = createDBtn.createBtn
+    this.contentOptions.isDisabled = createDBtn.isDisabled
+      console.log('tabsss',this.contentOptions);
   }
 
 }

@@ -160,7 +160,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   ];
 
   device: any;
-  displayedColumns: string[] = ['command', 'description', 'action'];
+  displayedColumns: string[] = ['command', 'description', 'action','#'];
   dataSource = new MatTableDataSource<any>([]);
   filteredContents: any = [];
 
