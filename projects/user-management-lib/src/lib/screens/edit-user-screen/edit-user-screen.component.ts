@@ -198,6 +198,9 @@ if(e.status === 403){
     let customers = this.updateUserForm.get('customers').value;
     if (customers instanceof Array) { } else {
       customers = customers.split(',');
+      customers.forEach((element: string, index) => {
+        customers[index] = element.trim();
+      })
     }
     this.userResourceService.updateUserCustomerUsingPUT({
       customers
