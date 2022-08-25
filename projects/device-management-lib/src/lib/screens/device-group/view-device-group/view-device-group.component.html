@@ -629,19 +629,16 @@
                       <!-- Weight Column -->
                       <ng-container matColumnDef="action">
                         <mat-header-cell *matHeaderCellDef style="font-size: 18px;"> Action </mat-header-cell>
-                        <mat-cell *matCellDef="let element" style="cursor:pointer;">
-
-                          <app-button style="    font-family: 'Roboto' !important;
-    min-width: 100px;
-    color: #bbbbbb;
-    background-color: transparent !important;
-    border: solid 1px #FFAD09;
-    border-radius: 8px;" (click)="executeCommand(element)">Execute
-                            Command</app-button>
+                        <mat-cell *matCellDef="let element" style="cursor:pointer;" (click)="executeCommand(element)">  Execute  {{element.commandName}}                       
                         </mat-cell>
                       </ng-container>
 
-
+                      <ng-container matColumnDef="#">
+                        <mat-header-cell *matHeaderCellDef></mat-header-cell>
+                        <mat-cell *matCellDef="let element"> 
+                          <img class="send-icon" (click)="executeCommand(element)" style="margin-left: 10%;" src="assets/img/Send.png" alt="send-icon">                                                  
+                        </mat-cell>
+                      </ng-container>
                       <mat-header-row *matHeaderRowDef="displayedColumns"
                         style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px; border-radius: 5px;">
                       </mat-header-row>

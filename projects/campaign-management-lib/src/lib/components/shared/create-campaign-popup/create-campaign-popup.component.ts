@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, Input, OnInit } from '@angular/core';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { IntercomService } from 'common-lib';
 import { CampaignRequestResourceService } from 'api-lib';
@@ -27,7 +27,7 @@ description:""
 }
 missedFields = [];
 newCampaignForm: FormGroup;
-
+@Input() activeTab : any;
 selectedCustomer : any;
   constructor(public errorHandlingService: ErrorHandlingService,private router : Router,private dialog: MatDialog,private campaignResourceService : CampaignRequestResourceService,private intercom : IntercomService,public dialogRef: MatDialogRef<CreateCampaignPopupComponent>,public commonPopup : MatDialogRef<PopupComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any) { }
@@ -49,7 +49,7 @@ this.createCampaignPayload.contentType = this.data.contentType;
   }
 
   onCreateCampaignClicked() {
-    console.log(">>>>>>>>>>>>>>>>>>>>",this.validate())
+    console.log(">>>>>>>>>>>>>>>>>>>>",this.validate())    
   if (this.validate()){
     let deviceIds = this.data.devices.map((x:any)=>{
       return x.deviceId
@@ -203,7 +203,7 @@ if(err.status === 403){
       });
       successPopup.afterClosed().subscribe((d) => {
         if(d?.data === "success"){
-          this.onCreateCampaignClicked()
+          this.onCreateCampaignClicked()         
         }else{
           console.log("failure");
         }

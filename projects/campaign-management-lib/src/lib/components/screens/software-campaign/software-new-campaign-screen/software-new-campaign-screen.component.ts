@@ -1,5 +1,5 @@
 import { ThrowStmt } from '@angular/compiler';
-import { AfterViewInit, Component, OnChanges, OnInit, SimpleChange, SimpleChanges } from '@angular/core';
+import { AfterViewInit, Component, OnChanges, OnInit, SimpleChange, SimpleChanges, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
@@ -19,9 +19,10 @@ declare let FullscreenControl;
 })
 export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, AfterViewInit {
 
-  isDisabled: boolean = true;  
+  isDisabled: boolean = true;
+  createDBtn = ''
   contentOptions = {
-    createBtn: 'Create Campaign',
+    createBtn: this.createDBtn,
     cancleBtn: 'Cancel',
     tab: ['New Campaign'],
     onCreateClicked: this.createCampaign.bind(this),
@@ -92,7 +93,6 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   PAGES = 1;
   PER_PAGE = 10;
   CURR_PAGE = 1;
-packageSelectedCheck : boolean = false;
 
 
 conectionStatuses = [
@@ -141,6 +141,9 @@ faultSelectionArr = [
   }];
 
 faultSelectionType = 'Any Fault';
+  packageSelectedCheck: boolean = false;
+  @ViewChild('child') child: any;
+  @ViewChild('forCampBtnValue') forCampBtnValue : any;
 
 
   constructor(private intercom: IntercomService, private router: Router, private dialog: MatDialog
@@ -220,17 +223,24 @@ faultSelectionType = 'Any Fault';
   }
 
   createCampaign() {
+    if(this.activeTab === 'Packages'){
+    // this.packageSelectedEvent(this.packageDataCount);    
+    // this.activeTab = 'Devices';
+    this.contentOptions.createBtn = 'Create Campaign';
+    this.child.selectTab(1); 
+    this.forCampBtnValue.changeSftCampBtn();
+    }
+    else{
     const dialogRef = this.dialog.open(CreateCampaignPopupComponent, {
-      data: {
-        ...this.createCampaignData,
-
-      }
+    data: {
+    ...this.createCampaignData,
+    }
     });
     dialogRef.afterClosed().subscribe(d => {
-
     });
-  }
-
+    }
+    }
+  
   goBack() {
     this.router.navigateByUrl("/screens/campaign-management/software-list");
   }
@@ -833,7 +843,7 @@ afterSelectingDeviceType(event){
       this.packageDataCount = 0;
       localStorage.removeItem("selectedPackageVersionId");
     }
-    this.checkPageValidation();
+    // this.checkPageValidation();
   }
 
   afterPageSelected(page: any) {
@@ -875,6 +885,11 @@ afterSelectingDeviceType(event){
   conStateChange(type: string, data: any) {
     // this.selectedConnectionStatus = data.value;
     this.changeRadioButton(data.value, type);
+  }
+  checkTabAfterValue(createDBtn){   
+    this.contentOptions.createBtn = createDBtn.createBtn
+    this.contentOptions.isDisabled = createDBtn.isDisabled
+      console.log('tabsss',this.contentOptions);
   }
 
 
