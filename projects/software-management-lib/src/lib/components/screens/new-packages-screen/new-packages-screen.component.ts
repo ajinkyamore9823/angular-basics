@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, OnInit, Output } from '@angular/core';
+import { Component, OnInit, Output, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
@@ -89,7 +89,9 @@ export class NewPackagesScreenComponent implements OnInit {
   isUploading = false;
   fileName;
 
-
+  @ViewChild('shlib') child: any;
+  @ViewChild('forBtnValue') forBtnValue : any;
+  
   afterTabSelected() { }
 
   onEditClicked() { }
@@ -103,7 +105,7 @@ export class NewPackagesScreenComponent implements OnInit {
     console.log('datasource', this.dataSource);
     this.data = [];
     this.intercom.setSelectedModule('software-mgmt');
-
+    this.child.showC = false;
   }
   goBack() {
     this.router.navigateByUrl('/screens/software-management/packages');
@@ -348,6 +350,12 @@ export class NewPackagesScreenComponent implements OnInit {
   }
 
   startUploadFlow() {
+    if(this.contentOptions.createBtn == 'Next'){
+      this.contentOptions.createBtn = 'Upload'
+      this.child.showC = false;
+      this.child.callShLib();   
+      return;
+    }
     this.uploadInfo.customerId = this.intercom.model && this.intercom.model.selectedCustomer && this.intercom.model.selectedCustomer.customerId;
     console.log(this.uploadInfo.title, this.uploadInfo.description, this.uploadInfo.activationDate, this.uploadInfo.deviceType);
     if (!this.uploadInfo.title) {
@@ -496,9 +504,10 @@ export class NewPackagesScreenComponent implements OnInit {
   }
   
 
-  checkContentValueAfter(isDisabled){
-    this.contentOptions.isDisabled = isDisabled ;
-    console.log('event from-',isDisabled);
+  checkContentValueAfter(event){
+    this.contentOptions.createBtn = event.createBtn;
+    this.contentOptions.isDisabled = event.isDisabled ;
+    //console.log('event from-',isDisabled);
   }
 
 }

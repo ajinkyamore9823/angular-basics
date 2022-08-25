@@ -2,8 +2,8 @@
   <div>
     <div>
       <div style="justify-content: center; padding-bottom: 1rem;" class="row-vc">
-        <app-scrollabel-tabs [showBtn]="false" [scrollable]='false' [tabs]="tabs"
-          (emitSelectedTab)="selectedTab($event)">
+        <app-scrollabel-tabs #child [showBtn]="false" [scrollable]='false' [tabs]="tabs"
+          (emitSelectedTab)="selectedTab($event)" (tabValue)="checkTabAfterValue($event)">
         </app-scrollabel-tabs>
       </div>
 
@@ -26,7 +26,7 @@
               <label for="last_name" style="padding-bottom: 9px;">Configuration Tables Package description:</label>
               <input formControlName="description" placeholder="Enter Configuration Tables Package description:"
                 name="description" [(ngModel)]="formData.description" class="form-control" type="text"
-                autocomplete="off" (change)="checkPageValidation()">
+                autocomplete="off" (change)="checkPageValidation({createBtn: 'Upload'})">
               &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(newConfigTblPkgForm.get('description')).hasError">
                 {{ errorHandlingService.getErrorMsgsForFields(newConfigTblPkgForm.get('description')).getErrorMsg }}
@@ -48,7 +48,7 @@
             <div class="w-100">
               <label for="last_name" style="padding-bottom: 9px;">Target Device Types</label>
               <app-dropdown [key]="'deviceType'" style="width: 240px;" [value]="deviceType" [label]="deviceTypeId"
-                [options]="deviceTypeOptions" (afterSelected)="afterSelectingDeviceType($event)" (change)="checkPageValidation()"></app-dropdown>
+                [options]="deviceTypeOptions" (afterSelected)="afterSelectingDeviceType($event)" (change)="checkPageValidation({createBtn: 'Upload'})"></app-dropdown>
             </div>
           </div>
 
