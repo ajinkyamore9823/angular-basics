@@ -84,6 +84,10 @@ import { SelectSearchComponent } from './select-search/select-search/select-sear
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatSelectModule } from '@angular/material/select';
 import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
+import { DeviceCardComponent } from './device-card/device-card.component';
+import { MatDividerModule } from '@angular/material/divider';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+
 
 @NgModule({
   declarations: [
@@ -153,7 +157,8 @@ import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
     NestedTableComponent,
     CalenderComponent,
     DndDirective,
-    SelectSearchComponent
+    SelectSearchComponent,
+    DeviceCardComponent
   ],
   imports: [
     ModalModule.forRoot(),
@@ -173,7 +178,9 @@ import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
     NgxChartsModule,
     MatSelectModule,
     MatCheckboxModule,
-    NgxMaterialTimepickerModule
+    NgxMaterialTimepickerModule,
+    MatDividerModule,
+    NgbModule
   ],
   exports: [
     // DefaultModalComponent,
@@ -236,7 +243,8 @@ import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
     TruncatePipe,
     CalenderComponent,
     DndDirective,
-    SelectSearchComponent
+    SelectSearchComponent,
+    DeviceCardComponent
   ],
   entryComponents: [
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,
@@ -246,7 +254,7 @@ import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
     BaseLayoutComponent, CreationContentAreaComponent, ButtonComponent,
     ListingSidebarComponent, SearchbarComponent, ListingContentAreaComponent,
     TabsContentAreaComponent, SimplePopupComponent, AlertComponent, DashboardComponent,
-    AlertMessageComponent, TruncatePipe, CalenderComponent, SelectSearchComponent
+    AlertMessageComponent, TruncatePipe, CalenderComponent, SelectSearchComponent, DeviceCardComponent
   ],
   providers: [
     BsModalRef,

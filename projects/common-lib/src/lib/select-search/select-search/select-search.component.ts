@@ -23,19 +23,23 @@ export class SelectSearchComponent implements OnInit {
   selectedOptionArr: any = [];
   @Input() public isSelectAll: boolean;
   selectedOptionsKey = '';
+  @Input() public searchPlaceholder: string;
+  @Input() public hideSelectAll: boolean;
+  @Input() public dropdownName: string;
   constructor() {
     this.isSelectAll = false;
   }
 
   ngOnInit(): void {
     this.optionArray = this.options;
+    this.searchPlaceholder = this.searchPlaceholder?this.searchPlaceholder:'Search';
     this.options.forEach((item) => {
       this.optionCheckArr.push({
         [this.key]: item[this.key],
         [this.valueKey]: item[this.valueKey],
         selected: false
-      })
-    })
+      });
+    });
     document.addEventListener('click', (e) => {
       if (this.menu && !this.menu.nativeElement.contains(e.target)) {
         this.showMenu = false;
@@ -55,25 +59,25 @@ export class SelectSearchComponent implements OnInit {
   getSelectedOptions(arr) {
     let str1 = '';
     let str2 = '';
-    let count = 0
-    let obj = {
+    let count = 0;
+    const obj = {
       key: '',
       value: ''
-    }
+    };
     arr.forEach(item => {
       if (item.selected) {
         if (str2) {
           str1 = `${str1},${item[this.valueKey]}`;
-          str2 = `${str2},${item[this.key]}`
+          str2 = `${str2},${item[this.key]}`;
         } else {
           str1 = item[this.valueKey];
-          str2 = item[this.key]
+          str2 = item[this.key];
         }
         count = count + 1;
       }
-    })
+    });
     str2 = str2 ? str2 : 'Select';
-    this.selectedLabel = count ? `${count} Fault code selected` : 'Select';
+    this.selectedLabel = count ? `${count} ${this.dropdownName} selected` : 'Select';
     obj.key = str2;
     obj.value = str1;
     this.isSelectAll = count === this.options.length ? true : false;
@@ -84,15 +88,15 @@ export class SelectSearchComponent implements OnInit {
     if (!this.disabled) {
       if (typeof this.options[0] === 'object') {
         this.value = label;
-        if (this.key == 'deviceType') {
-          this.label = label['deviceTypeName'] + ' - ' + label[this.key];
+        if (this.key === 'deviceType') {
+          this.label = label.deviceTypeName + ' - ' + label[this.key];
         } else {
           // this.label = label[this.key];
-          let selectedOption = this.optionCheckArr.find(item => item[this.key] === label[this.key]);
+          const selectedOption = this.optionCheckArr.find(item => item[this.key] === label[this.key]);
           // this.optionCheckArr['selected'] = true;
-          selectedOption['selected'] = !selectedOption['selected'];
-          this.selectedOptionArr.push(label)
-          let data = this.getSelectedOptions(this.optionCheckArr);
+          selectedOption.selected = !selectedOption.selected;
+          this.selectedOptionArr.push(label);
+          const data = this.getSelectedOptions(this.optionCheckArr);
           this.label = data.key;
           this.selectedOptionsKey = data.value;
         }
@@ -106,11 +110,28 @@ export class SelectSearchComponent implements OnInit {
     }
   }
 
-  onSelectAll(event) {
-    // setTimeout(()=>{
-    this.isSelectAll = !this.isSelectAll;
+  public onSingleClick(label) {
+    if (!this.disabled) {
+      if (typeof this.options[0] === 'object') {
+        this.value = label;
+        if (this.key === 'deviceType') {
+          this.label = label.deviceTypeName + ' - ' + label[this.key];
+        } else {
+          this.label = label[this.key];
+          this.selectedLabel = label[this.key];
+        }
+      } else {
+        this.value = label;
+        this.label = label;
+        this.selectedLabel = label;
+        }
+      }
+    this.showMenu = false;
+    this.afterSelected.emit(label);
+    }
 
-    // }, 100)
+  onSelectAll(event) {
+    this.isSelectAll = !this.isSelectAll;
     this.optionCheckArr.forEach(item => {
       if (this.isSelectAll) {
         item.selected = true;
@@ -120,7 +141,7 @@ export class SelectSearchComponent implements OnInit {
     });
     this.selectedLabel = this.isSelectAll ? `${this.optionCheckArr.length} Fault code selected` : 'Select';
     // this.showMenu = false;
-    let data = this.getSelectedOptions(this.optionCheckArr);
+    const data = this.getSelectedOptions(this.optionCheckArr);
     this.label = data.key;
     this.selectedOptionsKey = data.value;
     this.afterSelected.emit(this.selectedOptionsKey);
@@ -132,7 +153,7 @@ export class SelectSearchComponent implements OnInit {
   // **// Filter the states list and send back to populate the selectedStates**
   search(value: string, key: string) {
     if (value) {
-      let filter = value.toLowerCase();
+      const filter = value.toLowerCase();
       let arr: any = this.optionArray;
       // return this.options.
       arr = arr.filter(option => option[key].toLowerCase().includes(filter));
@@ -142,13 +163,5 @@ export class SelectSearchComponent implements OnInit {
     } else {
       return this.optionArray;
     }
-    // if(typeof this.options === 'array'){
-
-    //   return this.options.filter(option => option.toLowerCase().startsWith(filter));
-    // }else{
-    //   return this.options;
-
-    // }
   }
-
 }

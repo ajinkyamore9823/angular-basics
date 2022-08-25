@@ -45,9 +45,10 @@ import { ConfirmationPopupComponent } from './components/confirmation-popup/conf
 import { DeviceMonitoringMapComponent } from './components/device-monitoring-map/device-monitoring-map.component';
 import { DeviceMonitoringFilterComponent } from './components/device-monitoring-filter/device-monitoring-filter.component';
 import { EditDeviceTypeScreenComponent } from './screens/device-type/edit-device-type-screen/edit-device-type-screen.component';
+// tslint:disable-next-line: max-line-length
 import { DeviceMonEventHistComponent} from './screens/device-monitoring/tables/device-mon-faultcode-hist/device-mon-faultcode-hist.component';
-
-
+import {MatSidenavModule} from '@angular/material/sidenav';
+import {MatToolbarModule} from '@angular/material/toolbar';
 
 @NgModule({
   declarations: [
@@ -102,6 +103,8 @@ import { DeviceMonEventHistComponent} from './screens/device-monitoring/tables/d
     MatRadioModule,
     MatMenuModule,
     MatTooltipModule,
+    MatSidenavModule,
+    MatToolbarModule,
     AzureMapsModule.forRoot({
       authOptions: {
         authType: atlas.AuthenticationType.subscriptionKey,

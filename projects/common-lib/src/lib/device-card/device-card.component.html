@@ -1,0 +1,39 @@
+<mat-card style="padding: 0px;border-radius: 8px;"
+    [ngClass]="{'status1': one.operationalStatus === 'In Operation' && (one.faultStatus === 'None' || one.faultStatus === 'No Fault'), 'status2-lower': one.operationalStatus === 'Not in Operation' && (one.faultStatus === 'None' || one.faultStatus === 'No Fault'), 'status3-lower':  (one.operationalStatus === 'In Operation' || one.operationalStatus === 'Not in Operation') && one.faultStatus === 'Degraded' , 'status4': (one.operationalStatus === 'Not in Operation' || one.operationalStatus === 'In Operation') && one.faultStatus === 'Out of Service', 'connected-card': one.connectionState === 'Connected', 'offline-card': one.connectionState !== 'Connected' }">
+    <div style="padding: 10px; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"
+        title="{{one.serialNo || 'NA'}}">
+        <mat-checkbox style="display: block;" title="{{one.serialNo}}" (click)="onChecked(one)" class="example-margin"
+            [checked]="one.isChecked" [disabled]="true">
+            <span class="text-wrap">{{one.serialNo || "NA"}}</span>
+        </mat-checkbox>
+    </div>
+    <mat-divider></mat-divider>
+    <div style="padding-left: 10px;display: flex;align-items: center;text-align: start;border-bottom-left-radius: 8px;">
+        <div style="flex: 1;">
+            <div style="font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 24px;">
+                Operational Status</div>
+            <div style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 24px;">
+                {{one.operationalStatus || "NA"}}</div>
+        </div>
+        <div style="flex: 1;margin-left: 10px;">
+            <div style=" font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 24px;">
+                Faults Status
+            </div>
+            <div>
+                <div
+                    style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 24px; float: left;">
+                    {{one.activeFaults[0].description || "NA"}}</div>
+                <span *ngIf="one.activeFaults.length>1" class="badge rounded-pill badge-notification bg-light"
+                    style="margin-left: 5px" [ngbPopover]="menu">+{{one.activeFaults.length-1}}</span>
+            </div>
+        </div>
+        <ng-template #menu>
+            <div>
+                <mat-label *ngFor="let item of one.activeFaults.slice(1)">{{item.description}}<br></mat-label>
+            </div>
+        </ng-template>
+        <button type="button" class="btn btn-outline-secondary" [ngbPopover]="menu" style="padding:0">
+            <mat-icon style="margin-right: 5px;margin-top: 5px;">info</mat-icon>
+        </button>
+    </div>
+</mat-card>
