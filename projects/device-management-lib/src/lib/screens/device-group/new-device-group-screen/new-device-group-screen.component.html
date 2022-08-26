@@ -324,11 +324,11 @@
                         [ngStyle]="{'visibility': selectedDevices.length>0 ? 'visible' : 'hidden'}" (click)="snav.toggle()">View
                         Selected</button>
                       <div class="col-md-6" *ngIf="devicesForFilter.length>0">
-                        <app-select-search [dropdownName]="'properties'" style="display: block; float: right; margin-right: 5px;"
+                        <!-- <app-select-search [dropdownName]="'properties'" style="display: block; float: right; margin-right: 5px;"
                           [options]="dataViewOptions" [key]="'key'" [isSelectAll]="false" [valueKey]="'key'"
                           (afterSelected)="afterSelectingDataView($event)" [value]="'Data View'" [isSearch]="true" [isCheckbox]="true"
                           [hideSelectAll]="true" [searchPlaceholder]="'Select max 2 properties'" class="filterSelect2">Data View
-                        </app-select-search>
+                        </app-select-search> -->
                         <app-dropdown style="display: block; float: right; margin-right: 5px;" [options]="sortOptions" [key]="'key'"
                           (afterSelected)="afterSelectingSortParams($event)" [value]="'Sort by'" class="filterSelect">Sort by
                         </app-dropdown>
