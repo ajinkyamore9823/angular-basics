@@ -139,6 +139,64 @@ faultsList: [];
     }];
 
   faultSelectionType = 'Any Fault';
+  sortOptions = [
+    {
+      key: 'Sort by Operational Status',
+      value: 'operationalStatus'
+    },
+    {
+      key: 'Sort by Fault Status',
+      value: 'faultStatus'
+    },
+    // {
+    //   key: 'Sort by Agency Name'
+    // },
+    // {
+    //   key: 'Sort by Operator Name'
+    // },
+    // {
+    //   key: 'Sort by Facility Name'
+    // },
+    // {
+    //   key: 'Sort by Bus Name'
+    // },
+    {
+      key: 'Sort by Ascending',
+      value: 'title'
+    },
+    {
+      key: 'Sort by Descending',
+      value: 'title'
+    }
+  ];
+  showMenu = false;
+  selectOptions = [
+    {
+      key: 'Select all shown on page'
+    },
+    {
+      key: 'Select all devices'
+    },
+    {
+      key: 'Clear page selection'
+    },
+    {
+      key: 'Clear all selection'
+    }
+  ];
+  dataViewOptions = [
+    {
+      key: 'Operational Status'
+    },
+    {
+      key: 'Fault Status'
+    }
+  ];
+  sortType = [];
+  searchSelectedModel: string;
+  filteredSelectedDevices: any;
+  selectedDevicesForFilter: any = [];
+  devicesForFilter: any = [];
 
  @ViewChild('child') child: any;
   @ViewChild('forCampBtnValue') forCampBtnValue : any;
@@ -322,6 +380,74 @@ afterSelectingDeviceType(event) {
     }
   }
 
+  updateSelectedSearchModel($event: string) {
+    const text = $event.toLowerCase();
+    if (text) {
+      this.filteredSelectedDevices = this.selectedDevicesForFilter.filter((x: any) => {
+        if (x.serialNo.toLowerCase().includes(text)) {
+          return x;
+        }
+      });
+    } else {
+      this.filteredSelectedDevices = this.createCampaignData.devices;
+    }
+  }
+
+  afterSelectingSortParams(event) {
+    this.sortType = [];
+    if (event.key === 'Sort by Operational Status') {
+      this.sortType.push('operational_status,asc');
+    } else if (event.key === 'Sort by Fault Status') {
+      this.sortType.push('fault_status,asc');
+    } else if (event.key === 'Sort by Ascending') {
+      this.sortType.push('title,asc');
+    } else if (event.key === 'Sort by Descending') {
+      this.sortType.push('title,desc');
+    }
+    this.searchDevices();
+  }
+  afterSortTypeSelected(event) {
+    if (event.key === 'Sort by Descending') {
+      this.filteredSelectedDevices = this.filteredSelectedDevices.sort((a, b) => (a[event.value] < b[event.value]) ? 1 : -1);
+    } else {
+      this.filteredSelectedDevices = this.filteredSelectedDevices.sort((a, b) => (a[event.value] > b[event.value]) ? 1 : -1);
+    }
+  }
+  selectedViewOptions(event, option) {
+    if (option.key === 'Select all shown on page') {
+      this.devices[this.CURR_PAGE - 1].forEach((x: any) => {
+        if (!x.isChecked) {
+          this.onSelectDevice(x);
+        }
+        x.isChecked = true;
+      });
+    } else if (option.key === 'Select all devices') {
+      this.devicesForFilter.forEach((x: any) => {
+        if (!x.isChecked) {
+          this.onSelectDevice(x);
+        }
+        x.isChecked = true;
+      });
+    } else if (option.key === 'Clear page selection') {
+      this.devices[this.CURR_PAGE - 1].forEach((x: any) => {
+        if (x.isChecked) {
+          this.onSelectDevice(x);
+        }
+        x.isChecked = false;
+      });
+    } else if (option.key === 'Clear all selection') {
+      this.devicesForFilter.forEach((x: any) => {
+        if (x.isChecked) {
+          this.onSelectDevice(x);
+        }
+        x.isChecked = false;
+      });
+    }
+  }
+
+  afterSelectingDataView(event) {
+  }
+
   onGoClicked() {
     this.onFilter();
   }
@@ -356,7 +482,6 @@ afterSelectingDeviceType(event) {
     })
   }
 
-  devicesForFilter: any;
   locationQueryGen(loc) {
     let qeuryArr = []
     if (loc.long != null) {
@@ -409,7 +534,7 @@ afterSelectingDeviceType(event) {
       //   filter = {
       //     "filterCriteria": "{\"$and\":[{\"customer_id\":2},{\"td.device_type_id\":55},{\"fault_status\":\"Degraded\",\"Out of Service\"}]}"
       // }
-      this.deviceController.getDeviceDetailsBySearchUsingPOST(filter, 0, 2000).subscribe((x: any) => {
+      this.deviceController.getDeviceDetailsBySearchUsingPOST(filter, 0, 2000, this.sortType).subscribe((x: any) => {
         let devicesForfilter = x.content.map((y: any) => {
           return { ...y, isChecked: false }
         });
@@ -450,6 +575,8 @@ afterSelectingDeviceType(event) {
       console.log("device selected1", this.createCampaignData.devices)
 
     }
+    this.selectedDevicesForFilter = this.createCampaignData.devices;
+    this.filteredSelectedDevices = this.createCampaignData.devices;
   this.checkPageValidation();
   }
 

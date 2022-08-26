@@ -508,7 +508,7 @@ $border-color: #7B7B7B;
 }
 
 
-// new css 
+// new css for device cards
 
 
 .example-container {
@@ -662,11 +662,11 @@ h1.example-app-name {
   top: 3em !important;
 }
 
-::ng-deep .filterSelect2 .menu-option-wrapper {
+::ng-deep .filterSelect2 .menu-option-wrapper, ::ng-deep .filterSelect .menu-option-wrapper {
   right: 1px;
 }
 
-::ng-deep .filterSelect2 .mat-checkbox-layout {
+::ng-deep .filterSelect2 .mat-checkbox-layout,::ng-deep .multiSelect .mat-checkbox-layout{
   display: inline-flex !important;
 }
 

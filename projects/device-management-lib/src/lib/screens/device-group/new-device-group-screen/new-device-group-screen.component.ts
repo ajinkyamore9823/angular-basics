@@ -187,7 +187,16 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     {
       key: 'Clear all selection'
     }
-  ]
+  ];
+  dataViewOptions = [
+    {
+      key: 'Operational Status'
+    },
+    {
+      key: 'Fault Status'
+    }
+  ];
+  sortType = [];
   constructor(
     private intercom: IntercomService,
     public errorHandlingService: ErrorHandlingService,
@@ -561,11 +570,24 @@ saveData = {
   }
 
   afterSelectingConnection(event) {
-    this.selectedConnectionStatus = event.status
-    if (event.status === "Disconnected") {
+    this.selectedConnectionStatus = event.status;
+    if (event.status === 'Disconnected') {
       this.filterCriteriaForDevices.selectedConnectionStatus = 'Offline';
     } else {
       this.filterCriteriaForDevices.selectedConnectionStatus = event.status;
+    }
+    this.searchDevices();
+  }
+  afterSelectingSortParams(event) {
+    this.sortType = [];
+    if (event.key === 'Sort by Operational Status') {
+      this.sortType.push('operational_status,asc');
+    } else if (event.key === 'Sort by Fault Status') {
+      this.sortType.push('fault_status,asc');
+    } else if (event.key === 'Sort by Ascending') {
+      this.sortType.push('title,asc');
+    } else if (event.key === 'Sort by Descending') {
+      this.sortType.push('title,desc');
     }
     this.searchDevices();
   }
@@ -1076,7 +1098,7 @@ saveData = {
         "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomer.customerId}},${queryArr}]}`
       }
       console.log("query array", filter);
-      this.deviceController.getDeviceDetailsBySearchUsingPOST(filter, 0, 2000).subscribe((x: any) => {
+      this.deviceController.getDeviceDetailsBySearchUsingPOST(filter, 0, 2000, this.sortType).subscribe((x: any) => {
         let devicesForfilter = x.content.map((y: any) => {
           return { ...y, isChecked: false }
         });

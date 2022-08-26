@@ -22,17 +22,18 @@
             <div>
                 <div
                     style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 24px; float: left;">
-                    {{one.activeFaults[0].description || "NA"}}</div>
+                    {{one.activeFaults[0].reasonCode || "NA"}}</div>
                 <span *ngIf="one.activeFaults.length>1" class="badge rounded-pill badge-notification bg-light"
                     style="margin-left: 5px" [ngbPopover]="menu">+{{one.activeFaults.length-1}}</span>
             </div>
         </div>
         <ng-template #menu>
             <div>
-                <mat-label *ngFor="let item of one.activeFaults.slice(1)">{{item.description}}<br></mat-label>
+                <mat-label *ngFor="let item of one.activeFaults.slice(1)">{{item.reasonCode}}<br></mat-label>
             </div>
         </ng-template>
-        <button type="button" class="btn btn-outline-secondary" [ngbPopover]="menu" style="padding:0">
+        <!-- [ngbPopover]="menu"   Add this option for info icon when heirarchy data(extra details for device) are available to show-->
+        <button type="button" class="btn btn-outline-secondary"  style="padding:0">
             <mat-icon style="margin-right: 5px;margin-top: 5px;">info</mat-icon>
         </button>
     </div>

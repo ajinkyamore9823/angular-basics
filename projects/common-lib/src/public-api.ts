@@ -102,3 +102,4 @@ export * from './lib/atoms/calender/calender.component';
 export * from './lib/directives/dnd.directive'
 export * from './lib/select-search/select-search/select-search.component';
 export * from './lib/device-card/device-card.component';
+export * from './lib/filtered-device-section/filtered-device-section.component';
