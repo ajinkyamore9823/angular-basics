@@ -1,0 +1,59 @@
+<div>
+    <mat-table [dataSource]="dataSource">
+  
+      <ng-container matColumnDef="reportedOn">
+        <mat-header-cell *matHeaderCellDef
+          style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px ;  cursor: pointer !important;" (click)="sort(displayedColumns[0])">
+          DATE & TIME  <img style="cursor: pointer;" (click)="sort(displayedColumns[0])" src="assets/img/sort.svg" /> </mat-header-cell>
+        <mat-cell *matCellDef="let element"
+          style="color: #DADDE0; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0px; line-height: 19px">
+          <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"> <span> {{element.reportedOn | date : 'dd MM yyyy, HH:mm:ss zzzz' }} </span></div> </mat-cell>
+      </ng-container>
+  
+      <ng-container matColumnDef="faultType">
+        <mat-header-cell *matHeaderCellDef
+          style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px ;  cursor: pointer !important;" (click)="sort(displayedColumns[1])">
+          FAULT TYPE  <img style="cursor: pointer;" (click)="sort(displayedColumns[1])" src="assets/img/sort.svg" /> </mat-header-cell>
+        <mat-cell *matCellDef="let element"
+          style="color: #DADDE0; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0px; line-height: 19px">
+          <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"> <span>Active Fault </span></div></mat-cell>
+      </ng-container>
+  
+      <ng-container matColumnDef="description">
+        <mat-header-cell *matHeaderCellDef
+          style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px ;  cursor: pointer !important;" (click)="sort(displayedColumns[2])">
+          FAULT DESCRIPTION  <img style="cursor: pointer;" (click)="sort(displayedColumns[2])" src="assets/img/sort.svg" /></mat-header-cell>
+        <mat-cell *matCellDef="let element"
+        style="color: #DADDE0; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0px; line-height: 19px">
+        <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"> <span>{{element.description}}</span></div></mat-cell>
+  
+      </ng-container>
+  
+      <ng-container matColumnDef="reasonCode">
+        <mat-header-cell *matHeaderCellDef
+          style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;  cursor: pointer !important;" (click)="sort(displayedColumns[3])">
+          REASON CODE  <img style="cursor: pointer;" (click)="sort(displayedColumns[3])" src="assets/img/sort.svg" /> </mat-header-cell>
+        <mat-cell *matCellDef="let element"
+          style="color: #DADDE0; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0px; line-height: 19px">
+          <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"> <span>{{element.reasonCode}}</span></div></mat-cell>
+      </ng-container>
+  
+      <ng-container matColumnDef="hardwareId">
+        <mat-header-cell *matHeaderCellDef
+          style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px; cursor: pointer !important;" (click)="sort(displayedColumns[4])">
+          HARDWARE ID  <img src="assets/img/sort.svg" /> </mat-header-cell>
+        <mat-cell *matCellDef="let element"
+          style="color: #DADDE0; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0px; line-height: 19px">
+          <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"> <span>{{element.hardwareId}}</span></div> </mat-cell>
+      </ng-container>
+  
+      <mat-header-row *matHeaderRowDef="displayedColumns"
+        style="background: #004373; margin: 1em; border-bottom: none; color: #FFFFFF; font-family: Futura; color: #FFFFFF; font-family: 'Futura Medium'; font-size: 18px; border-radius: 8px; letter-spacing: 0.42px; line-height: 15px; letter-spacing: 0.42px; line-height: 15px;">
+      </mat-header-row>
+      <mat-row *matRowDef="let row; columns: displayedColumns;" style="padding: 0 1em;"></mat-row>
+    </mat-table>
+  
+    <h3 class="p-1 px-5" *ngIf="dataSource.data.length === 0" style="align-content: center;">No records found</h3>
+  
+  </div>
+  
