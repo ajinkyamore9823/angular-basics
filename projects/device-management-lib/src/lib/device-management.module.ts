@@ -46,9 +46,10 @@ import { DeviceMonitoringMapComponent } from './components/device-monitoring-map
 import { DeviceMonitoringFilterComponent } from './components/device-monitoring-filter/device-monitoring-filter.component';
 import { EditDeviceTypeScreenComponent } from './screens/device-type/edit-device-type-screen/edit-device-type-screen.component';
 // tslint:disable-next-line: max-line-length
-import { DeviceMonEventHistComponent} from './screens/device-monitoring/tables/device-mon-faultcode-hist/device-mon-faultcode-hist.component';
+import { DeviceMonEventHistComponent} from './screens/device-monitoring/tables/device-mon-event-hist/device-mon-event-hist.component';
 import {MatSidenavModule} from '@angular/material/sidenav';
 import {MatToolbarModule} from '@angular/material/toolbar';
+import { DeviceActiveFaultsHistComponent } from './screens/device-monitoring/tables/device-active-faults-hist/device-active-faults-hist.component';
 
 @NgModule({
   declarations: [
@@ -75,8 +76,8 @@ import {MatToolbarModule} from '@angular/material/toolbar';
     ConfirmationPopupComponent,
     DeviceMonitoringMapComponent,
     DeviceMonitoringFilterComponent,
-    DeviceMonEventHistComponent,
-    EditDeviceTypeScreenComponent
+    EditDeviceTypeScreenComponent,
+    DeviceActiveFaultsHistComponent
   ],
   imports: [
     NgxDatatableModule.forRoot({

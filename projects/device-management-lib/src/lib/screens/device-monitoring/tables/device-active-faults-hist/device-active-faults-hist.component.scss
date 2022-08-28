@@ -1,0 +1,7 @@
+::ng-deep mat-row{
+    border-color: #7b7b7b !important;
+}
+
+::ng-deep mat-row:last-child{
+    border: none !important;
+}

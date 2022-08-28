@@ -1,11 +1,11 @@
   .tabs-container {
     position: relative;
-    height: 60px;
+    height: 50px;
     // padding: 0 2em;
     overflow: hidden;
     display: flex;
     align-items: center;
-    width: 200px !important;
+    width: 58vw;
     border-radius: 8px;
     background-color: #04304c;
     border: 1px solid #6D7986;
@@ -26,12 +26,11 @@
     margin: 0;
     left: 0;
     padding: 0;
-
   }
 
   .tab {
     height: 50px;
-    width: 172px !important;
+    width: 265px;
     padding: 0.5em 0 !important;
     text-align: center;
     cursor: pointer;

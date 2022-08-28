@@ -48,6 +48,7 @@ import { UpdateResourceService } from './api/updateResource.service';
 
 import { CampaignDataResourceService } from './api/campaignDataResource.service';
 import { CampaignRequestResourceService } from './api/campaignRequestResource.service';
+import { FaultControllerService } from './api/faultController.service';
 
 @NgModule({
   imports:      [],
@@ -93,7 +94,9 @@ import { CampaignRequestResourceService } from './api/campaignRequestResource.se
     DeviceUpdateResourceService,
     UpdateResourceService,
     CampaignDataResourceService,
-    CampaignRequestResourceService	]
+    CampaignRequestResourceService,
+    FaultControllerService	
+]
 })
 export class ApiModule {
     public static forRoot(configurationFactory: () => Configuration): ModuleWithProviders<ApiModule> {
