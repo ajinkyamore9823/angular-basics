@@ -283,6 +283,7 @@ export class ViewDeviceGroupComponent implements OnInit {
     this.clearData();
     this.deviceGroupControllerService.getDeviceGroupByIdUsingGET(deviceGroup.deviceGroupId).subscribe((resp: any) => {
       this.selectedDeviceGroup = resp;
+      this.intercom.publish('selectedDeviceGroup', this.selectedDeviceGroup);
       const chartData: any = [];
       if (this.selectedDeviceGroup.countByConnectionState != null) {
         if (this.selectedDeviceGroup.countByConnectionState[0].connectionState != undefined && this.selectedDeviceGroup.countByConnectionState[0].connectionState !== "Connected") {

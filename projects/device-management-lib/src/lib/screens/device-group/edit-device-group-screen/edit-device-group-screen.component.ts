@@ -338,6 +338,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
       this.selectedCustomer = customer;
     });
     this.selectedDeviceGroup = this.intercom.getPersist('selectedDeviceGroup');
+    console.log("this.selectedDeviceGroup ", this.selectedDeviceGroup)
     if (!this.selectedDeviceGroup && Object.keys(this.selectedDeviceGroup).length === 0) {
       this.router.navigateByUrl('/screens/device-mgmt/view-device-group');
     }
@@ -358,9 +359,9 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     this.value = this.selectedDeviceGroup.description;
     this.valueChange(this.selectedDeviceGroup.description);
     this.groupCount = this.selectedDeviceGroup.totalDeviceCount;
-    this.selectedDeviceGroupId = this.selectedDeviceGroup.deviceGroupId;
+    this.selectedDeviceGroupId = this.selectedDeviceGroup.id;
     if (this.selectedDeviceGroupId != null) {
-      this.deviceGroupController.getDeviceGroupSummaryUsingGET(this.selectedDeviceGroup.deviceGroupId).subscribe((respd: any) => {
+      this.deviceGroupController.getDeviceGroupSummaryUsingGET(this.selectedDeviceGroup.id).subscribe((respd: any) => {
         console.log('DADSXC: ', respd, respd.content[0].deviceTypeId);
         this.selectedDeviceType = respd.content[0].deviceType;
         this.deviceType = respd.content[0].deviceType;
@@ -371,10 +372,12 @@ export class EditDeviceGroupScreenComponent implements OnInit {
         this.preExitendDevices = respd.content;
         this.devicesForFilter = this.preExitendDevices;
         this.selectedDevices = this.preExitendDevices;
+        //this.filteredSelectedDevices = [...this.preExitendDevices];
         this.selectedDevices.forEach(el => {
           this.preExitendDevices = this.devicesForFilter.map((x => { if (el.deviceId === x.deviceId) { x.isChecked = true; } return x; }))
         });
-        this.preExitendDevices = PaginationComponent.processPages(this.preExitendDevices, this.PAGES, this.PER_PAGE);
+        this.preExitendDevices = PaginationComponent.processPages(this.preExitendDevices, this.PAGES, this.PER_PAGE);        
+        this.devices = [...this.preExitendDevices];
         if (this.selectedDevices.length) {
           this.deviceSelectCheck = true;
         } else {
@@ -383,6 +386,46 @@ export class EditDeviceGroupScreenComponent implements OnInit {
         this.PAGES = this.preExitendDevices.length;
         this.selectedDevicesId = respd.content.map(d => d.logicalDeviceId);
         console.log('DADSXC: ', respd, respd.content[0].deviceTypeId);
+        
+        
+          let filter = {
+            "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedDeviceGroup.customerId}},{\"td.device_type_id\":${parseInt(this.selectedDeviceGroup.deviceTypeId)}}]}`
+          }
+          console.log("query array", filter);
+          this.deviceController.getDeviceDetailsBySearchUsingPOST(filter, 0, 2000, this.sortType).subscribe((x: any) => {
+            let devicesForfilter = x.content.map((y: any) => {
+              return { ...y, isChecked: false }
+            });
+    
+            let selDevices = []
+            devicesForfilter.map(el => {
+              selDevices = this.selectedDevices.map((x => { if (el.deviceId === x.deviceId) { x.isChecked = true; } return x; }))
+            });
+            devicesForfilter.forEach(k=>{
+              let ispresent = this.selectedDevices.find(p=>p.deviceId==k.deviceId);
+              if(ispresent) k.isChecked = true
+            })
+            // this.selectedDevices.forEach(el => {
+            //   this.filteredSelectedDevices = this.devicesForFilter.map((x => { if (el.deviceId === x.deviceId) { x.isChecked = true; } return x; }))
+            // });
+            console.log("selDevices>>>>>>>>>", selDevices)
+            this.filteredSelectedDevices = selDevices;
+            this.preExitendDevices = devicesForfilter;
+            this.devicesForFilter = devicesForfilter;
+            this.preExitendDevices = PaginationComponent.processPages(this.preExitendDevices, this.PAGES, this.PER_PAGE)
+            this.devices = [...this.preExitendDevices];
+            this.PAGES = this.preExitendDevices.length;
+            this.CURR_PAGE = 1;
+            //this.selectedDevices = this.devices;
+            console.log("search devices", this.preExitendDevices);
+    
+          })
+          if (this.mapEnabled) {
+            setTimeout(() => {
+              this.loadMap();
+            }, 500);
+          }
+        
 
         //  this.onGoClicked(true);
       });
@@ -941,12 +984,38 @@ export class EditDeviceGroupScreenComponent implements OnInit {
 
   selectedDevices: any = [];
   deviceSelectCheck: boolean = false;
+  // onSelectDevice(device) {
+  //   console.log("device", device)
+  //   console.log("this.selectedDevices.filter((x:any)=>{if(x.deviceId === device.deviceId){ return x}})", this.selectedDevices.filter((x: any) => { if (x.deviceId === device.deviceId) { return x } }).length)
+  //   if (this.selectedDevices.length && this.selectedDevices.some(e => e.deviceId === device.deviceId)) {
+  //     this.selectedDevices = this.selectedDevices.filter(e => e.deviceId !== device.deviceId);
+  //   } else if (this.selectedDevices.filter((x: any) => { if (x.deviceId === device.deviceId) { return x } }).length) {
+  //     this.selectedDevices = this.selectedDevices.filter((x: any) => { if (x.deviceId !== device.deviceId) { return x } });
+  //     console.log("device removed", this.selectedDevices)
+
+  //   } else {
+  //     this.selectedDevices.push(device)
+  //     console.log("device added", this.selectedDevices)
+
+  //   }
+  //   this.selectedDevicesForFilter = this.selectedDevices;
+  //   this.filteredSelectedDevices = this.selectedDevices;
+  //   if (this.selectedDevices.length) {
+  //     this.deviceSelectCheck = true;
+  //   } else {
+  //     this.deviceSelectCheck = false;
+  //   }
+  // }
+
   onSelectDevice(device) {
     console.log("device", device)
     console.log("this.selectedDevices.filter((x:any)=>{if(x.deviceId === device.deviceId){ return x}})", this.selectedDevices.filter((x: any) => { if (x.deviceId === device.deviceId) { return x } }).length)
+
     if (this.selectedDevices.length && this.selectedDevices.some(e => e.deviceId === device.deviceId)) {
       this.selectedDevices = this.selectedDevices.filter(e => e.deviceId !== device.deviceId);
-    } else if (this.selectedDevices.filter((x: any) => { if (x.deviceId === device.deviceId) { return x } }).length) {
+      // this.isDisabled = false;
+    }
+    else if (this.selectedDevices.filter((x: any) => { if (x.deviceId === device.deviceId) { return x } }).length) {
       this.selectedDevices = this.selectedDevices.filter((x: any) => { if (x.deviceId !== device.deviceId) { return x } });
       console.log("device removed", this.selectedDevices)
 
@@ -954,14 +1023,18 @@ export class EditDeviceGroupScreenComponent implements OnInit {
       this.selectedDevices.push(device)
       console.log("device added", this.selectedDevices)
 
+      console.log("device added length", this.selectedDevices.length)
+
     }
     this.selectedDevicesForFilter = this.selectedDevices;
     this.filteredSelectedDevices = this.selectedDevices;
-    if (this.selectedDevices.length) {
-      this.deviceSelectCheck = true;
-    } else {
-      this.deviceSelectCheck = false;
-    }
+    this.devicesForFilter.forEach(k=>{
+      let ispresent = this.selectedDevices.find(p=>p.deviceId==k.deviceId);
+      if(ispresent) {k.isChecked = true} else {k.isChecked = false}
+    });
+    this.preExitendDevices = PaginationComponent.processPages(this.devicesForFilter, this.PAGES, this.PER_PAGE)
+    this.devices = [...this.preExitendDevices];
+    //this.checkPageValidation();
   }
 
   resetFilter() {
@@ -1086,6 +1159,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
         this.preExitendDevices = devicesForfilter;
         this.devicesForFilter = devicesForfilter;
         this.preExitendDevices = PaginationComponent.processPages(this.preExitendDevices, this.PAGES, this.PER_PAGE)
+        this.devices = [...this.preExitendDevices]
         this.PAGES = this.preExitendDevices.length;
         this.CURR_PAGE = 1;
         //this.selectedDevices = this.devices;
