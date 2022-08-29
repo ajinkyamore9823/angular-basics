@@ -399,7 +399,8 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     
             let selDevices = []
             devicesForfilter.map(el => {
-              selDevices = this.selectedDevices.map((x => { if (el.deviceId === x.deviceId) { x.isChecked = true; } return x; }))
+              selDevices = this.selectedDevices.map((x => { if (el.deviceId === x.deviceId) { x.isChecked = true;
+              x.activeFaults = [...el.activeFaults] } return x; }))
             });
             devicesForfilter.forEach(k=>{
               let ispresent = this.selectedDevices.find(p=>p.deviceId==k.deviceId);
@@ -482,7 +483,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   updateSelectedSearchModel($event: string) {
     const text = $event.toLowerCase();
     if (text) {
-      this.filteredSelectedDevices = this.selectedDevicesForFilter.filter((x: any) => {
+      this.filteredSelectedDevices = this.selectedDevices.filter((x: any) => {
         if (x.serialNo.toLowerCase().includes(text)) {
           return x;
         }
