@@ -161,7 +161,7 @@
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
                           Fault Status</div>
                         <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
-                          Filter the Device List based on the Faults Status of the device
+                          Filter the Device List based on the Fault Status of the device
                         </p>
                         <app-dropdown style="display: block; width: 100%;" [options]="faultSelectionArr" [key]="'type'"
                           (afterSelected)="afterFaultSelection($event)" [value]="faultSelectionType">
@@ -173,7 +173,7 @@
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
                           {{faultSelectionType}}</div>
                         <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
-                          Filter the Device List based on the Faults Status of the device
+                          Filter the Device List based on the Fault Status of the device
                         </p>
 
                         <app-select-search [dropdownName]="'fault status'" *ngIf="faultSelectionType === 'Specific Fault Code'"
