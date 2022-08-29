@@ -1,9 +1,9 @@
 <listing-content-area [forDeviceMonitoring]="true" (mapClicked)="mapClickedEvent($event)"
   (filterClicked)="filterClickedEvent($event)" (updatedDevices)="updatedDevicesEvent($event)"
   [listOptions]="listOptions" pageTitle="Device Monitoring"
-  [breadcrumb]="createBreadcrumb(Breadcrumb, activeStatusSlide)">
+  [breadcrumb]="createBreadcrumb(Breadcrumb, activeStatusSlide)" [sortOptionChanged]="sortOptionChanged">
   <tabs-content-area *ngIf="showFilter" [mainContentOptions]="mainContentOptionsForFilter">
-    <lib-device-monitoring-filter [devices]="devices"></lib-device-monitoring-filter>
+    <lib-device-monitoring-filter [devices]="devices" (afterSortClicked)="afterSortClickedFun($event)"></lib-device-monitoring-filter>
 
   </tabs-content-area>
   <tabs-content-area *ngIf="showMap" [mainContentOptions]="mainContentOptionsForMap">

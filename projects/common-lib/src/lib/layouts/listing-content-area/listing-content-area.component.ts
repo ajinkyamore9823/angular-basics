@@ -13,7 +13,7 @@ export class ListingContentAreaComponent implements OnInit {
   @Output() filterClicked = new EventEmitter<any>();
   @Output() mapClicked = new EventEmitter<any>();
   @Output() updatedDevices = new EventEmitter<any>();
-
+  @Input() sortOptionChanged;
   constructor() { }
 
   ngOnInit(): void {

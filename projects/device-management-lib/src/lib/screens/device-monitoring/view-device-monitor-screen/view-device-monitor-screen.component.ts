@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { DeviceControllerService, DeviceGroupControllerService, DeviceResourceService, FilterCriteriaReqDTO, ManifestContentDTO, ManifestVersionResourceService, TblActionStatusHistoryResourceService, PackageVersionResourceService, ContentDataMappingResourceService } from 'api-lib';
 import { IntercomService, PaginationComponent } from 'common-lib';
@@ -59,7 +59,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     onSelectItem: this.selectSidebarItem.bind(this),
     paginationEnabled: true
   };
-
+  sortOptionChanged:any;
   deviceGroupDevice = false;
 
   mainContentOptions = {
@@ -1166,5 +1166,7 @@ updatedDevicesFromMap(event){
  
     console.log("devices event in dm from map",event)
 }
-
+afterSortClickedFun($event){
+  this.sortOptionChanged = $event 
+}
 }

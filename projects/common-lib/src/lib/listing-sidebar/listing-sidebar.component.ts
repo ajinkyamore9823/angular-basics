@@ -73,6 +73,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   @Output() mapClicked = new EventEmitter<any>();
   @Output() filterClicked = new EventEmitter<any>();
   @Output() updatedDevices = new EventEmitter<any>();
+  @Input() sortOptionChanged: any;
   conStatus: String;
   // Sorting Variables
   sortKey = null;
@@ -123,8 +124,10 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   selectedConnectionStatus: any;
   selectedFaultsStatus: any;
   selectedOperationalStatus: any;
+  sortType = [];
 
   ngOnChanges(changes: SimpleChanges) {
+    if(changes.listOptions){
     this.content = changes.listOptions.currentValue.list;
     // const sel = this.intercom.getPersist(this.sItem[this.selectedModule]);
     // console.log("Sel: ", sel);
@@ -141,6 +144,10 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
         this.selectSidebarItem(this.content[0]);
       }
     }
+  }else if(changes.sortOptionChanged){
+    this.sortType = changes.sortOptionChanged.currentValue
+    this.searchDevices();
+  }
   }
 
   ngOnInit(): void {
@@ -391,7 +398,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
 
       localStorage.setItem("filterCriteria", JSON.stringify(this.filterCriteria));
       console.log("query array", filter);
-      this.deviceController.getDeviceDetailsBySearchUsingPOST(filter, 0, 2000).subscribe((x: any) => {
+      this.deviceController.getDeviceDetailsBySearchUsingPOST(filter, 0, 2000, this.sortType).subscribe((x: any) => {
         let devicesForfilter = x.content.map((y: any) => {
           return { ...y, isChecked: false }
         });
@@ -403,6 +410,9 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
         // this.PAGES = this.devices.length;
         // this.CURR_PAGE = 1;
         //this.createCampaignData.devices = this.devices;
+        this.devices = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
+        this.PAGES = this.devices.length;
+        this.CURR_PAGE = 1;
         console.log("search devices", this.devices, this.listOptions.list);
 
       })
