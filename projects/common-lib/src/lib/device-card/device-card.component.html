@@ -15,7 +15,7 @@
             <div style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 24px;">
                 {{one.operationalStatus || "NA"}}</div>
         </div>
-        <div style="flex: 1;margin-left: 10px;">
+        <div style="flex: 1;margin-left: 10px;" *ngIf="one.activeFaults.length>0">
             <div style=" font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 24px;">
                 Fault Status
             </div>

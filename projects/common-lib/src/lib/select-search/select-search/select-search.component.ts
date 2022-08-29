@@ -128,7 +128,7 @@ export class SelectSearchComponent implements OnInit {
       }
     }
     this.showMenu = false;
-    this.afterSelected.emit(label);
+    this.afterSelected.emit(label[this.valueKey]);
   }
 
   onSelectAll(event) {
