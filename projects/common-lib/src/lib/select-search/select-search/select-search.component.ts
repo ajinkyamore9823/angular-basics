@@ -31,8 +31,9 @@ export class SelectSearchComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.optionArray = this.options;
-    this.searchPlaceholder = this.searchPlaceholder?this.searchPlaceholder:'Search';
+    this.options = this.options ? this.options : [];
+    this.optionArray = this.options ? this.options : [];
+    this.searchPlaceholder = this.searchPlaceholder ? this.searchPlaceholder : 'Search';
     this.options.forEach((item) => {
       this.optionCheckArr.push({
         [this.key]: item[this.key],
@@ -124,11 +125,11 @@ export class SelectSearchComponent implements OnInit {
         this.value = label;
         this.label = label;
         this.selectedLabel = label;
-        }
       }
+    }
     this.showMenu = false;
     this.afterSelected.emit(label);
-    }
+  }
 
   onSelectAll(event) {
     this.isSelectAll = !this.isSelectAll;
