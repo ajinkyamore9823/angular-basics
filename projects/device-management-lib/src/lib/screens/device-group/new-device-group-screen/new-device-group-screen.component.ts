@@ -348,6 +348,7 @@ saveData = {
 
   ngOnInit(): void {
     this.getDeviceTypes();
+    this.getActiveFaults();
     this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;
     });
