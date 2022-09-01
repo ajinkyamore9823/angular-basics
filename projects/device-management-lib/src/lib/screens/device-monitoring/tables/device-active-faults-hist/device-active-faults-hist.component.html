@@ -7,7 +7,7 @@
           DATE & TIME &nbsp; <img style="cursor: pointer;" (click)="sort(displayedColumns[0])" src="assets/img/sort.svg" /> </mat-header-cell>
         <mat-cell *matCellDef="let element"
           style="color: #DADDE0; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0px; line-height: 19px">
-          <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;" title="{{element.reportedOn}}"> <span> {{element.reportedOn}} </span></div> </mat-cell>
+          <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;" title="{{element.reportedOn}}"> <span> {{element.reportedOn | date: 'MMM d, y h:mm:ss'}} </span></div> </mat-cell>
       </ng-container>
   
       <ng-container matColumnDef="faultType">
