@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService, IntercomService, Page, PaginationComponent, TOASTER_TYPES } from 'common-lib';
 import { Router } from '@angular/router';
@@ -126,6 +126,10 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   searchSelectedModel: string;
   filteredSelectedDevices: any;
   selectedDevicesForFilter: any = [];
+  //@ViewChild('dgnDeviceType') elDeviceType: any;
+  @ViewChild('dgnConnectionState') elConnectionState: any
+  @ViewChild('dgnFaultSelection') elFaultSelection: any
+  @ViewChild('dgnOperationalState') elOperationalState: any
   
   constructor(
     private intercom: IntercomService,
@@ -1042,11 +1046,21 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     this.filterCriteriaForDevices.selectedConnectionStatus = "";
     this.filterCriteriaForDevices.selectedFaultsStatus = "";
     this.filterCriteriaForDevices.selectedOperationalStatus = "";
+    // this.filterCriteriaForDevices.deviceTypeId = "";
+    // this.selectedDeviceType = "";
     this.selectedConnectionStatus = undefined;
     this.selectedFaultsStatus = undefined;
     this.selectedOperationalStatus = undefined;
+    this.faultSelectionType = undefined;
     this.filterCriteriaForDevices.location = {};
-    this.searchDevices();
+    //this.elDeviceType.resetLabel();
+    this.elConnectionState.resetLabel();
+    this.elOperationalState.resetLabel();
+    this.elFaultSelection.resetLabel();
+    this.devices = [];
+    this.devicesForFilter = [];
+    this.filteredSelectedDevices = [];
+    this.selectedDevices = [];
   }
 
   clickedRadioButton(val, type) {

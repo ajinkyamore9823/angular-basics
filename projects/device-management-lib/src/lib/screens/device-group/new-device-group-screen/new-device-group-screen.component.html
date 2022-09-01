@@ -119,8 +119,8 @@
                       <div
                         style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
                         Device Types</div>
-                      <app-dropdown style="display: block; width: 100%;" [options]="deviceTypes" [key]="'deviceType'"
-                        (afterSelected)="afterSelectingDeviceType($event)" [value]="selectedDeviceType">
+                      <app-dropdown #dgnDeviceType style="display: block; width: 100%;" [options]="deviceTypes" [key]="'deviceType'"
+                        (afterSelected)="afterSelectingDeviceType($event)" [value]="selectedDeviceType" >
                       </app-dropdown>
                     </div>
                     <div>
@@ -131,9 +131,9 @@
                         <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
                           Filter the Device List based on the Connection Status of the device
                         </p>
-                        <app-dropdown style="display: block; width: 100%;" [options]="conectionStatuses"
+                        <app-dropdown #dgnConnectionState style="display: block; width: 100%;" [options]="conectionStatuses"
                           [key]="'status'" (afterSelected)="afterSelectingConnection($event)"
-                          [value]="selectedConnectionStatus">
+                          [value]="selectedConnectionStatus" [label]="connectionLabel">
                         </app-dropdown>
                         <!-- <div *ngFor="let one of ['Connected', 'Offline']" class="radio">
                           <div>
@@ -163,8 +163,8 @@
                         <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
                           Filter the Device List based on the Fault Status of the device
                         </p>
-                        <app-dropdown style="display: block; width: 100%;" [options]="faultSelectionArr" [key]="'type'"
-                          (afterSelected)="afterFaultSelection($event)" [value]="faultSelectionType">
+                        <app-dropdown #dgnFaultSelection style="display: block; width: 100%;" [options]="faultSelectionArr" [key]="'type'"
+                          (afterSelected)="afterFaultSelection($event)" [value]="faultSelectionType" >
                         </app-dropdown>
                       </div>
                       <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3"
@@ -176,7 +176,7 @@
                           Filter the Device List based on the Fault Status of the device
                         </p>
 
-                        <app-select-search [dropdownName]="'fault status'" *ngIf="faultSelectionType === 'Specific Fault Code'"
+                        <app-select-search  [dropdownName]="'fault status'" *ngIf="faultSelectionType === 'Specific Fault Code'"
                           [dropdownName]="'Fault code'" style="display: block; width: 100%;" [options]="faultsList"
                           [key]="'description'" [isSelectAll]="false" [valueKey]="'reasonCode'"
                           (afterSelected)="afterSelectingFaults($event)" [value]="selectedFaultsStatus"
@@ -196,9 +196,9 @@
                         <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
                           Filter the Device List based on the Operational Status of the device
                         </p>
-                        <app-dropdown style="display: block; width: 100%;" [options]="operationalStatuses"
+                        <app-dropdown #dgnOperationalState style="display: block; width: 100%;" [options]="operationalStatuses"
                           [key]="'status'" (afterSelected)="afterSelectingOperationalStatus($event)"
-                          [value]="selectedOperationalStatus">
+                          [value]="selectedOperationalStatus" >
                         </app-dropdown>
                       </div>
 

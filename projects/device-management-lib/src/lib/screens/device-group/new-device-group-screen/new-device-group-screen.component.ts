@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter, ViewChild, ElementRef } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService, IntercomService, Page, TOASTER_TYPES } from 'common-lib';
 import { Router } from '@angular/router';
@@ -25,6 +25,10 @@ const ELEMENT_DATA: any[] = [];
 })
 export class NewDeviceGroupScreenComponent implements OnInit {
   shouldRun = true;
+  deviceTypeLabel = "Select Device Type";
+  connectionLabel = "Select Connection State";
+  faultLabel = "Select Fault Tyoe";
+  operationalLabel = "Select Select Operational State"; 
   conectionStatuses = [
     {
       status: "Connected"
@@ -197,6 +201,13 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     }
   ];
   sortType = [];
+
+  @ViewChild('dgnDeviceType') elDeviceType: any;
+  @ViewChild('dgnConnectionState') elConnectionState: any
+  @ViewChild('dgnFaultSelection') elFaultSelection: any
+  @ViewChild('dgnOperationalState') elOperationalState: any
+  // @ViewChild('dgn-connectionState') elDeviceType: ElementRef
+
   constructor(
     private intercom: IntercomService,
     public errorHandlingService: ErrorHandlingService,
@@ -1185,11 +1196,22 @@ saveData = {
     this.filterCriteriaForDevices.selectedConnectionStatus = "";
     this.filterCriteriaForDevices.selectedFaultsStatus = "";
     this.filterCriteriaForDevices.selectedOperationalStatus = "";
+    this.filterCriteriaForDevices.deviceTypeId = "";
+    this.selectedDeviceType = "";
     this.selectedConnectionStatus = undefined;
     this.selectedFaultsStatus = undefined;
     this.selectedOperationalStatus = undefined;
+    this.faultSelectionType = undefined;
     this.filterCriteriaForDevices.location = {};
-    this.searchDevices();
+    this.elDeviceType.resetLabel();
+    this.elConnectionState.resetLabel();
+    this.elOperationalState.resetLabel();
+    this.elFaultSelection.resetLabel();
+    this.devices = [];
+    this.devicesForFilter = [];
+    this.filteredSelectedDevices = [];
+    this.selectedDevices = [];
+    //this.searchDevices();
   }
 
   afterSelectingDeviceType(event) {
