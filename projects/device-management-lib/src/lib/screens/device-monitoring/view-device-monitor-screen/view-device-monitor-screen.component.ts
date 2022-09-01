@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, OnDestroy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { DeviceControllerService, DeviceGroupControllerService, DeviceResourceService, FilterCriteriaReqDTO, ManifestContentDTO, ManifestVersionResourceService, TblActionStatusHistoryResourceService, PackageVersionResourceService, ContentDataMappingResourceService } from 'api-lib';
 import { IntercomService, PaginationComponent } from 'common-lib';
@@ -9,7 +9,7 @@ import { UpdateResourceService } from 'api-lib';
 import { COMPONENT_STATE } from 'common-lib';
 import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
-import { timeout } from 'rxjs';
+import { timer, Subscription } from 'rxjs';
 
 declare let FullscreenControl;
 
@@ -18,7 +18,10 @@ declare let FullscreenControl;
   templateUrl: './view-device-monitor-screen.component.html',
   styleUrls: ['./view-device-monitor-screen.component.scss']
 })
-export class ViewDeviceMonitorScreenComponent implements OnInit {
+export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
+
+  subscription: Subscription;
+  timer: any;
 
   constructor(
     private dialog: MatDialog,
@@ -316,7 +319,26 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
       this.fetchInfo(this.selectedDevice);
     }
-
+    //Starting timer for 10 secs
+    this.timer = timer(1, 30000);
+    this.subscription = this.timer.subscribe(() => {
+      if(this.selectedDevice != undefined && this.selectedDevice.deviceId){
+        this.deviceController.getDeviceByIdUsingGET(this.selectedDevice.deviceId)
+        .subscribe((resp) => {
+          this.intercom.setPersist('selectedDevice', resp)
+          this.selectedDevice = resp;
+          //this.fetchInfo(this.selectedDevice);
+          this.showMap1 = false;
+          setTimeout(()=>{
+            this.showMap1 = true;
+            setTimeout(() => {
+              this.loadMap();
+            }, 20);
+          },10)
+          
+        });
+      }
+    });
   }
 
   // method overridding
@@ -1169,4 +1191,12 @@ updatedDevicesFromMap(event){
 afterSortClickedFun($event){
   this.sortOptionChanged = $event 
 }
+
+ngOnDestroy() {
+  // Close interval on destroy life cycle event
+  if (this.subscription) {
+    this.subscription.unsubscribe();
+  }
+}
+
 }
