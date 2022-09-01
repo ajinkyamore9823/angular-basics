@@ -29,6 +29,10 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
    isDisabled : this.isDisabled
   };
 
+  @ViewChild('cfDeviceType') elDeviceType: any;
+  @ViewChild('cfConnectionState') elConnectionState: any
+  @ViewChild('cfFaultSelection') elFaultSelection: any
+  @ViewChild('cfOperationalState') elOperationalState: any
 
   map: Atlas.Map;
   mapKey: string;
@@ -976,11 +980,25 @@ afterSelectingDeviceType(event) {
     this.filterCriteria.selectedConnectionStatus = "";
     this.filterCriteria.selectedFaultsStatus = "";
     this.filterCriteria.selectedOperationalStatus = "";
+    this.filterCriteria.selectedConnectionStatus = "";
+    this.filterCriteria.selectedFaultsStatus = "";
+    this.filterCriteria.selectedOperationalStatus = "";
+    this.filterCriteria.deviceTypeId = "";
+    this.selectedDeviceType = "";
     this.selectedConnectionStatus = undefined;
-    this.selectedFaultsStatus = '';
+    this.selectedFaultsStatus = undefined;
     this.selectedOperationalStatus = undefined;
+    this.faultSelectionType = undefined;
     this.filterCriteria.location = {};
-    this.searchDevices();
+    this.elDeviceType.resetLabel();
+    this.elConnectionState.resetLabel();
+    this.elOperationalState.resetLabel();
+    this.elFaultSelection.resetLabel();
+    this.devices = [];
+    this.devicesForFilter = [];
+    this.filteredSelectedDevices = [];
+    this.createCampaignData.devices = [];
+    //this.searchDevices();
   }
   onFilter() {
     const source = this.drawingManager.getSource().toJson();
