@@ -148,7 +148,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   selectedConnectionStatus: any;
   selectedFaultsStatus: any;
   selectedOperationalStatus: any;
-
+  selectedDevicesView : any;
   filterCriteriaForDevices = {
     deviceTypeId: "",
     selectedConnectionStatus: "",
@@ -416,7 +416,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
             //   this.filteredSelectedDevices = this.devicesForFilter.map((x => { if (el.deviceId === x.deviceId) { x.isChecked = true; } return x; }))
             // });
             console.log("selDevices>>>>>>>>>", selDevices)
-            this.filteredSelectedDevices = selDevices;
+             this.selectedDevicesView  = selDevices;
             this.preExitendDevices = devicesForfilter;
             this.devicesForFilter = devicesForfilter;
             this.preExitendDevices = PaginationComponent.processPages(this.preExitendDevices, this.PAGES, this.PER_PAGE)
@@ -496,13 +496,13 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   updateSelectedSearchModel($event: string) {
     const text = $event.toLowerCase();
     if (text) {
-      this.filteredSelectedDevices = this.selectedDevices.filter((x: any) => {
+       this.selectedDevicesView  = this.selectedDevices.filter((x: any) => {
         if (x.serialNo.toLowerCase().includes(text)) {
           return x;
         }
       });
     } else {
-      this.filteredSelectedDevices = this.selectedDevices;
+       this.selectedDevicesView  = this.selectedDevices;
     }
   }
 
@@ -545,9 +545,9 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   }
   afterSortTypeSelected(event) {
     if (event.key === 'Sort by Descending') {
-      this.filteredSelectedDevices = this.filteredSelectedDevices.sort((a, b) => (a[event.value] < b[event.value]) ? 1 : -1);
+       this.selectedDevicesView  =  this.selectedDevicesView .sort((a, b) => (a[event.value] < b[event.value]) ? 1 : -1);
     } else {
-      this.filteredSelectedDevices = this.filteredSelectedDevices.sort((a, b) => (a[event.value] > b[event.value]) ? 1 : -1);
+       this.selectedDevicesView  =  this.selectedDevicesView .sort((a, b) => (a[event.value] > b[event.value]) ? 1 : -1);
     }
   }
 
@@ -1043,13 +1043,26 @@ export class EditDeviceGroupScreenComponent implements OnInit {
 
     }
     this.selectedDevicesForFilter = this.selectedDevices;
-    this.filteredSelectedDevices = this.selectedDevices;
+     //this.selectedDevicesView  = this.selectedDevices;
     this.devicesForFilter.forEach(k=>{
       let ispresent = this.selectedDevices.find(p=>p.deviceId==k.deviceId);
       if(ispresent) {k.isChecked = true} else {k.isChecked = false}
     });
     this.preExitendDevices = PaginationComponent.processPages(this.devicesForFilter, this.PAGES, this.PER_PAGE)
     this.devices = [...this.preExitendDevices];
+    //this.checkPageValidation();
+  }
+
+  onSelectDeviceView(device) {
+    console.log("device", device)
+    console.log(" this.selectedDevicesView .filter((x:any)=>{if(x.deviceId === device.deviceId){ return x}})",  this.selectedDevicesView .filter((x: any) => { if (x.deviceId === device.deviceId) { return x } }).length)
+
+    if ( this.selectedDevicesView .length &&  this.selectedDevicesView .some(e => e.deviceId === device.deviceId)) {
+       this.selectedDevicesView  =  this.selectedDevicesView .filter(e => e.deviceId !== device.deviceId);
+      // this.isDisabled = false;
+    }    
+    this.onSelectDevice(device)
+    //this.selectedDevicesView = this.filteredSelectedDevices;
     //this.checkPageValidation();
   }
 
@@ -1182,7 +1195,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
         });
         if (isSortViewClicked) {
           const arr = [];
-          this.filteredSelectedDevices.forEach(item => {
+           this.selectedDevicesView .forEach(item => {
             // const isExist = this.objectExists('deviceId', item.deviceId, this.selectedDevices);
             if (item.isChecked) {
               item.isChecked = true;

@@ -320,6 +320,7 @@ saveData = {
   deviceSelectCheck: boolean = false;
   @Input() selectedIndex : any;
   filteredSelectedDevices: any;
+  selectedDevicesView: any;
   selectedDevicesForFilter: any = [];
   createNewGroup() {
 
@@ -565,13 +566,13 @@ saveData = {
   updateSelectedSearchModel($event: string) {
     const text = $event.toLowerCase();
     if (text) {
-      this.filteredSelectedDevices = this.selectedDevicesForFilter.filter((x: any) => {
+      this.selectedDevicesView = this.selectedDevicesForFilter.filter((x: any) => {
         if (x.serialNo.toLowerCase().includes(text)) {
           return x;
         }
       });
     } else {
-      this.filteredSelectedDevices = this.selectedDevices;
+      this.selectedDevicesView = this.selectedDevices;
     }
   }
 
@@ -617,9 +618,9 @@ saveData = {
   }
   afterSortTypeSelected(event) {
     if (event.key === 'Sort by Descending') {
-      this.filteredSelectedDevices = this.filteredSelectedDevices.sort((a, b) => (a[event.value] < b[event.value]) ? 1 : -1);
+      this.selectedDevicesView = this.selectedDevicesView.sort((a, b) => (a[event.value] < b[event.value]) ? 1 : -1);
     } else {
-      this.filteredSelectedDevices = this.filteredSelectedDevices.sort((a, b) => (a[event.value] > b[event.value]) ? 1 : -1);
+      this.selectedDevicesView = this.selectedDevicesView.sort((a, b) => (a[event.value] > b[event.value]) ? 1 : -1);
     }
   }
   afterFaultSelection(event) {
@@ -1210,7 +1211,7 @@ saveData = {
     else if (this.selectedDevices.filter((x: any) => { if (x.deviceId === device.deviceId) { return x } }).length) {
       this.selectedDevices = this.selectedDevices.filter((x: any) => { if (x.deviceId !== device.deviceId) { return x } });
       console.log("device removed", this.selectedDevices)
-
+      this.selectedDevicesView = this.selectedDevicesView.filter((x: any) => { if (x.deviceId !== device.deviceId) { return x } })
     } else {
       this.selectedDevices.push(device)
       console.log("device added", this.selectedDevices)
@@ -1220,6 +1221,20 @@ saveData = {
     }
     this.selectedDevicesForFilter = this.selectedDevices;
     this.filteredSelectedDevices = this.selectedDevices;
+    //this.selectedDevicesView = this.filteredSelectedDevices;
+    this.checkPageValidation();
+  }
+
+  onSelectDeviceView(device) {
+    console.log("device", device)
+    console.log(" this.selectedDevicesView .filter((x:any)=>{if(x.deviceId === device.deviceId){ return x}})",  this.selectedDevicesView .filter((x: any) => { if (x.deviceId === device.deviceId) { return x } }).length)
+
+    if ( this.selectedDevicesView .length &&  this.selectedDevicesView .some(e => e.deviceId === device.deviceId)) {
+       this.selectedDevicesView  =  this.selectedDevicesView .filter(e => e.deviceId !== device.deviceId);
+      // this.isDisabled = false;
+    }    
+    this.onSelectDevice(device)
+    //this.selectedDevicesView = this.filteredSelectedDevices;
     this.checkPageValidation();
   }
 

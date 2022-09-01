@@ -83,6 +83,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   rows = [];
   theme: any;
 
+  selectedDevicesView : any; 
   createCampaignData = {
     packageName: '',
     contentType: 'SOFTWARE',
@@ -405,13 +406,13 @@ afterSelectingDeviceType(event){
   updateSelectedSearchModel($event: string) {
     const text = $event.toLowerCase();
     if (text) {
-      this.filteredSelectedDevices = this.selectedDevicesForFilter.filter((x: any) => {
+       this.selectedDevicesView  = this.selectedDevicesForFilter.filter((x: any) => {
         if (x.serialNo.toLowerCase().includes(text)) {
           return x;
         }
       });
     } else {
-      this.filteredSelectedDevices = this.createCampaignData.devices; //this.selectedDevices;
+       this.selectedDevicesView  = this.createCampaignData.devices; //this.selectedDevices;
     }
   }
 
@@ -431,9 +432,9 @@ afterSelectingDeviceType(event){
   }
   afterSortTypeSelected(event) {
     if (event.key === 'Sort by Descending') {
-      this.filteredSelectedDevices = this.filteredSelectedDevices.sort((a, b) => (a[event.value] < b[event.value]) ? 1 : -1);
+       this.selectedDevicesView  =  this.selectedDevicesView .sort((a, b) => (a[event.value] < b[event.value]) ? 1 : -1);
     } else {
-      this.filteredSelectedDevices = this.filteredSelectedDevices.sort((a, b) => (a[event.value] > b[event.value]) ? 1 : -1);
+       this.selectedDevicesView  =  this.selectedDevicesView .sort((a, b) => (a[event.value] > b[event.value]) ? 1 : -1);
     }
   }
   selectedViewOptions(event, option) {
@@ -623,9 +624,22 @@ afterSelectingDeviceType(event){
 
     }
     this.selectedDevicesForFilter = this.createCampaignData.devices;
-    this.filteredSelectedDevices = this.createCampaignData.devices;
+    //this.filteredSelectedDevices = this.createCampaignData.devices;
     this.checkPageValidation();
  
+  }
+
+  onSelectDeviceView(device) {
+    console.log("device", device)
+    console.log(" this.selectedDevicesView .filter((x:any)=>{if(x.deviceId === device.deviceId){ return x}})",  this.selectedDevicesView .filter((x: any) => { if (x.deviceId === device.deviceId) { return x } }).length)
+
+    if ( this.selectedDevicesView .length &&  this.selectedDevicesView .some(e => e.deviceId === device.deviceId)) {
+       this.selectedDevicesView  =  this.selectedDevicesView .filter(e => e.deviceId !== device.deviceId);
+      // this.isDisabled = false;
+    }    
+    this.onSelectDevice(device)
+    //this.selectedDevicesView = this.filteredSelectedDevices;
+    //this.checkPageValidation();
   }
 
   getDeviceByGroupId(deviceId) {
