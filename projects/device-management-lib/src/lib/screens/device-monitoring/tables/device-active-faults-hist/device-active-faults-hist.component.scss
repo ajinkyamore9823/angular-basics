@@ -5,3 +5,13 @@
 ::ng-deep mat-row:last-child{
     border: none !important;
 }
+
+@media screen and (max-width: 1366px){
+::ng-deep .tabs-container {
+       height: 65px !important;
+   }
+::ng-deep .tab{
+     width: 160px !important;
+     height: 62px !important;
+   }
+}
