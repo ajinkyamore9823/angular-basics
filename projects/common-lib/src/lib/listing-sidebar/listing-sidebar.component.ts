@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { DeviceControllerService, DeviceTypeControllerService } from 'api-lib';
 import { TOASTER_TYPES } from '../kpit-component/models/all.enum';
 import { PaginationComponent } from '../pagination/pagination.component';
@@ -56,6 +56,11 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     }];
 
   faultSelectionType = 'Any Fault';
+
+  @ViewChild('lsDeviceType') elDeviceType: any;
+  @ViewChild('lsConnectionState') elConnectionState: any
+  @ViewChild('lsFaultSelection') elFaultSelection: any
+  @ViewChild('lsOperationalState') elOperationalState: any
 
   constructor(private deviceTypeControllerService: DeviceTypeControllerService, private intercom: IntercomService, private deviceController: DeviceControllerService) { }
 
@@ -429,10 +434,17 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     this.filterCriteria.selectedConnectionStatus = "";
     this.filterCriteria.selectedFaultsStatus = "";
     this.filterCriteria.selectedOperationalStatus = "";
+    // this.filterCriteria.deviceTypeId = "";
+    // this.selectedDeviceType = undefined;
     this.selectedConnectionStatus = undefined;
     this.selectedFaultsStatus = undefined;
     this.selectedOperationalStatus = undefined;
     this.filterCriteria.location = {};
+    this.faultSelectionType = undefined;
+    //this.elDeviceType.resetLabel();
+    this.elConnectionState.resetLabel();
+    this.elFaultSelection.resetLabel();
+    this.elOperationalState.resetLabel();
     this.searchDevices();
   }
 
