@@ -177,7 +177,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
       value: 'title'
     }
   ];
-  showMenu = false;
+  // showMenu = false;
   selectOptions = [
     {
       key: 'Select all shown on page'
@@ -207,6 +207,9 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   @ViewChild('dgnFaultSelection') elFaultSelection: any
   @ViewChild('dgnOperationalState') elOperationalState: any
   // @ViewChild('dgn-connectionState') elDeviceType: ElementRef
+
+  @ViewChild('menu') menu;
+  @Input() public showMenu = false;
 
   constructor(
     private intercom: IntercomService,
@@ -371,6 +374,12 @@ saveData = {
     });
     this.intercom.setSelectedModule('device-mgmt');
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
+
+    document.addEventListener('click', (e) => {
+      if (this.menu && !this.menu.nativeElement.contains(e.target)) {
+        this.showMenu = false;
+      }
+    });
          }
 
   getformControls() {
@@ -545,8 +554,10 @@ saveData = {
         if (x.serialNo.toLowerCase().includes(text)) {
           return x;
         }
-      })
-      console.log("filtered devices on search text", this.devices, this.filteredDevices)
+      });
+      console.log('filtered devices on search text', this.devices, this.filteredDevices);
+    } else {
+      this.filteredDevices = this.devicesForFilter;
     }
   }
 
@@ -592,6 +603,7 @@ saveData = {
   }
   afterSelectingSortParams(event) {
     this.sortType = [];
+    const isSortViewClicked = true;
     if (event.key === 'Sort by Operational Status') {
       this.sortType.push('operational_status,asc');
     } else if (event.key === 'Sort by Fault Status') {
@@ -601,7 +613,7 @@ saveData = {
     } else if (event.key === 'Sort by Descending') {
       this.sortType.push('title,desc');
     }
-    this.searchDevices();
+    this.searchDevices(isSortViewClicked);
   }
   afterSortTypeSelected(event) {
     if (event.key === 'Sort by Descending') {
@@ -1077,7 +1089,13 @@ saveData = {
         return `{\"location\":{${qeuryArr.join(',')}}}`
         
     }
-  searchDevices(){
+    objectExists(key, value, arr) {
+      return arr.some(function(el) {
+        return el[key] === value;
+      }); 
+    }
+
+  searchDevices(isSortViewClicked?:boolean){
     var filter : any
     let selectedFaultsStatus = `{\"reason_code\":{\"$in\":${this.filterCriteriaForDevices.selectedFaultsStatus}}}`;
     let selectedOperationalStatus = `{\"operational_status\":\"${this.filterCriteriaForDevices.selectedOperationalStatus}\"}`;
@@ -1114,7 +1132,20 @@ saveData = {
         let devicesForfilter = x.content.map((y: any) => {
           return { ...y, isChecked: false }
         });
-
+        if (isSortViewClicked) {
+          const arr = [];
+          devicesForfilter.forEach(item => {
+            const isExist = this.objectExists('deviceId', item.deviceId, this.selectedDevicesForFilter);
+            if (isExist) {
+              item.isChecked = true;
+              arr.push(item);
+            }
+          });
+          arr.forEach(item => {
+            item.isChecked = true;
+            this.onSelectDevice(item);
+          });
+        }
         this.devices = devicesForfilter;
         this.devicesForFilter = devicesForfilter;
         this.devices = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
@@ -1165,6 +1196,7 @@ saveData = {
         x.isChecked = false;
       });
     }
+    this.showMenu = false;
   }
   selectedDevices: any = [];
   onSelectDevice(device) {

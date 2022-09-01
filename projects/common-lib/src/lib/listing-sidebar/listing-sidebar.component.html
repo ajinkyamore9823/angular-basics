@@ -87,7 +87,7 @@
           <app-select-search *ngIf="faultSelectionType === 'Multiple Fault Code'" style="display: block; width: 100%;"
             [options]="faultsList" [key]="'description'" [isSelectAll]="false" [valueKey]="'reasonCode'"
             (afterSelected)="afterSelectingFaults($event)" [value]="selectedFaultsStatus" [isSearch]="true"
-            [isCheckbox]="true"></app-select-search>
+            [isCheckbox]="true" class="multiSelect"></app-select-search>
 
 
         </div>

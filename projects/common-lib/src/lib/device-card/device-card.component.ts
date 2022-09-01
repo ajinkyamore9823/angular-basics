@@ -18,4 +18,24 @@ export class DeviceCardComponent implements OnInit {
     data.isChecked = !data.isChecked;
     this.onSelectDevice.emit(data);
   }
+
+  getConenctionColor() {
+    return this.one.connectionState === 'Connected' ? 'connected-card' : 'offline-card';
+  }
+  getStyle() {
+    if (this.one.operationalStatus.toLowerCase() === 'not in operation' && (this.one.faultStatus.toLowerCase() === 'none')) {
+      return 'solid 5px #FFD600';
+    }
+    if (this.one.operationalStatus.toLowerCase() === 'in operation' && (this.one.faultStatus.toLowerCase() === 'none')) {
+      return 'solid 5px #00B918';
+    }
+    // tslint:disable-next-line: max-line-length
+    if ((this.one.operationalStatus.toLowerCase() === 'in operation' || this.one.operationalStatus.toLowerCase() === 'not in operation') && (this.one.faultStatus.toLowerCase() === 'degraded')) {
+      return 'solid 5px orange';
+    }
+    // tslint:disable-next-line: max-line-length
+    if ((this.one.operationalStatus.toLowerCase() === 'in operation' || this.one.operationalStatus.toLowerCase() === 'not in operation') && (this.one.faultStatus.toLowerCase() === 'out of service')) {
+      return 'solid 5px #DF1E16';
+    }
+  }
 }

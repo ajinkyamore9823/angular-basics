@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
 import { DeviceGroupControllerService,DeviceTypeControllerService } from 'api-lib';
 import { PaginationComponent } from 'common-lib';
 
@@ -71,7 +71,7 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges {
       value: 'title'
     }
   ];
-  showMenu = false;
+  // showMenu = false;
   selectOptions = [
     {
       key: 'Select all shown on page'
@@ -100,19 +100,46 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges {
   selectedDevicesForFilter: any = [];
   devicesForFilter: any = [];
   mapEnabled = false;
-
+  @ViewChild('menu') menu;
+  @Input() public showMenu = false;
+  isSortViewClicked = false;
   ngOnInit(): void {
-        this.devicesForFilter = this.devices;
+    this.devicesForFilter = this.devices;
     this.getDeviceTypes();
+    document.addEventListener('click', (e) => {
+      if (this.menu && !this.menu.nativeElement.contains(e.target)) {
+        this.showMenu = false;
+      }
+    });
   }
-
+  objectExists(key, value, arr) {
+    return arr.some(function(el) {
+      return el[key] === value;
+    }); 
+  }
   ngOnChanges(){
-    if(this.devices){
-          this.paginatedDevices  = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
-        this.PAGES = this.paginatedDevices.length;
-        this.CURR_PAGE = 1;
-        this.devicesForFilter = this.paginatedDevices;
-        this.selectedDevices = []
+    if (this.devices) {
+      this.paginatedDevices = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE);
+      this.PAGES = this.paginatedDevices.length;
+      this.CURR_PAGE = 1;
+      this.devicesForFilter = this.paginatedDevices;
+      this.selectedDevices = [];
+
+      if (this.isSortViewClicked) {
+        const arr = [];
+        this.devices.forEach(item => {
+          const isExist = this.objectExists('deviceId', item.deviceId, this.selectedDevicesForFilter);
+          if (isExist) {
+            item.isChecked = true;
+            arr.push(item);
+          }
+        });
+        arr.forEach(item => {
+          // item.isChecked = true;
+          this.onSelectDevice(item);
+        });
+        this.isSortViewClicked = false;
+      }
     }
   }
 
@@ -135,15 +162,17 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges {
     this.CURR_PAGE = page;
   }
 
-   updateSearchModel($event: string) {
-        const text = $event.toLowerCase();
+  updateSearchModel($event: string) {
+    const text = $event.toLowerCase();
     if (text) {
-this.filteredDevices = this.devicesForFilter.filter((x:any)=>{
-  if(x.serialNo.toLowerCase().includes(text)){
-   return x;
-  }
-})
-console.log("filtered devices on search text",this.devices,this.filteredDevices)
+      this.filteredDevices = this.devices.filter((x: any) => {
+        if (x.serialNo.toLowerCase().includes(text)) {
+          return x;
+        }
+      });
+      console.log('filtered devices on search text', this.devices, this.filteredDevices);
+    } else {
+      this.filteredDevices = this.devices;
     }
   }
 
@@ -171,7 +200,8 @@ console.log("filtered devices on search text",this.devices,this.filteredDevices)
     } else if (event.key === 'Sort by Descending') {
       this.sortType.push('title,desc');
     }
-    this.afterSortClicked.emit(this.sortType)
+    this.isSortViewClicked = true;
+    this.afterSortClicked.emit(this.sortType);
   }
   afterSortTypeSelected(event) {
     if (event.key === 'Sort by Descending') {
@@ -210,6 +240,7 @@ console.log("filtered devices on search text",this.devices,this.filteredDevices)
         x.isChecked = false;
       });
     }
+    this.showMenu = false;
   }
 
   afterSelectingDataView(event) {

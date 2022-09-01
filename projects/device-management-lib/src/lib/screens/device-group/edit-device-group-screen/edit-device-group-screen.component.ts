@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, Input } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService, IntercomService, Page, PaginationComponent, TOASTER_TYPES } from 'common-lib';
 import { Router } from '@angular/router';
@@ -99,7 +99,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
       value: 'title'
     }
   ];
-  showMenu = false;
+  // showMenu = false;
   selectOptions = [
     {
       key: 'Select all shown on page'
@@ -130,7 +130,9 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   @ViewChild('dgnConnectionState') elConnectionState: any
   @ViewChild('dgnFaultSelection') elFaultSelection: any
   @ViewChild('dgnOperationalState') elOperationalState: any
-  
+  @ViewChild('menu') menu;
+  @Input() public showMenu = false;
+
   constructor(
     private intercom: IntercomService,
     public errorHandlingService: ErrorHandlingService,
@@ -435,6 +437,11 @@ export class EditDeviceGroupScreenComponent implements OnInit {
         //  this.onGoClicked(true);
       });
     }
+    document.addEventListener('click', (e) => {
+      if (this.menu && !this.menu.nativeElement.contains(e.target)) {
+        this.showMenu = false;
+      }
+    });
   }
 
   getformControls() {
@@ -479,8 +486,10 @@ export class EditDeviceGroupScreenComponent implements OnInit {
         if (x.serialNo.toLowerCase().includes(text)) {
           return x;
         }
-      })
-      console.log("filtered devices on search text", this.preExitendDevices, this.filteredDevices)
+      });
+      console.log('filtered devices on search text', this.preExitendDevices, this.filteredDevices);
+    } else {
+      this.filteredDevices = this.devicesForFilter;
     }
   }
 
@@ -522,6 +531,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
 
   afterSelectingSortParams(event) {
     this.sortType = [];
+    const isSortViewClicked = true;
     if (event.key === 'Sort by Operational Status') {
       this.sortType.push('operational_status,asc');
     } else if (event.key === 'Sort by Fault Status') {
@@ -531,7 +541,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     } else if (event.key === 'Sort by Descending') {
       this.sortType.push('title,desc');
     }
-    this.searchDevices();
+    this.searchDevices(isSortViewClicked);
   }
   afterSortTypeSelected(event) {
     if (event.key === 'Sort by Descending') {
@@ -574,6 +584,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
         x.isChecked = false;
       });
     }
+    this.showMenu = false;
   }
 
   afterFaultSelection(event) {
@@ -1124,9 +1135,15 @@ export class EditDeviceGroupScreenComponent implements OnInit {
 
   }
 
+  objectExists(key, value, arr) {
+    return arr.some(function(el) {
+      return el[key] === value;
+    }); 
+  }
+
   devices: any = [];
   devicesForFilter: any = [];
-  searchDevices() {
+  searchDevices(isSortViewClicked?:boolean) {
     var filter: any
     let selectedFaultsStatus = `{\"reason_code\":{\"$in\":${this.filterCriteriaForDevices.selectedFaultsStatus}}}`;
     let selectedOperationalStatus = `{\"operational_status\":\"${this.filterCriteriaForDevices.selectedOperationalStatus}\"}`;
@@ -1163,7 +1180,20 @@ export class EditDeviceGroupScreenComponent implements OnInit {
         let devicesForfilter = x.content.map((y: any) => {
           return { ...y, isChecked: false }
         });
-
+        if (isSortViewClicked) {
+          const arr = [];
+          this.filteredSelectedDevices.forEach(item => {
+            // const isExist = this.objectExists('deviceId', item.deviceId, this.selectedDevices);
+            if (item.isChecked) {
+              item.isChecked = true;
+              arr.push(item);
+            }
+          });
+          arr.forEach(item => {
+            // item.isChecked = true;
+            this.onSelectDevice(item);
+          });
+        }
         let selDevices = []
         this.selectedDevices.forEach(el => {
           selDevices = devicesForfilter.map((x => { if (el.deviceId === x.deviceId) { x.isChecked = true; } return x; }))

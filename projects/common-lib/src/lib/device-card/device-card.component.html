@@ -1,5 +1,7 @@
-<mat-card style="padding: 0px;border-radius: 8px;"
-    [ngClass]="{'status1': one.operationalStatus === 'In Operation' && (one.faultStatus === 'None' || one.faultStatus === 'No Fault'), 'status2-lower': one.operationalStatus === 'Not in Operation' && (one.faultStatus === 'None' || one.faultStatus === 'No Fault'), 'status3-lower':  (one.operationalStatus === 'In Operation' || one.operationalStatus === 'Not in Operation') && one.faultStatus === 'Degraded' , 'status4': (one.operationalStatus === 'Not in Operation' || one.operationalStatus === 'In Operation') && one.faultStatus === 'Out of Service', 'connected-card': one.connectionState === 'Connected', 'offline-card': one.connectionState !== 'Connected' }">
+<mat-card style="padding: 0px;border-radius: 8px;" [ngStyle]="{'border-left':getStyle()}" [ngClass]="[
+    getConenctionColor()
+    ]">
+
     <div style="padding: 10px; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"
         title="{{one.serialNo || 'NA'}}">
         <mat-checkbox style="display: block;" title="{{one.serialNo}}" (click)="onChecked(one)" class="example-margin"
@@ -11,20 +13,20 @@
     <div style="padding-left: 10px;display: flex;align-items: center;text-align: start;border-bottom-left-radius: 8px;">
         <div style="flex: 1;">
             <div style="font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 24px;">
-                Operational Status</div>
+                Operational Status: </div>
             <div style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 24px;">
                 {{one.operationalStatus || "NA"}}</div>
         </div>
-        <div style="flex: 1;margin-left: 10px;" *ngIf="one.activeFaults.length>0">
+        <div style="flex: 1;margin-left: 10px;">
             <div style=" font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 24px;">
-                Fault Status
+                Fault Codes:
             </div>
             <div>
                 <div
                     style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 24px; float: left;">
-                    {{one.activeFaults[0].reasonCode || "NA"}}</div>
+                    {{one.activeFaults.length&& one.activeFaults[0].reasonCode || "None"}}</div>
                 <span *ngIf="one.activeFaults.length>1" class="badge rounded-pill badge-notification bg-light"
-                    style="margin-left: 5px" [ngbPopover]="menu">+{{one.activeFaults.length-1}}</span>
+                    style="margin-left: 5px;background-color: #232E37!important;color: #fff;" [ngbPopover]="menu">+{{one.activeFaults.length-1}}</span>
             </div>
         </div>
         <ng-template #menu>
@@ -33,8 +35,8 @@
             </div>
         </ng-template>
         <!-- [ngbPopover]="menu"   Add this option for info icon when heirarchy data(extra details for device) are available to show-->
-        <button type="button" class="btn btn-outline-secondary"  style="padding:0">
-            <mat-icon style="margin-right: 5px;margin-top: 5px;">info</mat-icon>
+        <button type="button" class="btn btn-outline-secondary" style="padding:0">
+            <mat-icon style="margin-right: 5px;margin-top: 5px;" class="white-icon">info</mat-icon>
         </button>
     </div>
 </mat-card>

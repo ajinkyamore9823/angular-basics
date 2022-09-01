@@ -300,3 +300,7 @@ img{
 .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
   background-color: var(--yellow) !important;
 }
+
+::ng-deep .filterSelect2 .mat-checkbox-layout, ::ng-deep .multiSelect .mat-checkbox-layout{
+  display: inline-flex !important;
+}
