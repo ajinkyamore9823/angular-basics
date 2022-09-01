@@ -29,7 +29,10 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     onCancleClicked: this.goBack.bind(this),
     isDisabled: this.isDisabled
   };
-
+  @ViewChild('swcDeviceType') elDeviceType: any;
+  @ViewChild('swcConnectionState') elConnectionState: any
+  @ViewChild('swcFaultSelection') elFaultSelection: any
+  @ViewChild('swcOperationalState') elOperationalState: any
   selectedConState: string;
   map: Atlas.Map;
   mapKey: string;
@@ -980,11 +983,25 @@ afterSelectingDeviceType(event){
     this.filterCriteria.selectedConnectionStatus = "";
     this.filterCriteria.selectedFaultsStatus = "";
     this.filterCriteria.selectedOperationalStatus = "";
+    this.filterCriteria.selectedConnectionStatus = "";
+    this.filterCriteria.selectedFaultsStatus = "";
+    this.filterCriteria.selectedOperationalStatus = "";
+    this.filterCriteria.deviceTypeId = "";
+    this.selectedDeviceType = "";
     this.selectedConnectionStatus = undefined;
     this.selectedFaultsStatus = undefined;
     this.selectedOperationalStatus = undefined;
+    this.faultSelectionType = undefined;
     this.filterCriteria.location = {};
-    this.searchDevices();
+    this.elDeviceType.resetLabel();
+    this.elConnectionState.resetLabel();
+    this.elOperationalState.resetLabel();
+    this.elFaultSelection.resetLabel();
+    this.devices = [];
+    this.devicesForFilter = [];
+    this.filteredSelectedDevices = [];
+    this.createCampaignData.devices = [];
+    //this.searchDevices();
   }
   onFilter() {
     const source = this.drawingManager.getSource().toJson();

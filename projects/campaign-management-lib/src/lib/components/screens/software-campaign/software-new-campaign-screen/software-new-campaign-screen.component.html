@@ -99,7 +99,7 @@
                                             <div
                                                 style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
                                                 Device Types</div>
-                                            <app-dropdown style="display: block; width: 100%;" [options]="deviceTypes"
+                                            <app-dropdown #swcDeviceType style="display: block; width: 100%;" [options]="deviceTypes"
                                                 [key]="'deviceType'" (afterSelected)="afterSelectingDeviceType($event)" [value]="selectedDeviceType">
                                             </app-dropdown>
                                         </div>
@@ -112,7 +112,7 @@
                                                     style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
                                                     Filter the Device List based on the Connection Status of the device
                                                 </p>
-                                                <app-dropdown style="display: block; width: 100%;" [options]="conectionStatuses"
+                                                <app-dropdown #swcConnectionState style="display: block; width: 100%;" [options]="conectionStatuses"
                                                 [key]="'status'" (afterSelected)="afterSelectingConnection($event)" [value]="selectedConnectionStatus">
                                             </app-dropdown>
                                                 <!-- <div *ngFor="let one of ['Connected', 'Offline']" class="radio">
@@ -166,7 +166,7 @@
                                                     style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
                                                     Filter the Device List based on the Fault Status of the device
                                                 </p>
-                                                <app-dropdown style="display: block; width: 100%;"
+                                                <app-dropdown #swcFaultSelection style="display: block; width: 100%;"
                                                     [options]="faultSelectionArr" [key]="'type'"
                                                     (afterSelected)="afterFaultSelection($event)"
                                                     [value]="faultSelectionType">
@@ -207,7 +207,7 @@
                                                     style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
                                                     Filter the Device List based on the Operational Status of the device
                                                 </p>
-                                                <app-dropdown style="display: block; width: 100%;" [options]="operationalStatuses"
+                                                <app-dropdown  #swcOperationalState style="display: block; width: 100%;" [options]="operationalStatuses"
                                                 [key]="'status'" (afterSelected)="afterSelectingOperationalStatus($event)" [value]="selectedOperationalStatus">
                                             </app-dropdown>
                                                 <!-- <div *ngFor="let one of ['In Operation', 'Not in operation']"
