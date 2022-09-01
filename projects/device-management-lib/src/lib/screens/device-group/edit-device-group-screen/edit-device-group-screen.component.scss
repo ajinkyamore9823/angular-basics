@@ -666,11 +666,11 @@ h1.example-app-name {
 }
 
 #test1 {
-  height: 18vh;
+  height: auto;
 }
 
 #test2 {
-  height: 70;
+  height: auto;
 }
 
 #test3 {
@@ -679,11 +679,11 @@ h1.example-app-name {
 
 @media (min-width: 768px) {
   #test1 {
-    height: 20vh;
+    height: auto;
   }
 
   #test2 {
-    height: 70vh;
+    height: auto;
   }
 
   #test3 {

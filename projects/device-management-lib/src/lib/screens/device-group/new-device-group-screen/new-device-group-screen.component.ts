@@ -61,11 +61,11 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     {
       type: 'Any Fault'
     },
+    // {
+    //   type: 'Specific Fault Code'
+    // },
     {
-      type: 'Specific Fault Code'
-    },
-    {
-      type: 'Multiple Fault Code'
+      type: 'Select Fault Code'
     },
     {
       type: 'No Faults'

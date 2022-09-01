@@ -73,18 +73,18 @@
           </app-dropdown>
         </div>
         <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3"
-          *ngIf="faultSelectionType === 'Specific Fault Code' || faultSelectionType === 'Multiple Fault Code'">
+          *ngIf="faultSelectionType === 'Specific Fault Code' || faultSelectionType === 'Select Fault Code'">
           <div style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
             {{faultSelectionType}}</div>
           <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
             Filter the Device List based on the Fault Status of the device
           </p>
 
-          <app-select-search *ngIf="faultSelectionType === 'Specific Fault Code'" style="display: block; width: 100%;"
+          <app-select-search [dropdownName]="'fault status'" *ngIf="faultSelectionType === 'Specific Fault Code'" style="display: block; width: 100%;"
             [options]="faultsList" [key]="'description'" [isSelectAll]="false" [valueKey]="'reasonCode'"
             (afterSelected)="afterSelectingFaults($event)" [value]="selectedFaultsStatus" [isSearch]="true"
             [isCheckbox]="false"></app-select-search>
-          <app-select-search *ngIf="faultSelectionType === 'Multiple Fault Code'" style="display: block; width: 100%;"
+          <app-select-search [dropdownName]="'fault status'" *ngIf="faultSelectionType === 'Select Fault Code'" style="display: block; width: 100%;"
             [options]="faultsList" [key]="'description'" [isSelectAll]="false" [valueKey]="'reasonCode'"
             (afterSelected)="afterSelectingFaults($event)" [value]="selectedFaultsStatus" [isSearch]="true"
             [isCheckbox]="true" class="multiSelect"></app-select-search>

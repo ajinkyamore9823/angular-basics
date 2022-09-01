@@ -24,7 +24,7 @@
                         <div class="col-md-12" style="display: inline-flex;">
                           <div style="float:left; border-radius: 8px;margin-right: 5px; " class="col-md-4 mr-3" [ngStyle]="{'display': devices.length>0 ? (selectedDevices.length === 0 ? 'inline-flex': 'none'): 'none' }" >{{devices.length}} devices found</div>
                           <div style="float:left; border-radius: 8px;margin-right: 5px;" class="col-md-4 mr-3"
-                            [ngStyle]="{'visibility': selectedDevices.length>0 ? 'visible' : 'hidden'}">
+                            [ngStyle]="{'display': selectedDevices.length>0 ? 'inline-flex' : 'none'}">
                       
                             <div #menu style="position: relative;">
                               <div class="menu-container" (click)="showMenu = !showMenu" style="opacity: 1; width: auto; background: #0C7FCC;">
@@ -82,14 +82,13 @@
                                     </app-dropdown>
                                   </div>
                                 </div>
-                                <div *ngIf="!mapEnabled" class="row" id="test2" style="
-                                                overflow: auto;">
+                                <div *ngIf="!mapEnabled" class="row" id="test2" style="overflow-x: hidden;overflow-y: auto; width: 100%;">
                                   <div *ngFor="let one of filteredSelectedDevices" style="height: fit-content;" class="col-md-3 mt-2 mb-2">
                                     <device-card [one]="one" (onSelectDevice)="onSelectDevice(one)"></device-card>
                                   </div>
                       
                                 </div>
-                                <div class="footer" #footer id="test3" style="">
+                                <!-- <div class="footer" #footer id="test3" style="">
                                   <mat-divider></mat-divider>
                                   <div style="margin-top: 10px;">
                                     <div style="position: absolute;right: 20px;z-index: 1000;">
@@ -98,7 +97,7 @@
                       
                                     </div>
                                   </div>
-                                </div>
+                                </div> -->
                               </mat-nav-list>
                             </mat-sidenav>
                       

@@ -140,7 +140,7 @@ export class SelectSearchComponent implements OnInit {
         item.selected = false;
       }
     });
-    this.selectedLabel = this.isSelectAll ? `${this.optionCheckArr.length} Fault code selected` : 'Select';
+    this.selectedLabel = this.isSelectAll ? `${this.optionCheckArr.length} ${this.dropdownName} selected` : 'Select';
     // this.showMenu = false;
     const data = this.getSelectedOptions(this.optionCheckArr);
     this.label = data.key;
