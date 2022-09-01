@@ -44,8 +44,8 @@ export class ViewDeviceGroupComponent implements OnInit {
   tabs: string[] = ['Group Details', 'Group Commands'];
 
   listOptions = {
-    sortKeys: ['groupName', 'deviceCount'],
-    sortLabels: ['Device Group Name', 'Device Count'],
+    sortKeys: ['groupName'],
+    sortLabels: ['Device Group Name'],
     list: [{}],
     onSelectItem: this.onSelectItem.bind(this),
     paginationEnabled: true

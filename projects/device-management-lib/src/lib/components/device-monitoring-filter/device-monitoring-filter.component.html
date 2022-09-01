@@ -47,7 +47,7 @@
                             </div>
                           </div>
                           <button class="col-md-2" mat-stroked-button color="primary"
-                            [ngStyle]="{'visibility': selectedDevices.length>0 ? 'visible' : 'hidden'}" (click)="snav.toggle()">View
+                            [ngStyle]="{'visibility': selectedDevices.length>0 ? 'visible' : 'hidden'}" (click)="snav.toggle(); selectedDevicesView = selectedDevices">View
                             Selected</button>
                           <div class="col-md-6" *ngIf="devices.length>0">
                             
@@ -83,8 +83,8 @@
                                   </div>
                                 </div>
                                 <div *ngIf="!mapEnabled" class="row" id="test2" style="overflow-x: hidden;overflow-y: auto; width: 100%;">
-                                  <div *ngFor="let one of filteredSelectedDevices" style="height: fit-content;" class="col-md-3 mt-2 mb-2">
-                                    <device-card [one]="one" (onSelectDevice)="onSelectDevice(one)"></device-card>
+                                  <div *ngFor="let one of selectedDevicesView" style="height: fit-content;" class="col-md-3 mt-2 mb-2">
+                                    <device-card [one]="one" (onSelectDevice)="onSelectDeviceView(one)"></device-card>
                                   </div>
                       
                                 </div>

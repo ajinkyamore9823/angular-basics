@@ -12,7 +12,7 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges {
   constructor(private deviceGroupControllerService : DeviceGroupControllerService,private deviceTypeControllerService :DeviceTypeControllerService) { }
 
 
-
+  selectedDevicesView:any;
   PAGES = 1;
   PER_PAGE = 10;
   CURR_PAGE = 1;
@@ -179,13 +179,13 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges {
   updateSelectedSearchModel($event: string) {
     const text = $event.toLowerCase();
     if (text) {
-      this.filteredSelectedDevices = this.selectedDevicesForFilter.filter((x: any) => {
+      this.selectedDevicesView = this.selectedDevicesForFilter.filter((x: any) => {
         if (x.serialNo.toLowerCase().includes(text)) {
           return x;
         }
       });
     } else {
-      this.filteredSelectedDevices = this.selectedDevices;
+      this.selectedDevicesView = this.selectedDevices;
     }
   }
 
@@ -205,9 +205,9 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges {
   }
   afterSortTypeSelected(event) {
     if (event.key === 'Sort by Descending') {
-      this.filteredSelectedDevices = this.filteredSelectedDevices.sort((a, b) => (a[event.value] < b[event.value]) ? 1 : -1);
+      this.selectedDevicesView = this.selectedDevicesView.sort((a, b) => (a[event.value] < b[event.value]) ? 1 : -1);
     } else {
-      this.filteredSelectedDevices = this.filteredSelectedDevices.sort((a, b) => (a[event.value] > b[event.value]) ? 1 : -1);
+      this.selectedDevicesView = this.selectedDevicesView.sort((a, b) => (a[event.value] > b[event.value]) ? 1 : -1);
     }
   }
   selectedViewOptions(event, option) {
@@ -256,6 +256,19 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges {
       this.selectedDevices.push(device);
     }
     this.selectedDevicesForFilter = this.selectedDevices;
-    this.filteredSelectedDevices = this.selectedDevices;
+    //this.filteredSelectedDevices = this.selectedDevices;
+  }
+
+  onSelectDeviceView(device) {
+    console.log("device", device)
+    console.log(" this.selectedDevicesView .filter((x:any)=>{if(x.deviceId === device.deviceId){ return x}})",  this.selectedDevicesView .filter((x: any) => { if (x.deviceId === device.deviceId) { return x } }).length)
+
+    if ( this.selectedDevicesView .length &&  this.selectedDevicesView .some(e => e.deviceId === device.deviceId)) {
+       this.selectedDevicesView  =  this.selectedDevicesView .filter(e => e.deviceId !== device.deviceId);
+      // this.isDisabled = false;
+    }    
+    this.onSelectDevice(device)
+    //this.selectedDevicesView = this.filteredSelectedDevices;
+    //this.checkPageValidation();
   }
 }
