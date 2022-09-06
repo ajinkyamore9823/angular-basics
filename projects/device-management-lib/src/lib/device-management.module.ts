@@ -50,6 +50,8 @@ import { DeviceMonEventHistComponent} from './screens/device-monitoring/tables/d
 import {MatSidenavModule} from '@angular/material/sidenav';
 import {MatToolbarModule} from '@angular/material/toolbar';
 import { DeviceActiveFaultsHistComponent } from './screens/device-monitoring/tables/device-active-faults-hist/device-active-faults-hist.component';
+import { DeviceHierarchyComponent } from './screens/device-monitoring/device-hierarchy/device-hierarchy.component';
+
 
 @NgModule({
   declarations: [
@@ -77,7 +79,8 @@ import { DeviceActiveFaultsHistComponent } from './screens/device-monitoring/tab
     DeviceMonitoringMapComponent,
     DeviceMonitoringFilterComponent,
     EditDeviceTypeScreenComponent,
-    DeviceActiveFaultsHistComponent
+    DeviceActiveFaultsHistComponent,
+    DeviceHierarchyComponent
   ],
   imports: [
     NgxDatatableModule.forRoot({

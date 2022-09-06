@@ -11,72 +11,59 @@
     </lib-device-monitoring-map>
   </tabs-content-area>
 
+  <div class="py-3" style="padding: right 50px;">
+  <div class="upper-container" style="width:100% ; background: rgba(41, 61, 74, 0.457425);" *ngIf="!showMap && !showFilter">
+    <div class="frame" style="border-right: 1px solid #636465; ">
+      <img class="" src="assets\img\icon\image 7.svg" alt="">
+    </div>
+    <div class="field-container">
+      <div class="content-1" style="border-bottom: 1px solid #636465; width: -webkit-fill-available;">
+          <div class="device-name"  >
+        <h5 class="mb-1 content-heading">Device Name:</h5>
+            <h3 >Bus Validator Device</h3>
+          </div>
+        
+          <div class="logical-id" style="border-left: 1px solid #636465; " >
+            <h5 class="mb-1 content-heading">Logical-Id:</h5>
+            <h3 >{{selectedDeviceDetails?.logicalDeviceId}}</h3>
+      </div>
+          <div class="serial-number" >
+            <h5 class="mb-1 content-heading">Serial Number:</h5>
+            <h3 style="width:225px ;" >{{selectedDeviceDetails?.serialNo}}</h3>
+          </div>
+        </div>
+      <div class="content-1" style="width: -webkit-fill-available"  >
+          <div class="device-type"  >
+            <h5 class="mb-1 content-heading">Device Type:</h5>
+            <h3 >Bus Validator </h3>
+        </div>
+          <div class="device-type"  >
+            <h5 class="mb-1 content-heading">Device Status:</h5>
+            <h3 >Active </h3>
+      </div>
+          <div class="device-type"  >
+            <h5 class="mb-1 content-heading">Falut Status:</h5>
+            <h3 >{{selectedDeviceDetails?.faultStatus}} </h3>
+          </div>
+          <div class="device-type" >
+            <h5 class="mb-1 content-heading" style="width:225px ;"  >Operational Status:</h5>
+            <h3 >{{selectedDeviceDetails?.operationalStatus}}</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
   <tabs-content-area *ngIf="!showMap && !showFilter" [mainContentOptions]="mainContentOptions">
 
-    <div class="py-3">
+    <div class="py-3" style="padding: right 50px;">
 
       <!-- Upper Container -->
       <div>
 
-        <div class="" style="display: flex; background-color: rgba(41,61,74,0.46);
-          border-radius: 8px; margin: 1em 0; flex-direction: column; padding: 0;">
-          <div class="row" style="border-bottom: 1px solid #7B7B7B;margin: 0;">
-            <div class="col-6 p-5" style="border-right: 1px solid #7B7B7B;">
-              <h5 class="mb-1 content-heading">Device Name:</h5>
-              <h1 class="mb-0 f-16-FB content-heading-data">{{selectedDeviceDetails?.title}}</h1>
-            </div>
-            <div class="col-3 p-5" style="border-right: 1px solid #7B7B7B;">
-              <div class="row-vc">
-                <div style="margin-right: 10px;"><img src="assets/img/device_monitoring_gear.svg" alt="Corg Icon"></div>
-                <div>
-                  <h5 class="mb-1" style="font-size: 14px; font-family: Roboto; color: #BBBDC0;">Device Status:</h5>
-                  <h3 class="mb-0 other-heading-data">{{selectedDeviceDetails?.operationalStatus}}</h3>
-                </div>
-              </div>
-            </div>
-            <div class="col-3 p-5">
-              <div class="row-vc">
-                <div style="margin-right: 10px;"><img src="assets/img/device_monitoring_gear.svg" alt="Corg Icon"></div>
-                <div>
-                  <h5 class="mb-1 other-heading">Fault Status:</h5>
-                  <h3 class="mb-0 other-heading-data">{{selectedDeviceDetails?.faultStatus}}</h3>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="row" style="margin: 0;">
-            <div class="col-6 p-5" style="border-right: 1px solid #7B7B7B;">
-              <div class="row-vc">
-                <div style="margin-right: 10px;"><img src="assets/img/device_serialNo.svg" alt="Corg Icon"></div>
-                <div>
-                  <h5 class="mb-1 other-heading">Serial Number:</h5>
-                  <h3 class="mb-0 other-heading-data">{{selectedDeviceDetails?.serialNo}}</h3>
-                </div>
-              </div>
-            </div>
-            <div class="col-3 p-5" style="border-right: 1px solid #7B7B7B;">
-              <div class="row-vc">
-                <div style="margin-right: 10px;"><img src="assets/img/device_LogicalID.svg" alt="Corg Icon"></div>
-                <div style="flex-wrap: wrap; width: 100%;">
-                  <h5 class="mb-1 other-heading">Logical ID:</h5>
-                  <h3 class="mb-0 other-heading-data" style="word-wrap: normal;text-overflow: ellipsis;
-                  white-space: nowrap;
-                  overflow: hidden !important;" [title]="selectedDeviceDetails?.logicalDeviceId">
-                    {{selectedDeviceDetails?.logicalDeviceId}}</h3>
-                </div>
-              </div>
-            </div>
-            <div class="col-3 p-5">
-              <div class="row-vc">
-                <div style="margin-right: 10px;"><img src="assets/img/device_monitoring_gear.svg" alt="Corg Icon"></div>
-                <div>
-                  <h5 class="mb-1 other-heading">Operational Status:</h5>
-                  <h3 class="mb-0 other-heading-data">{{selectedDeviceDetails?.operationalStatus}}</h3>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <!-- <tabs [tabs]='mainContentOptions.tabs' (afterTabSelected)="afterTabSelected($event)">
+         
+        </tabs> -->
+        
 
         <!-- Status -->
         <ng-container *ngIf="activeSlide == 'Status'">
@@ -355,6 +342,20 @@
               </div>
             </div>
           </div>
+        </ng-container>
+        <ng-container *ngIf="activeSlide == 'Device Hierarchy'">
+          <div
+            style="display: flex;background-color: rgba(41,61,74,0.46); border-radius: 8px; margin: 2em 0;flex-direction: column;">
+            <div class="p-3" style="border-bottom: 2px solid #15191C !important;">
+              <div class="mx-auto">
+                <!-- <app-scrollabel-tabs [tabs]="deviceHierarchyTabs"
+                  (emitSelectedTab)="selectDeviceHierarchyTab($event)" [showBtn]="false" [scrollable]='false'>
+                </app-scrollabel-tabs> -->
+                <!-- asdfkljasdlf -->
+                <lib-device-hierarchy></lib-device-hierarchy>
+              </div>
+		        </div>
+		      </div>
         </ng-container>
       </div>
 

@@ -69,7 +69,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
     createBtn: false,
     cancleBtn: false,
     refreshBtn: true,
-    tabs: ['Status', 'Device Properties', 'Device Manifest', 'Configuration Files'],
+    tabs: ['Status', 'Device Properties', 'Device Manifest', 'Configuration Files','Device Hierarchy' ],
     onCreateClicked: this.onCreateClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
@@ -93,7 +93,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   };
 
   activeSlide: string;
-  tabs: string[] = ['Status', 'Device Properties', 'Device Manifest', 'Configuration Files'];
+  tabs: string[] = ['Status', 'Device Properties', 'Device Manifest', 'Configuration Files','Device Hierarchy'];
 
   deviceConfigurationTabs = ['Software Manifest', 'Hardware Components'];
   activeDeviceConfSlide: string;
@@ -216,6 +216,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
     this.afterTabSelected(this.activeSlide);
 
     }
+    else (this.activeSlide === 'Device Hirerachy')
+      console.log("on refresh",this.activeSlide);
   }
 
   ngOnInit(): void {
@@ -377,10 +379,27 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
         createdOn: this.selectedDeviceDetails.operationalStatusAt
       },
       {
-        subTitle: 'Connection State:',
+        subTitle: 'Connection State',
         title: this.selectedDeviceDetails.connectionState,
         createdOn: this.selectedDeviceDetails.connectionStateAt
       },
+      {
+        subTitle: 'faultStatus',
+        title: this.selectedDeviceDetails.faultStatus,
+        createdOn: this.selectedDeviceDetails.faultStatusAt
+      },
+      {
+        subTitle: 'serialNo',
+        title: this.selectedDeviceDetails.serialNo,
+        createdOn: this.selectedDeviceDetails.serialNoAt
+      },
+      {
+        subTitle: 'deviceStatus',
+        title: this.selectedDeviceDetails.deviceStatus,
+        createdOn: this.selectedDeviceDetails.deviceStatusAt
+      },
+
+      /*****************************************************************/
       {
         subTitle: 'Fault Status:',
         title: this.selectedDeviceDetails.faultStatus,
