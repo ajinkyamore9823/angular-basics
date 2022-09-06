@@ -373,33 +373,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
     this.deviceController.getDeviceByIdUsingGET(device.deviceId).subscribe(resp => {
       this.selectedDeviceDetails = resp;
       console.log('selectedDeviceDetails', this.selectedDeviceDetails);
-      this.commandList = [{
-        subTitle: 'Opreational State',
-        title: this.selectedDeviceDetails.operationalStatus,
-        createdOn: this.selectedDeviceDetails.operationalStatusAt
-      },
-      {
-        subTitle: 'Connection State',
-        title: this.selectedDeviceDetails.connectionState,
-        createdOn: this.selectedDeviceDetails.connectionStateAt
-      },
-      {
-        subTitle: 'faultStatus',
-        title: this.selectedDeviceDetails.faultStatus,
-        createdOn: this.selectedDeviceDetails.faultStatusAt
-      },
-      {
-        subTitle: 'serialNo',
-        title: this.selectedDeviceDetails.serialNo,
-        createdOn: this.selectedDeviceDetails.serialNoAt
-      },
-      {
-        subTitle: 'deviceStatus',
-        title: this.selectedDeviceDetails.deviceStatus,
-        createdOn: this.selectedDeviceDetails.deviceStatusAt
-      },
-
-      /*****************************************************************/
+      this.commandList = [
       {
         subTitle: 'Fault Status:',
         title: this.selectedDeviceDetails.faultStatus,
