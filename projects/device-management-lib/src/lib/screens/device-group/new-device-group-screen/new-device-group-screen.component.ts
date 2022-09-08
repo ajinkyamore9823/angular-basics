@@ -420,8 +420,7 @@ saveData = {
     this.contentOptions.createBtn = 'Create New Group';
     this.child.selectTab(1);   
     this.forBtnValue.changeTab();   
-    console.log('tab select',this.selectedIndex);
-    console.log('tab selectbtn',this.createDBtn);
+    this.checkPageValidation();
     } 
     else {
     this.saveData.deviceCount = this.selectedDevices.length;
