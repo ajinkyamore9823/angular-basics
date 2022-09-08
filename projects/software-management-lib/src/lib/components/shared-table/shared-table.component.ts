@@ -1,5 +1,5 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
-import { Component, Input, OnChanges, OnInit, Output, ViewChildren, EventEmitter } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, Output, ViewChildren, EventEmitter, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { DeviceTypeControllerService } from 'api-lib';
 import { emailValidator, ErrorHandlingService } from 'common-lib';
@@ -29,6 +29,9 @@ const moment = moment_;
 })
 export class SharedTableComponent implements OnInit, OnChanges {
  
+  @ViewChild('child') child: any;
+  @ViewChild('forBtnValue') forBtnValue : any;
+
   constructor(public deviceTypeController: DeviceTypeControllerService, public errorHandlingService: ErrorHandlingService) { }
 
   @ViewChildren('innerTables') innerTables: any;
@@ -99,20 +102,29 @@ export class SharedTableComponent implements OnInit, OnChanges {
     this.selectedDate = date;
     // this.selectedTime = time;
     this.formData.activationDate = date;
-    this.checkPageValidation();
+    this.checkPageValidation({createBtn: 'Upload'});
     console.log('selected--',this.selectedDate);
     console.log('newSWPkgForm',this.newSWPkgForm);
   }
 
-  checkPageValidation() {
-    if (this.newSWPkgForm.valid && this.selectedDate && this.formData.deviceType) {
+  checkPageValidation(data:any) {
+    if (this.newSWPkgForm.valid && this.selectedDate && this.formData.deviceType && data.createBtn == 'Upload') {
       this.isDisabled = false;
+      this.contentOptions.createBtn = 'Upload';
     }
     else {
       this.isDisabled = true;
+      this.contentOptions.createBtn = 'Upload';
     }
+    if(Object.keys(data).length > 0 && data.createBtn == 'Next' ){
+      this.isDisabled = false;  
+      this.contentOptions.createBtn = 'Next';
+      this.contentOptionValue.emit({...this.contentOptions});
+    }
+
     this.contentOptions.isDisabled = this.isDisabled;
-    this.contentOptionValue.emit(this.contentOptions.isDisabled);
+    this.contentOptionValue.emit({...this.contentOptions});
+
      }
 
   ngOnChanges() {
@@ -120,6 +132,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
       console.log('formdata changed', this.formData);
       this.formDataChanged.emit(this.formData);
     }
+    this.showC = false;
      }
 
   ngOnInit(): void {   
@@ -156,7 +169,20 @@ export class SharedTableComponent implements OnInit, OnChanges {
     this.formData.deviceType = data.deviceType; // name
 
     this.formData.deviceTypeId = data.deviceTypeId;
-    this.checkPageValidation();
+    this.checkPageValidation({createBtn: 'Upload'});
+  }
+
+  checkTabAfterValue(createDBtn){   
+    this.checkPageValidation(createDBtn);
+    // this.contentOptions.createBtn = createDBtn.createBtn
+    // this.contentOptions.isDisabled = createDBtn.isDisabled
+    //this.contentOptionValue.emit({isDisabled :createDBtn.isDisabled, createBtn: createDBtn.createBtn});
+      //console.log('tabsss',this.contentOptions);
+  }
+
+  callShLib(){
+    this.child.selectTab(1);   
+    this.forBtnValue.changeTab();
   }
 
 }

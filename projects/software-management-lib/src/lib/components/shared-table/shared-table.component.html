@@ -2,8 +2,8 @@
   <div>
     <div>
       <div style="justify-content: center;padding-bottom: 1rem;" class="row-vc">
-        <app-scrollabel-tabs [showBtn]="false" [scrollable]='false' [tabs]="tabs"
-          (emitSelectedTab)="selectedTab($event)">
+        <app-scrollabel-tabs #child [showBtn]="false" [scrollable]='false' [tabs]="tabs"
+          (emitSelectedTab)="selectedTab($event)" (tabValue)="checkTabAfterValue($event)">
         </app-scrollabel-tabs>
       </div>
 
@@ -13,7 +13,7 @@
           <div class="w-100">
             <label for="first_name" style="padding-bottom: 9px;">Software package name</label>
             <input placeholder="Enter Package Name" formControlName="swName" name="swName" [(ngModel)]="formData.title" id="first_name"
-              class="form-control" type="text" autocomplete="off" (change)="checkPageValidation()">
+              class="form-control" type="text" autocomplete="off" (change)="checkPageValidation({})">
               &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('swName')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('swName')).getErrorMsg }}
@@ -25,7 +25,7 @@
           <div class="w-100">
             <label for="last_name" style="padding-bottom: 9px;">Software package description</label>
             <input formControlName="description" placeholder="Enter Package Description" name="decs" [(ngModel)]="formData.description"
-              class="form-control" type="text" autocomplete="off" (change)="checkPageValidation()">
+              class="form-control" type="text" autocomplete="off" (change)="checkPageValidation({})">
               &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('description')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('description')).getErrorMsg }}
@@ -47,7 +47,7 @@
           <div class="w-100">
             <label for="last_name" style="padding-bottom: 9px;">Target Device Types</label>
             <app-dropdown formControlName="deviceType" [key]="'deviceType'" style="width: 240px;" [value]="deviceType" [label]="deviceType"
-              [options]="deviceTypeOptions" (afterSelected)="afterSelectingDeviceType($event)" (change)="checkPageValidation()"></app-dropdown>
+              [options]="deviceTypeOptions" (afterSelected)="afterSelectingDeviceType($event)" (change)="checkPageValidation({})"></app-dropdown>
               &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('deviceType')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('deviceType')).getErrorMsg }}
