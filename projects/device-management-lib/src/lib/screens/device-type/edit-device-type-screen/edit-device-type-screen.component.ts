@@ -102,6 +102,9 @@ export class EditDeviceTypeScreenComponent implements OnInit {
               if(err.status === 403){
                 title = "Access Denied"
                 desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+              }if(err.status === 417){
+                title = "Failed to update device type";
+                desc = "The device type is currently being used for onboarded devices."
               }
               this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
           });
