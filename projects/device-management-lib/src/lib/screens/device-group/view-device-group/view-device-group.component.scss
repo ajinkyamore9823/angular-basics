@@ -147,12 +147,16 @@
   grid-area: dg-desc-label-value;
   padding-left: 50px;
   padding-right: 10px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  width: 80%;
 
 }
 
 .cust-device-type {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr;
   grid-template-rows: 1fr;
   gap: 0px 0px;
   grid-auto-flow: row;
@@ -213,6 +217,7 @@
   grid-template-areas:
     "dg-device-type-icon dg-device-type-details";
   grid-area: dg-device-type;
+  border-right: .2px solid #4e5458;
 }
 
 .dg-device-type-icon {
@@ -258,15 +263,15 @@
 
 .dg-total-devices {
   display: grid;
-  grid-template-columns: 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: 0px 0px;
+  // grid-template-columns: 1fr;
+  // grid-template-rows: 1fr 1fr;
+  // gap: 0px 0px;
   grid-auto-flow: row;
   grid-template-areas:
     "total-devices-label"
     "total-devices-count";
-  grid-area: dg-total-devices;
-  border-right: solid #4E5458 0.2px;
+  // grid-area: dg-total-devices;
+  // border-right: solid #4E5458 0.2px;
 }
 
 .total-devices-label {
@@ -283,12 +288,12 @@
 
 .con-status-container {
   grid-area: con-status-container;
-  border-right: solid #4E5458 0.2px;
+  // border-right: solid #4E5458 0.2px;
 }
 
 .fault-staus-container {
   grid-area: fault-staus-container;
-  border-right: solid #4E5458 0.2px;
+  // border-right: solid #4E5458 0.2px;
 }
 
 .operation-status-container {
@@ -712,9 +717,10 @@
 }
 
 .status-label {
-  justify-self: center;
+  justify-self: start;
   grid-area: status-label;
   padding-top: 10px;
+  padding-left: 2rem;
 }
 
 .states {
@@ -1021,3 +1027,25 @@
 //   background-color: transparent !important;
 //   color: #c2c4c7;
 // }
+.forText{
+font-family: Work Sans;
+font-size: 16px;
+font-weight: 400;
+line-height: 19px;
+letter-spacing: 0px;
+text-align: left;
+
+}
+.contentSdeBySde{
+  display: flex;
+flex-direction: row;
+align-items: center;
+height: 120px;
+}
+.dataHide{
+overflow: hidden;
+white-space: nowrap;
+text-overflow: ellipsis;
+width: 65%;
+font-size: 24px;
+}

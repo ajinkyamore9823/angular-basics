@@ -1,27 +1,26 @@
 <listing-content-area [listOptions]="listOptions" pageTitle="Device Groups" breadcrumb="Device Groups > Group Details">
   <tabs-content-area [mainContentOptions]="mainContentOptions">
-    <div class="py-3">
+    <div class="py-2">
       <div *ngIf="activeSlide === 'Group Details'">
-        <div class="device-groups-tabs-container"
-          *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null">
+        <div class="device-groups-tabs-container" *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null">
           <div class="device-group-upper-card">
             <div class="device-name-desc">
-              <div class="dg-name" style="padding-top: 3rem;">
+              <div class="dg-name" style="padding-top: 1rem;">
                 <div class="dg-label">
                   <p class="upper-card-label" style="color: #DADDE0;">Device Group Name:</p>
                 </div>
-                <div class="dg-name-value">
-                  <strong class="upper-status-values" style="font-size: 30px;">
+                <div class="dg-name-value dataHide">
+                  <strong class="upper-status-values" style="font-size: 30px;"  title=" {{selectedDeviceGroup.groupName}}">
                     {{selectedDeviceGroup.groupName}}
                   </strong>
                 </div>
               </div>
-              <div class="dg-desc" style="padding-top: 3rem;">
+              <div class="dg-desc" style="padding-top: 1rem;">
                 <div class="dg-desc-label">
                   <p class="upper-card-label" style="color: #DADDE0;">Device Groups Description:</p>
                 </div>
                 <div class="dg-desc-label-value">
-                  <p class="upper-card-label">{{selectedDeviceGroup.description}}</p>
+                  <p class="upper-card-label" title=" {{selectedDeviceGroup.description}}">{{selectedDeviceGroup.description}}</p>
                 </div>
               </div>
             </div>
@@ -38,7 +37,7 @@
                   </div>
                 </div>
               </div>
-              <div class="dg-device-type">
+              <div class="dg-device-type" style="padding-right: 1rem">
                 <div class="dg-device-type-icon"><img style="height: 40px;width: 40px; padding-right: 15px;"
                     src="assets/img/device-management-logo.svg"></div>
                 <div class="dg-device-type-details">
@@ -50,175 +49,122 @@
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="dg-graph-details">
               <div class="dg-total-devices">
                 <div class="total-devices-label">
-                  <p class="upper-card-label" style="color: #dadde0;">Total Devices</p>
+                  <p class="upper-card-label" style="color: #dadde0;">Total Devices:</p>
                 </div>
                 <div class="total-devices-count"><strong
                     class="upper-status-values">{{selectedDeviceGroup.totalDeviceCount}}</strong></div>
               </div>
-              <div class="con-status-container">
+            </div>
+            <div class="dg-graph-details">
+              <div class="">
                 <div class="graph">
-                  <div class="status-label">
-                    <p class="upper-card-label" style="color: #DADDE0;">Connection Status</p>
+                  <div class="status-label ">
+                    <p class="upper-card-label forText" style="color: #DADDE0;">Connection Status</p>
                   </div>
-                  <div class="states">
-                    <div class="positive">
-                      <div class="icon">
-                        <p class="circle"></p>
-                      </div>
-                      <div class="pvalue">
-                        <p class="upper-card-label">{{graphSummary.connected}}</p>
-                      </div>
-                    </div>
-                    <div class="negative">
-                      <div class="nicon">
-                        <p class="circle" style="background-color: #555"></p>
-                      </div>
-                      <div class="nvalue">
-                        <p class="upper-card-label" style="color: #555;">{{graphSummary.notConnected}}</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="chart-data">
-                    <div class="graph-canvas">
+                  <div class="chart-data contentSdeBySde">
+                    <div class="graph-canvas ">
                       <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme1" [results]="connectedDeviceData"
-                        [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition"
-                        [labels]="showLabels" [doughnut]="isDoughnut" (select)="onSelect($event)"
-                        (activate)="onActivate($event)" (deactivate)="onDeactivate($event)">
+                        [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition" [labels]="showLabels"
+                        [doughnut]="isDoughnut" (select)="onSelect($event)" (activate)="onActivate($event)"
+                        (deactivate)="onDeactivate($event)">
                       </ngx-charts-pie-chart>
                     </div>
-                  </div>
-                  <div class="legends">
-                    <div class="positve-legend">
-                      <div class="p-l-icon">
-                        <p class="circle"></p>
+                    <div class="legends " >
+                      <div class="positve-legend">
+                        <div class="p-l-icon">
+                          <p class="circle"></p>
+                        </div>
+                        <div class="p-l-value">
+                          <p class="upper-card-label ">Connected</p>
+                        </div>
                       </div>
-                      <div class="p-l-value">
-                        <p class="upper-card-label">Connected</p>
+                      <div class="negative-legend">
+                        <div class="n-l-icon">
+                          <p class="circle" style="background-color: #555"></p>
+                        </div>
+                        <div class="n-l-value">
+                          <p class="upper-card-label" style="color:#555">Not Connected</p>
+                        </div>
                       </div>
                     </div>
-                    <div class="negative-legend">
-                      <div class="n-l-icon">
-                        <p class="circle" style="background-color: #555"></p>
-                      </div>
-                      <div class="n-l-value">
-                        <p class="upper-card-label" style="color:#555">Not Connected</p>
-                      </div>
-                    </div>
                   </div>
+                 
                 </div>
               </div>
-              <div class="fault-staus-container">
+              <div class="">
                 <div class="graph">
                   <div class="status-label">
-                    <p class="upper-card-label" style="color: #DADDE0;">Fault Devices Count</p>
+                    <p class="upper-card-label forText" style="color: #DADDE0;">Fault Status</p>
                   </div>
-                  <div class="states">
-                    <div class="positive">
-                      <div class="icon">
-                        <p class="circle"></p>
-                      </div>
-                      <div class="pvalue">
-                        <p class="upper-card-label">{{graphSummary.notFaulty}}</p>
-                      </div>
-                    </div>
-                    <div class="negative">
-                      <div class="nicon">
-                        <p class="circle" style="background-color: #F77C00"></p>
-                      </div>
-                      <div class="nvalue">
-                        <p class="upper-card-label" style="color: #F77C00;">{{graphSummary.faulty}}</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="chart-data">
+                  <div class="chart-data contentSdeBySde">
                     <div class="graph-canvas">
                       <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme2" [results]="faultyDeviceData"
-                        [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition"
-                        [labels]="showLabels" [doughnut]="isDoughnut" (select)="onSelect($event)"
-                        (activate)="onActivate($event)" (deactivate)="onDeactivate($event)">
+                        [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition" [labels]="showLabels"
+                        [doughnut]="isDoughnut" (select)="onSelect($event)" (activate)="onActivate($event)"
+                        (deactivate)="onDeactivate($event)">
                       </ngx-charts-pie-chart>
                     </div>
-                  </div>
-                  <div class="legends">
-                    <div class="positve-legend">
-                      <div class="p-l-icon">
-                        <p class="circle"></p>
+                    <div class="legends">
+                      <div class="positve-legend">
+                        <div class="p-l-icon">
+                          <p class="circle"></p>
+                        </div>
+                        <div class="p-l-value">
+                          <p class="upper-card-label">Not Faulty</p>
+                        </div>
                       </div>
-                      <div class="p-l-value">
-                        <p class="upper-card-label">Not Faulty</p>
+                      <div class="negative-legend">
+                        <div class="n-l-icon">
+                          <p class="circle" style="background-color: #F77C00"></p>
+                        </div>
+                        <div class="n-l-value">
+                          <p class="upper-card-label" style="color: #F77C00;">Fault</p>
+                        </div>
                       </div>
                     </div>
-                    <div class="negative-legend">
-                      <div class="n-l-icon">
-                        <p class="circle" style="background-color: #F77C00"></p>
-                      </div>
-                      <div class="n-l-value">
-                        <p class="upper-card-label" style="color: #F77C00;">Fault</p>
-                      </div>
-                    </div>
-                  </div>
+                  </div>                 
                 </div>
-
               </div>
-              <div class="operation-status-container">
+              <div class="">
                 <div class="graph">
                   <div class="status-label">
-                    <p class="upper-card-label" style="color: #DADDE0;">Operational Devices Count</p>
+                    <p class="upper-card-label forText" style="color: #DADDE0;">Operational Status</p>
                   </div>
-                  <div class="states">
-                    <div class="positive">
-                      <div class="icon">
-                        <p class="circle"></p>
-                      </div>
-                      <div class="pvalue">
-                        <p class="upper-card-label">{{graphSummary.operational}}</p>
-                      </div>
-                    </div>
-                    <div class="negative">
-                      <div class="nicon">
-                        <p class="circle" style="background-color: #DF1E16"></p>
-                      </div>
-                      <div class="nvalue">
-                        <p class="upper-card-label" style="color: #DF1E16;">{{graphSummary.notOperational}}</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="chart-data">
+                  <div class="chart-data contentSdeBySde">
                     <div class="graph-canvas">
                       <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme3" [results]="operationalDeviceData"
-                        [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition"
-                        [labels]="showLabels" [doughnut]="isDoughnut" (select)="onSelect($event)"
-                        (activate)="onActivate($event)" (deactivate)="onDeactivate($event)">
+                        [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition" [labels]="showLabels"
+                        [doughnut]="isDoughnut" (select)="onSelect($event)" (activate)="onActivate($event)"
+                        (deactivate)="onDeactivate($event)">
                       </ngx-charts-pie-chart>
                     </div>
-                  </div>
-                  <div class="legends">
-                    <div class="positve-legend">
-                      <div class="p-l-icon">
-                        <p class="circle"></p>
+                    <div class="legends">
+                      <div class="positve-legend">
+                        <div class="p-l-icon">
+                          <p class="circle"></p>
+                        </div>
+                        <div class="p-l-value">
+                          <p class="upper-card-label">Operational</p>
+                        </div>
                       </div>
-                      <div class="p-l-value">
-                        <p class="upper-card-label">Operational</p>
+                      <div class="negative-legend">
+                        <div class="n-l-icon">
+                          <p class="circle" style="background-color: #DF1E16"></p>
+                        </div>
+                        <div class="n-l-value">
+                          <p class="upper-card-label" style="color: #DF1E16;">Not In Operation</p>
+                        </div>
                       </div>
                     </div>
-                    <div class="negative-legend">
-                      <div class="n-l-icon">
-                        <p class="circle" style="background-color: #DF1E16"></p>
-                      </div>
-                      <div class="n-l-value">
-                        <p class="upper-card-label" style="color: #DF1E16;">Not In Operation</p>
-                      </div>
-                    </div>
                   </div>
+               
                 </div>
               </div>
             </div>
+            
           </div>
-
           <div class="device-group-lower-card">
             <div class="search-bar-container px-2 p-3">
               <div class="search-filter" style="padding-left: 0px;">
@@ -237,8 +183,8 @@
                     <mat-menu #filterMenu="matMenu" xPosition="before">
                       <button (click)="$event.stopPropagation();filterToggle(filter.connected,'connected')"
                         (keydown)="$event.stopPropagation()" style="text-align:start" class="menu-btn" mat-menu-item>
-                        <mat-checkbox (change)="filterChanged(filter.connected,'connected')"
-                          [checked]="filter.connected" [(ngModel)]="filter.connected" class="example-margin">
+                        <mat-checkbox (change)="filterChanged(filter.connected,'connected')" [checked]="filter.connected"
+                          [(ngModel)]="filter.connected" class="example-margin">
                           Connected</mat-checkbox>
                       </button>
                       <button (click)="$event.stopPropagation();filterToggle(filter.notConnected,'notConnected')"
@@ -275,11 +221,10 @@
                       </button>
                     </mat-menu>
                   </div>
-
                 </div>
               </div>
-              <div class="globe-icon"><img style="height: 40px;width: 40px;"
-                  src="../../../assets/img/icon/nav-globe.svg"></div>
+              <div class="globe-icon"><img style="height: 40px;width: 40px;" src="../../../assets/img/icon/nav-globe.svg">
+              </div>
               <div class="gap"></div>
             </div>
             <div class="row-sb">
@@ -287,11 +232,10 @@
                 <div class="list-container mt-2">
                   <div style="cursor: pointer;" (click)="zoomCamera(item)"
                     *ngFor="let item of filteredContents[CURR_PAGE - 1]">
-
                     <div
                       [ngClass]="selectedItem === item ? 'active-monitor-card' : item.connectionState === 'Disconnected'? 'disconnected-monitor-card':'monitor-card'"
                       style="
-                                border-radius: 8px;" class="card bg-primary text-white h-100 m-2">
+      border-radius: 8px;" class="card bg-primary text-white h-100 m-2">
                       <div class="card-header"
                         style=" font-family: 'Roboto'; font-size: 14px; letter-spacing: 0;padding: 5px;">
                         <div id="content">
@@ -304,15 +248,14 @@
                           </div>
                           <div id="right" style="text-align: end;">
                             <div style="z-index: 100;" (click)="redirectToMonitor(item)"><img
-                                style="height: 25px;width: 25px;cursor:pointer"
-                                src="../../../assets/img/icon/logout.svg" #tooltip="matTooltip"
-                                matTooltip="Redirect to Device Monitoring" matTooltipPosition="right"
+                                style="height: 25px;width: 25px;cursor:pointer" src="../../../assets/img/icon/logout.svg"
+                                #tooltip="matTooltip" matTooltip="Redirect to Device Monitoring" matTooltipPosition="right"
                                 matTooltipHideDelay="200"></div>
                           </div>
                         </div>
                       </div>
                       <div style="padding: 5px !important;" class="card-header"
-                        [ngClass]="item.operationalStatus === 'In Operation' && (item.faultStatus === 'No Fault' ||item.faultStatus === 'None')  ? 'status1' : item.operationalStatus === 'Not in Operation' && (item.faultStatus === 'No Fault' || item.faultStatus === 'None') ? 'status2-lower' : (item.operationalStatus === 'In Operation' || item.operationalStatus === 'Not in Operation') && item.faultStatus === 'Degraded' ? 'status3-lower' :   (item.operationalStatus === 'Not in Operation' || item.operationalStatus === 'In Operation') && item.faultStatus === 'Out of Service' ? 'status4' : ''">
+                        [ngClass]="item.operationalStatus === 'In Operation' && (item.faultStatus === 'No Fault' ||item.faultStatus === 'None') ? 'status1' : item.operationalStatus === 'Not in Operation' && (item.faultStatus === 'No Fault' || item.faultStatus === 'None') ? 'status2-lower' : (item.operationalStatus === 'In Operation' || item.operationalStatus === 'Not in Operation') && item.faultStatus === 'Degraded' ? 'status3-lower' : (item.operationalStatus === 'Not in Operation' || item.operationalStatus === 'In Operation') && item.faultStatus === 'Out of Service' ? 'status4' : ''">
                         <div id="content">
                           <div id="left" style="padding-left: 1em;">
                             <div
@@ -323,9 +266,7 @@
                               truncate:[12]}}
                             </div>
                           </div>
-
-                          <div id="right"
-                            style="display: flex;align-items: end;justify-content: end;padding-right: 3px;">
+                          <div id="right" style="display: flex;align-items: end;justify-content: end;padding-right: 3px;">
                             <div><img style="height: 25px;width: 25px;" src="../../../assets/img/icon/clock.svg"
                                 #tooltip="matTooltip" matTooltip="{{item.updatedAt | date:'fullTime'}}"
                                 matTooltipPosition="right" matTooltipHideDelay="200"></div>
@@ -335,43 +276,43 @@
                     </div>
                   </div>
                   <!-- <div class="device-details-continer"
-                    [ngClass]="{'selected-device': device.deviceId == selectedDevice.deviceId}"
-                    *ngFor="let device of filteredContents[CURR_PAGE - 1]" (click)="zoomCamera(device)">
-                    <div class="status-container">
-                      <div class="active-status" [style.background-color]="getStatusColor(device)"
-                        tooltip="Connection Sate"></div>
-                      <div class="faulty" tooltip="Fault Status"></div>
-                      <div class="operational" tooltip="Operational Status"></div>
-                    </div>
-                    <div class="device-details">
-                      <div class="device-id-details">
-                        <div class="device-id-label">
-                          <p class="upper-card-label">Device ID:</p>
-                        </div>
-                        <div class="device-id-value">
-                          <p class="upper-card-label">{{device.deviceId}}</p>
-                        </div>
-                      </div>
-                      <div class="serial-number-details">
-                        <div class="serial-number-label">
-                          <p class="upper-card-label">Serial No:</p>
-                        </div>
-                        <div class="serial-number-value">
-                          <p class="upper-card-label">{{device.serialNo}}</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="icons-container">
-                      <div class="explore-device" style="z-index: 100;" (click)="redirectToMonitor(device)"><img
-                          style="height: 25px;width: 25px;cursor:pointer" src="../../../assets/img/icon/logout.svg"
-                          #tooltip="matTooltip" matTooltip="Monitor Device" matTooltipPosition="right"
-                          matTooltipHideDelay="200"></div>
-                      <div class="view-timestamp"><img style="height: 25px;width: 25px;"
-                          src="../../../assets/img/icon/clock.svg" #tooltip="matTooltip"
-                          matTooltip="{{device.updatedAt | date:'fullTime'}}" matTooltipPosition="right"
-                          matTooltipHideDelay="200"></div>
-                    </div>
-                  </div> -->
+      [ngClass]="{'selected-device': device.deviceId == selectedDevice.deviceId}"
+      *ngFor="let device of filteredContents[CURR_PAGE - 1]" (click)="zoomCamera(device)">
+      <div class="status-container">
+      <div class="active-status" [style.background-color]="getStatusColor(device)"
+      tooltip="Connection Sate"></div>
+      <div class="faulty" tooltip="Fault Status"></div>
+      <div class="operational" tooltip="Operational Status"></div>
+      </div>
+      <div class="device-details">
+      <div class="device-id-details">
+      <div class="device-id-label">
+      <p class="upper-card-label">Device ID:</p>
+      </div>
+      <div class="device-id-value">
+      <p class="upper-card-label">{{device.deviceId}}</p>
+      </div>
+      </div>
+      <div class="serial-number-details">
+      <div class="serial-number-label">
+      <p class="upper-card-label">Serial No:</p>
+      </div>
+      <div class="serial-number-value">
+      <p class="upper-card-label">{{device.serialNo}}</p>
+      </div>
+      </div>
+      </div>
+      <div class="icons-container">
+      <div class="explore-device" style="z-index: 100;" (click)="redirectToMonitor(device)"><img
+      style="height: 25px;width: 25px;cursor:pointer" src="../../../assets/img/icon/logout.svg"
+      #tooltip="matTooltip" matTooltip="Monitor Device" matTooltipPosition="right"
+      matTooltipHideDelay="200"></div>
+      <div class="view-timestamp"><img style="height: 25px;width: 25px;"
+      src="../../../assets/img/icon/clock.svg" #tooltip="matTooltip"
+      matTooltip="{{device.updatedAt | date:'fullTime'}}" matTooltipPosition="right"
+      matTooltipHideDelay="200"></div>
+      </div>
+      </div> -->
                 </div>
                 <nav class="mx-auto d-flex">
                   <pagination [currentPage]="CURR_PAGE" [pageCount]="PAGES" [visiblePages]="PER_PAGE"
@@ -388,43 +329,42 @@
           </div>
         </div>
       </div>
-
       <div *ngIf="activeSlide == 'Group Commands'">
         <div class="device-groups-tabs-container">
           <div class="device-group-upper-card">
             <div class="device-name-desc">
-              <div class="dg-name" style="padding-top: 3rem;">
+              <div class="dg-name" style="padding-top: 1rem;">
                 <div class="dg-label">
                   <p class="upper-card-label" style="color: #DADDE0;">Device Groups:</p>
                 </div>
-                <div class="dg-name-value">
-                  <strong class="upper-status-values" style="font-size: 30px;">{{selectedDeviceGroup.groupName |
+                <div class="dg-name-value dataHide">
+                  <strong class="upper-status-values" style="font-size: 30px;"  title=" {{selectedDeviceGroup.groupName}}" >{{selectedDeviceGroup.groupName |
                     uppercase}}</strong>
                 </div>
               </div>
-              <div class="dg-desc" style="padding-top: 3rem;">
+              <div class="dg-desc" style="padding-top: 1rem;">
                 <div class="dg-desc-label">
                   <p class="upper-card-label" style="color: #DADDE0;">Device Groups Description:</p>
                 </div>
-                <div class="dg-desc-label-value">
-                  <p class="upper-card-label">{{selectedDeviceGroup.description}}</p>
+                <div class="dg-desc-label-value" >
+                  <p class="upper-card-label" title=" {{selectedDeviceGroup.description}}">{{selectedDeviceGroup.description}}</p>
                 </div>
               </div>
             </div>
             <div class="cust-device-type">
-              <div class="dg-customer">
+              <div class="dg-customer" style="padding-right: 1rem;">
                 <div class="dg-cust-icon"><img style="height: 40px;width: 40px; padding-right: 15px;"
                     src="assets/img/tenant-icon.svg"></div>
                 <div class="dg-cust-details">
                   <div class="cust-label">
                     <p class="upper-card-label">Customer:</p>
                   </div>
-                  <div class="cust-value">
+                  <div class="cust-value" >
                     <p class="upper-card-label label-F16">{{selectedDeviceGroup.customerName}}</p>
                   </div>
                 </div>
               </div>
-              <div class="dg-device-type">
+              <div class="dg-device-type" style="padding-right: 1rem;">
                 <div class="dg-device-type-icon"><img style="height: 40px;width: 40px; padding-right: 15px;"
                     src="assets/img/device-management-logo.svg"></div>
                 <div class="dg-device-type-details">
@@ -436,169 +376,118 @@
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="dg-graph-details">
               <div class="dg-total-devices">
                 <div class="total-devices-label">
-                  <p class="upper-card-label">Total Devices</p>
+                  <p class="upper-card-label">Total Devices:</p>
                 </div>
                 <div class="total-devices-count"><strong
                     class="upper-status-values">{{selectedDeviceGroup.totalDeviceCount}}</strong></div>
               </div>
+            </div>
+            <div class="dg-graph-details">
               <div class="con-status-container">
                 <div class="graph">
                   <div class="status-label">
-                    <p class="upper-card-label">Connection Status</p>
+                    <p class="upper-card-label forText">Connection Status</p>
                   </div>
-                  <div class="states">
-                    <div class="positive">
-                      <div class="icon">
-                        <p class="circle"></p>
-                      </div>
-                      <div class="pvalue">
-                        <p class="upper-card-label">{{graphSummary.connected}}</p>
-                      </div>
-                    </div>
-                    <div class="negative">
-                      <div class="nicon">
-                        <p class="circle" style="background-color: #555"></p>
-                      </div>
-                      <div class="nvalue">
-                        <p class="upper-card-label" style="color: #555;">{{graphSummary.notConnected}}</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="chart-data">
+                  <div class="chart-data contentSdeBySde">
                     <div class="graph-canvas">
                       <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme1" [results]="connectedDeviceData"
-                        [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition"
-                        [labels]="showLabels" [doughnut]="isDoughnut" (select)="onSelect($event)"
-                        (activate)="onActivate($event)" (deactivate)="onDeactivate($event)">
+                        [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition" [labels]="showLabels"
+                        [doughnut]="isDoughnut" (select)="onSelect($event)" (activate)="onActivate($event)"
+                        (deactivate)="onDeactivate($event)">
                       </ngx-charts-pie-chart>
                     </div>
-                  </div>
-                  <div class="legends">
-                    <div class="positve-legend">
-                      <div class="p-l-icon">
-                        <p class="circle"></p>
+                    <div class="legends">
+                      <div class="positve-legend">
+                        <div class="p-l-icon">
+                          <p class="circle"></p>
+                        </div>
+                        <div class="p-l-value">
+                          <p class="upper-card-label">Connected</p>
+                        </div>
                       </div>
-                      <div class="p-l-value">
-                        <p class="upper-card-label">Connected</p>
+                      <div class="negative-legend">
+                        <div class="n-l-icon">
+                          <p class="circle" style="background-color: #555"></p>
+                        </div>
+                        <div class="n-l-value">
+                          <p class="upper-card-label" style="color: #555;">Not Connected</p>
+                        </div>
                       </div>
                     </div>
-                    <div class="negative-legend">
-                      <div class="n-l-icon">
-                        <p class="circle" style="background-color: #555"></p>
-                      </div>
-                      <div class="n-l-value">
-                        <p class="upper-card-label" style="color: #555;">Not Connected</p>
-                      </div>
-                    </div>
                   </div>
+                 
                 </div>
               </div>
               <div class="fault-staus-container">
                 <div class="graph">
                   <div class="status-label">
-                    <p class="upper-card-label">Fault Devices Count</p>
+                    <p class="upper-card-label forText">Fault Status</p>
                   </div>
-                  <div class="states">
-                    <div class="positive">
-                      <div class="icon">
-                        <p class="circle"></p>
-                      </div>
-                      <div class="pvalue">
-                        <p class="upper-card-label">{{graphSummary.notFaulty}}</p>
-                      </div>
-                    </div>
-                    <div class="negative">
-                      <div class="nicon">
-                        <p class="circle" style="background-color: #F77C00"></p>
-                      </div>
-                      <div class="nvalue">
-                        <p class="upper-card-label" style="color: #F77C00;">{{graphSummary.faulty}}</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="chart-data">
+                  <div class="chart-data contentSdeBySde">
                     <div class="graph-canvas">
                       <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme2" [results]="faultyDeviceData"
-                        [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition"
-                        [labels]="showLabels" [doughnut]="isDoughnut" (select)="onSelect($event)"
-                        (activate)="onActivate($event)" (deactivate)="onDeactivate($event)">
+                        [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition" [labels]="showLabels"
+                        [doughnut]="isDoughnut" (select)="onSelect($event)" (activate)="onActivate($event)"
+                        (deactivate)="onDeactivate($event)">
                       </ngx-charts-pie-chart>
                     </div>
-                  </div>
-                  <div class="legends">
-                    <div class="positve-legend">
-                      <div class="p-l-icon">
-                        <p class="circle"></p>
+                    <div class="legends">
+                      <div class="positve-legend">
+                        <div class="p-l-icon">
+                          <p class="circle"></p>
+                        </div>
+                        <div class="p-l-value">
+                          <p class="upper-card-label">Not Fault</p>
+                        </div>
                       </div>
-                      <div class="p-l-value">
-                        <p class="upper-card-label">Not Fault</p>
+                      <div class="negative-legend">
+                        <div class="n-l-icon">
+                          <p class="circle" style="background-color: #F77C00"></p>
+                        </div>
+                        <div class="n-l-value">
+                          <p class="upper-card-label" style="color: #F77C00;">Fault</p>
+                        </div>
                       </div>
                     </div>
-                    <div class="negative-legend">
-                      <div class="n-l-icon">
-                        <p class="circle" style="background-color: #F77C00"></p>
-                      </div>
-                      <div class="n-l-value">
-                        <p class="upper-card-label" style="color: #F77C00;">Fault</p>
-                      </div>
-                    </div>
                   </div>
+                  
                 </div>
               </div>
               <div class="operation-status-container">
                 <div class="graph">
                   <div class="status-label">
-                    <p class="upper-card-label">Operational Devices Count</p>
+                    <p class="upper-card-label forText">Operational Status</p>
                   </div>
-                  <div class="states">
-                    <div class="positive">
-                      <div class="icon">
-                        <p class="circle"></p>
-                      </div>
-                      <div class="pvalue">
-                        <p class="upper-card-label">{{graphSummary.operational}}</p>
-                      </div>
-                    </div>
-                    <div class="negative">
-                      <div class="nicon">
-                        <p class="circle" style="background-color: #DF1E16"></p>
-                      </div>
-                      <div class="nvalue">
-                        <p class="upper-card-label" style="color: #DF1E16;">{{graphSummary.notOperational}}</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="chart-data">
+                  <div class="chart-data contentSdeBySde">
                     <div class="graph-canvas">
                       <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme3" [results]="operationalDeviceData"
-                        [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition"
-                        [labels]="showLabels" [doughnut]="isDoughnut" (select)="onSelect($event)"
-                        (activate)="onActivate($event)" (deactivate)="onDeactivate($event)">
+                        [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition" [labels]="showLabels"
+                        [doughnut]="isDoughnut" (select)="onSelect($event)" (activate)="onActivate($event)"
+                        (deactivate)="onDeactivate($event)">
                       </ngx-charts-pie-chart>
                     </div>
-                  </div>
-                  <div class="legends">
-                    <div class="positve-legend">
-                      <div class="p-l-icon">
-                        <p class="circle"></p>
+                    <div class="legends">
+                      <div class="positve-legend">
+                        <div class="p-l-icon">
+                          <p class="circle"></p>
+                        </div>
+                        <div class="p-l-value">
+                          <p class="upper-card-label">Operational</p>
+                        </div>
                       </div>
-                      <div class="p-l-value">
-                        <p class="upper-card-label">Operational</p>
+                      <div class="negative-legend">
+                        <div class="n-l-icon">
+                          <p class="circle" style="background-color: #DF1E16"></p>
+                        </div>
+                        <div class="n-l-value">
+                          <p class="upper-card-label" style="color: #DF1E16;">Not In Operation</p>
+                        </div>
                       </div>
                     </div>
-                    <div class="negative-legend">
-                      <div class="n-l-icon">
-                        <p class="circle" style="background-color: #DF1E16"></p>
-                      </div>
-                      <div class="n-l-value">
-                        <p class="upper-card-label" style="color: #DF1E16;">Not In Operation</p>
-                      </div>
-                    </div>
                   </div>
+                 
                 </div>
               </div>
             </div>
@@ -613,30 +502,28 @@
                 <div class="data-table-container">
                   <div class="data-table">
                     <mat-table [dataSource]="dataSource">
-
                       <!-- Position Column -->
                       <ng-container matColumnDef="command">
                         <mat-header-cell *matHeaderCellDef style="font-size: 18px;"> Command </mat-header-cell>
                         <mat-cell *matCellDef="let element"> {{element.commandName}} </mat-cell>
                       </ng-container>
-
                       <!-- Name Column -->
                       <ng-container matColumnDef="description">
                         <mat-header-cell *matHeaderCellDef style="font-size: 18px;"> Message </mat-header-cell>
                         <mat-cell *matCellDef="let element"> {{element.description}} </mat-cell>
                       </ng-container>
-
                       <!-- Weight Column -->
                       <ng-container matColumnDef="action">
                         <mat-header-cell *matHeaderCellDef style="font-size: 18px;"> Action </mat-header-cell>
-                        <mat-cell *matCellDef="let element" style="cursor:pointer;" (click)="executeCommand(element)">  Execute  {{element.commandName}}                       
+                        <mat-cell *matCellDef="let element" style="cursor:pointer;" (click)="executeCommand(element)">
+                          Execute {{element.commandName}}
                         </mat-cell>
                       </ng-container>
-
                       <ng-container matColumnDef="#">
                         <mat-header-cell *matHeaderCellDef></mat-header-cell>
-                        <mat-cell *matCellDef="let element"> 
-                          <img class="send-icon" (click)="executeCommand(element)" style="margin-left: 10%;" src="assets/img/Send.png" alt="send-icon">                                                  
+                        <mat-cell *matCellDef="let element">
+                          <img class="send-icon" (click)="executeCommand(element)" style="margin-left: 10%;"
+                            src="assets/img/Send.png" alt="send-icon">
                         </mat-cell>
                       </ng-container>
                       <mat-header-row *matHeaderRowDef="displayedColumns"
@@ -652,5 +539,7 @@
         </div>
       </div>
     </div>
+   
   </tabs-content-area>
 </listing-content-area>
+
