@@ -292,9 +292,14 @@ faultSelectionType = 'Any Fault';
     if(this.activeTab === 'Packages'){
     // this.packageSelectedEvent(this.packageDataCount);    
     // this.activeTab = 'Devices';
+    if(this.packageDataCount === null || this.packageDataCount === 0){
+      this.intercom.showToaster('Pacakge Error', `Please select a package to continue`, TOASTER_TYPES.ERROR);
+      return;
+    }
     this.contentOptions.createBtn = 'Create Campaign';
     this.child.selectTab(1); 
     this.forCampBtnValue.changeSftCampBtn();
+    this.checkPageValidation()
     }
     else{
     const dialogRef = this.dialog.open(CreateCampaignPopupComponent, {
