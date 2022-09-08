@@ -1,4 +1,168 @@
 <listing-content-area [listOptions]="listOptions" pageTitle="Device Groups" breadcrumb="Device Groups > Group Details">
+  <div style="
+  display: flex;
+  justify-content: flex-end;
+  padding-bottom: 1em;
+"><app-button 
+        [ngStyle]="" style="margin-right: 10px;"
+        (click)="onCreateClicked()">
+        NEW GROUP</app-button>
+      <app-button *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null" (click)="onEditClicked()">EDIT GROUP
+      </app-button>
+  </div>
+  <div class="py-2" *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null" style="
+  background: #202C33;
+  border-radius: 8px;
+  padding: 10px;
+">
+    <div class="row" style="border-bottom: .2px solid #4e5458">
+      <div class="col-md-4" style="border-right: 1px solid #4E5458;">
+        <p class="m-0"><label for="inputPassword5" class="form-label upper-card-labels">Device Group Name:</label></p>
+        <p class="upper-card-text">{{selectedDeviceGroup.groupName}}</p>
+      </div>
+      <div class="col-xs-12 col-md-6">
+        <p class="m-0"><label for="inputPassword5" class="form-label upper-card-labels">Device Group Description::</label></p>
+        <p class="upper-card-text2">{{selectedDeviceGroup.description}}</p>
+      </div>
+    </div>
+    <div class="row" style="border-bottom: 1px solid #4E5458;">
+      <div class="col-md-4" style="border-right: 1px solid #4E5458;">
+        <p class="m-0 pt-1"><label for="inputPassword5" class="form-label upper-card-labels">Customer:</label></p>
+        <p class="upper-card-text2">{{selectedDeviceGroup.customerName}}</p>
+      </div>
+      <div class="col-md-4" style="border-right: 1px solid #4E5458;">
+        <p class="m-0 pt-1"><label for="inputPassword5" class="form-label upper-card-labels">Device Type</label></p>
+        <p class="upper-card-text2">{{selectedDeviceGroup.deviceTypeName}}</p>
+      </div>
+      <div class="col-xs-12 col-md-4">
+        <p class="m-0 pt-1"><label for="inputPassword5" class="form-label upper-card-labels">Total Devices:</label></p>
+        <p class="upper-card-text2">{{selectedDeviceGroup.totalDeviceCount}}</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-4">
+        <label for="inputPassword5" class="form-label upper-card-text2 pt-1">Connection Status</label>
+        <div class="row">
+          <div class="col-xs-12 col-md-5">
+            <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme1" [results]="connectedDeviceData"
+                  [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition" [labels]="showLabels"
+                  [doughnut]="isDoughnut" (select)="onSelect($event)" (activate)="onActivate($event)"
+                  (deactivate)="onDeactivate($event)">
+                </ngx-charts-pie-chart>
+          </div>
+          <div class="col-md-5" style="align-self:center">
+            <div>
+              <div class="gcircle"></div>
+<div class="ctext">
+<p>&nbsp;Connected</p>
+</div>
+            </div>
+            <div>
+              <div class="gcircle" style="background-color: #666666;"></div>
+<div class="ctext">
+<p>&nbsp;Offline</p>
+</div>
+            </div>
+          </div>
+        </div>
+        <!-- <div class="">            
+            <div style="display: flex;">
+              <div class="graph-canvas " style="width: 100px;">
+                <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme1" [results]="connectedDeviceData"
+                  [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition" [labels]="showLabels"
+                  [doughnut]="isDoughnut" (select)="onSelect($event)" (activate)="onActivate($event)"
+                  (deactivate)="onDeactivate($event)">
+                </ngx-charts-pie-chart>
+              </div>
+              <div class="legends" >
+                <div class="positve-legend">
+                  <div class="p-l-icon">
+                    <p class="circle" style="background-color: #555"></p>
+                  </div>
+                  <div class="p-l-value">
+                    <p class="upper-card-label" style="color:#555">Connected</p>
+                  </div>
+                </div>
+                <div class="negative-legend">
+                  <div class="n-l-icon">
+                    <p class="circle" style="background-color: #555"></p>
+                  </div>
+                  <div class="n-l-value">
+                    <p class="upper-card-label" style="color:#555">Not Connected</p>
+                  </div>
+                </div>
+                <div class="negative-legend">
+                  <div class="n-l-icon">
+                    <p class="circle" style="background-color: #555"></p>
+                  </div>
+                  <div class="n-l-value">
+                    <p class="upper-card-label" style="color:#555">Not Connected</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+        </div> -->
+      </div>
+      <div class="col-md-4">
+        <label for="inputPassword5" class="form-label upper-card-text2 pt-1">Operational Status</label>
+        <div class="row">
+          <div class="col-xs-12 col-md-5">
+            <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme2" [results]="faultyDeviceData"
+                        [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition" [labels]="showLabels"
+                        [doughnut]="isDoughnut" (select)="onSelect($event)" (activate)="onActivate($event)"
+                        (deactivate)="onDeactivate($event)">
+                      </ngx-charts-pie-chart>
+          </div>
+          <div class="col-md-5" style="align-self:center">
+            <div>
+              <div class="gcircle"></div>
+<div class="ctext">
+<p>&nbsp;None</p>
+</div>
+            </div>
+            <div>
+              <div class="gcircle" style="background-color: #F77C00;"></div>
+<div class="ctext">
+<p>&nbsp;Out of Service</p>
+</div>
+            </div>
+            <div>
+              <div class="gcircle" style="background-color: #DF1E16;"></div>
+<div class="ctext">
+<p>&nbsp;Degraded</p>
+</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-4">
+        <label for="inputPassword5" class="form-label upper-card-text2 pt-1">Fault Status</label>
+        <div class="row">
+          <div class="col-xs-12 col-md-5" style="padding-left: 0px;">
+            <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme3" [results]="operationalDeviceData"
+                        [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition" [labels]="showLabels"
+                        [doughnut]="isDoughnut" (select)="onSelect($event)" (activate)="onActivate($event)"
+                        (deactivate)="onDeactivate($event)">
+                      </ngx-charts-pie-chart>
+          </div>
+          <div class="col-md-5" style="align-self:center">
+            <div>
+              <div class="gcircle"></div>
+<div class="ctext">
+<p>&nbsp;In Operation</p>
+</div>
+            </div>
+            <div>
+              <div class="gcircle" style="background-color: #DF1E16;"></div>
+<div class="ctext">
+<p>&nbsp;Not In Opertion</p>
+</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
   <tabs-content-area [mainContentOptions]="mainContentOptions">
     <div class="py-2">
       <div *ngIf="activeSlide === 'Group Details'">
@@ -497,7 +661,7 @@
                 (afterSearch)="updateCommandList($event)" style="display: inline-block;width: 100%;"></searchbar>
             </div>
             <div class="device-commands-container">
-              <div class="list-container">
+              <div class="list-container" style="min-height: 200px;">
                 <div class="data-table-container">
                   <div class="data-table">
                     <mat-table [dataSource]="dataSource">

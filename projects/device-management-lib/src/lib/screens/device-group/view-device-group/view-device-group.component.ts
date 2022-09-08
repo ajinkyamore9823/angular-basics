@@ -36,7 +36,7 @@ export class ViewDeviceGroupComponent implements OnInit {
     Object.assign(this, {
       ...this.single
     });
-    this.view = [200, 200];
+    this.view = [120, 120];
     this.activeSlide = this.tabs[0];
 
   }
@@ -52,12 +52,10 @@ export class ViewDeviceGroupComponent implements OnInit {
   };
 
   mainContentOptions = {
-    createBtn: 'New Group',
-    cancleBtn: 'Edit Group',
     tabs: ['Group Details', 'Group Commands'],
     onCreateClicked: this.onCreateClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
-    afterTabSelected: this.afterTabSelected.bind(this),
+    afterTabSelected: this.afterTabSelected.bind(this)
   };
 
   private deviceTypeListData: Array<DeviceGroupResponseDTO> | any;
