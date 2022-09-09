@@ -75,7 +75,7 @@
                    border: 1px solid #6D6E70; padding: 0.5em 1em;border-radius: 8px;">
             <div>
               <span *ngIf="fromDate" style="color: #FFF;font-size: 16px;line-height: 19px;">{{
-                fromDate | date : 'dd MM yyyy, HH:mm:ss zzzz'}}</span>
+                fromDate | date : 'MMM d, y, h:mm:ss a'}}</span>
               <span *ngIf="!fromDate" style="color: #6D6E70;font-size: 16px;line-height: 19px;">Add Effective
                 Date</span>
             </div>
@@ -99,7 +99,7 @@
                    border: 1px solid #6D6E70; padding: 0.5em 1em;border-radius: 8px;">
             <div>
               <span *ngIf="toDate" style="color: #FFF;font-size: 16px;line-height: 19px;">{{
-                toDate | date : 'dd MM yyyy, HH:mm:ss zzzz'}}</span>
+                toDate | date : 'MMM d, y, h:mm:ss a'}}</span>
               <span *ngIf="!toDate" style="color: #6D6E70;font-size: 16px;line-height: 19px;">Add Effective
                 Date</span>
             </div>

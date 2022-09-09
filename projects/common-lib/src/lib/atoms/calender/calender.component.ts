@@ -94,8 +94,9 @@ export class CalenderComponent implements OnInit {
   afterDateSaved() {
     const newTime = this.checkValidTime();
     if (this.selectedDay && this.finalTime) {
-      this.finalDateTime = new Date(this.selectedDay);
-      this.finalDateTime.setUTCHours(newTime[0] - 5, newTime[1] - 30);
+      //this.finalDateTime = new Date(this.selectedDay);
+      this.finalDateTime = moment(this.selectedDay).toDate()
+      this.finalDateTime.setHours(newTime[0], newTime[1]);
       this.afterDateSelected.emit(this.finalDateTime);
     } else {
       this.afterDateSelected.emit({ currentDay: this.currentDay });
