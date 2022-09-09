@@ -106,7 +106,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
 
   configTablesDataSource = [];
 
-  statusTabs = ['Command History', 'Event History', 'Software Update History','Configuration Files Update History','Fault Codes'];
+  statusTabs = ['Command History', 'Event History', 'Software Update History','Configuration Files Update History','Active Fault Codes'];
   activeStatusSlide = '';
 
   commandSelected: boolean = false;
@@ -463,14 +463,14 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
       
     }
     if(item && item.eventname === 'ActiveFaultHistory'){
-      this.activeStatusSlide = 'Fault Codes';
+      this.activeStatusSlide = 'Active Fault Codes';
       this.showDeviceMessage = false;
       this.showDeviceGroupsList = false;
       this.commandSelected = true;  
       this.showDefaultView = false;
       this.currentActiveTabIndex = 4;
       setTimeout(() => {        
-        this.selectedTab("Fault Codes");
+        this.selectedTab("Active Fault Codes");
       }, 200);
     }
     if (item && item.eventname === 'SoftwareUpdateHistory') {

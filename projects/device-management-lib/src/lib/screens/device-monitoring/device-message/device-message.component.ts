@@ -28,7 +28,7 @@ export class DeviceMessageComponent implements OnInit {
   messageTypeOptions = [
     {value: 'applicationlogs', messageType: 'Application Logs'},
     {value: 'configuration', messageType: 'Configuration Logs'},
-    {value: 'c3emetrics', messageType: 'C3E Metrics Logs'},
+    {value: 'c3emetrics', messageType: 'C3E Metrics'},
   ];
   messageType = {value: 'applicationlogs', messageType: 'Application Logs'};
   defaultMessageType = 'Application Logs';
@@ -74,6 +74,7 @@ export class DeviceMessageComponent implements OnInit {
       this.intercom.showToaster('Validation Error', 'Please select to date.', TOASTER_TYPES.ERROR);
       return;
     }
+    this.checkDateRange();
     fd = moment(fd).format('YYYY-MM-DD HH:mm:ss');
     td = moment(td).format('YYYY-MM-DD HH:mm:ss');
     //let selDate = (this.selectedDay?this.selectedDay:this.currentDay).format('YYYY-MM-DD');
@@ -81,12 +82,15 @@ export class DeviceMessageComponent implements OnInit {
        // set values for 'fileDetails' from resp
        this.fileDetails = [...resp];
      });
-    console.log(event);
+    console.log('fromdate',this.fromDate,this.toDate);
   }
 
-  // afterDateSelected(event) {
-  //   console.log(event);
-  // }
+  checkDateRange(){
+    if (Date.parse(this.fromDate) >= Date.parse(this.toDate)) {
+      this.intercom.showToaster('Validation Error', 'Invalid Date Range!\nTo Date cannot be before From Date!', TOASTER_TYPES.ERROR);
+      return;     
+      }
+  }
 
   downloadFile(file) {
     if (file && file.url) {

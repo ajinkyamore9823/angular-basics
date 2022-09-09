@@ -10,7 +10,7 @@ import { MatTableDataSource } from '@angular/material/table';
 })
 export class DeviceActiveFaultsHistComponent implements OnInit {
 
-  displayedColumns: string[] = [ 'reportedOn', 'faultType', 'description', 'reasonCode', 'hardwareId' ];
+  displayedColumns: string[] = [ 'reportedOn','description', 'reasonCode', 'hardwareId' ];
   // ELEMENT_DATA = [
   //   {
   //     'dateTime': '2022-04-13T16:57',

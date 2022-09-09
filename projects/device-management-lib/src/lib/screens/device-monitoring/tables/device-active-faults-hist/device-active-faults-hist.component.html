@@ -8,31 +8,21 @@
         <mat-cell *matCellDef="let element"
           style="color: #DADDE0; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0px; line-height: 19px">
           <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;" title="{{element.reportedOn}}"> <span> {{element.reportedOn | date: 'MMM d, y h:mm:ss'}} </span></div> </mat-cell>
-      </ng-container>
-  
-      <ng-container matColumnDef="faultType">
-        <mat-header-cell *matHeaderCellDef
-          style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px ;  cursor: pointer !important;" (click)="sort(displayedColumns[1])">
-          FAULT TYPE  <img style="cursor: pointer;" (click)="sort(displayedColumns[1])" src="assets/img/sort.svg" /> </mat-header-cell>
-        <mat-cell *matCellDef="let element"
-          style="color: #DADDE0; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0px; line-height: 19px">
-          <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;" title="Active Fault"> <span>Active Fault </span></div></mat-cell>
-      </ng-container>
+      </ng-container>  
   
       <ng-container matColumnDef="description">
         <mat-header-cell *matHeaderCellDef
-          style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px ;  cursor: pointer !important;" (click)="sort(displayedColumns[2])">
-          FAULT DESCRIPTION  &nbsp;  <img style="cursor: pointer;" (click)="sort(displayedColumns[2])" src="assets/img/sort.svg" /></mat-header-cell>
+          style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px ;  cursor: pointer !important;" (click)="sort(displayedColumns[1])">
+          FAULT DESCRIPTION  &nbsp;  <img style="cursor: pointer;" (click)="sort(displayedColumns[1])" src="assets/img/sort.svg" /></mat-header-cell>
         <mat-cell *matCellDef="let element"
         style="color: #DADDE0; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0px; line-height: 19px">
-        <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;" title="{{element.description}}"> <span>{{element.description}}</span></div></mat-cell>
-  
+        <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;" title="{{element.description}}"> <span>{{element.description}}</span></div></mat-cell>  
       </ng-container>
   
       <ng-container matColumnDef="reasonCode">
         <mat-header-cell *matHeaderCellDef
-          style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;  cursor: pointer !important;" (click)="sort(displayedColumns[3])">
-          REASON CODE  &nbsp;  <img style="cursor: pointer;" (click)="sort(displayedColumns[3])" src="assets/img/sort.svg" /> </mat-header-cell>
+          style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;  cursor: pointer !important;" (click)="sort(displayedColumns[2])">
+          REASON CODE  &nbsp;  <img style="cursor: pointer;" (click)="sort(displayedColumns[2])" src="assets/img/sort.svg" /> </mat-header-cell>
         <mat-cell *matCellDef="let element"
           style="color: #DADDE0; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0px; line-height: 19px">
           <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;" title="{{element.reasonCode}}"> <span>{{element.reasonCode}}</span></div></mat-cell>
@@ -40,8 +30,8 @@
   
       <ng-container matColumnDef="hardwareId">
         <mat-header-cell *matHeaderCellDef
-          style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px; cursor: pointer !important;" (click)="sort(displayedColumns[4])">
-          HARDWARE ID  &nbsp; <img src="assets/img/sort.svg" /> </mat-header-cell>
+          style="color: #FFFFFF; font-family: 'Futura Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px; cursor: pointer !important;" (click)="sort(displayedColumns[3])">
+          HARDWARE ID  &nbsp; <img style="cursor: pointer;" (click)="sort(displayedColumns[3])" src="assets/img/sort.svg" /> </mat-header-cell>
         <mat-cell *matCellDef="let element"
           style="color: #DADDE0; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0px; line-height: 19px">
           <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;" title="{{element.hardwareId}}"> <span>{{element.hardwareId}}</span></div> </mat-cell>

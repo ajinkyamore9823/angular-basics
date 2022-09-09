@@ -26,7 +26,7 @@
                     style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 24px; float: left;">
                     {{one.activeFaults.length&& one.activeFaults[0].reasonCode || "None"}}</div>
                 <span *ngIf="one.activeFaults.length>1" class="badge rounded-pill badge-notification bg-light"
-                    style="margin-left: 5px;background-color: #232E37!important;color: #fff;" [ngbPopover]="menu">+{{one.activeFaults.length-1}}</span>
+                    style="margin-left: 5px;background-color: #232E37!important;color: #BBBDC0;" [ngbPopover]="menu">+{{one.activeFaults.length-1}}</span>
             </div>
         </div>
         <ng-template #menu>
@@ -35,7 +35,7 @@
             </div>
         </ng-template>
         <!-- [ngbPopover]="menu"   Add this option for info icon when heirarchy data(extra details for device) are available to show-->
-        <button type="button" class="btn btn-outline-secondary" style="padding:0">
+        <button type="button" class="btn btn-outline-secondary" style="padding:0;color: #BBBDC0;">
             <mat-icon style="margin-right: 5px;margin-top: 5px;" class="white-icon">info_outlined</mat-icon>
         </button>
     </div>

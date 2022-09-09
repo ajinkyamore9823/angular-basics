@@ -35,7 +35,7 @@
     // border-right: 1px solid #4E5458;
     /* dialog */
     
-    filter: drop-shadow(0px 0px 50px rgba(0, 151, 255, 0.5));
+    // filter: drop-shadow(0px 0px 50px rgba(0, 151, 255, 0.5));
     
     /* Inside auto layout */
     
@@ -105,7 +105,7 @@
     padding: 12px 20px;
     gap: 5px;
 
-    width: 331.5px;
+    width: 181px;
     height: 64px;
 
     // border-right: 1px solid #4E5458;
@@ -344,7 +344,9 @@ h5{
 }
 
 .list-item {
-  padding: 1em 2em;
+  // padding: 1em 2em;
+  padding-top: 1%;
+  padding-bottom: 1%;
   border-bottom: 1px solid #636465;
   
   &:hover {
@@ -357,10 +359,10 @@ h5{
 }
 
 .map-container-ota-group {
-  padding: 0px 24px;
+  padding: 0px 14px;
   width: 100%;
   height: calc(60vh - 40px);
-  padding-top: 20px;
+  // padding-top: 20px;
 }
 
 #geoFenceMap {

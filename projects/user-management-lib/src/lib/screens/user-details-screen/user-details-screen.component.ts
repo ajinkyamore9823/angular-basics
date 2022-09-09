@@ -35,7 +35,7 @@ export class UserDetailsScreenComponent implements OnInit {
   mainContentOptions = {
     createBtn: 'New User',
     cancleBtn: 'Edit User',
-    tabs: ['User Details', 'Organization', 'Customer Account'],
+    tabs: ['User Details', 'Customer Account'],
     onCreateClicked: this.onNewUserClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
