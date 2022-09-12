@@ -554,7 +554,7 @@ afterSelectingDeviceType(event) {
     let selectedCustomer = this.intercom.getPersist('selectedCustomer');
     if (queryArr.length && this.filterCriteria.deviceTypeId != '') {
       filter = {
-        'filterCriteria': `{\"$and\":[{\"td.customer_id\":${selectedCustomer.customerId}},${queryArr}]}`
+        'filterCriteria': `{\"$and\":[{\"customer_id\":${selectedCustomer.customerId}},${queryArr}]}`
       }
       console.log('query array', filter);
       //   filter = {
