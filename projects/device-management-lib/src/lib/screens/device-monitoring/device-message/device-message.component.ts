@@ -88,7 +88,7 @@ export class DeviceMessageComponent implements OnInit {
 
   checkDateRange(){
     if (Date.parse(this.fromDate) >= Date.parse(this.toDate)) {
-      this.intercom.showToaster('Validation Error', 'Invalid Date Range!\nTo Date cannot be before From Date!', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster('Invalid Date', 'Invalid Date Range!\n Please select a valid to date!', TOASTER_TYPES.ERROR);
       this.toDate = null;
       this.toDateTimeEl.clearDateTime();
       return;     
