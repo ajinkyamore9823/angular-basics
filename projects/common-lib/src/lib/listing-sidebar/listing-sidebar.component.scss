@@ -169,6 +169,15 @@
 .active-monitor-card{
   background-color: #135686!important;
 }
+.connected-card {
+  background-color: #13496D;
+  color: #FFFFFF !important;
+}
+
+.offline-card {
+  background-color: rgba(88, 85, 88, 0.6);
+  color: #a9a9a9 !important;
+}
 
 // Variables
 $accent-color: #FFAD09;
@@ -305,12 +314,3 @@ img{
   display: inline-flex !important;
 }
 
-.connected-card {
-  background-color: #13496D;
-  color: #FFFFFF !important;
-}
-
-.offline-card {
-  background-color: rgba(88, 85, 88, 0.6);
-  color: #a9a9a9 !important;
-}

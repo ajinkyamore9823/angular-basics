@@ -390,28 +390,28 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
       },
       {
         subTitle: 'Device Groups:',
-        title: 'VIEW GROUPS',
+        title: 'View Groups',
         createdOn: new Date().toDateString(),
         link: 'assets/img/Password_check_Icon.svg',
         eventname: 'DeviceGroupList'
       },
       {
         subTitle: 'Latest Command:',
-        title: 'COMMAND CODE',
+        title: 'Command Code',
         createdOn: new Date().toDateString(),
         link: 'assets/img/Password_check_Icon.svg',
         eventname: 'CommandHistory'
       },
       {
         subTitle: 'Software Update Status:',
-        title: 'VIEW UPDATES',
+        title: 'View Updates',
         createdOn: new Date().toDateString(),
         link: 'assets/img/Password_check_Icon.svg',
         eventname: 'SoftwareUpdateHistory'
       },
       {
         subTitle: 'Configuration Files Update Status:',
-        title: 'VIEW UPDATES',
+        title: 'View Updates',
         createdOn: new Date().toDateString(),
         link: 'assets/img/Password_check_Icon.svg',
         eventname: 'ConfigurationTableUpdateHistory'
