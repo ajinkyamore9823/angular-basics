@@ -105,7 +105,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
       swName: new FormControl(null),
       description: new FormControl(null, [Validators.required, Validators.maxLength(500), Validators.minLength(3)]),
     });
-    this.newConfigTblPkgForm.markAllAsTouched();
+    // this.newConfigTblPkgForm.markAllAsTouched();
     this.newConfigTblPkgForm.get('swName').setValue(this.fileData);
     console.log(this.deviceType, this.deviceTypeId , "datasource>>>>>>>>>>.",this.dataSource, this.fileName, this.fileData);
     this.fileName = this.fileData;
