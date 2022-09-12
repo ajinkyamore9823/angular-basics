@@ -226,6 +226,7 @@ export class AuthenticationService  {
   /* signing Out the user buy calling Amplity Auth SignOut
     this automatically clears the AWS credentials in storage*/
   signOut() {
+    let conf = this.localStorageService.getItem('config');
     return new Promise((resolve, reject) => {
       this.userResourceService.logoutCurrentUsingGET().subscribe(() => {
         this.currentAuthState = {
@@ -237,7 +238,9 @@ export class AuthenticationService  {
         this.localStorageService.removeItem('userData');
         this.localStorageService.removeItem('vehicleStatesCount');
         this.localStorageService.removeItem('historyStateData');
-        this.localStorageService.removeItem('regionsData');
+        this.localStorageService.removeItem('regionsData');        
+        this.localStorageService.clearStorage();
+        this.localStorageService.setItem('config',conf);
         this.router.navigate(['auth/login']);
         resolve(true);
       }, error => {
@@ -253,6 +256,8 @@ export class AuthenticationService  {
         this.localStorageService.removeItem('vehicleStatesCount');
         this.localStorageService.removeItem('historyStateData');
         this.localStorageService.removeItem('regionsData');
+        this.localStorageService.clearStorage();
+        this.localStorageService.setItem('config',conf);
         this.router.navigate(['auth/login']);
         resolve(true);
       });

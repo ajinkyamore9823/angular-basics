@@ -267,11 +267,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
         let searchCriteria: FilterCriteriaReqDTO;
        if (type === 'fault_status') {
           searchCriteria = {
-            filterCriteria: "{\"$and\":[{\"customer_id\":" + customerId + "},{\"td.device_type_id\":" + deviceTypeId + "},{\"is_deleted\":\"false\"},{\"$not\":[{\""+ type + "\":\""+ deviceStatus +"\"}]}]}"
+            filterCriteria: "{\"$and\":[{\"td.customer_id\":" + customerId + "},{\"td.device_type_id\":" + deviceTypeId + "},{\"is_deleted\":\"false\"},{\"$not\":[{\""+ type + "\":\""+ deviceStatus +"\"}]}]}"
           }
         } else {
           searchCriteria = {
-            filterCriteria: "{\"$and\":[{\"customer_id\":" + customerId + "},{\"td.device_type_id\":" + deviceTypeId + "},{\"is_deleted\":\"false\"},{\"" + type + "\":\""+ deviceStatus + "\"}]}"
+            filterCriteria: "{\"$and\":[{\"td.customer_id\":" + customerId + "},{\"td.device_type_id\":" + deviceTypeId + "},{\"is_deleted\":\"false\"},{\"" + type + "\":\""+ deviceStatus + "\"}]}"
           }
         }
         console.log('search criteria ', searchCriteria);
