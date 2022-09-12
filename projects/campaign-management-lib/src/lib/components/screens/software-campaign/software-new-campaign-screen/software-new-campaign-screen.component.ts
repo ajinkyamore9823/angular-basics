@@ -373,6 +373,11 @@ afterSelectingConnection(event) {
 }
 afterFaultSelection(event) {
   this.faultSelectionType = event.type;
+  if(this.faultSelectionType  === "Select Fault Code"){
+    this.getActiveFaults();
+  }
+  this.filterCriteria.selectedFaultsStatus = event.type;
+  this.searchDevices()
 }
 
 afterSelectingFaults(event) {
@@ -546,8 +551,14 @@ afterSelectingDeviceType(event){
     this.createCampaignData.devices = [];
     for (const property in this.filterCriteria) {
       if (typeof (this.filterCriteria[property]) !== 'object' && this.filterCriteria[property] !== '') {
-        if (property === 'selectedFaultsStatus') {
+        if (property === 'selectedFaultsStatus' && this.faultSelectionType  == "Select Fault Code" ) {
           queryArr.push(selectedFaultsStatus)
+        }
+        if (property === 'selectedFaultsStatus'&& this.faultSelectionType  == "No Faults" ) {
+          queryArr.push(`{\"fault_status\":\"None\"}`)
+        }
+        if (property === 'selectedFaultsStatus'&& this.faultSelectionType  == "Any Fault" ) {
+          queryArr.push(`{\"fault_status\":\"Out of Service\"}`)
         }
         if (property === 'selectedOperationalStatus') {
           queryArr.push(selectedOperationalStatus)

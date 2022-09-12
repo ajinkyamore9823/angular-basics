@@ -373,7 +373,7 @@
                                                 </div>
                                                 <div *ngIf="!mapEnabled" class="row" id="test2" style="overflow-x: hidden;overflow-y: auto; width: 100%;">
                                                   <div *ngFor="let one of selectedDevicesView" style="height: fit-content;" class="col-md-3 mt-2 mb-2">
-                                                    <device-card [one]="one" (onSelectDevice)="onSelectDeviceView(one)"></device-card>
+                                                    <device-card [one]="one" (onSelectDevice)="onSelectDeviceView(one)" [allowSelection]="selectedDevice !== 'Device Groups'"></device-card>
                                                   </div>
                                       
                                                 </div>
@@ -393,7 +393,7 @@
                                             <mat-sidenav-content style="width: 100%;">
                                               <div *ngIf="!mapEnabled" class="row">
                                                 <div *ngFor="let one of filteredDevices || devices[CURR_PAGE - 1]" style="" class="col-md-4 mt-2 mb-2">
-                                                  <device-card [one]="one" (onSelectDevice)="onSelectDevice(one)"></device-card>
+                                                  <device-card [one]="one" (onSelectDevice)="onSelectDevice(one)" [allowSelection]="selectedDevice !== 'Device Groups'"></device-card>
                                                 </div>
                                                 <div *ngIf="!devices.length">
                                                   <div style="height: 100vh;">

@@ -7,6 +7,7 @@ import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 })
 export class DeviceCardComponent implements OnInit {
   @Input() public one: any;
+  @Input() public allowSelection: boolean = true;
   // tslint:disable-next-line: no-output-on-prefix
   @Output() public onSelectDevice: EventEmitter<any> = new EventEmitter();
   constructor() { }

@@ -624,6 +624,12 @@ saveData = {
   }
   afterFaultSelection(event) {
     this.faultSelectionType = event.type;
+    if(this.faultSelectionType  === "Select Fault Code"){
+      this.getActiveFaults();
+    }
+    this.filterCriteriaForDevices.selectedFaultsStatus = event.type;
+    this.searchDevices()
+    
   }
   afterSelectingFaults(event) {
     if (typeof event === 'object') {
@@ -1105,8 +1111,14 @@ saveData = {
     this.selectedDevices = [];
     for (const property in this.filterCriteriaForDevices) {
       if (typeof (this.filterCriteriaForDevices[property]) !== 'object' && this.filterCriteriaForDevices[property] !== '') {
-        if (property === 'selectedFaultsStatus') {
+        if (property === 'selectedFaultsStatus'&& this.faultSelectionType  == "Select Fault Code" ) {
           queryArr.push(selectedFaultsStatus)
+        }
+        if (property === 'selectedFaultsStatus'&& this.faultSelectionType  == "No Faults" ) {
+          queryArr.push(`{\"fault_status\":\"None\"}`)
+        }
+        if (property === 'selectedFaultsStatus'&& this.faultSelectionType  == "Any Fault" ) {
+          queryArr.push(`{\"fault_status\":\"Out of Service\"}`)
         }
         if (property === 'selectedOperationalStatus') {
           queryArr.push(selectedOperationalStatus)

@@ -4,10 +4,11 @@
 
     <div style="padding: 10px; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"
         title="{{one.serialNo || 'NA'}}">
-        <mat-checkbox style="display: block;" title="{{one.serialNo}}" (click)="onChecked(one)" class="example-margin"
+        <mat-checkbox *ngIf="allowSelection == true" style="display: block;" title="{{one.serialNo}}" (click)="onChecked(one)" class="example-margin"
             [checked]="one.isChecked" [disabled]="true">
             <span class="text-wrap">{{one.serialNo || "NA"}}</span>
         </mat-checkbox>
+        <span *ngIf="allowSelection == false" class="text-wrap">{{one.serialNo || "NA"}}</span>
     </div>
     <mat-divider></mat-divider>
     <div style="padding-left: 10px;display: flex;align-items: center;text-align: start;border-bottom-left-radius: 8px;">

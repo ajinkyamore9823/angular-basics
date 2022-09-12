@@ -28,7 +28,8 @@ export class DeviceTypeScreenComponent implements OnInit {
     paginationEnabled: false
   };
 
-  tabs = ['Software Components', 'Hardware Components', 'Writeback Commands'];
+  //'Hardware Components'
+  tabs = ['Software Components', 'Writeback Commands'];
   curActiveTabIndex:number;
   eventsSubject: Subject<number> = new Subject<number>();
 
