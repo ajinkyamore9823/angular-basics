@@ -325,18 +325,38 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
     this.timer = timer(1, 30000);
     this.subscription = this.timer.subscribe(() => {
       if(this.selectedDevice != undefined && this.selectedDevice.deviceId){
+        //this.map.sources.clear();
         this.deviceController.getDeviceByIdUsingGET(this.selectedDevice.deviceId)
         .subscribe((resp) => {
           this.intercom.setPersist('selectedDevice', resp)
-          this.selectedDevice = resp;
+          this.selectedDeviceDetails = resp;
+          // let  locs = [
+          // {
+          //   latitude:-1.17583,
+          //   longitude:131.66860
+          // },
+          // {
+          //   latitude:37.02966,
+          //   longitude:65.86078
+
+          // }
+          // ,{
+          //   latitude:21.61310,
+          //   longitude:39.21475
+          // }
+          // ]
+          // let index = Math.floor(Math.random() * (3 - 1 + 1) + 1)
+          // this.selectedDeviceDetails.latitude = locs[index-1].latitude;
+          // this.selectedDeviceDetails.longitude = locs[index-1].longitude;
           //this.fetchInfo(this.selectedDevice);
-          this.showMap1 = false;
-          setTimeout(()=>{
-            this.showMap1 = true;
-            setTimeout(() => {
-              this.loadMap();
-            }, 20);
-          },10)
+          this.showMap1 = true;          
+          this.loadMap();
+          // setTimeout(()=>{
+          //   this.showMap1 = true;
+          //   setTimeout(() => {
+          //     this.loadMap();
+          //   }, 20);
+          // },10)
           
         });
       }
@@ -1124,7 +1144,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
     if(this.lng[0] !== undefined && this.lat[0] !== undefined){
       this.map.setCamera({
         center: [this.lng[0], this.lat[0]],
-        zoom: 15,
+        zoom: 10,
         duration: 200,
         type: 'fly'
       });

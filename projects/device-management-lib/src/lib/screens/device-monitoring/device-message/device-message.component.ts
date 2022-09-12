@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, Renderer2 } from '@angular/core';
+import { Component, Input, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { DeviceResourcesService, MessageDataReqDTO } from 'api-lib';
 import { IntercomService, TOASTER_TYPES } from 'common-lib';
 import * as moment_ from 'moment';
@@ -49,6 +49,7 @@ export class DeviceMessageComponent implements OnInit {
   @Input() description;
   currentDay: any = null;
   @Input() viewOnly = false;
+  @ViewChild('toDateTime') toDateTimeEl: any;
 
   fromDate:any;
   toDate:any;
@@ -88,6 +89,8 @@ export class DeviceMessageComponent implements OnInit {
   checkDateRange(){
     if (Date.parse(this.fromDate) >= Date.parse(this.toDate)) {
       this.intercom.showToaster('Validation Error', 'Invalid Date Range!\nTo Date cannot be before From Date!', TOASTER_TYPES.ERROR);
+      this.toDate = null;
+      this.toDateTimeEl.clearDateTime();
       return;     
       }
   }
@@ -219,6 +222,7 @@ export class DeviceMessageComponent implements OnInit {
 
   afterDateSelected2(date) {
     this.toDate = date;
+    this.checkDateRange();
     // this.selectedTime = time;
     // this.formData.activationDate = date;
     // this.checkPageValidation();

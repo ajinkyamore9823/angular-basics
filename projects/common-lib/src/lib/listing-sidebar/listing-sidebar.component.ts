@@ -400,7 +400,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     if (queryArr.length && this.filterCriteria.deviceTypeId != "") {
       this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
       filter = {
-        "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomer.customerId}},${queryArr}]}`
+        "filterCriteria": `{\"$and\":[{\"td.customer_id\":${this.selectedCustomer.customerId}},${queryArr}]}`
       }
 
       localStorage.setItem("filterCriteria", JSON.stringify(this.filterCriteria));

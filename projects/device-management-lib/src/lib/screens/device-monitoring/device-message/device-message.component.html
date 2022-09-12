@@ -110,7 +110,7 @@
           {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('fromDate')).getErrorMsg }}
         </small> -->
 
-          <calender [(show)]="showCal2" (afterDateSelected)="afterDateSelected2($event)"
+          <calender #toDateTime [(show)]="showCal2" (afterDateSelected)="afterDateSelected2($event)"
             description="Are you sure, do you want to add the package effective date ?"
             style="display: block; position: absolute; left: 30vw; top: 30vh;z-index: 10000;">
           </calender>

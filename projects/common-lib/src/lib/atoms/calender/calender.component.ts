@@ -138,5 +138,11 @@ export class CalenderComponent implements OnInit {
     this.showCal = false;
   }
 
+  clearDateTime(){
+    this.currentDay = null;
+    this.selectedDay = null;
+    this.selectedTime = null;
+  }
+
 }
 
