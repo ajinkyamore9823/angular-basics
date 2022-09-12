@@ -39,8 +39,8 @@
           <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
             Filter the Device List based on the Connection Status of the device
           </p>
-          <app-dropdown #lsConnectionState style="display: block; width: 100%;" [options]="conectionStatuses" [key]="'status'"
-            (afterSelected)="afterSelectingConnection($event)" [value]="selectedConnectionStatus">
+          <app-dropdown #lsConnectionState style="display: block; width: 100%;" [options]="conectionStatuses"
+            [key]="'status'" (afterSelected)="afterSelectingConnection($event)" [value]="selectedConnectionStatus">
           </app-dropdown>
           <!-- <div *ngFor="let one of ['Connected', 'Offline']" class="radio">
             <div>
@@ -68,8 +68,8 @@
           <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
             Filter the Device List based on the Fault Status of the device
           </p>
-          <app-dropdown #lsFaultSelection style="display: block; width: 100%;" [options]="faultSelectionArr" [key]="'type'"
-            (afterSelected)="afterFaultSelection($event)" [value]="faultSelectionType">
+          <app-dropdown #lsFaultSelection style="display: block; width: 100%;" [options]="faultSelectionArr"
+            [key]="'type'" (afterSelected)="afterFaultSelection($event)" [value]="faultSelectionType">
           </app-dropdown>
         </div>
         <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3"
@@ -80,14 +80,14 @@
             Filter the Device List based on the Fault Status of the device
           </p>
 
-          <app-select-search [dropdownName]="'fault status'" *ngIf="faultSelectionType === 'Specific Fault Code'" style="display: block; width: 100%;"
-            [options]="faultsList" [key]="'description'" [isSelectAll]="false" [valueKey]="'reasonCode'"
-            (afterSelected)="afterSelectingFaults($event)" [value]="selectedFaultsStatus" [isSearch]="true"
-            [isCheckbox]="false"></app-select-search>
-          <app-select-search [dropdownName]="'fault status'" *ngIf="faultSelectionType === 'Select Fault Code'" style="display: block; width: 100%;"
-            [options]="faultsList" [key]="'description'" [isSelectAll]="false" [valueKey]="'reasonCode'"
-            (afterSelected)="afterSelectingFaults($event)" [value]="selectedFaultsStatus" [isSearch]="true"
-            [isCheckbox]="true" class="multiSelect"></app-select-search>
+          <app-select-search [dropdownName]="'fault status'" *ngIf="faultSelectionType === 'Specific Fault Code'"
+            style="display: block; width: 100%;" [options]="faultsList" [key]="'description'" [isSelectAll]="false"
+            [valueKey]="'reasonCode'" (afterSelected)="afterSelectingFaults($event)" [value]="selectedFaultsStatus"
+            [isSearch]="true" [isCheckbox]="false"></app-select-search>
+          <app-select-search [dropdownName]="'fault status'" *ngIf="faultSelectionType === 'Select Fault Code'"
+            style="display: block; width: 100%;" [options]="faultsList" [key]="'description'" [isSelectAll]="false"
+            [valueKey]="'reasonCode'" (afterSelected)="afterSelectingFaults($event)" [value]="selectedFaultsStatus"
+            [isSearch]="true" [isCheckbox]="true" class="multiSelect"></app-select-search>
 
 
         </div>
@@ -97,8 +97,9 @@
           <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
             Filter the Device List based on the Operational Status of the device
           </p>
-          <app-dropdown #lsOperationalState style="display: block; width: 100%;" [options]="operationalStatuses" [key]="'status'"
-            (afterSelected)="afterSelectingOperationalStatus($event)" [value]="selectedOperationalStatus">
+          <app-dropdown #lsOperationalState style="display: block; width: 100%;" [options]="operationalStatuses"
+            [key]="'status'" (afterSelected)="afterSelectingOperationalStatus($event)"
+            [value]="selectedOperationalStatus">
           </app-dropdown>
           <!-- <div *ngFor="let one of ['In Operation', 'Not in operation']" class="radio">
             <div>
@@ -170,78 +171,35 @@
         </div>
       </div>
       <div *ngIf="forDeviceMonitoring">
-        <!-- <mat-card style="padding:0px;background-color:#293746;border-radius: 8px;">
-        <div style="margin-left: 1.5em; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px;">
-  
-          <span>{{ "NA"}}</span>
-  
-        </div>
-  
-        <mat-divider style="color: #7B7B7B;
-    border-top-width: 0.5px;"></mat-divider>
-        <div class="row">
-          <div class="col-md-6">
-            <span>
-              <span style="font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 30px;">
-                Operational Status</span>
-              <br>
-              <span style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                {{ "NA"}}</span>
-            </span>
-          </div>
-          <div class="col-md-6">
-            <span>
-              <span style=" font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 30px;">
-                Faults
-                Status</span>
-              <br> <span style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                {{ "NA"}}</span>
-            </span>
-  
-          </div>
-  
-        </div>
-  
-  
-      </mat-card> -->
-
         <div style="cursor: pointer;" (click)="selectSidebarItem(item)"
           *ngFor="let item of paginatedContent[CURR_PAGE - 1] || content">
-
-          <div
-            [ngClass]="selectedItem === item ? 'active-monitor-card' : item.connectionState === 'Disconnected'? 'disconnected-monitor-card':'monitor-card'"
-            style="
-              border-radius: 8px;" class="card bg-primary text-white h-100 mb-3">
+          <mat-card style="padding: 0px;border-radius: 8px;margin-bottom: 5%;"
+            [ngStyle]="{'border-left':getStyle(item)}" [ngClass]="[getConnectionColor(item)]">
             <div class="card-header"
-              style=" font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; white-space: nowrap; overflow: hidden;text-overflow: ellipsis;">
-              <span title="{{
-              item[listOptions.sortKeys[0]] || 'NA' }}">{{
-                item[listOptions.sortKeys[0]] || "NA" }}</span>
+              style="padding: 10px; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">
+              <span title="{{item[listOptions.sortKeys[0]] || 'NA' }}">{{item[listOptions.sortKeys[0]] || "NA" }}</span>
             </div>
-            <div style="padding: 5px !important;" class="card-header"
-              [ngClass]="item.operationalStatus === 'In Operation' && (item.faultStatus === 'No Fault' ||item.faultStatus === 'None')  ? 'status1' : item.operationalStatus === 'Not in Operation' && (item.faultStatus === 'No Fault' || item.faultStatus === 'None') ? 'status2-lower' : (item.operationalStatus === 'In Operation' || item.operationalStatus === 'Not in Operation') && item.faultStatus === 'Degraded' ? 'status3-lower' :   (item.operationalStatus === 'Not in Operation' || item.operationalStatus === 'In Operation') && item.faultStatus === 'Out of Service' ? 'status4' : ''">
-              <div id="content">
-                <div id="left" style="padding-left: 1em;">
-                  <div
-                    style="font-family: 'Roboto Light'; font-size: 10px; letter-spacing: 0;line-height: 25px;font-weight: lighter;">
-                    Operational
-                    Status</div>
-                  <div style=" font-family: 'Roboto Regular'; font-size: 12px; letter-spacing: 0;line-height: 14px;">
-                    {{item.operationalStatus}}
-                  </div>
+            <mat-divider></mat-divider>
+            <div
+              style="padding-left: 10px;display: flex;align-items: center;text-align: start;border-bottom-left-radius: 8px;">
+              <div style="flex: 1;">
+                <div style="font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 24px;">
+                  Operational Status: </div>
+                <div style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 24px;">
+                  {{item.operationalStatus || "NA"}}</div>
+              </div>
+              <div style="flex: 1;margin-left: 10px;">
+                <div style=" font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 24px;">
+                  Fault Codes:
                 </div>
-
-                <div id="right">
+                <div>
                   <div
-                    style="font-family: 'Roboto Light'; font-size: 10px; letter-spacing: 0;line-height: 25px;font-weight: lighter;">
-                    Fault Status
-                  </div>
-                  <div style=" font-family: 'Roboto Regular'; font-size: 12px; letter-spacing: 0;line-height: 14px;">
+                    style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 24px; float: left;">
                     {{item.faultStatus}}</div>
                 </div>
               </div>
             </div>
-          </div>
+          </mat-card>
         </div>
       </div>
 

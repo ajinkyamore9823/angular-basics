@@ -153,6 +153,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     this.sortType = changes.sortOptionChanged.currentValue
     this.searchDevices();
   }
+  console.log('listoption',this.listOptions);
   }
 
   ngOnInit(): void {
@@ -246,6 +247,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     }
     this.selectedItem = item;
     this.listOptions.onSelectItem(item);
+    console.log('selectedItem from listsidebar',this.selectedItem);
   }
 
   deleteSidebarItem(item) {
@@ -505,5 +507,30 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   conStateChange(type: string, data: any) {
     // this.selectedConnectionStatus = data.value;
     this.changeRadioButton(data.value, type);
+  }
+  getStyle(item) {
+    if(Object.keys(item).length  > 0){
+    console.log('clickcalled',item);
+    if (item.operationalStatus.toLowerCase() === 'not in operation' && (item.faultStatus.toLowerCase() === 'none')) {
+      return 'solid 5px #FFD600';
+    }
+    if (item.operationalStatus.toLowerCase() === 'in operation' && (item.faultStatus.toLowerCase() === 'none')) {
+      return 'solid 5px #00B918';
+    }
+    // tslint:disable-next-line: max-line-length
+    if ((item.operationalStatus.toLowerCase() === 'in operation' || item.operationalStatus.toLowerCase() === 'not in operation') && (item.faultStatus.toLowerCase() === 'degraded')) {
+      return 'solid 5px orange';
+    }
+    // tslint:disable-next-line: max-line-length
+    if ((item.operationalStatus.toLowerCase() === 'in operation' || item.operationalStatus.toLowerCase() === 'not in operation') && (item.faultStatus.toLowerCase() === 'out of service')) {
+      return 'solid 5px #DF1E16';
+    }
+  }
+  else{
+    return 'none';
+  }
+  }
+  getConnectionColor(item) {
+    return item.connectionState === 'Connected' ? 'connected-card' : 'offline-card';
   }
 }
