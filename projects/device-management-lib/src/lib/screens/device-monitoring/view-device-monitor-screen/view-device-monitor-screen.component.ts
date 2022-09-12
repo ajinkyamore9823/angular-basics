@@ -410,7 +410,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
       },
       {
         subTitle: 'Device Groups:',
-        title: '4 GROUPS',
+        title: 'VIEW GROUPS',
         createdOn: new Date().toDateString(),
         link: 'assets/img/Password_check_Icon.svg',
         eventname: 'DeviceGroupList'
