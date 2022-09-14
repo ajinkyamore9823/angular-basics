@@ -395,8 +395,9 @@ export class EditDeviceGroupScreenComponent implements OnInit {
         
         
           let filter = {
-            "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedDeviceGroup.customerId}},{\"td.device_type_id\":${parseInt(this.selectedDeviceGroup.deviceTypeId)}}]}`
+            "filterCriteria": `{\"$and\":[{\"td.customer_id\":${this.selectedDeviceGroup.customerId}},{\"td.device_type_id\":${parseInt(this.selectedDeviceGroup.deviceTypeId)}}]}`
           }
+      
           console.log("query array", filter);
           this.deviceController.getDeviceDetailsBySearchUsingPOST(filter, 0, 2000, this.sortType).subscribe((x: any) => {
             let devicesForfilter = x.content.map((y: any) => {
@@ -1186,7 +1187,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
 
     if (queryArr.length && this.filterCriteriaForDevices.deviceTypeId != "") {
       filter = {
-        "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomer.customerId}},${queryArr}]}`
+        "filterCriteria": `{\"$and\":[{\"td.customer_id\":${this.selectedCustomer.customerId}},${queryArr}]}`
       }
       console.log("query array", filter);
       this.deviceController.getDeviceDetailsBySearchUsingPOST(filter, 0, 2000, this.sortType).subscribe((x: any) => {

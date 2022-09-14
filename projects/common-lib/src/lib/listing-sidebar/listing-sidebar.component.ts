@@ -61,6 +61,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   @ViewChild('lsConnectionState') elConnectionState: any
   @ViewChild('lsFaultSelection') elFaultSelection: any
   @ViewChild('lsOperationalState') elOperationalState: any
+ 
 
   constructor(private deviceTypeControllerService: DeviceTypeControllerService, private intercom: IntercomService, private deviceController: DeviceControllerService) { }
 
@@ -75,6 +76,8 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   };
   deleteClicked = false; // default settings
   @Input() forDeviceMonitoring: boolean = false;
+  // @Input() selectionCustomer : any;
+  // @Input() selectedUser : any;
   @Output() mapClicked = new EventEmitter<any>();
   @Output() filterClicked = new EventEmitter<any>();
   @Output() updatedDevices = new EventEmitter<any>();
@@ -97,6 +100,8 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   PAGES = 1;
   selectedModule;
   selectedCustomer: any;
+  selectedUser : any;
+  selectedDevice : any;
   sItem = {
     'user-mgmt': 'selectedUser',
     'role-mgmt': 'selectedRole',
@@ -133,9 +138,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
 
   ngOnChanges(changes: SimpleChanges) {
     if(changes.listOptions){
-    this.content = changes.listOptions.currentValue.list;
-    // const sel = this.intercom.getPersist(this.sItem[this.selectedModule]);
-    // console.log("Sel: ", sel);
+    this.content = changes.listOptions.currentValue.list;    
     if (this.listOptions.paginationEnabled) {
       this.sort(0, false);
       this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
@@ -153,27 +156,43 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     this.sortType = changes.sortOptionChanged.currentValue
     this.searchDevices();
   }
-  console.log('listoption',this.listOptions);
+  
+  }
+  selectSidebarItem(item) {
+    if (this.deleteClicked === true) {
+      this.deleteClicked = false;
+      return;
+    }
+    this.selectedItem = item;
+    this.listOptions.onSelectItem(item);   
+    console.log('item from bar',item);
+    console.log('item from bar1',this.selectedItem);
   }
 
-  ngOnInit(): void {
+  ngOnInit(): void {      
     this.getDeviceTypes();
     this.getActiveFaults();
     this.content = this.listOptions.list;
     this.sortIndex = 0;
     this.sortOrder = true;
     this.intercom.getISub('selectedModule').subscribe(data => {
-      this.selectedModule = data;;
-    });
-    this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
-    // this.sort(0);
-    // console.log("First: ", this.content[0]);
-    // this.selectSidebarItem(this.content[0]);
-    // if (this.listOptions.paginationEnabled) {
-    //   this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
-    //   this.PAGES = this.paginatedContent.length;
-    //   this.selectSidebarItem(this.paginatedContent[0][0]);
-    // }
+      this.selectedModule = data;  
+    } );    
+    if(this.selectedModule === 'user-mgmt'){
+      this.selectedUser = this.intercom.getPersist('selectedUser');
+      console.log('this.user',this.selectedUser);
+      this.selectSidebarItem(this.selectedUser);
+    }
+    else if(this.selectedModule === 'customer-mgmt'){
+      this.selectedCustomer = this.intercom.getPersist('selectedCustomer'); 
+      console.log('this.custom',this.selectedCustomer);
+      this.selectSidebarItem(this.selectedCustomer);
+    } 
+    else if(this.selectedModule === 'device-mgmt'){
+      this.selectedDevice = this.intercom.getPersist('selectedDevice');
+      console.log('this.device',this.selectedCustomer);
+      this.selectSidebarItem(this.selectedDevice);
+    } 
   }
 
   getActiveFaults() {
@@ -240,15 +259,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     this.PAGES = this.paginatedContent.length;
   }
 
-  selectSidebarItem(item) {
-    if (this.deleteClicked === true) {
-      this.deleteClicked = false;
-      return;
-    }
-    this.selectedItem = item;
-    this.listOptions.onSelectItem(item);
-    console.log('selectedItem from listsidebar',this.selectedItem);
-  }
+
 
   deleteSidebarItem(item) {
     this.deleteClicked = true;
@@ -300,14 +311,12 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   showFilter: boolean = false;
   showMap: boolean = false;
   onMapClicked() {
-    this.showMap = !this.showMap;
-    console.log("showMap", this.showMap)
+    this.showMap = !this.showMap;   
     this.mapClicked.emit(this.showMap);
   }
 
   onFilterClicked() {
-    this.showFilter = !this.showFilter;
-    console.log("show filter", this.showFilter)
+    this.showFilter = !this.showFilter;   
     if (this.paginatedContent && this.paginatedContent[0] !== undefined && this.paginatedContent[0][0] !== undefined && Object.keys(this.paginatedContent[0][0]).length > 0) {
       this.selectSidebarItem(this.paginatedContent[0][0]);
     }
@@ -321,9 +330,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     } else {
       this.selectedDeviceOption = event.device;
       this.devices = [];
-    }
-    console.log("device selected", event.device);
-
+    }   
   }
 
   afterSelectingConnection(event) {
@@ -400,11 +407,10 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     if (queryArr.length && this.filterCriteria.deviceTypeId != "") {
       this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
       filter = {
-        "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomer.customerId}},${queryArr}]}`
+        "filterCriteria": `{\"$and\":[{\"td.customer_id\":${this.selectedCustomer.customerId}},${queryArr}]}`
       }
 
-      localStorage.setItem("filterCriteria", JSON.stringify(this.filterCriteria));
-      console.log("query array", filter);
+      localStorage.setItem("filterCriteria", JSON.stringify(this.filterCriteria));    
       this.deviceController.getDeviceDetailsBySearchUsingPOST(filter, 0, 2000, this.sortType).subscribe((x: any) => {
         let devicesForfilter = x.content.map((y: any) => {
           return { ...y, isChecked: false }
@@ -419,9 +425,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
         //this.createCampaignData.devices = this.devices;
         this.devices = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
         this.PAGES = this.devices.length;
-        this.CURR_PAGE = 1;
-        console.log("search devices", this.devices, this.listOptions.list);
-
+        this.CURR_PAGE = 1;     
       })
 
     } else {
@@ -474,8 +478,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   // }
 
   changeRadioButton(val, type) {
-    if (type === 'selectedConnectionStatus') {
-      console.log("selectedConnectionStatus changed", val)
+    if (type === 'selectedConnectionStatus') {    
       if (val === "Disconnected") {
         this.filterCriteria.selectedConnectionStatus = 'Offline';
       } else {
@@ -483,13 +486,11 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
       }
       //this.filterCriteria.selectedConnectionStatus = val;      
     }
-    if (type === 'selectedFaultsStatus') {
-      console.log("selectedFaultsStatus changed", val)
+    if (type === 'selectedFaultsStatus') {    
       this.filterCriteria.selectedFaultsStatus = val;
 
     }
-    if (type === 'selectedOperationalStatus') {
-      console.log("selectedOperationalStatus changed", val)
+    if (type === 'selectedOperationalStatus') {     
       this.filterCriteria.selectedOperationalStatus = val;
 
     }
@@ -499,8 +500,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   getDeviceTypes() {
     this.deviceTypeControllerService.getDeviceTypesUsingGET(1, 100).subscribe((x: any) => {
       this.deviceTypes = x.content;
-      console.log("deviceTypes", this.deviceTypes);
-
+    
     })
   }
 
@@ -509,8 +509,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     this.changeRadioButton(data.value, type);
   }
   getStyle(item) {
-    if(Object.keys(item).length  > 0){
-    console.log('clickcalled',item);
+    if(Object.keys(item).length  > 0){   
     if (item.operationalStatus.toLowerCase() === 'not in operation' && (item.faultStatus.toLowerCase() === 'none')) {
       return 'solid 5px #FFD600';
     }
