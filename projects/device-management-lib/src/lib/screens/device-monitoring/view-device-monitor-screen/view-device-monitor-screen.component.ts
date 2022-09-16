@@ -200,7 +200,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
           this.selectSidebarItem(this.selectedDevice);
         setTimeout(() => {
         this.initJSONEditor();
-      }, 1000);
+      }, 1000); 
 
     }else if(this.activeSlide === 'Device Manifest'){
           console.log("on refresh",this.activeSlide);
@@ -229,7 +229,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
 
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
     this.intercom.getISub('selectedCustomer').subscribe(customer =>{
-      let sc:FilterCriteriaReqDTO  = {filterCriteria : "{\"customer_id\":"+customer.customerId+"}"};
+      let sc:FilterCriteriaReqDTO  = {filterCriteria : "{\"td.customer_id\":"+customer.customerId+"}"};
       this.deviceController.getDeviceDetailsBySearchUsingPOST(sc, 0, 2000).subscribe(resp => {
         console.log('response for device based on status', resp);
         this.deviceMonitoringListData = PaginationComponent.processPages(resp.content, this.PAGES, this.PER_PAGE);
@@ -270,11 +270,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
         let searchCriteria: FilterCriteriaReqDTO;
        if (type === 'fault_status') {
           searchCriteria = {
-            filterCriteria: "{\"$and\":[{\"customer_id\":" + customerId + "},{\"td.device_type_id\":" + deviceTypeId + "},{\"is_deleted\":\"false\"},{\"$not\":[{\""+ type + "\":\""+ deviceStatus +"\"}]}]}"
+            filterCriteria: "{\"$and\":[{\"td.customer_id\":" + customerId + "},{\"td.device_type_id\":" + deviceTypeId + "},{\"is_deleted\":\"false\"},{\"$not\":[{\""+ type + "\":\""+ deviceStatus +"\"}]}]}"
           }
         } else {
           searchCriteria = {
-            filterCriteria: "{\"$and\":[{\"customer_id\":" + customerId + "},{\"td.device_type_id\":" + deviceTypeId + "},{\"is_deleted\":\"false\"},{\"" + type + "\":\""+ deviceStatus + "\"}]}"
+            filterCriteria: "{\"$and\":[{\"td.customer_id\":" + customerId + "},{\"td.device_type_id\":" + deviceTypeId + "},{\"is_deleted\":\"false\"},{\"" + type + "\":\""+ deviceStatus + "\"}]}"
           }
         }
         console.log('search criteria ', searchCriteria);

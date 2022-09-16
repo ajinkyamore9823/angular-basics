@@ -165,45 +165,30 @@
                                             </div>
                                             <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                                                 <div
-                                                    style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                                                    Fault Status</div>
-                                                <p
-                                                    style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
-                                                    Filter the Device List based on the Fault Status of the device
+                                                  style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                                                  Fault Status</div>
+                                                <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
+                                                  Filter the Device List based on the Fault Status of the device
                                                 </p>
-                                                <app-dropdown #cfFaultSelection style="display: block; width: 100%;"
-                                                    [options]="faultSelectionArr" [key]="'type'"
-                                                    (afterSelected)="afterFaultSelection($event)"
-                                                    [value]="faultSelectionType">
+                                                <app-dropdown #dgnFaultSelection style="display: block; width: 100%;" [options]="faultSelectionArr" [key]="'type'"
+                                                  (afterSelected)="afterFaultSelection($event)" [value]="faultSelectionType" >
                                                 </app-dropdown>
-                                            </div>
-                                            <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3"
-                                                *ngIf="faultSelectionType === 'Specific Fault Code' || faultSelectionType === 'Select Fault Code'">
+                                              </div>
+                                              <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3"
+                                                *ngIf="faultSelectionType === 'Select Fault Code'">
                                                 <div
-                                                    style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                                                    {{faultSelectionType}}</div>
-                                                <p
-                                                    style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
-                                                    Filter the Device List based on the Fault Status of the device
+                                                  style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                                                  {{faultSelectionType}}</div>
+                                                <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
+                                                  Filter the Device List based on the Fault Status of the device
                                                 </p>
-
-                                                <app-select-search *ngIf="faultSelectionType === 'Specific Fault Code'"
-                                                    style="display: block; width: 100%;" [options]="faultsList"
-                                                    [key]="'description'" [isSelectAll]="false"
-                                                    [valueKey]="'reasonCode'"
-                                                    (afterSelected)="afterSelectingFaults($event)"
-                                                    [value]="selectedFaultsStatus" [isSearch]="true"
-                                                    [isCheckbox]="false" [dropdownName]="'fault status'"></app-select-search>
+                        
                                                 <app-select-search [dropdownName]="'fault status'" *ngIf="faultSelectionType === 'Select Fault Code'"
-                                                    style="display: block; width: 100%;" [options]="faultsList"
-                                                    [key]="'description'" [isSelectAll]="false"
-                                                    [valueKey]="'reasonCode'"
-                                                    (afterSelected)="afterSelectingFaults($event)"
-                                                    [value]="selectedFaultsStatus" [isSearch]="true"
-                                                    [isCheckbox]="true" class="multiSelect"></app-select-search>
-
-
-                                            </div>
+                                                  [dropdownName]="'Fault code'" style="display: block; width: 100%;" [options]="faultsList"
+                                                  [key]="'description'" [isSelectAll]="false" [valueKey]="'reasonCode'"
+                                                  (afterSelected)="afterSelectingFaults($event)" [value]="selectedFaultsStatus"
+                                                  [isSearch]="true" [isCheckbox]="true" class="multiSelect"></app-select-search>
+                                              </div>
                                             <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                                                 <div
                                                     style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
@@ -217,52 +202,76 @@
                                                     (afterSelected)="afterSelectingOperationalStatus($event)"
                                                     [value]="selectedOperationalStatus">
                                                 </app-dropdown>
-                                                <!-- <div *ngFor="let one of ['In Operation', 'Not in operation']"
-                                                    class="radio">
-                                                    <div>
-                                                        <input class="radio__input"
-                                                            (click)="clickedRadioButton(selectedOperationalStatus,'selectedOperationalStatus')"
-                                                            (change)="changeRadioButton(selectedOperationalStatus,'selectedOperationalStatus')"
-                                                            [(ngModel)]="selectedOperationalStatus" [value]="one"
-                                                            type="radio" name="flexRadioDefault3" [id]="one">
-                                                        <label class="radio__label" [for]="one">
-                                                            {{one}}
-                                                        </label>
-                                                    </div>
-                                                    <br>
-                                                </div> -->
-                                                <!-- <mat-radio-group
-  aria-labelledby="example-radio-group-label"
-  class="example-radio-group"
-  [(ngModel)]="selectedOperationalStatus">
-  <mat-radio-button class="example-radio-button" *ngFor="let OperationalStatus of ['In Operation', 'Not in operation']" [value]="OperationalStatus" (change)="conStateChange('selectedOperationalStatus', $event)">
-    <label [for]="OperationalStatus"> {{OperationalStatus}} </label>
-  </mat-radio-button>
-  </mat-radio-group> -->
-
-                                                <!-- <div *ngFor="let one of ['In Operation', 'Not in operation']"
-                                                    class="form-check">
-                                                    <input class="form-check-input"
-                                                        (click)="clickedRadioButton(selectedOperationalStatus,'selectedOperationalStatus')"
-                                                        (change)="changeRadioButton(selectedOperationalStatus,'selectedOperationalStatus')"
-                                                        [(ngModel)]="selectedOperationalStatus" [value]="one"
-                                                        type="radio" name="flexRadioDefault3" id="flexRadioDefault3">
-                                                    <label class="form-check-label" for="flexRadioDefault3">
-                                                        {{one}}
-                                                    </label>
-                                                </div> -->
-                                                <!-- <mat-radio-group [(ngModel)]="selectedConnectionStatus"
-                                                    aria-label="Select an option">
-                                                    <mat-radio-button style="padding: 1em 0.5em;" value="InOperation">In
-                                                        Operation
-                                                    </mat-radio-button>
-                                                    <mat-radio-button style="padding: 1em 0.5em;"
-                                                        value="NotInOperation">Not
-                                                        in
-                                                        Operation
-                                                    </mat-radio-button>
-                                                </mat-radio-group> -->
                                             </div>
+
+                                            <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                                                <div
+                                                  style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                                                  Agency Name</div>
+                                                <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
+                                                  Filter the Device List based on the Agency Name of the device
+                                                </p>
+                                                <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Agency Name'" style="display: block; width: 100%;"
+                                                  [key]="'agencyName'" [isSelectAll]="false" [options]="agencies"
+                                                  (afterSelected)="afterSelectingAgency($event)" [value]="selectedAgency"
+                                                  [valueKey]="'agencyName'" [isSearch]="true" [isCheckbox]="true">
+                                                </app-select-search>
+                                              </div>
+                                              <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                                                <div
+                                                  style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                                                  Operator Name</div>
+                                                <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
+                                                  Filter the Device List based on the Operator Name of the device
+                                                </p>
+                                                <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Operator Name'" style="display: block; width: 100%;"
+                                                  [key]="'operatorName'" [isSelectAll]="false" [options]="operators"
+                                                  (afterSelected)="afterSelectingOperator($event)" [value]="selectedOperator"
+                                                  [valueKey]="'operatorName'" [isSearch]="true" [isCheckbox]="true">
+                                                </app-select-search>
+                                              </div>
+                                              <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                                                <div
+                                                  style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                                                  Facility Name</div>
+                                                <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
+                                                  Filter the Device List based on the Facility Name of the device
+                                                </p>
+                                                <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Facility Name'" style="display: block; width: 100%;"
+                                                  [key]="'facilityName'" [isSelectAll]="false" [options]="facilities"
+                                                  (afterSelected)="afterSelectingFacility($event)" [value]="selectedFacility"
+                                                  [valueKey]="'facilityName'" [isSearch]="true" [isCheckbox]="true">
+                                                </app-select-search>
+                                              </div>
+                        
+                                              <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                                                <div
+                                                  style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                                                  Bus ID</div>
+                                                <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
+                                                  Filter the Device List based on the Bus ID of the device
+                                                </p>
+                                                <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Bus ID'" style="display: block; width: 100%;"
+                                                  [key]="'busId'" [isSelectAll]="false" [options]="busIds"
+                                                  (afterSelected)="afterSelectingBusId($event)" [value]="selectedBusId"
+                                                  [valueKey]="'busId'" [isSearch]="true" [isCheckbox]="true">
+                                                </app-select-search>
+                                              </div>
+                        
+                                              <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                                                <div
+                                                  style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                                                  Device Position</div>
+                                                <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
+                                                  Filter the Device List based on the Device Position of the device
+                                                </p>
+                                                <app-select-search [disabled]="isDevicePosition" class="multiSelect" [dropdownName]="'Device Position'" style="display: block; width: 100%;"
+                                                  [key]="'key'" [isSelectAll]="false" [options]="devicePositions"
+                                                  (afterSelected)="afterSelectingPositions($event)" [value]="selectedBusId"
+                                                  [valueKey]="'key'" [isSearch]="true" [isCheckbox]="true">
+                                                </app-select-search>
+                                              </div>
+                                              
                                             <div style="background-color: #24354A;float: right;" class="p-3">
                                                 <app-button (click)="resetFilter()">RESET</app-button>
                                             </div>
