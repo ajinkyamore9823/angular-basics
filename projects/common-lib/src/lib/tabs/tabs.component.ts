@@ -7,8 +7,11 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 })
 export class TabsComponent implements OnInit {
   active: string;
-  @Input() tabs: string[];
+  @Input() tabs: string[]; 
   @Output() afterTabSelected: EventEmitter<string> = new EventEmitter();
+  @Input() mainContentOptions = {
+    onRefreshBtn: () => {}
+  };
 
   constructor() { }
 
@@ -20,5 +23,8 @@ export class TabsComponent implements OnInit {
     this.active = tab;
     this.afterTabSelected.emit(tab);
   }
-
+  onRefreshBtn(){
+    this.mainContentOptions.onRefreshBtn();
+  }
+  
 }
