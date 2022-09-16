@@ -271,6 +271,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
        if (type === 'fault_status') {
           searchCriteria = {
             filterCriteria: "{\"$and\":[{\"customer_id\":" + customerId + "},{\"td.device_type_id\":" + deviceTypeId + "},{\"is_deleted\":\"false\"},{\"$not\":[{\""+ type + "\":\""+ deviceStatus +"\"}]}]}"
+            filterCriteria: "{\"$and\":[{\"td.customer_id\":" + customerId + "},{\"td.device_type_id\":" + deviceTypeId + "},{\"is_deleted\":\"false\"},{\"$not\":[{\""+ type + "\":\""+ deviceStatus +"\"}]}]}"
           }
         } else {
           searchCriteria = {

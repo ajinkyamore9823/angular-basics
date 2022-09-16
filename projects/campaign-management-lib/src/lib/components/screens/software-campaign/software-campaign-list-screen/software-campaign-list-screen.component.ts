@@ -112,7 +112,7 @@ customerId = this.selectedCustomer.customerId;
     x.sort((a:any,b:any) => b.createdOn.localeCompare(a.createdOn));
     console.log("get all campaign data---",x);
     this.campaignDataSource.data = x.map(x=>{
-    return {data : {id : x.campaignId},"NAME" : x.title,"DESCRIPTION" :  (x.description === null || x.description === undefined)?'NA':x.description, "TARGET DEVICE TYPE":x.targetType, "DEVICE COUNT" : x.count, "CAMPAIGN STATUS" : x.status, "CREATED BY" : x.createdBy, "DATE" : new Date(x.createdOn).toLocaleTimeString('en-uk', { year:"numeric", month:"short", day:"numeric",timeZoneName: 'short'})}
+    return {data : {id : x.campaignId},"NAME" : x.title,"DESCRIPTION" :  (x.description === null || x.description === undefined)?'NA':x.description, "TARGET DEVICE TYPE":x.targetType, "DEVICE COUNT" : x.count, "CAMPAIGN STATUS" : x.status, "CREATED BY" : x.createdBy, "DATE" : new Date(x.createdOn).toLocaleTimeString('en-us', { year:"numeric", month:"short", day:"numeric",timeZoneName: 'short'})}
     
   });  
   this.campaignDetails = this.campaignDataSource.data;
