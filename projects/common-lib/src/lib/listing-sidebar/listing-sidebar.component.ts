@@ -12,6 +12,9 @@ import { IntercomService } from '../services/intercom.service';
 export class ListingSidebarComponent implements OnInit, OnChanges {
   conectionStatuses = [
     {
+      status: 'Any Status'
+    },
+    {
       status: "Connected"
     },
     {
@@ -19,6 +22,9 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     }
   ];
   operationalStatuses = [
+    {
+      status: 'Any Status'
+    },
     {
       status: 'In Operation'
     },
@@ -50,12 +56,9 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     },
     {
       type: 'No Faults'
-    },
-    {
-      type: 'Unfiltered'
     }];
 
-  faultSelectionType = '';
+  faultSelectionType = 'Any Fault';
 
   @ViewChild('lsDeviceType') elDeviceType: any;
   @ViewChild('lsConnectionState') elConnectionState: any
@@ -136,9 +139,9 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     selectedDevicePositions: "",
     selectedOperators: ""
   };
-  selectedConnectionStatus: any;
+  selectedConnectionStatus = 'Any Status';
   selectedFaultsStatus: any;
-  selectedOperationalStatus: any;
+  selectedOperationalStatus = 'Any Status';
   sortType = [];
   selectedBusIds = [];
   agencies = []
@@ -153,6 +156,8 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   devicePositions = [];
   isHierarchyDisabled = true;
   isDevicePosition = true;
+  currentSelectedFilter = '';
+  hierarchyOrder = ['agency', 'operator', 'facility', 'busId', 'devicePosition'];
 
   ngOnChanges(changes: SimpleChanges) {
     if(changes.listOptions){
@@ -352,7 +357,8 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   }
 
   afterSelectingConnection(event) {
-    this.selectedConnectionStatus = event.status
+    this.currentSelectedFilter = '';
+    this.selectedConnectionStatus = event.status;
     if (event.status === "Disconnected") {
       this.filterCriteria.selectedConnectionStatus = 'Offline';
     } else {
@@ -362,6 +368,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   }
   
   afterFaultSelection(event) {
+    this.currentSelectedFilter = '';
     this.faultSelectionType = event.type;
     if (this.faultSelectionType === "Select Fault Code") {
       this.getActiveFaults();
@@ -371,15 +378,19 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     }
   }
   afterSelectingFaults(event) {
+    this.currentSelectedFilter = '';
     this.filterCriteria.selectedFaultsStatus = JSON.stringify(event.split(',')); //event.type;
     this.searchDevices();
   }
   afterSelectingOperationalStatus(event) {
+    this.currentSelectedFilter = '';
     this.filterCriteria.selectedOperationalStatus = event.status;
+    this.selectedOperationalStatus = event.status;
     this.searchDevices();
   }
 
   afterSelectingDeviceType(event) {
+    this.currentSelectedFilter = 'deviceType';
     this.selectedDeviceType = event.deviceType;
     this.filterCriteria.location = {};
     this.filterCriteria.deviceTypeId = "" + event.deviceTypeId;
@@ -404,6 +415,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
 
   
   afterSelectingAgency(event) {
+    this.currentSelectedFilter = 'agency';
     if (event) {
       this.filterCriteria.selectedAgencies = JSON.stringify(event.split(','));
     } else {
@@ -412,6 +424,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     this.searchDevices();
   }
   afterSelectingOperator(event) {
+    this.currentSelectedFilter = 'operator';
     if (event) {
       this.filterCriteria.selectedOperators = JSON.stringify(event.split(','));
     } else {
@@ -420,6 +433,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     this.searchDevices();
   }
   afterSelectingFacility(event) {
+    this.currentSelectedFilter = 'facility';
     if (event) {
       this.filterCriteria.selectedFacilities = JSON.stringify(event.split(','));
     } else {
@@ -428,6 +442,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     this.searchDevices();
   }
   afterSelectingBusId(event) {
+    this.currentSelectedFilter = 'busId';
     if (event) {
       let arr = []
       if (typeof event === 'number') {
@@ -450,6 +465,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   }
 
   afterSelectingPositions(event) {
+    this.currentSelectedFilter = 'devicePosition';
     if (event) {
       let arr = []
 
@@ -470,32 +486,38 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   getHierarchyData(filter) {
     this.isHierarchyDisabled = false;
     this.deviceController.getDeviceWithFilterUsingPOST(filter).subscribe((response: any) => {
-      this.conectionStatuses = response.connectionStatus.map(item => {
-        return { 'status': item }
-      });
-      this.operationalStatuses = response.operationalStatus.map(item => {
-        return { 'status': item }
-      });
-      let arr = []
-      response.faultStatus.forEach(item => {
-        if (item === 'Out of Service') {
-          arr.push({
-            type: 'Any Fault'
-          },
-            {
-              type: 'Select Fault Code'
-            })
-        } else if (item === 'None') {
-          arr.push({
-            type: 'No Faults'
-          })
-        }
-      });
-      this.faultSelectionArr = arr;
-      this.agencies = response.agencies;
-      this.operators = response.operators;
-      this.facilities = response.facilities;
-      this.faultsList = response.activeFaultCodes;
+      // this.conectionStatuses = response.connectionStatus.map(item => {
+      //   return { 'status': item }
+      // });
+      // this.operationalStatuses = response.operationalStatus.map(item => {
+      //   return { 'status': item }
+      // });
+      // let arr = []
+      // response.faultStatus.forEach(item => {
+      //   if (item === 'Out of Service') {
+      //     arr.push({
+      //       type: 'Any Fault'
+      //     },
+      //       {
+      //         type: 'Select Fault Code'
+      //       })
+      //   } else if (item === 'None') {
+      //     arr.push({
+      //       type: 'No Faults'
+      //     })
+      //   }
+      // });
+      // this.faultSelectionArr = arr;
+      if (this.currentSelectedFilter === 'deviceType') {
+        this.agencies = response.agencies;
+      }
+      if (['deviceType', 'agency'].includes(this.currentSelectedFilter)) {
+        this.operators = response.operators;
+      }
+      if (['deviceType', 'agency', 'operator'].includes(this.currentSelectedFilter)) {
+        this.facilities = response.facilities;
+      }
+      // this.faultsList = response.activeFaultCodes;
       if (response.agencies.length === 0) {
         this.filterCriteria.selectedAgencies = ""
       }
@@ -505,18 +527,18 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
       if (response.facilities.length === 0) {
         this.filterCriteria.selectedFacilities = ""
       }
-      if (response.activeFaultCodes.length === 0) {
-        this.filterCriteria.selectedFaultsStatus = ""
-      }
-      if (response.operationalStatus.length === 0) {
-        this.filterCriteria.selectedOperationalStatus = ""
-      }
-      if (response.connectionStatus.length === 0) {
-        this.filterCriteria.selectedConnectionStatus = ""
-      }
-      if( response.faultStatus.length === 0){
-        this.faultSelectionType = '';
-      }
+      // if (response.activeFaultCodes.length === 0) {
+      //   this.filterCriteria.selectedFaultsStatus = ""
+      // }
+      // if (response.operationalStatus.length === 0) {
+      //   this.filterCriteria.selectedOperationalStatus = ""
+      // }
+      // if (response.connectionStatus.length === 0) {
+      //   this.filterCriteria.selectedConnectionStatus = ""
+      // }
+      // if( response.faultStatus.length === 0){
+      //   this.faultSelectionType = '';
+      // }
 
     })
   }
@@ -583,10 +605,10 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
         if (property === 'selectedFaultsStatus'&& this.faultSelectionType  == "Any Fault" ) {
           queryArr.push(`{\"fault_status\":\"Out of Service\"}`)
         }
-        if (property === 'selectedOperationalStatus') {
+        if (property === 'selectedOperationalStatus' && this.selectedOperationalStatus !== 'Any Status') {
           queryArr.push(selectedOperationalStatus)
         }
-        if (property === 'selectedConnectionStatus') {
+        if (property === 'selectedConnectionStatus' && this.selectedConnectionStatus !== 'Any Status') {
           queryArr.push(selectedConnectionStatus)
         }
         if (property === 'deviceTypeId') {
@@ -621,8 +643,10 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
 
       localStorage.setItem("filterCriteria", JSON.stringify(this.filterCriteria));
       console.log("query array", filter);
-      this.getHierarchyData(filter);
-      this.getBusIds(filter);
+      if (['deviceType', 'agency', 'operator', 'facility'].includes(this.currentSelectedFilter)) {
+        this.getHierarchyData(filter);
+        this.getBusIds(filter);
+      }
       this.deviceController.getDeviceDetailsBySearchUsingPOST(filter, 0, 2000, this.sortType).subscribe((x: any) => {
         let devicesForfilter = x.content.map((y: any) => {
           return { ...y, isChecked: false }

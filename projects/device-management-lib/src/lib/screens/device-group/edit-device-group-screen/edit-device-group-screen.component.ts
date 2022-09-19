@@ -25,6 +25,9 @@ export class EditDeviceGroupScreenComponent implements OnInit {
 
   conectionStatuses = [
     {
+      status: 'Any Status'
+    },
+    {
       status: "Connected"
     },
     {
@@ -32,6 +35,9 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     }
   ];
   operationalStatuses = [
+    {
+      status: 'Any Status'
+    },
     {
       status: 'In Operation'
     },
@@ -63,12 +69,9 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     },
     {
       type: 'No Faults'
-    },
-    {
-      type: 'Unfiltered'
     }];
 
-  faultSelectionType = '';
+  faultSelectionType = 'Any Fault';
   sortOptions = [
     {
       key: 'Sort by Operational Status',
@@ -91,7 +94,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
       value: 'facilityName'
     },
     {
-      key: 'Sort by Bus Name',
+      key: 'Sort by Bus Id',
       value: 'busId'
     },
     {
@@ -153,6 +156,8 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   devicePositions = [];
   isHierarchyDisabled = true;
   isDevicePosition = true;
+  currentSelectedFilter = '';
+  hierarchyOrder = ['agency', 'operator', 'facility', 'busId', 'devicePosition'];
 
   constructor(
     private intercom: IntercomService,
@@ -166,9 +171,9 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   ) { }
 
   deviceTypeName: "";
-  selectedConnectionStatus: any;
+  selectedConnectionStatus = 'Any Status';
   selectedFaultsStatus: any;
-  selectedOperationalStatus: any;
+  selectedOperationalStatus = 'Any Status';
   selectedDevicesView : any;
   filterCriteriaForDevices = {
     deviceTypeId: "",
@@ -425,7 +430,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
           }
       
           console.log("query array", filter);
-          this.getHierarchyData(filter);
+          this.getHierarchyData(filter, true);
           this.getBusIds(filter);
           this.deviceController.getDeviceDetailsBySearchUsingPOST(filter, 0, 2000, this.sortType).subscribe((x: any) => {
             let devicesForfilter = x.content.map((y: any) => {
@@ -549,7 +554,8 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   }
 
   afterSelectingConnection(event) {
-    this.selectedConnectionStatus = event.status
+    this.selectedConnectionStatus = event.status;
+    this.currentSelectedFilter = '';
     if (event.status === "Disconnected") {
       this.filterCriteriaForDevices.selectedConnectionStatus = 'Offline';
     } else {
@@ -575,7 +581,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
       this.sortType.push('operator_name,asc');
     } else if (event.key === 'Sort by Facility Name') {
       this.sortType.push('facility_name,asc');
-    } else if (event.key === 'Sort by Bus Name') {
+    } else if (event.key === 'Sort by Bus Id') {
       this.sortType.push('td.bus_id,asc');
     } else if (event.key === 'Sort by Device Position') {
       this.sortType.push('td.position,asc');
@@ -630,6 +636,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
 
   afterFaultSelection(event) {
     this.faultSelectionType = event.type;
+    this.currentSelectedFilter = '';
     if (this.faultSelectionType === "Select Fault Code") {
       this.getActiveFaults();
     } else {
@@ -639,15 +646,19 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   }
   afterSelectingFaults(event) {
     this.filterCriteriaForDevices.selectedFaultsStatus = JSON.stringify(event.split(',')); //event.type;
+    this.currentSelectedFilter = '';
     this.searchDevices();
   }
   afterSelectingOperationalStatus(event) {
     this.filterCriteriaForDevices.selectedOperationalStatus = event.status;
+    this.selectedOperationalStatus = event.status;
+    this.currentSelectedFilter = '';
     this.searchDevices();
   }
 
 
   afterSelectingDeviceType(event) {
+    this.currentSelectedFilter = 'deviceType';
     this.selectedDeviceType = event.deviceType
     this.deviceType = event;
     console.log("device type selected", event);
@@ -1132,6 +1143,20 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     this.devicesForFilter = [];
     this.filteredSelectedDevices = [];
     this.selectedDevices = [];
+    this.filterCriteriaForDevices.selectedAgencies = "";
+    this.selectedAgency = undefined;
+    this.agencies = [];
+    this.filterCriteriaForDevices.selectedOperators = "";
+    this.selectedOperator = undefined;
+    this.operators = [];
+    this.filterCriteriaForDevices.selectedFacilities = "";
+    this.selectedFacility = undefined;
+    this.facilities = [];
+    this.filterCriteriaForDevices.selectedBusIds = "";
+    this.selectedBusId = undefined;
+    this.busIds = [];
+    this.filterCriteriaForDevices.selectedDevicePositions = "";
+    this.devicePositions = [];
   }
 
   clickedRadioButton(val, type) {
@@ -1205,6 +1230,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   devicesForFilter: any = [];
 
   afterSelectingAgency(event) {
+    this.currentSelectedFilter = 'agency';
     if (event) {
       this.filterCriteriaForDevices.selectedAgencies = JSON.stringify(event.split(','));
     } else {
@@ -1213,6 +1239,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     this.searchDevices();
   }
   afterSelectingOperator(event) {
+    this.currentSelectedFilter = 'operator';
     if (event) {
       this.filterCriteriaForDevices.selectedOperators = JSON.stringify(event.split(','));
     } else {
@@ -1221,6 +1248,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     this.searchDevices();
   }
   afterSelectingFacility(event) {
+    this.currentSelectedFilter = 'facility';
     if (event) {
       this.filterCriteriaForDevices.selectedFacilities = JSON.stringify(event.split(','));
     } else {
@@ -1229,6 +1257,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     this.searchDevices();
   }
   afterSelectingBusId(event) {
+    this.currentSelectedFilter = 'busId';
     if (event) {
       let arr = []
       if (typeof event === 'number') {
@@ -1251,6 +1280,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   }
 
   afterSelectingPositions(event) {
+    this.currentSelectedFilter = 'devicePosition';
     if (event) {
       let arr = []
 
@@ -1268,34 +1298,40 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     }
     this.searchDevices();
   }
-  getHierarchyData(filter) {
+  getHierarchyData(filter, isFirstLoading?:boolean) {
     this.isHierarchyDisabled = false;
     this.deviceController.getDeviceWithFilterUsingPOST(filter).subscribe((response: any) => {
-      this.conectionStatuses = response.connectionStatus.map(item => {
-        return { 'status': item }
-      });
-      this.operationalStatuses = response.operationalStatus.map(item => {
-        return { 'status': item }
-      });
-      let arr = []
-      response.faultStatus.forEach(item => {
-        if (item === 'Out of Service') {
-          arr.push({
-            type: 'Any Fault'
-          },
-            {
-              type: 'Select Fault Code'
-            })
-        } else if (item === 'None') {
-          arr.push({
-            type: 'No Faults'
-          })
-        }
-      });
-      this.faultSelectionArr = arr;
+      // this.conectionStatuses = response.connectionStatus.map(item => {
+      //   return { 'status': item }
+      // });
+      // this.operationalStatuses = response.operationalStatus.map(item => {
+      //   return { 'status': item }
+      // });
+      // let arr = []
+      // response.faultStatus.forEach(item => {
+      //   if (item === 'Out of Service') {
+      //     arr.push({
+      //       type: 'Any Fault'
+      //     },
+      //       {
+      //         type: 'Select Fault Code'
+      //       })
+      //   } else if (item === 'None') {
+      //     arr.push({
+      //       type: 'No Faults'
+      //     })
+      //   }
+      // });
+      // this.faultSelectionArr = arr;
+      if (this.currentSelectedFilter === 'deviceType' || isFirstLoading) {
       this.agencies = response.agencies;
-      this.operators = response.operators;
-      this.facilities = response.facilities;
+      }
+      if (['deviceType', 'agency'].includes(this.currentSelectedFilter) || isFirstLoading) {
+        this.operators = response.operators;
+      }
+      if (['deviceType', 'agency', 'operator'].includes(this.currentSelectedFilter) || isFirstLoading) {
+        this.facilities = response.facilities;
+      }
       this.faultsList = response.activeFaultCodes;
       if (response.agencies.length === 0) {
         this.filterCriteriaForDevices.selectedAgencies = ""
@@ -1306,18 +1342,18 @@ export class EditDeviceGroupScreenComponent implements OnInit {
       if (response.facilities.length === 0) {
         this.filterCriteriaForDevices.selectedFacilities = ""
       }
-      if (response.activeFaultCodes.length === 0) {
-        this.filterCriteriaForDevices.selectedFaultsStatus = ""
-      }
-      if (response.operationalStatus.length === 0) {
-        this.filterCriteriaForDevices.selectedOperationalStatus = ""
-      }
-      if (response.connectionStatus.length === 0) {
-        this.filterCriteriaForDevices.selectedConnectionStatus = ""
-      }
-      if( response.faultStatus.length === 0){
-        this.faultSelectionType = '';
-      }
+      // if (response.activeFaultCodes.length === 0) {
+      //   this.filterCriteriaForDevices.selectedFaultsStatus = ""
+      // }
+      // if (response.operationalStatus.length === 0) {
+      //   this.filterCriteriaForDevices.selectedOperationalStatus = ""
+      // }
+      // if (response.connectionStatus.length === 0) {
+      //   this.filterCriteriaForDevices.selectedConnectionStatus = ""
+      // }
+      // if( response.faultStatus.length === 0){
+      //   this.faultSelectionType = '';
+      // }
 
     })
   }
@@ -1384,10 +1420,10 @@ export class EditDeviceGroupScreenComponent implements OnInit {
         if (property === 'selectedFaultsStatus'&& this.faultSelectionType  == "Any Fault" ) {
           queryArr.push(`{\"fault_status\":\"Out of Service\"}`)
         }
-        if (property === 'selectedOperationalStatus') {
+        if (property === 'selectedOperationalStatus' && this.selectedOperationalStatus !== 'Any Status') {
           queryArr.push(selectedOperationalStatus)
         }
-        if (property === 'selectedConnectionStatus') {
+        if (property === 'selectedConnectionStatus' && this.selectedConnectionStatus !== 'Any Status') {
           queryArr.push(selectedConnectionStatus)
         }
         if (property === 'deviceTypeId') {
@@ -1419,8 +1455,10 @@ export class EditDeviceGroupScreenComponent implements OnInit {
         "filterCriteria": `{\"$and\":[{\"td.customer_id\":${this.selectedCustomer.customerId}},${queryArr}]}`
       }
       console.log("query array", filter);
-      this.getHierarchyData(filter);
-      this.getBusIds(filter);
+      if (['deviceType', 'agency', 'operator', 'facility'].includes(this.currentSelectedFilter)) {
+        this.getHierarchyData(filter);
+        this.getBusIds(filter);
+      }
       this.deviceController.getDeviceDetailsBySearchUsingPOST(filter, 0, 2000, this.sortType).subscribe((x: any) => {
         let devicesForfilter = x.content.map((y: any) => {
           return { ...y, isChecked: false }
