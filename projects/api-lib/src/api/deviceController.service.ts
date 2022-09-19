@@ -44,6 +44,7 @@ import { Configuration }                                     from '../configurat
 import { PageOfActiveFaultsDTO } from '../model/pageOfActiveFaultsDTO';
 import { PageOfBusPositionDTO } from '../model/pageOfBusPositionDTO';
 import { DeviceFilterResponseDTO } from '../model/deviceFilterResponseDTO';
+import { DeviceHirarchyDTO } from '../model/deviceHirarchyDTO';
 
 @Injectable()
 export class DeviceControllerService {
@@ -1276,5 +1277,46 @@ export class DeviceControllerService {
             }
         );
     }
+
+    /**
+     * Get Device hirarachy
+     * 
+     * @param deviceId device-id
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+     public getDeviceHierarchyByDeviceIdUsingGET(deviceId: number, observe?: 'body', reportProgress?: boolean): Observable<DeviceHirarchyDTO>;
+     public getDeviceHierarchyByDeviceIdUsingGET(deviceId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<DeviceHirarchyDTO>>;
+     public getDeviceHierarchyByDeviceIdUsingGET(deviceId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<DeviceHirarchyDTO>>;
+     public getDeviceHierarchyByDeviceIdUsingGET(deviceId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+ 
+         if (deviceId === null || deviceId === undefined) {
+             throw new Error('Required parameter deviceId was null or undefined when calling getDeviceHierarchyByDeviceIdUsingGET.');
+         }
+ 
+         let headers = this.defaultHeaders;
+ 
+         // to determine the Accept header
+         let httpHeaderAccepts: string[] = [
+             '*/*'
+         ];
+         const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+         if (httpHeaderAcceptSelected != undefined) {
+             headers = headers.set('Accept', httpHeaderAcceptSelected);
+         }
+ 
+         // to determine the Content-Type header
+         const consumes: string[] = [
+         ];
+ 
+         return this.httpClient.get<DeviceHirarchyDTO>(`${this.basePath}/api/v1/device/${encodeURIComponent(String(deviceId))}/hierarchy`,
+             {
+                 withCredentials: this.configuration.withCredentials,
+                 headers: headers,
+                 observe: observe,
+                 reportProgress: reportProgress
+             }
+         );
+     }
 
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, EventEmitter, OnDestroy } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, OnDestroy, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { DeviceControllerService, DeviceGroupControllerService, DeviceResourceService, FilterCriteriaReqDTO, ManifestContentDTO, ManifestVersionResourceService, TblActionStatusHistoryResourceService, PackageVersionResourceService, ContentDataMappingResourceService } from 'api-lib';
 import { IntercomService, PaginationComponent } from 'common-lib';
@@ -39,6 +39,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
 
   }
 
+  @ViewChild('dh') deviceHierarchyComp: any;
   showDeviceMessage: boolean = false;
   showDeviceGroupsList: boolean = false;
   showDefaultView: boolean = true;
@@ -371,6 +372,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
           this.intercom.setPersist('selectedDevice', resp)
           this.selectedDevice = resp;
           this.fetchInfo(this.selectedDevice);
+          this.deviceHierarchyComp.fetchInfo(this.selectedDevice);
           this.showMap1 = false;
           setTimeout(()=>{
             this.showMap1 = true;

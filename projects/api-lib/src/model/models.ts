@@ -315,3 +315,4 @@ export * from './pageOfActiveFaultsDTO';
 export * from './getDeviceWithFilterDTO';
 export * from './pageOfBusPositionDTO';
 export * from './deviceFilterResponseDTO';
+export * from './deviceHirarchyDTO';
