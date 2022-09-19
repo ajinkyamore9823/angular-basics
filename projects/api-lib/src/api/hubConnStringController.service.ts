@@ -40,7 +40,7 @@ export class HubConnStringControllerService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://dms-dev-api.azurefd.net/services/device-management';
+        this.basePath = 'https://dms-test-api.z01.azurefd.net/services/device-management';
     }
 
     /**

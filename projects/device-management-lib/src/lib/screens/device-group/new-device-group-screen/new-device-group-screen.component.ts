@@ -24,6 +24,9 @@ const ELEMENT_DATA: any[] = [];
   styleUrls: ['./new-device-group-screen.component.scss'],
 })
 export class NewDeviceGroupScreenComponent implements OnInit {
+  // @Input() public options: string[] | object[];
+  isHierarchyDisabled = true;
+  isDevicePosition = true;
   shouldRun = true;
   deviceTypeLabel = "Select Device Type";
   connectionLabel = "Select Connection State";
@@ -56,7 +59,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
       type: 'Out of Service'
     }
   ];
-  faultsList: [];
+  faultsList:any = [];
   faultSelectionArr = [
     {
       type: 'Any Fault'
@@ -69,84 +72,18 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     },
     {
       type: 'No Faults'
-    },
-    {
-      type: 'Unfiltered'
-    }];
-
-  faultSelectionType = 'Any Fault';
-  agencies = [
-    {
-      "description": "Agency 001",
-      "reasonCode": "001"
-    },
-    {
-      "description": "Agency 002",
-      "reasonCode": "002"
-    },
-    {
-      "description": "Agency 006",
-      "reasonCode": "006"
-    },
-    {
-      "description": "Agency 005",
-      "reasonCode": "005"
-    },
-    {
-      "description": "Agency 004",
-      "reasonCode": "004"
-    },
-    {
-      "description": "Agency 003",
-      "reasonCode": "003"
     }
-  ]
-  selectedAgency = '';
-  selectedOperator = ''
-  operators = [
-    {
-      "description": "Operators 005",
-      "reasonCode": "005"
-    },
-    {
-      "description": "Operators 004",
-      "reasonCode": "004"
-    },
-    {
-      "description": "Operators 003",
-      "reasonCode": "003"
-    },
-  ]
-  busIds = [
-    {
-      "description": "Bus 005",
-      "reasonCode": "005"
-    },
-    {
-      "description": "Bus 004",
-      "reasonCode": "004"
-    },
-    {
-      "description": "Bus 003",
-      "reasonCode": "003"
-    },
-  ]
-  selectedBusId = '';
-  facilities = [
-    {
-      "description": "Facility 005",
-      "reasonCode": "005"
-    },
-    {
-      "description": "Facility 004",
-      "reasonCode": "004"
-    },
-    {
-      "description": "Facility 003",
-      "reasonCode": "003"
-    },
-  ]
-  selectedFacility = '';
+  ];
+
+  faultSelectionType = '';
+  agencies = []
+  selectedAgency :any;
+  selectedOperator :any
+  operators = []
+  busIds = []
+  selectedBusId:any;
+  facilities = []
+  selectedFacility :any;
   sortOptions = [
     {
       key: 'Sort by Operational Status',
@@ -156,18 +93,26 @@ export class NewDeviceGroupScreenComponent implements OnInit {
       key: 'Sort by Fault Status',
       value: 'faultStatus'
     },
-    // {
-    //   key: 'Sort by Agency Name'
-    // },
-    // {
-    //   key: 'Sort by Operator Name'
-    // },
-    // {
-    //   key: 'Sort by Facility Name'
-    // },
-    // {
-    //   key: 'Sort by Bus Name'
-    // },
+    {
+      key: 'Sort by Agency Name',
+      value: 'agencyName'
+    },
+    {
+      key: 'Sort by Operator Name',
+      value: 'operatorName'
+    },
+    {
+      key: 'Sort by Facility Name',
+      value: 'facilityName'
+    },
+    {
+      key: 'Sort by Bus Name',
+      value: 'busId'
+    },
+    {
+      key: 'Sort by Device Position',
+      value: 'position'
+    },
     {
       key: 'Sort by Ascending',
       value: 'title'
@@ -201,6 +146,8 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     }
   ];
   sortType = [];
+  busPositions = [];
+  devicePositions = [];
 
   @ViewChild('dgnDeviceType') elDeviceType: any;
   @ViewChild('dgnConnectionState') elConnectionState: any
@@ -210,7 +157,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
 
   @ViewChild('menu') menu;
   @Input() public showMenu = false;
-
+  selectedBusIds = [];
   constructor(
     private intercom: IntercomService,
     public errorHandlingService: ErrorHandlingService,
@@ -297,7 +244,12 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     selectedConnectionStatus: "",
     selectedFaultsStatus: "",
     selectedOperationalStatus: "",
-    location: {}
+    location: {},
+    selectedBusIds: "",
+    selectedAgencies: "",
+    selectedFacilities: "",
+    selectedDevicePositions: "",
+    selectedOperators: ""
   };
 
   theme: any;
@@ -579,18 +531,6 @@ saveData = {
     this.selection.toggle(row);
   }
 
-  afterSelectingAgency(event) {
-    console.log('afterSelectingAgency', event);
-  }
-  afterSelectingOperator(event) {
-    console.log('afterSelectingOperator', event);
-  }
-  afterSelectingFacility(event) {
-    console.log('afterSelectingFacility', event);
-  }
-  afterSelectingBusId(event) {
-    console.log('afterSelectingBusId', event);
-  }
 
   afterSelectingConnection(event) {
     this.selectedConnectionStatus = event.status;
@@ -612,31 +552,39 @@ saveData = {
       this.sortType.push('title,asc');
     } else if (event.key === 'Sort by Descending') {
       this.sortType.push('title,desc');
+    } else if (event.key === 'Sort by Agency Name') {
+      this.sortType.push('agency_name,asc');
+    } else if (event.key === 'Sort by Operator Name') {
+      this.sortType.push('operator_name,asc');
+    } else if (event.key === 'Sort by Facility Name') {
+      this.sortType.push('facility_name,asc');
+    } else if (event.key === 'Sort by Bus Name') {
+      this.sortType.push('td.bus_id,asc');
+    } else if (event.key === 'Sort by Device Position') {
+      this.sortType.push('td.position,asc');
     }
     this.searchDevices(isSortViewClicked);
   }
   afterSortTypeSelected(event) {
     if (event.key === 'Sort by Descending') {
       this.selectedDevicesView = this.selectedDevicesView.sort((a, b) => (a[event.value] < b[event.value]) ? 1 : -1);
-    } else {
+    } else if (['operationalStatus', 'faultStatus', 'title'].includes(event.value)) {
       this.selectedDevicesView = this.selectedDevicesView.sort((a, b) => (a[event.value] > b[event.value]) ? 1 : -1);
+    } else {
+      this.selectedDevicesView = this.selectedDevicesView.sort((a, b) => (a.hierarchy[event.value] > b.hierarchy[event.value]) ? 1 : -1);
     }
   }
   afterFaultSelection(event) {
     this.faultSelectionType = event.type;
-    if(this.faultSelectionType  === "Select Fault Code"){
+    if (this.faultSelectionType === "Select Fault Code") {
       this.getActiveFaults();
+    } else {
+      this.filterCriteriaForDevices.selectedFaultsStatus = event.type;
+      this.searchDevices()
     }
-    this.filterCriteriaForDevices.selectedFaultsStatus = event.type;
-    this.searchDevices()
-    
   }
   afterSelectingFaults(event) {
-    if (typeof event === 'object') {
-      this.filterCriteriaForDevices.selectedFaultsStatus = event.reasonCode;
-    } else {
-      this.filterCriteriaForDevices.selectedFaultsStatus = JSON.stringify(event.split(',')); //event.type;
-    }
+      this.filterCriteriaForDevices.selectedFaultsStatus = JSON.stringify(event.split(','));
     this.searchDevices();
   }
   afterSelectingDataView(event) {
@@ -1031,6 +979,18 @@ saveData = {
   getActiveFaults() {
     this.deviceController.getActiveFaultsUsingGET().subscribe((x: any) => {
       this.faultsList = x.content;
+      // setTimeout(()=>{
+      //   this.faultsList = [
+      //     {
+      //         "description": "AAAAAAA",
+      //         "reasonCode": "9999"
+      //     },
+      //     {
+      //         "description": "BBBBBBB",
+      //         "reasonCode": "8888"
+      //     }
+      // ]
+      // }, 60000)
     })
   }
 
@@ -1101,12 +1061,171 @@ saveData = {
       }); 
     }
 
+  afterSelectingAgency(event) {
+    if (event) {
+      this.filterCriteriaForDevices.selectedAgencies = JSON.stringify(event.split(','));
+    } else {
+      this.filterCriteriaForDevices.selectedAgencies = "";
+    }
+    this.searchDevices();
+  }
+  afterSelectingOperator(event) {
+    if (event) {
+      this.filterCriteriaForDevices.selectedOperators = JSON.stringify(event.split(','));
+    } else {
+      this.filterCriteriaForDevices.selectedOperators = "";
+    }
+    this.searchDevices();
+  }
+  afterSelectingFacility(event) {
+    if (event) {
+      this.filterCriteriaForDevices.selectedFacilities = JSON.stringify(event.split(','));
+    } else {
+      this.filterCriteriaForDevices.selectedFacilities = "";
+    }
+    this.searchDevices();
+  }
+  afterSelectingBusId(event) {
+    if (event) {
+      let arr = []
+      if (typeof event === 'number') {
+        arr.push(event);
+      } else {
+        arr = event.split(',');
+      }
+      arr = arr.map(Number);
+      this.selectedBusIds = arr;
+      let str = JSON.stringify(arr);
+      this.filterCriteriaForDevices.selectedBusIds = str;
+      this.getBusPositions(arr);
+    } else {
+      this.selectedBusIds = [];
+      this.filterCriteriaForDevices.selectedBusIds = "";
+      this.devicePositions = [];
+      this.filterCriteriaForDevices.selectedDevicePositions = "";
+      this.getBusPositions([]);
+    }
+  }
+
+  afterSelectingPositions(event) {
+    if (event) {
+      let arr = []
+
+      if (typeof event === 'number') {
+        arr.push(event);
+      } else {
+        arr = event.split(',');
+      }
+      arr = arr.map(Number);
+      let str = JSON.stringify(arr);
+      this.filterCriteriaForDevices.selectedDevicePositions = str;
+    }
+    else {
+      this.filterCriteriaForDevices.selectedDevicePositions = ""
+    }
+    this.searchDevices();
+  }
+  getHierarchyData(filter) {
+    this.isHierarchyDisabled = false;
+    this.deviceController.getDeviceWithFilterUsingPOST(filter).subscribe((response: any) => {
+      this.conectionStatuses = response.connectionStatus.map(item => {
+        return { 'status': item }
+      });
+      this.operationalStatuses = response.operationalStatus.map(item => {
+        return { 'status': item }
+      });
+      let arr = []
+      response.faultStatus.forEach(item => {
+        if (item === 'Out of Service') {
+          arr.push({
+            type: 'Any Fault'
+          },
+            {
+              type: 'Select Fault Code'
+            })
+        } else if (item === 'None') {
+          arr.push({
+            type: 'No Faults'
+          })
+        }
+      });
+      this.faultSelectionArr = arr;
+      this.agencies = response.agencies;
+      this.operators = response.operators;
+      this.facilities = response.facilities;
+      this.faultsList = response.activeFaultCodes;
+      if (response.agencies.length === 0) {
+        this.filterCriteriaForDevices.selectedAgencies = ""
+      }
+      if (response.operators.length === 0) {
+        this.filterCriteriaForDevices.selectedOperators = ""
+      }
+      if (response.facilities.length === 0) {
+        this.filterCriteriaForDevices.selectedFacilities = ""
+      }
+      if (response.activeFaultCodes.length === 0) {
+        this.filterCriteriaForDevices.selectedFaultsStatus = ""
+      }
+      if (response.operationalStatus.length === 0) {
+        this.filterCriteriaForDevices.selectedOperationalStatus = ""
+      }
+      if (response.connectionStatus.length === 0) {
+        this.filterCriteriaForDevices.selectedConnectionStatus = ""
+      }
+      if( response.faultStatus.length === 0){
+        this.faultSelectionType = '';
+      }
+    });
+  }
+  getBusIds(filter) {
+    this.deviceController.getDeviceWithBusPositionUsingPOST(filter).subscribe((response: any) => {
+      this.busIds = response.content;
+      this.getBusPositions(this.selectedBusIds, true);
+      if (response.content.length === 0) {
+        this.devicePositions = [];
+        this.isDevicePosition = true;
+        this.selectedBusIds = [];
+        this.filterCriteriaForDevices.selectedBusIds = "";
+        this.filterCriteriaForDevices.selectedDevicePositions = "";
+      }
+    })
+  }
+  getBusPositions(busIds, refreshList?: any) {
+    if (busIds && busIds.length) {
+      this.isDevicePosition = false;
+
+      let devicePos = []
+      busIds.forEach((item) => {
+        const arr = this.busIds.filter(el => el.busId === parseInt(item));
+        if (arr && arr.length) {
+          devicePos.push(...arr[0].devicePositions)
+        }
+      });
+      devicePos = devicePos.filter((item, i, ar) => ar.indexOf(item) === i);
+      let arr = devicePos.map(item => {
+        return { key: item }
+      });
+      this.devicePositions = arr;
+    } else {
+      this.isDevicePosition = true;
+      this.devicePositions = [];
+    }
+    if (!refreshList) {
+      this.searchDevices();
+    }
+  }
+
   searchDevices(isSortViewClicked?:boolean){
     var filter : any
     let selectedFaultsStatus = `{\"reason_code\":{\"$in\":${this.filterCriteriaForDevices.selectedFaultsStatus}}}`;
     let selectedOperationalStatus = `{\"operational_status\":\"${this.filterCriteriaForDevices.selectedOperationalStatus}\"}`;
     let selectedConnectionStatus = `{\"connection_state\":\"${this.filterCriteriaForDevices.selectedConnectionStatus}\"}`;
     let deviceTypeId = `{\"td.device_type_id\":${parseInt(this.filterCriteriaForDevices.deviceTypeId)}}`;
+    let selectedAgencies = `{\"agency_name\":{\"$in\":${this.filterCriteriaForDevices.selectedAgencies}}}`;
+    let selectedFacilities = `{\"facility_name\":{\"$in\":${this.filterCriteriaForDevices.selectedFacilities}}}`;
+    let selectedOperators = `{\"operator_name\":{\"$in\":${this.filterCriteriaForDevices.selectedOperators}}}`;
+    let selectedBusIds = `{\"td.bus_id\":{\"$in\":${this.filterCriteriaForDevices.selectedBusIds}}}`;
+    let selectedDevicePositions = `{\"td.position\":{\"$in\":${this.filterCriteriaForDevices.selectedDevicePositions}}}`;
     let queryArr = []
     this.selectedDevices = [];
     for (const property in this.filterCriteriaForDevices) {
@@ -1129,6 +1248,22 @@ saveData = {
         if (property === 'deviceTypeId') {
           queryArr.push(deviceTypeId)
         }
+        if (property === 'selectedAgencies') {
+          queryArr.push(selectedAgencies)
+        }
+        if (property === 'selectedFacilities') {
+          queryArr.push(selectedFacilities)
+        }
+        if (property === 'selectedOperators') {
+          queryArr.push(selectedOperators)
+        }
+        if (property === 'selectedBusIds') {
+          queryArr.push(selectedBusIds)
+        }
+        if (property === 'selectedDevicePositions') {
+          queryArr.push(selectedDevicePositions)
+        }
+
       }
       if (typeof (this.filterCriteriaForDevices[property]) === 'object' && Object.keys(this.filterCriteriaForDevices[property]).length) {
         queryArr.push(this.locationQueryGen(this.filterCriteriaForDevices[property]))
@@ -1140,6 +1275,8 @@ saveData = {
         "filterCriteria": `{\"$and\":[{\"td.customer_id\":${this.selectedCustomer.customerId}},${queryArr}]}`
       }
       console.log("query array", filter);
+      this.getHierarchyData(filter);
+      this.getBusIds(filter);
       this.deviceController.getDeviceDetailsBySearchUsingPOST(filter, 0, 2000, this.sortType).subscribe((x: any) => {
         let devicesForfilter = x.content.map((y: any) => {
           return { ...y, isChecked: false }
