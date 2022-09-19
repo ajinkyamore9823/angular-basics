@@ -163,7 +163,7 @@
                         </app-dropdown>
                       </div>
                       <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3"
-                        *ngIf="faultSelectionType === 'Specific Fault Code' || faultSelectionType === 'Select Fault Code'">
+                        *ngIf="faultSelectionType === 'Select Fault Code'">
                         <div
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
                           {{faultSelectionType}}</div>
@@ -171,18 +171,11 @@
                           Filter the Device List based on the Fault Status of the device
                         </p>
 
-                        <app-select-search  [dropdownName]="'fault status'" *ngIf="faultSelectionType === 'Specific Fault Code'"
-                          [dropdownName]="'Fault code'" style="display: block; width: 100%;" [options]="faultsList"
-                          [key]="'description'" [isSelectAll]="false" [valueKey]="'reasonCode'"
-                          (afterSelected)="afterSelectingFaults($event)" [value]="selectedFaultsStatus"
-                          [isSearch]="true" [isCheckbox]="false"></app-select-search>
                         <app-select-search [dropdownName]="'fault status'" *ngIf="faultSelectionType === 'Select Fault Code'"
                           [dropdownName]="'Fault code'" style="display: block; width: 100%;" [options]="faultsList"
                           [key]="'description'" [isSelectAll]="false" [valueKey]="'reasonCode'"
                           (afterSelected)="afterSelectingFaults($event)" [value]="selectedFaultsStatus"
                           [isSearch]="true" [isCheckbox]="true" class="multiSelect"></app-select-search>
-
-
                       </div>
                       <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
@@ -197,17 +190,17 @@
                         </app-dropdown>
                       </div>
 
-                      <!-- <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                      <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
                           Agency Name</div>
                         <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
                           Filter the Device List based on the Agency Name of the device
                         </p>
-                        <app-select-search [dropdownName]="'Agency Name'" style="display: block; width: 100%;"
-                          [key]="'description'" [isSelectAll]="false" [options]="agencies"
+                        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Agency Name'" style="display: block; width: 100%;"
+                          [key]="'agencyName'" [isSelectAll]="false" [options]="agencies"
                           (afterSelected)="afterSelectingAgency($event)" [value]="selectedAgency"
-                          [valueKey]="'reasonCode'" [isSearch]="true" [isCheckbox]="true">
+                          [valueKey]="'agencyName'" [isSearch]="true" [isCheckbox]="true">
                         </app-select-search>
                       </div>
                       <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
@@ -217,10 +210,10 @@
                         <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
                           Filter the Device List based on the Operator Name of the device
                         </p>
-                        <app-select-search [dropdownName]="'Operator Name'" style="display: block; width: 100%;"
-                          [key]="'description'" [isSelectAll]="false" [options]="operators"
+                        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Operator Name'" style="display: block; width: 100%;"
+                          [key]="'operatorName'" [isSelectAll]="false" [options]="operators"
                           (afterSelected)="afterSelectingOperator($event)" [value]="selectedOperator"
-                          [valueKey]="'reasonCode'" [isSearch]="true" [isCheckbox]="true">
+                          [valueKey]="'operatorName'" [isSearch]="true" [isCheckbox]="true">
                         </app-select-search>
                       </div>
                       <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
@@ -230,10 +223,10 @@
                         <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
                           Filter the Device List based on the Facility Name of the device
                         </p>
-                        <app-select-search [dropdownName]="'Facility Name'" style="display: block; width: 100%;"
-                          [key]="'description'" [isSelectAll]="false" [options]="facilities"
+                        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Facility Name'" style="display: block; width: 100%;"
+                          [key]="'facilityName'" [isSelectAll]="false" [options]="facilities"
                           (afterSelected)="afterSelectingFacility($event)" [value]="selectedFacility"
-                          [valueKey]="'reasonCode'" [isSearch]="true" [isCheckbox]="true">
+                          [valueKey]="'facilityName'" [isSearch]="true" [isCheckbox]="true">
                         </app-select-search>
                       </div>
 
@@ -244,12 +237,27 @@
                         <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
                           Filter the Device List based on the Bus ID of the device
                         </p>
-                        <app-select-search [dropdownName]="'Bus ID'" style="display: block; width: 100%;"
-                          [key]="'description'" [isSelectAll]="false" [options]="busIds"
+                        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Bus ID'" style="display: block; width: 100%;"
+                          [key]="'busId'" [isSelectAll]="false" [options]="busIds"
                           (afterSelected)="afterSelectingBusId($event)" [value]="selectedBusId"
-                          [valueKey]="'reasonCode'" [isSearch]="true" [isCheckbox]="true">
+                          [valueKey]="'busId'" [isSearch]="true" [isCheckbox]="true">
                         </app-select-search>
-                      </div> -->
+                      </div>
+
+                      <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                        <div
+                          style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                          Device Position</div>
+                        <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
+                          Filter the Device List based on the Device Position of the device
+                        </p>
+                        <app-select-search [disabled]="isDevicePosition" class="multiSelect" [dropdownName]="'Device Position'" style="display: block; width: 100%;"
+                          [key]="'key'" [isSelectAll]="false" [options]="devicePositions"
+                          (afterSelected)="afterSelectingPositions($event)" [value]="selectedBusId"
+                          [valueKey]="'key'" [isSearch]="true" [isCheckbox]="true">
+                        </app-select-search>
+                      </div>
+
                       <div style="background-color: #24354A;float: right;" class="p-3">
                         <app-button (click)="resetFilter()">RESET</app-button>
                       </div>

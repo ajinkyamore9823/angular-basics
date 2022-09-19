@@ -60,9 +60,8 @@
       <!-- Upper Container -->
       <div>
 
-        <!-- <tabs [tabs]='mainContentOptions.tabs' (afterTabSelected)="afterTabSelected($event)">
-         
-        </tabs> -->
+        <tabs [tabs]='mainContentOptions.tabs' (afterTabSelected)="afterTabSelected($event)">
+        </tabs> 
         
 
         <!-- Status -->
@@ -318,7 +317,7 @@
                   (emitSelectedTab)="selectDeviceHierarchyTab($event)" [showBtn]="false" [scrollable]='false'>
                 </app-scrollabel-tabs> -->
                 <!-- asdfkljasdlf -->
-                <lib-device-hierarchy></lib-device-hierarchy>
+                <lib-device-hierarchy #dh></lib-device-hierarchy>
               </div>
 		        </div>
 		      </div>
