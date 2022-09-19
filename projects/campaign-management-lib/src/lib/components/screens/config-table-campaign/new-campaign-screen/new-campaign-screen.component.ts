@@ -154,18 +154,26 @@ faultsList: [];
       key: 'Sort by Fault Status',
       value: 'faultStatus'
     },
-    // {
-    //   key: 'Sort by Agency Name'
-    // },
-    // {
-    //   key: 'Sort by Operator Name'
-    // },
-    // {
-    //   key: 'Sort by Facility Name'
-    // },
-    // {
-    //   key: 'Sort by Bus Name'
-    // },
+    {
+      key: 'Sort by Agency Name',
+      value: 'agencyName'
+    },
+    {
+      key: 'Sort by Operator Name',
+      value: 'operatorName'
+    },
+    {
+      key: 'Sort by Facility Name',
+      value: 'facilityName'
+    },
+    {
+      key: 'Sort by Bus Name',
+      value: 'busId'
+    },
+    {
+      key: 'Sort by Device Position',
+      value: 'position'
+    },
     {
       key: 'Sort by Ascending',
       value: 'title'
@@ -443,14 +451,26 @@ afterSelectingDeviceType(event) {
       this.sortType.push('title,asc');
     } else if (event.key === 'Sort by Descending') {
       this.sortType.push('title,desc');
+    } else if (event.key === 'Sort by Agency Name') {
+      this.sortType.push('agency_name,asc');
+    } else if (event.key === 'Sort by Operator Name') {
+      this.sortType.push('operator_name,asc');
+    } else if (event.key === 'Sort by Facility Name') {
+      this.sortType.push('facility_name,asc');
+    } else if (event.key === 'Sort by Bus Name') {
+      this.sortType.push('td.bus_id,asc');
+    } else if (event.key === 'Sort by Device Position') {
+      this.sortType.push('td.position,asc');
     }
     this.searchDevices(isSortViewClicked);
   }
   afterSortTypeSelected(event) {
     if (event.key === 'Sort by Descending') {
        this.selectedDevicesView  =  this.selectedDevicesView .sort((a, b) => (a[event.value] < b[event.value]) ? 1 : -1);
-    } else {
+    } else if(['operationalStatus', 'faultStatus', 'title'].includes(event.value)){
        this.selectedDevicesView  =  this.selectedDevicesView .sort((a, b) => (a[event.value] > b[event.value]) ? 1 : -1);
+    } else {
+      this.selectedDevicesView  =  this.selectedDevicesView .sort((a, b) => (a.hierarchy[event.value] > b.hierarchy[event.value]) ? 1 : -1);
     }
   }
   selectedViewOptions(event, option) {
