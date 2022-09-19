@@ -226,7 +226,7 @@ export class SelectSearchComponent implements OnInit, OnChanges {
       const filter = value.toLowerCase();
       let arr: any = this.optionArray;
       // return this.options.
-      arr = arr.filter(option => option[key].toLowerCase().includes(filter));
+      arr = arr.filter(option => (`${option[key]}`).toLowerCase().includes(filter));
 
       // this.options = arr;
       return arr;

@@ -63,7 +63,7 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges {
       value: 'facilityName'
     },
     {
-      key: 'Sort by Bus Name',
+      key: 'Sort by Bus Id',
       value: 'busId'
     },
     {
@@ -213,7 +213,7 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges {
       this.sortType.push('operator_name,asc');
     } else if (event.key === 'Sort by Facility Name') {
       this.sortType.push('facility_name,asc');
-    } else if (event.key === 'Sort by Bus Name') {
+    } else if (event.key === 'Sort by Bus Id') {
       this.sortType.push('td.bus_id,asc');
     } else if (event.key === 'Sort by Device Position') {
       this.sortType.push('td.position,asc');
