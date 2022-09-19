@@ -29,6 +29,9 @@
   height: 100vh !important;
 }
 
-::ng-deep .tab{
+::ng-deep #testTabStyle .tab{
   width: 275px !important;
-}
+}  
+::ng-deep #testTabStyle .tabs-container{
+  height: 50px !important;
+}  

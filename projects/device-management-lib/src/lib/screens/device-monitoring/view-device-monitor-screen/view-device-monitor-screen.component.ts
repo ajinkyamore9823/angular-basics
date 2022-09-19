@@ -229,7 +229,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
 
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
     this.intercom.getISub('selectedCustomer').subscribe(customer =>{
-      let sc:FilterCriteriaReqDTO  = {filterCriteria : "{\"customer_id\":"+customer.customerId+"}"};
+      let sc:FilterCriteriaReqDTO  = {filterCriteria : "{\"td.customer_id\":"+customer.customerId+"}"};
       this.deviceController.getDeviceDetailsBySearchUsingPOST(sc, 0, 2000).subscribe(resp => {
         console.log('response for device based on status', resp);
         this.deviceMonitoringListData = PaginationComponent.processPages(resp.content, this.PAGES, this.PER_PAGE);

@@ -241,7 +241,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   updateList(event: any) { }
 
   updateDeviceGroupListing(customerId: number){
-    let dgSearchCriteria = "{\"td.customer_id\":"+customerId+"}";
+    let dgSearchCriteria = "{\"customer_id\":"+customerId+"}";
     this.deviceGroupControllerService.getDevicesWithFilterUsingPOST({filterCriteria:dgSearchCriteria} as any,0, 1000).subscribe((resp) => {
       this.listOptions = { ...this.listOptions, list: resp.content };
       resp.content.sort((a,b) => a.groupName.localeCompare(b.groupName));
