@@ -45,8 +45,8 @@
         <div class="row">
           <div class="col-xs-12 col-md-5">
             <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme1" [results]="connectedDeviceData"
-                  [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition" [labels]="showLabels"
-                  [doughnut]="isDoughnut" (select)="onSelect($event)" (activate)="onActivate($event)"
+                  [gradient]="gradient" [legend]="false" [legendPosition]="'right'" [labels]="false"
+                  [doughnut]="true" (select)="onSelect($event)" (activate)="onActivate($event)"
                   (deactivate)="onDeactivate($event)">
                 </ngx-charts-pie-chart>
           </div>
@@ -108,8 +108,8 @@
         <div class="row">
           <div class="col-xs-12 col-md-5">
             <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme2" [results]="faultyDeviceData"
-                        [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition" [labels]="showLabels"
-                        [doughnut]="isDoughnut" (select)="onSelect($event)" (activate)="onActivate($event)"
+                        [gradient]="gradient" [legend]="false" [legendPosition]="'right'" [labels]="false"
+                        [doughnut]="true" (select)="onSelect($event)" (activate)="onActivate($event)"
                         (deactivate)="onDeactivate($event)">
                       </ngx-charts-pie-chart>
           </div>
@@ -140,8 +140,8 @@
         <div class="row">
           <div class="col-xs-12 col-md-5" style="padding-left: 0px;">
             <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme3" [results]="operationalDeviceData"
-                        [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition" [labels]="showLabels"
-                        [doughnut]="isDoughnut" (select)="onSelect($event)" (activate)="onActivate($event)"
+                        [gradient]="gradient" [legend]="false" [legendPosition]="'right'" [labels]="false"
+                        [doughnut]="true" (select)="onSelect($event)" (activate)="onActivate($event)"
                         (deactivate)="onDeactivate($event)">
                       </ngx-charts-pie-chart>
           </div>
@@ -163,6 +163,8 @@
       </div>
     </div>
   </div>
+  <tabs [tabs]='mainContentOptions.tabs' (afterTabSelected)="afterTabSelected($event)"></tabs>
+  
   <tabs-content-area [mainContentOptions]="mainContentOptions">
     <div class="py-2">
       <div *ngIf="activeSlide === 'Group Details'">
@@ -392,7 +394,7 @@
               <div class="gap"></div>
             </div>
             <div class="row-sb">
-              <div style="flex: 4;">
+              <div style="flex: 4;height: 500px;">
                 <div class="list-container mt-2">
                   <div style="cursor: pointer;" (click)="zoomCamera(item)"
                     *ngFor="let item of filteredContents[CURR_PAGE - 1]">
@@ -438,45 +440,7 @@
                         </div>
                       </div>
                     </div>
-                  </div>
-                  <!-- <div class="device-details-continer"
-      [ngClass]="{'selected-device': device.deviceId == selectedDevice.deviceId}"
-      *ngFor="let device of filteredContents[CURR_PAGE - 1]" (click)="zoomCamera(device)">
-      <div class="status-container">
-      <div class="active-status" [style.background-color]="getStatusColor(device)"
-      tooltip="Connection Sate"></div>
-      <div class="faulty" tooltip="Fault Status"></div>
-      <div class="operational" tooltip="Operational Status"></div>
-      </div>
-      <div class="device-details">
-      <div class="device-id-details">
-      <div class="device-id-label">
-      <p class="upper-card-label">Device ID:</p>
-      </div>
-      <div class="device-id-value">
-      <p class="upper-card-label">{{device.deviceId}}</p>
-      </div>
-      </div>
-      <div class="serial-number-details">
-      <div class="serial-number-label">
-      <p class="upper-card-label">Serial No:</p>
-      </div>
-      <div class="serial-number-value">
-      <p class="upper-card-label">{{device.serialNo}}</p>
-      </div>
-      </div>
-      </div>
-      <div class="icons-container">
-      <div class="explore-device" style="z-index: 100;" (click)="redirectToMonitor(device)"><img
-      style="height: 25px;width: 25px;cursor:pointer" src="../../../assets/img/icon/logout.svg"
-      #tooltip="matTooltip" matTooltip="Monitor Device" matTooltipPosition="right"
-      matTooltipHideDelay="200"></div>
-      <div class="view-timestamp"><img style="height: 25px;width: 25px;"
-      src="../../../assets/img/icon/clock.svg" #tooltip="matTooltip"
-      matTooltip="{{device.updatedAt | date:'fullTime'}}" matTooltipPosition="right"
-      matTooltipHideDelay="200"></div>
-      </div>
-      </div> -->
+                  </div>                 
                 </div>
                 <nav class="mx-auto d-flex">
                   <pagination [currentPage]="CURR_PAGE" [pageCount]="PAGES" [visiblePages]="PER_PAGE"

@@ -431,6 +431,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
           let filter = {
             "filterCriteria": `{\"$and\":[{\"td.customer_id\":${this.selectedDeviceGroup.customerId}},{\"td.device_type_id\":${parseInt(this.selectedDeviceGroup.deviceTypeId)}}]}`
           }
+      
           console.log("query array", filter);
           this.getHierarchyData(filter, true);
           this.getBusIds(filter);
