@@ -68,10 +68,13 @@ export class EditDeviceGroupScreenComponent implements OnInit {
       type: 'Select Fault Code'
     },
     {
-      type: 'No Faults'
+    type: 'No Faults'
+    },
+    {
+      type: 'Unfiltered'
     }];
 
-  faultSelectionType = 'Any Fault';
+  faultSelectionType = 'Unfiltered';
   sortOptions = [
     {
       key: 'Sort by Operational Status',
@@ -1156,6 +1159,8 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     this.busIds = [];
     this.filterCriteriaForDevices.selectedDevicePositions = "";
     this.devicePositions = [];
+    this.currentSelectedFilter = 'deviceType';
+    this.searchDevices();
   }
 
   clickedRadioButton(val, type) {
@@ -1417,7 +1422,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
           queryArr.push(`{\"fault_status\":\"None\"}`)
         }
         if (property === 'selectedFaultsStatus'&& this.faultSelectionType  == "Any Fault" ) {
-          queryArr.push(`{\"fault_status\":\"Out of Service\"}`)
+          queryArr.push(`{\"fault_status\":{\"$in\":[\"Out of Service\",\"degraded\"]}}`)
         }
         if (property === 'selectedOperationalStatus' && this.selectedOperationalStatus !== 'Any Status') {
           queryArr.push(selectedOperationalStatus)

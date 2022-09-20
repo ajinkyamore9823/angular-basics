@@ -50,6 +50,9 @@ export class SelectSearchComponent implements OnInit, OnChanges {
       } else {
         // this.showMenu = true;
       }
+      if(document.getElementsByClassName("menu-option-wrapper").length === 0){
+        this.optionCheckArr = this.optionArray;
+      }
     });
     if (this.label == undefined || this.label == null) {
       if (this.value) {

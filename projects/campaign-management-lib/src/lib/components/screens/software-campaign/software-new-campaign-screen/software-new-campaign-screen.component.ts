@@ -147,9 +147,12 @@ faultSelectionArr = [
   },
   {
     type: 'No Faults'
+  },
+  {
+    type: 'Unfiltered'
   }];
 
-faultSelectionType = 'Any Fault';
+faultSelectionType = 'Unfiltered';
   packageSelectedCheck: boolean = false;
   @ViewChild('child') child: any;
   @ViewChild('forCampBtnValue') forCampBtnValue : any;
@@ -781,8 +784,9 @@ afterSelectingDeviceType(event){
         if (property === 'selectedFaultsStatus'&& this.faultSelectionType  == "No Faults" ) {
           queryArr.push(`{\"fault_status\":\"None\"}`)
         }
-        if (property === 'selectedFaultsStatus'&& this.faultSelectionType  == "Any Fault" ) {
-          queryArr.push(`{\"fault_status\":\"Out of Service\"}`)
+        if (property === 'selectedFaultsStatus'&& (this.faultSelectionType  == "Any Fault" || this.faultSelectionType  == "Select Fault Code") ) {
+          // queryArr.push(`{\"fault_status\":\"Out of Service\"}`)
+          queryArr.push(`{\"fault_status\":{\"$in\":[\"Out of Service\",\"degraded\"]}}`)
         }
         if (property === 'selectedOperationalStatus' && this.selectedOperationalStatus !== 'Any Status') {
           queryArr.push(selectedOperationalStatus)
