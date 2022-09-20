@@ -191,8 +191,7 @@
       <div *ngIf="!forDeviceMonitoring">
         <div class="list-item" style="cursor: pointer; height: 50px;" (click)="selectSidebarItem(item)"
           *ngFor="let item of paginatedContent[CURR_PAGE - 1] || content"
-          [ngClass]="selectedItem === item ? 'onclick-active' : 'item-item'">
-
+          [ngClass]="selectedItem[listOptions.sortKeys[0]] === item[listOptions.sortKeys[0]] ? 'onclick-active' : 'item-item'">
           <span style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis; margin-right: 10px;">
             <ng-container *ngIf="item.imageUrl">
               <div *ngIf="item.imageUrl.length===2" class="user-fab fab-sm">{{ item.imageUrl }}</div>
@@ -210,31 +209,28 @@
           <span class="hide" *ngIf="listOptions.showDelete" style="display: flex; align-items: center; justify-content: center; height: 50%;width: 44px; position: absolute;bottom: 0;right: 0; color: #FFFFFF;border-radius: 8px 0 8px 0;
       background-color: #E76C6C;font-family: Roboto;font-size: 8px;letter-spacing: 0;line-height: 9px;"
             (click)="deleteSidebarItem(item)">Delete</span>
-
         </div>
       </div>
-      <div *ngIf="forDeviceMonitoring">
-     
+      <div *ngIf="forDeviceMonitoring">     
         <div style="cursor: pointer;" (click)="selectSidebarItem(item)"
-          *ngFor="let item of paginatedContent[CURR_PAGE - 1] || content">
-        
+          *ngFor="let item of paginatedContent[CURR_PAGE - 1] || content">        
           <mat-card style="padding: 0px;border-radius: 8px;margin-bottom: 5%;"
             [ngStyle]="{'border-left':getStyle(item)}" [ngClass]="selectedItem === item ? 'active-monitor-card' : item.connectionState === 'Disconnected'? 'disconnected-monitor-card':'monitor-card'">
             <div class="card-header"
               style="padding: 10px; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">
               <span title="{{item[listOptions.sortKeys[0]] || 'NA' }}">{{item[listOptions.sortKeys[0]] || "NA" }}</span>
             </div>
-            <mat-divider></mat-divider>
+            <mat-divider style="border-color: #7b7b7b !important;"></mat-divider>
             <div
               style="padding-left: 10px;display: flex;align-items: center;text-align: start;border-bottom-left-radius: 8px;">
               <div style="flex: 1;">
-                <div style="font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 24px;">
+                <div style="font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 24px;font-weight: 500;">
                   Operational Status: </div>
                 <div style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 24px;">
                   {{item.operationalStatus || "NA"}}</div>
               </div>
               <div style="flex: 1;margin-left: 10px;">
-                <div style=" font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 24px;">
+                <div style=" font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 24px;font-weight: 500;">
                   Fault Codes:
                 </div>
                 <div>
@@ -246,8 +242,7 @@
             </div>
           </mat-card>
         <!-- </div> -->
-        </div>
-       
+        </div>       
         </div>
 
       <div *ngIf="content?.length === 0">
