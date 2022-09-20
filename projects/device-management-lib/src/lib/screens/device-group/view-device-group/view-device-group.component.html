@@ -45,8 +45,8 @@
         <div class="row">
           <div class="col-xs-12 col-md-5">
             <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme1" [results]="connectedDeviceData"
-                  [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition" [labels]="showLabels"
-                  [doughnut]="isDoughnut" (select)="onSelect($event)" (activate)="onActivate($event)"
+                  [gradient]="gradient" [legend]="false" [legendPosition]="'right'" [labels]="false"
+                  [doughnut]="true" (select)="onSelect($event)" (activate)="onActivate($event)"
                   (deactivate)="onDeactivate($event)">
                 </ngx-charts-pie-chart>
           </div>
@@ -108,8 +108,8 @@
         <div class="row">
           <div class="col-xs-12 col-md-5">
             <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme2" [results]="faultyDeviceData"
-                        [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition" [labels]="showLabels"
-                        [doughnut]="isDoughnut" (select)="onSelect($event)" (activate)="onActivate($event)"
+                        [gradient]="gradient" [legend]="false" [legendPosition]="'right'" [labels]="false"
+                        [doughnut]="true" (select)="onSelect($event)" (activate)="onActivate($event)"
                         (deactivate)="onDeactivate($event)">
                       </ngx-charts-pie-chart>
           </div>
@@ -140,8 +140,8 @@
         <div class="row">
           <div class="col-xs-12 col-md-5" style="padding-left: 0px;">
             <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme3" [results]="operationalDeviceData"
-                        [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition" [labels]="showLabels"
-                        [doughnut]="isDoughnut" (select)="onSelect($event)" (activate)="onActivate($event)"
+                        [gradient]="gradient" [legend]="false" [legendPosition]="'right'" [labels]="false"
+                        [doughnut]="true" (select)="onSelect($event)" (activate)="onActivate($event)"
                         (deactivate)="onDeactivate($event)">
                       </ngx-charts-pie-chart>
           </div>
@@ -163,6 +163,8 @@
       </div>
     </div>
   </div>
+  <tabs [tabs]='mainContentOptions.tabs' (afterTabSelected)="afterTabSelected($event)"></tabs>
+  
   <tabs-content-area [mainContentOptions]="mainContentOptions">
     <div class="py-2">
       <div *ngIf="activeSlide === 'Group Details'">
