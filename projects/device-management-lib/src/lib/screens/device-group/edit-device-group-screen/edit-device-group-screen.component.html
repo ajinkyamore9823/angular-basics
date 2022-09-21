@@ -2,7 +2,7 @@
   <div class="container-fluid py-4 px-5" style="padding-right: 24px !important;">
     <creation-content-area [contentOptions]="contentOptions">
 
-      <app-scrollabel-tabs class="py-4 px-4" style="margin: 0px auto;" [showBtn]="false" [scrollable]='false'
+      <app-scrollabel-tabs #child #forBtnValue class="py-4 px-4" style="margin: 0px auto;" [showBtn]="false" [scrollable]='false'
         [tabs]="tabs" (emitSelectedTab)="selectedTab($event)">
       </app-scrollabel-tabs>
 

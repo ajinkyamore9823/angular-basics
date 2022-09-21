@@ -979,7 +979,13 @@ saveData = {
     this.map.resize();
   }
 
-  selectedTab(tab) { this.activeTab = tab; }
+  selectedTab(tab) { this.activeTab = tab; 
+    if(this.activeTab == 'Select Devices'){
+      setTimeout(()=>{
+        this.checkPageValidation();
+      },500);
+    }
+  }
 
   
   getDeviceTypes() {

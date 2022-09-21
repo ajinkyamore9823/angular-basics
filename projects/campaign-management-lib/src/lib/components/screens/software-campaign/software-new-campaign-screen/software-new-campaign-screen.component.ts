@@ -355,6 +355,9 @@ faultSelectionType = 'Unfiltered';
     if (tab === 'Devices') {
       //this.packageDataCount = 0;
       //this.createCampaignData.devices = []
+      setTimeout(()=>{
+        this.checkPageValidation();
+      },500);
       this.PAGES = this.devices.length;
       this.CURR_PAGE = 1;
     } else {

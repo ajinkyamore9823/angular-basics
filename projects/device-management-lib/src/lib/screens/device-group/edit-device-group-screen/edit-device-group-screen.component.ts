@@ -22,7 +22,8 @@ declare let FullscreenControl;
   styleUrls: ['./edit-device-group-screen.component.scss']
 })
 export class EditDeviceGroupScreenComponent implements OnInit {
-
+  @ViewChild('child') child: any;
+  @ViewChild('forBtnValue') forBtnValue : any;
   conectionStatuses = [
     {
       status: 'Any Status'
@@ -161,6 +162,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   isDevicePosition = true;
   currentSelectedFilter = '';
   hierarchyOrder = ['agency', 'operator', 'facility', 'busId', 'devicePosition'];
+  isDisabled: boolean = false;
 
   constructor(
     private intercom: IntercomService,
@@ -191,9 +193,10 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     selectedOperators: ""
   };
   contentOptions = {
-    createBtn: 'Save',
+    createBtn: 'NEXT',
     cancleBtn: 'Cancel',
     tab: ['Edit Group'],
+    isDisabled: false,
     onCreateClicked: this.saveDevice.bind(this),
     onCancleClicked: this.cancleClicked.bind(this)
   };
@@ -298,7 +301,35 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   }
 
   saveDevice() {
-    this.updateData.deviceCount = this.selectedDevices.length;
+    if(this.activeTab === 'Device Details'){
+      if (!this.validate()) {
+        console.log(this.editDeviceForm.hasError);
+        console.log("missed fields>>>>>>>>>", this.missedFields);
+        let errorField1 = "device group name"
+        let errorField2 = "device group description"
+        let errText = ""
+        this.missedFields.forEach(el => {
+          if (el === "deviceGroupDescription") {
+            errText += " " + errorField2
+          }
+          if (el === "deviceTypeName") {
+            errText += " " + errorField1
+          }
+        });
+
+        this.intercom.showToaster('Please fill missing details', `Please fill information for ${errText} `, TOASTER_TYPES.ERROR);
+        return;
+      }
+      if (this.editDeviceForm.invalid) {
+        this.intercom.showToaster('Form validation failed', 'Please enter valid data for input fields', TOASTER_TYPES.ERROR);
+        return;
+      }
+    this.contentOptions.createBtn = 'Save Group';
+    this.child.selectTab(1);   
+    this.forBtnValue.changeTab();   
+    this.checkPageValidation();
+    }else{
+      this.updateData.deviceCount = this.selectedDevices.length;
     this.updateData.deviceDescription = this.getformControls().deviceGroupDescription.value;
     this.updateData.deviceGroupName = this.getformControls().deviceTypeName.value;
 
@@ -368,6 +399,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
         });
       }
     })
+    }
   }
 
   ngOnInit(): void {
@@ -1057,7 +1089,27 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   onResized(event) {
     this.map.resize();
   }
-  selectedTab(tab) { this.activeTab = tab; }
+  selectedTab(tab) { this.activeTab = tab; 
+    if(this.activeTab == 'Select Devices'){
+      this.contentOptions.createBtn = 'Save Group'
+      setTimeout(()=>{
+        this.checkPageValidation();
+      },500);
+    }else{
+      this.contentOptions.createBtn = 'Next';
+      this.contentOptions.isDisabled = false;
+    }
+  }
+
+  checkPageValidation() {
+    if (this.editDeviceForm.valid && this.selectedDevices.length > 0) {
+      this.isDisabled = false;
+    }
+    else {
+      this.isDisabled = true;
+    }
+    this.contentOptions.isDisabled = this.isDisabled;
+  }
 
   selectedDevices: any = [];
   deviceSelectCheck: boolean = false;
@@ -1112,6 +1164,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     this.preExitendDevices = PaginationComponent.processPages(this.devicesForFilter, this.PAGES, this.PER_PAGE)
     this.devices = [...this.preExitendDevices];
     //this.checkPageValidation();
+    this.checkPageValidation();
   }
 
   onSelectDeviceView(device) {
@@ -1125,6 +1178,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     this.onSelectDevice(device)
     //this.selectedDevicesView = this.filteredSelectedDevices;
     //this.checkPageValidation();
+    this.checkPageValidation();
   }
 
   resetFilter() {
