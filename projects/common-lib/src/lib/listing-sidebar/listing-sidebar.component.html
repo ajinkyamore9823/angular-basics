@@ -23,8 +23,8 @@
       <img *ngIf="showMap" style="height: 20px;" src="assets/img/globe.svg"></button>
   </div>
 
-  <div class="filter" *ngIf="showFilter">
-    <div style="background-color: #24354A;">
+  <div class="filter" style="background-color: #24354A;height: 975px;" *ngIf="showFilter">
+    <div style="background-color: #24354A;max-height: 93%;overflow-y: scroll;">
       <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
         <div style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
           Device Types</div>
@@ -69,7 +69,7 @@
           <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
             Filter the Device List based on the Fault Status of the device
           </p>
-          <app-dropdown #dgnFaultSelection style="display: block; width: 100%;" [options]="faultSelectionArr" [key]="'type'"
+          <app-dropdown #lsFaultSelection style="display: block; width: 100%;" [options]="faultSelectionArr" [key]="'type'"
             (afterSelected)="afterFaultSelection($event)" [value]="faultSelectionType" >
           </app-dropdown>
         </div>
@@ -167,12 +167,10 @@
             [valueKey]="'key'" [isSearch]="true" [isCheckbox]="true">
           </app-select-search>
         </div>
-        
-        <div style="background-color: #24354A;float: right;" class="p-3">
-          <app-button (click)="resetFilter()">RESET</app-button>
-        </div>
       </div>
-
+    </div>
+    <div style="background-color: #24354A;float: right;" class="p-3">
+      <app-button (click)="resetFilter()">RESET</app-button>
     </div>
   </div>
   <div class="listing" *ngIf="!showFilter">

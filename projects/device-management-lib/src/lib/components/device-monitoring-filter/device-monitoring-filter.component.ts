@@ -14,7 +14,7 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges {
 
   selectedDevicesView:any;
   PAGES = 1;
-  PER_PAGE = 10;
+  PER_PAGE = 24;
   CURR_PAGE = 1;
   deviceTypes : any;
   filteredDevices : any;

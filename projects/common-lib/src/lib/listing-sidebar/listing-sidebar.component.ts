@@ -102,7 +102,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   mapEnabled: boolean = false;
   // Pagination VARIABLES
   CURR_PAGE = 1;
-  PER_PAGE = 20;
+  PER_PAGE = 24;
   PAGES = 1;
   selectedModule;
   selectedCustomer: any;
@@ -676,9 +676,21 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   }
 
   resetFilter() {
-    this.filterCriteria.selectedConnectionStatus = "";
-    this.filterCriteria.selectedFaultsStatus = "";
-    this.filterCriteria.selectedOperationalStatus = "";
+    this.filterCriteria = {
+      deviceTypeId: "",
+      selectedConnectionStatus: "",
+      selectedFaultsStatus: "",
+      selectedOperationalStatus: "",
+      location: {},
+      selectedBusIds: "",
+      selectedAgencies: "",
+      selectedFacilities: "",
+      selectedDevicePositions: "",
+      selectedOperators: ""
+    }
+    this.devices = []
+    this.updatedDevices.emit(this.devices)
+    this.selectedDeviceType = undefined;
     // this.filterCriteria.deviceTypeId = "";
     // this.selectedDeviceType = undefined;
     this.selectedConnectionStatus = undefined;
@@ -686,11 +698,21 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     this.selectedOperationalStatus = undefined;
     this.filterCriteria.location = {};
     this.faultSelectionType = undefined;
-    //this.elDeviceType.resetLabel();
+    this.elDeviceType.resetLabel();
     this.elConnectionState.resetLabel();
     this.elFaultSelection.resetLabel();
     this.elOperationalState.resetLabel();
-    this.searchDevices();
+    this.selectedAgency = undefined;
+    this.selectedBusId = undefined;
+    this.selectedFacility = undefined;
+    this.selectedOperator = undefined;
+    this.agencies = [];
+    this.facilities = []
+    this.operators = []
+    this.busIds = [];
+    this.busPositions = [];
+    this.devicePositions = [];
+    //this.searchDevices();
   }
 
   //   clickedRadioButton(val,type){

@@ -100,7 +100,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   }
   packageDataCount: number = null;
   PAGES = 1;
-  PER_PAGE = 10;
+  PER_PAGE = 24;
   CURR_PAGE = 1;
 
 
@@ -1284,40 +1284,41 @@ afterSelectingDeviceType(event){
   }
 
   resetFilter() {
-    this.filterCriteria.selectedConnectionStatus = "";
-    this.filterCriteria.selectedFaultsStatus = "";
-    this.filterCriteria.selectedOperationalStatus = "";
-    this.filterCriteria.selectedConnectionStatus = "";
-    this.filterCriteria.selectedFaultsStatus = "";
-    this.filterCriteria.selectedOperationalStatus = "";
-    this.filterCriteria.deviceTypeId = "";
-    this.selectedDeviceType = "";
+    this.filterCriteria = {
+      deviceTypeId: "",
+      selectedConnectionStatus: "",
+      selectedFaultsStatus: "",
+      selectedOperationalStatus: "",
+      location: {},
+      selectedBusIds: "",
+      selectedAgencies: "",
+      selectedFacilities: "",
+      selectedDevicePositions: "",
+      selectedOperators: ""
+    }
+    this.devices = [];  
+    this.devicesForFilter = []; 
+    this.selectedDevicesView = [];
+    this.createCampaignData.devices = [];
+    this.selectedDeviceType = undefined;
     this.selectedConnectionStatus = undefined;
     this.selectedFaultsStatus = undefined;
     this.selectedOperationalStatus = undefined;
-    this.faultSelectionType = undefined;
     this.filterCriteria.location = {};
+    this.faultSelectionType = undefined;
     this.elDeviceType.resetLabel();
     this.elConnectionState.resetLabel();
-    this.elOperationalState.resetLabel();
     this.elFaultSelection.resetLabel();
-    this.devices = [];
-    this.devicesForFilter = [];
-    this.filteredSelectedDevices = [];
-    this.createCampaignData.devices = [];
-    this.filterCriteria.selectedAgencies = "";
+    this.elOperationalState.resetLabel();
     this.selectedAgency = undefined;
-    this.agencies = [];
-    this.filterCriteria.selectedOperators = "";
-    this.selectedOperator = undefined;
-    this.operators = [];
-    this.filterCriteria.selectedFacilities = "";
-    this.selectedFacility = undefined;
-    this.facilities = [];
-    this.filterCriteria.selectedBusIds = "";
     this.selectedBusId = undefined;
+    this.selectedFacility = undefined;
+    this.selectedOperator = undefined;
+    this.agencies = [];
+    this.facilities = []
+    this.operators = []
     this.busIds = [];
-    this.filterCriteria.selectedDevicePositions = "";
+    this.busPositions = [];
     this.devicePositions = [];
     //this.searchDevices();
   }
