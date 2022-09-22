@@ -275,7 +275,7 @@ saveData = {
   // Pagination VARIABLES
   CURR_PAGE = 1;
   PER_PAGE = 18;
-  PAGES = 1;
+  PAGES = 0;
   tabs = ['Device Details', 'Select Devices'];
   activeTab = 'Device Details';
   deviceSelectCheck: boolean = false;

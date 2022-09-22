@@ -269,10 +269,10 @@
                                                 <app-button (click)="resetFilter()">RESET</app-button>
                                             </div> -->
                                         </div>
-                                        <div style="float: right;" class="p-3">
-                                          <app-button (click)="resetFilter()">RESET</app-button>
-                                      </div>
                                     </div>
+                                    <div style="float: right;" *ngIf="selectedDevice !== 'Device Groups'" class="p-3">
+                                      <app-button (click)="resetFilter()">RESET</app-button>
+                                  </div>
                                     <div *ngIf="selectedDevice === 'Device Groups'" style="background-color: #24354A;">
                                         <div>
                                             <config-listing-sidebar [listOptions]="listOptions">
