@@ -301,7 +301,7 @@
                   </div>
 
                   <div class="example-container" [class.example-is-mobile]="true">
-                    <div class="col-md-12" style="display: inline-flex;">
+                    <div class="col-md-12" style="display: inline-flex;white-space: nowrap;">
                       <div style="float:left; border-radius: 8px;margin-right: 5px; padding-top: 29px; font-size: 16px; " class="col-md-4 mr-3" [ngStyle]="{'display': devicesForFilter.length>0 ? (selectedDevices.length === 0 ? 'inline-flex': 'none'): 'none' }" >{{devicesForFilter.length}} devices found</div>
                       <div style="float:left; border-radius: 8px;margin-right: 5px; padding-top: 29px;" class="col-md-4 mr-3"
                         [ngStyle]="{'display':selectedDevices.length>0?'inline-flex': 'none'}">
@@ -313,7 +313,7 @@
                             <mat-icon>expand_more</mat-icon>
                           </div>
                   
-                          <div class="menu-option-wrapper" *ngIf="showMenu " style="width: auto;">
+                          <div class="menu-option-wrapper" *ngIf="showMenu " style="width: auto;position: absolute;top: 37px;">
                             <div *ngIf="selectOptions[0] && selectOptions[0]['key'];else showSimpleOptions">
                               <button mat-menu-item *ngFor="let option of selectOptions" (click)="selectedViewOptions($event, option)">{{
                                 option['key'] }}</button>
@@ -326,7 +326,7 @@
                         </div>
                         <span style="margin-top: 7px;margin-left: 4px;word-spacing: -0.5px;font: 300 16px / 20px Roboto, sans-serif;"> out of {{devicesForFilter.length}} </span>
                       </div>
-                      <button class="col-md-2" style="height:32px ;position: relative;  top: 29px; font-size: 16px;" mat-stroked-button color="primary"
+                      <button class="col-md-2" style="height:32px ;position: relative;  top: 29px;left: 60px; font-size: 16px;" mat-stroked-button color="primary"
                         [ngStyle]="{'visibility': selectedDevices.length>0 ? 'visible' : 'hidden'}" (click)="snav.toggle();selectedDevicesView = selectedDevices">View
                         Selected</button>
                       <div class="col-md-6" *ngIf="devicesForFilter.length>0">
@@ -362,13 +362,13 @@
                                 </div>
                                 <app-dropdown style="display: block; float: right; margin-right: 5px; width: 25%;margin-top:10px;"
                                   [options]="sortOptions" [key]="'key'" (afterSelected)="afterSortTypeSelected($event)"
-                                  [value]="'Sort by'" class="">Sort by
+                                  [value]="'Sort by'" class="sortby">Sort by
                                 </app-dropdown>
                               </div>
                             </div>
                             
                             <div *ngIf="!mapEnabled" class="row" id="test2" style="overflow-x: hidden;overflow-y: auto; width: 100%;">
-                              <div *ngFor="let one of selectedDevicesView" style="height: fit-content;" class="col-md-3 mt-2 mb-2">
+                              <div *ngFor="let one of selectedDevicesView" style="height: fit-content; " class="col-md-3 mt-2 mb-2">
                                 <device-card [one]="one" (onSelectDevice)="onSelectDeviceView(one)"></device-card>
                               </div>
                   

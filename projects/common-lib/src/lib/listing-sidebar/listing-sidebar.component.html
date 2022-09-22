@@ -1,10 +1,12 @@
-<div class="listing-sidebar-wrapper">
+
+<div class="listing-sidebar-wrapper" >
   <div *ngIf="!forDeviceMonitoring">
     <searchbar [content]="listOptions.list" [searchLabels]="listOptions.sortKeys" [(searchModel)]="searchModel"
       (afterSearch)="afterSearch($event)" style="display: inline-block;padding: 5%;padding-bottom: 30px;width: 100%;">
     </searchbar>
   </div>
   <div *ngIf="forDeviceMonitoring">
+    
     <searchbar [content]="listOptions.list" [searchLabels]="listOptions.sortKeys" [(searchModel)]="searchModel"
       (afterSearch)="afterSearch($event)"
       style="padding:0.6em !important;display: inline-block;padding: 5%;padding-bottom: 30px;width: 65%;">

@@ -315,14 +315,14 @@
                                           <div style="float:left; border-radius: 8px;margin-right: 5px;padding-top: 29px;" class="col-md-4 mr-3"
                                             [ngStyle]="{'display': createCampaignData.devices.length>0 ? 'inline-flex' : 'none'}">
                                       
-                                            <div #menu style="position: relative;">
+                                            <div #menu style="position: relative;white-space: nowrap;">
                                               <div class="menu-container" (click)="showMenu = !showMenu" style="opacity: 1; width: auto; background: #0C7FCC;">
-                                                <div style="font:300 16px / 20px Roboto, sans-serif">{{createCampaignData.devices.length}} Devices Selected 
+                                                <div style="font:300 16px / 20px Roboto, sans-serif ">{{createCampaignData.devices.length}} Devices Selected 
                                                 </div>
                                                 <mat-icon>expand_more</mat-icon>
                                               </div>
                                       
-                                              <div class="menu-option-wrapper" *ngIf="showMenu " style="width: auto;">
+                                              <div class="menu-option-wrapper" *ngIf="showMenu " style="width: auto;position: absolute;top: 37px;">
                                                 <div *ngIf="selectOptions[0] && selectOptions[0]['key'];else showSimpleOptions">
                                                   <button mat-menu-item *ngFor="let option of selectOptions" (click)="selectedViewOptions($event, option)">{{
                                                     option['key'] }}</button>
@@ -335,7 +335,7 @@
                                               <span style="margin-top: 7px;margin-left: 4px;word-spacing: -0.5px;font: 300 16px / 20px Roboto, sans-serif;"> out of {{devicesForFilter.length}} </span>
                                             </div>
                                           </div>
-                                          <button class="col-md-2" style="height:32px ;position: relative; top: 29px;font-size: 16px;" mat-stroked-button color="primary"
+                                          <button class="col-md-2" style="height:32px ;position: relative; top: 29px;left: 60px;font-size: 16px;" mat-stroked-button color="primary"
                                             [ngStyle]="{'visibility': createCampaignData.devices.length>0 ? 'visible' : 'hidden'}" (click)="snav.toggle();selectedDevicesView = createCampaignData.devices ">View
                                             Selected</button>
                                           <div class="col-md-6" *ngIf="devicesForFilter.length>0">
