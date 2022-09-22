@@ -99,7 +99,7 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
   }
   packageDataCount: number = null;
   PAGES = 1;
-  PER_PAGE = 24;
+  PER_PAGE = 18;
   CURR_PAGE = 1;
 packageSelectedCheck : boolean = false;
 conectionStatuses = [

@@ -124,7 +124,7 @@
                   <mat-icon style="color: #7B7B7B;">chevron_left</mat-icon>
                 </div>
               </div>
-              <div class="px-3">
+              <div class="px-3" *ngIf="PAGES > 0">
                 <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE"
                   (afterPageSelected)="afterPageSelected($event)">
                 </pagination>

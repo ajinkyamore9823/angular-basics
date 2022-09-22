@@ -270,7 +270,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   }
   // Pagination VARIABLES
   CURR_PAGE = 1;
-  PER_PAGE = 24;
+  PER_PAGE = 18;
   PAGES = 1;
 
   cancleClicked() {

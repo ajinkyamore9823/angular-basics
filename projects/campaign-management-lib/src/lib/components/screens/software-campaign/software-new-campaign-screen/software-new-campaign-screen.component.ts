@@ -100,7 +100,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   }
   packageDataCount: number = null;
   PAGES = 1;
-  PER_PAGE = 24;
+  PER_PAGE = 18;
   CURR_PAGE = 1;
 
 

@@ -100,8 +100,8 @@
                 </div>
               </div>
               <div class="row" style="padding-left: 1.5%;padding-right: 1.5%;">
-                <div style="background-color: #24354A;height: 975px;" class="px-0 col-md-4">
-                  <div style="background-color: #24354A;max-height: 93%;overflow-y: scroll;">
+                <div style="background-color: #24354A;height: 810px;" class="px-0 col-md-4">
+                  <div style="background-color: #24354A;max-height: 92%;overflow-y: scroll;">
                     <!-- <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                       <div
                         style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
@@ -263,7 +263,7 @@
                       </div> -->
                     </div>
                   </div>
-                  <div style="background-color: #24354A;float: right;" class="p-3">
+                  <div style="float: right;" class="p-3">
                     <app-button (click)="resetFilter()">RESET</app-button>
                   </div>
                   <!-- <div *ngIf="selectedDevice === 'Device Groups'" style="background-color: #24354A;">
@@ -275,7 +275,7 @@
 
 
                 </div>
-                <div class="col-md-8" style="overflow: hidden;height: 985px;">
+                <div class="col-md-8" style="overflow: hidden;height: 800px;">
                   <div class="py-2"
                     style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;">
 
@@ -429,7 +429,7 @@
                       <!-- <mat-icon style="color: #7B7B7B;">chevron_left</mat-icon> -->
                     </div>
                   </div>
-                  <div class="px-3">
+                  <div class="px-3" *ngIf="PAGES > 0">
                     <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE"
                       (afterPageSelected)="afterPageSelected($event)">
                     </pagination>

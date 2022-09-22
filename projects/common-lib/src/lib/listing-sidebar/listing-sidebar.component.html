@@ -23,8 +23,8 @@
       <img *ngIf="showMap" style="height: 20px;" src="assets/img/globe.svg"></button>
   </div>
 
-  <div class="filter" style="background-color: #24354A;height: 975px;" *ngIf="showFilter">
-    <div style="background-color: #24354A;max-height: 93%;overflow-y: scroll;">
+  <div class="filter" style="background-color: #24354A;height: 810px;" *ngIf="showFilter">
+    <div style="background-color: #24354A;max-height: 92%;overflow-y: scroll;">
       <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
         <div style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
           Device Type</div>
@@ -169,7 +169,7 @@
         </div>
       </div>
     </div>
-    <div style="background-color: #24354A;float: right;" class="p-3">
+    <div style="float: right;" class="p-3">
       <app-button (click)="resetFilter()">RESET</app-button>
     </div>
   </div>
@@ -247,7 +247,7 @@
         No Entries Found with Text <br /> <b>{{ searchModel }}</b>
       </div>
     </div>
-    <div class="px-4 py-2" style="background: #293746;" *ngIf="listOptions.paginationEnabled">
+    <div class="px-4 py-2" style="background: #293746;" *ngIf="listOptions.paginationEnabled && PAGES>0">
       <pagination [pageCount]="PAGES" [visiblePages]="5" (afterPageSelected)="afterPageSelected($event)">
       </pagination>
     </div>
