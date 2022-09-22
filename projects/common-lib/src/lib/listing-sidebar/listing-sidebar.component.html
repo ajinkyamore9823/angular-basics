@@ -26,18 +26,18 @@
   <div class="filter" style="background-color: #24354A;height: 975px;" *ngIf="showFilter">
     <div style="background-color: #24354A;max-height: 93%;overflow-y: scroll;">
       <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
-        <div style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-          Device Types</div>
+        <div style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
+          Device Type</div>
         <app-dropdown #lsDeviceType style="display: block; width: 100%;" [options]="deviceTypes" [key]="'deviceType'"
           (afterSelected)="afterSelectingDeviceType($event)" [value]="selectedDeviceType">
         </app-dropdown>
       </div>
       <div>
         <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
-          <div style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+          <div style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
             Connection Status</div>
-          <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
-            Filter the Device List based on the Connection Status of the device
+          <p style="color: #7B7B7B; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0">
+            Filter the Device List based on the Connection Status
           </p>
           <app-dropdown #lsConnectionState style="display: block; width: 100%;" [options]="conectionStatuses"
             [key]="'status'" (afterSelected)="afterSelectingConnection($event)" [value]="selectedConnectionStatus">
@@ -64,10 +64,10 @@
         </div>
         <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
           <div
-            style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+            style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
             Fault Status</div>
-          <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
-            Filter the Device List based on the Fault Status of the device
+          <p style="color: #7B7B7B; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0">
+            Filter the Device List based on the Fault Status
           </p>
           <app-dropdown #lsFaultSelection style="display: block; width: 100%;" [options]="faultSelectionArr" [key]="'type'"
             (afterSelected)="afterFaultSelection($event)" [value]="faultSelectionType" >
@@ -76,10 +76,10 @@
         <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3"
           *ngIf="faultSelectionType === 'Select Fault Code'">
           <div
-            style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+            style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
             {{faultSelectionType}}</div>
-          <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
-            Filter the Device List based on the Fault Status of the device
+          <p style="color: #7B7B7B; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0">
+            Filter the Device List based on the Fault Status
           </p>
 
           <app-select-search [dropdownName]="'fault status'" *ngIf="faultSelectionType === 'Select Fault Code'"
@@ -89,10 +89,10 @@
             [isSearch]="true" [isCheckbox]="true" class="multiSelect"></app-select-search>
         </div>
         <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
-          <div style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+          <div style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
             Operational Status</div>
-          <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
-            Filter the Device List based on the Operational Status of the device
+          <p style="color: #7B7B7B; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0">
+            Filter the Device List based on the Operational Status
           </p>
           <app-dropdown #lsOperationalState style="display: block; width: 100%;" [options]="operationalStatuses"
             [key]="'status'" (afterSelected)="afterSelectingOperationalStatus($event)"
@@ -102,10 +102,10 @@
 
         <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
           <div
-            style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+            style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
             Agency Name</div>
-          <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
-            Filter the Device List based on the Agency Name of the device
+          <p style="color: #7B7B7B; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0">
+            Filter the Device List based on the Agencies
           </p>
           <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Agency Name'" style="display: block; width: 100%;"
             [key]="'agencyName'" [isSelectAll]="false" [options]="agencies"
@@ -115,10 +115,10 @@
         </div>
         <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
           <div
-            style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+            style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
             Operator Name</div>
-          <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
-            Filter the Device List based on the Operator Name of the device
+          <p style="color: #7B7B7B; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0">
+            Filter the Device List based on the Operators
           </p>
           <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Operator Name'" style="display: block; width: 100%;"
             [key]="'operatorName'" [isSelectAll]="false" [options]="operators"
@@ -128,10 +128,10 @@
         </div>
         <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
           <div
-            style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+            style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
             Facility Name</div>
-          <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
-            Filter the Device List based on the Facility Name of the device
+          <p style="color: #7B7B7B; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0">
+            Filter the Device List based on the Facilities
           </p>
           <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Facility Name'" style="display: block; width: 100%;"
             [key]="'facilityName'" [isSelectAll]="false" [options]="facilities"
@@ -142,10 +142,10 @@
 
         <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
           <div
-            style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+            style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
             Bus ID</div>
-          <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
-            Filter the Device List based on the Bus ID of the device
+          <p style="color: #7B7B7B; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0">
+            Filter the Device List based on the Bus IDs
           </p>
           <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Bus ID'" style="display: block; width: 100%;"
             [key]="'busId'" [isSelectAll]="false" [options]="busIds"
@@ -156,10 +156,10 @@
 
         <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
           <div
-            style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+            style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
             Device Position</div>
-          <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
-            Filter the Device List based on the Device Position of the device
+          <p style="color: #7B7B7B; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0">
+            Filter the Device List based on the Device Positions
           </p>
           <app-select-search [disabled]="isDevicePosition" class="multiSelect" [dropdownName]="'Device Position'" style="display: block; width: 100%;"
             [key]="'key'" [isSelectAll]="false" [options]="devicePositions"
