@@ -1,10 +1,12 @@
-<div class="listing-sidebar-wrapper">
+
+<div class="listing-sidebar-wrapper" >
   <div *ngIf="!forDeviceMonitoring">
     <searchbar [content]="listOptions.list" [searchLabels]="listOptions.sortKeys" [(searchModel)]="searchModel"
       (afterSearch)="afterSearch($event)" style="display: inline-block;padding: 5%;padding-bottom: 30px;width: 100%;">
     </searchbar>
   </div>
   <div *ngIf="forDeviceMonitoring">
+    
     <searchbar [content]="listOptions.list" [searchLabels]="listOptions.sortKeys" [(searchModel)]="searchModel"
       (afterSearch)="afterSearch($event)"
       style="padding:0.6em !important;display: inline-block;padding: 5%;padding-bottom: 30px;width: 65%;">
@@ -24,6 +26,9 @@
   </div>
 
   <div class="filter" *ngIf="showFilter">
+    <div>
+    <div class="row" style="padding-left: 1.5%;padding-right: 1.5%;width: auto;">
+      <div style="background-color: #24354A;" >
     <div style="background-color: #24354A;">
       <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
         <div style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
@@ -173,6 +178,9 @@
         </div>
       </div>
 
+    </div>
+      </div>
+    </div>
     </div>
   </div>
   <div class="listing" *ngIf="!showFilter">
