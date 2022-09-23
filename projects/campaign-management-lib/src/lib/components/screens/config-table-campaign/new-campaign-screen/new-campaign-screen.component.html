@@ -315,14 +315,14 @@
                                     <div class="example-container" [class.example-is-mobile]="true">
                                         <div class="col-md-12" style="display: inline-flex;">
 
-                                            <div style="float:left; border-radius: 8px;margin-right: 5px;padding-top: 29px;font-size: 16px; " class="col-md-4 mr-3" [ngStyle]="{'display': devicesForFilter.length>0 ? (createCampaignData.devices.length === 0 ? 'inline-flex': 'none'): 'none' }" >{{devicesForFilter.length}} devices found</div>
+                                            <div style="float:left; border-radius: 8px;margin-right: 5px;padding-top: 29px;font-size: 16px;white-space: nowrap; " class="col-md-4 mr-3" [ngStyle]="{'display': devicesForFilter.length>0 ? (createCampaignData.devices.length === 0 ? 'inline-flex': 'none'): 'none' }" >{{devicesForFilter.length}} devices found</div>
 
                                           <div style="float:left; border-radius: 8px;margin-right: 5px; padding-top: 29px;" class="col-md-4 mr-3"
                                             [ngStyle]="{'display': createCampaignData.devices.length>0?'inline-flex': 'none'}">
                                       
                                             <div #menu style="position: relative;white-space: nowrap;">
                                               <div class="menu-container" (click)="showMenu = !showMenu" style="opacity: 1; width: auto; background: #0C7FCC;">
-                                                <div style="font:300 16px / 20px Roboto, sans-serif">{{createCampaignData.devices.length}} Devices Selected
+                                                <div  style="font:300 16px / 20px Roboto, sans-serif">{{createCampaignData.devices.length}} Devices Selected
                                                 </div>
                                                 <mat-icon>expand_more</mat-icon>
                                               </div>
@@ -363,7 +363,7 @@
                                                   <div class="devices-count"style="padding-top: 29px;">{{createCampaignData.devices.length}} selected devices
                                                     <span class="toolbar-filler" style="flex: 1 1 auto;"></span>
                                                     <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
-                                                      [hidden]="!snav.opened" style="float: right; top: 0">
+                                                      [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 25px;">
                                                       <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
                                                     </button>
                                                   </div>
