@@ -11,6 +11,7 @@ import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
 import { PaginationComponent } from 'common-lib';
 import { MatDialog } from '@angular/material/dialog';
 import { ConfirmationPopupComponent } from '../../../components/confirmation-popup/confirmation-popup.component';
+import { style } from '@angular/animations';
 // import { ScrollabelTabsComponent } from '';
 
 
@@ -678,11 +679,12 @@ saveData = {
 
       // Construct a zoom control and add it to the map.
       this.map.controls.add(new Atlas.control.ZoomControl(), {
-        position: Atlas.ControlPosition.BottomRight
+        position: Atlas.ControlPosition.BottomRight,
+        style: 'dark'
       });
 
       this.map.controls.add(new FullscreenControl({
-        style: 'auto'
+        style: 'dark'
       }), {
         position: Atlas.ControlPosition.BottomRight
       });
@@ -691,7 +693,7 @@ saveData = {
       this.drawingManager = new AtlasDrawingTools.drawing.DrawingManager(this.map, {
         toolbar: new AtlasDrawingTools.control.DrawingToolbar({
           position: 'top-right',
-          style: 'light',
+          style: 'dark',
           // buttons: ['draw-circle']
           buttons: ['draw-circle', 'edit-geometry', 'erase-geometry']
         })
