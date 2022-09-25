@@ -1,0 +1,94 @@
+:host::ng-deep .ngx-datatable.bootstrap .datatable-header{
+  background: #1C394D !important;
+  border-radius: 8px !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+:host::ng-deep .ngx-datatable.bootstrap .datatable-header .datatable-header-cell{
+  border-bottom: 0px;
+}
+
+:host::ng-deep .ngx-datatable .datatable-body .datatable-row-wrapper:first-child{
+  border-bottom: 0;
+  border-top: 0;
+}
+
+:host::ng-deep .ngx-datatable .datatable-body .datatable-row-wrapper{
+  border-bottom: 0;
+  border-top: 1px solid #7B7B7B;
+}
+
+:host::ng-deep .ngx-datatable.bootstrap .datatable-body .datatable-body-row{
+  border-top: 0;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  background-color: #1f2227;
+}
+
+:host::ng-deep .datatable-row-wrapper{
+  padding-left: 0px !important;
+  padding-right: 0px !important;
+}
+
+:host::ng-deep .datatable-body-cell{
+  border-right: 0px;
+}
+
+:host::ng-deep .datatable-body-cell:first-child{
+  padding-left: 0px !important;
+}
+
+:host::ng-deep input[type="checkbox"]:checked {
+  border-color: red !important;
+background-color:red !important;
+}
+
+:host::ng-deep .ngx-datatable.bootstrap .datatable-body .datatable-body-row.active{
+  background-color: #1f2227;
+}
+
+:host::ng-deep .datatable-body-row.active .datatable-row-group{
+  background-color: #1f2227 !important;
+}
+
+:host::ng-deep datatable-body-cell:not(:first-child)>.datatable-body-cell-label{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+// :host::ng-deep datatable-body-cell:first-child{
+//   border-left: 5px solid;
+//   border-radius: 8px;
+// }
+
+::ng-deep .ind-green:first-child {
+  border-left: 5px solid #00B918;
+}
+::ng-deep .ind-yellow:first-child {
+  border-left: 5px solid #FFD600;
+}
+
+::ng-deep .ind-orange:first-child {
+  border-left: 5px solid #F77C00;
+}
+::ng-deep .ind-red:first-child {
+  border-left: 5px solid #C01109;
+}
+
+::ng-deep .ind-grey {
+  background: #797d8136 !important;
+}
+
+:host::ng-deep .datatable-body-cell:first-child{
+  border-radius: 8px 0 0 8px
+}
+
+:host::ng-deep .datatable-body-cell:last-child{
+  border-radius: 0 8px 8px 0
+}
+
+:host::ng-deep .ngx-datatable.bootstrap .datatable-footer{
+  display: none;
+}

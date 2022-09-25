@@ -87,6 +87,8 @@ import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
 import { DeviceCardComponent } from './device-card/device-card.component';
 import { MatDividerModule } from '@angular/material/divider';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { MultiSelectTableComponent } from './multi-select-table/multi-select-table.component';
+import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 
 
 @NgModule({
@@ -158,7 +160,8 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
     CalenderComponent,
     DndDirective,
     SelectSearchComponent,
-    DeviceCardComponent
+    DeviceCardComponent,
+    MultiSelectTableComponent
   ],
   imports: [
     ModalModule.forRoot(),
@@ -180,7 +183,8 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
     MatCheckboxModule,
     NgxMaterialTimepickerModule,
     MatDividerModule,
-    NgbModule
+    NgbModule,
+    NgxDatatableModule
   ],
   exports: [
     // DefaultModalComponent,
