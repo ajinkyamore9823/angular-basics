@@ -109,6 +109,7 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges {
   devicesForFilter: any = [];
   mapEnabled = false;
   @ViewChild('menu') menu;
+  @ViewChild('ndgFPg') elPagination: any
   @Input() public showMenu = false;
   isSortViewClicked = false;
   ngOnInit(): void {
@@ -173,14 +174,21 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges {
   updateSearchModel($event: string) {
     const text = $event.toLowerCase();
     if (text) {
-      this.filteredDevices = this.devices.filter((x: any) => {
+      let filterData = this.devices.filter((x: any) => {
         if (x.serialNo.toLowerCase().includes(text)) {
           return x;
         }
       });
-      console.log('filtered devices on search text', this.devices, this.filteredDevices);
+      this.paginatedDevices = PaginationComponent.processPages(filterData, 0, this.PER_PAGE)
+      this.PAGES  = this.paginatedDevices.length;
+      this.CURR_PAGE = 1;
+      this.elPagination.resetPage();
+      //console.log('filtered devices on search text', this.devices, this.filteredDevices);
     } else {
-      this.filteredDevices = this.devices;
+      this.paginatedDevices = PaginationComponent.processPages( this.devices, 0, this.PER_PAGE)
+      this.PAGES  = this.paginatedDevices.length;
+      this.CURR_PAGE = 1;
+      this.elPagination.resetPage();
     }
   }
 
