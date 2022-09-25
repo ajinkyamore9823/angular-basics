@@ -163,6 +163,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   currentSelectedFilter = '';
   hierarchyOrder = ['agency', 'operator', 'facility', 'busId', 'devicePosition'];
   isDisabled: boolean = false;
+  @ViewChild('ndgFPg') elPagination: any
 
   constructor(
     private intercom: IntercomService,
@@ -415,6 +416,9 @@ export class EditDeviceGroupScreenComponent implements OnInit {
       this.router.navigateByUrl('/screens/device-mgmt/view-device-group');
     }
     console.log('DDD:: ', this.selectedDeviceGroup);
+    this.deviceType = this.selectedDeviceGroup.deviceType;
+    this.deviceTypeName = this.selectedDeviceGroup.deviceTypeName
+    this.filterCriteriaForDevices.deviceTypeId = this.selectedDeviceGroup.deviceTypeId;
     this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;
     });
@@ -551,14 +555,21 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   updateSearchModel($event: string) {
     const text = $event.toLowerCase();
     if (text) {
-      this.filteredDevices = this.devicesForFilter.filter((x: any) => {
+      let filterData = this.devicesForFilter.filter((x: any) => {
         if (x.serialNo.toLowerCase().includes(text)) {
           return x;
         }
       });
+      this.devices = PaginationComponent.processPages(filterData, 0, this.PER_PAGE)
+      this.PAGES  = this.devices.length;
+      this.CURR_PAGE = 1;
+      this.elPagination.resetPage();
       console.log('filtered devices on search text', this.preExitendDevices, this.filteredDevices);
     } else {
-      this.filteredDevices = this.devicesForFilter;
+      this.devices = PaginationComponent.processPages( this.devicesForFilter, 0, this.PER_PAGE)
+      this.PAGES  = this.devices.length;
+      this.CURR_PAGE = 1;
+      this.elPagination.resetPage();
     }
   }
 

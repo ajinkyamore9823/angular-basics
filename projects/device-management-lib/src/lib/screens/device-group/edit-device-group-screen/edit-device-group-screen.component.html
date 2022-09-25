@@ -425,7 +425,7 @@
                     </div>
                   </div>
                   <div class="px-3" *ngIf="PAGES > 0">
-                    <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE"
+                    <pagination #ndgFPg [pageCount]="PAGES" [visiblePages]="PER_PAGE"
                       (afterPageSelected)="afterPageSelected($event)">
                     </pagination>
                   </div>

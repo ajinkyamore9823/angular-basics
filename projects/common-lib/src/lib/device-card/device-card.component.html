@@ -25,7 +25,7 @@
             <div>
                 <div
                     style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 24px; float: left;">
-                    {{one.activeFaults.length&& one.activeFaults[0].reasonCode || "None"}}</div>
+                    {{one.activeFaults.length > 0  && one.activeFaults[0].reasonCode || "None"}}</div>
                 <span *ngIf="one.activeFaults.length>1" class="badge rounded-pill badge-notification bg-light"
                     style="margin-left: 5px;background-color: #232E37!important;color: #BBBDC0;" [ngbPopover]="menu">+{{one.activeFaults.length-1}}</span>
             </div>

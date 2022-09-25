@@ -57,4 +57,8 @@ export class PaginationComponent implements OnInit {
     this.afterPageSelected.emit(this.currentPage);
   }
 
+  resetPage(){
+    this.currentPage = 1;
+    this.renderVisiblePages()
+  }
 }

@@ -33,7 +33,7 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
   @ViewChild('cfConnectionState') elConnectionState: any
   @ViewChild('cfFaultSelection') elFaultSelection: any
   @ViewChild('cfOperationalState') elOperationalState: any
-
+  @ViewChild('ndgFPg') elPagination: any
   map: Atlas.Map;
   mapKey: string;
   mapCenter: any;
@@ -436,14 +436,21 @@ afterSelectingDeviceType(event) {
   updateSearchModel($event: string) {
     const text = $event.toLowerCase();
     if (text) {
-      this.filteredDevices = this.devicesForFilter.filter((x: any) => {
+      let filterData = this.devicesForFilter.filter((x: any) => {
         if (x.serialNo.toLowerCase().includes(text)) {
           return x;
         }
       });
+      this.devices = PaginationComponent.processPages(filterData, 0, this.PER_PAGE)
+      this.PAGES  = this.devices.length;
+      this.CURR_PAGE = 1;
+      this.elPagination.resetPage();
       console.log('filtered devices on search text', this.devices, this.filteredDevices);
     } else {
-      this.filteredDevices = this.devicesForFilter;
+      this.devices = PaginationComponent.processPages( this.devicesForFilter, 0, this.PER_PAGE)
+      this.PAGES  = this.devices.length;
+      this.CURR_PAGE = 1;
+      this.elPagination.resetPage();
     }
   }
 
@@ -895,8 +902,12 @@ afterSelectingDeviceType(event) {
   getDeviceByGroupId(deviceId) {
     this.deviceGroupControllerService.getDeviceGroupSummaryUsingGET(deviceId).subscribe((x: any) => {
       console.log('devices by groupId', x);
-      this.devices = x.content;
-      this.devicesForFilter = x.content;
+      let devices = x.content.map( device => {
+        device.activeFaults = (device.activeFaults != undefined && device.activeFaults != null)?device.activeFaults: []
+        return device;
+      })
+      this.devices = devices;
+      this.devicesForFilter = devices;
       if (this.devices.length) {
         this.createCampaignData.targetType = this.devices[0].deviceType;
         this.createCampaignData.targetTypeId = this.devices[0].deviceTypeId;
