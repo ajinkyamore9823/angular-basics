@@ -63,7 +63,7 @@
                                             <!-- <mat-icon style="color: #7B7B7B;">chevron_left</mat-icon> -->
                                         </div>
                                     </div>
-                                    <div class="px-3">
+                                    <div class="px-3" *ngIf="PAGES > 0">
                                         <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE"
                                             (afterPageSelected)="afterPageSelected($event)">
                                         </pagination>
@@ -85,8 +85,8 @@
                                     class="col-md-8">DEVICES FILTER LIST</div>
                             </div>
                             <div class="row" style="padding-left: 1.5%;padding-right: 1.5%;">
-                                <div style="background-color: #24354A;" class="px-0 col-md-4">
-                                    <div style="background-color: #24354A;">
+                                <div style="background-color: #24354A;height: 810px;" class="px-0 col-md-4">
+                                    <div style="background-color: #24354A;max-height: 92%;overflow-y: scroll;">
                                         <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                                             <div
                                                 style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
@@ -95,10 +95,10 @@
                                                 [key]="'device'" (afterSelected)="afterSelectingDevice($event)" [value]="selectedDeviceOption">
                                             </app-dropdown>
                                         </div>
-                                        <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                                        <div *ngIf="selectedDevice === 'Devices'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                                             <div
-                                                style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                                                Device Types</div>
+                                                style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
+                                                Device Type</div>
                                             <app-dropdown #swcDeviceType style="display: block; width: 100%;" [options]="deviceTypes"
                                                 [key]="'deviceType'" (afterSelected)="afterSelectingDeviceType($event)" [value]="selectedDeviceType">
                                             </app-dropdown>
@@ -106,11 +106,11 @@
                                         <div *ngIf="selectedDevice === 'Devices'">
                                             <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                                                 <div
-                                                    style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                                                    style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                                                     Connection Status</div>
                                                 <p
-                                                    style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
-                                                    Filter the Device List based on the Connection Status of the device
+                                                    style="color: #7B7B7B; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0">
+                                                    Filter the Device List based on the Connection Status
                                                 </p>
                                                 <app-dropdown #swcConnectionState style="display: block; width: 100%;" [options]="conectionStatuses"
                                                 [key]="'status'" (afterSelected)="afterSelectingConnection($event)" [value]="selectedConnectionStatus">
@@ -160,22 +160,22 @@
                                             </div>
                                             <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                                                 <div
-                                                  style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                                                  style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                                                   Fault Status</div>
-                                                <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
-                                                  Filter the Device List based on the Fault Status of the device
+                                                <p style="color: #7B7B7B; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0">
+                                                  Filter the Device List based on the Fault Status
                                                 </p>
-                                                <app-dropdown #dgnFaultSelection style="display: block; width: 100%;" [options]="faultSelectionArr" [key]="'type'"
+                                                <app-dropdown #swcFaultSelection style="display: block; width: 100%;" [options]="faultSelectionArr" [key]="'type'"
                                                   (afterSelected)="afterFaultSelection($event)" [value]="faultSelectionType" >
                                                 </app-dropdown>
                                               </div>
                                               <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3"
                                                 *ngIf="faultSelectionType === 'Select Fault Code'">
                                                 <div
-                                                  style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                                                  style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                                                   {{faultSelectionType}}</div>
-                                                <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
-                                                  Filter the Device List based on the Fault Status of the device
+                                                <p style="color: #7B7B7B; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0">
+                                                  Filter the Device List based on the Fault Status
                                                 </p>
                         
                                                 <app-select-search [dropdownName]="'fault status'" *ngIf="faultSelectionType === 'Select Fault Code'"
@@ -186,11 +186,11 @@
                                               </div>
                                             <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                                                 <div
-                                                    style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                                                    style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                                                     Operational Status</div>
                                                 <p
-                                                    style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
-                                                    Filter the Device List based on the Operational Status of the device
+                                                    style="color: #7B7B7B; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0">
+                                                    Filter the Device List based on the Operational Status
                                                 </p>
                                                 <app-dropdown  #swcOperationalState style="display: block; width: 100%;" [options]="operationalStatuses"
                                                 [key]="'status'" (afterSelected)="afterSelectingOperationalStatus($event)" [value]="selectedOperationalStatus">
@@ -199,10 +199,10 @@
 
                                             <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                                                 <div
-                                                  style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                                                  style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                                                   Agency Name</div>
-                                                <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
-                                                  Filter the Device List based on the Agency Name of the device
+                                                <p style="color: #7B7B7B; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0">
+                                                  Filter the Device List based on the Agencies
                                                 </p>
                                                 <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Agency Name'" style="display: block; width: 100%;"
                                                   [key]="'agencyName'" [isSelectAll]="false" [options]="agencies"
@@ -212,10 +212,10 @@
                                               </div>
                                               <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                                                 <div
-                                                  style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                                                  style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                                                   Operator Name</div>
-                                                <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
-                                                  Filter the Device List based on the Operator Name of the device
+                                                <p style="color: #7B7B7B; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0">
+                                                  Filter the Device List based on the Operators
                                                 </p>
                                                 <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Operator Name'" style="display: block; width: 100%;"
                                                   [key]="'operatorName'" [isSelectAll]="false" [options]="operators"
@@ -225,10 +225,10 @@
                                               </div>
                                               <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                                                 <div
-                                                  style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                                                  style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                                                   Facility Name</div>
-                                                <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
-                                                  Filter the Device List based on the Facility Name of the device
+                                                <p style="color: #7B7B7B; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0">
+                                                  Filter the Device List based on the Facilities
                                                 </p>
                                                 <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Facility Name'" style="display: block; width: 100%;"
                                                   [key]="'facilityName'" [isSelectAll]="false" [options]="facilities"
@@ -239,10 +239,10 @@
                         
                                               <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                                                 <div
-                                                  style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                                                  style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                                                   Bus ID</div>
-                                                <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
-                                                  Filter the Device List based on the Bus ID of the device
+                                                <p style="color: #7B7B7B; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0">
+                                                  Filter the Device List based on the Bus IDs
                                                 </p>
                                                 <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Bus ID'" style="display: block; width: 100%;"
                                                   [key]="'busId'" [isSelectAll]="false" [options]="busIds"
@@ -253,10 +253,10 @@
                         
                                               <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                                                 <div
-                                                  style="color: #FFFFFF; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                                                  style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                                                   Device Position</div>
-                                                <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
-                                                  Filter the Device List based on the Device Position of the device
+                                                <p style="color: #7B7B7B; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0">
+                                                  Filter the Device List based on the Device Positions
                                                 </p>
                                                 <app-select-search [disabled]="isDevicePosition" class="multiSelect" [dropdownName]="'Device Position'" style="display: block; width: 100%;"
                                                   [key]="'key'" [isSelectAll]="false" [options]="devicePositions"
@@ -265,12 +265,14 @@
                                                 </app-select-search>
                                               </div>
                                               
-                                            <div style="background-color: #24354A;float: right;" class="p-3">
+                                            <!-- <div style="background-color: #24354A;float: right;" class="p-3">
                                                 <app-button (click)="resetFilter()">RESET</app-button>
-                                            </div>
+                                            </div> -->
                                         </div>
-
                                     </div>
+                                    <div style="float: right;" *ngIf="selectedDevice !== 'Device Groups'" class="p-3">
+                                      <app-button (click)="resetFilter()">RESET</app-button>
+                                  </div>
                                     <div *ngIf="selectedDevice === 'Device Groups'" style="background-color: #24354A;">
                                         <div>
                                             <config-listing-sidebar [listOptions]="listOptions">
@@ -280,7 +282,7 @@
 
 
                                 </div>
-                                <div class="col-md-8" style="overflow: hidden;">
+                                <div class="col-md-8" style="overflow: hidden;height: 800px;">
                                     <div class="py-2"
                                         style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;">
 
@@ -308,19 +310,19 @@
                                     <div class="example-container" [class.example-is-mobile]="true">
                                         <div class="col-md-12" style="display: inline-flex;">
 
-                                            <div style="float:left; border-radius: 8px;margin-right: 5px; " class="col-md-4 mr-3" [ngStyle]="{'display': devicesForFilter.length>0 ? (createCampaignData.devices.length === 0 ? 'inline-flex': 'none'): 'none' }" >{{devicesForFilter.length}} devices found</div>
+                                            <div style="float:left; border-radius: 8px;margin-right: 5px;padding-top: 29px; font-size: 16px;" class="col-md-4 mr-3" [ngStyle]="{'display': devicesForFilter.length>0 ? (createCampaignData.devices.length === 0 ? 'inline-flex': 'none'): 'none' }" >{{devicesFound}} devices found</div>
                                             
-                                          <div style="float:left; border-radius: 8px;margin-right: 5px;" class="col-md-4 mr-3"
+                                          <div style="float:left; border-radius: 8px;margin-right: 5px;padding-top: 29px;" class="col-md-4 mr-3"
                                             [ngStyle]="{'display': createCampaignData.devices.length>0 ? 'inline-flex' : 'none'}">
                                       
-                                            <div #menu style="position: relative;">
+                                            <div #menu style="position: relative;white-space: nowrap;">
                                               <div class="menu-container" (click)="showMenu = !showMenu" style="opacity: 1; width: auto; background: #0C7FCC;">
-                                                <div style="font:300 12px / 20px Roboto, sans-serif">{{createCampaignData.devices.length}} Devices Selected 
+                                                <div style="font:300 16px / 20px Roboto, sans-serif ">{{createCampaignData.devices.length}} Devices Selected 
                                                 </div>
                                                 <mat-icon>expand_more</mat-icon>
                                               </div>
                                       
-                                              <div class="menu-option-wrapper" *ngIf="showMenu " style="width: auto;">
+                                              <div class="menu-option-wrapper" *ngIf="showMenu " style="width: auto;position: absolute;top: 37px;">
                                                 <div *ngIf="selectOptions[0] && selectOptions[0]['key'];else showSimpleOptions">
                                                   <button mat-menu-item *ngFor="let option of selectOptions" (click)="selectedViewOptions($event, option)">{{
                                                     option['key'] }}</button>
@@ -330,10 +332,10 @@
                                                     option }}</button>
                                                 </ng-template>
                                               </div>
-                                              <span style="margin-top: 7px;margin-left: 4px;word-spacing: -0.5px;font: 300 12px / 20px Roboto, sans-serif;"> out of {{devicesForFilter.length}} </span>
+                                              <span style="margin-top: 7px;margin-left: 4px;word-spacing: -0.5px;font: 300 16px / 20px Roboto, sans-serif;"> out of {{devicesForFilter.length}} </span>
                                             </div>
                                           </div>
-                                          <button class="col-md-2" mat-stroked-button color="primary"
+                                          <button class="col-md-2" style="height:32px ;position: relative; top: 29px;left: 60px;font-size: 16px;" mat-stroked-button color="primary"
                                             [ngStyle]="{'visibility': createCampaignData.devices.length>0 ? 'visible' : 'hidden'}" (click)="snav.toggle();selectedDevicesView = createCampaignData.devices ">View
                                             Selected</button>
                                           <div class="col-md-6" *ngIf="devicesForFilter.length>0">
@@ -342,7 +344,7 @@
                                               (afterSelected)="afterSelectingDataView($event)" [value]="'Data View'" [isSearch]="true" [isCheckbox]="true"
                                               [hideSelectAll]="true" [searchPlaceholder]="'Select max 2 properties'" class="filterSelect2">Data View
                                             </app-select-search> -->
-                                            <app-dropdown style="display: block; float: right; margin-right: 5px;" [options]="sortOptions" [key]="'key'"
+                                            <app-dropdown style="display: block; float: right; margin-right: 5px;padding-top: 29px; padding-bottom: 24px;font-size: 16px;" [options]="sortOptions" [key]="'key'"
                                               (afterSelected)="afterSelectingSortParams($event)" [value]="'Sort by'" class="filterSelect">Sort by
                                             </app-dropdown>
                                           </div>
@@ -353,10 +355,10 @@
                                               class="row">
                                               <mat-nav-list>
                                                 <div id="test1">
-                                                  <div class="devices-count">{{createCampaignData.devices.length}} selected devices
+                                                  <div class="devices-count" style="padding-top: 29px;">{{createCampaignData.devices.length}} selected devices
                                                     <span class="toolbar-filler" style="flex: 1 1 auto;"></span>
                                                     <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
-                                                      [hidden]="!snav.opened" style="float: right; top: 0">
+                                                      [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 25px;">
                                                       <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
                                                     </button>
                                                   </div>
@@ -435,8 +437,8 @@
                                             <!-- <mat-icon style="color: #7B7B7B;">chevron_left</mat-icon> -->
                                         </div>
                                     </div>
-                                    <div class="px-3">
-                                        <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE"
+                                    <div class="px-3" *ngIf="PAGES > 0">
+                                        <pagination #ndgFPg [pageCount]="PAGES" [visiblePages]="PER_PAGE"
                                             (afterPageSelected)="afterPageSelected($event)">
                                         </pagination>
                                     </div>

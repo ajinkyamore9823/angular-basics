@@ -322,8 +322,9 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
 
       this.fetchInfo(this.selectedDevice);
     }
-    //Starting timer for 10 secs
+    //Starting timer for 30 secs
     this.timer = timer(1, 30000);
+    this.timer.
     this.subscription = this.timer.subscribe(() => {
       if(this.selectedDevice != undefined && this.selectedDevice.deviceId){
         //this.map.sources.clear();
@@ -372,7 +373,6 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
           this.intercom.setPersist('selectedDevice', resp)
           this.selectedDevice = resp;
           this.fetchInfo(this.selectedDevice);
-          this.deviceHierarchyComp.fetchInfo(this.selectedDevice);
           this.showMap1 = false;
           setTimeout(()=>{
             this.showMap1 = true;
@@ -380,7 +380,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
               this.loadMap();
             }, 300);
           },100)
-          
+          this.deviceHierarchyComp.fetchInfo(this.selectedDevice);
         });
     } else {
       console.log("1>>>>>>>>>>>>>>",this.selectedDevice,device)

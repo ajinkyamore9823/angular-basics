@@ -116,10 +116,9 @@ customerId = this.selectedCustomer.customerId;
     
   });  
   this.campaignDetails = this.campaignDataSource.data;
-
-   this.PAGES = this.campaignDataSource.data.length;
    this.campaignDataSource.data  = PaginationComponent.processPages(this.campaignDataSource.data, this.PAGES, this.PER_PAGE)
   this.campaignDataSource.data = [...this.campaignDataSource.data]
+  this.PAGES = this.campaignDataSource.data.length;
   })
 }
 

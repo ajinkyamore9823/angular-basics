@@ -30,8 +30,11 @@ export class PaginationComponent implements OnInit {
 
   renderVisiblePages() {
     const arr = Array.from(Array(this.pageCount).keys()).map(d => d + 1);
-    const startCount = this.currentPage - this.visiblePages <= this.visiblePages ? 0 : this.currentPage - this.visiblePages;
-    const endCount = this.currentPage + 1 >= this.pageCount ? this.pageCount : this.currentPage + 1;
+    // const startCount = this.currentPage - this.visiblePages <= this.visiblePages ? 0 : this.currentPage - this.visiblePages;
+    // const endCount = this.currentPage + 1 >= this.pageCount ? this.pageCount : this.currentPage + 1;
+    const startCount = (this.currentPage - 2) <= 0 ? 0:this.currentPage - 2
+    const endCount = (this.currentPage + 1) < this.pageCount ? this.currentPage + 1:arr.length
+    // console.log(arr.slice(startCount, endCount))
     return arr.slice(startCount, endCount);
   }
 
@@ -54,4 +57,8 @@ export class PaginationComponent implements OnInit {
     this.afterPageSelected.emit(this.currentPage);
   }
 
+  resetPage(){
+    this.currentPage = 1;
+    this.renderVisiblePages()
+  }
 }

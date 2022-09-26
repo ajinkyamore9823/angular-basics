@@ -11,7 +11,7 @@
     </lib-device-monitoring-map>
   </tabs-content-area>
 
-  <div class="py-3" style="padding: right 50px;overflow-x: hidden;">
+  <div class="py-3" style="padding: right 50px;overflow-x: hidden;" *ngIf="listOptions['list'].length > 1">
   <div class="upper-container" style="width:100% ; background: rgba(41, 61, 74, 0.457425);" *ngIf="!showMap && !showFilter">
     <div class="frame" style="border-right: 1px solid #636465; ">
       <img class="" src="assets\img\icon\image 7.svg" alt="">
@@ -20,7 +20,7 @@
       <div class="content-1 col-md-12" style="border-bottom: 1px solid #636465; width: -webkit-fill-available;">
           <div class="device-name col-md-3"  >
         <h5 class="mb-1 content-heading">Device Name:</h5>
-            <h3 >Bus Validator Device</h3>
+            <h3 >{{selectedDeviceDetails?.serialNo}}</h3>
           </div>
         
           <div class="logical-id col-md-3" style="border-left: 1px solid #636465; " >
@@ -60,12 +60,12 @@
       <!-- Upper Container -->
       <div>
 
-        <tabs [tabs]='mainContentOptions.tabs' (afterTabSelected)="afterTabSelected($event)">
+        <tabs *ngIf="listOptions['list'].length > 1" [tabs]='mainContentOptions.tabs' (afterTabSelected)="afterTabSelected($event)">
         </tabs> 
         
 
         <!-- Status -->
-        <ng-container *ngIf="activeSlide == 'Status'">
+        <ng-container *ngIf="activeSlide == 'Status' && listOptions['list'].length > 1">
 
           <!-- TABS -->
           <div *ngIf="commandSelected"
@@ -124,7 +124,7 @@
                   <mat-icon style="color: #7B7B7B;">chevron_left</mat-icon>
                 </div>
               </div>
-              <div class="px-3">
+              <div class="px-3" *ngIf="PAGES > 0">
                 <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE"
                   (afterPageSelected)="afterPageSelected($event)">
                 </pagination>

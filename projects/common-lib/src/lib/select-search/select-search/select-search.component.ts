@@ -50,7 +50,7 @@ export class SelectSearchComponent implements OnInit, OnChanges {
       } else {
         // this.showMenu = true;
       }
-      if(document.getElementsByClassName("menu-option-wrapper").length === 0){
+      if (document.getElementsByClassName("menu-option-wrapper").length === 0) {
         this.optionCheckArr = this.optionArray;
       }
     });
@@ -151,8 +151,21 @@ export class SelectSearchComponent implements OnInit, OnChanges {
     if (!this.disabled) {
       if (typeof this.options[0] === 'object') {
         this.value = label;
-        if (this.key === 'deviceType') {
-          this.label = label.deviceTypeName + ' - ' + label[this.key];
+        if (this.key === 'description') {
+          this.label = label.reasonCode + ' - ' + label[this.key];
+          const selectedOption = this.optionCheckArr.find(item => item[this.key] === label[this.key]);
+          selectedOption.selected = !selectedOption.selected;
+          const isexist = this.selectedOptionArr.find(item => item[this.key] === label[this.key])
+          if (!isexist) {
+            this.selectedOptionArr.push(label);
+          } else {
+            this.selectedOptionArr = this.selectedOptionArr.filter((e) => {
+              return e[this.key] !== label[this.key]
+            })
+          }
+          const data = this.getSelectedOptions(this.optionCheckArr);
+          this.label = data.key;
+          this.selectedOptionsKey = data.value;
         } else {
           // this.label = label[this.key];
           const selectedOption = this.optionCheckArr.find(item => item[this.key] === label[this.key]);
@@ -185,8 +198,8 @@ export class SelectSearchComponent implements OnInit, OnChanges {
     if (!this.disabled) {
       if (typeof this.options[0] === 'object') {
         this.value = label;
-        if (this.key === 'deviceType') {
-          this.label = label.deviceTypeName + ' - ' + label[this.key];
+        if (this.key === 'description') {
+          this.label = label.reasonCode + ' - ' + label[this.key];
         } else {
           this.label = label[this.key];
           this.selectedLabel = label[this.key];
@@ -229,8 +242,11 @@ export class SelectSearchComponent implements OnInit, OnChanges {
       const filter = value.toLowerCase();
       let arr: any = this.optionArray;
       // return this.options.
-      arr = arr.filter(option => (`${option[key]}`).toLowerCase().includes(filter));
-
+      if (key !== 'description') {
+        arr = arr.filter(option => (`${option[key]}`).toLowerCase().includes(filter));
+      } else {
+        arr = arr.filter(option => (`${option[this.valueKey]} - ${option[key]}`).toLowerCase().includes(filter));
+      }
       // this.options = arr;
       return arr;
     } else {
