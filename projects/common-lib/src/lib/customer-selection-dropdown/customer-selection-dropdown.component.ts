@@ -21,7 +21,6 @@ export class CustomerSelectionDropdownComponent implements OnInit {
   componentState: COMPONENT_STATE = COMPONENT_STATE.SHOW;
   loggedUser;
   selectedCustomer;
-  @ViewChild('menu') menu;
   @ViewChild('menu') menuElement: ElementRef;
   constructor(
     private userResourceService: UserResourceService,
