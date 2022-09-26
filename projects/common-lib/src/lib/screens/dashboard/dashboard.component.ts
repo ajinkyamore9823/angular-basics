@@ -273,7 +273,7 @@ colorScheme1 = {
     domain: ['#76E9A1']
   };
 designatedTotal = 0;
-Connlabel = 'Connection Status';
+Connlabel = 'Connected';
 
   // element for pie graph 2
 single2: any[];
@@ -282,7 +282,7 @@ colorScheme2 = {
     domain: ['#F67570']
   };
 
-Faultlabel = 'Fault Status';
+Faultlabel = 'Faulty';
 
   // element for pie graph 3
 single3: any[];
@@ -290,7 +290,7 @@ colorScheme3 = {
     domain: ['#FFD38B']
   };
 
-Opelabel = 'Operational Status';
+Opelabel = 'In Operation';
   // element for stacked graph
 multi: any[];
 views: any[] = [450, 210];

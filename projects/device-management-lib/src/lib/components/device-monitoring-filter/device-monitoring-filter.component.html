@@ -51,7 +51,7 @@
                             Selected</button>
                           <div class="col-md-6" *ngIf="devices.length>0">
                             
-                            <app-dropdown style="display: block; float: right; margin-right: 5px; padding-top: 29px; padding-bottom: 24px;font-size: 16px;" [options]="sortOptions" [key]="'key'"
+                            <app-dropdown style="display: block; float: right; margin-right: 19px; padding-top: 29px; padding-bottom: 24px;font-size: 16px;" [options]="sortOptions" [key]="'key'"
                               (afterSelected)="afterSelectingSortParams($event)" [value]="'Sort by'" class="filterSelect">Sort by
                             </app-dropdown>
                           </div>
@@ -65,7 +65,7 @@
                                   <div class="devices-count" style="padding-top: 29px;">{{selectedDevices.length}} selected devices
                                     <span class="toolbar-filler" style="flex: 1 1 auto;"></span>
                                     <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
-                                      [hidden]="!snav.opened" style="float: right; top: 0">
+                                      [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 25px;">
                                       <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
                                     </button>
                                   </div>
