@@ -22,7 +22,7 @@
 
                     <div class="example-container" [class.example-is-mobile]="true">
                         <div class="col-md-12" style="display: inline-flex;">
-                          <div style="float:left; border-radius: 8px;margin-right: 5px; padding-top: 29px;font-size: 16px; " class="col-md-4 mr-3" [ngStyle]="{'display': devices.length>0 ? (selectedDevices.length === 0 ? 'inline-flex': 'none'): 'none' }" >{{devices.length}} devices found</div>
+                          <div style="float:left; border-radius: 8px;margin-right: 5px; padding-top: 29px;font-size: 16px; " class="col-md-4 mr-3" [ngStyle]="{'display': devices.length>0 ? (selectedDevices.length === 0 ? 'inline-flex': 'none'): 'none' }" >{{devicesFound}} devices found</div>
                           <div style="float:left; border-radius: 8px;margin-right: 5px; padding-top: 29px;" class="col-md-4 mr-3"
                             [ngStyle]="{'display': selectedDevices.length>0 ? 'inline-flex' : 'none'}">
                       

@@ -95,7 +95,7 @@
                                                 [key]="'device'" (afterSelected)="afterSelectingDevice($event)" [value]="selectedDeviceOption">
                                             </app-dropdown>
                                         </div>
-                                        <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                                        <div *ngIf="selectedDevice === 'Devices'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                                             <div
                                                 style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                                                 Device Type</div>
@@ -310,7 +310,7 @@
                                     <div class="example-container" [class.example-is-mobile]="true">
                                         <div class="col-md-12" style="display: inline-flex;">
 
-                                            <div style="float:left; border-radius: 8px;margin-right: 5px;padding-top: 29px; font-size: 16px;" class="col-md-4 mr-3" [ngStyle]="{'display': devicesForFilter.length>0 ? (createCampaignData.devices.length === 0 ? 'inline-flex': 'none'): 'none' }" >{{devicesForFilter.length}} devices found</div>
+                                            <div style="float:left; border-radius: 8px;margin-right: 5px;padding-top: 29px; font-size: 16px;" class="col-md-4 mr-3" [ngStyle]="{'display': devicesForFilter.length>0 ? (createCampaignData.devices.length === 0 ? 'inline-flex': 'none'): 'none' }" >{{devicesFound}} devices found</div>
                                             
                                           <div style="float:left; border-radius: 8px;margin-right: 5px;padding-top: 29px;" class="col-md-4 mr-3"
                                             [ngStyle]="{'display': createCampaignData.devices.length>0 ? 'inline-flex' : 'none'}">

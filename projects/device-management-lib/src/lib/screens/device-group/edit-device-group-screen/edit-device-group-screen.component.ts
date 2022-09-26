@@ -164,6 +164,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   hierarchyOrder = ['agency', 'operator', 'facility', 'busId', 'devicePosition'];
   isDisabled: boolean = false;
   @ViewChild('ndgFPg') elPagination: any
+  devicesFound = 0;
 
   constructor(
     private intercom: IntercomService,
@@ -448,6 +449,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
         this.preExitendDevices = respd.content;
         this.devicesForFilter = this.preExitendDevices;
         this.selectedDevices = this.preExitendDevices;
+        this.devicesFound = this.devicesForFilter.length;
         //this.filteredSelectedDevices = [...this.preExitendDevices];
         this.selectedDevices.forEach(el => {
           this.preExitendDevices = this.devicesForFilter.map((x => { if (el.deviceId === x.deviceId) { x.isChecked = true; } return x; }))
@@ -492,6 +494,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
              this.selectedDevicesView  = selDevices;
             this.preExitendDevices = devicesForfilter;
             this.devicesForFilter = devicesForfilter;
+            this.devicesFound = this.devicesForFilter.length;
             this.preExitendDevices = PaginationComponent.processPages(this.preExitendDevices, this.PAGES, this.PER_PAGE)
             this.devices = [...this.preExitendDevices];
             this.PAGES = this.preExitendDevices.length;
@@ -564,12 +567,14 @@ export class EditDeviceGroupScreenComponent implements OnInit {
       this.PAGES  = this.devices.length;
       this.CURR_PAGE = 1;
       this.elPagination.resetPage();
+      this.devicesFound = filterData.length;
       console.log('filtered devices on search text', this.preExitendDevices, this.filteredDevices);
     } else {
       this.devices = PaginationComponent.processPages( this.devicesForFilter, 0, this.PER_PAGE)
       this.PAGES  = this.devices.length;
       this.CURR_PAGE = 1;
       this.elPagination.resetPage();
+      this.devicesFound = this.devicesForFilter.length;
     }
   }
 
@@ -691,8 +696,12 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     }
   }
   afterSelectingFaults(event) {
-    this.filterCriteriaForDevices.selectedFaultsStatus = JSON.stringify(event.split(',')); //event.type;
     this.currentSelectedFilter = '';
+    if (event) {
+      this.filterCriteriaForDevices.selectedFaultsStatus = JSON.stringify(event.split(','));
+    } else {
+      this.filterCriteriaForDevices.selectedFaultsStatus = "";
+    }
     this.searchDevices();
   }
   afterSelectingOperationalStatus(event) {
@@ -1556,6 +1565,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
 
         this.preExitendDevices = devicesForfilter;
         this.devicesForFilter = devicesForfilter;
+        this.devicesFound = this.devicesForFilter.length;
         this.preExitendDevices = PaginationComponent.processPages(this.preExitendDevices, this.PAGES, this.PER_PAGE)
         this.devices = [...this.preExitendDevices]
         this.PAGES = this.preExitendDevices.length;

@@ -3,7 +3,7 @@
     <div>{{ selectedLabel }}</div>
     <mat-icon>expand_more</mat-icon>
   </div>
-  <div class="menu-option-wrapper" *ngIf="showMenu && !disabled && key != 'deviceType' && isSearch &&isCheckbox" >
+  <div class="menu-option-wrapper" *ngIf="showMenu && !disabled && key != 'description' && isSearch &&isCheckbox" >
     <input type="text" *ngIf="options&&options.length>0" mat-menu-item style="width: 100%;" placeholder="{{searchPlaceholder}}" (keyup)="onSearch($event.target.value, key)">
     <div *ngIf="options&&options.length === 0">
       <button mat-menu-item >No data found</button>
@@ -24,7 +24,7 @@
     </ng-template>
   </div>
 
-  <div class="menu-option-wrapper" *ngIf="showMenu && !disabled && key != 'deviceType' && isSearch && !isCheckbox" >
+  <div class="menu-option-wrapper" *ngIf="showMenu && !disabled && key != 'description' && isSearch && !isCheckbox" >
     <input type="text" *ngIf="options&&options.length>0" mat-menu-item style="width: 100%;" placeholder="{{searchPlaceholder}}" (keyup)="onSearch($event.target.value, key)">
     <div *ngIf="options&&options.length === 0">
       <button mat-menu-item >No data found</button>
@@ -39,13 +39,21 @@
     </ng-template>
   </div>
 
-  <div class="menu-option-wrapper" *ngIf="showMenu && !disabled && key == 'deviceType'" >
+  <div class="menu-option-wrapper" *ngIf="showMenu && !disabled && key == 'description'" >
     <input type="text" *ngIf="options&&options.length>0" mat-menu-item style="width: 100%;" placeholder="{{searchPlaceholder}}" (keyup)="onSearch($event.target.value, key)">
     <div *ngIf="options&&options.length === 0">
       <button mat-menu-item >No data found</button>
     </div>
     <div *ngIf="options[0] && options[0][key];else showSimpleOptions">
-      <button mat-menu-item *ngFor="let option of options" (click)="onClick(option)">{{ option['deviceTypeName']}} - {{ option['deviceType'] }}</button>
+    <button mat-menu-item (click)="onSelectAll($event)" *ngIf="!hideSelectAll">
+      <mat-checkbox [checked]="isSelectAll" [disabled]="true">
+        Select All
+      </mat-checkbox>
+    </button>
+    <button mat-menu-item *ngFor="let option of optionCheckArr" (click)="onClick(option)">
+      <mat-checkbox  [checked]="option.selected" [disabled]="true">{{ option['reasonCode']}} - {{ option['description'] }}
+      </mat-checkbox>
+      </button>
     </div>
     <ng-template #showSimpleOptions>
       <button mat-menu-item *ngFor="let option of options" (click)="onClick(option)">{{ option }}</button>

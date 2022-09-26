@@ -112,6 +112,8 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges {
   @ViewChild('ndgFPg') elPagination: any
   @Input() public showMenu = false;
   isSortViewClicked = false;
+  devicesFound = 0;
+
   ngOnInit(): void {
     this.devicesForFilter = this.devices;
     this.getDeviceTypes();
@@ -133,6 +135,7 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges {
       this.CURR_PAGE = 1;
       this.devicesForFilter = this.paginatedDevices;
       this.selectedDevices = [];
+      this.devicesFound = this.devices.length;
 
       if (this.isSortViewClicked) {
         const arr = [];
@@ -183,12 +186,14 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges {
       this.PAGES  = this.paginatedDevices.length;
       this.CURR_PAGE = 1;
       this.elPagination.resetPage();
+      this.devicesFound = filterData.length;
       //console.log('filtered devices on search text', this.devices, this.filteredDevices);
     } else {
       this.paginatedDevices = PaginationComponent.processPages( this.devices, 0, this.PER_PAGE)
       this.PAGES  = this.paginatedDevices.length;
       this.CURR_PAGE = 1;
       this.elPagination.resetPage();
+      this.devicesFound = this.devices.length;
     }
   }
 

@@ -168,7 +168,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   selectedBusIds = [];
   currentSelectedFilter = '';
   hierarchyOrder = ['agency', 'operator', 'facility', 'busId', 'devicePosition'];
-
+  devicesFound = 0;
   constructor(
     private intercom: IntercomService,
     public errorHandlingService: ErrorHandlingService,
@@ -524,11 +524,13 @@ saveData = {
       this.CURR_PAGE = 1;
       this.elPagination.resetPage();
       console.log('filtered devices on search text', this.devices, this.filteredDevices);
+      this.devicesFound = filterData.length;
     } else {
       this.devices = PaginationComponent.processPages( this.devicesForFilter, 0, this.PER_PAGE)
       this.PAGES  = this.devices.length;
       this.CURR_PAGE = 1;
       this.elPagination.resetPage();
+      this.devicesFound = this.devicesForFilter.length;
       //this.filteredDevices = this.devicesForFilter;
     }
   }
@@ -607,7 +609,11 @@ saveData = {
   }
   afterSelectingFaults(event) {
     this.currentSelectedFilter = '';
+    if (event) {
       this.filterCriteriaForDevices.selectedFaultsStatus = JSON.stringify(event.split(','));
+    } else {
+      this.filterCriteriaForDevices.selectedFaultsStatus = "";
+    }
     this.searchDevices();
   }
   afterSelectingDataView(event) {
@@ -1342,6 +1348,7 @@ saveData = {
         }
         this.devices = devicesForfilter;
         this.devicesForFilter = devicesForfilter;
+        this.devicesFound = this.devicesForFilter.length;
         this.devices = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
         this.PAGES = this.devices.length;
         this.CURR_PAGE = 1;

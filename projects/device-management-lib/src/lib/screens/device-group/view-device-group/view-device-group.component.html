@@ -420,8 +420,12 @@
                           </div>
                         </div>
                       </div>
-                      <div style="padding: 5px !important;" class="card-header"
-                        [ngClass]="item.operationalStatus === 'In Operation' && (item.faultStatus === 'No Fault' ||item.faultStatus === 'None') ? 'status1' : item.operationalStatus === 'Not in Operation' && (item.faultStatus === 'No Fault' || item.faultStatus === 'None') ? 'status2-lower' : (item.operationalStatus === 'In Operation' || item.operationalStatus === 'Not in Operation') && item.faultStatus === 'Degraded' ? 'status3-lower' : (item.operationalStatus === 'Not in Operation' || item.operationalStatus === 'In Operation') && item.faultStatus === 'Out of Service' ? 'status4' : ''">
+                      <!-- <div style="padding: 5px !important;" class="card-header"
+                        [ngClass]="item.operationalStatus === 'In Operation' && (item.faultStatus === 'No Fault' ||item.faultStatus === 'None') ? 'status1' : item.operationalStatus === 'Not in Operation' && (item.faultStatus === 'No Fault' || item.faultStatus === 'None') ? 'status2-lower' : (item.operationalStatus === 'In Operation' || item.operationalStatus === 'Not in Operation') && item.faultStatus === 'Degraded' ? 'status3-lower' : (item.operationalStatus === 'Not in Operation' || item.operationalStatus === 'In Operation') && item.faultStatus === 'Out of Service' ? 'status4' : ''"> -->
+                        <div style="padding: 5px !important;" class="card-header"
+                        [ngStyle]="{'border-left':getStyle(item)}" [ngClass]="[
+                      getConenctionColor(item)
+                      ]">
                         <div id="content">
                           <div id="left" style="padding-left: 1em;">
                             <div

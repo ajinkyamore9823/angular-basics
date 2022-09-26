@@ -240,6 +240,7 @@ faultsList: [];
   isDevicePosition = true;
   currentSelectedFilter = '';
   hierarchyOrder = ['agency', 'operator', 'facility', 'busId', 'devicePosition'];
+  devicesFound = 0;
 
 
   constructor(private intercom : IntercomService,private router : Router,private dialog: MatDialog
@@ -411,11 +412,15 @@ afterFaultSelection(event) {
     this.searchDevices()
   }
 }
-afterSelectingFaults(event) {
-  this.currentSelectedFilter = '';
-  this.filterCriteria.selectedFaultsStatus = JSON.stringify(event.split(',')); //extact selected options as per new API requirement
-  this.searchDevices();
-}
+  afterSelectingFaults(event) {
+    this.currentSelectedFilter = '';
+    if (event) {
+      this.filterCriteria.selectedFaultsStatus = JSON.stringify(event.split(','));
+    } else {
+      this.filterCriteria.selectedFaultsStatus = "";
+    }
+    this.searchDevices();
+  }
 afterSelectingOperationalStatus(event) {
   this.currentSelectedFilter = '';
   this.filterCriteria.selectedOperationalStatus = event.status;
@@ -445,12 +450,14 @@ afterSelectingDeviceType(event) {
       this.PAGES  = this.devices.length;
       this.CURR_PAGE = 1;
       this.elPagination.resetPage();
+      this.devicesFound = filterData.length;
       console.log('filtered devices on search text', this.devices, this.filteredDevices);
     } else {
       this.devices = PaginationComponent.processPages( this.devicesForFilter, 0, this.PER_PAGE)
       this.PAGES  = this.devices.length;
       this.CURR_PAGE = 1;
       this.elPagination.resetPage();
+      this.devicesFound = this.devicesForFilter.length;
     }
   }
 
@@ -562,9 +569,12 @@ afterSelectingDeviceType(event) {
     })
   }
   
-  getDeviceGroups(){
-    this.deviceGroupControllerService.getDeviceGroupsUsingGET(1,1000).subscribe((x:any)=>{
-      console.log('device groups',x);
+  getDeviceGroups() {
+    // this.deviceGroupControllerService.getDeviceGroupsUsingGET(1,1000).subscribe((x:any)=>{
+    let selectedCustomer = this.intercom.getPersist('selectedCustomer');
+    let dgSearchCriteria = "{\"customer_id\":" + selectedCustomer.customerId + "}";
+    this.deviceGroupControllerService.getDevicesWithFilterUsingPOST({ filterCriteria: dgSearchCriteria } as any, 0, 1000).subscribe((x: any) => {
+      console.log('device groups', x);
       this.deviceGroups = x.content;
       this.listOptions.list = this.deviceGroups;
     })
@@ -847,6 +857,7 @@ afterSelectingDeviceType(event) {
         }
         this.devices = devicesForfilter;
         this.devicesForFilter = devicesForfilter;
+        this.devicesFound = this.devicesForFilter.length;
         this.devices = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
         this.PAGES = this.devices.length;
         this.CURR_PAGE = 1;

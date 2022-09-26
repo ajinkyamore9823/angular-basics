@@ -1064,4 +1064,27 @@ let filteredData: any;
 }
 
 
+getStyle(one) {
+  if (one && one.operationalStatus && one.faultStatus) {
+    if (one.operationalStatus.toLowerCase() === 'not in operation' && (one.faultStatus.toLowerCase() === 'none')) {
+      return 'solid 5px #FFD600';
+    }
+    if (one.operationalStatus.toLowerCase() === 'in operation' && (one.faultStatus.toLowerCase() === 'none')) {
+      return 'solid 5px #00B918';
+    }
+    // tslint:disable-next-line: max-line-length
+    if ((one.operationalStatus.toLowerCase() === 'in operation' || one.operationalStatus.toLowerCase() === 'not in operation') && (one.faultStatus.toLowerCase() === 'degraded')) {
+      return 'solid 5px orange';
+    }
+    // tslint:disable-next-line: max-line-length
+    if ((one.operationalStatus.toLowerCase() === 'in operation' || one.operationalStatus.toLowerCase() === 'not in operation') && (one.faultStatus.toLowerCase() === 'out of service')) {
+      return 'solid 5px #DF1E16';
+    }
+  }
+}
+
+getConenctionColor(one) {
+  return one.connectionState === 'Connected' ? 'connected-card' : 'offline-card';
+}
+
 }
