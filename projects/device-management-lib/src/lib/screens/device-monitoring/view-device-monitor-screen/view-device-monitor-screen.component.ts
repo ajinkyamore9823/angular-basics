@@ -40,6 +40,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   }
 
   @ViewChild('dh') deviceHierarchyComp: any;
+  @ViewChild('devActFaults') deviceActiveFaultEl: any;
   showDeviceMessage: boolean = false;
   showDeviceGroupsList: boolean = false;
   showDefaultView: boolean = true;
@@ -380,7 +381,12 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
               this.loadMap();
             }, 300);
           },100)
-          this.deviceHierarchyComp.fetchInfo(this.selectedDevice);
+          if(this.deviceActiveFaultEl != undefined){
+            this.deviceActiveFaultEl.getActiveFaults(this.selectedDevice.deviceId); 
+          }
+          if(this.deviceHierarchyComp != undefined){
+            this.deviceHierarchyComp.fetchInfo(this.selectedDevice);
+          }
         });
     } else {
       console.log("1>>>>>>>>>>>>>>",this.selectedDevice,device)
