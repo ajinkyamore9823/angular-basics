@@ -308,7 +308,15 @@
                                             mat-button (click)="onGoClicked()">Filter</button>
                                     </div>
                                     <div class="example-container" [class.example-is-mobile]="true">
-                                        <div class="col-md-12" style="display: inline-flex;">
+                                      <div *ngIf="selectedDevice === 'Device Groups'" class="col-md-12" style="display: inline-flex;">
+                                        <div style="float:left; border-radius: 8px;margin-right: 5px;padding-top: 29px;font-size: 16px; display: inline-flex;" class="col-md-6 mr-3" >{{devicesFound}} devices found</div>
+                                        <div class="col-md-6">
+                                        <app-dropdown style="display: block; float: right; margin-right: 5px;padding-top: 29px; padding-bottom: 24px; font-size: 16px;" [options]="sortOptions" [key]="'key'"
+                                              (afterSelected)="afterSelectingSortParams($event, 'deviceGroup')" [value]="'Sort by'" class="filterSelect">Sort by
+                                            </app-dropdown>
+                                          </div>
+                                      </div>
+                                        <div *ngIf="selectedDevice !== 'Device Groups'" class="col-md-12" style="display: inline-flex;">
 
                                             <div style="float:left; border-radius: 8px;margin-right: 5px;padding-top: 29px; font-size: 16px;" class="col-md-4 mr-3" [ngStyle]="{'display': devicesForFilter.length>0 ? (createCampaignData.devices.length === 0 ? 'inline-flex': 'none'): 'none' }" >{{devicesFound}} devices found</div>
                                             

@@ -241,6 +241,7 @@ faultsList: [];
   currentSelectedFilter = '';
   hierarchyOrder = ['agency', 'operator', 'facility', 'busId', 'devicePosition'];
   devicesFound = 0;
+  selectedDeviceGroup: any;
 
 
   constructor(private intercom : IntercomService,private router : Router,private dialog: MatDialog
@@ -474,17 +475,25 @@ afterSelectingDeviceType(event) {
     }
   }
 
-  afterSelectingSortParams(event) {
+  afterSelectingSortParams(event, type?: any) {
     this.sortType = [];
-    const isSortViewClicked= true;
+    const isSortViewClicked = true;
     if (event.key === 'Sort by Operational Status') {
       this.sortType.push('operational_status,asc');
     } else if (event.key === 'Sort by Fault Status') {
       this.sortType.push('fault_status,asc');
     } else if (event.key === 'Sort by Ascending') {
-      this.sortType.push('title,asc');
+      if (type === 'deviceGroup') {
+        this.sortType.push('serial_no,asc');
+      } else {
+        this.sortType.push('serial_no,asc');
+      }
     } else if (event.key === 'Sort by Descending') {
-      this.sortType.push('title,desc');
+      if (type === 'deviceGroup') {
+        this.sortType.push('serial_no,desc');
+      } else {
+        this.sortType.push('serial_no,desc');
+      }
     } else if (event.key === 'Sort by Agency Name') {
       this.sortType.push('agency_name,asc');
     } else if (event.key === 'Sort by Operator Name') {
@@ -496,7 +505,12 @@ afterSelectingDeviceType(event) {
     } else if (event.key === 'Sort by Device Position') {
       this.sortType.push('td.position,asc');
     }
-    this.searchDevices(isSortViewClicked);
+    if (type !== 'deviceGroup') {
+      this.searchDevices(isSortViewClicked);
+    } else {
+      console.log('current roup', this);
+      this.getDeviceByGroupId(this.selectedDeviceGroup.deviceGroupId);
+    }
   }
   afterSortTypeSelected(event) {
     if (event.key === 'Sort by Descending') {
@@ -911,7 +925,7 @@ afterSelectingDeviceType(event) {
   }
 
   getDeviceByGroupId(deviceId) {
-    this.deviceGroupControllerService.getDeviceGroupSummaryUsingGET(deviceId).subscribe((x: any) => {
+    this.deviceGroupControllerService.getDeviceGroupSummaryUsingGET(deviceId, 0, 2000, this.sortType).subscribe((x: any) => {
       console.log('devices by groupId', x);
       let devices = x.content.map( device => {
         device.activeFaults = (device.activeFaults != undefined && device.activeFaults != null)?device.activeFaults: []
@@ -919,6 +933,7 @@ afterSelectingDeviceType(event) {
       })
       this.devices = devices;
       this.devicesForFilter = devices;
+      this.devicesFound = devices.length;
       if (this.devices.length) {
         this.createCampaignData.targetType = this.devices[0].deviceType;
         this.createCampaignData.targetTypeId = this.devices[0].deviceTypeId;
@@ -940,6 +955,7 @@ afterSelectingDeviceType(event) {
   }
 
   onSelectItem(item) {
+    this.selectedDeviceGroup = item;
     if (this.selectedDevice === 'Device Groups') {
       this.createCampaignData.devices = [];
       console.log('selected device group', item.deviceGroupId);
