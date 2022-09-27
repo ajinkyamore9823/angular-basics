@@ -248,7 +248,8 @@ import { NgxDatatableModule } from '@swimlane/ngx-datatable';
     CalenderComponent,
     DndDirective,
     SelectSearchComponent,
-    DeviceCardComponent
+    DeviceCardComponent,
+    MultiSelectTableComponent
   ],
   entryComponents: [
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,
