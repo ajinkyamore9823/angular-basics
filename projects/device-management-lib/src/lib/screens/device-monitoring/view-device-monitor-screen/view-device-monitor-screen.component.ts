@@ -1168,23 +1168,32 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
     }
   }
 
-mapClickedEvent(event){
-  console.log("map clicked event in dm",event);
-  this.showMap = event;
-  setTimeout(() => {
-    this.loadMap();
-  }, 200);
-  this.showFilter = false;
-}
+  mapClickedEvent(event) {
+    console.log("map clicked event in dm", event);
+    this.showMap = event;
+    setTimeout(() => {
+      this.loadMap();
+    }, 200);
+    if (event) {
+      this.showFilter = false;
+    }
+    else {
+      if (document.getElementsByClassName('active-filter-btn').length) {
+        this.showFilter = true;
+      }
+    }
+  }
 
-filterClickedEvent(event){
-  this.showFilter = event;
-  this.showMap = false;
-  setTimeout(() => {
-    this.loadMap();
-  }, 200);
-  console.log("filter clicked event in dm",event)
-}
+  filterClickedEvent(event) {
+    this.showFilter = event;
+    setTimeout(() => {
+      this.loadMap();
+    }, 200);
+    console.log("filter clicked event in dm", event)
+    if (event) {
+      this.showMap = false;
+    }
+  }
 devices :any = [];
 updatedDevicesEvent(event){
       this.devices = event.map(d =>{
