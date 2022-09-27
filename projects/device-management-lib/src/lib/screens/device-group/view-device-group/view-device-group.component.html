@@ -31,7 +31,7 @@
         <p class="upper-card-text2">{{selectedDeviceGroup.customerName}}</p>
       </div>
       <div class="col-md-4" style="border-right: 1px solid #4E5458;">
-        <p class="m-0 pt-1"><label for="inputPassword5" class="form-label upper-card-labels">Device Type</label></p>
+        <p class="m-0 pt-1"><label for="inputPassword5" class="form-label upper-card-labels">Device Type:</label></p>
         <p class="upper-card-text2">{{selectedDeviceGroup.deviceTypeName}}</p>
       </div>
       <div class="col-xs-12 col-md-4">
@@ -420,8 +420,12 @@
                           </div>
                         </div>
                       </div>
-                      <div style="padding: 5px !important;" class="card-header"
-                        [ngClass]="item.operationalStatus === 'In Operation' && (item.faultStatus === 'No Fault' ||item.faultStatus === 'None') ? 'status1' : item.operationalStatus === 'Not in Operation' && (item.faultStatus === 'No Fault' || item.faultStatus === 'None') ? 'status2-lower' : (item.operationalStatus === 'In Operation' || item.operationalStatus === 'Not in Operation') && item.faultStatus === 'Degraded' ? 'status3-lower' : (item.operationalStatus === 'Not in Operation' || item.operationalStatus === 'In Operation') && item.faultStatus === 'Out of Service' ? 'status4' : ''">
+                      <!-- <div style="padding: 5px !important;" class="card-header"
+                        [ngClass]="item.operationalStatus === 'In Operation' && (item.faultStatus === 'No Fault' ||item.faultStatus === 'None') ? 'status1' : item.operationalStatus === 'Not in Operation' && (item.faultStatus === 'No Fault' || item.faultStatus === 'None') ? 'status2-lower' : (item.operationalStatus === 'In Operation' || item.operationalStatus === 'Not in Operation') && item.faultStatus === 'Degraded' ? 'status3-lower' : (item.operationalStatus === 'Not in Operation' || item.operationalStatus === 'In Operation') && item.faultStatus === 'Out of Service' ? 'status4' : ''"> -->
+                        <div style="padding: 5px !important;" class="card-header"
+                        [ngStyle]="{'border-left':getStyle(item)}" [ngClass]="[
+                      getConenctionColor(item)
+                      ]">
                         <div id="content">
                           <div id="left" style="padding-left: 1em;">
                             <div

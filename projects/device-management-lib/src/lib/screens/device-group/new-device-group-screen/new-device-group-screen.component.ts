@@ -160,6 +160,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   @ViewChild('dgnConnectionState') elConnectionState: any
   @ViewChild('dgnFaultSelection') elFaultSelection: any
   @ViewChild('dgnOperationalState') elOperationalState: any
+  @ViewChild('ndgFPg') elPagination: any
   // @ViewChild('dgn-connectionState') elDeviceType: ElementRef
 
   @ViewChild('menu') menu;
@@ -167,7 +168,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   selectedBusIds = [];
   currentSelectedFilter = '';
   hierarchyOrder = ['agency', 'operator', 'facility', 'busId', 'devicePosition'];
-
+  devicesFound = 0;
   constructor(
     private intercom: IntercomService,
     public errorHandlingService: ErrorHandlingService,
@@ -277,6 +278,7 @@ saveData = {
   CURR_PAGE = 1;
   PER_PAGE = 18;
   PAGES = 0;
+  CURRENT_PAGE = 0;
   tabs = ['Device Details', 'Select Devices'];
   activeTab = 'Device Details';
   deviceSelectCheck: boolean = false;
@@ -512,14 +514,24 @@ saveData = {
   updateSearchModel($event: string) {
     const text = $event.toLowerCase();
     if (text) {
-      this.filteredDevices = this.devicesForFilter.filter((x: any) => {
+      let filterData = this.devicesForFilter.filter((x: any) => {
         if (x.serialNo.toLowerCase().includes(text)) {
           return x;
         }
       });
+      this.devices = PaginationComponent.processPages(filterData, 0, this.PER_PAGE)
+      this.PAGES  = this.devices.length;
+      this.CURR_PAGE = 1;
+      this.elPagination.resetPage();
       console.log('filtered devices on search text', this.devices, this.filteredDevices);
+      this.devicesFound = filterData.length;
     } else {
-      this.filteredDevices = this.devicesForFilter;
+      this.devices = PaginationComponent.processPages( this.devicesForFilter, 0, this.PER_PAGE)
+      this.PAGES  = this.devices.length;
+      this.CURR_PAGE = 1;
+      this.elPagination.resetPage();
+      this.devicesFound = this.devicesForFilter.length;
+      //this.filteredDevices = this.devicesForFilter;
     }
   }
 
@@ -597,7 +609,11 @@ saveData = {
   }
   afterSelectingFaults(event) {
     this.currentSelectedFilter = '';
+    if (event) {
       this.filterCriteriaForDevices.selectedFaultsStatus = JSON.stringify(event.split(','));
+    } else {
+      this.filterCriteriaForDevices.selectedFaultsStatus = "";
+    }
     this.searchDevices();
   }
   afterSelectingDataView(event) {
@@ -1332,9 +1348,11 @@ saveData = {
         }
         this.devices = devicesForfilter;
         this.devicesForFilter = devicesForfilter;
+        this.devicesFound = this.devicesForFilter.length;
         this.devices = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
         this.PAGES = this.devices.length;
         this.CURR_PAGE = 1;
+        this.CURRENT_PAGE = 1;
         //this.selectedDevices = this.devices;
         console.log("search devices", this.devices);
 

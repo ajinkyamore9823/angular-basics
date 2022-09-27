@@ -167,7 +167,7 @@
                         <div
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                           {{faultSelectionType}}</div>
-                        <p style="color: #FFFFFF; font-family: 'Roboto'; font-size: 11px; letter-spacing: 0">
+                        <p style="color: #7B7B7B; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0">
                           Filter the Device List based on the Fault Status
                         </p>
 
@@ -302,7 +302,7 @@
 
                   <div class="example-container" [class.example-is-mobile]="true">
                     <div class="col-md-12" style="display: inline-flex;white-space: nowrap;">
-                      <div style="float:left; border-radius: 8px;margin-right: 5px; padding-top: 29px; font-size: 16px; " class="col-md-4 mr-3" [ngStyle]="{'display': devicesForFilter.length>0 ? (selectedDevices.length === 0 ? 'inline-flex': 'none'): 'none' }" >{{devicesForFilter.length}} devices found</div>
+                      <div style="float:left; border-radius: 8px;margin-right: 5px; padding-top: 29px; font-size: 16px; " class="col-md-4 mr-3" [ngStyle]="{'display': devicesForFilter.length>0 ? (selectedDevices.length === 0 ? 'inline-flex': 'none'): 'none' }" >{{devicesFound}} devices found</div>
                       <div style="float:left; border-radius: 8px;margin-right: 5px; padding-top: 29px;" class="col-md-4 mr-3"
                         [ngStyle]="{'display':selectedDevices.length>0?'inline-flex': 'none'}">
                   
@@ -349,8 +349,8 @@
                               <div class="devices-count" style="padding-top: 29px;" >{{selectedDevices.length}} selected devices
                                 <span class="toolbar-filler" style="flex: 1 1 auto;"></span>
                                 <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
-                                  [hidden]="!snav.opened" style="float: right; top: 0">
-                                  <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
+                                  [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 25px;">
+                                  <mat-icon  aria-label="Menu" class="material-icons">close</mat-icon>
                                 </button>
                               </div>
                               <mat-divider></mat-divider>
@@ -430,7 +430,7 @@
                     </div>
                   </div>
                   <div class="px-3" *ngIf="PAGES > 0">
-                    <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE"
+                    <pagination #ndgFPg [pageCount]="PAGES" [visiblePages]="PER_PAGE"
                       (afterPageSelected)="afterPageSelected($event)">
                     </pagination>
                   </div>

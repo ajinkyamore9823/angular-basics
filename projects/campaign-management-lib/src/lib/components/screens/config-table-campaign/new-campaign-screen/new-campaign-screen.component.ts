@@ -33,7 +33,7 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
   @ViewChild('cfConnectionState') elConnectionState: any
   @ViewChild('cfFaultSelection') elFaultSelection: any
   @ViewChild('cfOperationalState') elOperationalState: any
-
+  @ViewChild('ndgFPg') elPagination: any
   map: Atlas.Map;
   mapKey: string;
   mapCenter: any;
@@ -240,6 +240,8 @@ faultsList: [];
   isDevicePosition = true;
   currentSelectedFilter = '';
   hierarchyOrder = ['agency', 'operator', 'facility', 'busId', 'devicePosition'];
+  devicesFound = 0;
+  selectedDeviceGroup: any;
 
 
   constructor(private intercom : IntercomService,private router : Router,private dialog: MatDialog
@@ -411,11 +413,15 @@ afterFaultSelection(event) {
     this.searchDevices()
   }
 }
-afterSelectingFaults(event) {
-  this.currentSelectedFilter = '';
-  this.filterCriteria.selectedFaultsStatus = JSON.stringify(event.split(',')); //extact selected options as per new API requirement
-  this.searchDevices();
-}
+  afterSelectingFaults(event) {
+    this.currentSelectedFilter = '';
+    if (event) {
+      this.filterCriteria.selectedFaultsStatus = JSON.stringify(event.split(','));
+    } else {
+      this.filterCriteria.selectedFaultsStatus = "";
+    }
+    this.searchDevices();
+  }
 afterSelectingOperationalStatus(event) {
   this.currentSelectedFilter = '';
   this.filterCriteria.selectedOperationalStatus = event.status;
@@ -436,14 +442,23 @@ afterSelectingDeviceType(event) {
   updateSearchModel($event: string) {
     const text = $event.toLowerCase();
     if (text) {
-      this.filteredDevices = this.devicesForFilter.filter((x: any) => {
+      let filterData = this.devicesForFilter.filter((x: any) => {
         if (x.serialNo.toLowerCase().includes(text)) {
           return x;
         }
       });
+      this.devices = PaginationComponent.processPages(filterData, 0, this.PER_PAGE)
+      this.PAGES  = this.devices.length;
+      this.CURR_PAGE = 1;
+      this.elPagination.resetPage();
+      this.devicesFound = filterData.length;
       console.log('filtered devices on search text', this.devices, this.filteredDevices);
     } else {
-      this.filteredDevices = this.devicesForFilter;
+      this.devices = PaginationComponent.processPages( this.devicesForFilter, 0, this.PER_PAGE)
+      this.PAGES  = this.devices.length;
+      this.CURR_PAGE = 1;
+      this.elPagination.resetPage();
+      this.devicesFound = this.devicesForFilter.length;
     }
   }
 
@@ -460,17 +475,25 @@ afterSelectingDeviceType(event) {
     }
   }
 
-  afterSelectingSortParams(event) {
+  afterSelectingSortParams(event, type?: any) {
     this.sortType = [];
-    const isSortViewClicked= true;
+    const isSortViewClicked = true;
     if (event.key === 'Sort by Operational Status') {
       this.sortType.push('operational_status,asc');
     } else if (event.key === 'Sort by Fault Status') {
       this.sortType.push('fault_status,asc');
     } else if (event.key === 'Sort by Ascending') {
-      this.sortType.push('title,asc');
+      if (type === 'deviceGroup') {
+        this.sortType.push('serial_no,asc');
+      } else {
+        this.sortType.push('serial_no,asc');
+      }
     } else if (event.key === 'Sort by Descending') {
-      this.sortType.push('title,desc');
+      if (type === 'deviceGroup') {
+        this.sortType.push('serial_no,desc');
+      } else {
+        this.sortType.push('serial_no,desc');
+      }
     } else if (event.key === 'Sort by Agency Name') {
       this.sortType.push('agency_name,asc');
     } else if (event.key === 'Sort by Operator Name') {
@@ -482,7 +505,12 @@ afterSelectingDeviceType(event) {
     } else if (event.key === 'Sort by Device Position') {
       this.sortType.push('td.position,asc');
     }
-    this.searchDevices(isSortViewClicked);
+    if (type !== 'deviceGroup') {
+      this.searchDevices(isSortViewClicked);
+    } else {
+      console.log('current roup', this);
+      this.getDeviceByGroupId(this.selectedDeviceGroup.deviceGroupId);
+    }
   }
   afterSortTypeSelected(event) {
     if (event.key === 'Sort by Descending') {
@@ -555,9 +583,12 @@ afterSelectingDeviceType(event) {
     })
   }
   
-  getDeviceGroups(){
-    this.deviceGroupControllerService.getDeviceGroupsUsingGET(1,1000).subscribe((x:any)=>{
-      console.log('device groups',x);
+  getDeviceGroups() {
+    // this.deviceGroupControllerService.getDeviceGroupsUsingGET(1,1000).subscribe((x:any)=>{
+    let selectedCustomer = this.intercom.getPersist('selectedCustomer');
+    let dgSearchCriteria = "{\"customer_id\":" + selectedCustomer.customerId + "}";
+    this.deviceGroupControllerService.getDevicesWithFilterUsingPOST({ filterCriteria: dgSearchCriteria } as any, 0, 1000).subscribe((x: any) => {
+      console.log('device groups', x);
       this.deviceGroups = x.content;
       this.listOptions.list = this.deviceGroups;
     })
@@ -840,6 +871,7 @@ afterSelectingDeviceType(event) {
         }
         this.devices = devicesForfilter;
         this.devicesForFilter = devicesForfilter;
+        this.devicesFound = this.devicesForFilter.length;
         this.devices = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
         this.PAGES = this.devices.length;
         this.CURR_PAGE = 1;
@@ -893,10 +925,15 @@ afterSelectingDeviceType(event) {
   }
 
   getDeviceByGroupId(deviceId) {
-    this.deviceGroupControllerService.getDeviceGroupSummaryUsingGET(deviceId).subscribe((x: any) => {
+    this.deviceGroupControllerService.getDeviceGroupSummaryUsingGET(deviceId, 0, 2000, this.sortType).subscribe((x: any) => {
       console.log('devices by groupId', x);
-      this.devices = x.content;
-      this.devicesForFilter = x.content;
+      let devices = x.content.map( device => {
+        device.activeFaults = (device.activeFaults != undefined && device.activeFaults != null)?device.activeFaults: []
+        return device;
+      })
+      this.devices = devices;
+      this.devicesForFilter = devices;
+      this.devicesFound = devices.length;
       if (this.devices.length) {
         this.createCampaignData.targetType = this.devices[0].deviceType;
         this.createCampaignData.targetTypeId = this.devices[0].deviceTypeId;
@@ -918,6 +955,7 @@ afterSelectingDeviceType(event) {
   }
 
   onSelectItem(item) {
+    this.selectedDeviceGroup = item;
     if (this.selectedDevice === 'Device Groups') {
       this.createCampaignData.devices = [];
       console.log('selected device group', item.deviceGroupId);

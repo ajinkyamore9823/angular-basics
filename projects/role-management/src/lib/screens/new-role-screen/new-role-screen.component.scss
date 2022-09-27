@@ -124,3 +124,10 @@ input:disabled,
 ::ng-deep .mat-checkbox {
   padding: 5px 10px;
 }
+
+::ng-deep #rolemgmtTab .tab{
+  width: 258px !important;
+}  
+::ng-deep #rolemgmtTab .tabs-container{
+  height: 50px !important;
+}  

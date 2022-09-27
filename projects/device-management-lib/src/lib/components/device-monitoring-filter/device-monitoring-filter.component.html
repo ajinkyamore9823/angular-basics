@@ -22,7 +22,7 @@
 
                     <div class="example-container" [class.example-is-mobile]="true">
                         <div class="col-md-12" style="display: inline-flex;">
-                          <div style="float:left; border-radius: 8px;margin-right: 5px; padding-top: 29px;font-size: 16px; " class="col-md-4 mr-3" [ngStyle]="{'display': devices.length>0 ? (selectedDevices.length === 0 ? 'inline-flex': 'none'): 'none' }" >{{devices.length}} devices found</div>
+                          <div style="float:left; border-radius: 8px;margin-right: 5px; padding-top: 29px;font-size: 16px; " class="col-md-4 mr-3" [ngStyle]="{'display': devices.length>0 ? (selectedDevices.length === 0 ? 'inline-flex': 'none'): 'none' }" >{{devicesFound}} devices found</div>
                           <div style="float:left; border-radius: 8px;margin-right: 5px; padding-top: 29px;" class="col-md-4 mr-3"
                             [ngStyle]="{'display': selectedDevices.length>0 ? 'inline-flex' : 'none'}">
                       
@@ -51,7 +51,7 @@
                             Selected</button>
                           <div class="col-md-6" *ngIf="devices.length>0">
                             
-                            <app-dropdown style="display: block; float: right; margin-right: 5px; padding-top: 29px; padding-bottom: 24px;font-size: 16px;" [options]="sortOptions" [key]="'key'"
+                            <app-dropdown style="display: block; float: right; margin-right: 19px; padding-top: 29px; padding-bottom: 24px;font-size: 16px;" [options]="sortOptions" [key]="'key'"
                               (afterSelected)="afterSelectingSortParams($event)" [value]="'Sort by'" class="filterSelect">Sort by
                             </app-dropdown>
                           </div>
@@ -65,7 +65,7 @@
                                   <div class="devices-count" style="padding-top: 29px;">{{selectedDevices.length}} selected devices
                                     <span class="toolbar-filler" style="flex: 1 1 auto;"></span>
                                     <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
-                                      [hidden]="!snav.opened" style="float: right; top: 0">
+                                      [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 25px;">
                                       <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
                                     </button>
                                   </div>
@@ -201,7 +201,7 @@
                         </div>
                     </div>
                     <div class="px-3" *ngIf="PAGES > 0">
-                        <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE"
+                        <pagination #ndgFPg [pageCount]="PAGES" [visiblePages]="PER_PAGE"
                             (afterPageSelected)="afterPageSelected($event)">
                         </pagination>
                     </div>

@@ -23,23 +23,23 @@ export class NavSidebarComponent implements OnInit {
   public selectedItem: any = {};
 
   public inActiveIcons = {
-    dashboard: 'assets/img/Dashboard-Icon-inactive.svg',
-    'user-mgmt': 'assets/img/user-mgmt-icon-inactive.svg',
-    'role-mgmt': 'assets/img/role-mgmt-icon-inactive.svg',
-    'device-mgmt': 'assets/img/device-mgmt-icon-inactive.svg',
-    'software-mgmt': 'assets/img/software-mgmt-icon-inactive.svg',
-    'campaign-mgmt': 'assets/img/campaign-mgmt-icon-inactive.svg',
-    'customer-mgmt': 'assets/img/customer-mgmt-icon-inactive.svg',
+    dashboard: 'assets/img/Dashboard.svg',
+    'user-mgmt': 'assets/img/User.svg',
+    'role-mgmt': 'assets/img/Role.svg',
+    'device-mgmt': 'assets/img/Device.svg',
+    'software-mgmt': 'assets/img/Software.svg',
+    'campaign-mgmt': 'assets/img/Configuration.svg',
+    'customer-mgmt': 'assets/img/Customer.svg',
   };
 
   public activeIcons = {
-    dashboard: 'assets/img/Dashboard Icon (1).svg',
-    'user-mgmt': 'assets/img/user-management-Icon.svg',
-    'role-mgmt': 'assets/img/roles-management-icon.svg',
-    'device-mgmt': 'assets/img/device-management-logo.svg',
-    'software-mgmt': 'assets/img/software-management-logo.svg',
-    'campaign-mgmt': 'assets/img/campaign-management-logo.svg',
-    'customer-mgmt': 'assets/img/Customer-Management.svg',
+    dashboard: 'assets/img/Dashboard.svg',
+    'user-mgmt': 'assets/img/User.svg',
+    'role-mgmt': 'assets/img/Role.svg',
+    'device-mgmt': 'assets/img/Device.svg',
+    'software-mgmt': 'assets/img/Software.svg',
+    'campaign-mgmt': 'assets/img/Configuration.svg',
+    'customer-mgmt': 'assets/img/Customer.svg',
   };
 
   public navItems = [
@@ -47,7 +47,7 @@ export class NavSidebarComponent implements OnInit {
       mode: 'dashboard',
       tooltip: 'Dashboard',
       link: '',
-      img: 'assets/img/dashboard-icon-inactive.svg',
+      img: 'assets/img/Dashboard.svg',
       showMenu: false,
       onClick: () => {},
       children: [
@@ -61,7 +61,7 @@ export class NavSidebarComponent implements OnInit {
       mode: 'user-mgmt',
       tooltip: 'User Management',
       link: '',
-      img: 'assets/img/user-management-Icon.svg',
+      img: 'assets/img/User.svg',
       showMenu: false,
       onClick: () => { },
       children: [
@@ -75,7 +75,7 @@ export class NavSidebarComponent implements OnInit {
       mode: 'role-mgmt',
       tooltip: 'Role Management',
       link: '',
-      img: 'assets/img/roles-management-icon.svg',
+      img: 'assets/img/Role.svg',
       showMenu: false,
       onClick: () => { },
       children: [
@@ -89,7 +89,7 @@ export class NavSidebarComponent implements OnInit {
       mode: 'device-mgmt',
       tooltip: 'Device Management',
       link: '',
-      img: 'assets/img/device-management-logo.svg',
+      img: 'assets/img/Device.svg',
       showMenu: false,
       onClick: () => {
         // showMenu = !showMenu;
@@ -112,7 +112,7 @@ export class NavSidebarComponent implements OnInit {
       mode: 'software-mgmt',
       tooltip: 'Software Management',
       link: '',
-      img: 'assets/img/software-management-logo.svg',
+      img: 'assets/img/Software.svg',
       showMenu: false,
       onClick: () => { },
       children :[
@@ -129,7 +129,7 @@ export class NavSidebarComponent implements OnInit {
       mode: 'campaign-mgmt',
       tooltip: 'Configuration Tables Management',
       link: '',
-      img: 'assets/img/campaign-management-logo.svg',
+      img: 'assets/img/Configuration.svg',
       showMenu: false,
       onClick: () => {  },
       children: [
@@ -147,7 +147,7 @@ export class NavSidebarComponent implements OnInit {
       mode: 'customer-mgmt',
       tooltip: 'Customer Management',
       link: '',
-      img: 'assets/img/Customer-Management.svg',
+      img: 'assets/img/Customer.svg',
       showMenu: false,
       onClick: () => { },
       children: [

@@ -163,6 +163,8 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   currentSelectedFilter = '';
   hierarchyOrder = ['agency', 'operator', 'facility', 'busId', 'devicePosition'];
   isDisabled: boolean = false;
+  @ViewChild('ndgFPg') elPagination: any
+  devicesFound = 0;
 
   constructor(
     private intercom: IntercomService,
@@ -415,6 +417,9 @@ export class EditDeviceGroupScreenComponent implements OnInit {
       this.router.navigateByUrl('/screens/device-mgmt/view-device-group');
     }
     console.log('DDD:: ', this.selectedDeviceGroup);
+    this.deviceType = this.selectedDeviceGroup.deviceType;
+    this.deviceTypeName = this.selectedDeviceGroup.deviceTypeName
+    this.filterCriteriaForDevices.deviceTypeId = this.selectedDeviceGroup.deviceTypeId;
     this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;
     });
@@ -444,6 +449,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
         this.preExitendDevices = respd.content;
         this.devicesForFilter = this.preExitendDevices;
         this.selectedDevices = this.preExitendDevices;
+        this.devicesFound = this.devicesForFilter.length;
         //this.filteredSelectedDevices = [...this.preExitendDevices];
         this.selectedDevices.forEach(el => {
           this.preExitendDevices = this.devicesForFilter.map((x => { if (el.deviceId === x.deviceId) { x.isChecked = true; } return x; }))
@@ -488,6 +494,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
              this.selectedDevicesView  = selDevices;
             this.preExitendDevices = devicesForfilter;
             this.devicesForFilter = devicesForfilter;
+            this.devicesFound = this.devicesForFilter.length;
             this.preExitendDevices = PaginationComponent.processPages(this.preExitendDevices, this.PAGES, this.PER_PAGE)
             this.devices = [...this.preExitendDevices];
             this.PAGES = this.preExitendDevices.length;
@@ -551,14 +558,23 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   updateSearchModel($event: string) {
     const text = $event.toLowerCase();
     if (text) {
-      this.filteredDevices = this.devicesForFilter.filter((x: any) => {
+      let filterData = this.devicesForFilter.filter((x: any) => {
         if (x.serialNo.toLowerCase().includes(text)) {
           return x;
         }
       });
+      this.devices = PaginationComponent.processPages(filterData, 0, this.PER_PAGE)
+      this.PAGES  = this.devices.length;
+      this.CURR_PAGE = 1;
+      this.elPagination.resetPage();
+      this.devicesFound = filterData.length;
       console.log('filtered devices on search text', this.preExitendDevices, this.filteredDevices);
     } else {
-      this.filteredDevices = this.devicesForFilter;
+      this.devices = PaginationComponent.processPages( this.devicesForFilter, 0, this.PER_PAGE)
+      this.PAGES  = this.devices.length;
+      this.CURR_PAGE = 1;
+      this.elPagination.resetPage();
+      this.devicesFound = this.devicesForFilter.length;
     }
   }
 
@@ -680,8 +696,12 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     }
   }
   afterSelectingFaults(event) {
-    this.filterCriteriaForDevices.selectedFaultsStatus = JSON.stringify(event.split(',')); //event.type;
     this.currentSelectedFilter = '';
+    if (event) {
+      this.filterCriteriaForDevices.selectedFaultsStatus = JSON.stringify(event.split(','));
+    } else {
+      this.filterCriteriaForDevices.selectedFaultsStatus = "";
+    }
     this.searchDevices();
   }
   afterSelectingOperationalStatus(event) {
@@ -1545,6 +1565,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
 
         this.preExitendDevices = devicesForfilter;
         this.devicesForFilter = devicesForfilter;
+        this.devicesFound = this.devicesForFilter.length;
         this.preExitendDevices = PaginationComponent.processPages(this.preExitendDevices, this.PAGES, this.PER_PAGE)
         this.devices = [...this.preExitendDevices]
         this.PAGES = this.preExitendDevices.length;

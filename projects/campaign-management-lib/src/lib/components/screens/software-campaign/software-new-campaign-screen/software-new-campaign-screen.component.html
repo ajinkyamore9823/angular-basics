@@ -95,7 +95,7 @@
                                                 [key]="'device'" (afterSelected)="afterSelectingDevice($event)" [value]="selectedDeviceOption">
                                             </app-dropdown>
                                         </div>
-                                        <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                                        <div *ngIf="selectedDevice === 'Devices'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                                             <div
                                                 style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                                                 Device Type</div>
@@ -308,9 +308,17 @@
                                             mat-button (click)="onGoClicked()">Filter</button>
                                     </div>
                                     <div class="example-container" [class.example-is-mobile]="true">
-                                        <div class="col-md-12" style="display: inline-flex;">
+                                      <div *ngIf="selectedDevice === 'Device Groups'" class="col-md-12" style="display: inline-flex;">
+                                        <div style="float:left; border-radius: 8px;margin-right: 5px;padding-top: 29px;font-size: 16px; display: inline-flex;" class="col-md-6 mr-3" >{{devicesFound}} devices found</div>
+                                        <div class="col-md-6">
+                                        <app-dropdown style="display: block; float: right; margin-right: 5px;padding-top: 29px; padding-bottom: 24px; font-size: 16px;" [options]="sortOptions" [key]="'key'"
+                                              (afterSelected)="afterSelectingSortParams($event, 'deviceGroup')" [value]="'Sort by'" class="filterSelect">Sort by
+                                            </app-dropdown>
+                                          </div>
+                                      </div>
+                                        <div *ngIf="selectedDevice !== 'Device Groups'" class="col-md-12" style="display: inline-flex;">
 
-                                            <div style="float:left; border-radius: 8px;margin-right: 5px;padding-top: 29px; font-size: 16px;" class="col-md-4 mr-3" [ngStyle]="{'display': devicesForFilter.length>0 ? (createCampaignData.devices.length === 0 ? 'inline-flex': 'none'): 'none' }" >{{devicesForFilter.length}} devices found</div>
+                                            <div style="float:left; border-radius: 8px;margin-right: 5px;padding-top: 29px; font-size: 16px;" class="col-md-4 mr-3" [ngStyle]="{'display': devicesForFilter.length>0 ? (createCampaignData.devices.length === 0 ? 'inline-flex': 'none'): 'none' }" >{{devicesFound}} devices found</div>
                                             
                                           <div style="float:left; border-radius: 8px;margin-right: 5px;padding-top: 29px;" class="col-md-4 mr-3"
                                             [ngStyle]="{'display': createCampaignData.devices.length>0 ? 'inline-flex' : 'none'}">
@@ -358,7 +366,7 @@
                                                   <div class="devices-count" style="padding-top: 29px;">{{createCampaignData.devices.length}} selected devices
                                                     <span class="toolbar-filler" style="flex: 1 1 auto;"></span>
                                                     <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
-                                                      [hidden]="!snav.opened" style="float: right; top: 0">
+                                                      [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 25px;">
                                                       <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
                                                     </button>
                                                   </div>
@@ -438,7 +446,7 @@
                                         </div>
                                     </div>
                                     <div class="px-3" *ngIf="PAGES > 0">
-                                        <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE"
+                                        <pagination #ndgFPg [pageCount]="PAGES" [visiblePages]="PER_PAGE"
                                             (afterPageSelected)="afterPageSelected($event)">
                                         </pagination>
                                     </div>

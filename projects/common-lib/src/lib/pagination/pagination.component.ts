@@ -34,7 +34,7 @@ export class PaginationComponent implements OnInit {
     // const endCount = this.currentPage + 1 >= this.pageCount ? this.pageCount : this.currentPage + 1;
     const startCount = (this.currentPage - 2) <= 0 ? 0:this.currentPage - 2
     const endCount = (this.currentPage + 1) < this.pageCount ? this.currentPage + 1:arr.length
-    console.log(arr.slice(startCount, endCount))
+    // console.log(arr.slice(startCount, endCount))
     return arr.slice(startCount, endCount);
   }
 
@@ -57,4 +57,8 @@ export class PaginationComponent implements OnInit {
     this.afterPageSelected.emit(this.currentPage);
   }
 
+  resetPage(){
+    this.currentPage = 1;
+    this.renderVisiblePages()
+  }
 }

@@ -100,6 +100,9 @@
   cursor: pointer;
 }
 
+::ng-deep .calender-cell.active{
+  color: var(--white) !important;
+}
 .calender-week-cell {
   display: flex;
   align-items: center;

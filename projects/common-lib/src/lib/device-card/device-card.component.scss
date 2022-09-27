@@ -120,3 +120,8 @@
 ::ng-deep .popover {
   border: 1px solid #FFD600;
 }
+
+::ng-deep .popover-body div{
+  text-overflow: ellipsis;
+  overflow: hidden;
+}

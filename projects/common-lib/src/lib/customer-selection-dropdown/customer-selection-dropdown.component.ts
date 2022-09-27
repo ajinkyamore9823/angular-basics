@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { UserResourceService } from 'api-lib';
 import { COMPONENT_STATE } from '../kpit-component/models/all.enum';
 import { IntercomService } from '../services/intercom.service';
@@ -21,7 +21,7 @@ export class CustomerSelectionDropdownComponent implements OnInit {
   componentState: COMPONENT_STATE = COMPONENT_STATE.SHOW;
   loggedUser;
   selectedCustomer;
-
+  @ViewChild('menu') menuElement: ElementRef;
   constructor(
     private userResourceService: UserResourceService,
     private intercom: IntercomService,
@@ -30,12 +30,17 @@ export class CustomerSelectionDropdownComponent implements OnInit {
 
 
   ngOnInit(): void {
+    document.addEventListener('click', (e) => {
+      if (this.menuElement && !this.menuElement.nativeElement.contains(e.target)) {
+        this.dropdownToggle = false;
+      }
+    });
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
     if (this.selectedCustomer) {
       this.selectedCustomerId = this.selectedCustomer.customerId;
       this.selectCustomer(this.selectedCustomer);
     }
-
+  
     if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
       this.loggedUser = JSON.parse(this.localStorageService.getItem('userData'));
     }
@@ -61,8 +66,8 @@ export class CustomerSelectionDropdownComponent implements OnInit {
     });
   }
 
-  toggle() {
-    this.dropdownToggle = !this.dropdownToggle;
+  toggle() {   
+      this.dropdownToggle = !this.dropdownToggle;
   }
 
   updateSearchModel($event) {

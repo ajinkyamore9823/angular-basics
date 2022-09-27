@@ -82,4 +82,16 @@ export class DeviceActiveFaultsHistComponent implements OnInit {
         
     }
 
+    getActiveFaults(deviceId){
+      this.faultControllerService.getAllFaultsUsingGET(deviceId).subscribe(
+        (data: any) => {
+          this.content = data;
+          console.log('Content received for events', this.content);
+          this.dataSource = new MatTableDataSource<any>(this.content);
+        },
+        (err) => {
+          console.log('EERS: ', err);
+        });
+    }
+
 }

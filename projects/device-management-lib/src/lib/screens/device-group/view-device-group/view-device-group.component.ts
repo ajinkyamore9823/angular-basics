@@ -426,16 +426,23 @@ export class ViewDeviceGroupComponent implements OnInit {
       this.map.imageSprite.add('orange-vehicle-icon', 'assets/img/icon/faultyvehicle.svg');
       this.map.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/disconnectedvehicle.svg');
 
-      // Construct a zoom control and add it to the map.
-      this.map.controls.add(new Atlas.control.ZoomControl(), {
-        position: Atlas.ControlPosition.BottomLeft
-      });
 
-      this.map.controls.add(new FullscreenControl({
-        style: 'auto'
-      }), {
-        position: Atlas.ControlPosition.BottomLeft
-      });
+      
+      setTimeout(() => {
+        let vaControls = this.map.controls.getControls();
+        this.map.controls.remove(vaControls);
+        setTimeout(() =>{
+          this.map.controls.add(new Atlas.control.ZoomControl(), {
+              position: Atlas.ControlPosition.BottomLeft
+            });
+            this.map.controls.add(new FullscreenControl({
+              style: 'auto'
+            }), {
+              position: Atlas.ControlPosition.BottomLeft
+            });
+        },50)
+      }, 50);
+      
 
       // Create an instance of the drawing manager and set drawing mode.
       // this.drawingManager = new AtlasDrawingTools.drawing.DrawingManager(this.map, {
@@ -1063,5 +1070,28 @@ let filteredData: any;
 
 }
 
+
+getStyle(one) {
+  if (one && one.operationalStatus && one.faultStatus) {
+    if (one.operationalStatus.toLowerCase() === 'not in operation' && (one.faultStatus.toLowerCase() === 'none')) {
+      return 'solid 5px #FFD600';
+    }
+    if (one.operationalStatus.toLowerCase() === 'in operation' && (one.faultStatus.toLowerCase() === 'none')) {
+      return 'solid 5px #00B918';
+    }
+    // tslint:disable-next-line: max-line-length
+    if ((one.operationalStatus.toLowerCase() === 'in operation' || one.operationalStatus.toLowerCase() === 'not in operation') && (one.faultStatus.toLowerCase() === 'degraded')) {
+      return 'solid 5px orange';
+    }
+    // tslint:disable-next-line: max-line-length
+    if ((one.operationalStatus.toLowerCase() === 'in operation' || one.operationalStatus.toLowerCase() === 'not in operation') && (one.faultStatus.toLowerCase() === 'out of service')) {
+      return 'solid 5px #DF1E16';
+    }
+  }
+}
+
+getConenctionColor(one) {
+  return one.connectionState === 'Connected' ? 'connected-card' : 'offline-card';
+}
 
 }

@@ -20,7 +20,7 @@
       <div class="content-1 col-md-12" style="border-bottom: 1px solid #636465; width: -webkit-fill-available;">
           <div class="device-name col-md-3"  >
         <h5 class="mb-1 content-heading">Device Name:</h5>
-            <h3 >Bus Validator Device</h3>
+            <h3 >{{selectedDeviceDetails?.serialNo}}</h3>
           </div>
         
           <div class="logical-id col-md-3" style="border-left: 1px solid #636465; " >
@@ -115,7 +115,7 @@
                   [displayedColumns]="softwareColumns"></lib-nested-tab-table>
               </ng-container>
               <ng-container *ngIf="activeStatusSlide == 'Active Fault Codes'">
-                <lib-device-active-faults-hist></lib-device-active-faults-hist>
+                <lib-device-active-faults-hist #devActFaults></lib-device-active-faults-hist>
               </ng-container>
             </div>
             <div class="row-sb p-3 vcenter" style="border-top: 1px solid #636465;">

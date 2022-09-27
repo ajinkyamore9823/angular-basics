@@ -382,7 +382,11 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   }
   afterSelectingFaults(event) {
     this.currentSelectedFilter = '';
-    this.filterCriteria.selectedFaultsStatus = JSON.stringify(event.split(',')); //event.type;
+    if (event) {
+      this.filterCriteria.selectedFaultsStatus = JSON.stringify(event.split(',')); //event.type;
+    } else {
+      this.filterCriteria.selectedFaultsStatus = "";
+    }
     this.searchDevices();
   }
   afterSelectingOperationalStatus(event) {
