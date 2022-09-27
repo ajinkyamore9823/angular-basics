@@ -113,7 +113,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
       value: 'facilityName'
     },
     {
-      key: 'Sort by Bus Id',
+      key: 'Sort by Bus ID',
       value: 'busId'
     },
     {
@@ -581,7 +581,7 @@ saveData = {
       this.sortType.push('operator_name,asc');
     } else if (event.key === 'Sort by Facility Name') {
       this.sortType.push('facility_name,asc');
-    } else if (event.key === 'Sort by Bus Id') {
+    } else if (event.key === 'Sort by Bus ID') {
       this.sortType.push('td.bus_id,asc');
     } else if (event.key === 'Sort by Device Position') {
       this.sortType.push('td.position,asc');

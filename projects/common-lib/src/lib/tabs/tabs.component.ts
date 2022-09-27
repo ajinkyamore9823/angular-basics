@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'tabs',
@@ -12,11 +13,12 @@ export class TabsComponent implements OnInit {
   @Input() mainContentOptions = {
     onRefreshBtn: () => {}
   };
-
-  constructor() { }
+  showRefreshBtn = false;
+  constructor(private route: ActivatedRoute) { }
 
   ngOnInit(): void {
     this.active = this.tabs[0];
+    this.showRefreshBtn = this.route.snapshot.routeConfig.path === 'view-device-monitoring' ? true: false;
   }
 
   onClick(tab: string) {

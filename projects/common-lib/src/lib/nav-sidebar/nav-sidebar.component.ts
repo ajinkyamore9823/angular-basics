@@ -267,7 +267,6 @@ export class NavSidebarComponent implements OnInit {
   }
 
   routeToURL(path:string){
-     console.info("path: "+ path);
      this.router.navigate([path]);
   }
 
