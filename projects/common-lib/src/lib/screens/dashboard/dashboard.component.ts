@@ -321,9 +321,10 @@ afterDateSelected(date) {
 
 ngOnInit(): void {
    this.interCom.setSelectedModule('dashboard');
-    for(let i=2000; i<=2100;i++){
+    for(let i=2000; i<= this.activeYear.year;i++){
       this.calYears.push({year: i});
     }
+   this.calYears =  this.calYears.reverse();  
    if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) { } {
       this.loggedinName  = JSON.parse(this.localStorageService.getItem('userData'));
       console.log(this.loggedinName);
