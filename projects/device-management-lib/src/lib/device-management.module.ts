@@ -46,7 +46,7 @@ import { ConfirmationPopupComponent } from './components/confirmation-popup/conf
 import { DeviceMonitoringMapComponent } from './components/device-monitoring-map/device-monitoring-map.component';
 import { DeviceMonitoringFilterComponent } from './components/device-monitoring-filter/device-monitoring-filter.component';
 import { EditDeviceTypeScreenComponent } from './screens/device-type/edit-device-type-screen/edit-device-type-screen.component';
-import { DeviceMonEventHistComponent} from './screens/device-monitoring/tables/device-mon-faultcode-hist/device-mon-faultcode-hist.component';
+
 
 
 // tslint:disable-next-line: max-line-length
@@ -55,6 +55,7 @@ import {MatSidenavModule} from '@angular/material/sidenav';
 import {MatToolbarModule} from '@angular/material/toolbar';
 import { DeviceActiveFaultsHistComponent } from './screens/device-monitoring/tables/device-active-faults-hist/device-active-faults-hist.component';
 import { DeviceHierarchyComponent } from './screens/device-monitoring/device-hierarchy/device-hierarchy.component';
+import { DeviceMonEventHistComponent } from './screens/device-monitoring/tables/device-mon-event-hist/device-mon-event-hist.component';
 
 
 @NgModule({

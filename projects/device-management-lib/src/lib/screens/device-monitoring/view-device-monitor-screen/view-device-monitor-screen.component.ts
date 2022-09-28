@@ -58,8 +58,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   currentActiveTabIndex: number = 0;
 
   listOptions = {
-    sortKeys: ['title'],
-    sortLabels: ['Device Name'],
+    sortKeys: ['title','faultStatus','connectionState'],
+    sortLabels: ['Device Name','Fault Status','Connection State'],
     list: [{}],
     onSelectItem: this.selectSidebarItem.bind(this),
     paginationEnabled: true
@@ -234,7 +234,15 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
       let sc:FilterCriteriaReqDTO  = {filterCriteria : "{\"td.customer_id\":"+customer.customerId+"}"};
       this.deviceController.getDeviceDetailsBySearchUsingPOST(sc, 0, 2000).subscribe(resp => {
         console.log('response for device based on status', resp);
-        this.deviceMonitoringListData = PaginationComponent.processPages(resp.content, this.PAGES, this.PER_PAGE);
+        let devices = resp.content;
+        var ordering = {}, // map for efficient lookup of sortIndex
+        sortOrder = ['Out of Service','Degraded','None'];
+        for (var i=0; i<sortOrder.length; i++)
+        ordering[sortOrder[i]] = i;
+        devices.sort( function(a:any, b:any) {
+            return (ordering[a.faultStatus] - ordering[b.faultStatus]) || a.connectionState.localeCompare(b.connectionState);
+        });
+        this.deviceMonitoringListData = PaginationComponent.processPages(devices, this.PAGES, this.PER_PAGE);
         this.listOptions = {
           ...this.listOptions,
           list: resp.content
