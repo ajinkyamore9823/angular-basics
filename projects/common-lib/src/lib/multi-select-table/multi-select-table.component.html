@@ -47,9 +47,7 @@
       </ngx-datatable-column>
       <ngx-datatable-column name="{{keyCol[cols[3]]}}" prop="{{cols[3]}}" [cellClass]="getCellClass" [sortable]="false">
         <ng-template let-row="row" let-value="value" let-i="index" ngx-datatable-cell-template>
-            <ng-template ngFor let-obj [ngForOf]="value.slice(0,1)">
-                {{  obj.reasonCode }}
-            </ng-template>
+          {{row.activeFaults.length>0 ? row.activeFaults[0].reasonCode : 'None'}}
         </ng-template>
     </ngx-datatable-column>
     </ngx-datatable>
