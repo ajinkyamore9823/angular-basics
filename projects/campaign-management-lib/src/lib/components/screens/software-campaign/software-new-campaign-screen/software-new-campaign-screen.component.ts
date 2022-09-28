@@ -34,6 +34,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   @ViewChild('swcFaultSelection') elFaultSelection: any
   @ViewChild('swcOperationalState') elOperationalState: any
   @ViewChild('ndgFPg') elPagination: any
+  showView = 'grid';
   selectedConState: string;
   map: Atlas.Map;
   mapKey: string;
@@ -250,6 +251,10 @@ faultSelectionType = 'Unfiltered';
       this.createCampaignData['packageData'] = JSON.parse(localStorage.getItem('selectedPackageVersionId'))['data'];
       this.packageDataCount = 1;
     }
+  }
+
+  changeView(view:string){
+    this.showView = view;
   }
 
   ngOnInit(): void {
@@ -907,6 +912,27 @@ afterSelectingDeviceType(event){
       this.devices = []
     }
 
+  }
+
+  ss(x:any){
+    this.createCampaignData.devices = [...x];
+    this.selectedDevicesView = this.createCampaignData.devices;
+    this.selectedDevicesForFilter = this.createCampaignData.devices;
+    this.filteredSelectedDevices = this.createCampaignData.devices;
+    this.updatePaginatedSelection();
+    this.checkPageValidation();
+  }
+
+  updatePaginatedSelection(){
+    for(let i of this.devices){
+      for(let j of i){
+          if(this.createCampaignData.devices.map( ({deviceId}) => deviceId).indexOf(j.deviceId)>=0){
+              j.isChecked = true
+          }else{
+              j.isChecked = false
+          }
+      }
+      }
   }
 
   onSelectDevice(device) {

@@ -169,6 +169,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   currentSelectedFilter = '';
   hierarchyOrder = ['agency', 'operator', 'facility', 'busId', 'devicePosition'];
   devicesFound = 0;
+  showView = 'grid';
   constructor(
     private intercom: IntercomService,
     public errorHandlingService: ErrorHandlingService,
@@ -286,12 +287,17 @@ saveData = {
   filteredSelectedDevices: any;
   selectedDevicesView: any;
   selectedDevicesForFilter: any = [];
+
   createNewGroup() {
 
   }
 
   cancleClicked() {
     this.router.navigateByUrl('/screens/device-mgmt/view-device-group');
+  }
+
+  changeView(view:string){
+    this.showView = view;
   }
 
   updateAllComplete() {
@@ -1426,6 +1432,27 @@ saveData = {
     this.checkPageValidation();
   }
 
+  ss(x:any){
+    this.selectedDevices = [...x];
+    this.selectedDevicesView = this.selectedDevices;
+    this.selectedDevicesForFilter = this.selectedDevices;
+    this.filteredSelectedDevices = this.selectedDevices;
+    this.updatePaginatedSelection();
+    this.checkPageValidation();
+  }
+
+  updatePaginatedSelection(){
+    for(let i of this.devices){
+      for(let j of i){
+          if(this.selectedDevices.map( ({deviceId}) => deviceId).indexOf(j.deviceId)>=0){
+              j.isChecked = true
+          }else{
+              j.isChecked = false
+          }
+      }
+      }
+  }
+  
   onSelectDeviceView(device) {
     console.log("device", device)
     console.log(" this.selectedDevicesView .filter((x:any)=>{if(x.deviceId === device.deviceId){ return x}})",  this.selectedDevicesView .filter((x: any) => { if (x.deviceId === device.deviceId) { return x } }).length)

@@ -282,6 +282,7 @@ export class MultiSelectTableComponent implements OnInit {
   }
 
   addn(){
+    this.rows[0]['isChecked'] = true;
     this.selected.push(this.rows[0],this.rows[3])
     this.selected = [...this.selected]
   }
