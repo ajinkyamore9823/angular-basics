@@ -165,7 +165,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   isDisabled: boolean = false;
   @ViewChild('ndgFPg') elPagination: any
   devicesFound = 0;
-
+  showView = 'grid';
   constructor(
     private intercom: IntercomService,
     public errorHandlingService: ErrorHandlingService,
@@ -404,6 +404,10 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     }
   }
 
+
+  changeView(view:string){
+    this.showView = view;
+  }
   ngOnInit(): void {
     this.getDeviceTypes();
     this.getActiveFaults();
@@ -447,21 +451,21 @@ export class EditDeviceGroupScreenComponent implements OnInit {
         this.deviceTypeId = respd.content[0].deviceTypeId;
         this.filterCriteriaForDevices.deviceTypeId = this.deviceTypeId;
         this.preExitendDevices = respd.content;
-        this.devicesForFilter = this.preExitendDevices;
-        this.selectedDevices = this.preExitendDevices;
-        this.devicesFound = this.devicesForFilter.length;
+        // this.devicesForFilter = this.preExitendDevices;
+        // this.selectedDevices = this.preExitendDevices;
+        // this.devicesFound = this.devicesForFilter.length;
         //this.filteredSelectedDevices = [...this.preExitendDevices];
-        this.selectedDevices.forEach(el => {
-          this.preExitendDevices = this.devicesForFilter.map((x => { if (el.deviceId === x.deviceId) { x.isChecked = true; } return x; }))
-        });
-        this.preExitendDevices = PaginationComponent.processPages(this.preExitendDevices, this.PAGES, this.PER_PAGE);        
-        this.devices = [...this.preExitendDevices];
-        if (this.selectedDevices.length) {
+        // this.selectedDevices.forEach(el => {
+        //   this.preExitendDevices = this.devicesForFilter.map((x => { if (el.deviceId === x.deviceId) { x.isChecked = true; } return x; }))
+        // });
+        // this.preExitendDevices = PaginationComponent.processPages(this.preExitendDevices, this.PAGES, this.PER_PAGE);        
+        // this.devices = [...this.preExitendDevices];
+        if (this.preExitendDevices.length) {
           this.deviceSelectCheck = true;
         } else {
           this.deviceSelectCheck = false;
         }
-        this.PAGES = this.preExitendDevices.length;
+        // this.PAGES = this.preExitendDevices.length;
         this.selectedDevicesId = respd.content.map(d => d.logicalDeviceId);
         console.log('DADSXC: ', respd, respd.content[0].deviceTypeId);
         
@@ -479,19 +483,22 @@ export class EditDeviceGroupScreenComponent implements OnInit {
             });
     
             let selDevices = []
-            devicesForfilter.map(el => {
-              selDevices = this.selectedDevices.map((x => { if (el.deviceId === x.deviceId) { x.isChecked = true;
-              x.activeFaults = [...el.activeFaults] } return x; }))
-            });
+            // devicesForfilter.map(el => {
+            //   selDevices = this.preExitendDevices.map((x => { if (el.deviceId === x.deviceId) { el.isChecked = true;
+            //   } return el; }))
+            // });
             devicesForfilter.forEach(k=>{
-              let ispresent = this.selectedDevices.find(p=>p.deviceId==k.deviceId);
-              if(ispresent) k.isChecked = true
+              let ispresent = this.preExitendDevices.find(p=>p.deviceId==k.deviceId);
+              if(ispresent){ k.isChecked = true
+                selDevices.push(k)
+              }
             })
             // this.selectedDevices.forEach(el => {
             //   this.filteredSelectedDevices = this.devicesForFilter.map((x => { if (el.deviceId === x.deviceId) { x.isChecked = true; } return x; }))
             // });
             console.log("selDevices>>>>>>>>>", selDevices)
              this.selectedDevicesView  = selDevices;
+             this.selectedDevices = selDevices;
             this.preExitendDevices = devicesForfilter;
             this.devicesForFilter = devicesForfilter;
             this.devicesFound = this.devicesForFilter.length;
@@ -1185,6 +1192,27 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     this.devices = [...this.preExitendDevices];
     //this.checkPageValidation();
     this.checkPageValidation();
+  }
+
+  ss(x:any){
+    this.selectedDevices = [...x];
+    this.selectedDevicesView = this.selectedDevices;
+    this.selectedDevicesForFilter = this.selectedDevices;
+    this.filteredSelectedDevices = this.selectedDevices;
+    this.updatePaginatedSelection();
+    this.checkPageValidation();
+  }
+
+  updatePaginatedSelection(){
+    for(let i of this.devices){
+      for(let j of i){
+          if(this.selectedDevices.map( ({deviceId}) => deviceId).indexOf(j.deviceId)>=0){
+              j.isChecked = true
+          }else{
+              j.isChecked = false
+          }
+      }
+      }
   }
 
   onSelectDeviceView(device) {

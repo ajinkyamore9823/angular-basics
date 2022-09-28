@@ -702,7 +702,7 @@
                             </div>
                           </div>
                           <div *ngIf="showView == 'list'" class="row">
-                            <lib-multi-select-table [rows]="filteredDevices || devices[CURR_PAGE - 1]" [selected]="createCampaignData.devices" (setSelected)="ss($event)"></lib-multi-select-table>
+                            <lib-multi-select-table [showCheckbox]="showMtCheckbox" [rows]="filteredDevices || devices[CURR_PAGE - 1]" [selected]="createCampaignData.devices" (setSelected)="ss($event)"></lib-multi-select-table>
                           </div>
                         </mat-sidenav-content>
                       </mat-sidenav-container>

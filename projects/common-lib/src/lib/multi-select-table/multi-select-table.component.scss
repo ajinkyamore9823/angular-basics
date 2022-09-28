@@ -57,6 +57,11 @@ background-color:#FFAD09 !important;
   border-color: #FFAD09;
 }
 
+::ng-deep .form-check-input{
+background-color: #232e3700;
+border-color: #7B7B7B;
+}
+
 :host::ng-deep .ngx-datatable.bootstrap .datatable-body .datatable-body-row.active{
   background-color: #252d3700;
 }
@@ -104,4 +109,8 @@ background-color:#FFAD09 !important;
 
 :host::ng-deep .ngx-datatable.bootstrap .datatable-footer{
   display: none;
+}
+
+::ng-deep .filterSelect2 .mat-checkbox-layout, ::ng-deep .multiSelect .mat-checkbox-layout {
+  display: inline-flex !important;
 }

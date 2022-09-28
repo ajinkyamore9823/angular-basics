@@ -43,6 +43,7 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
   lat: any = [];
   activeTab: any;
   tabs = ['Packages', 'Devices'];
+  showMtCheckbox = true;
   packageDetails = [];
   deviceOptions = [
     {
@@ -390,7 +391,9 @@ ngAfterViewInit(): void {
       this.createCampaignData.deviceGroupId = null;
 this.devices = [];
 this.createCampaignData.devices = []
+    this.showMtCheckbox = true;
   }else{
+    this.showMtCheckbox = false;
     this.selectedDeviceOption = event.device;
     this.devices = [];
     this.createCampaignData.devices = []

@@ -35,6 +35,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   @ViewChild('swcOperationalState') elOperationalState: any
   @ViewChild('ndgFPg') elPagination: any
   showView = 'grid';
+  showMtCheckbox = true;
   selectedConState: string;
   map: Atlas.Map;
   mapKey: string;
@@ -397,10 +398,12 @@ faultSelectionType = 'Unfiltered';
       this.createCampaignData.deviceGroupId = null;
 this.devices = [];
 this.createCampaignData.devices = []
+this.showMtCheckbox = true;
   }else{ 
     this.selectedDeviceOption = event.device;
     this.devices = [];
     this.createCampaignData.devices = []
+    this.showMtCheckbox = false;
   }
   this.checkPageValidation();
    // console.log("device selected",event.device,this.createCampaignData.deviceGroupId);
