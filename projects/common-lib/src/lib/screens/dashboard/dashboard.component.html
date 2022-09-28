@@ -1,9 +1,8 @@
 <base-layout [pageTitle]="'Dashboard'" [breadcrumb]="'Dashboard'">
 
   <div class="container-fluid main-tab">
-    <lib-multi-select-table></lib-multi-select-table>
 
-    <div class="row-vc" style="display: none; background-color:rgba(41,61,74,0.46) ;border-radius: 10px;">
+    <div class="row-vc" style="background-color:rgba(41,61,74,0.46) ;border-radius: 10px;">
       <div style="flex: 9;">
         <div class="row-vc" style="position:relative">
           <div style="padding-left: 3em; padding-top: 1.5em;padding-bottom: 1.5em; flex: 7;">
@@ -46,7 +45,7 @@
 
     </div>
 
-    <div class="row-vc" style="display: none;position: relative;">
+    <div class="row-vc" style="position: relative;">
 
       <div class="dashbord-rows" style="margin-right: 3%;flex: 8;">
         <div class="row-vc dashbord-inside-row">
@@ -152,7 +151,7 @@
 
     </div>
 
-    <div class="row dashbord-rows button-rows " style="display: none;" *ngIf="isAdmin">
+    <div class="row dashbord-rows button-rows " *ngIf="isAdmin">
       <div class="row dashbord-inside-row">
         <div class="row f-18-FB card-heading">
           Cubic Functions
@@ -201,7 +200,7 @@
       </div>
     </div>
 
-    <div class="row dashbord-rows button-rows " style="display: none;">
+    <div class="row dashbord-rows button-rows ">
       <div class="row dashbord-inside-row">
         <div class="row row f-18-FB card-heading">
           Customer Functions
