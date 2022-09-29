@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { PackageVersionResourceService } from 'api-lib';
+import { PackageVersionResourceService, DeviceControllerService } from 'api-lib';
 import { ErrorHandlingService, IntercomService, PaginationComponent } from 'common-lib';
 import * as moment_ from 'moment';
 
@@ -18,11 +18,12 @@ export class ConfigTableViewComponent implements OnInit {
     private router: Router,
     public errorHandlingService: ErrorHandlingService,
     private intercom: IntercomService,
-    public packageService: PackageVersionResourceService
+    public packageService: PackageVersionResourceService,
+    public deviceControllerService: DeviceControllerService
   ) { }
 ;
 
-  displayedColumns: string[] = ['Name', 'Target Device Type', 'Effective Date', 'Created By'];
+  displayedColumns: string[] = ['Name', 'Target Device Type', 'Effective Date', 'Created By', ' '];
   moment: any = moment_;
   dataSource = [];
   dataSource1 = [];
@@ -36,6 +37,8 @@ export class ConfigTableViewComponent implements OnInit {
   showC = false;
   isDesc: boolean = false;
   breadHeight = 0;
+  deviceData: any = [];
+  packageName = '';
 
   onPackageClicked() {
     this.router.navigateByUrl('/screens/campaign-management/upload-table-package');
@@ -184,5 +187,17 @@ export class ConfigTableViewComponent implements OnInit {
 
   closeCalc(event:any){
     this.show = 0;
+  }
+
+  getDevicesWithPkgVersionId(element) {
+    this.packageName = element.Name;
+    const selectedCustomer = this.intercom.getPersist('selectedCustomer');
+    this.deviceControllerService.getDevicesWithPkgVersionIdUsingGET(selectedCustomer.customerId, element.data.packageVersionId).subscribe((data: any) => {
+      this.deviceData = data.content;
+    });
+  }
+
+  downloadPackage(item){
+    console.log(item)
   }
 }

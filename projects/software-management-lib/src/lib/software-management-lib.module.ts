@@ -11,7 +11,8 @@ import { SharedTableComponent } from './components/shared-table/shared-table.com
 import { MatIconModule } from '@angular/material/icon';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { PackagesDetailsComponent } from './components/screens/packages-details/packages-details.component';
-
+import {MatSidenavModule} from '@angular/material/sidenav';
+import {MatDividerModule} from '@angular/material/divider';
 
 @NgModule({
   declarations: [
@@ -28,7 +29,9 @@ import { PackagesDetailsComponent } from './components/screens/packages-details/
     CommonModule,
     CommonLibModule,
     MatTableModule,
-    MatIconModule
+    MatIconModule,
+    MatSidenavModule,
+    MatDividerModule
   ],
   exports: [
     SoftwareManagementLibComponent
