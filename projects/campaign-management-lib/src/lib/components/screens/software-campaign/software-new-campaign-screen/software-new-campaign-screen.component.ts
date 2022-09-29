@@ -83,7 +83,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     sortKeys: ['groupName', 'deviceCount'],
     sortLabels: ['DEVICE GROUP NAME', 'DEVICE COUNT'],
     list: [{}],
-    onSelectItem: this.onSelectItem.bind(this),
+    // onSelectItem: this.onSelectItem.bind(this),
     paginationEnabled: true
   };
   rows = [];
@@ -972,19 +972,18 @@ afterSelectingDeviceType(event){
     })
   }
 
-  onSelectItem(item) {
-    this.selectedDeviceGroup = item;
-    if (this.selectedDevice === 'Device Groups') {
-      this.createCampaignData.devices = [];
-      console.log('selected device group', item);
-      this.getDeviceByGroupId(item.deviceGroupId);
-      this.createCampaignData.deviceGroupId = item.deviceGroupId;
-    } else {
-      this.createCampaignData.devices = [];
+  // onSelectItem(item) {
+  //   this.selectedDeviceGroup = item;
+  //   if (this.selectedDevice === 'Device Groups') {
+  //     this.createCampaignData.devices = [];
+  //     console.log('selected device group', item);
+  //     this.getDeviceByGroupId(item.deviceGroupId);
+  //     this.createCampaignData.deviceGroupId = item.deviceGroupId;
+  //   } else {
+  //     this.createCampaignData.devices = [];
 
-    }
-
-  }
+  //   }
+  // }
 
   loadMap() {
     this.map = new Atlas.Map('geoFenceMap', {

@@ -32,7 +32,7 @@ export class ConfigTableViewComponent implements OnInit {
   PER_PAGE = 10;
   selectedRow = null;
   show: number;
-
+  isCompValid : boolean = true;
   showC = false;
   isDesc: boolean = false;
   breadHeight = 0;

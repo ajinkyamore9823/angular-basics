@@ -1,9 +1,9 @@
 import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
-import { DeviceControllerService, DeviceTypeControllerService } from 'api-lib';
+import { DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService } from 'api-lib';
 import { TOASTER_TYPES } from '../kpit-component/models/all.enum';
 import { PaginationComponent } from '../pagination/pagination.component';
 import { IntercomService } from '../services/intercom.service';
-
+import * as Atlas from 'azure-maps-control';
 @Component({
   selector: 'listing-sidebar',
   templateUrl: './listing-sidebar.component.html',
@@ -69,8 +69,24 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   @ViewChild('lsOperationalState') elOperationalState: any
  
 
-  constructor(private deviceTypeControllerService: DeviceTypeControllerService, private intercom: IntercomService, private deviceController: DeviceControllerService) { }
+  constructor(private deviceTypeControllerService: DeviceTypeControllerService, private intercom: IntercomService, private deviceController: DeviceControllerService, private deviceGroupControllerService: DeviceGroupControllerService) { }
 
+  sideListOptions = {
+    sortKeys: ['groupName', 'deviceCount'],
+    sortLabels: ['DEVICE GROUP NAME', 'DEVICE COUNT'],
+    list: [],
+    onSelectItem: this.onSideSelectItem.bind(this),
+    paginationEnabled: true
+  };
+  createCampaignData = {
+    packageName: '',
+    contentType: 'SOFTWARE',
+    devices: [],
+    packageData: {},
+    deviceGroupId: null,
+    targetType: '',
+    targetTypeId: null
+  }
   @Input() listOptions = {
     sortKeys: [],
     sortLabels: [],
@@ -107,7 +123,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   selectedModule;
   selectedCustomer: any;
   selectedUser : any;
-  selectedDevice : any;
+  selectedDevice = 'Devices';
   sItem = {
     'user-mgmt': 'selectedUser',
     'role-mgmt': 'selectedRole',
@@ -129,7 +145,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   deviceTypes: any = [];
   selectedDeviceOption: string;
   selectedDeviceType: string;
-
+  deviceGroups = []
   filterCriteria = {
     deviceTypeId: "",
     selectedConnectionStatus: "",
@@ -161,7 +177,10 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   isDevicePosition = true;
   currentSelectedFilter = '';
   hierarchyOrder = ['agency', 'operator', 'facility', 'busId', 'devicePosition'];
-
+  selectedDeviceGroup: any;
+  devicesForFilter: any = [];
+  devicesFound = 0;
+  map: Atlas.Map;
   ngOnChanges(changes: SimpleChanges) {
     if(changes.listOptions){
     this.content = changes.listOptions.currentValue.list;    
@@ -194,10 +213,70 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     console.log('item from bar',item);
     console.log('item from bar1',this.selectedItem);
   }
+  getDeviceByGroupId(deviceId) {
+    this.deviceGroupControllerService.getDeviceGroupSummaryUsingGET(deviceId, 0, 2000, this.sortType).subscribe((x: any) => {
+      console.log('devices by groupId', x);
+      let devices = x.content.map( device => {
+        device.activeFaults = (device.activeFaults != undefined && device.activeFaults != null)?device.activeFaults: []
+        return device;
+      })
+      this.devices = devices;
+      this.devicesForFilter = devices;
+      this.devicesFound = devices.length;
+      if (this.devices.length) {
+        this.createCampaignData.targetType = this.devices[0].deviceType;
+        this.createCampaignData.targetTypeId = this.devices[0].deviceTypeId;
+      }
+            this.createCampaignData.devices = [...this.devices];
+            // this.checkPageValidation();
+            this.devices  = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
+        this.PAGES = this.devices.length;
+        if(this.mapEnabled){
+          this.mapEnabled = false;
+          setTimeout(() => {
+            this.mapEnabled = true;
+            setTimeout(()=>{
+              this.loadMap();
+            },100)        
+          }, 50);
+          }
+
+    })
+  }
+  loadMap() {
+    this.map = new Atlas.Map('geoFenceMap', {
+      center: [-100.000000, 41.500000],
+      zoom: 2,
+      language: 'en-US',
+      view: 'Auto',
+      keyboardInteraction: true,
+      showFeedbackLink: false,
+      autoResize: true,
+      // style: 'grayscale_light',
+      authOptions: {
+        authType: Atlas.AuthenticationType.subscriptionKey,
+        subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+      }
+    });}
+
+    onSideSelectItem(item) {
+    this.selectedDeviceGroup = item;
+    if (this.selectedDevice === 'Device Groups') {
+      // this.createCampaignData.devices = [];
+      console.log('selected device group', item);
+      // this.getDeviceByGroupId(item.deviceGroupId);
+      // this.createCampaignData.deviceGroupId = item.deviceGroupId;
+    } else {
+      // this.createCampaignData.devices = [];
+
+    }
+
+  }
 
   ngOnInit(): void {      
     this.getDeviceTypes();
     this.getActiveFaults();
+    this.getDeviceGroups();
     this.content = this.listOptions.list;
     this.sortIndex = 0;
     this.sortOrder = true;
@@ -214,11 +293,13 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
       console.log('this.custom',this.selectedCustomer);
       this.selectSidebarItem(this.selectedCustomer);
     } 
-    else if(this.selectedModule === 'device-mgmt'){
-      this.selectedDevice = this.intercom.getPersist('selectedDevice');
-      console.log('this.device',this.selectedCustomer);
-      this.selectSidebarItem(this.selectedDevice);
-    } 
+    // else if(this.selectedModule === 'device-mgmt'){
+    //   this.selectedDevice = this.intercom.getPersist('selectedDevice');
+    //   console.log('this.device',this.selectedCustomer);
+    //   this.selectSidebarItem(this.selectedDevice);
+    // } 
+    console.log('sideListOptions',this.sideListOptions);
+    console.log('listOptions',this.listOptions);
   }
 
   getActiveFaults() {
@@ -350,6 +431,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   }
 
   afterSelectingDevice(event) {
+    this.selectedDevice = event.device;
     if (event.device !== 'Device Groups') {
       this.selectedDeviceOption = event.device;
       this.devices = [];
@@ -358,6 +440,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
       this.devices = [];
     }   
   }
+ 
 
   afterSelectingConnection(event) {
     this.currentSelectedFilter = '';
@@ -471,6 +554,16 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     }
   }
 
+  getDeviceGroups() { 
+    let selectedCustomer = this.intercom.getPersist('selectedCustomer');
+    let dgSearchCriteria = "{\"customer_id\":" + selectedCustomer.customerId + "}";
+    this.deviceGroupControllerService.getDevicesWithFilterUsingPOST({ filterCriteria: dgSearchCriteria } as any, 0, 1000).subscribe((x: any) => {
+      console.log('device groups>>>>>>>>>>>>>>>>>>>>>>', x);
+      this.deviceGroups = x.content;
+      this.sideListOptions.list = [...this.deviceGroups];
+      console.log('listoptn from listing bar', this.sideListOptions.list);
+    })
+  }
   afterSelectingPositions(event) {
     this.currentSelectedFilter = 'devicePosition';
     if (event) {

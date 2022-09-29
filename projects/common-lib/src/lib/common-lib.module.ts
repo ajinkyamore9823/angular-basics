@@ -87,6 +87,7 @@ import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
 import { DeviceCardComponent } from './device-card/device-card.component';
 import { MatDividerModule } from '@angular/material/divider';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { ConfigListingSidebarComponent } from './config-listing-sidebar/config-listing-sidebar.component';
 
 
 @NgModule({
@@ -158,7 +159,8 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
     CalenderComponent,
     DndDirective,
     SelectSearchComponent,
-    DeviceCardComponent
+    DeviceCardComponent,
+    ConfigListingSidebarComponent
   ],
   imports: [
     ModalModule.forRoot(),

@@ -1,5 +1,8 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+
 import * as moment_ from 'moment';
+import { TOASTER_TYPES } from '../../kpit-component/models/all.enum';
+import { IntercomService } from '../../services/intercom.service';
 
 const moment = moment_;
 
@@ -34,7 +37,7 @@ export class CalenderComponent implements OnInit {
   afterTime: any;
   finalTime: any;
   // finalhrs : any;
-
+  @Input() isCompValid: boolean;
   firstDayOfMonth = () => Number(moment(this.dateObject).startOf('month').format('d'));
   year = () => this.dateObject.format('Y');
   month = () => this.dateObject.format('MMMM');
@@ -55,10 +58,10 @@ export class CalenderComponent implements OnInit {
     this.initCalender();
   }
 
-  constructor() { }
+  constructor(private intercom: IntercomService,) { }
 
   ngOnInit(): void {
-    console.log('event from cal',)
+    console.log('firstDayOfMonth',this.firstDayOfMonth);
     if (this.value) {
       this.dateObject = moment(this.value);
     }
@@ -73,6 +76,7 @@ export class CalenderComponent implements OnInit {
   onDaySelect(day: Date) {
     this.currentDay = null;
     this.selectedDay = day;
+    this.checkPrevDisable();
   }
 
   checkValidTime() {
@@ -90,8 +94,17 @@ export class CalenderComponent implements OnInit {
     }
 
   }
+  checkPrevDisable() {
+    if (this.isCompValid) {     
+      if (new Date(this.selectedDay).setUTCHours(0,0,0,0) < new Date().setUTCHours(0,0,0,0)) {   
+        this.intercom.showToaster('Invalid Date', 'Please select a valid to date!', TOASTER_TYPES.ERROR);
+        this.clearDateTime();
+      }
+    }
+  }
 
   afterDateSaved() {
+    console.log('currdate', this.currentDay);
     const newTime = this.checkValidTime();
     if (this.selectedDay && this.finalTime) {
       //this.finalDateTime = new Date(this.selectedDay);
@@ -138,7 +151,7 @@ export class CalenderComponent implements OnInit {
     this.showCal = false;
   }
 
-  clearDateTime(){
+  clearDateTime() {
     this.currentDay = null;
     this.selectedDay = null;
     this.selectedTime = null;

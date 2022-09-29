@@ -31,7 +31,7 @@ export class PackagesScreenComponent implements OnInit {
   PER_PAGE = 10;
   selectedRow = null;
   show:number = 0;
-
+  isCompValid : boolean = true;
   showC = false;
   isDesc: boolean = false;
   breadHeight = 0;

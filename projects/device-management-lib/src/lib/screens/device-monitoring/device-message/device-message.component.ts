@@ -50,7 +50,7 @@ export class DeviceMessageComponent implements OnInit {
   currentDay: any = null;
   @Input() viewOnly = false;
   @ViewChild('toDateTime') toDateTimeEl: any;
-
+  isCompValid : boolean = false;
   fromDate:any;
   toDate:any;
   showCal2 = false;

@@ -60,7 +60,7 @@
                 <span>                  
                   <img *ngIf="selectedRow == element" style="cursor: pointer;padding: 0;height: 20.53px; width: 23.23px;" (click)="showCalender(element)"
                     src="assets/img/calender.svg" alt="Calender" />
-                    <calender [show]="this.show == element.Id" (afterCancleClicked)="closeCalc($event)"
+                    <calender [show]="this.show == element.Id" (afterCancleClicked)="closeCalc($event)" [isCompValid] = "isCompValid"
                     description="Are you sure, do you want to change the package effective date?"
                     style="display: block; position: absolute;" (afterDateSelected)="afterDateSelected($event)"></calender>
                 </span>

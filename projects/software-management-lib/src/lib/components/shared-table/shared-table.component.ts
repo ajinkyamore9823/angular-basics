@@ -50,7 +50,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
   updateUserForm: FormGroup;
   public newSWPkgForm: FormGroup;
   deciveType: any;
-
+  isCompValid : boolean = true;
   dummyData = {
     'SOFTWARE MANIFEST FILE': 'keys-4-11-test-ncs_OpSoftwareManifest.xml',
     'VERSION NUMBER': '04.11',

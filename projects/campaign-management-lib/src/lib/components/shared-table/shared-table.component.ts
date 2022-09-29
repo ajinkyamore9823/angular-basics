@@ -57,6 +57,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
     deviceType: '',
     activationDate: null
   };
+  isCompValid : boolean = true;
 
   public newConfigTblPkgForm: FormGroup;
   deviceTypeOptions = [];
