@@ -376,6 +376,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
 
   // method overridding
   selectSidebarItem(device) {
+    window.scroll({ 
+      top: 0, 
+      left: 0, 
+      behavior: 'smooth' 
+    });
     if (device.deviceId) {
       this.deviceController.getDeviceByIdUsingGET(device.deviceId)
         .subscribe((resp) => {
