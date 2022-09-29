@@ -186,6 +186,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     this.content = changes.listOptions.currentValue.list;    
     if (this.listOptions.paginationEnabled) {
       this.sort(0, false);
+      this.selectSidebarItem(this.content[0])
       this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
       this.PAGES = this.paginatedContent.length;
       if (this.paginatedContent && this.paginatedContent[0] !== undefined && this.paginatedContent[0][0] !== undefined && Object.keys(this.paginatedContent[0][0]).length > 0) {
@@ -925,6 +926,11 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   }
   }
   getConnectionColor(item) {
-    return item.connectionState === 'Connected' ? 'connected-card' : 'offline-card';
+    if(item.deviceId === this.selectedItem['deviceId']){
+      return 'selected-card'
+    }else{
+      return item.connectionState === 'Connected' ? 'connected-card' : 'offline-card';
+    }
+    
   }
 }
