@@ -22,7 +22,7 @@ export class MultiSelectTableComponent implements OnInit {
 
   selectedCols = [];
 
-  selectedTableColumn: any;
+  selectedTableColumn: any = "4 : Columns Selected";
 
   keyCol = {
     serialNo: "DEVICE ID",
