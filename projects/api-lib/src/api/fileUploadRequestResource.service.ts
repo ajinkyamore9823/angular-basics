@@ -566,7 +566,7 @@ export class FileUploadRequestResourceService {
          const consumes: string[] = [
          ];
  
-         return this.httpClient.get<string>(`${this.basePath}/api/download-package/${encodeURIComponent(String(packageVersionId))}`,
+         return this.httpClient.get<any>(`${this.basePath}/api/download-package/${encodeURIComponent(String(packageVersionId))}`,
              {
                  withCredentials: this.configuration.withCredentials,
                  headers: headers,

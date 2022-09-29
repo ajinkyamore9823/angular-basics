@@ -1,11 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Renderer2 } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
-import { PackageVersionResourceService, DeviceControllerService } from 'api-lib';
+import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService } from 'api-lib';
 import { ErrorHandlingService, IntercomService, PaginationComponent } from 'common-lib';
 import * as moment_ from 'moment';
-
 import { TOASTER_TYPES } from 'common-lib';
+
 
 @Component({
   selector: 'lib-packages-screen',
@@ -18,8 +18,8 @@ export class PackagesScreenComponent implements OnInit {
     private router: Router,
     public errorHandlingService: ErrorHandlingService,
     private intercom: IntercomService,
-    public packageService: PackageVersionResourceService,
-    public deviceControllerService: DeviceControllerService
+    public packageService: PackageVersionResourceService, private renderer: Renderer2,
+    public deviceControllerService: DeviceControllerService, public fileUploadRequestService: FileUploadRequestResourceService
   ) { }
   displayedColumns: string[] = ['Name', 'Description', 'Target Device', 'Effective Date', 'Upload Information', ' '];
   moment: any = moment_;
@@ -196,7 +196,17 @@ export class PackagesScreenComponent implements OnInit {
     });
   }
 
-  downloadPackage(item){
-    console.log(item)
+   downloadPackage(file) {    
+    this.fileUploadRequestService.downloadPackageUsingGET(file.data.packageVersionId).subscribe(resp => {
+      console.log('resp',resp);
+        const link = this.renderer.createElement('a');
+      link.setAttribute('target', '_blank');
+      link.setAttribute('href', resp['downloadUrl']);
+      window.open(resp['downloadUrl'], "_blank");
+      console.log('File download completed');
+    },
+  error => {
+      this.intercom.showToaster('Data Not Found', 'Currently there is no data in package to download! Please try again later.', TOASTER_TYPES.ERROR);
+    });
   }
 }
