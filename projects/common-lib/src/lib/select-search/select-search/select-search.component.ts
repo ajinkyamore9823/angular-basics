@@ -24,14 +24,15 @@ export class SelectSearchComponent implements OnInit, OnChanges {
   @Input() public isSelectAll: boolean;
   selectedOptionsKey = '';
   @Input() public searchPlaceholder: string;
-  @Input() public hideSelectAll: boolean;
   @Input() public dropdownName: string;
+  dataFound = false;
   constructor() {
     this.isSelectAll = false;
   }
 
   ngOnInit(): void {
     this.options = this.options ? this.options : [];
+    this.dataFound = this.options.length > 0 ? true : false;
     this.optionArray = this.options ? this.options : [];
     this.optionCheckArr = []
     this.searchPlaceholder = this.searchPlaceholder ? this.searchPlaceholder : 'Search';
@@ -248,6 +249,11 @@ export class SelectSearchComponent implements OnInit, OnChanges {
         arr = arr.filter(option => (`${option[this.valueKey]} - ${option[key]}`).toLowerCase().includes(filter));
       }
       // this.options = arr;
+      if(arr.length === 0){
+        this.dataFound = false;
+      }else {
+        this.dataFound = true;
+      }
       return arr;
     } else {
       return this.optionArray;

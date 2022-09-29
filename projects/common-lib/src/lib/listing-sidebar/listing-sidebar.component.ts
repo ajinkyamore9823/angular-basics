@@ -315,8 +315,44 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     }
     this.sortIndex = i;
     if (this.listOptions.paginationEnabled) {
-      this.sortAlphabateically(this.content, this.listOptions.sortKeys[this.sortIndex], this.sortOrder);
-      this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
+      if(this.listOptions.sortLabels[0] === "Device Name" ){
+        var ordering = {} // map for efficient lookup of sortIndex
+        let sortOrder = []
+        if(this.listOptions.sortLabels[this.sortIndex] == 'Fault Status'){
+          if(this.sortOrder === true){
+            sortOrder = ['Out of Service','Degraded','None'];
+          }else{
+            sortOrder = ['None','Degraded','Out of Service'];
+          }
+          for (let i=0; i<sortOrder.length; i++)
+        ordering[sortOrder[i]] = i;
+        this.content.sort( function(a:any, b:any) {
+            return (ordering[a.faultStatus] - ordering[b.faultStatus]) || a.connectionState.localeCompare(b.connectionState);
+        })
+        this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
+        }
+        if(this.listOptions.sortLabels[this.sortIndex] == 'Connection State'){
+          if(this.sortOrder === true){
+            sortOrder = ['Offline','Connected'];
+          }else{
+            sortOrder = ['Connected','Offline'];
+          }
+          for (let i=0; i<sortOrder.length; i++)
+        ordering[sortOrder[i]] = i;
+        this.content.sort( function(a:any, b:any) {
+        return (ordering[a.connectionState] - ordering[b.connectionState]) || a.faultStatus.localeCompare(b.faultStatus);
+        })
+        this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
+        }
+        if(this.listOptions.sortLabels[this.sortIndex] == 'Device Name'){
+        this.sortAlphabateically(this.content, this.listOptions.sortKeys[this.sortIndex], this.sortOrder);
+        this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
+        }
+        
+      }else{
+        this.sortAlphabateically(this.content, this.listOptions.sortKeys[this.sortIndex], this.sortOrder);
+        this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
+      }
     } else {
       this.sortAlphabateically(this.content, this.listOptions.sortKeys[this.sortIndex], this.sortOrder);
     }

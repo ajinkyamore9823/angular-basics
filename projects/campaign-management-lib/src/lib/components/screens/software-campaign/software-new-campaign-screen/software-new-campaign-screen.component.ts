@@ -34,6 +34,8 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   @ViewChild('swcFaultSelection') elFaultSelection: any
   @ViewChild('swcOperationalState') elOperationalState: any
   @ViewChild('ndgFPg') elPagination: any
+  showView = 'grid';
+  showMtCheckbox = true;
   selectedConState: string;
   map: Atlas.Map;
   mapKey: string;
@@ -179,7 +181,7 @@ faultSelectionType = 'Unfiltered';
       value: 'facilityName'
     },
     {
-      key: 'Sort by Bus Id',
+      key: 'Sort by Bus ID',
       value: 'busId'
     },
     {
@@ -250,6 +252,10 @@ faultSelectionType = 'Unfiltered';
       this.createCampaignData['packageData'] = JSON.parse(localStorage.getItem('selectedPackageVersionId'))['data'];
       this.packageDataCount = 1;
     }
+  }
+
+  changeView(view:string){
+    this.showView = view;
   }
 
   ngOnInit(): void {
@@ -392,10 +398,12 @@ faultSelectionType = 'Unfiltered';
       this.createCampaignData.deviceGroupId = null;
 this.devices = [];
 this.createCampaignData.devices = []
+this.showMtCheckbox = true;
   }else{ 
     this.selectedDeviceOption = event.device;
     this.devices = [];
     this.createCampaignData.devices = []
+    this.showMtCheckbox = false;
   }
   this.checkPageValidation();
    // console.log("device selected",event.device,this.createCampaignData.deviceGroupId);
@@ -510,7 +518,7 @@ afterSelectingDeviceType(event){
       this.sortType.push('operator_name,asc');
     } else if (event.key === 'Sort by Facility Name') {
       this.sortType.push('facility_name,asc');
-    } else if (event.key === 'Sort by Bus Id') {
+    } else if (event.key === 'Sort by Bus ID') {
       this.sortType.push('td.bus_id,asc');
     } else if (event.key === 'Sort by Device Position') {
       this.sortType.push('td.position,asc');
@@ -907,6 +915,27 @@ afterSelectingDeviceType(event){
       this.devices = []
     }
 
+  }
+
+  ss(x:any){
+    this.createCampaignData.devices = [...x];
+    this.selectedDevicesView = this.createCampaignData.devices;
+    this.selectedDevicesForFilter = this.createCampaignData.devices;
+    this.filteredSelectedDevices = this.createCampaignData.devices;
+    this.updatePaginatedSelection();
+    this.checkPageValidation();
+  }
+
+  updatePaginatedSelection(){
+    for(let i of this.devices){
+      for(let j of i){
+          if(this.createCampaignData.devices.map( ({deviceId}) => deviceId).indexOf(j.deviceId)>=0){
+              j.isChecked = true
+          }else{
+              j.isChecked = false
+          }
+      }
+      }
   }
 
   onSelectDevice(device) {

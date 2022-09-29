@@ -166,6 +166,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   selection = new SelectionModel<any>(true, []);
 
   allComplete = false;
+  isEdit = true;
 
   onSelectItem(deviceGroup) {
     this.selectedDeviceGroup = deviceGroup;
@@ -179,7 +180,9 @@ export class ViewDeviceGroupComponent implements OnInit {
   }
 
   onEditClicked() {
-    this.router.navigateByUrl('/screens/device-mgmt/edit-device-group');
+    if(this.isEdit){
+      this.router.navigateByUrl('/screens/device-mgmt/edit-device-group');
+    }
   }
 
   redirectToMonitor(item: any) {
@@ -243,6 +246,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   updateDeviceGroupListing(customerId: number){
     let dgSearchCriteria = "{\"customer_id\":"+customerId+"}";
     this.deviceGroupControllerService.getDevicesWithFilterUsingPOST({filterCriteria:dgSearchCriteria} as any,0, 1000).subscribe((resp) => {
+      this.isEdit = resp.content && resp.content.length > 0 ? true : false
       this.listOptions = { ...this.listOptions, list: resp.content };
       resp.content.sort((a,b) => a.groupName.localeCompare(b.groupName));
       this.deviceGroupList = [...resp.content];

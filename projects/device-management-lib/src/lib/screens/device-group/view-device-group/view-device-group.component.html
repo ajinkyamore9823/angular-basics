@@ -7,7 +7,7 @@
         [ngStyle]="" style="margin-right: 10px;"
         (click)="onCreateClicked()">
         NEW GROUP</app-button>
-      <app-button *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null" (click)="onEditClicked()">EDIT GROUP
+      <app-button *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null " (click)="onEditClicked()" [isDisabled]="!isEdit">EDIT GROUP
       </app-button>
   </div>
   <div class="py-2" *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null" style="

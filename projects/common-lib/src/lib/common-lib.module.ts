@@ -87,6 +87,8 @@ import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
 import { DeviceCardComponent } from './device-card/device-card.component';
 import { MatDividerModule } from '@angular/material/divider';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { MultiSelectTableComponent } from './multi-select-table/multi-select-table.component';
+import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { ConfigListingSidebarComponent } from './config-listing-sidebar/config-listing-sidebar.component';
 
 
@@ -160,6 +162,7 @@ import { ConfigListingSidebarComponent } from './config-listing-sidebar/config-l
     DndDirective,
     SelectSearchComponent,
     DeviceCardComponent,
+    MultiSelectTableComponent,
     ConfigListingSidebarComponent
   ],
   imports: [
@@ -182,7 +185,8 @@ import { ConfigListingSidebarComponent } from './config-listing-sidebar/config-l
     MatCheckboxModule,
     NgxMaterialTimepickerModule,
     MatDividerModule,
-    NgbModule
+    NgbModule,
+    NgxDatatableModule
   ],
   exports: [
     // DefaultModalComponent,
@@ -246,7 +250,8 @@ import { ConfigListingSidebarComponent } from './config-listing-sidebar/config-l
     CalenderComponent,
     DndDirective,
     SelectSearchComponent,
-    DeviceCardComponent
+    DeviceCardComponent,
+    MultiSelectTableComponent
   ],
   entryComponents: [
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,

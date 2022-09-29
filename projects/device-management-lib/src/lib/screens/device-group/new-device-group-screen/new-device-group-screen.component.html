@@ -285,19 +285,23 @@
                         (ngModelChange)="updateSearchModel($event)">
                       <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
                     </div>
-                    <button style="border: solid 1px #7B7B7B;
-      margin-right: 1em;
-      background: transparent !important;
-      box-shadow: none;
-      width: 2em;" class="blue-btn" mat-button (click)="onMapClicked()"
-                      [ngStyle]="{background: !mapEnabled ? 'transparent': '#2695DF'}">
-                      <img *ngIf="!mapEnabled" src="assets/img/map_inactive.svg" alt="Globe Icon">
-                      <img *ngIf="mapEnabled" src="assets/img/globe.svg" alt="Globe Icon">
-                    </button>
-
-
-                    <button style="box-shadow: none;" [ngClass]="mapEnabled === false?'btn-disabled':'btn-primary'"
-                      [disabled]="!mapEnabled" mat-button (click)="onGoClicked()">Filter</button>
+                    <div style="display: inline-flex;">
+                    <div style="padding: 0;" class="" mat-button (click)="changeView('grid')"
+                      [ngStyle]="">
+                      <img *ngIf="showView != 'grid'" src="assets/img/grid-deselected.svg" alt="Globe Icon">
+                      <img *ngIf="showView == 'grid'" src="assets/img/grid-selected.svg" alt="Globe Icon">
+                    </div>
+                    <div style="padding: 0;" class="" mat-button (click)="changeView('list')"
+                      [ngStyle]="">
+                      <img *ngIf="showView != 'list'" src="assets/img/list-deselected.svg" alt="Globe Icon">
+                      <img *ngIf="showView == 'list'" src="assets/img/list-selected.svg" alt="Globe Icon">
+                    </div>
+                    <div style="padding-right: 12px;" class="" mat-button (click)="changeView('map');onMapClicked()"
+                      [ngStyle]="">
+                      <img *ngIf="showView != 'map'" src="assets/img/map-deselected.png" alt="Globe Icon">
+                      <img *ngIf="showView == 'map'" src="assets/img/map-selected.png" alt="Globe Icon">
+                    </div>
+                  </div>
                   </div>
 
                   <div class="example-container" [class.example-is-mobile]="true">
@@ -335,7 +339,16 @@
                           (afterSelected)="afterSelectingDataView($event)" [value]="'Data View'" [isSearch]="true" [isCheckbox]="true"
                           [hideSelectAll]="true" [searchPlaceholder]="'Select max 2 properties'" class="filterSelect2">Data View
                         </app-select-search> -->
-                        <app-dropdown style="display: block; float: right; margin-right: 5px; padding-top: 29px; padding-bottom: 24px;font-size: 16px;" widt [options]="sortOptions" [key]="'key'"
+                        <div style="display: block;
+                        float: right;
+                        margin-right: 5px;
+                        padding-top: 29px;
+                        padding-bottom: 24px;
+                        font-size: 16px; " *ngIf="showView == 'map'">
+                        <button style="box-shadow: none;height: 10px !important;" [ngClass]="showView != 'map' ?'btn-disabled':'btn-primary'"
+                      [disabled]="showView != 'map'" mat-button (click)="onGoClicked()">Filter</button>
+                      </div>
+                        <app-dropdown *ngIf="showView != 'map'" style="display: block; float: right; margin-right: 5px; padding-top: 29px; padding-bottom: 24px;font-size: 16px;" widt [options]="sortOptions" [key]="'key'"
                           (afterSelected)="afterSelectingSortParams($event)" [value]="'Sort by'" class="filterSelect">Sort by
                         </app-dropdown>
                       </div>
@@ -367,7 +380,7 @@
                               </div>
                             </div>
                             
-                            <div *ngIf="!mapEnabled" class="row" id="test2" style="overflow-x: hidden;overflow-y: auto; width: 100%;">
+                            <div *ngIf="showView == 'grid' || showView == 'list'" class="row" id="test2" style="overflow-x: hidden;overflow-y: auto; width: 100%;">
                               <div *ngFor="let one of selectedDevicesView" style="height: fit-content; " class="col-md-3 mt-2 mb-2">
                                 <device-card [one]="one" (onSelectDevice)="onSelectDeviceView(one)"></device-card>
                               </div>
@@ -387,7 +400,7 @@
                         </mat-sidenav>
                   
                         <mat-sidenav-content style="width: 100%;">
-                          <div *ngIf="!mapEnabled" class="row">
+                          <div *ngIf="showView == 'grid'" class="row">
                             <div *ngFor="let one of filteredDevices || devices[CURR_PAGE - 1]" style="" class="col-md-4 mt-2 mb-2">
                               <device-card [one]="one" (onSelectDevice)="onSelectDevice(one)"></device-card>
                             </div>
@@ -408,13 +421,16 @@
                               </div>
                             </div>
                           </div>
+                          <div *ngIf="showView == 'list'" class="row">
+                            <lib-multi-select-table [rows]="filteredDevices || devices[CURR_PAGE - 1]" [selected]="selectedDevices" (setSelected)="ss($event)"></lib-multi-select-table>
+                          </div>
                         </mat-sidenav-content>
                       </mat-sidenav-container>
                     </div>
                   </div>
 
 
-                  <div *ngIf="mapEnabled">
+                  <div *ngIf="showView == 'map'">
                     <div style="height: 550px;width: 90%;border-radius: 8px;margin: 1em auto;">
                       <div class="map-container-ota-group" (resized)="onResized($event)">
                         <div id="geoFenceMap"></div>
