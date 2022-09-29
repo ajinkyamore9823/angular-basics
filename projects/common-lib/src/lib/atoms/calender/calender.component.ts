@@ -97,7 +97,7 @@ export class CalenderComponent implements OnInit {
   checkPrevDisable() {
     if (this.isCompValid) {     
       if (new Date(this.selectedDay).setUTCHours(0,0,0,0) < new Date().setUTCHours(0,0,0,0)) {   
-        this.intercom.showToaster('Invalid Date', 'Please select a valid to date!', TOASTER_TYPES.ERROR);
+        this.intercom.showToaster('Invalid Date', 'Please select today or future date as Activation Date!', TOASTER_TYPES.ERROR);
         this.clearDateTime();
       }
     }
