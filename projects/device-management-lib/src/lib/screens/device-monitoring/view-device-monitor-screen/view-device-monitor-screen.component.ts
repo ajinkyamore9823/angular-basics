@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, EventEmitter, OnDestroy, ViewChild } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, OnDestroy, ViewChild} from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { DeviceControllerService, DeviceGroupControllerService, DeviceResourceService, FilterCriteriaReqDTO, ManifestContentDTO, ManifestVersionResourceService, TblActionStatusHistoryResourceService, PackageVersionResourceService, ContentDataMappingResourceService } from 'api-lib';
 import { IntercomService, PaginationComponent } from 'common-lib';
@@ -93,6 +93,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
     tabs: ['Location'],
 
   };
+
 
   activeSlide: string;
   tabs: string[] = ['Status', 'Device Properties', 'Device Manifest', 'Configuration Files','Device Hierarchy'];
@@ -333,7 +334,6 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
     }
     //Starting timer for 30 secs
     this.timer = timer(1, 30000);
-    this.timer.
     this.subscription = this.timer.subscribe(() => {
       if(this.selectedDevice != undefined && this.selectedDevice.deviceId){
         //this.map.sources.clear();
@@ -1179,6 +1179,52 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   mapClickedEvent(event) {
     console.log("map clicked event in dm", event);
     this.showMap = event;
+    if(this.showMap === true){
+      if(this.subscription){
+        this.subscription.unsubscribe()
+      }
+    }else{
+      if(this.subscription){
+        this.subscription = this.timer.subscribe(() => {
+          if(this.selectedDevice != undefined && this.selectedDevice.deviceId){
+            //this.map.sources.clear();
+            this.deviceController.getDeviceByIdUsingGET(this.selectedDevice.deviceId)
+            .subscribe((resp) => {
+              this.intercom.setPersist('selectedDevice', resp)
+              this.selectedDeviceDetails = resp;
+              // let  locs = [
+              // {
+              //   latitude:-1.17583,
+              //   longitude:131.66860
+              // },
+              // {
+              //   latitude:37.02966,
+              //   longitude:65.86078
+    
+              // }
+              // ,{
+              //   latitude:21.61310,
+              //   longitude:39.21475
+              // }
+              // ]
+              // let index = Math.floor(Math.random() * (3 - 1 + 1) + 1)
+              // this.selectedDeviceDetails.latitude = locs[index-1].latitude;
+              // this.selectedDeviceDetails.longitude = locs[index-1].longitude;
+              //this.fetchInfo(this.selectedDevice);
+              this.showMap1 = true;          
+              this.loadMap();
+              // setTimeout(()=>{
+              //   this.showMap1 = true;
+              //   setTimeout(() => {
+              //     this.loadMap();
+              //   }, 20);
+              // },10)
+              
+            });
+          }
+        });
+      }
+    }
     setTimeout(() => {
       this.loadMap();
     }, 200);
