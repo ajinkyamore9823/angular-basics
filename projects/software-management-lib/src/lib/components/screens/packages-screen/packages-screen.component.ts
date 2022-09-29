@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
-import { PackageVersionResourceService } from 'api-lib';
+import { PackageVersionResourceService, DeviceControllerService } from 'api-lib';
 import { ErrorHandlingService, IntercomService, PaginationComponent } from 'common-lib';
 import * as moment_ from 'moment';
 
@@ -18,9 +18,10 @@ export class PackagesScreenComponent implements OnInit {
     private router: Router,
     public errorHandlingService: ErrorHandlingService,
     private intercom: IntercomService,
-    public packageService: PackageVersionResourceService
-  ) {}
-  displayedColumns: string[] = ['Name', 'Description', 'Target Device', 'Effective Date', 'Upload Information'];
+    public packageService: PackageVersionResourceService,
+    public deviceControllerService: DeviceControllerService
+  ) { }
+  displayedColumns: string[] = ['Name', 'Description', 'Target Device', 'Effective Date', 'Upload Information', ' '];
   moment: any = moment_;
   dataSource = [];
   dataSource1 = [];
@@ -35,6 +36,8 @@ export class PackagesScreenComponent implements OnInit {
   showC = false;
   isDesc: boolean = false;
   breadHeight = 0;
+  deviceData: any = [];
+  packageName = '';
 
   onPackageClicked() {
     this.router.navigateByUrl('/screens/software-management/new');
@@ -42,8 +45,8 @@ export class PackagesScreenComponent implements OnInit {
 
   showCalender(element) {
     if (this.selectedRow === element) {
-      this.show =  element.Id;
-    }else{
+      this.show = element.Id;
+    } else {
       this.show = 0;
     }
   }
@@ -85,7 +88,7 @@ export class PackagesScreenComponent implements OnInit {
 
   getPackageData() {
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
-    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any,0,1000).subscribe((data: any) => {
+    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, 0, 1000).subscribe((data: any) => {
       this.content = data.content.map(x => {
         return {
           Name: x.title,
@@ -97,7 +100,7 @@ export class PackagesScreenComponent implements OnInit {
           data: x
         };
       });
-      this.content.sort((a,b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
+      this.content.sort((a, b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
       this.dataSource1 = this.content; // Stored for sorting
       this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
       this.PAGES = this.dataSource.length;
@@ -122,40 +125,40 @@ export class PackagesScreenComponent implements OnInit {
   //   this.dataSource = PaginationComponent.processPages(this.dataSource1, this.PAGES, this.PER_PAGE)
   // }
 
-  sort(property){
+  sort(property) {
     this.isDesc = !this.isDesc; //change the direction      
     // this.column = property;      
-    let direction = this.isDesc ? 1 : -1;      
-    if(property == 'DATE'){      
-    this.dataSource1.sort((a,b) => {      
-    let aDate = new Date(a['DATE']).toISOString();      
-    let bDate = new Date(b['DATE']).toISOString();      
-    if(direction === -1){      
-    return bDate.localeCompare(aDate);      
-    }else{      
-    return aDate.localeCompare(bDate);      
-    }      
-    });      
-    }else{      
-    this.dataSource1.sort(function (a, b) {
-          if (a[property] < b[property]) {      
-    return -1 * direction;      
-    }      
-    else if (a[property] > b[property]) {      
-    return 1 * direction;      
-    }      
-    else {      
-    return 0;      
-    }      
-    });      
-    }      
-    // console.log("sort",this.dataSource)      
-    this.dataSource1 = [...this.dataSource1]  
-    this.dataSource = PaginationComponent.processPages(this.dataSource1, this.PAGES, this.PER_PAGE)    
+    let direction = this.isDesc ? 1 : -1;
+    if (property == 'DATE') {
+      this.dataSource1.sort((a, b) => {
+        let aDate = new Date(a['DATE']).toISOString();
+        let bDate = new Date(b['DATE']).toISOString();
+        if (direction === -1) {
+          return bDate.localeCompare(aDate);
+        } else {
+          return aDate.localeCompare(bDate);
+        }
+      });
+    } else {
+      this.dataSource1.sort(function (a, b) {
+        if (a[property] < b[property]) {
+          return -1 * direction;
+        }
+        else if (a[property] > b[property]) {
+          return 1 * direction;
+        }
+        else {
+          return 0;
+        }
+      });
     }
+    // console.log("sort",this.dataSource)      
+    this.dataSource1 = [...this.dataSource1]
+    this.dataSource = PaginationComponent.processPages(this.dataSource1, this.PAGES, this.PER_PAGE)
+  }
 
 
-  afterDateSelected(event:any){
+  afterDateSelected(event: any) {
     console.log(event);
     console.log(this.selectedRow);
     let payload = {
@@ -163,25 +166,37 @@ export class PackagesScreenComponent implements OnInit {
       "description": this.selectedRow.Description,
       "packageVersionId": this.selectedRow.Id
     }
-    this.packageService.updatePackageVersionUsingPUT(payload).subscribe(data =>{
-      console.log("Updated date for : "+ payload.packageVersionId);
+    this.packageService.updatePackageVersionUsingPUT(payload).subscribe(data => {
+      console.log("Updated date for : " + payload.packageVersionId);
       this.intercom
-      .showToaster(
-        'Packge Version Updated',
-        `The package activation date updated successfully`,
-        TOASTER_TYPES.SUCCESS);
-        this.show = 0;
+        .showToaster(
+          'Packge Version Updated',
+          `The package activation date updated successfully`,
+          TOASTER_TYPES.SUCCESS);
+      this.show = 0;
       this.getPackageData();
-    },error =>{
+    }, error => {
       this.intercom
-      .showToaster(
-        'Packge Version Update',
-        `The package activation date update failed`,
-        TOASTER_TYPES.ERROR);
+        .showToaster(
+          'Packge Version Update',
+          `The package activation date update failed`,
+          TOASTER_TYPES.ERROR);
     });
   }
 
-  closeCalc(event:any){
+  closeCalc(event: any) {
     this.show = 0;
+  }
+
+  getDevicesWithPkgVersionId(element) {
+    this.packageName = element.Name;
+    const selectedCustomer = this.intercom.getPersist('selectedCustomer');
+    this.deviceControllerService.getDevicesWithPkgVersionIdUsingGET(selectedCustomer.customerId, element.data.packageVersionId).subscribe((data: any) => {
+      this.deviceData = data.content;
+    });
+  }
+
+  downloadPackage(item){
+    console.log(item)
   }
 }
