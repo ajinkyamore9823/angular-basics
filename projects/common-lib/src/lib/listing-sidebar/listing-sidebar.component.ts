@@ -229,6 +229,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
       }
             this.createCampaignData.devices = [...this.devices];
             // this.checkPageValidation();
+            this.updatedDevices.emit(this.devices)
             this.devices  = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
         this.PAGES = this.devices.length;
         if(this.mapEnabled){
@@ -264,7 +265,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     if (this.selectedDevice === 'Device Groups') {
       // this.createCampaignData.devices = [];
       console.log('selected device group', item);
-      // this.getDeviceByGroupId(item.deviceGroupId);
+      this.getDeviceByGroupId(item.deviceGroupId);
       // this.createCampaignData.deviceGroupId = item.deviceGroupId;
     } else {
       // this.createCampaignData.devices = [];
