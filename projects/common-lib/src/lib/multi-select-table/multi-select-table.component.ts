@@ -22,6 +22,8 @@ export class MultiSelectTableComponent implements OnInit {
 
   selectedCols = [];
 
+  selectedTableColumn: any;
+
   keyCol = {
     serialNo: "DEVICE ID",
     connectionState: "CONNECTION STATE",
@@ -37,19 +39,23 @@ export class MultiSelectTableComponent implements OnInit {
 
   selectCols = [{
     name: 'Device Id',
-    value: 'serialNo'
+    value: 'serialNo',
+    selected: true
   },
   {
     name: 'Operational Status',
-    value: 'operationalStatus'
+    value: 'operationalStatus',
+    selected: true
   },
   {
     name: 'Fault Codes',
-    value: 'activeFaults'
+    value: 'activeFaults',
+    selected: true
   },
   {
     name: 'Agency Name',
-    value: 'hierarchy.agencyName'
+    value: 'hierarchy.agencyName',
+    selected: true
   },
   {
     name: 'Operator Name',
@@ -189,7 +195,8 @@ export class MultiSelectTableComponent implements OnInit {
     return `Logical DeviceId: ${row.logicalDeviceId}\r\nFacility Name: ${row.hierarchy.facilityName}\r\nBus Id: ${row.hierarchy.busId}\r\nDevice Position: ${row.hierarchy.position}`
   }
 
-  afterSelectColumn(event) {
+  afterColSelect(event) {
     console.log(event);
+    this.cols = [...event.split(',')];
   }
 }
