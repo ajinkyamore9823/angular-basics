@@ -534,4 +534,89 @@ export class FileUploadRequestResourceService {
         );
     }
 
+
+    /**
+     * downloadPackage
+     * 
+     * @param packageVersionId packageVersionId
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+     public downloadPackageUsingGET(packageVersionId: number, observe?: 'body', reportProgress?: boolean): Observable<string>;
+     public downloadPackageUsingGET(packageVersionId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<string>>;
+     public downloadPackageUsingGET(packageVersionId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<string>>;
+     public downloadPackageUsingGET(packageVersionId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+ 
+         if (packageVersionId === null || packageVersionId === undefined) {
+             throw new Error('Required parameter packageVersionId was null or undefined when calling downloadPackageUsingGET.');
+         }
+ 
+         let headers = this.defaultHeaders;
+ 
+         // to determine the Accept header
+         let httpHeaderAccepts: string[] = [
+             '*/*'
+         ];
+         const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+         if (httpHeaderAcceptSelected != undefined) {
+             headers = headers.set('Accept', httpHeaderAcceptSelected);
+         }
+ 
+         // to determine the Content-Type header
+         const consumes: string[] = [
+         ];
+ 
+         return this.httpClient.get<string>(`${this.basePath}/api/download-package/${encodeURIComponent(String(packageVersionId))}`,
+             {
+                 withCredentials: this.configuration.withCredentials,
+                 headers: headers,
+                 observe: observe,
+                 reportProgress: reportProgress
+             }
+         );
+     }
+
+    /**
+     * updateFileUploadRequestByPackageVersionId
+     * 
+     * @param packageVersionId packageVersionId
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+     public updateFileUploadRequestByPackageVersionIdUsingPUT(packageVersionId: number, observe?: 'body', reportProgress?: boolean): Observable<FileUploadRequest>;
+     public updateFileUploadRequestByPackageVersionIdUsingPUT(packageVersionId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<FileUploadRequest>>;
+     public updateFileUploadRequestByPackageVersionIdUsingPUT(packageVersionId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<FileUploadRequest>>;
+     public updateFileUploadRequestByPackageVersionIdUsingPUT(packageVersionId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+ 
+         if (packageVersionId === null || packageVersionId === undefined) {
+             throw new Error('Required parameter packageVersionId was null or undefined when calling updateFileUploadRequestByPackageVersionIdUsingPUT.');
+         }
+ 
+         let headers = this.defaultHeaders;
+ 
+         // to determine the Accept header
+         let httpHeaderAccepts: string[] = [
+             '*/*'
+         ];
+         const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+         if (httpHeaderAcceptSelected != undefined) {
+             headers = headers.set('Accept', httpHeaderAcceptSelected);
+         }
+ 
+         // to determine the Content-Type header
+         const consumes: string[] = [
+             'application/json'
+         ];
+ 
+         return this.httpClient.put<FileUploadRequest>(`${this.basePath}/api/file-upload-requests/${encodeURIComponent(String(packageVersionId))}`,
+             null,
+             {
+                 withCredentials: this.configuration.withCredentials,
+                 headers: headers,
+                 observe: observe,
+                 reportProgress: reportProgress
+             }
+         );
+     }
+
 }
