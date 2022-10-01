@@ -1,5 +1,5 @@
 <div
-    style="border: solid 1px#009AFF;border-radius: 20px; background-color: #202E38; box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);padding: 2em 2em;color: #FFF; position: relative;">
+    style="border: solid 1px#009AFF;border-radius: 20px; background-color: #202E38; box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);padding: 1em 1em;color: #FFF; position: relative;">
     <!-- <div (click)="onCancleClicked();">
         <img src="assets/img/delete.svg" alt="Cancel Icon"
             style="height: 25px;width: 25px;position: absolute;top: 20px;right: 20px;">
@@ -9,13 +9,13 @@
             <h2>{{data?.contentType == 'SOFTWARE'?'Create Software Campaign':'Create Configuration Tables Campaign'}}</h2>
             <div class="mt-2">
                 <div style="font-size: 12px;">Target Package Details:</div>
-                <h3>{{data?.packageData.filename ? data?.packageData.filename : ""}}</h3>
+                <h3 style="word-break:break-all">{{data?.packageData.filename ? data?.packageData.filename : ""}}</h3>
                 &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
                     *ngIf="!data?.packageData?.filename">
                     Please select package
                 </small>
             </div>
-            <div class="mt-2">
+            <div>
                 <div style="font-size: 12px;">Device Counts:</div>
                 <h3>{{data?.devices ? data?.devices.length : ""}}</h3>
                 &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
@@ -24,7 +24,7 @@
                 </small>
             </div>
 
-            <div class="mt-2">
+            <div>
                 <div style="font-size: 12px;">Campaign Name:</div>
                 <input placeholder="Enter Campaign Name" formControlName="campaignName" id="campaignName"
                     name="campaignName" [(ngModel)]="createCampaignPayload.title" class="form-control popup-input"
