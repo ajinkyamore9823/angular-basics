@@ -131,7 +131,8 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     // 'role-mgmt': 'selectedRole',
     // 'role-mgmt': 'selectedRole'
   };
-
+@Input() selectedDeviceGrp;
+@Output() viewDevicesSelect = new EventEmitter<any>();
   deviceOptions = [
     {
       device: "Devices"
@@ -196,12 +197,16 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
       if (Object.keys(this.content[0]).length > 0) {
         this.selectSidebarItem(this.content[0]);
       }
+      
     }
   }else if(changes.sortOptionChanged){
     this.sortType = changes.sortOptionChanged.currentValue
     this.searchDevices();
   }
-  
+  if(changes.selectedDeviceGrp&&changes.selectedDeviceGrp.currentValue){
+    console.log('############', changes)
+this.selectedItem = changes.selectedDeviceGrp.currentValue;
+  }
   }
   selectSidebarItem(item) {
     if (this.deleteClicked === true) {
@@ -301,6 +306,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     // } 
     console.log('sideListOptions',this.sideListOptions);
     console.log('listOptions',this.listOptions);
+    console.log('**********', this.selectedDeviceGrp)
   }
 
   getActiveFaults() {
@@ -471,11 +477,38 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     this.selectedDevice = event.device;
     if (event.device !== 'Device Groups') {
       this.selectedDeviceOption = event.device;
+      this.filterCriteria = {
+        deviceTypeId: "",
+        selectedConnectionStatus: "",
+        selectedFaultsStatus: "",
+        selectedOperationalStatus: "",
+        location: {},
+        selectedBusIds: "",
+        selectedAgencies: "",
+        selectedFacilities: "",
+        selectedDevicePositions: "",
+        selectedOperators: ""
+      };
       this.devices = [];
     } else {
       this.selectedDeviceOption = event.device;
+      this.filterCriteria = {
+        deviceTypeId: "",
+        selectedConnectionStatus: "",
+        selectedFaultsStatus: "",
+        selectedOperationalStatus: "",
+        location: {},
+        selectedBusIds: "",
+        selectedAgencies: "",
+        selectedFacilities: "",
+        selectedDevicePositions: "",
+        selectedOperators: ""
+      };
       this.devices = [];
-    }   
+    }
+    this.updatedDevices.emit(this.devices);
+    this.viewDevicesSelect.emit(event.device)
+    this.resetFilter();
   }
  
 

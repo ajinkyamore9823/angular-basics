@@ -21,7 +21,19 @@
                     </div>
 
                     <div class="example-container" [class.example-is-mobile]="true">
-                        <div class="col-md-12" style="display: inline-flex;">
+                      <div *ngIf="selectedViewDevicesOption === 'Device Groups'" class="col-md-12" style="display: inline-flex">
+                        <div style="
+                            float: left;
+                            border-radius: 8px;
+                            margin-right: 5px;
+                            padding-top: 29px;
+                            font-size: 16px;
+                            display: inline-flex;
+                          " class="col-md-6 mr-3">
+                          {{ devicesFound }} devices found
+                        </div>
+                      </div>
+                        <div *ngIf="selectedViewDevicesOption !== 'Device Groups'" class="col-md-12" style="display: inline-flex;">
                           <div style="float:left; border-radius: 8px;margin-right: 5px; padding-top: 29px;font-size: 16px; " class="col-md-4 mr-3" [ngStyle]="{'display': devices.length>0 ? (selectedDevices.length === 0 ? 'inline-flex': 'none'): 'none' }" >{{devicesFound}} devices found</div>
                           <div style="float:left; border-radius: 8px;margin-right: 5px; padding-top: 29px;" class="col-md-4 mr-3"
                             [ngStyle]="{'display': selectedDevices.length>0 ? 'inline-flex' : 'none'}">
@@ -104,7 +116,7 @@
                             <mat-sidenav-content style="width: 100%;">
                               <div *ngIf="!mapEnabled" class="row">
                                 <div *ngFor="let one of filteredDevices || paginatedDevices[CURR_PAGE - 1]" style="" class="col-md-4 mt-2 mb-2">
-                                  <device-card [one]="one" (onSelectDevice)="onSelectDevice(one)"></device-card>
+                                  <device-card [one]="one" (onSelectDevice)="onSelectDevice(one)" [allowSelection]="selectedViewDevicesOption !== 'Device Groups'"></device-card>
                                 </div>
                                 <div *ngIf="!devices.length">
                                   <div style="height: 100vh;">

@@ -488,7 +488,7 @@
                         " class="col-md-6 mr-3">
                         {{ devicesFound }} devices found
                       </div>
-                      <div class="col-md-6">
+                      <!-- <div class="col-md-6">
                         <app-dropdown style="
                             display: block;
                             float: right;
@@ -500,7 +500,7 @@
                             afterSelectingSortParams($event, 'deviceGroup')
                           " [value]="'Sort by'" class="filterSelect">Sort by
                         </app-dropdown>
-                      </div>
+                      </div> -->
                     </div>
                     <div *ngIf="selectedDevice !== 'Device Groups'" class="col-md-12" style="display: inline-flex">
                       <div style="
@@ -587,11 +587,7 @@
                         View Selected
                       </button>
                       <div class="col-md-6" *ngIf="devicesForFilter.length > 0">
-                        <!-- <app-select-search [dropdownName]="'properties'" style="display: block; float: right; margin-right: 5px;"
-                                              [options]="dataViewOptions" [key]="'key'" [isSelectAll]="false" [valueKey]="'key'"
-                                              (afterSelected)="afterSelectingDataView($event)" [value]="'Data View'" [isSearch]="true" [isCheckbox]="true"
-                                              [hideSelectAll]="true" [searchPlaceholder]="'Select max 2 properties'" class="filterSelect2">Data View
-                                            </app-select-search> -->
+                        
                                             <div style="display: block;
                                             float: right;
                                             margin-right: 5px;
@@ -611,6 +607,11 @@
                           " [options]="sortOptions" [key]="'key'" (afterSelected)="afterSelectingSortParams($event)"
                           [value]="'Sort by'" class="filterSelect">Sort by
                         </app-dropdown>
+                                            <!-- <app-select-search  
+            [dropdownName]="'Data View'" style="display: block; width: 35%; float: right; padding-bottom: 10px;" [options]="selectCols"
+            [key]="'name'" [isSelectAll]="false" [valueKey]="'value'"
+            (afterSelected)="afterColSelect($event)" [value]="selectedTableColumn"
+            [isSearch]="true" [isCheckbox]="true" class="multiSelect"></app-select-search> -->
                       </div>
                     </div>
                     <div class="col-md-12">
@@ -688,9 +689,7 @@
                                 let one of filteredDevices ||
                                   devices[CURR_PAGE - 1]
                               " style="" class="col-md-4 mt-2 mb-2">
-                              <device-card [one]="one" (onSelectDevice)="onSelectDevice(one)" [allowSelection]="
-                                  selectedDevice !== 'Device Groups'
-                                "></device-card>
+                              <device-card [one]="one" (onSelectDevice)="onSelectDevice(one)" [allowSelection]="selectedDevice !== 'Device Groups'" [dataViewOptions]="cols"></device-card>
                             </div>
                             <div *ngIf="!devices.length">
                               <div style="height: 100vh">

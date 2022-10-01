@@ -1,20 +1,26 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
 
 @Component({
   selector: 'device-card',
   templateUrl: './device-card.component.html',
   styleUrls: ['./device-card.component.scss']
 })
-export class DeviceCardComponent implements OnInit {
+export class DeviceCardComponent implements OnInit, OnChanges {
   @Input() public one: any;
-  @Input() public allowSelection: boolean = true;
+  @Input() public allowSelection: any;
   // tslint:disable-next-line: no-output-on-prefix
   @Output() public onSelectDevice: EventEmitter<any> = new EventEmitter();
+  @Input() dataViewOptions: any;
   constructor() { }
 
   ngOnInit(): void {
   }
 
+  ngOnChanges(changes: SimpleChanges): void {
+  }
+  checkToShow(paramName) {
+    return this.dataViewOptions.includes(paramName)
+  }
   onChecked(data) {
     data.isChecked = !data.isChecked;
     this.onSelectDevice.emit(data);
