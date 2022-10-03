@@ -389,16 +389,18 @@ ngAfterViewInit(): void {
     if (event.device !== 'Device Groups') {
       this.selectedDeviceOption = event.device;
       this.createCampaignData.deviceGroupId = null;
-this.devices = [];
-this.createCampaignData.devices = []
-    this.showMtCheckbox = true;
-  }else{
-    this.showMtCheckbox = false;
-    this.selectedDeviceOption = event.device;
-    this.devices = [];
-    this.createCampaignData.devices = []
-  }
+      this.devices = [];
+      this.createCampaignData.devices = []
+      this.showMtCheckbox = true;
+    } else {
+      this.showMtCheckbox = false;
+      this.selectedDeviceOption = event.device;
+      this.devices = [];
+      this.createCampaignData.devices = []
+    }
+    this.devicesFound = this.devices.length;
   this.checkPageValidation();
+  this.resetFilter()
   console.log('device selected',event.device,this.createCampaignData.deviceGroupId);
 
 }

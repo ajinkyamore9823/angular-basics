@@ -323,14 +323,14 @@
                       <div
                         style="float:left; border-radius: 8px;margin-right: 5px;padding-top: 29px;font-size: 16px; display: inline-flex;"
                         class="col-md-6 mr-3">{{devicesFound}} devices found</div>
-                      <div class="col-md-6">
+                      <!-- <div class="col-md-6">
                         <app-dropdown
                           style="display: block; float: right; margin-right: 5px;padding-top: 29px; padding-bottom: 24px; font-size: 16px;"
                           [options]="sortOptions" [key]="'key'"
                           (afterSelected)="afterSelectingSortParams($event, 'deviceGroup')" [value]="'Sort by'"
                           class="filterSelect">Sort by
                         </app-dropdown>
-                      </div>
+                      </div> -->
                     </div>
                     <div *ngIf="selectedDevice !== 'Device Groups'" class="col-md-12" style="display: inline-flex;">
 

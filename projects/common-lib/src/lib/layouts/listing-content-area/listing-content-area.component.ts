@@ -14,6 +14,8 @@ export class ListingContentAreaComponent implements OnInit {
   @Output() mapClicked = new EventEmitter<any>();
   @Output() updatedDevices = new EventEmitter<any>();
   @Input() sortOptionChanged;
+  @Input() selectedDevice;
+  @Output() viewDevicesClicked = new EventEmitter<any>();
   constructor() { }
 
   ngOnInit(): void {
@@ -32,6 +34,10 @@ export class ListingContentAreaComponent implements OnInit {
   updatedDevicesEvent(event){
     this.updatedDevices.emit(event)
     console.log("devices event in content",event)
+}
+
+afterSelectingViewDevices(event){
+  this.viewDevicesClicked.emit(event)
 }
 
 }

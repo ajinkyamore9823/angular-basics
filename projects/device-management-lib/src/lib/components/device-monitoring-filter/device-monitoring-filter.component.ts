@@ -113,6 +113,7 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges {
   @Input() public showMenu = false;
   isSortViewClicked = false;
   devicesFound = 0;
+  @Input() selectedViewDevicesOption: any;
 
   ngOnInit(): void {
     this.devicesForFilter = this.devices;

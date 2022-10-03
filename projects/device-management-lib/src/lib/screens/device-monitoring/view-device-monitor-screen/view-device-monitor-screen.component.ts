@@ -66,6 +66,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   };
   sortOptionChanged:any;
   deviceGroupDevice = false;
+  selectedViewDevicesOption: any;
 
   mainContentOptions = {
     createBtn: false,
@@ -1267,7 +1268,9 @@ updatedDevicesEvent(event){
  
     console.log("devices event in dm",event)
 }
-
+viewDevicesSelected(event){
+  this.selectedViewDevicesOption = event;
+}
 updatedDevicesFromMap(event){
         this.devices = event;
            this.listOptions = {

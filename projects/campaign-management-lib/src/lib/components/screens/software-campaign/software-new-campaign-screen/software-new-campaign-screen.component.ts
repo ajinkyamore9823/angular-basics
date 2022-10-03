@@ -85,7 +85,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     sortKeys: ['groupName', 'deviceCount'],
     sortLabels: ['DEVICE GROUP NAME', 'DEVICE COUNT'],
     list: [{}],
-    // onSelectItem: this.onSelectItem.bind(this),
+    onSelectItem: this.onSelectItem.bind(this),
     paginationEnabled: true
   };
   rows = [];
@@ -218,6 +218,21 @@ faultSelectionType = 'Unfiltered';
     },
     {
       key: 'Fault Status'
+    },
+    {
+      key: 'Agency Name'
+    },
+    {
+      key: 'Operator Name'
+    },
+    {
+      key: 'Facility Name'
+    },
+    {
+      key: 'Bus ID'
+    },
+    {
+      key: 'Device Position'
     }
   ];
   sortType = [];
@@ -244,15 +259,58 @@ faultSelectionType = 'Unfiltered';
   hierarchyOrder = ['agency', 'operator', 'facility', 'busId', 'devicePosition'];
   devicesFound = 0;
   selectedDeviceGroup: any;
-
+  selectCols = [{
+    name: 'Device Id',
+    value: 'serialNo',
+    selected: true
+  },
+  {
+    name: 'Operational Status',
+    value: 'operationalStatus',
+    selected: true
+  },
+  {
+    name: 'Fault Codes',
+    value: 'activeFaults',
+    selected: true
+  },
+  {
+    name: 'Agency Name',
+    value: 'agencyName'
+  },
+  {
+    name: 'Operator Name',
+    value: 'operatorName'
+  },
+  {
+    name: 'Facility Name',
+    value: 'facilityName'
+  },
+  {
+    name: 'Bus Id',
+    value: 'busId'
+  },
+  {
+    name: 'Position',
+    value: 'position'
+  }
+  ];
+  cols = [];
+  selectedTableColumn: any = "2 : Values Selected";
   constructor(private intercom: IntercomService, private router: Router, private dialog: MatDialog
-    , private deviceGroupControllerService: DeviceGroupControllerService, private packageVersionResourceService: PackageVersionResourceService, private deviceTypeControllerService: DeviceTypeControllerService, private deviceController: DeviceControllerService) { }
+    , private deviceGroupControllerService: DeviceGroupControllerService, private packageVersionResourceService: PackageVersionResourceService, private deviceTypeControllerService: DeviceTypeControllerService, private deviceController: DeviceControllerService) {
+      this.cols = [ 'operationalStatus',  'activeFaults']
+     }
   ngAfterViewInit(): void {
     if (localStorage.getItem('selectedPackageVersionId') !== undefined) {
       this.createCampaignData['packageData'] = JSON.parse(localStorage.getItem('selectedPackageVersionId'))['data'];
       this.packageDataCount = 1;
     }
   }
+
+  // afterColSelect(event) {
+  //   this.cols = [...event.split(',')];
+  // }
 
   changeView(view:string){
     this.showView = view;
@@ -406,6 +464,8 @@ this.showMtCheckbox = true;
     this.showMtCheckbox = false;
   }
   this.checkPageValidation();
+  this.devicesFound = this.devices.length;
+  this.resetFilter();
    // console.log("device selected",event.device,this.createCampaignData.deviceGroupId);
 
 }
@@ -1001,18 +1061,18 @@ afterSelectingDeviceType(event){
     })
   }
 
-  // onSelectItem(item) {
-  //   this.selectedDeviceGroup = item;
-  //   if (this.selectedDevice === 'Device Groups') {
-  //     this.createCampaignData.devices = [];
-  //     console.log('selected device group', item);
-  //     this.getDeviceByGroupId(item.deviceGroupId);
-  //     this.createCampaignData.deviceGroupId = item.deviceGroupId;
-  //   } else {
-  //     this.createCampaignData.devices = [];
+  onSelectItem(item) {
+    this.selectedDeviceGroup = item;
+    if (this.selectedDevice === 'Device Groups') {
+      this.createCampaignData.devices = [];
+      console.log('selected device group', item);
+      this.getDeviceByGroupId(item.deviceGroupId);
+      this.createCampaignData.deviceGroupId = item.deviceGroupId;
+    } else {
+      this.createCampaignData.devices = [];
 
-  //   }
-  // }
+    }
+  }
 
   loadMap() {
     this.map = new Atlas.Map('geoFenceMap', {
