@@ -534,10 +534,11 @@
                         <div #menu style="position: relative; white-space: nowrap">
                           <div class="menu-container" (click)="showMenu = !showMenu"
                             style="opacity: 1; width: auto; background: #0c7fcc">
-                            <div style="font: 300 16px / 20px Roboto, sans-serif">
-                              {{ createCampaignData.devices.length }} Devices
-                              Selected
+                            <div  style="font:300 16px / 20px Roboto, sans-serif">{{createCampaignData.devices.length}} &nbsp;
+                              <span *ngIf="createCampaignData.devices.length==1">Device Selected</span> 
+                              <span *ngIf="createCampaignData.devices.length>1">Devices Selected</span>
                             </div>
+
                             <mat-icon>expand_more</mat-icon>
                           </div>
 
@@ -628,7 +629,7 @@
                                   class="mat-icon-button sidenav-toggle-button" [hidden]="!snav.opened" style="
                                     float: right;
                                     top: 0;
-                                    margin-bottom: 25px;
+                                    margin-bottom: 20px;
                                   ">
                                   <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
                                 </button>
@@ -662,6 +663,7 @@
                                 overflow-x: hidden;
                                 overflow-y: auto;
                                 width: 100%;
+                                height: 500px;
                               ">
                               <div *ngFor="let one of selectedDevicesView" style="height: fit-content"
                                 class="col-md-3 mt-2 mb-2">

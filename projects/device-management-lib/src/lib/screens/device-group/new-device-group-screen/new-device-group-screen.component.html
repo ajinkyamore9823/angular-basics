@@ -312,7 +312,8 @@
                   
                         <div #menu style="position: relative;">
                           <div class="menu-container" (click)="showMenu = !showMenu" style="opacity: 1; width: auto; background: #0C7FCC;">
-                            <div style="font:300 16px / 20px Roboto, sans-serif">{{selectedDevices.length}} Devices Selected 
+                            <div  style="font:300 16px / 20px Roboto, sans-serif">{{selectedDevices.length}} &nbsp;<span *ngIf="selectedDevices.length==1">Device Selected</span> 
+                              <span *ngIf="selectedDevices.length>1">Devices Selected</span>
                             </div>
                             <mat-icon>expand_more</mat-icon>
                           </div>
@@ -380,7 +381,7 @@
                               </div>
                             </div>
                             
-                            <div *ngIf="showView == 'grid' || showView == 'list'" class="row" id="test2" style="overflow-x: hidden;overflow-y: auto; width: 100%;">
+                            <div *ngIf="showView == 'grid' || showView == 'list'" class="row" id="test2" style="overflow-x: hidden;overflow-y: auto; width: 100%; height: 500px;">
                               <div *ngFor="let one of selectedDevicesView" style="height: fit-content; " class="col-md-3 mt-2 mb-2">
                                 <device-card [one]="one" (onSelectDevice)="onSelectDeviceView(one)"></device-card>
                               </div>
@@ -463,5 +464,5 @@
     </creation-content-area>
   </div>
 
-  <div style="margin: 80px;padding: 80px;"></div>
+  <!-- <div style="margin: 80px;padding: 80px;"></div> -->
 </base-layout>

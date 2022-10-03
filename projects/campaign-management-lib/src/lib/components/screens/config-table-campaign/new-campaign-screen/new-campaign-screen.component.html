@@ -347,8 +347,9 @@
                         <div #menu style="position: relative;white-space: nowrap;">
                           <div class="menu-container" (click)="showMenu = !showMenu"
                             style="opacity: 1; width: auto; background: #0C7FCC;">
-                            <div style="font:300 16px / 20px Roboto, sans-serif">{{createCampaignData.devices.length}}
-                              Devices Selected
+                            <div  style="font:300 16px / 20px Roboto, sans-serif">{{createCampaignData.devices.length}} &nbsp;
+                              <span *ngIf="createCampaignData.devices.length==1">Device Selected</span> 
+                              <span *ngIf="createCampaignData.devices.length>1">Devices Selected</span>
                             </div>
                             <mat-icon>expand_more</mat-icon>
                           </div>
@@ -410,7 +411,7 @@
                                 <span class="toolbar-filler" style="flex: 1 1 auto;"></span>
                                 <button mat-icon-button (click)="snav.toggle()"
                                   class="mat-icon-button sidenav-toggle-button" [hidden]="!snav.opened"
-                                  style="float: right; top: 0;margin-bottom: 25px;">
+                                  style="float: right; top: 0;margin-bottom: 20px;">
                                   <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
                                 </button>
                               </div>
@@ -429,7 +430,7 @@
                               </div>
                             </div>
                             <div *ngIf="showView == 'grid' || showView == 'list'" class="row" id="test2"
-                              style="overflow-x: hidden;overflow-y: auto; width: 100%;">
+                              style="overflow-x: hidden;overflow-y: auto; width: 100%; height: 500px;">
                               <div *ngFor="let one of selectedDevicesView" style="height: fit-content;"
                                 class="col-md-3 mt-2 mb-2">
                                 <device-card [one]="one" (onSelectDevice)="onSelectDeviceView(one)"
