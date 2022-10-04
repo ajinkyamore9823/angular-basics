@@ -166,6 +166,41 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   @ViewChild('ndgFPg') elPagination: any
   devicesFound = 0;
   showView = 'grid';
+  selectCols = [
+    {
+      name: 'Operational Status',
+      value: 'operationalStatus',
+      selected: true
+    },
+    {
+      name: 'Fault Codes',
+      value: 'activeFaults',
+      selected: true
+    },
+    {
+      name: 'Agency Name',
+      value: 'agencyName'
+    },
+    {
+      name: 'Operator Name',
+      value: 'operatorName'
+    },
+    {
+      name: 'Facility Name',
+      value: 'facilityName'
+    },
+    {
+      name: 'Bus ID',
+      value: 'busId'
+    },
+    {
+      name: 'Device Position',
+      value: 'position'
+    }
+    ];
+    cols = [];
+    selectedTableColumn: any = "2 : Values Selected";
+
   constructor(
     private intercom: IntercomService,
     public errorHandlingService: ErrorHandlingService,
@@ -175,7 +210,9 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     private deviceGroupController: DeviceGroupControllerService,
     private deviceTypeControllerService: DeviceTypeControllerService,
     private dialog: MatDialog
-  ) { }
+  ) {
+    this.cols = [ 'operationalStatus',  'activeFaults'];
+   }
 
   deviceTypeName: "";
   selectedConnectionStatus = 'Any Status';
@@ -602,6 +639,9 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     this.selection.toggle(row);
   }
 
+  afterColSelect(event) {
+    this.cols = [...event.split(',')];
+  }
   afterSelectingDeviceType1(label) {
     this.deviceType = label;
     this.deviceTypeController

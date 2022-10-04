@@ -5,7 +5,7 @@ import { Component, OnInit, Input, Output, EventEmitter, OnChanges, SimpleChange
   templateUrl: './device-card.component.html',
   styleUrls: ['./device-card.component.scss']
 })
-export class DeviceCardComponent implements OnInit, OnChanges {
+export class DeviceCardComponent implements OnInit {
   @Input() public one: any;
   @Input() public allowSelection: any;
   // tslint:disable-next-line: no-output-on-prefix
@@ -14,10 +14,9 @@ export class DeviceCardComponent implements OnInit, OnChanges {
   constructor() { }
 
   ngOnInit(): void {
+    // console.log('%%%%%%%%%%%%%%%%%%',this)
   }
 
-  ngOnChanges(changes: SimpleChanges): void {
-  }
   checkToShow(paramName) {
     return this.dataViewOptions.includes(paramName)
   }
