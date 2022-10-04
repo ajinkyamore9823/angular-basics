@@ -9,9 +9,44 @@ import { PaginationComponent } from 'common-lib';
 })
 export class DeviceMonitoringFilterComponent implements OnInit,OnChanges {
 
-  constructor(private deviceGroupControllerService : DeviceGroupControllerService,private deviceTypeControllerService :DeviceTypeControllerService) { }
+  constructor(private deviceGroupControllerService : DeviceGroupControllerService,private deviceTypeControllerService :DeviceTypeControllerService) {
+    this.cols = [ 'operationalStatus',  'activeFaults'];
+   }
 
-
+  selectCols = [
+    {
+      name: 'Operational Status',
+      value: 'operationalStatus',
+      selected: true
+    },
+    {
+      name: 'Fault Codes',
+      value: 'activeFaults',
+      selected: true
+    },
+    {
+      name: 'Agency Name',
+      value: 'agencyName'
+    },
+    {
+      name: 'Operator Name',
+      value: 'operatorName'
+    },
+    {
+      name: 'Facility Name',
+      value: 'facilityName'
+    },
+    {
+      name: 'Bus ID',
+      value: 'busId'
+    },
+    {
+      name: 'Device Position',
+      value: 'position'
+    }
+    ];
+    cols = [];
+    selectedTableColumn: any = "2 : Values Selected";
   selectedDevicesView:any;
   PAGES = 1;
   PER_PAGE = 18;
@@ -160,7 +195,10 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges {
     console.log("sort key selected",key)
   }
 
-
+  afterColSelect(event) {
+    this.cols = [...event.split(',')];
+  }
+  
   getDeviceTypes(){
     this.deviceTypeControllerService.getDeviceTypesUsingGET(1,100).subscribe((x:any)=>{
       this.deviceTypes = x.content;

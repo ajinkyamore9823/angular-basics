@@ -16,7 +16,7 @@ export class SelectSearchComponent implements OnInit, OnChanges {
   @Input() public isSearch: boolean;
   @Input() public isCheckbox: boolean;
   @Input() public valueKey: string;
-  selectedLabel = 'Select';
+  selectedLabel: any //= 'Select';
   optionArray: any;
   @Output() public afterSelected: EventEmitter<any> = new EventEmitter();
   optionCheckArr: any = [];
@@ -26,11 +26,14 @@ export class SelectSearchComponent implements OnInit, OnChanges {
   @Input() public searchPlaceholder: string;
   @Input() public dropdownName: string;
   dataFound = false;
+  @Input() maxSelection: any;
+  @Input() showSelectAll = true;
   constructor() {
-    this.isSelectAll = false;
+    // this.isSelectAll = false;
   }
 
   ngOnInit(): void {
+    console.log(this)
     this.options = this.options ? this.options : [];
     this.dataFound = this.options.length > 0 ? true : false;
     this.optionArray = this.options ? this.options : [];
@@ -55,11 +58,12 @@ export class SelectSearchComponent implements OnInit, OnChanges {
         this.optionCheckArr = this.optionArray;
       }
     });
-    if (this.label == undefined || this.label == null) {
+    console.log(55555555 ,this.value, this.selectedLabel)
+    if (this.selectedLabel == undefined || this.selectedLabel == null) {
       if (this.value) {
-        this.label = this.value;
+        this.selectedLabel = this.value;
       } else {
-        this.label = 'Select';
+        this.selectedLabel = 'Select';
       }
     }
 
@@ -94,6 +98,7 @@ export class SelectSearchComponent implements OnInit, OnChanges {
         this.selectedOptionArr = newlySelectedArr
         this.selectedLabel = this.selectedOptionArr.length > 0 ? `${this.selectedOptionArr.length} ${this.dropdownName} selected` : 'Select';
       }
+      
       this.checkIfAllSelected();
       this.ngOnInit();
     }
@@ -148,50 +153,61 @@ export class SelectSearchComponent implements OnInit, OnChanges {
     return obj;
   }
 
-  public onClick(label) {
-    if (!this.disabled) {
-      if (typeof this.options[0] === 'object') {
-        this.value = label;
-        if (this.key === 'description') {
-          this.label = label.reasonCode + ' - ' + label[this.key];
-          const selectedOption = this.optionCheckArr.find(item => item[this.key] === label[this.key]);
-          selectedOption.selected = !selectedOption.selected;
-          const isexist = this.selectedOptionArr.find(item => item[this.key] === label[this.key])
-          if (!isexist) {
-            this.selectedOptionArr.push(label);
-          } else {
-            this.selectedOptionArr = this.selectedOptionArr.filter((e) => {
-              return e[this.key] !== label[this.key]
-            })
-          }
-          const data = this.getSelectedOptions(this.optionCheckArr);
-          this.label = data.key;
-          this.selectedOptionsKey = data.value;
-        } else {
-          // this.label = label[this.key];
-          const selectedOption = this.optionCheckArr.find(item => item[this.key] === label[this.key]);
-          // this.optionCheckArr['selected'] = true;
-          selectedOption.selected = !selectedOption.selected;
-          const isexist = this.selectedOptionArr.find(item => item[this.key] === label[this.key])
-          if (!isexist) {
-            this.selectedOptionArr.push(label);
-          } else {
-            this.selectedOptionArr = this.selectedOptionArr.filter((e) => {
-              return e[this.key] !== label[this.key]
-            })
-            // }
-          }
-          const data = this.getSelectedOptions(this.optionCheckArr);
-          this.label = data.key;
-          this.selectedOptionsKey = data.value;
-        }
-      } else {
+  public onClick(label, event) {
+    const selected = this.getSelectedOptions(this.optionCheckArr);
+    const currentlySelected = selected && selected.key && selected.key !== 'Select' ? selected.key.split(',') : [];
+    const selectedOption = this.optionCheckArr.find(item => item[this.key] === label[this.key]);
+    console.log(99999999999, this.maxSelection, selected, currentlySelected, event, selectedOption)
+    if ((currentlySelected.length === this.maxSelection && !selectedOption.selected) || (currentlySelected.length === this.maxSelection-1 && selectedOption.selected)) {
+      console.log('select only 2 options')
+return false;
+    } else {
+      if (!this.disabled) {
+        if (typeof this.options[0] === 'object') {
+          this.value = label;
+          if (this.key === 'description') {
+            this.label = label.reasonCode + ' - ' + label[this.key];
+            const selectedOption = this.optionCheckArr.find(item => item[this.key] === label[this.key]);
+            selectedOption.selected = !selectedOption.selected;
+            const isexist = this.selectedOptionArr.find(item => item[this.key] === label[this.key])
+            if (!isexist) {
+              this.selectedOptionArr.push(label);
+            } else {
+              this.selectedOptionArr = this.selectedOptionArr.filter((e) => {
+                return e[this.key] !== label[this.key]
+              })
+            }
+            const data = this.getSelectedOptions(this.optionCheckArr);
 
-        this.value = label;
-        this.label = label;
+            this.label = data.key;
+            this.selectedOptionsKey = data.value;
+          } else {
+            // this.label = label[this.key];
+            const selectedOption = this.optionCheckArr.find(item => item[this.key] === label[this.key]);
+            // this.optionCheckArr['selected'] = true;
+            selectedOption.selected = !selectedOption.selected;
+            const isexist = this.selectedOptionArr.find(item => item[this.key] === label[this.key])
+            if (!isexist) {
+              this.selectedOptionArr.push(label);
+            } else {
+              this.selectedOptionArr = this.selectedOptionArr.filter((e) => {
+                return e[this.key] !== label[this.key]
+              })
+              // }
+            }
+            const data = this.getSelectedOptions(this.optionCheckArr);
+            console.log(88888888888, data)
+            this.label = data.key;
+            this.selectedOptionsKey = data.value;
+          }
+        } else {
+
+          this.value = label;
+          this.label = label;
+        }
+        // this.showMenu = false;
+        this.afterSelected.emit(this.selectedOptionsKey);
       }
-      // this.showMenu = false;
-      this.afterSelected.emit(this.selectedOptionsKey);
     }
   }
 
@@ -249,9 +265,9 @@ export class SelectSearchComponent implements OnInit, OnChanges {
         arr = arr.filter(option => (`${option[this.valueKey]} - ${option[key]}`).toLowerCase().includes(filter));
       }
       // this.options = arr;
-      if(arr.length === 0){
+      if (arr.length === 0) {
         this.dataFound = false;
-      }else {
+      } else {
         this.dataFound = true;
       }
       return arr;
