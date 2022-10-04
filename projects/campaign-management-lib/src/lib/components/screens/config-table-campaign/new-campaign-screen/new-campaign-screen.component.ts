@@ -281,12 +281,13 @@ faultsList: [];
 
 
   constructor(private intercom : IntercomService,private router : Router,private dialog: MatDialog
-,private deviceGroupControllerService : DeviceGroupControllerService,private packageVersionResourceService : PackageVersionResourceService,private deviceTypeControllerService : DeviceTypeControllerService,private deviceController: DeviceControllerService) { }
+,private deviceGroupControllerService : DeviceGroupControllerService,private packageVersionResourceService : PackageVersionResourceService,private deviceTypeControllerService : DeviceTypeControllerService,private deviceController: DeviceControllerService) {
+  this.cols = [ 'operationalStatus',  'activeFaults']
+ }
 ngAfterViewInit(): void {
   if(localStorage.getItem('selectedPackageVersionId') !== undefined){
     this.createCampaignData['packageData'] = JSON.parse(localStorage.getItem('selectedPackageVersionId'))['data'];
     this.packageDataCount = 1;
-    this.cols = [ 'operationalStatus',  'activeFaults']
   }
 }
 
