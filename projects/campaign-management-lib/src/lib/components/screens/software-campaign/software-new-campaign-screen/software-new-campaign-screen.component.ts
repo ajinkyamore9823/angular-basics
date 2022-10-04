@@ -259,11 +259,7 @@ faultSelectionType = 'Unfiltered';
   hierarchyOrder = ['agency', 'operator', 'facility', 'busId', 'devicePosition'];
   devicesFound = 0;
   selectedDeviceGroup: any;
-  selectCols = [{
-    name: 'Device Id',
-    value: 'serialNo',
-    selected: true
-  },
+  selectCols = [
   {
     name: 'Operational Status',
     value: 'operationalStatus',
@@ -287,11 +283,11 @@ faultSelectionType = 'Unfiltered';
     value: 'facilityName'
   },
   {
-    name: 'Bus Id',
+    name: 'Bus ID',
     value: 'busId'
   },
   {
-    name: 'Position',
+    name: 'Device Position',
     value: 'position'
   }
   ];
@@ -308,9 +304,9 @@ faultSelectionType = 'Unfiltered';
     }
   }
 
-  // afterColSelect(event) {
-  //   this.cols = [...event.split(',')];
-  // }
+  afterColSelect(event) {
+    this.cols = [...event.split(',')];
+  }
 
   changeView(view:string){
     this.showView = view;

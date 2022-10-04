@@ -244,6 +244,40 @@ faultsList: [];
   hierarchyOrder = ['agency', 'operator', 'facility', 'busId', 'devicePosition'];
   devicesFound = 0;
   selectedDeviceGroup: any;
+  selectCols = [
+    {
+      name: 'Operational Status',
+      value: 'operationalStatus',
+      selected: true
+    },
+    {
+      name: 'Fault Codes',
+      value: 'activeFaults',
+      selected: true
+    },
+    {
+      name: 'Agency Name',
+      value: 'agencyName'
+    },
+    {
+      name: 'Operator Name',
+      value: 'operatorName'
+    },
+    {
+      name: 'Facility Name',
+      value: 'facilityName'
+    },
+    {
+      name: 'Bus ID',
+      value: 'busId'
+    },
+    {
+      name: 'Device Position',
+      value: 'position'
+    }
+    ];
+    cols = [];
+    selectedTableColumn: any = "2 : Values Selected";
 
 
   constructor(private intercom : IntercomService,private router : Router,private dialog: MatDialog
@@ -252,6 +286,7 @@ ngAfterViewInit(): void {
   if(localStorage.getItem('selectedPackageVersionId') !== undefined){
     this.createCampaignData['packageData'] = JSON.parse(localStorage.getItem('selectedPackageVersionId'))['data'];
     this.packageDataCount = 1;
+    this.cols = [ 'operationalStatus',  'activeFaults']
   }
 }
 
@@ -449,6 +484,9 @@ afterSelectingDeviceType(event) {
   this.searchDevices();
   this.checkPageValidation();
 
+}
+afterColSelect(event) {
+  this.cols = [...event.split(',')];
 }
   updateSearchModel($event: string) {
     const text = $event.toLowerCase();

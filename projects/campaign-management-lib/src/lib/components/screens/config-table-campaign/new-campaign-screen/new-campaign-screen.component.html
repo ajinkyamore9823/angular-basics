@@ -347,8 +347,9 @@
                         <div #menu style="position: relative;white-space: nowrap;">
                           <div class="menu-container" (click)="showMenu = !showMenu"
                             style="opacity: 1; width: auto; background: #0C7FCC;">
-                            <div style="font:300 16px / 20px Roboto, sans-serif">{{createCampaignData.devices.length}}
-                              Devices Selected
+                            <div  style="font:300 16px / 20px Roboto, sans-serif">{{createCampaignData.devices.length}} &nbsp;
+                              <span *ngIf="createCampaignData.devices.length==1">Device Selected</span> 
+                              <span *ngIf="createCampaignData.devices.length>1">Devices Selected</span>
                             </div>
                             <mat-icon>expand_more</mat-icon>
                           </div>
@@ -372,7 +373,7 @@
                         </div>
                       </div>
                       <button class="col-md-2"
-                        style="height:32px; position: relative; top: 29px;left: 64px; font-size: 16px;"
+                        style="height:32px; position: relative; top: 29px;left: 54px; font-size: 16px;"
                         mat-stroked-button color="primary"
                         [ngStyle]="{'visibility': createCampaignData.devices.length>0 ? 'visible' : 'hidden'}"
                         (click)="snav.toggle(); selectedDevicesView = createCampaignData.devices">View
@@ -393,10 +394,15 @@
                                           [disabled]="showView != 'map'" mat-button (click)="onGoClicked()">Filter</button>
                                           </div>
                         <app-dropdown
-                          style="display: block; float: right; margin-right: 5px;padding-top: 29px; padding-bottom: 24px; font-size: 16px;"
+                          style="display: block; float: left;
+                          margin-left: 60px; padding-top: 29px; padding-bottom: 24px; font-size: 16px;"
                           [options]="sortOptions" [key]="'key'" (afterSelected)="afterSelectingSortParams($event)"
-                          [value]="'Sort by'" class="filterSelect">Sort by
+                          [value]="'Sort by'" class="filterSelect  col-md-4">Sort by
                         </app-dropdown>
+                        <app-select-search *ngIf="showView !== 'list'" [dropdownName]="'Data View'" style="display: block; float: left; margin-left: 2px; padding-top: 29px; padding-bottom: 24px; font-size: 16px;" [options]="selectCols" [key]="'name'" [isSelectAll]="false" [valueKey]="'value'"
+                          (afterSelected)="afterColSelect($event)" [selectedLabel]="'Data View'" [isSearch]="true" [isCheckbox]="true"
+                          class="filterSelect2 col-md-6" [maxSelection]="2" [showSelectAll]="false"
+                          [searchPlaceholder]="'Select max 2 properties'">Data View</app-select-search>
                       </div>
                     </div>
                     <div class="col-md-12">
@@ -410,7 +416,7 @@
                                 <span class="toolbar-filler" style="flex: 1 1 auto;"></span>
                                 <button mat-icon-button (click)="snav.toggle()"
                                   class="mat-icon-button sidenav-toggle-button" [hidden]="!snav.opened"
-                                  style="float: right; top: 0;margin-bottom: 25px;">
+                                  style="float: right; top: 0;margin-bottom: 20px;">
                                   <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
                                 </button>
                               </div>
@@ -429,11 +435,11 @@
                               </div>
                             </div>
                             <div *ngIf="showView == 'grid' || showView == 'list'" class="row" id="test2"
-                              style="overflow-x: hidden;overflow-y: auto; width: 100%;">
+                              style="overflow-x: hidden;overflow-y: auto; width: 100%; height: 500px;">
                               <div *ngFor="let one of selectedDevicesView" style="height: fit-content;"
                                 class="col-md-3 mt-2 mb-2">
                                 <device-card [one]="one" (onSelectDevice)="onSelectDeviceView(one)"
-                                  [allowSelection]="selectedDevice !== 'Device Groups'"></device-card>
+                                  [allowSelection]="selectedDevice !== 'Device Groups'" [dataViewOptions]="cols"></device-card>
                               </div>
 
                             </div>
@@ -455,7 +461,7 @@
                             <div *ngFor="let one of filteredDevices || devices[CURR_PAGE - 1]" style=""
                               class="col-md-4 mt-2 mb-2">
                               <device-card [one]="one" (onSelectDevice)="onSelectDevice(one)"
-                                [allowSelection]="selectedDevice !== 'Device Groups'"></device-card>
+                                [allowSelection]="selectedDevice !== 'Device Groups'" [dataViewOptions]="cols"></device-card>
                             </div>
                             <div *ngIf="!devices.length">
                               <div style="height: 100vh;">

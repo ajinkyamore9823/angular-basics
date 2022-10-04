@@ -1,5 +1,5 @@
 <mat-table #table id="parentTable" [ngClass]="!forNewCampaign ? 'notForCampaign' : ''" [dataSource]="dataSource"
-    style="overflow-x: hidden;margin: 0;max-height: 500px;" multiTemplateDataRows>
+    style="overflow-x: hidden;margin: 0;max-height: 500px;width: 1100px;" multiTemplateDataRows>
 
     <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
         <div *ngIf="column != '#';else showE">
