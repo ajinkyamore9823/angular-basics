@@ -152,6 +152,9 @@
   letter-spacing: 0.1px;
   color: #BBBDC0;
 }
+::ng-deep #btnRgtMrgn .commonStyle{
+  margin-right: 4px !important;
+}  
 
 // ::ng-deep #parentTable > mat-footer-row > mat-footer-cell:last-child{
 //   display: flex !important;

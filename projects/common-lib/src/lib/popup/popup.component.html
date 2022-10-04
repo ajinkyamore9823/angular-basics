@@ -13,7 +13,7 @@
     align-items: center;
     padding-bottom: 22px;
     white-space: nowrap;
-    text-overflow: ellipsis;" >
+    text-overflow: ellipsis;color: #f7a700;" >
       <img *ngIf="type !== 'ERROR' && type !== 'SUCCESS'" src="assets/img/upload-cloud.svg" />
       <span [ngClass]="type === 'ERROR' ? 'error-title' : type === 'SUCCESS' ? 'success-title' : 'regular-title'"
       title="{{ title }}">{{

@@ -1,6 +1,6 @@
 <listing-content-area [listOptions]="listOptions" pageTitle="Customer Management"
   breadcrumb="Customer Management > Customer Details">
-  <tabs-content-area [mainContentOptions]="mainContentOptions">
+  <tabs-content-area [mainContentOptions]="mainContentOptions" id="setBtnRgt">
     <div class="py-3">
       <div style="display: flex;background-color: rgba(41,61,74,0.46); 
         border-radius: 8px; margin: 1em 0;flex-direction: column;">
@@ -11,7 +11,7 @@
               <div class="user-fab fab-lg pr-5">{{selectionCustomer?.imageUrl}}</div>
               <div>
                 <label >Customer Name:</label>
-                <h1 style="font-family: 'Futura Bold'; font-size: 30px;" class="mb-3">{{selectionCustomer?.name}}</h1>
+                <h1 title="{{selectionCustomer?.name}}" class="mb-3 wordWrap">{{selectionCustomer?.name}}</h1>
                 <div style="display: flex;padding-bottom: 1em;">
                   <div class="d-flex center" style="flex: 1;">
                     <div class="cell-i" style="margin-left: 10px; align-items: center;">
