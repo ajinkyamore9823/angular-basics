@@ -364,27 +364,27 @@
                           class="row">
                           <mat-nav-list>
                             <div id="test1">
-                              <div class="devices-count" style="padding-top: 29px;">{{selectedDevices.length}} selected devices
+                              <div class="devices-count">{{selectedDevices.length}} selected devices
                                 <span class="toolbar-filler" style="flex: 1 1 auto;"></span>
                                 <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
-                                  [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 25px;">
+                                  [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 6px;">
                                   <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
                                 </button>
                               </div>
                               <mat-divider></mat-divider>
-                              <div style="display: inline-flex;width: 100%;">
-                                <div class="search-wrapper" style="margin-right: 1em; margin-top:10px;width: 75%;">
+                              <div style="display: inline-flex;width: 100%;padding: 20px 22px;">
+                                <div class="search-wrapper" style="margin-right: 1em; margin-top:10px;width: 55%;">
                                   <input class="search-input" placeholder="Search" type="search" [ngModel]="searchSelectedModel"
                                     (ngModelChange)="updateSelectedSearchModel($event)">
                                   <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
                                 </div>
-                                <app-dropdown style="display: block; float: right; margin-right: 5px; width: 25%;margin-top:10px;font-size: 16px;"
+                                <app-dropdown style="display: block; float: right; margin-right: 5px; width: 25%;margin-top:10px;font-size: 16px;margin-left: 16%;"
                                   [options]="sortOptions" [key]="'key'" (afterSelected)="afterSortTypeSelected($event)"
                                   [value]="'Sort by'" class="">Sort by
                                 </app-dropdown>
                               </div>
                             </div>
-                            <div *ngIf="showView == 'grid' || showView == 'list'" class="row" id="test2" style="overflow-x: hidden;overflow-y: scroll !important; width: 100%; height: 500px;">
+                            <div *ngIf="showView == 'grid' || showView == 'list'" class="row" id="test2" style="overflow-x: hidden;overflow-y: scroll !important; width: 100%; height: 500px;padding: 22px 20px;">
                               <div *ngFor="let one of selectedDevicesView" style="height: fit-content;" class="col-md-3 mt-2 mb-2">
                                 <device-card [one]="one" (onSelectDevice)="onSelectDeviceView(one)"  [dataViewOptions]="cols"></device-card>
                               </div>

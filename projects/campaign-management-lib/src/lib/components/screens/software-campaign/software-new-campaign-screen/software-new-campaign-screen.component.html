@@ -613,7 +613,7 @@
                           [fixedBottomGap]="0" position="end" class="row">
                           <mat-nav-list>
                             <div id="test1">
-                              <div class="devices-count" style="padding-top: 29px">
+                              <div class="devices-count">
                                 {{ createCampaignData.devices.length }} selected
                                 devices
                                 <span class="toolbar-filler" style="flex: 1 1 auto"></span>
@@ -621,17 +621,17 @@
                                   class="mat-icon-button sidenav-toggle-button" [hidden]="!snav.opened" style="
                                     float: right;
                                     top: 0;
-                                    margin-bottom: 20px;
+                                    margin-bottom: 6px;
                                   ">
                                   <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
                                 </button>
                               </div>
                               <mat-divider></mat-divider>
-                              <div style="display: inline-flex; width: 100%">
+                              <div style="display: inline-flex; width: 100%;padding: 20px 22px;">
                                 <div class="search-wrapper" style="
                                     margin-right: 1em;
                                     margin-top: 10px;
-                                    width: 75%;
+                                    width: 55%;
                                   ">
                                   <input class="search-input" placeholder="Search" type="search"
                                     [ngModel]="searchSelectedModel" (ngModelChange)="
@@ -644,7 +644,7 @@
                                     float: right;
                                     margin-right: 5px;
                                     width: 25%;
-                                    margin-top: 10px;
+                                    margin-top: 10px;margin-left: 16%;
                                   " [options]="sortOptions" [key]="'key'" (afterSelected)="
                                     afterSortTypeSelected($event)
                                   " [value]="'Sort by'" class="">Sort by
@@ -655,7 +655,7 @@
                                 overflow-x: hidden;
                                 overflow-y: auto;
                                 width: 100%;
-                                height: 500px;
+                                height: 500px;padding: 22px 20px;
                               ">
                               <div *ngFor="let one of selectedDevicesView" style="height: fit-content"
                                 class="col-md-3 mt-2 mb-2">
