@@ -13,22 +13,22 @@
   <div class="py-2" *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null" style="
   background: #202C33;
   border-radius: 8px;
-  padding: 10px;
+  padding: 12px;
   ">
-  <div class="row" style="border-bottom: .2px solid #4e5458">
+  <div class="row" style="border-bottom: .2px solid #4e5458;">
   <div class="col-md-4" style="border-right: 1px solid #4E5458;">
-  <p class="m-0"><label for="inputPassword5" class="form-label upper-card-labels">Device Group Name:</label></p>
+  <p class="m-0"><label for="inputPassword5" style="padding-left:20px" class="form-label upper-card-labels">Device Group Name:</label></p>
   <p class="upper-card-text">{{selectedDeviceGroup.groupName}}</p>
   </div>
   <div class="col-xs-12 col-md-6">
-  <p class="m-0"><label for="inputPassword5" class="form-label upper-card-labels">Device Group Description:</label></p>
+  <p class="m-0"><label for="inputPassword5" style="padding-top:16px !important ;" class="form-label upper-card-labels">Device Group Description:</label></p>
   <p class="upper-card-text2">{{selectedDeviceGroup.description}}</p>
   </div>
   </div>
   <div class="row" style="border-bottom: 1px solid #4E5458;">
   <div class="col-md-4" style="border-right: 1px solid #4E5458;">
-  <p class="m-0 pt-1"><label for="inputPassword5" class="form-label upper-card-labels">Customer:</label></p>
-  <p class="upper-card-text2">{{selectedDeviceGroup.customerName}}</p>
+  <p class="m-0 pt-1"><label for="inputPassword5" style="padding-left:20px" class="form-label upper-card-labels">Customer:</label></p>
+  <p class="upper-card-text2" style="padding-left:20px">{{selectedDeviceGroup.customerName}}</p>
   </div>
   <div class="col-md-4" style="border-right: 1px solid #4E5458;">
   <p class="m-0 pt-1"><label for="inputPassword5" class="form-label upper-card-labels">Device Type:</label></p>
@@ -41,7 +41,7 @@
   </div>
   <div class="row">
   <div class="col-md-4">
-  <label for="inputPassword5" class="form-label upper-card-text2 pt-1">Connection Status</label>
+  <label for="inputPassword5" class="form-label upper-card-text2 pt-1" style="padding-top:20px !important ;">Connection Status</label>
   <div class="row">
   <div class="col-xs-12 col-md-5">
   <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme1" [results]="connectedDeviceData"
@@ -104,7 +104,7 @@
   </div> -->
   </div>
   <div class="col-md-4">
-  <label for="inputPassword5" class="form-label upper-card-text2 pt-1">Operational Status</label>
+  <label for="inputPassword5" class="form-label upper-card-text2 pt-1"style="padding-top:20px !important ;">Operational Status</label>
   <div class="row">
   <div class="col-xs-12 col-md-5">
   <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme2" [results]="faultyDeviceData"
@@ -136,9 +136,9 @@
   </div>
   </div>
   <div class="col-xs-12 col-md-4">
-  <label for="inputPassword5" class="form-label upper-card-text2 pt-1">Fault Status</label>
+  <label for="inputPassword5" class="form-label upper-card-text2 pt-1"style="padding-top:20px !important ;">Fault Status</label>
   <div class="row">
-  <div class="col-xs-12 col-md-5" style="padding-left: 0px;">
+  <div class="col-xs-12 col-md-5">
   <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme3" [results]="operationalDeviceData"
   [gradient]="gradient" [legend]="false" [legendPosition]="'right'" [labels]="false"
   [doughnut]="true" (select)="onSelect($event)" (activate)="onActivate($event)"

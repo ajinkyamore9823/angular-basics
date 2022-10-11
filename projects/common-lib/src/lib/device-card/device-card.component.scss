@@ -125,3 +125,7 @@
   text-overflow: ellipsis;
   overflow: hidden;
 }
+
+::ng-deep ngb-popover-window{
+  z-index: 10000000!important;
+}

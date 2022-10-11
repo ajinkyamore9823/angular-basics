@@ -439,7 +439,7 @@
                               <div *ngFor="let one of selectedDevicesView" style="height: fit-content;"
                                 class="col-md-3 mt-2 mb-2">
                                 <device-card [one]="one" (onSelectDevice)="onSelectDeviceView(one)"
-                                  [allowSelection]="selectedDevice !== 'Device Groups'" [dataViewOptions]="cols"></device-card>
+                                  [allowSelection]="selectedDevice !== 'Device Groups'" [dataViewOptions]="cols" [isDrawerOpen]="true"></device-card>
                               </div>
 
                             </div>
