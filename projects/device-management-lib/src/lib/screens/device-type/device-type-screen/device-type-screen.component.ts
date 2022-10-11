@@ -79,6 +79,7 @@ export class DeviceTypeScreenComponent implements OnInit {
     }
   }
 
+
   onSelectItem(device) {
     this.selectSidebarItem(device);
   }
@@ -231,4 +232,30 @@ export class DeviceTypeScreenComponent implements OnInit {
     }
   }
 
+  getActiveComp(){
+    if(this.componentSelected === 'software-component'){
+      console.log('comp--',this.componentSelected);
+      return 'my-comp'
+    }
+    else if(this.componentSelected === 'Writeback Commands'){
+      console.log('comp--',this.componentSelected);
+      return 'my-component'
+    }
+  }
+
+  getActive(){
+    if(this.componentSelected === 'software-component'){
+      console.log('comp--',this.componentSelected);
+      return 'forSoftComp'
+    }
+    else if(this.componentSelected === 'Writeback Commands'){
+      console.log('comp--',this.componentSelected);
+      return 'forWriteComp'
+    }
+  }
+
+  // getInnerActive(){
+  //   if(this.componentSelected === 'software-component'){
+  //     if(this.displayedColumns === )
+  // }
 }

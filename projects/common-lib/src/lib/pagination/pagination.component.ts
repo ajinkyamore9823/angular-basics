@@ -10,7 +10,7 @@ export class PaginationComponent implements OnInit {
   constructor() { }
   @Input() pageCount: number;
   @Input() visiblePages: number;
-
+  showPage : boolean = false;
   @Input() currentPage = 1;
 
   @Output() afterPageSelected: EventEmitter<any> = new EventEmitter();
@@ -26,6 +26,11 @@ export class PaginationComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    // if(this.pageCount > 1)
+    // {
+    //   this.showPage = true;
+    // }
+    // console.log('pge',this.pageCount);
   }
 
   renderVisiblePages() {

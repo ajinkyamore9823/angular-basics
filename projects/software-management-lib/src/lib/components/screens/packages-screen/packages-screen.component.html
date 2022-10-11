@@ -178,7 +178,7 @@
           <div class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
             <div>
             </div>
-            <div class="px-3" *ngIf="PAGES > 0">
+            <div class="px-3" *ngIf="PAGES > 1">
               <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
               </pagination>
             </div>

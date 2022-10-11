@@ -1,4 +1,4 @@
-<listing-content-area [listOptions]="listOptions" pageTitle="Device Type Management"
+<listing-content-area [listOptions]="listOptions" pageTitle="Device Type Management" id="setPgeWdt"
   breadcrumb="Device Type Management > Device Type Details">
   <tabs-content-area [mainContentOptions]="mainContentOptions" id="btnRgtMrgn">
 
@@ -33,10 +33,9 @@
 
           <ng-template #onData>
             <div class="my-5">
-              <app-nested-collapsible-table [dataSource]="data" [forSoftware]='false'></app-nested-collapsible-table>
-            </div>
+              <app-nested-collapsible-table id='forTableStyle'  [ngClass]="getActiveComp()" [dataSource]="data" [forSoftware]='false'></app-nested-collapsible-table>
+            </div>           
           </ng-template>
-
         </div>
       </div>
     </div>

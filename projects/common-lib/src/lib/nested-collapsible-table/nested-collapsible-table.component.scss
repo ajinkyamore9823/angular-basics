@@ -77,8 +77,10 @@
 //   border: none !important;
 // }
 ::ng-deep #parentTable>mat-row>mat-cell:last-child>div{
-  margin-left: 10px;
+  margin-left: 13px;
 }
+
+// #parentTable > mat-row > mat-cell:last-child > div
 
 .inner-row {
   flex: 1;
@@ -93,6 +95,17 @@
   border: none !important;
   margin: 0 1em;
 }
+// ::ng-deep  mat-cell:first-of-type{
+//   // background-color: yellow;
+//   margin-left: -25px;
+// }
+
+// ::ng-deep mat-cell:nth-of-type(3) {
+//   margin-left: 10px;
+// }
+// ::ng-deep  mat-cell:nth-of-type(2) {
+//   margin-left: 11px;
+// }
 
 // mat-cell:not(:last-child),
 // mat-header-cell:not(:last-child),

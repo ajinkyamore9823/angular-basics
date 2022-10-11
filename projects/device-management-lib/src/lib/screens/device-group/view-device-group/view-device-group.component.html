@@ -442,7 +442,7 @@
   </div>
   </div> 
   </div>
-  <nav class="mx-auto d-flex" *ngIf="PAGES > 0">
+  <nav class="mx-auto d-flex" *ngIf="PAGES > 1">
   <pagination [currentPage]="CURR_PAGE" [pageCount]="PAGES" [visiblePages]="PER_PAGE"
   (afterPageSelected)="afterPageSelected($event)">
   </pagination>
