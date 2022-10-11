@@ -114,3 +114,16 @@ label{
   font-size: 16px;
   line-height: 19px;
 }
+
+::ng-deep #setBtnRgt .commonStyle{
+  margin-right: 3px !important;
+}  
+
+.wordWrap{
+font-size: 30px;
+font-family: "Futura Bold";
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+width: 260px;
+}

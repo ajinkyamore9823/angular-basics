@@ -43,3 +43,7 @@ lib-config-table > #parentTable > mat-hearder-row > mat-header-cell:last-child,
 lib-config-table > #parentTable > mat-footer-row > mat-footer-cell:last-child {
   flex: 1 !important;
 }
+
+::ng-deep #setMrgnRgt .commonStyle{
+  margin-right: 15px !important;
+}  
