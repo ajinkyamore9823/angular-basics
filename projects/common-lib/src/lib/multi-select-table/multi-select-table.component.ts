@@ -38,7 +38,7 @@ export class MultiSelectTableComponent implements OnInit {
   }
 
   selectCols = [{
-    name: 'Device Id',
+    name: 'Device ID',
     value: 'serialNo',
     selected: true
   },
@@ -66,7 +66,7 @@ export class MultiSelectTableComponent implements OnInit {
     value: 'hierarchy.facilityName'
   },
   {
-    name: 'Bus Id',
+    name: 'Bus ID',
     value: 'hierarchy.busId'
   },
   {
