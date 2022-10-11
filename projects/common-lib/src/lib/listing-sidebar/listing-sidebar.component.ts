@@ -268,13 +268,10 @@ this.selectedItem = changes.selectedDeviceGrp.currentValue;
 
     onSideSelectItem(item) {
     this.selectedDeviceGroup = item;
-    if (this.selectedDevice === 'Device Groups') {
-      // this.createCampaignData.devices = [];
+    if (this.selectedDevice === 'Device Groups') {     
       console.log('selected device group', item);
-      this.getDeviceByGroupId(item.deviceGroupId);
-      // this.createCampaignData.deviceGroupId = item.deviceGroupId;
-    } else {
-      // this.createCampaignData.devices = [];
+      this.getDeviceByGroupId(item.deviceGroupId);     
+    } else {   
 
     }
 

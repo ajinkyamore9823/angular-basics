@@ -243,6 +243,7 @@ export class NavSidebarComponent implements OnInit {
             this.navItems[3].showMenu = false;
             this.navItems[6].showMenu = !this.navItems[4].showMenu;
           }
+          this.navItems.forEach(e=>e.showMenu = false);
         }
       }
     });

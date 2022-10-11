@@ -476,3 +476,6 @@ h1.example-app-name {
   position: absolute !important;
   right: 1px;
 }
+::ng-deep #setWdt .creation-content-wrapper{
+  width: 1231px !important;
+}
