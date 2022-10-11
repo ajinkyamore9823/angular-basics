@@ -11,6 +11,7 @@ export class DeviceCardComponent implements OnInit {
   // tslint:disable-next-line: no-output-on-prefix
   @Output() public onSelectDevice: EventEmitter<any> = new EventEmitter();
   @Input() dataViewOptions: any;
+  @Input() isDrawerOpen: any
   constructor() { }
 
   ngOnInit(): void {

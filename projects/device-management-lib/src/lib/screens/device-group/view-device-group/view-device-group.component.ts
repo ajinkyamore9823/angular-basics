@@ -188,7 +188,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   redirectToMonitor(item: any) {
     console.log('Deivce: ', item);
     this.intercom.setPersist('selectedDevice',item);
-    this.router.navigateByUrl(`/screens/device-mgmt/view-device-monitoring?deviceId=${item.deviceId}`);
+    this.router.navigateByUrl(`/screens/device-mgmt/view-device-monitoring?deviceId=${item.deviceId}`); 
   }
 
   afterTabSelected(tab: string) {
@@ -788,7 +788,8 @@ export class ViewDeviceGroupComponent implements OnInit {
   executeCommand(element: any) {
     console.log('execute command', element, this.selectedDeviceGroup.deviceTypeId);
     this.deviceTypeController.getHardwareComponentsForDeviceTypeUsingGET(this.selectedDeviceGroup.deviceTypeId).subscribe(data => {
-      const dialogRef = this.dialog.open(ExecuteCommandPopupComponent, {
+      if (this.dialog.openDialogs.length==0){
+      const dialogRef = this.dialog.open(ExecuteCommandPopupComponent, {   
         data: {
           options: data,
           title: 'Send command to the selected Device Group',
@@ -839,7 +840,7 @@ export class ViewDeviceGroupComponent implements OnInit {
           // });
         }
       });
-    });
+    }});
   }
 
   afterPageSelected(page: any) {
