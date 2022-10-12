@@ -1,6 +1,6 @@
 <div #menu style="position: relative;">
   <div class="menu-container" (click)="showMenu = !showMenu" [ngStyle]="{opacity: disabled ? 0.5 : 1}">
-    <div class="dropdownLabel">{{ selectedLabel }}</div>
+    <div class="dropdownLabel">{{ dropdownName === 'Data View' || dropdownName === 'Column View' ? dropdownName : selectedLabel }}</div>
     <mat-icon>expand_more</mat-icon>
   </div>
   <div class="menu-option-wrapper" *ngIf="showMenu && !disabled && key != 'description' && isSearch &&isCheckbox" >
