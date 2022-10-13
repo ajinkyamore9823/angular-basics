@@ -311,4 +311,8 @@ export * from './iCompletedCountDTO';
 export * from './iConfigCountDTO';
 export * from './iSoftwareCountDTO';
 export * from './requestStatusDTO';
-export * from './getDeviceWithFilterDTO'
+export * from './pageOfActiveFaultsDTO';
+export * from './getDeviceWithFilterDTO';
+export * from './pageOfBusPositionDTO';
+export * from './deviceFilterResponseDTO';
+export * from './deviceHirarchyDTO';

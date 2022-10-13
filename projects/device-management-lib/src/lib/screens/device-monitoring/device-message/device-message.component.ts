@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, Renderer2 } from '@angular/core';
+import { Component, Input, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { DeviceResourcesService, MessageDataReqDTO } from 'api-lib';
 import { IntercomService, TOASTER_TYPES } from 'common-lib';
 import * as moment_ from 'moment';
@@ -28,7 +28,7 @@ export class DeviceMessageComponent implements OnInit {
   messageTypeOptions = [
     {value: 'applicationlogs', messageType: 'Application Logs'},
     {value: 'configuration', messageType: 'Configuration Logs'},
-    {value: 'c3emetrics', messageType: 'C3E Metrics Logs'},
+    {value: 'c3emetrics', messageType: 'C3E Metrics'},
   ];
   messageType = {value: 'applicationlogs', messageType: 'Application Logs'};
   defaultMessageType = 'Application Logs';
@@ -49,7 +49,8 @@ export class DeviceMessageComponent implements OnInit {
   @Input() description;
   currentDay: any = null;
   @Input() viewOnly = false;
-
+  @ViewChild('toDateTime') toDateTimeEl: any;
+  isCompValid : boolean = false;
   fromDate:any;
   toDate:any;
   showCal2 = false;
@@ -74,6 +75,7 @@ export class DeviceMessageComponent implements OnInit {
       this.intercom.showToaster('Validation Error', 'Please select to date.', TOASTER_TYPES.ERROR);
       return;
     }
+    this.checkDateRange();
     fd = moment(fd).format('YYYY-MM-DD HH:mm:ss');
     td = moment(td).format('YYYY-MM-DD HH:mm:ss');
     //let selDate = (this.selectedDay?this.selectedDay:this.currentDay).format('YYYY-MM-DD');
@@ -81,12 +83,17 @@ export class DeviceMessageComponent implements OnInit {
        // set values for 'fileDetails' from resp
        this.fileDetails = [...resp];
      });
-    console.log(event);
+    console.log('fromdate',this.fromDate,this.toDate);
   }
 
-  // afterDateSelected(event) {
-  //   console.log(event);
-  // }
+  checkDateRange(){
+    if (Date.parse(this.fromDate) >= Date.parse(this.toDate)) {
+      this.intercom.showToaster('Invalid Date', 'Invalid Date Range!\n Please select a valid to date!', TOASTER_TYPES.ERROR);
+      this.toDate = null;
+      this.toDateTimeEl.clearDateTime();
+      return;     
+      }
+  }
 
   downloadFile(file) {
     if (file && file.url) {
@@ -215,6 +222,7 @@ export class DeviceMessageComponent implements OnInit {
 
   afterDateSelected2(date) {
     this.toDate = date;
+    this.checkDateRange();
     // this.selectedTime = time;
     // this.formData.activationDate = date;
     // this.checkPageValidation();

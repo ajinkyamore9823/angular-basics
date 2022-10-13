@@ -21,9 +21,16 @@
   height: 44px !important;
 }
 ::ng-deep .ngx-timepicker-control__arrows{
-  right: 6px !important;
+  right: 6px !important;  
+}
+::ng-deep .ngx-timepicker-control__arrow{
+  color: #7b7b7b !important;
+  font-size: 13px !important;
 }
 ::ng-deep .period-selector__button--active{
+  color: #7b7b7b !important;
+}
+::ng-deep .period-control__arrow{
   color: #7b7b7b !important;
 }
 .setMrgn{
@@ -93,6 +100,9 @@
   cursor: pointer;
 }
 
+::ng-deep .calender-cell.active{
+  color: var(--white) !important;
+}
 .calender-week-cell {
   display: flex;
   align-items: center;

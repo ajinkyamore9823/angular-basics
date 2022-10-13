@@ -87,7 +87,8 @@
     <!-- Expandable Table -->
     <ng-container matColumnDef="expandedDetail">
       <mat-cell *matCellDef="let element; let j = index" [attr.colspan]="displayedColumns?.length" >
-        <div style="width: 100%; border-radius: 8px; background-color: rgba(41,61,74,0.46); z-index: 0;" class="p-2 example-element-detail" *ngIf="element?.children?.length > 0"
+        <div style="width: 100%; border-radius: 8px; background-color: rgba(41,61,74,0.46); z-index: 0;" class="p-2 example-element-detail" 
+          *ngIf="element?.children?.length > 0;else showElse"
           [@detailExpand]="expandedElement >= 0 ? 'expanded' : 'collapsed'">
           <div class="inner-table">
             <mat-table #innerTables [dataSource]="element.children">
@@ -101,7 +102,15 @@
             </mat-table>
           </div>
         </div>
+        <ng-template #showElse>
+        <div
+          class="p-1"
+        style="align-content: center;  font-weight: 500;font-size: 15px;"  [@detailExpand]="expandedElement == 0 ? 'expanded' : 'collapsed'">No 
+        records
+        found
+      </div></ng-template>
       </mat-cell>
+    
     </ng-container>
 
     <mat-header-row

@@ -1,8 +1,8 @@
-<listing-content-area [listOptions]="listOptions" pageTitle="Device Type Management"
+<listing-content-area [listOptions]="listOptions" pageTitle="Device Type Management" id="setPgeWdt"
   breadcrumb="Device Type Management > Device Type Details">
-  <tabs-content-area [mainContentOptions]="mainContentOptions">
+  <tabs-content-area [mainContentOptions]="mainContentOptions" id="btnRgtMrgn">
 
-    <div class="py-3" style="width: 65vw">
+    <div class="py-3">
       <div style="border-radius: 8px; background-color: rgba(41,61,74,0.46); box-shadow: 0 1px 4px 0 rgba(0,0,0,0.2);">
         <div class="p-3 px-4" style="border-bottom: 0.5px solid #7B7B7B;">
           <h2 class="mb-0"
@@ -33,10 +33,9 @@
 
           <ng-template #onData>
             <div class="my-5">
-              <app-nested-collapsible-table [dataSource]="data" [forSoftware]='false'></app-nested-collapsible-table>
-            </div>
+              <app-nested-collapsible-table id='forTableStyle'  [ngClass]="getActiveComp()" [dataSource]="data" [forSoftware]='false'></app-nested-collapsible-table>
+            </div>           
           </ng-template>
-
         </div>
       </div>
     </div>

@@ -1,0 +1,131 @@
+.connected-card {
+  background-color: #13496D;
+  color: #FFFFFF !important;
+}
+
+.offline-card {
+  background-color: #3D5061;
+  color: #9B999B !important;
+}
+
+.mat-divider {
+  border-top-width: 0.5px !important;
+  border-color: #7B7B7B !important;
+}
+
+.status1 {
+  border-left: solid 5px #00B918;
+}
+
+.status2-upper {
+  border-left: solid 5px #FFD600;
+}
+
+.status2-lower {
+  border-left: solid 5px #00B918;
+}
+
+.status3-upper {
+  border-left: solid 5px orange;
+}
+
+.status3-lower {
+  border-left: solid 5px #ff7f00;
+}
+
+.status4 {
+  border-left: solid 5px #DF1E16;
+}
+
+::ng-deep .mat-checkbox-frame {
+  border-color: var(--border) !important;
+}
+
+::ng-deep mat-checkbox>label {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block !important;
+}
+
+::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background,
+.mat-checkbox-checked.mat-accent .mat-checkbox-background {
+  background-color: var(--yellow) !important;
+}
+
+::ng-deep mat-checkbox.mat-checkbox-checked {
+  .mat-checkbox-background {
+    background-color: var(--yellow) !important;
+  }
+}
+
+
+::ng-deep .mat-checkbox-ripple .mat-ripple-element {
+  background-color:
+
+    #FFAD09 !important;
+}
+
+::ng-deep .mat-checkbox-checked.mat-accent .mat-checkbox-background {
+  background-color:
+
+    #FFAD09 !important;
+}
+
+::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
+  background-color: #FFAD09 !important;
+}
+
+::ng-deep .mat-checkbox-inner-container {
+  margin-right: auto !important;
+  float: right;
+  margin-top: 2px !important;
+}
+
+// ::ng-deep .mat-checkbox-inner-container{
+// margin: 0 auto;
+// }
+
+::ng-deep .mat-checkbox-label {
+  float: left;
+  margin-left: 10px;
+}
+
+.badge {
+  color: #000;
+}
+
+.btn {
+  color: #fff;
+}
+
+.btn-outline-secondary {
+  border: 0px
+}
+
+.btn-outline-secondary:focus {
+  box-shadow: none;
+}
+
+.btn-outline-secondary:hover {
+  color: #fff;
+  background-color: #13496d;
+  border-color: #13496d;
+}
+
+::ng-deep .mat-checkbox-frame {
+  background-color: #232E37 !important;
+}
+
+::ng-deep .popover {
+  border: 1px solid #FFD600;
+}
+
+::ng-deep .popover-body div{
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+::ng-deep ngb-popover-window{
+  z-index: 10000000!important;
+}

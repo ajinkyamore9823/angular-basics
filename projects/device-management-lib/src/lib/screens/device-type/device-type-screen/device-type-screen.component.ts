@@ -28,7 +28,8 @@ export class DeviceTypeScreenComponent implements OnInit {
     paginationEnabled: false
   };
 
-  tabs = ['Software Components', 'Hardware Components', 'Writeback Commands'];
+  //'Hardware Components'
+  tabs = ['Software Components', 'Writeback Commands'];
   curActiveTabIndex:number;
   eventsSubject: Subject<number> = new Subject<number>();
 
@@ -77,6 +78,7 @@ export class DeviceTypeScreenComponent implements OnInit {
       this.intercom.setPersist('selectedDevice', device);
     }
   }
+
 
   onSelectItem(device) {
     this.selectSidebarItem(device);
@@ -230,4 +232,30 @@ export class DeviceTypeScreenComponent implements OnInit {
     }
   }
 
+  getActiveComp(){
+    if(this.componentSelected === 'software-component'){
+      console.log('comp--',this.componentSelected);
+      return 'my-comp'
+    }
+    else if(this.componentSelected === 'Writeback Commands'){
+      console.log('comp--',this.componentSelected);
+      return 'my-component'
+    }
+  }
+
+  getActive(){
+    if(this.componentSelected === 'software-component'){
+      console.log('comp--',this.componentSelected);
+      return 'forSoftComp'
+    }
+    else if(this.componentSelected === 'Writeback Commands'){
+      console.log('comp--',this.componentSelected);
+      return 'forWriteComp'
+    }
+  }
+
+  // getInnerActive(){
+  //   if(this.componentSelected === 'software-component'){
+  //     if(this.displayedColumns === )
+  // }
 }

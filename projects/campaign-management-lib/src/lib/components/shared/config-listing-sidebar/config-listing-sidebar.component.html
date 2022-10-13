@@ -35,7 +35,7 @@
       No Entries Found with Text <br /> <b>{{ searchModel }}</b>
     </div>
   </div>
-  <div class="px-4 py-2" *ngIf="listOptions.paginationEnabled">
+  <div class="px-4 py-2" *ngIf="listOptions.paginationEnabled && PAGES > 1">
     <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
     </pagination>
   </div>

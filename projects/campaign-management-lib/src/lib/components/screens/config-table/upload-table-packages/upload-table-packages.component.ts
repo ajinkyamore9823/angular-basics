@@ -19,6 +19,9 @@ const moment = moment_;
 export class UploadTablePackagesComponent implements OnInit {
 
 
+  @ViewChild('shlib') child: any;
+  @ViewChild('forBtnValue') forBtnValue : any;
+
   constructor(
     private intercom: IntercomService,
     private deviceTypeController: DeviceTypeControllerService,
@@ -447,10 +450,6 @@ let desc = "It was not possible to upload this file at moment please try again l
     });
   }
 
-  // checkContentValueAfter(isDisabled){
-  //   this.contentOptions.isDisabled = isDisabled ;
-  //   console.log('event from-',isDisabled);
-  // }
   checkContentValueAfter(event){
     this.contentOptions.createBtn = event.createBtn;
     this.contentOptions.isDisabled = event.isDisabled ;

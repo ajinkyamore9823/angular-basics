@@ -4,7 +4,7 @@
 
 export const environment = {
     production: true,
-    baseUrl: 'https://dms-dev-api.azurefd.net'// 'https://api.stg.pioneertelematics.com',
+    baseUrl: 'https://dms-test-api.z01.azurefd.net'// 'https://api.stg.pioneertelematics.com',
     // aws_project_region: 'eu-west-1',
     // aws_cognito_region: 'eu-west-1',
     // aws_user_pools_id: 'eu-west-1_EhoedHTg9',

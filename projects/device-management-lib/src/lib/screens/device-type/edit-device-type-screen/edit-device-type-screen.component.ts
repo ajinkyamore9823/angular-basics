@@ -57,7 +57,7 @@ export class EditDeviceTypeScreenComponent implements OnInit {
   saveDevice() {
     this.updateData.deviceType = this.getformControls().deviceType.value;
     this.updateData.deviceTypeName = this.getformControls().deviceTypeName.value;
-
+        
         if (!this.validate()) {
           console.log(this.editDeviceForm.hasError);
           console.log("missed fields>>>>>>>>>",this.missedFields);
@@ -87,6 +87,12 @@ export class EditDeviceTypeScreenComponent implements OnInit {
             deviceType: this.getformControls().deviceType.value,
           }
           console.log("Pyshed: ", params);
+
+          if(this.selectedDeviceType.deviceType == '47' && this.updateData.deviceType != '47'){
+            this.intercom.showToaster("Failed to update device type", "This device type is associated with onboarded device.", TOASTER_TYPES.ERROR);
+            return;
+          }
+
           this.deviceTypeController.updateDeviceTypeUsingPUT(this.selectedDeviceTypeId,params).subscribe((resp) => {
           this.intercom.publish('selectedDevice', resp);
           let title = "Device Type Updated";
@@ -102,6 +108,9 @@ export class EditDeviceTypeScreenComponent implements OnInit {
               if(err.status === 403){
                 title = "Access Denied"
                 desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+              }if(err.status === 417){
+                title = "Failed to update device type";
+                desc = "The device type is currently being used for onboarded devices."
               }
               this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
           });

@@ -61,14 +61,14 @@
                      border: 1px solid #6D6E70; padding: 0.5em 1em;border-radius: 8px;">
                 <div>
                   <span *ngIf="selectedDate" style="color: #FFF;font-size: 16px;line-height: 19px;">{{
-                    selectedDate | date : 'dd MM yyyy, HH:mm:ss zzzz' }}</span>
+                    selectedDate | date : 'MMM d, y, h:mm:ss a' }}</span>
                   <span *ngIf="!selectedDate" style="color: #6D6E70;font-size: 16px;line-height: 19px;">Add
                     Effective
                     Date</span>
                 </div>
                 <img src="assets/img/calender.svg" alt="">
               </div>
-              <calender [(show)]="showC" (afterDateSelected)="afterDateSelected($event)"
+              <calender [(show)]="showC" (afterDateSelected)="afterDateSelected($event)" [isCompValid] = "isCompValid"
                 description="Are you sure, do you want to add the package effective date ?"
                 style="display: block; position: absolute; left: 30vw; top: 30vh;z-index: 10000;">
               </calender>

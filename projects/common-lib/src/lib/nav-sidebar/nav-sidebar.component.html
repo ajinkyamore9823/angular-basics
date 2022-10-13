@@ -8,9 +8,12 @@
     <div #menu
       style="position: absolute;width: max-content; left: 82px; background-color: #16191C;border: 0.5px solid #FFAD09;border-radius: 8px;z-index: 1000000;text-align: left;"
       [ngStyle]="{'visibility': item.children && item.showMenu ? 'visible' : 'hidden', 'z-index': item.children && item.showMenu ? 1000000: 0, 'top': item.children.length == 1 ? '8px':'0px'}">
-      <div *ngFor="let item of item.children"  (click)="routeToURL(item.link)">
+      <!-- <div *ngFor="let item of item.children"  (click)="routeToURL(item.link)">
         <div class="f-18-F p-2 px-4" style="border-bottom: 0.5px solid #7B7B7B;" >{{ item.name }}</div>
-      </div>
+      </div> -->
+      <a *ngFor="let item of item.children" href="/#{{item.link}}" style="color: #f8f9fa;text-decoration: none;">
+        <div class="f-18-F p-2 px-4" style="border-bottom: 0.5px solid #7B7B7B;" >{{ item.name }}</div>
+      </a>
     </div>
 
 

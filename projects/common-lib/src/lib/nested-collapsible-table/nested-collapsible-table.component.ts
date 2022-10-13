@@ -26,6 +26,7 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
   @Input() forSoftware = true;
   @Input() openedElement: any = false;
   @Output() rowClicked = new EventEmitter<any>();
+  // @Output() innerDisplayColumns = new EventEmitter<any>();
 
   fontStyleBold = 'font-weight: normal';
 
@@ -45,6 +46,12 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
         this.expandedElement = index;
       }
     }
+    else if(element && element.children.length == 0){
+      if (this.expandedElement === index) {
+        this.expandedElement = null;
+      } else {
+        this.expandedElement = 0;
+      }}
   }
 
   constructor() { }

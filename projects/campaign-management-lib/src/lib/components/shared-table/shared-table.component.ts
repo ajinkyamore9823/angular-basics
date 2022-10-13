@@ -29,6 +29,8 @@ const moment = moment_;
 })
 export class SharedTableComponent implements OnInit, OnChanges {
   constructor(public deviceTypeController: DeviceTypeControllerService, public errorHandlingService: ErrorHandlingService) { }
+  @ViewChild('child') child: any;
+  @ViewChild('forBtnValue') forBtnValue : any;
 
   @ViewChildren('innerTables') innerTables: any;
   @Input() dataSource: any;
@@ -55,13 +57,12 @@ export class SharedTableComponent implements OnInit, OnChanges {
     deviceType: '',
     activationDate: null
   };
+  isCompValid : boolean = true;
 
   public newConfigTblPkgForm: FormGroup;
   deviceTypeOptions = [];
   showC = false;
   selectedDate = null;
-  @ViewChild('child') child: any;
-  @ViewChild('forBtnValue') forBtnValue : any;
 
   toggleRow(element: any) {
     this.expandedElement = this.expandedElement === element ? null : element;
@@ -105,7 +106,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
       swName: new FormControl(null),
       description: new FormControl(null, [Validators.required, Validators.maxLength(500), Validators.minLength(3)]),
     });
-    this.newConfigTblPkgForm.markAllAsTouched();
+    // this.newConfigTblPkgForm.markAllAsTouched();
     this.newConfigTblPkgForm.get('swName').setValue(this.fileData);
     console.log(this.deviceType, this.deviceTypeId , "datasource>>>>>>>>>>.",this.dataSource, this.fileName, this.fileData);
     this.fileName = this.fileData;
@@ -137,7 +138,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
     this.checkPageValidation({createBtn: 'Upload'});
   }
 
-  checkPageValidation(data: any) {
+  checkPageValidation(data:any) {
     if (this.newConfigTblPkgForm.valid && this.selectedDate && this.formData.deviceType && data.createBtn == 'Upload') {
       this.isDisabled = false;
       this.contentOptions.createBtn = 'Upload';

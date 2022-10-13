@@ -29,6 +29,9 @@ const moment = moment_;
 })
 export class SharedTableComponent implements OnInit, OnChanges {
  
+  @ViewChild('child') child: any;
+  @ViewChild('forBtnValue') forBtnValue : any;
+
   constructor(public deviceTypeController: DeviceTypeControllerService, public errorHandlingService: ErrorHandlingService) { }
 
   @ViewChildren('innerTables') innerTables: any;
@@ -47,7 +50,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
   updateUserForm: FormGroup;
   public newSWPkgForm: FormGroup;
   deciveType: any;
-
+  isCompValid : boolean = true;
   dummyData = {
     'SOFTWARE MANIFEST FILE': 'keys-4-11-test-ncs_OpSoftwareManifest.xml',
     'VERSION NUMBER': '04.11',
@@ -69,9 +72,6 @@ export class SharedTableComponent implements OnInit, OnChanges {
     deviceType: '',
     activationDate: null
   };
-
-  @ViewChild('child') child: any;
-  @ViewChild('forBtnValue') forBtnValue : any;
 
   deviceType;
   deviceTypeOptions = [];
@@ -107,7 +107,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
     console.log('newSWPkgForm',this.newSWPkgForm);
   }
 
-  checkPageValidation(data: any) {
+  checkPageValidation(data:any) {
     if (this.newSWPkgForm.valid && this.selectedDate && this.formData.deviceType && data.createBtn == 'Upload') {
       this.isDisabled = false;
       this.contentOptions.createBtn = 'Upload';
@@ -131,6 +131,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
       console.log('formdata changed', this.formData);
       this.formDataChanged.emit(this.formData);
     }
+    this.showC = false;
      }
 
   ngOnInit(): void {   

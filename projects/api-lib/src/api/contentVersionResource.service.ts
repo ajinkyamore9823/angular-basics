@@ -50,7 +50,7 @@ export class ContentVersionResourceService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://dms-dev-api.azurefd.net/services/packaging-v1';
+        this.basePath = 'https://dms-test-api.z01.azurefd.net/services/packaging-v1';
     }
 
     /**

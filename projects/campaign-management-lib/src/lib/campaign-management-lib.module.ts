@@ -24,9 +24,11 @@ import { SoftwareCampaignListScreenComponent } from './components/screens/softwa
 import { SoftwareNewCampaignScreenComponent } from './components/screens/software-campaign/software-new-campaign-screen/software-new-campaign-screen.component';
 import { MultipleSelectionPopupComponent } from './components/shared/multiple-selection-popup/multiple-selection-popup.component';
 import { ConfigListingSidebarComponent } from './components/shared/config-listing-sidebar/config-listing-sidebar.component';
-
-
-
+import { MatSelect } from '@angular/material/select';
+import {MatSidenavModule} from '@angular/material/sidenav';
+import {MatToolbarModule} from '@angular/material/toolbar';
+import { MatButtonModule } from '@angular/material/button';
+import { MatMenuModule } from '@angular/material/menu';
 @NgModule({
   declarations: [
     CampaignManagementLibComponent,
@@ -58,11 +60,16 @@ import { ConfigListingSidebarComponent } from './components/shared/config-listin
     MatRadioModule,
     MatCardModule,
     MatDividerModule,
-    MatCheckboxModule
+    MatCheckboxModule,
+    MatSidenavModule,
+    MatToolbarModule,
+    MatButtonModule,
+    MatMenuModule
   ],
   exports: [
     CampaignManagementLibComponent
   ],
-     schemas: [CUSTOM_ELEMENTS_SCHEMA]
+     schemas: [CUSTOM_ELEMENTS_SCHEMA],
+     providers: [MatSelect]
 })
 export class CampaignManagementLibModule { }

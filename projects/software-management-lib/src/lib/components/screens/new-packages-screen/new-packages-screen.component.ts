@@ -16,6 +16,9 @@ import { Pipe, PipeTransform } from '@angular/core';
 })
 export class NewPackagesScreenComponent implements OnInit {
 
+  @ViewChild('shlib') child: any;
+  @ViewChild('forBtnValue') forBtnValue : any;
+
 
   constructor(
     private intercom: IntercomService,
@@ -88,9 +91,6 @@ export class NewPackagesScreenComponent implements OnInit {
 
   isUploading = false;
   fileName;
-
-  @ViewChild('shlib') child: any;
-  @ViewChild('forBtnValue') forBtnValue : any;
   
   afterTabSelected() { }
 
@@ -353,6 +353,7 @@ export class NewPackagesScreenComponent implements OnInit {
     if(this.contentOptions.createBtn == 'Next'){
       this.contentOptions.createBtn = 'Upload'
       this.child.showC = false;
+      this.contentOptions.isDisabled = true;
       this.child.callShLib();   
       return;
     }
@@ -509,5 +510,6 @@ export class NewPackagesScreenComponent implements OnInit {
     this.contentOptions.isDisabled = event.isDisabled ;
     //console.log('event from-',isDisabled);
   }
+
 
 }

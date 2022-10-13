@@ -63,6 +63,8 @@ export class CustomerSelectionPopupComponent implements OnInit {
     }
     item.selected = (ind === -1 ? false : true);
     this.selectionList.map((ac) => {
+      ac["isChecked"] = true;
+      return ac;
       const c = this.selectedCustomers.find(s => s.customerId === ac.customerId);
       ac.selected = this.selectedCustomers.find(s => c ? c.selected : false);
       console.log(item, ac);

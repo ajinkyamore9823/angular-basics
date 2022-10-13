@@ -75,7 +75,7 @@
                    border: 1px solid #6D6E70; padding: 0.5em 1em;border-radius: 8px;">
             <div>
               <span *ngIf="fromDate" style="color: #FFF;font-size: 16px;line-height: 19px;">{{
-                fromDate | date : 'dd MM yyyy, HH:mm:ss zzzz'}}</span>
+                fromDate | date : 'MMM d, y, h:mm:ss a'}}</span>
               <span *ngIf="!fromDate" style="color: #6D6E70;font-size: 16px;line-height: 19px;">Add Effective
                 Date</span>
             </div>
@@ -86,7 +86,7 @@
           {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('fromDate')).getErrorMsg }}
         </small> -->
 
-          <calender [(show)]="showCal" (afterDateSelected)="afterDateSelected($event)"
+          <calender [(show)]="showCal" (afterDateSelected)="afterDateSelected($event)" [isCompValid] = "isCompValid"
             description="Are you sure, do you want to add the package effective date ?"
             style="display: block; position: absolute; left: 30vw; top: 30vh;z-index: 10000;">
           </calender>
@@ -99,7 +99,7 @@
                    border: 1px solid #6D6E70; padding: 0.5em 1em;border-radius: 8px;">
             <div>
               <span *ngIf="toDate" style="color: #FFF;font-size: 16px;line-height: 19px;">{{
-                toDate | date : 'dd MM yyyy, HH:mm:ss zzzz'}}</span>
+                toDate | date : 'MMM d, y, h:mm:ss a'}}</span>
               <span *ngIf="!toDate" style="color: #6D6E70;font-size: 16px;line-height: 19px;">Add Effective
                 Date</span>
             </div>
@@ -110,7 +110,7 @@
           {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('fromDate')).getErrorMsg }}
         </small> -->
 
-          <calender [(show)]="showCal2" (afterDateSelected)="afterDateSelected2($event)"
+          <calender #toDateTime [(show)]="showCal2" (afterDateSelected)="afterDateSelected2($event)"
             description="Are you sure, do you want to add the package effective date ?"
             style="display: block; position: absolute; left: 30vw; top: 30vh;z-index: 10000;">
           </calender>
@@ -121,7 +121,7 @@
             [value]="defaultMessageType" (afterSelected)="setMessageType($event)"></app-dropdown>
         </div>
         <div>
-          <app-button style="margin-left: 10px;" (click)="afterSelectingMessageType({'value' : defaultMessageType})">FILTER</app-button>
+          <app-button style="margin-left: 4px;" (click)="afterSelectingMessageType({'value' : defaultMessageType})">FETCH</app-button>
         </div>
       </div>
       <div style="width: 50%; padding: 1em">

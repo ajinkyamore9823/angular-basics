@@ -54,4 +54,8 @@ export class DropdownComponent implements OnInit {
     }
   }
 
+  resetLabel(){
+    this.label = 'Select';
+  }
+
 }

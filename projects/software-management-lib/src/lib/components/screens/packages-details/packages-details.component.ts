@@ -58,7 +58,7 @@ export class PackagesDetailsComponent implements OnInit {
       Name: selectedPackage.Name,
       Description: selectedPackage.Description,
       'Target Device': selectedPackage['Target Device'],
-      'Effective Date': moment(new Date(selectedPackage['Effective Date'])).format('DD MMM YYYY, hh:mm:ss [GMT]Z'),
+      'Effective Date': moment(new Date(selectedPackage['Effective Date'])).format('MMM d, y, h:mm:ss A'),
       'Upload Information': selectedPackage['Upload Information'],
       children: []
     }];

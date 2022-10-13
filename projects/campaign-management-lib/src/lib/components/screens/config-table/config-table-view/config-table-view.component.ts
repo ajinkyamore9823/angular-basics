@@ -1,6 +1,6 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { PackageVersionResourceService } from 'api-lib';
+import { PackageVersionResourceService, DeviceControllerService, FileUploadRequestResourceService } from 'api-lib';
 import { ErrorHandlingService, IntercomService, PaginationComponent } from 'common-lib';
 import * as moment_ from 'moment';
 
@@ -17,12 +17,13 @@ export class ConfigTableViewComponent implements OnInit {
   constructor(
     private router: Router,
     public errorHandlingService: ErrorHandlingService,
-    private intercom: IntercomService,
-    public packageService: PackageVersionResourceService
+    private intercom: IntercomService, private renderer: Renderer2,
+    public packageService: PackageVersionResourceService, public fileUploadRequestService: FileUploadRequestResourceService,
+    public deviceControllerService: DeviceControllerService
   ) { }
 ;
 
-  displayedColumns: string[] = ['Name', 'Target Device Type', 'Effective Date', 'Created By'];
+  displayedColumns: string[] = ['Name', 'Target Device Type', 'Effective Date', 'Created By', ' '];
   moment: any = moment_;
   dataSource = [];
   dataSource1 = [];
@@ -32,10 +33,12 @@ export class ConfigTableViewComponent implements OnInit {
   PER_PAGE = 10;
   selectedRow = null;
   show: number;
-
+  isCompValid : boolean = true;
   showC = false;
   isDesc: boolean = false;
   breadHeight = 0;
+  deviceData: any = [];
+  packageName = '';
 
   onPackageClicked() {
     this.router.navigateByUrl('/screens/campaign-management/upload-table-package');
@@ -184,5 +187,26 @@ export class ConfigTableViewComponent implements OnInit {
 
   closeCalc(event:any){
     this.show = 0;
+  }
+
+  getDevicesWithPkgVersionId(element) {
+    this.packageName = element.Name;
+    const selectedCustomer = this.intercom.getPersist('selectedCustomer');
+    this.deviceControllerService.getDevicesWithPkgVersionIdUsingGET(selectedCustomer.customerId, element.data.packageVersionId).subscribe((data: any) => {
+      this.deviceData = data.content;
+    });
+  }
+  downloadPackage(file) {    
+    this.fileUploadRequestService.downloadPackageUsingGET(file.data.packageVersionId).subscribe(resp => {
+      console.log('resp',resp);
+        const link = this.renderer.createElement('a');
+      link.setAttribute('target', '_blank');
+      link.setAttribute('href', resp['downloadUrl']);
+      window.open(resp['downloadUrl'], "_blank");
+      console.log('File download completed');
+    },
+  error => {
+      this.intercom.showToaster('Data Not Found', 'Currently there is no data in package to download! Please try again later.', TOASTER_TYPES.ERROR);
+    });
   }
 }

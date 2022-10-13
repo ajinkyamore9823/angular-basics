@@ -47,7 +47,7 @@ breadcrumb = "Configuration Tables Campaign Management > Packages"
 
   mainContentOptions = {
     createBtn: 'New Campaign',
-    tabs: ['Packages', 'Campaign'],
+    tabs: ['Campaign'],
     onCreateClicked: this.onNewCampaignClicked.bind(this),
     //onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
@@ -62,8 +62,10 @@ breadcrumb = "Configuration Tables Campaign Management > Packages"
 
   ngOnInit(): void {
         this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
-    this.getAllPackages();
+    //this.getAllPackages();
+    this.getAllCampaigns();
   this.activeSlide = this.mainContentOptions.tabs[0];
+  this.breadcrumb = "Configuration Tables Campaign Management > Campaign"
 this.intercom.setSelectedModule("campaign-mgmt")
   }
 
@@ -77,11 +79,11 @@ this.router.navigateByUrl("/screens/campaign-management/new-campaign");
       this.getAllCampaigns();
       this.breadcrumb = "Configuration Tables Campaign Management > Campaign"
     }else{
-      this.breadcrumb = "Configuration Tables Campaign Management > Packages"
+      this.breadcrumb = "Configuration Tables Campaign Management > Campaign"
 
     }
       this.campaignDataSource.data = [...this.campaignDataSource.data];
-      this.packageDataSource.data = [...this.packageDataSource.data]
+      //this.packageDataSource.data = [...this.packageDataSource.data]
 
   }
 
@@ -109,7 +111,7 @@ customerId = this.selectedCustomer.customerId;
     
     x.sort((a:any,b:any) => b.createdOn.localeCompare(a.createdOn));
     this.campaignDataSource.data = x.map(x=>{
-    return {data : {id : x.campaignId},"NAME" : x.title,"DESCRIPTION" :  (x.description === null || x.description === undefined)?'NA':x.description, "TARGET DEVICE TYPE":x.targetType, "DEVICE COUNT" : x.count, "CAMPAIGN STATUS" : x.status, "CREATED BY" : x.createdBy, "DATE" : new Date(x.createdOn).toLocaleTimeString('en-uk', { year:"numeric", month:"short", day:"numeric",timeZoneName: 'short'})}
+    return {data : {id : x.campaignId},"NAME" : x.title,"DESCRIPTION" :  (x.description === null || x.description === undefined)?'NA':x.description, "TARGET DEVICE TYPE":x.targetType, "DEVICE COUNT" : x.count, "CAMPAIGN STATUS" : x.status, "CREATED BY" : x.createdBy, "DATE" : new Date(x.createdOn).toLocaleTimeString('en-US', { year:"numeric", month:"short", day:"numeric"})}
   });
     this.campaignDetails = this.campaignDataSource.data;
 
@@ -125,7 +127,7 @@ getAllPackages(){
     console.log("package data",x);
     x.content.sort((a,b) => b.updatedOn.localeCompare(a.updatedOn));
     this.packageDataSource.data = x.content.map((x:any)=>{
-          return {"NAME" : x.filename, "TARGET DEVICE TYPE":x.targetType, "EFFECTIVE DATE" : new Date(x.activationTime).toLocaleTimeString('en-uk', { year:"numeric", month:"short", day:"numeric",timeZoneName: 'short'}), "CREATED BY" : x.createdBy}
+          return {"NAME" : x.filename, "TARGET DEVICE TYPE":x.targetType, "EFFECTIVE DATE" : new Date(x.activationTime).toLocaleTimeString('en-us', { year:"numeric", month:"short", day:"numeric",timeZoneName: 'short'}), "CREATED BY" : x.createdBy}
     })
         this.packageDetails = this.packageDataSource.data;
         this.packageDataSource.data  = PaginationComponent.processPages(this.packageDataSource.data, this.PAGES, this.PER_PAGE)

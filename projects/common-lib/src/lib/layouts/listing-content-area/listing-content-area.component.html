@@ -4,7 +4,7 @@
       <div class="col-md-3 p-0">
         <listing-sidebar [forDeviceMonitoring]="forDeviceMonitoring" (mapClicked)="mapClickedEvent($event)"
           (filterClicked)="filterClickedEvent($event)" (updatedDevices)="updatedDevicesEvent($event)"
-          [listOptions]="listOptions"></listing-sidebar>
+          [listOptions]="listOptions" [sortOptionChanged]="sortOptionChanged" [selectedDeviceGrp]="selectedDevice" (viewDevicesSelect)="afterSelectingViewDevices($event)"></listing-sidebar>
       </div>
       <div class="col-md-9 forPdng">
         <ng-content></ng-content>

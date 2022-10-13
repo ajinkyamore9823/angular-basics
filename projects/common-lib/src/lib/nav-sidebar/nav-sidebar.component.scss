@@ -14,7 +14,7 @@
   flex-direction: column;
   text-align: center;
   align-items: center;
-  padding: 20px 0;
+  // padding: 20px 0;
 
   .nav-sidebar-icon-wrapper {
     position: relative;
@@ -24,7 +24,7 @@
     cursor: pointer;
 
     .active-snack-bar {
-      background-color: var(--yellow);
+      background-color: #C1D82F;;
       height: 100%;
       width: 8px;
       position: absolute;
@@ -64,4 +64,8 @@
   font-size: 18px;
   font-family: 'Futura Medium';
   max-width: 500px !important;
+}
+
+a:hover {
+  color: #f8f9fa;text-decoration: none;
 }
