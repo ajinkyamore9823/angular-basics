@@ -485,3 +485,7 @@ h1.example-app-name {
 ::ng-deep #setWdt .creation-content-wrapper{
   width: 1238px !important;
 }
+
+::ng-deep mat-sidenav{
+  box-shadow: 0 0 5px 4px #13496d;
+}

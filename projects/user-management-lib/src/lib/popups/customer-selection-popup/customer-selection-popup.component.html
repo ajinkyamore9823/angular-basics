@@ -15,18 +15,17 @@
     </div>
   </div>
   <div class="customer-select-body">
-    <div style="display: flex;">
-      <div style="flex: 1;">
+    <div style="display: contents;">
+      <div style="flex: 1;overflow-x: hidden;">
         <!-- Selection Part -->
-        <mat-checkbox [(ngModel)]="item.selected" *ngFor="let item of selectionList" (click)="onSelection(item, true)">
-          {{
-          item.name }}</mat-checkbox>
+        <mat-checkbox [(ngModel)]="item.selected" *ngFor="let item of selectionList" title="{{item.name}}"
+          (click)="onSelection(item, true)">
+          {{item.name }}</mat-checkbox>
       </div>
-      <div>
+      <div style="overflow-x: hidden;">
         <!-- Selected Part -->
-        <mat-checkbox [(ngModel)]="item.selected" *ngFor="let item of selectedCustomers"
-          (click)="onSelection(item, false)">{{
-          item.name }}</mat-checkbox>
+        <mat-checkbox [(ngModel)]="item.selected" *ngFor="let item of selectedCustomers" title="{{item.name}}"
+          (click)="onSelection(item, false)">{{ item.name }}</mat-checkbox>
       </div>
     </div>
   </div>
