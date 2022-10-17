@@ -83,14 +83,20 @@ export class ErrorHandlingService {
     }
 
     returnValue.hasError = true;
+    const pattern = formControl.getError('pattern');
     if (formControl.hasError('required')) {
       returnValue.getErrorMsg = 'Cannot be left blank';
     } else if (formControl.hasError('maxlength') && formControl.hasError('minlength')) {
       returnValue.getErrorMsg = 'Must be between ' + formControl.getError('minlength').requiredLength + ' and ' +
         formControl.getError('maxlength').requiredLength + ' characters';
-    } else if (formControl.hasError('minlength')) {
+    } else if(formControl.hasError('minlength') && (pattern && pattern.requiredPattern === contactNoPattern)){      
+      returnValue.getErrorMsg = 'Must contain at least ' + formControl.getError('minlength').    requiredLength + ' numbers';      
+  }    else if (formControl.hasError('minlength')) {    
       returnValue.getErrorMsg = 'Must contain at least ' + formControl.getError('minlength').requiredLength + ' characters';
-    } else if (formControl.hasError('maxlength')) {
+    } else if (formControl.hasError('maxlength') && (pattern && pattern.requiredPattern === contactNoPattern)) {
+      returnValue.getErrorMsg = 'Must contain at the most ' + formControl.getError('maxlength').requiredLength + ' numbers';
+    }
+     else if (formControl.hasError('maxlength')) {
       returnValue.getErrorMsg = 'Must contain at the most ' + formControl.getError('maxlength').requiredLength + ' characters';
     } else if (formControl.hasError('doesMatchPassword')) {
       returnValue.getErrorMsg = 'Password mismatch';
@@ -99,7 +105,7 @@ export class ErrorHandlingService {
     } else if (formControl.hasError('Username') || formControl.hasError('Username')) {
       returnValue.getErrorMsg = 'Username requirements not matching';
     } else if (formControl.hasError('pattern')) {
-      const pattern = formControl.getError('pattern');
+     
       console.log(alphaSpaceDotDashAmpersand, pattern)
       if (pattern.requiredPattern === passwordPattern) {
         returnValue.getErrorMsg = 'Password requirements not matching';
@@ -136,7 +142,7 @@ export class ErrorHandlingService {
       } else if (pattern.requiredPattern === alphaPattern2) {
         returnValue.getErrorMsg = 'only letters are allowed';
       }else if(pattern.requiredPattern === alphabetsSpaceHypenOnly){
-        returnValue.getErrorMsg = 'Must starts & ends with Alphabets and Space and Hypen are allowed';
+        returnValue.getErrorMsg = 'Must starts & ends with Alphabets, Space and Hypen are allowed';
       }
     } else {
       returnValue.getErrorMsg = '';

@@ -177,7 +177,7 @@
                         <div class="col-md-4 listing-head-data" style="margin-left: -2% ;">{{ device.title }}                          
                         </div>
                         <div class="col-md-3 listing-timestamp">
-                          {{ device.createdOn| date: 'EEE MMM d, y '}}
+                          {{ device.createdOn| date : 'MMM d, y, h:mm:ss a'}}
                       </div>                       
                       <div class="col-md-3 viewBtn"><button *ngIf="device.link" class="btnClr" (click)='deviceCardClick(device)'>View Details</button></div>  
                     </div>

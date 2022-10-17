@@ -138,31 +138,31 @@ input:disabled,
   text-transform: uppercase;
 }
 
-.search-wrapper {
-  display: flex;
-  border: 1px solid #7B7B7B;
-  border-radius: 5px;
-  padding: 10px 12px;
-  align-items: center;
-  // width: 470px;
-  width: 55%;
-  height: 48px;
+// .search-wrapper {
+//   display: flex;
+//   border: 1px solid #7B7B7B;
+//   border-radius: 5px;
+//   padding: 10px 12px;
+//   align-items: center;
+//   // width: 470px;
+//   width: 55%;
+//   height: 48px;
 
-  .search-icon {
-    height: 16px;
-    width: 16px;
-    margin: 0px 4px 0px 0px;
-  }
+//   .search-icon {
+//     height: 16px;
+//     width: 16px;
+//     margin: 0px 4px 0px 0px;
+//   }
 
-  .search-input {
-    background: transparent;
-    outline: none;
-    border: none;
-    color: var(--text);
-    width: 100%;
-  }
+//   .search-input {
+//     background: transparent;
+//     outline: none;
+//     border: none;
+//     color: var(--text);
+//     width: 100%;
+//   }
 
-}
+// }
 
 table {
   width: 100%;
@@ -270,6 +270,7 @@ table {
   }
 
 }
+
 
 ::ng-deep .blue-btn {
   background: #2695DF;
@@ -586,7 +587,9 @@ h1.example-app-name {
   background: #1F2327 !important;
   background: rgba(41, 61, 74, 0.457425) !important;
 }
-
+::ng-deep #viewSelectDropdwn .menu-container{
+  height: 32px !important;
+}
 
 .devices-count {
   display: flex;
@@ -637,6 +640,16 @@ h1.example-app-name {
   overflow: hidden;
   z-index: 100000000;
   justify-content: space-between;
+}
+
+.forSearchBar{
+height: 39px;
+width: 394px;
+left: 30px;
+top: 0px;
+border-radius: 4px;
+padding: 15px 16px 16px 16px;
+justify-content: space-between;
 }
 
 ::ng-deep .cdk-overlay-connected-position-bounding-box {
@@ -710,6 +723,7 @@ h1.example-app-name {
 
 ::ng-deep #test1 .menu-container {
   min-width: auto;
+  height: 32px;
 }
 
 ::ng-deep #test1 .menu-option-wrapper {
