@@ -53,14 +53,14 @@
             <p class="f-18-FB card-heading">Devices Information</p>
             <p
               style="color: #BBBDC0; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0.86px; line-height: 22px;">
-              View all Devices <span>{{designatedTotal}}</span></p>
+               Device Count <span>{{designatedTotal}}</span></p>
           </div>
           <div style="flex: 2.5;">
             <div>
               <div
                 style="color: #BBBDC0; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                 Device Type</div>
-              <app-dropdown style="width: 180px;" [options]="deviceTypeOptions" [key]="'deviceType'"
+              <app-dropdown style="width: 180px;" [options]="deviceTypeOptions" [key]="'deviceType'" [label]="activeDeviceType.deviceTypeName + ' - ' + activeDeviceType.deviceType"
                 (afterSelected)="afterSelectingDeviceType($event)" [(showMenu)]="showMenu"
                 [value]="activeDeviceType.deviceType"></app-dropdown>
             </div>
@@ -124,17 +124,17 @@
 
         </div>
         <div>
-          <div class="row total-campaigns-graph-text" style="position: absolute; bottom: 0; padding-left: 4%;">
-            <div class="col-md-1 circle-total-campaigns ">
+          <div class="row total-campaigns-graph-text" style="position: absolute; bottom: 0; padding-left: 8%;">
+            <div class="col-md-1 circle-total-campaigns">
               <p class="circle" style="background-color:#6672FB ;"></p>
             </div>
-            <div class="col-md-3 ">
+            <div class="col-md-2">
               Software
             </div>
             <div class="col-md-1 circle-total-campaigns ">
               <p class="circle" style="background-color: #F7B500;"></p>
             </div>
-            <div class="col-md-3 ">
+            <div class="col-md-3">
               Configuration
             </div>
             <div class="col-md-1 circle-total-campaigns ">
@@ -159,7 +159,7 @@
         <div class="row-vc" style="padding: 0.5em;padding-top: 3em;">
           <div style="flex: 1;" class="button-container">
             <div class="row-sb vcenter">
-              <span class="mx-2"><img src="/assets/img/Device Management Logo.svg" alt=""></span>
+              <span class="mx-2"><img src="/assets/img/Device.svg" alt=""></span>
               <button [routerLink]='["/screens/device-mgmt/device-type"]' mat-raised-button
                 class="mx-2 dashbord-button"><span class="button-text">Device Type
                   Management</span></button>
@@ -179,7 +179,7 @@
 
           <div class=" p-0 button-container" style="flex: 1;">
             <div class="row-sb vcenter">
-              <span class="mx-2"><img src="/assets/img/icon/Software Management logo.svg" alt=""></span>
+              <span class="mx-2"><img src="/assets/img/Software.svg" alt=""></span>
               <button [routerLink]='["/screens/software-management/packages"]' mat-raised-button
                 class="mx-2 dashbord-button"><span class="button-text">Software Package
                   Management</span></button>
@@ -189,7 +189,7 @@
 
           <div class=" p-0 button-container" style="flex: 1;">
             <div class="row-sb vcenter">
-              <span class="mx-2"><img src="/assets/img/icon/Roles Management Icon.svg" alt=""></span>
+              <span class="mx-2"><img src="/assets/Role.svg" alt=""></span>
               <button [routerLink]='["/screens/role-mgmt/role-privileges"]' mat-raised-button
                 class="mx-2 dashbord-button"><span class="button-text">Manage Roles</span></button>
 
@@ -208,7 +208,7 @@
         <div class="row-vc" style="padding: 0.5em;padding-top: 3em;">
           <div style="flex: 1;" class="button-container">
             <div class="row-sb vcenter">
-              <span class="mx-2"><img src="/assets/img/icon/Software Management logo.svg" alt=""></span>
+              <span class="mx-2"><img src="/assets/img/Software.svg" alt=""></span>
               <button [routerLink]='["/screens/campaign-management/software-list"]' mat-raised-button class="mx-2 dashbord-button">
                 <span class=" button-text">New Software Campaign</span>
               </button>
@@ -217,7 +217,7 @@
 
           <div class=" p-0 button-container" style="padding: 0 1em; flex: 1;">
             <div class="row-sb vcenter">
-              <span class="mx-2"><img src="/assets/img/icon/Campaign management logo-1.svg" alt=""></span>
+              <span class="mx-2"><img src="/assets/img/Configuration.svg" alt=""></span>
               <button [routerLink]='["/screens/campaign-management/list"]' mat-raised-button class="mx-2 dashbord-button">
                 <span class="button-text">New Configuration Campaign</span>
               </button>
@@ -226,7 +226,7 @@
 
           <div class=" p-0 button-container " style="padding: 0 1em; flex: 1; ">
             <div class="row-sb vcenter">
-              <span class="mx-2"><img src="/assets/img/icon/User management Icon.svg" alt=""></span>
+              <span class="mx-2"><img src="/assets/img/User.svg" alt=""></span>
               <button [routerLink]='["/screens/user-mgmt/user-details"]' mat-raised-button class="mx-2 dashbord-button">
                 <span class="button-text">Manage Users</span>
               </button>
@@ -235,7 +235,7 @@
 
           <div class="p-0 button-container" style="padding: 0 1em; flex: 1; ">
             <div class="row-sb vcenter">
-              <span class="mx-2"><img src="/assets/img/Device Management Logo.svg" alt=""></span>
+              <span class="mx-2"><img src="/assets/img/Device.svg" alt=""></span>
               <button [routerLink]='["/screens/device-mgmt/view-device-monitoring"]' mat-raised-button
                 class="mx-2 dashbord-button">
                 <span class="button-text">Device Monitoring</span>
@@ -247,7 +247,7 @@
         <div class="row-vc" style="padding: 0.5em;padding-top: 3em;">
           <div style="flex: 1" class="button-container">
             <div class="row-sb vcenter">
-              <span class="mx-2"><img src="/assets/img/Device Management Logo.svg" alt=""></span>
+              <span class="mx-2"><img src="/assets/img/Device.svg" alt=""></span>
               <button [routerLink]='["/screens/device-mgmt/view-device-group"]' mat-raised-button
                 class="mx-2 dashbord-button">
                 <span class="button-text">Manage Device Groups</span>
@@ -257,7 +257,7 @@
 
           <div class="p-0 button-container" style="padding: 0 1em; flex: 1; ">
             <div class="row-sb vcenter">
-              <span class="mx-2"><img src="/assets/img/icon/Campaign management logo-1.svg" alt=""></span>
+              <span class="mx-2"><img src="/assets/img/Configuration.svg" alt=""></span>
               <button [routerLink]='["/screens/campaign-management/config-table-view"]' mat-raised-button
                 class="mx-2 dashbord-button">
                 <span class="button-text">Config Tables Management</span>

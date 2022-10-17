@@ -1,7 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { CommandExecutionResourceService, CommandResourceService } from 'api-lib';
-import { IntercomService } from 'common-lib';
+import { IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 
 @Component({
   selector: 'lib-select-command-popup',
@@ -21,7 +21,8 @@ export class SelectCommandPopupComponent implements OnInit {
     private commandExecutionService: CommandExecutionResourceService,
     private intercom: IntercomService,
     public dialogRef: MatDialogRef<SelectCommandPopupComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    private dialog: MatDialog,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) { }
 
   ngOnInit(): void {
@@ -48,8 +49,23 @@ export class SelectCommandPopupComponent implements OnInit {
     let deviceId = 0;
     // device ID and command ID to be passed
     console.log('Executing commands with payload', param, this.commandParams);
+    const dialogRef1 = this.dialog.open(PopupComponent, {
+      data: {
+        title: "Command Execution",
+        description: 'Sending command to device...',
+        progressTitle: '',
+        showLoading: true,
+      }
+    });
+    dialogRef1.disableClose = true;
     this.commandExecutionService.executeCommandUsingPOST(this.commandDetails.id, param, selectedDevice.deviceId).subscribe(resp => {
       console.log('Command Executed successfully', resp);
+      dialogRef1.close()
+      this.intercom.showToaster('Command sent successfully', `The device has accepted the command for ${selectedDevice.serialNo} `, TOASTER_TYPES.SUCCESS);
+    },
+    error =>{
+      dialogRef1.close()
+      this.intercom.showToaster('Failed to send command', `The device has failed to send the command for ${selectedDevice.serialNo} `, TOASTER_TYPES.ERROR);
     });
     this.dialogRef.close(this.command);
   }

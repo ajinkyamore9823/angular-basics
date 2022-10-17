@@ -98,7 +98,7 @@ export class DeviceMonitoringMapComponent implements OnInit {
           position: 'top-right',
           style: 'light',
           // buttons: ['draw-circle']
-          buttons: ['draw-circle', 'edit-geometry']
+          buttons: ['draw-circle', 'edit-geometry','erase-geometry']
         })
       });
       console.log('draw2222----', this.drawingManager);
@@ -106,6 +106,11 @@ export class DeviceMonitoringMapComponent implements OnInit {
       this.getDevicessByGeofence();
       this.map.events.add('drawingmodechanged', this.drawingManager, (e: any) => {
         if(e === "draw-circle"){
+          this.drawingManager.getSource().clear();
+        }
+      });
+      this.map.events.add('drawingerased', this.drawingManager, (e: any) => {
+        if(e === "erase-geometry"){
           this.drawingManager.getSource().clear();
         }
       });
@@ -404,10 +409,10 @@ export class DeviceMonitoringMapComponent implements OnInit {
         queryArr.push(this.locationQueryGen(this.filterCriteriaForDevices[property]))
       }
     }
-
+   
     if (queryArr.length) {
       filter = {
-        "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomer.customerId}},${queryArr}]}`
+        "filterCriteria": `{\"$and\":[{\"td.customer_id\":${this.selectedCustomer.customerId}},${queryArr}]}`
       }
       console.log("query array", filter);
       this.deviceController.getDeviceDetailsBySearchUsingPOST(filter, 0, 2000).subscribe((x: any) => {

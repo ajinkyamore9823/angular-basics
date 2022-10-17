@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
@@ -19,6 +19,9 @@ const moment = moment_;
 export class UploadTablePackagesComponent implements OnInit {
 
 
+  @ViewChild('shlib') child: any;
+  @ViewChild('forBtnValue') forBtnValue : any;
+
   constructor(
     private intercom: IntercomService,
     private deviceTypeController: DeviceTypeControllerService,
@@ -33,7 +36,7 @@ export class UploadTablePackagesComponent implements OnInit {
   ) { }
 
   formData: any;
-
+  isDisabled: boolean = true;
   uploadInfo = {
     contentType: "CONFIG",
     target: "DEVICE",
@@ -66,6 +69,7 @@ export class UploadTablePackagesComponent implements OnInit {
     tab: ['New Configuration Package'],
     onCreateClicked: this.startUploadFlow.bind(this),
     onCancleClicked: this.goBack.bind(this),
+    isDisabled : this.isDisabled
   };
 
   componentSelected = 'software-component';
@@ -91,6 +95,9 @@ export class UploadTablePackagesComponent implements OnInit {
   fileName;
   deviceType: string;
 
+  @ViewChild('shlib') child: any;
+  @ViewChild('forBtnValue') forBtnValue : any;
+
 
   afterTabSelected() { }
 
@@ -106,7 +113,7 @@ export class UploadTablePackagesComponent implements OnInit {
     console.log('datasource', this.dataSource);
     this.data = [];
     this.intercom.setSelectedModule('campaign-mgmt');
-
+    this.child.showC = false;
   }
   goBack() {
     this.router.navigateByUrl('/screens/campaign-management/config-table-view');
@@ -371,6 +378,12 @@ let desc = "It was not possible to upload this file at moment please try again l
   }
 
   startUploadFlow() {
+    if(this.contentOptions.createBtn == 'Next'){
+      this.contentOptions.createBtn = 'Upload'
+      this.child.showC = false;
+      this.child.callShLib();   
+      return;
+    }
     this.uploadInfo.customerId = this.intercom.model && this.intercom.model['selectedCustomer'] && this.intercom.model['selectedCustomer'].customerId
     console.log(this.uploadInfo.title, this.uploadInfo.description, this.uploadInfo.activationDate, this.uploadInfo.deviceType);
     if (!this.uploadInfo.title) {
@@ -437,6 +450,12 @@ let desc = "It was not possible to upload this file at moment please try again l
     });
   }
 
+  checkContentValueAfter(event){
+    this.contentOptions.createBtn = event.createBtn;
+    this.contentOptions.isDisabled = event.isDisabled ;
+    //console.log('event from-',isDisabled);
+  }
+
   onFileDropped(event){
     console.log("on file drop",event);
       const fileList = event;
@@ -496,4 +515,5 @@ let desc = "It was not possible to upload this file at moment please try again l
 
         }
   }
+  
 }

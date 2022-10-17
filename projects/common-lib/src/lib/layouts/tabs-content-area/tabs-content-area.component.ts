@@ -6,7 +6,7 @@ import { IntercomService } from '../../services/intercom.service';
   templateUrl: './tabs-content-area.component.html',
   styleUrls: ['./tabs-content-area.component.css']
 })
-export class TabsContentAreaComponent implements OnInit {
+export class TabsContentAreaComponent implements OnInit {  
   @Input() mainContentOptions = {
     createBtn: 'Create New',
     cancleBtn: 'Cancel',
@@ -37,5 +37,7 @@ export class TabsContentAreaComponent implements OnInit {
   onCreateClicked() {
     this.mainContentOptions.onCreateClicked();
   }
-
+  onRefreshBtn(){
+    this.mainContentOptions.onRefreshBtn();
+  }
 }

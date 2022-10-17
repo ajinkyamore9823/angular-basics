@@ -28,3 +28,13 @@
 ::ng-deep .list-wrapper{
   height: 100vh !important;
 }
+
+::ng-deep #testTabStyle .tab{
+  width: 264px !important;
+}  
+::ng-deep #testTabStyle .tabs-container{
+  height: 50px !important;
+}  
+::ng-deep #btnMrgnStyle .commonStyle{
+  margin-right: 4px !important;
+}  

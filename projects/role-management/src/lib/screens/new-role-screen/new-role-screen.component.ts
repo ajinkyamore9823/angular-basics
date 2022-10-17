@@ -17,7 +17,7 @@ export class NewRoleScreenComponent implements OnInit {
   public tab = null;
   public newRoleForm: FormGroup;
   public newRoleError = false;
-
+  public roleExistsError = false;
   roles: RoleDTO[] | any;
   missedFields = [];
   public privilegesOptions: any = {};
@@ -59,7 +59,7 @@ export class NewRoleScreenComponent implements OnInit {
 
   getVal(key) {
     const v = this.newRoleForm.get(key).value || '';
-    console.log(key, v);
+    console.log('key from role',key, v);
     if (v.length === 0) { this.missedFields.push(key); }
     return v;
   }
@@ -69,8 +69,8 @@ export class NewRoleScreenComponent implements OnInit {
 
   createRole() {
     if (!this.validate()) {
-      console.log(this.newRoleForm.hasError);
-      this.intercom.showToaster('Please fill missing details', `Please fill information for ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
+      console.log('this.newRoleForm.hasError',this.newRoleForm.hasError);
+      this.intercom.showToaster('Please fill missing details', `Please fill information for Role Name `, TOASTER_TYPES.ERROR);
       return;
     }
 
@@ -111,8 +111,13 @@ if(err.status === 403){
   title = "Access Denied"
   desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
 }
+ else if(err.status === 409){
+  title = "Role Name Already Exists"
+  desc = "Current Role Name Already Exists"
+}
       this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
           this.newRoleError = true;
+          this.roleExistsError = true;
         }
       );
     }

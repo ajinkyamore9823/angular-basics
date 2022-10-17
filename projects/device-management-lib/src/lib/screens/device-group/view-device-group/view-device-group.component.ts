@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
-import { Page, PaginationComponent } from 'common-lib';
+import { Page, PaginationComponent, TOASTER_TYPES } from 'common-lib';
 import { IMapEvent, SearchService, WeatherService } from 'ng-azure-maps';
 import { CommandExecutionResourceService, DeviceGroupControllerService, DeviceGroupResponseDTO, DeviceTypeControllerService, CommandResourceService} from 'api-lib';
 import { SelectionModel } from '@angular/cdk/collections';
@@ -36,7 +36,7 @@ export class ViewDeviceGroupComponent implements OnInit {
     Object.assign(this, {
       ...this.single
     });
-    this.view = [200, 200];
+    this.view = [120, 120];
     this.activeSlide = this.tabs[0];
 
   }
@@ -45,19 +45,17 @@ export class ViewDeviceGroupComponent implements OnInit {
 
   listOptions = {
     sortKeys: ['groupName', 'deviceCount'],
-    sortLabels: ['Device Group Name', 'Device Count'],
+    sortLabels: ['Device Group Name','Device Count'],
     list: [{}],
     onSelectItem: this.onSelectItem.bind(this),
     paginationEnabled: true
   };
 
   mainContentOptions = {
-    createBtn: 'New Group',
-    cancleBtn: 'Edit Group',
     tabs: ['Group Details', 'Group Commands'],
     onCreateClicked: this.onCreateClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
-    afterTabSelected: this.afterTabSelected.bind(this),
+    afterTabSelected: this.afterTabSelected.bind(this)
   };
 
   private deviceTypeListData: Array<DeviceGroupResponseDTO> | any;
@@ -160,7 +158,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   ];
 
   device: any;
-  displayedColumns: string[] = ['command', 'description', 'action'];
+  displayedColumns: string[] = ['command', 'description', 'action','#'];
   dataSource = new MatTableDataSource<any>([]);
   filteredContents: any = [];
 
@@ -168,6 +166,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   selection = new SelectionModel<any>(true, []);
 
   allComplete = false;
+  isEdit = true;
 
   onSelectItem(deviceGroup) {
     this.selectedDeviceGroup = deviceGroup;
@@ -181,13 +180,15 @@ export class ViewDeviceGroupComponent implements OnInit {
   }
 
   onEditClicked() {
-    this.router.navigateByUrl('/screens/device-mgmt/edit-device-group');
+    if(this.isEdit){
+      this.router.navigateByUrl('/screens/device-mgmt/edit-device-group');
+    }
   }
 
   redirectToMonitor(item: any) {
     console.log('Deivce: ', item);
     this.intercom.setPersist('selectedDevice',item);
-    this.router.navigateByUrl(`/screens/device-mgmt/view-device-monitoring?deviceId=${item.deviceId}`);
+    this.router.navigateByUrl(`/screens/device-mgmt/view-device-monitoring?deviceId=${item.deviceId}`); 
   }
 
   afterTabSelected(tab: string) {
@@ -245,6 +246,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   updateDeviceGroupListing(customerId: number){
     let dgSearchCriteria = "{\"customer_id\":"+customerId+"}";
     this.deviceGroupControllerService.getDevicesWithFilterUsingPOST({filterCriteria:dgSearchCriteria} as any,0, 1000).subscribe((resp) => {
+      this.isEdit = resp.content && resp.content.length > 0 ? true : false
       this.listOptions = { ...this.listOptions, list: resp.content };
       resp.content.sort((a,b) => a.groupName.localeCompare(b.groupName));
       this.deviceGroupList = [...resp.content];
@@ -283,6 +285,7 @@ export class ViewDeviceGroupComponent implements OnInit {
     this.clearData();
     this.deviceGroupControllerService.getDeviceGroupByIdUsingGET(deviceGroup.deviceGroupId).subscribe((resp: any) => {
       this.selectedDeviceGroup = resp;
+      this.intercom.publish('selectedDeviceGroup', this.selectedDeviceGroup);
       const chartData: any = [];
       if (this.selectedDeviceGroup.countByConnectionState != null) {
         if (this.selectedDeviceGroup.countByConnectionState[0].connectionState != undefined && this.selectedDeviceGroup.countByConnectionState[0].connectionState !== "Connected") {
@@ -427,16 +430,23 @@ export class ViewDeviceGroupComponent implements OnInit {
       this.map.imageSprite.add('orange-vehicle-icon', 'assets/img/icon/faultyvehicle.svg');
       this.map.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/disconnectedvehicle.svg');
 
-      // Construct a zoom control and add it to the map.
-      this.map.controls.add(new Atlas.control.ZoomControl(), {
-        position: Atlas.ControlPosition.BottomLeft
-      });
 
-      this.map.controls.add(new FullscreenControl({
-        style: 'auto'
-      }), {
-        position: Atlas.ControlPosition.BottomLeft
-      });
+      
+      setTimeout(() => {
+        let vaControls = this.map.controls.getControls();
+        this.map.controls.remove(vaControls);
+        setTimeout(() =>{
+          this.map.controls.add(new Atlas.control.ZoomControl(), {
+              position: Atlas.ControlPosition.BottomLeft
+            });
+            this.map.controls.add(new FullscreenControl({
+              style: 'auto'
+            }), {
+              position: Atlas.ControlPosition.BottomLeft
+            });
+        },50)
+      }, 50);
+      
 
       // Create an instance of the drawing manager and set drawing mode.
       // this.drawingManager = new AtlasDrawingTools.drawing.DrawingManager(this.map, {
@@ -778,7 +788,8 @@ export class ViewDeviceGroupComponent implements OnInit {
   executeCommand(element: any) {
     console.log('execute command', element, this.selectedDeviceGroup.deviceTypeId);
     this.deviceTypeController.getHardwareComponentsForDeviceTypeUsingGET(this.selectedDeviceGroup.deviceTypeId).subscribe(data => {
-      const dialogRef = this.dialog.open(ExecuteCommandPopupComponent, {
+      if (this.dialog.openDialogs.length==0){
+      const dialogRef = this.dialog.open(ExecuteCommandPopupComponent, {   
         data: {
           options: data,
           title: 'Send command to the selected Device Group',
@@ -807,15 +818,29 @@ export class ViewDeviceGroupComponent implements OnInit {
             })
           };
           console.log("SSS: ", params, this.selectedDeviceGroup, params);
+          const dialogRef1 = this.dialog.open(PopupComponent, {
+            data: {
+              title: "Command Execution",
+              description: 'Sending command to devices...',
+              progressTitle: '',
+              showLoading: true,
+            }
+          });
+          dialogRef1.disableClose = true;
           this.commandExceService.executeCommandOnDevicesUsingPOST(params as any,d.id).subscribe(data =>{
-            console.log(data);
+            dialogRef1.close();
+            this.intercom.showToaster('Command sent successfully', `Command sent to all the devices of device group ${this.selectedDeviceGroup.groupName} `, TOASTER_TYPES.SUCCESS);
+          },
+          error =>{
+            dialogRef1.close();
+            this.intercom.showToaster('Failed to send command', `Failed to send command to all the devices of device group ${this.selectedDeviceGroup.groupName} `, TOASTER_TYPES.ERROR);
           });
           // this.commandExceService.executeCommandUsingPOST(params).subscribe(a => {
           //   console.log(a);
           // });
         }
       });
-    });
+    }});
   }
 
   afterPageSelected(page: any) {
@@ -1050,5 +1075,28 @@ let filteredData: any;
 
 }
 
+
+getStyle(one) {
+  if (one && one.operationalStatus && one.faultStatus) {
+    if (one.operationalStatus.toLowerCase() === 'not in operation' && (one.faultStatus.toLowerCase() === 'none')) {
+      return 'solid 5px #FFD600';
+    }
+    if (one.operationalStatus.toLowerCase() === 'in operation' && (one.faultStatus.toLowerCase() === 'none')) {
+      return 'solid 5px #00B918';
+    }
+    // tslint:disable-next-line: max-line-length
+    if ((one.operationalStatus.toLowerCase() === 'in operation' || one.operationalStatus.toLowerCase() === 'not in operation') && (one.faultStatus.toLowerCase() === 'degraded')) {
+      return 'solid 5px orange';
+    }
+    // tslint:disable-next-line: max-line-length
+    if ((one.operationalStatus.toLowerCase() === 'in operation' || one.operationalStatus.toLowerCase() === 'not in operation') && (one.faultStatus.toLowerCase() === 'out of service')) {
+      return 'solid 5px #DF1E16';
+    }
+  }
+}
+
+getConenctionColor(one) {
+  return one.connectionState === 'Connected' ? 'connected-card' : 'offline-card';
+}
 
 }

@@ -6,7 +6,7 @@
     ...
   </div>
   <div class="page-item" *ngFor="let page of renderVisiblePages(); let i = index" (click)="onClick(page)"
-    [ngClass]="{'active': page === currentPage}">
+    [ngClass]="{'active': page == currentPage}">
     {{ page }}
   </div>
   <div class="page-item" *ngIf="renderVisiblePages()[renderVisiblePages().length - 1] !== pageCount">

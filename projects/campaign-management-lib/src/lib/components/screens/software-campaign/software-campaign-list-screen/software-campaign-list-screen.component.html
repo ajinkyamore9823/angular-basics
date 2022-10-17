@@ -1,6 +1,6 @@
 <base-layout pageTitle="Software Campaign Management" [breadcrumb]="breadcrumb">
     <div class="container-fluid py-4 px-4">
-        <tabs-content-area [mainContentOptions]="mainContentOptions">
+        <tabs-content-area [mainContentOptions]="mainContentOptions" id="setMrgnRgt">
             <div *ngIf="activeSlide == 'Packages'">
                 <div class="">
                     <div style="position: relative;">
@@ -26,7 +26,7 @@
                                             <!-- <mat-icon style="color: #7B7B7B;">chevron_left</mat-icon> -->
                                         </div>
                                     </div>
-                                    <div class="px-3">
+                                    <div class="px-3" *ngIf="PAGES > 1">
                                         <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE"
                                             (afterPageSelected)="afterPageSelected($event)">
                                         </pagination>
@@ -63,7 +63,7 @@
                                             <!-- <mat-icon style="color: #7B7B7B;">chevron_left</mat-icon> -->
                                         </div>
                                     </div>
-                                    <div class="px-3">
+                                    <div class="px-3" *ngIf="PAGES > 1">
                                         <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE"
                                             (afterPageSelected)="afterPageSelected($event)">
                                         </pagination>

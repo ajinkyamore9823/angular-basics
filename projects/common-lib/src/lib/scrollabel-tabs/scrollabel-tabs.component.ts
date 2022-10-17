@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
 import { Observable, Subscription } from 'rxjs';
 //import { IntercomService } from 'common-lib';
+import {Subject} from 'rxjs';
 
 @Component({
   selector: 'app-scrollabel-tabs',
@@ -19,8 +20,11 @@ export class ScrollabelTabsComponent implements OnInit,OnDestroy {
   @Output() emitSelectedTab = new EventEmitter();
   @Input() activeTabIndex = 0;
   private eventsSubscription: Subscription;
-
-@Input() events: Observable<number>;
+  @Output() tabValue: EventEmitter<any> = new EventEmitter();
+  @Output() tabsftCampValue: EventEmitter<any> = new EventEmitter();
+  @Output() tabSaveValue: EventEmitter<any> = new EventEmitter();
+  @Input() events: Observable<number>;
+  @Input() contentOptions : any = {}; 
   constructor() { } 
 
   ngOnInit() {
@@ -35,6 +39,9 @@ export class ScrollabelTabsComponent implements OnInit,OnDestroy {
       );
     }    
     this.abc = `translateX(0px)`;
+    this.changeTab();
+    this.changeSftCampBtn();
+    this.changeSaveTab();
   }
 
   selectTab(index) {
@@ -44,7 +51,10 @@ export class ScrollabelTabsComponent implements OnInit,OnDestroy {
     if (this.scrollable && index < this.tabs.length - 1 ){
       this.scrollTab(index - this.leftTabIdx - 1);
     }
+    // this.changingValue.next(true);
   }
+
+  
 
   scrollTab(x) {
     if ((this.atStart && x < 0) || (this.atEnd && x > 0)) {
@@ -57,6 +67,54 @@ export class ScrollabelTabsComponent implements OnInit,OnDestroy {
     }
 
   }
+
+   changeTab(){
+    console.log('tabs from scroll',this.selectedIndex);
+    if(this.selectedIndex == 0){
+      this.contentOptions.createBtn = 'Next'
+      this.contentOptions.isDisabled = false;
+      this.tabValue.emit({createBtn : this.contentOptions.createBtn, isDisabled: this.contentOptions.isDisabled});
+     
+    }
+    else if(this.selectedIndex == 1){
+      this.contentOptions.createBtn = 'Create New Group'
+      this.contentOptions.isDisabled = true;
+      this.tabValue.emit({createBtn : this.contentOptions.createBtn, isDisabled: this.contentOptions.isDisabled});
+      
+    }
+  }
+  
+  changeSaveTab(){
+    console.log('tabs from scroll',this.selectedIndex);
+    if(this.selectedIndex == 0){
+      this.contentOptions.createBtn = 'Next'
+      this.contentOptions.isDisabled = false;
+      this.tabSaveValue.emit({createBtn : this.contentOptions.createBtn, isDisabled: this.contentOptions.isDisabled});
+     
+    }
+    else if(this.selectedIndex == 1){
+      this.contentOptions.createBtn = 'Save'
+      this.contentOptions.isDisabled = true;
+      this.tabSaveValue.emit({createBtn : this.contentOptions.createBtn, isDisabled: this.contentOptions.isDisabled});
+      
+    }
+  }
+  changeSftCampBtn(){
+    console.log('tabs from scroll',this.selectedIndex);
+    if(this.selectedIndex == 0){
+      this.contentOptions.createBtn = 'Next'
+      this.contentOptions.isDisabled = false;
+      this.tabsftCampValue.emit({createBtn : this.contentOptions.createBtn, isDisabled: this.contentOptions.isDisabled});
+     
+    }
+    else if(this.selectedIndex == 1){
+      this.contentOptions.createBtn = 'Create Campaign'
+      this.contentOptions.isDisabled = true;
+      this.tabsftCampValue.emit({createBtn : this.contentOptions.createBtn, isDisabled: this.contentOptions.isDisabled});
+      
+    }
+  }
+  
 
 ngOnDestroy(): void {
   if(this.eventsSubscription !== undefined){

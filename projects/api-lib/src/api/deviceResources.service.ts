@@ -20,6 +20,7 @@ import { Observable }                                        from 'rxjs';
 
 import { DownloadDataDTO } from '../model/downloadDataDTO';
 import { EventsDto } from '../model/eventsDto';
+import { GetDeviceWithFilterDTO } from '../model/getDeviceWithFilterDTO';
 import { MessageDTO } from '../model/messageDTO';
 import { MessageDataReqDTO } from '../model/messageDataReqDTO';
 
@@ -30,7 +31,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class DeviceResourcesService {
 
-    protected basePath = 'https://52.172.229.43:8080/services/writebackcommands-v1';
+    protected basePath = 'https://dms-test-api.z01.azurefd.net/services/writebackcommands-v1';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -42,7 +43,7 @@ export class DeviceResourcesService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://dms-dev-api.azurefd.net/services/writebackcommands-v1';
+        this.basePath = 'https://dms-test-api.z01.azurefd.net/services/writebackcommands-v1';
     }
 
     /**
@@ -183,7 +184,7 @@ export class DeviceResourcesService {
     /**
      * getWithFilterCriteria
      * 
-     * @param date date
+     * @param getDeviceWithFilterDTO getDeviceWithFilterDTO
      * @param serialNumber serial-number
      * @param type type
      * @param page Page number of the requested page
@@ -192,21 +193,21 @@ export class DeviceResourcesService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getWithFilterCriteriaUsingGET(date: string, serialNumber: string, type: string, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<Array<MessageDTO>>;
-    public getWithFilterCriteriaUsingGET(date: string, serialNumber: string, type: string, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<MessageDTO>>>;
-    public getWithFilterCriteriaUsingGET(date: string, serialNumber: string, type: string, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<MessageDTO>>>;
-    public getWithFilterCriteriaUsingGET(date: string, serialNumber: string, type: string, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getWithFilterCriteriaUsingPOST2(getDeviceWithFilterDTO: GetDeviceWithFilterDTO, serialNumber: string, type: string, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<Array<MessageDTO>>;
+    public getWithFilterCriteriaUsingPOST2(getDeviceWithFilterDTO: GetDeviceWithFilterDTO, serialNumber: string, type: string, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<MessageDTO>>>;
+    public getWithFilterCriteriaUsingPOST2(getDeviceWithFilterDTO: GetDeviceWithFilterDTO, serialNumber: string, type: string, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<MessageDTO>>>;
+    public getWithFilterCriteriaUsingPOST2(getDeviceWithFilterDTO: GetDeviceWithFilterDTO, serialNumber: string, type: string, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
-        if (date === null || date === undefined) {
-            throw new Error('Required parameter date was null or undefined when calling getWithFilterCriteriaUsingGET.');
+        if (getDeviceWithFilterDTO === null || getDeviceWithFilterDTO === undefined) {
+            throw new Error('Required parameter getDeviceWithFilterDTO was null or undefined when calling getWithFilterCriteriaUsingPOST2.');
         }
 
         if (serialNumber === null || serialNumber === undefined) {
-            throw new Error('Required parameter serialNumber was null or undefined when calling getWithFilterCriteriaUsingGET.');
+            throw new Error('Required parameter serialNumber was null or undefined when calling getWithFilterCriteriaUsingPOST2.');
         }
 
         if (type === null || type === undefined) {
-            throw new Error('Required parameter type was null or undefined when calling getWithFilterCriteriaUsingGET.');
+            throw new Error('Required parameter type was null or undefined when calling getWithFilterCriteriaUsingPOST2.');
         }
 
 
@@ -238,9 +239,15 @@ export class DeviceResourcesService {
 
         // to determine the Content-Type header
         const consumes: string[] = [
+            'application/json'
         ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
 
-        return this.httpClient.get<Array<MessageDTO>>(`${this.basePath}/api/device/${encodeURIComponent(String(serialNumber))}/messages/${encodeURIComponent(String(type))}/${encodeURIComponent(String(date))}`,
+        return this.httpClient.post<Array<MessageDTO>>(`${this.basePath}/api/device/${encodeURIComponent(String(serialNumber))}/messages/${encodeURIComponent(String(type))}`,
+            getDeviceWithFilterDTO,
             {
                 params: queryParameters,
                 withCredentials: this.configuration.withCredentials,

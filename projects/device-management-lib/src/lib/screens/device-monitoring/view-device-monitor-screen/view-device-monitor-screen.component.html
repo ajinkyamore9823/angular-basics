@@ -1,9 +1,9 @@
 <listing-content-area [forDeviceMonitoring]="true" (mapClicked)="mapClickedEvent($event)"
   (filterClicked)="filterClickedEvent($event)" (updatedDevices)="updatedDevicesEvent($event)"
   [listOptions]="listOptions" pageTitle="Device Monitoring"
-  [breadcrumb]="createBreadcrumb(Breadcrumb, activeStatusSlide)">
+  [breadcrumb]="createBreadcrumb(Breadcrumb, activeStatusSlide)" [sortOptionChanged]="sortOptionChanged" (viewDevicesClicked)="viewDevicesSelected($event)">
   <tabs-content-area *ngIf="showFilter" [mainContentOptions]="mainContentOptionsForFilter">
-    <lib-device-monitoring-filter [devices]="devices"></lib-device-monitoring-filter>
+    <lib-device-monitoring-filter [devices]="devices" (afterSortClicked)="afterSortClickedFun($event)" [selectedViewDevicesOption]="selectedViewDevicesOption"></lib-device-monitoring-filter>
 
   </tabs-content-area>
   <tabs-content-area *ngIf="showMap" [mainContentOptions]="mainContentOptionsForMap">
@@ -11,75 +11,61 @@
     </lib-device-monitoring-map>
   </tabs-content-area>
 
+  <div class="py-3" style="padding: right 50px;overflow-x: hidden;" *ngIf="listOptions['list'].length > 1">
+  <div class="upper-container" style="width:100% ; background: rgba(41, 61, 74, 0.457425);" *ngIf="!showMap && !showFilter">
+    <div class="frame" style="border-right: 1px solid #636465; ">
+      <img class="" src="assets\img\icon\image 7.svg" alt="">
+    </div>
+    <div class="field-container">
+      <div class="content-1 col-md-12" style="border-bottom: 1px solid #636465; width: -webkit-fill-available;">
+          <div class="device-name col-md-3"  >
+        <h5 class="mb-1 content-heading">Device Name:</h5>
+            <h3 >{{selectedDeviceDetails?.serialNo}}</h3>
+          </div>
+        
+          <div class="logical-id col-md-3" style="border-left: 1px solid #636465; " >
+            <h5 class="mb-1 content-heading">Logical-Id:</h5>
+            <h3 >{{selectedDeviceDetails?.logicalDeviceId}}</h3>
+      </div>
+          <div class="serial-number col-md-3" >
+            <h5 class="mb-1 content-heading">Serial Number:</h5>
+            <h3 style="width:225px ;" >{{selectedDeviceDetails?.serialNo}}</h3>
+          </div>
+          <div class="device-type col-md-3"  >
+            <h5 class="mb-1 content-heading">Device Type:</h5>
+            <h3 >Bus Validator </h3>
+        </div>
+        </div>
+      <div class="content-1 col-md-12" style="width: -webkit-fill-available"  >         
+          <div class="device-type col-md-4"  >
+            <h5 class="mb-1 content-heading">Device Status:</h5>
+            <h3 >Active </h3>
+      </div>
+          <div class="device-type col-md-4"  >
+            <h5 class="mb-1 content-heading">Fault Status:</h5>
+            <h3 >{{selectedDeviceDetails?.faultStatus}} </h3>
+          </div>
+          <div class="device-type col-md-4" >
+            <h5 class="mb-1 content-heading" style="width:225px ;"  >Operational Status:</h5>
+            <h3 >{{selectedDeviceDetails?.operationalStatus}}</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
   <tabs-content-area *ngIf="!showMap && !showFilter" [mainContentOptions]="mainContentOptions">
 
-    <div class="py-3">
+    <div class="py-3" style="padding: right 50px;">
 
       <!-- Upper Container -->
       <div>
 
-        <div class="" style="display: flex; background-color: rgba(41,61,74,0.46);
-          border-radius: 8px; margin: 1em 0; flex-direction: column; padding: 0;">
-          <div class="row" style="border-bottom: 1px solid #7B7B7B;margin: 0;">
-            <div class="col-6 p-5" style="border-right: 1px solid #7B7B7B;">
-              <h5 class="mb-1 content-heading">Device Name:</h5>
-              <h1 class="mb-0 f-16-FB content-heading-data">{{selectedDeviceDetails?.title}}</h1>
-            </div>
-            <div class="col-3 p-5" style="border-right: 1px solid #7B7B7B;">
-              <div class="row-vc">
-                <div style="margin-right: 10px;"><img src="assets/img/device_monitoring_gear.svg" alt="Corg Icon"></div>
-                <div>
-                  <h5 class="mb-1" style="font-size: 14px; font-family: Roboto; color: #BBBDC0;">Device Status:</h5>
-                  <h3 class="mb-0 other-heading-data">{{selectedDeviceDetails?.operationalStatus}}</h3>
-                </div>
-              </div>
-            </div>
-            <div class="col-3 p-5">
-              <div class="row-vc">
-                <div style="margin-right: 10px;"><img src="assets/img/device_monitoring_gear.svg" alt="Corg Icon"></div>
-                <div>
-                  <h5 class="mb-1 other-heading">Fault Status:</h5>
-                  <h3 class="mb-0 other-heading-data">{{selectedDeviceDetails?.faultStatus}}</h3>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="row" style="margin: 0;">
-            <div class="col-6 p-5" style="border-right: 1px solid #7B7B7B;">
-              <div class="row-vc">
-                <div style="margin-right: 10px;"><img src="assets/img/device_serialNo.svg" alt="Corg Icon"></div>
-                <div>
-                  <h5 class="mb-1 other-heading">Serial Number:</h5>
-                  <h3 class="mb-0 other-heading-data">{{selectedDeviceDetails?.serialNo}}</h3>
-                </div>
-              </div>
-            </div>
-            <div class="col-3 p-5" style="border-right: 1px solid #7B7B7B;">
-              <div class="row-vc">
-                <div style="margin-right: 10px;"><img src="assets/img/device_LogicalID.svg" alt="Corg Icon"></div>
-                <div style="flex-wrap: wrap; width: 100%;">
-                  <h5 class="mb-1 other-heading">Logical ID:</h5>
-                  <h3 class="mb-0 other-heading-data" style="word-wrap: normal;text-overflow: ellipsis;
-                  white-space: nowrap;
-                  overflow: hidden !important;" [title]="selectedDeviceDetails?.logicalDeviceId">
-                    {{selectedDeviceDetails?.logicalDeviceId}}</h3>
-                </div>
-              </div>
-            </div>
-            <div class="col-3 p-5">
-              <div class="row-vc">
-                <div style="margin-right: 10px;"><img src="assets/img/device_monitoring_gear.svg" alt="Corg Icon"></div>
-                <div>
-                  <h5 class="mb-1 other-heading">Operational Status:</h5>
-                  <h3 class="mb-0 other-heading-data">{{selectedDeviceDetails?.operationalStatus}}</h3>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <tabs *ngIf="listOptions['list'].length > 1" [tabs]='mainContentOptions.tabs' (afterTabSelected)="afterTabSelected($event)">
+        </tabs> 
+        
 
         <!-- Status -->
-        <ng-container *ngIf="activeSlide == 'Status'">
+        <ng-container *ngIf="activeSlide == 'Status' && listOptions['list'].length > 1">
 
           <!-- TABS -->
           <div *ngIf="commandSelected"
@@ -123,10 +109,13 @@
                   [tabs]="softwareTabs" [updateItems]="updateSoftwareItems" (rowClicked)="updateRowClicked($event)"
                   [displayedColumns]="softwareColumns"></lib-nested-tab-table>
               </ng-container>
-              <ng-container *ngIf="activeStatusSlide == 'Configuration Table Update History'">
+              <ng-container *ngIf="activeStatusSlide == 'Configuration Files Update History'">
                 <lib-nested-tab-table [activeTab]="activeSoftwareTab" [dataSource]="dataSoftwareSource"
                   [tabs]="softwareTabs" [updateItems]="updateSoftwareItems" (rowClicked)="updateRowClicked($event)"
                   [displayedColumns]="softwareColumns"></lib-nested-tab-table>
+              </ng-container>
+              <ng-container *ngIf="activeStatusSlide == 'Active Fault Codes'">
+                <lib-device-active-faults-hist #devActFaults></lib-device-active-faults-hist>
               </ng-container>
             </div>
             <div class="row-sb p-3 vcenter" style="border-top: 1px solid #636465;">
@@ -135,7 +124,7 @@
                   <mat-icon style="color: #7B7B7B;">chevron_left</mat-icon>
                 </div>
               </div>
-              <div class="px-3">
+              <div class="px-3" *ngIf="PAGES > 1">
                 <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE"
                   (afterPageSelected)="afterPageSelected($event)">
                 </pagination>
@@ -165,36 +154,8 @@
           <!-- MAP & LIST -->
           <div *ngIf="showDefaultView">
             <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px;margin: 2em 0; padding: 0;">
-              <div class="p-3 row-sb vcenter"
-                style="margin: 0; background: transparent; border-bottom: 2px solid #15191C; z-index: 1000;">
-                <!-- Searchbar needs to replace with the generic one -->
-                <searchbar [content]="commandList" [searchLabels]="['title', 'subTitle']" [(searchModel)]="searchModel"
-                  (afterSearch)="updateDeviceList($event)" style="display: inline-block;width: 30%;">
-                </searchbar>
-                <!-- <div class="mx-3">
-                  <button style="min-width: 40px !important;padding:0px;border: 1px solid #7B7B7B;"
-                    [matMenuTriggerFor]="filterMenu" class="sort-button" mat-button><img style="height: 20px;"
-                      src="assets/img/sort-icon.png"></button>
-                  <mat-menu #filterMenu="matMenu" xPosition="before">
-                    <button style="text-align:center" class="menu-btn" mat-menu-item>
-                      <mat-checkbox class="example-margin">Hardware ID</mat-checkbox>
-                    </button>
-                    <button style="text-align:center" class="menu-btn" mat-menu-item>
-                      <mat-checkbox class="example-margin">Employee Id</mat-checkbox>
-                    </button>
-                    <button style="text-align:center" class="menu-btn" mat-menu-item>
-                      <mat-checkbox class="example-margin">Date & Time</mat-checkbox>
-                    </button>
-                    <button style="text-align:center" class="menu-btn" mat-menu-item>
-                      <mat-checkbox class="example-margin">Event Code</mat-checkbox>
-                    </button>
-                  </mat-menu>
-                </div> -->
-
-                <div>
-                  <!-- <app-button (click)="viewHistory({})">
-                    VIEW HISTORY
-                  </app-button> -->
+              <div class="p-3 row-set vcenter"
+                style="margin: 0; background: transparent; border-bottom: 1px solid #636465; z-index: 1000;">
                   <app-button (click)="deviceMessages()">
                     DEVICE MESSAGES
                   </app-button>
@@ -203,41 +164,39 @@
                     SEND COMMAND
                   </app-button>
                 </div>
-              </div>
 
               <!-- List & MAP -->
-              <div class="row-sb mt-1" style="margin: 0;">
-
-                <!-- List -->
+              <div class="row-sb mt-1">
                 <div class="p-0 pb-2" style="flex: 4;background: transparent;">
                   <div class="list-container">
-                    <!-- Command Card -->
+                    <div class="container">       
                     <div class="list-item " *ngFor="let device of filteredContents || commandList">
-                      <div (click)='deviceCardClick(device)'>
-                        <h5 class="mb-1 list-heading">{{ device.subTitle }}</h5>
-                        <h2 class="listing-head-data pb-3">{{ device.title }}</h2>
-                        <div class="row-sb listing-timestamp">
-                          <h6 class="m-0">{{ device.createdOn }}</h6>
-                          <div *ngIf="device.link" style="display: flex;flex-direction: column;align-items: flex-end;cursor:pointer;">
-                            <span class="view-history-icon">View History</span>
-                            <span><img style="height: 18px; width: 28.51px;cursor: pointer;" src="{{device.link}}" /></span>
+                      <div class="row">
+                        <div (click)='deviceCardClick(device)' class="col-md-2 list-heading">{{ device.subTitle }}                          
                           </div>
+                        <div class="col-md-4 listing-head-data" style="margin-left: -2% ;">{{ device.title }}                          
                         </div>
-                      </div>
+                        <div class="col-md-3 listing-timestamp">
+                          {{ device.createdOn| date: 'EEE MMM d, y '}}
+                      </div>                       
+                      <div class="col-md-3 viewBtn"><button *ngIf="device.link" class="btnClr" (click)='deviceCardClick(device)'>View Details</button></div>  
                     </div>
                   </div>
                 </div>
-
-                <!-- MAP -->
-                <div class="py-4" style="flex: 8;">
-                  <div class="map-container">
+                    <div class="row">
+                      <div class="px-4 pb-4 pt-2" style="flex: 8;">
+                        <div style="margin-left: 1.5%;" class="list-heading">Device Location :</div>
+                  <div class="map-container" style="padding-top: 1%;">                 
                     <div *ngIf="showMap1" class="map-container-ota-group" (resized)="onResized($event)">
                       <div id="geoFenceMap"></div>
                     </div>
                   </div>
                 </div>
+                    </div>
+                  </div>
+                </div>                
+              </div>            
 
-              </div>
             </div>
           </div>
         </ng-container>
@@ -274,8 +233,8 @@
           </div>
         </ng-container>
 
-        <!-- Configuration Tables Tab -->
-        <ng-container *ngIf="activeSlide == 'Configuration Tables'">
+        <!-- Configuration Filess Tab -->
+        <ng-container *ngIf="activeSlide == 'Configuration Files'">
           <div
             style="display: flex;background-color: rgba(41,61,74,0.46); border-radius: 8px; margin: 2em 0;flex-direction: column;">
             <!-- <div class="p-3" style="border-bottom: 2px solid #15191C !important;">
@@ -348,6 +307,20 @@
               </div>
             </div>
           </div>
+        </ng-container>
+        <ng-container *ngIf="activeSlide == 'Device Hierarchy'">
+          <div
+            style="display: flex;background-color: rgba(41,61,74,0.46); border-radius: 8px; margin: 2em 0;flex-direction: column;">
+            <div class="p-3" style="border-bottom: 2px solid #15191C !important;">
+              <div class="mx-auto">
+                <!-- <app-scrollabel-tabs [tabs]="deviceHierarchyTabs"
+                  (emitSelectedTab)="selectDeviceHierarchyTab($event)" [showBtn]="false" [scrollable]='false'>
+                </app-scrollabel-tabs> -->
+                <!-- asdfkljasdlf -->
+                <lib-device-hierarchy #dh></lib-device-hierarchy>
+              </div>
+		        </div>
+		      </div>
         </ng-container>
       </div>
 

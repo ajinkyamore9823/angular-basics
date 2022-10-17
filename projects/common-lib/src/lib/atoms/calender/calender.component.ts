@@ -1,5 +1,8 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+
 import * as moment_ from 'moment';
+import { TOASTER_TYPES } from '../../kpit-component/models/all.enum';
+import { IntercomService } from '../../services/intercom.service';
 
 const moment = moment_;
 
@@ -17,22 +20,31 @@ export class CalenderComponent implements OnInit {
   rows: any = [];
   cells: any = [];
   showMonthTable = false;
-  selectedDay: any = null;
+  selectedDay = new Date();
+  finalDateTime = new Date();
+  selectedTime: any;
   @Input('show') showCal = true;
   @Input() value: any = false;
   @Input() description;
   @Output() afterDateSelected: EventEmitter<any> = new EventEmitter<any>();
   @Output() afterCancleClicked: EventEmitter<any> = new EventEmitter<any>();
   currentDay: any = null;
+  // currentTime: any = null;
   @Input() viewOnly = false;
-
-
+  beforeTime: any;
+  hours: any;
+  minutes: any;
+  afterTime: any;
+  finalTime: any;
+  // finalhrs : any;
+  @Input() isCompValid: boolean;
   firstDayOfMonth = () => Number(moment(this.dateObject).startOf('month').format('d'));
-  year = () =>  this.dateObject.format('Y');
+  year = () => this.dateObject.format('Y');
   month = () => this.dateObject.format('MMMM');
 
   onPrev = () => {
     this.currentDay = null;
+    // this.currentTime = null;
     const curr: string = this.showMonthTable ? 'years' : 'months';
     this.dateObject = this.dateObject.subtract(1, curr as any);
     this.initCalender();
@@ -40,14 +52,16 @@ export class CalenderComponent implements OnInit {
 
   onNext = () => {
     this.currentDay = null;
+    // this.currentTime = null;
     const curr = this.showMonthTable ? 'years' : 'months';
     this.dateObject = this.dateObject.add(1, curr as any);
     this.initCalender();
   }
 
-  constructor() { }
+  constructor(private intercom: IntercomService,) { }
 
   ngOnInit(): void {
+    console.log('firstDayOfMonth',this.firstDayOfMonth);
     if (this.value) {
       this.dateObject = moment(this.value);
     }
@@ -59,16 +73,46 @@ export class CalenderComponent implements OnInit {
     return new Array(7 - lastRow.length);
   }
 
-  onDaySelect(day: string) {
+  onDaySelect(day: Date) {
     this.currentDay = null;
     this.selectedDay = day;
+    this.checkPrevDisable();
+  }
+
+  checkValidTime() {
+    this.beforeTime = this.selectedTime;
+    this.afterTime = this.beforeTime.split(':');
+    this.hours = this.afterTime[0];
+    this.minutes = this.afterTime[1].split(' ');
+    if (this.minutes[1].includes('PM') && this.hours < 12) {
+      this.finalTime = parseInt(this.hours, 10) + 12;
+      return [this.finalTime, parseInt(this.minutes[0], 10)];
+    }
+    else if (this.minutes[1].includes('AM')) {
+      this.finalTime = parseInt(this.hours, 10);
+      return [this.finalTime, parseInt(this.minutes[0], 10)];
+    }
+
+  }
+  checkPrevDisable() {
+    if (this.isCompValid) {     
+      if (new Date(this.selectedDay).setUTCHours(0,0,0,0) < new Date().setUTCHours(0,0,0,0)) {   
+        this.intercom.showToaster('Invalid Date', 'Please select today or future date as Activation Date!', TOASTER_TYPES.ERROR);
+        this.clearDateTime();
+      }
+    }
   }
 
   afterDateSaved() {
-    if (this.selectedDay) {
-      this.afterDateSelected.emit(this.selectedDay);
+    console.log('currdate', this.currentDay);
+    const newTime = this.checkValidTime();
+    if (this.selectedDay && this.finalTime) {
+      //this.finalDateTime = new Date(this.selectedDay);
+      this.finalDateTime = moment(this.selectedDay).toDate()
+      this.finalDateTime.setHours(newTime[0], newTime[1]);
+      this.afterDateSelected.emit(this.finalDateTime);
     } else {
-      this.afterDateSelected.emit(this.currentDay);
+      this.afterDateSelected.emit({ currentDay: this.currentDay });
     }
     this.showCal = false;
   }
@@ -82,10 +126,10 @@ export class CalenderComponent implements OnInit {
     this.cells = [];
     this.weekdayshort = moment.weekdaysMin().map(d => d[0]);
     this.daysInMonth = new Array(this.dateObject.daysInMonth()).keys();
-    this.daysInMonth = [...this.daysInMonth].map(d => moment(`${this.dateObject.year()}-${this.dateObject.month() + 1}-${++d}`) );
+    this.daysInMonth = [...this.daysInMonth].map(d => moment(`${this.dateObject.year()}-${this.dateObject.month() + 1}-${++d}`));
     this.blanks = new Array(this.firstDayOfMonth()).keys();
-    this.blanks = [...this.blanks].reverse().map(d => ({ prev: true, date: this.dateObject.daysInMonth() - d}));
-    this.totalSlots = [...this.blanks , ...this.daysInMonth];
+    this.blanks = [...this.blanks].reverse().map(d => ({ prev: true, date: this.dateObject.daysInMonth() - d }));
+    this.totalSlots = [...this.blanks, ...this.daysInMonth];
     this.totalSlots.forEach((day: any, i: number) => {
       if (i % 7 !== 0) {
         this.cells.push(day); // if index not equal 7 that means not go to next week
@@ -102,9 +146,16 @@ export class CalenderComponent implements OnInit {
     });
   }
 
-  onCancleClicked(){
+  onCancleClicked() {
     this.afterCancleClicked.emit(true);
     this.showCal = false;
   }
 
+  clearDateTime() {
+    this.currentDay = null;
+    this.selectedDay = null;
+    this.selectedTime = null;
+  }
+
 }
+

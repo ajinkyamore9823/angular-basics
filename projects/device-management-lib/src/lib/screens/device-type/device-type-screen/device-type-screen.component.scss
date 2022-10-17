@@ -6,7 +6,7 @@
 }
 
 ::ng-deep .list-wrapper{
-  height: 100vh !important;
+  height: fit-content !important;
 }
 
 .snakebar-lable {
@@ -152,7 +152,46 @@
   letter-spacing: 0.1px;
   color: #BBBDC0;
 }
+::ng-deep #btnRgtMrgn .commonStyle{
+  margin-right: 4px !important;
+}  
+::ng-deep #setPgeWdt .main-content-wrapper{
+ width: 95% !important;
+}  
 
+
+::ng-deep #forTableStyle>#parentTable > mat-row > mat-cell:first-of-type{
+  // background-color: yellow;
+  margin-left: -25px;
+}
+
+::ng-deep #forTableStyle>#innerTables > mat-row > mat-cell:first-of-type{
+  // background-color: yellow;
+  margin-left: -9px;
+}
+::ng-deep  .my-comp  mat-cell:nth-of-type(3) {
+  margin-left: -2px;
+  // background: #3E5C70;
+}
+::ng-deep  .my-component  mat-cell:nth-of-type(3) {
+  margin-left: 20px;
+  // background: #F7A700;
+}
+::ng-deep  #forTableStyle mat-cell:nth-of-type(2) {
+  margin-left: 10px;
+}
+// ::ng-deep  #forTableStyle mat-cell:nth-of-type(5)>div{
+//   margin-left: 40%;
+// }
+::ng-deep #forTableStyle>#parentTable > mat-row > mat-cell:nth-of-type(5) > div{
+  margin-left: 40%;
+}
+// ::ng-deep  .forSoftComp mat-cell:nth-of-type(2) {
+//   margin-left: 3px;
+// }
+// ::ng-deep .forWriteComp mat-cell:nth-of-type(2) {
+//   margin-left: 8px;
+// }
 // ::ng-deep #parentTable > mat-footer-row > mat-footer-cell:last-child{
 //   display: flex !important;
 //   flex: 0.5 !important;

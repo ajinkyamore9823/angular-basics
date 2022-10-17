@@ -1,5 +1,5 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
-import { Component, Input, OnChanges, OnInit, Output, ViewChildren, EventEmitter } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, Output, ViewChildren, EventEmitter, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { DeviceTypeControllerService } from 'api-lib';
 import { emailValidator, ErrorHandlingService } from 'common-lib';
@@ -28,12 +28,17 @@ const moment = moment_;
   ],
 })
 export class SharedTableComponent implements OnInit, OnChanges {
+ 
+  @ViewChild('child') child: any;
+  @ViewChild('forBtnValue') forBtnValue : any;
+
   constructor(public deviceTypeController: DeviceTypeControllerService, public errorHandlingService: ErrorHandlingService) { }
 
   @ViewChildren('innerTables') innerTables: any;
   @Input() dataSource: any;
   @Input() innerDataSource: any;
   @Output() formDataChanged: EventEmitter<any> = new EventEmitter();
+  @Output() contentOptionValue: EventEmitter<any> = new EventEmitter();
   @Input() versionNumber: any;
   // public displayedColumns = ['Software components file name', 'Version No.', 'Collection Name', 'Device Type', '#'];
   innerDisplayedColumns = ['Component File Name', 'Version No'];
@@ -45,7 +50,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
   updateUserForm: FormGroup;
   public newSWPkgForm: FormGroup;
   deciveType: any;
-
+  isCompValid : boolean = true;
   dummyData = {
     'SOFTWARE MANIFEST FILE': 'keys-4-11-test-ncs_OpSoftwareManifest.xml',
     'VERSION NUMBER': '04.11',
@@ -57,7 +62,9 @@ export class SharedTableComponent implements OnInit, OnChanges {
     ],
     'Upload File': [{ 'COMPONENT FILE NAME': 'Config table Download accepted', 'VERSION NUMBER': '04.11' },]
   };
-
+  @Input() isDisabled : boolean;
+  @Input() contentOptions : any = {};
+ 
   @Input() formData: any = {
     title: '',
     target: '',
@@ -70,7 +77,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
   deviceTypeOptions = [];
   showC = false;
   selectedDate = null;
-
+  selectedTime = null;
   toggleRow(element: any) {
     this.expandedElement = this.expandedElement === element ? null : element;
     const filteredData = this.fileData.filter((x: any) => {
@@ -93,16 +100,41 @@ export class SharedTableComponent implements OnInit, OnChanges {
 
   afterDateSelected(date) {
     this.selectedDate = date;
+    // this.selectedTime = time;
     this.formData.activationDate = date;
+    this.checkPageValidation({createBtn: 'Upload'});
+    console.log('selected--',this.selectedDate);
+    console.log('newSWPkgForm',this.newSWPkgForm);
   }
+
+  checkPageValidation(data:any) {
+    if (this.newSWPkgForm.valid && this.selectedDate && this.formData.deviceType && data.createBtn == 'Upload') {
+      this.isDisabled = false;
+      this.contentOptions.createBtn = 'Upload';
+    }
+    else {
+      this.isDisabled = true;
+      this.contentOptions.createBtn = 'Upload';
+    }
+    if(Object.keys(data).length > 0 && data.createBtn == 'Next' ){
+      this.isDisabled = false;  
+      this.contentOptions.createBtn = 'Next';
+      this.contentOptionValue.emit({...this.contentOptions});
+    }
+
+    this.contentOptions.isDisabled = this.isDisabled;
+    this.contentOptionValue.emit({...this.contentOptions});
+     }
+
   ngOnChanges() {
     if (this.formData) {
       console.log('formdata changed', this.formData);
       this.formDataChanged.emit(this.formData);
     }
-  }
+    this.showC = false;
+     }
 
-  ngOnInit(): void {
+  ngOnInit(): void {   
     this.newSWPkgForm = new FormGroup({
       //Validators.pattern(new RegExp(/^(?=[a-zA-Z])([-._a-zA-Z0-9]+[a-zA-Z])?$/))
       swName: new FormControl(null, [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
@@ -114,6 +146,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
     this.deviceTypeController.getDeviceTypesUsingGET(1, 1000).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;
     });
+    this.showC = false;
   }
 
   createPackage() {
@@ -135,6 +168,20 @@ export class SharedTableComponent implements OnInit, OnChanges {
     this.formData.deviceType = data.deviceType; // name
 
     this.formData.deviceTypeId = data.deviceTypeId;
+    this.checkPageValidation({createBtn: 'Upload'});
+  }
+
+  checkTabAfterValue(createDBtn){   
+    this.checkPageValidation(createDBtn);
+    // this.contentOptions.createBtn = createDBtn.createBtn
+    // this.contentOptions.isDisabled = createDBtn.isDisabled
+    //this.contentOptionValue.emit({isDisabled :createDBtn.isDisabled, createBtn: createDBtn.createBtn});
+      //console.log('tabsss',this.contentOptions);
+  }
+
+  callShLib(){
+    this.child.selectTab(1);   
+    this.forBtnValue.changeTab();
   }
 
 }

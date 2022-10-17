@@ -6,11 +6,13 @@ import { Component, Input, OnInit } from '@angular/core';
   styleUrls: ['./button.component.css']
 })
 export class ButtonComponent implements OnInit {
-  @Input() color = 'primary';
-
+ @Input() color = 'primary';
+ @Input() isDisabled : boolean ;
+ 
   constructor() { }
 
   ngOnInit(): void {
+    console.log('isDisabled from btn',this.isDisabled);
   }
 
 }

@@ -31,7 +31,7 @@ import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { EditDeviceGroupScreenComponent } from './screens/device-group/edit-device-group-screen/edit-device-group-screen.component';
 import { ViewDeviceMonitorScreenComponent } from './screens/device-monitoring/view-device-monitor-screen/view-device-monitor-screen.component';
 import { DeviceMonCmdHistComponent } from './screens/device-monitoring/tables/device-mon-cmd-hist/device-mon-cmd-hist.component';
-import { DeviceMonEventHistComponent } from './screens/device-monitoring/tables/device-mon-event-hist/device-mon-event-hist.component';
+
 import { SharedJsonEditorComponent } from './components/shared-json-editor/shared-json-editor.component';
 import { JsonRowComponent } from './components/shared-json-editor/json-row/json-row.component';
 import { SharedTableComponent } from './components/shared-table/shared-table.component';
@@ -39,11 +39,23 @@ import { SelectCommandPopupComponent } from './components/select-command-popup/s
 import { ExecuteCommandPopupComponent } from './components/execute-command-popup/execute-command-popup.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { NestedTabTableComponent } from './screens/device-monitoring/tables/nested-tab-table/nested-tab-table.component';
+
 import { DeviceMessageComponent } from './screens/device-monitoring/device-message/device-message.component';
 import { DeviceGroupListComponent } from './screens/device-monitoring/device-group-list/device-group-list.component';
 import { ConfirmationPopupComponent } from './components/confirmation-popup/confirmation-popup.component';
 import { DeviceMonitoringMapComponent } from './components/device-monitoring-map/device-monitoring-map.component';
 import { DeviceMonitoringFilterComponent } from './components/device-monitoring-filter/device-monitoring-filter.component';
+import { EditDeviceTypeScreenComponent } from './screens/device-type/edit-device-type-screen/edit-device-type-screen.component';
+
+
+
+// tslint:disable-next-line: max-line-length
+//import { DeviceMonEventHistComponent} from './screens/device-monitoring/tables/device-mon-event-hist/device-mon-event-hist.component';
+import {MatSidenavModule} from '@angular/material/sidenav';
+import {MatToolbarModule} from '@angular/material/toolbar';
+import { DeviceActiveFaultsHistComponent } from './screens/device-monitoring/tables/device-active-faults-hist/device-active-faults-hist.component';
+import { DeviceHierarchyComponent } from './screens/device-monitoring/device-hierarchy/device-hierarchy.component';
+import { DeviceMonEventHistComponent } from './screens/device-monitoring/tables/device-mon-event-hist/device-mon-event-hist.component';
 
 
 @NgModule({
@@ -70,7 +82,11 @@ import { DeviceMonitoringFilterComponent } from './components/device-monitoring-
     DeviceGroupListComponent,
     ConfirmationPopupComponent,
     DeviceMonitoringMapComponent,
-    DeviceMonitoringFilterComponent
+    DeviceMonitoringFilterComponent,
+    DeviceMonEventHistComponent,
+    EditDeviceTypeScreenComponent,
+    DeviceActiveFaultsHistComponent,
+    DeviceHierarchyComponent
   ],
   imports: [
     NgxDatatableModule.forRoot({
@@ -97,6 +113,8 @@ import { DeviceMonitoringFilterComponent } from './components/device-monitoring-
     MatRadioModule,
     MatMenuModule,
     MatTooltipModule,
+    MatSidenavModule,
+    MatToolbarModule,
     AzureMapsModule.forRoot({
       authOptions: {
         authType: atlas.AuthenticationType.subscriptionKey,
@@ -106,7 +124,8 @@ import { DeviceMonitoringFilterComponent } from './components/device-monitoring-
     NgxChartsModule,
   ],
   exports: [
-    DeviceManagementLibComponent
+    DeviceManagementLibComponent,
+    
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

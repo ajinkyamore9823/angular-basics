@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Output, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
@@ -16,6 +16,9 @@ import { Pipe, PipeTransform } from '@angular/core';
 })
 export class NewPackagesScreenComponent implements OnInit {
 
+  @ViewChild('shlib') child: any;
+  @ViewChild('forBtnValue') forBtnValue : any;
+
 
   constructor(
     private intercom: IntercomService,
@@ -31,7 +34,7 @@ export class NewPackagesScreenComponent implements OnInit {
   ) { }
 
   formData: any;
-
+  isDisabled: boolean = true;
   uploadInfo = {
     contentType: 'SOFTWARE',
     target: 'DEVICE',
@@ -64,6 +67,7 @@ export class NewPackagesScreenComponent implements OnInit {
     tab: ['New Package'],
     onCreateClicked: this.startUploadFlow.bind(this),
     onCancleClicked: this.goBack.bind(this),
+    isDisabled : this.isDisabled
   };
 
   componentSelected = 'software-component';
@@ -78,7 +82,7 @@ export class NewPackagesScreenComponent implements OnInit {
   HWColumns = ['Hardware Id', 'Description', 'Hardware Position', 'Version'];
   deviceTypeListData = [];
   versionNumber: any;
-
+  
   selectedDevice;
   public file: any;
   public loading = false;
@@ -87,8 +91,7 @@ export class NewPackagesScreenComponent implements OnInit {
 
   isUploading = false;
   fileName;
-
-
+  
   afterTabSelected() { }
 
   onEditClicked() { }
@@ -99,11 +102,10 @@ export class NewPackagesScreenComponent implements OnInit {
   updateComponents(str: string) { }
 
   ngOnInit(): void {
-
     console.log('datasource', this.dataSource);
     this.data = [];
     this.intercom.setSelectedModule('software-mgmt');
-
+    this.child.showC = false;
   }
   goBack() {
     this.router.navigateByUrl('/screens/software-management/packages');
@@ -348,6 +350,13 @@ export class NewPackagesScreenComponent implements OnInit {
   }
 
   startUploadFlow() {
+    if(this.contentOptions.createBtn == 'Next'){
+      this.contentOptions.createBtn = 'Upload'
+      this.child.showC = false;
+      this.contentOptions.isDisabled = true;
+      this.child.callShLib();   
+      return;
+    }
     this.uploadInfo.customerId = this.intercom.model && this.intercom.model.selectedCustomer && this.intercom.model.selectedCustomer.customerId;
     console.log(this.uploadInfo.title, this.uploadInfo.description, this.uploadInfo.activationDate, this.uploadInfo.deviceType);
     if (!this.uploadInfo.title) {
@@ -494,5 +503,13 @@ export class NewPackagesScreenComponent implements OnInit {
       this.loading = true;
     }
   }
+  
+
+  checkContentValueAfter(event){
+    this.contentOptions.createBtn = event.createBtn;
+    this.contentOptions.isDisabled = event.isDisabled ;
+    //console.log('event from-',isDisabled);
+  }
+
 
 }

@@ -14,6 +14,9 @@
             <small style="font-size: 12px;" class="form-text text-danger" *ngIf="newRoleError">
               Unable to create new role
             </small>
+            <small style="font-size: 12px;" class="form-text text-danger" *ngIf="roleExistsError">
+              Role Name Already exists !!
+            </small>
             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).getErrorMsg }}
@@ -51,7 +54,7 @@
 
     <div class="my-2 alt-content">
       <div style="border-bottom: 1px solid #7B7B7B;">
-        <div class="" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;">
+        <div class="" id="rolemgmtTab" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;">
           <app-scrollabel-tabs [tabs]="tabs" (emitSelectedTab)="selectedTab($event)"></app-scrollabel-tabs>
         </div>
       </div>

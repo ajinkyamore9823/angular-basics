@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 // import { DefaultModalComponent } from './default-modal/default-modal.component';
 import { ModalModule, BsModalRef } from 'ngx-bootstrap/modal';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -80,6 +80,17 @@ import { AlertMessageComponent } from './atoms/alert-message/alert-message.compo
 import { NestedTableComponent } from './nested-table/nested-table.component';
 import { CalenderComponent } from './atoms/calender/calender.component';
 import { DndDirective } from './directives/dnd.directive';
+import { SelectSearchComponent } from './select-search/select-search/select-search.component';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatSelectModule } from '@angular/material/select';
+import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
+import { DeviceCardComponent } from './device-card/device-card.component';
+import { MatDividerModule } from '@angular/material/divider';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { MultiSelectTableComponent } from './multi-select-table/multi-select-table.component';
+import { NgxDatatableModule } from '@swimlane/ngx-datatable';
+import { ConfigListingSidebarComponent } from './config-listing-sidebar/config-listing-sidebar.component';
+
 
 @NgModule({
   declarations: [
@@ -148,7 +159,11 @@ import { DndDirective } from './directives/dnd.directive';
     AlertMessageComponent,
     NestedTableComponent,
     CalenderComponent,
-    DndDirective
+    DndDirective,
+    SelectSearchComponent,
+    DeviceCardComponent,
+    MultiSelectTableComponent,
+    ConfigListingSidebarComponent
   ],
   imports: [
     ModalModule.forRoot(),
@@ -166,6 +181,12 @@ import { DndDirective } from './directives/dnd.directive';
     MatTableModule,
     MatMenuModule,
     NgxChartsModule,
+    MatSelectModule,
+    MatCheckboxModule,
+    NgxMaterialTimepickerModule,
+    MatDividerModule,
+    NgbModule,
+    NgxDatatableModule
   ],
   exports: [
     // DefaultModalComponent,
@@ -227,7 +248,10 @@ import { DndDirective } from './directives/dnd.directive';
     AlertMessageComponent,
     TruncatePipe,
     CalenderComponent,
-    DndDirective
+    DndDirective,
+    SelectSearchComponent,
+    DeviceCardComponent,
+    MultiSelectTableComponent
   ],
   entryComponents: [
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,
@@ -237,13 +261,14 @@ import { DndDirective } from './directives/dnd.directive';
     BaseLayoutComponent, CreationContentAreaComponent, ButtonComponent,
     ListingSidebarComponent, SearchbarComponent, ListingContentAreaComponent,
     TabsContentAreaComponent, SimplePopupComponent, AlertComponent, DashboardComponent,
-    AlertMessageComponent, TruncatePipe, CalenderComponent
+    AlertMessageComponent, TruncatePipe, CalenderComponent, SelectSearchComponent, DeviceCardComponent
   ],
   providers: [
     BsModalRef,
     { provide: MatDialogRef, useValue: {} },
     { provide: MAT_DIALOG_DATA, useValue: {} },
-  ]
+  ],
+  schemas: [ CUSTOM_ELEMENTS_SCHEMA ]
 })
 
 /*

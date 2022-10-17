@@ -13,7 +13,7 @@
     align-items: center;
     padding-bottom: 22px;
     white-space: nowrap;
-    text-overflow: ellipsis;" >
+    text-overflow: ellipsis;color: #f7a700;" >
       <img *ngIf="type !== 'ERROR' && type !== 'SUCCESS'" src="assets/img/upload-cloud.svg" />
       <span [ngClass]="type === 'ERROR' ? 'error-title' : type === 'SUCCESS' ? 'success-title' : 'regular-title'"
       title="{{ title }}">{{
@@ -69,5 +69,11 @@
     </div>
 
     <p class="popup-description">{{ description }}</p>
+    <div style="text-align: right;" *ngIf="showConfirm">
+      <div style="display: inline-block;">
+          <app-button color="secondary" (click)="onCancleClicked()">Cancel</app-button>
+          <app-button style="margin-left: 10px;" (click)="onconfirmClicked()">Confirm</app-button>
+      </div>
+  </div>
   </div>
 </div>
