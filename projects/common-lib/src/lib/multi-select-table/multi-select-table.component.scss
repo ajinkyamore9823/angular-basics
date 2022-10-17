@@ -118,3 +118,12 @@ border-color: #7B7B7B;
 :host::ng-deep .menu-container{
   height: 35px !important;
 }
+
+::ng-deep .popover{
+  border: 1px solid #ffd600;
+}
+::ng-deep ngb-popover-window {
+  z-index: 10000000 !important;
+  width: 150px;
+  height: auto;
+}

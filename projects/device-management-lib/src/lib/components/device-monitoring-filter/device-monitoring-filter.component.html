@@ -56,10 +56,11 @@
                                     option }}</button>
                                 </ng-template>
                               </div>
-                              <span style="margin-top: 7px;margin-left: 4px;word-spacing: -0.5px;font: 300 16px / 20px Roboto, sans-serif;"> out of {{devices.length}} </span>
+                              <span style="margin-top: 7px;margin-left: 4px;word-spacing: -0.5px;font: 300 16px / 20px Roboto, sans-serif;opacity: 0.5;"> out of {{devices.length}} </span>
                             </div>
                           </div>
-                          <button class="col-md-2" style="height:32px ; position: relative;  top: 29px;left:20px; font-size: 16px;" mat-stroked-button color="primary"
+                          <button class="col-md-2" style="height:32px ; position: relative;  top: 29px;left:20px; font-size: 16px;border: 1px solid #2695DF;
+                          border-radius: 8px;" mat-stroked-button color="primary"
                             [ngStyle]="{'visibility': selectedDevices.length>0 ? 'visible' : 'hidden'}" (click)="snav.toggle(); selectedDevicesView = selectedDevices">View
                             Selected</button>
                           <div class="col-md-6" *ngIf="devices.length>0">

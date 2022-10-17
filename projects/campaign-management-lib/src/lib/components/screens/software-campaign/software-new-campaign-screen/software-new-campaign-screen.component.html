@@ -226,7 +226,7 @@
                             letter-spacing: 0;
                             line-height: 30px;
                           ">
-                          Fault Status
+                          Fault Code
                         </div>
                         <p style="
                             color: #7b7b7b;
@@ -564,7 +564,7 @@
                               margin-top: 7px;
                               margin-left: 4px;
                               word-spacing: -0.5px;
-                              font: 300 16px / 20px Roboto, sans-serif;
+                              font: 300 16px / 20px Roboto, sans-serif;opacity: 0.5;
                             ">
                             out of {{ devicesForFilter.length }}
                           </span>
@@ -575,7 +575,8 @@
                           position: relative;
                           top: 29px;
                           left: 50px;
-                          font-size: 16px;
+                          font-size: 16px;border: 1px solid #2695DF;
+                        border-radius: 8px;
                         " mat-stroked-button color="primary" [ngStyle]="{
                           visibility:
                             createCampaignData.devices.length > 0

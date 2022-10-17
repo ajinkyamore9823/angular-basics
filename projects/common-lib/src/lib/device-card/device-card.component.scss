@@ -41,7 +41,7 @@
   border-color: var(--border) !important;
 }
 
-::ng-deep mat-checkbox>label {
+::ng-deep .device-card-class mat-checkbox>label {
   width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -121,11 +121,13 @@
   border: 1px solid #FFD600;
 }
 
-::ng-deep .popover-body div{
+::ng-deep .popover-body div {
   text-overflow: ellipsis;
   overflow: hidden;
 }
 
-::ng-deep ngb-popover-window{
-  z-index: 10000000!important;
+::ng-deep ngb-popover-window {
+  z-index: 10000000 !important;
+  width: 150px;
+  height: auto;
 }

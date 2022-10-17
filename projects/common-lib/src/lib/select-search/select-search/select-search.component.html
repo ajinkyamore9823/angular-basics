@@ -1,7 +1,7 @@
 <div #menu style="position: relative;">
   <div class="menu-container" (click)="showMenu = !showMenu" [ngStyle]="{opacity: disabled ? 0.5 : 1}">
-    <div class="dropdownLabel">{{ selectedLabel }}</div>
-    <mat-icon>expand_more</mat-icon>
+    <div class="dropdownLabel">{{ dropdownName === 'Data View' || dropdownName === 'Column View' ? dropdownName : selectedLabel }}</div>
+    <mat-icon [ngStyle]="{'color': '#7b7b7b', 'font-weight': '600'}">expand_more</mat-icon>
   </div>
   <div class="menu-option-wrapper" *ngIf="showMenu && !disabled && key != 'description' && isSearch &&isCheckbox" >
     <input type="text" *ngIf="options&&options.length>0" mat-menu-item style="width: 100%;" placeholder="{{searchPlaceholder}}" (keyup)="onSearch($event.target.value, key)">

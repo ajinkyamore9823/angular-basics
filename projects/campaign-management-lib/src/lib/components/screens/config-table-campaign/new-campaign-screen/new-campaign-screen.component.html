@@ -164,7 +164,7 @@
                       <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
-                          Fault Status</div>
+                          Fault Code</div>
                         <p style="color: #7B7B7B; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0">
                           Filter the Device List based on the Fault Status
                         </p>
@@ -368,12 +368,13 @@
                             </ng-template>
                           </div>
                           <span
-                            style="margin-top: 7px;margin-left: 4px;word-spacing: -0.5px;font: 300 16px / 20px Roboto, sans-serif;">
+                            style="margin-top: 7px;margin-left: 4px;word-spacing: -0.5px;font: 300 16px / 20px Roboto, sans-serif;opacity: 0.5;">
                             out of {{devicesForFilter.length}} </span>
                         </div>
                       </div>
                       <button class="col-md-2"
-                        style="height:32px; position: relative; top: 29px;left: 54px; font-size: 16px;"
+                        style="height:32px; position: relative; top: 29px;left: 54px; font-size: 16px;border: 1px solid #2695DF;
+                        border-radius: 8px;"
                         mat-stroked-button color="primary"
                         [ngStyle]="{'visibility': createCampaignData.devices.length>0 ? 'visible' : 'hidden'}"
                         (click)="snav.toggle(); selectedDevicesView = createCampaignData.devices">View

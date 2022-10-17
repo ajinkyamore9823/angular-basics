@@ -154,10 +154,9 @@ export class SelectSearchComponent implements OnInit, OnChanges {
   }
 
   public onClick(label, event) {
-    const selected = this.getSelectedOptions(this.optionCheckArr);
-    const currentlySelected = selected && selected.key && selected.key !== 'Select' ? selected.key.split(',') : [];
+    const selected = this.getSelectedOptions(this.options);
+    const currentlySelected = selected && selected.key && selected.key !== 'Select' ? (`${selected.key}`).split(',') : [];
     const selectedOption = this.optionCheckArr.find(item => item[this.key] === label[this.key]);
-    console.log(99999999999, this.maxSelection, selected, currentlySelected, event, selectedOption)
     if ((currentlySelected.length === this.maxSelection && !selectedOption.selected) || (currentlySelected.length === this.maxSelection-1 && selectedOption.selected)) {
       console.log('select only 2 options')
 return false;

@@ -52,7 +52,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
       status: 'In Operation'
     },
     {
-      status: 'Not in operation'
+      status: 'Not In Operation'
     }
   ]
   faults = [
@@ -666,6 +666,7 @@ saveData = {
   afterSelectingDataView(event) {
   }
   afterSelectingOperationalStatus(event) {
+  event.status = event.status.replace("Not In Operation", "Not in operation");
     this.filterCriteriaForDevices.selectedOperationalStatus = event.status;
     this.selectedOperationalStatus = event.status;
     this.currentSelectedFilter = '';
