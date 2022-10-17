@@ -29,7 +29,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
       status: 'In Operation'
     },
     {
-      status: 'Not in operation'
+      status: 'Not In Operation'
     }
   ]
   faults = [
@@ -542,6 +542,7 @@ this.selectedItem = changes.selectedDeviceGrp.currentValue;
   }
   afterSelectingOperationalStatus(event) {
     this.currentSelectedFilter = '';
+    event.status = event.status.replace("Not In Operation", "Not in operation");
     this.filterCriteria.selectedOperationalStatus = event.status;
     this.selectedOperationalStatus = event.status;
     this.searchDevices();

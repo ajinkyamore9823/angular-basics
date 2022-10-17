@@ -226,7 +226,7 @@
                             letter-spacing: 0;
                             line-height: 30px;
                           ">
-                          Fault Status
+                          Fault Code
                         </div>
                         <p style="
                             color: #7b7b7b;
@@ -575,7 +575,8 @@
                           position: relative;
                           top: 29px;
                           left: 50px;
-                          font-size: 16px;
+                          font-size: 16px;border: 1px solid #2695DF;
+                        border-radius: 8px;
                         " mat-stroked-button color="primary" [ngStyle]="{
                           visibility:
                             createCampaignData.devices.length > 0
@@ -628,11 +629,7 @@
                               </div>
                               <mat-divider></mat-divider>
                               <div style="display: inline-flex; width: 100%;padding: 20px 22px;">
-                                <div class="search-wrapper" style="
-                                    margin-right: 1em;
-                                    margin-top: 10px;
-                                    width: 55%;
-                                  ">
+                                <div class="search-wrapper" style="height: 39px;width: 394px;margin-top: 10px;">
                                   <input class="search-input" placeholder="Search" type="search"
                                     [ngModel]="searchSelectedModel" (ngModelChange)="
                                       updateSelectedSearchModel($event)
@@ -643,9 +640,8 @@
                                     display: block;
                                     float: right;
                                     margin-right: 5px;
-                                    width: 25%;
-                                    margin-top: 10px;margin-left: 16%;
-                                  " [options]="sortOptions" [key]="'key'" (afterSelected)="
+                                    margin-left: 47%;height: 32px;width: 120px;
+                                    margin-top: 10px;" [options]="sortOptions" [key]="'key'" (afterSelected)="
                                     afterSortTypeSelected($event)
                                   " [value]="'Sort by'" class="">Sort by
                                 </app-dropdown>
