@@ -126,7 +126,7 @@ operationalStatuses = [
     status: 'In Operation'
   },
   {
-    status: 'Not in operation'
+    status: 'Not In Operation'
   }
 ]
 faults = [
@@ -497,6 +497,7 @@ afterFaultSelection(event) {
   }
 afterSelectingOperationalStatus(event) {
   this.currentSelectedFilter = '';
+  event.status = event.status.replace("Not In Operation", "Not in operation");
   this.filterCriteria.selectedOperationalStatus = event.status;
   this.selectedOperationalStatus = event.status;
   this.searchDevices();
