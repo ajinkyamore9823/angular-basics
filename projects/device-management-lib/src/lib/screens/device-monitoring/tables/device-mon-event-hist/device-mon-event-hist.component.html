@@ -7,7 +7,7 @@
         DATE & TIME </mat-header-cell>
       <mat-cell *matCellDef="let element"
         style="color: #DADDE0; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0px; line-height: 19px">
-        {{element.dateTime}} </mat-cell>
+        {{element.dateTime | date : 'MMM d, y, h:mm:ss a'}} </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="eventCode">

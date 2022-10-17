@@ -128,7 +128,7 @@ getCampaignDevices(id) {
   if(this.campaignDevices.length){
     this.campaignDataSource.data.forEach(x => {
               x.children = this.campaignDevices.map((x: any) => {
-          return  {'DEVICE ID' : x.srNo , 'UPDATE STATUS' : x.updateStatus, 'TIMESTAMP' : x.statusOn};
+          return  {'DEVICE ID' : x.srNo , 'UPDATE STATUS' : x.updateStatus, 'TIMESTAMP' : new Date(x.statusOn ).toLocaleTimeString('en-US', { year:"numeric", month:"short", day:"numeric"})};
         });
     });
 

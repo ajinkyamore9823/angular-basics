@@ -123,7 +123,7 @@ operationalStatuses = [
     status: 'In Operation'
   },
   {
-    status: 'Not in operation'
+    status: 'Not In Operation'
   }
 ]
 faults = [
@@ -413,7 +413,7 @@ ngAfterViewInit(): void {
       x.content.sort((a, b) => b.updatedOn.localeCompare(a.updatedOn));
       this.packageDetails = x.content;
       this.packageDataSource.data = this.packageDetails.map((x: any) => {
-        return { 'NAME': x.filename, 'DESCRIPTION': (x.description === null || x.description === undefined) ? 'NA' : x.description, 'DEVICE TYPE': x.targetType, 'EFFECTIVE DATE': new Date(x.activationTime).toLocaleDateString('en-us', { year: 'numeric', month: 'short', day: 'numeric' }), 'UPLOADED BY': x.createdBy, data: x }
+        return { 'NAME': x.filename, 'DESCRIPTION': (x.description === null || x.description === undefined) ? 'NA' : x.description, 'DEVICE TYPE': x.targetType, 'EFFECTIVE DATE': new Date(x.activationTime).toLocaleTimeString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }), 'UPLOADED BY': x.createdBy, data: x }
       })
       this.packageDataSource.data = PaginationComponent.processPages(this.packageDataSource.data, this.PAGES, this.PER_PAGE)
       this.PAGES = this.packageDataSource.data.length;
@@ -471,6 +471,7 @@ afterFaultSelection(event) {
   }
 afterSelectingOperationalStatus(event) {
   this.currentSelectedFilter = '';
+  event.status = event.status.replace("Not In Operation", "Not in operation");
   this.filterCriteria.selectedOperationalStatus = event.status;
   this.selectedOperationalStatus = event.status;
   this.searchDevices();
