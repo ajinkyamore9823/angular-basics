@@ -2,9 +2,30 @@
   <div class="container-fluid py-4 px-5" style="padding-right: 24px !important;">
     <creation-content-area [contentOptions]="contentOptions">
       <form class="needs-validation" [formGroup]="newRoleForm" (ngSubmit)='createRole()'>
-        <div class="ribbon-wrapper" style="background-color: rgba(97,151,187,0.5);">
+        <!-- <div class="ribbon-wrapper" style="background-color: rgba(97,151,187,0.5);">
           <div style="max-width: 60%;flex: 1;">
             {{ selectedRole.name }}
+          </div>
+        </div> -->
+        <div class="form-group form-flat" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;">
+          <img src="assets/img/customer-icon.svg" alt="user-icon" style="margin-top: 1em;">
+          <div class="p-2"></div>
+          <div class="w-100">
+            <label for="role_name" class="new-role-text" >Role Name</label>
+            <input [(ngModel)]="selectedRole.name"
+              [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError}"
+              formControlName="roleInput" placeholder="Enter New Role Name" id="role_name" class="form-control"
+              type="text" autocomplete="off">
+            <small style="font-size: 12px;" class="form-text text-danger" *ngIf="newRoleError">
+              Unable to create new role
+            </small>
+            <small style="font-size: 12px;" class="form-text text-danger" *ngIf="roleAlreadyExistError">
+              Role Name Already exists !!
+            </small>
+            &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+              *ngIf="errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError">
+              {{ errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).getErrorMsg }}
+            </small>
           </div>
         </div>
         <div class="ribbon-wrapper">
@@ -17,7 +38,7 @@
           </div>
         </div>
         <div class="form-group form-flat mt-4" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 1em 1em 2em 1em;">
-          <div class="w-100">
+          <div class="w-100" style="margin-left: 5%;">
             <label for="first_name" style="  font-size: 14px;
             line-height: 16px;
             color:#DADDE0; 

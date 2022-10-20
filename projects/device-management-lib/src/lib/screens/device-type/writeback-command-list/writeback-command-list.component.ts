@@ -85,6 +85,7 @@ export class WritebackCommandListComponent implements OnInit {
           showLoading: true,
         }
       });
+      dialogRef.disableClose = true;
       // this.fileName = this.file.name;
       this.loading = true;
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
@@ -121,6 +122,7 @@ export class WritebackCommandListComponent implements OnInit {
               showLoading: true,
             }
           });
+          dialogRef.disableClose = true;
           this.loading = true;
           this.fileParser
             .parseFileData(fileList)
@@ -153,6 +155,7 @@ export class WritebackCommandListComponent implements OnInit {
           showLoading: true,
     }
       });
+      uploadingPopup.disableClose = true;
       const z = [];
       this.data.forEach(d => {
         const t = {

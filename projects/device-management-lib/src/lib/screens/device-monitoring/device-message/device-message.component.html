@@ -3,7 +3,7 @@
 </div>
 <div style="display: flex; height: 50px; width: 98%; align-items: stretch; padding-left: 2em; flex-wrap: nowrap; background-color: #004373; border-radius: 9px;">
   <div style="padding-top: 1em; width: 50%; height: 100%; border-right: 1px solid rgba(0,154,255,0.15);">
-    <span>CALENDAR</span>
+    <span>FILTER</span>
   </div>
   <div style="padding-top: 1em; width: 35%; height: 100%; padding-left: 1em; border-right: 2px solid rgba(0,154,255,0.15);">
     <span>FILE NAME</span>
@@ -16,7 +16,7 @@
   <div>
     <div fxLayout="row" fxLayoutAlign="space-between none" style="margin: 2em 0; padding: 1.2em; height: 370px;">
       <div style="width: 50%; border: 1px solid #304758; border-radius: 9px; padding: 1em">
-        <div class="calendar-inner-wrapper">
+        <!-- <div class="calendar-inner-wrapper">
           <div class="calendar-title">
             <div class="d">
               <div style="margin: 0 .5em;">
@@ -66,14 +66,65 @@
       
             </div>
           </div>
-        </div>        
+        </div>         -->
+        <div class="w-100">
+          <label for="first_name" style="padding-bottom: 9px;">
+            From Date:
+          </label>
+          <div class="input-group mb-2" (click)="showCalender()" style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;
+                   border: 1px solid #6D6E70; padding: 0.5em 1em;border-radius: 8px;">
+            <div>
+              <span *ngIf="fromDate" style="color: #FFF;font-size: 16px;line-height: 19px;">{{
+                fromDate | date : 'MMM d, y, h:mm:ss a'}}</span>
+              <span *ngIf="!fromDate" style="color: #6D6E70;font-size: 16px;line-height: 19px;">Add Effective
+                Date</span>
+            </div>
+            <img src="assets/img/calender.svg" alt="">
+          </div>
+          <!-- &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+          *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('fromDate')).hasError">
+          {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('fromDate')).getErrorMsg }}
+        </small> -->
+
+          <calender [(show)]="showCal" (afterDateSelected)="afterDateSelected($event)" [isCompValid] = "isCompValid"
+            description="Are you sure, do you want to add the package effective date ?"
+            style="display: block; position: absolute; left: 30vw; top: 30vh;z-index: 10000;">
+          </calender>
+        </div>
+        <div class="w-100">
+          <label for="first_name" style="padding-bottom: 9px;">
+            To Date:
+          </label>
+          <div class="input-group mb-2" (click)="showCalender2()" style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;
+                   border: 1px solid #6D6E70; padding: 0.5em 1em;border-radius: 8px;">
+            <div>
+              <span *ngIf="toDate" style="color: #FFF;font-size: 16px;line-height: 19px;">{{
+                toDate | date : 'MMM d, y, h:mm:ss a'}}</span>
+              <span *ngIf="!toDate" style="color: #6D6E70;font-size: 16px;line-height: 19px;">Add Effective
+                Date</span>
+            </div>
+            <img src="assets/img/calender.svg" alt="">
+          </div>
+          <!-- &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+          *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('fromDate')).hasError">
+          {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('fromDate')).getErrorMsg }}
+        </small> -->
+
+          <calender #toDateTime [(show)]="showCal2" (afterDateSelected)="afterDateSelected2($event)"
+            description="Are you sure, do you want to add the package effective date ?"
+            style="display: block; position: absolute; left: 30vw; top: 30vh;z-index: 10000;">
+          </calender>
+        </div>
+        <div style="padding-bottom: 20px;">
+          <div class="message-type" style="padding-bottom: 25px;">Message Type:</div>
+          <app-dropdown style="width: 20%; height: 41px;" [options]="messageTypeOptions" [key]="'messageType'"
+            [value]="defaultMessageType" (afterSelected)="setMessageType($event)"></app-dropdown>
+        </div>
+        <div>
+          <app-button style="margin-left: 4px;" (click)="afterSelectingMessageType({'value' : defaultMessageType})">FETCH</app-button>
+        </div>
       </div>
       <div style="width: 50%; padding: 1em">
-        <div style="padding-bottom: 20px;">
-          <div class="message-type" style="padding-bottom: 25px;">Message Type</div>
-          <app-dropdown style="width: 20%; height: 41px;" [options]="messageTypeOptions" [key]="'messageType'"
-            (afterSelected)="afterSelectingMessageType($event)" [value]="defaultMessageType"></app-dropdown>
-        </div>
         <div style="height: 280px; overflow: auto; display: flex;flex-direction: column; align-items: stretch;">
           <div *ngFor="let file of fileDetails">
             <div style="display: flex;flex-direction: row;padding-bottom: 20px;">
@@ -81,7 +132,7 @@
                 <div class="file-name">{{parseFileName(file.url)}}</div>
                 <div class="date">{{ file.createdTime | date:'dd MMM yyyy' }}</div>
               </div>
-              <div style="align-items: flex-end; padding-right: 15px;" (click)='downloadFile(file)'><img src="assets/img/Upload_File.svg"/></div>
+              <div style="align-items: flex-end; padding-right: 15px;cursor: pointer;" (click)='downloadFile(file)'><img src="assets/img/Upload_File.svg"/></div>
             </div>
           </div>
           <h3 *ngIf="fileDetails.length === 0" class="p-1 px-5" style="align-content: center;">No records found</h3>

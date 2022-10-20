@@ -18,10 +18,11 @@ export class EditRoleScreenComponent implements OnInit {
   public tab = null;
   public newRoleForm: FormGroup;
   public newRoleError = false;
+  public roleAlreadyExistError = false;
   public selectedRole: any = {};
   public roleSubscription: Subscription;
   public roleAuthorities: any = {};
-
+  public roleValue ;
 
   roles: RoleDTO | any;
 
@@ -66,6 +67,10 @@ export class EditRoleScreenComponent implements OnInit {
       acceptedAuthorities = acceptedAuthorities.concat(l);
     });
 
+    if(acceptedAuthorities.length == 0){
+      this.intercom.showToaster("Error in role update", "No permission selected for updating a role.", TOASTER_TYPES.ERROR);
+      return false;
+    }
     // Api Request Object (~ do not know what to pass inside desceiption)
     let newRole: UpdateRoleRequestDTO | any;
     newRole = {
@@ -92,8 +97,13 @@ if(err.status === 403){
   title = "Access Denied"
   desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
 }
+else if(err.status === 409){
+  title = "Role Name Already Exists"
+  desc = "Current Role Name Already Exists"
+}
           this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
           this.newRoleError = true;
+          this.roleAlreadyExistError = true;
         }
       );
     }
@@ -109,10 +119,10 @@ if(err.status === 403){
     });
 
     this.newRoleForm = new FormGroup({
+      roleInput: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
       selectedRoleInput: new FormControl(null)
     });
-
-    // assigning default all master role privileages
+    console.log('newRoleEdit',this.selectedRole);
     this.accountService.getAuthorityGroupsUsingGET().subscribe((masterRoles) => {
       console.log('Master Roles: ', masterRoles);
       this.allRolesPrivilages = masterRoles;

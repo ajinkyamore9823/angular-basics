@@ -169,6 +169,47 @@ export class AccountResourceService {
     }
 
     /**
+     * To delete role for specific id
+     * 
+     * @param roleId roleId
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public deleteRoleUsingDELETE(roleId: number, observe?: 'body', reportProgress?: boolean): Observable<boolean>;
+    public deleteRoleUsingDELETE(roleId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<boolean>>;
+    public deleteRoleUsingDELETE(roleId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<boolean>>;
+    public deleteRoleUsingDELETE(roleId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (roleId === null || roleId === undefined) {
+            throw new Error('Required parameter roleId was null or undefined when calling deleteRoleUsingDELETE.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.delete<boolean>(`${this.basePath}/api/v1/profile/roles/${encodeURIComponent(String(roleId))}`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * To delete user having username/login
      * 
      * @param userName userName

@@ -1,5 +1,5 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
-import { Component, Input, OnChanges, OnInit, Output, ViewChildren, EventEmitter } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, Output, ViewChildren, EventEmitter, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { DeviceTypeControllerService } from 'api-lib';
 import { emailValidator, ErrorHandlingService } from 'common-lib';
@@ -29,11 +29,14 @@ const moment = moment_;
 })
 export class SharedTableComponent implements OnInit, OnChanges {
   constructor(public deviceTypeController: DeviceTypeControllerService, public errorHandlingService: ErrorHandlingService) { }
+  @ViewChild('child') child: any;
+  @ViewChild('forBtnValue') forBtnValue : any;
 
   @ViewChildren('innerTables') innerTables: any;
   @Input() dataSource: any;
   @Input() innerDataSource: any;
   @Output() formDataChanged: EventEmitter<any> = new EventEmitter();
+  @Output() contentOptionValue: EventEmitter<any> = new EventEmitter();
   @Input() versionNumber : any;
   innerDisplayedColumns = ['Table File Name', 'Version Number'];
   @Input() displayedColumns = ['CONFIGURATION PACKAGE MANIFEST FILE', 'VERSION NUMBER', 'DATE'];
@@ -45,8 +48,8 @@ export class SharedTableComponent implements OnInit, OnChanges {
   updateUserForm: FormGroup;
   @Input('deviceType') deviceType: string;
   @Input() deviceTypeId: any;
-  // deviceType;
-
+  @Input() isDisabled : boolean;
+  @Input() contentOptions : any = {};
   @Input() formData: any = {
     title: '',
     target: '',
@@ -54,6 +57,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
     deviceType: '',
     activationDate: null
   };
+  isCompValid : boolean = true;
 
   public newConfigTblPkgForm: FormGroup;
   deviceTypeOptions = [];
@@ -85,6 +89,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
   afterDateSelected(date) {
     this.selectedDate = date;
     this.formData.activationDate = date;
+    this.checkPageValidation({createBtn: 'Upload'});
   }
   ngOnChanges() {
     if (this.formData) {
@@ -92,15 +97,17 @@ export class SharedTableComponent implements OnInit, OnChanges {
       console.log(this.deviceType, 'formdata changed', this.formData);
       this.formDataChanged.emit(this.formData);
     }
+    console.log('date from shared',this.newConfigTblPkgForm);
+    console.log('date from shared1',this.newConfigTblPkgForm.controls.selectedDate.value);
   }
 
   ngOnInit(): void {
     this.newConfigTblPkgForm = new FormGroup({
-      swName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([-._a-zA-Z0-9]+[a-zA-Z])?$/)),Validators.maxLength(250), Validators.minLength(3)]),
+      swName: new FormControl(null),
       description: new FormControl(null, [Validators.required, Validators.maxLength(500), Validators.minLength(3)]),
     });
-    this.newConfigTblPkgForm.markAllAsTouched();
-
+    // this.newConfigTblPkgForm.markAllAsTouched();
+    this.newConfigTblPkgForm.get('swName').setValue(this.fileData);
     console.log(this.deviceType, this.deviceTypeId , "datasource>>>>>>>>>>.",this.dataSource, this.fileName, this.fileData);
     this.fileName = this.fileData;
     this.formData.title = this.fileName;//this.dataSource.data[0]['CONFIGURATION PACKAGE MANIFEST FILENAME'];
@@ -115,6 +122,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
       //   this.deviceType = this.deviceType;
       // }
     });
+    this.showC = false;
   }
   updateUser() { }
   selectedTab(tab) { this.activeTab = tab; }
@@ -122,11 +130,44 @@ export class SharedTableComponent implements OnInit, OnChanges {
   onUploadClicked() { }
 
   afterSelectingDeviceType(data) {
-    console.log(data);
+    console.log('data from shared',data);
     this.formData.hardwareType = data.deviceType;
     this.formData.deviceType = data.deviceType; // name
     this.formData.activationDate = data.selectedDate;
     this.formData.deviceTypeId = data.deviceTypeId;
+    this.checkPageValidation({createBtn: 'Upload'});
   }
+
+  checkPageValidation(data:any) {
+    if (this.newConfigTblPkgForm.valid && this.selectedDate && this.formData.deviceType && data.createBtn == 'Upload') {
+      this.isDisabled = false;
+      this.contentOptions.createBtn = 'Upload';
+    }
+    else {
+      this.isDisabled = true;
+      this.contentOptions.createBtn = 'Upload';
+    }
+    if(Object.keys(data).length > 0 && data.createBtn == 'Next' ){
+      this.isDisabled = false;  
+      this.contentOptions.createBtn = 'Next';
+      this.contentOptionValue.emit({...this.contentOptions});
+      //this.child.selectTab(1);   
+      //this.forBtnValue.changeTab();
+    }
+    this.contentOptions.isDisabled = this.isDisabled;
+    this.contentOptionValue.emit({...this.contentOptions});
+     }
+
+     checkTabAfterValue(createDBtn){   
+      this.checkPageValidation(createDBtn);
+      // this.contentOptions.createBtn = createDBtn.createBtn
+      // this.contentOptions.isDisabled = createDBtn.isDisabled
+      //this.contentOptionValue.emit({isDisabled :createDBtn.isDisabled, createBtn: createDBtn.createBtn});
+        //console.log('tabsss',this.contentOptions);
+    }
+    callShLib(){
+      this.child.selectTab(1);   
+      this.forBtnValue.changeTab();
+    }
 
 }

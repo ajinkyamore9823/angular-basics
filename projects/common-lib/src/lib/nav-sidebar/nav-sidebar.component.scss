@@ -14,17 +14,17 @@
   flex-direction: column;
   text-align: center;
   align-items: center;
-  padding: 20px 0;
+  // padding: 20px 0;
 
   .nav-sidebar-icon-wrapper {
     position: relative;
     width: 100%;
-    padding: 16px 10px;
+    // padding: 16px 10px;
     margin: 5px 0;
     cursor: pointer;
 
     .active-snack-bar {
-      background-color: var(--yellow);
+      background-color: #C1D82F;;
       height: 100%;
       width: 8px;
       position: absolute;
@@ -63,4 +63,9 @@
   background-color: #16191C;
   font-size: 18px;
   font-family: 'Futura Medium';
+  max-width: 500px !important;
+}
+
+a:hover {
+  color: #f8f9fa;text-decoration: none;
 }

@@ -4,6 +4,7 @@
   border-bottom: 1px solid #7B7B7B !important;
   margin: 0;
   position: relative;
+  z-index: 5;
 }
 
 
@@ -27,11 +28,11 @@
   padding: 0;
   width: auto;
   padding: 1em 1em;
-  font-family: "Futura Medium";
+  font-family: "Futura Bold";
   font-size: 16px;
 
   &.active {
-    font-size: 18px;
+    font-size: 16px;
     color: #F7A700;
     font-family: "Futura Bold";
     .snake-bar {

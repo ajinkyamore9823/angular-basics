@@ -33,6 +33,10 @@ export interface DeviceUpdate {
      */
     cancelled?: boolean;
     /**
+     * Specifies the type of campaign
+     */
+    contentType?: string;
+    /**
      * Recording user identification who deletes Device Update entity object.
      */
     deletedBy?: string;

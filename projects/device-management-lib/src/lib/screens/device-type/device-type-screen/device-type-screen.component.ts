@@ -28,13 +28,14 @@ export class DeviceTypeScreenComponent implements OnInit {
     paginationEnabled: false
   };
 
-  tabs = ['Software Components', 'Hardware Components', 'Writeback Commands'];
+  //'Hardware Components'
+  tabs = ['Software Components', 'Writeback Commands'];
   curActiveTabIndex:number;
   eventsSubject: Subject<number> = new Subject<number>();
 
   mainContentOptions = {
     createBtn: 'New Device Type',
-    cancleBtn: false,
+    cancleBtn: 'Edit Device Type',
     tabs: ['Device Type Details'],
     onCreateClicked: this.onCreateClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
@@ -78,13 +79,16 @@ export class DeviceTypeScreenComponent implements OnInit {
     }
   }
 
+
   onSelectItem(device) {
     this.selectSidebarItem(device);
   }
 
   afterTabSelected() {}
 
-  onEditClicked() {}
+  onEditClicked() {
+    this.router.navigateByUrl('/screens/device-mgmt/edit-device-type');
+  }
 
   onCreateClicked() {
     this.router.navigateByUrl('/screens/device-mgmt/new-device');
@@ -176,6 +180,7 @@ export class DeviceTypeScreenComponent implements OnInit {
     this.deviceTypeController
       .getHardwareComponentsForDeviceTypeUsingGET(this.selectedDevice.deviceTypeId)
       .subscribe(d => {
+        d = d.filter(d => d.deviceId === null);
         this.data = this.HWprocess(d);
       });
   }
@@ -228,4 +233,30 @@ export class DeviceTypeScreenComponent implements OnInit {
     }
   }
 
+  getActiveComp(){
+    if(this.componentSelected === 'software-component'){
+      console.log('comp--',this.componentSelected);
+      return 'my-comp'
+    }
+    else if(this.componentSelected === 'Writeback Commands'){
+      console.log('comp--',this.componentSelected);
+      return 'my-component'
+    }
+  }
+
+  getActive(){
+    if(this.componentSelected === 'software-component'){
+      console.log('comp--',this.componentSelected);
+      return 'forSoftComp'
+    }
+    else if(this.componentSelected === 'Writeback Commands'){
+      console.log('comp--',this.componentSelected);
+      return 'forWriteComp'
+    }
+  }
+
+  // getInnerActive(){
+  //   if(this.componentSelected === 'software-component'){
+  //     if(this.displayedColumns === )
+  // }
 }

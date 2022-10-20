@@ -236,12 +236,19 @@ const single3 = [
   },
 ];
 
+
 @Component({
   selector: 'lib-dashboard',
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss']
 })
 export class DashboardComponent implements OnInit {
+
+  calYears = []
+
+  activeYear = {
+    year: 2022
+  };
 
   constructor(
     private deviceTypeController: DeviceTypeControllerService,
@@ -266,7 +273,7 @@ colorScheme1 = {
     domain: ['#76E9A1']
   };
 designatedTotal = 0;
-Connlabel = 'Connection Status';
+Connlabel = 'Connected';
 
   // element for pie graph 2
 single2: any[];
@@ -275,7 +282,7 @@ colorScheme2 = {
     domain: ['#F67570']
   };
 
-Faultlabel = 'Fault Status';
+Faultlabel = 'Faulty';
 
   // element for pie graph 3
 single3: any[];
@@ -283,7 +290,7 @@ colorScheme3 = {
     domain: ['#FFD38B']
   };
 
-Opelabel = 'Operational Status';
+Opelabel = 'In Operation';
   // element for stacked graph
 multi: any[];
 views: any[] = [450, 210];
@@ -314,7 +321,10 @@ afterDateSelected(date) {
 
 ngOnInit(): void {
    this.interCom.setSelectedModule('dashboard');
-
+    for(let i=2000; i<= this.activeYear.year;i++){
+      this.calYears.push({year: i});
+    }
+   this.calYears =  this.calYears.reverse();  
    if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) { } {
       this.loggedinName  = JSON.parse(this.localStorageService.getItem('userData'));
       console.log(this.loggedinName);
@@ -329,7 +339,7 @@ ngOnInit(): void {
    this.totalDevice = '67,394';
    this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;      
-      this.activeDeviceType = this.deviceTypeOptions[this.deviceTypeOptions.findIndex(d => d['deviceTypeId'] == 55)];
+      this.activeDeviceType = this.deviceTypeOptions[this.deviceTypeOptions.findIndex(d => d['deviceType'] == 47)];
       if(this.activeDeviceType === null || this.activeDeviceType === undefined){
         this.activeDeviceType = this.activeDeviceType = this.deviceTypeOptions[0];
       }
@@ -379,11 +389,18 @@ ngOnInit(): void {
       // Fetching campaign graph data
       // Current year is used to fetch the data as there is no UI screen as per new requirement
       let currentYear: number = new Date().getFullYear();
+      this.activeYear.year = currentYear;
       this.campaignDataResourceService.getCampaignSummaryGraphUsingGET(currentYear).subscribe(resp => {
         this.processCampaignGraphResponse(resp);
       });
     });
 
+  }
+
+  afterSelectYear(event:any){
+    this.campaignDataResourceService.getCampaignSummaryGraphUsingGET(event.year).subscribe(resp => {
+      this.processCampaignGraphResponse(resp);
+    });
   }
 
   processCampaignGraphResponse(data) {

@@ -26,6 +26,7 @@ export class DeviceMonCmdHistComponent implements OnInit {
     this.commandResourceService.getByDeviceIDUsingGET(this.selectedDevice.deviceId).subscribe(
       (data) => {
         console.log('Data: ', data);
+        data.sort((a:any,b:any) => b.statusOn.localeCompare(a.statusOn));
         this.dataSource.data = data;
       },
       (err) => {

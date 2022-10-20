@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Output, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
@@ -16,6 +16,9 @@ import { Pipe, PipeTransform } from '@angular/core';
 })
 export class NewPackagesScreenComponent implements OnInit {
 
+  @ViewChild('shlib') child: any;
+  @ViewChild('forBtnValue') forBtnValue : any;
+
 
   constructor(
     private intercom: IntercomService,
@@ -31,7 +34,7 @@ export class NewPackagesScreenComponent implements OnInit {
   ) { }
 
   formData: any;
-
+  isDisabled: boolean = true;
   uploadInfo = {
     contentType: 'SOFTWARE',
     target: 'DEVICE',
@@ -64,6 +67,7 @@ export class NewPackagesScreenComponent implements OnInit {
     tab: ['New Package'],
     onCreateClicked: this.startUploadFlow.bind(this),
     onCancleClicked: this.goBack.bind(this),
+    isDisabled : this.isDisabled
   };
 
   componentSelected = 'software-component';
@@ -78,7 +82,7 @@ export class NewPackagesScreenComponent implements OnInit {
   HWColumns = ['Hardware Id', 'Description', 'Hardware Position', 'Version'];
   deviceTypeListData = [];
   versionNumber: any;
-
+  
   selectedDevice;
   public file: any;
   public loading = false;
@@ -87,8 +91,7 @@ export class NewPackagesScreenComponent implements OnInit {
 
   isUploading = false;
   fileName;
-
-
+  
   afterTabSelected() { }
 
   onEditClicked() { }
@@ -99,11 +102,10 @@ export class NewPackagesScreenComponent implements OnInit {
   updateComponents(str: string) { }
 
   ngOnInit(): void {
-
     console.log('datasource', this.dataSource);
     this.data = [];
     this.intercom.setSelectedModule('software-mgmt');
-
+    this.child.showC = false;
   }
   goBack() {
     this.router.navigateByUrl('/screens/software-management/packages');
@@ -134,6 +136,7 @@ export class NewPackagesScreenComponent implements OnInit {
               showLoading: true,
             }
           });
+          dialogRef.disableClose = true;
           this.fileName = this.file.name;
           this.loading = true;
           this.fileParser
@@ -149,16 +152,25 @@ export class NewPackagesScreenComponent implements OnInit {
               //   return;
               // }
 
+              
               if (arg) {
                 this.dataSource.data = arg.map(x => {
                   this.uploadInfo.metaData = { hardwareType: x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'],
                 'revision-num': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['revision-num'] };
                   this.uploadInfo.version = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'];
+                  let opswm = [];
+                  if(Array.isArray(x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest) === false){
+                    opswm.push(x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest);
+                  }
                   return {
                     'SOFTWARE MANIFEST FILE': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'],
                     'VERSION NUMBER': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'],
                     'COMPONENT COUNT': x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest?.length,
-                    children : x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((y: any) => {
+                    children : Array.isArray(x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest) === false?
+                    opswm.map((y: any) => {
+                      return {'COMPONENT FILE NAME' : y['component-file-name'], 'VERSION NUMBER' : y['version-number']};
+                    }):                    
+                    x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((y: any) => {
                       return {'COMPONENT FILE NAME' : y['component-file-name'], 'VERSION NUMBER' : y['version-number']};
                     })
                   };
@@ -273,7 +285,7 @@ export class NewPackagesScreenComponent implements OnInit {
     }
     this.packageService
       //.getPackageVersionBySearchParamUsingPOST(this.uploadInfo.contentType, this.uploadInfo.deviceType, this.uploadInfo.fileName.trim() +'.zip', this.uploadInfo.metaData['hardwareType'], this.uploadInfo.version, this.uploadInfo.title.trim())
-      .getPackageVersionBySearchParamUsingPOST(this.uploadInfo.contentType, this.uploadInfo.deviceType, this.uploadInfo.fileName.trim() +'.zip', this.uploadInfo.hardwareType, this.uploadInfo.version, this.uploadInfo.title.trim())
+      .getPackageVersionBySearchParamUsingPOST(this.uploadInfo.contentType, this.uploadInfo.deviceType, this.uploadInfo.fileName.trim() +'.zip', this.uploadInfo.metaData.hardwareType, this.uploadInfo.version, this.uploadInfo.title.trim())
       .subscribe((data: any) => {
         console.log('searchPackage data', data);
         this.uploadInfo.packageDataId = data.packageDataId;
@@ -338,6 +350,13 @@ export class NewPackagesScreenComponent implements OnInit {
   }
 
   startUploadFlow() {
+    if(this.contentOptions.createBtn == 'Next'){
+      this.contentOptions.createBtn = 'Upload'
+      this.child.showC = false;
+      this.contentOptions.isDisabled = true;
+      this.child.callShLib();   
+      return;
+    }
     this.uploadInfo.customerId = this.intercom.model && this.intercom.model.selectedCustomer && this.intercom.model.selectedCustomer.customerId;
     console.log(this.uploadInfo.title, this.uploadInfo.description, this.uploadInfo.activationDate, this.uploadInfo.deviceType);
     if (!this.uploadInfo.title) {
@@ -398,6 +417,7 @@ export class NewPackagesScreenComponent implements OnInit {
       description: this.uploadInfo.description,
       metadata: this.uploadInfo.metaData,
       packageVersionId: data.packageVersionId,
+      activationTime : this.uploadInfo.activationDate
 
     };
     this.packageService.updatePackageVersionUsingPUT(payload as any).subscribe((data: any) => {
@@ -441,6 +461,7 @@ export class NewPackagesScreenComponent implements OnInit {
           showLoading: true,
         }
       });
+      dialogRef.disableClose = true;
       this.fileName = this.file.name;
       this.loading = true;
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
@@ -451,15 +472,20 @@ export class NewPackagesScreenComponent implements OnInit {
               'device-type': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type']
             };
             this.uploadInfo.version = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'];
+            let opswm = [];
+            if(Array.isArray(x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest) === false){
+              opswm.push(x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest);
+            }
             return {
               'SOFTWARE MANIFEST FILE': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'],
               'VERSION NUMBER': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'],
               'COMPONENT COUNT': x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest?.length,
-              children: x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((y: any) => {
-                return {
-                  'COMPONENT FILE NAME': y['component-file-name'],
-                  'VERSION NUMBER': y['version-number']
-                };
+              children: Array.isArray(x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest) === false?
+              opswm.map((y: any) => {
+                return {'COMPONENT FILE NAME' : y['component-file-name'], 'VERSION NUMBER' : y['version-number']};
+              }):                    
+              x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((y: any) => {
+                return {'COMPONENT FILE NAME' : y['component-file-name'], 'VERSION NUMBER' : y['version-number']};
               })
 
             };
@@ -477,5 +503,13 @@ export class NewPackagesScreenComponent implements OnInit {
       this.loading = true;
     }
   }
+  
+
+  checkContentValueAfter(event){
+    this.contentOptions.createBtn = event.createBtn;
+    this.contentOptions.isDisabled = event.isDisabled ;
+    //console.log('event from-',isDisabled);
+  }
+
 
 }

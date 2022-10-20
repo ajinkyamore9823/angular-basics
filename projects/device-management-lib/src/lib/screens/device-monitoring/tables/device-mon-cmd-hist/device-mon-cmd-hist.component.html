@@ -28,7 +28,7 @@
         TIMESTAMP </mat-header-cell>
       <mat-cell *matCellDef="let element"
         style="color: #DADDE0; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
-        {{element.statusOn}} </mat-cell>
+        {{element.statusOn | date : 'MMM d, y, h:mm:ss a'}} </mat-cell>
     </ng-container>
 
     <mat-header-row *matHeaderRowDef="displayedColumns"

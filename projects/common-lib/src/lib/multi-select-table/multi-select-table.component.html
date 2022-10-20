@@ -1,0 +1,82 @@
+<app-select-search [dropdownName]="'Column View'"
+  style="display: block; width: 35%; float: right; padding-bottom: 10px;" [options]="selectCols" [key]="'name'"
+  [isSelectAll]="false" [valueKey]="'value'" (afterSelected)="afterColSelect($event)" [value]="selectedTableColumn"
+  [isSearch]="true" [isCheckbox]="true" class="multiSelect"></app-select-search>
+<div style="float:left;width:100%">
+  <ngx-datatable style="width: 100%;" class="bootstrap" [rows]="rows" [columnMode]="ColumnMode.force"
+    [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [limit]="18" [selected]="selected"
+    [selectionType]="SelectionType.checkbox" (activate)="onActivate($event)" (select)="onSelect($event)"
+    [rowClass]="getRowClass">
+    <ngx-datatable-column [width]="30" [sortable]="false" [canAutoResize]="false" [draggable]="false"
+      [resizeable]="false" [cellClass]="getCellClass">
+      <ng-template ngx-datatable-header-template let-value="value" let-allRowsSelected="allRowsSelected"
+        let-selectFn="selectFn">
+        <div style="padding-top:3px">
+          <input *ngIf='false' type="checkbox" id="selectCb" [checked]="allRowsSelected"
+            (change)="selectFn(!allRowsSelected)" />
+        </div>
+      </ng-template>
+      <ng-template ngx-datatable-cell-template let-value="value" let-isSelected="isSelected"
+        let-onCheckboxChangeFn="onCheckboxChangeFn">
+        <div style="padding-left: 8px;">
+          <input *ngIf="showCheckbox" class="form-check-input" type="checkbox" [checked]="isSelected"
+            (change)="onCheckboxChangeFn($event)" />
+        </div>
+      </ng-template>
+    </ngx-datatable-column>
+    <!-- <ngx-datatable-column *ngFor="let col of cols.slice(0,3)" [name]="keyCol[col]" [prop]="col" [cellClass]="getCellClass" [sortable]="false">        
+      </ngx-datatable-column> -->
+    <ngx-datatable-column *ngFor="let col of cols" [name]="keyCol[col]" [prop]="col" [cellClass]="getCellClass"
+      [sortable]="false">
+      <ng-template let-c="prop" let-row="row" let-value="value" let-i="index" ngx-datatable-cell-template>
+        {{col === 'activeFaults'? row.activeFaults.length>0 ? row.activeFaults[0].reasonCode : 'None':''}}
+        {{col.includes("hierarchy")? row['hierarchy'][col.slice(col.indexOf('.')+1)]: col !== 'activeFaults' ?
+        row[col]:''}}
+      </ng-template>
+    </ngx-datatable-column>
+    <ngx-datatable-column [width]="20" name="" [cellClass]="getCellClass" [sortable]="false">
+      <ng-template let-row="row" let-value="value" let-i="index" ngx-datatable-cell-template>
+        <mat-icon style="color:#6A7987;" class="white-icon" [title]="getTitle(row)" [ngbPopover]="infoicon"
+          placement="left" container="body">info_outlined</mat-icon>
+        <ng-template #infoicon>
+          <div>
+            <label style="font-weight: 100;font-size: 10px;">Logical ID</label><br />
+            <span style="white-space: nowrap;
+              text-overflow: ellipsis;overflow: hidden;">{{row.logicalDeviceId ? row.logicalDeviceId : 'No data
+              available'}}
+              <br /></span>
+            <mat-divider style="padding-top: 7px;"></mat-divider>
+            <label style="font-weight: 100;font-size: 10px;">Agency Name</label><br />
+            <span style="white-space: nowrap;
+              text-overflow: ellipsis;overflow: hidden;">{{row.hierarchy.agencyName?row.hierarchy.agencyName: 'No data
+              available'}} <br /></span>
+            <mat-divider style="padding-top: 7px;"></mat-divider>
+            <label style="font-weight: 100;font-size: 10px;">Operator Name</label><br />
+            <span style="white-space: nowrap;
+              text-overflow: ellipsis;overflow: hidden;">{{row.hierarchy.operatorName?row.hierarchy.operatorName: 'No
+              data
+              available'}} <br /></span>
+            <mat-divider style="padding-top: 7px;"></mat-divider>
+            <label style="font-weight: 100;font-size: 10px;">Facility Name</label><br />
+            <span style="white-space: nowrap;
+              text-overflow: ellipsis;overflow: hidden;">{{row.hierarchy.facilityName?row.hierarchy.facilityName: 'No
+              data
+              available'}} <br /></span>
+            <mat-divider style="padding-top: 7px;"></mat-divider>
+            <label style="font-weight: 100;font-size: 10px;">Bus ID</label><br />
+            <span style="white-space: nowrap;
+              text-overflow: ellipsis;overflow: hidden;">{{row.hierarchy.busId?row.hierarchy.busId: 'No data
+              available'}}
+              <br /></span>
+            <mat-divider style="padding-top: 7px;"></mat-divider>
+            <label style="font-weight: 100;font-size: 10px;">Device Position</label><br />
+            <span style="white-space: nowrap;
+              text-overflow: ellipsis;overflow: hidden;">{{row.hierarchy.position?row.hierarchy.position: 'No data
+              available'}} <br /></span>
+          </div>
+        </ng-template>
+
+      </ng-template>
+    </ngx-datatable-column>
+  </ngx-datatable>
+</div>

@@ -33,6 +33,8 @@ import { WriteBackCommandsResponseDTO } from '../model/writeBackCommandsResponse
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
+import { UpdateDeviceTypeRequestDTO } from '../model/updateDeviceTypeRequestDTO';
+import { TblDeviceTypeDTO } from '../model/tblDeviceTypeDTO';
 
 
 @Injectable()
@@ -50,7 +52,7 @@ export class DeviceTypeControllerService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://dms-dev-api.azurefd.net/services/device-management';
+        this.basePath = 'https://dms-test-api.z01.azurefd.net/services/device-management';
     }
 
     /**
@@ -495,6 +497,58 @@ export class DeviceTypeControllerService {
                 reportProgress: reportProgress
             }
         );
+    }
+
+    /**
+    * To update device Type by id which is not deleted
+    * 
+    * @param deviceTypeId device-type-id
+    * @param updateDeviceTypeRequestDTO updateDeviceTypeRequestDTO
+    * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+    * @param reportProgress flag to report request and response progress.
+    */
+        public updateDeviceTypeUsingPUT(deviceTypeId: number, updateDeviceTypeRequestDTO: UpdateDeviceTypeRequestDTO, observe?: 'body', reportProgress?: boolean): Observable<TblDeviceTypeDTO>;
+        public updateDeviceTypeUsingPUT(deviceTypeId: number, updateDeviceTypeRequestDTO: UpdateDeviceTypeRequestDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblDeviceTypeDTO>>;
+        public updateDeviceTypeUsingPUT(deviceTypeId: number, updateDeviceTypeRequestDTO: UpdateDeviceTypeRequestDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblDeviceTypeDTO>>;
+        public updateDeviceTypeUsingPUT(deviceTypeId: number, updateDeviceTypeRequestDTO: UpdateDeviceTypeRequestDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    
+            if (deviceTypeId === null || deviceTypeId === undefined) {
+                throw new Error('Required parameter deviceTypeId was null or undefined when calling updateDeviceTypeUsingPUT.');
+            }
+    
+            if (updateDeviceTypeRequestDTO === null || updateDeviceTypeRequestDTO === undefined) {
+                throw new Error('Required parameter updateDeviceTypeRequestDTO was null or undefined when calling updateDeviceTypeUsingPUT.');
+            }
+    
+            let headers = this.defaultHeaders;
+    
+            // to determine the Accept header
+            let httpHeaderAccepts: string[] = [
+                '*/*'
+            ];
+            const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+            if (httpHeaderAcceptSelected != undefined) {
+                headers = headers.set('Accept', httpHeaderAcceptSelected);
+            }
+    
+            // to determine the Content-Type header
+            const consumes: string[] = [
+                'application/json'
+            ];
+            const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+            if (httpContentTypeSelected != undefined) {
+                headers = headers.set('Content-Type', httpContentTypeSelected);
+            }
+    
+            return this.httpClient.put<TblDeviceTypeDTO>(`${this.basePath}/api/v1/device-types/${encodeURIComponent(String(deviceTypeId))}`,
+                updateDeviceTypeRequestDTO,
+                {
+                    withCredentials: this.configuration.withCredentials,
+                    headers: headers,
+                    observe: observe,
+                    reportProgress: reportProgress
+                }
+            );
     }
 
 }

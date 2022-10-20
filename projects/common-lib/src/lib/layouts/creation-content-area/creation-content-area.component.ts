@@ -15,12 +15,21 @@ export class CreationContentAreaComponent implements OnInit {
 
   tabs = [];
   breadHeight = 0;
-
+  isDisabled : boolean  ;
   constructor(
     public intercom: IntercomService
   ) { }
 
-  ngOnInit(): void {
+  ngOnInit(): void { 
+    if(this.contentOptions.createBtn === 'Create New Group' || this.contentOptions.createBtn === 'Upload' || this.contentOptions.createBtn === 'Create Campaign'  || this.contentOptions.createBtn === 'Save')  {
+      this.isDisabled = true;
+      console.log('logged',this.isDisabled);
+      console.log('logged1',this.contentOptions.createBtn.value);
+    }
+    else{
+      this.isDisabled = false;
+      console.log('else logged',this.isDisabled);
+    }
     this.breadHeight = this.intercom.getPersist('breadHeight');
   }
 

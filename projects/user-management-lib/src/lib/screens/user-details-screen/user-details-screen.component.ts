@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { COMPONENT_STATE, IntercomService } from 'common-lib';
 import { Utility } from '../../utility';
@@ -23,9 +23,9 @@ export class UserDetailsScreenComponent implements OnInit {
   ) { }
 
   selectedCustomer;
-
+  // @ViewChild('userSet') userSet : any;
   listOptions = {
-    sortKeys: ['displayText', 'userRoles'],
+    sortKeys: ['firstName', 'userRoles'],
     sortLabels: ['Name', 'Role'],
     list: [{}],
     onSelectItem: this.onSelectedItem.bind(this),
@@ -35,7 +35,7 @@ export class UserDetailsScreenComponent implements OnInit {
   mainContentOptions = {
     createBtn: 'New User',
     cancleBtn: 'Edit User',
-    tabs: ['User Details', 'Organization', 'Customer Account'],
+    tabs: ['User Details', 'Customer Account'],
     onCreateClicked: this.onNewUserClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
@@ -58,6 +58,10 @@ export class UserDetailsScreenComponent implements OnInit {
   onSelectedItem(customer) {
     this.selectSidebarItem(customer);
   }
+  // setcheck(){
+  //   console.log('called',);
+  //   this.userSet.onSelectItem(this.selectedUser);
+  // }
 
   updateList(customer: any) {
     if (!customer || !customer.customerId) {
@@ -98,20 +102,18 @@ export class UserDetailsScreenComponent implements OnInit {
   getProfileLetters(firstName = ' ', lastName = ' ') {
     return (firstName[0] + lastName[0]).trim().toUpperCase();
   }
-
-
   selectSidebarItem(user) {
     if (user.userId) {
       this.userService.getUserDetailsByIdUsingGET(user.userId).subscribe((userDetails: any) => {
         this.selectedUser = userDetails;
         this.intercom.setPersist('selectedUser', userDetails);
+        console.log('selectedUser from -->',this.selectedUser);
         this.router.navigateByUrl(`/screens/user-mgmt/user-details`);
       });
     } else {
       this.intercom.setPersist('selectedUser', user);
     }
   }
-
 
   ngOnInit(): void {
     this.activeSlide = this.mainContentOptions.tabs[0];
@@ -129,6 +131,7 @@ export class UserDetailsScreenComponent implements OnInit {
       }
     });
   }
+ 
 
   updateUserContent(customer) {
     this.userService.getCustomersByIdUsingGET(customer.customerId).subscribe(d => {

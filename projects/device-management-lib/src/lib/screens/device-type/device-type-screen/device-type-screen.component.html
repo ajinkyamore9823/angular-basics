@@ -1,6 +1,6 @@
-<listing-content-area [listOptions]="listOptions" pageTitle="Device Type Management"
+<listing-content-area [listOptions]="listOptions" pageTitle="Device Type Management" id="setPgeWdt"
   breadcrumb="Device Type Management > Device Type Details">
-  <tabs-content-area [mainContentOptions]="mainContentOptions">
+  <tabs-content-area [mainContentOptions]="mainContentOptions" id="btnRgtMrgn">
 
     <div class="py-3">
       <div style="border-radius: 8px; background-color: rgba(41,61,74,0.46); box-shadow: 0 1px 4px 0 rgba(0,0,0,0.2);">
@@ -14,7 +14,7 @@
             (emitSelectedTab)="selectedTab($event)" [events]="eventsSubject.asObservable()"></app-scrollabel-tabs>
           <div *ngIf="data.length == 0;else onData">
             <div class="my-4">
-              <p class="pt-3">
+              <p class="pt-3 toggleText">
                 {{ fileUploadMessage }}
               </p>
             </div>
@@ -25,7 +25,7 @@
                   <img src="assets/img/upload-cloud2.svg">
                 </div>
                 <div>
-                  <h3 class="mb-1">Upload the Components</h3>
+                  <h3 class="mb-1 uploadContent">Upload the Components</h3>
                 </div>
               </div>
             </div>
@@ -33,10 +33,9 @@
 
           <ng-template #onData>
             <div class="my-5">
-              <app-nested-collapsible-table [dataSource]="data" [forSoftware]='false'></app-nested-collapsible-table>
-            </div>
+              <app-nested-collapsible-table id='forTableStyle'  [ngClass]="getActiveComp()" [dataSource]="data" [forSoftware]='false'></app-nested-collapsible-table>
+            </div>           
           </ng-template>
-
         </div>
       </div>
     </div>

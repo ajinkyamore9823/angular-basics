@@ -8,12 +8,12 @@
         {{ column }}
       </mat-header-cell>
       <mat-cell *matCellDef="let element" style="font-size: 16px; color: #DADDE0; font-family: 'Roboto';padding: 10px;">
-        {{element[column]}}
+        <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis">{{element[column]}}</div>
       </mat-cell>
     </div>
     <ng-template #showE>
-      <mat-header-cell *matHeaderCellDef></mat-header-cell>
-      <mat-cell *matCellDef="let element">
+      <mat-header-cell *matHeaderCellDef style="flex:0.5"></mat-header-cell>
+      <mat-cell *matCellDef="let element" style="flex:0.5">
         <div *ngIf="expandedElement != element" class="expand_btn">
           <mat-icon>expand_more</mat-icon>
         </div>
@@ -27,7 +27,7 @@
   <ng-container matColumnDef="expandedDetail">
     <mat-cell *matCellDef="let element" [attr.colspan]="displayedColumns?.length"
       style="flex: 0 0 100%;width: 100%;padding: 0;display: flex;">
-      <div style="width: 100%;" class="example-element-detail" *ngIf="element?.submanifest?.length"
+      <div style="width: 100%;z-index: 0;" class="example-element-detail" *ngIf="element?.submanifest?.length"
         [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'">
         <div class="inner-table mat-elevation-z8" *ngIf="expandedElement">
           <mat-table #innerTables [dataSource]="element?.submanifest">
@@ -46,7 +46,7 @@
   </ng-container>
 
   <mat-header-row
-    style="background: #004373; border-bottom: none; font-size: 18px; border-radius: 5px;"
+    style="background: #004373; border-bottom: none; font-size: 18px; border-radius: 5px;z-index:1000;"
     *matHeaderRowDef="displayedColumns"></mat-header-row>
   <mat-row *matRowDef="let element; let i = dataIndex; columns: displayedColumns;" [class.example-element-row]="4"
     [class.example-expanded-row]="expandedElement === element" (click)="toggleRow(element, i)">
@@ -63,17 +63,17 @@
     <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
       <div *ngIf="column != '#';else showE">
         <mat-header-cell *matHeaderCellDef
-          class="mat-header-cell-wrapper" style="padding-left: 1em !important;">
+          class="mat-header-cell-wrapper" style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); font-family: Futura Medium; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;">
           {{ column | uppercase }}
         </mat-header-cell>
         <mat-cell *matCellDef="let element" title="{{ element[column] }}" 
-          style="font-size: 16px; color: #DADDE0; font-family: 'Roboto';padding: 10px; {{fontStyleBold}}">
-          {{ element[column] | truncate:[25] }} 
+          style="cursor: pointer; padding-left: 1em !important; {{fontStyleBold}}">
+          <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;padding-left: 12px;">{{ element[column]}} </div>
         </mat-cell>
       </div>
       <ng-template #showE>
-        <mat-header-cell *matHeaderCellDef></mat-header-cell>
-        <mat-cell *matCellDef="let element;let j = index;">
+        <mat-header-cell *matHeaderCellDef style="flex:0.5"></mat-header-cell>
+        <mat-cell *matCellDef="let element;let j = index;" style="flex:0.5">
           <div *ngIf="expandedElement == j" class="page-item">
             <mat-icon style="color: #6A7987;">expand_more</mat-icon>
           </div>
@@ -86,9 +86,9 @@
 
     <!-- Expandable Table -->
     <ng-container matColumnDef="expandedDetail">
-      <mat-cell *matCellDef="let element; let j = index" [attr.colspan]="displayedColumns?.length"
-        >
-        <div style="width: 100%; border-radius: 8px; background-color: rgba(41,61,74,0.46);" class="p-2 example-element-detail" *ngIf="element?.children?.length > 0"
+      <mat-cell *matCellDef="let element; let j = index" [attr.colspan]="displayedColumns?.length" >
+        <div style="width: 100%; border-radius: 8px; background-color: rgba(41,61,74,0.46); z-index: 0;" class="p-2 example-element-detail" 
+          *ngIf="element?.children?.length > 0;else showElse"
           [@detailExpand]="expandedElement >= 0 ? 'expanded' : 'collapsed'">
           <div class="inner-table">
             <mat-table #innerTables [dataSource]="element.children">
@@ -102,17 +102,25 @@
             </mat-table>
           </div>
         </div>
+        <ng-template #showElse>
+        <div
+          class="p-1"
+        style="align-content: center;  font-weight: 500;font-size: 15px;"  [@detailExpand]="expandedElement == 0 ? 'expanded' : 'collapsed'">No 
+        records
+        found
+      </div></ng-template>
       </mat-cell>
+    
     </ng-container>
 
     <mat-header-row
-      style="background: #004373; border-bottom: none; font-size: 18px; border-radius: 5px;"
+      style="background: #004373; border-bottom: none; font-size: 18px; border-radius: 5px;z-index: 1000;min-height: 50px;"
       *matHeaderRowDef="displayedColumns"></mat-header-row>
     <mat-row *matRowDef="let element; columns: displayedColumns;let i = dataIndex" [class.example-element-row]="4"
       [class.example-expanded-row]="expandedElement === i" (click)="toggleRow(element, i)">
     </mat-row>
     <mat-row *matRowDef="let row; columns: ['expandedDetail'];let i = dataIndex"
-      [ngStyle]="{'display': expandedElement === i ? 'block' : 'none'}" class="example-detail-row">
+      [ngStyle]="{'display': expandedElement === i ? 'block' : 'none'}" [class.having-child]="true" class="example-detail-row">
     </mat-row>
   </mat-table>
 </ng-template>

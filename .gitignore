@@ -54,3 +54,4 @@ yarn.lock
 
 #ignore package-lock.json for projects and libraries
 package-lock.json
+*.zip

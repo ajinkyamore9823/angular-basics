@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, OnDestroy, ViewChild} from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { DeviceControllerService, DeviceGroupControllerService, DeviceResourceService, FilterCriteriaReqDTO, ManifestContentDTO, ManifestVersionResourceService, TblActionStatusHistoryResourceService, PackageVersionResourceService, ContentDataMappingResourceService } from 'api-lib';
 import { IntercomService, PaginationComponent } from 'common-lib';
@@ -9,6 +9,7 @@ import { UpdateResourceService } from 'api-lib';
 import { COMPONENT_STATE } from 'common-lib';
 import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
+import { timer, Subscription } from 'rxjs';
 
 declare let FullscreenControl;
 
@@ -17,7 +18,10 @@ declare let FullscreenControl;
   templateUrl: './view-device-monitor-screen.component.html',
   styleUrls: ['./view-device-monitor-screen.component.scss']
 })
-export class ViewDeviceMonitorScreenComponent implements OnInit {
+export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
+
+  subscription: Subscription;
+  timer: any;
 
   constructor(
     private dialog: MatDialog,
@@ -35,6 +39,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   }
 
+  @ViewChild('dh') deviceHierarchyComp: any;
+  @ViewChild('devActFaults') deviceActiveFaultEl: any;
   showDeviceMessage: boolean = false;
   showDeviceGroupsList: boolean = false;
   showDefaultView: boolean = true;
@@ -44,26 +50,29 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   theme: any;
   isLoading = false;
   showFilter : boolean = false;
-  showMap : boolean =false;
+  showMap : boolean = false;
+  showMap1 : boolean = false;
   rows = [];
   lng: any = [];
   lat: any = [];
-
   currentActiveTabIndex: number = 0;
 
   listOptions = {
-    sortKeys: ['title'],
-    sortLabels: ['Device Name'],
+    sortKeys: ['title','faultStatus','connectionState'],
+    sortLabels: ['Device Name','Fault Status','Connection State'],
     list: [{}],
     onSelectItem: this.selectSidebarItem.bind(this),
     paginationEnabled: true
   };
+  sortOptionChanged:any;
+  deviceGroupDevice = false;
+  selectedViewDevicesOption: any;
 
   mainContentOptions = {
     createBtn: false,
     cancleBtn: false,
     refreshBtn: true,
-    tabs: ['Status', 'Device Properties', 'Device Manifest', 'Configuration Tables', 'Key Status'],
+    tabs: ['Status', 'Device Properties', 'Device Manifest', 'Configuration Files','Device Hierarchy' ],
     onCreateClicked: this.onCreateClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
@@ -86,8 +95,9 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   };
 
+
   activeSlide: string;
-  tabs: string[] = ['Status', 'Device Properties', 'Device Manifest', 'Configuration Tables', 'Key Status'];
+  tabs: string[] = ['Status', 'Device Properties', 'Device Manifest', 'Configuration Files','Device Hierarchy'];
 
   deviceConfigurationTabs = ['Software Manifest', 'Hardware Components'];
   activeDeviceConfSlide: string;
@@ -100,7 +110,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
   configTablesDataSource = [];
 
-  statusTabs = ['Command History', 'Event History', 'Software Update History', 'Configuration Table Update History'];
+  statusTabs = ['Command History', 'Event History', 'Software Update History','Configuration Files Update History','Active Fault Codes'];
   activeStatusSlide = '';
 
   commandSelected: boolean = false;
@@ -142,8 +152,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   ];
 
   public expandedElement: any;
-
-  dtabs = ['Update', 'Configuration tables'];
+  
+  dtabs = ['Update', 'Configuration Files'];
   activeTab = 'Update';
 
   dataSoftwareSource = [];
@@ -185,25 +195,33 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   refreshContent() {
    if(!this.activeSlide || this.activeSlide === '' || this.activeSlide === 'Status'){
          console.log("on refresh",this.activeSlide);
-
+         this.selectSidebarItem(this.selectedDevice);
           this.activeSlide = this.tabs[0];
     this.Breadcrumb = this.tabs[0];
     this.activeStatusSlide = '';
     }else if(this.activeSlide === 'Device Properties'){
           console.log("on refresh",this.activeSlide);
-
+          this.selectSidebarItem(this.selectedDevice);
         setTimeout(() => {
         this.initJSONEditor();
-      }, 1000);
+      }, 1000); 
 
-    }else if(this.activeSlide === 'Device Configuration'){
+    }else if(this.activeSlide === 'Device Manifest'){
           console.log("on refresh",this.activeSlide);
-
-
-    }else if(this.activeSlide === 'Configuration Tables'){
+          if(this.activeDeviceConfSlide === "Software Manifest"){
+            this.selectDeviceConfigurationTab('Software Manifest');
+          }else{
+            this.selectDeviceConfigurationTab('Hardware Components');
+          }
+          
+          
+    }else if(this.activeSlide === 'Configuration Files'){
     console.log("on refresh",this.activeSlide);
+    this.afterTabSelected(this.activeSlide);
 
     }
+    else (this.activeSlide === 'Device Hirerachy')
+      console.log("on refresh",this.activeSlide);
   }
 
   ngOnInit(): void {
@@ -211,14 +229,49 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     this.showDeviceGroupsList = false;
     this.commandSelected = false;  
     this.showDefaultView = true;
+    this.deviceGroupDevice = false;
 
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
+    this.intercom.getISub('selectedCustomer').subscribe(customer =>{
+      let sc:FilterCriteriaReqDTO  = {filterCriteria : "{\"td.customer_id\":"+customer.customerId+"}"};
+      this.deviceController.getDeviceDetailsBySearchUsingPOST(sc, 0, 2000).subscribe(resp => {
+        console.log('response for device based on status', resp);
+        let devices = resp.content;
+        var ordering = {}, // map for efficient lookup of sortIndex
+        sortOrder = ['Out of Service','Degraded','None'];
+        for (var i=0; i<sortOrder.length; i++)
+        ordering[sortOrder[i]] = i;
+        devices.sort( function(a:any, b:any) {
+            return (ordering[a.faultStatus] - ordering[b.faultStatus]) || a.connectionState.localeCompare(b.connectionState);
+        });
+        this.deviceMonitoringListData = PaginationComponent.processPages(devices, this.PAGES, this.PER_PAGE);
+        this.listOptions = {
+          ...this.listOptions,
+          list: resp.content
+        };          
+
+        if (this.deviceMonitoringListData !== undefined && this.deviceMonitoringListData.length>0) {
+                        console.log("fail in loading",this.selectedDevice)
+          if(this.deviceGroupDevice === false){
+            this.selectSidebarItem(this.deviceMonitoringListData[0][0]);
+          }          
+          this.intercom.setPersist('selectedDevice', this.deviceMonitoringListData[0][0]);
+          this.selectedDevice = this.deviceMonitoringListData[0][0];
+          //this.fetchInfo(this.selectedDevice);
+        }        
+      });
+    })
     this.activeSlide = this.tabs[0];
     this.Breadcrumb = this.tabs[0];
     this.intercom.setSelectedModule('device-mgmt');
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
 
     this.route.queryParams.subscribe(queryParams => {
+
+      if(queryParams && queryParams.deviceId !== undefined && queryParams.deviceId !== null){
+        this.deviceGroupDevice = true;
+        this.selectSidebarItem(queryParams);
+      }
       
       if (queryParams && queryParams.deviceStatus && queryParams.custId && queryParams.deviceTypeId && queryParams.type) {
         let deviceStatus = queryParams.deviceStatus;
@@ -229,11 +282,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
         let searchCriteria: FilterCriteriaReqDTO;
        if (type === 'fault_status') {
           searchCriteria = {
-            filterCriteria: "{\"$and\":[{\"customer_id\":" + customerId + "},{\"td.device_type_id\":" + deviceTypeId + "},{\"is_deleted\":\"false\"},{\"$not\":[{\""+ type + "\":\""+ deviceStatus +"\"}]}]}"
+            filterCriteria: "{\"$and\":[{\"td.customer_id\":" + customerId + "},{\"td.device_type_id\":" + deviceTypeId + "},{\"is_deleted\":\"false\"},{\"$not\":[{\""+ type + "\":\""+ deviceStatus +"\"}]}]}"
           }
         } else {
           searchCriteria = {
-            filterCriteria: "{\"$and\":[{\"customer_id\":" + customerId + "},{\"td.device_type_id\":" + deviceTypeId + "},{\"is_deleted\":\"false\"},{\"" + type + "\":\""+ deviceStatus + "\"}]}"
+            filterCriteria: "{\"$and\":[{\"td.customer_id\":" + customerId + "},{\"td.device_type_id\":" + deviceTypeId + "},{\"is_deleted\":\"false\"},{\"" + type + "\":\""+ deviceStatus + "\"}]}"
           }
         }
         console.log('search criteria ', searchCriteria);
@@ -243,36 +296,36 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
           this.listOptions = {
             ...this.listOptions,
             list: resp.content
-          };
+          };          
 
-          if (!this.selectedDevice || Object.keys(this.selectedDevice).length == 0) {
+          if (this.deviceMonitoringListData !== undefined && this.deviceMonitoringListData.length>0) {
                           console.log("fail in loading",this.selectedDevice)
 
             this.selectSidebarItem(this.deviceMonitoringListData[0]);
             this.intercom.setPersist('selectedDevice', this.deviceMonitoringListData[0]);
             this.selectedDevice = this.deviceMonitoringListData[0];
-            this.fetchInfo(this.selectedDevice);
+            //this.fetchInfo(this.selectedDevice);
           }        
         });
       } else {
-        this.deviceController.getDeviceListUsingGET(0, 5000).subscribe((resp: any) => {
-          console.log('get all devices response', resp);
-          this.devices = resp;
-          this.deviceMonitoringListData = PaginationComponent.processPages(resp, this.PAGES, this.PER_PAGE);
-          this.listOptions = {
-            ...this.listOptions,
-            list: resp
-          };
+        // this.deviceController.getDeviceListUsingGET(0, 5000).subscribe((resp: any) => {
+        //   console.log('get all devices response', resp);
+        //   this.devices = resp;
+        //   this.deviceMonitoringListData = PaginationComponent.processPages(resp, this.PAGES, this.PER_PAGE);
+        //   this.listOptions = {
+        //     ...this.listOptions,
+        //     list: resp
+        //   };
 
-          if (!this.selectedDevice || Object.keys(this.selectedDevice).length == 0) {
-                          console.log("fail in loading",this.selectedDevice)
+        //   if (this.deviceMonitoringListData !== undefined && this.deviceMonitoringListData.length>0) {
+        //                   console.log("fail in loading",this.selectedDevice)
 
-            this.selectSidebarItem(this.deviceMonitoringListData[0]);
-            this.intercom.setPersist('selectedDevice', this.deviceMonitoringListData[0]);
-            this.selectedDevice = this.deviceMonitoringListData[0];
-            this.fetchInfo(this.selectedDevice);
-          }
-        });
+        //     this.selectSidebarItem(this.deviceMonitoringListData[0]);
+        //     this.intercom.setPersist('selectedDevice', this.deviceMonitoringListData[0]);
+        //     this.selectedDevice = this.deviceMonitoringListData[0];
+        //     //this.fetchInfo(this.selectedDevice);
+        //   }
+        // });
       }
     });
     if (this.selectedDevice.deviceId) {
@@ -280,20 +333,74 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
 
       this.fetchInfo(this.selectedDevice);
     }
+    //Starting timer for 30 secs
+    this.timer = timer(1, 30000);
+    this.subscription = this.timer.subscribe(() => {
+      if(this.selectedDevice != undefined && this.selectedDevice.deviceId){
+        //this.map.sources.clear();
+        this.deviceController.getDeviceByIdUsingGET(this.selectedDevice.deviceId)
+        .subscribe((resp) => {
+          this.intercom.setPersist('selectedDevice', resp)
+          this.selectedDeviceDetails = resp;
+          // let  locs = [
+          // {
+          //   latitude:-1.17583,
+          //   longitude:131.66860
+          // },
+          // {
+          //   latitude:37.02966,
+          //   longitude:65.86078
 
+          // }
+          // ,{
+          //   latitude:21.61310,
+          //   longitude:39.21475
+          // }
+          // ]
+          // let index = Math.floor(Math.random() * (3 - 1 + 1) + 1)
+          // this.selectedDeviceDetails.latitude = locs[index-1].latitude;
+          // this.selectedDeviceDetails.longitude = locs[index-1].longitude;
+          //this.fetchInfo(this.selectedDevice);
+          this.showMap1 = true;          
+          this.loadMap();
+          // setTimeout(()=>{
+          //   this.showMap1 = true;
+          //   setTimeout(() => {
+          //     this.loadMap();
+          //   }, 20);
+          // },10)
+          
+        });
+      }
+    });
   }
 
   // method overridding
   selectSidebarItem(device) {
+    window.scroll({ 
+      top: 0, 
+      left: 0, 
+      behavior: 'smooth' 
+    });
     if (device.deviceId) {
       this.deviceController.getDeviceByIdUsingGET(device.deviceId)
         .subscribe((resp) => {
           this.intercom.setPersist('selectedDevice', resp)
           this.selectedDevice = resp;
           this.fetchInfo(this.selectedDevice);
-          setTimeout(() => {
-            this.loadMap();
-          }, 500);
+          this.showMap1 = false;
+          setTimeout(()=>{
+            this.showMap1 = true;
+            setTimeout(() => {
+              this.loadMap();
+            }, 300);
+          },100)
+          if(this.deviceActiveFaultEl != undefined){
+            this.deviceActiveFaultEl.getActiveFaults(this.selectedDevice.deviceId); 
+          }
+          if(this.deviceHierarchyComp != undefined){
+            this.deviceHierarchyComp.fetchInfo(this.selectedDevice);
+          }
         });
     } else {
       console.log("1>>>>>>>>>>>>>>",this.selectedDevice,device)
@@ -308,20 +415,13 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     this.deviceController.getDeviceByIdUsingGET(device.deviceId).subscribe(resp => {
       this.selectedDeviceDetails = resp;
       console.log('selectedDeviceDetails', this.selectedDeviceDetails);
-      this.commandList = [{
-        subTitle: 'Opreational State',
-        title: this.selectedDeviceDetails.operationalStatus,
-        createdOn: this.selectedDeviceDetails.operationalStatusAt
-      },
-      {
-        subTitle: 'Connection State:',
-        title: this.selectedDeviceDetails.connectionState,
-        createdOn: this.selectedDeviceDetails.connectionStateAt
-      },
+      this.commandList = [
       {
         subTitle: 'Fault Status:',
         title: this.selectedDeviceDetails.faultStatus,
-        createdOn: this.selectedDeviceDetails.faultStatusAt
+        createdOn: this.selectedDeviceDetails.faultStatusAt,
+        link: 'assets/img/Password_check_Icon.svg',
+        eventname: 'ActiveFaultHistory'
       },
       {
         subTitle: 'Latest Event:',
@@ -332,28 +432,28 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       },
       {
         subTitle: 'Device Groups:',
-        title: '4 GROUPS',
+        title: 'View Groups',
         createdOn: new Date().toDateString(),
         link: 'assets/img/Password_check_Icon.svg',
         eventname: 'DeviceGroupList'
       },
       {
         subTitle: 'Latest Command:',
-        title: 'COMMAND CODE',
+        title: 'Command Code',
         createdOn: new Date().toDateString(),
         link: 'assets/img/Password_check_Icon.svg',
         eventname: 'CommandHistory'
       },
       {
         subTitle: 'Software Update Status:',
-        title: 'SUCCESS',
+        title: 'View Updates',
         createdOn: new Date().toDateString(),
         link: 'assets/img/Password_check_Icon.svg',
         eventname: 'SoftwareUpdateHistory'
       },
       {
-        subTitle: 'Configuration Table Update Status:',
-        title: 'CONNECTED',
+        subTitle: 'Configuration Files Update Status:',
+        title: 'View Updates',
         createdOn: new Date().toDateString(),
         link: 'assets/img/Password_check_Icon.svg',
         eventname: 'ConfigurationTableUpdateHistory'
@@ -404,6 +504,17 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       }, 200);
       
     }
+    if(item && item.eventname === 'ActiveFaultHistory'){
+      this.activeStatusSlide = 'Active Fault Codes';
+      this.showDeviceMessage = false;
+      this.showDeviceGroupsList = false;
+      this.commandSelected = true;  
+      this.showDefaultView = false;
+      this.currentActiveTabIndex = 4;
+      setTimeout(() => {        
+        this.selectedTab("Active Fault Codes");
+      }, 200);
+    }
     if (item && item.eventname === 'SoftwareUpdateHistory') {
       this.activeStatusSlide = 'Software Update History';
       console.log('active slide', this.activeStatusSlide);
@@ -417,14 +528,14 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       }, 200);
     }
     if (item && item.eventname === 'ConfigurationTableUpdateHistory') {
-      this.activeStatusSlide = 'Configuration Table Update History';
+      this.activeStatusSlide = 'Configuration Files Update History';
       this.showDeviceMessage = false;
       this.showDeviceGroupsList = false;
       this.commandSelected = true;  
       this.showDefaultView = false;
       this.currentActiveTabIndex = 3;
       setTimeout(() => {        
-        this.selectedTab("Configuration Table Update History");
+        this.selectedTab("Configuration Files Update History");
       }, 200);
     }
   }
@@ -469,7 +580,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
   
       setTimeout(() => {
         this.loadMap();
-      }, 500);
+      }, 200);
     }
     if ('Device Properties' === this.activeSlide) {
       this.activeStatusSlide = null;
@@ -477,7 +588,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
         this.initJSONEditor();
       }, 1000);
     }
-    if ('Configuration Tables' === this.activeSlide) {
+    if ('Configuration Files' === this.activeSlide) {
       this.configTablesDataSource = [];
       const l = [];
       this.deviceResourceService.getAllCurrentDeviceConfigUsingGET(this.selectedDevice.deviceId, 'CONFIG', 0, 1000).subscribe(resp => {
@@ -486,14 +597,14 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
           let data = resp.content;
           data.forEach(el => {
             const x = {
-              'TABLEFILE NAME': el.title,
+              'CONFIGURATION FILE NAME': el.title,
               'VERSION NUMBER': el.version
             };
             l.push(x);
           });
         } else {
           const x = {
-            'TABLEFILE NAME': '',
+            'CONFIGURATION FILE NAME': '',
             'VERSION NUMBER': ''
           };
           l.push(x);
@@ -501,7 +612,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
         this.configTablesDataSource = l;
         }, error => {
           const x = {
-            'TABLEFILE NAME': '',
+            'CONFIGURATION FILE NAME': '',
             'VERSION NUMBER': ''
           };
           l.push(x);
@@ -712,13 +823,13 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     this.activeStatusSlide = tab;
     if (tab === this.statusTabs[2]) {
       this.currentActiveTabIndex = 2;
-      this.updatemgmtService.getAllCampaignUsingGET(this.selectedDevice.deviceId).subscribe(
+      this.updatemgmtService.getAllCampaignUsingGET(this.selectedDevice.deviceId,'SOFTWARE').subscribe(
         (data) => {
           const da = data.content.map(d => {
             return {
               'CAMPAIGN NAME AND ID': `${d.campaignTitle} ${d.campaignId}`,
               'UPDATE STATUS': `${d.status}`,
-              TIMESTAMP: d.activationTime,
+              TIMESTAMP: d.statusHistory.filter(a => a['update_status'] === d.status).map(a => a['status_on'])[0],
               children: {
                 Update: [],
                 'Software Details':[],
@@ -740,9 +851,33 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       );
     }
     if (tab === this.statusTabs[3]) {
-      this.dataSoftwareContent = [];
-      this.dataSource = [];
       this.currentActiveTabIndex = 3;
+      this.updatemgmtService.getAllCampaignUsingGET(this.selectedDevice.deviceId,'CONFIG').subscribe(
+        (data) => {
+          const da = data.content.map(d => {
+            return {
+              'CAMPAIGN NAME AND ID': `${d.campaignTitle} ${d.campaignId}`,
+              'UPDATE STATUS': `${d.status}`,
+              TIMESTAMP: d.statusHistory.filter(a => a['update_status'] === d.status).map(a => a['status_on'])[0],
+              children: {
+                Update: [],
+                'Software Details':[],
+              },
+              data
+            };
+          });
+          this.currentActiveTabIndex = 2;
+          this.dataSoftwareContent = da;
+          this.dataSoftwareSource = da;
+          this.PER_PAGE = data.size;
+          this.PAGES = data.totalPages;
+        },
+        (err) => {
+          this.dataSoftwareContent = [];
+          this.dataSoftwareSource = [];
+          console.log('ERRL ', err);
+        }
+      );
     }
   }
 
@@ -874,16 +1009,31 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
       this.map.imageSprite.add('red-vehicle-icon', 'assets/img/icon/notinoperationvehicle.svg');
       this.map.imageSprite.add('orange-vehicle-icon', 'assets/img/icon/faultyvehicle.svg');
       this.map.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/disconnectedvehicle.svg');
-      // Construct a zoom control and add it to the map.
-      this.map.controls.add(new Atlas.control.ZoomControl(), {
-        position: Atlas.ControlPosition.BottomLeft
-      });
 
-      this.map.controls.add(new FullscreenControl({
-        style: 'auto'
-      }), {
-        position: Atlas.ControlPosition.BottomLeft
-      });
+      setTimeout(() => {
+        let vaControls = this.map.controls.getControls();
+        this.map.controls.remove(vaControls);
+        setTimeout(() =>{
+          this.map.controls.add(new Atlas.control.ZoomControl(), {
+              position: Atlas.ControlPosition.BottomLeft
+            });
+            this.map.controls.add(new FullscreenControl({
+              style: 'auto'
+            }), {
+              position: Atlas.ControlPosition.BottomLeft
+            });
+        },50)
+      }, 50);
+      // Construct a zoom control and add it to the map.
+      // this.map.controls.add(new Atlas.control.ZoomControl(), {
+      //   position: Atlas.ControlPosition.BottomLeft
+      // });
+
+      // this.map.controls.add(new FullscreenControl({
+      //   style: 'auto'
+      // }), {
+      //   position: Atlas.ControlPosition.BottomLeft
+      // });
       this.rows = [{
         ...this.selectedDeviceDetails
       }];
@@ -914,13 +1064,13 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
         let iconName = '';
         let status = '';
         // if(f>no>nc>healty)
-        if (device.faultStatus != 'No Fault') {
+        if (device.faultStatus != 'None') {
           iconName = 'orange-vehicle-icon';
           status = 'Faulty';
         } else if (device.operationalStatus != 'In Operation') {
           iconName = 'red-vehicle-icon';
           status = 'Not In Operation';
-        } else if (device.connectionState == 'Disconnected') {
+        } else if (device.connectionState != 'Connected') {
           iconName = 'grey-vehicle-icon';
           status = 'Disconnected';
         } else {
@@ -1013,12 +1163,14 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     this.map.events.add('mouseleave', symbolLayer, function () {
       popup.close();
     });
-    this.map.setCamera({
-      center: [this.lng[0], this.lat[0]],
-      zoom: 15,
-      duration: 200,
-      type: 'fly'
-    });
+    if(this.lng[0] !== undefined && this.lat[0] !== undefined){
+      this.map.setCamera({
+        center: [this.lng[0], this.lat[0]],
+        zoom: 10,
+        duration: 200,
+        type: 'fly'
+      });
+    }    
   }
 
   removeMapLayers() {
@@ -1030,20 +1182,85 @@ export class ViewDeviceMonitorScreenComponent implements OnInit {
     }
   }
 
-mapClickedEvent(event){
-  console.log("map clicked event in dm",event);
-  this.showMap = event;
-  this.showFilter = false;
-}
+  mapClickedEvent(event) {
+    console.log("map clicked event in dm", event);
+    this.showMap = event;
+    if(this.showMap === true){
+      if(this.subscription){
+        this.subscription.unsubscribe()
+      }
+    }else{
+      if(this.subscription){
+        this.subscription = this.timer.subscribe(() => {
+          if(this.selectedDevice != undefined && this.selectedDevice.deviceId){
+            //this.map.sources.clear();
+            this.deviceController.getDeviceByIdUsingGET(this.selectedDevice.deviceId)
+            .subscribe((resp) => {
+              this.intercom.setPersist('selectedDevice', resp)
+              this.selectedDeviceDetails = resp;
+              // let  locs = [
+              // {
+              //   latitude:-1.17583,
+              //   longitude:131.66860
+              // },
+              // {
+              //   latitude:37.02966,
+              //   longitude:65.86078
+    
+              // }
+              // ,{
+              //   latitude:21.61310,
+              //   longitude:39.21475
+              // }
+              // ]
+              // let index = Math.floor(Math.random() * (3 - 1 + 1) + 1)
+              // this.selectedDeviceDetails.latitude = locs[index-1].latitude;
+              // this.selectedDeviceDetails.longitude = locs[index-1].longitude;
+              //this.fetchInfo(this.selectedDevice);
+              this.showMap1 = true;          
+              this.loadMap();
+              // setTimeout(()=>{
+              //   this.showMap1 = true;
+              //   setTimeout(() => {
+              //     this.loadMap();
+              //   }, 20);
+              // },10)
+              
+            });
+          }
+        });
+      }
+    }
+    setTimeout(() => {
+      this.loadMap();
+    }, 200);
+    if (event) {
+      this.showFilter = false;
+    }
+    else {
+      if (document.getElementsByClassName('active-filter-btn').length) {
+        this.showFilter = true;
+      }
+    }
+  }
 
-filterClickedEvent(event){
-  this.showFilter = event;
-  this.showMap = false;
-  console.log("filter clicked event in dm",event)
-}
+  filterClickedEvent(event) {
+    this.showFilter = event;
+    setTimeout(() => {
+      this.loadMap();
+    }, 200);
+    console.log("filter clicked event in dm", event)
+    if (event) {
+      this.showMap = false;
+    }
+  }
 devices :any = [];
 updatedDevicesEvent(event){
-      this.devices = event;
+      this.devices = event.map(d =>{
+        let device = d;
+        device.title = d.serialNo
+        return device
+      });
            this.listOptions = {
             ...this.listOptions,
             list: this.devices
@@ -1051,7 +1268,9 @@ updatedDevicesEvent(event){
  
     console.log("devices event in dm",event)
 }
-
+viewDevicesSelected(event){
+  this.selectedViewDevicesOption = event;
+}
 updatedDevicesFromMap(event){
         this.devices = event;
            this.listOptions = {
@@ -1060,6 +1279,16 @@ updatedDevicesFromMap(event){
           };
  
     console.log("devices event in dm from map",event)
+}
+afterSortClickedFun($event){
+  this.sortOptionChanged = $event 
+}
+
+ngOnDestroy() {
+  // Close interval on destroy life cycle event
+  if (this.subscription) {
+    this.subscription.unsubscribe();
+  }
 }
 
 }

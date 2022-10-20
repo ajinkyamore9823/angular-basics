@@ -1,7 +1,8 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { UserResourceService } from 'api-lib';
-import { IntercomService, COMPONENT_STATE } from 'common-lib';
+import { UserResourceService,AccountResourceService } from 'api-lib';
+import { IntercomService, COMPONENT_STATE, PopupComponent } from 'common-lib';
 
 
 @Component({
@@ -22,7 +23,9 @@ export class RolePrivilegesScreenComponent implements OnInit {
     sortLabels: ['Role'],
     list: [{}],
     onSelectItem: this.onSelectItem.bind(this),
-    paginationEnabled: false
+    paginationEnabled: false,
+    onDeleteItem: this.onRoleDelete.bind(this),
+    showDelete: true
   };
 
   mainContentOptions = {
@@ -34,7 +37,7 @@ export class RolePrivilegesScreenComponent implements OnInit {
     afterTabSelected: this.afterTabSelected.bind(this),
   };
 
-  constructor(public router: Router, private intercom: IntercomService, private userService: UserResourceService) { }
+  constructor(public router: Router, private intercom: IntercomService, private userService: UserResourceService, private dialog: MatDialog,private accountResourceService:AccountResourceService) { }
 
   ngOnInit(): void {
     this.selectedRole = this.intercom.getPersist('selectedRole');
@@ -44,14 +47,22 @@ export class RolePrivilegesScreenComponent implements OnInit {
     this.intercom.setSelectedModule('role-mgmt');
 
     // Roles Sidebar Data
-    this.userService.getAllRolesUsingGET().subscribe((roles) => { // Fetching All Rows for Sidebar
-      this.rolesList = roles;
+    this.getRoles();
+  }
 
-      if (!this.selectedRole || Object.keys(this.selectedRole).length == 0) {
-        console.log('No Selected Role', this.selectedRole, this.intercom.getPersist('selectedRole'));
-        this.selectedRole = this.rolesList[0];
+  getRoles(){
+    this.userService.getAllRolesUsingGET().subscribe((roles) => { // Fetching All Rows for Sidebar
+      this.rolesList = roles.sort((a,b) => a.name.localeCompare(b.name));
+
+      // if (!this.selectedRole || Object.keys(this.selectedRole).length == 0) {
+      //   console.log('No Selected Role', this.selectedRole, this.intercom.getPersist('selectedRole'));
+      //   this.selectedRole = this.rolesList[0];
+      //   this.intercom.setPersist('selectedRole', this.rolesList[0]);
+      // }
+
+
+      this.selectedRole = this.rolesList[0];
         this.intercom.setPersist('selectedRole', this.rolesList[0]);
-      }
 
       // Will Render the main content
       if (this.selectedRole.name) {
@@ -67,6 +78,26 @@ export class RolePrivilegesScreenComponent implements OnInit {
         }
       }, 1000);
 
+    }, (err)=>{
+      if(err){
+        let title = "Failed to get all roles";
+let desc = "It was not possible to upload this file at moment please try again later.";
+         if(err.status === 403){
+ title = "Access Denied"
+ desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
+}
+         const failPopup = this.dialog.open(PopupComponent, {
+           data: {
+             title: title,
+             description: desc,
+             type : "ERROR"
+           }
+         });
+
+         failPopup.afterClosed().subscribe(data =>{
+          this.router.navigate(['/screens/dashboard']);
+         });
+     }
     });
   }
 
@@ -114,6 +145,64 @@ export class RolePrivilegesScreenComponent implements OnInit {
         }
       });
     } catch (error) { }
+  }
+
+  onRoleDelete(item:any){
+    const successPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "Confirm Role Deletion",
+        description: 'Do you want to proceed with deletion of role: '+item.name+' ?',
+        progressTitle: '',
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true
+      },
+      disableClose: true
+    });
+    successPopup.afterClosed().subscribe((d) => {
+      if(d?.data === "success"){
+        this.accountResourceService.deleteRoleUsingDELETE(item.id).subscribe(data =>{
+          const deletePopup = this.dialog.open(PopupComponent, {
+            data: {
+              title: "Role Deletion",
+              description: 'Role successfully deleted',
+              progressTitle: '',
+              showLoading: false,
+              showCompleted: false,
+              showConfirm: false
+            },
+            disableClose: true
+          })
+          deletePopup.afterClosed().subscribe(d=>{
+            this.getRoles();
+          })
+        },
+        error=>{
+          let message = 'Failed to delete role: '+ item.name;
+
+          let count = error.error.detail.match(/\d+/)
+
+          if(count != null){
+            message = message + ' as its is asscociated with '+count[0]+''.concat( count[0] > 1 ? ' users': ' user');
+          }
+
+          const deletePopup = this.dialog.open(PopupComponent, {
+            data: {
+              title: "Role Deletion",
+              description: message,
+              progressTitle: '',
+              showLoading: false,
+              showCompleted: false,
+              showConfirm: false
+            },
+            disableClose: true
+          })
+        })
+        console.log("Delete role : "+ item);
+      }else{
+        console.log("failure");
+      }
+    });
   }
 
 }

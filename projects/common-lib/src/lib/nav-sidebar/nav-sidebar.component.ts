@@ -2,6 +2,7 @@ import { ChangeDetectorRef, Component, ElementRef, NgZone, OnInit, ViewChild } f
 import { LocalStorageService } from '../services/local-storage.service';
 import { IntercomService } from '../services/intercom.service';
 import { UserDTO } from 'api-lib';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-nav-sidebar',
@@ -18,56 +19,77 @@ export class NavSidebarComponent implements OnInit {
   private user: UserDTO | any;
   public isAdmin: boolean;
 
+  public children: any =  [];
+  public selectedItem: any = {};
+
   public inActiveIcons = {
-    dashboard: 'assets/img/Dashboard-Icon-inactive.svg',
-    'user-mgmt': 'assets/img/user-mgmt-icon-inactive.svg',
-    'role-mgmt': 'assets/img/role-mgmt-icon-inactive.svg',
-    'device-mgmt': 'assets/img/device-mgmt-icon-inactive.svg',
-    'software-mgmt': 'assets/img/software-mgmt-icon-inactive.svg',
-    'campaign-mgmt': 'assets/img/campaign-mgmt-icon-inactive.svg',
-    'customer-mgmt': 'assets/img/customer-mgmt-icon-inactive.svg',
+    dashboard: 'assets/img/Dashboard.svg',
+    'user-mgmt': 'assets/img/User.svg',
+    'role-mgmt': 'assets/img/Role.svg',
+    'device-mgmt': 'assets/img/Device.svg',
+    'software-mgmt': 'assets/img/Software.svg',
+    'campaign-mgmt': 'assets/img/Configuration.svg',
+    'customer-mgmt': 'assets/img/Customer.svg',
   };
 
   public activeIcons = {
-    dashboard: 'assets/img/Dashboard Icon (1).svg',
-    'user-mgmt': 'assets/img/user-management-Icon.svg',
-    'role-mgmt': 'assets/img/roles-management-icon.svg',
-    'device-mgmt': 'assets/img/device-management-logo.svg',
-    'software-mgmt': 'assets/img/software-management-logo.svg',
-    'campaign-mgmt': 'assets/img/campaign-management-logo.svg',
-    'customer-mgmt': 'assets/img/Customer-Management.svg',
+    dashboard: 'assets/img/Dashboard.svg',
+    'user-mgmt': 'assets/img/User.svg',
+    'role-mgmt': 'assets/img/Role.svg',
+    'device-mgmt': 'assets/img/Device.svg',
+    'software-mgmt': 'assets/img/Software.svg',
+    'campaign-mgmt': 'assets/img/Configuration.svg',
+    'customer-mgmt': 'assets/img/Customer.svg',
   };
 
   public navItems = [
     {
       mode: 'dashboard',
       tooltip: 'Dashboard',
-      link: '/screens/dashboard',
-      img: 'assets/img/dashboard-icon-inactive.svg',
+      link: '',
+      img: 'assets/img/Dashboard.svg',
       showMenu: false,
-      onClick: () => {}
+      onClick: () => {},
+      children: [
+        {
+          name: 'Dashboard',
+          link: '/screens/dashboard'
+        }
+        ]
     },
     {
       mode: 'user-mgmt',
       tooltip: 'User Management',
-      link: '/screens/user-mgmt/user-details',
-      img: 'assets/img/user-management-Icon.svg',
+      link: '',
+      img: 'assets/img/User.svg',
       showMenu: false,
-      onClick: () => { }
+      onClick: () => { },
+      children: [
+        {
+          name: 'User Management',
+          link: '/screens/user-mgmt/user-details'
+        }
+        ]
     },
     {
       mode: 'role-mgmt',
       tooltip: 'Role Management',
-      link: '/screens/role-mgmt/role-privileges',
-      img: 'assets/img/roles-management-icon.svg',
+      link: '',
+      img: 'assets/img/Role.svg',
       showMenu: false,
-      onClick: () => { }
+      onClick: () => { },
+      children: [
+        {
+          name: 'Role Management',
+          link: '/screens/role-mgmt/role-privileges'
+        }
+        ]
     },
     {
       mode: 'device-mgmt',
       tooltip: 'Device Management',
       link: '',
-      img: 'assets/img/device-management-logo.svg',
+      img: 'assets/img/Device.svg',
       showMenu: false,
       onClick: () => {
         // showMenu = !showMenu;
@@ -90,7 +112,7 @@ export class NavSidebarComponent implements OnInit {
       mode: 'software-mgmt',
       tooltip: 'Software Management',
       link: '',
-      img: 'assets/img/software-management-logo.svg',
+      img: 'assets/img/Software.svg',
       showMenu: false,
       onClick: () => { },
       children :[
@@ -105,9 +127,9 @@ export class NavSidebarComponent implements OnInit {
     },
     {
       mode: 'campaign-mgmt',
-      tooltip: 'Campaign Management',
+      tooltip: 'Configuration Tables Management',
       link: '',
-      img: 'assets/img/campaign-management-logo.svg',
+      img: 'assets/img/Configuration.svg',
       showMenu: false,
       onClick: () => {  },
       children: [
@@ -120,12 +142,27 @@ export class NavSidebarComponent implements OnInit {
         link: '/screens/campaign-management/list'
       },
       ]
+    },
+    {
+      mode: 'customer-mgmt',
+      tooltip: 'Customer Management',
+      link: '',
+      img: 'assets/img/Customer.svg',
+      showMenu: false,
+      onClick: () => { },
+      children: [
+        {
+          name: 'Customer Management',
+          link: '/screens/user-mgmt/customer-details'
+        }
+        ]
     }
   ];
 
   constructor(
     private intercom: IntercomService,
-    private localStorageService: LocalStorageService
+    private localStorageService: LocalStorageService,
+    public router: Router,
   ) { }
 
   ngOnInit(): void {
@@ -142,22 +179,71 @@ export class NavSidebarComponent implements OnInit {
           //console.log('nav element but target not matched true');
           this.navItems.forEach(e=>e.showMenu = false);
         } else {
+          if (document.querySelector('#dashboard').contains(e.target as any)) {
+            this.navItems[0].showMenu = !this.navItems[0].showMenu;
+            this.navItems[1].showMenu = false;
+            this.navItems[2].showMenu = false;
+            this.navItems[3].showMenu = false;
+            this.navItems[4].showMenu = false;
+            this.navItems[5].showMenu = false;
+            this.navItems[6].showMenu = false;
+          }
+          if (document.querySelector('#user-mgmt').contains(e.target as any)) {
+            this.navItems[0].showMenu = false;
+            this.navItems[1].showMenu = !this.navItems[1].showMenu;;
+            this.navItems[2].showMenu = false;
+            this.navItems[3].showMenu = false;
+            this.navItems[4].showMenu = false;
+            this.navItems[5].showMenu = false;
+            this.navItems[6].showMenu = false;
+          }
+          if (document.querySelector('#role-mgmt').contains(e.target as any)) {
+            this.navItems[0].showMenu = false;
+            this.navItems[1].showMenu = false;
+            this.navItems[2].showMenu = !this.navItems[2].showMenu;;
+            this.navItems[3].showMenu = false;
+            this.navItems[4].showMenu = false;
+            this.navItems[5].showMenu = false;
+            this.navItems[6].showMenu = false;
+          }
         //  console.log('nav element but target matched', e.target);
           if (document.querySelector('#campaign-mgmt').contains(e.target as any)) {
+            this.navItems[0].showMenu = false;
+            this.navItems[1].showMenu = false;
+            this.navItems[2].showMenu = false;
             this.navItems[3].showMenu = false;
             this.navItems[4].showMenu = false;
-            this.navItems[5].showMenu = true;
+            this.navItems[5].showMenu = !this.navItems[5].showMenu;
+            this.navItems[6].showMenu = false;
           }
           if (document.querySelector('#device-mgmt').contains(e.target as any)) {
+            this.navItems[0].showMenu = false;
+            this.navItems[1].showMenu = false;
+            this.navItems[2].showMenu = false;
             this.navItems[5].showMenu = false;
             this.navItems[4].showMenu = false;
-            this.navItems[3].showMenu = true;
+            this.navItems[3].showMenu = !this.navItems[3].showMenu;
+            this.navItems[6].showMenu = false;
           }
           if (document.querySelector('#software-mgmt').contains(e.target as any)) {
+            this.navItems[0].showMenu = false;
+            this.navItems[1].showMenu = false;
+            this.navItems[2].showMenu = false;
             this.navItems[5].showMenu = false;
-            this.navItems[4].showMenu = true;
+            this.navItems[4].showMenu = !this.navItems[4].showMenu;
             this.navItems[3].showMenu = false;
+            this.navItems[6].showMenu = false;
           }
+          if (document.querySelector('#customer-mgmt').contains(e.target as any)) {
+            this.navItems[0].showMenu = false;
+            this.navItems[1].showMenu = false;
+            this.navItems[2].showMenu = false;
+            this.navItems[5].showMenu = false;
+            this.navItems[4].showMenu = false;
+            this.navItems[3].showMenu = false;
+            this.navItems[6].showMenu = !this.navItems[4].showMenu;
+          }
+          this.navItems.forEach(e=>e.showMenu = false);
         }
       }
     });
@@ -174,5 +260,24 @@ export class NavSidebarComponent implements OnInit {
       this.navItems.forEach(d => d.img = this.inActiveIcons[d.mode]);
       this.navItems[this.navItems.findIndex(d => d.mode === module)].img = this.activeIcons[module];
     });
+  }
+
+  public setChildern(item:any){
+    this.children = [...item.children];
+    this.selectedItem =  item;
+  }
+
+  routeToURL(path:string){
+     this.router.navigate([path]);
+  }
+
+  showMenu(node:String){
+    this.navItems.forEach( item =>{
+      if(item.mode == node){
+        item.showMenu = true;
+      }else{
+        item.showMenu = false;
+      }
+    })
   }
 }

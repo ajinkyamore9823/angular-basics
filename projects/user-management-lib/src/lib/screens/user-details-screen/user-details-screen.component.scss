@@ -45,3 +45,13 @@
   margin-right: 0.8em;
   border-radius: 50%;
 }
+.bindWord{
+  font-family: 'Futura Bold';
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+::ng-deep .tabs-content-area div div div {
+  margin-right: 11px;
+}

@@ -188,3 +188,20 @@ input:disabled {
 ::ng-deep .mat-checkbox {
   padding: 5px 10px;
 }
+.uploadContent{
+  font-family: 'Roboto' !important;
+  letter-spacing: 0.1px;
+  color: #BBBDC0;
+}
+.dragDropcontent{
+  font-size: 12px;
+}
+
+// ::ng-deep #parentTable>mat-row>mat-cell:last-child,
+// #parentTable>mat-header-row>mat-header-cell:last-child,
+// #parentTable>mat-footer-row>mat-footer-cell:last-child {
+//   display: flex;
+//   flex: 0.5 !important;
+//   border: none !important;
+// }
+

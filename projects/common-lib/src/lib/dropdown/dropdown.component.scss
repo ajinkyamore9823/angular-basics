@@ -7,12 +7,16 @@
   overflow-x: hidden;
   position: absolute;
   top: 4em;
-  width: 100% !important;
+  width: 100%;
   height: auto !important;
-  max-height: 100px !important;
-  z-index: 300000;
+  max-height: 200px !important;
+  z-index: 999;
 }
 
+
+.menu-option-wrapper::-webkit-scrollbar-track {
+    background: #f5c43a4d; 
+  }
 .menu-container {
     display: inline-flex;
     padding: 0.8em 1em;
@@ -26,6 +30,7 @@
     overflow: hidden;
     z-index: 100000000;
     justify-content: space-between;
+    font-size: 16px !important;
 }
 
 ::ng-deep .cdk-overlay-connected-position-bounding-box {
@@ -37,7 +42,7 @@
     color: #FFF !important;
     border-bottom: 1px solid #636465;
     padding: 0 2em !important;
-    font-size: 14px !important;
+    font-size: 16px !important;
 
     &:hover{
        background: rgba(183,226,255,0.11);
@@ -51,4 +56,12 @@
         border-radius: 0 0 8px 8px;
         border-bottom: none;
     }
+}
+.dropdownLabel{
+    white-space: nowrap;
+    overflow: hidden;
+}
+.mainDropdwnDiv{
+    position: relative;
+    font-size: 16px !important;
 }

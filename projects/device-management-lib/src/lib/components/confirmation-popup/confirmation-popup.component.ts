@@ -9,12 +9,12 @@ import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 export class ConfirmationPopupComponent implements OnInit {
 
   constructor(@Inject(MAT_DIALOG_DATA) public data: any,public dialogRef: MatDialogRef<ConfirmationPopupComponent>) { }
-btnText = "Create New Group";
+btnText = "Create New Group ";
 cardTitle = ""
   ngOnInit(): void {
               console.log('device popup data on init', this.data);
               if(this.data.create){
-                this.btnText = "Create New Group";
+                this.btnText = "Yes";
                 this.cardTitle = "New Device Group"
               }else{
                 this.btnText = "Save"
@@ -24,7 +24,7 @@ cardTitle = ""
   }
 
   onBtnClicked(){
- this.dialogRef.close(null);
+ this.dialogRef.close(true);
   }
 
   onCancleClicked(){

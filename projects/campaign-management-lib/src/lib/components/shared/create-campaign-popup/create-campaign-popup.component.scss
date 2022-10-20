@@ -12,9 +12,9 @@
   background-color: transparent !important;
     border: solid 0.5px #7B7B7B !important;
     padding: 8px !important;
-    color: #7B7B7B !important;
+    color: #ffffff !important;
 }
 
-::ng-deep .cdk-global-overlay-wrapper, .cdk-overlay-container {
-    z-index: 100000 !important;
+::ng-deep .cdk-overlay-container {
+    z-index: 99999999 !important;
 }
