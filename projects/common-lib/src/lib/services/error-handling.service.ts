@@ -100,8 +100,8 @@ export class ErrorHandlingService {
       returnValue.getErrorMsg = 'Must contain at the most ' + formControl.getError('maxlength').requiredLength + ' characters';
     } else if (formControl.hasError('doesMatchPassword')) {
       returnValue.getErrorMsg = 'Password mismatch';
-    } else if (formControl.hasError('email') || formControl.hasError('invalidEmail')) {
-      returnValue.getErrorMsg = 'invalid email';
+    } else if (formControl.hasError('email') || formControl.hasError('InvalidEmail')) {
+      returnValue.getErrorMsg = 'Invalid email';
     } else if (formControl.hasError('Username') || formControl.hasError('Username')) {
       returnValue.getErrorMsg = 'Username requirements not matching';
     } else if (formControl.hasError('pattern')) {
@@ -140,9 +140,9 @@ export class ErrorHandlingService {
       } else if (pattern.requiredPattern === alphaPattern) {
         returnValue.getErrorMsg = 'only letters are allowed';
       } else if (pattern.requiredPattern === alphaPattern2) {
-        returnValue.getErrorMsg = 'only letters are allowed';
+        returnValue.getErrorMsg = 'Special characters and Numbers not allowed';
       }else if(pattern.requiredPattern === alphabetsSpaceHypenOnly){
-        returnValue.getErrorMsg = 'Must starts & ends with Alphabets, Space and Hypen are allowed';
+        returnValue.getErrorMsg = 'Must starts & ends with Alphabets,Space are allowed';
       }
     } else {
       returnValue.getErrorMsg = '';
