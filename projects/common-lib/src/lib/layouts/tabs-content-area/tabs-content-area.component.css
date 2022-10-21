@@ -5,6 +5,8 @@
     display: flex;
     justify-content: flex-end;
     margin-right: 11px;
+    padding-bottom: 6px;
+    padding-top: 6px;
 }
 .setPostnWdt{
     position: relative;
