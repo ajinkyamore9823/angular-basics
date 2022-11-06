@@ -13,14 +13,17 @@ import { concat } from 'rxjs';
   styleUrls: ['./config-table-view.component.scss']
 })
 export class ConfigTableViewComponent implements OnInit {
-
+  cols = [];
+  
   constructor(
     private router: Router,
     public errorHandlingService: ErrorHandlingService,
     private intercom: IntercomService, private renderer: Renderer2,
     public packageService: PackageVersionResourceService, public fileUploadRequestService: FileUploadRequestResourceService,
     public deviceControllerService: DeviceControllerService
-  ) { }
+  ) { 
+    this.cols = [ 'operationalStatus',  'activeFaults'];
+  }
 ;
 
   displayedColumns: string[] = ['Name', 'Target Device Type', 'Effective Date', 'Created By', ' '];
