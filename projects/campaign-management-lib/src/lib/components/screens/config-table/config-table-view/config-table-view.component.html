@@ -42,7 +42,7 @@
                 </div>
                 <div *ngIf="true" class="row" id="test2" style="overflow-x: hidden;overflow-y: auto; width: 100%;">
                   <div *ngFor="let one of deviceData" style="height: fit-content;" class="col-md-3 mt-2 mb-2">
-                    <device-card [one]="one" [allowSelection]="false">
+                    <device-card [one]="one" [allowSelection]="false" [dataViewOptions]="cols">
                     </device-card>
                   </div>
 
