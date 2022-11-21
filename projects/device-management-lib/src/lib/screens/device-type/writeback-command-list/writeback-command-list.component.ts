@@ -13,7 +13,7 @@ import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES } fro
 export class WritebackCommandListComponent implements OnInit {
   public file: any;
   public loading = false;
-  public displayedColumns = ['Target Type', 'Command', 'Description', 'Parameter Count'];
+  public displayedColumns = ['Target Typefff', 'Command', 'Description', 'Parameter Count'];
   public dataSource: any = {};
   public data: any = null;
   public device: any = null;
@@ -107,7 +107,7 @@ export class WritebackCommandListComponent implements OnInit {
     const inp = document.getElementById('file_input') as any;
     inp.click();
     inp.onchange = (event) => {
-      console.log(inp.files, event.target.value);
+      console.log('sachi',inp.files, event.target.value);
       if (inp.files && event.target.value !== '') {
         console.log('IN');
         this.file = null;

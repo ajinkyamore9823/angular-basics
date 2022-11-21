@@ -49,7 +49,7 @@ export class DeviceTypeScreenComponent implements OnInit {
   componentFileUploadMessage: string;
   data: any = [];
   displayedColumns: string[] = null;
-  WBColumns = ['Target Type', 'Command', 'Description', 'Parameter Count'];
+  WBColumns = ['Target Typesss', 'Command', 'Description', 'Parameter Count'];
   HWColumns = ['Hardware Id', 'Description', 'Hardware Position', 'Version'];
   SWColumns = ['Component File Name', 'Version'];
   deviceTypeListData = [];

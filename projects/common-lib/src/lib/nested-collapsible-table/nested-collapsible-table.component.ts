@@ -57,6 +57,7 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
   constructor() { }
 
   ngOnInit(): void {
+    console.log('dataSource from --',this.dataSource);
     if (this.forSoftware) {
       this.dataSource = this.processSW(this.dataSource);
     } else {
@@ -130,6 +131,8 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
     } else {
       this.displayedColumns = labels;
     }
+    console.log(this.displayedColumns);
+    
     return data;
   }
 

@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { CustomerDetailsDTO, CustomerDTO, CustomerInfoDTO, CustomerSummaryDTO, UserResourceService } from 'api-lib';
 import { COMPONENT_STATE, IntercomService } from 'common-lib';
 import { Utility } from '../../utility';
+import { CustomerDetailsHierarchyScreenComponent } from '../customer-details-hierarchy-screen/customer-details-hierarchy-screen.component';
 
 @Component({
   selector: 'lib-customer-details-screen',
@@ -11,8 +12,31 @@ import { Utility } from '../../utility';
 })
 export class CustomerDetailsScreenComponent implements OnInit {
 
-  constructor(private profileService: UserResourceService, private intercom: IntercomService, private router: Router) { }
+  constructor(private profileService: UserResourceService, private intercom: IntercomService, private router: Router) {
+    this.activeSlide = this.tabs[0];
+    console.log('active tabs--->', this.activeSlide);
+    this.cols = ['operationalStatus', 'activeFaults'];
+  }
+  mainContentOptions = {
+    createBtn: false,
+    cancleBtn: false,
+    tabs: ['Agency', 'Operator Name', 'Stations', 'Facility', 'List of Vehicles', 'Position'],
+    onCreateClicked: this.onCreateClicked.bind(this),
+    onEditClicked: this.onEditClicked.bind(this),
+    afterTabSelected: this.afterTabSelected.bind(this),
+  };
+  cols = [];
+  isBtnShow: boolean = false;
+  isActiveAgency: boolean = false;
+  selectedDevices: any = 10;
+  selectedDevicesForFilter: any = [];
   selectionCustomer;
+  sortType = [];
+  allSortType = [];
+  allDataView = [];
+  isSortViewClicked = false;
+  @Output() afterSortClicked: EventEmitter<any> = new EventEmitter();
+  @ViewChild('child') child: CustomerDetailsHierarchyScreenComponent;
   listOptions = {
     sortKeys: ['name'],
     sortLabels: ['Customer Name'],
@@ -20,15 +44,376 @@ export class CustomerDetailsScreenComponent implements OnInit {
     onSelectItem: this.onSelectItem.bind(this),
     paginationEnabled: true
   };
+  tabs: string[] = ['Agency', 'Operator Name', 'Stations', 'Facility', 'List of Vehicles','Position']
+  selectCols = [
+    {
+      name: 'Operational Status',
+      value: 'operationalStatus',
+      selected: true
+    },
+    {
+      name: 'Fault Codes',
+      value: 'activeFaults',
+      selected: true
+    },
+    {
+      name: 'Agency Name',
+      value: 'agencyName'
+    },
+    {
+      name: 'Operator Name',
+      value: 'operatorName'
+    },
+    {
+      name: 'Facility Name',
+      value: 'facilityName'
+    },
+    {
+      name: 'Bus ID',
+      value: 'busId'
+    },
+    {
+      name: 'Device Position',
+      value: 'position'
+    }
+  ];
+  dataViewOptions = [
+    {
+      key: 'Operational Status'
+    },
+    {
+      key: 'Fault Status'
+    }
+  ];
 
-  mainContentOptions = {
-    createBtn: 'Create Customer',
-    cancleBtn: false,
-    tabs: ['Customer Details'],
-    onCreateClicked: this.onCreateClicked.bind(this),
-    onEditClicked: this.onEditClicked.bind(this),
-    afterTabSelected: this.afterTabSelected.bind(this),
-  };
+  sortOptionsByAgency = [
+    {
+      key: 'Sort by Agency Id',
+      value: 'agency_id'
+    },
+    {
+      key: 'Sort by Agency Name',
+      value: 'agency_name'
+    },
+    {
+      key: 'Sort by Geographical Area',
+      value: 'geograpichal_area'
+    },
+    {
+      key: 'Sort by Customer Id',
+      value: 'customer_id'
+    }
+  ];
+  sortOptionsByOperator = [
+    {
+      key: 'Sort by Operator Id',
+      value: 'operator_id'
+    },
+    {
+      key: 'Sort by Agency Id',
+      value: 'agency_id'
+    },
+    {
+      key: 'Sort by Operator Name',
+      value: 'operator_name'
+    },
+    {
+      key: 'Sort by Operator Type',
+      value: 'operator_type'
+    },
+    {
+      key: 'Sort by Geographical Area',
+      value: 'geograpichal_area'
+    }
+  ];
+  sortOptionsByStations = [
+    {
+      key: 'Sort by Station Id',
+      value: 'station_id'
+    },
+    {
+      key: 'Sort by Operator Id',
+      value: 'operator_id'
+    },
+    {
+      key: 'Sort by Station Name',
+      value: 'station_name'
+    },
+    {
+      key: 'Sort by Geographical Area',
+      value: 'geographical_area'
+    },
+    {
+      key: 'Sort by Longitute',
+      value: 'longitute'
+    },
+    {
+      key: 'Sort by Latitute',
+      value: 'latitute'
+    }
+  ];
+  sortOptionsByFacility = [
+    {
+      key: 'Sort by Facility Id',
+      value: 'facility_id'
+    },
+    {
+      key: 'Sort by Operator Id',
+      value: 'operator_id'
+    },
+    {
+      key: 'Sort by Facility Name',
+      value: 'facility_name'
+    },
+    {
+      key: 'Sort by Geographical Area',
+      value: 'geographical_area'
+    },
+    {
+      key: 'Sort by Longitute',
+      value: 'longitute'
+    },
+    {
+      key: 'Sort by Latitute',
+      value: 'latitute'
+    }
+  ];
+  sortOptionsByListOfVehicles = [
+    {
+      key: 'Sort by Facility Id',
+      value: 'facility_id'
+    },
+    {
+      key: 'Sort by Operator Id',
+      value: 'operator_id'
+    },
+    {
+      key: 'Sort by Vehicle Id',
+      value: 'vehicle_id'
+    }
+  ];
+  sortOptionsByPosition = [
+    {
+      key: 'Sort by Logical Device Id',
+      value: 'logical_device_id'
+    },
+    {
+      key: 'Sort by Device Type',
+      value: 'device_type'
+    },
+    {
+      key: 'Sort by Operator Id',
+      value: 'operator_id'
+    },
+    {
+      key: 'Sort by Vehicle Id',
+      value: 'vehicle_id'
+    },
+    {
+      key: 'Sort by Position',
+      value: 'position'
+    }
+  ];
+  sortOptionsByGateArrays = [
+    {
+      key: 'Sort by Array Id',
+      value: 'array_id'
+    },
+    {
+      key: 'Sort by Station Id',
+      value: 'station_id'
+    },
+    {
+      key: 'Sort by Sub Station Id',
+      value: 'sub_station_id'
+    },
+    {
+      key: 'Sort by Array Name',
+      value: 'array_name'
+    }
+  ];
+  sortOptions2 = [
+    {
+      key: "Device Logical Id"
+    },
+    {
+      key: "Status"
+    },
+    {
+      key: "Timestamp"
+    },
+    {
+      key: "Ascending"
+    },
+    {
+      key: "Descending"
+    }
+
+  ];
+  selectColsForAgency = [
+    {
+      name: 'Agency Id',
+      value: 'agencyId',
+      selected: true
+    },
+    {
+      name: 'Agency Name',
+      value: 'agencyName',
+      selected: true
+    },
+    {
+      name: 'Geographical Area',
+      value: 'geograpichal_area'
+    },
+    {
+      name: 'Customer Id',
+      value: 'customer_id'
+    }
+  ];
+  selectColsForOperator = [
+    {
+      name: 'Operator Id',
+      value: 'agencyId',
+      selected: true
+    },
+    {
+      name: 'Agency Id',
+      value: 'agencyId',
+      selected: true
+    },
+    {
+      name: 'Operator Name',
+      value: 'operatorName',
+    },
+    {
+      name: 'Geographical Area',
+      value: 'geograpichal_area'
+    },
+    {
+      name: 'Operator Type',
+      value: 'operator_type'
+    }
+  ];
+  selectColsForStation = [
+    {
+      name: 'Station Id',
+      value: 'stationId',
+      selected: true
+    },
+    {
+      name: 'Operator Id',
+      value: 'operatorId',
+      selected: true
+    },
+    {
+      name: 'Station Name',
+      value: 'stationName',
+    },
+    {
+      name: 'Geographical Area',
+      value: 'geograpichalArea'
+    },
+    {
+      name: 'Longitute',
+      value: 'longitute'
+    },
+    {
+      name: 'Latitute',
+      value: 'latitute'
+    }
+  ];
+  selectColsForFacility = [
+    {
+      name: 'Facility Id',
+      value: 'facilityId',
+      selected: true
+    },
+    {
+      name: 'Operator Id',
+      value: 'operatorId',
+      selected: true
+    },
+    {
+      name: 'Facility Name',
+      value: 'facilityName',
+    },
+    {
+      name: 'Geographical Area',
+      value: 'geograpichalArea'
+    },
+    {
+      name: 'Longitute',
+      value: 'longitute'
+    },
+    {
+      name: 'Latitute',
+      value: 'latitute'
+    }
+  ];
+  selectColsForListOfVehicles = [
+    {
+      name: 'Facility Id',
+      value: 'facilityId',
+      selected: true
+    },
+    {
+      name: 'Operator Id',
+      value: 'operatorId',
+      selected: true
+    },
+    {
+      name: 'Vehicle Id',
+      value: 'vehicleId',
+    }
+  ];
+  selectColsForPosition = [
+    {
+      name: 'Logical Device Id',
+      value: 'logicalDeviceId',
+      selected: true
+    },
+    {
+      name: 'Device Type',
+      value: 'deviceType',
+      selected: true
+    },
+    {
+      name: 'Operator Id',
+      value: 'operatorId',
+    },
+    {
+      name: 'Vehicle Id',
+      value: 'vehicleId',
+    },
+    {
+      name: 'Position',
+      value: 'position',
+    }
+  ];
+  selectColsForGateArrays = [
+    {
+      name: 'Array Id',
+      value: 'arrayId',
+      selected: true
+    },
+    {
+      name: 'Station Id',
+      value: 'stationId',
+      selected: true
+    },
+    {
+      name: 'Sub-Station Id',
+      value: 'subStationId',
+    },
+    {
+      name: 'Array Name',
+      value: 'arrayName',
+    }
+  ];
+  searchModel: string;
+  activeSlide: string;
+  selectedCustomerView: any;
+
 
   onCreateClicked() {
     this.router.navigateByUrl('/screens/user-mgmt/new-customer');
@@ -37,8 +422,17 @@ export class CustomerDetailsScreenComponent implements OnInit {
   onEditClicked() {
   }
 
-  afterTabSelected(label) {
-
+  afterTabSelected(tab: string) {
+    this.activeSlide = tab;
+    if (this.activeSlide !== 'Agency') {
+      this.isActiveAgency = true;
+    }
+    else {
+      this.isActiveAgency = false;
+    }
+    console.log('slide', this.activeSlide);
+    this.checkSortOptions();
+    this.checkDataView();
   }
 
   onSelectItem(customer) {
@@ -52,6 +446,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
       this.updateCustomerContent(customer);
     }
   }
+
 
 
   ngOnInit(): void {
@@ -77,6 +472,388 @@ export class CustomerDetailsScreenComponent implements OnInit {
       }
       console.log('all customers', customers);
     });
+    this.selectedCustomerView = [
+      {
+        "deviceId": 129,
+        "activationDate": "2022-09-06T06:15:58.537+0000",
+        "createdAt": "2022-09-06T06:15:58.537+0000",
+        "createdBy": "ADMIN",
+        "serialNo": "TESTOTA021",
+        "title": "TESTOTA021",
+        "status": "ACTIVE",
+        "isDeleted": false,
+        "logicalDeviceId": "ussanqnycncs23",
+        "customerId": 68,
+        "deviceTypeId": 12,
+        "deviceType": "47",
+        "connectionState": "Connected",
+        "faultStatus": "Out of Service",
+        "operationalStatus": "Not in operation",
+        "latitude": 36.01039864,
+        "longitude": 139.0054965,
+        "activeFaults": [
+          {
+            "description": "Out Of Service",
+            "reasonCode": "107"
+          },
+          {
+            "description": "DAP taps table full",
+            "reasonCode": "2206"
+          },
+          {
+            "description": "UTT DAC Failure",
+            "reasonCode": "310"
+          }
+        ],
+        "hierarchy": {
+          "agencyId": 1,
+          "agencyName": "Victoria Regional Transit System System",
+          "operatorId": 1,
+          "operatorName": "HandyDART-1",
+          "facilityId": 1,
+          "facilityName": "Victoria Station",
+          "busId": 1002,
+          "position": 2
+        }
+      },
+      {
+        "deviceId": 130,
+        "activationDate": "2022-09-06T06:19:37.659+0000",
+        "createdAt": "2022-09-06T06:19:37.659+0000",
+        "createdBy": "ADMIN",
+        "serialNo": "TESTOTA022",
+        "title": "TESTOTA022",
+        "status": "ACTIVE",
+        "isDeleted": false,
+        "logicalDeviceId": "ussanqnycncs81",
+        "customerId": 68,
+        "deviceTypeId": 12,
+        "deviceType": "47",
+        "connectionState": "Connected",
+        "faultStatus": "Out of Service",
+        "operationalStatus": "Not in operation",
+        "latitude": 36.0770956,
+        "longitude": 139.7157937,
+        "activeFaults": [
+          {
+            "description": "Mars Coin Checksum Error",
+            "reasonCode": "540"
+          }
+        ],
+        "hierarchy": {
+          "agencyId": 2,
+          "agencyName": "Cowichan Valley Regional Transit DMS ",
+          "operatorId": 2,
+          "operatorName": "HandyDART-2",
+          "facilityId": 2,
+          "facilityName": "Prince George Depot",
+          "busId": 1005,
+          "position": 2
+        }
+      },
+      {
+        "deviceId": 131,
+        "activationDate": "2022-09-06T06:19:42.193+0000",
+        "createdAt": "2022-09-06T06:19:42.193+0000",
+        "createdBy": "ADMIN",
+        "serialNo": "TESTOTA023",
+        "title": "TESTOTA023",
+        "status": "ACTIVE",
+        "isDeleted": false,
+        "logicalDeviceId": "ussanqnycncs55",
+        "customerId": 68,
+        "deviceTypeId": 12,
+        "deviceType": "47",
+        "connectionState": "Connected",
+        "faultStatus": "Out of Service",
+        "operationalStatus": "Not in operation",
+        "latitude": 36.76145502,
+        "longitude": 139.1647912,
+        "activeFaults": [
+          {
+            "description": "PID Commanded OOS",
+            "reasonCode": "1702"
+          },
+          {
+            "description": "Software Error",
+            "reasonCode": "143"
+          },
+          {
+            "description": "EU Dispenser Jam",
+            "reasonCode": "2602"
+          },
+          {
+            "description": "Coin Handling Unit Comms Error",
+            "reasonCode": "511"
+          },
+          {
+            "description": "Receipt Issue Fail",
+            "reasonCode": "905"
+          }
+        ],
+        "hierarchy": {
+          "agencyId": 1,
+          "agencyName": "Victoria Regional Transit System System",
+          "operatorId": 1,
+          "operatorName": "HandyDART-1",
+          "facilityId": 1,
+          "facilityName": "Victoria Station",
+          "busId": 1002,
+          "position": 2
+        }
+      },
+      {
+        "deviceId": 132,
+        "activationDate": "2022-09-18T11:12:49.455+0000",
+        "createdAt": "2022-09-06T06:19:55.740+0000",
+        "createdBy": "ADMIN",
+        "serialNo": "TESTOTA024",
+        "title": "TESTOTA024",
+        "status": "ACTIVE",
+        "isDeleted": false,
+        "logicalDeviceId": "ussanqnycncs35",
+        "customerId": 68,
+        "deviceTypeId": 12,
+        "deviceType": "47",
+        "connectionState": "Connected",
+        "faultStatus": "Out of Service",
+        "operationalStatus": "Not in operation",
+        "latitude": 36.38255634,
+        "longitude": 139.7559731,
+        "activeFaults": [
+          {
+            "description": "Door Target OOS",
+            "reasonCode": "223"
+          },
+          {
+            "description": "DAP Tap MAC Error",
+            "reasonCode": "2229"
+          },
+          {
+            "description": "Vault Exception",
+            "reasonCode": "2012"
+          },
+          {
+            "description": "Aisle Sensor Blocked",
+            "reasonCode": "1206"
+          },
+          {
+            "description": "Incorrect Tables",
+            "reasonCode": "132"
+          }
+        ],
+        "hierarchy": {
+          "agencyId": 2,
+          "agencyName": "Cowichan Valley Regional Transit DMS ",
+          "operatorId": 2,
+          "operatorName": "HandyDART-2",
+          "facilityId": 2,
+          "facilityName": "Prince George Depot",
+          "busId": 1005,
+          "position": 2
+        }
+      },
+      {
+        "deviceId": 133,
+        "activationDate": "2022-09-06T11:23:25.244+0000",
+        "createdAt": "2022-09-06T11:23:25.244+0000",
+        "createdBy": "ADMIN",
+        "serialNo": "TESTOTA025",
+        "title": "TESTOTA025",
+        "status": "ACTIVE",
+        "isDeleted": false,
+        "logicalDeviceId": "ussanqnycncs94",
+        "customerId": 68,
+        "deviceTypeId": 12,
+        "deviceType": "47",
+        "connectionState": "Connected",
+        "faultStatus": "None",
+        "operationalStatus": "In Operation",
+        "latitude": 36.05317236,
+        "longitude": 139.0967888,
+        "activeFaults": [],
+        "hierarchy": {
+          "agencyId": 1,
+          "agencyName": "Victoria Regional Transit System System",
+          "operatorId": 1,
+          "operatorName": "HandyDART-1",
+          "facilityId": 1,
+          "facilityName": "Victoria Station",
+          "busId": 1002,
+          "position": 2
+        }
+      },
+      {
+        "deviceId": 138,
+        "activationDate": "2022-09-12T14:52:01.009+0000",
+        "createdAt": "2022-09-12T14:52:01.009+0000",
+        "createdBy": "ADMIN",
+        "serialNo": "TESTOTA026",
+        "title": "TESTOTA026",
+        "status": "ACTIVE",
+        "isDeleted": false,
+        "logicalDeviceId": "ussanqnycncs49",
+        "customerId": 68,
+        "deviceTypeId": 12,
+        "deviceType": "47",
+        "connectionState": "Connected",
+        "faultStatus": "None",
+        "operationalStatus": "In Operation",
+        "latitude": 36.28045869,
+        "longitude": 139.149479,
+        "activeFaults": [],
+        "hierarchy": {
+          "agencyId": 1,
+          "agencyName": "Victoria Regional Transit System System",
+          "operatorId": 1,
+          "operatorName": "HandyDART-1",
+          "facilityId": 1,
+          "facilityName": "Victoria Station",
+          "busId": 1002,
+          "position": 2
+        }
+      },
+      {
+        "deviceId": 162,
+        "activationDate": "2022-09-18T11:12:49.455+0000",
+        "createdAt": "2022-09-18T11:12:49.455+0000",
+        "createdBy": "ADMIN",
+        "serialNo": "Device0004DH",
+        "title": "Device0004DH",
+        "status": "ACTIVE",
+        "isDeleted": false,
+        "logicalDeviceId": "ussanqnycncs38",
+        "customerId": 68,
+        "deviceTypeId": 12,
+        "deviceType": "47",
+        "connectionState": "Connected",
+        "faultStatus": "None",
+        "operationalStatus": "In Operation",
+        "latitude": 33.60646436,
+        "longitude": -84.74282059,
+        "activeFaults": [],
+        "hierarchy": {
+          "agencyId": 2,
+          "agencyName": "Cowichan Valley Regional Transit DMS ",
+          "operatorId": 2,
+          "operatorName": "HandyDART-2",
+          "facilityId": 2,
+          "facilityName": "Prince George Depot",
+          "busId": 1004,
+          "position": 3
+        }
+      },
+      {
+        "deviceId": 177,
+        "activationDate": "2022-09-21T10:06:22.444+0000",
+        "createdAt": "2022-09-21T10:06:22.444+0000",
+        "createdBy": "ADMIN",
+        "serialNo": "TESTDH013",
+        "title": "TESTDH013",
+        "status": "ACTIVE",
+        "isDeleted": false,
+        "logicalDeviceId": "ussanqnycncs59",
+        "customerId": 68,
+        "deviceTypeId": 12,
+        "deviceType": "47",
+        "connectionState": "Connected",
+        "faultStatus": "None",
+        "operationalStatus": "In Operation",
+        "latitude": 36.30000727,
+        "longitude": 138.5447875,
+        "activeFaults": [],
+        "hierarchy": {
+          "agencyId": 1,
+          "agencyName": "Victoria Regional Transit System System",
+          "operatorId": 1,
+          "operatorName": "HandyDART-1",
+          "facilityId": 1,
+          "facilityName": "Victoria Station",
+          "busId": 1002,
+          "position": 2
+        }
+      },
+      {
+        "deviceId": 179,
+        "activationDate": "2022-09-22T06:26:51.321+0000",
+        "createdAt": "2022-09-22T06:26:51.321+0000",
+        "createdBy": "ADMIN",
+        "serialNo": "Device0001HBM",
+        "title": "Device0001HBM",
+        "status": "ACTIVE",
+        "isDeleted": false,
+        "logicalDeviceId": "ussanqnycncs87",
+        "customerId": 68,
+        "deviceTypeId": 12,
+        "deviceType": "47",
+        "connectionState": "Offline",
+        "faultStatus": "None",
+        "operationalStatus": "In Operation",
+        "latitude": 33.58240669,
+        "longitude": -83.18553682,
+        "activeFaults": [],
+        "hierarchy": {
+          "agencyId": 2,
+          "agencyName": "Cowichan Valley Regional Transit DMS ",
+          "operatorId": 2,
+          "operatorName": "HandyDART-2",
+          "facilityId": 2,
+          "facilityName": "Prince George Depot",
+          "busId": 1004,
+          "position": 2
+        }
+      },
+      {
+        "deviceId": 181,
+        "activationDate": "2022-09-22T07:14:58.313+0000",
+        "createdAt": "2022-09-22T07:14:58.313+0000",
+        "createdBy": "ADMIN",
+        "serialNo": "TESTHBM001",
+        "title": "TESTHBM001",
+        "status": "ACTIVE",
+        "isDeleted": false,
+        "logicalDeviceId": "ussanqnycncs33",
+        "customerId": 68,
+        "deviceTypeId": 12,
+        "deviceType": "47",
+        "connectionState": "Connected",
+        "faultStatus": "Out of Service",
+        "operationalStatus": "Not in operation",
+        "latitude": 36.41450289,
+        "longitude": 139.7814305,
+        "activeFaults": [
+          {
+            "description": "P2PE Device Key Expired",
+            "reasonCode": "191"
+          },
+          {
+            "description": "Swipe Reader Init Error",
+            "reasonCode": "321"
+          },
+          {
+            "description": "No Paddle Response",
+            "reasonCode": "1225"
+          },
+          {
+            "description": "P2PE Device Clock Failure",
+            "reasonCode": "193"
+          }
+        ],
+        "hierarchy": {
+          "agencyId": 1,
+          "agencyName": "Victoria Regional Transit System System",
+          "operatorId": 1,
+          "operatorName": "HandyDART-1",
+          "facilityId": 1,
+          "facilityName": "Victoria Station",
+          "busId": 1002,
+          "position": 2
+        }
+      },
+
+    ]
+    this.allSortType.push(this.sortOptionsByAgency);
+    this.allDataView.push(this.selectColsForAgency)
   }
 
   updateCustomerContent(customer) {
@@ -87,5 +864,103 @@ export class CustomerDetailsScreenComponent implements OnInit {
       }
     });
   }
+  afterSelectingSortKey(key) {
+    console.log("sort key selected", key)
+  }
 
+  checkSortOptions() {
+    this.allSortType = [];
+    if (this.activeSlide === 'Agency') {
+      this.allSortType.push(this.sortOptionsByAgency);
+    }
+    else if (this.activeSlide === 'Operator Name') {
+      this.allSortType.push(this.sortOptionsByOperator);
+    }
+    else if (this.activeSlide === 'Stations') {
+      this.allSortType.push(this.sortOptionsByStations);
+    }
+    else if (this.activeSlide === 'Facility') {
+      this.allSortType.push(this.sortOptionsByFacility);
+    }
+    else if (this.activeSlide === 'List of Vehicles') {
+      this.allSortType.push(this.sortOptionsByListOfVehicles);
+    }
+    else if (this.activeSlide === 'Position') {
+      this.allSortType.push(this.sortOptionsByPosition);
+    }
+    else if (this.activeSlide === 'Gate Arrays') {
+      this.allSortType.push(this.sortOptionsByGateArrays);
+    }
+    console.log('allSortType', this.allSortType);
+  }
+  checkDataView() {
+    this.allDataView = [];
+    if (this.activeSlide === 'Agency') {
+      this.allDataView.push(this.selectColsForAgency)
+    }
+    else if (this.activeSlide === 'Operator Name') {
+      this.allDataView.push(this.selectColsForOperator)
+    }
+    else if (this.activeSlide === 'Stations') {
+      this.allDataView.push(this.selectColsForStation)
+    }
+    else if (this.activeSlide === 'Facility') {
+      this.allDataView.push(this.selectColsForFacility)
+    }
+    else if (this.activeSlide === 'List of Vehicles') {
+      this.allDataView.push(this.selectColsForListOfVehicles)
+    }
+    else if (this.activeSlide === 'Position') {
+      this.allDataView.push(this.selectColsForPosition);
+    }
+    else if (this.activeSlide === 'Gate Arrays') {
+      this.allDataView.push(this.selectColsForGateArrays);
+    }
+    console.log('allDataView', this.allDataView);
+  }
+  onHumbergClick(){
+    console.log('clicked from cusotmer');
+    this.router.navigateByUrl("/screens/user-mgmt/new-package");
+  }
+  afterSelectingSortParams(event) {
+    this.sortType = [];
+    if (event.key === 'Sort by Operational Status') {
+      this.sortType.push('operational_status,asc');
+    } else if (event.key === 'Sort by Fault Status') {
+      this.sortType.push('fault_status,asc');
+    } else if (event.key === 'Sort by Ascending') {
+      this.sortType.push('title,asc');
+    } else if (event.key === 'Sort by Descending') {
+      this.sortType.push('title,desc');
+    } else if (event.key === 'Sort by Agency Name') {
+      this.sortType.push('agency_name,asc');
+    } else if (event.key === 'Sort by Operator Name') {
+      this.sortType.push('operator_name,asc');
+    } else if (event.key === 'Sort by Facility Name') {
+      this.sortType.push('facility_name,asc');
+    } else if (event.key === 'Sort by Bus ID') {
+      this.sortType.push('td.bus_id,asc');
+    } else if (event.key === 'Sort by Device Position') {
+      this.sortType.push('td.position,asc');
+    }
+    console.log('event.key--->', event.key);
+    this.isSortViewClicked = true;
+    this.afterSortClicked.emit(this.sortType);
+  }
+
+  afterColSelect(event) {
+    this.cols = [...event.split(',')];
+  }
+  onSelectDevice(device) {
+    if (this.selectedDevices.length && this.selectedDevices.some(e => e.deviceId === device.deviceId)) {
+      this.selectedDevices = this.selectedDevices.filter(e => e.deviceId !== device.deviceId);
+    }
+    else if (this.selectedDevices.length && this.selectedDevices.some(e => e.deviceId !== device.deviceId)) {
+      this.selectedDevices.push(device);
+    } else if (!this.selectedDevices.length) {
+      this.selectedDevices.push(device);
+    }
+    this.selectedDevicesForFilter = this.selectedDevices;
+    console.log('selectedDevicesForFilter from customer', this.selectedDevicesForFilter)
+  }
 }

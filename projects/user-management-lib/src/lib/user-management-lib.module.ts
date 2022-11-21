@@ -29,6 +29,10 @@ import { NewCustomerScreenComponent } from './screens/new-customer-screen/new-cu
 import { CommonLibModule } from 'common-lib';
 import { OrganizationComponent } from './user-info/tab-contents/organization/organization.component';
 import { CustomerAccountComponent } from './user-info/tab-contents/customer-account/customer-account.component';
+import { CustomerDetailsHierarchyScreenComponent } from './screens/customer-details-hierarchy-screen/customer-details-hierarchy-screen.component';
+import { MatDividerModule } from '@angular/material/divider';
+import {NgbModule} from '@ng-bootstrap/ng-bootstrap';
+import { NewCustomerPackagesScreenComponent } from './screens/new-customer-packages-screen/new-customer-packages-screen.component';
 
 
 @NgModule({
@@ -45,7 +49,9 @@ import { CustomerAccountComponent } from './user-info/tab-contents/customer-acco
     CustomerDetailsScreenComponent,
     NewCustomerScreenComponent,
     OrganizationComponent,
-    CustomerAccountComponent
+    CustomerAccountComponent,
+    CustomerDetailsHierarchyScreenComponent,
+    NewCustomerPackagesScreenComponent,    
   ],
   imports: [
     CommonModule,
@@ -61,7 +67,9 @@ import { CustomerAccountComponent } from './user-info/tab-contents/customer-acco
     MatCheckboxModule,
     MatRadioModule,
     MatMenuModule,
-    CommonLibModule
+    CommonLibModule,
+    MatDividerModule,
+    NgbModule
   ],
   exports: [
     UserManagementLibComponent,

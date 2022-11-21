@@ -19,7 +19,9 @@ export class DeviceCardComponent implements OnInit {
   }
 
   checkToShow(paramName) {
+    console.log('param--',paramName);
     return this.dataViewOptions.includes(paramName)
+
   }
   onChecked(data) {
     data.isChecked = !data.isChecked;

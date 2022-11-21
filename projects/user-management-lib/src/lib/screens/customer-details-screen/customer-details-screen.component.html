@@ -1,33 +1,39 @@
 <listing-content-area [listOptions]="listOptions" pageTitle="Customer Management"
   breadcrumb="Customer Management > Customer Details">
-  <tabs-content-area [mainContentOptions]="mainContentOptions" id="setBtnRgt">
-    <div class="py-3">
-      <div style="display: flex;background-color: rgba(41,61,74,0.46); 
+  <div style="
+  display: flex;
+  justify-content: flex-end;
+  padding-bottom: 1em;margin-right: 3px;
+  ">
+    <app-button style="margin-right: 2px;" (click)="onCreateClicked()">
+      Create Customer</app-button>
+  </div>
+  <div class="py-3">
+    <div style="display: flex;background-color: rgba(41,61,74,0.46); 
         border-radius: 8px; margin: 1em 0;flex-direction: column;">
 
-        <div style="display: flex;border-bottom: 1px solid #4E5458;">
-          <div class="cell-lg" style="padding-bottom: 1em;">
-            <div class="d-flex ">
-              <div class="user-fab fab-lg pr-5">{{selectionCustomer?.imageUrl}}</div>
-              <div>
-                <label >Customer Name:</label>
-                <h1 title="{{selectionCustomer?.name}}" class="mb-3 wordWrap">{{selectionCustomer?.name}}</h1>
-                <div style="display: flex;padding-bottom: 1em;">
-                  <div class="d-flex center" style="flex: 1;">
-                    <div class="cell-i" style="margin-left: 10px; align-items: center;">
-                      <img style="width: 18px;" src="../../../assets/img/user-icon.svg" alt="">
-                      <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                        <h4 class="customer-text">Users:</h4>
-                        <div style="margin: 0;">{{selectionCustomer?.userCount}}</div>
-                      </div>
+      <div style="display: flex;border-bottom: 1px solid #4E5458;">
+        <div class="cell-lg" style="padding-bottom: 1em;">
+          <div class="d-flex ">
+            <div class="user-fab fab-lg pr-5">{{selectionCustomer?.imageUrl}}</div>
+            <div>
+              <label>Customer Name:</label>
+              <h1 title="{{selectionCustomer?.name}}" class="mb-3 wordWrap">{{selectionCustomer?.name}}</h1>
+              <div style="display: flex;padding-bottom: 1em;">
+                <div class="d-flex center" style="flex: 1;">
+                  <div class="cell-i" style="margin-left: 10px; align-items: center;">
+                    <img style="width: 18px;" src="../../../assets/img/user-icon.svg" alt="">
+                    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                      <h4 class="customer-text">Users:</h4>
+                      <div style="margin: 0;">{{selectionCustomer?.userCount}}</div>
                     </div>
-                    <div class="px-5"></div>
-                    <div class="cell-i" style="margin-left: 10px; align-items: center;">
-                      <img style="width: 18px;" src="../../../assets/img/device-management-logo.svg" alt="">
-                      <div style="display: flex; flex-direction: column;align-items: center; justify-content: center;">
-                        <h4 class="customer-text">Devices:</h4>
-                        <div style="margin: 0;">{{selectionCustomer?.deviceCount}}</div>
-                      </div>
+                  </div>
+                  <div class="px-5"></div>
+                  <div class="cell-i" style="margin-left: 10px; align-items: center;">
+                    <img style="width: 18px;" src="../../../assets/img/device-management-logo.svg" alt="">
+                    <div style="display: flex; flex-direction: column;align-items: center; justify-content: center;">
+                      <h4 class="customer-text">Devices:</h4>
+                      <div style="margin: 0;">{{selectionCustomer?.deviceCount}}</div>
                     </div>
                   </div>
                 </div>
@@ -35,50 +41,101 @@
             </div>
           </div>
         </div>
-
-        <div style="display: flex;border-bottom: 1px solid #4E5458;align-items: center;">
-          <div class="cell-wrapper">
-            <div class="cell-i">
-              <img style="height: 25px;width: 25px;" src="../../../assets/img/email-icon.svg" alt="">
-              <div>
-                <label>Email:</label>
-                <h4 class="customer-info">{{selectionCustomer?.email}}</h4>
-              </div>
-            </div>
-          </div>
-          <div class="cell-wrapper">
-            <div class="cell-i">
-              <img style="height: 25px;width: 25px;" src="../../../assets/img/city.svg" alt="">
-              <div>
-                <label>Location:</label>
-                <h4 class="customer-info">{{selectionCustomer?.location}}</h4>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div style="display: flex;align-items: center;">
-          <div class="cell-wrapper" style="border-bottom: none;">
-            <div class="cell-i">
-              <img style="height: 25px;width: 25px;" src="../../../assets/img/setting-icon.svg" alt="">
-              <div>
-                <label>Account Status:</label>
-                <h4 class="customer-info">{{selectionCustomer?.isActive ? 'Activated' : 'Not Active'}}</h4>
-              </div>
-            </div>
-          </div>
-          <div class="cell-wrapper" style="border-bottom: none;">
-            <div class="cell-i">
-              <img style="height: 25px;width: 25px;" src="../../../assets/img/date-of-creation-icon.svg" alt="">
-              <div>
-                <label>Date of Creation:</label>
-                <h4 class="customer-info">{{selectionCustomer?.createdOn | date : 'MMM d, y, h:mm:ss a'}}</h4>
-              </div>
-            </div>
-          </div>
-        </div>
-
       </div>
+
+      <div style="display: flex;border-bottom: 1px solid #4E5458;align-items: center;">
+        <div class="cell-wrapper">
+          <div class="cell-i">
+            <img style="height: 25px;width: 25px;" src="../../../assets/img/email-icon.svg" alt="">
+            <div>
+              <label>Email:</label>
+              <h4 class="customer-info">{{selectionCustomer?.email}}</h4>
+            </div>
+          </div>
+        </div>
+        <div class="cell-wrapper">
+          <div class="cell-i">
+            <img style="height: 25px;width: 25px;" src="../../../assets/img/city.svg" alt="">
+            <div>
+              <label>Location:</label>
+              <h4 class="customer-info">{{selectionCustomer?.location}}</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex;align-items: center;">
+        <div class="cell-wrapper" style="border-bottom: none;">
+          <div class="cell-i">
+            <img style="height: 25px;width: 25px;" src="../../../assets/img/setting-icon.svg" alt="">
+            <div>
+              <label>Account Status:</label>
+              <h4 class="customer-info">{{selectionCustomer?.isActive ? 'Activated' : 'Not Active'}}</h4>
+            </div>
+          </div>
+        </div>
+        <div class="cell-wrapper" style="border-bottom: none;">
+          <div class="cell-i">
+            <img style="height: 25px;width: 25px;" src="../../../assets/img/date-of-creation-icon.svg" alt="">
+            <div>
+              <label>Date of Creation:</label>
+              <h4 class="customer-info">{{selectionCustomer?.createdOn | date : 'MMM d, y, h:mm:ss a'}}</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <tabs [tabs]='mainContentOptions.tabs' (afterTabSelected)="afterTabSelected($event)" (onHumbergClick)="onHumbergClick()"></tabs> 
+  <tabs-content-area [mainContentOptions]="mainContentOptions">
+    <div class="py-2" style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;">
+      <!-- Search Bar -->
+      <div class="search-wrapper" style="flex:8;margin-right: 1em;">
+        <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel">
+        <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+      </div>
+      <app-dropdown style="display: none;flex: 2;width: 100%;" [options]="sortOptions2" [key]="'key'"
+        (afterSelected)="afterSelectingSortKey($event)">
+      </app-dropdown>
+    </div>
+    <div class="col-md-12" style="display: inline-flex">
+      <div style="
+          float: left;
+          border-radius: 8px;
+          margin-right: 5px;
+          padding-top: 29px;
+          font-size: 16px;
+          display: inline-flex;
+        " class="col-md-4 mr-3">
+        10 devices found
+      </div>
+      <button *ngIf="isBtnShow" class="col-md-2" style="height:32px ; position: relative;  top: 29px;left:20px; font-size: 16px;border: 1px solid #2695DF;
+    border-radius: 8px;" mat-stroked-button color="primary">View
+        Selected</button>
+      <div class="col-md-6" style="display: flex;justify-content:flex-end;margin-left: 14%;">
+        <app-dropdown
+          style="display: block; float: left; margin-left: 100px;  padding-top: 29px; padding-bottom: 24px;font-size: 16px;"
+          [options]="allSortType[0]" [key]="'key'" (afterSelected)="afterSelectingSortParams($event)" [value]="'Sort by'"
+          class="filterSelect col-md-4">Sort by
+        </app-dropdown>
+        <app-select-search [dropdownName]="'Data View'"
+          style="display: block; float: left; margin-left: 10px; padding-top: 29px; padding-bottom: 24px; font-size: 16px;"
+          [options]="allDataView[0]" [key]="'name'" [isSelectAll]="false" [valueKey]="'value'"
+          (afterSelected)="afterColSelect($event)" [selectedLabel]="'Data View'" [isSearch]="true" [isCheckbox]="true"
+          class="filterSelect2 col-md-4" [maxSelection]="2" [showSelectAll]="false"
+          [searchPlaceholder]="'Select max 2 properties'">Data View</app-select-search>
+      </div>
+    </div>
+
+    <div class="p-2" style=" overflow: auto;">
+      <ng-container *ngIf="activeSlide == 'Agency'">
+        <div class="row">
+        <div *ngFor="let one of selectedCustomerView" style="height: fit-content;" class="col-md-4 mt-2 mb-2">
+          <lib-customer-details-hierarchy-screen [one]="one"  [dataViewOptions]="cols">
+          </lib-customer-details-hierarchy-screen>
+        </div></div>
+      </ng-container>
     </div>
   </tabs-content-area>
 </listing-content-area>

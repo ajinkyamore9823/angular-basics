@@ -7,4 +7,23 @@
     <img style="height: 24px;width: 24px;margin: 0 1em;cursor: pointer;" (click)="mainContentOptions.onRefreshBtn()"
       src="assets/img/reset-icon.svg" alt="Reset Icon" />
   </div>
+  <div *ngIf="showHambergBtn"  style="position: absolute;right: 0;z-index: 10000; top: 1em;">
+    <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
+      <mat-icon>more_vert</mat-icon>
+    </button>
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item (click)="onHamClick()">
+        <!-- <mat-icon>dialpad</mat-icon> -->
+        <span>Upload New File</span>
+      </button>
+      <button mat-menu-item disabled>
+        <!-- <mat-icon>voicemail</mat-icon> -->
+        <span>View Files List</span>
+      </button>
+      <button mat-menu-item>
+        <!-- <mat-icon>notifications_off</mat-icon> -->
+        <span>View Latest Data</span>
+      </button>
+    </mat-menu>
+  </div>
 </div>

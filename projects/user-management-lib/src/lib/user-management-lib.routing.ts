@@ -3,12 +3,14 @@ import { RouterModule } from '@angular/router';
 import { CustomerDetailsScreenComponent } from './screens/customer-details-screen/customer-details-screen.component';
 import { CustomerSelectionScreenComponent } from './screens/customer-selection-screen/customer-selection-screen.component';
 import { EditUserScreenComponent } from './screens/edit-user-screen/edit-user-screen.component';
+import { NewCustomerPackagesScreenComponent } from './screens/new-customer-packages-screen/new-customer-packages-screen.component';
 import { NewCustomerScreenComponent } from './screens/new-customer-screen/new-customer-screen.component';
 import { NewUserScreenComponent } from './screens/new-user-screen/new-user-screen.component';
 import { UserDetailsScreenComponent } from './screens/user-details-screen/user-details-screen.component';
 
 const routes = [
     { path: 'customer-selection', component: CustomerSelectionScreenComponent },
+    { path: 'new-package', component: NewCustomerPackagesScreenComponent },
     { path: 'customer-details', component: CustomerDetailsScreenComponent },
     {
         path: 'new-customer',

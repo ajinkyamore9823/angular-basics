@@ -242,7 +242,9 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
         for (var i=0; i<sortOrder.length; i++)
         ordering[sortOrder[i]] = i;
         devices.sort( function(a:any, b:any) {
+          if(a.connectionState&&b.connectionState){
             return (ordering[a.faultStatus] - ordering[b.faultStatus]) || a.connectionState.localeCompare(b.connectionState);
+          }
         });
         this.deviceMonitoringListData = PaginationComponent.processPages(devices, this.PAGES, this.PER_PAGE);
         this.listOptions = {

@@ -1,0 +1,116 @@
+
+<mat-card style="padding: 0px;border-radius: 8px;" [ngStyle]="{'border-left':getStyle()}" [ngClass]="[getConnectionColor()]" class="device-card-class card-class">
+    <div style="padding: 10px; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"
+        title="{{one.serialNo || 'NA'}}">
+        <mat-checkbox  style="display: block;"
+            title="{{one.serialNo}}"  class="example-margin" (click)="onChecked(one)" class="example-margin" [checked]="one.isChecked"
+            [disabled]="true">
+            <span class="text-wrap">{{one.serialNo || "NA"}}</span>
+        </mat-checkbox>
+        <!-- <span  class="text-wrap">{{one.serialNo || "NA"}}</span> -->
+        <!-- <span *ngIf="allowSelection == false" class="text-wrap">{{one.serialNo || "NA"}}</span> -->
+    </div>
+    <mat-divider></mat-divider>
+    <div style="padding-left: 10px;display: flex;align-items: center;text-align: start;border-bottom-left-radius: 8px;">
+        <div style="flex: 1; white-space: nowrap;
+    overflow: hidden;" *ngIf="checkToShow('operationalStatus')">
+            <div style="font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 24px;">
+                Operational Status: </div>
+            <div style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 24px; ">
+                {{one.operationalStatus || "NA"}}</div>
+        </div>
+        <div style="flex: 1; white-space: nowrap;
+    overflow: hidden;"  *ngIf="checkToShow('agencyName')" >
+            <div style="font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 24px;">
+                Agency Name: </div>
+            <div style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 24px; width: 95%;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;" title="{{one.hierarchy.agencyName || 'NA'}}">
+                {{one.hierarchy.agencyName || "NA"}}</div>
+        </div>
+        <div style="flex: 1; white-space: nowrap;
+    overflow: hidden;" *ngIf="checkToShow('operatorName')">
+            <div style="font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 24px;">
+                Operator Name: </div>
+            <div style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 24px; ">
+                {{one.hierarchy.operatorName || "NA"}}</div>
+        </div>
+        <div style="flex: 1; white-space: nowrap;
+    overflow: hidden;" *ngIf="checkToShow('facilityName')">
+            <div style="font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 24px;">
+                Facility Name: </div>
+            <div style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 24px;width: 95%;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;" title="{{one.hierarchy.facilityName || 'NA'}}">
+                {{one.hierarchy.facilityName || "NA"}}</div>
+        </div>
+        <div style="flex: 1; white-space: nowrap;
+    overflow: hidden;" *ngIf="checkToShow('busId')">
+            <div style="font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 24px;">
+                Bus ID: </div>
+            <div style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 24px; ">
+                {{one.hierarchy.busId || "NA"}}</div>
+        </div>
+        <div style="flex: 1; white-space: nowrap;
+    overflow: hidden;" *ngIf="checkToShow('position')">
+            <div style="font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 24px;">
+                Device Position: </div>
+            <div style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 24px; ">
+                {{one.hierarchy.position || "NA"}}</div>
+        </div>
+
+        <div style="flex: 1; white-space: nowrap;
+    overflow: hidden;margin-left: 10px;" *ngIf="checkToShow('activeFaults')">
+            <div style=" font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 24px;">
+                Fault Codes:
+            </div>
+            <div>
+                <div
+                    style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 24px;  float: left;">
+                    {{one.activeFaults.length > 0 && one.activeFaults[0].reasonCode || "None"}}</div>
+                <span *ngIf="one.activeFaults.length>1" class="badge rounded-pill badge-notification bg-light"
+                    style="margin-left: 5px;background-color: #232E37!important;color: #BBBDC0;" 
+                    [ngbPopover]="menu"   container="body" popoverClass="fault-popover-class">+{{one.activeFaults.length-1}}</span>
+            </div>
+        </div>
+        <ng-template #menu>
+            <div>
+                <span *ngFor="let item of one.activeFaults.slice(1)" style="white-space: nowrap;
+                text-overflow: ellipsis;overflow: hidden;">{{item.reasonCode}} - {{item.description}} <br /></span>
+            </div>
+        </ng-template>
+        <button type="button" class="btn btn-outline-secondary" style="padding:0;color: #BBBDC0;"
+        [ngbPopover]="infoicon"     popoverClass="my-info-class" container="body">
+            <mat-icon style="margin-right: 5px;margin-top: 5px;" class="white-icon">info_outlined</mat-icon>
+        </button>
+    </div>
+</mat-card>
+ <ng-template #infoicon>
+    <div>
+        <label style="font-weight: 100;font-size: 10px;">Logical ID</label><br />
+        <span style="white-space: nowrap;
+        text-overflow: ellipsis;overflow: hidden;">{{one.logicalDeviceId ? one.logicalDeviceId : 'No data available'}}
+            <br /></span>
+        <mat-divider style="padding-top: 7px;"></mat-divider>
+        <label style="font-weight: 100;font-size: 10px;">Agency Name</label><br />
+        <span style="white-space: nowrap;
+        text-overflow: ellipsis;overflow: hidden;">{{one.hierarchy.agencyName?one.hierarchy.agencyName: 'No data
+            available'}} <br /></span>
+        <mat-divider style="padding-top: 7px;"></mat-divider>
+        <label style="font-weight: 100;font-size: 10px;">Operator Name</label><br />
+        <span style="white-space: nowrap;
+        text-overflow: ellipsis;overflow: hidden;">{{one.hierarchy.operatorName?one.hierarchy.operatorName: 'No data
+            available'}} <br /></span>
+        <mat-divider style="padding-top: 7px;"></mat-divider>
+        <label style="font-weight: 100;font-size: 10px;">Facility Name</label><br />
+        <span style="white-space: nowrap;
+        text-overflow: ellipsis;overflow: hidden;">{{one.hierarchy.facilityName?one.hierarchy.facilityName: 'No data
+            available'}} <br /></span>
+        <mat-divider style="padding-top: 7px;"></mat-divider>
+        <label style="font-weight: 100;font-size: 10px;">Bus ID</label><br />
+        <span style="white-space: nowrap;
+        text-overflow: ellipsis;overflow: hidden;">{{one.hierarchy.busId?one.hierarchy.busId: 'No data available'}}
+            <br /></span>
+        <mat-divider style="padding-top: 7px;"></mat-divider>
+        <label style="font-weight: 100;font-size: 10px;">Device Position</label><br />
+        <span style="white-space: nowrap;
+        text-overflow: ellipsis;overflow: hidden;">{{one.hierarchy.position?one.hierarchy.position: 'No data
+            available'}} <br /></span>
+    </div>
+</ng-template> 
