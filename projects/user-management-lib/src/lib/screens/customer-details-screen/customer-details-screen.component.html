@@ -1,227 +1,110 @@
 <listing-content-area [listOptions]="listOptions" pageTitle="Customer Management"
   breadcrumb="Customer Management > Customer Details">
-  <!-- <div style="
-  display: flex;
-  justify-content: flex-end;
-  padding-bottom: 1em;margin-right: 3px;
-  ">
-    <app-button style="margin-right: 2px;" (click)="onCreateClicked()">
-      New Customer</app-button>
-  </div> -->
   <div style="position: sticky;top: 0vh;background-color: #1f2327;z-index: 10000;">
     <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
       <app-button style="margin-left: 10px;" (click)="onCreateClicked()">New Customer</app-button>
     </div>
-
     <tabs [tabs]='["Customer Details"]' style="display: block;margin: 0 10px;"></tabs>
   </div>
-  <!-- <div class="py-3">
-    <div style="display: flex;background-color: rgba(41,61,74,0.46); 
-        border-radius: 8px; margin: 1em 0;flex-direction: column;">
-
-      <div style="display: flex;border-bottom: 1px solid #4E5458;">
-        <div class="cell-lg" style="padding-bottom: 1em;">
-          <div class="d-flex ">
-            <div class="user-fab fab-lg pr-5">{{selectionCustomer?.imageUrl}}</div>
-            <div>
-              <label>Customer Name:</label>
-              <h1 title="{{selectionCustomer?.name}}" class="mb-3 wordWrap">{{selectionCustomer?.name}}</h1>
-              <div style="display: flex;padding-bottom: 1em;">
-                <div class="d-flex center" style="flex: 1;">
-                  <div class="cell-i" style="margin-left: 10px; align-items: center;">
-                    <img style="width: 18px;" src="../../../assets/img/user-icon.svg" alt="">
-                    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                      <h4 class="customer-text">Users:</h4>
-                      <div style="margin: 0;">{{selectionCustomer?.userCount}}</div>
-                    </div>
-                  </div>
-                  <div class="px-5"></div>
-                  <div class="cell-i" style="margin-left: 10px; align-items: center;">
-                    <img style="width: 18px;" src="../../../assets/img/device-management-logo.svg" alt="">
-                    <div style="display: flex; flex-direction: column;align-items: center; justify-content: center;">
-                      <h4 class="customer-text">Devices:</h4>
-                      <div style="margin: 0;">{{selectionCustomer?.deviceCount}}</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div style="display: flex;border-bottom: 1px solid #4E5458;align-items: center;">
-        <div class="cell-wrapper">
-          <div class="cell-i">
-            <img style="height: 25px;width: 25px;" src="../../../assets/img/email-icon.svg" alt="">
-            <div>
-              <label>Email:</label>
-              <h4 class="customer-info">{{selectionCustomer?.email}}</h4>
-            </div>
-          </div>
-        </div>
-        <div class="cell-wrapper">
-          <div class="cell-i">
-            <img style="height: 25px;width: 25px;" src="../../../assets/img/city.svg" alt="">
-            <div>
-              <label>Location:</label>
-              <h4 class="customer-info">{{selectionCustomer?.location}}</h4>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div style="display: flex;align-items: center;">
-        <div class="cell-wrapper" style="border-bottom: none;">
-          <div class="cell-i">
-            <img style="height: 25px;width: 25px;" src="../../../assets/img/setting-icon.svg" alt="">
-            <div>
-              <label>Account Status:</label>
-              <h4 class="customer-info">{{selectionCustomer?.isActive ? 'Activated' : 'Not Active'}}</h4>
-            </div>
-          </div>
-        </div>
-        <div class="cell-wrapper" style="border-bottom: none;">
-          <div class="cell-i">
-            <img style="height: 25px;width: 25px;" src="../../../assets/img/date-of-creation-icon.svg" alt="">
-            <div>
-              <label>Date of Creation:</label>
-              <h4 class="customer-info">{{selectionCustomer?.createdOn | date : 'MMM d, y, h:mm:ss a'}}</h4>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div> -->
-
   <div class="py-3" style="padding: right 50px;overflow-x: hidden;">
-    <div class="upper-container" style="width:100% ; background: rgba(41, 61, 74, 0.457425);" >
+    <div class="upper-container" style="width:100% ; background: rgba(41, 61, 74, 0.457425);">
       <div class="frame" style="border-right: 1px solid #636465; ">
         <img class="img-resize" src="assets\img\icon\customerShape.png" alt="">
       </div>
       <div class="field-container">
         <div class="content-1 col-md-12" style="border-bottom: 1px solid #636465; width: -webkit-fill-available;">
-            <div class="device-name col-md-3"  >
-          <h5 class="mb-1 content-heading">Customer Name</h5>
-              <h3 >{{selectionCustomer?.name}}</h3>
-            </div>
-          
-            <div class="logical-id col-md-4" style="border-left: 1px solid #636465; " >
-              <h5 class="mb-1 content-heading">Users</h5>
-              <h3 >users</h3>
-        </div>
-            <div class="serial-number col-md-4" >
-              <h5 class="mb-1 content-heading">Devices</h5>
-              <h3 style="width:225px ;" >device Value</h3>
-            </div>
-            <!-- <div class="device-type col-md-3"  >
+          <div class="device-name col-md-3">
+            <h5 class="mb-1 content-heading">Customer Name</h5>
+            <h3>{{selectionCustomer?.name}}</h3>
+          </div>
+
+          <div class="logical-id col-md-4" style="border-left: 1px solid #636465; ">
+            <h5 class="mb-1 content-heading">Users</h5>
+            <h3>users</h3>
+          </div>
+          <div class="serial-number col-md-4">
+            <h5 class="mb-1 content-heading">Devices</h5>
+            <h3 style="width:225px ;">device Value</h3>
+          </div>
+          <!-- <div class="device-type col-md-3"  >
               <h5 class="mb-1 content-heading">Device Type</h5>
               <h3 >Bus Validator </h3>
           </div> -->
-          </div>
-        <div class="content-1 col-md-12" style="width: -webkit-fill-available"  >         
-            <div class="device-type col-md-4"  >
-              <h5 class="mb-1 content-heading">Email:</h5>
-              <h3 >{{selectionCustomer?.email}} </h3>
         </div>
-            <div class="device-type col-md-4"  >
-              <h5 class="mb-1 content-heading">Location</h5>
-              <h3 >{{selectionCustomer?.location}}</h3>
-            </div>
-            <div class="device-type col-md-4" >
-              <h5 class="mb-1 content-heading" style="width:225px ;">Contact Number</h5>
-              <h3 >+21343454355</h3>
+        <div class="content-1 col-md-12" style="width: -webkit-fill-available">
+          <div class="device-type col-md-4">
+            <h5 class="mb-1 content-heading">Email:</h5>
+            <h3>{{selectionCustomer?.email}} </h3>
+          </div>
+          <div class="device-type col-md-4">
+            <h5 class="mb-1 content-heading">Location</h5>
+            <h3>{{selectionCustomer?.location}}</h3>
+          </div>
+          <div class="device-type col-md-4">
+            <h5 class="mb-1 content-heading" style="width:225px ;">Contact Number</h5>
+            <h3>+21343454355</h3>
           </div>
         </div>
       </div>
     </div>
   </div>
-  <!-- <tabs [tabs]='mainContentOptions.tabs' (afterTabSelected)="afterTabSelected($event)" (onHumbergClick)="onHumbergClick()"></tabs>  -->
+  <div class="row">
+    <div class="col-md-2">
+      View List for
+    </div>
+    <!-- <div class="col-md-3"> -->
+      <app-dropdown style="display: none;flex: 2;width: 100%;" [options]="sortOptions2" [key]="'key'"
+(afterSelected)="afterSelectingSortKey($event)">
+</app-dropdown>
+    <!-- </div> -->
+  </div>
   <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px;margin: 2em 0; padding: 0;">
-    <div class="p-3 row-set vcenter"
-      style="margin: 0; background: transparent; border-bottom: 1px solid #636465; z-index: 1000;">
+    <div class="p-3 row-set vcenter" style="margin: 0; background: transparent;  z-index: 1000;">
       <div class="col-md-12" style="display: inline-flex">
-        <div style="
-            float: left;
-            border-radius: 8px;
-            margin-right: 5px;
-            padding-top: 29px;
-            font-size: 16px;
-            display: inline-flex;
-          " class="col-md-4 mr-3">
-          10 devices found
-        </div>
-        <button *ngIf="isBtnShow" class="col-md-2" style="height:32px ; position: relative;  top: 29px;left:20px; font-size: 16px;border: 1px solid #2695DF;
-      border-radius: 8px;" mat-stroked-button color="primary">View
-          Selected</button>
-        <div class="col-md-6" style="display: flex;justify-content:flex-end;margin-left: 14%;">
-          <!-- <app-dropdown
-            style="display: block; float: left; margin-left: 100px;  padding-top: 29px; padding-bottom: 24px;font-size: 16px;"
-            [options]="allSortType[0]" [key]="'key'" (afterSelected)="afterSelectingSortParams($event)" [value]="'Sort by'"
-            class="filterSelect col-md-4">Sort by
-          </app-dropdown> -->
-          <app-select-search [dropdownName]="'Data View'"
-            style="display: block; float: left; margin-left: 10px; padding-top: 29px; padding-bottom: 24px; font-size: 16px;"
-            [options]="allDataView[0]" [key]="'name'" [isSelectAll]="false" [valueKey]="'value'"
-            (afterSelected)="afterColSelect($event)" [selectedLabel]="'Data View'" [isSearch]="true" [isCheckbox]="true"
-            class="filterSelect2 col-md-4" [maxSelection]="2" [showSelectAll]="false"
-            [searchPlaceholder]="'Select max 2 properties'">Data View</app-select-search>
-            <div class="py-2" style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;">
-              <!-- Search Bar -->
-              <div class="search-wrapper" style="flex:8;margin-right: 1em;">
-                <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel">
-                <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
-              </div>
-              <app-dropdown style="display: none;flex: 2;width: 100%;" [options]="sortOptions2" [key]="'key'"
-                (afterSelected)="afterSelectingSortKey($event)">
-              </app-dropdown>
+        <div class="py-2" style="
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      ">
+          <!-- Search Bar -->
+          <div class="search-wrapper" style="margin-right: 1em">
+            <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel" />
+            <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon" />
+          </div>
+          <div style="display: inline-flex;">
+            <div style="padding: 0" class="" mat-button (click)="changeView('grid')" [ngStyle]="">
+              <img *ngIf="showView != 'grid'" class="select-deselect-icon" src="assets/img/grid-deselected.png"
+                alt="Globe Icon" />
+              <img *ngIf="showView == 'grid'" class="select-deselect-icon" src="assets/img/grid-selected.png"
+                alt="Globe Icon" />
             </div>
+            <div style="padding: 0" class="" mat-button (click)="changeView('list')" [ngStyle]="">
+              <img *ngIf="showView != 'list'" class="select-deselect-icon" src="assets/img/list-deselected.png"
+                alt="Globe Icon" />
+              <img *ngIf="showView == 'list'" class="select-deselect-icon" src="assets/img/list-selected.png"
+                alt="Globe Icon" />
+            </div>
+          </div>
         </div>
       </div>
-      </div>
-
-         
-
+    </div>
+    <div class="col-md-12">
+      10 devices found
+    </div>
+    <button *ngIf="isBtnShow" class="col-md-2" style="height:32px ; position: relative;  top: 29px;left:20px; font-size: 16px;border: 1px solid #2695DF;
+  border-radius: 8px;" mat-stroked-button color="primary">View
+      Selected</button>
   </div>
   <tabs-content-area [mainContentOptions]="mainContentOptions">
-   
-    <!-- <div class="col-md-12" style="display: inline-flex">
-      <div style="
-          float: left;
-          border-radius: 8px;
-          margin-right: 5px;
-          padding-top: 29px;
-          font-size: 16px;
-          display: inline-flex;
-        " class="col-md-4 mr-3">
-        10 devices found
-      </div>
-      <button *ngIf="isBtnShow" class="col-md-2" style="height:32px ; position: relative;  top: 29px;left:20px; font-size: 16px;border: 1px solid #2695DF;
-    border-radius: 8px;" mat-stroked-button color="primary">View
-        Selected</button>
-      <div class="col-md-6" style="display: flex;justify-content:flex-end;margin-left: 14%;">
-        <app-dropdown
-          style="display: block; float: left; margin-left: 100px;  padding-top: 29px; padding-bottom: 24px;font-size: 16px;"
-          [options]="allSortType[0]" [key]="'key'" (afterSelected)="afterSelectingSortParams($event)" [value]="'Sort by'"
-          class="filterSelect col-md-4">Sort by
-        </app-dropdown>
-        <app-select-search [dropdownName]="'Data View'"
-          style="display: block; float: left; margin-left: 10px; padding-top: 29px; padding-bottom: 24px; font-size: 16px;"
-          [options]="allDataView[0]" [key]="'name'" [isSelectAll]="false" [valueKey]="'value'"
-          (afterSelected)="afterColSelect($event)" [selectedLabel]="'Data View'" [isSearch]="true" [isCheckbox]="true"
-          class="filterSelect2 col-md-4" [maxSelection]="2" [showSelectAll]="false"
-          [searchPlaceholder]="'Select max 2 properties'">Data View</app-select-search>
-      </div>
-    </div> -->
-
     <div class="p-2" style=" overflow: auto;">
       <ng-container *ngIf="activeSlide == 'Agency'">
         <div class="row">
-        <div *ngFor="let one of selectedCustomerView" style="height: fit-content;" class="col-md-4 mt-2 mb-2">
-          <lib-customer-details-hierarchy-screen [one]="one"  [dataViewOptions]="cols">
-          </lib-customer-details-hierarchy-screen>
-        </div></div>
+          <div *ngFor="let one of selectedCustomerView" style="height: fit-content;" class="col-md-4 mt-2 mb-2">
+            <lib-customer-details-hierarchy-screen [one]="one" [dataViewOptions]="cols">
+            </lib-customer-details-hierarchy-screen>
+          </div>
+        </div>
       </ng-container>
     </div>
   </tabs-content-area>

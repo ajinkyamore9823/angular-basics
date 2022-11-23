@@ -136,13 +136,14 @@ width: 260px;
   padding: 10px 12px;
   align-items: center;
   // width: 470px;
-  width: 80%;
-  height: 48px;
+  width: 762px;
+  height: 50px;
 
   .search-icon {
     height: 16px;
     width: 16px;
-    margin: 0px 4px 0px 0px;
+    // margin: 0px 4px 0px 0px;
+    margin-top: 7px;
   }
 
   .search-input {
@@ -623,4 +624,8 @@ justify-content: flex-end;
   width: 65px;
   height: 78px;
   margin-top: 22%;
+}
+.select-deselect-icon{
+  width: 50px;
+  height: 50px;
 }

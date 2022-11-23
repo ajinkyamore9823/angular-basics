@@ -34,6 +34,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   sortType = [];
   allSortType = [];
   allDataView = [];
+  showView = 'grid';
   isSortViewClicked = false;
   @Output() afterSortClicked: EventEmitter<any> = new EventEmitter();
   @ViewChild('child') child: CustomerDetailsHierarchyScreenComponent;
@@ -962,5 +963,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
     }
     this.selectedDevicesForFilter = this.selectedDevices;
     console.log('selectedDevicesForFilter from customer', this.selectedDevicesForFilter)
+  }
+  changeView(view:string){
+    this.showView = view;
   }
 }
