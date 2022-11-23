@@ -13,14 +13,14 @@ import { CustomerDetailsHierarchyScreenComponent } from '../customer-details-hie
 export class CustomerDetailsScreenComponent implements OnInit {
 
   constructor(private profileService: UserResourceService, private intercom: IntercomService, private router: Router) {
-    this.activeSlide = this.tabs[0];
+    // this.activeSlide = this.tabs[0];
     console.log('active tabs--->', this.activeSlide);
     this.cols = ['operationalStatus', 'activeFaults'];
   }
   mainContentOptions = {
     createBtn: false,
     cancleBtn: false,
-    tabs: ['Agency', 'Operator Name', 'Stations', 'Facility', 'List of Vehicles', 'Position'],
+    // tabs: ['Agency', 'Operator Name', 'Stations', 'Facility', 'List of Vehicles', 'Position'],
     onCreateClicked: this.onCreateClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
@@ -44,7 +44,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
     onSelectItem: this.onSelectItem.bind(this),
     paginationEnabled: true
   };
-  tabs: string[] = ['Agency', 'Operator Name', 'Stations', 'Facility', 'List of Vehicles','Position']
+  // tabs: string[] = ['Agency', 'Operator Name', 'Stations', 'Facility', 'List of Vehicles','Position']
   selectCols = [
     {
       name: 'Operational Status',
