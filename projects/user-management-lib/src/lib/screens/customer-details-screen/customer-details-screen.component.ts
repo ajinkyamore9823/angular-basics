@@ -27,7 +27,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   };
   cols = [];
   isBtnShow: boolean = false;
-  isActiveAgency: boolean = false;
+  isActiveAgency: boolean = true;
   selectedDevices: any = 10;
   selectedDevicesForFilter: any = [];
   selectionCustomer;
@@ -46,6 +46,38 @@ export class CustomerDetailsScreenComponent implements OnInit {
     paginationEnabled: true
   };
   // tabs: string[] = ['Agency', 'Operator Name', 'Stations', 'Facility', 'List of Vehicles','Position']
+
+
+  refDataSet = [];
+
+  refDataTyoe = [
+    {
+      key: "Agency"
+    },
+    {
+      key: "Operator"
+    },
+    {
+      key: "Facility"
+    },
+    {
+      key: "Station"
+    },
+    {
+      key: "Sub Station"
+    },
+    {
+      key: "Vehicle"
+    },
+    {
+      key: "Poition"
+    }
+  ];
+
+  selectedRefDataType = 'Agency';
+
+
+
   selectCols = [
     {
       name: 'Operational Status',
@@ -264,17 +296,19 @@ export class CustomerDetailsScreenComponent implements OnInit {
     },
     {
       name: 'Geographical Area',
-      value: 'geograpichal_area'
+      value: 'geographicalArea',
+      selected: true
     },
     {
       name: 'Customer Id',
-      value: 'customer_id'
+      value: 'customerId',
+      selected: true
     }
   ];
   selectColsForOperator = [
     {
       name: 'Operator Id',
-      value: 'agencyId',
+      value: 'operatorId',
       selected: true
     },
     {
@@ -285,14 +319,17 @@ export class CustomerDetailsScreenComponent implements OnInit {
     {
       name: 'Operator Name',
       value: 'operatorName',
+      selected: true
     },
     {
       name: 'Geographical Area',
-      value: 'geograpichal_area'
+      value: 'geographicalArea',
+      selected: true
     },
     {
       name: 'Operator Type',
-      value: 'operator_type'
+      value: 'operatorTypeStatus',
+      selected: true
     }
   ];
   selectColsForStation = [
@@ -302,25 +339,24 @@ export class CustomerDetailsScreenComponent implements OnInit {
       selected: true
     },
     {
-      name: 'Operator Id',
-      value: 'operatorId',
+      name: 'Station Name',
+      value: 'stationName',
       selected: true
     },
     {
-      name: 'Station Name',
-      value: 'stationName',
-    },
-    {
       name: 'Geographical Area',
-      value: 'geograpichalArea'
+      value: 'geograpichalArea',
+      selected: true
     },
     {
       name: 'Longitute',
-      value: 'longitute'
+      value: 'longitute',
+      selected: true
     },
     {
       name: 'Latitute',
-      value: 'latitute'
+      value: 'latitute',
+      selected: true
     }
   ];
   selectColsForFacility = [
@@ -337,18 +373,22 @@ export class CustomerDetailsScreenComponent implements OnInit {
     {
       name: 'Facility Name',
       value: 'facilityName',
+      selected: true
     },
     {
       name: 'Geographical Area',
-      value: 'geograpichalArea'
+      value: 'geograpichalArea',
+      selected: true
     },
     {
       name: 'Longitute',
-      value: 'longitute'
+      value: 'longitute',
+      selected: true
     },
     {
       name: 'Latitute',
-      value: 'latitute'
+      value: 'latitute',
+      selected: true
     }
   ];
   selectColsForListOfVehicles = [
@@ -365,6 +405,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
     {
       name: 'Vehicle Id',
       value: 'vehicleId',
+      selected: true
     }
   ];
   selectColsForPosition = [
@@ -381,14 +422,17 @@ export class CustomerDetailsScreenComponent implements OnInit {
     {
       name: 'Operator Id',
       value: 'operatorId',
+      selected: true
     },
     {
       name: 'Vehicle Id',
       value: 'vehicleId',
+      selected: true
     },
     {
       name: 'Position',
       value: 'position',
+      selected: true
     }
   ];
   selectColsForGateArrays = [
@@ -405,15 +449,254 @@ export class CustomerDetailsScreenComponent implements OnInit {
     {
       name: 'Sub-Station Id',
       value: 'subStationId',
+      selected: true
     },
     {
       name: 'Array Name',
       value: 'arrayName',
+      selected: true
     }
   ];
   searchModel: string;
-  activeSlide: string;
+  activeSlide: string = 'Agency';
   selectedCustomerView: any;
+
+
+  agencyData = [
+    {
+      "agencyId": 1,
+      "agencyName": "Victoria Regional Transit System System",
+      "geographicalArea": "Greater Victoria",
+      "customerId": 68,
+      "fileId": null
+    },
+    {
+      "agencyId": 4,
+      "agencyName": "Whistler Transit System",
+      "geographicalArea": " Southwest British Columbia",
+      "customerId": 68,
+      "fileId": null
+    },
+    {
+      "agencyId": 6,
+      "agencyName": "Campbell River Transit System",
+      "geographicalArea": "Southwest British Columbia",
+      "customerId": 68,
+      "fileId": null
+    },
+    {
+      "agencyId": 7,
+      "agencyName": "Sydney Trains",
+      "geographicalArea": "Australia",
+      "customerId": 68,
+      "fileId": null
+    },
+    {
+      "agencyId": 2,
+      "agencyName": "Cowichan Valley Regional Transit DMS ",
+      "geographicalArea": "Cowichan Valley",
+      "customerId": 68,
+      "fileId": null
+    }
+  ]
+
+  operatorData = [
+    {
+      "agencyId": 0,
+      "customerId": 0,
+      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "geographicalArea": "G1",
+      "operatorId": 0,
+      "operatorName": "O1",
+      "operatorTypeStatus": "VEHICLE"
+    },
+    {
+      "agencyId": 1,
+      "customerId": 0,
+      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "geographicalArea": "G2",
+      "operatorId": 1,
+      "operatorName": "O2",
+      "operatorTypeStatus": "VEHICLE"
+    }
+  ]
+
+
+  facilityData = [
+    {
+      "customerId": 0,
+      "facilityId": 0,
+      "facilityName": "F1",
+      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "geographicalArea": "string",
+      "latitude": 0,
+      "longitude": 0,
+      "operatorId": 0
+    },
+    {
+      "customerId": 0,
+      "facilityId": 0,
+      "facilityName": "F2",
+      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "geographicalArea": "string",
+      "latitude": 0,
+      "longitude": 0,
+      "operatorId": 0
+    }
+  ]
+
+  stationData = [
+    {
+      "customerId": 0,
+      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "geographicalArea": "string",
+      "latitude": 0,
+      "longitude": 0,
+      "stationId": 0,
+      "stationName": "S1"
+    },
+    {
+      "customerId": 0,
+      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "geographicalArea": "string",
+      "latitude": 0,
+      "longitude": 0,
+      "stationId": 0,
+      "stationName": "S2"
+    }
+  ]
+
+  subStationData = [
+    {
+      "customerId": 0,
+      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "stationId": 0,
+      "subStationId": 0,
+      "subStationName": "Sub1"
+    },
+    {
+      "customerId": 0,
+      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "stationId": 0,
+      "subStationId": 0,
+      "subStationName": "Sub2"
+    }
+  ]
+
+  arrayData = [
+    {
+      "arrayId": 0,
+      "arrayName": "A1",
+      "customerId": 0,
+      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "stationId": 0,
+      "subStationId": 0
+    },
+    {
+      "arrayId": 0,
+      "arrayName": "A2",
+      "customerId": 0,
+      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "stationId": 0,
+      "subStationId": 0
+    }
+  ]
+
+  vehicleData = [
+    {
+      "customerId": 0,
+      "facilityId": 0,
+      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "operatorId": 0,
+      "vehicleId": 'V1'
+    },
+    {
+      "customerId": 0,
+      "facilityId": 0,
+      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "operatorId": 0,
+      "vehicleId": 'V2'
+    }
+  ]
+
+  positionData = [
+    {
+
+      "customerId": 0,
+      "devcieType": "string",
+      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "id": 0,
+      "logicalDeviceId": "string",
+      "operatorId": 0,
+      "position": 0,
+      "vehicleId": 0
+    },
+    {
+      "customerId": 0,
+      "devcieType": "string",
+      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "id": 0,
+      "logicalDeviceId": "string",
+      "operatorId": 0,
+      "position": 0,
+      "vehicleId": 0
+    }
+  ]
+
+  cardKeys = [];
+  selectableCols = [];
+
+  afterSelectingRefDataType(event: any) {
+    console.log(event);
+    this.cardKeys.length = 0;
+    switch (event.key) {
+      case 'Agency': this.refDataSet = this.agencyData
+        this.cardKeys = [...this.RefDataVieCols[event.key]]
+        this.selectableCols = [...this.selectColsForAgency]
+        localStorage.setItem('upload title',event.key);
+        break;
+      case 'Operator': this.refDataSet = this.operatorData
+        this.cardKeys = [...this.RefDataVieCols[event.key]]
+        this.selectableCols = [...this.selectColsForOperator]
+        localStorage.setItem('upload title',event.key);
+        break;
+      case 'Facility': this.refDataSet = this.facilityData
+        this.cardKeys = [...this.RefDataVieCols[event.key]]
+        localStorage.setItem('upload title',event.key);
+        break;
+      case 'Station': this.refDataSet = this.stationData
+        this.cardKeys = [...this.RefDataVieCols[event.key]]
+        localStorage.setItem('upload title',event.key);
+        break;
+      case 'Sub Station': this.refDataSet = this.subStationData
+        this.cardKeys = [...this.RefDataVieCols[event.key]]
+        localStorage.setItem('upload title',event.key);
+        break;
+      case 'Vehicle': this.refDataSet = this.vehicleData
+        this.cardKeys = [...this.RefDataVieCols[event.key]]
+        localStorage.setItem('upload title',event.key);
+        break;
+      case 'Poition': this.refDataSet = this.positionData
+        this.cardKeys = [...this.RefDataVieCols[event.key]]
+        localStorage.setItem('upload title',event.key);
+        break;
+      case 'Gate Array': this.refDataSet = this.arrayData
+        this.cardKeys = [...this.RefDataVieCols[event.key]]
+        localStorage.setItem('upload title',event.key);
+        break;
+    }
+  }
+
+  RefDataVieCols = {
+    'Agency': ['agencyName', 'geographicalArea', 'customerId'],
+    'Operator': ['operatorName', 'geographicalArea', 'customerId', 'operatorTypeStatus','operatorId'],
+    'Facility': ['facilityName', 'geographicalArea', 'operatorId', 'latitude', 'latitude'],
+    'Station': ['stationName', 'geographicalArea', 'operatorId', 'latitude', 'latitude'],
+    'Sub Station': ['subStationName', 'stationId', 'subStationId'],
+    'Gate Array': ['arrayName', 'stationId', 'subStationId'],
+    'Vehicle': ['vehicleId', 'facilityId', 'operatorId'],
+    'Position': ['logicalDeviceId', 'vehicleId', 'position', 'operatorId', 'devcieType'],
+  }
 
 
   onCreateClicked() {
@@ -421,6 +704,10 @@ export class CustomerDetailsScreenComponent implements OnInit {
   }
 
   onEditClicked() {
+  }
+
+  getRefDataCol(key) {
+    return this.RefDataVieCols[key];
   }
 
   afterTabSelected(tab: string) {
@@ -919,9 +1206,10 @@ export class CustomerDetailsScreenComponent implements OnInit {
     }
     console.log('allDataView', this.allDataView);
   }
-  onHumbergClick(){
+  onHumbergClick() {
     console.log('clicked from cusotmer');
-    this.router.navigateByUrl("/screens/user-mgmt/new-package");
+    
+    this.router.navigateByUrl("/screens/user-mgmt/upload-ref-data");
   }
   afterSelectingSortParams(event) {
     this.sortType = [];
@@ -964,7 +1252,11 @@ export class CustomerDetailsScreenComponent implements OnInit {
     this.selectedDevicesForFilter = this.selectedDevices;
     console.log('selectedDevicesForFilter from customer', this.selectedDevicesForFilter)
   }
-  changeView(view:string){
+  changeView(view: string) {
     this.showView = view;
+  }
+
+  ss(event:any){
+    console.log(event);
   }
 }

@@ -11,7 +11,12 @@ import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES } fro
 })
 export class NewCustomerPackagesScreenComponent implements OnInit {
 
-  constructor(private intercom: IntercomService, private dialog: MatDialog,private fileParser: FileParserService,private fileUploadResource: FileUploadRequestResourceService,) { }
+  constructor(private intercom: IntercomService, private dialog: MatDialog,private fileParser: FileParserService,private fileUploadResource: FileUploadRequestResourceService,) { 
+    this.type = localStorage.getItem('upload title')
+    this.contentOptions = {...this.contentOptions, tab: ['New ' + this.type  + ' List' ]}
+  }
+
+  type = '';
   fileData: any;
   isUploading = false;
   public file: any;

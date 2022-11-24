@@ -10,6 +10,30 @@ export class CustomerDetailsHierarchyScreenComponent implements OnInit {
   @Input() dataViewOptions: any;
   @Output() public onSelectDevice: EventEmitter<any> = new EventEmitter();
   @Input() afterSortClicked: any;
+  @Input() cardKeys: any;
+
+  keyColumnMappaing = {
+
+    'serialNo' : 'Serial No',
+    'agencyName' : 'Agency Name',
+    'geographicalArea': 'Geographical Area',
+    'operatorName' : 'Operator Name',
+    'operatorTypeStatus' : 'Operator Type',
+    'operatorId' : 'Operator Id',
+    'facilityName' : 'Facility Name',
+    'latitude' : 'Latitude',
+    'longitude' : 'Longitude',
+    'stationName' : 'Station Name',
+    'stationId' : 'Station Id',
+    'subStationName' : 'Sub Station Name',
+    'subStationId' : 'Sub Station Id',
+    'vehicleId' : 'Vehicle Id',
+    'position': "Position",
+    "arrayName" : 'Array Name',
+    "devcieType" : "Device Type",
+    "facilityId": "Facility Id",
+    "customerId" : "Customer Id"
+  }
   constructor() { }
 
   ngOnInit(): void {

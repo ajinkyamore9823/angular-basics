@@ -49,26 +49,31 @@
     </div>
   </div>
   <div class="row">
-    <div class="col-md-2">
+    <div class="col-md-6">
       View List for
+      <app-dropdown style="display: block; width: 100%;" [options]="refDataTyoe" [key]="'key'"
+          (afterSelected)="afterSelectingRefDataType($event)" [value]="selectedRefDataType">
+        </app-dropdown>
     </div>
+  <div class="col-md-6" style="display: flex;direction: rtl; align-items: center;">
+  <app-button style="margin-left: 10px;" (click)="onCreateClicked()">View Files</app-button>
+<app-button style="margin-left: 10px;" (click)="onHumbergClick()">Upload File</app-button>
+  </div>
     <!-- <div class="col-md-3"> -->
       <app-dropdown style="display: none;flex: 2;width: 100%;" [options]="sortOptions2" [key]="'key'"
 (afterSelected)="afterSelectingSortKey($event)">
 </app-dropdown>
+
     <!-- </div> -->
   </div>
   <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px;margin: 2em 0; padding: 0;">
     <div class="p-3 row-set vcenter" style="margin: 0; background: transparent;  z-index: 1000;">
       <div class="col-md-12" style="display: inline-flex">
         <div class="py-2" style="
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
+        display: inline-flex;flex-direction: row;align-items: center;width: 100%;justify-content: space-between;
       ">
           <!-- Search Bar -->
-          <div class="search-wrapper" style="margin-right: 1em">
+          <div class="search-wrapper" style="margin-right: 1em;width: 100%;">
             <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel" />
             <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon" />
           </div>
@@ -89,23 +94,23 @@
         </div>
       </div>
     </div>
-    <div class="col-md-12">
-      10 devices found
-    </div>
     <button *ngIf="isBtnShow" class="col-md-2" style="height:32px ; position: relative;  top: 29px;left:20px; font-size: 16px;border: 1px solid #2695DF;
   border-radius: 8px;" mat-stroked-button color="primary">View
       Selected</button>
+      <div class="row p-3" *ngIf="showView == 'grid'">
+        <div *ngFor="let one of refDataSet" style="height: fit-content;" class="col-md-4 mt-2 mb-2">
+          <lib-customer-details-hierarchy-screen [one]="one" [dataViewOptions]="cols" [cardKeys] = "cardKeys">
+          </lib-customer-details-hierarchy-screen>
+        </div>
+      </div>
+      <div class="row p-3" *ngIf="showView == 'list'">
+        <lib-data-table  [rows]="refDataSet" [selectCols]="selectableCols" (setSelected)="ss($event)" [cols] = "cardKeys" ></lib-data-table>
+      </div>
   </div>
-  <tabs-content-area [mainContentOptions]="mainContentOptions">
+  <!-- <tabs-content-area [mainContentOptions]="mainContentOptions">
     <div class="p-2" style=" overflow: auto;">
       <ng-container *ngIf="activeSlide == 'Agency'">
-        <div class="row">
-          <div *ngFor="let one of selectedCustomerView" style="height: fit-content;" class="col-md-4 mt-2 mb-2">
-            <lib-customer-details-hierarchy-screen [one]="one" [dataViewOptions]="cols">
-            </lib-customer-details-hierarchy-screen>
-          </div>
-        </div>
       </ng-container>
     </div>
-  </tabs-content-area>
+  </tabs-content-area> -->
 </listing-content-area>

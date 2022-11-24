@@ -10,7 +10,7 @@ import { UserDetailsScreenComponent } from './screens/user-details-screen/user-d
 
 const routes = [
     { path: 'customer-selection', component: CustomerSelectionScreenComponent },
-    { path: 'new-package', component: NewCustomerPackagesScreenComponent },
+    { path: 'upload-ref-data', component: NewCustomerPackagesScreenComponent },
     { path: 'customer-details', component: CustomerDetailsScreenComponent },
     {
         path: 'new-customer',
