@@ -14,4 +14,10 @@
 export interface FacilitiesDTO { 
     facilityId?: number;
     facilityName?: string;
+    facilityType?: number;
+    geographicalArea?: string;
+    latitude?: number;
+    longitude?: number;
+    operatorId?: number;
+    operatorType?: number;
 }

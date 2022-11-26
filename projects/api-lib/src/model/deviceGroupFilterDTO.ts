@@ -15,6 +15,7 @@ export interface DeviceGroupFilterDTO {
     createdBy?: string;
     customerId?: number;
     description?: string;
+    deviceCount?: number;
     deviceGroupId?: number;
     deviceType?: string;
     groupName?: string;

@@ -11,7 +11,6 @@
  */
 
 
-export interface CreateCustomerCnMappingDTO { 
-    cnName: string;
-    location: string;
+export interface DeviceConfigRespDTO { 
+    toolTip?: string;
 }

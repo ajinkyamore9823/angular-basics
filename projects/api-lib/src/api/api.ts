@@ -5,7 +5,6 @@ import { DeviceGroupControllerService } from './deviceGroupController.service';
 export * from './deviceTypeController.service';
 import { DeviceTypeControllerService } from './deviceTypeController.service';
 export * from './hubConnStringController.service';
-import { HubConnStringControllerService } from './hubConnStringController.service';
 export * from './accountResource.service';
 import { AccountResourceService } from './accountResource.service';
 export * from './userAssetPermissionResource.service';
@@ -80,5 +79,9 @@ export * from './campaignRequestResource.service';
 import { CampaignRequestResourceService } from './campaignRequestResource.service';
 export * from './faultController.service';
 import { FaultControllerService } from './faultController.service';
+export * from './hubConnStringController.service';
+import { HubConnStringControllerService } from './hubConnStringController.service';
+export * from './referenceDataFilesController.service';
+import { ReferenceDataFilesControllerService } from './referenceDataFilesController.service';
 
-export const APIS = [AccountResourceService, UserAssetPermissionResourceService, UserResourceService,DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService, HubConnStringControllerService, ContentDataMappingResourceService, ContentDataResourceService, ContentDataTagsResourceService, ContentVersionResourceService, DevicePackageResourceService, FileUploadRequestResourceService, ManifestVersionResourceService, PackageDataResourceService, PackageDataTagsResourceService, PackageFileResourceService, PackageVersionResourceService, PackageVersionRuleResourceService, TagMasterResourceService, VehiclePackageResourceService, ResetFaultResourceService, TblActionMasterResourceService, TblActionResourceService, TblActionStatusHistoryResourceService, TblFaultMasterResourceService, TblFaultResourceService, TblParamCustomThresholdResourceService, TblParameterMasterResourceService, TblParameterResourceService, TblStatusMasterResourceService, CommandExecutionResourceService, CommandResourceService, DeviceResourcesService, CampaignResourceService, DeviceResourceService, DeviceUpdateResourceService, UpdateResourceService, CommandExecutionResourceService, CommandResourceService, CampaignDataResourceService, CampaignRequestResourceService, FaultControllerService];
+export const APIS = [AccountResourceService, UserAssetPermissionResourceService, UserResourceService,DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService, HubConnStringControllerService, ContentDataMappingResourceService, ContentDataResourceService, ContentDataTagsResourceService, ContentVersionResourceService, DevicePackageResourceService, FileUploadRequestResourceService, ManifestVersionResourceService, PackageDataResourceService, PackageDataTagsResourceService, PackageFileResourceService, PackageVersionResourceService, PackageVersionRuleResourceService, TagMasterResourceService, VehiclePackageResourceService, ResetFaultResourceService, TblActionMasterResourceService, TblActionResourceService, TblActionStatusHistoryResourceService, TblFaultMasterResourceService, TblFaultResourceService, TblParamCustomThresholdResourceService, TblParameterMasterResourceService, TblParameterResourceService, TblStatusMasterResourceService, CommandExecutionResourceService, CommandResourceService, DeviceResourcesService, CampaignResourceService, DeviceResourceService, DeviceUpdateResourceService, UpdateResourceService, CommandExecutionResourceService, CommandResourceService, CampaignDataResourceService, CampaignRequestResourceService, FaultControllerService, HubConnStringControllerService, ReferenceDataFilesControllerService];

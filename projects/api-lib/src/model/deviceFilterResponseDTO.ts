@@ -9,13 +9,14 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
+import { ActiveFaultsDTO } from './activeFaultsDTO';
 import { AgencyDTO } from './agencyDTO';
 import { FacilitiesDTO } from './facilitiesDTO';
 import { OperatorDTO } from './operatorDTO';
 
 
 export interface DeviceFilterResponseDTO { 
-    activeFaultCodes?: Array<string>;
+    activeFaultCodes?: Array<ActiveFaultsDTO>;
     agencies?: Array<AgencyDTO>;
     connectionStatus?: Array<string>;
     facilities?: Array<FacilitiesDTO>;
