@@ -107,7 +107,7 @@
         <lib-data-table  [rows]="refDataSet" [selectCols]="selectableCols" (setSelected)="ss($event)" [cols] = "cardKeys" ></lib-data-table>
       </div>
       <div class="row p-3" *ngIf="showView == 'files'">
-        <lib-data-table  [rows]="fileData" [selectCols]="selectableCols" (setSelected)="ss($event)" [cols] = "cardKeys" ></lib-data-table>
+        <lib-data-table  [rows]="fileData" [selectCols]="selectableCols" (setSelected)="downloadFile($event)" [cols] = "cardKeys" ></lib-data-table>
       </div>
   </div>
 </listing-content-area>

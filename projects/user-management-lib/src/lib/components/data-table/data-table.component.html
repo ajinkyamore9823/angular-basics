@@ -11,6 +11,7 @@
       [sortable]="false">
       <ng-template let-c="prop" let-row="row" let-value="value" let-i="index" ngx-datatable-cell-template>
         {{row[col]}}
+        <mat-icon *ngIf="col == 'downnload'" (click)="sendRowDetails(row)" style="color:#6A7987;" class="white-icon">info_outlined</mat-icon>
       </ng-template>
     </ngx-datatable-column>
   </ngx-datatable>

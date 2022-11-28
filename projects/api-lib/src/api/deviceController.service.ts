@@ -66,6 +66,7 @@ import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables'
 import { Configuration }                                     from '../configuration';
 import { PageOfBusPositionDTO } from '../model/pageOfBusPositionDTO';
 import { CreateCustomerCnMappingDTO } from '../model/createCustomerCnMappingDTO';
+import { data } from 'jquery';
 
 
 @Injectable()
@@ -257,9 +258,9 @@ export class DeviceControllerService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public downloadFileUsingGET(customerId: number, fileId: string, referenceDataFileType: string, fileType?: 'DEVICE_TYPE' | 'DEVICE_HIERARCHY', observe?: 'body', reportProgress?: boolean): Observable<string>;
-    public downloadFileUsingGET(customerId: number, fileId: string, referenceDataFileType: string, fileType?: 'DEVICE_TYPE' | 'DEVICE_HIERARCHY', observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<string>>;
-    public downloadFileUsingGET(customerId: number, fileId: string, referenceDataFileType: string, fileType?: 'DEVICE_TYPE' | 'DEVICE_HIERARCHY', observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<string>>;
+    public downloadFileUsingGET(customerId: number, fileId: string, referenceDataFileType: string, fileType?: 'DEVICE_TYPE' | 'DEVICE_HIERARCHY', observe?: 'body', reportProgress?: boolean): Observable<any>;
+    public downloadFileUsingGET(customerId: number, fileId: string, referenceDataFileType: string, fileType?: 'DEVICE_TYPE' | 'DEVICE_HIERARCHY', observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
+    public downloadFileUsingGET(customerId: number, fileId: string, referenceDataFileType: string, fileType?: 'DEVICE_TYPE' | 'DEVICE_HIERARCHY', observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
     public downloadFileUsingGET(customerId: number, fileId: string, referenceDataFileType: string, fileType?: 'DEVICE_TYPE' | 'DEVICE_HIERARCHY', observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (customerId === null || customerId === undefined) {
@@ -301,7 +302,7 @@ export class DeviceControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<string>(`${this.basePath}/api/v1/device/download/${encodeURIComponent(String(fileId))}`,
+        this.httpClient.get<any>(`${this.basePath}/api/v1/device/download/${encodeURIComponent(String(fileId))}`,
             {
                 params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
@@ -309,7 +310,18 @@ export class DeviceControllerService {
                 observe: observe,
                 reportProgress: reportProgress
             }
-        );
+        ).subscribe(data =>{console.log(data)},error =>{
+            console.log(error)
+        });
+        return this.httpClient.get<any>(`${this.basePath}/api/v1/device/download/${encodeURIComponent(String(fileId))}`,
+        {
+            params: queryParameters,
+            withCredentials: this.configuration.withCredentials,
+            headers: headers,
+            observe: observe,
+            reportProgress: reportProgress
+        }
+    )
     }
 
     /**

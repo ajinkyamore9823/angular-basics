@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { CustomerDetailsDTO, CustomerDTO, CustomerInfoDTO, CustomerSummaryDTO, UserResourceService, DeviceControllerService, ReferenceDataFilesControllerService } from 'api-lib';
 import { COMPONENT_STATE, IntercomService } from 'common-lib';
@@ -14,7 +14,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   fileData: any = [];
 
   constructor(private profileService: UserResourceService, private intercom: IntercomService, private router: Router, private deviceControllerService: DeviceControllerService,
-  private referenceDataFilesControllerService: ReferenceDataFilesControllerService) {
+  private referenceDataFilesControllerService: ReferenceDataFilesControllerService,  private renderer: Renderer2) {
     // this.activeSlide = this.tabs[0];
     console.log('active tabs--->', this.activeSlide);
     this.cols = ['operationalStatus', 'activeFaults'];
@@ -1423,6 +1423,24 @@ export class CustomerDetailsScreenComponent implements OnInit {
     this.referenceDataFilesControllerService.getAllFileDetailsUsingGET(this.selectionCustomer.customerId,this.snakeToHypen(localStorage.getItem('upload title'))).subscribe(data =>{
       this.fileData = data?.content
     })
+  }
+
+  downloadFile(event:any){
+    console.log(event);
+    if(event?.fileId){
+      this.deviceControllerService.downloadFileUsingGET(this.selectionCustomer.customerId,event?.fileId,this.snakeToHypen(localStorage.getItem('upload title')),'DEVICE_HIERARCHY').subscribe(data =>{
+        console.log(data);
+      },error =>{
+        if(error?.url){
+          const link = this.renderer.createElement('a');
+      link.setAttribute('target', '_blank');
+      link.setAttribute('href', error['error']['text']);
+      window.open(error['error']['text'], "_blank");
+      console.log('File download completed');
+        }
+      })
+    }
+    
   }
 
   

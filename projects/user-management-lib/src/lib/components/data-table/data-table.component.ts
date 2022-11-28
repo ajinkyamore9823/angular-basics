@@ -92,6 +92,10 @@ export class DataTableComponent implements OnInit {
     console.log('Activate Event', event);
   }
 
+  sendRowDetails(event:any){
+    console.log(event);
+    this.setSelected.next(event)
+  }
   
   // getTitle(row) {
   //   return `Logical DeviceId: ${row.logicalDeviceId}\r\nFacility Name: ${row.hierarchy.facilityName}\r\nBus Id: ${row.hierarchy.busId}\r\nDevice Position: ${row.hierarchy.position}`
