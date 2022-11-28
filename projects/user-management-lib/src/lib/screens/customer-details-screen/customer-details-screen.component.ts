@@ -1,6 +1,6 @@
 import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { CustomerDetailsDTO, CustomerDTO, CustomerInfoDTO, CustomerSummaryDTO, UserResourceService } from 'api-lib';
+import { CustomerDetailsDTO, CustomerDTO, CustomerInfoDTO, CustomerSummaryDTO, UserResourceService, DeviceControllerService, ReferenceDataFilesControllerService } from 'api-lib';
 import { COMPONENT_STATE, IntercomService } from 'common-lib';
 import { Utility } from '../../utility';
 import { CustomerDetailsHierarchyScreenComponent } from '../customer-details-hierarchy-screen/customer-details-hierarchy-screen.component';
@@ -11,12 +11,19 @@ import { CustomerDetailsHierarchyScreenComponent } from '../customer-details-hie
   styleUrls: ['./customer-details-screen.component.scss']
 })
 export class CustomerDetailsScreenComponent implements OnInit {
+  fileData: any = [];
 
-  constructor(private profileService: UserResourceService, private intercom: IntercomService, private router: Router) {
+  constructor(private profileService: UserResourceService, private intercom: IntercomService, private router: Router, private deviceControllerService: DeviceControllerService,
+  private referenceDataFilesControllerService: ReferenceDataFilesControllerService) {
     // this.activeSlide = this.tabs[0];
     console.log('active tabs--->', this.activeSlide);
     this.cols = ['operationalStatus', 'activeFaults'];
   }
+  snakeToHypen = str => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
+    group
+      .toLowerCase()
+      .replace(' ', '-')
+  )
   mainContentOptions = {
     createBtn: false,
     cancleBtn: false,
@@ -71,6 +78,9 @@ export class CustomerDetailsScreenComponent implements OnInit {
     },
     {
       key: "Poition"
+    },
+    {
+      key: "Gate Array"
     }
   ];
 
@@ -457,6 +467,29 @@ export class CustomerDetailsScreenComponent implements OnInit {
       selected: true
     }
   ];
+
+  selectColsForFile = [{
+    name: "File Id",
+    value: "fileId",
+    selected: false
+  },
+  {
+    name: "File Name",
+    value: "filename",
+    selected: true
+  },
+  {
+    name: "Uploaded By",
+    value: "uploadedBy",
+    selected: true
+  },
+  {
+    name: "Uploaded On",
+    value: "uploadedBy",
+    selected: true
+  }
+]
+
   searchModel: string;
   activeSlide: string = 'Agency';
   selectedCustomerView: any;
@@ -649,47 +682,156 @@ export class CustomerDetailsScreenComponent implements OnInit {
   afterSelectingRefDataType(event: any) {
     console.log(event);
     this.cardKeys.length = 0;
-    switch (event.key) {
-      case 'Agency': this.refDataSet = this.agencyData
-        this.cardKeys = [...this.RefDataVieCols[event.key]]
-        this.selectableCols = [...this.selectColsForAgency]
-        localStorage.setItem('upload title',event.key);
+    switch (event?.key) {
+      case 'Agency': this.getAgencyData();
         break;
-      case 'Operator': this.refDataSet = this.operatorData
-        this.cardKeys = [...this.RefDataVieCols[event.key]]
-        this.selectableCols = [...this.selectColsForOperator]
-        localStorage.setItem('upload title',event.key);
+      case 'Operator': this.getOperatorData();
         break;
-      case 'Facility': this.refDataSet = this.facilityData
-        this.cardKeys = [...this.RefDataVieCols[event.key]]
-        localStorage.setItem('upload title',event.key);
+      case 'Facility': this.getFacilityData();
         break;
-      case 'Station': this.refDataSet = this.stationData
-        this.cardKeys = [...this.RefDataVieCols[event.key]]
-        localStorage.setItem('upload title',event.key);
+      case 'Station': this.getStationData();
         break;
-      case 'Sub Station': this.refDataSet = this.subStationData
-        this.cardKeys = [...this.RefDataVieCols[event.key]]
-        localStorage.setItem('upload title',event.key);
+      case 'Sub Station': this.getSubstationData();
         break;
-      case 'Vehicle': this.refDataSet = this.vehicleData
-        this.cardKeys = [...this.RefDataVieCols[event.key]]
-        localStorage.setItem('upload title',event.key);
+      case 'Vehicle': this.getVehicleData();
         break;
-      case 'Poition': this.refDataSet = this.positionData
-        this.cardKeys = [...this.RefDataVieCols[event.key]]
-        localStorage.setItem('upload title',event.key);
+      case 'Poition': this.getVehiclePositonData();
         break;
-      case 'Gate Array': this.refDataSet = this.arrayData
-        this.cardKeys = [...this.RefDataVieCols[event.key]]
-        localStorage.setItem('upload title',event.key);
+      case 'Gate Array': this.getGateArrayyData();
+        break;
+    }
+  }
+
+  getAgencyData() {
+    if (this.selectionCustomer?.customerId) {
+      this.deviceControllerService.getAllAgencyByCustomerIdUsingGET(this.selectionCustomer.customerId).subscribe((data: any) => {
+        if (data?.content) {
+          this.agencyData = [...data.content];
+          this.updateRefDataView('Agency')
+        }
+      })
+    }
+  }
+
+  getOperatorData() {
+    if (this.selectionCustomer?.customerId) {
+      this.deviceControllerService.getAllOperatorByCustomerIdUsingGET(this.selectionCustomer.customerId).subscribe((data: any) => {
+        if (data?.content) {
+          this.operatorData = [...data.content];
+          this.updateRefDataView('Operator')
+        }
+      })
+    }
+  }
+
+  getFacilityData() {
+    if (this.selectionCustomer?.customerId) {
+      this.deviceControllerService.getAllFacilityByCustomerIdUsingGET(this.selectionCustomer.customerId).subscribe((data: any) => {
+        if (data?.content) {
+          this.facilityData = [...data.content];
+          this.updateRefDataView('Facility')
+        }
+      })
+    }
+  }
+
+  getStationData() {
+    if (this.selectionCustomer?.customerId) {
+      this.deviceControllerService.getAllStationByCustomerIdUsingGET(this.selectionCustomer.customerId).subscribe((data: any) => {
+        if (data?.content) {
+          this.stationData = [...data.content];
+          this.updateRefDataView('Station')
+        }
+      })
+    }
+  }
+
+  getSubstationData() {
+    if (this.selectionCustomer?.customerId) {
+      this.deviceControllerService.getAllSubStationByCustomerIdUsingGET(this.selectionCustomer.customerId).subscribe((data: any) => {
+        if (data?.content) {
+          this.subStationData = [...data.content];
+          this.updateRefDataView('Sub Station')
+        }
+      })
+    }
+  }
+
+  getGateArrayyData() {
+    if (this.selectionCustomer?.customerId) {
+      this.deviceControllerService.getAllGateArrayByCustomerIdUsingGET(this.selectionCustomer.customerId).subscribe((data: any) => {
+        if (data?.content) {
+          this.arrayData = [...data.content];
+          this.updateRefDataView('Gate Array')
+        }
+      })
+    }
+  }
+
+  getVehicleData() {
+    if (this.selectionCustomer?.customerId) {
+      this.deviceControllerService.getAllVehicleByCustomerIdUsingGET(this.selectionCustomer.customerId).subscribe((data: any) => {
+        if (data?.content) {
+          this.vehicleData = [...data.content];
+          this.updateRefDataView('Vehicle')
+        }
+      })
+    }
+  }
+
+  getVehiclePositonData() {
+    if (this.selectionCustomer?.customerId) {
+      this.deviceControllerService.getAllVehicleDevicePositionByCustomerIdUsingGET(this.selectionCustomer.customerId).subscribe((data: any) => {
+        if (data?.content) {
+          this.positionData = [...data.content];
+          this.updateRefDataView('Poition')
+        }
+      })
+    }
+  }
+
+  updateRefDataView(key: any) {
+    switch (key) {
+      case 'Agency': this.refDataSet = this.agencyData;
+        this.cardKeys = [...this.RefDataVieCols[key]];
+        this.selectableCols = [...this.selectColsForAgency];
+        localStorage.setItem('upload title', key);
+        break;
+      case 'Operator': this.refDataSet = this.operatorData;
+        this.cardKeys = [...this.RefDataVieCols[key]];
+        this.selectableCols = [...this.selectColsForOperator];
+        localStorage.setItem('upload title', key);
+        break;
+      case 'Facility': this.refDataSet = this.facilityData;
+        this.cardKeys = [...this.RefDataVieCols[key]];
+        localStorage.setItem('upload title', key);
+        break;
+      case 'Station': this.refDataSet = this.stationData;
+        this.cardKeys = [...this.RefDataVieCols[key]];
+        localStorage.setItem('upload title', key);
+        break;
+      case 'Sub Station': this.refDataSet = this.subStationData;
+        this.cardKeys = [...this.RefDataVieCols[key]];
+        localStorage.setItem('upload title', key);
+        break;
+      case 'Vehicle': this.refDataSet = this.vehicleData;
+        this.cardKeys = [...this.RefDataVieCols[key]];
+        localStorage.setItem('upload title', key);
+        break;
+      case 'Poition': this.refDataSet = this.positionData;
+        this.cardKeys = [...this.RefDataVieCols[key]];
+        localStorage.setItem('upload title', key);
+        break;
+      case 'Gate Array': this.refDataSet = this.arrayData;
+        this.cardKeys = [...this.RefDataVieCols[key]];
+        localStorage.setItem('upload title', key);
         break;
     }
   }
 
   RefDataVieCols = {
     'Agency': ['agencyName', 'geographicalArea', 'customerId'],
-    'Operator': ['operatorName', 'geographicalArea', 'customerId', 'operatorTypeStatus','operatorId'],
+    'Operator': ['operatorName', 'geographicalArea', 'customerId', 'operatorTypeStatus', 'operatorId'],
     'Facility': ['facilityName', 'geographicalArea', 'operatorId', 'latitude', 'latitude'],
     'Station': ['stationName', 'geographicalArea', 'operatorId', 'latitude', 'latitude'],
     'Sub Station': ['subStationName', 'stationId', 'subStationId'],
@@ -759,6 +901,13 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.updateCustomerContent(customerList[0]);
       }
       console.log('all customers', customers);
+
+      this.deviceControllerService.getAllAgencyByCustomerIdUsingGET(68).subscribe((data: any) => {
+        this.agencyData = [...data?.content];
+        this.updateRefDataView('Agency');
+      }
+      );
+
     });
     this.selectedCustomerView = [
       {
@@ -1146,6 +1295,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
 
   updateCustomerContent(customer) {
     this.profileService.getSummaryByIdUsingGET(customer.customerId).subscribe((customerSummary) => {
+      localStorage.setItem('activeCustomer', customer.customerId)
       this.selectionCustomer = customerSummary;
       if (!this.selectionCustomer.imageUrl) {
         this.selectionCustomer.imageUrl = Utility.getCustomerProfileLetters(this.selectionCustomer.name);
@@ -1208,7 +1358,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   }
   onHumbergClick() {
     console.log('clicked from cusotmer');
-    
+
     this.router.navigateByUrl("/screens/user-mgmt/upload-ref-data");
   }
   afterSelectingSortParams(event) {
@@ -1256,7 +1406,24 @@ export class CustomerDetailsScreenComponent implements OnInit {
     this.showView = view;
   }
 
-  ss(event:any){
+  ss(event: any) {
     console.log(event);
   }
+
+  onViewExistingFiles() {
+    if(this.showView != 'files'){
+      this.showView = 'files'
+    }else{
+      this.showView = 'grid'
+      return;
+    }
+    this.selectCols = [...this.selectColsForFile]
+    this.cardKeys = ["filename", "uploadedBy", "uploadedOn", 'downnload']
+
+    this.referenceDataFilesControllerService.getAllFileDetailsUsingGET(this.selectionCustomer.customerId,this.snakeToHypen(localStorage.getItem('upload title'))).subscribe(data =>{
+      this.fileData = data?.content
+    })
+  }
+
+  
 }
