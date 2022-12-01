@@ -1480,6 +1480,10 @@ afterSelectingDeviceType(event){
     this.contentOptions.isDisabled = createDBtn.isDisabled
       console.log('tabsss',this.contentOptions);
   }
-
+  colViewStyle(){
+    if(this.showView == 'list'){
+      return '-35px'
+    }
+  }
 
 }

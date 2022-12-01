@@ -249,6 +249,7 @@ export class DashboardComponent implements OnInit {
   activeYear = {
     year: 2022
   };
+  
 
   constructor(
     private deviceTypeController: DeviceTypeControllerService,
@@ -265,7 +266,7 @@ export class DashboardComponent implements OnInit {
   hardwareComponentsOptions: object[] = [];
   deviceType: any = false;
   selectedCustomer;
-
+  showTitle = true;
   // element for pie graph 1
 single1: any[];
 view: any[] = [200, 200];
@@ -479,7 +480,7 @@ ngOnInit(): void {
       console.log('Parameter being passed in customer selection', params);
 
       this.deviceController.getGraphSummaryForDevicesUsingPOST(params).subscribe(resp => {
-        console.log(resp);
+        console.log('resp--',resp);
         this.single1[0].value = resp.connectedDevices;
         this.single2[0].value = resp.faultyDevices;
         this.single3[0].value = resp.operationalDevices;

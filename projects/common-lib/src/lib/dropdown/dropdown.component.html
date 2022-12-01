@@ -1,6 +1,7 @@
 <div #menu class="mainDropdwnDiv">
   <div class="menu-container" (click)="showMenu = !showMenu" [ngStyle]="{opacity: disabled ? 0.5 : 1}">
-    <div class="dropdownLabel">{{ label }}</div>
+    <div *ngIf="!showTitle" class="dropdownLabel">{{ label }}</div>
+    <div *ngIf="showTitle" class="dropdownLabel" title="{{label}}">{{ label }}</div>
     <mat-icon [ngStyle]="{'color': '#7b7b7b', 'font-weight': '600'}">expand_more</mat-icon>
   </div>
 

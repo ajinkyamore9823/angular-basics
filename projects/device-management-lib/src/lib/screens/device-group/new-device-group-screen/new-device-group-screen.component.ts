@@ -1563,4 +1563,10 @@ saveData = {
     this.changeRadioButton(data.value, type);
   }
 
+  colViewStyle(){
+    if(this.showView == 'list'){
+      return '-35px'
+    }
+  }
+
 }

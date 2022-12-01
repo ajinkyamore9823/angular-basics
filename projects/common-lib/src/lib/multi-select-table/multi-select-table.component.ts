@@ -79,6 +79,7 @@ export class MultiSelectTableComponent implements OnInit {
     this.cols = ['serialNo', 'operationalStatus', 'hierarchy.agencyName', 'activeFaults']
   }
   ngOnInit(): void {
+    console.log('colsss-',this.cols);
   }
   getRowClass = (row) => {
     return {
@@ -192,7 +193,7 @@ export class MultiSelectTableComponent implements OnInit {
   }
 
   getTitle(row) {
-    return `Logical DeviceId: ${row.logicalDeviceId}\r\nFacility Name: ${row.hierarchy.facilityName}\r\nBus Id: ${row.hierarchy.busId}\r\nDevice Position: ${row.hierarchy.position}`
+    return `Logical DeviceId: ${row.logicalDeviceId}\r\nFacility Name: ${row.hierarchy?.facilityName}\r\nBus Id: ${row.hierarchy?.busId}\r\nDevice Position: ${row.hierarchy?.position}`
   }
 
   afterColSelect(event) {

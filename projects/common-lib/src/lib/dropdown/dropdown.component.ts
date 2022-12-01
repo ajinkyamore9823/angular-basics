@@ -13,12 +13,13 @@ export class DropdownComponent implements OnInit {
   @Input() public key: string;
   @Input() public disabled = false;
   @Input() public showMenu = false;
-
+  @Input() public showTitle ;
   @Output() public afterSelected: EventEmitter<any> = new EventEmitter();
 
   constructor() { }
 
   ngOnInit(): void {
+    console.log('showTitle',this.showTitle);
     document.addEventListener('click', (e) => {
       if (this.menu && !this.menu.nativeElement.contains(e.target)) {
         this.showMenu = false;
