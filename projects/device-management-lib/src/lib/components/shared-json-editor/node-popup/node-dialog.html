@@ -1,16 +1,67 @@
-<div mat-dialog-content>
-    <mat-form-field>
-      <input matInput placeholder="Key" [(ngModel)]="data.Name">
-    </mat-form-field>
-    <mat-form-field *ngIf="data.nodeType === 'Add Key Value'">
-      <input matInput placeholder="Value" [(ngModel)]="data.Description">
-    </mat-form-field>
+<div mat-dialog-content class="roles-select-wrapper">
+  <div class="roles-select-header" style="display: flex;
+  align-items: center;
+  padding: 1em;
+  padding-top: 0px;
+  justify-content: space-between;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 21px;
+  letter-spacing: 0.633333px;
+  color: #FFFFFF;">
+    <!-- <mat-form-field> -->
+      Add New Node
+    </div>
+      <div class="roles-select-body">
+      <input  placeholder="Key" [(ngModel)]="data.Name" style="
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      padding: 8px 12px;
+      gap: 10px;
+      border-radius: 8px;
+      flex: none;
+      order: 1;
+      flex-grow: 1;
+      background: #344754;
+      border: 1px solid #7b7b7b;
+      color: #fff;">
+    <!-- </mat-form-field> -->
+    <!-- <mat-form-field *ngIf="data.nodeType === 'Add Key Value'"> -->
+      <input  placeholder="Value" [(ngModel)]="data.Description" *ngIf="data.nodeType === 'Add Key Value'" style="margin-top: 10px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      padding: 8px 12px;
+      gap: 10px;
+      border-radius: 8px;
+      flex: none;
+      order: 1;
+      flex-grow: 1;
+      background: #344754;
+      border: 1px solid #7b7b7b;
+      color: #fff;">
+    <!-- </mat-form-field> -->
   </div>
-  <div mat-dialog-actions>
-    <button mat-button color="warn" [mat-dialog-close]="{}" style="position: relative;right: 15px;">
+  <div  class="roles-select-footer" style="margin-top: 15px;">
+    <!-- <button mat-button color="warn" [mat-dialog-close]="{}" style="    position: relative;
+    background: #6d6e70;
+    color: #fff;">
       Cancel
     </button>
-    <button mat-flat-button color="primary" [disabled]="!(data.Name || data.Description)" [mat-dialog-close]="{nodeName: data.Name, nodeDescription: data.Description}" style="position: relative;left: 20px;">
+    <button mat-flat-button color="primary" [disabled]="!(data.Name || data.Description)" [mat-dialog-close]="{nodeName: data.Name, nodeDescription: data.Description}" style="position: relative;">
+      Add
+    </button> -->
+
+    <button mat-flat-button [mat-dialog-close]="{}"   color="secondary">
+      Cancel
+    </button>
+    <span class="p-2"></span>
+    <button  mat-flat-button [disabled]="!(data.Name || data.Description)" [mat-dialog-close]="{nodeName: data.Name, nodeDescription: data.Description}" style="background-color: #2695DF;">
       Add
     </button>
   </div>
+</div>

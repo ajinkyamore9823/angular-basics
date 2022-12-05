@@ -10,6 +10,7 @@ import { MatTreeFlatDataSource } from '@angular/material/tree';
 import { BehaviorSubject, Observable, of as observableOf } from 'rxjs';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import {SelectionModel} from '@angular/cdk/collections';
+import { RemoveConfirmPopupComponent } from './remove-confirm-popup/remove-confirm-popup.component';
 
 export class FileNode {
   children: FileNode[];
@@ -189,7 +190,7 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
 
     database.dataChange.subscribe(data => {
       this.dataSource.data = data;
-      console.log('FFFFFFFFFFFFFFFFFFFFFFF', this.applyRelationships(data), this.buildTreeObject2(this.applyRelationships(this.treeControl.dataNodes)))
+      console.log('FFFFFFFFFFFFFFFFFFFFFFF', this.dataSource.data, this.applyRelationships(data), this.buildTreeObject2(this.applyRelationships(this.treeControl.dataNodes)))
     });
   }
 
@@ -448,7 +449,7 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
   onSelect(event){
     this.selectedNode = event
   }
-  addClick(isTop?: boolean){
+  addClick(isTop?: boolean, node?:any){
     this.showMenu2 = !this.showMenu2;
     this.showDropdown = true;
     this.isTop = isTop?isTop: false;
@@ -688,6 +689,18 @@ let isParent = this.flatNodeMap.get(parentNode)?false: true
       }
     }
     return null;
+  }
+
+  onDeleteBtnClicked(nodeToBeDeleted) {
+    const dialogRef = this.dialog.open(RemoveConfirmPopupComponent, { data: {} });
+    dialogRef.afterClosed().subscribe(result => {
+      console.log('The dialog was closed', result);
+      if (result) {
+        this.deleteNode(nodeToBeDeleted);
+      } else {
+
+      }
+    });
   }
 
 }

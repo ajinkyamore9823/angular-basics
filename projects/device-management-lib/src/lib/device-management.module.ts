@@ -66,6 +66,7 @@ import {CdkTreeModule} from '@angular/cdk/tree';
 import {HttpClientModule} from '@angular/common/http';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { NodePopupComponent, AddNodeDialog } from './components/shared-json-editor/node-popup/node-popup.component';
+import { RemoveConfirmPopupComponent } from './components/shared-json-editor/remove-confirm-popup/remove-confirm-popup.component';
 @NgModule({
   declarations: [
     DeviceManagementLibComponent,
@@ -100,7 +101,8 @@ import { NodePopupComponent, AddNodeDialog } from './components/shared-json-edit
     AddNodeDialog,
     DeleteNodeComponent,
     // TreeNodesComponent,
-    NodePopupComponent
+    NodePopupComponent,
+    RemoveConfirmPopupComponent
   ],
   imports: [
     NgxDatatableModule.forRoot({

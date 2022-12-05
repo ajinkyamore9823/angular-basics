@@ -9,12 +9,14 @@ import {MatDialog, MatDialogRef, MAT_DIALOG_DATA} from '@angular/material/dialog
 export class NodePopupComponent implements OnInit, OnChanges {
   @Input() isTop: boolean;
   @Input() currentNode: TreeData;
-  @Output() addedNode = new EventEmitter();
+  @Output() addedNode = new EventEmitter<any>();
   @Output() toggleShowMenu = new EventEmitter();
+  @Input() hidden: boolean;
   name: string;
   description: string;
   // showDropdown = true;
   @Input() showDropdown: boolean;
+  
   nodeTypOptions = [
     {
       key: 'Add Key Value'
@@ -31,15 +33,20 @@ export class NodePopupComponent implements OnInit, OnChanges {
   constructor(public dialog: MatDialog) {}
 
   ngOnInit(): void {
+    console.log(this)
     
   }
   ngOnChanges(changes: SimpleChanges): void {
-    if(changes.showDropdown.currentValue === false){
-      const nodeType = this.currentNode.type ? 'Add Key Value' : 'Add Object';
-      this.name =  this.currentNode.filename;
-      this.description = this.currentNode.type;
-      this.openDialog(nodeType);
-    }
+    console.log(this, changes)
+    // if(this.hidden){
+    //   this.showMenu = this.hidden
+    // }
+    // if(changes.showDropdown&&changes.showDropdown.currentValue === false){
+    //   const nodeType = this.currentNode&&this.currentNode.type ? 'Add Key Value' : 'Add Object';
+    //   this.name =  this.currentNode.filename;
+    //   this.description = this.currentNode&&this.currentNode.type?this.currentNode.type: ''
+    //   this.openDialog(nodeType);
+    // }
   }
     openDialog(nodeType): void {
     const dialogRef = this.dialog.open(AddNodeDialog, {
@@ -61,7 +68,7 @@ export class NodePopupComponent implements OnInit, OnChanges {
           isTop: this.isTop
         };
         if(this.isTop){
-        this.addedNode.emit({ node: node});
+          this.addedNode.emit({ node: node});
         }else{
           this.addedNode.emit({ currentNode: this.currentNode, node: node});
         }
@@ -72,7 +79,7 @@ export class NodePopupComponent implements OnInit, OnChanges {
 
   
   onClick(t, n){
-    this.showDropdown = false;
+    // this.showDropdown = false;
     // this.onNodeTypeClicked(t.key, n);
     // const node: TreeData = {
     //   Id: null,
