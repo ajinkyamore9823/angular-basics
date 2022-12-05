@@ -1,0 +1,16 @@
+<div mat-dialog-content>
+    <mat-form-field>
+      <input matInput placeholder="Key" [(ngModel)]="data.Name">
+    </mat-form-field>
+    <mat-form-field *ngIf="data.nodeType === 'Add Key Value'">
+      <input matInput placeholder="Value" [(ngModel)]="data.Description">
+    </mat-form-field>
+  </div>
+  <div mat-dialog-actions>
+    <button mat-button color="warn" [mat-dialog-close]="{}" style="position: relative;right: 15px;">
+      Cancel
+    </button>
+    <button mat-flat-button color="primary" [disabled]="!(data.Name || data.Description)" [mat-dialog-close]="{nodeName: data.Name, nodeDescription: data.Description}" style="position: relative;left: 20px;">
+      Add
+    </button>
+  </div>

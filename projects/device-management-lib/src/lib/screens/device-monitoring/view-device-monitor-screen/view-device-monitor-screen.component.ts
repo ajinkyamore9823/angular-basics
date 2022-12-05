@@ -462,12 +462,9 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
     });
 
     this.deviceController.getAllDeviceTwinReportedPropertiesUsingGET(this.selectedDevice.deviceId).subscribe(reportedData => {
-      this.nonUpdatedJson = reportedData;//[0].value;
-
-    }, e => {
-      this.nonUpdatedJson = {
-        error: 'Missing properties'
-      };
+      this.nonUpdatedJson = reportedData.filter((item)=>{
+        return item.propertyName.toLowerCase() !== 'keystatus'
+      })
       console.warn('Not able to get reported properties');
     });
   }
