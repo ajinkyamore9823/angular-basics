@@ -12,6 +12,7 @@ vs.code-workspace
 
 # dependencies
 /node_modules
+/node_modules/*
 /cnode_modules
 # profiling files
 chrome-profiler-events*.json
@@ -49,8 +50,10 @@ testem.log
 Thumbs.db
 yarn.lock
 
-#ignore  sonarscanner files
+#ignore sonarscanner files
 .scannerwork
 
 #ignore package-lock.json for projects and libraries
 package-lock.json
+projects/user-management-lib/node_modules/*
+

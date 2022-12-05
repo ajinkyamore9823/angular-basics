@@ -274,4 +274,10 @@ return false;
       return this.optionArray;
     }
   }
+
+  forColViewValue(){
+    if(this.dropdownName === 'Column View'){
+      return '98%';
+    }
+  }
 }

@@ -131,3 +131,9 @@ border-color: #7B7B7B;
   width: 150px;
   height: auto;
 }
+::ng-deep #forColView .menu-container {
+  height: 35px !important;
+  width: 35%;
+  float: right;
+  min-width: 160px;
+}

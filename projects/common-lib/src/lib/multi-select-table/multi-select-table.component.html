@@ -1,5 +1,5 @@
 
-<app-select-search [dropdownName]="'Column View'"
+<app-select-search [dropdownName]="'Column View'" id="forColView"
   style="display: block; width: 35%; float: right; padding-bottom: 10px;" [options]="selectCols" [key]="'name'"
   [isSelectAll]="false" [valueKey]="'value'" (afterSelected)="afterColSelect($event)" [value]="selectedTableColumn"
   [isSearch]="true" [isCheckbox]="true" class="multiSelect"></app-select-search>
