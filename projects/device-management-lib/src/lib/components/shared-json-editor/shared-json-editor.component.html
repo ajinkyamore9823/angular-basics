@@ -2,11 +2,17 @@
   <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px;margin: 2em 0; padding: 0;">
     <div class="row p-3 row-set vcenter"
       style="margin: 0; background: transparent; border-bottom: 1px solid #636465; z-index: 1000;">
-      <div class="col-md-7" style="width: 63%;">Device Properties</div>
-      <div class="col-md-5" style="width: 37%;">
-        <app-button (click)="save()" color="secondary">
+      <div class="col-md-8" style="width: 78%;font-style: normal;
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 24px;
+      display: flex;
+      align-items: center;
+      color: #FFFFFF;">Device Properties</div>
+      <div class="col-md-4" style="width: 18%;">
+        <!-- <app-button (click)="save()" color="secondary">
           CANCEL
-        </app-button>
+        </app-button> -->
         <span class="p-2"></span>
         <app-button (click)="save()">
           UPDATE
@@ -17,24 +23,50 @@
     <div class="example-tree">
 
       <div style="padding-left: 0.2rem; display: flex; width: 100%;margin-top: 15px;" class="actions">
-        <span class="col-md-6" style="margin-left: 45px;">ITEMS</span>
-        <span class="col-md-2">REPORTED VALUES</span>
-        <span class="col-md-2">DESIRED VALUES</span>
+        <span class="col-md-6" style="    margin-left: 45px;
+        width: 47%;
+        font-weight: 400;
+        font-size: 12px;
+        line-height: 16px;
+        letter-spacing: 0.42px;
+        color: #FFFFFF;
+        flex: none;
+        order: 0;
+        flex-grow: 0;
+        opacity: 0.5;letter-spacing: 1px;">ITEMS</span>
+        <span class="col-md-2" style="margin-right: 14px;font-weight: 400;
+        font-size: 12px;
+        line-height: 16px;
+        letter-spacing: 0.42px;
+        color: #FFFFFF;
+        flex: none;
+        order: 0;
+        flex-grow: 0;
+        opacity: 0.5;letter-spacing: 1px;">REPORTED VALUES</span>
+        <span class="col-md-2" style="font-weight: 400;
+        font-size: 12px;
+        line-height: 16px;
+        letter-spacing: 0.42px;
+        color: #FFFFFF;
+        flex: none;
+        order: 0;
+        flex-grow: 0;
+        opacity: 0.5;letter-spacing: 1px;">DESIRED VALUES</span>
       </div>
       
       <cdk-tree [dataSource]="dataSource" [treeControl]="treeControl">
         <cdk-tree-node *cdkTreeNodeDef="let node" cdkTreeNodePadding class="example-tree-node"
           style="display: flex;    padding: 10px;width: 78%;">
           <button mat-icon-button disabled></button>
-          <input *ngIf="!node.isObject" type="text" class="node-text" [(ngModel)]="node.filename" value="{{node.filename}}" style="width: 50%; margin-right: 5px;" (change)="onchange($event, node)" [disabled]="node.filename === 'propertyName' || node.isMainNode">
+          <input *ngIf="!node.isObject" type="text" class="node-text" [(ngModel)]="node.filename" value="{{node.filename}}" style="width: 55%; margin-right: 5px;" (change)="onchange($event, node)" [disabled]="node.filename === 'propertyName' || node.isMainNode">
 
-          <input *ngIf="!node.isObject" type="text" class="node-text" value="{{node.type}}" style="width: 25%; margin-right: 5px;" disabled>
+          <input *ngIf="!node.isObject" type="text" class="node-text" value="{{node.type}}" style="width: 24%; margin-right: 5px;" disabled>
 
-          <input *ngIf="!node.isObject" type="text" class="node-text" value="{{node.type}}" style="width: 25%; margin-right: 5px;" (change)="onchangeKeyVal($event, node)" [disabled]="node.filename === 'propertyName'">
+          <input *ngIf="!node.isObject" type="text" class="node-text" value="{{node.type}}" style="width: 24.5%;" (change)="onchangeKeyVal($event, node)" [disabled]="node.filename === 'propertyName'">
           
           <app-delete-node *ngIf="!node.isObject" (deletedNode)="onDeleteBtnClicked($event)" [currentNode]="node">
           </app-delete-node>
-          <input *ngIf="node.isObject" type="text" class="node-text" [(ngModel)]="node.filename" value="{{node.filename}}" (change)="onchange($event, node)" style="margin-right: 5px;width: auto;" [disabled]="node.isMainNode">
+          <input *ngIf="node.isObject" type="text" class="node-text" [(ngModel)]="node.filename" value="{{node.filename}}" (change)="onchange($event, node)" style="" [disabled]="node.isMainNode">
           <app-delete-node *ngIf="node.isObject" (deletedNode)="onDeleteBtnClicked($event)" [currentNode]="node">
           </app-delete-node>
           
@@ -56,7 +88,7 @@
               {{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}
             </mat-icon>
           </button>
-          <input type="text" class="node-text" [(ngModel)]="node.filename" style="margin-right: 5px;width: auto;"
+          <input type="text" class="node-text" [(ngModel)]="node.filename"
             (change)="onchange($event, node)" [disabled]="node.filename === 'value' || node.isMainNode">
           {{node.type}}
           <app-delete-node (deletedNode)="onDeleteBtnClicked($event)" [currentNode]="node"></app-delete-node>
