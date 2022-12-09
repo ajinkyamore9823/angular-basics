@@ -14,9 +14,25 @@
       </div>
     </div>
   </div>
-  <div style="color: white;" class="roles-select-body">
+  <!-- <div style="color: white;" class="roles-select-body">
     <mat-radio-group [(ngModel)]="radioOptions" aria-label="Select an option">
       <mat-radio-button *ngFor="let r of roles" style="padding: 1em 0.5em;" [value]="r">{{r.name}}</mat-radio-button>
     </mat-radio-group>
+  </div> -->
+
+  <div class="roles-select-body">
+    <div style="display: contents;">
+      <div style="flex: 1;overflow-x: hidden;">
+        <!-- Selection Part -->
+        <mat-checkbox [(ngModel)]="item.selected" *ngFor="let item of selectionList" title="{{item.name}}"
+        (click)="onSelection(item, true)" >
+          {{item.name }}</mat-checkbox>
+      </div>
+      <div style="overflow-x: hidden;">
+        <!-- Selected Part -->
+        <mat-checkbox [(ngModel)]="item.selected"  (click)="onSelection(item, false)" *ngFor="let item of selectedRoles" title="{{item.name}}"
+          >{{ item.name }}</mat-checkbox>
+      </div>
+    </div>
   </div>
 </div>

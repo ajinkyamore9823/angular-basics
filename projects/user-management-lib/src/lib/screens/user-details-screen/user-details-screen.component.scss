@@ -55,3 +55,10 @@
 ::ng-deep .tabs-content-area div div div {
   margin-right: 11px;
 }
+
+.textBind{
+  text-overflow: ellipsis;
+  width: 150px;
+  white-space: nowrap;
+  overflow: hidden;
+}
