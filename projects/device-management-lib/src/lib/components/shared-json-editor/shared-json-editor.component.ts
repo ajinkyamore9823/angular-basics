@@ -9,9 +9,9 @@ import { Injectable } from '@angular/core';
 import { MatTreeFlatDataSource } from '@angular/material/tree';
 import { BehaviorSubject, Observable, of as observableOf } from 'rxjs';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-import {SelectionModel} from '@angular/cdk/collections';
+import { SelectionModel } from '@angular/cdk/collections';
 import { RemoveConfirmPopupComponent } from './remove-confirm-popup/remove-confirm-popup.component';
-
+import { AddPopupComponent } from './add-popup/add-popup.component'
 export class FileNode {
   children: FileNode[];
   filename: string;
@@ -38,7 +38,7 @@ export class FileFlatNode {
 @Injectable()
 export class FileDatabase {
   dataChange = new BehaviorSubject<FileNode[]>([]);
-originalJson:any;
+  originalJson: any;
   get data(): FileNode[] { return this.dataChange.value; }
 
   constructor() {
@@ -46,7 +46,7 @@ originalJson:any;
     // this.initialize();
   }
 
-  
+
   initialize(jsonObject) {
     // Parse the string to json object.
     // const dataObject = JSON.parse(TREE_DATA);
@@ -70,14 +70,14 @@ originalJson:any;
       const value = obj[key];
       const node = new FileNode();
       node.filename = key;
-      node.isMainNode = Number.isInteger(parseInt(key))?true: false
+      node.isMainNode = Number.isInteger(parseInt(key)) ? true : false
       // node.type = value
 
       if (value != null) {
         if (typeof value === 'object') {
           node.children = this.buildFileTree(value, level + 1);
           node.isObject = true;
-          node.dataType = Array.isArray(value)? 'array': 'object'
+          node.dataType = Array.isArray(value) ? 'array' : 'object'
         } else {
           node.type = value;
           node.isObject = false;
@@ -90,35 +90,35 @@ originalJson:any;
   }
 
   insertItem(node: any, parent?: FileNode) {
-    if(!node.isTop){
-    if (!parent.children) parent.children = [];
-    if(node.isObject){
-    parent.children.push({ filename: node.Name, children: [], isObject: node.isObject, dataType:node.dataType } as FileNode);
-    }else{
-    parent.children.push({ filename: node.Name, type: node.Description, children: [], isObject: node.isObject, dataType:node.dataType } as FileNode);
-  }
-    this.dataChange.next(this.data);
-}else{
-  parent.children.push({ filename: node.Name, type: node.Description, children: [], isObject: node.isObject, dataType:node.dataType } as FileNode);
-  this.data.push(parent)
-  this.dataChange.next(this.data);
-}
-  }
-
-  deleteItem(parent: FileNode, name: string, isTop?:boolean): void {
-if(!isTop){
-    if (parent.children) {
-      parent.children = parent.children.filter(c => c.filename !== name);
+    if (!node.isTop) {
+      if (!parent.children) parent.children = [];
+      if (node.isObject) {
+        parent.children.push({ filename: node.Name, children: [], isObject: node.isObject, dataType: node.dataType } as FileNode);
+      } else {
+        parent.children.push({ filename: node.Name, type: node.Description, children: [], isObject: node.isObject, dataType: node.dataType } as FileNode);
+      }
+      this.dataChange.next(this.data);
+    } else {
+      parent.children.push({ filename: node.Name, type: node.Description, children: [], isObject: node.isObject, dataType: node.dataType } as FileNode);
+      this.data.push(parent)
       this.dataChange.next(this.data);
     }
-  }else{
-    let d = this.data.filter((item)=> {return item.filename !== name})
-    this.dataChange.next(d);
   }
+
+  deleteItem(parent: FileNode, name: string, isTop?: boolean): void {
+    if (!isTop) {
+      if (parent.children) {
+        parent.children = parent.children.filter(c => c.filename !== name);
+        this.dataChange.next(this.data);
+      }
+    } else {
+      let d = this.data.filter((item) => { return item.filename !== name })
+      this.dataChange.next(d);
+    }
   }
   updateItem(node: FileNode, name: string, type?: string) {
     node.filename = name;
-    if(type){
+    if (type) {
       node.type = type;
     }
     this.dataChange.next(this.data);
@@ -144,10 +144,11 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
     //   key: 'Add Array'
     // }
   ];
+  disableUpdate = false;
   showMenu = false;
-  showMenu2= false;
+  showMenu2 = false;
   showDropdown = false;
-  selectedNode:any
+  selectedNode: any
   @Input() jsonObject: any;
   @Output() onSaved: EventEmitter<any> = new EventEmitter();
   isTop: boolean;
@@ -177,12 +178,12 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
   treeControl: FlatTreeControl<FileFlatNode>;
   treeFlattener: MatTreeFlattener<FileNode, FileFlatNode>;
   dataSource: MatTreeFlatDataSource<FileNode, FileFlatNode>;
-
+  @Input() disableUpdateBtn: boolean;
   constructor(
     public database: FileDatabase,
     private dialog: MatDialog,
     public dialogRef: MatDialogRef<SharedJsonEditorComponent>) {
-      
+
     this.treeFlattener = new MatTreeFlattener(this.transformer, this._getLevel,
       this._isExpandable, this._getChildren);
     this.treeControl = new FlatTreeControl<FileFlatNode>(this._getLevel, this._isExpandable);
@@ -236,8 +237,8 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
   changeState(node) {
     node.isExpanded = !node.isExpanded;
   }
-  test(node){
-    console.log('ZZZZZZZZZZZZZZZZZZZZZZZZ',node)
+  test(node) {
+    console.log('ZZZZZZZZZZZZZZZZZZZZZZZZ', node)
   }
   ngOnInit(): void {
 
@@ -288,7 +289,7 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
   }
   // private _getChildren = (node: TreeData) => observableOf(node.value);
   // hasNestedChild = (_: number, nodeData: TreeData) => true;
-  
+
   ngOnChanges(): void {
     this.jr.init()
     this.jr.jsonToForm(JSON.stringify(this.jsonObject))
@@ -327,18 +328,11 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
     })
   }
   save() {
-    // console.log(this.treeObject, this.jsonObject)
-    // const obj = this.restoreInObject(this.treeObject, {})
-    // console.log('>>>> restored object >>> ', this.treeObject, obj)
-    // const json = this.jr.formToJson(0)
-
-    // this.jr.formToJson_end_hook = function () {
-
-    // };
-    // console.log('$$$$$$$$$', json);
-    // this.jr.test();
     let d = this.buildTreeObject2(this.applyRelationships(this.treeControl.dataNodes))
     this.onSaved.emit(d)
+  }
+  getNodeWidth(node) {
+    return node.isObject ? '86%' : '78%';
   }
   checkIfSingle(node) {
     if (node.propertyName) {
@@ -422,128 +416,92 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
 
   }
 
-  // deleteChildRowEvent(key){
-  //   const index = this.treeObject.findIndex(item => item.key === key);
-  //   this.treeObject.splice (index,1);
-  //       this.restoreInObject(this.treeObject, {})
-  //     this.onSaved.emit(this.jsonObject)
-  //   console.log("delete child key event ",key,index,this.treeObject);
-
-  // }
-
 
   // =========================================
 
   refreshTreeData() {
-    const data = this.nestedDataSource.data;
-    this.nestedDataSource.data = null;
-    this.nestedDataSource.data = data;
+    const data = this.dataSource.data;
+    this.dataSource.data = null;
+    this.dataSource.data = data;
   }
 
-  // addNode(node: TreeData) {
-  //   node.Id = this.service.findNodeMaxId(this.nestedDataSource.data) + 1;
-  //   this.nestedDataSource.data.push(node);
-  //   this.refreshTreeData();
-  // }
 
-  onSelect(event){
+  onSelect(event) {
     this.selectedNode = event
   }
-  addClick(isTop?: boolean, node?:any){
+
+  addClick(isTop?: boolean, currentNode?: any) {
     this.showMenu2 = !this.showMenu2;
     this.showDropdown = true;
-    this.isTop = isTop?isTop: false;
+    this.isTop = isTop ? isTop : false;
+    const dialogRef = this.dialog.open(AddPopupComponent);
+    dialogRef.afterClosed().subscribe(result => {
+      if (result && result.nodeName) {
+        const node: TreeData = {
+          Id: null,
+          Name: result.nodeName,
+          Description: result.nodeDescription,
+          Children: [],
+          isObject: result.selectedType === 'keyvalue' ? false : true,
+          dataType: result.selectedType === 'keyvalue' ? 'string' : 'object',
+          isTop: this.isTop
+        };
+        if (this.isTop) {
+          this.addChildNode({ node: node })
+        } else {
+          this.addChildNode({ currentNode: currentNode, node: node })
+        }
+      }
+    });
   }
-  toggleShowMenuFunc(){
+  toggleShowMenuFunc() {
     this.showMenu2 = !this.showMenu2;
   }
   addChildNode(childrenNodeData) {
-    // const parentNode = this.flatNodeMap.get(childrenNodeData.currentNode);
-    // parentNode.filename = childrenNodeData.currentNode.filename
-    // this.database.insertItem(parentNode!, childrenNodeData.node.Name, childrenNodeData.node.isObject);
-    // this.treeControl.expand(childrenNodeData.node);
-if(childrenNodeData.currentNode){
-    const parentNode = this.flatNodeMap.get(childrenNodeData.currentNode);
-    parentNode.filename = childrenNodeData.currentNode.filename
-    this.database.insertItem(childrenNodeData.node, parentNode!);
-}else{
-  // this.database.insertItem(childrenNodeData.node);
-  //dataSource._data._value
-  let obj: FileNode = {
-    filename: `${this.dataSource.data.length}`,
-    isObject: true,
-    children: [],
-    type: undefined,
-    dataType: 'object',
-    isMainNode: true
-};
-this.database.insertItem(childrenNodeData.node, obj!);
-
-}
-    // this.database.insertItem(parentNode!, childrenNodeData.node);
-    this.treeControl.expand(childrenNodeData.node);
+    if (childrenNodeData.currentNode) {
+      const parentNode = this.flatNodeMap.get(childrenNodeData.currentNode);
+      parentNode.filename = childrenNodeData.currentNode.filename
+      this.database.insertItem(childrenNodeData.node, parentNode!);
+    } else {
+      let obj: FileNode = {
+        filename: `${this.dataSource.data.length}`,
+        isObject: true,
+        children: [],
+        type: undefined,
+        dataType: 'object',
+        isMainNode: true
+      };
+      this.database.insertItem(childrenNodeData.node, obj!);
+    }
+    this.treeControl.expand(childrenNodeData.currentNode);
+    this.refreshTreeData()
   }
 
-
-
-  // editNode(nodeToBeEdited) {
-  //   const fatherElement: TreeData = this.service.findFatherNode(nodeToBeEdited.currentNode.Id, this.nestedDataSource.data);
-  //   let elementPosition: number;
-  //   nodeToBeEdited.node.Id = this.service.findNodeMaxId(this.nestedDataSource.data) + 1;
-  //   if (fatherElement[0]) {
-  //     fatherElement[0].Children[fatherElement[1]] = nodeToBeEdited.node;
-  //   } else {
-  //     elementPosition = this.service.findPosition(nodeToBeEdited.currentNode.Id, this.nestedDataSource.data);
-  //     this.nestedDataSource.data[elementPosition] = nodeToBeEdited.node;
-  //   }
-  //   this.refreshTreeData();
-  // }
-
-  // onEdit(node){
-  //   this.showMenu2 = !this.showMenu2;
-  //   this.showDropdown = false;
-  //   this.selectedNode = node
-  // }
-
   deleteNode(nodeToBeDeleted: any) {
-    // const parentNode = this.flatNodeMap.get(nodeToBeDeleted);
-    // console.log("DELETE=======", nodeToBeDeleted, parentNode);
-    // this.todoItemSelectionToggle(nodeToBeDeleted)
-    // const deletedElement: TreeData = this.service.findFatherNode(nodeToBeDeleted.filename, this.dataSource.data);
-    // let elementPosition: number;
-    // if (window.confirm('Are you sure you want to delete ' + nodeToBeDeleted.Name + '?')) {
-    //   if (deletedElement[0]) {
-    //     deletedElement[0].Children.splice(deletedElement[1], 1);
-    //   } else {
-    //     elementPosition = this.service.findPosition(nodeToBeDeleted.filename, this.dataSource.data);
-    //     this.dataSource.data.splice(elementPosition, 1);
-    //   }
-    //   this.refreshTreeData();
-    // }
     const parentNode = this.getParentNode(nodeToBeDeleted);
 
     // Map from flat node to nested node.
-    if(parentNode){
-    const parentFlat = this.flatNodeMap.get(parentNode);
+    if (parentNode) {
+      const parentFlat = this.flatNodeMap.get(parentNode);
 
-    this.database.deleteItem(parentFlat!, nodeToBeDeleted.filename);
-    this.treeControl.expand(nodeToBeDeleted);
-    }else{
+      this.database.deleteItem(parentFlat!, nodeToBeDeleted.filename);
+      this.treeControl.expand(nodeToBeDeleted);
+    } else {
       const parentFlat = this.flatNodeMap.get(nodeToBeDeleted);
-let isParent = this.flatNodeMap.get(parentNode)?false: true
-    this.database.deleteItem(parentFlat!, nodeToBeDeleted.filename, isParent);
-    this.treeControl.expand(nodeToBeDeleted);
+      let isParent = this.flatNodeMap.get(parentNode) ? false : true
+      this.database.deleteItem(parentFlat!, nodeToBeDeleted.filename, isParent);
+      this.treeControl.expand(nodeToBeDeleted);
     }
   }
 
-  onchange(event, node){
+  onchange(event, node) {
     this.saveNode(node, node.filename)
   }
-  onchangeKeyVal(event, node){
+  onchangeKeyVal(event, node) {
     this.saveNode(node, node.filename, event.currentTarget.value)
   }
 
-  saveNode(node: FileFlatNode, updatedKeyValue: string, updatedValue?:string) {
+  saveNode(node: FileFlatNode, updatedKeyValue: string, updatedValue?: string) {
     const nestedNode = this.flatNodeMap.get(node);
     this.database.updateItem(nestedNode!, updatedKeyValue, updatedValue);
   }
@@ -624,7 +582,7 @@ let isParent = this.flatNodeMap.get(parentNode)?false: true
           result[child.filename] = child.type;
         } else {
           // result[child.filename] = childrenAllEmpty ? [] : (child.dataType === 'array' ? []: {});
-          result[child.filename] = child.dataType === 'array'  ? []: {};
+          result[child.filename] = child.dataType === 'array' ? [] : {};
         }
         this.treeToObject(child.children, result[child.filename]);
       }

@@ -1,0 +1,297 @@
+::ng-deep mat-tree .menu-container {
+  padding: 0 15px !important;
+  line-height: 30px;
+  min-width: 120px !important;
+  background: rgba(41, 61, 74, .457425) !important;
+  border: 1px solid #4c555c !important;
+}
+
+
+ol {
+  padding-left: 0px;
+  margin-bottom: 0px;
+}
+
+LI {
+  margin-left: 0px;
+  padding-bottom: 0px !important;
+}
+
+
+.menu-option-wrapper {
+  background: #202E38 !important;
+  outline: 1px solid #FFAD09 !important;
+  border-radius: 8px !important;
+  padding: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  position: absolute;
+  top: 50%;
+    left: 70%;
+  width: auto;
+  height: auto !important;
+  max-height: 200px !important;
+  z-index: 999;
+}
+
+
+.menu-option-wrapper::-webkit-scrollbar-track {
+  background: #f5c43a4d;
+}
+
+.menu-container {
+  display: inline-flex;
+  padding: 0.8em 1em;
+  border: 1px solid #7B7B7B;
+  border-radius: 8px;
+  flex-direction: row;
+  align-items: center;
+  background: #344754;
+  min-width: 200px;
+  width: 100%;
+  overflow: hidden;
+  z-index: 100000000;
+  justify-content: space-between;
+  font-size: 16px !important;
+}
+
+::ng-deep .cdk-overlay-connected-position-bounding-box {
+  z-index: 10000000000;
+}
+
+::ng-deep .mat-menu-item {
+  background: #202E38 !important;
+  color: #FFF !important;
+  border-bottom: 1px solid #636465;
+  padding: 0 2em !important;
+  font-size: 16px !important;
+
+  &:hover {
+    background: rgba(183, 226, 255, 0.11);
+  }
+
+  &:first-child {
+    border-radius: 8px 8px 0 0;
+  }
+
+  &:last-child {
+    border-radius: 0 0 8px 8px;
+    border-bottom: none;
+  }
+}
+
+.dropdownLabel {
+  white-space: nowrap;
+  overflow: hidden;
+}
+::ng-deep .cdk-overlay-pane {
+    width: 280px !important;
+    max-width: 100%;
+    max-height: 100%;
+  }
+  
+  .x-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 35px;
+    width: 35px;
+    border-radius: 1000px;
+    background-color: #3F6179;
+    text-align: center;
+  
+    mat-icon {
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+  
+  .done-icon {
+    color: #000;
+  }
+  
+  /* Note: If you're using an SVG icon, you should make the class target the `<svg>` element */
+  .done-icon svg {
+    fill: #000;
+  }
+  
+  
+  .y-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 35px;
+    width: 35px;
+    border-radius: 1000px;
+    background-color: var(--yellow);
+    text-align: center;
+  
+    mat-icon {
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+  
+  .roles-select-wrapper {
+    border: 1px solid #2695DF;
+    box-shadow: 0px 0px 50px rgba(0, 151, 255, 0.5);
+    border-radius: 8px;
+    display: block;
+    border-radius: 8px;
+    width: 330px;
+    position: absolute;
+    top: 30%;
+    left: 40%;
+    background-color: #202E38;
+    z-index: 1000;
+  
+    .roles-select-header {
+      display: flex;
+      align-items: center;
+      padding: 1em;
+      justify-content: space-between;
+    }
+  
+    .roles-select-body {
+      padding: 1.5em;
+      display: flex;
+      flex-direction: column;
+      height: 20vh;
+      width: 330px;
+  
+      &::-webkit-scrollbar {
+        width: 8px;
+      }
+  
+      &::-webkit-scrollbar-track {
+        background-color: #293645;
+      }
+  
+      &::-webkit-scrollbar-thumb {
+        background-color: #3F6179;
+        border: 0.2px solid #293645;
+        border-radius: 4px;
+      }
+  
+      mat-radio-button {
+        display: block;
+        width: 100%;
+        padding: 0.5em;
+      }
+    }
+  }
+  
+  
+  ::ng-deep .mat-radio-outer-circle {
+    width: 16px !important;
+    height: 16px !important;
+    border: 1px solid var(--border) !important;
+    color: #7B7B7B;
+  }
+  
+  ::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
+    border: 2px solid #2695df!important;
+  }
+  
+  ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
+  .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
+  .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
+  .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
+    // background-color: var(--yellow) !important;
+      /* left: 25%; */
+      right: 25%;
+      /* top: 25%; */
+      bottom: 25%;
+      top: 2px;
+      left: 2px;
+      width: 12px;
+      height: 12px;
+      background-color: #2695DF !important;
+  }
+  
+  ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
+  .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
+  .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
+  .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
+    // background-color: var(--yellow) !important;
+      /* left: 25%; */
+      right: 25%;
+      /* top: 25%; */
+      bottom: 25%;
+      top: 2px;
+      left: 2px;
+      width: 12px;
+      height: 12px;
+      background-color: #2695DF !important;
+  }
+  
+  ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
+  .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
+  .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
+  .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
+    // background-color: var(--yellow) !important;
+    right: 25%;
+      /* top: 25%; */
+      bottom: 25%;
+      top: 2px;
+      left: 2px;
+      width: 12px;
+      height: 12px;
+      background-color: #2695DF !important;
+  }
+  
+  .roles-select-footer {
+    padding: 1em;
+    display: flex;
+    overflow: auto;
+    width: auto;
+    margin-left: 127px;
+  }
+  
+  ::ng-deep app-button .app-btn {
+    font-family: 'Futura Medium' !important;
+    width: 66px;
+    padding: 10px;
+    background: #6D6E70;
+    border-radius: 4px;
+  }
+  
+  ::ng-deep .mat-dialog-content {
+    overflow: hidden !important;
+    margin: 0px;
+    padding: 0px;
+  }
+  
+  ::ng-deep .mat-dialog-container {
+    transform: none;
+    background: #202E38;
+    border: 1px solid #2695DF;
+    box-shadow: 0px 0px 50px rgb(0 151 255 / 50%);
+    border-radius: 8px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 0px !important;
+      width: 100% !important;
+      height: 100%  !important;
+      left: 561px;
+  }
+  
+  ::ng-deep .mat-radio-button label{
+    height: auto;
+  }
+  ::ng-deep .mat-radio-label-content{
+    margin-bottom: 6px;
+  width: 61px;
+  height: 16px;
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  color: #FFFFFF;
+  }

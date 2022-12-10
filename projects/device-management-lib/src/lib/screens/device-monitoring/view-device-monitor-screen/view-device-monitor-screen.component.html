@@ -301,7 +301,7 @@
                       src="../../../assets/img/writeback-component.svg" alt=""> SAVE</div> -->
                 </div>
                 <div class="map-container">
-                  <lib-shared-json-editor (onSaved)="onJSONSaved($event)" [jsonObject]="nonUpdatedJson">
+                  <lib-shared-json-editor (onSaved)="onJSONSaved($event)" [jsonObject]="nonUpdatedJson" [disableUpdateBtn]="disableUpdateBtn">
                   </lib-shared-json-editor>
                 </div>
               </div>

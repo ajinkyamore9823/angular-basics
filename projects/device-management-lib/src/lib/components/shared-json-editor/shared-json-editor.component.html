@@ -14,7 +14,7 @@
           CANCEL
         </app-button> -->
         <span class="p-2"></span>
-        <app-button (click)="save()">
+        <app-button (click)="save()" [isDisabled]="disableUpdateBtn">
           UPDATE
         </app-button>
       </div>
@@ -53,33 +53,44 @@
         flex-grow: 0;
         opacity: 0.5;letter-spacing: 1px;">DESIRED VALUES</span>
       </div>
-      
+
       <cdk-tree [dataSource]="dataSource" [treeControl]="treeControl">
         <cdk-tree-node *cdkTreeNodeDef="let node" cdkTreeNodePadding class="example-tree-node"
-          style="display: flex;    padding: 10px;width: 78%;">
-          <button mat-icon-button disabled></button>
-          <input *ngIf="!node.isObject" type="text" class="node-text" [(ngModel)]="node.filename" value="{{node.filename}}" style="width: 55%; margin-right: 5px;" (change)="onchange($event, node)" [disabled]="node.filename === 'propertyName' || node.isMainNode">
+          style="display: flex;    padding: 10px;width: 78%;" [ngStyle]="{'width': getNodeWidth(node) }">
+          <button mat-icon-button disabled style="display: none;"></button>
+          <button *ngIf="node.isObject&&node.hasChild" mat-icon-button [attr.aria-label]="'toggle ' + node.filename"
+            cdkTreeNodeToggle>
+            <mat-icon class="mat-icon-rtl-mirror">
+              {{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}
+            </mat-icon>
+          </button>
+          <input *ngIf="!node.isObject" type="text" class="node-text" [(ngModel)]="node.filename"
+            value="{{node.filename}}" style="width: 55%; margin-right: 5px;" (change)="onchange($event, node)"
+            [disabled]="node.filename === 'propertyName' || node.isMainNode"
+            [ngStyle]="{'background-color': (node.filename === 'propertyName' || node.isMainNode)?'rgb(87 105 116 / 30%)': '#252F38', 'opacity':(node.filename === 'propertyName' || node.isMainNode)?'0.5': '1', 'cursor': (node.filename === 'propertyName' || node.isMainNode)?'not-allowed':'pointer'}">
 
-          <input *ngIf="!node.isObject" type="text" class="node-text" value="{{node.type}}" style="width: 24%; margin-right: 5px;" disabled>
+          <input *ngIf="!node.isObject" type="text" class="node-text" value="{{node.type}}"
+            style="width: 24%; margin-right: 5px;background-color: rgb(87 105 116 / 30%);opacity: 0.5;cursor: not-allowed;"
+            disabled>
 
-          <input *ngIf="!node.isObject" type="text" class="node-text" value="{{node.type}}" style="width: 24.5%;" (change)="onchangeKeyVal($event, node)" [disabled]="node.filename === 'propertyName'">
-          
+          <input *ngIf="!node.isObject" type="text" class="node-text" value="{{node.type}}" style="width: 24.5%;"
+            (change)="onchangeKeyVal($event, node)" [disabled]="node.filename === 'propertyName'"
+            [ngStyle]="{'background-color': (node.filename === 'propertyName')?'rgb(87 105 116 / 30%)': '#252F38', 'opacity':(node.filename === 'propertyName')?'0.5': '1', 'cursor': (node.filename === 'propertyName')?'not-allowed':'pointer'}">
+
           <app-delete-node *ngIf="!node.isObject" (deletedNode)="onDeleteBtnClicked($event)" [currentNode]="node">
           </app-delete-node>
-          <input *ngIf="node.isObject" type="text" class="node-text" [(ngModel)]="node.filename" value="{{node.filename}}" (change)="onchange($event, node)" style="" [disabled]="node.isMainNode">
+          <input *ngIf="node.isObject" type="text" class="node-text" [(ngModel)]="node.filename"
+            value="{{node.filename}}" (change)="onchange($event, node)" style="" [disabled]="node.isMainNode"
+            [ngStyle]="{'background-color': (node.isMainNode)?'rgb(87 105 116 / 30%)': '#252F38', 'opacity':(node.isMainNode)?'0.5': '1', 'cursor': (node.isMainNode)?'not-allowed':'pointer'}">
           <app-delete-node *ngIf="node.isObject" (deletedNode)="onDeleteBtnClicked($event)" [currentNode]="node">
           </app-delete-node>
-          
-          <lib-add-node *ngIf="node.isObject && node.filename"
-            (selectedItem)="onSelect($event)" [currentNode]="node" (click)="addClick(false, node);" style="cursor: pointer;
+
+          <lib-add-node *ngIf="node.isObject && node.filename" (selectedItem)="onSelect($event)" [currentNode]="node"
+            (click)="addClick(false, node);" style="cursor: pointer;
     position: absolute;
     left: 810px;
-    margin-top: 5px;" ></lib-add-node>
-    <!-- <ng-container #abc>
-    <lib-node-popup (addedNode)="addChildNode($event)" [currentNode]="node" [showDropdown]="showDropdown" [isTop]="isTop" (toggleShowMenu)="toggleShowMenuFunc()" >
-    </lib-node-popup>
-  </ng-container> -->
-    
+    margin-top: 5px;"></lib-add-node>
+
         </cdk-tree-node>
         <cdk-tree-node *cdkTreeNodeDef="let node; when: hasChild" cdkTreeNodePadding class="example-tree-node"
           style="display: flex;    padding: 10px;width: 86%;">
@@ -88,29 +99,24 @@
               {{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}
             </mat-icon>
           </button>
-          <input type="text" class="node-text" [(ngModel)]="node.filename"
-            (change)="onchange($event, node)" [disabled]="node.filename === 'value' || node.isMainNode">
+          <input type="text" class="node-text" [(ngModel)]="node.filename" (change)="onchange($event, node)"
+            [disabled]="node.filename === 'value' || node.isMainNode"
+            [ngStyle]="{'background-color': (node.filename === 'value' || node.isMainNode)?'rgb(87 105 116 / 30%)': '#252F38', 'opacity':(node.filename === 'value' || node.isMainNode)?'0.5': '1', 'cursor': (node.filename === 'value' || node.isMainNode)?'not-allowed':'pointer'}">
           {{node.type}}
           <app-delete-node (deletedNode)="onDeleteBtnClicked($event)" [currentNode]="node"></app-delete-node>
-          
-          
-          <lib-add-node [currentNode]="node" (click)="addClick(false, node);"
-            (selectedItem)="onSelect($event)" style="cursor: pointer;
+
+
+          <lib-add-node [currentNode]="node" (click)="addClick(false, node);" (selectedItem)="onSelect($event)" style="cursor: pointer;
     position: absolute;
     left: 810px;
-    margin-top: 5px;" ></lib-add-node>
-    <!-- <ng-container #xyz>
-    <lib-node-popup (addedNode)="addChildNode($event)" [currentNode]="node" [showDropdown]="showDropdown" [isTop]="isTop" (toggleShowMenu)="toggleShowMenuFunc()"  >
-    </lib-node-popup>
-  </ng-container> -->
+    margin-top: 5px;"></lib-add-node>
         </cdk-tree-node>
       </cdk-tree>
     </div>
 
     <div style="border-top: 1px solid gray;display: flex;width: 100%;padding: 15px;">
       <div>
-        <app-button class="newProp" [currentNode]="" (click)="addClick(true)"
-        (selectedItem)="onSelect($event)">
+        <app-button class="newProp" [currentNode]="" (click)="addClick(true)" (selectedItem)="onSelect($event)">
           ADD NEW PROPERTY
         </app-button>
       </div>
@@ -120,14 +126,7 @@
   </div>
 </div>
 
-
-<!-- <div *ngIf="showMenu2">
-  <lib-node-popup (addedNode)="addChildNode($event)" [currentNode]="selectedNode" [showDropdown]="showDropdown" [isTop]="isTop" (toggleShowMenu)="toggleShowMenuFunc()">
-  </lib-node-popup>
-</div> -->
-
-
-<ng-container *ngIf="showMenu2" >
-  <lib-node-popup (addedNode)="addChildNode($event)" [currentNode]="selectedNode" [showDropdown]="showDropdown" [isTop]="isTop" (toggleShowMenu)="toggleShowMenuFunc()" container="body">
-  </lib-node-popup>
-</ng-container>
+<!-- <ng-container *ngIf="showMenu2" >
+  <lib-new-node (addedNode)="addChildNode($event)" [currentNode]="selectedNode" [showDropdown]="showDropdown" [isTop]="isTop" (toggleShowMenu)="toggleShowMenuFunc()" container="body">
+  </lib-new-node>
+</ng-container> -->

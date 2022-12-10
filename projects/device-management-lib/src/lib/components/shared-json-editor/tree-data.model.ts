@@ -20,4 +20,7 @@ export interface DialogData {
   Component: string;
   propertyName?: string;
   nodeType?: string;
+  keyvalue?:string;
+  objectKey?:string;
+  selectedType?:string;
 }

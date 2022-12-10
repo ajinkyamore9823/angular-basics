@@ -1,6 +1,6 @@
 import { TreeData, DialogData } from './../tree-data.model';
 import { Component, OnInit, Inject, Output, EventEmitter, Input, OnChanges, SimpleChanges } from '@angular/core';
-import {MatDialog, MatDialogRef, MAT_DIALOG_DATA} from '@angular/material/dialog';
+import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 @Component({
   selector: 'lib-node-popup',
   templateUrl: './node-popup.component.html',
@@ -16,7 +16,7 @@ export class NodePopupComponent implements OnInit, OnChanges {
   description: string;
   // showDropdown = true;
   @Input() showDropdown: boolean;
-  
+
   nodeTypOptions = [
     {
       key: 'Add Key Value'
@@ -30,14 +30,17 @@ export class NodePopupComponent implements OnInit, OnChanges {
   ];
   showMenu = false;
   nodeType = '';
-  constructor(public dialog: MatDialog) {}
+  selectedPackageVersion = 'keyvalue';
+  keyvalue = 'keyvalue';
+  objectkey = 'object';
+  constructor(public dialog: MatDialog) { }
 
   ngOnInit(): void {
     console.log(this)
-    
+
   }
+
   ngOnChanges(changes: SimpleChanges): void {
-    console.log(this, changes)
     // if(this.hidden){
     //   this.showMenu = this.hidden
     // }
@@ -47,38 +50,39 @@ export class NodePopupComponent implements OnInit, OnChanges {
     //   this.description = this.currentNode&&this.currentNode.type?this.currentNode.type: ''
     //   this.openDialog(nodeType);
     // }
+    this.openDialog('Add Key Value')
   }
-    openDialog(nodeType): void {
+  openDialog(nodeType): void {
     const dialogRef = this.dialog.open(AddNodeDialog, {
       width: '250px',
-      data: {Name: this.name, Description: this.description, Component: 'Add', nodeType: nodeType, isTop: this.isTop}
+      data: { Name: this.name, Description: this.description, Component: 'Add', nodeType: nodeType, isTop: this.isTop, keyvalue: this.keyvalue, objectkey: this.objectkey, selectedPackageVersion: this.selectedPackageVersion }
       // data: {Name: this.isTop ? 'propertyName':this.name, Description: this.description, Component: 'Add', nodeType: nodeType, isTop: this.isTop}
     });
 
     dialogRef.afterClosed().subscribe(result => {
-      if (result&&result.nodeName) {
+      if (result && result.nodeName) {
         const node: TreeData = {
           Id: null,
           Name: result.nodeName,
           Description: result.nodeDescription,
           Children: [],
-          isObject: nodeType === 'Add Key Value' ? false: true,
+          isObject: nodeType === 'Add Key Value' ? false : true,
           nodeType: nodeType,
-          dataType: nodeType === 'Add Key Value' ? 'string': 'object',
+          dataType: nodeType === 'Add Key Value' ? 'string' : 'object',
           isTop: this.isTop
         };
-        if(this.isTop){
-          this.addedNode.emit({ node: node});
-        }else{
-          this.addedNode.emit({ currentNode: this.currentNode, node: node});
+        if (this.isTop) {
+          this.addedNode.emit({ node: node });
+        } else {
+          this.addedNode.emit({ currentNode: this.currentNode, node: node });
         }
       }
       this.toggleShowMenu.emit();
     })
   }
 
-  
-  onClick(t, n){
+
+  onClick(t, n) {
     // this.showDropdown = false;
     // this.onNodeTypeClicked(t.key, n);
     // const node: TreeData = {
@@ -87,7 +91,7 @@ export class NodePopupComponent implements OnInit, OnChanges {
     //   Description: '',
     //   Children: []
     // };
-    this.nodeType=t.key;
+    this.nodeType = t.key;
     // let childrenNodeData = {currentNode: parent, node: node};
     // if(t.key === 'Add Key Value'){
     //   childrenNodeData.node.isObject = false;
@@ -100,9 +104,9 @@ export class NodePopupComponent implements OnInit, OnChanges {
     //   // this.addChildNode(childrenNodeData);
     // }
     this.openDialog(this.nodeType);
-    
+
   }
-  onClose(){
+  onClose() {
     // this.dialog.close();
   }
 }
@@ -112,16 +116,70 @@ export class NodePopupComponent implements OnInit, OnChanges {
   templateUrl: './node-dialog.html',
 })
 export class AddNodeDialog implements OnInit {
-  // @Input() currentNode: TreeData;
-  // @Output() addedNode = new EventEmitter;
+  @Input() isTop: boolean;
+  @Input() currentNode: TreeData;
+  @Output() addedNode = new EventEmitter<any>();
+  @Output() toggleShowMenu = new EventEmitter();
+  @Input() hidden: boolean;
+  name: string;
+  description: string;
+  @Input() showDropdown: boolean;
+
+  nodeTypOptions = [
+    {
+      key: 'Add Key Value'
+    },
+    {
+      key: 'Add Object'
+    }
+  ];
+  showMenu = false;
+  nodeType = '';
+  selectedType = 'keyvalue';
+  keyvalue = 'keyvalue';
+  objectkey = 'object';
   constructor(@Inject(MAT_DIALOG_DATA) public data: DialogData,
+    public dialog: MatDialog,
     public dialogRef: MatDialogRef<AddNodeDialog>) { }
 
   ngOnInit(): void {
-    
+    this.open('Add Key Value')
+  }
+  open(nodeType): void {
+    const dialogRef = this.dialog.open(AddNodeDialog, {
+      width: '250px',
+      data: { Name: this.name, Description: this.description, Component: 'Add', nodeType: nodeType, isTop: this.isTop, keyvalue: this.keyvalue, objectkey: this.objectkey, selectedType: this.selectedType }
+      // data: {Name: this.isTop ? 'propertyName':this.name, Description: this.description, Component: 'Add', nodeType: nodeType, isTop: this.isTop}
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result && result.nodeName) {
+        const node: TreeData = {
+          Id: null,
+          Name: result.nodeName,
+          Description: result.nodeDescription,
+          Children: [],
+          isObject: nodeType === 'Add Key Value' ? false : true,
+          nodeType: nodeType,
+          dataType: nodeType === 'Add Key Value' ? 'string' : 'object',
+          isTop: this.isTop
+        };
+        if (this.isTop) {
+          this.addedNode.emit({ node: node });
+        } else {
+          this.addedNode.emit({ currentNode: this.currentNode, node: node });
+        }
+      }
+      this.toggleShowMenu.emit();
+    })
+  }
+  packageSelected(e) {
+    console.log(e);
+    this.selectedType = e.value
+    this.nodeType = e.value
   }
   onNoClick() {
     this.dialogRef.close();
   }
-  
+
 }
