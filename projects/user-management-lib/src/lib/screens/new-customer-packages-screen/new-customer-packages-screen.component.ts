@@ -42,7 +42,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     cancleBtn: 'Cancel',
     tab: ['New Facilities List'],
     onCreateClicked: this.uploadPackage.bind(this),
-    // onCancleClicked: this.goBack.bind(this),
+    onCancleClicked: this.goBack.bind(this),
     // isDisabled : this.isDisabled
   };
   ngOnInit(): void {
@@ -263,6 +263,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
             });
             failPopup.afterClosed().subscribe(() => {
               this.file = null;
+              this.router.navigateByUrl('/screens/user-mgmt/customer-details');
             });
 
           })
@@ -284,5 +285,9 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
         }
       );
     });
+  }
+
+  goBack(){
+    this.router.navigateByUrl('/screens/user-mgmt/customer-details');
   }
 }

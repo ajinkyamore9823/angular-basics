@@ -30,21 +30,36 @@
                 <span *ngFor="let item of one.activeFaults.slice(1)" style="white-space: nowrap;
                 text-overflow: ellipsis;overflow: hidden;">{{item.reasonCode}} - {{item.description}} <br /></span>
             </div>
-        </ng-template>
+        </ng-template> -->
         <button type="button" class="btn btn-outline-secondary" style="padding:0;color: #BBBDC0;"
-        [ngbPopover]="infoicon"     popoverClass="my-info-class" container="body">
+        [ngbPopover]="infoicon"     popoverClass="my-info-class" container="body" *ngIf="keyColumnMappaing[cardKeys[3]] != null">
             <mat-icon style="margin-right: 5px;margin-top: 5px;" class="white-icon">info_outlined</mat-icon>
-        </button> -->
+        </button>
     </div>
 </mat-card>
- <!-- <ng-template #infoicon>
+ <ng-template #infoicon>
     <div>
-        <label style="font-weight: 100;font-size: 10px;">Logical ID</label><br />
+        <div *ngIf="keyColumnMappaing[cardKeys[3]] != null">    
+        <label style="font-weight: 100;font-size: 10px;"> {{keyColumnMappaing[cardKeys[3]]}} </label><br />
         <span style="white-space: nowrap;
-        text-overflow: ellipsis;overflow: hidden;">{{one.logicalDeviceId ? one.logicalDeviceId : 'No data available'}}
+        text-overflow: ellipsis;overflow: hidden;">{{one[cardKeys[3]] || "NA"}}
             <br /></span>
+        </div>
+        <div *ngIf="keyColumnMappaing[cardKeys[4]] != null">    
         <mat-divider style="padding-top: 7px;"></mat-divider>
-        <label style="font-weight: 100;font-size: 10px;">Agency Name</label><br />
+        <label style="font-weight: 100;font-size: 10px;"> {{keyColumnMappaing[cardKeys[4]]}} </label><br />
+        <span style="white-space: nowrap;
+        text-overflow: ellipsis;overflow: hidden;">{{one[cardKeys[4]] || "NA"}}
+            <br /></span>
+        </div>
+        <div *ngIf="keyColumnMappaing[cardKeys[5]] != null">    
+            <mat-divider style="padding-top: 7px;"></mat-divider>
+            <label style="font-weight: 100;font-size: 10px;"> {{keyColumnMappaing[cardKeys[5]]}} </label><br />
+            <span style="white-space: nowrap;
+            text-overflow: ellipsis;overflow: hidden;">{{one[cardKeys[5]] || "NA"}}
+                <br /></span>
+            </div>
+        <!-- <label style="font-weight: 100;font-size: 10px;">Agency Name</label><br />
         <span style="white-space: nowrap;
         text-overflow: ellipsis;overflow: hidden;">{{one.hierarchy.agencyName?one.hierarchy.agencyName: 'No data
             available'}} <br /></span>
@@ -67,6 +82,6 @@
         <label style="font-weight: 100;font-size: 10px;">Device Position</label><br />
         <span style="white-space: nowrap;
         text-overflow: ellipsis;overflow: hidden;">{{one.hierarchy.position?one.hierarchy.position: 'No data
-            available'}} <br /></span>
+            available'}} <br /></span> -->
     </div>
-</ng-template>  -->
+</ng-template> 

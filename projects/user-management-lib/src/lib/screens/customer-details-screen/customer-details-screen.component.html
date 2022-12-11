@@ -93,6 +93,14 @@
           </div>
         </div>
       </div>
+      
+    </div>
+    <div class="p-3 col-md-12" style="display: inline-flex; justify-content: end;">
+      <div class="filterSelect">
+      <app-dropdown style="display: flex;flex: 2;width: 100%; " [options]="allSortType" [key]="'key'"
+                          (afterSelected)="afterSelectingSortKey($event)">
+                      </app-dropdown>
+                      </div>
     </div>
     <button *ngIf="isBtnShow" class="col-md-2" style="height:32px ; position: relative;  top: 29px;left:20px; font-size: 16px;border: 1px solid #2695DF;
   border-radius: 8px;" mat-stroked-button color="primary">View
@@ -108,6 +116,14 @@
       </div>
       <div class="row p-3" *ngIf="showView == 'files'">
         <lib-data-table  [rows]="fileData" [selectCols]="selectableCols" (setSelected)="downloadFile($event)" [cols] = "cardKeys" ></lib-data-table>
+      </div>
+      <div class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
+        <div>
+        </div>
+        <div class="px-3" *ngIf="PAGES > 1">
+          <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
+          </pagination>
+        </div>
       </div>
   </div>
 </listing-content-area>
