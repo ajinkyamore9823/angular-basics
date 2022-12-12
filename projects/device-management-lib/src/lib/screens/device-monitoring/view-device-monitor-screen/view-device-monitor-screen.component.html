@@ -288,7 +288,7 @@
         <!-- Device Properties -->
         <ng-container *ngIf="activeSlide == 'Device Properties'">
           <div fxLayout="row" fxLayoutAlign="space-between none" style="margin: 2em 0;">
-            <div>
+            <div style="width: 100%;">
               <div class="map-grid" style="display: flow-root">
                 <div class="devlice-location-container">
                   <div class="device-location-data-container">
@@ -301,7 +301,7 @@
                       src="../../../assets/img/writeback-component.svg" alt=""> SAVE</div> -->
                 </div>
                 <div class="map-container">
-                  <lib-shared-json-editor (onSaved)="onJSONSaved($event)" [jsonObject]="nonUpdatedJson">
+                  <lib-shared-json-editor (onSaved)="onJSONSaved($event)" [jsonObject]="nonUpdatedJson" [disableUpdateBtn]="disableUpdateBtn">
                   </lib-shared-json-editor>
                 </div>
               </div>
