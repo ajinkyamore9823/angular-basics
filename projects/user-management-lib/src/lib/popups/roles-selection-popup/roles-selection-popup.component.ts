@@ -45,7 +45,8 @@ export class RolesSelectionPopupComponent implements OnInit {
     console.log("selected role",this.data)
 
     this.selectedRoles = [];
-    this.userResourceService.rolesWithAuthorityGroupsUsingGET().subscribe((roles : any) => {
+    let roles = this.data.allRoles;
+    //this.userResourceService.rolesWithAuthorityGroupsUsingGET().subscribe((roles : any) => {
       roles.forEach((roleSet) => {
         if(this.data && this.data.roles.length){
           console.log("roles inside",roles,this.data)
@@ -62,7 +63,7 @@ export class RolesSelectionPopupComponent implements OnInit {
       })
       this.selectionList = roles;
       console.log('roles form roles',this.selectionList);
-    });  
+    //});  
   }
 
   onCancleClicked() {

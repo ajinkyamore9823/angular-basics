@@ -25,6 +25,7 @@ export class EditUserScreenComponent implements OnInit {
   selectedRoles: any;
   selectedUser;
   missedFields = [];
+  allRoles: any;
 
   contentOptions = {
     createBtn: 'Save',
@@ -82,9 +83,10 @@ export class EditUserScreenComponent implements OnInit {
     } else {
       this.customers = this.selectedUser.customers;
     }
-    // this.userResourceService.rolesWithAuthorityGroupsUsingGET().subscribe(roles => {
-    //   this.roles = roles;
-    // });
+    this.userResourceService.rolesWithAuthorityGroupsUsingGET().subscribe(roles => {
+    this.allRoles = [...roles];
+    });
+    
   }
 
   checkMultipleSpace(ele) {
@@ -94,7 +96,7 @@ export class EditUserScreenComponent implements OnInit {
   onRolesClicked() {
     const dialogRef = this.dialog.open(RolesSelectionPopupComponent, {
       data: {
-        roles: this.roles || this.selectedUser.roles
+        roles: this.roles || this.selectedUser.roles, allRoles: this.allRoles
       }
     });
     dialogRef.afterClosed().subscribe(result => {
