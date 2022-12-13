@@ -24,7 +24,7 @@ export class NewUserScreenComponent implements OnInit {
   selectedRoles: any = [];
   roles; missedFields = [];
   isBusy = false;
-
+  allRoles: any;
   contentOptions = {
     createBtn: 'Create User',
     cancleBtn: 'Cancel',
@@ -133,9 +133,9 @@ if(err.status === 403){
     if (!this.intercom.getPersist('selectedCustomer')) {
       // this.router.navigateByUrl('/screens/user-mgmt/customer-selection');
     }
-    // this.userResourceService.rolesWithAuthorityGroupsUsingGET().subscribe(roles => {
-    //   this.roles = roles;
-    // });
+    this.userResourceService.rolesWithAuthorityGroupsUsingGET().subscribe(roles => {
+      this.allRoles = [...roles];
+    });
   }
 
   checkMultipleSpace(ele) {
@@ -150,20 +150,9 @@ if(err.status === 403){
     // this.router.navigateByUrl('/screens/user-mgmt/user-details')
   }
 
-  // onRolesClicked() {
-  //   const dialogRef = this.dialog.open(RolesSelectionPopupComponent, { data: { roles: this.roles } });
-  //   dialogRef.afterClosed().subscribe(result => {
-  //     console.log('The dialog was closed', result);
-  //     this.intercom.setPersist('selectedRoleId',result.roleId)
-  //     this.newUserForm.patchValue({
-  //       userRoles: result.name
-  //     });
-  //     this.selectedRoles = result;
-  //   });
-  // }
-
+ 
   onRolesClicked(){
-    const dialogRef = this.dialog.open(RolesSelectionPopupComponent, { data: { roles: this.selectedRoles || [] } });
+    const dialogRef = this.dialog.open(RolesSelectionPopupComponent, { data: { roles: this.selectedRoles || [] , allRoles: this.allRoles } });
     dialogRef.afterClosed().subscribe(result => {
 
       console.log('The dialog was closed', result);
