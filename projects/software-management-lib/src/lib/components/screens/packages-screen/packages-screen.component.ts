@@ -13,7 +13,6 @@ import { TOASTER_TYPES } from 'common-lib';
   styleUrls: ['./packages-screen.component.scss']
 })
 export class PackagesScreenComponent implements OnInit {
-  cols = [];
 
   constructor(
     private router: Router,
@@ -21,9 +20,7 @@ export class PackagesScreenComponent implements OnInit {
     private intercom: IntercomService,
     public packageService: PackageVersionResourceService, private renderer: Renderer2,
     public deviceControllerService: DeviceControllerService, public fileUploadRequestService: FileUploadRequestResourceService
-  ) { 
-    this.cols = [ 'operationalStatus',  'activeFaults'];
-  }
+  ) { }
   displayedColumns: string[] = ['Name', 'Description', 'Target Device', 'Effective Date', 'Upload Information', ' '];
   moment: any = moment_;
   dataSource = [];

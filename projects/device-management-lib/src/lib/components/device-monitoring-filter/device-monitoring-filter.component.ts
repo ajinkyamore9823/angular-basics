@@ -46,7 +46,7 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges {
     }
     ];
     cols = [];
-  selectedTableColumn: any = "2 : Values Selected";
+    selectedTableColumn: any = "2 : Values Selected";
   selectedDevicesView:any;
   PAGES = 1;
   PER_PAGE = 18;
@@ -328,7 +328,7 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges {
       this.selectedDevices.push(device);
     }
     this.selectedDevicesForFilter = this.selectedDevices;
-    console.log('selectedDevicesForFilter from device',this.selectedDevicesForFilter)
+    //this.filteredSelectedDevices = this.selectedDevices;
   }
 
   onSelectDeviceView(device) {

@@ -1,23 +1,35 @@
-import { Component, OnInit } from '@angular/core';
-import { DeviceTypeControllerService, ContentDataMappingResourceService, PackageVersionResourceService } from 'api-lib';
+import { Component, OnInit, Renderer2 } from '@angular/core';
+import { DeviceTypeControllerService, ContentDataMappingResourceService, PackageVersionResourceService, DeviceControllerService, ReferenceDataFilesControllerService,  } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
 import { COMPONENT_STATE } from 'common-lib';
 import { Subject } from 'rxjs';
+import { MatTableDataSource } from '@angular/material/table';
+import { DataSource } from '@angular/cdk/collections';
 
 @Component({
   selector: 'lib-device-type-screen',
   templateUrl: './device-type-screen.component.html',
   styleUrls: ['./device-type-screen.component.scss'],
+  // providers:[ReferenceDataFilesControllerService]
 })
 export class DeviceTypeScreenComponent implements OnInit {
+  filteredContents: any;
+  activeSlide: string;
+  isLatestView:boolean=false;
+  selectionCustomer: any;
+  selectedFilesView: string;
 
   constructor(
     private intercom: IntercomService,
     private deviceTypeController: DeviceTypeControllerService,
     private router: Router,
     private contentDataMappingResourceService: ContentDataMappingResourceService,
-    private packageVersionResourceService: PackageVersionResourceService
+    private packageVersionResourceService: PackageVersionResourceService,
+    private deviceControllerService: DeviceControllerService,
+    private referencedatatypecontrollerservice: ReferenceDataFilesControllerService,
+    private renderer:Renderer2
+    
   ) { }
 
   listOptions = {
@@ -29,7 +41,7 @@ export class DeviceTypeScreenComponent implements OnInit {
   };
 
   //'Hardware Components'
-  tabs = ['Software Components', 'Writeback Commands'];
+  tabs = ['Software Components', 'Writeback Commands','Hardware Components','Device status codes', 'Device configuration parameter help'];
   curActiveTabIndex:number;
   eventsSubject: Subject<number> = new Subject<number>();
 
@@ -49,14 +61,28 @@ export class DeviceTypeScreenComponent implements OnInit {
   componentFileUploadMessage: string;
   data: any = [];
   displayedColumns: string[] = null;
-  WBColumns = ['Target Typesss', 'Command', 'Description', 'Parameter Count'];
+  WBColumns = ['Target Type', 'Command', 'Description', 'Parameter Count'];
   HWColumns = ['Hardware Id', 'Description', 'Hardware Position', 'Version'];
   SWColumns = ['Component File Name', 'Version'];
+  DSCColumns = [ 'Status Code', 'Description','type'];
+  EPColumns = [ 'Device type', 'Configuration label', 'Description'];
+  ViewPreviousColumns =['File name','Date and Time','Uplodadedby']
   deviceTypeListData = [];
   selectedDevice;
-
+  searchModel:string;
   activeTab: string;
+  statusCode:number;
+  devicetype:string;
+  referenceDataFileType:string;
+  description:string;
+  twinLabel:string;
+  type:string;
+  filename:string;
+  additionalinforamation:string;
+  isdownload:any;
 
+
+  
   selectedTab(tab) {
     this.activeTab = tab;
     this.updateComponents(tab);
@@ -70,7 +96,7 @@ export class DeviceTypeScreenComponent implements OnInit {
         .subscribe((resp) => {
           this.intercom.setPersist('selectedDevice', resp);
           this.selectedDevice = resp;
-          this.data = [];        
+          this.data = []; 
           this.eventsSubject.next(0);
           this.updateComponents('software-component');
         });
@@ -84,7 +110,14 @@ export class DeviceTypeScreenComponent implements OnInit {
     this.selectSidebarItem(device);
   }
 
-  afterTabSelected() {}
+  afterTabSelected(tab:string) {
+    this.activeSlide = tab;
+    if (tab === 'Device type Details') {
+          console.log('selected tab ', tab);
+          setTimeout(() => {
+      }, 500);
+    }
+  }
 
   onEditClicked() {
     this.router.navigateByUrl('/screens/device-mgmt/edit-device-type');
@@ -103,7 +136,46 @@ export class DeviceTypeScreenComponent implements OnInit {
   onUploadClicked() {
     this.router.navigateByUrl(this.fileUploadLink);
   }
-
+  IslatestView(componentSelected){
+    this.isLatestView = !this.isLatestView;
+    this.isdownload= false;
+    this.activeTab = this.componentSelected;
+    this.updateComponents(componentSelected);
+    
+  }
+  IspreviousView(){
+    this.isdownload=true;
+    this.isLatestView= true;
+    this.selectedFilesView = "";
+    this.displayedColumns = this.ViewPreviousColumns;
+    if (this.componentSelected === 'Hardware Components') { 
+      this.selectedFilesView = "device-logical-component"
+      this.referencedatatypecontrollerservice
+        .getAllDeviceFileDetailsUsingGET(this.selectedDevice.deviceType,'device-logical-component')
+      .subscribe(d => {
+        this.data = this.Viewprevious(d);
+        console.log(this.data, d);
+      }); 
+      
+    }  else if (this.componentSelected === 'Device status codes') {
+      this.selectedFilesView = "device-status-code"
+    this.referencedatatypecontrollerservice
+    .getAllDeviceFileDetailsUsingGET(this.selectedDevice.deviceType,'device-status-code')
+  .subscribe(d => {
+    this.data = this.Viewprevious(d);
+    console.log(this.data, d);
+  }); 
+    }else if (this.componentSelected === 'Device configuration parameter help') { 
+      this.selectedFilesView = "device-config-property"
+      this.referencedatatypecontrollerservice
+        .getAllDeviceFileDetailsUsingGET(this.selectedDevice.deviceType,'device-config-property')
+      .subscribe(d => {
+        this.data = this.Viewprevious(d);
+        console.log(this.data, d);
+      }); 
+    }
+  }
+  
   ngOnInit(): void {
     this.data = [];
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
@@ -113,6 +185,10 @@ export class DeviceTypeScreenComponent implements OnInit {
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
     this.intercom.getISub('selectedDevice').subscribe(d => {
       this.data = [];
+      //this.updateComponents('software-component');
+    });
+    this.intercom.getISub('selectionCustomer').subscribe(d => {
+      this.selectionCustomer = d;
       //this.updateComponents('software-component');
     });
     this.setUpSoftwareComponents();
@@ -131,7 +207,7 @@ export class DeviceTypeScreenComponent implements OnInit {
     });
     this.intercom.setSelectedModule('device-mgmt');
   }
-
+ 
   public process(data) {
     const l = [];
     data.forEach(d => {
@@ -148,12 +224,12 @@ export class DeviceTypeScreenComponent implements OnInit {
 
   public HWprocess(data) {
     const l = [];
-    data.forEach(d => {
+    data.content.forEach(d => {
       const x = {
-        'Hardware Id': d.hardwareId,
+        ' logicalComponentId': d.logicalComponentId,
         Description: d.description,
-        'Hardware Position': d.hardwarePosition,
-        Version: d.version
+        'deviceType': d.deviceType,
+        
       };
       l.push(x);
     });
@@ -172,13 +248,53 @@ export class DeviceTypeScreenComponent implements OnInit {
     return l;
   }
 
+  public DSCprocess(data) {
+    const l = [];
+     console.log(data)
+    data.content.forEach(d => {
+      const x = {
+        statusCode: d.statusCode,
+                deviceType:d.deviceType,
+        description: d.description,
+      };
+      l.push(x);
+    });
+    return l;
+  }
+  public EPprocess(data) {
+    const l = [];
+    data.content.forEach(d => {
+      const x = {
+        'deviceType': d.deviceType,
+        twinLabel:d.twinLabel,
+        toolTip: d.toolTip,
+      };
+      l.push(x);
+    });
+    return l;
+  }
+  public Viewprevious(data) {
+    const l = [];
+    
+    data.content.forEach(d => {
+      const x = {
+        'file name': d.filename,
+        'uploaded by': d.uploadedBy,
+        'date & time':d.uploadedOn,
+        ' ':d
+        
+      };
+      l.push(x);
+    });
+    return l;
+  }
   setUpHWComponents() {
     this.displayedColumns = this.HWColumns;
     this.componentFileUploadMessage = 'Upload Hardware Components list';
     this.fileUploadMessage = 'Hardware components are not selected please upload Hardware components files';
     this.fileUploadLink = '/screens/device-mgmt/hardware-component-list';
-    this.deviceTypeController
-      .getHardwareComponentsForDeviceTypeUsingGET(this.selectedDevice.deviceTypeId)
+    this.deviceControllerService
+      .getDeviceLogicalComponentByDeviceTypeUsingGET(this.selectedDevice.deviceType)
       .subscribe(d => {
         this.data = this.HWprocess(d);
       });
@@ -197,6 +313,32 @@ export class DeviceTypeScreenComponent implements OnInit {
       });
   }
 
+  setUpDevicestatusCodes() {
+   
+    this.displayedColumns = this.DSCColumns;
+    this.componentFileUploadMessage = 'Upload Device status code Commands list';
+    this.fileUploadMessage = 'Device status code commands are not selected please upload Device status commands';
+    this.fileUploadLink = '/screens/device-mgmt/device-status-codes';
+    this.deviceControllerService
+      .getDeviceStatusCodesByDeviceTypeUsingGET(this.selectedDevice.deviceType)
+      .subscribe(d => {
+        this.data = this.DSCprocess(d);
+        console.log(this.data, d,);
+      });
+  } 
+
+  setUpEPCommands() {
+    this.displayedColumns = this.EPColumns;
+    this.componentFileUploadMessage = 'Upload device configuration parameter help list';
+    this.fileUploadMessage = 'device configuration parameter help are not selected please upload device configuration parameter help';
+    this.fileUploadLink = '/screens/device-mgmt/editable-parameter';
+    this.deviceControllerService
+      .getAllToolTipByDeviceTypeUsingGET(this.selectedDevice.deviceType)
+      .subscribe(d => {
+        this.data = this.EPprocess(d);
+        console.log(this.data, d);
+      });
+  }
   setUpSoftwareComponents() {
     this.componentSelected = 'software-component';
     this.componentFileUploadMessage = 'Upload Software Components list';
@@ -227,7 +369,12 @@ export class DeviceTypeScreenComponent implements OnInit {
       this.setUpHWComponents();
     } else if (name === 'Writeback Commands') {
       this.setUpWBCommands();
-    } else {
+    } else if (name === 'Device status codes'){
+      this.setUpDevicestatusCodes();
+    }else if (name === 'Device configuration parameter help'){
+      this.setUpEPCommands()
+    }
+    else {
       this.setUpSoftwareComponents();
     }
   }
@@ -241,6 +388,18 @@ export class DeviceTypeScreenComponent implements OnInit {
       console.log('comp--',this.componentSelected);
       return 'my-component'
     }
+    else if(this.componentSelected === 'Hardware-component'){
+      console.log( 'comp--',this.componentSelected);
+      return 'my-Hwcomponent'
+    }
+    else if(this.componentSelected === 'Device-status-codes'){
+      console.log( 'comp--',this.componentSelected);
+      return 'my-DSCcomp'
+    }
+    else if(this.componentSelected === 'Device configuration parameter help'){
+      console.log( 'comp--',this.componentSelected);
+      return 'my-EPcomp'
+    }
   }
 
   getActive(){
@@ -252,10 +411,66 @@ export class DeviceTypeScreenComponent implements OnInit {
       console.log('comp--',this.componentSelected);
       return 'forWriteComp'
     }
+    else if(this.componentSelected === 'Hardware-component'){
+      console.log( 'comp--',this.componentSelected);
+      return 'forHwcomponent'
+    }
+    else if(this.componentSelected === 'Device-status-codes'){
+      console.log( 'comp--',this.componentSelected);
+      return 'for-DSCcomp'
+    }
+    else if (this.componentSelected === 'Device configuration parameter help'){
+      console.log( 'comp--',this.componentSelected);
+      return 'for-EPcomp'
+    }
   }
 
   // getInnerActive(){
   //   if(this.componentSelected === 'software-component'){
   //     if(this.displayedColumns === )
   // }
+  updateSearchModel($event: string) {
+      const text = $event.toLowerCase();
+      if (text) {
+        this.filteredContents = this.selectedDevice.filter(user => {
+          let isMatched = false;
+          Object.keys(this.selectedDevice[0]).forEach(fdk => {
+            if ((user[fdk] || '').toLowerCase().includes(text)) {
+              isMatched = true;
+            }
+          });
+          return isMatched;
+        });
+      } else {
+        this.filteredContents = null;
+      }
+    }
+    snakeToHypen = str => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
+    group
+      .toUpperCase()
+      .replace(' ', '-')
+  )
+   
+    downloadFile(event:any){
+      console.log(event);
+      if(event?.[' ']?.fileId){
+        this.selectionCustomer = JSON.parse(localStorage.getItem('selectionCustomer'))
+        this.deviceControllerService.downloadFileUsingGET(this.selectionCustomer?.customerId,event?.[' ']?.fileId,this.selectedFilesView,'DEVICE_TYPE').subscribe(data =>{
+         console.log(data);
+        },error =>{
+          if(error?.url){
+            const link = this.renderer.createElement('a');
+        link.setAttribute('target', '_blank');
+        link.setAttribute('href', error['error']['text']);
+        window.open(error['error']['text'], "_blank");
+        console.log('File download completed');
+          }
+        })
+      }
+      
+    }
+  
+    
+  
+
 }

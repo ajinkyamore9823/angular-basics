@@ -124,7 +124,6 @@ export class SharedTableComponent implements OnInit, OnChanges {
 
     this.contentOptions.isDisabled = this.isDisabled;
     this.contentOptionValue.emit({...this.contentOptions});
-
      }
 
   ngOnChanges() {
@@ -147,7 +146,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
     this.deviceTypeController.getDeviceTypesUsingGET(1, 1000).subscribe((resp: any) => {
       this.deviceTypeOptions = resp.content;
     });
-   
+    this.showC = false;
   }
 
   createPackage() {

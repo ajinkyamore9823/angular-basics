@@ -1,18 +1,79 @@
 <listing-content-area [listOptions]="listOptions" pageTitle="Device Type Management" id="setPgeWdt"
   breadcrumb="Device Type Management > Device Type Details">
-  <tabs-content-area [mainContentOptions]="mainContentOptions" id="btnRgtMrgn">
 
-    <div class="py-3">
-      <div style="border-radius: 8px; background-color: rgba(41,61,74,0.46); box-shadow: 0 1px 4px 0 rgba(0,0,0,0.2);">
-        <div class="p-3 px-4" style="border-bottom: 0.5px solid #7B7B7B;">
-          <h2 class="mb-0"
-            style="color: #FFFFFF; font-family: 'Futura Bold'; font-size: 20px; letter-spacing: 0; line-height: 27px;">
-            {{selectedDevice?.deviceTypeName}}</h2>
-        </div>
-        <div class="p-4">
-          <app-scrollabel-tabs [showBtn]="false" [scrollable]='false' [tabs]="tabs"
-            (emitSelectedTab)="selectedTab($event)" [events]="eventsSubject.asObservable()"></app-scrollabel-tabs>
-          <div *ngIf="data.length == 0;else onData">
+  <tabs [tabs]='mainContentOptions.tabs' (afterTabSelected)="afterTabSelected($event)"></tabs>
+  <tabs-content-area [mainContentOptions]="mainContentOptions"  id="btnRgtMrgn">
+    
+
+
+    <div class="row" style=" border-radius: 8px;height: 64px;margin-left: 0.5px; width: 858.29px; background-color: rgba(41,61,74,0.46); box-shadow: 0 1px 4px 0 rgba(0,0,0,0.2);">
+      <div class="col-md-4" style="border-right: 1px solid #4E5458;height: 64px;">
+      <p class="m-0 pt-1"><label for="inputPassword5" style="padding-left:20px;white-space: nowrap;" class="form-label upper-card-labels">Device Type Name</label></p>
+      <p class="upper-card-text2" style="padding-left:20px">{{selectedDevice?.deviceTypeName}}</p>
+      </div>
+      <div class="col-md-4" style="border-right: 1px solid #4E5458; height: 64px;">
+      <p class="m-0 pt-1"><label for="inputPassword5" class="form-label upper-card-labels">Device Type</label></p>
+      <p class="upper-card-text2">{{selectedDevice?.deviceType}}</p>
+      </div>
+      <div class="col-xs-12 col-md-4">
+      <p class="m-0 pt-1"><label for="inputPassword5" class="form-label upper-card-labels">Assigned Devices</label></p>
+      <p class="upper-card-text2">{{selectedDevice?.deviceTypeName}}</p>
+      
+      <h3 class="col-md-2" style="height:32px ;position: relative;  bottom: 36px;left: 150px; font-size: 16px;
+      color: #C1D82F;white-space: nowrap; " mat-stroked-button color="primary"
+      (click)="snav.toggle()">View Devices</h3>
+    </div>
+
+
+     <div class="col-md-12">
+       <mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="true ? 56 : 0">
+         <mat-sidenav #snav [mode]="'over'" [fixedInViewport]="true" [fixedTopGap]="0" [fixedBottomGap]="0" position="end"
+           class="row">
+           <mat-nav-list>
+             <div id="test1">
+               <div class="devices-count" > 
+                 <span class="toolbar-filler" style="flex: 1 1 auto;"> 100 Devices Found</span>
+                 <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
+                   [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 6px;">
+                   <mat-icon  aria-label="Menu" class="material-icons">close</mat-icon>
+                 </button>
+               </div>
+               <mat-divider></mat-divider>
+             </div>
+
+             
+
+             </mat-nav-list>
+           </mat-sidenav>
+           
+       </mat-sidenav-container>
+     </div>
+   
+      </div>
+        <div class="py-3">
+            <div style="border-radius: 8px; background-color: rgba(41,61,74,0.46); box-shadow: 0 1px 4px 0 rgba(0,0,0,0.2);">
+              <div class="p-4">
+                <div id="testTabStyle" style="display: flex;padding: 3%;justify-content: center;">
+                 <app-scrollabel-tabs [tabs]="tabs" (emitSelectedTab)="selectedTab($event)" [events]="eventsSubject.asObservable()"></app-scrollabel-tabs>
+                </div> 
+            <div class="container">
+              <!-- <div class="search"> -->
+                 <!-- Search Bar -->
+                 <div class="search-wrapper" style="margin-right: 1em;">
+                  <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel"
+                    (ngModelChange)="updateSearchModel($event)">
+                  <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+                </div>
+              <!-- </div> -->
+              <div  *ngIf="isLatestView==true; else ispreviousView" class="">
+                <button class="button" type="button" btnvalue="true" (click)="IslatestView(componentSelected)" >VIEW LATEST FILES</button>
+              </div>
+              <ng-template #ispreviousView>
+                <button class="button" style="width:210.75px !important ;"  (click)="IspreviousView()">VIEW PREVIOUS FILES</button>
+              </ng-template>
+              <div class="upload"><button class="button" (click)="onUploadClicked()">+ UPLOAD NEW FILE</button></div>
+            </div>
+              <div *ngIf="data.length == 0;else onData">
             <div class="my-4">
               <p class="pt-3 toggleText">
                 {{ fileUploadMessage }}
@@ -32,9 +93,19 @@
           </div>
 
           <ng-template #onData>
-            <div class="my-5">
+            <!-- <div class="my-5">
               <app-nested-collapsible-table id='forTableStyle'  [ngClass]="getActiveComp()" [dataSource]="data" [forSoftware]='false'></app-nested-collapsible-table>
-            </div>           
+              <!-- <app-nested-collapsible-table id='forTableStyle'  [ngClass]="getActiveComp()" [dataSource]="data"
+               [forSoftware]='false' (click)="downloadFile($event)" ></app-nested-collapsible-table> -->
+
+            <!-- </div>    --> 
+            <div class="my-5">
+              <app-nested-collapsible-table id='forTableStyle'  [ngClass]="getActiveComp()" [dataSource]="data" 
+              (download)="downloadFile($event)" [isdownload]="isdownload" [forSoftware]='false'></app-nested-collapsible-table>
+              <!-- <app-nested-collapsible-table id='forTableStyle'  [ngClass]="getActiveComp()" [dataSource]="data"
+               [forSoftware]='false' (click)="downloadFile($event)" ></app-nested-collapsible-table> -->
+
+            </div>         
           </ng-template>
         </div>
       </div>

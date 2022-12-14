@@ -22,6 +22,7 @@ export class ScrollabelTabsComponent implements OnInit,OnDestroy {
   private eventsSubscription: Subscription;
   @Output() tabValue: EventEmitter<any> = new EventEmitter();
   @Output() tabsftCampValue: EventEmitter<any> = new EventEmitter();
+  @Output() tabSaveValue: EventEmitter<any> = new EventEmitter();
   @Input() events: Observable<number>;
   @Input() contentOptions : any = {}; 
   constructor() { } 
@@ -40,6 +41,7 @@ export class ScrollabelTabsComponent implements OnInit,OnDestroy {
     this.abc = `translateX(0px)`;
     this.changeTab();
     this.changeSftCampBtn();
+    this.changeSaveTab();
   }
 
   selectTab(index) {
@@ -82,6 +84,21 @@ export class ScrollabelTabsComponent implements OnInit,OnDestroy {
     }
   }
   
+  changeSaveTab(){
+    console.log('tabs from scroll',this.selectedIndex);
+    if(this.selectedIndex == 0){
+      this.contentOptions.createBtn = 'Next'
+      this.contentOptions.isDisabled = false;
+      this.tabSaveValue.emit({createBtn : this.contentOptions.createBtn, isDisabled: this.contentOptions.isDisabled});
+     
+    }
+    else if(this.selectedIndex == 1){
+      this.contentOptions.createBtn = 'Save'
+      this.contentOptions.isDisabled = true;
+      this.tabSaveValue.emit({createBtn : this.contentOptions.createBtn, isDisabled: this.contentOptions.isDisabled});
+      
+    }
+  }
   changeSftCampBtn(){
     console.log('tabs from scroll',this.selectedIndex);
     if(this.selectedIndex == 0){

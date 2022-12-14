@@ -565,7 +565,6 @@
                               margin-left: 4px;
                               word-spacing: -0.5px;
                               font: 300 16px / 20px Roboto, sans-serif;opacity: 0.5;
-                              color: #7b7b7b;
                             ">
                             out of {{ devicesForFilter.length }}
                           </span>
@@ -600,13 +599,13 @@
                                             <button style="box-shadow: none;height: 10px !important;" [ngClass]="showView != 'map' ?'btn-disabled':'btn-primary'"
                                           [disabled]="showView != 'map'" mat-button (click)="onGoClicked()">Filter</button>
                                           </div>
-                                          <app-dropdown *ngIf="showView != 'map' && showView != 'list'" style="display: block; float: left; margin-left: 100px;  padding-top: 29px; padding-bottom: 24px;font-size: 16px;"  [options]="sortOptions" [key]="'key'"
-                                          (afterSelected)="afterSelectingSortParams($event)" [value]="'Sort by'" class="filterSelect col-md-4">Sort by
-                                        </app-dropdown>
-                                        <app-select-search *ngIf="showView !== 'list' && showView != 'map'" [dropdownName]="'Data View'" style="display: block; float: left; margin-left: 10px; padding-top: 29px; padding-bottom: 24px; font-size: 16px;" [options]="selectCols" [key]="'name'" [isSelectAll]="false" [valueKey]="'value'"
-                                          (afterSelected)="afterColSelect($event)" [selectedLabel]="'Data View'" [isSearch]="true" [isCheckbox]="true"
-                                          class="filterSelect2 col-md-4" [maxSelection]="2" [showSelectAll]="false"
-                                          [searchPlaceholder]="'Select max 2 properties'">Data View</app-select-search>
+                        <app-dropdown style="display: block; float: left; margin-left: 60px; padding-top: 29px; padding-bottom: 24px; font-size: 16px;" [options]="sortOptions" [key]="'key'" (afterSelected)="afterSelectingSortParams($event)"
+                          [value]="'Sort by'" class="filterSelect col-md-4">Sort by
+                        </app-dropdown>
+                        <app-select-search *ngIf="showView !== 'list'" [dropdownName]="'Data View'" style="display: block; float: left; margin-left: 2px; padding-top: 29px; padding-bottom: 24px; font-size: 16px;" [options]="selectCols" [key]="'name'" [isSelectAll]="false" [valueKey]="'value'"
+                          (afterSelected)="afterColSelect($event)" [selectedLabel]="'Data View'" [isSearch]="true" [isCheckbox]="true"
+                          class="filterSelect2 col-md-6" [maxSelection]="2" [showSelectAll]="false"
+                          [searchPlaceholder]="'Select max 2 properties'">Data View</app-select-search>
                       </div>
                     </div>
                     <div class="col-md-12">
@@ -674,7 +673,7 @@
                           </mat-nav-list>
                         </mat-sidenav>
 
-                        <mat-sidenav-content style="width: 100%"  [ngStyle]="{'margin-top':colViewStyle()}">
+                        <mat-sidenav-content style="width: 100%">
                           <div *ngIf="showView == 'grid'" class="row">
                             <div *ngFor="
                                 let one of filteredDevices ||

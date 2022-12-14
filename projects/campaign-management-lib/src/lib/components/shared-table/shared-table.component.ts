@@ -156,7 +156,6 @@ export class SharedTableComponent implements OnInit, OnChanges {
     }
     this.contentOptions.isDisabled = this.isDisabled;
     this.contentOptionValue.emit({...this.contentOptions});
-
      }
 
      checkTabAfterValue(createDBtn){   
@@ -170,6 +169,5 @@ export class SharedTableComponent implements OnInit, OnChanges {
       this.child.selectTab(1);   
       this.forBtnValue.changeTab();
     }
-
 
 }

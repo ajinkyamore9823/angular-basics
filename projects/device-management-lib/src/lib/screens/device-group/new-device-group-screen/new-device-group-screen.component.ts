@@ -401,7 +401,7 @@ saveData = {
   }
   saveDevice() {    
     if(this.activeTab === 'Device Details'){
-      this.saveData.deviceDescription = this.getformControls().deviceGroupDescription.value;
+    this.saveData.deviceDescription = this.getformControls().deviceGroupDescription.value;
     this.saveData.deviceGroupName = this.getformControls().deviceTypeName.value;
     if (!this.validate()) {
       console.log(this.newDeviceForm.hasError);
@@ -1561,12 +1561,6 @@ saveData = {
   conStateChange(type: string, data: any) {
     // this.selectedConnectionStatus = data.value;
     this.changeRadioButton(data.value, type);
-  }
-
-  colViewStyle(){
-    if(this.showView == 'list'){
-      return '-35px'
-    }
   }
 
 }

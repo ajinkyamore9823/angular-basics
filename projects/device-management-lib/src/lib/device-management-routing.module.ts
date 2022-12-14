@@ -12,6 +12,8 @@ import { ViewDeviceMonitorScreenComponent } from './screens/device-monitoring/vi
 import { DeviceMessageComponent } from './screens/device-monitoring/device-message/device-message.component';
 import { DeviceGroupListComponent } from './screens/device-monitoring/device-group-list/device-group-list.component';
 import { EditDeviceTypeScreenComponent } from './screens/device-type/edit-device-type-screen/edit-device-type-screen.component';
+import { DeviceStatusCodesComponent } from './screens/device-type/device-status-codes/device-status-codes.component';
+import { EditableParameterComponent } from './screens/device-type/editable-parameter/editable-parameter.component';
 
 
 const routes = [
@@ -23,6 +25,8 @@ const routes = [
   { path: 'software-component-list', component: SoftwareComponentListComponent },
   { path: 'hardware-component-list', component: HardwareComponentListComponent },
   { path: 'writeback-commands-list', component: WritebackCommandListComponent },
+  { path: 'device-status-codes', component: DeviceStatusCodesComponent},
+  { path: 'editable-parameter', component: EditableParameterComponent},
   { path: 'view-device-monitoring', component: ViewDeviceMonitorScreenComponent },
   { path: 'device-message', component: DeviceMessageComponent},
   { path: 'device-groups-list', component: DeviceGroupListComponent},

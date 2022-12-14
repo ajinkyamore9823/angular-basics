@@ -36,7 +36,7 @@
       <div style="padding:2em;border-left: solid 1px #505152; flex: 3;">
         <span class="f-18-FB card-heading"><b>Customer Accounts</b></span>
         <div style="margin-top: 6%;">
-          <lib-dashbord-dropdwon id="userN" (afterSelected)="afterSelectingCustomerAccounts($event)">
+          <lib-dashbord-dropdwon (afterSelected)="afterSelectingCustomerAccounts($event)">
           </lib-dashbord-dropdwon>
         </div>
 
@@ -60,8 +60,8 @@
               <div
                 style="color: #BBBDC0; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                 Device Type</div>
-              <app-dropdown id="dvceType" [options]="deviceTypeOptions" [key]="'deviceType'" [label]="activeDeviceType.deviceTypeName + ' - ' + activeDeviceType.deviceType"
-                (afterSelected)="afterSelectingDeviceType($event)" [(showMenu)]="showMenu" [(showTitle)]="showTitle"
+              <app-dropdown style="width: 180px;" [options]="deviceTypeOptions" [key]="'deviceType'" [label]="activeDeviceType.deviceTypeName + ' - ' + activeDeviceType.deviceType"
+                (afterSelected)="afterSelectingDeviceType($event)" [(showMenu)]="showMenu"
                 [value]="activeDeviceType.deviceType"></app-dropdown>
             </div>
           </div>

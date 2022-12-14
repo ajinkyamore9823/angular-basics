@@ -1,6 +1,7 @@
 <mat-card style="padding: 0px;border-radius: 8px;" [ngStyle]="{'border-left':getStyle()}" [ngClass]="[
     getConenctionColor()
     ]" class="device-card-class">
+
     <div style="padding: 10px; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"
         title="{{one.serialNo || 'NA'}}">
         <mat-checkbox *ngIf="allowSelection||allowSelection === undefined" style="display: block;"
