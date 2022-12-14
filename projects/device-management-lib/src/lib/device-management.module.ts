@@ -56,6 +56,8 @@ import {MatToolbarModule} from '@angular/material/toolbar';
 import { DeviceActiveFaultsHistComponent } from './screens/device-monitoring/tables/device-active-faults-hist/device-active-faults-hist.component';
 import { DeviceHierarchyComponent } from './screens/device-monitoring/device-hierarchy/device-hierarchy.component';
 import { DeviceMonEventHistComponent } from './screens/device-monitoring/tables/device-mon-event-hist/device-mon-event-hist.component';
+import { DeviceStatusCodesComponent } from './screens/device-type/device-status-codes/device-status-codes.component';
+import { EditableParameterComponent } from './screens/device-type/editable-parameter/editable-parameter.component';
 
 import { MatTreeModule } from '@angular/material/tree';
 import { AddNodeComponent, NewNodeDialog } from './components/shared-json-editor/add-node/add-node.component';
@@ -97,6 +99,8 @@ import { AddPopupComponent } from './components/shared-json-editor/add-popup/add
     EditDeviceTypeScreenComponent,
     DeviceActiveFaultsHistComponent,
     DeviceHierarchyComponent,
+    DeviceStatusCodesComponent,
+    EditableParameterComponent
     AddNodeComponent,
     NewNodeDialog,
     AddNodeDialog,

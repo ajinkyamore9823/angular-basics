@@ -47,10 +47,6 @@
   padding-left: 0px !important;
 }
 
-::ng-deep .datatable-body-cell:last-child {
- width: 50px !important;
-}
-
 ::ng-deep input[type=checkbox]:checked {
   border-color: #FFAD09 !important;
 background-color:#FFAD09 !important;
@@ -130,10 +126,4 @@ border-color: #7B7B7B;
   z-index: 10000000 !important;
   width: 150px;
   height: auto;
-}
-::ng-deep #forColView .menu-container {
-  height: 35px !important;
-  width: 35%;
-  float: right;
-  min-width: 160px;
 }

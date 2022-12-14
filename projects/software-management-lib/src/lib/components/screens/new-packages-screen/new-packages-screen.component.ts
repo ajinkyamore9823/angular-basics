@@ -91,8 +91,7 @@ export class NewPackagesScreenComponent implements OnInit {
 
   isUploading = false;
   fileName;
-
-
+  
   afterTabSelected() { }
 
   onEditClicked() { }
@@ -106,7 +105,7 @@ export class NewPackagesScreenComponent implements OnInit {
     console.log('datasource', this.dataSource);
     this.data = [];
     this.intercom.setSelectedModule('software-mgmt');
-
+    this.child.showC = false;
   }
   goBack() {
     this.router.navigateByUrl('/screens/software-management/packages');

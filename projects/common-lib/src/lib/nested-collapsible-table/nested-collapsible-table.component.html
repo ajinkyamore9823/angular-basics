@@ -6,13 +6,10 @@
       <mat-header-cell *matHeaderCellDef style="color: #FFFFFF;font-family: 'Futura Medium';font-size: 12px;
                letter-spacing: 0.42px;line-height: 15px;border-right: 1px solid rgba(0,154,255,0.15); justify-content: center;">
         {{ column }}
-        <mat-icon>more_vert</mat-icon>
       </mat-header-cell>
-      
       <mat-cell *matCellDef="let element" style="font-size: 16px; color: #DADDE0; font-family: 'Roboto';padding: 10px;">
         <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis">{{element[column]}}</div>
       </mat-cell>
-     
     </div>
     <ng-template #showE>
       <mat-header-cell *matHeaderCellDef style="flex:0.5"></mat-header-cell>
@@ -65,14 +62,14 @@
     multiTemplateDataRows>
     <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
       <div *ngIf="column != '#';else showE">
-        
         <mat-header-cell *matHeaderCellDef
           class="mat-header-cell-wrapper" style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); font-family: Futura Medium; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;">
-          {{ column | uppercase }}         
+          {{ column | uppercase }}
         </mat-header-cell>
-             <mat-cell *matCellDef="let element" title="{{ element[column] }}" 
+        <mat-cell *matCellDef="let element" title="{{ element[column] }}" 
           style="cursor: pointer; padding-left: 1em !important; {{fontStyleBold}}">
-          <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;padding-left: 12px;">{{ element[column]}} </div>
+          <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;padding-left: 12px;" *ngIf="column !== ' '">{{ element[column]}} </div>
+          <mat-icon *ngIf="isdownload == true && column === ' '"  cursor="pointer" (click)="callParent(element)">download</mat-icon>
         </mat-cell>
       </div>
       <ng-template #showE>

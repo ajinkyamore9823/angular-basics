@@ -1,5 +1,7 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChildren } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, Renderer2, SimpleChanges, ViewChildren } from '@angular/core';
+import { DeviceControllerService } from 'api-lib';
+
 
 @Component({
   selector: 'app-nested-collapsible-table',
@@ -23,9 +25,15 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange
 export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
   @ViewChildren('innerTables') innerTables: any;
   @Input() dataSource: any;
+  @Input() isdownload: any;
   @Input() forSoftware = true;
   @Input() openedElement: any = false;
   @Output() rowClicked = new EventEmitter<any>();
+  @Output() download = new EventEmitter<string>();
+
+  callParent(data:any): void {
+    this.download.next(data);
+  }
   // @Output() innerDisplayColumns = new EventEmitter<any>();
 
   fontStyleBold = 'font-weight: normal';
@@ -33,6 +41,9 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
   public displayedColumns = ['Software components file name', 'Version No.', 'Collection Name', 'Device Type', '#'];
   public innerDisplayedColumns = ['Component File Name', 'Version No.', 'Activation Time'];
   public expandedElement: any;
+  selectionCustomer;
+  
+  
 
   toggleRow(element: any, index: number) {
     if (this.forSoftware) {
@@ -54,10 +65,13 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
       }}
   }
 
-  constructor() { }
+  constructor(
+    private deviceControllerService:DeviceControllerService,
+    private renderer:Renderer2
+  ) { }
 
   ngOnInit(): void {
-    console.log('dataSource from --',this.dataSource);
+    console.log(this.isdownload)
     if (this.forSoftware) {
       this.dataSource = this.processSW(this.dataSource);
     } else {
@@ -131,9 +145,34 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
     } else {
       this.displayedColumns = labels;
     }
-    console.log(this.displayedColumns);
-    
     return data;
   }
 
+  snakeToHypen = str => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
+    group
+      .toUpperCase()
+      .replace(' ', '-')
+  )
+  // downloadFile(event:any){
+  //   console.log(event);
+  //   if(event?.fileId){
+  //     this.deviceControllerService.downloadFileUsingGET(this.selectionCustomer.customerId,event?.fileId,this.snakeToHypen(localStorage.getItem('upload title')),'DEVICE_TYPE').subscribe(data =>{
+  //     //  console.log(data);
+      
+  //     },error =>{
+  //       if(error?.url){
+  //         const link = this.renderer.createElement('a');
+  //     link.setAttribute('target', '_blank');
+  //     link.setAttribute('href', error['error']['text']);
+  //     window.open(error['error']['text'], "_blank");
+  //     console.log('File download completed');
+  //       }
+  //     })
+      
+  //   }
+    
+  // }
+  
+
+ 
 }
