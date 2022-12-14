@@ -2,6 +2,7 @@ import { Component, EventEmitter, OnInit, Output, Renderer2, ViewChild } from '@
 import { Router } from '@angular/router';
 import { CustomerDetailsDTO, CustomerDTO, CustomerInfoDTO, CustomerSummaryDTO, UserResourceService, DeviceControllerService, ReferenceDataFilesControllerService } from 'api-lib';
 import { COMPONENT_STATE, IntercomService, PaginationComponent } from 'common-lib';
+import { isString } from 'util';
 import { Utility } from '../../utility';
 import { CustomerDetailsHierarchyScreenComponent } from '../customer-details-hierarchy-screen/customer-details-hierarchy-screen.component';
 
@@ -852,7 +853,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   getAgencyData(sort?: String) {
     if (this.selectionCustomer?.customerId) {
       let sortOption;
-      if (sort !== undefined) {
+      if (sort !== undefined && isString(sort)) {
         sortOption = []
         sortOption.push(sort);
       }
@@ -870,7 +871,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   getOperatorData(sort?: String) {
     if (this.selectionCustomer?.customerId) {
       let sortOption;
-      if (sort !== undefined) {
+      if (sort !== undefined && isString(sort)) {
         sortOption = []
         sortOption.push(sort);
       }
@@ -887,7 +888,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   getFacilityData(sort?: String) {
     if (this.selectionCustomer?.customerId) {
       let sortOption
-      if (sort !== undefined) {
+      if (sort !== undefined && isString(sort)) {
         sortOption = []
         sortOption.push(sort);
       }
@@ -904,7 +905,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   getStationData(sort?: String) {
     if (this.selectionCustomer?.customerId) {
       let sortOption
-      if (sort !== undefined) {
+      if (sort !== undefined && isString(sort)) {
         sortOption = []
         sortOption.push(sort);
       }
@@ -921,7 +922,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   getSubstationData(sort?: String) {
     if (this.selectionCustomer?.customerId) {
       let sortOption
-      if (sort !== undefined) {
+      if (sort !== undefined && isString(sort)) {
         sortOption = []
         sortOption.push(sort);
       }
@@ -938,7 +939,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   getGateArrayyData(sort?: String) {
     if (this.selectionCustomer?.customerId) {
       let sortOption
-      if (sort !== undefined) {
+      if (sort !== undefined && isString(sort)) {
         sortOption = []
         sortOption.push(sort);
       }
@@ -955,7 +956,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   getVehicleData(sort?: String) {
     if (this.selectionCustomer?.customerId) {
       let sortOption
-      if (sort !== undefined) {
+      if (sort !== undefined && isString(sort)) {
         sortOption = []
         sortOption.push(sort);
       }
@@ -972,7 +973,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   getVehiclePositonData(sort?: String) {
     if (this.selectionCustomer?.customerId) {
       let sortOption
-      if (sort !== undefined) {
+      if (sort !== undefined && isString(sort)) {
         sortOption = []
         sortOption.push(sort);
       }
@@ -989,7 +990,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   getStationDevicePositionData(sort?: String) {
     if (this.selectionCustomer?.customerId) {
       let sortOption
-      if (sort !== undefined) {
+      if (sort !== undefined && isString(sort)) {
         sortOption = []
         sortOption.push(sort);
       }
@@ -1070,15 +1071,15 @@ export class CustomerDetailsScreenComponent implements OnInit {
   }
 
   RefDataVieCols = {
-    'Agency': ['agencyName', 'geographicalArea', 'customerId'],
+    'Agency': ['agencyName', 'geographicalArea', 'customerId', 'agencyId'],
     'Operator': ['operatorName', 'geographicalArea', 'customerId', 'operatorTypeStatus', 'operatorId'],
-    'Facility': ['facilityName', 'geographicalArea', 'operatorId', 'latitude', 'latitude'],
-    'Station': ['stationName', 'geographicalArea', 'operatorId', 'latitude', 'latitude'],
+    'Facility': ['facilityName', 'geographicalArea', 'operatorId', 'latitude', 'latitude', 'facilityId'],
+    'Station': ['stationName', 'geographicalArea', 'operatorId', 'latitude', 'latitude', 'stationId'],
     'Sub Station': ['subStationName', 'stationId', 'subStationId'],
-    'Gate Array': ['arrayName', 'stationId', 'subStationId'],
+    'Gate Array': ['arrayName', 'stationId', 'subStationId', 'arrayId'],
     'Vehicle': ['vehicleId', 'facilityId', 'operatorId'],
-    'Position': ['logicalDeviceId', 'vehicleId', 'position', 'operatorId', 'devcieType'],
-    'Station Device Position': ['logicalDeviceId', 'deviceType', 'hostDevice', 'stationId', 'subStationId','arrayId','positionName','hostDeviceId','arrayPosition'],
+    'Position': ['position', 'vehicleId', 'operatorId','logicalDeviceId','devcieType'],
+    'Station Device Position': ['positionName','logicalDeviceId', 'deviceType', 'hostDevice', 'stationId', 'subStationId','arrayId','hostDeviceId','arrayPosition'],
   }
 
 
