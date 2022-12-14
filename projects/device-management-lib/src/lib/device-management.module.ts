@@ -100,7 +100,7 @@ import { AddPopupComponent } from './components/shared-json-editor/add-popup/add
     DeviceActiveFaultsHistComponent,
     DeviceHierarchyComponent,
     DeviceStatusCodesComponent,
-    EditableParameterComponent
+    EditableParameterComponent,
     AddNodeComponent,
     NewNodeDialog,
     AddNodeDialog,
