@@ -18,6 +18,11 @@ export class CustomerDetailsScreenComponent implements OnInit {
   PER_PAGE = 5;
   currentSortKey: string;
   currentSortOrder: string;
+  searchFile: string;
+  totalFiles: number;
+  filteredFileData: any = [];
+  filteredRefData: any[];
+  searchModel = "";
 
   constructor(private profileService: UserResourceService, private intercom: IntercomService, private router: Router, private deviceControllerService: DeviceControllerService,
     private referenceDataFilesControllerService: ReferenceDataFilesControllerService, private renderer: Renderer2) {
@@ -619,7 +624,6 @@ export class CustomerDetailsScreenComponent implements OnInit {
   }
   ]
 
-  searchModel: string;
   activeSlide: string = 'Agency';
   selectedCustomerView: any;
 
@@ -861,6 +865,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         if (data?.content) {
           this.agencyData = data?.content
           this.PAGES = data?.totalPages
+          this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
           //this.agencyData = [...data.content];
           this.updateRefDataView('Agency')
         }
@@ -1010,12 +1015,14 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.cardKeys = [...this.RefDataVieCols[key]];
         this.selectableCols = [...this.selectColsForAgency];
         this.refDataSet = this.agencyData;
+        this.filteredRefData = [...this.refDataSet]
         localStorage.setItem('upload title', key);
         break;
       case 'Operator':
         this.cardKeys = [...this.RefDataVieCols[key]];
         this.selectableCols = [...this.selectColsForOperator];
         this.refDataSet = this.operatorData;
+        this.filteredRefData = [...this.refDataSet]
         localStorage.setItem('upload title', key);
         break;
       case 'Facility':
@@ -1023,6 +1030,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.selectableCols = [...this.selectColsForFacility];
         this.refDataSet = this.facilityData;
         this.cardKeys = [...this.RefDataVieCols[key]];
+        this.filteredRefData = [...this.refDataSet]
         localStorage.setItem('upload title', key);
         break;
       case 'Station':
@@ -1030,6 +1038,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.selectableCols = [...this.selectColsForStation];
         this.refDataSet = this.stationData;
         this.cardKeys = [...this.RefDataVieCols[key]];
+        this.filteredRefData = [...this.refDataSet]
         localStorage.setItem('upload title', key);
         break;
       case 'Sub Station':
@@ -1037,6 +1046,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.selectableCols = [...this.selectColsForStation];
         this.refDataSet = this.subStationData;
         this.cardKeys = [...this.RefDataVieCols[key]];
+        this.filteredRefData = [...this.refDataSet]
         localStorage.setItem('upload title', key);
         break;
       case 'Vehicle':
@@ -1044,6 +1054,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.selectableCols = [...this.selectColsForListOfVehicles];
         this.refDataSet = this.vehicleData;
         this.cardKeys = [...this.RefDataVieCols[key]];
+        this.filteredRefData = [...this.refDataSet]
         localStorage.setItem('upload title', key);
         break;
       case 'Poition':
@@ -1051,6 +1062,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.selectableCols = [...this.selectColsForPosition];
         this.refDataSet = this.positionData;
         this.cardKeys = [...this.RefDataVieCols[key]];
+        this.filteredRefData = [...this.refDataSet]
         localStorage.setItem('upload title', key);
         break;
       case 'Gate Array':
@@ -1058,6 +1070,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.selectableCols = [...this.selectColsForGateArrays];
         this.refDataSet = this.arrayData;
         this.cardKeys = [...this.RefDataVieCols[key]];
+        this.filteredRefData = [...this.refDataSet]
         localStorage.setItem('upload title', key);
         break;
       case 'Station Device Position':
@@ -1065,6 +1078,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.selectableCols = [...this.selectColsForStationDevicePosition];
         this.refDataSet = this.arrayData;
         this.cardKeys = [...this.RefDataVieCols[key]];
+        this.filteredRefData = [...this.refDataSet]
         localStorage.setItem('upload title', key);
         break;
     }
@@ -1539,7 +1553,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   updateCustomerContent(customer) {
     this.profileService.getSummaryByIdUsingGET(customer.customerId).subscribe((customerSummary) => {
       localStorage.setItem('activeCustomer', customer.customerId)
-      this.selectionCustomer = customerSummary;
+      this.selectionCustomer = {...customer,...customerSummary};
       if (!this.selectionCustomer.imageUrl) {
         this.selectionCustomer.imageUrl = Utility.getCustomerProfileLetters(this.selectionCustomer.name);
       }
@@ -1670,17 +1684,19 @@ export class CustomerDetailsScreenComponent implements OnInit {
   }
 
   onViewExistingFiles() {
-    if (this.showView != 'files') {
-      this.showView = 'files'
-    } else {
-      this.showView = 'grid'
-      return;
-    }
+    // if (this.showView != 'files') {
+    //   this.showView = 'files'
+    // } else {
+    //   this.showView = 'grid'
+    //   return;
+    // }
     this.selectCols = [...this.selectColsForFile]
     this.cardKeys = ["filename", "uploadedBy", "uploadedOn", 'downnload']
-
+    this.totalFiles = 0;
     this.referenceDataFilesControllerService.getAllFileDetailsUsingGET(this.selectionCustomer.customerId, this.snakeToHypen(localStorage.getItem('upload title'))).subscribe(data => {
       this.fileData = data?.content
+      this.filteredFileData = [...this.fileData]
+      this.totalFiles = data?.totalElements
     })
   }
 
@@ -1688,8 +1704,13 @@ export class CustomerDetailsScreenComponent implements OnInit {
     console.log(event);
     if (event?.fileId) {
       this.deviceControllerService.downloadFileUsingGET(this.selectionCustomer.customerId, event?.fileId, this.snakeToHypen(localStorage.getItem('upload title')), 'DEVICE_HIERARCHY').subscribe(data => {
-        console.log(data);
-      }, error => {
+        const link = this.renderer.createElement('a');
+          link.setAttribute('target', '_blank');
+          link.setAttribute('href', data['downloadUrl']);
+          window.open(data['downloadUrl'], "_blank");
+          console.log('File download completed');
+        }
+      , error => {
         if (error?.url) {
           const link = this.renderer.createElement('a');
           link.setAttribute('target', '_blank');
@@ -1705,10 +1726,28 @@ export class CustomerDetailsScreenComponent implements OnInit {
   afterPageSelected(page) {
     console.log(page);
     this.CURR_PAGE = page;
+    localStorage.setItem('currentPage',this.CURR_PAGE)
     let sortOrder = this.currentSortKey + this.currentSortOrder
     this.getRefDataForKey(this.activeSlide, sortOrder)
   }
 
+  updateSelectedSearchModel(data:any){
+    if(data == ""){
+      this.filteredFileData = [...this.fileData]
+    }else{
+      this.filteredFileData = this.fileData.filter( file => file?.filename.indexOf(data)>=0);
+    }
+    
+  }
 
+  updateSelectedSearchModelForData(data:any){
+    this.searchModel = data;
+    if(data == ""){
+      this.afterPageSelected(this.CURR_PAGE);
+    }else{
+      this.filteredRefData = this.refDataSet.filter( file => file?.[this.RefDataVieCols[this.activeSlide][0]].indexOf(data)>=0);
+    }
+    
+  }
 
 }

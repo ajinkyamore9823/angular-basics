@@ -13,7 +13,7 @@
         <span style="white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;">{{row[col]}}</span>
-        <mat-icon *ngIf="col == 'downnload'" (click)="sendRowDetails(row)" style="color:#6A7987;" class="white-icon">info_outlined</mat-icon>
+        <mat-icon *ngIf="col == 'downnload'" (click)="sendRowDetails(row)" style="color:white; cursor: pointer;" class="white-icon">download</mat-icon>
       </ng-template>
     </ngx-datatable-column>
   </ngx-datatable>
