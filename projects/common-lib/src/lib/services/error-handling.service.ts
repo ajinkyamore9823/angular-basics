@@ -71,7 +71,7 @@ export class ErrorHandlingService {
     const alphaSpaceDotDashAmpersandUnderscore = '/^([-. &_a-zA-Z0-9])+$/';
     const alphaNumericUnderscore = '/^(?=[a-zA-Z0-9])([_a-zA-Z0-9]+[a-zA-Z0-9])?$/';
     const alphabetsSpaceOnly = '/^(?=[a-zA-Z])([ a-zA-Z]+[a-zA-Z])?$/';
-    const alphabetsSpaceHypenOnly = '/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/';
+    const alphabetsSpaceHypenOnly = '/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/ ';
     const emailPattern = /^(?:(?:[\w`~!#$%^&*\-=+;:{}'|,?\/]+(?:(?:\.(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)*"|[\w`~!#$%^&*\-=+;:{}'|,?\/]+))*\.[\w`~!#$%^&*\-=+;:{}'|,?\/]+)?)|(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)+"))@(?:[a-zA-Z\d\-]+(?:\.\w[a-zA-Z\d\-]+)*|\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\])$/gm
     const returnValue = {
       hasError: false,
