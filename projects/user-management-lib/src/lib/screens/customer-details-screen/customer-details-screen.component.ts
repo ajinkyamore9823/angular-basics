@@ -23,6 +23,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   filteredFileData: any = [];
   filteredRefData: any[];
   searchModel = "";
+  totalItems = 0
 
   constructor(private profileService: UserResourceService, private intercom: IntercomService, private router: Router, private deviceControllerService: DeviceControllerService,
     private referenceDataFilesControllerService: ReferenceDataFilesControllerService, private renderer: Renderer2) {
@@ -823,6 +824,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   }
 
   private getRefDataForKey(key: any, sort?: string) {
+    this.totalItems = 0;
     switch (key) {
       case 'Agency': this.getAgencyData(sort);
         this.allSortType = [...this.sortOptionsByAgency]
@@ -866,6 +868,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
           this.agencyData = data?.content
           this.PAGES = data?.totalPages
           this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
+          this.totalItems = data?.totalElements;
           //this.agencyData = [...data.content];
           this.updateRefDataView('Agency')
         }
@@ -884,6 +887,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
         if (data?.content) {
           this.PAGES = data?.totalPages
           this.operatorData = [...data.content];
+          this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
+          this.totalItems = data?.totalElements;
           this.updateRefDataView('Operator')
         }
       })
@@ -901,6 +906,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
         if (data?.content) {
           this.PAGES = data?.totalPages
           this.facilityData = [...data.content];
+          this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
+          this.totalItems = data?.totalElements;
           this.updateRefDataView('Facility')
         }
       })
@@ -918,6 +925,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
         if (data?.content) {
           this.PAGES = data?.totalPages
           this.stationData = [...data.content];
+          this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
+          this.totalItems = data?.totalElements;
           this.updateRefDataView('Station')
         }
       })
@@ -935,6 +944,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
         if (data?.content) {
           this.PAGES = data?.totalPages
           this.subStationData = [...data.content];
+          this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
+          this.totalItems = data?.totalElements;
           this.updateRefDataView('Sub Station')
         }
       })
@@ -952,6 +963,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
         if (data?.content) {
           this.PAGES = data?.totalPages
           this.arrayData = [...data.content];
+          this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
+          this.totalItems = data?.totalElements;
           this.updateRefDataView('Gate Array')
         }
       })
@@ -969,6 +982,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
         if (data?.content) {
           this.PAGES = data?.totalPages
           this.vehicleData = [...data.content];
+          this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
+          this.totalItems = data?.totalElements;
           this.updateRefDataView('Vehicle')
         }
       })
@@ -986,6 +1001,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
         if (data?.content) {
           this.PAGES = data?.totalPages
           this.positionData = [...data.content];
+          this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
+          this.totalItems = data?.totalElements;
           this.updateRefDataView('Poition')
         }
       })
@@ -1003,6 +1020,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
         if (data?.content) {
           this.PAGES = data?.totalPages
           this.positionData = [...data.content];
+          this.totalItems = data?.totalElements;
+          this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
           this.updateRefDataView('Station Device Position')
         }
       })
@@ -1161,6 +1180,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
       this.deviceControllerService.getAllAgencyByCustomerIdUsingGET(this.selectionCustomer?.customerId, this.CURR_PAGE - 1, this.PER_PAGE).subscribe((data: any) => {
         this.agencyData = [...data?.content];
         this.PAGES = data?.totalPages;
+        this.totalItems = data?.totalElements;
         this.updateRefDataView('Agency');
       }
       );

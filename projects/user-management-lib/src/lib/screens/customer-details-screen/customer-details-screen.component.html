@@ -96,9 +96,10 @@
       </div>
 
     </div>
-    <div class="p-3 col-md-12" style="display: inline-flex; justify-content: end;">
+    <div class="p-3 col-md-12" style="display: inline-flex;">
+      <h2 style="display: flex;flex: 2;justify-content: start">Total {{totalItems}} {{activeSlide}}</h2>
       <div class="filterSelect">
-        <app-dropdown style="display: flex;flex: 2;width: 100%; " [options]="allSortType" [key]="'key'"
+        <app-dropdown style="display: flex;flex: 2;justify-content: end;width: 100%; " [options]="allSortType" [key]="'key'"
           (afterSelected)="afterSelectingSortKey($event)">
         </app-dropdown>
       </div>
