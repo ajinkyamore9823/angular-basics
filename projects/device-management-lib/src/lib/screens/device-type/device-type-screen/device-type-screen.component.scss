@@ -186,6 +186,18 @@
 ::ng-deep #forTableStyle>#parentTable > mat-row > mat-cell:nth-of-type(5) > div{
   margin-left: 40%;
 }
+::ng-deep #btnRgtMrgn .tabs-container{
+  width: 63.5vw;
+}
+::ng-deep #testTabStyle .tab{
+  width: 277px !important;
+}  
+::ng-deep #btnRgtMrgn .mrgnRyt{
+  margin-top: -45px;
+}
+::ng-deep #btnRgtMrgn  .forOverRideStyle{ 
+  margin-top: -45px;
+}
 // ::ng-deep  .forSoftComp mat-cell:nth-of-type(2) {
 //   margin-left: 3px;
 // }
@@ -215,7 +227,7 @@ justify-content: space-around;
  color: #ffff;
 width: 210.75px !important;
 height: 50px;
-margin-right: 16px;
+// margin-right: 16px;
 
 /* Theme/Text color - FFFFFF */
 
@@ -226,11 +238,11 @@ border-radius: 4px;
     display: flex;
     border: 1px solid #7B7B7B;
     border-radius: 5px;
-    margin-right: 16px;
+    // margin-right: 16px;
     padding: 10px 12px;
     align-items: center;
     // width: 470px;
-    width: 437.5PX !important;
+    width: 415px !important;
     height: 50px;
   
     .search-icon {
@@ -298,4 +310,19 @@ border-radius: 4px;
     border-color: #7B7B7B !important;
     margin-top: 30px;
   }
-  
+  .bindWord{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;    
+    width: 100%;
+  }
+  .bindWordForAsgnDvce{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;    
+    width: 53%;
+  }
+  .mainTagContainer{
+    flex-direction: row;
+    padding: 0px;
+  }

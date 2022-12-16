@@ -2,78 +2,79 @@
   breadcrumb="Device Type Management > Device Type Details">
 
   <tabs [tabs]='mainContentOptions.tabs' (afterTabSelected)="afterTabSelected($event)"></tabs>
-  <tabs-content-area [mainContentOptions]="mainContentOptions"  id="btnRgtMrgn">
-    
 
-
-    <div class="row" style=" border-radius: 8px;height: 64px;margin-left: 0.5px; width: 858.29px; background-color: rgba(41,61,74,0.46); box-shadow: 0 1px 4px 0 rgba(0,0,0,0.2);">
+ 
+ <tabs-content-area [mainContentOptions]="mainContentOptions" id="btnRgtMrgn">
+    <div class="row"
+      style=" border-radius: 8px;height: 64px;margin-left: 0.5px; width: 100%; background-color: rgba(41,61,74,0.46); box-shadow: 0 1px 4px 0 rgba(0,0,0,0.2);margin-top: 15px;">
       <div class="col-md-4" style="border-right: 1px solid #4E5458;height: 64px;">
-      <p class="m-0 pt-1"><label for="inputPassword5" style="padding-left:20px;white-space: nowrap;" class="form-label upper-card-labels">Device Type Name</label></p>
-      <p class="upper-card-text2" style="padding-left:20px">{{selectedDevice?.deviceTypeName}}</p>
+        <p class="m-0 pt-1"><label for="inputPassword5" style="white-space: nowrap;padding-top: 4px;"
+            class="form-label upper-card-labels">Device Type Name</label></p>
+        <p class="upper-card-text2 bindWord" title="{{selectedDevice?.deviceTypeName}}">
+          {{selectedDevice?.deviceTypeName}}</p>
       </div>
       <div class="col-md-4" style="border-right: 1px solid #4E5458; height: 64px;">
-      <p class="m-0 pt-1"><label for="inputPassword5" class="form-label upper-card-labels">Device Type</label></p>
-      <p class="upper-card-text2">{{selectedDevice?.deviceType}}</p>
+        <p class="m-0 pt-1"><label style="padding-top: 4px;" for="inputPassword5"
+            class="form-label upper-card-labels">Device Type</label></p>
+        <p class="upper-card-text2 bindWord" title="{{selectedDevice?.deviceType}}">{{selectedDevice?.deviceType}}</p>
       </div>
       <div class="col-xs-12 col-md-4">
-      <p class="m-0 pt-1"><label for="inputPassword5" class="form-label upper-card-labels">Assigned Devices</label></p>
-      <p class="upper-card-text2">{{selectedDevice?.deviceTypeName}}</p>
-      
-      <h3 class="col-md-2" style="height:32px ;position: relative;  bottom: 36px;left: 150px; font-size: 16px;
-      color: #C1D82F;white-space: nowrap; " mat-stroked-button color="primary"
-      (click)="snav.toggle()">View Devices</h3>
-    </div>
+        <p class="m-0 pt-1"><label style="padding-top: 4px;" for="inputPassword5"
+            class="form-label upper-card-labels">Assigned Devices</label></p>
+        <p class="upper-card-text2 bindWordForAsgnDvce" title="{{selectedDevice?.deviceTypeName}}">
+          {{selectedDevice?.deviceTypeName}}</p>
 
-
-     <div class="col-md-12">
-       <mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="true ? 56 : 0">
-         <mat-sidenav #snav [mode]="'over'" [fixedInViewport]="true" [fixedTopGap]="0" [fixedBottomGap]="0" position="end"
-           class="row">
-           <mat-nav-list>
-             <div id="test1">
-               <div class="devices-count" > 
-                 <span class="toolbar-filler" style="flex: 1 1 auto;"> 100 Devices Found</span>
-                 <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
-                   [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 6px;">
-                   <mat-icon  aria-label="Menu" class="material-icons">close</mat-icon>
-                 </button>
-               </div>
-               <mat-divider></mat-divider>
-             </div>
-
-             
-
-             </mat-nav-list>
-           </mat-sidenav>
-           
-       </mat-sidenav-container>
-     </div>
-   
+        <h3 class="col-md-2" style="height:32px ;position: relative;  bottom: 36px;left: 67%; font-size: 16px;
+      color: #C1D82F;white-space: nowrap; " mat-stroked-button color="primary" (click)="snav.toggle()">View Devices
+        </h3>
       </div>
-        <div class="py-3">
-            <div style="border-radius: 8px; background-color: rgba(41,61,74,0.46); box-shadow: 0 1px 4px 0 rgba(0,0,0,0.2);">
-              <div class="p-4">
-                <div id="testTabStyle" style="display: flex;padding: 3%;justify-content: center;">
-                 <app-scrollabel-tabs [tabs]="tabs" (emitSelectedTab)="selectedTab($event)" [events]="eventsSubject.asObservable()"></app-scrollabel-tabs>
-                </div> 
-            <div class="container">
-              <!-- <div class="search"> -->
-                 <!-- Search Bar -->
-                 <div class="search-wrapper" style="margin-right: 1em;">
-                  <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel"
-                    (ngModelChange)="updateSearchModel($event)">
-                  <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+      <div class="col-md-12">
+        <mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="true ? 56 : 0">
+          <mat-sidenav #snav [mode]="'over'" [fixedInViewport]="true" [fixedTopGap]="0" [fixedBottomGap]="0"
+            position="end" class="row">
+            <mat-nav-list>
+              <div id="test1">
+                <div class="devices-count">
+                  <span class="toolbar-filler" style="flex: 1 1 auto;"> 100 Devices Found</span>
+                  <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
+                    [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 6px;">
+                    <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
+                  </button>
                 </div>
-              <!-- </div> -->
-              <div  *ngIf="isLatestView==true; else ispreviousView" class="">
-                <button class="button" type="button" btnvalue="true" (click)="IslatestView(componentSelected)" >VIEW LATEST FILES</button>
+                <mat-divider></mat-divider>
               </div>
-              <ng-template #ispreviousView>
-                <button class="button" style="width:210.75px !important ;"  (click)="IspreviousView()">VIEW PREVIOUS FILES</button>
-              </ng-template>
-              <div class="upload"><button class="button" (click)="onUploadClicked()">+ UPLOAD NEW FILE</button></div>
+            </mat-nav-list>
+          </mat-sidenav>
+        </mat-sidenav-container>
+      </div>
+    </div>
+    <div class="py-3">
+      <div style="border-radius: 8px; background-color: rgba(41,61,74,0.46); box-shadow: 0 1px 4px 0 rgba(0,0,0,0.2);">
+        <div class="p-4">
+          <div id="testTabStyle" style="display: flex;padding-left: 0%;padding-top: 3%;padding-bottom: 3%;padding-right: 0%;">
+            <app-scrollabel-tabs [tabs]="tabs" (emitSelectedTab)="selectedTab($event)"
+              [events]="eventsSubject.asObservable()"></app-scrollabel-tabs>
+          </div>
+          <div class="container mainTagContainer">
+            <!-- <div class="search"> -->
+            <!-- Search Bar -->
+            <div class="search-wrapper" >
+              <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel"
+                (ngModelChange)="updateSearchModel($event)">
+              <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
             </div>
-              <div *ngIf="data.length == 0;else onData">
+            <!-- </div> -->
+            <div *ngIf="isLatestView==true; else ispreviousView" class="">
+              <button class="button" type="button" btnvalue="true" (click)="IslatestView(componentSelected)">VIEW LATEST
+                FILES</button>
+            </div>
+            <ng-template #ispreviousView>
+              <button class="button" style="width:210.75px !important ;" (click)="IspreviousView()">VIEW PREVIOUS
+                FILES</button>
+            </ng-template>
+            <div class="upload"><button class="button" (click)="onUploadClicked()">+ UPLOAD NEW FILE</button></div>
+          </div>
+          <div *ngIf="data.length == 0;else onData">
             <div class="my-4">
               <p class="pt-3 toggleText">
                 {{ fileUploadMessage }}
@@ -91,25 +92,15 @@
               </div>
             </div>
           </div>
-
           <ng-template #onData>
-            <!-- <div class="my-5">
-              <app-nested-collapsible-table id='forTableStyle'  [ngClass]="getActiveComp()" [dataSource]="data" [forSoftware]='false'></app-nested-collapsible-table>
-              <!-- <app-nested-collapsible-table id='forTableStyle'  [ngClass]="getActiveComp()" [dataSource]="data"
-               [forSoftware]='false' (click)="downloadFile($event)" ></app-nested-collapsible-table> -->
-
-            <!-- </div>    --> 
             <div class="my-5">
-              <app-nested-collapsible-table id='forTableStyle'  [ngClass]="getActiveComp()" [dataSource]="data" 
-              (download)="downloadFile($event)" [isdownload]="isdownload" [forSoftware]='false'></app-nested-collapsible-table>
-              <!-- <app-nested-collapsible-table id='forTableStyle'  [ngClass]="getActiveComp()" [dataSource]="data"
-               [forSoftware]='false' (click)="downloadFile($event)" ></app-nested-collapsible-table> -->
-
-            </div>         
+              <app-nested-collapsible-table id='forTableStyle' [ngClass]="getActiveComp()" [dataSource]="data"
+                (download)="downloadFile($event)" [isdownload]="isdownload"
+                [forSoftware]='false'></app-nested-collapsible-table>
+            </div>
           </ng-template>
         </div>
       </div>
     </div>
-
   </tabs-content-area>
 </listing-content-area>
