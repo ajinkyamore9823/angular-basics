@@ -65,7 +65,7 @@
             </mat-icon>
           </button>
           <input *ngIf="!node.isObject" type="text" class="node-text" [(ngModel)]="node.filename"
-            value="{{node.filename}}" style="width: 55%; margin-right: 5px;" (focusout)="onchange($event, node)" (change)="onchange($event, node)"
+            value="{{node.filename}}" style="width: 61%; margin-right: 5px;" (focusout)="onchange($event, node)" (change)="onchange($event, node)"
             [disabled]="node.filename === 'propertyName' || node.isMainNode"
             [ngStyle]="{'background-color': (node.filename === 'propertyName' || node.isMainNode)?'rgb(87 105 116 / 30%)': '#252F38', 'opacity':(node.filename === 'propertyName' || node.isMainNode)?'0.5': '1', 'cursor': (node.filename === 'propertyName' || node.isMainNode)?'not-allowed':'pointer'}">
 
