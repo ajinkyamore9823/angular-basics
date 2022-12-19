@@ -283,10 +283,10 @@ width: 260px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: 12px 20px;
+    padding: 12px 0px 12px 20px;
     gap: 5px;
 
-    width: 181px;
+    width: 135px;
     height: 64px;
 
     // border-right: 1px solid #4E5458;
@@ -301,7 +301,7 @@ width: 260px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: 12px 20px;
+    padding: 12px 0px 12px 20px;
     gap: 5px;
     height: 64px;
     // position: absolute;
@@ -314,7 +314,7 @@ width: 260px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: 10px 20px;
+    padding: 10px 0px 10px 20px;
     gap: 5px;
 
     //position: absolute;
@@ -331,7 +331,7 @@ width: 260px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: 12px 20px;
+    padding: 12px 0px 12px 20px;
     gap: 5px;
     width: 160px;
     height: 64px;
@@ -650,6 +650,7 @@ justify-content: flex-end;
 .text-ellipses{
   text-overflow: ellipsis;
     overflow: hidden;
+    width: 101%;
 }
 
 ::ng-deep mat-sidenav{

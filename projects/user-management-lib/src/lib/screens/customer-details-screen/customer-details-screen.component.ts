@@ -98,7 +98,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
       key: "Vehicle"
     },
     {
-      key: "Poition"
+      key: "Position"
     },
     {
       key: "Gate Array"
@@ -163,7 +163,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
     },
     {
       key: 'Sort by Geographical Area',
-      value: 'geograpichal_area'
+      value: 'geographical_area'
     },
     {
       key: 'Sort by Customer Id',
@@ -189,7 +189,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
     },
     {
       key: 'Sort by Geographical Area',
-      value: 'geograpichal_area'
+      value: 'geographical_area'
     }
   ];
   sortOptionsByStations = [
@@ -853,7 +853,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
       case 'Vehicle': this.getVehicleData(sort);
         this.allSortType = [...this.sortOptionsByListOfVehicles]
         break;
-      case 'Poition': this.getVehiclePositonData(sort);
+      case 'Position': this.getVehiclePositonData(sort);
       this.allSortType = [...this.sortOptionsByPosition]
         break;
       case 'Gate Array': this.getGateArrayyData(sort);
@@ -1012,7 +1012,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
           this.positionData = [...data.content];
           this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
           this.totalItems = data?.totalElements;
-          this.updateRefDataView('Poition')
+          this.updateRefDataView('Position')
         }
       })
     }
@@ -1085,7 +1085,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.filteredRefData = [...this.refDataSet]
         localStorage.setItem('upload title', key);
         break;
-      case 'Poition':
+      case 'Position':
         this.cardKeys = [...this.RefDataVieCols[key]];
         this.selectableCols = [...this.selectColsForPosition];
         this.refDataSet = this.positionData;
@@ -1681,9 +1681,9 @@ export class CustomerDetailsScreenComponent implements OnInit {
     } else if (event.key === 'Sort by Facility Name') {
       this.sortType.push('facility_name,asc');
     } else if (event.key === 'Sort by Bus ID') {
-      this.sortType.push('td.bus_id,asc');
+      this.sortType.push('vehicle_id,asc');
     } else if (event.key === 'Sort by Device Position') {
-      this.sortType.push('td.position,asc');
+      this.sortType.push('position,asc');
     }
     console.log('event.key--->', event.key);
     this.isSortViewClicked = true;

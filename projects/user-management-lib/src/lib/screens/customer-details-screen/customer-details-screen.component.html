@@ -13,7 +13,7 @@
       </div>
       <div class="field-container">
         <div class="content-1 col-md-12" style="border-bottom: 1px solid #636465; width: -webkit-fill-available;">
-          <div class="device-name col-md-3">
+          <div class="device-name col-md-4">
             <h5 class="mb-1 content-heading">Customer Name</h5>
             <h3 class="text-ellipses" title="{{selectionCustomer?.name}}">{{selectionCustomer?.name}}</h3>
           </div>
@@ -33,7 +33,7 @@
           </div> -->
         </div>
         <div class="content-1 col-md-12" style="width: -webkit-fill-available">
-          <div class="device-type col-md-4">
+          <div class="device-name col-md-4">
             <h5 class="mb-1 content-heading">Email:</h5>
             <h3 class="text-ellipses" title="{{selectionCustomer?.email}}">{{selectionCustomer?.email}} </h3>
           </div>
@@ -102,9 +102,9 @@
 
     </div>
     <div class="p-3 col-md-12" style="display: inline-flex; padding: 0rem 1rem !important;">
-      <h2 style="display: flex;flex: 2;justify-content: start">Total {{totalItems}} {{activeSlide}}</h2>
+      <h2 style="display: flex;flex: 2;justify-content: start">Total {{totalItems}} item{{totalItems > 1 ? 's':''}} for {{activeSlide}} data found</h2>
       <div class="filterSelect">
-        <app-dropdown style="display: flex;flex: 2;justify-content: end;width: 100%; " [options]="allSortType"
+        <app-dropdown #sortRefData style="display: flex;flex: 2;justify-content: end;width: 100%; " [options]="allSortType"
           [key]="'key'" (afterSelected)="afterSelectingSortKey($event)">
         </app-dropdown>
       </div>
@@ -139,7 +139,7 @@
         <mat-nav-list>
           <div id="test1">
             <div class="devices-count">
-              <h2 class="toolbar-filler" style="flex: 1 1 auto;"> {{totalFiles}} Files Found</h2>
+              <h2 class="toolbar-filler"> {{totalFiles}} Files Found</h2>
               <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
                 [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 6px;">
                 <mat-icon aria-label="Menu" class="material-icons" (click)="afterPageSelected(CURR_PAGE)">close
