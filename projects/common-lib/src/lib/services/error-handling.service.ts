@@ -142,7 +142,7 @@ export class ErrorHandlingService {
       } else if (pattern.requiredPattern === alphaPattern2) {
         returnValue.getErrorMsg = 'only letters are allowed';
       }else if(pattern.requiredPattern === alphabetsSpaceHypenOnly){
-        returnValue.getErrorMsg = 'Must starts & ends with Alphabets, Space and Hypen are allowed';
+        returnValue.getErrorMsg = 'Must starts & ends with Alphabets,Space are allowed';
       }
     } else {
       returnValue.getErrorMsg = '';
