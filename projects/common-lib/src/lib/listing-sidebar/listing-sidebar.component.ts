@@ -755,12 +755,12 @@ this.selectedItem = changes.selectedDeviceGrp.currentValue;
     let selectedFaultsStatus = `{\"reason_code\":{\"$in\":${this.filterCriteria.selectedFaultsStatus}}}`;
     let selectedOperationalStatus = `{\"operational_status\":\"${this.filterCriteria.selectedOperationalStatus}\"}`;
     let selectedConnectionStatus = `{\"connection_state\":\"${this.filterCriteria.selectedConnectionStatus}\"}`;
-    let deviceTypeId = `{\"td.device_type_id\":${parseInt(this.filterCriteria.deviceTypeId)}}`;
+    let deviceTypeId = `{\"device_type_id\":${parseInt(this.filterCriteria.deviceTypeId)}}`;
     let selectedAgencies = `{\"agency_name\":{\"$in\":${this.filterCriteria.selectedAgencies}}}`;
     let selectedFacilities = `{\"facility_name\":{\"$in\":${this.filterCriteria.selectedFacilities}}}`;
     let selectedOperators = `{\"operator_name\":{\"$in\":${this.filterCriteria.selectedOperators}}}`;
-    let selectedBusIds = `{\"td.bus_id\":{\"$in\":${this.filterCriteria.selectedBusIds}}}`;
-    let selectedDevicePositions = `{\"td.position\":{\"$in\":${this.filterCriteria.selectedDevicePositions}}}`;
+    let selectedBusIds = `{\"bus_id\":{\"$in\":${this.filterCriteria.selectedBusIds}}}`;
+    let selectedDevicePositions = `{\"position\":{\"$in\":${this.filterCriteria.selectedDevicePositions}}}`;
     let queryArr = []
 
     for (const property in this.filterCriteria) {
@@ -807,7 +807,7 @@ this.selectedItem = changes.selectedDeviceGrp.currentValue;
     if (queryArr.length && this.filterCriteria.deviceTypeId != "") {
       this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
       filter = {
-        "filterCriteria": `{\"$and\":[{\"td.customer_id\":${this.selectedCustomer.customerId}},${queryArr}]}`
+        "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomer.customerId}},${queryArr}]}`
       }
 
       localStorage.setItem("filterCriteria", JSON.stringify(this.filterCriteria));

@@ -552,9 +552,9 @@ afterColSelect(event) {
     } else if (event.key === 'Sort by Facility Name') {
       this.sortType.push('facility_name,asc');
     } else if (event.key === 'Sort by Bus ID') {
-      this.sortType.push('td.bus_id,asc');
+      this.sortType.push('bus_id,asc');
     } else if (event.key === 'Sort by Device Position') {
-      this.sortType.push('td.position,asc');
+      this.sortType.push('position,asc');
     }
     if (type !== 'deviceGroup') {
       this.searchDevices(isSortViewClicked);
@@ -838,12 +838,12 @@ afterColSelect(event) {
     let selectedFaultsStatus = `{\"reason_code\":{\"$in\":${this.filterCriteria.selectedFaultsStatus}}}`;
     let selectedOperationalStatus = `{\"operational_status\":\"${this.filterCriteria.selectedOperationalStatus}\"}`;
     let selectedConnectionStatus = `{\"connection_state\":\"${this.filterCriteria.selectedConnectionStatus}\"}`;
-    let deviceTypeId = `{\"td.device_type_id\":${parseInt(this.filterCriteria.deviceTypeId)}}`;
+    let deviceTypeId = `{\"device_type_id\":${parseInt(this.filterCriteria.deviceTypeId)}}`;
     let selectedAgencies = `{\"agency_name\":{\"$in\":${this.filterCriteria.selectedAgencies}}}`;
     let selectedFacilities = `{\"facility_name\":{\"$in\":${this.filterCriteria.selectedFacilities}}}`;
     let selectedOperators = `{\"operator_name\":{\"$in\":${this.filterCriteria.selectedOperators}}}`;
-    let selectedBusIds = `{\"td.bus_id\":{\"$in\":${this.filterCriteria.selectedBusIds}}}`;
-    let selectedDevicePositions = `{\"td.position\":{\"$in\":${this.filterCriteria.selectedDevicePositions}}}`;
+    let selectedBusIds = `{\"bus_id\":{\"$in\":${this.filterCriteria.selectedBusIds}}}`;
+    let selectedDevicePositions = `{\"position\":{\"$in\":${this.filterCriteria.selectedDevicePositions}}}`;
     let queryArr = []
     this.createCampaignData.devices = [];
     for (const property in this.filterCriteria) {
@@ -891,11 +891,11 @@ afterColSelect(event) {
     let selectedCustomer = this.intercom.getPersist('selectedCustomer');
     if (queryArr.length && this.filterCriteria.deviceTypeId != '') {
       filter = {
-        'filterCriteria': `{\"$and\":[{\"td.customer_id\":${selectedCustomer.customerId}},${queryArr}]}`
+        'filterCriteria': `{\"$and\":[{\"customer_id\":${selectedCustomer.customerId}},${queryArr}]}`
       }
       console.log('query array', filter);
       //   filter = {
-      //     "filterCriteria": "{\"$and\":[{\"customer_id\":2},{\"td.device_type_id\":55},{\"fault_status\":\"Degraded\",\"Out of Service\"}]}"
+      //     "filterCriteria": "{\"$and\":[{\"customer_id\":2},{\"device_type_id\":55},{\"fault_status\":\"Degraded\",\"Out of Service\"}]}"
       // }
       if (['deviceType', 'agency', 'operator', 'facility'].includes(this.currentSelectedFilter)) {
         this.getHierarchyData(filter);

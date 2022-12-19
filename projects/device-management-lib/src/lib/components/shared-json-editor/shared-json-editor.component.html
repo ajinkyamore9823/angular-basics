@@ -65,7 +65,7 @@
             </mat-icon>
           </button>
           <input *ngIf="!node.isObject" type="text" class="node-text" [(ngModel)]="node.filename"
-            value="{{node.filename}}" style="width: 55%; margin-right: 5px;" (change)="onchange($event, node)"
+            value="{{node.filename}}" style="width: 55%; margin-right: 5px;" (focusout)="onchange($event, node)" (change)="onchange($event, node)"
             [disabled]="node.filename === 'propertyName' || node.isMainNode"
             [ngStyle]="{'background-color': (node.filename === 'propertyName' || node.isMainNode)?'rgb(87 105 116 / 30%)': '#252F38', 'opacity':(node.filename === 'propertyName' || node.isMainNode)?'0.5': '1', 'cursor': (node.filename === 'propertyName' || node.isMainNode)?'not-allowed':'pointer'}">
 
@@ -74,13 +74,13 @@
             disabled>
 
           <input *ngIf="!node.isObject" type="text" class="node-text" value="{{node.type}}" style="width: 24.5%;"
-            (change)="onchangeKeyVal($event, node)" [disabled]="node.filename === 'propertyName'"
+            (focusout)="onchangeKeyVal($event, node)" (change)="onchangeKeyVal($event, node)" [disabled]="node.filename === 'propertyName'"
             [ngStyle]="{'background-color': (node.filename === 'propertyName')?'rgb(87 105 116 / 30%)': '#252F38', 'opacity':(node.filename === 'propertyName')?'0.5': '1', 'cursor': (node.filename === 'propertyName')?'not-allowed':'pointer'}">
 
           <app-delete-node *ngIf="!node.isObject" (deletedNode)="onDeleteBtnClicked($event)" [currentNode]="node">
           </app-delete-node>
           <input *ngIf="node.isObject" type="text" class="node-text" [(ngModel)]="node.filename"
-            value="{{node.filename}}" (change)="onchange($event, node)" style="" [disabled]="node.isMainNode"
+            value="{{node.filename}}" (focusout)="onchange($event, node)" (change)="onchange($event, node)" style="" [disabled]="node.isMainNode"
             [ngStyle]="{'background-color': (node.isMainNode)?'rgb(87 105 116 / 30%)': '#252F38', 'opacity':(node.isMainNode)?'0.5': '1', 'cursor': (node.isMainNode)?'not-allowed':'pointer'}">
           <app-delete-node *ngIf="node.isObject" (deletedNode)="onDeleteBtnClicked($event)" [currentNode]="node">
           </app-delete-node>
@@ -99,7 +99,7 @@
               {{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}
             </mat-icon>
           </button>
-          <input type="text" class="node-text" [(ngModel)]="node.filename" (change)="onchange($event, node)"
+          <input type="text" class="node-text" [(ngModel)]="node.filename" (focusout)="onchange($event, node)" (change)="onchange($event, node)"
             [disabled]="node.filename === 'value' || node.isMainNode"
             [ngStyle]="{'background-color': (node.filename === 'value' || node.isMainNode)?'rgb(87 105 116 / 30%)': '#252F38', 'opacity':(node.filename === 'value' || node.isMainNode)?'0.5': '1', 'cursor': (node.filename === 'value' || node.isMainNode)?'not-allowed':'pointer'}">
           {{node.type}}

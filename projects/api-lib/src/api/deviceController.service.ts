@@ -67,7 +67,8 @@ import { Configuration }                                     from '../configurat
 import { PageOfBusPositionDTO } from '../model/pageOfBusPositionDTO';
 import { CreateCustomerCnMappingDTO } from '../model/createCustomerCnMappingDTO';
 import { data } from 'jquery';
-
+import { CustomReportedDataReqDTO } from '../model/customReportedDataReqDTO';
+import { CustomReportedDataRespDTO } from '../model/customReportedDataRespDTO';
 
 @Injectable()
 export class DeviceControllerService {
@@ -3408,5 +3409,62 @@ export class DeviceControllerService {
             }
         );
     }
+
+    /**
+     * To update devices by device-id and property Name which is not deleted
+     * 
+     * @param cReportedDataDTO cReportedDataDTO
+     * @param deviceId deviceId
+     * @param propertyName propertyName
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+     public updateDeviceByDeviceIdAndPropertyNameUsingPUT(cReportedDataDTO: CustomReportedDataReqDTO, deviceId: number, propertyName: string, observe?: 'body', reportProgress?: boolean): Observable<CustomReportedDataRespDTO>;
+     public updateDeviceByDeviceIdAndPropertyNameUsingPUT(cReportedDataDTO: CustomReportedDataReqDTO, deviceId: number, propertyName: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<CustomReportedDataRespDTO>>;
+     public updateDeviceByDeviceIdAndPropertyNameUsingPUT(cReportedDataDTO: CustomReportedDataReqDTO, deviceId: number, propertyName: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<CustomReportedDataRespDTO>>;
+     public updateDeviceByDeviceIdAndPropertyNameUsingPUT(cReportedDataDTO: CustomReportedDataReqDTO, deviceId: number, propertyName: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+ 
+         if (cReportedDataDTO === null || cReportedDataDTO === undefined) {
+             throw new Error('Required parameter cReportedDataDTO was null or undefined when calling updateDeviceByDeviceIdAndPropertyNameUsingPUT.');
+         }
+ 
+         if (deviceId === null || deviceId === undefined) {
+             throw new Error('Required parameter deviceId was null or undefined when calling updateDeviceByDeviceIdAndPropertyNameUsingPUT.');
+         }
+ 
+         if (propertyName === null || propertyName === undefined) {
+             throw new Error('Required parameter propertyName was null or undefined when calling updateDeviceByDeviceIdAndPropertyNameUsingPUT.');
+         }
+ 
+         let headers = this.defaultHeaders;
+ 
+         // to determine the Accept header
+         let httpHeaderAccepts: string[] = [
+             '*/*'
+         ];
+         const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+         if (httpHeaderAcceptSelected != undefined) {
+             headers = headers.set('Accept', httpHeaderAcceptSelected);
+         }
+ 
+         // to determine the Content-Type header
+         const consumes: string[] = [
+             'application/json'
+         ];
+         const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+         if (httpContentTypeSelected != undefined) {
+             headers = headers.set('Content-Type', httpContentTypeSelected);
+         }
+ 
+         return this.httpClient.put<CustomReportedDataRespDTO>(`${this.basePath}/api/v1/device/${encodeURIComponent(String(deviceId))}/reported/${encodeURIComponent(String(propertyName))}`,
+             cReportedDataDTO,
+             {
+                 withCredentials: this.configuration.withCredentials,
+                 headers: headers,
+                 observe: observe,
+                 reportProgress: reportProgress
+             }
+         );
+     }
 
 }
