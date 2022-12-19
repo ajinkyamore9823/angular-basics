@@ -41,23 +41,21 @@ export class FileDatabase {
   originalJson: any;
   get data(): FileNode[] { return this.dataChange.value; }
 
-  constructor() {
-    console.log(11111111111111111111, this)
-    // this.initialize();
-  }
+  constructor() { }
 
 
   initialize(jsonObject) {
     // Parse the string to json object.
-    // const dataObject = JSON.parse(TREE_DATA);
     const dataObject = jsonObject;
 
     // Build the tree nodes from Json object. The result is a list of `FileNode` with nested
     //     file node as children.
-    const data = this.buildFileTree(dataObject, 0);
+    if (jsonObject) {
+      const data = this.buildFileTree(dataObject, 0);
 
-    // Notify the change.
-    this.dataChange.next(data);
+      // Notify the change.
+      this.dataChange.next(data);
+    }
   }
 
   /**
@@ -65,28 +63,28 @@ export class FileDatabase {
    * The return value is the list of `FileNode`.
    */
   buildFileTree(obj: object, level: number): FileNode[] {
-    return Object.keys(obj).reduce<FileNode[]>((accumulator, key) => {
-      // console.log('$$$$$$$$$$', accumulator, key, obj[key])
-      const value = obj[key];
-      const node = new FileNode();
-      node.filename = key;
-      node.isMainNode = Number.isInteger(parseInt(key)) ? true : false
-      // node.type = value
+    if (obj) {
+      return Object.keys(obj).reduce<FileNode[]>((accumulator, key) => {
+        const value = obj[key];
+        const node = new FileNode();
+        node.filename = key;
+        node.isMainNode = Number.isInteger(parseInt(key)) ? true : false
 
-      if (value != null) {
-        if (typeof value === 'object') {
-          node.children = this.buildFileTree(value, level + 1);
-          node.isObject = true;
-          node.dataType = Array.isArray(value) ? 'array' : 'object'
-        } else {
-          node.type = value;
-          node.isObject = false;
-          node.dataType = 'string';
+        if (value != null) {
+          if (typeof value === 'object') {
+            node.children = this.buildFileTree(value, level + 1);
+            node.isObject = true;
+            node.dataType = Array.isArray(value) ? 'array' : 'object'
+          } else {
+            node.type = value;
+            node.isObject = false;
+            node.dataType = 'string';
+          }
         }
-      }
 
-      return accumulator.concat(node);
-    }, []);
+        return accumulator.concat(node);
+      }, []);
+    }
   }
 
   insertItem(node: any, parent?: FileNode) {
@@ -133,17 +131,7 @@ export class FileDatabase {
   providers: [FileDatabase]
 })
 export class SharedJsonEditorComponent implements OnInit, OnChanges {
-  nodeTypOptions = [
-    {
-      key: 'Add Key Value'
-    },
-    {
-      key: 'Add Object'
-    },
-    // {
-    //   key: 'Add Array'
-    // }
-  ];
+
   disableUpdate = false;
   showMenu = false;
   showMenu2 = false;
@@ -161,19 +149,6 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
   nestedTreeControl: NestedTreeControl<TreeData>;
   nestedDataSource: MatTreeNestedDataSource<TreeData>;
   firstProps = [];
-  deviceOptions = [{
-    key: 'test 1',
-    value: 'test 1'
-  },
-  {
-    key: 'test 2',
-    value: 'test 2'
-  },
-  {
-    key: 'test 3',
-    value: 'test 3'
-  }];
-  selectedDeviceOption = 'test 1';
 
   treeControl: FlatTreeControl<FileFlatNode>;
   treeFlattener: MatTreeFlattener<FileNode, FileFlatNode>;
@@ -191,7 +166,6 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
 
     database.dataChange.subscribe(data => {
       this.dataSource.data = data;
-      console.log('FFFFFFFFFFFFFFFFFFFFFFF', this.dataSource.data, this.applyRelationships(data), this.buildTreeObject2(this.applyRelationships(this.treeControl.dataNodes)))
     });
   }
 
@@ -204,7 +178,6 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
     return node.children || !!node.children?.length
   }
   transformer = (node: FileNode, level: number) => {
-    // return new FileFlatNode(!!node.children, node.filename, level, node.type);
 
     const existingNode = this.nestedNodeMap.get(node);
     const flatNode = existingNode && existingNode.filename === node.filename
@@ -229,193 +202,24 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
 
   private _getChildren = (node: FileNode): Observable<FileNode[]> => observableOf(node.children);
 
-
-
-
-
-
-  changeState(node) {
-    node.isExpanded = !node.isExpanded;
-  }
-  test(node) {
-    console.log('ZZZZZZZZZZZZZZZZZZZZZZZZ', node)
-  }
   ngOnInit(): void {
 
     this.database.originalJson = this.jsonObject;
     this.database.initialize(this.jsonObject);
 
-
-    let arr = this.jsonObject.map(a => a.propertyName);
-    arr.forEach((item) => {
-      this.firstProps.push({
-        key: item,
-        value: item
-      })
-    })
-    // this.nestedTreeControl = new NestedTreeControl<TreeData>(this._getChildren);
-    // this.nestedDataSource = new MatTreeNestedDataSource();
-    // this.dataService._dataChange.subscribe(
-    //   data => (this.nestedDataSource.data = data)
-    // );
-    // this.nestedDataSource.data = this.jsonObject;
   }
-  afterSelectingDevice(e) {
-    console.log(111, e)
-  }
-  getKeys(node) {
-    if (node && node.propertyName) {
-      return [node.propertyName]
-    } else
-      if (node && !node.propertyName) {
-
-        let keys = Object.keys(node);
-        return keys
-      }
-  }
-  getpropName(node) {
-
-    // if()
-    if (node && node.propertyName) {
-      return node.propertyName;
-    } else if (node && !node.propertyName) {
-      let keys = Object.keys(node);
-      return keys[0];
-      // Object.keys(node).forEach((j) => {
-      //   return j
-      // })
-    }
-
-  }
-  // private _getChildren = (node: TreeData) => observableOf(node.value);
-  // hasNestedChild = (_: number, nodeData: TreeData) => true;
 
   ngOnChanges(): void {
-    this.jr.init()
-    this.jr.jsonToForm(JSON.stringify(this.jsonObject))
+    this.database.initialize(this.jsonObject);
+  }
 
-    // this.produceJSONEditorFormat()
-  }
-  setKeyValue(obj, newValue) {
-    console.log(obj, newValue)
-  }
-  produceJSONEditorFormat() {
-    this.buildTreeObject(this.jsonObject, '')
-
-  }
-  buildTreeObject(object, parentKey) {
-
-    return Object.keys(object).forEach((j) => {
-      const isArr = isArray(object[j])
-      if (typeof object[j] === 'object') {
-        const o = { key: j, value: object[j], isArr, parentKey, children: this.getObject(object[j], j) }
-        this.treeObject.push(o)
-      } else {
-        this.treeObject.push({ key: j, isArr, value: object[j], parentKey, newValue: object[j] })
-      }
-
-    })
-  }
-  getObject(object, parentKey) {
-    return Object.keys(object).map((j) => {
-      const isArr = isArray(object[j])
-      if (typeof object[j] === 'object') {
-        const o = { key: j, parentKey, isArr, children: this.getObject(object[j], j) }
-        return o;
-      } else {
-        return { key: j, parentKey, isArr, value: object[j], newValue: object[j] }
-      }
-    })
-  }
   save() {
-    let d = this.buildTreeObject2(this.applyRelationships(this.treeControl.dataNodes))
-    this.onSaved.emit(d)
+    let data = this.buildTreeObjectFun(this.applyRelationships(this.treeControl.dataNodes))
+    this.onSaved.emit(data)
   }
   getNodeWidth(node) {
     return node.isObject ? '86%' : '78%';
   }
-  checkIfSingle(node) {
-    if (node.propertyName) {
-      return true;
-    } else {
-      return false
-    }
-  }
-  checkIfKeyValue(node) {
-    if (node.propertyName) {
-      return true;
-    } else {
-      return false
-    }
-  }
-  restoreInObject(rowObject, obj) {
-    rowObject.forEach(o => {
-      if (!obj) {
-        if (!o.isArr) { obj = {} } else { obj = [] }
-      }
-      console.log(o.key, o.newValue)
-      if (o.editable) {
-        obj[o.key] = o.newValue || ''
-      } else {
-        if (o.children) {
-
-          if (o.isArr) {
-            console.log('>>>', o.isArr, o.key, obj)
-            obj[o.key] = []
-            const temp = this.restoreInObject(o.children, obj[o])
-
-            obj[o.key] = Object.values(temp)
-          } else {
-            if (!obj) { obj = {} }
-            obj[o.key] = this.restoreInObject(o.children, obj[o])
-          }
-
-
-        } else {
-          if (o.isArr) {
-            obj.push(o.newValue)
-          } else {
-            obj[o.key] = o.newValue
-          }
-          //obj[o.key] = o.newValue
-        }
-      }
-
-    });
-
-    return obj
-  }
-  patchValue(key, val, o) {
-    if (key) {
-      const tKey = key.pop()
-      if (this.jsonObject[tKey]) {
-        this.patchValue(key, val, this.jsonObject[tKey])
-      }
-    }
-  }
-  updateDeviceList(event) {
-
-  }
-
-  deleteRow(key) {
-    const index = this.treeObject.findIndex(item => item.key === key);
-    if (index != -1) {
-      this.treeObject.splice(index, 1);
-      //   this.restoreInObject(this.treeObject, {})
-      // this.onSaved.emit(this.jsonObject)
-      console.log("delete key event ", key, index, this.treeObject);
-    } else {
-      const childIndex = this.treeObject[0].children.findIndex(item => item.key === key);
-
-      this.treeObject[0].children.splice(childIndex, 1);
-      //   //   this.restoreInObject(this.treeObject, {})
-      //   // this.onSaved.emit(this.jsonObject)
-      console.log("delete key event else", key, childIndex, this.treeObject);
-    }
-
-
-  }
-
 
   // =========================================
 
@@ -556,11 +360,8 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
     }, []);
   };
 
-  //  buildTreeObject2(arr:any) {
-  //   return this.treeToObject(this.listToTree(this.applyRelationships(arr)));
-  // }
 
-  buildTreeObject2 = (arr = []) => this.treeToObject(this.listToTree(this.applyRelationships(arr)), []);
+  buildTreeObjectFun = (arr = []) => this.treeToObject(this.listToTree(this.applyRelationships(arr)), []);
 
   treeToObject(tree = [], result = []) {
     tree.forEach(child => {
