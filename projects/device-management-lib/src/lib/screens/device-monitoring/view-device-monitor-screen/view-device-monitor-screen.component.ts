@@ -233,7 +233,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
 
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
     this.intercom.getISub('selectedCustomer').subscribe(customer => {
-      let sc: FilterCriteriaReqDTO = { filterCriteria: "{\"td.customer_id\":" + customer.customerId + "}" };
+      let sc: FilterCriteriaReqDTO = { filterCriteria: "{\"customer_id\":" + customer.customerId + "}" };
       this.deviceController.getDeviceDetailsBySearchUsingPOST(sc, 0, 2000).subscribe(resp => {
         console.log('response for device based on status', resp);
         let devices = resp.content;
@@ -282,11 +282,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
         let searchCriteria: FilterCriteriaReqDTO;
         if (type === 'fault_status') {
           searchCriteria = {
-            filterCriteria: "{\"$and\":[{\"td.customer_id\":" + customerId + "},{\"td.device_type_id\":" + deviceTypeId + "},{\"is_deleted\":\"false\"},{\"$not\":[{\"" + type + "\":\"" + deviceStatus + "\"}]}]}"
+            filterCriteria: "{\"$and\":[{\"customer_id\":" + customerId + "},{\"device_type_id\":" + deviceTypeId + "},{\"is_deleted\":\"false\"},{\"$not\":[{\"" + type + "\":\"" + deviceStatus + "\"}]}]}"
           }
         } else {
           searchCriteria = {
-            filterCriteria: "{\"$and\":[{\"td.customer_id\":" + customerId + "},{\"td.device_type_id\":" + deviceTypeId + "},{\"is_deleted\":\"false\"},{\"" + type + "\":\"" + deviceStatus + "\"}]}"
+            filterCriteria: "{\"$and\":[{\"customer_id\":" + customerId + "},{\"device_type_id\":" + deviceTypeId + "},{\"is_deleted\":\"false\"},{\"" + type + "\":\"" + deviceStatus + "\"}]}"
           }
         }
         console.log('search criteria ', searchCriteria);
