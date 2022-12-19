@@ -67,7 +67,15 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   @ViewChild('lsConnectionState') elConnectionState: any
   @ViewChild('lsFaultSelection') elFaultSelection: any
   @ViewChild('lsOperationalState') elOperationalState: any
- 
+  currentDeviceType: any;
+  stations = [];
+  selectedStation: any;
+  subStation = [];
+  selectedSubStation: any;
+  stationDevicePositions = [];
+  selectedStationDevicePosition: any;
+  gateArray = [];
+  selectedGateArray:any;
 
   constructor(private deviceTypeControllerService: DeviceTypeControllerService, private intercom: IntercomService, private deviceController: DeviceControllerService, private deviceGroupControllerService: DeviceGroupControllerService) { }
 
@@ -550,6 +558,7 @@ this.selectedItem = changes.selectedDeviceGrp.currentValue;
 
   afterSelectingDeviceType(event) {
     this.currentSelectedFilter = 'deviceType';
+    this.currentDeviceType = event;
     this.selectedDeviceType = event.deviceType;
     this.filterCriteria.location = {};
     this.filterCriteria.deviceTypeId = "" + event.deviceTypeId;
@@ -613,14 +622,15 @@ this.selectedItem = changes.selectedDeviceGrp.currentValue;
       this.selectedBusIds = arr;
       let str = JSON.stringify(arr);
       this.filterCriteria.selectedBusIds = str;
-      this.getBusPositions(arr);
+      // this.getBusPositions(arr);
     } else {
       this.selectedBusIds = [];
       this.filterCriteria.selectedBusIds = "";
       this.devicePositions = [];
       this.filterCriteria.selectedDevicePositions = "";
-      this.getBusPositions([]);
+      // this.getBusPositions([]);
     }
+    this.searchDevices();
   }
 
   getDeviceGroups() { 
@@ -684,7 +694,25 @@ this.selectedItem = changes.selectedDeviceGrp.currentValue;
         this.operators = response.operators;
       }
       if (['deviceType', 'agency', 'operator'].includes(this.currentSelectedFilter)) {
-        this.facilities = response.facilities;
+        // this.facilities = response.facilities;
+        if(this.currentDeviceType.deviceTypeName === 'Bus Validator_v2'){
+          this.facilities = response.facilities;
+          }else if(this.currentDeviceType.deviceTypeName === 'TVM_v2' ){
+            this.stations = response.station;
+            this.subStation = response.subStation;
+            // this.stationDevicePositions =  response.positionName;
+            this.stationDevicePositions = response.positionName.map(item => {
+              return { key: item }
+            });
+          }else{
+            this.stations = response.station;
+            this.subStation = response.subStation;
+            // this.stationDevicePositions =  response.positionName;
+            this.stationDevicePositions = response.positionName.map(item => {
+              return { key: item }
+            });
+            this.gateArray = response.gateArray;
+          }
       }
       // this.faultsList = response.activeFaultCodes;
       if (response.agencies.length === 0) {
@@ -713,9 +741,15 @@ this.selectedItem = changes.selectedDeviceGrp.currentValue;
   }
   getBusIds(filter) {
     this.deviceController.getDeviceWithBusPositionUsingPOST(filter).subscribe((response: any) => {
-      this.busIds = response.content;
-      this.getBusPositions(this.selectedBusIds, true);
-      if (response.content.length === 0) {
+      this.busIds = response.vehicleId.map(item => {
+        return { busId: item }
+      });
+      // this.getBusPositions(this.selectedBusIds, true);
+      this.devicePositions = response.vehicleId.map(item => {
+        return { key: item }
+      });
+      // this.searchDevices()
+      if (response.devicePositions.length === 0) {
         this.devicePositions = [];
         this.isDevicePosition = true;
         this.selectedBusIds = [];

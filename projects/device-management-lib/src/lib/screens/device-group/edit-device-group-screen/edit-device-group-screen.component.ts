@@ -200,7 +200,14 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     ];
     cols = [];
     selectedTableColumn: any = "2 : Values Selected";
-
+    stations = [];
+    selectedStation: any;
+    subStation = [];
+    selectedSubStation: any;
+    stationDevicePositions = [];
+    selectedStationDevicePosition: any;
+    gateArray = [];
+    selectedGateArray:any;
   constructor(
     private intercom: IntercomService,
     public errorHandlingService: ErrorHandlingService,
@@ -1421,14 +1428,15 @@ export class EditDeviceGroupScreenComponent implements OnInit {
       this.selectedBusIds = arr;
       let str = JSON.stringify(arr);
       this.filterCriteriaForDevices.selectedBusIds = str;
-      this.getBusPositions(arr);
+      // this.getBusPositions(arr);
     } else {
       this.selectedBusIds = [];
       this.filterCriteriaForDevices.selectedBusIds = "";
       this.devicePositions = [];
       this.filterCriteriaForDevices.selectedDevicePositions = "";
-      this.getBusPositions([]);
+      // this.getBusPositions([]);
     }
+    this.searchDevices();
   }
 
   afterSelectingPositions(event) {
@@ -1482,7 +1490,25 @@ export class EditDeviceGroupScreenComponent implements OnInit {
         this.operators = response.operators;
       }
       if (['deviceType', 'agency', 'operator'].includes(this.currentSelectedFilter) || isFirstLoading) {
-        this.facilities = response.facilities;
+        // this.facilities = response.facilities;
+        if(this.deviceType.deviceTypeName === 'Bus Validator_v2'){
+          this.facilities = response.facilities;
+          }else if(this.deviceType.deviceTypeName === 'TVM_v2' ){
+            this.stations = response.station;
+            this.subStation = response.subStation;
+            // this.stationDevicePositions =  response.positionName;
+            this.stationDevicePositions = response.positionName.map(item => {
+              return { key: item }
+            });
+          }else{
+            this.stations = response.station;
+            this.subStation = response.subStation;
+            // this.stationDevicePositions =  response.positionName;
+            this.stationDevicePositions = response.positionName.map(item => {
+              return { key: item }
+            });
+            this.gateArray = response.gateArray;
+          }
       }
       this.faultsList = response.activeFaultCodes;
       if (response.agencies.length === 0) {
@@ -1511,9 +1537,15 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   }
   getBusIds(filter) {
     this.deviceController.getDeviceWithBusPositionUsingPOST(filter).subscribe((response: any) => {
-      this.busIds = response.content;
-      this.getBusPositions(this.selectedBusIds, true);
-      if (response.content.length === 0) {
+      this.busIds = response.vehicleId.map(item => {
+        return { busId: item }
+      });
+      // this.getBusPositions(this.selectedBusIds, true);
+      this.devicePositions = response.vehicleId.map(item => {
+        return { key: item }
+      });
+      // this.searchDevices();
+      if (response.devicePositions.length === 0) {
         this.devicePositions = [];
         this.isDevicePosition = true;
         this.selectedBusIds = [];
