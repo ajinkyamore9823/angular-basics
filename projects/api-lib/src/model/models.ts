@@ -376,3 +376,4 @@ export * from './pageOfBusPositionDTO';
 export * from './deviceFilterResponseDTO';
 export * from './deviceHirarchyDTO';
 export * from './createCustomerCnMappingDTO'
+export * from './customDesiredDataRespDTO'

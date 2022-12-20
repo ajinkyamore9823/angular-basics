@@ -300,8 +300,8 @@
                       style="height: 25px;width: 25px; padding-left: 10px;"
                       src="../../../assets/img/writeback-component.svg" alt=""> SAVE</div> -->
                 </div>
-                <div class="map-container">
-                  <lib-shared-json-editor (onSaved)="onJSONSaved($event)" [jsonObject]="nonUpdatedJson" [disableUpdateBtn]="disableUpdateBtn">
+                <div class="map-container" *ngIf="showProperties">
+                  <lib-shared-json-editor (onSaved)="onJSONSaved($event)" [jsonObject]="nonUpdatedJson" [desiredData]="desiredData" [disableUpdateBtn]="disableUpdateBtn">
                   </lib-shared-json-editor>
                 </div>
               </div>

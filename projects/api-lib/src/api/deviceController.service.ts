@@ -69,6 +69,7 @@ import { CreateCustomerCnMappingDTO } from '../model/createCustomerCnMappingDTO'
 import { data } from 'jquery';
 import { CustomReportedDataReqDTO } from '../model/customReportedDataReqDTO';
 import { CustomReportedDataRespDTO } from '../model/customReportedDataRespDTO';
+import { CustomDesiredDataRespDTO } from '../model/customDesiredDataRespDTO';
 
 @Injectable()
 export class DeviceControllerService {
@@ -3466,5 +3467,51 @@ export class DeviceControllerService {
              }
          );
      }
+
+     /**
+     * getDeviceByIdAndPropertyName
+     * 
+     * @param id id
+     * @param propertyName propertyName
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getDeviceByIdAndPropertyNameUsingGET(id: number, propertyName: string, observe?: 'body', reportProgress?: boolean): Observable<CustomDesiredDataRespDTO>;
+    public getDeviceByIdAndPropertyNameUsingGET(id: number, propertyName: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<CustomDesiredDataRespDTO>>;
+    public getDeviceByIdAndPropertyNameUsingGET(id: number, propertyName: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<CustomDesiredDataRespDTO>>;
+    public getDeviceByIdAndPropertyNameUsingGET(id: number, propertyName: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling getDeviceByIdAndPropertyNameUsingGET.');
+        }
+
+        if (propertyName === null || propertyName === undefined) {
+            throw new Error('Required parameter propertyName was null or undefined when calling getDeviceByIdAndPropertyNameUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<CustomDesiredDataRespDTO>(`${this.basePath}/api/v1/device/${encodeURIComponent(String(id))}/desired/${encodeURIComponent(String(propertyName))}`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
 
 }

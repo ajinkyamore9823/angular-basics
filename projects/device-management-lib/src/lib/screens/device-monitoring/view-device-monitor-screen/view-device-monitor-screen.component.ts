@@ -22,6 +22,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
 
   subscription: Subscription;
   timer: any;
+  desiredData: any = [];
+  showProperties = true;
 
   constructor(
     private dialog: MatDialog,
@@ -468,6 +470,16 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
       this.nonUpdatedJson = reportedData.content.filter((item) => {
         return item.propertyName.toLowerCase() !== 'keystatus'
       })
+      this.desiredData = [];
+      this.nonUpdatedJson.forEach(element => {
+        this.showProperties = false;
+        this.deviceController.getDeviceByIdAndPropertyNameUsingGET(this.selectedDevice.deviceId,element?.propertyName).subscribe(data=>{
+          this.desiredData.push({propertyName : data['propertyName'], value: data['value'] });
+        })
+        setTimeout(() => {
+          this.showProperties = true;
+        }, 1500);
+      });
       console.warn('Not able to get reported properties');
     });
   }
@@ -901,17 +913,21 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
         this.deviceController.updateDeviceTwinPropertiesUsingPOST({ propertyName: o.propertyName, value: o.value }, this.selectedDevice.deviceId, o.propertyName)
           .subscribe((x) => {
             updatedProps.push(o.propertyName);
-            this.deviceController.updateDeviceByDeviceIdAndPropertyNameUsingPUT({ value: o.value }, this.selectedDevice.deviceId, o.propertyName)
-              .subscribe((x) => {
-                if (o.propertyName === updatedPropsJson[updatedPropsJson.length - 1].propertyName) {
-                  this.intercom.showToaster('Updated properties', updatedProps.join(', '), 'INFO');
-                  this.updateDevicePropertiesJson();
-                }
-                this.disableUpdateBtn = false;
-              })
-
+            // this.deviceController.updateDeviceByDeviceIdAndPropertyNameUsingPUT({ value: o.value }, this.selectedDevice.deviceId, o.propertyName)
+            //   .subscribe((x) => {
+            //     if (o.propertyName === updatedPropsJson[updatedPropsJson.length - 1].propertyName) {
+            //       this.intercom.showToaster('Updated properties', updatedProps.join(', '), 'INFO');
+            //       this.updateDevicePropertiesJson();
+            //     }
+            //     this.disableUpdateBtn = false;
+            //   })
+              this.intercom.showToaster('Updated properties', updatedProps.join(', '), 'INFO');
+              this.disableUpdateBtn = false;
           });
       });
+      setTimeout(() => {
+        this.updateDevicePropertiesJson();
+      }, 5000);
     }
   }
 

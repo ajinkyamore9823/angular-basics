@@ -15,6 +15,7 @@ import { AddPopupComponent } from './add-popup/add-popup.component'
 export class FileNode {
   children: FileNode[];
   filename: string;
+  type2: any;
   type: any;
   isObject: boolean;
   dataType: string;
@@ -26,6 +27,7 @@ export class FileFlatNode {
   expandable: boolean;
   hasChild: boolean; // new property
   type: any;
+  type2: any;
   filename: string;
   isObject: boolean;
   dataType: string;
@@ -77,6 +79,7 @@ export class FileDatabase {
             node.dataType = Array.isArray(value) ? 'array' : 'object'
           } else {
             node.type = value;
+            node.type2 = 1;
             node.isObject = false;
             node.dataType = 'string';
           }
@@ -138,6 +141,7 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
   showDropdown = false;
   selectedNode: any
   @Input() jsonObject: any;
+  @Input() desiredData: any;
   @Output() onSaved: EventEmitter<any> = new EventEmitter();
   isTop: boolean;
 
@@ -154,6 +158,8 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
   treeFlattener: MatTreeFlattener<FileNode, FileFlatNode>;
   dataSource: MatTreeFlatDataSource<FileNode, FileFlatNode>;
   @Input() disableUpdateBtn: boolean;
+  updatedDesiredData: any;
+  reportedData: any;
   constructor(
     public database: FileDatabase,
     private dialog: MatDialog,
@@ -185,6 +191,19 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
       : new FileFlatNode();
     flatNode.filename = node.filename;
     flatNode.type = node.type;
+    let val;
+    if(node.filename == "propertyName"){
+      flatNode.type2 = node.type
+    }else{
+      if(node.type != undefined){
+        let Obj = this.findNestedObj(this.jsonObject,node.filename)
+        //let val;
+       if(Obj != undefined){
+        val = Obj[node.filename]
+       }
+      }
+      flatNode.type2 = val;
+    }
     flatNode.level = level;
     flatNode.expandable = !!node.children?.length;                   // edit this to true to make it always expandable
     flatNode.hasChild = !!node.children?.length;  // add this line. this property will help 
@@ -204,13 +223,16 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
 
   ngOnInit(): void {
 
-    this.database.originalJson = this.jsonObject;
-    this.database.initialize(this.jsonObject);
-
+    //this.database.originalJson = this.jsonObject;
+    //this.database.initialize(this.jsonObject);
+    this.database.originalJson = this.desiredData;
+    this.database.initialize(this.desiredData);
+    this.updatedDesiredData = this.desiredData;
+    this.reportedData = this.jsonObject;
   }
 
   ngOnChanges(): void {
-    this.database.initialize(this.jsonObject);
+    this.database.initialize(this.desiredData);
   }
 
   save() {
@@ -272,6 +294,7 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
         isObject: true,
         children: [],
         type: undefined,
+        type2: undefined,
         dataType: 'object',
         isMainNode: true
       };
@@ -460,6 +483,21 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
 
       }
     });
+  }
+
+  findNestedObj(entireObj, keyToFind) {
+    let foundObj;
+    JSON.stringify(entireObj, (_, nestedValue) => {
+      if (nestedValue && nestedValue[keyToFind]) {
+        foundObj = nestedValue;
+      }
+      return nestedValue;
+    });
+    return foundObj;
+  }
+
+  getColor(a,b){
+    return 'solid green !important';
   }
 
 }

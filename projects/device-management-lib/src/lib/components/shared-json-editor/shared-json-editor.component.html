@@ -69,13 +69,12 @@
             [disabled]="node.filename === 'propertyName' || node.isMainNode"
             [ngStyle]="{'background-color': (node.filename === 'propertyName' || node.isMainNode)?'rgb(87 105 116 / 30%)': '#252F38', 'opacity':(node.filename === 'propertyName' || node.isMainNode)?'0.5': '1', 'cursor': (node.filename === 'propertyName' || node.isMainNode)?'not-allowed':'pointer'}">
 
-          <input *ngIf="!node.isObject" type="text" class="node-text" value="{{node.type}}"
+          <input *ngIf="!node.isObject" type="text" class="node-text" value="{{node.type2}}" 
             style="width: 24%; margin-right: 5px;background-color: rgb(87 105 116 / 30%);opacity: 0.5;cursor: not-allowed;"
-            disabled>
-
-          <input *ngIf="!node.isObject" type="text" class="node-text" value="{{node.type}}" style="width: 24.5%;"
+            disabled>          
+          <input *ngIf="!node.isObject" type="text" class="node-text" value="{{node.type}}" style="width: 24.5%;" [ngStyle]="{'border': getColor(node.type2,node.type)}"
             (focusout)="onchangeKeyVal($event, node)" (change)="onchangeKeyVal($event, node)" [disabled]="node.filename === 'propertyName'"
-            [ngStyle]="{'background-color': (node.filename === 'propertyName')?'rgb(87 105 116 / 30%)': '#252F38', 'opacity':(node.filename === 'propertyName')?'0.5': '1', 'cursor': (node.filename === 'propertyName')?'not-allowed':'pointer'}">
+            [ngStyle]="{'background-color': (node.filename === 'propertyName')?'rgb(87 105 116 / 30%)': '#252F38', 'opacity':(node.filename === 'propertyName')?'0.5': '1', 'cursor': (node.filename === 'propertyName')?'not-allowed':'pointer', 'border': (node.type !== node.type2)? 'solid 1px green': ''}">
 
           <app-delete-node *ngIf="!node.isObject" (deletedNode)="onDeleteBtnClicked($event)" [currentNode]="node">
           </app-delete-node>
