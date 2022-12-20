@@ -59,11 +59,13 @@ export class ScrollabelTabsComponent implements OnInit,OnDestroy {
   scrollTab(x) {
     if ((this.atStart && x < 0) || (this.atEnd && x > 0)) {
       return;
+    }else if(this.tabs.length <= 3){
+      return;
     } else {
       this.leftTabIdx = this.leftTabIdx + x;
       this.abc = `translateX(${(this.leftTabIdx) * - 270}px)`;
       this.atStart = this.leftTabIdx === 0;
-      this.atEnd = this.leftTabIdx >= this.tabs.length - 3;
+      this.atEnd = (this.leftTabIdx >= (this.tabs.length - 3));
     }
 
   }
