@@ -44,7 +44,7 @@ export class DeviceTypeScreenComponent implements OnInit {
   };
 
   //'Hardware Components'
-  tabs = ['Software Components', 'Writeback Commands','Hardware Components','Device status codes', 'Device configuration parameter help'];
+  tabs = ['Software Components', 'Writeback Commands','Hardware Components','Device Status Codes', 'Device Configuration Parameter Help'];
   curActiveTabIndex:number;
   eventsSubject: Subject<number> = new Subject<number>();
 
@@ -160,7 +160,7 @@ export class DeviceTypeScreenComponent implements OnInit {
         console.log(this.data, d);
       }); 
       
-    }  else if (this.componentSelected === 'Device status codes') {
+    }  else if (this.componentSelected === 'Device Status Codes') {
       this.selectedFilesView = "device-status-code"
     this.referencedatatypecontrollerservice
     .getAllDeviceFileDetailsUsingGET(this.selectedDevice.deviceType,'device-status-code')
@@ -168,7 +168,7 @@ export class DeviceTypeScreenComponent implements OnInit {
     this.data = this.Viewprevious(d);
     console.log(this.data, d);
   }); 
-    }else if (this.componentSelected === 'Device configuration parameter help') { 
+    }else if (this.componentSelected === 'Device Configuration Parameter Help') { 
       this.selectedFilesView = "device-config-property"
       this.referencedatatypecontrollerservice
         .getAllDeviceFileDetailsUsingGET(this.selectedDevice.deviceType,'device-config-property')
@@ -372,9 +372,9 @@ export class DeviceTypeScreenComponent implements OnInit {
       this.setUpHWComponents();
     } else if (name === 'Writeback Commands') {
       this.setUpWBCommands();
-    } else if (name === 'Device status codes'){
+    } else if (name === 'Device Status Codes'){
       this.setUpDevicestatusCodes();
-    }else if (name === 'Device configuration parameter help'){
+    }else if (name === 'Device Configuration Parameter Help'){
       this.setUpEPCommands()
     }
     else {
@@ -399,7 +399,7 @@ export class DeviceTypeScreenComponent implements OnInit {
       console.log( 'comp--',this.componentSelected);
       return 'my-DSCcomp'
     }
-    else if(this.componentSelected === 'Device configuration parameter help'){
+    else if(this.componentSelected === 'Device Configuration Parameter Help'){
       console.log( 'comp--',this.componentSelected);
       return 'my-EPcomp'
     }
@@ -422,7 +422,7 @@ export class DeviceTypeScreenComponent implements OnInit {
       console.log( 'comp--',this.componentSelected);
       return 'for-DSCcomp'
     }
-    else if (this.componentSelected === 'Device configuration parameter help'){
+    else if (this.componentSelected === 'Device Configuration Parameter Help'){
       console.log( 'comp--',this.componentSelected);
       return 'for-EPcomp'
     }
