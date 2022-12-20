@@ -200,7 +200,14 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     ];
     cols = [];
     selectedTableColumn: any = "2 : Values Selected";
-
+    stations = [];
+    selectedStation: any;
+    subStation = [];
+    selectedSubStation: any;
+    stationDevicePositions = [];
+    selectedStationDevicePosition: any;
+    gateArray = [];
+    selectedGateArray:any;
   constructor(
     private intercom: IntercomService,
     public errorHandlingService: ErrorHandlingService,
@@ -508,7 +515,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
         
         
           let filter = {
-            "filterCriteria": `{\"$and\":[{\"td.customer_id\":${this.selectedDeviceGroup.customerId}},{\"td.device_type_id\":${parseInt(this.selectedDeviceGroup.deviceTypeId)}}]}`
+            "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedDeviceGroup.customerId}},{\"device_type_id\":${parseInt(this.selectedDeviceGroup.deviceTypeId)}}]}`
           }
       
           console.log("query array", filter);
@@ -684,9 +691,9 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     } else if (event.key === 'Sort by Facility Name') {
       this.sortType.push('facility_name,asc');
     } else if (event.key === 'Sort by Bus ID') {
-      this.sortType.push('td.bus_id,asc');
+      this.sortType.push('bus_id,asc');
     } else if (event.key === 'Sort by Device Position') {
-      this.sortType.push('td.position,asc');
+      this.sortType.push('position,asc');
     }
     this.searchDevices(isSortViewClicked);
   }
@@ -1421,14 +1428,15 @@ export class EditDeviceGroupScreenComponent implements OnInit {
       this.selectedBusIds = arr;
       let str = JSON.stringify(arr);
       this.filterCriteriaForDevices.selectedBusIds = str;
-      this.getBusPositions(arr);
+      // this.getBusPositions(arr);
     } else {
       this.selectedBusIds = [];
       this.filterCriteriaForDevices.selectedBusIds = "";
       this.devicePositions = [];
       this.filterCriteriaForDevices.selectedDevicePositions = "";
-      this.getBusPositions([]);
+      // this.getBusPositions([]);
     }
+    this.searchDevices();
   }
 
   afterSelectingPositions(event) {
@@ -1482,7 +1490,25 @@ export class EditDeviceGroupScreenComponent implements OnInit {
         this.operators = response.operators;
       }
       if (['deviceType', 'agency', 'operator'].includes(this.currentSelectedFilter) || isFirstLoading) {
-        this.facilities = response.facilities;
+        // this.facilities = response.facilities;
+        if(this.deviceType.deviceTypeName === 'Bus Validator_v2'){
+          this.facilities = response.facilities;
+          }else if(this.deviceType.deviceTypeName === 'TVM_v2' ){
+            this.stations = response.station;
+            this.subStation = response.subStation;
+            // this.stationDevicePositions =  response.positionName;
+            this.stationDevicePositions = response.positionName.map(item => {
+              return { key: item }
+            });
+          }else{
+            this.stations = response.station;
+            this.subStation = response.subStation;
+            // this.stationDevicePositions =  response.positionName;
+            this.stationDevicePositions = response.positionName.map(item => {
+              return { key: item }
+            });
+            this.gateArray = response.gateArray;
+          }
       }
       this.faultsList = response.activeFaultCodes;
       if (response.agencies.length === 0) {
@@ -1511,9 +1537,15 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   }
   getBusIds(filter) {
     this.deviceController.getDeviceWithBusPositionUsingPOST(filter).subscribe((response: any) => {
-      this.busIds = response.content;
-      this.getBusPositions(this.selectedBusIds, true);
-      if (response.content.length === 0) {
+      this.busIds = response.vehicleId.map(item => {
+        return { busId: item }
+      });
+      // this.getBusPositions(this.selectedBusIds, true);
+      this.devicePositions = response.vehicleId.map(item => {
+        return { key: item }
+      });
+      // this.searchDevices();
+      if (response.devicePositions.length === 0) {
         this.devicePositions = [];
         this.isDevicePosition = true;
         this.selectedBusIds = [];
@@ -1553,12 +1585,12 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     let selectedFaultsStatus = `{\"reason_code\":{\"$in\":${this.filterCriteriaForDevices.selectedFaultsStatus}}}`;
     let selectedOperationalStatus = `{\"operational_status\":\"${this.filterCriteriaForDevices.selectedOperationalStatus}\"}`;
     let selectedConnectionStatus = `{\"connection_state\":\"${this.filterCriteriaForDevices.selectedConnectionStatus}\"}`;
-    let deviceTypeId = `{\"td.device_type_id\":${parseInt(this.filterCriteriaForDevices.deviceTypeId)}}`;
+    let deviceTypeId = `{\"device_type_id\":${parseInt(this.filterCriteriaForDevices.deviceTypeId)}}`;
     let selectedAgencies = `{\"agency_name\":{\"$in\":${this.filterCriteriaForDevices.selectedAgencies}}}`;
     let selectedFacilities = `{\"facility_name\":{\"$in\":${this.filterCriteriaForDevices.selectedFacilities}}}`;
     let selectedOperators = `{\"operator_name\":{\"$in\":${this.filterCriteriaForDevices.selectedOperators}}}`;
-    let selectedBusIds = `{\"td.bus_id\":{\"$in\":${this.filterCriteriaForDevices.selectedBusIds}}}`;
-    let selectedDevicePositions = `{\"td.position\":{\"$in\":${this.filterCriteriaForDevices.selectedDevicePositions}}}`;
+    let selectedBusIds = `{\"bus_id\":{\"$in\":${this.filterCriteriaForDevices.selectedBusIds}}}`;
+    let selectedDevicePositions = `{\"position\":{\"$in\":${this.filterCriteriaForDevices.selectedDevicePositions}}}`;
     let queryArr = []
     this.selectedDevices = [];
     for (const property in this.filterCriteriaForDevices) {
@@ -1604,7 +1636,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
 
     if (queryArr.length && this.filterCriteriaForDevices.deviceTypeId != "") {
       filter = {
-        "filterCriteria": `{\"$and\":[{\"td.customer_id\":${this.selectedCustomer.customerId}},${queryArr}]}`
+        "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomer.customerId}},${queryArr}]}`
       }
       console.log("query array", filter);
       if (['deviceType', 'agency', 'operator', 'facility'].includes(this.currentSelectedFilter)) {

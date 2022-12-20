@@ -266,9 +266,9 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges {
     } else if (event.key === 'Sort by Facility Name') {
       this.sortType.push('facility_name,asc');
     } else if (event.key === 'Sort by Bus ID') {
-      this.sortType.push('td.bus_id,asc');
+      this.sortType.push('bus_id,asc');
     } else if (event.key === 'Sort by Device Position') {
-      this.sortType.push('td.position,asc');
+      this.sortType.push('position,asc');
     }
     this.isSortViewClicked = true;
     this.afterSortClicked.emit(this.sortType);

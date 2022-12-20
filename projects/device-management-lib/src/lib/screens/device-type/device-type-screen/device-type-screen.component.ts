@@ -19,6 +19,9 @@ export class DeviceTypeScreenComponent implements OnInit {
   isLatestView:boolean=false;
   selectionCustomer: any;
   selectedFilesView: string;
+  selectedDevicesView: any = [];
+  dataview = ['operationalStatus','activeFaults'];
+  deviceCount = 0;
 
   constructor(
     private intercom: IntercomService,
@@ -41,7 +44,7 @@ export class DeviceTypeScreenComponent implements OnInit {
   };
 
   //'Hardware Components'
-  tabs = ['Software Components', 'Writeback Commands','Hardware Components','Device status codes', 'Device configuration parameter help'];
+  tabs = ['Software Components', 'Writeback Commands','Hardware Components','Device Status Codes', 'Device Configuration Parameter Help'];
   curActiveTabIndex:number;
   eventsSubject: Subject<number> = new Subject<number>();
 
@@ -157,7 +160,7 @@ export class DeviceTypeScreenComponent implements OnInit {
         console.log(this.data, d);
       }); 
       
-    }  else if (this.componentSelected === 'Device status codes') {
+    }  else if (this.componentSelected === 'Device Status Codes') {
       this.selectedFilesView = "device-status-code"
     this.referencedatatypecontrollerservice
     .getAllDeviceFileDetailsUsingGET(this.selectedDevice.deviceType,'device-status-code')
@@ -165,7 +168,7 @@ export class DeviceTypeScreenComponent implements OnInit {
     this.data = this.Viewprevious(d);
     console.log(this.data, d);
   }); 
-    }else if (this.componentSelected === 'Device configuration parameter help') { 
+    }else if (this.componentSelected === 'Device Configuration Parameter Help') { 
       this.selectedFilesView = "device-config-property"
       this.referencedatatypecontrollerservice
         .getAllDeviceFileDetailsUsingGET(this.selectedDevice.deviceType,'device-config-property')
@@ -369,9 +372,9 @@ export class DeviceTypeScreenComponent implements OnInit {
       this.setUpHWComponents();
     } else if (name === 'Writeback Commands') {
       this.setUpWBCommands();
-    } else if (name === 'Device status codes'){
+    } else if (name === 'Device Status Codes'){
       this.setUpDevicestatusCodes();
-    }else if (name === 'Device configuration parameter help'){
+    }else if (name === 'Device Configuration Parameter Help'){
       this.setUpEPCommands()
     }
     else {
@@ -396,7 +399,7 @@ export class DeviceTypeScreenComponent implements OnInit {
       console.log( 'comp--',this.componentSelected);
       return 'my-DSCcomp'
     }
-    else if(this.componentSelected === 'Device configuration parameter help'){
+    else if(this.componentSelected === 'Device Configuration Parameter Help'){
       console.log( 'comp--',this.componentSelected);
       return 'my-EPcomp'
     }
@@ -419,7 +422,7 @@ export class DeviceTypeScreenComponent implements OnInit {
       console.log( 'comp--',this.componentSelected);
       return 'for-DSCcomp'
     }
-    else if (this.componentSelected === 'Device configuration parameter help'){
+    else if (this.componentSelected === 'Device Configuration Parameter Help'){
       console.log( 'comp--',this.componentSelected);
       return 'for-EPcomp'
     }
@@ -470,7 +473,43 @@ export class DeviceTypeScreenComponent implements OnInit {
       
     }
   
-    
+    getDevicesForDeviceType(){
+      let filter : any
+      let selectedCustomer = JSON.parse(localStorage.getItem('selectedCustomer'))
+      filter = {
+        "filterCriteria": `{\"$and\":[{\"customer_id\":${selectedCustomer?.customerId}},{\"device_type_id\":${parseInt(this.selectedDevice.deviceTypeId)}}]}`
+      }
+      this.deviceControllerService.getDeviceDetailsBySearchUsingPOST(filter, 0, 100).subscribe((x: any) => {
+        let devicesForfilter = x.content.map((y: any) => {
+          return { ...y, isChecked: false }
+        });
+        this.deviceCount = x?.numberOfElements;
+        // if (isSortViewClicked) {
+        //   const arr = [];
+        //   devicesForfilter.forEach(item => {
+        //     const isExist = this.objectExists('deviceId', item.deviceId, this.selectedDevicesForFilter);
+        //     if (isExist) {
+        //       item.isChecked = true;
+        //       arr.push(item);
+        //     }
+        //   });
+        //   arr.forEach(item => {
+        //     item.isChecked = true;
+        //     this.onSelectDevice(item);
+        //   });
+        // }
+        this.selectedDevicesView = [...devicesForfilter];
+        // this.devicesForFilter = devicesForfilter;
+        // this.devicesFound = this.devicesForFilter.length;
+        // this.devices = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
+        // this.PAGES = this.devices.length;
+        // this.CURR_PAGE = 1;
+        // this.CURRENT_PAGE = 1;
+        //this.selectedDevices = this.devices;
+        //console.log("search devices", this.devices);
+
+      })
+    }
   
 
 }

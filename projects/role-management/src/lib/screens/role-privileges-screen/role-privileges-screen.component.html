@@ -12,12 +12,12 @@
             </div>
 
             <!-- 2nd row -->
-            <div id="testTabStyle" style="display: flex;padding: 3%;justify-content: center;border-bottom: 1px solid #7B7B7B;">
+            <div id="testTabStyle" *ngIf="showPermissions" style="display: flex;padding: 3%;justify-content: center;border-bottom: 1px solid #7B7B7B;">
               <app-scrollabel-tabs [tabs]="tabs" (emitSelectedTab)="selectedTab($event)"></app-scrollabel-tabs>
             </div>
 
             <!-- 3rd row -->
-            <div class="privilages-options" style="max-height: 50vh;overflow-y: auto;overflow-x: hidden; width: 95%;">
+            <div class="privilages-options" *ngIf="showPermissions" style="max-height: 50vh;overflow-y: auto;overflow-x: hidden; width: 95%;">
               <div class="row" *ngFor="let one of privileges" style="display: flex; margin-top: 2%; margin-bottom: 2%;">
                 <div class="col-md-2">
                   <img style="float: right;" src="assets/img/Permission Icon.png">

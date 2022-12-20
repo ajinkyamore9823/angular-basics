@@ -2,6 +2,7 @@ import { Component, EventEmitter, OnInit, Output, Renderer2, ViewChild } from '@
 import { Router } from '@angular/router';
 import { CustomerDetailsDTO, CustomerDTO, CustomerInfoDTO, CustomerSummaryDTO, UserResourceService, DeviceControllerService, ReferenceDataFilesControllerService } from 'api-lib';
 import { COMPONENT_STATE, IntercomService, PaginationComponent } from 'common-lib';
+import { isString } from 'util';
 import { Utility } from '../../utility';
 import { CustomerDetailsHierarchyScreenComponent } from '../customer-details-hierarchy-screen/customer-details-hierarchy-screen.component';
 
@@ -17,6 +18,21 @@ export class CustomerDetailsScreenComponent implements OnInit {
   PER_PAGE = 5;
   currentSortKey: string;
   currentSortOrder: string;
+  searchFile: string;
+  totalFiles: number;
+  filteredFileData: any = [];
+  filteredRefData: any[];
+  searchModel = "";
+  totalItems = 0
+  agencyData: any;
+  operatorData: any[];
+  facilityData: any[];
+  stationData: any[];
+  subStationData: any[];
+  arrayData: any[];
+  vehicleData: any[];
+  positionData: any[];
+  stationPositionData: any[];
 
   constructor(private profileService: UserResourceService, private intercom: IntercomService, private router: Router, private deviceControllerService: DeviceControllerService,
     private referenceDataFilesControllerService: ReferenceDataFilesControllerService, private renderer: Renderer2) {
@@ -82,7 +98,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
       key: "Vehicle"
     },
     {
-      key: "Poition"
+      key: "Position"
     },
     {
       key: "Gate Array"
@@ -147,7 +163,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
     },
     {
       key: 'Sort by Geographical Area',
-      value: 'geograpichal_area'
+      value: 'geographical_area'
     },
     {
       key: 'Sort by Customer Id',
@@ -173,7 +189,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
     },
     {
       key: 'Sort by Geographical Area',
-      value: 'geograpichal_area'
+      value: 'geographical_area'
     }
   ];
   sortOptionsByStations = [
@@ -300,39 +316,39 @@ export class CustomerDetailsScreenComponent implements OnInit {
 
   sortOptionsByStationDevicePosition = [
     {
-      name: 'Sort by Logical Device ID',
+      key: 'Sort by Logical Device ID',
       value: 'logical_device_id'
     },
     {
-      name: 'Sort by Device Type',
+      key: 'Sort by Device Type',
       value: 'device_type'
     },
     {
-      name: 'Sort by Host Device',
+      key: 'Sort by Host Device',
       value: 'host_device'
     },
     {
-      name: 'Sort by Station Id',
+      key: 'Sort by Station Id',
       value: 'station_id'
     },
     {
-      name: 'Sort by Sub-Station ID',
+      key: 'Sort by Sub-Station ID',
       value: 'sub_station_id'
     },
     {
-      name: 'Sort by Array ID',
+      key: 'Sort by Array ID',
       value: 'array_id'
     },
     {
-      name: 'Sort by Position Name',
+      key: 'Sort by Position Name',
       value: 'position_name'
     },
     {
-      name: 'Sort by Host Device ID',
-      value: 'host_device_Id'
+      key: 'Sort by Host Device ID',
+      value: 'host_device_id'
     },
     {
-      name: 'Sort by Array Position',
+      key: 'Sort by Array Position',
       value: 'array_position'
     }
   ]
@@ -618,191 +634,190 @@ export class CustomerDetailsScreenComponent implements OnInit {
   }
   ]
 
-  searchModel: string;
   activeSlide: string = 'Agency';
   selectedCustomerView: any;
 
 
-  agencyData = [
-    {
-      "agencyId": 1,
-      "agencyName": "Victoria Regional Transit System System",
-      "geographicalArea": "Greater Victoria",
-      "customerId": 68,
-      "fileId": null
-    },
-    {
-      "agencyId": 4,
-      "agencyName": "Whistler Transit System",
-      "geographicalArea": " Southwest British Columbia",
-      "customerId": 68,
-      "fileId": null
-    },
-    {
-      "agencyId": 6,
-      "agencyName": "Campbell River Transit System",
-      "geographicalArea": "Southwest British Columbia",
-      "customerId": 68,
-      "fileId": null
-    },
-    {
-      "agencyId": 7,
-      "agencyName": "Sydney Trains",
-      "geographicalArea": "Australia",
-      "customerId": 68,
-      "fileId": null
-    },
-    {
-      "agencyId": 2,
-      "agencyName": "Cowichan Valley Regional Transit DMS ",
-      "geographicalArea": "Cowichan Valley",
-      "customerId": 68,
-      "fileId": null
-    }
-  ]
+  // agencyData = [
+  //   {
+  //     "agencyId": 1,
+  //     "agencyName": "Victoria Regional Transit System System",
+  //     "geographicalArea": "Greater Victoria",
+  //     "customerId": 68,
+  //     "fileId": null
+  //   },
+  //   {
+  //     "agencyId": 4,
+  //     "agencyName": "Whistler Transit System",
+  //     "geographicalArea": " Southwest British Columbia",
+  //     "customerId": 68,
+  //     "fileId": null
+  //   },
+  //   {
+  //     "agencyId": 6,
+  //     "agencyName": "Campbell River Transit System",
+  //     "geographicalArea": "Southwest British Columbia",
+  //     "customerId": 68,
+  //     "fileId": null
+  //   },
+  //   {
+  //     "agencyId": 7,
+  //     "agencyName": "Sydney Trains",
+  //     "geographicalArea": "Australia",
+  //     "customerId": 68,
+  //     "fileId": null
+  //   },
+  //   {
+  //     "agencyId": 2,
+  //     "agencyName": "Cowichan Valley Regional Transit DMS ",
+  //     "geographicalArea": "Cowichan Valley",
+  //     "customerId": 68,
+  //     "fileId": null
+  //   }
+  // ]
 
-  operatorData = [
-    {
-      "agencyId": 0,
-      "customerId": 0,
-      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-      "geographicalArea": "G1",
-      "operatorId": 0,
-      "operatorName": "O1",
-      "operatorTypeStatus": "VEHICLE"
-    },
-    {
-      "agencyId": 1,
-      "customerId": 0,
-      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-      "geographicalArea": "G2",
-      "operatorId": 1,
-      "operatorName": "O2",
-      "operatorTypeStatus": "VEHICLE"
-    }
-  ]
+  // operatorData = [
+  //   {
+  //     "agencyId": 0,
+  //     "customerId": 0,
+  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //     "geographicalArea": "G1",
+  //     "operatorId": 0,
+  //     "operatorName": "O1",
+  //     "operatorTypeStatus": "VEHICLE"
+  //   },
+  //   {
+  //     "agencyId": 1,
+  //     "customerId": 0,
+  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //     "geographicalArea": "G2",
+  //     "operatorId": 1,
+  //     "operatorName": "O2",
+  //     "operatorTypeStatus": "VEHICLE"
+  //   }
+  // ]
 
 
-  facilityData = [
-    {
-      "customerId": 0,
-      "facilityId": 0,
-      "facilityName": "F1",
-      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-      "geographicalArea": "string",
-      "latitude": 0,
-      "longitude": 0,
-      "operatorId": 0
-    },
-    {
-      "customerId": 0,
-      "facilityId": 0,
-      "facilityName": "F2",
-      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-      "geographicalArea": "string",
-      "latitude": 0,
-      "longitude": 0,
-      "operatorId": 0
-    }
-  ]
+  // facilityData = [
+  //   {
+  //     "customerId": 0,
+  //     "facilityId": 0,
+  //     "facilityName": "F1",
+  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //     "geographicalArea": "string",
+  //     "latitude": 0,
+  //     "longitude": 0,
+  //     "operatorId": 0
+  //   },
+  //   {
+  //     "customerId": 0,
+  //     "facilityId": 0,
+  //     "facilityName": "F2",
+  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //     "geographicalArea": "string",
+  //     "latitude": 0,
+  //     "longitude": 0,
+  //     "operatorId": 0
+  //   }
+  // ]
 
-  stationData = [
-    {
-      "customerId": 0,
-      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-      "geographicalArea": "string",
-      "latitude": 0,
-      "longitude": 0,
-      "stationId": 0,
-      "stationName": "S1"
-    },
-    {
-      "customerId": 0,
-      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-      "geographicalArea": "string",
-      "latitude": 0,
-      "longitude": 0,
-      "stationId": 0,
-      "stationName": "S2"
-    }
-  ]
+  // stationData = [
+  //   {
+  //     "customerId": 0,
+  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //     "geographicalArea": "string",
+  //     "latitude": 0,
+  //     "longitude": 0,
+  //     "stationId": 0,
+  //     "stationName": "S1"
+  //   },
+  //   {
+  //     "customerId": 0,
+  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //     "geographicalArea": "string",
+  //     "latitude": 0,
+  //     "longitude": 0,
+  //     "stationId": 0,
+  //     "stationName": "S2"
+  //   }
+  // ]
 
-  subStationData = [
-    {
-      "customerId": 0,
-      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-      "stationId": 0,
-      "subStationId": 0,
-      "subStationName": "Sub1"
-    },
-    {
-      "customerId": 0,
-      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-      "stationId": 0,
-      "subStationId": 0,
-      "subStationName": "Sub2"
-    }
-  ]
+  // subStationData = [
+  //   {
+  //     "customerId": 0,
+  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //     "stationId": 0,
+  //     "subStationId": 0,
+  //     "subStationName": "Sub1"
+  //   },
+  //   {
+  //     "customerId": 0,
+  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //     "stationId": 0,
+  //     "subStationId": 0,
+  //     "subStationName": "Sub2"
+  //   }
+  // ]
 
-  arrayData = [
-    {
-      "arrayId": 0,
-      "arrayName": "A1",
-      "customerId": 0,
-      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-      "stationId": 0,
-      "subStationId": 0
-    },
-    {
-      "arrayId": 0,
-      "arrayName": "A2",
-      "customerId": 0,
-      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-      "stationId": 0,
-      "subStationId": 0
-    }
-  ]
+  // arrayData = [
+  //   {
+  //     "arrayId": 0,
+  //     "arrayName": "A1",
+  //     "customerId": 0,
+  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //     "stationId": 0,
+  //     "subStationId": 0
+  //   },
+  //   {
+  //     "arrayId": 0,
+  //     "arrayName": "A2",
+  //     "customerId": 0,
+  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //     "stationId": 0,
+  //     "subStationId": 0
+  //   }
+  // ]
 
-  vehicleData = [
-    {
-      "customerId": 0,
-      "facilityId": 0,
-      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-      "operatorId": 0,
-      "vehicleId": 'V1'
-    },
-    {
-      "customerId": 0,
-      "facilityId": 0,
-      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-      "operatorId": 0,
-      "vehicleId": 'V2'
-    }
-  ]
+  // vehicleData = [
+  //   {
+  //     "customerId": 0,
+  //     "facilityId": 0,
+  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //     "operatorId": 0,
+  //     "vehicleId": 'V1'
+  //   },
+  //   {
+  //     "customerId": 0,
+  //     "facilityId": 0,
+  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //     "operatorId": 0,
+  //     "vehicleId": 'V2'
+  //   }
+  // ]
 
-  positionData = [
-    {
+  // positionData = [
+  //   {
 
-      "customerId": 0,
-      "devcieType": "string",
-      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-      "id": 0,
-      "logicalDeviceId": "string",
-      "operatorId": 0,
-      "position": 0,
-      "vehicleId": 0
-    },
-    {
-      "customerId": 0,
-      "devcieType": "string",
-      "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-      "id": 0,
-      "logicalDeviceId": "string",
-      "operatorId": 0,
-      "position": 0,
-      "vehicleId": 0
-    }
-  ]
+  //     "customerId": 0,
+  //     "devcieType": "string",
+  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //     "id": 0,
+  //     "logicalDeviceId": "string",
+  //     "operatorId": 0,
+  //     "position": 0,
+  //     "vehicleId": 0
+  //   },
+  //   {
+  //     "customerId": 0,
+  //     "devcieType": "string",
+  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //     "id": 0,
+  //     "logicalDeviceId": "string",
+  //     "operatorId": 0,
+  //     "position": 0,
+  //     "vehicleId": 0
+  //   }
+  // ]
 
   cardKeys = [];
   selectableCols = [];
@@ -818,6 +833,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   }
 
   private getRefDataForKey(key: any, sort?: string) {
+    this.totalItems = 0;
     switch (key) {
       case 'Agency': this.getAgencyData(sort);
         this.allSortType = [...this.sortOptionsByAgency]
@@ -837,7 +853,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
       case 'Vehicle': this.getVehicleData(sort);
         this.allSortType = [...this.sortOptionsByListOfVehicles]
         break;
-      case 'Poition': this.getVehiclePositonData(sort);
+      case 'Position': this.getVehiclePositonData(sort);
       this.allSortType = [...this.sortOptionsByPosition]
         break;
       case 'Gate Array': this.getGateArrayyData(sort);
@@ -852,7 +868,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   getAgencyData(sort?: String) {
     if (this.selectionCustomer?.customerId) {
       let sortOption;
-      if (sort !== undefined) {
+      if (sort !== undefined && isString(sort)) {
         sortOption = []
         sortOption.push(sort);
       }
@@ -860,6 +876,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
         if (data?.content) {
           this.agencyData = data?.content
           this.PAGES = data?.totalPages
+          this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
+          this.totalItems = data?.totalElements;
           //this.agencyData = [...data.content];
           this.updateRefDataView('Agency')
         }
@@ -870,7 +888,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   getOperatorData(sort?: String) {
     if (this.selectionCustomer?.customerId) {
       let sortOption;
-      if (sort !== undefined) {
+      if (sort !== undefined && isString(sort)) {
         sortOption = []
         sortOption.push(sort);
       }
@@ -878,6 +896,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
         if (data?.content) {
           this.PAGES = data?.totalPages
           this.operatorData = [...data.content];
+          this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
+          this.totalItems = data?.totalElements;
           this.updateRefDataView('Operator')
         }
       })
@@ -887,7 +907,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   getFacilityData(sort?: String) {
     if (this.selectionCustomer?.customerId) {
       let sortOption
-      if (sort !== undefined) {
+      if (sort !== undefined && isString(sort)) {
         sortOption = []
         sortOption.push(sort);
       }
@@ -895,6 +915,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
         if (data?.content) {
           this.PAGES = data?.totalPages
           this.facilityData = [...data.content];
+          this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
+          this.totalItems = data?.totalElements;
           this.updateRefDataView('Facility')
         }
       })
@@ -904,7 +926,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   getStationData(sort?: String) {
     if (this.selectionCustomer?.customerId) {
       let sortOption
-      if (sort !== undefined) {
+      if (sort !== undefined && isString(sort)) {
         sortOption = []
         sortOption.push(sort);
       }
@@ -912,6 +934,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
         if (data?.content) {
           this.PAGES = data?.totalPages
           this.stationData = [...data.content];
+          this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
+          this.totalItems = data?.totalElements;
           this.updateRefDataView('Station')
         }
       })
@@ -921,7 +945,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   getSubstationData(sort?: String) {
     if (this.selectionCustomer?.customerId) {
       let sortOption
-      if (sort !== undefined) {
+      if (sort !== undefined && isString(sort)) {
         sortOption = []
         sortOption.push(sort);
       }
@@ -929,6 +953,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
         if (data?.content) {
           this.PAGES = data?.totalPages
           this.subStationData = [...data.content];
+          this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
+          this.totalItems = data?.totalElements;
           this.updateRefDataView('Sub Station')
         }
       })
@@ -938,7 +964,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   getGateArrayyData(sort?: String) {
     if (this.selectionCustomer?.customerId) {
       let sortOption
-      if (sort !== undefined) {
+      if (sort !== undefined && isString(sort)) {
         sortOption = []
         sortOption.push(sort);
       }
@@ -946,6 +972,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
         if (data?.content) {
           this.PAGES = data?.totalPages
           this.arrayData = [...data.content];
+          this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
+          this.totalItems = data?.totalElements;
           this.updateRefDataView('Gate Array')
         }
       })
@@ -955,7 +983,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   getVehicleData(sort?: String) {
     if (this.selectionCustomer?.customerId) {
       let sortOption
-      if (sort !== undefined) {
+      if (sort !== undefined && isString(sort)) {
         sortOption = []
         sortOption.push(sort);
       }
@@ -963,6 +991,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
         if (data?.content) {
           this.PAGES = data?.totalPages
           this.vehicleData = [...data.content];
+          this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
+          this.totalItems = data?.totalElements;
           this.updateRefDataView('Vehicle')
         }
       })
@@ -972,7 +1002,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   getVehiclePositonData(sort?: String) {
     if (this.selectionCustomer?.customerId) {
       let sortOption
-      if (sort !== undefined) {
+      if (sort !== undefined && isString(sort)) {
         sortOption = []
         sortOption.push(sort);
       }
@@ -980,7 +1010,9 @@ export class CustomerDetailsScreenComponent implements OnInit {
         if (data?.content) {
           this.PAGES = data?.totalPages
           this.positionData = [...data.content];
-          this.updateRefDataView('Poition')
+          this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
+          this.totalItems = data?.totalElements;
+          this.updateRefDataView('Position')
         }
       })
     }
@@ -989,14 +1021,16 @@ export class CustomerDetailsScreenComponent implements OnInit {
   getStationDevicePositionData(sort?: String) {
     if (this.selectionCustomer?.customerId) {
       let sortOption
-      if (sort !== undefined) {
+      if (sort !== undefined && isString(sort)) {
         sortOption = []
         sortOption.push(sort);
       }
       this.deviceControllerService.getAllVehicleDevicePositionByCustomerIdUsingGET(this.selectionCustomer.customerId, this.CURR_PAGE - 1, this.PER_PAGE, sortOption).subscribe((data: any) => {
         if (data?.content) {
           this.PAGES = data?.totalPages
-          this.positionData = [...data.content];
+          this.stationPositionData = [...data.content];
+          this.totalItems = data?.totalElements;
+          this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
           this.updateRefDataView('Station Device Position')
         }
       })
@@ -1009,12 +1043,14 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.cardKeys = [...this.RefDataVieCols[key]];
         this.selectableCols = [...this.selectColsForAgency];
         this.refDataSet = this.agencyData;
+        this.filteredRefData = [...this.refDataSet]
         localStorage.setItem('upload title', key);
         break;
       case 'Operator':
         this.cardKeys = [...this.RefDataVieCols[key]];
         this.selectableCols = [...this.selectColsForOperator];
         this.refDataSet = this.operatorData;
+        this.filteredRefData = [...this.refDataSet]
         localStorage.setItem('upload title', key);
         break;
       case 'Facility':
@@ -1022,6 +1058,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.selectableCols = [...this.selectColsForFacility];
         this.refDataSet = this.facilityData;
         this.cardKeys = [...this.RefDataVieCols[key]];
+        this.filteredRefData = [...this.refDataSet]
         localStorage.setItem('upload title', key);
         break;
       case 'Station':
@@ -1029,6 +1066,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.selectableCols = [...this.selectColsForStation];
         this.refDataSet = this.stationData;
         this.cardKeys = [...this.RefDataVieCols[key]];
+        this.filteredRefData = [...this.refDataSet]
         localStorage.setItem('upload title', key);
         break;
       case 'Sub Station':
@@ -1036,6 +1074,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.selectableCols = [...this.selectColsForStation];
         this.refDataSet = this.subStationData;
         this.cardKeys = [...this.RefDataVieCols[key]];
+        this.filteredRefData = [...this.refDataSet]
         localStorage.setItem('upload title', key);
         break;
       case 'Vehicle':
@@ -1043,13 +1082,15 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.selectableCols = [...this.selectColsForListOfVehicles];
         this.refDataSet = this.vehicleData;
         this.cardKeys = [...this.RefDataVieCols[key]];
+        this.filteredRefData = [...this.refDataSet]
         localStorage.setItem('upload title', key);
         break;
-      case 'Poition':
+      case 'Position':
         this.cardKeys = [...this.RefDataVieCols[key]];
         this.selectableCols = [...this.selectColsForPosition];
         this.refDataSet = this.positionData;
         this.cardKeys = [...this.RefDataVieCols[key]];
+        this.filteredRefData = [...this.refDataSet]
         localStorage.setItem('upload title', key);
         break;
       case 'Gate Array':
@@ -1057,28 +1098,30 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.selectableCols = [...this.selectColsForGateArrays];
         this.refDataSet = this.arrayData;
         this.cardKeys = [...this.RefDataVieCols[key]];
+        this.filteredRefData = [...this.refDataSet]
         localStorage.setItem('upload title', key);
         break;
       case 'Station Device Position':
         this.cardKeys = [...this.RefDataVieCols[key]];
         this.selectableCols = [...this.selectColsForStationDevicePosition];
-        this.refDataSet = this.arrayData;
+        this.refDataSet = this.stationPositionData;
         this.cardKeys = [...this.RefDataVieCols[key]];
+        this.filteredRefData = [...this.refDataSet]
         localStorage.setItem('upload title', key);
         break;
     }
   }
 
   RefDataVieCols = {
-    'Agency': ['agencyName', 'geographicalArea', 'customerId'],
+    'Agency': ['agencyName', 'geographicalArea', 'customerId', 'agencyId'],
     'Operator': ['operatorName', 'geographicalArea', 'customerId', 'operatorTypeStatus', 'operatorId'],
-    'Facility': ['facilityName', 'geographicalArea', 'operatorId', 'latitude', 'latitude'],
-    'Station': ['stationName', 'geographicalArea', 'operatorId', 'latitude', 'latitude'],
+    'Facility': ['facilityName', 'geographicalArea', 'operatorId', 'latitude', 'latitude', 'facilityId'],
+    'Station': ['stationName', 'geographicalArea', 'operatorId', 'latitude', 'latitude', 'stationId'],
     'Sub Station': ['subStationName', 'stationId', 'subStationId'],
-    'Gate Array': ['arrayName', 'stationId', 'subStationId'],
+    'Gate Array': ['arrayName', 'stationId', 'subStationId', 'arrayId'],
     'Vehicle': ['vehicleId', 'facilityId', 'operatorId'],
-    'Position': ['logicalDeviceId', 'vehicleId', 'position', 'operatorId', 'devcieType'],
-    'Station Device Position': ['logicalDeviceId', 'deviceType', 'hostDevice', 'stationId', 'subStationId','arrayId','positionName','hostDeviceId','arrayPosition'],
+    'Position': ['position', 'vehicleId', 'operatorId','logicalDeviceId','devcieType'],
+    'Station Device Position': ['positionName','logicalDeviceId', 'deviceType', 'hostDevice', 'stationId', 'subStationId','arrayId','hostDeviceId','arrayPosition'],
   }
 
 
@@ -1146,6 +1189,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
       this.deviceControllerService.getAllAgencyByCustomerIdUsingGET(this.selectionCustomer?.customerId, this.CURR_PAGE - 1, this.PER_PAGE).subscribe((data: any) => {
         this.agencyData = [...data?.content];
         this.PAGES = data?.totalPages;
+        this.totalItems = data?.totalElements;
         this.updateRefDataView('Agency');
       }
       );
@@ -1538,10 +1582,11 @@ export class CustomerDetailsScreenComponent implements OnInit {
   updateCustomerContent(customer) {
     this.profileService.getSummaryByIdUsingGET(customer.customerId).subscribe((customerSummary) => {
       localStorage.setItem('activeCustomer', customer.customerId)
-      this.selectionCustomer = customerSummary;
+      this.selectionCustomer = {...customer,...customerSummary};
       if (!this.selectionCustomer.imageUrl) {
         this.selectionCustomer.imageUrl = Utility.getCustomerProfileLetters(this.selectionCustomer.name);
       }
+      this.getRefDataForKey(this.activeSlide);
     });
   }
   afterSelectingSortKey(key) {
@@ -1636,9 +1681,9 @@ export class CustomerDetailsScreenComponent implements OnInit {
     } else if (event.key === 'Sort by Facility Name') {
       this.sortType.push('facility_name,asc');
     } else if (event.key === 'Sort by Bus ID') {
-      this.sortType.push('td.bus_id,asc');
+      this.sortType.push('vehicle_id,asc');
     } else if (event.key === 'Sort by Device Position') {
-      this.sortType.push('td.position,asc');
+      this.sortType.push('position,asc');
     }
     console.log('event.key--->', event.key);
     this.isSortViewClicked = true;
@@ -1669,17 +1714,19 @@ export class CustomerDetailsScreenComponent implements OnInit {
   }
 
   onViewExistingFiles() {
-    if (this.showView != 'files') {
-      this.showView = 'files'
-    } else {
-      this.showView = 'grid'
-      return;
-    }
+    // if (this.showView != 'files') {
+    //   this.showView = 'files'
+    // } else {
+    //   this.showView = 'grid'
+    //   return;
+    // }
     this.selectCols = [...this.selectColsForFile]
     this.cardKeys = ["filename", "uploadedBy", "uploadedOn", 'downnload']
-
+    this.totalFiles = 0;
     this.referenceDataFilesControllerService.getAllFileDetailsUsingGET(this.selectionCustomer.customerId, this.snakeToHypen(localStorage.getItem('upload title'))).subscribe(data => {
       this.fileData = data?.content
+      this.filteredFileData = [...this.fileData]
+      this.totalFiles = data?.totalElements
     })
   }
 
@@ -1687,8 +1734,13 @@ export class CustomerDetailsScreenComponent implements OnInit {
     console.log(event);
     if (event?.fileId) {
       this.deviceControllerService.downloadFileUsingGET(this.selectionCustomer.customerId, event?.fileId, this.snakeToHypen(localStorage.getItem('upload title')), 'DEVICE_HIERARCHY').subscribe(data => {
-        console.log(data);
-      }, error => {
+        const link = this.renderer.createElement('a');
+          link.setAttribute('target', '_blank');
+          link.setAttribute('href', data['downloadUrl']);
+          window.open(data['downloadUrl'], "_blank");
+          console.log('File download completed');
+        }
+      , error => {
         if (error?.url) {
           const link = this.renderer.createElement('a');
           link.setAttribute('target', '_blank');
@@ -1704,10 +1756,28 @@ export class CustomerDetailsScreenComponent implements OnInit {
   afterPageSelected(page) {
     console.log(page);
     this.CURR_PAGE = page;
+    localStorage.setItem('currentPage',this.CURR_PAGE)
     let sortOrder = this.currentSortKey + this.currentSortOrder
     this.getRefDataForKey(this.activeSlide, sortOrder)
   }
 
+  updateSelectedSearchModel(data:any){
+    if(data == ""){
+      this.filteredFileData = [...this.fileData]
+    }else{
+      this.filteredFileData = this.fileData.filter( file => file?.filename.indexOf(data)>=0);
+    }
+    
+  }
 
+  updateSelectedSearchModelForData(data:any){
+    this.searchModel = data;
+    if(data == ""){
+      this.afterPageSelected(this.CURR_PAGE);
+    }else{
+      this.filteredRefData = this.refDataSet.filter( file => file?.[this.RefDataVieCols[this.activeSlide][0]].indexOf(data)>=0);
+    }
+    
+  }
 
 }

@@ -1,6 +1,6 @@
 <listing-content-area [listOptions]="listOptions" pageTitle="Customer Management"
   breadcrumb="Customer Management > Customer Details">
-  <div style="position: sticky;top: 0vh;background-color: #1f2327;z-index: 10000;">
+  <div style="position: sticky;top: 0vh;background-color: #1f2327;">
     <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
       <app-button style="margin-left: 10px;" (click)="onCreateClicked()">New Customer</app-button>
     </div>
@@ -13,18 +13,19 @@
       </div>
       <div class="field-container">
         <div class="content-1 col-md-12" style="border-bottom: 1px solid #636465; width: -webkit-fill-available;">
-          <div class="device-name col-md-3">
-            <h5 class="mb-1 content-heading">Customer Name</h5>
-            <h3>{{selectionCustomer?.name}}</h3>
+          <div class="device-name col-md-4">
+            <h5 class="mb-1 content-heading">Customer Name:</h5>
+            <h3 class="text-ellipses" title="{{selectionCustomer?.name}}">{{selectionCustomer?.name}}</h3>
           </div>
 
           <div class="logical-id col-md-4" style="border-left: 1px solid #636465; ">
-            <h5 class="mb-1 content-heading">Users</h5>
-            <h3>users</h3>
+            <h5 class="mb-1 content-heading">Users:</h5>
+            <h3 class="text-ellipses" title="{{selectionCustomer?.userCount}}">{{selectionCustomer?.userCount}}</h3>
           </div>
           <div class="serial-number col-md-4">
-            <h5 class="mb-1 content-heading">Devices</h5>
-            <h3 style="width:225px ;">device Value</h3>
+            <h5 class="mb-1 content-heading">Devices:</h5>
+            <h3 class="text-ellipses" style="width:225px ;" title="{{selectionCustomer?.deviceCount}}">
+              {{selectionCustomer?.deviceCount}}</h3>
           </div>
           <!-- <div class="device-type col-md-3"  >
               <h5 class="mb-1 content-heading">Device Type</h5>
@@ -32,37 +33,41 @@
           </div> -->
         </div>
         <div class="content-1 col-md-12" style="width: -webkit-fill-available">
-          <div class="device-type col-md-4">
+          <div class="device-name col-md-4">
             <h5 class="mb-1 content-heading">Email:</h5>
-            <h3>{{selectionCustomer?.email}} </h3>
+            <h3 class="text-ellipses" title="{{selectionCustomer?.email}}">{{selectionCustomer?.email}} </h3>
           </div>
           <div class="device-type col-md-4">
-            <h5 class="mb-1 content-heading">Location</h5>
-            <h3>{{selectionCustomer?.location}}</h3>
+            <h5 class="mb-1 content-heading">Location:</h5>
+            <h3 class="text-ellipses" title="{{selectionCustomer?.location}}">{{selectionCustomer?.location}}</h3>
           </div>
           <div class="device-type col-md-4">
-            <h5 class="mb-1 content-heading" style="width:225px ;">Contact Number</h5>
-            <h3>+21343454355</h3>
+            <h5 class="mb-1 content-heading" style="width:225px ;">Contact Number:</h5>
+            <h3 class="text-ellipses" title="{{selectionCustomer?.contactNo}}">{{selectionCustomer?.contactNo}}</h3>
           </div>
         </div>
       </div>
     </div>
   </div>
   <div class="row">
-    <div class="col-md-6">
-      View List for
-      <app-dropdown style="display: block; width: 100%;" [options]="refDataTyoe" [key]="'key'"
-          (afterSelected)="afterSelectingRefDataType($event)" [value]="selectedRefDataType">
-        </app-dropdown>
+    <div class="col-md-6" style="display: inline-flex;
+    justify-content: flex-start;
+    align-items: center;">
+      View List for &nbsp;
+      <app-dropdown style="display: block; width: 55%;" [options]="refDataTyoe" [key]="'key'"
+        (afterSelected)="afterSelectingRefDataType($event)" [value]="selectedRefDataType">
+      </app-dropdown>
     </div>
-  <div class="col-md-6" style="display: flex;direction: rtl; align-items: center;">
-  <app-button style="margin-left: 10px;" (click)="onViewExistingFiles()">{{showView != 'files'?'View Files':'View Data'}}</app-button>
-<app-button style="margin-left: 10px;" (click)="onHumbergClick()">Upload File</app-button>
-  </div>
+    <div class="col-md-6" style="display: flex;direction: rtl; align-items: center;">
+      <button class="button" style="width: 210.75px !important;" (click)="onHumbergClick()">UPLOAD NEW FILE + </button>
+      <button class="button" style="width: 210.75px !important;" (click)="snav.toggle();onViewExistingFiles()">VIEW
+        PREVIOUS
+        FILES</button>
+    </div>
     <!-- <div class="col-md-3"> -->
-      <app-dropdown style="display: none;flex: 2;width: 100%;" [options]="sortOptions2" [key]="'key'"
-(afterSelected)="afterSelectingSortKey($event)">
-</app-dropdown>
+    <app-dropdown style="display: none;flex: 2;width: 100%;" [options]="sortOptions2" [key]="'key'"
+      (afterSelected)="afterSelectingSortKey($event)">
+    </app-dropdown>
 
     <!-- </div> -->
   </div>
@@ -74,56 +79,93 @@
       ">
           <!-- Search Bar -->
           <div class="search-wrapper" style="margin-right: 1em;width: 100%;">
-            <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel" />
-            <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon" />
+            <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel"
+              (ngModelChange)="updateSelectedSearchModelForData($event)" />
+            <img class="search-icon" src="assets/img/search-icon.svg" style="margin: 6px 4px 0 0;" alt="search-icon" />
           </div>
           <div style="display: inline-flex;" *ngIf="showView != 'files'">
             <div style="padding: 0" class="" mat-button (click)="changeView('grid')" [ngStyle]="">
-              <img *ngIf="showView != 'grid'" class="select-deselect-icon" src="assets/img/grid-deselected.png"
-                alt="Globe Icon" />
-              <img *ngIf="showView == 'grid'" class="select-deselect-icon" src="assets/img/grid-selected.png"
-                alt="Globe Icon" />
+              <img *ngIf="showView != 'grid'" class="select-deselect-icon icon-border-right"
+                src="assets/img/grid-deselected.png" alt="Globe Icon" />
+              <img *ngIf="showView == 'grid'" class="select-deselect-icon icon-border-right"
+                src="assets/img/grid-selected.png" alt="Globe Icon" />
             </div>
             <div style="padding: 0" class="" mat-button (click)="changeView('list')" [ngStyle]="">
-              <img *ngIf="showView != 'list'" class="select-deselect-icon" src="assets/img/list-deselected.png"
-                alt="Globe Icon" />
-              <img *ngIf="showView == 'list'" class="select-deselect-icon" src="assets/img/list-selected.png"
-                alt="Globe Icon" />
+              <img *ngIf="showView != 'list'" class="select-deselect-icon icon-border-left"
+                src="assets/img/list2-deselected.png" alt="Globe Icon" />
+              <img *ngIf="showView == 'list'" class="select-deselect-icon icon-border-left"
+                src="assets/img/list2-selected.png" alt="Globe Icon" />
             </div>
           </div>
         </div>
       </div>
-      
+
     </div>
-    <div class="p-3 col-md-12" style="display: inline-flex; justify-content: end;">
+    <div class="p-3 col-md-12" style="display: inline-flex; padding: 0rem 1rem !important;">
+      <h2 style="display: flex;flex: 2;justify-content: start">Total {{totalItems}} item{{totalItems > 1 ? 's':''}} for {{activeSlide}} data found</h2>
       <div class="filterSelect">
-      <app-dropdown style="display: flex;flex: 2;width: 100%; " [options]="allSortType" [key]="'key'"
-                          (afterSelected)="afterSelectingSortKey($event)">
-                      </app-dropdown>
-                      </div>
+        <app-dropdown #sortRefData style="display: flex;flex: 2;justify-content: end;width: 100%; " [options]="allSortType"
+          [key]="'key'" (afterSelected)="afterSelectingSortKey($event)">
+        </app-dropdown>
+      </div>
     </div>
     <button *ngIf="isBtnShow" class="col-md-2" style="height:32px ; position: relative;  top: 29px;left:20px; font-size: 16px;border: 1px solid #2695DF;
   border-radius: 8px;" mat-stroked-button color="primary">View
       Selected</button>
-      <div class="row p-3" *ngIf="showView == 'grid'">
-        <div *ngFor="let one of refDataSet" style="height: fit-content;" class="col-md-4 mt-2 mb-2">
-          <lib-customer-details-hierarchy-screen [one]="one" [dataViewOptions]="cols" [cardKeys] = "cardKeys">
-          </lib-customer-details-hierarchy-screen>
-        </div>
+    <div class="row p-3" *ngIf="showView == 'grid'">
+      <div *ngFor="let one of filteredRefData" style="height: fit-content;" class="col-md-4 mt-2 mb-2">
+        <lib-customer-details-hierarchy-screen [one]="one" [dataViewOptions]="cols" [cardKeys]="cardKeys">
+        </lib-customer-details-hierarchy-screen>
       </div>
-      <div class="row p-3" *ngIf="showView == 'list'">
-        <lib-data-table  [rows]="refDataSet" [selectCols]="selectableCols" (setSelected)="ss($event)" [cols] = "cardKeys" ></lib-data-table>
+    </div>
+    <div class="row p-3" *ngIf="showView == 'list'">
+      <lib-data-table [rows]="filteredRefData" [selectCols]="selectableCols" (setSelected)="ss($event)"
+        [cols]="cardKeys">
+      </lib-data-table>
+    </div>
+    <div class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
+      <div>
       </div>
-      <div class="row p-3" *ngIf="showView == 'files'">
-        <lib-data-table  [rows]="fileData" [selectCols]="selectableCols" (setSelected)="downloadFile($event)" [cols] = "cardKeys" ></lib-data-table>
+      <div class="px-3" *ngIf="PAGES > 1 && searchModel == ''">
+        <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
+        </pagination>
       </div>
-      <div class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
-        <div>
-        </div>
-        <div class="px-3" *ngIf="PAGES > 1">
-          <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
-          </pagination>
-        </div>
-      </div>
+    </div>
+  </div>
+  <div class="col-md-12">
+    <mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="true ? 56 : 0">
+      <mat-sidenav #snav [mode]="'over'" [fixedInViewport]="true" [fixedTopGap]="0" [fixedBottomGap]="0" position="end"
+        class="row">
+        <mat-nav-list>
+          <div id="test1">
+            <div class="devices-count">
+              <h2 class="toolbar-filler"> {{totalFiles}} Files Found</h2>
+              <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
+                [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 6px;">
+                <mat-icon aria-label="Menu" class="material-icons" (click)="afterPageSelected(CURR_PAGE)">close
+                </mat-icon>
+              </button>
+            </div>
+            <div style="display: inline-flex; width: 100%;padding: 20px 22px;">
+              <div class="search-wrapper" style="height: 39px;width: 100%;margin-top: 10px;">
+                <input class="search-input" placeholder="Search File" type="search" [ngModel]="searchFile"
+                  (ngModelChange)="
+                    updateSelectedSearchModel($event)
+                  " />
+                <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon" />
+              </div>
+            </div>
+            <div class="row p-3">
+              <lib-data-table id="file-table" [rows]="filteredFileData" [selectCols]="selectColsForFile"
+                (setSelected)="downloadFile($event)" [cols]="cardKeys"></lib-data-table>
+            </div>
+          </div>
+
+
+
+        </mat-nav-list>
+      </mat-sidenav>
+
+    </mat-sidenav-container>
   </div>
 </listing-content-area>

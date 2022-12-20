@@ -26,6 +26,7 @@ export class DataTableComponent implements OnInit {
   selectedTableColumn: any = "4 : Columns Selected";
 
   keyCol = {    
+    'agencyId' : 'Agency ID',
     'agencyName' : 'Agency Name',
     'geographicalArea': 'Geographical Area',
     'operatorName' : 'Operator Name',
@@ -64,7 +65,7 @@ export class DataTableComponent implements OnInit {
   // ];
 
   constructor() {
-    this.cols = ['agencyName', 'geographicalArea', 'customerId']
+    this.cols = ['agencyId','agencyName', 'geographicalArea', 'customerId']
   }
   ngOnInit(): void {
   }

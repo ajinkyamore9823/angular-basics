@@ -8,7 +8,8 @@
           <div class="p-2"></div>
           <div class="w-100">
             <label for="first_name">First Name</label>
-            <input placeholder="John" id="first_name" formControlName="firstName" style="width: 90%;" class="form-control"  autocomplete="off" (change)="checkMultipleSpace($event.target)">
+            <input placeholder="John" id="first_name" formControlName="firstName" style="width: 90%;"
+              class="form-control" autocomplete="off" (change)="checkMultipleSpace($event.target)">
             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('firstName')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('firstName')).getErrorMsg }}
@@ -17,7 +18,8 @@
           <div class="p-2"></div>
           <div class="w-100">
             <label for="last_name">Last Name</label>
-            <input placeholder="Doe" formControlName="lastName" id="last_name" class="form-control" type="text" autocomplete="off" (change)="checkMultipleSpace($event.target)">
+            <input placeholder="Doe" formControlName="lastName" id="last_name" class="form-control" type="text"
+              autocomplete="off" (change)="checkMultipleSpace($event.target)">
             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('lastName')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('lastName')).getErrorMsg }}
@@ -30,7 +32,8 @@
           <div class="p-2"></div>
           <div class="w-100">
             <label for="email">Email ID:</label>
-            <input placeholder="xyz@abcd.com" formControlName="email" id="email" class="form-control" type="text" autocomplete="off">
+            <input placeholder="xyz@abcd.com" formControlName="email" id="email" class="form-control" type="text"
+              autocomplete="off">
             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('email')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('email')).getErrorMsg }}
@@ -43,7 +46,8 @@
           <div class="p-2"></div>
           <div class="w-100">
             <label for="phone">Phone</label>
-            <input placeholder="+1 7877229900" formControlName="phoneNo" id="phone" class="form-control" type="text" autocomplete="off">
+            <input placeholder="+1 7877229900" formControlName="phoneNo" id="phone" class="form-control" type="text"
+              autocomplete="off">
             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('phoneNo')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('phoneNo')).getErrorMsg }}
@@ -58,7 +62,7 @@
             <label for="userDetails">User Details</label>
             <input placeholder="+1 7877229900" formControlName="userDetails" id="userDetails" class="form-control"
               type="text">
-              &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+            &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('userDetails')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('userDetails')).getErrorMsg }}
             </small>
@@ -72,8 +76,8 @@
           <div class="w-100">
             <label for="first_name">Role</label>
             <div class="input-group mb-2" (click)="onRolesClicked()">
-              <input disabled="true" id="roles" style="border-right: none;" formControlName="roles"
-                class="form-control" type="text" placeholder="Select User Role" autocomplete="off">
+              <input disabled="true" id="roles" style="border-right: none;" formControlName="roles" class="form-control"
+                type="text" placeholder="Select User Role" autocomplete="off">
               <div class="input-group-append">
                 <button class="mr-2" type="button" mat-icon-button matSuffix>
                   <mat-icon class="eye-grey">menu</mat-icon>
@@ -118,12 +122,6 @@
             <div class="p-2"></div>
             <div class="w-100">
               <label for="phone">Account Status</label>
-              <!-- <select class="form-select" aria-label="Default select example">
-                <option selected>Active</option>
-                <option value="1">One</option>
-                <option value="2">Two</option>
-                <option value="3">Three</option>
-              </select> -->
               <div style="font-weight: bolder;font-size: 14px;">{{userModel?.active ? "Active" : "Inactive"}}</div>
 
 
@@ -137,14 +135,13 @@
             <div class="p-2"></div>
             <div class="w-100">
               <label for="phone">Date of Creation</label>
-              <div style="font-weight: bolder;font-size: 14px;">{{userModel?.createdOn | date : 'MMM d, y, h:mm:ss a' || "NA"}}
+              <div style="font-weight: bolder;font-size: 14px;">{{userModel?.createdOn | date : 'MMM d, y, h:mm:ss a' ||
+                "NA"}}
               </div>
             </div>
           </div>
         </div>
       </div>
-
     </creation-content-area>
-
   </div>
 </base-layout>

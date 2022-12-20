@@ -233,16 +233,16 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
 
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
     this.intercom.getISub('selectedCustomer').subscribe(customer => {
-      let sc: FilterCriteriaReqDTO = { filterCriteria: "{\"td.customer_id\":" + customer.customerId + "}" };
+      let sc: FilterCriteriaReqDTO = { filterCriteria: "{\"customer_id\":" + customer.customerId + "}" };
       this.deviceController.getDeviceDetailsBySearchUsingPOST(sc, 0, 2000).subscribe(resp => {
         console.log('response for device based on status', resp);
         let devices = resp.content;
         var ordering = {}, // map for efficient lookup of sortIndex
-        sortOrder = ['Out of Service','Degraded','None'];
-        for (var i=0; i<sortOrder.length; i++)
-        ordering[sortOrder[i]] = i;
-        devices.sort( function(a:any, b:any) {
-            return (ordering[a.faultStatus] - ordering[b.faultStatus]) || a.connectionState.localeCompare(b.connectionState);
+          sortOrder = ['Out of Service', 'Degraded', 'None'];
+        for (var i = 0; i < sortOrder.length; i++)
+          ordering[sortOrder[i]] = i;
+        devices.sort(function (a: any, b: any) {
+          return (ordering[a.faultStatus] - ordering[b.faultStatus]) || a.connectionState.localeCompare(b.connectionState);
         });
         this.deviceMonitoringListData = PaginationComponent.processPages(devices, this.PAGES, this.PER_PAGE);
         this.listOptions = {
@@ -282,11 +282,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
         let searchCriteria: FilterCriteriaReqDTO;
         if (type === 'fault_status') {
           searchCriteria = {
-            filterCriteria: "{\"$and\":[{\"td.customer_id\":" + customerId + "},{\"td.device_type_id\":" + deviceTypeId + "},{\"is_deleted\":\"false\"},{\"$not\":[{\"" + type + "\":\"" + deviceStatus + "\"}]}]}"
+            filterCriteria: "{\"$and\":[{\"customer_id\":" + customerId + "},{\"device_type_id\":" + deviceTypeId + "},{\"is_deleted\":\"false\"},{\"$not\":[{\"" + type + "\":\"" + deviceStatus + "\"}]}]}"
           }
         } else {
           searchCriteria = {
-            filterCriteria: "{\"$and\":[{\"td.customer_id\":" + customerId + "},{\"td.device_type_id\":" + deviceTypeId + "},{\"is_deleted\":\"false\"},{\"" + type + "\":\"" + deviceStatus + "\"}]}"
+            filterCriteria: "{\"$and\":[{\"customer_id\":" + customerId + "},{\"device_type_id\":" + deviceTypeId + "},{\"is_deleted\":\"false\"},{\"" + type + "\":\"" + deviceStatus + "\"}]}"
           }
         }
         console.log('search criteria ', searchCriteria);
@@ -461,14 +461,16 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
       ];
     });
 
-    this.deviceController.getAllDeviceTwinReportedPropertiesUsingGET(this.selectedDevice.deviceId).subscribe(reportedData => {
-      this.nonUpdatedJson = reportedData.filter((item) => {
+    this.updateDevicePropertiesJson();
+  }
+  updateDevicePropertiesJson() {
+    this.deviceController.getAllDeviceTwinReportedPropertiesUsingGET(this.selectedDevice.deviceId).subscribe((reportedData: any) => {
+      this.nonUpdatedJson = reportedData.content.filter((item) => {
         return item.propertyName.toLowerCase() !== 'keystatus'
       })
       console.warn('Not able to get reported properties');
     });
   }
-
   deviceCardClick(item) {
     console.log('device card clicked', item);
     this.activeStatusSlide = null;
@@ -899,11 +901,15 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
         this.deviceController.updateDeviceTwinPropertiesUsingPOST({ propertyName: o.propertyName, value: o.value }, this.selectedDevice.deviceId, o.propertyName)
           .subscribe((x) => {
             updatedProps.push(o.propertyName);
+            this.deviceController.updateDeviceByDeviceIdAndPropertyNameUsingPUT({ value: o.value }, this.selectedDevice.deviceId, o.propertyName)
+              .subscribe((x) => {
+                if (o.propertyName === updatedPropsJson[updatedPropsJson.length - 1].propertyName) {
+                  this.intercom.showToaster('Updated properties', updatedProps.join(', '), 'INFO');
+                  this.updateDevicePropertiesJson();
+                }
+                this.disableUpdateBtn = false;
+              })
 
-            if (o.propertyName === updatedPropsJson[updatedPropsJson.length - 1].propertyName) {
-              this.intercom.showToaster('Updated properties', updatedProps.join(', '), 'INFO')
-            }
-            this.disableUpdateBtn = false;
           });
       });
     }

@@ -24,7 +24,7 @@ export class NewUserScreenComponent implements OnInit {
   selectedRoles: any = [];
   roles; missedFields = [];
   isBusy = false;
-
+  allRoles: any;
   contentOptions = {
     createBtn: 'Create User',
     cancleBtn: 'Cancel',
@@ -134,7 +134,7 @@ if(err.status === 403){
       // this.router.navigateByUrl('/screens/user-mgmt/customer-selection');
     }
     this.userResourceService.rolesWithAuthorityGroupsUsingGET().subscribe(roles => {
-      this.roles = roles;
+      this.allRoles = [...roles];
     });
   }
 
@@ -150,15 +150,15 @@ if(err.status === 403){
     // this.router.navigateByUrl('/screens/user-mgmt/user-details')
   }
 
-  onRolesClicked() {
-    const dialogRef = this.dialog.open(RolesSelectionPopupComponent, { data: { roles: this.roles } });
+ 
+  onRolesClicked(){
+    const dialogRef = this.dialog.open(RolesSelectionPopupComponent, { data: { roles: this.selectedRoles || [] , allRoles: this.allRoles } });
     dialogRef.afterClosed().subscribe(result => {
+
       console.log('The dialog was closed', result);
-      this.intercom.setPersist('selectedRoleId',result.roleId)
-      this.newUserForm.patchValue({
-        userRoles: result.name
-      });
+      // this.intercom.setPersist('customersVal',result);
       this.selectedRoles = result;
+      this.newUserForm.patchValue({ userRoles: result.map(r => r.name).join(', ') });
     });
   }
 
@@ -197,8 +197,8 @@ if(err.status === 403){
 
   patchRoles(userId) {
     this.intercom.showToaster('Please wait', `Attaching customers...`, TOASTER_TYPES.LOADING, 90);
-    this.userResourceService.updateUserRoleUsingPUT(userId, { roles: [this.selectedRoles].map(r => r.name) }).subscribe((d) => {
-      console.log(d);
+    this.userResourceService.updateUserRoleUsingPUT(userId, { roles: this.selectedRoles.map(r => r.name) }).subscribe((d) => {
+      console.log('d from role',d);
     });
   }
 }

@@ -1,7 +1,7 @@
-<app-select-search [dropdownName]="'Column View'"
+<!-- <app-select-search [dropdownName]="'Column View'"
   style="display: block; width: 35%; float: right; padding-bottom: 10px;" [options]="selectCols" [key]="'name'"
   [isSelectAll]="false" [valueKey]="'value'" (afterSelected)="afterColSelect($event)" [value]="selectedTableColumn"
-  [isSearch]="true" [isCheckbox]="true" class="multiSelect"></app-select-search>
+  [isSearch]="true" [isCheckbox]="true" class="multiSelect"></app-select-search> -->
 <div style="float:left;width:100%">
   <ngx-datatable style="width: 100%;" class="bootstrap" [rows]="rows" [columnMode]="ColumnMode.force"
     [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [limit]="18" [selected]="selected"
@@ -10,8 +10,10 @@
     <ngx-datatable-column *ngFor="let col of cols" [name]="keyCol[col]" [prop]="col" 
       [sortable]="false">
       <ng-template let-c="prop" let-row="row" let-value="value" let-i="index" ngx-datatable-cell-template>
-        {{row[col]}}
-        <mat-icon *ngIf="col == 'downnload'" (click)="sendRowDetails(row)" style="color:#6A7987;" class="white-icon">info_outlined</mat-icon>
+        <span style="white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;">{{((row[col] == undefined || row[col] == null || row[col] == "") && col != 'downnload') ? '-' : row[col] }}</span>
+        <mat-icon *ngIf="col == 'downnload'" (click)="sendRowDetails(row)" style="color:white; cursor: pointer;" class="white-icon">download</mat-icon>
       </ng-template>
     </ngx-datatable-column>
   </ngx-datatable>

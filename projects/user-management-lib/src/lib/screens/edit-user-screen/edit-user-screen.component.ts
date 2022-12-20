@@ -20,11 +20,12 @@ export class EditUserScreenComponent implements OnInit {
   userModel: any;
   updateUserForm: FormGroup;
   // newUserForm: FormGroup;
-  roles: RoleGroupAuthoritiesDTO[];
+  roles: any;
   customers: any;
   selectedRoles: any;
   selectedUser;
   missedFields = [];
+  allRoles: any;
 
   contentOptions = {
     createBtn: 'Save',
@@ -83,8 +84,9 @@ export class EditUserScreenComponent implements OnInit {
       this.customers = this.selectedUser.customers;
     }
     this.userResourceService.rolesWithAuthorityGroupsUsingGET().subscribe(roles => {
-      this.roles = roles;
+    this.allRoles = [...roles];
     });
+    
   }
 
   checkMultipleSpace(ele) {
@@ -94,17 +96,18 @@ export class EditUserScreenComponent implements OnInit {
   onRolesClicked() {
     const dialogRef = this.dialog.open(RolesSelectionPopupComponent, {
       data: {
-        roles: this.roles
+        roles: this.roles || this.selectedUser.roles, allRoles: this.allRoles
       }
     });
     dialogRef.afterClosed().subscribe(result => {
+      this.roles = result;
       console.log('The dialog was closed', result);
-            this.intercom.setPersist('selectedRoleId',result.roleId)
-
-      this.updateUserForm.patchValue({
-        roles: [result.name]
-      });
-      this.selectedRoles = result;
+                this.updateUserForm.patchValue({
+              roles: result.map((r: {
+                name: any;
+              }) => r.name).join(', ')
+            });
+            console.log('editroles--',this.roles);     
     });
   }
 
@@ -122,6 +125,7 @@ export class EditUserScreenComponent implements OnInit {
           name: any;
         }) => r.name).join(', ')
       });
+      console.log('editCustomer--',this.customers);
     });
   }
 
@@ -201,6 +205,7 @@ if(e.status === 403){
     if (customers instanceof Array) { } else {
       customers = customers.split(',');
     }
+    console.log('customers from patch--',customers);
     this.userResourceService.updateUserCustomerUsingPUT({
       customers
     }, userId).subscribe((d) => {
@@ -209,10 +214,16 @@ if(e.status === 403){
   }
 
   patchRoles(userId: number) {
+    let roles = this.updateUserForm.get('roles').value;
+    if (roles instanceof Array) { } else {
+      roles = roles.split(',').map(s => s.trim());
+      // roles = [...roles.trim()];
+    }
+    console.log('roles from patch--',roles);
     this.userResourceService.updateUserRoleUsingPUT(userId, {
-      roles: this.updateUserForm.get('roles').value
+      roles
     }).subscribe((d) => {
-      console.log(d);
+      console.log('d from edit role',d);
     });
   }
 }

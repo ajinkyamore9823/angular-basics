@@ -27,10 +27,6 @@ export class CustomerSelectionPopupComponent implements OnInit {
     console.log("selected cust1",this.data,this.intercom.getPersist('customersVal'))
 
     this.selectedCustomers = [];
-//     if(this.intercom.getPersist('selectedCustomersVal') != undefined){
-//     this.data = this.intercom.getPersist('selectedCustomersVal')
-// console.log("selected cust",this.data,this.intercom.getPersist('selectedCustomersVal'))
-//     }
     this.userResourceService.getCustomersUsingGET().subscribe((customers: any) => {
       customers.forEach((ac) => {
         if (this.data && this.data.customers.length) {
