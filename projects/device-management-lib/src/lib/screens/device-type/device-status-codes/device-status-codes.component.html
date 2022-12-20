@@ -71,7 +71,7 @@
               </div>
             </div>
           </div>
-          <div style="margin: 2em;">
+          <div style="margin: 2em;" *ngIf="!invalidFile">
             <app-nested-collapsible-table [forSoftware]="false" [dataSource]='dataSource'>
             </app-nested-collapsible-table>
           </div>
