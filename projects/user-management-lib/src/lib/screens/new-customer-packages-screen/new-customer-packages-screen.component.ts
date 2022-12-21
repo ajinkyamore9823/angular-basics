@@ -247,7 +247,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
             const successPopUp = this.dialog.open(PopupComponent, {
               data: {
                 title: 'Date Saved',
-                description: `The ${this.type} data was saved sccessfully.`,
+                description: `The ${this.type} data was saved successfully.`,
               }
             });
             successPopUp.afterClosed().subscribe(() => {
