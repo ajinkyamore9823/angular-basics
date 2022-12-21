@@ -63,7 +63,7 @@ export class DeviceStatusCodesComponent implements OnInit {
     
   ) {
     this.type = localStorage.getItem('upload title')
-    this.activeCustomerId = parseInt(localStorage.getItem('activeCustomer'))
+    this.activeCustomerId = parseInt(JSON.parse(localStorage.getItem('selectedCustomer'))['customerId'])
     this.contentOptions = { ...this.contentOptions,  }
 
    }

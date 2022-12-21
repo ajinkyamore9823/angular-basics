@@ -505,7 +505,7 @@ export class DeviceTypeScreenComponent implements OnInit {
     downloadFile(event:any){
       console.log(event);
       if(event?.[" "]?.fileId){
-        this.selectionCustomer = JSON.parse(localStorage.getItem('selectionCustomer'))
+        this.selectionCustomer = JSON.parse(localStorage.getItem('selectedCustomer'))
         this.deviceControllerService.downloadFileUsingGET(this.selectionCustomer?.customerId,event?.[' ']?.fileId,this.selectedFilesView,'DEVICE_TYPE').subscribe(data =>{
           const link = this.renderer.createElement('a');
           link.setAttribute('target', '_blank');
