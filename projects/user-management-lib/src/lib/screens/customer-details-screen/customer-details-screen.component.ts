@@ -98,7 +98,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
       key: "Vehicle"
     },
     {
-      key: "Position"
+      key: "Vehicle Device Position"
     },
     {
       key: "Gate Array"
@@ -853,7 +853,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
       case 'Vehicle': this.getVehicleData(sort);
         this.allSortType = [...this.sortOptionsByListOfVehicles]
         break;
-      case 'Position': this.getVehiclePositonData(sort);
+      case 'Vehicle Device Position': this.getVehiclePositonData(sort);
       this.allSortType = [...this.sortOptionsByPosition]
         break;
       case 'Gate Array': this.getGateArrayyData(sort);
@@ -1012,7 +1012,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
           this.positionData = [...data.content];
           this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
           this.totalItems = data?.totalElements;
-          this.updateRefDataView('Position')
+          this.updateRefDataView('Vehicle Device Position')
         }
       })
     }
@@ -1025,7 +1025,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         sortOption = []
         sortOption.push(sort);
       }
-      this.deviceControllerService.getAllVehicleDevicePositionByCustomerIdUsingGET(this.selectionCustomer.customerId, this.CURR_PAGE - 1, this.PER_PAGE, sortOption).subscribe((data: any) => {
+      this.deviceControllerService.getAllStationDevicePositionByCustomerIdUsingGET(this.selectionCustomer.customerId, this.CURR_PAGE - 1, this.PER_PAGE, sortOption).subscribe((data: any) => {
         if (data?.content) {
           this.PAGES = data?.totalPages
           this.stationPositionData = [...data.content];
@@ -1085,7 +1085,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.filteredRefData = [...this.refDataSet]
         localStorage.setItem('upload title', key);
         break;
-      case 'Position':
+      case 'Vehicle Device Position':
         this.cardKeys = [...this.RefDataVieCols[key]];
         this.selectableCols = [...this.selectColsForPosition];
         this.refDataSet = this.positionData;
@@ -1120,8 +1120,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
     'Sub Station': ['subStationName', 'stationId', 'subStationId'],
     'Gate Array': ['arrayName', 'stationId', 'subStationId', 'arrayId'],
     'Vehicle': ['vehicleId', 'facilityId', 'operatorId'],
-    'Position': ['position', 'vehicleId', 'operatorId','logicalDeviceId','devcieType'],
-    'Station Device Position': ['positionName','logicalDeviceId', 'deviceType', 'hostDevice', 'stationId', 'subStationId','arrayId','hostDeviceId','arrayPosition'],
+    'Vehicle Device Position': ['position', 'vehicleId', 'operatorId','logicalDeviceId','devcieType'],
+    'Station Device Position': ['positionName','stationId','logicalDeviceId', 'deviceType', 'hostDevice', 'subStationId','arrayId','hostDeviceId','arrayPosition'],
   }
 
 
@@ -1620,7 +1620,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
     else if (this.activeSlide === 'List of Vehicles') {
       this.allSortType.push(this.sortOptionsByListOfVehicles);
     }
-    else if (this.activeSlide === 'Position') {
+    else if (this.activeSlide === 'Vehicle Device Position') {
       this.allSortType.push(this.sortOptionsByPosition);
     }
     else if (this.activeSlide === 'Gate Arrays') {
@@ -1648,7 +1648,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
     else if (this.activeSlide === 'List of Vehicles') {
       this.allDataView.push(this.selectColsForListOfVehicles)
     }
-    else if (this.activeSlide === 'Position') {
+    else if (this.activeSlide === 'Vehicle Device Position') {
       this.allDataView.push(this.selectColsForPosition);
     }
     else if (this.activeSlide === 'Gate Arrays') {
