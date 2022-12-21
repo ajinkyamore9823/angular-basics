@@ -921,7 +921,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
             //     }
             //     this.disableUpdateBtn = false;
             //   })
-              this.intercom.showToaster('Updated properties', updatedProps.join(', '), 'INFO');
+              if (o.propertyName === updatedPropsJson[updatedPropsJson.length - 1].propertyName) {
+                this.intercom.showToaster('Updated properties', updatedProps.join(', '), 'INFO');
+                this.updateDevicePropertiesJson();
+              }
+
               this.disableUpdateBtn = false;
           });
       });
