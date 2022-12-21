@@ -4,7 +4,9 @@
   height: 6px;
   margin-top: 7%;
 }
-
+.hide{
+  display: none;
+}
 ::ng-deep .list-wrapper{
   height: fit-content !important;
 }
@@ -220,7 +222,7 @@
 display: flex;
 justify-content: center;
 align-items: center;
-justify-content: space-around;
+justify-content: space-between;
 }
 .button{
   background: transparent;

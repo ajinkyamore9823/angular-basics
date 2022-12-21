@@ -33,8 +33,8 @@
           <mat-sidenav #snav [mode]="'over'" [fixedInViewport]="true" [fixedTopGap]="0" [fixedBottomGap]="0"
             position="end" class="row">
             <mat-nav-list>
-              <div id="test1">
-                <div class="devices-count">
+              <div id="test1" *ngIf="this.isdownload  == false">
+                <div class="devices-count" >
                   <span class="toolbar-filler" style="flex: 1 1 auto;"> {{deviceCount}} Devices Found</span>
                   <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
                     [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 6px;">
@@ -47,6 +47,31 @@
                     <device-card [one]="one"  [dataViewOptions]="dataview" [allowSelection]="false" [isDrawerOpen]="true"></device-card>
                   </div>
                   <span *ngIf="deviceCount == 0">No data available.</span>
+                </div>
+              </div>
+              <div id="test2" *ngIf="this.isdownload == true">
+                <div class="devices-count" style="
+                display: flex;
+                justify-content: space-between;
+            ">
+                  <h2 class="toolbar-filler" style="flex: 1 1 auto;"> {{totalFiles}} File{{totalFiles > 1 ?'s':''}} Found</h2>
+                  <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
+                    [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 6px;">
+                    <mat-icon aria-label="Menu" class="material-icons" (click)="IslatestView(componentSelected);">close</mat-icon>
+                  </button>
+                </div>
+                <div style="display: inline-flex; width: 100%;padding: 0px 22px;">
+                  <div class="search-wrapper" style="height: 39px;width: 100% !important;margin-top: 10px;">
+                    <input class="search-input" placeholder="Search File" type="search" [ngModel]="searchFile"
+                      (ngModelChange)="
+                        updateSelectedSearchModel($event)
+                      " />
+                    <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon" />
+                  </div>
+                </div>
+                <div class="row p-3">
+                  <lib-data-table id="file-table" [rows]="filteredFileData" [selectCols]="selectColsForFile"
+                    (setSelected)="downloadFile($event)" [cols]="ViewPreviousColumns"></lib-data-table>
                 </div>
               </div>
             </mat-nav-list>
@@ -70,12 +95,12 @@
               <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
             </div>
             <!-- </div> -->
-            <div *ngIf="isLatestView==true; else ispreviousView" class="">
-              <button class="button" type="button" btnvalue="true" (click)="IslatestView(componentSelected)">VIEW LATEST
+            <div  *ngIf="isLatestView==true; else ispreviousView">
+              <button class="button" type="button" btnvalue="true" (click)="IslatestView(componentSelected);" [hidden]="componentSelected == 'software-component' || componentSelected == 'Writeback Commands'">VIEW LATEST
                 FILES</button>
             </div>
             <ng-template #ispreviousView>
-              <button class="button" style="width:210.75px !important ;" (click)="IspreviousView()">VIEW PREVIOUS
+              <button class="button" style="width:210.75px !important ;" (click)="snav.toggle();IspreviousView()" [hidden]="componentSelected == 'software-component' || componentSelected == 'Writeback Commands'">VIEW PREVIOUS
                 FILES</button>
             </ng-template>
             <div class="upload"><button class="button" (click)="onUploadClicked()">+ UPLOAD NEW FILE</button></div>
@@ -105,6 +130,15 @@
                 [forSoftware]='false'></app-nested-collapsible-table>
             </div>
           </ng-template>
+          <!-- *ngIf="PAGES > 1 && searchModel == ''" -->
+          <div class="px-3" style="
+          display: flex;
+          width: 100%;
+          justify-content: flex-end;
+      ">
+            <pagination style="margin:0" [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
+            </pagination>
+          </div>
         </div>
       </div>
     </div>

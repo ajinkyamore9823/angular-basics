@@ -22,7 +22,13 @@ export class DeviceTypeScreenComponent implements OnInit {
   selectedDevicesView: any = [];
   dataview = ['operationalStatus','activeFaults'];
   deviceCount = 0;
-
+  CURR_PAGE: any;
+  PAGES = 1;
+  PER_PAGE = 20;
+  totalItems: any;
+  totalFiles = 0;
+  searchFile: "";
+  filteredFileData: any[];
   constructor(
     private intercom: IntercomService,
     private deviceTypeController: DeviceTypeControllerService,
@@ -69,7 +75,28 @@ export class DeviceTypeScreenComponent implements OnInit {
   SWColumns = ['Component File Name', 'Version'];
   DSCColumns = [ 'Status Code', 'Description','type'];
   EPColumns = [ 'Device type', 'Configuration label', 'Description'];
-  ViewPreviousColumns =['File name','Date and Time','Uplodadedby']
+  ViewPreviousColumns =['file name','date & time','uploaded by','downnload']
+  selectColsForFile = [{
+    name: "File Id",
+    value: "File Id",
+    selected: false
+  },
+  {
+    name: "File Name",
+    value: "File name",
+    selected: true
+  },
+  {
+    name: "Date and Time",
+    value: "Date and Time",
+    selected: true
+  },
+  {
+    name: "Uplodadedby",
+    value: "Uplodadedby",
+    selected: true
+  }
+  ]
   deviceTypeListData = [];
   selectedDevice;
   searchModel:string;
@@ -83,16 +110,23 @@ export class DeviceTypeScreenComponent implements OnInit {
   filename:string;
   additionalinforamation:string;
   isdownload:any;
+ 
 
 
   
   selectedTab(tab) {
     this.activeTab = tab;
+    this.CURR_PAGE = 1;
+    localStorage.setItem('currentPage',this.CURR_PAGE)
+    this.isdownload = false;
     this.updateComponents(tab);
   }
 
   // method overridding
   selectSidebarItem(device) {
+    this.isdownload = false;
+    this.CURR_PAGE = 1;
+    localStorage.setItem('currentPage',this.CURR_PAGE)
     this.intercom.publish('selectedDevice', device);
     if (device.deviceTypeId) {
       this.deviceTypeController.getDeviceTypeByIdUsingGET(device.deviceTypeId)
@@ -110,6 +144,7 @@ export class DeviceTypeScreenComponent implements OnInit {
 
 
   onSelectItem(device) {
+    this.CURR_PAGE = 1
     this.selectSidebarItem(device);
   }
 
@@ -157,6 +192,7 @@ export class DeviceTypeScreenComponent implements OnInit {
         .getAllDeviceFileDetailsUsingGET(this.selectedDevice.deviceType,'device-logical-component')
       .subscribe(d => {
         this.data = this.Viewprevious(d);
+        this.filteredFileData = [...this.data]
         console.log(this.data, d);
       }); 
       
@@ -166,6 +202,7 @@ export class DeviceTypeScreenComponent implements OnInit {
     .getAllDeviceFileDetailsUsingGET(this.selectedDevice.deviceType,'device-status-code')
   .subscribe(d => {
     this.data = this.Viewprevious(d);
+    this.filteredFileData = [...this.data]
     console.log(this.data, d);
   }); 
     }else if (this.componentSelected === 'Device Configuration Parameter Help') { 
@@ -174,6 +211,7 @@ export class DeviceTypeScreenComponent implements OnInit {
         .getAllDeviceFileDetailsUsingGET(this.selectedDevice.deviceType,'device-config-property')
       .subscribe(d => {
         this.data = this.Viewprevious(d);
+        this.filteredFileData = [...this.data]
         console.log(this.data, d);
       }); 
     }
@@ -289,6 +327,7 @@ export class DeviceTypeScreenComponent implements OnInit {
       };
       l.push(x);
     });
+    this.totalFiles = l.length;
     return l;
   }
   setUpHWComponents() {
@@ -297,8 +336,11 @@ export class DeviceTypeScreenComponent implements OnInit {
     this.fileUploadMessage = 'Hardware components are not selected please upload Hardware components files';
     this.fileUploadLink = '/screens/device-mgmt/hardware-component-list';
     this.deviceControllerService
-      .getDeviceLogicalComponentByDeviceTypeUsingGET(this.selectedDevice.deviceType)
+      .getDeviceLogicalComponentByDeviceTypeUsingGET(this.selectedDevice.deviceType,this.CURR_PAGE - 1,this.PER_PAGE)
       .subscribe(d => {
+        this.PAGES = d.totalPages;
+        this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
+          this.totalItems = d?.totalElements;
         this.data = this.HWprocess(d);
       });
   }
@@ -323,8 +365,11 @@ export class DeviceTypeScreenComponent implements OnInit {
     this.fileUploadMessage = 'Device status code commands are not selected please upload Device status commands';
     this.fileUploadLink = '/screens/device-mgmt/device-status-codes';
     this.deviceControllerService
-      .getDeviceStatusCodesByDeviceTypeUsingGET(this.selectedDevice.deviceType)
+      .getDeviceStatusCodesByDeviceTypeUsingGET(this.selectedDevice.deviceType,this.CURR_PAGE - 1,this.PER_PAGE)
       .subscribe(d => {
+        this.PAGES = d.totalPages;
+        this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
+          this.totalItems = d?.totalElements;
         this.data = this.DSCprocess(d);
         console.log(this.data, d,);
       });
@@ -336,8 +381,11 @@ export class DeviceTypeScreenComponent implements OnInit {
     this.fileUploadMessage = 'device configuration parameter help are not selected please upload device configuration parameter help';
     this.fileUploadLink = '/screens/device-mgmt/editable-parameter';
     this.deviceControllerService
-      .getAllToolTipByDeviceTypeUsingGET(this.selectedDevice.deviceType)
+      .getAllToolTipByDeviceTypeUsingGET(this.selectedDevice.deviceType,this.CURR_PAGE - 1,this.PER_PAGE)
       .subscribe(d => {
+        this.PAGES = d.totalPages;
+        this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
+          this.totalItems = d?.totalElements;
         this.data = this.EPprocess(d);
         console.log(this.data, d);
       });
@@ -456,10 +504,14 @@ export class DeviceTypeScreenComponent implements OnInit {
    
     downloadFile(event:any){
       console.log(event);
-      if(event?.[' ']?.fileId){
+      if(event?.[" "]?.fileId){
         this.selectionCustomer = JSON.parse(localStorage.getItem('selectionCustomer'))
         this.deviceControllerService.downloadFileUsingGET(this.selectionCustomer?.customerId,event?.[' ']?.fileId,this.selectedFilesView,'DEVICE_TYPE').subscribe(data =>{
-         console.log(data);
+          const link = this.renderer.createElement('a');
+          link.setAttribute('target', '_blank');
+          link.setAttribute('href', data['downloadUrl']);
+          window.open(data['downloadUrl'], "_blank");
+          console.log('File download completed');
         },error =>{
           if(error?.url){
             const link = this.renderer.createElement('a');
@@ -509,6 +561,23 @@ export class DeviceTypeScreenComponent implements OnInit {
         //console.log("search devices", this.devices);
 
       })
+    }
+
+    afterPageSelected(page) {
+      console.log(page);
+      this.CURR_PAGE = page;
+      localStorage.setItem('currentPage',this.CURR_PAGE)
+      //let sortOrder = this.currentSortKey + this.currentSortOrder
+      this.updateComponents(this.activeTab)
+    }
+
+    updateSelectedSearchModel(fdata:any){
+      if(fdata == ""){
+        this.filteredFileData = [...this.data]
+      }else{
+        this.filteredFileData = this.data.filter( file => file?.["file name"].indexOf(fdata)>=0);
+      }
+      
     }
   
 
