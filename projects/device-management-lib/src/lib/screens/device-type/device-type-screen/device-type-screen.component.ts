@@ -20,6 +20,7 @@ export class DeviceTypeScreenComponent implements OnInit {
   selectionCustomer: any;
   selectedFilesView: string;
   selectedDevicesView: any = [];
+  searchDevice: any;a
   dataview = ['operationalStatus','activeFaults'];
   deviceCount = 0;
   CURR_PAGE: any;
@@ -29,6 +30,8 @@ export class DeviceTypeScreenComponent implements OnInit {
   totalFiles = 0;
   searchFile: "";
   filteredFileData: any[];
+  fitleredRefData: any[];
+  devicesForfilter: any;
   constructor(
     private intercom: IntercomService,
     private deviceTypeController: DeviceTypeControllerService,
@@ -50,7 +53,7 @@ export class DeviceTypeScreenComponent implements OnInit {
   };
 
   //'Hardware Components'
-  tabs = ['Software Components', 'Writeback Commands','Hardware Components','Device Status Codes', 'Device Configuration Parameter Help'];
+  tabs = ['Software Components', 'Writeback Commands','Hardware Components','Device Status Codes', 'Device Editable Parameter'];
   curActiveTabIndex:number;
   eventsSubject: Subject<number> = new Subject<number>();
 
@@ -134,6 +137,7 @@ export class DeviceTypeScreenComponent implements OnInit {
           this.intercom.setPersist('selectedDevice', resp);
           this.selectedDevice = resp;
           this.data = []; 
+          this.fitleredRefData = [];
           this.eventsSubject.next(0);
           this.updateComponents('software-component');
         });
@@ -205,7 +209,7 @@ export class DeviceTypeScreenComponent implements OnInit {
     this.filteredFileData = [...this.data]
     console.log(this.data, d);
   }); 
-    }else if (this.componentSelected === 'Device Configuration Parameter Help') { 
+    }else if (this.componentSelected === 'Device Editable Parameter') { 
       this.selectedFilesView = "device-config-property"
       this.referencedatatypecontrollerservice
         .getAllDeviceFileDetailsUsingGET(this.selectedDevice.deviceType,'device-config-property')
@@ -306,9 +310,9 @@ export class DeviceTypeScreenComponent implements OnInit {
     const l = [];
     data.content.forEach(d => {
       const x = {
-        'deviceType': d.deviceType,
         twinLabel:d.twinLabel,
         toolTip: d.toolTip,
+        'deviceType': d.deviceType,
       };
       l.push(x);
     });
@@ -316,7 +320,7 @@ export class DeviceTypeScreenComponent implements OnInit {
   }
   public Viewprevious(data) {
     const l = [];
-    
+    data.content = [...data.content.sort((a,b)=>(new Date(b.uploadedOn).getTime())-(new Date(a.uploadedOn).getTime()))]
     data.content.forEach(d => {
       const x = {
         'file name': d.filename,
@@ -342,6 +346,7 @@ export class DeviceTypeScreenComponent implements OnInit {
         this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
           this.totalItems = d?.totalElements;
         this.data = this.HWprocess(d);
+        this.fitleredRefData = [...this.data]
       });
   }
 
@@ -354,6 +359,7 @@ export class DeviceTypeScreenComponent implements OnInit {
       .getWbCommandsForDeviceTypeUsingGET(this.selectedDevice.deviceTypeId)
       .subscribe(d => {
         this.data = this.process(d);
+        this.fitleredRefData = [...this.data]
         console.log(this.data, d);
       });
   }
@@ -371,14 +377,15 @@ export class DeviceTypeScreenComponent implements OnInit {
         this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
           this.totalItems = d?.totalElements;
         this.data = this.DSCprocess(d);
+        this.fitleredRefData = [...this.data]
         console.log(this.data, d,);
       });
   } 
 
   setUpEPCommands() {
     this.displayedColumns = this.EPColumns;
-    this.componentFileUploadMessage = 'Upload device configuration parameter help list';
-    this.fileUploadMessage = 'device configuration parameter help are not selected please upload device configuration parameter help';
+    this.componentFileUploadMessage = 'Upload Device Editable Parameter list';
+    this.fileUploadMessage = 'Device Editable Parameter are not selected please upload Device Editable Parameter';
     this.fileUploadLink = '/screens/device-mgmt/editable-parameter';
     this.deviceControllerService
       .getAllToolTipByDeviceTypeUsingGET(this.selectedDevice.deviceType,this.CURR_PAGE - 1,this.PER_PAGE)
@@ -387,6 +394,7 @@ export class DeviceTypeScreenComponent implements OnInit {
         this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
           this.totalItems = d?.totalElements;
         this.data = this.EPprocess(d);
+        this.fitleredRefData = [...this.data]
         console.log(this.data, d);
       });
   }
@@ -407,6 +415,7 @@ export class DeviceTypeScreenComponent implements OnInit {
       this.contentDataMappingResourceService.getAllContentVersionByPackageVersionIdUsingGET(this.selectedDevice.packageVersionId).subscribe(d=>{        
         packageData["children"] = this.SWprocess(d?.content);
         this.data = [packageData];
+        this.fitleredRefData = [...this.data]
           console.log(this.data, d);
       })
     })
@@ -415,6 +424,7 @@ export class DeviceTypeScreenComponent implements OnInit {
 
   public updateComponents(name) {
     this.data = [];
+    this.fitleredRefData = []
     this.componentSelected = name;
     if (name === 'Hardware Components') {
       this.setUpHWComponents();
@@ -422,7 +432,7 @@ export class DeviceTypeScreenComponent implements OnInit {
       this.setUpWBCommands();
     } else if (name === 'Device Status Codes'){
       this.setUpDevicestatusCodes();
-    }else if (name === 'Device Configuration Parameter Help'){
+    }else if (name === 'Device Editable Parameter'){
       this.setUpEPCommands()
     }
     else {
@@ -447,7 +457,7 @@ export class DeviceTypeScreenComponent implements OnInit {
       console.log( 'comp--',this.componentSelected);
       return 'my-DSCcomp'
     }
-    else if(this.componentSelected === 'Device Configuration Parameter Help'){
+    else if(this.componentSelected === 'Device Editable Parameter'){
       console.log( 'comp--',this.componentSelected);
       return 'my-EPcomp'
     }
@@ -470,7 +480,7 @@ export class DeviceTypeScreenComponent implements OnInit {
       console.log( 'comp--',this.componentSelected);
       return 'for-DSCcomp'
     }
-    else if (this.componentSelected === 'Device Configuration Parameter Help'){
+    else if (this.componentSelected === 'Device Editable Parameter'){
       console.log( 'comp--',this.componentSelected);
       return 'for-EPcomp'
     }
@@ -481,21 +491,15 @@ export class DeviceTypeScreenComponent implements OnInit {
   //     if(this.displayedColumns === )
   // }
   updateSearchModel($event: string) {
-      const text = $event.toLowerCase();
-      if (text) {
-        this.filteredContents = this.selectedDevice.filter(user => {
-          let isMatched = false;
-          Object.keys(this.selectedDevice[0]).forEach(fdk => {
-            if ((user[fdk] || '').toLowerCase().includes(text)) {
-              isMatched = true;
-            }
-          });
-          return isMatched;
-        });
-      } else {
-        this.filteredContents = null;
-      }
+      const text = $event;
+      if(text == ""){
+        this.fitleredRefData = [...this.data]
+      }else{
+        let key = Object.keys(this.data[0])[0]
+        this.fitleredRefData = this.data.filter( file => file[key].toString().indexOf(text)>=0);
     }
+  }
+
     snakeToHypen = str => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
     group
       .toUpperCase()
@@ -532,7 +536,7 @@ export class DeviceTypeScreenComponent implements OnInit {
         "filterCriteria": `{\"$and\":[{\"customer_id\":${selectedCustomer?.customerId}},{\"device_type_id\":${parseInt(this.selectedDevice.deviceTypeId)}}]}`
       }
       this.deviceControllerService.getDeviceDetailsBySearchUsingPOST(filter, 0, 100).subscribe((x: any) => {
-        let devicesForfilter = x.content.map((y: any) => {
+        this.devicesForfilter = x.content.map((y: any) => {
           return { ...y, isChecked: false }
         });
         this.deviceCount = x?.numberOfElements;
@@ -550,7 +554,7 @@ export class DeviceTypeScreenComponent implements OnInit {
         //     this.onSelectDevice(item);
         //   });
         // }
-        this.selectedDevicesView = [...devicesForfilter];
+        this.selectedDevicesView = [...this.devicesForfilter];
         // this.devicesForFilter = devicesForfilter;
         // this.devicesFound = this.devicesForFilter.length;
         // this.devices = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
@@ -578,6 +582,14 @@ export class DeviceTypeScreenComponent implements OnInit {
         this.filteredFileData = this.data.filter( file => file?.["file name"].indexOf(fdata)>=0);
       }
       
+    }
+
+    updateSelectedSearchModelForDevice(deviceName:any){
+      if(deviceName == ""){
+        this.selectedDevicesView = [...this.devicesForfilter];
+      }else[
+        this.selectedDevicesView = this.devicesForfilter.filter( file => file["serialNo"].indexOf(deviceName)>=0)
+      ]
     }
   
 

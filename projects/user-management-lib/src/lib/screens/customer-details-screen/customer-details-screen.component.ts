@@ -1725,6 +1725,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
     this.totalFiles = 0;
     this.referenceDataFilesControllerService.getAllFileDetailsUsingGET(this.selectionCustomer.customerId, this.snakeToHypen(localStorage.getItem('upload title'))).subscribe(data => {
       this.fileData = data?.content
+      this.fileData = this.fileData.sort((a,b)=>(new Date(b.uploadedOn).getTime())-(new Date(a.uploadedOn).getTime()))
       this.filteredFileData = [...this.fileData]
       this.totalFiles = data?.totalElements
     })
