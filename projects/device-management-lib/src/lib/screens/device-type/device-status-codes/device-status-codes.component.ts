@@ -20,7 +20,7 @@ export class DeviceStatusCodesComponent implements OnInit {
   public device: any = null;
   public selectedDevice;
   contentOptions = {
-    createBtn: 'Save',
+    createBtn: 'Upload',
     cancleBtn: 'Cancel',
     tab: ['Device Status Codes'],
     onCreateClicked: this.uploadDSCFile.bind(this),
@@ -128,6 +128,8 @@ capitalizeFirstLetter(string) {
       this.csvData.push(y)
       z.push(x);
     });
+    console.log(z);
+    
     return z;
   }
   uploadInfo = {
@@ -182,7 +184,6 @@ onUploadClicked() {
   const inp = document.getElementById('file_input') as any;
   inp.click();
   inp.onchange = (event) => {
-    let fileList = event;
     if(inp.files !== undefined && inp.files[0].type !== "text/csv"){
       this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  devicve status code details.', TOASTER_TYPES.ERROR);
       return false;
@@ -210,15 +211,19 @@ onUploadClicked() {
             console.log('Arg: ', arg);
             if(arg != undefined && arg.length > 0){
               if(JSON.stringify(Object.keys(arg[0])) !== JSON.stringify(['status_code','description','device_type'])){
-                //this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  devicve status code details.', TOASTER_TYPES.ERROR);
-                //return false;
+                this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  devicve status code details.', TOASTER_TYPES.ERROR);
                 this.dataSource = [];
                 this.invalidFile = true;
+                dialogRef.close();
+                this.loading = false;
+                this.file = null;
+                return false;
+              } else{
+                this.invalidFile = false;
+                this.data = arg;
+              this.dataSource = this.process(arg);
+              console.log(this.dataSource);
               }
-            }else{
-              this.invalidFile = false;
-              this.data = arg;
-            this.dataSource = this.process(arg);
             }
             console.log('s: ', this.dataSource);
             setTimeout(() => {

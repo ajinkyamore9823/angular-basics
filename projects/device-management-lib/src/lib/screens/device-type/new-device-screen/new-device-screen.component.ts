@@ -64,6 +64,7 @@ export class NewDeviceScreenComponent implements OnInit {
         };
         this.intercom.showToaster('Device type created!', `Device Type is created successfully`, TOASTER_TYPES.SUCCESS);
         this.intercom.publish('selectedDevice', createdDeviceType);
+        this.intercom.setPersist('selectedDevice', createdDeviceType);
         this.router.navigateByUrl('/screens/device-mgmt/device-type/' + resp.deviceTypeId);
       }, (err) => {
         console.log("err creating device type",err)

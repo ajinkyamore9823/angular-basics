@@ -1,5 +1,5 @@
 <listing-content-area [listOptions]="listOptions" pageTitle="Device Type Management" id="setPgeWdt"
-  breadcrumb="Device Type Management > Device Type Details">
+  breadcrumb="Device Type Management > Device Type Details" [selectedDevice]="selectedDevice">
 
   <tabs [tabs]='mainContentOptions.tabs' (afterTabSelected)="afterTabSelected($event)"></tabs>
 
@@ -119,7 +119,7 @@
               <button class="button" style="width:210.75px !important ;" (click)="snav1.toggle();IspreviousView()" [hidden]="componentSelected == 'software-component' || componentSelected == 'Writeback Commands'">VIEW PREVIOUS
                 FILES</button>
             </ng-template>
-            <div class="upload"><button class="button" (click)="onUploadClicked()">+ UPLOAD NEW FILE</button></div>
+            <div class="upload" *ngIf="activeTab !== 'Software Components' && activeTab !== 'Writeback Commands'"><button class="button" (click)="onUploadClicked()">+ UPLOAD NEW FILE</button></div>
           </div>
           <div *ngIf="data.length == 0;else onData">
             <div class="my-4">
@@ -141,7 +141,7 @@
           </div>
           <ng-template #onData>
             <div class="my-5">
-              <app-nested-collapsible-table id='forTableStyle' [ngClass]="getActiveComp()" [dataSource]="fitleredRefData"
+              <app-nested-collapsible-table id='forTableStyle' [ngClass]="getActiveComp()" [dataSource]="fitleredRefData" 
                 (download)="downloadFile($event)" [isdownload]="isdownload"
                 [forSoftware]='false'></app-nested-collapsible-table>
             </div>

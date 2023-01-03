@@ -20,7 +20,7 @@ export class WritebackCommandListComponent implements OnInit {
   public selectedDevice;
 
   contentOptions = {
-    createBtn: 'Save',
+    createBtn: 'Upload',
     cancleBtn: 'Cancel',
     tab: ['Writeback Commands'],
     onCreateClicked: this.uploadWriteBackCommandFile.bind(this),
