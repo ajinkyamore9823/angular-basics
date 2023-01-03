@@ -20,7 +20,7 @@ export class EditableParameterComponent implements OnInit {
   public device: any = null;
   public selectedDevice;
   contentOptions = {
-    createBtn: 'Save',
+    createBtn: 'Upload',
     cancleBtn: 'Cancel',
     tab: ['Device configuration parameter help'],
     onCreateClicked: this.uploadEPFile.bind(this),

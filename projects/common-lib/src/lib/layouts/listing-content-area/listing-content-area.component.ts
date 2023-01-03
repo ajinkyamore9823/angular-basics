@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { IntercomService } from '../../services/intercom.service';
 
 @Component({
   selector: 'listing-content-area',
@@ -16,28 +17,29 @@ export class ListingContentAreaComponent implements OnInit {
   @Input() sortOptionChanged;
   @Input() selectedDevice;
   @Output() viewDevicesClicked = new EventEmitter<any>();
-  constructor() { }
+  constructor(private intercom: IntercomService) { }
 
   ngOnInit(): void {
+    this.selectedDevice = this.intercom.getPersist('selectedDevice')
   }
 
-  mapClickedEvent(event){
-    console.log("map event in listing content",event);
+  mapClickedEvent(event) {
+    console.log("map event in listing content", event);
     this.mapClicked.emit(event);
   }
 
-  filterClickedEvent(event){
-    console.log("filter event in listing content",event)
+  filterClickedEvent(event) {
+    console.log("filter event in listing content", event)
     this.filterClicked.emit(event)
   }
 
-  updatedDevicesEvent(event){
+  updatedDevicesEvent(event) {
     this.updatedDevices.emit(event)
-    console.log("devices event in content",event)
-}
+    console.log("devices event in content", event)
+  }
 
-afterSelectingViewDevices(event){
-  this.viewDevicesClicked.emit(event)
-}
+  afterSelectingViewDevices(event) {
+    this.viewDevicesClicked.emit(event)
+  }
 
 }

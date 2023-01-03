@@ -21,7 +21,7 @@ export class SoftwareComponentListComponent implements OnInit {
   disableSaveBtn = false;
 
   contentOptions = {
-    createBtn: 'Save',
+    createBtn: 'Upload',
     cancleBtn: 'Cancel',
     tab: ['Software Components'],
     onCreateClicked: this.createNewGroup.bind(this),
