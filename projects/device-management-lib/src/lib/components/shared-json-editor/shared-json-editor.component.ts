@@ -32,6 +32,7 @@ export class FileFlatNode {
   isObject: boolean;
   dataType: string;
   isMainNode: boolean;
+  rootKey?: string;
   constructor(
   ) { }
 }
@@ -196,11 +197,17 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
       flatNode.type2 = node.type
     }else{
       if(node.type != undefined){
+        if(node.filename === 'value' && node.dataType === 'string' && level === 1){
+          let Obj = this.findNestedObj(this.jsonObject,'value', node.type)
+          if(Obj != undefined){
+           val = Obj[node.filename]
+          }
+        }else{
         let Obj = this.findNestedObj(this.jsonObject,node.filename)
-        //let val;
        if(Obj != undefined){
         val = Obj[node.filename]
        }
+      }
       }
       flatNode.type2 = val;
     }
@@ -210,7 +217,12 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
     flatNode.isObject = node.isObject;     // us to hide the expand button in a node
     flatNode.dataType = node.dataType;
     flatNode.isMainNode = node.isMainNode;
+    if(!isNaN(parseInt(node.filename)) && node.children&&node.children.length && node.children[0].filename=== 'propertyName'){
+
+      flatNode.rootKey = node.children[0].type;
+    }
     this.flatNodeMap.set(flatNode, node);
+  
     this.nestedNodeMap.set(node, flatNode);
     return flatNode;
   }
@@ -485,10 +497,14 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
     });
   }
 
-  findNestedObj(entireObj, keyToFind) {
+  findNestedObj(entireObj, keyToFind, findVal?) {
     let foundObj;
     JSON.stringify(entireObj, (_, nestedValue) => {
-      if (nestedValue && nestedValue[keyToFind]) {
+
+      if(nestedValue&&findVal&& nestedValue[keyToFind]&&typeof nestedValue[keyToFind] === 'string' &&keyToFind === 'value'){
+        foundObj = nestedValue;
+      }
+      else if (nestedValue && !findVal && nestedValue[keyToFind]) {
         foundObj = nestedValue;
       }
       return nestedValue;
