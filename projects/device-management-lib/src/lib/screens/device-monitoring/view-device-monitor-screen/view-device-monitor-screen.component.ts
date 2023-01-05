@@ -253,12 +253,15 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
         };
 
         if (this.deviceMonitoringListData !== undefined && this.deviceMonitoringListData.length > 0) {
-          console.log("fail in loading", this.selectedDevice)
-          if (this.deviceGroupDevice === false) {
-            this.selectSidebarItem(this.deviceMonitoringListData[0][0]);
+          console.log("fail in loading", this.selectedDevice);
+          if (this.intercom.getPersist('selectedDevice')) {
+            this.intercom.setPersist('selectedDevice', this.intercom.getPersist('selectedDevice'));
           }
-          this.intercom.setPersist('selectedDevice', this.deviceMonitoringListData[0][0]);
-          this.selectedDevice = this.deviceMonitoringListData[0][0];
+          // if (this.deviceGroupDevice === false) {
+          //   this.selectSidebarItem(this.deviceMonitoringListData[0][0]);
+          // }
+          // this.intercom.setPersist('selectedDevice', this.deviceMonitoringListData[0][0]);
+          // this.selectedDevice = this.deviceMonitoringListData[0][0];
           //this.fetchInfo(this.selectedDevice);
         }
       });
@@ -473,8 +476,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
       this.desiredData = [];
       this.nonUpdatedJson.forEach(element => {
         this.showProperties = false;
-        this.deviceController.getDeviceByIdAndPropertyNameUsingGET(this.selectedDevice.deviceId,element?.propertyName).subscribe(data=>{
-          this.desiredData.push({propertyName : data['propertyName'], value: data['value'] });
+        this.deviceController.getDeviceByIdAndPropertyNameUsingGET(this.selectedDevice.deviceId, element?.propertyName).subscribe(data => {
+          this.desiredData.push({ propertyName: data['propertyName'], value: data['value'] });
         })
         setTimeout(() => {
           this.showProperties = true;
@@ -921,12 +924,12 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
             //     }
             //     this.disableUpdateBtn = false;
             //   })
-              if (o.propertyName === updatedPropsJson[updatedPropsJson.length - 1].propertyName) {
-                this.intercom.showToaster('Updated properties', updatedProps.join(', '), 'INFO');
-                this.updateDevicePropertiesJson();
-              }
+            if (o.propertyName === updatedPropsJson[updatedPropsJson.length - 1].propertyName) {
+              this.intercom.showToaster('Updated properties', updatedProps.join(', '), 'INFO');
+              this.updateDevicePropertiesJson();
+            }
 
-              this.disableUpdateBtn = false;
+            this.disableUpdateBtn = false;
           });
       });
       setTimeout(() => {

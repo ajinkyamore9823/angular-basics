@@ -148,7 +148,7 @@ capitalizeFirstLetter(string) {
     console.log('on file drop', event);
   const fileList = event;
   if(fileList !== undefined && fileList[0].type !== "text/csv"){
-    this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  devicve status code details.', TOASTER_TYPES.ERROR);
+    this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
     return false;
   }
   this.file = fileList[0];
@@ -185,7 +185,7 @@ onUploadClicked() {
   inp.click();
   inp.onchange = (event) => {
     if(inp.files !== undefined && inp.files[0].type !== "text/csv"){
-      this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  devicve status code details.', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
       return false;
     }
 
@@ -211,7 +211,7 @@ onUploadClicked() {
             console.log('Arg: ', arg);
             if(arg != undefined && arg.length > 0){
               if(JSON.stringify(Object.keys(arg[0])) !== JSON.stringify(['status_code','description','device_type'])){
-                this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  devicve status code details.', TOASTER_TYPES.ERROR);
+                this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
                 this.dataSource = [];
                 this.invalidFile = true;
                 dialogRef.close();
@@ -231,7 +231,7 @@ onUploadClicked() {
               dialogRef.close();
               if(this.invalidFile == true){
                 setTimeout(()=>{
-                  this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  devicve status code details.', TOASTER_TYPES.ERROR);
+                  this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
                 },1000)
               }
             }, 1000);

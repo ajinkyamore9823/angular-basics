@@ -5,6 +5,7 @@ import { COMPONENT_STATE, IntercomService, PaginationComponent } from 'common-li
 import { isString } from 'util';
 import { Utility } from '../../utility';
 import { CustomerDetailsHierarchyScreenComponent } from '../customer-details-hierarchy-screen/customer-details-hierarchy-screen.component';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'lib-customer-details-screen',
@@ -1165,6 +1166,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
 
   ngOnInit(): void {
     this.selectionCustomer = this.intercom.getPersist('selectionCustomer');
+    console.log(1111111111111133333, this.selectionCustomer)
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.intercom.setSelectedModule('customer-mgmt');
     if (this.selectionCustomer && Object.keys(this.selectionCustomer).length > 0) {
@@ -1179,7 +1181,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
       });
       this.listOptions = { ...this.listOptions, list: customerList };
       if (!this.selectionCustomer || Object.keys(this.selectionCustomer).length == 0) {
-        this.intercom.setPersist('selectionCustomer', customerList[0]);
+        // this.intercom.setPersist('selectionCustomer', customerList[0]);
         // this.intercom.selectionCustomer = customerList[0];
         this.selectionCustomer = customerList[0];
         this.updateCustomerContent(customerList[0]);
@@ -1726,6 +1728,11 @@ export class CustomerDetailsScreenComponent implements OnInit {
     this.referenceDataFilesControllerService.getAllFileDetailsUsingGET(this.selectionCustomer.customerId, this.snakeToHypen(localStorage.getItem('upload title'))).subscribe(data => {
       this.fileData = data?.content
       this.fileData = this.fileData.sort((a,b)=>(new Date(b.uploadedOn).getTime())-(new Date(a.uploadedOn).getTime()))
+      const dt = new DatePipe('en-US');
+      const fData = this.fileData.map(p =>{
+        return { ...p, 'uploadedOn': dt.transform(p.uploadedOn, 'MMM d, y, h:mm:ss a') }
+    });
+this.fileData = fData;
       this.filteredFileData = [...this.fileData]
       this.totalFiles = data?.totalElements
     })
@@ -1766,7 +1773,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
     if(data == ""){
       this.filteredFileData = [...this.fileData]
     }else{
-      this.filteredFileData = this.fileData.filter( file => file?.filename.indexOf(data)>=0);
+      this.filteredFileData = this.fileData.filter( file => file?.filename.toLowerCase().indexOf(data.toLowerCase())>=0);
     }
     
   }
@@ -1776,7 +1783,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
     if(data == ""){
       this.afterPageSelected(this.CURR_PAGE);
     }else{
-      this.filteredRefData = this.refDataSet.filter( file => file?.[this.RefDataVieCols[this.activeSlide][0]].indexOf(data)>=0);
+      this.filteredRefData = this.refDataSet.filter( file => (file?.[this.RefDataVieCols[this.activeSlide][0]]).toLowerCase().indexOf(data.toLowerCase())>=0);
     }
     
   }

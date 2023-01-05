@@ -195,10 +195,11 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
       this.content = changes.listOptions.currentValue.list;
       if (this.listOptions.paginationEnabled) {
         this.sort(0, false);
-        if (this.intercom.getPersist('selectedDevice')) {
-          this.selectSidebarItem(this.intercom.getPersist('selectedDevice'))
+        if (this.intercom.getPersist('selectionCustomer') && Object.keys(this.intercom.getPersist('selectionCustomer')).length > 0) {
+          this.selectSidebarItem(this.intercom.getPersist('selectionCustomer'))
         } else {
-          this.selectSidebarItem(this.content[0])
+          this.selectSidebarItem(this.content[0]);
+          // this.intercom.setPersist('selectionCustomer', this.content[0])
         }
         this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
         this.PAGES = this.paginatedContent.length;
@@ -312,7 +313,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
       this.selectSidebarItem(this.selectedUser);
     }
     else if (this.selectedModule === 'customer-mgmt') {
-      this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
+      this.selectedCustomer = this.intercom.getPersist('selectionCustomer');
       console.log('this.custom', this.selectedCustomer);
       this.selectSidebarItem(this.selectedCustomer);
     }
@@ -484,7 +485,9 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
 
   onFilterClicked() {
     this.showFilter = !this.showFilter;
-    if (this.paginatedContent && this.paginatedContent[0] !== undefined && this.paginatedContent[0][0] !== undefined && Object.keys(this.paginatedContent[0][0]).length > 0) {
+    if (this.intercom.getPersist('selectedDevice')) {
+      this.selectSidebarItem(this.intercom.getPersist('selectedDevice'))
+    } else if (this.paginatedContent && this.paginatedContent[0] !== undefined && this.paginatedContent[0][0] !== undefined && Object.keys(this.paginatedContent[0][0]).length > 0) {
       this.selectSidebarItem(this.paginatedContent[0][0]);
     }
     this.filterClicked.emit(this.showFilter);
