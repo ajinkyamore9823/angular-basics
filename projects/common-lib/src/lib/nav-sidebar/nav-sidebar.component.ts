@@ -281,8 +281,7 @@ export class NavSidebarComponent implements OnInit {
     })
   }
   checkLocalStorage(item){
-    if(item.name === 'Device Type Management'){
-      this.intercom.setPersist('selectedDevice', undefined)
-    }
+      this.intercom.setPersist('selectedDevice', undefined);
+      this.intercom.setPersist('selectionCustomer', undefined)
   }
 }
