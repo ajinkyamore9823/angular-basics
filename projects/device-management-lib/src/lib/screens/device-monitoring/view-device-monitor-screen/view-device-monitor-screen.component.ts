@@ -336,7 +336,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
     if (this.selectedDevice.deviceId) {
       console.log("success in loading", this.selectedDevice, Object.keys(this.selectedDevice))
 
-      this.fetchInfo(this.selectedDevice);
+      // this.fetchInfo(this.selectedDevice);
     }
     //Starting timer for 30 secs
     this.timer = timer(1, 30000);
@@ -469,10 +469,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
     this.updateDevicePropertiesJson();
   }
   updateDevicePropertiesJson() {
+    this.desiredData = [];
     this.deviceController.getAllDeviceTwinReportedPropertiesUsingGET(this.selectedDevice.deviceId).subscribe((reportedData: any) => {
       this.nonUpdatedJson = reportedData.content.filter((item) => {
         return item.propertyName.toLowerCase() !== 'keystatus'
-      })
+      });
       this.desiredData = [];
       this.nonUpdatedJson.forEach(element => {
         this.showProperties = false;
@@ -483,7 +484,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
           this.showProperties = true;
         }, 1500);
       });
-      console.warn('Not able to get reported properties');
+      console.log('Not able to get reported properties');
     });
   }
   deviceCardClick(item) {
