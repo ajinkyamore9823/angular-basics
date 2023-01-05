@@ -32,7 +32,7 @@
             </div>
         </ng-template> -->
         <button type="button" class="btn btn-outline-secondary" style="padding:0;color: #BBBDC0;"
-        [ngbPopover]="infoicon"     popoverClass="my-info-class" container="body" *ngIf="keyColumnMappaing[cardKeys[3]] != null">
+        [ngbPopover]="infoicon"     popoverClass="my-info-class" container="body" *ngIf="cardKeys.length > 3">
             <mat-icon style="margin-right: 5px;margin-top: 5px;" class="white-icon">info_outlined</mat-icon>
         </button>
     </div>

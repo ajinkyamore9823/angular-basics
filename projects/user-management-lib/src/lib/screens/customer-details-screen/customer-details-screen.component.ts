@@ -16,7 +16,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   fileData: any = [];
   CURR_PAGE: any;
   PAGES = 2;
-  PER_PAGE = 5;
+  PER_PAGE = 6;
   currentSortKey: string;
   currentSortOrder: string;
   searchFile: string;
@@ -1055,7 +1055,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         localStorage.setItem('upload title', key);
         break;
       case 'Facility':
-        this.cardKeys = [...this.RefDataVieCols[key]];
+        //this.cardKeys = [...this.RefDataVieCols[key]];
         this.selectableCols = [...this.selectColsForFacility];
         this.refDataSet = this.facilityData;
         this.cardKeys = [...this.RefDataVieCols[key]];
@@ -1063,7 +1063,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         localStorage.setItem('upload title', key);
         break;
       case 'Station':
-        this.cardKeys = [...this.RefDataVieCols[key]];
+        //this.cardKeys = [...this.RefDataVieCols[key]];
         this.selectableCols = [...this.selectColsForStation];
         this.refDataSet = this.stationData;
         this.cardKeys = [...this.RefDataVieCols[key]];
@@ -1082,7 +1082,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.cardKeys = [...this.RefDataVieCols[key]];
         this.selectableCols = [...this.selectColsForListOfVehicles];
         this.refDataSet = this.vehicleData;
-        this.cardKeys = [...this.RefDataVieCols[key]];
+        //this.cardKeys = [...this.RefDataVieCols[key]];
         this.filteredRefData = [...this.refDataSet]
         localStorage.setItem('upload title', key);
         break;
@@ -1095,7 +1095,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         localStorage.setItem('upload title', key);
         break;
       case 'Gate Array':
-        this.cardKeys = [...this.RefDataVieCols[key]];
+        //this.cardKeys = [...this.RefDataVieCols[key]];
         this.selectableCols = [...this.selectColsForGateArrays];
         this.refDataSet = this.arrayData;
         this.cardKeys = [...this.RefDataVieCols[key]];
@@ -1103,7 +1103,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         localStorage.setItem('upload title', key);
         break;
       case 'Station Device Position':
-        this.cardKeys = [...this.RefDataVieCols[key]];
+        //this.cardKeys = [...this.RefDataVieCols[key]];
         this.selectableCols = [...this.selectColsForStationDevicePosition];
         this.refDataSet = this.stationPositionData;
         this.cardKeys = [...this.RefDataVieCols[key]];
@@ -1122,7 +1122,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
     'Gate Array': ['arrayName', 'stationId', 'subStationId', 'arrayId'],
     'Vehicle': ['vehicleId', 'facilityId', 'operatorId'],
     'Vehicle Device Position': ['position', 'vehicleId', 'operatorId','logicalDeviceId','devcieType'],
-    'Station Device Position': ['positionName','stationId','logicalDeviceId', 'deviceType', 'hostDevice', 'subStationId','arrayId','hostDeviceId','arrayPosition'],
+    'Station Device Position': ['positionName','stationId','logicalDeviceId', 'arrayPosition', 'subStationId','hostDevice','arrayId', 'deviceType','hostDeviceId'],
   }
 
 

@@ -33,7 +33,11 @@ export class CustomerDetailsHierarchyScreenComponent implements OnInit {
     "devcieType" : "Device Type",
     "facilityId": "Facility Id",
     "customerId" : "Customer Id",
-    "logicalDeviceId": "Logical Device Id"
+    "logicalDeviceId": "Logical Device Id",
+    "arrayPosition" : "Array Position",
+    "hostDevice" : "Host Device",
+    "agencyId" : "Agency Id",
+    "arrayId":  "Array Id"
   }
   constructor() { }
 
