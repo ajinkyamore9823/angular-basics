@@ -1,10 +1,12 @@
 <listing-content-area [listOptions]="listOptions" pageTitle="Device Type Management" id="setPgeWdt"
   breadcrumb="Device Type Management > Device Type Details" [selectedDevice]="selectedDevice">
 
-  <tabs [tabs]='mainContentOptions.tabs' (afterTabSelected)="afterTabSelected($event)"></tabs>
+  <div style="position: sticky;top: 0vh;background-color: #1f2327;z-index: 10000;" [ngStyle]="{'top': breadHeight}">
+    <tabs [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions" (afterTabSelected)="afterTabSelected($event)"></tabs>
+  
+    <tabs-content-area  [mainContentOptions]="mainContentOptions" id="btnRgtMrgn"></tabs-content-area>
+  </div>
 
- 
- <tabs-content-area [mainContentOptions]="mainContentOptions" id="btnRgtMrgn">
     <div class="row"
       style=" border-radius: 8px;height: 64px;margin-left: 0.5px; width: 100%; background-color: rgba(41,61,74,0.46); box-shadow: 0 1px 4px 0 rgba(0,0,0,0.2);margin-top: 15px;">
       <div class="col-md-4" style="border-right: 1px solid #4E5458;height: 64px;">
@@ -158,5 +160,4 @@
         </div>
       </div>
     </div>
-  </tabs-content-area>
 </listing-content-area>

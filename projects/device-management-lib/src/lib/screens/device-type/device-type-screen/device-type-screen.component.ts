@@ -33,6 +33,7 @@ export class DeviceTypeScreenComponent implements OnInit {
   filteredFileData: any[];
   fitleredRefData: any[];
   devicesForfilter: any;
+  breadHeight = 0;
   constructor(
     private intercom: IntercomService,
     private deviceTypeController: DeviceTypeControllerService,
@@ -222,6 +223,8 @@ export class DeviceTypeScreenComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.breadHeight = this.intercom.getPersist('breadHeight');
+
     this.data = [];
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.componentSelected = 'software-component';
