@@ -140,7 +140,7 @@
           <div id="test1">
             <div class="devices-count">
               <h2 class="toolbar-filler"> {{totalFiles}} Files Found</h2>
-              <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
+              <button mat-icon-button (click)="snav.toggle();clearSearchText();" class="mat-icon-button sidenav-toggle-button"
                 [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 6px;">
                 <mat-icon aria-label="Menu" class="material-icons" (click)="afterPageSelected(CURR_PAGE)">close
                 </mat-icon>
@@ -148,7 +148,7 @@
             </div>
             <div style="display: inline-flex; width: 100%;padding: 20px 22px;">
               <div class="search-wrapper" style="height: 39px;width: 100%;margin-top: 10px;">
-                <input class="search-input" placeholder="Search File" type="search" [ngModel]="searchFile"
+                <input class="search-input" placeholder="Search File" type="search" [(ngModel)]="searchFile"
                   (ngModelChange)="
                     updateSelectedSearchModel($event)
                   " />

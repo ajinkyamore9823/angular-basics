@@ -219,6 +219,7 @@ export class DeviceTypeScreenComponent implements OnInit {
           console.log(this.data, d);
         });
     }
+    this.searchFile = ''
   }
 
   ngOnInit(): void {
