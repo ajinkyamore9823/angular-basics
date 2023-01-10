@@ -64,6 +64,44 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     return z;
   }
 
+  checkDeviceType(data) {
+    let arr = data.filter(item => {
+      return `${item.customer_id}` !== `${this.activeCustomerId}`
+    })
+    if (arr.length) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+  csvCols = {
+    'Agency': ['agency_id', 'agency_name', 'geographical_area', 'customer_id'],
+    'Operator': ['operator_id', 'agency_id', 'operator_name', 'operator_type', 'geographical_area', 'customer_id'],
+    'Facility': ['facility_id', 'operator_id', 'facility_name', 'geographical_area', 'latitude', 'longitude', 'customer_id'],
+    'Station': ['station_id', 'operator_id', 'station_name', 'geographical_area', 'latitude', 'longitude', 'customer_id'],
+    'Sub Station': ['sub_station_id', 'station_id', 'sub_station_name', 'customer_id'],
+    'Gate Array': ['array_id', 'station_id', 'sub_station_id', 'array_name', 'customer_id'],
+    'Vehicle': ['vehicle_id', 'operator_id', 'facility_id', 'customer_id'],
+    'Vehicle Device Position': ['vehicle_device_position_id', 'logical_device_id', 'device_type', 'operator_id', 'vehicle_id', 'position', 'file_id', 'customer_id'],
+    'Station Device Position': ['station_device_position_id', 'logical_device_id', 'device_type', 'host_device', 'station_id', 'sub_station_id', 'array_id', 'position_name', 'host_device_id', 'array_position', 'customer_id'],
+  }
+  checkProps(obj) {
+    let arr = Object.keys(obj);
+    return this.csvCols[this.type].every(v => arr.includes(v));
+  }
+  getErrorKey(type) {
+    switch (type) {
+      case 'Agency': return 'agency'
+      case 'Operator': return 'operator'
+      case 'Facility': return 'facility'
+      case 'Station': return 'station'
+      case 'Sub Station': return 'sub station'
+      case 'Vehicle': return 'vehicle'
+      case 'Vehicle Device Position': return 'vehicle device position'
+      case 'Gate Array': return 'gate array'
+      case 'Station Device Position': return 'station device position'
+    }
+  }
   onUploadClicked() {
     const inp = document.getElementById('file_input') as any;
     inp.click();
@@ -87,13 +125,23 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
           this.loading = true;
           this.fileParser.parseFileData(fileList, true).subscribe(arg => {
             console.log('Arg: ', arg);
-            this.data = arg;
-            this.dataSource = this.process(arg);
-            console.log('s: ', this.dataSource);
-            setTimeout(() => {
-              this.loading = false;
+            if (!this.checkProps(arg[0]) || this.checkDeviceType(arg)) {
+              this.intercom.showToaster('Invalid File', `Please select a valid text/csv file that contains valid ${this.getErrorKey(this.type)} details.`, TOASTER_TYPES.ERROR);
+              this.dataSource = [];
               dialogRef.close();
-            }, 1000);
+              this.loading = false;
+              this.file = null;
+              inp.value = null
+              return false;
+            } else {
+              this.data = arg;
+              this.dataSource = this.process(arg);
+              console.log('s: ', this.dataSource);
+              setTimeout(() => {
+                this.loading = false;
+                dialogRef.close();
+              }, 1000);
+            }
           });
           // this.loading = true;      
           console.log('file0-->', this.file);
@@ -127,13 +175,22 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
       // console.log('dataaaaaaa',this.dataSource);
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
         console.log('Arg: ', arg);
-        this.data = arg;
-        this.dataSource = this.process(arg);
-        console.log('s: ', this.dataSource);
-        setTimeout(() => {
-          this.loading = false;
+        if (!this.checkProps(arg[0]) || this.checkDeviceType(arg)) {
+          this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
+          this.dataSource = [];
           dialogRef.close();
-        }, 1000);
+          this.loading = false;
+          this.file = null;
+          return false;
+        } else {
+          this.data = arg;
+          this.dataSource = this.process(arg);
+          console.log('s: ', this.dataSource);
+          setTimeout(() => {
+            this.loading = false;
+            dialogRef.close();
+          }, 1000);
+        }
       });
       // this.loading = true;
     }
@@ -161,10 +218,10 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
 
   snakeToVariable = str => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
     group
-    .toUpperCase()
-    .replace('-', '')
-    .replace('_', '')
-    .replace(' ','')
+      .toUpperCase()
+      .replace('-', '')
+      .replace('_', '')
+      .replace(' ', '')
   )
 
   capitalizeFirstLetter(string) {
@@ -213,8 +270,8 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
         fileId: fileId,
         fileType: ReferenceFileRequestDTO.FileTypeEnum.HIERARCHY,
         referenceDataType: this.snakeToHypen(this.type).toLowerCase(),
-        [this.snakeToVariable(this.snakeToHypen(this.type).toLowerCase())] : this.csvData
-    }
+        [this.snakeToVariable(this.snakeToHypen(this.type).toLowerCase())]: this.csvData
+      }
       this.httpClient.put(url, this.file, {
         headers: {
           'x-ms-blob-type': 'BlockBlob',
@@ -232,16 +289,16 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
           refDataFileType: this.snakeToHypen(this.type).toLowerCase()
         };       // Call backend api with this payload 
 
-       
+
         this.referenceDataFilesControllerService.uploadReferenceDataFileUsingPOST(payload as any).subscribe(data => {
           let dumpDataPaylod = {
             customerId: this.activeCustomerId,
             fileId: fileId,
             fileType: ReferenceFileRequestDTO.FileTypeEnum.HIERARCHY,
             referenceDataType: this.snakeToHypen(this.type).toLowerCase(),
-            [this.snakeToVariable(this.type)] : this.csvData
-        }
-         
+            [this.snakeToVariable(this.type)]: this.csvData
+          }
+
           this.referenceDataFilesControllerService.dumpReferenceDataFileIntoDatabaseUsingPOST(dumpDataPaylod).subscribe(data => {               //success msg 
             uploadingPopup.close();
             const successPopUp = this.dialog.open(PopupComponent, {
@@ -253,8 +310,8 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
             successPopUp.afterClosed().subscribe(() => {
               this.router.navigateByUrl('/screens/user-mgmt/customer-details');
             });
-            
-          },(error) =>{
+
+          }, (error) => {
             const failPopup = this.dialog.open(PopupComponent, {
               data: {
                 title: 'Failed to save file data',
@@ -287,7 +344,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     });
   }
 
-  goBack(){
+  goBack() {
     this.router.navigateByUrl('/screens/user-mgmt/customer-details');
   }
 }
