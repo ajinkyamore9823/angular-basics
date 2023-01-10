@@ -61,7 +61,7 @@ export class SoftwareComponentListComponent implements OnInit {
     console.log('on file drop', event);
     const fileList = event;
     if (fileList === undefined) {
-      this.intercom.showToaster('Invalid File', 'Please select a valid software bundle zip file that contains valid  software manifest details.', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster('Invalid File', 'Please select a valid software bundle zip file that contains valid software manifest details.', TOASTER_TYPES.ERROR);
       return false;
     }
     this.file = fileList[0];
@@ -81,7 +81,7 @@ export class SoftwareComponentListComponent implements OnInit {
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
         if (arg) {
           if (!this.checkProps(arg[0]) || this.checkDeviceType(arg)) {
-            this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
+            this.intercom.showToaster('Invalid File', 'Please select a valid software bundle zip file that contains valid software manifest details.', TOASTER_TYPES.ERROR);
             this.dataSource = [];
             dialogRef.close();
             this.loading = false;
@@ -169,11 +169,11 @@ export class SoftwareComponentListComponent implements OnInit {
             .subscribe(arg => {
               if (arg) {
                 if (!this.checkProps(arg[0]) || this.checkDeviceType(arg)) {
-                  console.log(33333333333);
-                  this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
+                  this.intercom.showToaster('Invalid File', 'Please select a valid software bundle zip file that contains valid software manifest details.', TOASTER_TYPES.ERROR);
                   this.dataSource = [];
                   dialogRef.close();
                   this.loading = false;
+                  inp.value = null;
                   this.file = null;
                   return false;
                 } else {

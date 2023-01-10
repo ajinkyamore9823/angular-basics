@@ -242,6 +242,7 @@ export class DeviceStatusCodesComponent implements OnInit {
                   this.invalidFile = true;
                   dialogRef.close();
                   this.loading = false;
+                  inp.value = null;
                   this.file = null;
                   return false;
                 } else {

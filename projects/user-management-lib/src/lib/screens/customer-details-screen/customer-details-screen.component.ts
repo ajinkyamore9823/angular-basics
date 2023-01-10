@@ -1788,4 +1788,7 @@ this.fileData = fData;
     
   }
 
+  clearSearchText(){
+    this.searchFile = '';
+  }
 }
