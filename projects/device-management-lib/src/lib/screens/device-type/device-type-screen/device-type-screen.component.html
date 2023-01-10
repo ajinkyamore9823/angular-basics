@@ -80,7 +80,7 @@
                 </div>
                 <div style="display: inline-flex; width: 100%;padding: 0px 22px;">
                   <div class="search-wrapper" style="height: 39px;width: 100% !important;margin-top: 10px;">
-                    <input class="search-input" placeholder="Search File" type="search" [ngModel]="searchFile"
+                    <input class="search-input" placeholder="Search File" type="search" [(ngModel)]="searchFile"
                       (ngModelChange)="
                         updateSelectedSearchModel($event)
                       " />
