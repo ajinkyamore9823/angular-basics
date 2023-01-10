@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
-import { DeviceControllerService, DeviceTypeControllerService, ReferenceDataFilesControllerService,ReferenceFileRequestDTO } from 'api-lib';
+import { DeviceControllerService, DeviceTypeControllerService, ReferenceDataFilesControllerService, ReferenceFileRequestDTO } from 'api-lib';
 import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES } from 'common-lib';
 
 @Component({
@@ -37,12 +37,12 @@ export class EditableParameterComponent implements OnInit {
   activeCustomerId: number;
   fileData: any;
   isUploading = false;
-  type :string="";
+  type: string = "";
   csvData: any;
-  deviceType:string="";
-  deviceConfigProperty:any;
-  description:string="";
-  referenceDataFileType:string="device-config-property"
+  deviceType: string = "";
+  deviceConfigProperty: any;
+  description: string = "";
+  referenceDataFileType: string = "device-config-property"
 
 
 
@@ -54,18 +54,18 @@ export class EditableParameterComponent implements OnInit {
     private fileParser: FileParserService,
     private deviceTypeController: DeviceTypeControllerService,
     private router: Router,
-    private referencedatafilecontrollerservice:ReferenceDataFilesControllerService,
+    private referencedatafilecontrollerservice: ReferenceDataFilesControllerService,
     private httpClient: HttpClient,
     private deviceControllerService: DeviceControllerService,
-  ) { 
+  ) {
     this.type = localStorage.getItem('upload title')
     this.activeCustomerId = parseInt(JSON.parse(localStorage.getItem('selectedCustomer'))['customerId'])
-    this.contentOptions = { ...this.contentOptions,  }
+    this.contentOptions = { ...this.contentOptions, }
 
   }
 
   ngOnInit(): void {
-    
+
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
     if (!this.selectedDevice.deviceTypeId) {
       this.router.navigate(['/screens/device-mgmt/device-type']);
@@ -76,36 +76,36 @@ export class EditableParameterComponent implements OnInit {
   }
 
   snakeToCamel = str => str.toLowerCase().replace(/([-_][a-z])/g, group =>
-  group
-    .toUpperCase()
-    .replace('-', '')
-    .replace('_', '')
-)
+    group
+      .toUpperCase()
+      .replace('-', '')
+      .replace('_', '')
+  )
 
-snakeToColumn = str => str.toLowerCase().replace(/([-_][a-z])/g, group =>
-  group
-    .toUpperCase()
-    .replace('-', ' ')
-    .replace('_', ' ')
-)
+  snakeToColumn = str => str.toLowerCase().replace(/([-_][a-z])/g, group =>
+    group
+      .toUpperCase()
+      .replace('-', ' ')
+      .replace('_', ' ')
+  )
 
-snakeToHypen = str => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
-  group
-    .toUpperCase()
-    .replace(' ', '-')
-)
+  snakeToHypen = str => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
+    group
+      .toUpperCase()
+      .replace(' ', '-')
+  )
 
-snakeToVariable = str => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
-  group
-  .toUpperCase()
-  .replace('-', '')
-  .replace('_', '')
-  .replace(' ','')
-)
+  snakeToVariable = str => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
+    group
+      .toUpperCase()
+      .replace('-', '')
+      .replace('_', '')
+      .replace(' ', '')
+  )
 
-capitalizeFirstLetter(string) {
-  return string.charAt(0).toUpperCase() + string.slice(1);
-}
+  capitalizeFirstLetter(string) {
+    return string.charAt(0).toUpperCase() + string.slice(1);
+  }
 
 
 
@@ -113,7 +113,7 @@ capitalizeFirstLetter(string) {
     this.csvData = []
     const z = [];
     data.forEach(d => {
-      
+
       let x = {};
       let y = {};
       Object.keys(d).forEach(element => {
@@ -130,15 +130,30 @@ capitalizeFirstLetter(string) {
     customerId: this.intercom.model && this.intercom.model.selectedCustomer && this.intercom.model.selectedCustomer.customerId,
     fileName: '',
     referenceDataFileType: "device-config-property",
-    deviceType:"",
-    description:"",
+    deviceType: "",
+    description: "",
 
-};
+  };
+
+  checkDeviceType(data) {
+    let arr = data.filter(item => {
+      return `${item.device_type}` !== `${this.selectedDevice.deviceType}`
+    })
+    if (arr.length) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+  checkProps(obj) {
+    let arr = Object.keys(obj);
+    return ['device_type', 'twin_label', 'tool_tip', 'device_config_id'].every(v => arr.includes(v));
+  }
 
   onFileDropped(event) {
     console.log('on file drop', event);
     const fileList = event;
-    if(fileList !== undefined && fileList[0].type !== "text/csv"){
+    if (fileList !== undefined && fileList[0].type !== "text/csv") {
       this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device  configuration parameter help details.', TOASTER_TYPES.ERROR);
       return false;
     }
@@ -158,13 +173,21 @@ capitalizeFirstLetter(string) {
       this.loading = true;
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
         console.log('Arg: ', arg);
-        this.data = arg;
-        this.dataSource = this.process(arg);
-        console.log('s: ', this.dataSource);
-        setTimeout(() => {
-          this.loading = false;
+        if (!this.checkProps(arg[0]) || this.checkDeviceType(arg)) {
+          this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
+          this.dataSource = [];
           dialogRef.close();
-        }, 1000);
+          this.loading = false;
+          this.file = null;
+          return false;
+        } else {
+          this.data = arg;
+          this.dataSource = this.process(arg);
+          setTimeout(() => {
+            this.loading = false;
+            dialogRef.close();
+          }, 1000);
+        }
       });
       this.loading = true;
     }
@@ -195,13 +218,22 @@ capitalizeFirstLetter(string) {
             .parseFileData(fileList)
             .subscribe(arg => {
               console.log('Arg: ', arg);
-              this.data = arg;
-              this.dataSource = this.process(arg);
-              console.log('s: ', this.dataSource);
-              setTimeout(() => {
-                this.loading = false;
+              if (!this.checkProps(arg[0]) || this.checkDeviceType(arg)) {
+                this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
+                this.dataSource = [];
                 dialogRef.close();
-              }, 1000);
+                this.loading = false;
+                this.file = null;
+                return false;
+              } else {
+                this.data = arg;
+                this.dataSource = this.process(arg);
+                console.log('s: ', this.dataSource);
+                setTimeout(() => {
+                  this.loading = false;
+                  dialogRef.close();
+                }, 1000);
+              }
             });
         }
       }
@@ -219,8 +251,8 @@ capitalizeFirstLetter(string) {
       createdOn: new Date(),
       fileType: this.uploadInfo.fileType,
       filename: this.file.name,
-      deviceType:this.selectedDevice.deviceType,
-      description:this.description,
+      deviceType: this.selectedDevice.deviceType,
+      description: this.description,
 
     };
 
@@ -247,14 +279,14 @@ capitalizeFirstLetter(string) {
       // API Call to uplaod CSV File 
       let dumpDataPaylod = {
         customerId: this.activeCustomerId,
-        deviceType:this.selectedDevice.deviceType,
-        deviceConfigProperty:this.csvData,
-        description:this.description,
+        deviceType: this.selectedDevice.deviceType,
+        deviceConfigProperty: this.csvData,
+        description: this.description,
         filename: this.file.name,
         fileId: fileId,
         fileType: ReferenceFileRequestDTO.FileTypeEnum.TYPE,
-        referenceDataType:this.referenceDataFileType
-    }
+        referenceDataType: this.referenceDataFileType
+      }
       this.httpClient.put(url, this.file, {
         headers: {
           'x-ms-blob-type': 'BlockBlob',
@@ -269,26 +301,26 @@ capitalizeFirstLetter(string) {
           fileType: ReferenceFileRequestDTO.FileTypeEnum.TYPE,
           filename: this.file.name,
           fileurl: fileUrl,
-          deviceType:this.selectedDevice.deviceType,
-          description:this.description,
+          deviceType: this.selectedDevice.deviceType,
+          description: this.description,
           refDataFileType: this.referenceDataFileType
-    };       // Call backend api with this payload 
+        };       // Call backend api with this payload 
 
-       
+
         this.referencedatafilecontrollerservice.uploadReferenceDataFileUsingPOST(payload as any).subscribe(data => {
           let dumpDataPaylod = {
             customerId: this.activeCustomerId,
-            deviceType:this.selectedDevice.deviceType,
-            deviceConfigProperty:this.csvData,
-            description:this.description,
+            deviceType: this.selectedDevice.deviceType,
+            deviceConfigProperty: this.csvData,
+            description: this.description,
             filename: this.file.name,
             fileId: fileId,
             fileType: ReferenceFileRequestDTO.FileTypeEnum.TYPE,
             referenceDataType: this.referenceDataFileType
 
-        }
-         
-          this.referencedatafilecontrollerservice.dumpReferenceDataFileIntoDatabaseUsingPOST(dumpDataPaylod as any).subscribe(data => {               
+          }
+
+          this.referencedatafilecontrollerservice.dumpReferenceDataFileIntoDatabaseUsingPOST(dumpDataPaylod as any).subscribe(data => {
             //success msg 
             console.log(dumpDataPaylod)
             uploadingPopup.close();
@@ -305,8 +337,8 @@ capitalizeFirstLetter(string) {
               this.router.navigate(['/screens/device-mgmt/device-type']);
             });
             console.log(data);
-            
-          },(error) =>{
+
+          }, (error) => {
             const failPopup = this.dialog.open(PopupComponent, {
               data: {
                 title: 'Failed to save file data',
@@ -320,9 +352,9 @@ capitalizeFirstLetter(string) {
 
           })
         })
-        
+
       },
-        (error:any )=> {
+        (error: any) => {
           uploadingPopup.close();
           const failPopup = this.dialog.open(PopupComponent, {
             data: {
@@ -339,7 +371,7 @@ capitalizeFirstLetter(string) {
     });
   }
 
-  goBack(){
+  goBack() {
     this.router.navigateByUrl('/screens/user-mgmt/customer-details');
   }
 }
