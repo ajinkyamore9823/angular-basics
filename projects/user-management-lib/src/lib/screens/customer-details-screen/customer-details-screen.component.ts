@@ -34,6 +34,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   vehicleData: any[];
   positionData: any[];
   stationPositionData: any[];
+  breadHeight = 0;
 
   constructor(private profileService: UserResourceService, private intercom: IntercomService, private router: Router, private deviceControllerService: DeviceControllerService,
     private referenceDataFilesControllerService: ReferenceDataFilesControllerService, private renderer: Renderer2) {
@@ -1165,6 +1166,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
 
 
   ngOnInit(): void {
+    this.breadHeight = this.intercom.getPersist('breadHeight');
+
     this.selectionCustomer = this.intercom.getPersist('selectionCustomer');
     console.log(1111111111111133333, this.selectionCustomer)
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
