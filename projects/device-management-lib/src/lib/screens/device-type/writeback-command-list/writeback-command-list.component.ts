@@ -67,10 +67,26 @@ export class WritebackCommandListComponent implements OnInit {
     });
     return z;
   }
+
+  checkDeviceType(data) {
+    let arr = data.filter(item => {
+      return `${item.target_type}` !== `${this.selectedDevice.deviceType}`
+    })
+    if (arr.length) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+  checkProps(obj) {
+    let arr = Object.keys(obj);
+    return ['target_type', 'command', 'description', 'parameter_count'].every(v => arr.includes(v));
+  }
+
   onFileDropped(event) {
     console.log('on file drop', event);
     const fileList = event;
-    if(fileList[0] !== undefined && fileList[0].type !== "text/csv"){
+    if (fileList[0] !== undefined && fileList[0].type !== "text/csv") {
       this.intercom.showToaster('Invalid File', 'Please select a valid csv file that contains valid writeback command details.', TOASTER_TYPES.ERROR);
       return false;
     }
@@ -90,13 +106,22 @@ export class WritebackCommandListComponent implements OnInit {
       this.loading = true;
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
         console.log('Arg: ', arg);
-        this.data = arg;
-        this.dataSource = this.process(arg);
-        console.log('s: ', this.dataSource);
-        setTimeout(() => {
-          this.loading = false;
+        if (!this.checkProps(arg[0]) || this.checkDeviceType(arg)) {
+          this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
+          this.dataSource = [];
           dialogRef.close();
-        }, 1000);
+          this.loading = false;
+          this.file = null;
+          return false;
+        } else {
+          this.data = arg;
+          this.dataSource = this.process(arg);
+          console.log('s: ', this.dataSource);
+          setTimeout(() => {
+            this.loading = false;
+            dialogRef.close();
+          }, 1000);
+        }
       });
       this.loading = true;
     }
@@ -128,13 +153,22 @@ export class WritebackCommandListComponent implements OnInit {
             .parseFileData(fileList)
             .subscribe(arg => {
               console.log('Arg: ', arg);
-              this.data = arg;
-              this.dataSource = this.process(arg);
-              console.log('s: ', this.dataSource);
-              setTimeout(() => {
-                this.loading = false;
+              if (!this.checkProps(arg[0]) || this.checkDeviceType(arg)) {
+                this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
+                this.dataSource = [];
                 dialogRef.close();
-              }, 1000);
+                this.loading = false;
+                this.file = null;
+                return false;
+              } else {
+                this.data = arg;
+                this.dataSource = this.process(arg);
+                console.log('s: ', this.dataSource);
+                setTimeout(() => {
+                  this.loading = false;
+                  dialogRef.close();
+                }, 1000);
+              }
             });
         }
       }
@@ -153,7 +187,7 @@ export class WritebackCommandListComponent implements OnInit {
           description: 'The file is Uploading please wait…',
           progressTitle: '',
           showLoading: true,
-    }
+        }
       });
       uploadingPopup.disableClose = true;
       const z = [];
@@ -183,7 +217,7 @@ export class WritebackCommandListComponent implements OnInit {
             progressTitle: '',
             showLoading: false,
             showCompleted: true
-      }
+          }
         });
         successPopup.afterClosed().subscribe(() => {
           this.intercom.setPersist('selectedDevice', this.selectedDevice);
