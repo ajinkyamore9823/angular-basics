@@ -80,7 +80,7 @@ export class WritebackCommandListComponent implements OnInit {
   }
   checkProps(obj) {
     let arr = Object.keys(obj);
-    return ['command', 'description', 'parameter_count'].every(v => arr.includes(v));
+    return ['command', 'description', 'parameter_count', 'target_type'].every(v => arr.includes(v));
   }
 
   onFileDropped(event) {
@@ -106,7 +106,7 @@ export class WritebackCommandListComponent implements OnInit {
       this.loading = true;
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
         console.log('Arg: ', arg);
-        if (!this.checkProps(arg[0]) ) {
+        if (!this.checkProps(arg[0]) && this.checkDeviceType(arg)) {
           this.intercom.showToaster('Invalid File', 'Please select a valid csv file that contains valid writeback command details.', TOASTER_TYPES.ERROR);
           this.dataSource = [];
           dialogRef.close();
@@ -153,7 +153,7 @@ export class WritebackCommandListComponent implements OnInit {
             .parseFileData(fileList)
             .subscribe(arg => {
               console.log('Arg: ', arg);
-              if (!this.checkProps(arg[0]) ) {
+              if (!this.checkProps(arg[0]) && this.checkDeviceType(arg)) {
                 this.intercom.showToaster('Invalid File', 'Please select a valid csv file that contains valid writeback command details.', TOASTER_TYPES.ERROR);
                 this.dataSource = [];
                 dialogRef.close();
