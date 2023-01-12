@@ -55,8 +55,10 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
       let x = {};
       let y = {};
       Object.keys(d).forEach(element => {
+        if(element.toLowerCase() !== 'customer_id'){
         x[this.snakeToColumn(element)] = d[element]
         y[this.snakeToCamel(element)] = d[element]
+        }
       });
       this.csvData.push(y)
       z.push(x);

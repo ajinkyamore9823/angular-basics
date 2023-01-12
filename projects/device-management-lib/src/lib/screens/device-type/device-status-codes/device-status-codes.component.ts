@@ -122,8 +122,10 @@ export class DeviceStatusCodesComponent implements OnInit {
       let x = {};
       let y = {};
       Object.keys(d).forEach(element => {
-        x[this.snakeToColumn(element)] = d[element]
-        y[this.snakeToCamel(element)] = d[element]
+        if (element.toLowerCase() !== 'device_type') {
+          x[this.snakeToColumn(element)] = d[element]
+          y[this.snakeToCamel(element)] = d[element]
+        }
       });
       this.csvData.push(y)
       z.push(x);
@@ -180,7 +182,7 @@ export class DeviceStatusCodesComponent implements OnInit {
       this.loading = true;
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
         console.log('Arg: ', arg);
-        if (!this.checkProps(arg[0]) ) {
+        if (!this.checkProps(arg[0])) {
           this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
           this.dataSource = [];
           this.invalidFile = true;
@@ -203,7 +205,7 @@ export class DeviceStatusCodesComponent implements OnInit {
     }
   }
 
-  
+
   onUploadClicked() {
     const inp = document.getElementById('file_input') as any;
     inp.click();
@@ -234,7 +236,7 @@ export class DeviceStatusCodesComponent implements OnInit {
             .subscribe(arg => {
               console.log('Arg: ', arg);
               if (arg != undefined && arg.length > 0) {
-                if (!this.checkProps(arg[0]) ) {
+                if (!this.checkProps(arg[0])) {
                   this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
                   this.dataSource = [];
                   this.invalidFile = true;
@@ -267,7 +269,7 @@ export class DeviceStatusCodesComponent implements OnInit {
   }
 
 
-// Get Upload URL 
+  // Get Upload URL 
 
 
   public uploadDSCFile() {
