@@ -59,10 +59,8 @@
       </app-dropdown>
     </div>
     <div class="col-md-6" style="display: flex;direction: rtl; align-items: center;">
-      <button class="button" style="width: 210.75px !important;" (click)="onHumbergClick()">UPLOAD NEW FILE + </button>
-      <button class="button" style="width: 210.75px !important;" (click)="snav.toggle();onViewExistingFiles()">VIEW
-        PREVIOUS
-        FILES</button>
+      <button class="button" style="width: 210.75px !important; font-family: 'Futura'; font-size: 16px;" (click)="onHumbergClick()">UPLOAD NEW FILE + </button>
+      <button class="button" style="width: 210.75px !important;  font-family: 'Futura'; font-size: 16px;"(click)="snav.toggle();onViewExistingFiles()">VIEW PREVIOUS FILES</button>
     </div>
     <!-- <div class="col-md-3"> -->
     <app-dropdown style="display: none;flex: 2;width: 100%;" [options]="sortOptions2" [key]="'key'"
@@ -102,9 +100,10 @@
 
     </div>
     <div class="p-3 col-md-12" style="display: inline-flex; padding: 0rem 1rem !important;">
-      <h2 style="display: flex;flex: 2;justify-content: start">Total {{totalItems}} item{{totalItems > 1 ? 's':''}} for {{activeSlide}} data found</h2>
+      <h2 style="display: flex;flex: 2;justify-content: start;color: #FFFFFF;
+      font-family: 'Roboto';font-style: normal;font-weight: 700;font-size: 16px;line-height: 19px;">Total {{totalItems}} item{{totalItems > 1 ? 's':''}} for {{activeSlide}} data found</h2>
       <div class="filterSelect">
-        <app-dropdown #sortRefData style="display: flex;flex: 2;justify-content: end;width: 100%; " [options]="allSortType"
+        <app-dropdown #sortRefData style="display: flex;flex: 2;justify-content: end;width: 100%; background: #202B38 !important; " [options]="allSortType"
           [key]="'key'" (afterSelected)="afterSelectingSortKey($event)">
         </app-dropdown>
       </div>
