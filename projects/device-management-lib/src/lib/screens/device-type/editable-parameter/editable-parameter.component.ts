@@ -147,7 +147,7 @@ export class EditableParameterComponent implements OnInit {
   }
   checkProps(obj) {
     let arr = Object.keys(obj);
-    return ['device_type', 'twin_label', 'tool_tip', 'device_config_id'].every(v => arr.includes(v));
+    return ['twin_label', 'tool_tip', 'device_config_id'].every(v => arr.includes(v));
   }
 
   onFileDropped(event) {
@@ -173,7 +173,7 @@ export class EditableParameterComponent implements OnInit {
       this.loading = true;
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
         console.log('Arg: ', arg);
-        if (!this.checkProps(arg[0]) || this.checkDeviceType(arg)) {
+        if (!this.checkProps(arg[0]) ) {
           this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device configuration parameter help details.', TOASTER_TYPES.ERROR);
           this.dataSource = [];
           dialogRef.close();
@@ -218,7 +218,7 @@ export class EditableParameterComponent implements OnInit {
             .parseFileData(fileList)
             .subscribe(arg => {
               console.log('Arg: ', arg);
-              if (!this.checkProps(arg[0]) || this.checkDeviceType(arg)) {
+              if (!this.checkProps(arg[0]) ) {
                 this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid device configuration parameter help details.', TOASTER_TYPES.ERROR);
                 this.dataSource = [];
                 dialogRef.close();
