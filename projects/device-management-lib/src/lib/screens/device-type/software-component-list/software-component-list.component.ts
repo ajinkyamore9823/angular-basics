@@ -80,7 +80,7 @@ export class SoftwareComponentListComponent implements OnInit {
       this.loading = true;
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
         if (arg) {
-          if (!this.checkProps(arg[0]) || this.checkDeviceType(arg)) {
+          if (!this.checkProps(arg[0]) ) {
             this.intercom.showToaster('Invalid File', 'Please select a valid software bundle zip file that contains valid software manifest details.', TOASTER_TYPES.ERROR);
             this.dataSource = [];
             dialogRef.close();
@@ -168,7 +168,7 @@ export class SoftwareComponentListComponent implements OnInit {
             .parseFileData(fileList)
             .subscribe(arg => {
               if (arg) {
-                if (!this.checkProps(arg[0]) || this.checkDeviceType(arg)) {
+                if (!this.checkProps(arg[0]) ) {
                   this.intercom.showToaster('Invalid File', 'Please select a valid software bundle zip file that contains valid software manifest details.', TOASTER_TYPES.ERROR);
                   this.dataSource = [];
                   dialogRef.close();

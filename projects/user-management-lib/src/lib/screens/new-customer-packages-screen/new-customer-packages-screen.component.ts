@@ -75,15 +75,15 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     }
   }
   csvCols = {
-    'Agency': ['agency_id', 'agency_name', 'geographical_area', 'customer_id'],
-    'Operator': ['operator_id', 'agency_id', 'operator_name', 'operator_type', 'geographical_area', 'customer_id'],
-    'Facility': ['facility_id', 'operator_id', 'facility_name', 'geographical_area', 'latitude', 'longitude', 'customer_id'],
-    'Station': ['station_id', 'operator_id', 'station_name', 'geographical_area', 'latitude', 'longitude', 'customer_id'],
-    'Sub Station': ['sub_station_id', 'station_id', 'sub_station_name', 'customer_id'],
-    'Gate Array': ['array_id', 'station_id', 'sub_station_id', 'array_name', 'customer_id'],
-    'Vehicle': ['vehicle_id', 'operator_id', 'facility_id', 'customer_id'],
-    'Vehicle Device Position': ['vehicle_device_position_id', 'logical_device_id', 'device_type', 'operator_id', 'vehicle_id', 'position', 'file_id', 'customer_id'],
-    'Station Device Position': ['station_device_position_id', 'logical_device_id', 'device_type', 'host_device', 'station_id', 'sub_station_id', 'array_id', 'position_name', 'host_device_id', 'array_position', 'customer_id'],
+    'Agency': ['agency_id', 'agency_name', 'geographical_area'],
+    'Operator': ['operator_id', 'agency_id', 'operator_name', 'operator_type', 'geographical_area'],
+    'Facility': ['facility_id', 'operator_id', 'facility_name', 'geographical_area', 'latitude', 'longitude'],
+    'Station': ['station_id', 'operator_id', 'station_name', 'geographical_area', 'latitude', 'longitude'],
+    'Sub Station': ['sub_station_id', 'station_id', 'sub_station_name'],
+    'Gate Array': ['array_id', 'station_id', 'sub_station_id', 'array_name'],
+    'Vehicle': ['vehicle_id', 'operator_id', 'facility_id'],
+    'Vehicle Device Position': ['vehicle_device_position_id', 'logical_device_id', 'device_type', 'operator_id', 'vehicle_id', 'position', 'file_id'],
+    'Station Device Position': ['station_device_position_id', 'logical_device_id', 'device_type', 'host_device', 'station_id', 'sub_station_id', 'array_id', 'position_name', 'host_device_id', 'array_position'],
   }
   checkProps(obj) {
     let arr = Object.keys(obj);
@@ -125,7 +125,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
           this.loading = true;
           this.fileParser.parseFileData(fileList, true).subscribe(arg => {
             console.log('Arg: ', arg);
-            if (!this.checkProps(arg[0]) || this.checkDeviceType(arg)) {
+            if (!this.checkProps(arg[0]) ) {
               this.intercom.showToaster('Invalid File', `Please select a valid text/csv file that contains valid ${this.getErrorKey(this.type)} details.`, TOASTER_TYPES.ERROR);
               this.dataSource = [];
               dialogRef.close();
@@ -175,7 +175,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
       // console.log('dataaaaaaa',this.dataSource);
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
         console.log('Arg: ', arg);
-        if (!this.checkProps(arg[0]) || this.checkDeviceType(arg)) {
+        if (!this.checkProps(arg[0]) ) {
           this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
           this.dataSource = [];
           dialogRef.close();

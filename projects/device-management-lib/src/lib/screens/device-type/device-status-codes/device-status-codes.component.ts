@@ -154,7 +154,7 @@ export class DeviceStatusCodesComponent implements OnInit {
   }
   checkProps(obj) {
     let arr = Object.keys(obj)
-    return ['status_code', 'description', 'device_type'].every(v => arr.includes(v));
+    return ['status_code', 'description'].every(v => arr.includes(v));
   }
 
   onFileDropped(event) {
@@ -180,7 +180,7 @@ export class DeviceStatusCodesComponent implements OnInit {
       this.loading = true;
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
         console.log('Arg: ', arg);
-        if (!this.checkProps(arg[0]) || this.checkDeviceType(arg)) {
+        if (!this.checkProps(arg[0]) ) {
           this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
           this.dataSource = [];
           this.invalidFile = true;
@@ -234,9 +234,7 @@ export class DeviceStatusCodesComponent implements OnInit {
             .subscribe(arg => {
               console.log('Arg: ', arg);
               if (arg != undefined && arg.length > 0) {
-                // if(JSON.stringify(Object.keys(arg[0])) !== JSON.stringify(['status_code','description','device_type'])){
-                // let b = this.checkDeviceType(arg)
-                if (!this.checkProps(arg[0]) || this.checkDeviceType(arg)) {
+                if (!this.checkProps(arg[0]) ) {
                   this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
                   this.dataSource = [];
                   this.invalidFile = true;

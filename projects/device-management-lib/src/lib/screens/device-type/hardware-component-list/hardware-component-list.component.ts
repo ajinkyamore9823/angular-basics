@@ -147,7 +147,7 @@ export class HardwareComponentListComponent implements OnInit {
   }
   checkProps(obj) {
     let arr = Object.keys(obj);
-    return ['logical_component_id', 'device_type', 'description'].every(v => arr.includes(v));
+    return ['logical_component_id', 'description'].every(v => arr.includes(v));
   }
 
   onFileDropped(event) {
@@ -173,7 +173,7 @@ export class HardwareComponentListComponent implements OnInit {
       this.loading = true;
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
         console.log('Arg: ', arg);
-        if (!this.checkProps(arg[0]) || this.checkDeviceType(arg)) {
+        if (!this.checkProps(arg[0]) ) {
           this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  hardware component list details.', TOASTER_TYPES.ERROR);
           this.dataSource = [];
           dialogRef.close();
@@ -219,7 +219,7 @@ export class HardwareComponentListComponent implements OnInit {
             .parseFileData(fileList)
             .subscribe(arg => {
               console.log('Arg: ', arg);
-              if (!this.checkProps(arg[0]) || this.checkDeviceType(arg)) {
+              if (!this.checkProps(arg[0]) ) {
                 this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid hardware component list details.', TOASTER_TYPES.ERROR);
                 this.dataSource = [];
                 dialogRef.close();
