@@ -119,8 +119,10 @@ export class HardwareComponentListComponent implements OnInit {
       let x = {};
       let y = {};
       Object.keys(d).forEach(element => {
+        if(element.toLowerCase() !== 'device_type'){
         x[this.snakeToColumn(element)] = d[element]
         y[this.snakeToCamel(element)] = d[element]
+        }
       });
       this.csvData.push(y)
       z.push(x);
@@ -147,7 +149,7 @@ export class HardwareComponentListComponent implements OnInit {
   }
   checkProps(obj) {
     let arr = Object.keys(obj);
-    return ['logical_component_id', 'device_type', 'description'].every(v => arr.includes(v));
+    return ['logical_component_id', 'description'].every(v => arr.includes(v));
   }
 
   onFileDropped(event) {
@@ -173,8 +175,8 @@ export class HardwareComponentListComponent implements OnInit {
       this.loading = true;
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
         console.log('Arg: ', arg);
-        if (!this.checkProps(arg[0]) || this.checkDeviceType(arg)) {
-          this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
+        if (!this.checkProps(arg[0]) ) {
+          this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  hardware component list details.', TOASTER_TYPES.ERROR);
           this.dataSource = [];
           dialogRef.close();
           this.loading = false;
@@ -219,11 +221,12 @@ export class HardwareComponentListComponent implements OnInit {
             .parseFileData(fileList)
             .subscribe(arg => {
               console.log('Arg: ', arg);
-              if (!this.checkProps(arg[0]) || this.checkDeviceType(arg)) {
-                this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
+              if (!this.checkProps(arg[0]) ) {
+                this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid hardware component list details.', TOASTER_TYPES.ERROR);
                 this.dataSource = [];
                 dialogRef.close();
                 this.loading = false;
+                inp.value = null;
                 this.file = null;
                 return false;
               } else {
