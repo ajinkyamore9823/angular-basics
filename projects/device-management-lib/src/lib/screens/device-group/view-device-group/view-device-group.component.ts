@@ -21,6 +21,7 @@ declare let FullscreenControl;
   styleUrls: ['./view-device-group.component.scss']
 })
 export class ViewDeviceGroupComponent implements OnInit {
+  breadHeight: 0;
 
   constructor(
     private dialog: MatDialog,
@@ -225,6 +226,9 @@ export class ViewDeviceGroupComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.breadHeight = this.intercom.getPersist('breadHeight');
+
+
     this.intercom.setSelectedModule('device-mgmt');
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.intercom.getISub('selectedDeviceGroup').subscribe(d => {
