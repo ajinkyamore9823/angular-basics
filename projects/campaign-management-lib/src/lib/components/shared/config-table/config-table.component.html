@@ -78,7 +78,7 @@
     </ng-container>
 
     <mat-header-row
-        style="position: sticky;top: 0;background:#004373; margin: 1em; border-bottom: none; font-size: 18px; border-radius: 5px;"
+        style="position: sticky;top: 0;background:#004373; margin: 1em; border-bottom: none; font-size: 18px; border-radius: 5px; min-height: 36px !important;"
         *matHeaderRowDef="displayedColumns"></mat-header-row>
     <mat-row [ngClass]="forNewCampaign ? 'row-details' : ''"
         *matRowDef="let element; columns: displayedColumns;let i = dataIndex" (mouseenter)="mouseEnter(element)"

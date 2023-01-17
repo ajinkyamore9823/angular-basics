@@ -58,8 +58,8 @@
 
                 <ng-container [matColumnDef]="displayedColumns[0]">
                   <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); 
-                      font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                    style="color: #FFFFFF; 
+                      font-family: 'Futura'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[0] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[0])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
@@ -73,8 +73,8 @@
 
                 <ng-container [matColumnDef]="displayedColumns[1]">
                   <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); 
-                        font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                    style="color: #FFFFFF; 
+                        font-family: 'Futura'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[1] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[1])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
@@ -86,8 +86,8 @@
 
                 <ng-container [matColumnDef]="displayedColumns[2]">
                   <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); 
-                        font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                    style="color: #FFFFFF; 
+                        font-family: 'Futura'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[2] | uppercase}}&nbsp; <img (click)="sort(displayedColumns[2])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
@@ -99,8 +99,8 @@
 
                 <ng-container [matColumnDef]="displayedColumns[3]">
                   <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); 
-                        font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                    style="color: #FFFFFF; 
+                        font-family: 'Futura'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[3] | uppercase}}&nbsp; <img (click)="sort(displayedColumns[3])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
@@ -126,8 +126,8 @@
 
                 <ng-container [matColumnDef]="displayedColumns[4]">
                   <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); 
-                        font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                    style="color: #FFFFFF; 
+                        font-family: 'Futura'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[4] | uppercase}}&nbsp; <img (click)="sort(displayedColumns[3])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
@@ -138,7 +138,7 @@
                     </div>
                     <!-- <ng-template #showBtn>
                   <div class="vcenter w-100" style="display:flex; padding: 10px 20px;flex-wrap: nowrap;">
-                    <button (click)="onAddToCampaignClicked()" style="border: none; padding: 5px 20px; color: #FFF; font-family: 'Futura Medium'; font-size: 12px;
+                    <button (click)="onAddToCampaignClicked()" style="border: none; padding: 5px 20px; color: #FFF; font-family: 'Futura'; font-size: 12px;
                         background: #455C6C; border-radius: 4px;">ADD TO CAMPAIGN</button>&nbsp;&nbsp;
                       <img (click)="onExternalLinkClicked(element)" src="assets/img/extend.png" alt="External Link" />
                   </div>
@@ -148,7 +148,7 @@
                 <ng-container [matColumnDef]="displayedColumns[5]">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
-                        font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                        font-family: 'Futura'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[5] | uppercase}} &nbsp;
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 0.5em !important;opacity: 0.5;">
@@ -158,7 +158,7 @@
                 </ng-container>
 
                 <mat-header-row *matHeaderRowDef="displayedColumns"
-                  style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;border-radius: 12px;">
+                  style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;border-radius: 12px; min-height: 36px ;">
                 </mat-header-row>
                 <mat-row class="row-details" *matRowDef="let row; columns: displayedColumns;"
                   (mouseenter)="mouseEnter(row)" (mouseleave)="mouseLeave(row)" style="padding: 0 1em;">
@@ -175,7 +175,7 @@
             found
           </h3>
 
-          <div class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
+          <div class="row-sb p-3 mt-3 vcenter">
             <div>
             </div>
             <div class="px-3" *ngIf="PAGES > 1">

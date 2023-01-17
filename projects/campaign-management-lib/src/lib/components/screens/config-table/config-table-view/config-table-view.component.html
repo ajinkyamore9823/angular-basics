@@ -1,5 +1,5 @@
 <base-layout pageTitle="Configuration Tables Management" breadcrumb="Configuration Tables Management > Packages">
-  <div class="container-fluid py-4 px-5">
+  <div class="container-fluid py-4 px-5" style="padding-top:0px !important;">
     <div style="position: relative;">
 
       <div style="position: sticky;top: 0vh;background-color: #1f2327;z-index: 10000;" [ngStyle]="{'top': breadHeight}">
@@ -57,8 +57,8 @@
 
                 <ng-container [matColumnDef]="displayedColumns[0]">
                   <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); 
-                      font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                    style="color: #FFFFFF;  
+                      font-family: 'Futura '; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[0] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[0])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
@@ -71,8 +71,8 @@
 
                 <ng-container [matColumnDef]="displayedColumns[1]">
                   <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); 
-                        font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                    style="color: #FFFFFF;  
+                        font-family: 'Futura '; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[1] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[1])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
@@ -84,8 +84,8 @@
 
                 <ng-container [matColumnDef]="displayedColumns[2]">
                   <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); 
-                        font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                    style="color: #FFFFFF;  
+                        font-family: 'Futura '; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[2] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[2])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
@@ -112,8 +112,8 @@
 
                 <ng-container [matColumnDef]="displayedColumns[3]">
                   <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; border-right: 1px solid rgba(0,154,255,0.15); 
-                        font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                    style="color: #FFFFFF;  
+                        font-family: 'Futura '; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[3] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[3])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
@@ -128,7 +128,7 @@
                 <ng-container [matColumnDef]="displayedColumns[4]">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
-                        font-family: 'Futura Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                        font-family: 'Futura '; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[4] | uppercase}} &nbsp;
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 0.5em !important;opacity: 0.5;">
@@ -139,7 +139,7 @@
 
 
                 <mat-header-row *matHeaderRowDef="displayedColumns"
-                  style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;border-radius: 12px;">
+                  style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;border-radius: 12px; min-height: 36px !important;">
                 </mat-header-row>
                 <mat-row class="row-details" *matRowDef="let row; columns: displayedColumns;" style="padding: 0 1em;"
                   (mouseenter)="mouseEnter(row)" (mouseleave)="mouseLeave(row)">
@@ -154,7 +154,7 @@
             found
           </h3>
 
-          <div class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
+          <div class="row-sb p-3 mt-3 vcenter">
             <div>
             </div>
             <div class="px-3" *ngIf="PAGES > 1">

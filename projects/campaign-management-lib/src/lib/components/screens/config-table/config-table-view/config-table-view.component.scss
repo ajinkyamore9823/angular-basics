@@ -1,6 +1,6 @@
 ::ng-deep .mat-row {
-    border: none !important;
-  }
+  border-bottom:1px solid rgba(109, 110, 112, 0.4) !important;
+}
   
   .row-details {
     height: 44px;
@@ -265,4 +265,7 @@ h1.example-app-name {
 
 .mat-column--{
   flex: 0 0 7%;
+}
+::ng-deep .mat-row,mat-footer-row{
+  min-height: 47px !important;
 }

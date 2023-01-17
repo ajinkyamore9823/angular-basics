@@ -7,16 +7,16 @@
 }
 
 .mat-table {
-  overflow: auto;
+  // overflow: auto;
 }
 
 .mat-header-cell-wrapper {
   color: #FFFFFF;
-  font-family: 'Futura Medium';
+  font-family: 'Futura'!important;
   font-size: 12px;
   letter-spacing: 0.42px;
   line-height: 15px;
-  border-right: 1px solid rgba(0, 154, 255, 0.15);
+  // border-right: 1px solid rgba(0, 154, 255, 0.15);
   justify-content: flex-start;
   margin: 0 10px;
   padding: 0;
@@ -95,7 +95,7 @@
 
 
 .mat-row {
-  border: none !important;
+  border-bottom:1px solid rgba(109, 110, 112, 0.4) !important;
   margin: 0 1em;
 }
 
@@ -188,4 +188,11 @@ padding: 5px 10px 5px 10px !important;
 .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
 .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
   background-color: var(--yellow) !important;
+}
+::ng-deep .mat-header-cell{
+  font-family: 'Futura'!important;
+  
+}
+::ng-deep .mat-row,mat-footer-row{
+  min-height: 47px !important;
 }
