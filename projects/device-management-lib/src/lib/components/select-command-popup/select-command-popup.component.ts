@@ -26,7 +26,8 @@ export class SelectCommandPopupComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.commandResourceService.getAllWritebackCommmandsUsingGET().subscribe(wbCommands => {
+    let selectedDevice = this.intercom.getPersist('selectedDevice');
+    this.commandResourceService.getByDeviceTypeIDUsingGET(selectedDevice.deviceTypeId).subscribe(wbCommands => {
       this.commandOptions = wbCommands;
       console.log('WV: ', wbCommands);
     });

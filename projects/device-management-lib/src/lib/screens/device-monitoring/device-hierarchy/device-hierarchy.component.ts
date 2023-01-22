@@ -23,8 +23,12 @@ export class DeviceHierarchyComponent implements OnInit {
         "agencyName" : "",
         "operatorName" : "",
         "facilityName": "",
-        "busId": "",
-        "position": ""
+        "vehicleId": "",
+        "position": "",
+        "stationName":"",
+        "subStationName":"",
+        "stationPositionName":"",
+        "arrayId":""
       }
     }
 

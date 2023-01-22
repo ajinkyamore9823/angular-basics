@@ -479,6 +479,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
         this.showProperties = false;
         this.deviceController.getDeviceByIdAndPropertyNameUsingGET(this.selectedDevice.deviceId, element?.propertyName).subscribe(data => {
           this.desiredData.push({ propertyName: data['propertyName'], value: data['value'] });
+        }, error=>{
+          this.desiredData.push(element)
         })
         setTimeout(() => {
           this.showProperties = true;

@@ -11,7 +11,7 @@
     </lib-device-monitoring-map>
   </tabs-content-area>
 
-  <div class="py-3" style="padding: right 50px;overflow-x: hidden;" *ngIf="listOptions['list'].length > 1">
+  <div class="py-3" style="padding: right 50px;overflow-x: hidden;" *ngIf="listOptions['list'].length > 0">
   <div class="upper-container" style="width:100% ; background: rgba(41, 61, 74, 0.457425);" *ngIf="!showMap && !showFilter">
     <div class="frame" style="border-right: 1px solid #636465; ">
       <img class="" src="assets\img\icon\image 7.svg" alt="">
@@ -33,7 +33,7 @@
           </div>
           <div class="device-type col-md-3"  >
             <h5 class="mb-1 content-heading">Device Type:</h5>
-            <h3 >Bus Validator </h3>
+            <h3 >{{selectedDeviceDetails?.deviceTypeName}} </h3>
         </div>
         </div>
       <div class="content-1 col-md-12" style="width: -webkit-fill-available"  >         
@@ -60,12 +60,12 @@
       <!-- Upper Container -->
       <div>
 
-        <tabs *ngIf="listOptions['list'].length > 1" [tabs]='mainContentOptions.tabs' (afterTabSelected)="afterTabSelected($event)">
+        <tabs *ngIf="listOptions['list'].length > 0" [tabs]='mainContentOptions.tabs' (afterTabSelected)="afterTabSelected($event)">
         </tabs> 
         
 
         <!-- Status -->
-        <ng-container *ngIf="activeSlide == 'Status' && listOptions['list'].length > 1">
+        <ng-container *ngIf="activeSlide == 'Status' && listOptions['list'].length > 0">
 
           <!-- TABS -->
           <div *ngIf="commandSelected"
