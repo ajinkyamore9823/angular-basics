@@ -78,7 +78,7 @@
                     <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon" />
                   </div>
                 </div>
-                <div class="row" id="test2" style="overflow-x: hidden;overflow-y: auto; width: 100%; height: 500px;padding: 22px 20px">
+                <div class="row" id="test2" style="overflow-x: hidden;overflow-y: auto; width: 100%; max-height: 100vh;padding: 22px 20px">
                   <div *ngFor="let one of selectedDevicesView" style="height: fit-content; " class="col-md-3 mt-2 mb-2">
                     <device-card [one]="one"  [dataViewOptions]="dataview" [allowSelection]="false" [isDrawerOpen]="true"></device-card>
                   </div>
