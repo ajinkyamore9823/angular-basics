@@ -78,7 +78,11 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     selectedAgencies: "",
     selectedFacilities: "",
     selectedDevicePositions: "",
-    selectedOperators: ""
+    selectedOperators: "",
+    selectedStations: "",
+    selectedSubStations: "",
+    selectedStationDevicePosition: "",
+    selectedGateArray: ""
   };
   selectedDevice = 'Devices';
   listOptions = {
@@ -587,7 +591,7 @@ afterSelectingDeviceType(event){
     } else if (event.key === 'Sort by Facility Name') {
       this.sortType.push('facility_name,asc');
     } else if (event.key === 'Sort by Bus ID') {
-      this.sortType.push('bus_id,asc');
+      this.sortType.push('vehicle_id,asc');
     } else if (event.key === 'Sort by Device Position') {
       this.sortType.push('position,asc');
     }
@@ -733,6 +737,42 @@ afterSelectingDeviceType(event){
       }
       this.searchDevices();
     }
+    afterSelectingStation(event){
+      this.currentSelectedFilter = 'station';
+      if (event) {
+        this.filterCriteria.selectedStations = JSON.stringify(event.split(','));
+      } else {
+        this.filterCriteria.selectedStations = "";
+      }
+      this.searchDevices();
+    }
+    afterSelectingSubStation(event){
+      this.currentSelectedFilter = 'subStation';
+      if (event) {
+        this.filterCriteria.selectedSubStations = JSON.stringify(event.split(','));
+      } else {
+        this.filterCriteria.selectedSubStations = "";
+      }
+      this.searchDevices();
+    }
+    afterSelectingStDevicePositions(event){
+      this.currentSelectedFilter = 'stationDevicePosition';
+      if (event) {
+        this.filterCriteria.selectedStationDevicePosition = JSON.stringify(event.split(','));
+      } else {
+        this.filterCriteria.selectedStationDevicePosition = "";
+      }
+      this.searchDevices();
+    }
+    afterSelectingGateArray(event){
+      this.currentSelectedFilter = 'gateArray';
+      if (event) {
+        this.filterCriteria.selectedGateArray = JSON.stringify(event.split(','));
+      } else {
+        this.filterCriteria.selectedGateArray = "";
+      }
+      this.searchDevices();
+    }
     afterSelectingBusId(event) {
       this.currentSelectedFilter = 'busId';
       if (event) {
@@ -776,31 +816,10 @@ afterSelectingDeviceType(event){
       }
       this.searchDevices();
     }
+    
     getHierarchyData(filter) {
       this.isHierarchyDisabled = false;
       this.deviceController.getDeviceWithFilterUsingPOST(filter).subscribe((response: any) => {
-        // this.conectionStatuses = response.connectionStatus.map(item => {
-        //   return { 'status': item }
-        // });
-        // this.operationalStatuses = response.operationalStatus.map(item => {
-        //   return { 'status': item }
-        // });
-        // let arr = []
-        // response.faultStatus.forEach(item => {
-        //   if (item === 'Out of Service') {
-        //     arr.push({
-        //       type: 'Any Fault'
-        //     },
-        //       {
-        //         type: 'Select Fault Code'
-        //       })
-        //   } else if (item === 'None') {
-        //     arr.push({
-        //       type: 'No Faults'
-        //     })
-        //   }
-        // });
-        // this.faultSelectionArr = arr;
         if (this.currentSelectedFilter === 'deviceType') {
           this.agencies = response.agencies;
         }
@@ -808,26 +827,40 @@ afterSelectingDeviceType(event){
           this.operators = response.operators;
         }
         if (['deviceType', 'agency', 'operator'].includes(this.currentSelectedFilter)) {
-          // this.facilities = response.facilities;
-          if(this.currentDeviceType.deviceTypeName === 'Bus Validator_v2'){
-            this.facilities = response.facilities;
-            }else if(this.currentDeviceType.deviceTypeName === 'TVM_v2' ){
-              this.stations = response.station;
-              this.subStation = response.subStation;
-              // this.stationDevicePositions =  response.positionName;
+          if (this.currentDeviceType.deviceTypeName === 'Reversible Gate Barrier') {
+            this.stations = response.station;
+            this.subStation = response.subStation;
+            // this.stationDevicePositions =  response.positionName;
+            this.stationDevicePositions = response.positionName.map(item => {
+              return { key: item }
+            });
+            this.gateArray = response.gateArray;
+          } else if (this.currentDeviceType.deviceTypeName === 'Ticket Vending Machine') {
+            this.stations = response.station;
+            this.subStation = response.subStation;
+            // this.stationDevicePositions =  response.positionName;
+            if (response.positionName) {
               this.stationDevicePositions = response.positionName.map(item => {
                 return { key: item }
               });
-            }else{
-              this.stations = response.station;
-              this.subStation = response.subStation;
-              // this.stationDevicePositions =  response.positionName;
-              this.stationDevicePositions = response.positionName.map(item => {
-                return { key: item }
-              });
-              this.gateArray = response.gateArray;
             }
+          } else {
+            this.facilities = response.facilities;
+            if (response.vehicleId) {
+              this.busIds = response.vehicleId.map(item => {
+                return { busId: item }
+              });
+            }
+            if (response.devicePositions) {
+  
+              this.devicePositions = response.devicePositions.map(item => {
+                return { key: item }
+              });
+            }
+  
+          }
         }
+  
         // this.faultsList = response.activeFaultCodes;
         if (response.agencies.length === 0) {
           this.filterCriteria.selectedAgencies = ""
@@ -838,20 +871,26 @@ afterSelectingDeviceType(event){
         if (response.facilities.length === 0) {
           this.filterCriteria.selectedFacilities = ""
         }
-        // if (response.activeFaultCodes.length === 0) {
-        //   this.filterCriteria.selectedFaultsStatus = ""
-        // }
-        // if (response.operationalStatus.length === 0) {
-        //   this.filterCriteria.selectedOperationalStatus = ""
-        // }
-        // if (response.connectionStatus.length === 0) {
-        //   this.filterCriteria.selectedConnectionStatus = ""
-        // }
-        // if( response.faultStatus.length === 0){
-        //   this.faultSelectionType = '';
-        // }
+        if (response.vehicleId.length === 0) {
+          this.filterCriteria.selectedBusIds = ""
+        }
+        if (response.devicePositions.length === 0) {
+          this.filterCriteria.selectedDevicePositions = ""
+        }
+        if(response.station.length === 0) {
+          this.filterCriteria.selectedStations = ""
+        }
+        if (response.subStation.length === 0) {
+          this.filterCriteria.selectedSubStations = ""
+        }
+        if (response.devicePositions.length === 0) {
+          this.filterCriteria.selectedStationDevicePosition = ""
+        }
+        if(response.gateArray.length === 0) {
+          this.filterCriteria.selectedGateArray = ""
+        }
   
-      })
+      });
     }
     getBusIds(filter) {
       this.deviceController.getDeviceWithBusPositionUsingPOST(filter).subscribe((response: any) => {
@@ -907,8 +946,12 @@ afterSelectingDeviceType(event){
     let selectedAgencies = `{\"agency_name\":{\"$in\":${this.filterCriteria.selectedAgencies}}}`;
     let selectedFacilities = `{\"facility_name\":{\"$in\":${this.filterCriteria.selectedFacilities}}}`;
     let selectedOperators = `{\"operator_name\":{\"$in\":${this.filterCriteria.selectedOperators}}}`;
-    let selectedBusIds = `{\"bus_id\":{\"$in\":${this.filterCriteria.selectedBusIds}}}`;
+    let selectedBusIds = `{\"vehicle_id\":{\"$in\":${this.filterCriteria.selectedBusIds}}}`;
     let selectedDevicePositions = `{\"position\":{\"$in\":${this.filterCriteria.selectedDevicePositions}}}`;
+    let selectedStations = `{\"station_name\":{\"$in\":${this.filterCriteria.selectedStations}}}`;
+    let selectedSubStations = `{\"sub_station_name\":{\"$in\":${this.filterCriteria.selectedSubStations}}}`;
+    let selectedStationDevicePosition = `{\"position_name\":{\"$in\":${this.filterCriteria.selectedStationDevicePosition}}}`;
+    let selectedGateArray = `{\"array_name\":{\"$in\":${this.filterCriteria.selectedGateArray}}}`;
     let queryArr = []
     this.createCampaignData.devices = [];
     for (const property in this.filterCriteria) {
@@ -947,6 +990,18 @@ afterSelectingDeviceType(event){
         if (property === 'selectedDevicePositions') {
           queryArr.push(selectedDevicePositions)
         }
+        if (property === 'selectedStations') {
+          queryArr.push(selectedStations)
+        }
+        if (property === 'selectedSubStations') {
+          queryArr.push(selectedSubStations)
+        }
+        if (property === 'selectedStationDevicePosition') {
+          queryArr.push(selectedStationDevicePosition)
+        }
+        if (property === 'selectedGateArray') {
+          queryArr.push(selectedGateArray)
+        }
       }
       if (typeof (this.filterCriteria[property]) === 'object' && Object.keys(this.filterCriteria[property]).length) {
         queryArr.push(this.locationQueryGen(this.filterCriteria[property]))
@@ -958,9 +1013,9 @@ afterSelectingDeviceType(event){
         'filterCriteria': `{\"$and\":[{\"customer_id\":${selectedCustomer.customerId}},${queryArr}]}`
       }
       console.log('query array', filter);
-      if (['deviceType', 'agency', 'operator', 'facility'].includes(this.currentSelectedFilter)) {
+      if (['deviceType', 'agency', 'operator', 'facility', 'station', 'subStation', 'stationDevicePosition', 'gateArray'].includes(this.currentSelectedFilter)) {
         this.getHierarchyData(filter);
-        this.getBusIds(filter);
+        // this.getBusIds(filter);
       }
       this.deviceController.getDeviceDetailsBySearchUsingPOST(filter, 0, 2000, this.sortType).subscribe((x: any) => {
         //this.mapEnabled = false;
@@ -1456,7 +1511,11 @@ afterSelectingDeviceType(event){
       selectedAgencies: "",
       selectedFacilities: "",
       selectedDevicePositions: "",
-      selectedOperators: ""
+      selectedOperators: "",
+      selectedStations: "",
+      selectedSubStations: "",
+      selectedStationDevicePosition: "",
+      selectedGateArray: ""
     }
     this.devices = [];  
     this.devicesForFilter = []; 

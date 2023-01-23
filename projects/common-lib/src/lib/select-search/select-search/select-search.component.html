@@ -8,7 +8,7 @@
     <div *ngIf="!dataFound">
       <button mat-menu-item >No data found</button>
     </div>
-    <div *ngIf="options[0] && options[0][key];else showSimpleOptions">
+    <div *ngIf="options&&options[0] && options[0][key];else showSimpleOptions">
       <button mat-menu-item (click)="onSelectAll($event)" *ngIf="dataFound && showSelectAll">
         <mat-checkbox [checked]="isSelectAll" [disabled]="true">
           Select All
@@ -29,7 +29,7 @@
     <div *ngIf="!dataFound">
       <button mat-menu-item >No data found</button>
     </div>
-    <div *ngIf="options[0] && options[0][key];else showSimpleOptions">
+    <div *ngIf="options&&options[0] && options[0][key];else showSimpleOptions">
       <button mat-menu-item *ngFor="let option of optionCheckArr" (click)="onSingleClick(option)">
           {{ option[key] }}
       </button>
@@ -44,7 +44,7 @@
     <div *ngIf="!dataFound">
       <button mat-menu-item >No data found</button>
     </div>
-    <div *ngIf="options[0] && options[0][key];else showSimpleOptions">
+    <div *ngIf="options&&options[0] && options[0][key];else showSimpleOptions">
     <button mat-menu-item (click)="onSelectAll($event)" *ngIf="dataFound && showSelectAll">
       <mat-checkbox [checked]="isSelectAll" [disabled]="true">
         Select All
