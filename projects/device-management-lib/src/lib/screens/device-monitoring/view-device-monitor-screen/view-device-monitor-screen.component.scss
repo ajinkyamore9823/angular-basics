@@ -442,4 +442,66 @@ justify-content: flex-end;
   background-color: #252F38;
   height: 30px;
 }
+::ng-deep mat-sidenav{
+  box-shadow: 0 0 5px 4px #13496d;
+}
+::ng-deep mat-sidenav{
+  box-shadow: 0 0 5px 4px #13496d;
+}
+.example-sidenav-container {
+  /* When the sidenav is not fixed, stretch the sidenav container to fill the available space. This
+     causes `<mat-sidenav-content>` to act as our scrolling element for desktop layouts. */
+  flex: 1;
+}
 
+.example-is-mobile .example-sidenav-container {
+  /* When the sidenav is fixed, don't constrain the height of the sidenav container. This allows the
+     `<body>` to be our scrolling element for mobile layouts. */
+  flex: 1 0 auto;
+}
+::ng-deep .mat-drawer-backdrop.mat-drawer-shown {
+  background-color: rgba(0, 0, 0, 0.6);
+  right: 0;
+  position: fixed;
+  z-index: 10000000;
+}
+::ng-deep .mat-drawer {
+  background-color: #1F2327;
+  width: 874px;
+  z-index: 10000000 !important;
+}
+
+::ng-deep .mat-drawer-container {
+  display: contents !important;
+}
+.mat-divider {
+  border-top-width: 0.5px !important;
+  border-color: #7B7B7B !important;
+  margin-top: 30px;
+}
+.search-wrapper {
+  display: flex;
+  border: 1px solid #7B7B7B;
+  border-radius: 5px;
+  // margin-right: 16px;
+  padding: 10px 12px;
+  align-items: center;
+  // width: 470px;
+  width: 415px !important;
+  height: 50px;
+
+  .search-icon {
+    height: 16px;
+    width: 16px;
+    margin: 0px 4px 0px 0px;
+  }
+
+  .search-input {
+    background: transparent;
+    outline: none;
+    border: none;
+    color: var(--text);
+    width: 100%;
+  }
+
+}

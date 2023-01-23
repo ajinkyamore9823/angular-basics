@@ -24,6 +24,10 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   timer: any;
   desiredData: any = [];
   showProperties = true;
+  devicesForfilter: any;
+  deviceCount: any;
+  selectedDevicesView: any[];
+  dataview = ['operationalStatus', 'activeFaults'];
 
   constructor(
     private dialog: MatDialog,
@@ -58,6 +62,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   lng: any = [];
   lat: any = [];
   currentActiveTabIndex: number = 0;
+  searchDevice: any; a
 
   listOptions = {
     sortKeys: ['title', 'faultStatus', 'connectionState'],
@@ -1322,6 +1327,29 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
     if (this.subscription) {
       this.subscription.unsubscribe();
     }
+  }
+
+  getNeighbouringDevices() {
+    let filter: any
+    let selectedCustomer = JSON.parse(localStorage.getItem('selectedCustomer'))
+    filter = {
+      "filterCriteria": `{\"$and\":[{\"customer_id\":${selectedCustomer?.customerId}},{\"device_type_id\":${parseInt(this.selectedDevice.deviceTypeId)}}]}`
+    }
+    this.deviceController.getDeviceDetailsBySearchUsingPOST(filter, 0, 100).subscribe((x: any) => {
+      this.devicesForfilter = x.content.map((y: any) => {
+        return { ...y, isChecked: false }
+      });
+      this.deviceCount = x?.numberOfElements;
+      this.selectedDevicesView = [...this.devicesForfilter];
+    })
+  }
+
+  updateSelectedSearchModelForDevice(deviceName: any) {
+    if (deviceName == "") {
+      this.selectedDevicesView = [...this.devicesForfilter];
+    } else[
+      this.selectedDevicesView = this.devicesForfilter.filter(file => file["serialNo"].toLowerCase().indexOf(deviceName.toLowerCase()) >= 0)
+    ]
   }
 
 }
