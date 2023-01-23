@@ -32,13 +32,13 @@
             <h5 class="mb-1 other-heading">Device Position:</h5>
             <h4  >{{selectedDeviceDetails.position}}</h4>
         </div>
-        <div class="card" *ngIf="selectedDevice.deviceType == '30'">
+        <div class="card" *ngIf="selectedDevice.deviceType == '30' || selectedDevice.deviceType == '27'">
             <img  src="assets/img/icon/Frame 45 (2).svg" alt="" srcset="">
             <h5 class="mb-1 other-heading">Station Name:</h5>
             <h4 >{{selectedDeviceDetails.stationName}}</h4>
         </div>
-        <img class="arrow" src="assets\img\icon\Arrow.svg" alt="" *ngIf="selectedDevice.deviceType == '30'">
-        <div class="card" *ngIf="selectedDevice.deviceType == '30'">
+        <img class="arrow" src="assets\img\icon\Arrow.svg" alt="" *ngIf="selectedDevice.deviceType == '30' || selectedDevice.deviceType == '27'">
+        <div class="card" *ngIf="selectedDevice.deviceType == '30' || selectedDevice.deviceType == '27'">
             <img  src="assets/img/icon/Frame 45 (3).svg" alt="" srcset="">
             <h5 class="mb-1 other-heading">Substation Name:</h5>
             <h4 >{{selectedDeviceDetails.subStationName}}</h4>
@@ -52,8 +52,14 @@
         <img class="arrow" src="assets\img\icon\Arrow.svg" alt="" *ngIf="selectedDevice.deviceType == '27'">
         <div class="card" *ngIf="selectedDevice.deviceType == '27'">
             <img  src="assets/img/icon/Frame 45 (3).svg" alt="" srcset="">
-            <h5 class="mb-1 other-heading">Array Id:</h5>
-            <h4 >{{selectedDeviceDetails.arrayId}}</h4>
+            <h5 class="mb-1 other-heading">Array Name:</h5>
+            <h4 >{{selectedDeviceDetails.arrayName}}</h4>
+        </div>
+        <img class="arrow" src="assets\img\icon\Arrow.svg" alt="" *ngIf="selectedDevice.deviceType == '27'">
+        <div class="card" *ngIf="selectedDevice.deviceType == '27'">
+            <img  src="assets/img/icon/Frame 45 (3).svg" alt="" srcset="">
+            <h5 class="mb-1 other-heading">Array Position:</h5>
+            <h4 >{{selectedDeviceDetails.arrayPosition}}</h4>
         </div>
     </div>
 

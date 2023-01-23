@@ -55,7 +55,7 @@ export class DeviceHierarchyComponent implements OnInit {
       this.deviceControllerService.getDeviceByIdUsingGET(device.deviceId)
         .subscribe((data) => {
           this.intercom.setPersist('selectedDevice', data)
-          this.selectedDevice = data;
+          this.selectedDevice = this.intercom.getPersist('selectedDevice');
           this.fetchInfo(this.selectedDevice);
           
           
