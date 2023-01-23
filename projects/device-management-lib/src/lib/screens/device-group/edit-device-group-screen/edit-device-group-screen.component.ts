@@ -523,6 +523,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
           }
       
           console.log("query array", filter);
+          this.currentSelectedFilter = 'deviceType';
           this.getHierarchyData(filter);
           // this.getBusIds(filter);
           this.deviceController.getDeviceDetailsBySearchUsingPOST(filter, 0, 2000, this.sortType).subscribe((x: any) => {
@@ -1508,15 +1509,15 @@ export class EditDeviceGroupScreenComponent implements OnInit {
         this.operators = response.operators;
       }
       if (['deviceType', 'agency', 'operator'].includes(this.currentSelectedFilter)) {
-        if (this.deviceType.deviceTypeName === 'Reversible Gate Barrier') {
+        if (this.selectedDeviceGroup.deviceTypeName === 'Reversible Gate Barrier') {
           this.stations = response.station;
-          this.subStation = response.subStation;
+          this.subStation = response.subStation;6
           // this.stationDevicePositions =  response.positionName;
           this.stationDevicePositions = response.positionName.map(item => {
             return { key: item }
           });
           this.gateArray = response.gateArray;
-        } else if (this.deviceType.deviceTypeName === 'Ticket Vending Machine') {
+        } else if (this.selectedDeviceGroup.deviceTypeName === 'Ticket Vending Machine') {
           this.stations = response.station;
           this.subStation = response.subStation;
           // this.stationDevicePositions =  response.positionName;
@@ -1628,7 +1629,8 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     let selectedFacilities = `{\"facility_name\":{\"$in\":${this.filterCriteriaForDevices.selectedFacilities}}}`;
     let selectedOperators = `{\"operator_name\":{\"$in\":${this.filterCriteriaForDevices.selectedOperators}}}`;
     let selectedBusIds = `{\"vehicle_id\":{\"$in\":${this.filterCriteriaForDevices.selectedBusIds}}}`;
-    let selectedDevicePositions = `{\"position\":{\"$in\":${this.filterCriteriaForDevices.selectedDevicePositions}}}`;let selectedStations = `{\"station_name\":{\"$in\":${this.filterCriteriaForDevices.selectedStations}}}`;
+    let selectedDevicePositions = `{\"position\":{\"$in\":${this.filterCriteriaForDevices.selectedDevicePositions}}}`;
+    let selectedStations = `{\"station_name\":{\"$in\":${this.filterCriteriaForDevices.selectedStations}}}`;
     let selectedSubStations = `{\"sub_station_name\":{\"$in\":${this.filterCriteriaForDevices.selectedSubStations}}}`;
     let selectedStationDevicePosition = `{\"position_name\":{\"$in\":${this.filterCriteriaForDevices.selectedStationDevicePosition}}}`;
     let selectedGateArray = `{\"array_name\":{\"$in\":${this.filterCriteriaForDevices.selectedGateArray}}}`;
