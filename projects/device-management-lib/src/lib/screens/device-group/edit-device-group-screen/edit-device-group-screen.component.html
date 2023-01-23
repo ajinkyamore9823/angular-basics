@@ -261,9 +261,9 @@
                         <p style="color: #7B7B7B; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0">
                           Filter the Device List based on the Stations
                         </p>
-                        <app-select-search [disabled]="true" class="multiSelect" [dropdownName]="'Station'" style="display: block; width: 100%;"
+                        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Station'" style="display: block; width: 100%;"
                           [key]="'stationName'" [isSelectAll]="false" [options]="stations"
-                          (afterSelected)="afterSelectingPositions($event)" [value]="selectedStation"
+                          (afterSelected)="afterSelectingStation($event)" [value]="selectedStation"
                           [valueKey]="'stationName'" [isSearch]="true" [isCheckbox]="true">
                         </app-select-search>
                       </div>
@@ -275,9 +275,9 @@
                         <p style="color: #7B7B7B; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0">
                           Filter the Device List based on the Sub Stations
                         </p>
-                        <app-select-search [disabled]="true" class="multiSelect" [dropdownName]="'Station'" style="display: block; width: 100%;"
+                        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Station'" style="display: block; width: 100%;"
                           [key]="'subStationName'" [isSelectAll]="false" [options]="subStation"
-                          (afterSelected)="afterSelectingPositions($event)" [value]="selectedSubStation"
+                          (afterSelected)="afterSelectingSubStation($event)" [value]="selectedSubStation"
                           [valueKey]="'subStationName'" [isSearch]="true" [isCheckbox]="true">
                         </app-select-search>
                       </div>
@@ -289,23 +289,23 @@
                         <p style="color: #7B7B7B; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0">
                           Filter the Device List based on the Station Device Positions
                         </p>
-                        <app-select-search [disabled]="true" class="multiSelect" [dropdownName]="'Station Device Position'" style="display: block; width: 100%;"
+                        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Station Device Position'" style="display: block; width: 100%;"
                           [key]="'key'" [isSelectAll]="false" [options]="stationDevicePositions"
-                          (afterSelected)="afterSelectingPositions($event)" [value]="selectedStationDevicePosition"
+                          (afterSelected)="afterSelectingStDevicePositions($event)" [value]="selectedStationDevicePosition"
                           [valueKey]="'key'" [isSearch]="true" [isCheckbox]="true">
                         </app-select-search>
                       </div>
 
-                      <div *ngIf="selectedDeviceGroup.deviceTypeName !== 'Bus Validator_v2'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                      <div *ngIf="selectedDeviceGroup.deviceTypeName === 'Reversible Gate Barrier'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                           Gate Array</div>
                         <p style="color: #7B7B7B; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0">
                           Filter the Device List based on the Gate Array
                         </p>
-                        <app-select-search [disabled]="true" class="multiSelect" [dropdownName]="'Gate Array'" style="display: block; width: 100%;"
+                        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Gate Array'" style="display: block; width: 100%;"
                           [key]="'arrayName'" [isSelectAll]="false" [options]="gateArray"
-                          (afterSelected)="afterSelectingPositions($event)" [value]="selectedGateArray"
+                          (afterSelected)="afterSelectingGateArray($event)" [value]="selectedGateArray"
                           [valueKey]="'arrayName'" [isSearch]="true" [isCheckbox]="true">
                         </app-select-search>
                       </div>
