@@ -37,7 +37,7 @@ export class DeviceActiveFaultsHistComponent implements OnInit {
     // this.httpClient.post(EVENT_HIST_URL, { deviceId: this.selectedDevice.serialNo }).subscribe(
     this.faultControllerService.getAllFaultsUsingGET(this.selectedDevice.deviceId).subscribe(
       (data: any) => {
-        this.content = data;
+        this.content = data.content;
         console.log('Content received for events', this.content);
         this.dataSource = new MatTableDataSource<any>(this.content);
       },
@@ -85,7 +85,7 @@ export class DeviceActiveFaultsHistComponent implements OnInit {
     getActiveFaults(deviceId){
       this.faultControllerService.getAllFaultsUsingGET(deviceId).subscribe(
         (data: any) => {
-          this.content = data;
+          this.content = data.content;
           console.log('Content received for events', this.content);
           this.dataSource = new MatTableDataSource<any>(this.content);
         },

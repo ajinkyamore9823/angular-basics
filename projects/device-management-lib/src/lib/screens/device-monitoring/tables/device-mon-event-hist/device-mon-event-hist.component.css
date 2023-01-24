@@ -7,3 +7,9 @@ mat-header-row, mat-row{
 ::ng-deep .mat-row {
     border-bottom:1px solid rgba(109, 110, 112, 0.4) !important;
   }
+.ellipses{
+    padding: 5px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}

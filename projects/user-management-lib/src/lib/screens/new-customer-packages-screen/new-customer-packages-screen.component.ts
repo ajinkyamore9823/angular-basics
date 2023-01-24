@@ -84,8 +84,8 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     'Sub Station': ['sub_station_id', 'station_id', 'sub_station_name'],
     'Gate Array': ['array_id', 'station_id', 'sub_station_id', 'array_name'],
     'Vehicle': ['vehicle_id', 'operator_id', 'facility_id'],
-    'Vehicle Device Position': ['vehicle_device_position_id', 'logical_device_id', 'device_type', 'operator_id', 'vehicle_id', 'position', 'file_id'],
-    'Station Device Position': ['station_device_position_id', 'logical_device_id', 'device_type', 'host_device', 'station_id', 'sub_station_id', 'array_id', 'position_name', 'host_device_id', 'array_position'],
+    'Vehicle Device Position': ['logical_device_id','device_type','operator_id','vehicle_id','position'],
+    'Station Device Position': ['logical_device_id','device_type','host_device','station_id','sub_station_id','array_id','position_name','host_device_id','array_position'],
   }
   checkProps(obj) {
     let arr = Object.keys(obj);

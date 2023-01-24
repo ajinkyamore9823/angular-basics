@@ -641,7 +641,7 @@ saveData = {
     } else if (event.key === 'Sort by Facility Name') {
       this.sortType.push('facility_name,asc');
     } else if (event.key === 'Sort by Bus ID') {
-      this.sortType.push('bus_id,asc');
+      this.sortType.push('vehicle_id,asc');
     } else if (event.key === 'Sort by Device Position') {
       this.sortType.push('position,asc');
     }
@@ -1186,6 +1186,42 @@ saveData = {
     }
     this.searchDevices();
   }
+  afterSelectingStation(event){
+    this.currentSelectedFilter = 'station';
+    if (event) {
+      this.filterCriteriaForDevices.selectedStations = JSON.stringify(event.split(','));
+    } else {
+      this.filterCriteriaForDevices.selectedStations = "";
+    }
+    this.searchDevices();
+  }
+  afterSelectingSubStation(event){
+    this.currentSelectedFilter = 'subStation';
+    if (event) {
+      this.filterCriteriaForDevices.selectedSubStations = JSON.stringify(event.split(','));
+    } else {
+      this.filterCriteriaForDevices.selectedSubStations = "";
+    }
+    this.searchDevices();
+  }
+  afterSelectingStDevicePositions(event){
+    this.currentSelectedFilter = 'stationDevicePosition';
+    if (event) {
+      this.filterCriteriaForDevices.selectedStationDevicePosition = JSON.stringify(event.split(','));
+    } else {
+      this.filterCriteriaForDevices.selectedStationDevicePosition = "";
+    }
+    this.searchDevices();
+  }
+  afterSelectingGateArray(event){
+    this.currentSelectedFilter = 'gateArray';
+    if (event) {
+      this.filterCriteriaForDevices.selectedGateArray = JSON.stringify(event.split(','));
+    } else {
+      this.filterCriteriaForDevices.selectedGateArray = "";
+    }
+    this.searchDevices();
+  }
   afterSelectingBusId(event) {
     this.currentSelectedFilter = 'busId';
     if (event) {
@@ -1238,16 +1274,7 @@ saveData = {
         this.operators = response.operators;
       }
       if (['deviceType', 'agency', 'operator'].includes(this.currentSelectedFilter)) {
-        if(this.deviceType.deviceTypeName === 'Bus Validator_v2'){
-        this.facilities = response.facilities;
-        }else if(this.deviceType.deviceTypeName === 'TVM_v2' ){
-          this.stations = response.station;
-          this.subStation = response.subStation;
-          // this.stationDevicePositions =  response.positionName;
-          this.stationDevicePositions = response.positionName.map(item => {
-            return { key: item }
-          });
-        }else{
+        if (this.deviceType.deviceTypeName === 'Reversible Gate Barrier') {
           this.stations = response.station;
           this.subStation = response.subStation;
           // this.stationDevicePositions =  response.positionName;
@@ -1255,9 +1282,32 @@ saveData = {
             return { key: item }
           });
           this.gateArray = response.gateArray;
+        } else if (this.deviceType.deviceTypeName === 'Ticket Vending Machine') {
+          this.stations = response.station;
+          this.subStation = response.subStation;
+          // this.stationDevicePositions =  response.positionName;
+          if (response.positionName) {
+            this.stationDevicePositions = response.positionName.map(item => {
+              return { key: item }
+            });
+          }
+        } else {
+          this.facilities = response.facilities;
+          if (response.vehicleId) {
+            this.busIds = response.vehicleId.map(item => {
+              return { busId: item }
+            });
+          }
+          if (response.devicePositions) {
+
+            this.devicePositions = response.devicePositions.map(item => {
+              return { key: item }
+            });
+          }
+
         }
       }
-      
+
       // this.faultsList = response.activeFaultCodes;
       if (response.agencies.length === 0) {
         this.filterCriteriaForDevices.selectedAgencies = ""
@@ -1268,19 +1318,25 @@ saveData = {
       if (response.facilities.length === 0) {
         this.filterCriteriaForDevices.selectedFacilities = ""
       }
-      // if(response.station.length === 0) {
-      //   this.filterCriteriaForDevices.selectedStations = ""
-      // }
-      // if (response.subStation.length === 0) {
-      //   this.filterCriteriaForDevices.selectedSubStations = ""
-      // }
-      // if (response.devicePositions.length === 0) {
-      //   this.filterCriteriaForDevices.selectedStationDevicePosition = ""
-      // }
-      // if(response.gateArray.length === 0) {
-      //   this.filterCriteriaForDevices.selectedGateArray = ""
-      // }
-      
+      if (response.vehicleId.length === 0) {
+        this.filterCriteriaForDevices.selectedBusIds = ""
+      }
+      if (response.devicePositions.length === 0) {
+        this.filterCriteriaForDevices.selectedDevicePositions = ""
+      }
+      if(response.station.length === 0) {
+        this.filterCriteriaForDevices.selectedStations = ""
+      }
+      if (response.subStation.length === 0) {
+        this.filterCriteriaForDevices.selectedSubStations = ""
+      }
+      if (response.devicePositions.length === 0) {
+        this.filterCriteriaForDevices.selectedStationDevicePosition = ""
+      }
+      if(response.gateArray.length === 0) {
+        this.filterCriteriaForDevices.selectedGateArray = ""
+      }
+
     });
   }
   getBusIds(filter) {
@@ -1290,7 +1346,7 @@ saveData = {
         return { busId: item }
       });
       // this.getBusPositions(this.selectedBusIds, true);
-      this.devicePositions = response.vehicleId.map(item => {
+      this.devicePositions = response.devicePositions.map(item => {
         return { key: item }
       });
       // this.searchDevices();
@@ -1337,8 +1393,12 @@ saveData = {
     let selectedAgencies = `{\"agency_name\":{\"$in\":${this.filterCriteriaForDevices.selectedAgencies}}}`;
     let selectedFacilities = `{\"facility_name\":{\"$in\":${this.filterCriteriaForDevices.selectedFacilities}}}`;
     let selectedOperators = `{\"operator_name\":{\"$in\":${this.filterCriteriaForDevices.selectedOperators}}}`;
-    let selectedBusIds = `{\"bus_id\":{\"$in\":${this.filterCriteriaForDevices.selectedBusIds}}}`;
+    let selectedBusIds = `{\"vehicle_id\":{\"$in\":${this.filterCriteriaForDevices.selectedBusIds}}}`;
     let selectedDevicePositions = `{\"position\":{\"$in\":${this.filterCriteriaForDevices.selectedDevicePositions}}}`;
+    let selectedStations = `{\"station_name\":{\"$in\":${this.filterCriteriaForDevices.selectedStations}}}`;
+    let selectedSubStations = `{\"sub_station_name\":{\"$in\":${this.filterCriteriaForDevices.selectedSubStations}}}`;
+    let selectedStationDevicePosition = `{\"position_name\":{\"$in\":${this.filterCriteriaForDevices.selectedStationDevicePosition}}}`;
+    let selectedGateArray = `{\"array_name\":{\"$in\":${this.filterCriteriaForDevices.selectedGateArray}}}`;
     let queryArr = []
     this.selectedDevices = [];
     for (const property in this.filterCriteriaForDevices) {
@@ -1376,6 +1436,18 @@ saveData = {
         if (property === 'selectedDevicePositions') {
           queryArr.push(selectedDevicePositions)
         }
+        if (property === 'selectedStations') {
+          queryArr.push(selectedStations)
+        }
+        if (property === 'selectedSubStations') {
+          queryArr.push(selectedSubStations)
+        }
+        if (property === 'selectedStationDevicePosition') {
+          queryArr.push(selectedStationDevicePosition)
+        }
+        if (property === 'selectedGateArray') {
+          queryArr.push(selectedGateArray)
+        }
 
       }
       if (typeof (this.filterCriteriaForDevices[property]) === 'object' && Object.keys(this.filterCriteriaForDevices[property]).length) {
@@ -1388,9 +1460,9 @@ saveData = {
         "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomer.customerId}},${queryArr}]}`
       }
       console.log("query array", filter);
-      if (['deviceType', 'agency', 'operator', 'facility'].includes(this.currentSelectedFilter)) {
+      if (['deviceType', 'agency', 'operator', 'facility', 'station', 'subStation', 'stationDevicePosition', 'gateArray'].includes(this.currentSelectedFilter)) {
         this.getHierarchyData(filter);
-        this.getBusIds(filter);
+        // this.getBusIds(filter);
       }
       this.deviceController.getDeviceDetailsBySearchUsingPOST(filter, 0, 2000, this.sortType).subscribe((x: any) => {
         let devicesForfilter = x.content.map((y: any) => {
