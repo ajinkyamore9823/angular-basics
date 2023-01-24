@@ -207,7 +207,7 @@ if(e.status === 403){
   patchCustomers(userId: number) {
     let customers = this.updateUserForm.get('customers').value;
     if (customers instanceof Array) { } else {
-      customers = customers.split(',');
+      customers = customers.split(', ');
     }
     console.log('customers from patch--',customers);
     this.userResourceService.updateUserCustomerUsingPUT({
