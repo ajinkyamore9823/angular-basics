@@ -320,9 +320,10 @@ export class DeviceTypeScreenComponent implements OnInit {
     const l = [];
     data.content.forEach(d => {
       const x = {
+        'DEVICE TYPE': d.deviceType,
         'CONFIGURATION LABEL': d.twinLabel,
         'DESCRIPTION': d.toolTip,
-        'DEVICE TYPE': d.deviceType,
+        
       };
       l.push(x);
     });

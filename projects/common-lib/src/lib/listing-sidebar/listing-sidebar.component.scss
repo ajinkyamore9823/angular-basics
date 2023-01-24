@@ -258,6 +258,10 @@ $border-color: #7B7B7B;
   //     }
   // }
 }
+p, div, small, input, select, option {
+  font-family: 'Futura';
+  font-size: 13px;
+}
 
 ::ng-deep .search-wrapper{
   padding: 0.6em !important;
