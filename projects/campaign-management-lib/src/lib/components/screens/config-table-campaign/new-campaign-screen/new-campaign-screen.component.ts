@@ -794,7 +794,7 @@ afterColSelect(event) {
       if (['deviceType', 'agency'].includes(this.currentSelectedFilter)) {
         this.operators = response.operators;
       }
-      if (['deviceType', 'agency', 'operator'].includes(this.currentSelectedFilter)) {
+      if (['deviceType', 'agency', 'operator', 'facility', 'station', 'subStation', 'stationDevicePosition', 'gateArray'].includes(this.currentSelectedFilter)) {
         if (this.currentDeviceType.deviceTypeName === 'Reversible Gate Barrier') {
           this.stations = response.station;
           this.subStation = response.subStation;
