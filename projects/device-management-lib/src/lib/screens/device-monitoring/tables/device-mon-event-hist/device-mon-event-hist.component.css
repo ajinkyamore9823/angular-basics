@@ -1,3 +1,9 @@
 mat-header-row, mat-row{
     border-bottom-style: none;
 }
+.ellipses{
+    padding: 5px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}

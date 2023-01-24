@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { DeviceTypeControllerService } from 'api-lib';
+import { DeviceTypeControllerService, CommandResourceService } from 'api-lib';
 import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES } from 'common-lib';
 
 
@@ -41,6 +41,7 @@ export class WritebackCommandListComponent implements OnInit {
     private fileParser: FileParserService,
     private deviceTypeController: DeviceTypeControllerService,
     private router: Router,
+    private cmdResourceService: CommandResourceService
   ) { }
 
 
@@ -192,6 +193,7 @@ export class WritebackCommandListComponent implements OnInit {
       });
       uploadingPopup.disableClose = true;
       const z = [];
+      const wbcommands = [];
       this.data.forEach(d => {
         const t = {
           command: d.command,
@@ -206,11 +208,28 @@ export class WritebackCommandListComponent implements OnInit {
             }
           ],
         };
+        let y = {
+          commandName: d.command,
+      description: d.description,
+      parametercount: d.parameter_count,
+      }
+      let params = []
+      d.paramters.forEach(e =>{
+          let arg = {
+          paramType: e.dataType,
+          defaultValue: e.defaultValue,
+          paramName: e.name
+        }
+          params.push(arg)
+      })
+      y['commandParam'] = params
+      wbcommands.push(y)
         z.push(t);
       });
       this.deviceTypeController.mapWriteBackCommandsToDeviceTypeUsingPOST(this.device.deviceTypeId, z).subscribe(d => {
         console.log(d);
-        uploadingPopup.close();
+        this.cmdResourceService.createAllCommandUsingPOST(this.device.deviceTypeId,wbcommands).subscribe(data =>{
+          uploadingPopup.close();
         const successPopup = this.dialog.open(PopupComponent, {
           data: {
             title: this.file.name,
@@ -226,6 +245,10 @@ export class WritebackCommandListComponent implements OnInit {
           console.log("This");
           this.router.navigate(['/screens/device-mgmt/device-type']);
         });
+        },error=>{
+
+        })
+        
       });
     }
   }
