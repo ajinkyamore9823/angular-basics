@@ -16,7 +16,7 @@ export class RolesSelectionPopupComponent implements OnInit {
   // selectedCustomers: Array < any > = [];
   selectedRoles: Array<any> = [];
   radioOptions: any;
-
+  backupRoles = [];
   constructor(
     public dialogRef: MatDialogRef<RolesSelectionPopupComponent>,
     private intercom: IntercomService, private userResourceService: UserResourceService,
@@ -45,6 +45,11 @@ export class RolesSelectionPopupComponent implements OnInit {
       }
     })
     this.selectionList = roles;
+    if(this.selectedRoles.length == 0){
+      this.backupRoles = JSON.parse(localStorage.getItem('backupRoles'))
+    }else{
+      this.backupRoles = [...this.selectedRoles]
+    }
     console.log('roles form roles', this.selectionList);
     //});  
   }
@@ -54,31 +59,31 @@ export class RolesSelectionPopupComponent implements OnInit {
     this.dialogRef.close(null);
   }
 
-  onSelection(item, fromLeftToRight) {
-    const ind = this.selectedRoles.findIndex(c => c.roleId === item.roleId);
-    console.log("on item select", item, ind, this.selectedRoles);
-
-    if (ind === -1) {
-      this.selectedRoles.push(item);
-    } else {
-      this.selectedRoles.splice(ind, 1);
-    }
-    item.selected = (ind === -1 ? false : true);
-    this.selectionList.map((ar) => {
-      ar["isChecked"] = true;
-      console.log('ar from role', ar);
-      return ar;
-      const c = this.selectedRoles.find(s => s.customerId === ar.customerId);
-      ar.selected = this.selectedRoles.find(s => c ? c.selected : false);
-      console.log(item, ar);
-
-    });
+  onSelectionRight(item, fromLeftToRight) {
+    
+      const ind = this.selectedRoles.findIndex(c => c.roleId === item.roleId);
+      if (ind === -1) {
+           this.selectedRoles.push({...item, selected:true});
+         } else {
+          //item.selected = false;
+          this.selectedRoles.splice(ind, 1);
+        }
   }
 
+
+  onSelectionLeft(item,ex){
+    const ind = this.selectionList.findIndex(c => c.roleId === item.roleId);
+    if (ind > -1) {
+      this.selectionList[ind]['selected'] = false;
+    }
+    this.selectedRoles.splice(this.selectedRoles.findIndex(c => c.roleId === item.roleId), 1)
+  }
   onDone() {
+    this.backupRoles = this.selectedRoles 
+    localStorage.setItem('backupRoles',JSON.stringify(this.backupRoles));
     this.dialogRef.close(this.selectedRoles);
   }
   onClose() {
-    this.dialogRef.close(null)
+    this.dialogRef.close(this.backupRoles)
   }
 }

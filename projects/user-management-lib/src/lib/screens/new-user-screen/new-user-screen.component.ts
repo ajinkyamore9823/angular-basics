@@ -96,6 +96,8 @@ export class NewUserScreenComponent implements OnInit {
       this.intercom.showToaster('Success', `User created successfully !`, TOASTER_TYPES.SUCCESS);
       this.isBusy = false;
       setTimeout(() => {
+        localStorage.removeItem('backupCustomers');
+        localStorage.removeItem('backupRoles');
         this.intercom.publish('updateUserList', null);
         if (this.intercom.model.selectedModule === 'user-mgmt') {
           this.router.navigateByUrl('/screens/user-mgmt/user-details');
@@ -146,6 +148,8 @@ if(err.status === 403){
     return this.newUserForm.controls;
   }
   goBack() {
+    localStorage.removeItem('backupCustomers');
+    localStorage.removeItem('backupRoles');
     window.history.back();
     // this.router.navigateByUrl('/screens/user-mgmt/user-details')
   }

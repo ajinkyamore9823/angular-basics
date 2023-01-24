@@ -19,12 +19,12 @@
       <div style="flex: 1;overflow-x: hidden;">
         <!-- Selection Part -->
         <mat-checkbox [(ngModel)]="item.selected" *ngFor="let item of selectionList" title="{{item.name}}"
-        (click)="onSelection(item, true)" >
-          {{item.name }}</mat-checkbox>
+        (click)="onSelectionRight(item,false);" >
+         {{item.name }}</mat-checkbox>
       </div>
       <div style="overflow-x: hidden;">
         <!-- Selected Part -->
-        <mat-checkbox [(ngModel)]="item.selected"  (click)="onSelection(item, false)" *ngFor="let item of selectedRoles" title="{{item.name}}"
+        <mat-checkbox [(ngModel)]="item.selected"  (click)="onSelectionLeft(item, false)" *ngFor="let item of selectedRoles" title="{{item.name}}"
           >{{ item.name }}</mat-checkbox>
       </div>
     </div>
