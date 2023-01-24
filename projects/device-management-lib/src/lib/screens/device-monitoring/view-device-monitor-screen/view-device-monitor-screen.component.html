@@ -109,11 +109,10 @@
           <!-- TABS -->
           <div *ngIf="commandSelected"
             style="display: flex;background-color: rgba(41,61,74,0.46); border-radius: 8px; margin: 2em 0;flex-direction: column;">
-            <div class="p-3" style="border-bottom: 2px solid #15191C !important;">
-              <div style="display: flex;flex-direction: row;align-items: center;justify-content: center;">
-                <div class="row-vc">
-                  <app-scrollabel-tabs [tabs]="statusTabs" [activeTabIndex]="currentActiveTabIndex" (emitSelectedTab)="selectedTab($event)" [showBtn]="false"
-                    [scrollable]='false'></app-scrollabel-tabs>
+            <div class="p-4">
+              <div id="testTabStyle" style="display: flex;padding-left: 0%;padding-top: 3%;padding-bottom: 3%;padding-right: 0%;">
+                <!-- <div class="row-vc"> -->
+                  <app-scrollabel-tabs [tabs]="statusTabs" [activeTabIndex]="currentActiveTabIndex" (emitSelectedTab)="selectedTab($event)"></app-scrollabel-tabs>
                   <!-- <div class="mx-3">
                     <button style="min-width: 40px !important;padding:0px;border: 1px solid #7B7B7B;"
                       [matMenuTriggerFor]="beforeMenu" class="sort-button" mat-button><img style="height: 20px;"
@@ -133,7 +132,7 @@
                       </button>
                     </mat-menu>
                   </div> -->
-                </div>
+                <!-- </div> -->
               </div>
             </div>
             <div class="p-2" style=" overflow: auto;">

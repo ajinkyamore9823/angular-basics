@@ -2,7 +2,7 @@
 <mat-table #table id="parentTable" [dataSource]="dataSource" style="margin: 0;max-height: 500px;" multiTemplateDataRows>
   <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
     <div *ngIf="column != '#';else showE">
-      <mat-header-cell *matHeaderCellDef class="mat-header-cell-wrapper">
+      <mat-header-cell *matHeaderCellDef class="mat-header-cell-wrapper" style="font-family: 'Futura';font-size: 12px;">
         {{ column | uppercase }}
       </mat-header-cell>
       <mat-cell *matCellDef="let element" title="{{ column === 'TIMESTAMP'?(element[column] | date : 'MMM d, y, h:mm:ss a'):(element[column] | truncate:[25]) }}"
@@ -84,7 +84,7 @@
   </ng-container>
 
   <mat-header-row class="headerIndex"
-    style="background: #004373; margin: 1em; border-bottom: none; font-size: 18px; border-radius: 5px;"
+    style="background: #004373; margin: 1em; border-bottom: none; font-size: 18px; border-radius: 5px;min-height: 36px;"
     *matHeaderRowDef="displayedColumns"></mat-header-row>
   <mat-row *matRowDef="let element; columns: displayedColumns;let i = dataIndex" [class.example-element-row]="4"
     [class.example-expanded-row]="expandedElement === i" (click)="toggleRow(element, i)">

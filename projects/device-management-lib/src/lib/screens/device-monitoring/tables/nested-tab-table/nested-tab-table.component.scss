@@ -15,7 +15,7 @@
   font-size: 12px;
   letter-spacing: 0.42px;
   line-height: 15px;
-  border-right: 1px solid rgba(0, 154, 255, 0.15);
+  // border-right: 1px solid rgba(0, 154, 255, 0.15);
   justify-content: flex-start;
   margin: 0 10px;
   padding: 0;
@@ -118,3 +118,9 @@
   border-radius: 80px;
   border: 1.5px solid #6A7987;
 }
+::ng-deep .mat-row,mat-footer-row{
+    min-height: 47px !important;
+  }
+::ng-deep .mat-row {
+    border-bottom:1px solid rgba(109, 110, 112, 0.4) !important;
+  }

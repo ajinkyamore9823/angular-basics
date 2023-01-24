@@ -406,18 +406,18 @@ button>span {
   border-radius: 8px;
 }
 
-::ng-deep .tab{
-  width: 192px !important;
-}
+::ng-deep #testTabStyle .tab{
+  width: 264.9px !important;
+}  
 
 @media screen and (min-width: 1920px)
               and (min-height: 836px) {
    .list-container{
      max-height: 820px !important;
    }
-   ::ng-deep .tab{
-    width: 210px !important;
-  }
+  //  ::ng-deep .tab{
+  //   width: 210px !important;
+  // }
 }
 .row-set {
   display: flex;

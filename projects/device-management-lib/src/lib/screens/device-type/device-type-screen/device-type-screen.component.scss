@@ -192,7 +192,7 @@
   width: 63.5vw;
 }
 ::ng-deep #testTabStyle .tab{
-  width: 277px !important;
+  width: 265.9px !important;
 }  
 ::ng-deep #btnRgtMrgn .mrgnRyt{
   margin-top: -45px;
@@ -261,6 +261,10 @@ border-radius: 4px;
       width: 100%;
     }
   
+  }
+  .upper-card-labels{
+    font-family: 'Roboto';
+    font-size: 14px;
   }
   .upper-card-text2{
   width: 146px;
