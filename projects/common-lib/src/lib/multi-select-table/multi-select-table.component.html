@@ -29,7 +29,7 @@
     <ngx-datatable-column *ngFor="let col of cols" [name]="keyCol[col]" [prop]="col" [cellClass]="getCellClass"
       [sortable]="false">
       <ng-template let-c="prop" let-row="row" let-value="value" let-i="index" ngx-datatable-cell-template>
-        {{col === 'activeFaults'? row.activeFaults.length>0 ? row.activeFaults[0].reasonCode : 'None':''}}
+        {{col === 'activeFaults'? row.activeFaults&&row.activeFaults.length>0 ? row.activeFaults[0].reasonCode : 'None':''}}
         {{col.includes("hierarchy")? row['hierarchy'][col.slice(col.indexOf('.')+1)]: col !== 'activeFaults' ?
         row[col]:''}}
       </ng-template>
@@ -37,7 +37,7 @@
     <ngx-datatable-column [width]="20" name="" [cellClass]="getCellClass" [sortable]="false">
       <ng-template let-row="row" let-value="value" let-i="index" ngx-datatable-cell-template>
         <mat-icon style="color:#6A7987;" class="white-icon" [title]="getTitle(row)" [ngbPopover]="infoicon"
-          placement="left" container="body">info_outlined</mat-icon>
+          placement="left" container="body" >info_outlined</mat-icon>
         <ng-template #infoicon>
           <div>
             <label style="font-weight: 100;font-size: 10px;">Logical ID</label><br />
@@ -72,6 +72,26 @@
             <label style="font-weight: 100;font-size: 10px;">Device Position</label><br />
             <span style="white-space: nowrap;
               text-overflow: ellipsis;overflow: hidden;">{{row.hierarchy.position?row.hierarchy.position: 'No data
+              available'}} <br /></span>
+              <mat-divider style="padding-top: 7px;"></mat-divider>
+            <label style="font-weight: 100;font-size: 10px;">Station</label><br />
+            <span style="white-space: nowrap;
+              text-overflow: ellipsis;overflow: hidden;">{{row.hierarchy.stationName?row.hierarchy.stationName: 'No data
+              available'}} <br /></span>
+              <mat-divider style="padding-top: 7px;"></mat-divider>
+            <label style="font-weight: 100;font-size: 10px;">Sub Station</label><br />
+            <span style="white-space: nowrap;
+              text-overflow: ellipsis;overflow: hidden;">{{row.hierarchy.subStationName?row.hierarchy.subStationName: 'No data
+              available'}} <br /></span>
+              <mat-divider style="padding-top: 7px;"></mat-divider>
+            <label style="font-weight: 100;font-size: 10px;">Station Device Position</label><br />
+            <span style="white-space: nowrap;
+              text-overflow: ellipsis;overflow: hidden;">{{row.hierarchy.stationPositionName?row.hierarchy.stationPositionName: 'No data
+              available'}} <br /></span>
+              <mat-divider style="padding-top: 7px;"></mat-divider>
+            <label style="font-weight: 100;font-size: 10px;">Gate Array</label><br />
+            <span style="white-space: nowrap;
+              text-overflow: ellipsis;overflow: hidden;">{{row.hierarchy.arrayName?row.hierarchy.arrayName: 'No data
               available'}} <br /></span>
           </div>
         </ng-template>

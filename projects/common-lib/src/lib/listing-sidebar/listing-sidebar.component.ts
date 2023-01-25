@@ -588,7 +588,29 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     this.selectedDeviceType = event.deviceType;
     this.filterCriteria.location = {};
     this.filterCriteria.deviceTypeId = "" + event.deviceTypeId;
-
+    if(this.currentDeviceType.deviceTypeName === 'Bus Validator_v2'){
+      this.filterCriteria.selectedStations = "";
+      this.stations = [];
+      this.selectedStation = undefined;
+      this.filterCriteria.selectedSubStations = "";
+      this.subStation = [];
+      this.selectedSubStation = undefined;
+      this.filterCriteria.selectedStationDevicePosition = "";
+      this.stationDevicePositions = [];
+      this.selectedStationDevicePosition = undefined;
+      this.filterCriteria.selectedGateArray = "";
+      this.gateArray = [];
+      this.selectedGateArray = undefined;
+    }else if(this.currentDeviceType.deviceTypeName === 'Ticket Vending Machine' || this.currentDeviceType.deviceTypeName === 'Reversible Gate Barrier'){
+      this.filterCriteria.selectedFacilities = "";
+      this.selectedFacility = undefined;
+      this.facilities = [];
+      this.filterCriteria.selectedBusIds = "";
+      this.selectedBusId = undefined;
+      this.busIds = [];
+      this.filterCriteria.selectedDevicePositions = "";
+      this.devicePositions = [];
+    }
     this.searchDevices();
   }
 
@@ -994,6 +1016,18 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     this.busIds = [];
     this.busPositions = [];
     this.devicePositions = [];
+    this.filterCriteria.selectedStations = "";
+    this.stations = [];
+    this.selectedStation = undefined;
+    this.filterCriteria.selectedSubStations = "";
+    this.subStation = [];
+    this.selectedSubStation = undefined;
+    this.filterCriteria.selectedStationDevicePosition = "";
+    this.stationDevicePositions = [];
+    this.selectedStationDevicePosition = undefined;
+    this.filterCriteria.selectedGateArray = "";
+    this.gateArray = [];
+    this.selectedGateArray = undefined;
     //this.searchDevices();
   }
 

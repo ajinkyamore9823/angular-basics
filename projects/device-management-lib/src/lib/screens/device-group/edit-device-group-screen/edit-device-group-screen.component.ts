@@ -196,6 +196,22 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     {
       name: 'Device Position',
       value: 'position'
+    },
+    {
+      name: 'Station Name',
+      value: 'stationName'
+    },
+    {
+      name: 'Sub Station Name',
+      value: 'subStationName'
+    },
+    {
+      name: 'Station Device Position',
+      value: 'stationDevicePosition'
+    },
+    {
+      name: 'Gate Array Name',
+      value: 'arrayName'
     }
     ];
     cols = [];
@@ -1320,6 +1336,18 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     this.filterCriteriaForDevices.selectedDevicePositions = "";
     this.devicePositions = [];
     this.currentSelectedFilter = 'deviceType';
+    this.filterCriteriaForDevices.selectedStations = "";
+    this.stations = [];
+    this.selectedStation = undefined;
+    this.filterCriteriaForDevices.selectedSubStations = "";
+    this.subStation = [];
+    this.selectedSubStation = undefined;
+    this.filterCriteriaForDevices.selectedStationDevicePosition = "";
+    this.stationDevicePositions = [];
+    this.selectedStationDevicePosition = undefined;
+    this.filterCriteriaForDevices.selectedGateArray = "";
+    this.gateArray = [];
+    this.selectedGateArray = undefined;
     this.searchDevices();
   }
 
