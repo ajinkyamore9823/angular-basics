@@ -177,6 +177,8 @@ export class EditUserScreenComponent implements OnInit {
         if (this.userModel) {
           this.userResourceService.getUserDetailsByIdUsingGET(this.userModel.userId).subscribe((userDetails: any) => {
             this.intercom.setPersist('selectedUser', userDetails);
+            localStorage.removeItem('backupCustomers');
+            localStorage.removeItem('backupRoles');
             this.intercom.showToaster('Success', 'User updated successfully !', TOASTER_TYPES.SUCCESS);
             console.log('next', userDetails);
           });
@@ -197,13 +199,15 @@ if(e.status === 403){
     });
   }
   goBack() {
+    localStorage.removeItem('backupCustomers');
+    localStorage.removeItem('backupRoles');
     window.history.back();
   }
 
   patchCustomers(userId: number) {
     let customers = this.updateUserForm.get('customers').value;
     if (customers instanceof Array) { } else {
-      customers = customers.split(',');
+      customers = customers.split(', ');
     }
     console.log('customers from patch--',customers);
     this.userResourceService.updateUserCustomerUsingPUT({
