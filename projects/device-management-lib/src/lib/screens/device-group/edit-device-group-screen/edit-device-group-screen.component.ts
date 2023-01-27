@@ -1572,31 +1572,31 @@ export class EditDeviceGroupScreenComponent implements OnInit {
       }
 
       // this.faultsList = response.activeFaultCodes;
-      if (response.agencies.length === 0) {
+      if (response.agencies&&response.agencies.length === 0) {
         this.filterCriteriaForDevices.selectedAgencies = ""
       }
-      if (response.operators.length === 0) {
+      if (response.operators&&response.operators.length === 0) {
         this.filterCriteriaForDevices.selectedOperators = ""
       }
-      if (response.facilities.length === 0) {
+      if (response.facilities&&response.facilities.length === 0) {
         this.filterCriteriaForDevices.selectedFacilities = ""
       }
-      if (response.vehicleId.length === 0) {
+      if (response.vehicleId&&response.vehicleId.length === 0) {
         this.filterCriteriaForDevices.selectedBusIds = ""
       }
-      if (response.devicePositions.length === 0) {
+      if (response.devicePositions&&response.devicePositions.length === 0) {
         this.filterCriteriaForDevices.selectedDevicePositions = ""
       }
-      if(response.station.length === 0) {
+      if(response.station&&response.station.length === 0) {
         this.filterCriteriaForDevices.selectedStations = ""
       }
-      if (response.subStation.length === 0) {
+      if (response.subStation&&response.subStation.length === 0) {
         this.filterCriteriaForDevices.selectedSubStations = ""
       }
-      if (response.devicePositions.length === 0) {
+      if (response.devicePositions&&response.devicePositions.length === 0) {
         this.filterCriteriaForDevices.selectedStationDevicePosition = ""
       }
-      if(response.gateArray.length === 0) {
+      if(response.gateArray&&response.gateArray.length === 0) {
         this.filterCriteriaForDevices.selectedGateArray = ""
       }
 

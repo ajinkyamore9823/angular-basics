@@ -11,6 +11,7 @@ export class CustomerDetailsHierarchyScreenComponent implements OnInit {
   @Output() public onSelectDevice: EventEmitter<any> = new EventEmitter();
   @Input() afterSortClicked: any;
   @Input() cardKeys: any;
+  @Output() public openHierarchy: EventEmitter<any> = new EventEmitter();
 
   keyColumnMappaing = {
 
@@ -86,6 +87,14 @@ export class CustomerDetailsHierarchyScreenComponent implements OnInit {
   onChecked(data) {
     data.isChecked = !data.isChecked;
     this.onSelectDevice.emit(data);
+  }
+
+  showHierarchy(event, selectedCard){
+    event.preventDefault()
+    this.openHierarchy.emit(selectedCard);
+  }
+  test(e){
+    e.preventDefault();
   }
   
 }

@@ -541,29 +541,32 @@ afterSelectingDeviceType(event){
   this.createCampaignData.targetType = event.deviceType;
   this.createCampaignData.targetTypeId = event.deviceTypeId;
   this.filterCriteria.deviceTypeId = '' + event.deviceTypeId;
-  if(this.currentDeviceType.deviceTypeName === 'Bus Validator_v2'){
-    this.filterCriteria.selectedStations = "";
-    this.stations = [];
-    this.selectedStation = undefined;
-    this.filterCriteria.selectedSubStations = "";
-    this.subStation = [];
-    this.selectedSubStation = undefined;
-    this.filterCriteria.selectedStationDevicePosition = "";
-    this.stationDevicePositions = [];
-    this.selectedStationDevicePosition = undefined;
-    this.filterCriteria.selectedGateArray = "";
-    this.gateArray = [];
-    this.selectedGateArray = undefined;
-  }else if(this.currentDeviceType.deviceTypeName === 'Ticket Vending Machine' || this.currentDeviceType.deviceTypeName === 'Reversible Gate Barrier'){
-    this.filterCriteria.selectedFacilities = "";
-    this.selectedFacility = undefined;
-    this.facilities = [];
-    this.filterCriteria.selectedBusIds = "";
-    this.selectedBusId = undefined;
-    this.busIds = [];
-    this.filterCriteria.selectedDevicePositions = "";
-    this.devicePositions = [];
-  }
+  this.filterCriteria.selectedAgencies = "";
+  this.selectedAgency = undefined;
+  this.agencies = [];
+  this.filterCriteria.selectedOperators = "";
+  this.selectedOperator = undefined;
+  this.operators = [];
+  this.filterCriteria.selectedStations = "";
+  this.stations = [];
+  this.selectedStation = undefined;
+  this.filterCriteria.selectedSubStations = "";
+  this.subStation = [];
+  this.selectedSubStation = undefined;
+  this.filterCriteria.selectedStationDevicePosition = "";
+  this.stationDevicePositions = [];
+  this.selectedStationDevicePosition = undefined;
+  this.filterCriteria.selectedGateArray = "";
+  this.gateArray = [];
+  this.selectedGateArray = undefined;
+  this.filterCriteria.selectedFacilities = "";
+  this.selectedFacility = undefined;
+  this.facilities = [];
+  this.filterCriteria.selectedBusIds = "";
+  this.selectedBusId = undefined;
+  this.busIds = [];
+  this.filterCriteria.selectedDevicePositions = "";
+  this.devicePositions = [];
   this.searchDevices();
   this.checkPageValidation();
   
@@ -901,31 +904,31 @@ afterSelectingDeviceType(event){
         }
   
         // this.faultsList = response.activeFaultCodes;
-        if (response.agencies.length === 0) {
+        if (response.agencies&&response.agencies.length === 0) {
           this.filterCriteria.selectedAgencies = ""
         }
-        if (response.operators.length === 0) {
+        if (response.operators&&response.operators.length === 0) {
           this.filterCriteria.selectedOperators = ""
         }
-        if (response.facilities.length === 0) {
+        if (response.facilities&&response.facilities.length === 0) {
           this.filterCriteria.selectedFacilities = ""
         }
-        if (response.vehicleId.length === 0) {
+        if (response.vehicleId&&response.vehicleId.length === 0) {
           this.filterCriteria.selectedBusIds = ""
         }
-        if (response.devicePositions.length === 0) {
+        if (response.devicePositions&&response.devicePositions.length === 0) {
           this.filterCriteria.selectedDevicePositions = ""
         }
-        if(response.station.length === 0) {
+        if(response.station&&response.station.length === 0) {
           this.filterCriteria.selectedStations = ""
         }
-        if (response.subStation.length === 0) {
+        if (response.subStation&&response.subStation.length === 0) {
           this.filterCriteria.selectedSubStations = ""
         }
-        if (response.devicePositions.length === 0) {
+        if (response.devicePositions&&response.devicePositions.length === 0) {
           this.filterCriteria.selectedStationDevicePosition = ""
         }
-        if(response.gateArray.length === 0) {
+        if(response.gateArray&&response.gateArray.length === 0) {
           this.filterCriteria.selectedGateArray = ""
         }
   
