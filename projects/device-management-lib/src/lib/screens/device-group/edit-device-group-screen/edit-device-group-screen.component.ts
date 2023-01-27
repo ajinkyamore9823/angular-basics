@@ -114,6 +114,126 @@ export class EditDeviceGroupScreenComponent implements OnInit {
       value: 'title'
     }
   ];
+  sortOptionsForBusValidator = [
+    {
+      key: 'Sort by Operational Status',
+      value: 'operationalStatus'
+    },
+    {
+      key: 'Sort by Fault Status',
+      value: 'faultStatus'
+    },
+    {
+      key: 'Sort by Agency Name',
+      value: 'agencyName'
+    },
+    {
+      key: 'Sort by Operator Name',
+      value: 'operatorName'
+    },
+    {
+      key: 'Sort by Facility Name',
+      value: 'facilityName'
+    },
+    {
+      key: 'Sort by Bus ID',
+      value: 'vehicleId'
+    },
+    {
+      key: 'Sort by Device Position',
+      value: 'position'
+    },
+    {
+      key: 'Sort by Ascending',
+      value: 'title'
+    },
+    {
+      key: 'Sort by Descending',
+      value: 'title'
+    }
+  ];
+
+  sortOptionsForTVM = [
+    {
+      key: 'Sort by Operational Status',
+      value: 'operationalStatus'
+    },
+    {
+      key: 'Sort by Fault Status',
+      value: 'faultStatus'
+    },
+    {
+      key: 'Sort by Agency Name',
+      value: 'agencyName'
+    },
+    {
+      key: 'Sort by Operator Name',
+      value: 'operatorName'
+    },
+    {
+      key: 'Sort by Station Name',
+      value: 'stationName'
+    },
+    {
+      key: 'Sort by Substation Name',
+      value: 'substationName'
+    },
+    {
+      key: 'Sort by Station Device Position',
+      value: 'stationDevicePosiition'
+    },
+    {
+      key: 'Sort by Ascending',
+      value: 'title'
+    },
+    {
+      key: 'Sort by Descending',
+      value: 'title'
+    }
+  ];
+
+  sortOptionsForGATE = [
+    {
+      key: 'Sort by Operational Status',
+      value: 'operationalStatus'
+    },
+    {
+      key: 'Sort by Fault Status',
+      value: 'faultStatus'
+    },
+    {
+      key: 'Sort by Agency Name',
+      value: 'agencyName'
+    },
+    {
+      key: 'Sort by Operator Name',
+      value: 'operatorName'
+    },
+    {
+      key: 'Sort by Station Name',
+      value: 'stationName'
+    },
+    {
+      key: 'Sort by Substation Name',
+      value: 'substationName'
+    },
+    {
+      key: 'Sort by Station Device Position',
+      value: 'stationDevicePosiition'
+    },
+    {
+      key: 'Sort by Gate Array',
+      value: 'arrayName'
+    },
+    {
+      key: 'Sort by Ascending',
+      value: 'title'
+    },
+    {
+      key: 'Sort by Descending',
+      value: 'title'
+    }
+  ];
   // showMenu = false;
   selectOptions = [
     {
@@ -509,6 +629,13 @@ export class EditDeviceGroupScreenComponent implements OnInit {
       this.deviceGroupController.getDeviceGroupSummaryUsingGET(this.selectedDeviceGroup.id).subscribe((respd: any) => {
         console.log('DADSXC: ', respd, respd.content[0].deviceTypeId);
         this.selectedDeviceType = respd.content[0].deviceType;
+        if(this.selectedDeviceType == "27"){
+          this.sortOptions = [...this.sortOptionsForGATE]
+        }else if(this.selectedDeviceType == "30"){
+          this.sortOptions = [...this.sortOptionsForTVM]
+        }else{
+          this.sortOptions = [...this.sortOptionsForBusValidator]
+        }
         this.deviceType = respd.content[0].deviceType;
         this.deviceTypeName = respd.content[0].deviceTypeName
         //this.deviceType = respd.content[0];
@@ -695,26 +822,39 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   }
 
   afterSelectingSortParams(event) {
+    let previousSortKey = []
+    previousSortKey = [...this.sortType]
     this.sortType = [];
     const isSortViewClicked = true;
     if (event.key === 'Sort by Operational Status') {
-      this.sortType.push('operational_status,asc');
+      this.sortType.push('operational_status:asc');
     } else if (event.key === 'Sort by Fault Status') {
-      this.sortType.push('fault_status,asc');
+      this.sortType.push('fault_status:asc');
     } else if (event.key === 'Sort by Ascending') {
-      this.sortType.push('title,asc');
+      this.sortType.push('title:asc');
     } else if (event.key === 'Sort by Descending') {
-      this.sortType.push('title,desc');
+      this.sortType.push('title:desc');
     } else if (event.key === 'Sort by Agency Name') {
-      this.sortType.push('agency_name,asc');
+      this.sortType.push('agency_name:asc');
     } else if (event.key === 'Sort by Operator Name') {
-      this.sortType.push('operator_name,asc');
+      this.sortType.push('operator_name:asc');
     } else if (event.key === 'Sort by Facility Name') {
-      this.sortType.push('facility_name,asc');
+      this.sortType.push('facility_name:asc');
     } else if (event.key === 'Sort by Bus ID') {
-      this.sortType.push('vehicle_id,asc');
+      this.sortType.push('vehicle_id:asc');
     } else if (event.key === 'Sort by Device Position') {
-      this.sortType.push('position,asc');
+      this.sortType.push('position:asc');
+    } else if (event.key === 'Sort by Station Name') {
+      this.sortType.push('station_name:asc');
+    }else if (event.key === 'Sort by Substation Name') {
+      this.sortType.push('sub_station_name:asc');
+    } else if (event.key === 'Sort by Station Device Position') {
+      this.sortType.push('position_name:asc');
+    } else if (event.key === 'Sort by Gate Array') {
+      this.sortType.push('array_name:asc');
+    }
+    if(this.sortType.length > 0 && previousSortKey[0] === this.sortType[0]){
+      this.sortType[0] = this.sortType[0].replace(":asc",":desc");
     }
     this.searchDevices(isSortViewClicked);
   }
