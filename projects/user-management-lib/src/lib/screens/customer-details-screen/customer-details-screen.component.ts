@@ -6,6 +6,7 @@ import { isString } from 'util';
 import { Utility } from '../../utility';
 import { CustomerDetailsHierarchyScreenComponent } from '../customer-details-hierarchy-screen/customer-details-hierarchy-screen.component';
 import { DatePipe } from '@angular/common';
+import { MatSidenav } from '@angular/material/sidenav';
 
 @Component({
   selector: 'lib-customer-details-screen',
@@ -35,6 +36,13 @@ export class CustomerDetailsScreenComponent implements OnInit {
   positionData: any[];
   stationPositionData: any[];
   breadHeight = 0;
+  showHierarchy = false;
+  hData: any[];
+  hierarcyData: any[];
+  colsData = [];
+  colsD = [];
+  showPrevious = false;
+  totalHierarchy = 0;
 
   constructor(private profileService: UserResourceService, private intercom: IntercomService, private router: Router, private deviceControllerService: DeviceControllerService,
     private referenceDataFilesControllerService: ReferenceDataFilesControllerService, private renderer: Renderer2) {
@@ -104,7 +112,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
     },
     {
       key: "Gate Array"
-    },{
+    }, {
       key: "Station Device Position"
     }
   ];
@@ -112,7 +120,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   selectedRefDataType = 'Agency';
 
 
-
+  selectColsHierarchy = []
   selectCols = [
     {
       name: 'Operational Status',
@@ -823,6 +831,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
 
   cardKeys = [];
   selectableCols = [];
+  cardKeys1 = []
 
   afterSelectingRefDataType(event: any) {
     console.log(event);
@@ -850,13 +859,13 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.allSortType = [...this.sortOptionsByStations]
         break;
       case 'Sub Station': this.getSubstationData(sort)
-      this.allSortType = [...this.sortOptionsBySubStation]
+        this.allSortType = [...this.sortOptionsBySubStation]
         break;
       case 'Vehicle': this.getVehicleData(sort);
         this.allSortType = [...this.sortOptionsByListOfVehicles]
         break;
       case 'Vehicle Device Position': this.getVehiclePositonData(sort);
-      this.allSortType = [...this.sortOptionsByPosition]
+        this.allSortType = [...this.sortOptionsByPosition]
         break;
       case 'Gate Array': this.getGateArrayyData(sort);
         this.allSortType = [...this.sortOptionsByGateArrays]
@@ -1122,8 +1131,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
     'Sub Station': ['subStationName', 'stationId', 'subStationId'],
     'Gate Array': ['arrayName', 'stationId', 'subStationId', 'arrayId'],
     'Vehicle': ['vehicleId', 'facilityId', 'operatorId'],
-    'Vehicle Device Position': ['position', 'vehicleId', 'operatorId','logicalDeviceId','devcieType'],
-    'Station Device Position': ['positionName','stationId','logicalDeviceId', 'arrayPosition', 'subStationId','hostDevice','arrayId', 'deviceType','hostDeviceId'],
+    'Vehicle Device Position': ['position', 'vehicleId', 'operatorId', 'logicalDeviceId', 'devcieType'],
+    'Station Device Position': ['positionName', 'stationId', 'logicalDeviceId', 'arrayPosition', 'subStationId', 'hostDevice', 'arrayId', 'deviceType', 'hostDeviceId'],
   }
 
 
@@ -1196,6 +1205,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.PAGES = data?.totalPages;
         this.totalItems = data?.totalElements;
         this.updateRefDataView('Agency');
+        this.getHierarchyData(this.agencyData[0].agencyId);
       }
       );
 
@@ -1587,7 +1597,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   updateCustomerContent(customer) {
     this.profileService.getSummaryByIdUsingGET(customer.customerId).subscribe((customerSummary) => {
       localStorage.setItem('activeCustomer', customer.customerId)
-      this.selectionCustomer = {...customer,...customerSummary};
+      this.selectionCustomer = { ...customer, ...customerSummary };
       if (!this.selectionCustomer.imageUrl) {
         this.selectionCustomer.imageUrl = Utility.getCustomerProfileLetters(this.selectionCustomer.name);
       }
@@ -1719,6 +1729,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
   }
 
   onViewExistingFiles() {
+    this.showPrevious = true;
+    this.showHierarchy = false;
     // if (this.showView != 'files') {
     //   this.showView = 'files'
     // } else {
@@ -1726,16 +1738,16 @@ export class CustomerDetailsScreenComponent implements OnInit {
     //   return;
     // }
     this.selectCols = [...this.selectColsForFile]
-    this.cardKeys = ["filename", "uploadedBy", "uploadedOn", 'downnload']
+    this.cardKeys1 = ["filename", "uploadedBy", "uploadedOn", 'downnload']
     this.totalFiles = 0;
     this.referenceDataFilesControllerService.getAllFileDetailsUsingGET(this.selectionCustomer.customerId, this.snakeToHypen(localStorage.getItem('upload title'))).subscribe(data => {
       this.fileData = data?.content
-      this.fileData = this.fileData.sort((a,b)=>(new Date(b.uploadedOn).getTime())-(new Date(a.uploadedOn).getTime()))
+      this.fileData = this.fileData.sort((a, b) => (new Date(b.uploadedOn).getTime()) - (new Date(a.uploadedOn).getTime()))
       const dt = new DatePipe('en-US');
-      const fData = this.fileData.map(p =>{
+      const fData = this.fileData.map(p => {
         return { ...p, 'uploadedOn': dt.transform(p.uploadedOn, 'MMM d, y, h:mm:ss a') }
-    });
-this.fileData = fData;
+      });
+      this.fileData = fData;
       this.filteredFileData = [...this.fileData]
       this.totalFiles = data?.totalElements
     })
@@ -1746,20 +1758,20 @@ this.fileData = fData;
     if (event?.fileId) {
       this.deviceControllerService.downloadFileUsingGET(this.selectionCustomer.customerId, event?.fileId, this.snakeToHypen(localStorage.getItem('upload title')), 'DEVICE_HIERARCHY').subscribe(data => {
         const link = this.renderer.createElement('a');
-          link.setAttribute('target', '_blank');
-          link.setAttribute('href', data['downloadUrl']);
-          window.open(data['downloadUrl'], "_blank");
-          console.log('File download completed');
-        }
-      , error => {
-        if (error?.url) {
-          const link = this.renderer.createElement('a');
-          link.setAttribute('target', '_blank');
-          link.setAttribute('href', error['error']['text']);
-          window.open(error['error']['text'], "_blank");
-          console.log('File download completed');
-        }
-      })
+        link.setAttribute('target', '_blank');
+        link.setAttribute('href', data['downloadUrl']);
+        window.open(data['downloadUrl'], "_blank");
+        console.log('File download completed');
+      }
+        , error => {
+          if (error?.url) {
+            const link = this.renderer.createElement('a');
+            link.setAttribute('target', '_blank');
+            link.setAttribute('href', error['error']['text']);
+            window.open(error['error']['text'], "_blank");
+            console.log('File download completed');
+          }
+        })
     }
 
   }
@@ -1767,31 +1779,180 @@ this.fileData = fData;
   afterPageSelected(page) {
     console.log(page);
     this.CURR_PAGE = page;
-    localStorage.setItem('currentPage',this.CURR_PAGE)
+    localStorage.setItem('currentPage', this.CURR_PAGE)
     let sortOrder = this.currentSortKey + this.currentSortOrder
     this.getRefDataForKey(this.activeSlide, sortOrder)
   }
 
-  updateSelectedSearchModel(data:any){
-    if(data == ""){
-      this.filteredFileData = [...this.fileData]
-    }else{
-      this.filteredFileData = this.fileData.filter( file => file?.filename.toLowerCase().indexOf(data.toLowerCase())>=0);
+  updateSelectedSearchModel(data: any) {
+    if (this.showPrevious) {
+      if (data == "") {
+        this.filteredFileData = [...this.fileData]
+      } else {
+        this.filteredFileData = this.fileData.filter(file => file?.filename.toLowerCase().indexOf(data.toLowerCase()) >= 0);
+      }
+    } else {
+      if (data == "") {
+        this.hData = [...this.hierarcyData]
+      } else {
+        let id;
+        switch (this.activeSlide) {
+          case 'Agency': id = 'operatorName';
+            break;
+          case 'Operator': id = 'name';
+            break;
+          case 'Facility': id = 'vehicleId';
+            break;
+          case 'Station': id = 'subStationName';
+            break;
+        }
+        this.hData = this.hierarcyData.filter(file => {
+         return  (`${file?.[id]}`.toLowerCase()).indexOf(`${data}`.toLowerCase()) >= 0
+        });
+        console.log(this.hData)
+      }
     }
-    
+
   }
 
-  updateSelectedSearchModelForData(data:any){
+  updateSelectedSearchModelForData(data: any) {
     this.searchModel = data;
-    if(data == ""){
+    if (data == "") {
       this.afterPageSelected(this.CURR_PAGE);
-    }else{
-      this.filteredRefData = this.refDataSet.filter( file => (file?.[this.RefDataVieCols[this.activeSlide][0]]).toLowerCase().indexOf(data.toLowerCase())>=0);
+    } else {
+      this.filteredRefData = this.refDataSet.filter(file => (file?.[this.RefDataVieCols[this.activeSlide][0]]).toLowerCase().indexOf(data.toLowerCase()) >= 0);
     }
-    
+
   }
 
-  clearSearchText(){
+  clearSearchText() {
     this.searchFile = '';
+    this.showPrevious = false;
+  }
+  @ViewChild('snav') public myNav: MatSidenav;
+
+  getAgencyHierarchy(data) {
+    let arr = [];
+    if (data && data.length) {
+      data.map(item => {
+        arr.push({
+          'agencyId': item.agencyId,
+          'operatorId': item.operatorId,
+          'operatorName': item.operatorName,
+        })
+      })
+    }
+    return arr;
+  }
+
+  getOperatorHierarchy(data, id) {
+    let arr = [];
+    if (data.facility && data.facility.length) {
+      data.facility.map(item => {
+        arr.push({
+          'operatorId': id,
+          'id': item.facilityId,
+          'name': item.facilityName,
+        })
+      })
+    }
+    if (data.station && data.station.length) {
+      data.station.map(item => {
+        arr.push({
+          'operatorId': id,
+          'id': item.stationId,
+          'name': item.stationName,
+        })
+      })
+    }
+    return arr;
+  }
+  getFacilityHierarchy(data) {
+    let arr = [];
+    if (data && data.length) {
+      data.map(item => {
+        arr.push({
+          'facilityId': item.facilityId,
+          'vehicleId': item.vehicleId,
+          // 'vehicleName': item.vehicleName,
+        })
+      })
+    }
+    return arr;
+  }
+  getStationHierarchy(data) {
+    let arr = [];
+    if (data && data.length) {
+      data.map(item => {
+        arr.push({
+          'stationId': item.stationId,
+          'subStationId': item.subStationId,
+          'subStationName': item.subStationName,
+        })
+      })
+    }
+    return arr;
+  }
+  //code not completed for all heirarchy types
+  getHierarchyData(id) {
+    let activeComp = this.activeSlide.toLowerCase()
+    this.deviceControllerService.getIntermediateHierarchyUsingGET(this.selectionCustomer.customerId, activeComp, id).subscribe(response => {
+      console.log(22222222, response, this);
+
+      switch (this.activeSlide) {
+        case 'Agency':
+          this.hData = this.getAgencyHierarchy(response.operator);
+          this.colsData = Object.keys(this.hData[0]);;
+          this.selectColsHierarchy = ['Agency Id', 'Operator Id', 'Operator Name']
+          break;
+        case 'Operator': this.hData = this.getOperatorHierarchy(response, id);
+          this.colsData = Object.keys(this.hData[0]);
+          this.selectColsHierarchy = [{
+            name: 'Operator Id',
+            value: 'operatorId',
+            selected: false
+          },
+          {
+            name: 'Id',
+            value: 'id',
+            selected: false
+          },
+          {
+            name: 'Name',
+            value: 'name',
+            selected: true
+          }]
+          break;
+        case 'Facility': this.hData = this.getFacilityHierarchy(response.vehicle);
+          this.colsData = ['facilityId', 'vehicleId', 'vehicleName']//Object.keys(this.hData[0]);
+          // this.colsData = Object.keys(response.vehicle[0]);
+          // this.hData = response.vehicle;
+          break;
+        case 'Station': this.hData = this.getStationHierarchy(response.subStation);
+          this.colsData = Object.keys(this.hData[0]);
+          break;
+      }
+      this.totalHierarchy = this.hData.length
+      this.hierarcyData = this.hData;
+    })
+  }
+
+  openHierarchyNav(event) {
+    this.totalHierarchy = 0;
+    let id;
+    switch (this.activeSlide) {
+      case 'Agency': id = event.agencyId;
+        break;
+      case 'Operator': id = event.operatorId;
+        break;
+      case 'Facility': id = event.facilityId;
+        break;
+      case 'Station': id = event.stationId;
+        break;
+    }
+    this.getHierarchyData(id);
+    this.showHierarchy = true;
+    this.showPrevious = false;
+    this.myNav.toggle();
   }
 }

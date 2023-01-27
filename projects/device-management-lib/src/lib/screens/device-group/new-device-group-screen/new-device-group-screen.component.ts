@@ -1293,7 +1293,7 @@ saveData = {
         if (this.deviceType.deviceTypeName === 'Reversible Gate Barrier') {
           this.stations = response.station;
           this.subStation = response.subStation;
-          // this.stationDevicePositions =  response.positionName;
+        
           this.stationDevicePositions = response.positionName.map(item => {
             return { key: item }
           });
@@ -1301,14 +1301,13 @@ saveData = {
         } else if (this.deviceType.deviceTypeName === 'Ticket Vending Machine') {
           this.stations = response.station;
           this.subStation = response.subStation;
-          // this.stationDevicePositions =  response.positionName;
           if (response.positionName) {
             this.stationDevicePositions = response.positionName.map(item => {
               return { key: item }
             });
           }
         } else {
-          this.facilities = response.facilities;
+          this.facilities = response.facilities&&response.facilities.length?response.facilities: []
           if (response.vehicleId) {
             this.busIds = response.vehicleId.map(item => {
               return { busId: item }
@@ -1325,31 +1324,31 @@ saveData = {
       }
 
       // this.faultsList = response.activeFaultCodes;
-      if (response.agencies.length === 0) {
+      if (response.agencies&&response.agencies.length === 0) {
         this.filterCriteriaForDevices.selectedAgencies = ""
       }
-      if (response.operators.length === 0) {
+      if (response.operators&&response.operators.length === 0) {
         this.filterCriteriaForDevices.selectedOperators = ""
       }
-      if (response.facilities.length === 0) {
+      if (response.facilities&&response.facilities.length === 0) {
         this.filterCriteriaForDevices.selectedFacilities = ""
       }
-      if (response.vehicleId.length === 0) {
+      if (response.vehicleId&&response.vehicleId.length === 0) {
         this.filterCriteriaForDevices.selectedBusIds = ""
       }
-      if (response.devicePositions.length === 0) {
+      if (response.devicePositions&&response.devicePositions.length === 0) {
         this.filterCriteriaForDevices.selectedDevicePositions = ""
       }
-      if(response.station.length === 0) {
+      if(response.station&&response.station.length === 0) {
         this.filterCriteriaForDevices.selectedStations = ""
       }
-      if (response.subStation.length === 0) {
+      if (response.subStation&&response.subStation.length === 0) {
         this.filterCriteriaForDevices.selectedSubStations = ""
       }
-      if (response.devicePositions.length === 0) {
+      if (response.devicePositions&&response.devicePositions.length === 0) {
         this.filterCriteriaForDevices.selectedStationDevicePosition = ""
       }
-      if(response.gateArray.length === 0) {
+      if(response.gateArray&&response.gateArray.length === 0) {
         this.filterCriteriaForDevices.selectedGateArray = ""
       }
 
@@ -1670,29 +1669,32 @@ saveData = {
     // this.createCampaignData.targetTypeId = event.deviceTypeId;
     this.filterCriteriaForDevices.deviceTypeId = "" + event.deviceTypeId;
     this.currentSelectedFilter = 'deviceType';
-    if(this.deviceType.deviceTypeName === 'Bus Validator_v2'){
-      this.filterCriteriaForDevices.selectedStations = "";
-      this.stations = [];
-      this.selectedStation = undefined;
-      this.filterCriteriaForDevices.selectedSubStations = "";
-      this.subStation = [];
-      this.selectedSubStation = undefined;
-      this.filterCriteriaForDevices.selectedStationDevicePosition = "";
-      this.stationDevicePositions = [];
-      this.selectedStationDevicePosition = undefined;
-      this.filterCriteriaForDevices.selectedGateArray = "";
-      this.gateArray = [];
-      this.selectedGateArray = undefined;
-    }else if(this.deviceType.deviceTypeName === 'Ticket Vending Machine' || this.deviceType.deviceTypeName === 'Reversible Gate Barrier'){
-      this.filterCriteriaForDevices.selectedFacilities = "";
-      this.selectedFacility = undefined;
-      this.facilities = [];
-      this.filterCriteriaForDevices.selectedBusIds = "";
-      this.selectedBusId = undefined;
-      this.busIds = [];
-      this.filterCriteriaForDevices.selectedDevicePositions = "";
-      this.devicePositions = [];
-    }
+    this.filterCriteriaForDevices.selectedAgencies = "";
+    this.selectedAgency = undefined;
+    this.agencies = [];
+    this.filterCriteriaForDevices.selectedOperators = "";
+    this.selectedOperator = undefined;
+    this.operators = [];
+    this.filterCriteriaForDevices.selectedStations = "";
+    this.stations = [];
+    this.selectedStation = undefined;
+    this.filterCriteriaForDevices.selectedSubStations = "";
+    this.subStation = [];
+    this.selectedSubStation = undefined;
+    this.filterCriteriaForDevices.selectedStationDevicePosition = "";
+    this.stationDevicePositions = [];
+    this.selectedStationDevicePosition = undefined;
+    this.filterCriteriaForDevices.selectedGateArray = "";
+    this.gateArray = [];
+    this.selectedGateArray = undefined;
+    this.filterCriteriaForDevices.selectedFacilities = "";
+    this.selectedFacility = undefined;
+    this.facilities = [];
+    this.filterCriteriaForDevices.selectedBusIds = "";
+    this.selectedBusId = undefined;
+    this.busIds = [];
+    this.filterCriteriaForDevices.selectedDevicePositions = "";
+    this.devicePositions = [];
     this.searchDevices();
 
   }
