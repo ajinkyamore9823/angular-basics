@@ -494,8 +494,8 @@
                   <div style="float: right" *ngIf="selectedDevice !== 'Device Groups'" class="p-3">
                     <app-button (click)="resetFilter()">RESET</app-button>
                   </div>
-                  <div *ngIf="selectedDevice === 'Device Groups'" style="background-color: #24354a">
-                    <div>
+                  <div *ngIf="selectedDevice === 'Device Groups' && listOptions.list.length > 0" style="background-color: #24354a">
+                    <div>                      
                       <config-listing-sidebar [listOptions]="listOptions">
                       </config-listing-sidebar>
                     </div>

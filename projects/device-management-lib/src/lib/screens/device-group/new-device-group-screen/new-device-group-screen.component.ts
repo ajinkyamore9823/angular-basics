@@ -647,7 +647,12 @@ saveData = {
           this.onCancel();
         }, (err) => {
           let title = "Failed to create Device Group";
-          let desc = `Device creation failed due to "${err?.error?.message}"`;
+          let desc = `Device creation failed due to`; 
+          if(err?.error.detail){
+            desc = desc + `: "${err?.error?.detail}"`
+          }else{
+            desc = desc + `: "${err?.error?.message}"`
+          }
           if (err.status === 403) {
             title = "Access Denied"
             desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"

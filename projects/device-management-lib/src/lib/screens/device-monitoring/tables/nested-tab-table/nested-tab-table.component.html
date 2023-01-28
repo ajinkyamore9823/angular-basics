@@ -5,14 +5,14 @@
       <mat-header-cell *matHeaderCellDef class="mat-header-cell-wrapper" style="font-family: 'Helvetica Neue';font-size: 12px;">
         {{ column | uppercase }}
       </mat-header-cell>
-      <mat-cell *matCellDef="let element" title="{{ column === 'TIMESTAMP'?(element[column] | date : 'MMM d, y, h:mm:ss a'):(element[column] | truncate:[25]) }}"
+      <mat-cell *matCellDef="let element" title="{{ column === 'TIMESTAMP'?(element[column] | date : 'MMM d, y, h:mm:ss a'):(element[column]) }}"
         style="font-size: 16px; color: #DADDE0; font-family: 'Roboto';padding: 10px;">
         {{ column === 'TIMESTAMP'?(element[column] | date : 'MMM d, y, h:mm:ss a'):(element[column] | truncate:[25]) }}
       </mat-cell>
     </div>
     <ng-template #showE>
-      <mat-header-cell *matHeaderCellDef></mat-header-cell>
-      <mat-cell *matCellDef="let element;let j = index;">
+      <mat-header-cell *matHeaderCellDef style="flex:0.5"></mat-header-cell>
+      <mat-cell *matCellDef="let element;let j = index;" style="flex:0.5">
         <div *ngIf="expandedElement == j" class="page-item">
           <mat-icon style="color: #6A7987;">expand_more</mat-icon>
         </div>

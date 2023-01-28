@@ -467,7 +467,7 @@ faultSelectionType = 'Unfiltered';
 
     this.getAllPackages();
     this.getDeviceTypes();
-    this.getDeviceGroups();
+    //this.getDeviceGroups();
     this.getActiveFaults();
 
     document.addEventListener('click', (e) => {
@@ -571,6 +571,7 @@ faultSelectionType = 'Unfiltered';
       setTimeout(()=>{
         this.checkPageValidation();
       },500);
+      this.getDeviceGroups();
       this.PAGES = this.devices.length;
       this.CURR_PAGE = 1;
     } else {
@@ -608,6 +609,7 @@ this.showMtCheckbox = true;
     this.devices = [];
     this.createCampaignData.devices = []
     this.showMtCheckbox = false;
+    this.getDeviceGroups();
   }
   this.checkPageValidation();
   this.devicesFound = this.devices.length;
@@ -862,8 +864,14 @@ afterSelectingDeviceType(event){
 
   getDeviceGroups() {
     // this.deviceGroupControllerService.getDeviceGroupsUsingGET(1, 1000).subscribe((x: any) => {
+    this.deviceGroups.length = 0;
+    this.listOptions.list.length = 0;
     let selectedCustomer = this.intercom.getPersist('selectedCustomer');
-    let dgSearchCriteria = "{\"customer_id\":" + selectedCustomer.customerId + "}";
+    let packageDetails  = localStorage.getItem('selectedPackageVersionId');
+    if(packageDetails !== null){
+      packageDetails = JSON.parse(packageDetails);
+    }
+    let dgSearchCriteria = `{\"$and\":[{\"customer_id\":${selectedCustomer.customerId}},{\"\device_type":\"${packageDetails['data']['targetType']}\"}]}`;
     this.deviceGroupControllerService.getDevicesWithFilterUsingPOST({ filterCriteria: dgSearchCriteria } as any, 0, 1000).subscribe((x: any) => {
       console.log('device groups>>>>>>>>>>>>>>>>>>>>>>', x);
       this.deviceGroups = x.content;
