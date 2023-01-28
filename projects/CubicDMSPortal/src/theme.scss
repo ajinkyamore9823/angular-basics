@@ -61,13 +61,18 @@
 }
 
 @font-face {
-  font-family: 'Futura Bold';
-  src: url('assets/fonts/Futura-Bold.otf') format('opentype');
+  font-family: 'Helvetica Neue Bold';
+  src: url('assets/fonts/Helvetica-Neue-Bold.ttf') format('truetype');
 }
 
 @font-face {
-  font-family: 'Futura Medium';
-  src: url('assets/fonts/Futura Medium.otf') format('opentype');
+  font-family: 'Helvetica Neue Medium';
+  src: url('assets/fonts/Helvetica-Neue.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Helvetica Neue';
+  src: url('assets/fonts/Helvetica-Neue.ttf') format('truetype');
 }
 
 body {
@@ -78,7 +83,7 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6{
-  font-family: 'Futura Bold';
+  font-family: 'Helvetica Neue Bold';
 }
 
 html,
@@ -89,13 +94,13 @@ body {
 }
 
 @font-face {
-  font-family: 'Futura Bold';
-  src: url('assets/fonts/Futura-Bold.otf') format('opentype');
+  font-family: 'Helvetica Neue Bold';
+  src: url('assets/fonts/Helvetica-Neue-Bold.ttf') format('truetype');
 }
 
 @font-face {
-  font-family: 'Futura Medium';
-  src: url('assets/fonts/Futura Medium.otf') format('opentype');
+  font-family: 'Helvetica Neue Medium';
+  src: url('assets/fonts/Helvetica-Neue.ttf') format('truetype');
 }
 
 @font-face {
@@ -121,11 +126,11 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6{
-  font-family: 'Futura Bold';
+  font-family: 'Helvetica Neue Bold';
 }
 
 p,  small, input, select, option {
-  font-family: 'Futura';
+  font-family: 'Helvetica Neue';
 }
 
 html,

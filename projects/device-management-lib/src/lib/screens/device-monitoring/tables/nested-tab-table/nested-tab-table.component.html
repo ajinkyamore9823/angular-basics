@@ -2,7 +2,7 @@
 <mat-table #table id="parentTable" [dataSource]="dataSource" style="margin: 0;max-height: 500px;" multiTemplateDataRows>
   <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
     <div *ngIf="column != '#';else showE">
-      <mat-header-cell *matHeaderCellDef class="mat-header-cell-wrapper" style="font-family: 'Futura';font-size: 12px;">
+      <mat-header-cell *matHeaderCellDef class="mat-header-cell-wrapper" style="font-family: 'Helvetica Neue';font-size: 12px;">
         {{ column | uppercase }}
       </mat-header-cell>
       <mat-cell *matCellDef="let element" title="{{ column === 'TIMESTAMP'?(element[column] | date : 'MMM d, y, h:mm:ss a'):(element[column] | truncate:[25]) }}"

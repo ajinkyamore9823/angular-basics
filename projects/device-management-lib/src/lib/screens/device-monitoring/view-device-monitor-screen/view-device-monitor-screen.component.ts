@@ -648,7 +648,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
     console.log(rowData);
     //filter_criteria: JSON.stringify({$and:[{content_type:"SOFTWARE"},{title:"TestSWPackageCE"},{version:"3.13.22-b41_master_ny"}]})
     let filterCriteria = {
-      filter_criteria: JSON.stringify({ $and: [{ content_type: "SOFTWARE" }, { title: rowData.title }, { version: rowData.version }] })
+      filter_criteria: JSON.stringify({ $and: [{ content_type: "SOFTWARE" },{ version: rowData.version }] })
     }
     this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST(filterCriteria as any).subscribe(packageVersionData => {
       if (packageVersionData.content.length > 0) {

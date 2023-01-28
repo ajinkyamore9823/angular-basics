@@ -2,9 +2,14 @@
   breadcrumb="Device Type Management > Device Type Details" [selectedDevice]="selectedDevice">
 
   <div style="position: sticky;top: 0px;right:0px; background-color: #1f2327;z-index: 10000;" [ngStyle]="{'top': breadHeight}">
+    <!-- <tabs-content-area  [mainContentOptions]="mainContentOptions" id="btnRgtMrgn"></tabs-content-area> -->
+    <div style="position: absolute;right: 156px;z-index: 10000;top: 0.5em;margin: 0 13px;">
+      <app-button style="margin-left: 10px;" (click)="onCreateClicked()">New Device Type</app-button>
+    </div>
+    <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
+      <app-button style="margin-left: 10px;" (click)="onEditClicked()">Edit Device Type</app-button>
+    </div>
     <tabs [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions" (afterTabSelected)="afterTabSelected($event)"></tabs>
-  
-    <tabs-content-area  [mainContentOptions]="mainContentOptions" id="btnRgtMrgn"></tabs-content-area>
   </div>
 
     <div class="row"
@@ -118,10 +123,10 @@
                 FILES</button>
             </div>
             <ng-template #ispreviousView>
-              <button class="button" style="width:210.75px !important ;font-family: 'Futura';font-size: 16px;" (click)="snav1.toggle();IspreviousView()" [hidden]="componentSelected == 'software-component' || componentSelected == 'Writeback Commands'">VIEW PREVIOUS
+              <button class="button" style="width:210.75px !important ;font-family: 'Helvetica Neue';font-size: 16px;" (click)="snav1.toggle();IspreviousView()" [hidden]="componentSelected == 'software-component' || componentSelected == 'Writeback Commands'">VIEW PREVIOUS
                 FILES</button>
             </ng-template>
-            <div class="upload" style="font-family: 'Futura';font-size: 16px;" *ngIf="activeTab !== 'Software Components' && activeTab !== 'Writeback Commands'"><button class="button" (click)="onUploadClicked()">+ UPLOAD NEW FILE</button></div>
+            <div class="upload" style="font-family: 'Helvetica Neue';font-size: 16px;" *ngIf="activeTab !== 'Software Components' && activeTab !== 'Writeback Commands'"><button class="button" (click)="onUploadClicked()">+ UPLOAD NEW FILE</button></div>
           </div>
           <div *ngIf="data.length == 0;else onData">
             <div class="my-4">
