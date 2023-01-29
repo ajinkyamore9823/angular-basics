@@ -216,7 +216,7 @@
                           [valueKey]="'operatorName'" [isSearch]="true" [isCheckbox]="true">
                         </app-select-search>
                       </div>
-                      <div *ngIf="deviceType.deviceTypeName === 'Bus Validator_v2'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                      <div *ngIf="showBusFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                           Facility Name</div>
@@ -230,7 +230,7 @@
                         </app-select-search>
                       </div>
 
-                      <div *ngIf="deviceType.deviceTypeName === 'Bus Validator_v2'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                      <div *ngIf="showBusFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                           Bus ID</div>
@@ -244,7 +244,7 @@
                         </app-select-search>
                       </div>
 
-                      <div *ngIf="deviceType.deviceTypeName === 'Bus Validator_v2'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                      <div *ngIf="showBusFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                           Device Position</div>
@@ -258,7 +258,7 @@
                         </app-select-search>
                       </div>
 
-                      <div *ngIf="deviceType.deviceTypeName !== 'Bus Validator_v2'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                      <div *ngIf="showTvmGateFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                           Station</div>
@@ -272,7 +272,7 @@
                         </app-select-search>
                       </div>
 
-                      <div *ngIf="deviceType.deviceTypeName !== 'Bus Validator_v2'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                      <div *ngIf="showTvmGateFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                           Sub Station</div>
@@ -286,7 +286,7 @@
                         </app-select-search>
                       </div>
 
-                      <div *ngIf="deviceType.deviceTypeName !== 'Bus Validator_v2'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                      <div *ngIf="showTvmGateFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                           Station Device Position</div>

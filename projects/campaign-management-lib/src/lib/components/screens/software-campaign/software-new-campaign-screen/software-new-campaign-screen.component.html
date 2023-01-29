@@ -348,7 +348,7 @@
                           [value]="selectedOperator" [valueKey]="'operatorName'" [isSearch]="true" [isCheckbox]="true">
                         </app-select-search>
                       </div>
-                      <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Bus Validator_v2'" style="
+                      <div *ngIf="showBusFilters()" style="
                           border-bottom: solid 0.5px rgba(224, 223, 223, 0.29);
                         " class="p-3">
                         <div style="
@@ -375,7 +375,7 @@
                         </app-select-search>
                       </div>
 
-                      <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Bus Validator_v2'" style="
+                      <div *ngIf="showBusFilters()" style="
                           border-bottom: solid 0.5px rgba(224, 223, 223, 0.29);
                         " class="p-3">
                         <div style="
@@ -402,7 +402,7 @@
                         </app-select-search>
                       </div>
 
-                      <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Bus Validator_v2'" style="
+                      <div *ngIf="showBusFilters()" style="
                           border-bottom: solid 0.5px rgba(224, 223, 223, 0.29);
                         " class="p-3">
                         <div style="
@@ -430,7 +430,7 @@
                         </app-select-search>
                       </div>
 
-                      <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName !== 'Bus Validator_v2'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                      <div *ngIf="showTvmGateFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                           Station</div>
@@ -444,7 +444,7 @@
                         </app-select-search>
                       </div>
 
-                      <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName !== 'Bus Validator_v2'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                      <div *ngIf="showTvmGateFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                           Sub Station</div>
@@ -458,7 +458,7 @@
                         </app-select-search>
                       </div>
 
-                      <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName !== 'Bus Validator_v2'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                      <div *ngIf="showTvmGateFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                           Station Device Position</div>

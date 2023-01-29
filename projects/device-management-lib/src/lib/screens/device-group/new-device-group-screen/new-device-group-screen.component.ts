@@ -1421,72 +1421,255 @@ saveData = {
   getHierarchyData(filter) {
     this.isHierarchyDisabled = false;
     this.deviceController.getDeviceWithFilterUsingPOST(filter).subscribe((response: any) => {
-      if (this.currentSelectedFilter === 'deviceType') {
-        this.agencies = response.agencies;
-      }
-      if (['deviceType', 'agency'].includes(this.currentSelectedFilter)) {
-        this.operators = response.operators;
-      }
-      if (['deviceType', 'agency', 'operator', 'facility', 'station', 'subStation', 'stationDevicePosition', 'gateArray'].includes(this.currentSelectedFilter)) {
-        if (this.deviceType.deviceTypeName === 'Reversible Gate Barrier') {
-          this.stations = response.station;
-          this.subStation = response.subStation;
+      // if (this.currentSelectedFilter === 'deviceType') {
+      //   this.agencies = response.agencies;
+      // }
+      // if (['deviceType', 'agency'].includes(this.currentSelectedFilter)) {
+      //   this.operators = response.operators;
+      // }
+      // if (['deviceType', 'agency', 'operator', 'facility', 'station', 'subStation', 'stationDevicePosition', 'gateArray'].includes(this.currentSelectedFilter)) {
+      //   if (this.deviceType.deviceTypeName === 'Reversible Gate Barrier') {
+      //     this.stations = response.station;
+      //     this.subStation = response.subStation;
         
-          this.stationDevicePositions = response.positionName.map(item => {
-            return { key: item }
-          });
-          this.gateArray = response.gateArray;
-        } else if (this.deviceType.deviceTypeName === 'Ticket Vending Machine') {
+      //     this.stationDevicePositions = response.positionName.map(item => {
+      //       return { key: item }
+      //     });
+      //     this.gateArray = response.gateArray;
+      //   } else if (this.deviceType.deviceTypeName === 'Ticket Vending Machine') {
+      //     this.stations = response.station;
+      //     this.subStation = response.subStation;
+      //     if (response.positionName) {
+      //       this.stationDevicePositions = response.positionName.map(item => {
+      //         return { key: item }
+      //       });
+      //     }
+      //   } else {
+      //     this.facilities = response.facilities&&response.facilities.length?response.facilities: []
+      //     if (response.vehicleId) {
+      //       this.busIds = response.vehicleId.map(item => {
+      //         return { vehicleId: item }
+      //       });
+      //     }
+      //     if (response.devicePositions) {
+
+      //       this.devicePositions = response.devicePositions.map(item => {
+      //         return { key: item }
+      //       });
+      //     }
+
+      //   }
+      // }
+
+      // // this.faultsList = response.activeFaultCodes;
+      // if (response.agencies&&response.agencies.length === 0) {
+      //   this.filterCriteriaForDevices.selectedAgencies = ""
+      // }
+      // if (response.operators&&response.operators.length === 0) {
+      //   this.filterCriteriaForDevices.selectedOperators = ""
+      // }
+      // if (response.facilities&&response.facilities.length === 0) {
+      //   this.filterCriteriaForDevices.selectedFacilities = ""
+      // }
+      // if (response.vehicleId&&response.vehicleId.length === 0) {
+      //   this.filterCriteriaForDevices.selectedBusIds = ""
+      // }
+      // if (response.devicePositions&&response.devicePositions.length === 0) {
+      //   this.filterCriteriaForDevices.selectedDevicePositions = ""
+      // }
+      // if(response.station&&response.station.length === 0) {
+      //   this.filterCriteriaForDevices.selectedStations = ""
+      // }
+      // if (response.subStation&&response.subStation.length === 0) {
+      //   this.filterCriteriaForDevices.selectedSubStations = ""
+      // }
+      // if (response.devicePositions&&response.devicePositions.length === 0) {
+      //   this.filterCriteriaForDevices.selectedStationDevicePosition = ""
+      // }
+      // if(response.gateArray&&response.gateArray.length === 0) {
+      //   this.filterCriteriaForDevices.selectedGateArray = ""
+      // }
+
+      if (response.gateArray && response.gateArray.length) {
+        response.gateArray = response.gateArray.filter(item => {
+          return item.arrayName !== null
+        })
+      }
+
+
+      switch (this.currentSelectedFilter) {
+        case 'deviceType': this.agencies = response.agencies;
+          this.operators = response.operators;
+          this.facilities = response.facilities;
           this.stations = response.station;
           this.subStation = response.subStation;
+          this.gateArray = response.gateArray;
           if (response.positionName) {
             this.stationDevicePositions = response.positionName.map(item => {
-              return { key: item }
+              if (item) {
+                return { key: item }
+              }
             });
           }
-        } else {
-          this.facilities = response.facilities&&response.facilities.length?response.facilities: []
           if (response.vehicleId) {
             this.busIds = response.vehicleId.map(item => {
-              return { vehicleId: item }
+              if (item) {
+                return { busId: item }
+              }
             });
           }
           if (response.devicePositions) {
 
             this.devicePositions = response.devicePositions.map(item => {
-              return { key: item }
+              if (item) {
+                return { key: item }
+              }
             });
           }
+          break;
+        case 'agency': this.operators = response.operators;
+          this.facilities = response.facilities;
+          this.stations = response.station;
+          this.subStation = response.subStation;
 
+          this.gateArray = response.gateArray;
+          if (response.positionName) {
+            this.stationDevicePositions = response.positionName.map(item => {
+              if (item) {
+                return { key: item }
+              }
+            });
+          }
+          if (response.vehicleId) {
+            this.busIds = response.vehicleId.map(item => {
+              if (item) {
+                return { busId: item }
+              }
+            });
+          }
+          if (response.devicePositions) {
+
+            this.devicePositions = response.devicePositions.map(item => {
+              if (item) {
+                return { key: item }
+              }
+            });
+          }
+          break;
+        case 'operator':
+          this.facilities = response.facilities;
+          this.stations = response.station;
+          this.subStation = response.subStation;
+
+          this.gateArray = response.gateArray;
+          if (response.positionName) {
+            this.stationDevicePositions = response.positionName.map(item => {
+              if (item) {
+                return { key: item }
+              }
+            });
+          }
+          if (response.vehicleId) {
+            this.busIds = response.vehicleId.map(item => {
+              if (item) {
+                return { busId: item }
+              }
+            });
+          }
+          if (response.devicePositions) {
+
+            this.devicePositions = response.devicePositions.map(item => {
+              if (item) {
+                return { key: item }
+              }
+            });
+          }
+          break;
+        case 'facility':
+
+          if (response.vehicleId) {
+            this.busIds = response.vehicleId.map(item => {
+              if (item) {
+                return { busId: item }
+              }
+            });
+          }
+          if (response.devicePositions) {
+
+            this.devicePositions = response.devicePositions.map(item => {
+              if (item) {
+                return { key: item }
+              }
+            });
+          }
+          break;
+        case 'busId': if (response.devicePositions) {
+
+          this.devicePositions = response.devicePositions.map(item => {
+            if (item) {
+              return { key: item }
+            }
+          });
         }
+        case 'station':
+          this.subStation = response.subStation;
+          this.gateArray = response.gateArray;
+          if (response.positionName) {
+            this.stationDevicePositions = response.positionName.map(item => {
+              if (item) {
+                return { key: item }
+              }
+            });
+          }
+          break;
+        case 'subStation': this.gateArray = response.gateArray;
+          if (response.positionName) {
+            this.stationDevicePositions = response.positionName.map(item => {
+              if (item) {
+                return { key: item }
+              }
+            });
+          }
+          break;
+        case 'stationDevicePosition': this.gateArray = response.gateArray;
+          break;
       }
 
-      // this.faultsList = response.activeFaultCodes;
-      if (response.agencies&&response.agencies.length === 0) {
-        this.filterCriteriaForDevices.selectedAgencies = ""
+
+      if (response.agencies && response.agencies.length === 0) {
+        this.filterCriteriaForDevices.selectedAgencies = "";
+        this.agencies = []
       }
-      if (response.operators&&response.operators.length === 0) {
+      if (response.operators && response.operators.length === 0) {
+        this.operators = []
         this.filterCriteriaForDevices.selectedOperators = ""
       }
-      if (response.facilities&&response.facilities.length === 0) {
+      if (response.facilities && response.facilities.length === 0) {
+        this.facilities = []
         this.filterCriteriaForDevices.selectedFacilities = ""
       }
-      if (response.vehicleId&&response.vehicleId.length === 0) {
+      if (response.vehicleId && response.vehicleId.length === 0) {
+        this.busIds = []
         this.filterCriteriaForDevices.selectedBusIds = ""
       }
-      if (response.devicePositions&&response.devicePositions.length === 0) {
+      if (response.devicePositions && response.devicePositions.length === 0) {
+        this.devicePositions = []
         this.filterCriteriaForDevices.selectedDevicePositions = ""
       }
-      if(response.station&&response.station.length === 0) {
+      if (response.station && response.station.length === 0) {
+        this.stations = []
         this.filterCriteriaForDevices.selectedStations = ""
       }
-      if (response.subStation&&response.subStation.length === 0) {
+      if (response.subStation && response.subStation.length === 0) {
+        this.subStation = []
         this.filterCriteriaForDevices.selectedSubStations = ""
       }
-      if (response.devicePositions&&response.devicePositions.length === 0) {
+      if (response.positionName && response.positionName.length === 0) {
+        this.stationDevicePositions = []
         this.filterCriteriaForDevices.selectedStationDevicePosition = ""
       }
-      if(response.gateArray&&response.gateArray.length === 0) {
+      if (response.gateArray && response.gateArray.length === 0) {
+        this.gateArray = []
         this.filterCriteriaForDevices.selectedGateArray = ""
       }
 
@@ -1847,6 +2030,17 @@ saveData = {
   conStateChange(type: string, data: any) {
     // this.selectedConnectionStatus = data.value;
     this.changeRadioButton(data.value, type);
+  }
+
+  showBusFilters(){
+    if(!this.deviceType || this.deviceType.deviceTypeName === 'Bus Validator_v2'){
+      return true;
+    }
+  }
+  showTvmGateFilters(){
+    if(this.deviceType && (this.deviceType.deviceTypeName === 'Reversible Gate Barrier'  || this.deviceType.deviceTypeName === 'Ticket Vending Machine')){
+      return true;
+    }
   }
 
 }
