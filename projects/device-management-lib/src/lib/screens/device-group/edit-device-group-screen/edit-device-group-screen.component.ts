@@ -344,6 +344,8 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     selectedStationDevicePosition: any;
     gateArray = [];
     selectedGateArray:any;
+    arrayPositions = [];
+    selectedArrayPosition: any;
   constructor(
     private intercom: IntercomService,
     public errorHandlingService: ErrorHandlingService,
@@ -376,7 +378,8 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     selectedStations: "",
     selectedSubStations: "",
     selectedStationDevicePosition: "",
-    selectedGateArray: ""
+    selectedGateArray: "",
+    selectedArrayPosition: ""
   };
   createDBtn = ''
   contentOptions = {
@@ -1488,6 +1491,9 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     this.filterCriteriaForDevices.selectedGateArray = "";
     this.gateArray = [];
     this.selectedGateArray = undefined;
+    this.filterCriteriaForDevices.selectedArrayPosition = '';
+    this.arrayPositions = [];
+    this.selectedArrayPosition = undefined;
     this.searchDevices();
   }
 
@@ -1624,6 +1630,26 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     }
     this.searchDevices();
   }
+  afterSelectingArrayPosition(event){
+
+    this.currentSelectedFilter = 'arrayPosition';
+    if (event) {
+      let arr = []
+
+      if (typeof event === 'number') {
+        arr.push(event);
+      } else {
+        arr = event.split(',');
+      }
+      arr = arr.map(Number);
+      let str = JSON.stringify(arr);
+      this.filterCriteriaForDevices.selectedArrayPosition = str;
+    }
+    else {
+      this.filterCriteriaForDevices.selectedArrayPosition = ""
+    }
+    this.searchDevices();
+  }
   afterSelectingBusId(event) {
     this.currentSelectedFilter = 'busId';
     if (event) {
@@ -1670,75 +1696,6 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   getHierarchyData(filter) {
     this.isHierarchyDisabled = false;
     this.deviceController.getDeviceWithFilterUsingPOST(filter).subscribe((response: any) => {
-      // if (this.currentSelectedFilter === 'deviceType') {
-      //   this.agencies = response.agencies;
-      // }
-      // if (['deviceType', 'agency'].includes(this.currentSelectedFilter)) {
-      //   this.operators = response.operators;
-      // }
-      // if (['deviceType', 'agency', 'operator', 'facility', 'station', 'subStation', 'stationDevicePosition', 'gateArray'].includes(this.currentSelectedFilter)) {
-      //   if (this.selectedDeviceGroup.deviceTypeName === 'Reversible Gate Barrier') {
-      //     this.stations = response.station;
-      //     this.subStation = response.subStation;6
-      //     // this.stationDevicePositions =  response.positionName;
-      //     this.stationDevicePositions = response.positionName.map(item => {
-      //       return { key: item }
-      //     });
-      //     this.gateArray = response.gateArray;
-      //   } else if (this.selectedDeviceGroup.deviceTypeName === 'Ticket Vending Machine') {
-      //     this.stations = response.station;
-      //     this.subStation = response.subStation;
-      //     // this.stationDevicePositions =  response.positionName;
-      //     if (response.positionName) {
-      //       this.stationDevicePositions = response.positionName.map(item => {
-      //         return { key: item }
-      //       });
-      //     }
-      //   } else {
-      //     this.facilities = response.facilities;
-      //     if (response.vehicleId) {
-      //       this.busIds = response.vehicleId.map(item => {
-      //         return { busId: item }
-      //       });
-      //     }
-      //     if (response.devicePositions) {
-
-      //       this.devicePositions = response.devicePositions.map(item => {
-      //         return { key: item }
-      //       });
-      //     }
-
-      //   }
-      // }
-
-      // // this.faultsList = response.activeFaultCodes;
-      // if (response.agencies&&response.agencies.length === 0) {
-      //   this.filterCriteriaForDevices.selectedAgencies = ""
-      // }
-      // if (response.operators&&response.operators.length === 0) {
-      //   this.filterCriteriaForDevices.selectedOperators = ""
-      // }
-      // if (response.facilities&&response.facilities.length === 0) {
-      //   this.filterCriteriaForDevices.selectedFacilities = ""
-      // }
-      // if (response.vehicleId&&response.vehicleId.length === 0) {
-      //   this.filterCriteriaForDevices.selectedBusIds = ""
-      // }
-      // if (response.devicePositions&&response.devicePositions.length === 0) {
-      //   this.filterCriteriaForDevices.selectedDevicePositions = ""
-      // }
-      // if(response.station&&response.station.length === 0) {
-      //   this.filterCriteriaForDevices.selectedStations = ""
-      // }
-      // if (response.subStation&&response.subStation.length === 0) {
-      //   this.filterCriteriaForDevices.selectedSubStations = ""
-      // }
-      // if (response.devicePositions&&response.devicePositions.length === 0) {
-      //   this.filterCriteriaForDevices.selectedStationDevicePosition = ""
-      // }
-      // if(response.gateArray&&response.gateArray.length === 0) {
-      //   this.filterCriteriaForDevices.selectedGateArray = ""
-      // }
       if (response.gateArray && response.gateArray.length) {
         response.gateArray = response.gateArray.filter(item => {
           return item.arrayName !== null
@@ -1775,6 +1732,13 @@ export class EditDeviceGroupScreenComponent implements OnInit {
               }
             });
           }
+          if (response.arrayPosition) {
+            this.arrayPositions = response.arrayPosition.map(item => {
+              if (item) {
+                return { key: item }
+              }
+            });
+          }
           break;
         case 'agency': this.operators = response.operators;
           this.facilities = response.facilities;
@@ -1797,8 +1761,14 @@ export class EditDeviceGroupScreenComponent implements OnInit {
             });
           }
           if (response.devicePositions) {
-
             this.devicePositions = response.devicePositions.map(item => {
+              if (item) {
+                return { key: item }
+              }
+            });
+          }
+          if (response.arrayPosition) {
+            this.arrayPositions = response.arrayPosition.map(item => {
               if (item) {
                 return { key: item }
               }
@@ -1826,8 +1796,14 @@ export class EditDeviceGroupScreenComponent implements OnInit {
             });
           }
           if (response.devicePositions) {
-
             this.devicePositions = response.devicePositions.map(item => {
+              if (item) {
+                return { key: item }
+              }
+            });
+          }
+          if (response.arrayPosition) {
+            this.arrayPositions = response.arrayPosition.map(item => {
               if (item) {
                 return { key: item }
               }
@@ -1870,17 +1846,40 @@ export class EditDeviceGroupScreenComponent implements OnInit {
               }
             });
           }
-          break;
-        case 'subStation': this.gateArray = response.gateArray;
-          if (response.positionName) {
-            this.stationDevicePositions = response.positionName.map(item => {
+          if (response.arrayPosition) {
+            this.arrayPositions = response.arrayPosition.map(item => {
               if (item) {
                 return { key: item }
               }
             });
           }
           break;
-        case 'stationDevicePosition': this.gateArray = response.gateArray;
+        case 'subStation': this.gateArray = response.gateArray;
+        if (response.positionName) {
+          this.stationDevicePositions = response.positionName.map(item => {
+            if (item) {
+              return { key: item }
+            }
+          });
+        }
+        if (response.arrayPosition) {
+          this.arrayPositions = response.arrayPosition.map(item => {
+            if (item) {
+              return { key: item }
+            }
+          });
+        }
+          break;
+        // case 'stationDevicePosition': this.gateArray = response.gateArray;
+        //   break;
+          case 'gateArray': 
+          if (response.arrayPosition) {
+            this.arrayPositions = response.arrayPosition.map(item => {
+              if (item) {
+                return { key: item }
+              }
+            });
+          }
           break;
       }
 
@@ -1920,6 +1919,11 @@ export class EditDeviceGroupScreenComponent implements OnInit {
       if (response.gateArray && response.gateArray.length === 0) {
         this.gateArray = []
         this.filterCriteriaForDevices.selectedGateArray = ""
+      }
+      
+      if (response.arrayPosition && response.arrayPosition.length === 0) {
+        this.arrayPositions = []
+        this.filterCriteriaForDevices.selectedArrayPosition = ""
       }
 
     });
@@ -1984,6 +1988,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     let selectedSubStations = `{\"sub_station_name\":{\"$in\":${this.filterCriteriaForDevices.selectedSubStations}}}`;
     let selectedStationDevicePosition = `{\"position_name\":{\"$in\":${this.filterCriteriaForDevices.selectedStationDevicePosition}}}`;
     let selectedGateArray = `{\"array_name\":{\"$in\":${this.filterCriteriaForDevices.selectedGateArray}}}`;
+    let selectedArrayPosition = `{\"array_position\":{\"$in\":${this.filterCriteriaForDevices.selectedArrayPosition}}}`;
     let queryArr = []
     this.selectedDevices = [];
     for (const property in this.filterCriteriaForDevices) {
@@ -2033,6 +2038,9 @@ export class EditDeviceGroupScreenComponent implements OnInit {
         if (property === 'selectedGateArray') {
           queryArr.push(selectedGateArray)
         }
+        if (property === 'selectedArrayPosition') {
+          queryArr.push(selectedArrayPosition)
+        }
       }
       if (typeof (this.filterCriteriaForDevices[property]) === 'object' && Object.keys(this.filterCriteriaForDevices[property]).length) {
         queryArr.push(this.locationQueryGen(this.filterCriteriaForDevices[property]))
@@ -2044,7 +2052,7 @@ export class EditDeviceGroupScreenComponent implements OnInit {
         "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomer.customerId}},${queryArr}]}`
       }
       console.log("query array", filter);
-      if (['deviceType', 'agency', 'operator', 'facility', 'station', 'subStation', 'stationDevicePosition', 'gateArray'].includes(this.currentSelectedFilter)) {
+      if (['deviceType', 'agency', 'operator', 'facility', 'station', 'subStation', 'stationDevicePosition', 'gateArray', 'arrayPosition'].includes(this.currentSelectedFilter)) {
         this.getHierarchyData(filter);
         // this.getBusIds(filter);
       }
