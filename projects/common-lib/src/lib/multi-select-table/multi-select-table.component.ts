@@ -37,8 +37,9 @@ export class MultiSelectTableComponent implements OnInit {
     "hierarchy.position": "POSITION",
     "hierarchy.stationName": "STATION NAME",
     "hierarchy.subStationName": "SUB STATION NAME",
-    "hierarchy.stationDevicePosition": "STATION DEVICE POSITION",
+    "hierarchy.positionName": "STATION DEVICE POSITION",
     "hierarchy.arrayName": "GATE ARRAY",
+    "hierarchy.arrayPosition": "ARRAY POSITION"
   }
 
   selectCols = [{
@@ -87,11 +88,15 @@ export class MultiSelectTableComponent implements OnInit {
   },
   {
     name: 'Station Device Position',
-    value: 'hierarchy.stationDevicePosition'
+    value: 'hierarchy.positionName'
   },
   {
     name: 'Gate Array Name',
     value: 'hierarchy.arrayName'
+  },
+  {
+    name: 'Array Postiion',
+    value: 'hierarchy.arrayPosition'
   }
   ];
 

@@ -1269,6 +1269,7 @@ afterColSelect(event) {
   }
 
   searchDevices(isSortViewClicked?:boolean) {
+    this.mapEnabled  = false;
     var filter: any
     let selectedFaultsStatus = `{\"reason_code\":{\"$in\":${this.filterCriteria.selectedFaultsStatus}}}`;
     let selectedOperationalStatus = `{\"operational_status\":\"${this.filterCriteria.selectedOperationalStatus}\"}`;
@@ -1383,10 +1384,11 @@ afterColSelect(event) {
         this.CURR_PAGE = 1;
         //this.createCampaignData.devices = this.devices;
         console.log('search devices', this.devices);
+        this.mapEnabled  = true;
         if (this.mapEnabled) {
-          this.mapEnabled = false;
+          //this.mapEnabled = false;
           setTimeout(() => {
-            this.mapEnabled = true;
+            //this.mapEnabled = true;
             setTimeout(() => {
               this.loadMap();
             }, 100)
