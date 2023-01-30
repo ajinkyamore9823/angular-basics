@@ -1721,6 +1721,7 @@ saveData = {
   }
 
   searchDevices(isSortViewClicked?:boolean){
+    this.mapEnabled  = false;
     var filter : any
     let selectedFaultsStatus = `{\"reason_code\":{\"$in\":${this.filterCriteriaForDevices.selectedFaultsStatus}}}`;
     let selectedOperationalStatus = `{\"operational_status\":\"${this.filterCriteriaForDevices.selectedOperationalStatus}\"}`;
@@ -1829,6 +1830,7 @@ saveData = {
         console.log("search devices", this.devices);
 
       })
+      this.mapEnabled  = true;
       if (this.mapEnabled) {
         setTimeout(() => {
           this.loadMap();
