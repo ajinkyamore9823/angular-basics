@@ -7,7 +7,8 @@
 
 .form-group{
   label{
-      font-size: 12px;
+      font-size: 14px;
+      font-family: 'Helvetica Neue';
   }
 }
 
@@ -49,6 +50,11 @@
   color: #FFF;
   border: 1px solid #7B7B7B;
   border-radius: 8px 8px 8px 8px;
+  font-family: 'Helvetica Neue';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 19px;
 
   &:focus {
     background-color: transparent;

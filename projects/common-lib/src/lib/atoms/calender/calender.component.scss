@@ -80,7 +80,7 @@
 .d {
   display: flex;
   color: #FFFFFF;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: bold;
   letter-spacing: 0.59px;
   line-height: 24px;
@@ -110,7 +110,8 @@
   height: 40px;
   width: 100%;
   color: #009AFF;
-  font-size: 15.65px;
+  font-size: 16px;
+  font-family: 'Helvetica Neue';
   letter-spacing: 0;
   line-height: 19.01px;
   text-align: center;
@@ -125,10 +126,13 @@
   width: 100%;
   color: #BBBDC0;
   cursor: pointer;
+  font-size: 14px;
+  font-family: 'Helvetica Neue';
 
   &.disabled {
     color: #6D6E70;
-    font-size: 14.54px;
+    font-size: 14px;
+    font-family: 'Helvetica Neue';
     letter-spacing: 0;
     line-height: 17px;
     text-align: center;

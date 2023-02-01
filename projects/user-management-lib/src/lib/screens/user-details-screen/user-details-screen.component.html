@@ -36,7 +36,7 @@
 
                   <div>
                     <label>Customer:</label>
-                    <h4>{{ selectedUser?.customers?.join(', ') }}</h4>
+                    <h4 style="font-family: 'Helvetica Neue';font-size: 16px;line-height: 19px;">{{ selectedUser?.customers?.join(', ') }}</h4>
                   </div>
 
                 </div>
@@ -69,7 +69,7 @@
                 </div>
                 <div>
                   <label>Email:</label>
-                  <h4>{{selectedUser?.email || "NA"}}</h4>
+                  <h4 class="textBind">{{selectedUser?.email || "NA"}}</h4>
                 </div>
 
               </div>
@@ -82,7 +82,7 @@
                 </div>
                 <div class="div">
                   <label>Phone:</label>
-                  <h4>{{selectedUser?.phoneNo || "NA"}}</h4>
+                  <h4 class="textBind">{{selectedUser?.phoneNo || "NA"}}</h4>
                 </div>
               </div>
 
@@ -101,7 +101,7 @@
                 </div>
                 <div>
                   <label>Account Status:</label>
-                  <h4>{{selectedUser?.active ? 'Activated' : 'Not Active'}}</h4>
+                  <h4 style="font-family: 'Helvetica Neue'; font-size: 16px;line-height: 19px;">{{selectedUser?.active ? 'Activated' : 'Not Active'}}</h4>
                 </div>
               </div>
             </div>
@@ -113,7 +113,7 @@
                 </div>
                 <div class="div">
                   <label>Date of Creation:</label>
-                  <h4>{{selectedUser?.createdOn | date : 'MMM d, y, h:mm:ss a' || "NA"}}</h4>
+                  <h4 style="font-family: 'Helvetica Neue'; font-size: 16px;line-height: 19px;">{{selectedUser?.createdOn | date : 'MMM d, y, h:mm:ss a' || "NA"}}</h4>
                 </div>
               </div>
 

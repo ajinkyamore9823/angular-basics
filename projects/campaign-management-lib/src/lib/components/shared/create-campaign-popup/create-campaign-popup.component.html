@@ -6,26 +6,26 @@
     </div> -->
     <form [formGroup]="newCampaignForm">
         <div class="container px-5 mb-4 py-2">
-            <h2>{{data?.contentType == 'SOFTWARE'?'Create Software Campaign':'Create Configuration Tables Campaign'}}</h2>
+            <h2 style="font-family: 'Helvetica Neue Bold';font-size: 18px;">{{data?.contentType == 'SOFTWARE'?'Create Software Campaign':'Create Configuration Tables Campaign'}}</h2>
             <div class="mt-2">
-                <div style="font-size: 12px;">Target Package Details:</div>
-                <h3 style="word-break:break-all">{{data?.packageData.filename ? data?.packageData.filename : ""}}</h3>
-                &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                <div style="font-size: 12px;font-family: 'Helvetica Neue';">Target Package Details:</div>
+                <h3 style="word-break:break-all;font-family: 'Helvetica Neue Bold';font-size: 14px;">{{data?.packageData.filename ? data?.packageData.filename : ""}}</h3>
+                &nbsp;<small style="font-size: 12px; line-height: 41ppx;font-family: 'Helvetica Neue';" class="form-text text-danger"
                     *ngIf="!data?.packageData?.filename">
                     Please select package
                 </small>
             </div>
             <div>
-                <div style="font-size: 12px;">Device Counts:</div>
-                <h3>{{data?.devices ? data?.devices.length : ""}}</h3>
-                &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                <div style="font-size: 12px;font-family: 'Helvetica Neue';">Device Counts:</div>
+                <h3 style="font-family: 'Helvetica Neue Bold';font-size:14px;">{{data?.devices ? data?.devices.length : ""}}</h3>
+                &nbsp;<small style="font-size: 12px; line-height: 41ppx;font-family: 'Helvetica Neue';" class="form-text text-danger"
                     *ngIf="!data?.devices.length">
                     Please select device
                 </small>
             </div>
 
             <div>
-                <div style="font-size: 12px;">Campaign Name:</div>
+                <div style="font-size: 12px;font-family: 'Helvetica Neue';">Campaign Name:</div>
                 <input placeholder="Enter Campaign Name" formControlName="campaignName" id="campaignName"
                     name="campaignName" [(ngModel)]="createCampaignPayload.title" class="form-control popup-input"
                     type="text" autocomplete="off">
@@ -36,7 +36,7 @@
             </div>
 
             <div class="mt-2">
-                <div style="font-size: 12px;">Campaign Description:</div>
+                <div style="font-size: 12px;font-family: 'Helvetica Neue';">Campaign Description:</div>
                 <input formControlName="campaignDescription" id="campaignDesc" name="campaignDesc"
                     placeholder="Enter Campaign Description" [(ngModel)]="data.campaignDescription"
                     class="form-control popup-input" type="text" autocomplete="off">
@@ -49,7 +49,7 @@
             </div>
 
             <div class="mt-2">
-                <div style="font-size: 16px;">Do you want to create the campaign from selected Packages & Devices?
+                <div style="font-size: 16px;font-family: 'Helvetica Neue';">Do you want to create the campaign from selected Packages & Devices?
                 </div>
 
             </div>
