@@ -3,7 +3,7 @@
 
   <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
     <div *ngIf="column != '#';else showE">
-      <mat-header-cell *matHeaderCellDef style="color: #FFFFFF;font-family: 'Futura';font-size: 12px;
+      <mat-header-cell *matHeaderCellDef style="color: #FFFFFF;font-family: 'Helvetica Neue';font-size: 12px;
                letter-spacing: 0.42px;line-height: 15px;border-right: 1px solid rgba(0,154,255,0.15); justify-content: center;">
         {{ column }}
       </mat-header-cell>
@@ -63,7 +63,7 @@
     <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
       <div *ngIf="column != '#';else showE">
         <mat-header-cell *matHeaderCellDef
-          class="mat-header-cell-wrapper" style="color: #FFFFFF;  font-family: 'Futura'!important; padding: 10 16px; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;">
+          class="mat-header-cell-wrapper" style="color: #FFFFFF;  font-family: 'Helvetica Neue'!important; padding: 10 16px; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;">
           {{ column | uppercase }}
         </mat-header-cell>
         <mat-cell *matCellDef="let element" title="{{ element[column] }}" 

@@ -1,12 +1,12 @@
 
-<mat-card style="padding: 0px;border-radius: 8px;" class="device-card-class card-class card-bg">
-    <div style="padding: 10px; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"
+<mat-card style="padding: 0px;border-radius: 8px;" class="device-card-class card-class card-bg" >
+    <div (click)="showHierarchy($event, one)" style="padding: 10px; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"
         title="{{one[cardKeys[0]] || 'NA'}}">
             <span class="text-wrap">{{one[cardKeys[0]] || "NA"}}</span>
     </div>
     <mat-divider></mat-divider>
     <div style="padding-left: 10px;display: flex;align-items: center;text-align: start;border-bottom-left-radius: 8px;">
-        <div style="flex: 1; white-space: nowrap;
+        <div (click)="showHierarchy($event, one)" style="flex: 1; white-space: nowrap;
     overflow: hidden;">
             <div style="font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 24px;">
                 {{keyColumnMappaing[cardKeys[1]]}}: </div>
@@ -14,7 +14,7 @@
                 {{one[cardKeys[1]] || "NA"}}</div>
         </div>
 
-        <div style="flex: 1; white-space: nowrap;
+        <div (click)="showHierarchy($event, one)" style="flex: 1; white-space: nowrap;
     overflow: hidden;margin-left: 10px;" *ngIf="checkToShow('activeFaults')">
             <div style=" font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 24px;">
                 {{keyColumnMappaing[cardKeys[2]]}}:
@@ -32,7 +32,7 @@
             </div>
         </ng-template> -->
         <button type="button" class="btn btn-outline-secondary" style="padding:0;color: #FFFFFF;"
-        [ngbPopover]="infoicon"     popoverClass="my-info-class" container="body" *ngIf="cardKeys.length > 3">
+        [ngbPopover]="infoicon" popoverClass="my-info-class" container="body" *ngIf="cardKeys.length > 3" (click)="test($event)">
             <mat-icon style="margin-right: 5px;margin-top: 5px;" class="white-icon">info_outlined</mat-icon>
         </button>
     </div>

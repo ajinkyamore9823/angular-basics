@@ -86,7 +86,7 @@
             </div> -->
             <div>
               <!-- <div
-                style="font-family: 'Futura Bold' !important;border-radius: 12px;background-color: #004373;margin: 3vh;"
+                style="font-family: 'Helvetica Neue Bold' !important;border-radius: 12px;background-color: #004373;margin: 3vh;"
                 class="row">
                 <div style="padding: 2vh;" class="col-md-4">FILTERS</div>
                 <div style="border-left: solid 0.5px rgba(0,154,255,0.15);padding: 2vh;" class="col-md-8">DEVICES FILTER
@@ -212,7 +212,7 @@
                           [valueKey]="'operatorName'" [isSearch]="true" [isCheckbox]="true">
                         </app-select-search>
                       </div>
-                      <div *ngIf="selectedDeviceGroup.deviceTypeName === 'Bus Validator_v2'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                      <div *ngIf="showBusFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                           Facility Name</div>
@@ -226,7 +226,7 @@
                         </app-select-search>
                       </div>
 
-                      <div *ngIf="selectedDeviceGroup.deviceTypeName === 'Bus Validator_v2'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                      <div *ngIf="showBusFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                           Bus ID</div>
@@ -240,7 +240,7 @@
                         </app-select-search>
                       </div>
 
-                      <div *ngIf="selectedDeviceGroup.deviceTypeName === 'Bus Validator_v2'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                      <div *ngIf="showBusFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                           Device Position</div>
@@ -254,7 +254,7 @@
                         </app-select-search>
                       </div>
 
-                      <div *ngIf="selectedDeviceGroup.deviceTypeName !== 'Bus Validator_v2'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                      <div *ngIf="showTvmGateFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                           Station</div>
@@ -268,7 +268,7 @@
                         </app-select-search>
                       </div>
 
-                      <div *ngIf="selectedDeviceGroup.deviceTypeName !== 'Bus Validator_v2'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                      <div *ngIf="showTvmGateFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                           Sub Station</div>
@@ -282,7 +282,7 @@
                         </app-select-search>
                       </div>
 
-                      <div *ngIf="selectedDeviceGroup.deviceTypeName !== 'Bus Validator_v2'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                      <div *ngIf="deviceType.deviceTypeName === 'Ticket Vending Machine'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                           Station Device Position</div>
@@ -307,6 +307,20 @@
                           [key]="'arrayName'" [isSelectAll]="false" [options]="gateArray"
                           (afterSelected)="afterSelectingGateArray($event)" [value]="selectedGateArray"
                           [valueKey]="'arrayName'" [isSearch]="true" [isCheckbox]="true">
+                        </app-select-search>
+                      </div>
+
+                      <div *ngIf="selectedDeviceGroup.deviceTypeName === 'Reversible Gate Barrier'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                        <div
+                          style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
+                          Array Position Name</div>
+                        <p style="color: #7B7B7B; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0">
+                          Filter the Device List based on the Array Position Name
+                        </p>
+                        <app-select-search [disabled]="false" class="multiSelect" [dropdownName]="'Array Position'" style="display: block; width: 100%;"
+                          [key]="'key'" [isSelectAll]="false" [options]="arrayPositions"
+                          (afterSelected)="afterSelectingArrayPosition($event)" [value]="selectedArrayPosition"
+                          [valueKey]="'key'" [isSearch]="true" [isCheckbox]="true">
                         </app-select-search>
                       </div>
 
@@ -341,18 +355,18 @@
                     <div style="display: inline-flex;">
                     <div style="padding: 0;" class="" mat-button (click)="changeView('grid')"
                       [ngStyle]="">
-                      <img *ngIf="showView != 'grid'" src="assets/img/grid-deselected.png" alt="Globe Icon">
-                      <img *ngIf="showView == 'grid'" src="assets/img/grid-selected.png" alt="Globe Icon">
+                      <img *ngIf="showView != 'grid'" src="assets/img/grid-deselected.png" alt="grid deselected">
+                      <img *ngIf="showView == 'grid'" src="assets/img/grid-selected.png" alt="grid selected">
                     </div>
                     <div style="padding: 0;" class="" mat-button (click)="changeView('list')"
                       [ngStyle]="">
-                      <img *ngIf="showView != 'list'" src="assets/img/list-deselected.png" alt="Globe Icon">
-                      <img *ngIf="showView == 'list'" src="assets/img/list-selected.png" alt="Globe Icon">
+                      <img *ngIf="showView != 'list'" src="assets/img/list-deselected.png" alt="list deselected">
+                      <img *ngIf="showView == 'list'" src="assets/img/list-selected.png" alt="list selected">
                     </div>
                     <div style="padding-right: 12px;" class="" mat-button (click)="changeView('map');onMapClicked()"
                       [ngStyle]="">
-                      <img *ngIf="showView != 'map'" src="assets/img/map-deselected.png" alt="Globe Icon">
-                      <img *ngIf="showView == 'map'" src="assets/img/map-selected.png" alt="Globe Icon">
+                      <img *ngIf="showView != 'map'" src="assets/img/map-deselected.png" alt="map deselected">
+                      <img *ngIf="showView == 'map'" src="assets/img/map-selected.png" alt="map selected">
                     </div>
                     </div>
 
@@ -406,10 +420,10 @@
                         <button style="box-shadow: none;height: 10px !important;" [ngClass]="showView != 'map' ?'btn-disabled':'btn-primary'"
                       [disabled]="showView != 'map'" mat-button (click)="onGoClicked(false)">Filter</button>
                       </div>
-                        <app-dropdown  style="display: block; float: left; margin-left: 60px; padding-top: 29px; padding-bottom: 24px;font-size: 16px;" [options]="sortOptions" [key]="'key'"
+                        <app-dropdown  *ngIf="showView != 'map'" style="display: block; float: right; margin-right: 10px; padding-top: 29px; padding-bottom: 24px;font-size: 16px;" [options]="sortOptions" [key]="'key'"
                           (afterSelected)="afterSelectingSortParams($event)" [value]="'Sort by'" class="filterSelect col-md-4">Sort by
                         </app-dropdown>
-                        <app-select-search *ngIf="showView !== 'list'" [dropdownName]="'Data View'" style="display: block; float: left; margin-left: 2px; padding-top: 29px; padding-bottom: 24px; font-size: 16px;" [options]="selectCols" [key]="'name'" [isSelectAll]="false" [valueKey]="'value'"
+                        <app-select-search *ngIf="showView !== 'list' && showView !== 'map'" [dropdownName]="'Data View'" style="display: block; float: left; margin-left: 51px; padding-top: 29px; padding-bottom: 24px; font-size: 16px;" [options]="selectCols" [key]="'name'" [isSelectAll]="false" [valueKey]="'value'"
                           (afterSelected)="afterColSelect($event)" [selectedLabel]="'Data View'" [isSearch]="true" [isCheckbox]="true"
                           class="filterSelect2 col-md-6" [maxSelection]="2" [showSelectAll]="false"
                           [searchPlaceholder]="'Select max 2 properties'">Data View</app-select-search>
@@ -435,7 +449,7 @@
                                     (ngModelChange)="updateSelectedSearchModel($event)">
                                   <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
                                 </div>
-                                <app-dropdown style="display: block; float: right; margin-right: 5px; width: 25%;margin-top:10px;font-size: 16px;margin-left: 47%;height: 32px; width: 120px;"
+                                <app-dropdown *ngIf="showView != 'map'" style="display: block; float: right; margin-right: 10px; width: 25%;margin-top:10px;font-size: 16px;margin-left: 47%;height: 32px; width: 120px;"
                                   [options]="sortOptions" [key]="'key'" (afterSelected)="afterSortTypeSelected($event)"
                                   [value]="'Sort by'" class="">Sort by
                                 </app-dropdown>

@@ -43,6 +43,22 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges {
     {
       name: 'Device Position',
       value: 'position'
+    },
+    {
+      name: 'Station Name',
+      value: 'stationName'
+    },
+    {
+      name: 'Sub Station Name',
+      value: 'subStationName'
+    },
+    {
+      name: 'Station Device Position',
+      value: 'stationDevicePosition'
+    },
+    {
+      name: 'Gate Array Name',
+      value: 'arrayName'
     }
     ];
     cols = [];

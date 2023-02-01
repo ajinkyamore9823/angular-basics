@@ -648,7 +648,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
     console.log(rowData);
     //filter_criteria: JSON.stringify({$and:[{content_type:"SOFTWARE"},{title:"TestSWPackageCE"},{version:"3.13.22-b41_master_ny"}]})
     let filterCriteria = {
-      filter_criteria: JSON.stringify({ $and: [{ content_type: "SOFTWARE" }, { title: rowData.title }, { version: rowData.version }] })
+      filter_criteria: JSON.stringify({ $and: [{ content_type: "SOFTWARE" },{ version: rowData.version }] })
     }
     this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST(filterCriteria as any).subscribe(packageVersionData => {
       if (packageVersionData.content.length > 0) {
@@ -1332,16 +1332,34 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   getNeighbouringDevices() {
     let filter: any
     let selectedCustomer = JSON.parse(localStorage.getItem('selectedCustomer'))
-    filter = {
-      "filterCriteria": `{\"$and\":[{\"customer_id\":${selectedCustomer?.customerId}},{\"device_type_id\":${parseInt(this.selectedDevice.deviceTypeId)}}]}`
-    }
-    this.deviceController.getDeviceDetailsBySearchUsingPOST(filter, 0, 100).subscribe((x: any) => {
-      this.devicesForfilter = x.content.map((y: any) => {
-        return { ...y, isChecked: false }
-      });
-      this.deviceCount = x?.numberOfElements;
-      this.selectedDevicesView = [...this.devicesForfilter];
-    })
+    this.deviceController.getDeviceHierarchyByDeviceIdUsingGET(this.selectedDevice.deviceId).subscribe(data => {
+      let hierarchyDetails:any = data;
+      if(this.selectedDevice.deviceType === "30" && hierarchyDetails.hostDeviceId !== null){
+        filter = {
+          "filterCriteria": `{\"$and\":[{\"customer_id\":${selectedCustomer?.customerId}},{\"device_type_id\":${parseInt(this.selectedDevice.deviceTypeId)}},{\"host_device_id\":\"${hierarchyDetails.hostDeviceId}\"}]}`
+        }
+      }else if(this.selectedDevice.deviceType === "27" && hierarchyDetails.arrayName !== null){
+        filter = {
+          "filterCriteria": `{\"$and\":[{\"customer_id\":${selectedCustomer?.customerId}},{\"device_type_id\":${parseInt(this.selectedDevice.deviceTypeId)}},{\"array_name\":\"${hierarchyDetails.arrayName}\"}]}`
+        }
+      }else if(this.selectedDevice.deviceType === "47" && hierarchyDetails.vehicleId !== null){
+        filter = {
+          "filterCriteria": `{\"$and\":[{\"customer_id\":${selectedCustomer?.customerId}},{\"device_type_id\":${parseInt(this.selectedDevice.deviceTypeId)}},{\"vehicle_id\":${hierarchyDetails.vehicleId}}]}`
+        }
+      }else{
+        filter = {
+          "filterCriteria": `{\"$and\":[{\"customer_id\":${selectedCustomer?.customerId}},{\"device_type_id\":${parseInt(this.selectedDevice.deviceTypeId)}}]}`
+        }
+      }
+      
+      this.deviceController.getDeviceDetailsBySearchUsingPOST(filter, 0, 100).subscribe((x: any) => {
+        this.devicesForfilter = x.content.map((y: any) => {
+          return { ...y, isChecked: false }
+        });
+        this.deviceCount = x?.numberOfElements;
+        this.selectedDevicesView = [...this.devicesForfilter];
+      })
+  });
   }
 
   updateSelectedSearchModelForDevice(deviceName: any) {

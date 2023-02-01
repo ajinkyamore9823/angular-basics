@@ -70,6 +70,7 @@ import { data } from 'jquery';
 import { CustomReportedDataReqDTO } from '../model/customReportedDataReqDTO';
 import { CustomReportedDataRespDTO } from '../model/customReportedDataRespDTO';
 import { CustomDesiredDataRespDTO } from '../model/customDesiredDataRespDTO';
+import { IntermediateHierarchyRespDTO } from '../model/intermediateHierarchyRespDTO';
 
 @Injectable()
 export class DeviceControllerService {
@@ -3513,5 +3514,68 @@ export class DeviceControllerService {
             }
         );
     }
+
+    /**
+     * getIntermediateHierarchy
+     * 
+     * @param customerId customerId
+     * @param hierarchyType hierarchyType
+     * @param id id
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+     public getIntermediateHierarchyUsingGET(customerId: number, hierarchyType: string, id: number, observe?: 'body', reportProgress?: boolean): Observable<IntermediateHierarchyRespDTO>;
+     public getIntermediateHierarchyUsingGET(customerId: number, hierarchyType: string, id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<IntermediateHierarchyRespDTO>>;
+     public getIntermediateHierarchyUsingGET(customerId: number, hierarchyType: string, id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<IntermediateHierarchyRespDTO>>;
+     public getIntermediateHierarchyUsingGET(customerId: number, hierarchyType: string, id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+         if (customerId === null || customerId === undefined) {
+             throw new Error('Required parameter customerId was null or undefined when calling getIntermediateHierarchyUsingGET.');
+         }
+ 
+         if (hierarchyType === null || hierarchyType === undefined) {
+             throw new Error('Required parameter hierarchyType was null or undefined when calling getIntermediateHierarchyUsingGET.');
+         }
+ 
+         if (id === null || id === undefined) {
+             throw new Error('Required parameter id was null or undefined when calling getIntermediateHierarchyUsingGET.');
+         }
+ 
+         let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+         if (customerId !== undefined && customerId !== null) {
+             queryParameters = queryParameters.set('customerId', <any>customerId);
+         }
+         if (hierarchyType !== undefined && hierarchyType !== null) {
+             queryParameters = queryParameters.set('hierarchyType', <any>hierarchyType);
+         }
+         if (id !== undefined && id !== null) {
+             queryParameters = queryParameters.set('id', <any>id);
+         }
+ 
+         let headers = this.defaultHeaders;
+ 
+         // to determine the Accept header
+         let httpHeaderAccepts: string[] = [
+             '*/*'
+         ];
+         const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+         if (httpHeaderAcceptSelected != undefined) {
+             headers = headers.set('Accept', httpHeaderAcceptSelected);
+         }
+ 
+         // to determine the Content-Type header
+         const consumes: string[] = [
+         ];
+ 
+         return this.httpClient.get<IntermediateHierarchyRespDTO>(`${this.basePath}/api/v1/device/get-intermediate-hierarchy`,
+             {
+                 params: queryParameters,
+                 withCredentials: this.configuration.withCredentials,
+                 headers: headers,
+                 observe: observe,
+                 reportProgress: reportProgress
+             }
+         );
+     }
 
 }

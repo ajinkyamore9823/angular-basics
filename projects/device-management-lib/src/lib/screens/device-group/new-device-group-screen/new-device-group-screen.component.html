@@ -92,7 +92,7 @@
             </div> -->
             <div>
               <!-- <div
-                style="font-family: 'Futura Bold' !important;border-radius: 12px;background-color: #004373;margin: 3vh;"
+                style="font-family: 'Helvetica Neue Bold' !important;border-radius: 12px;background-color: #004373;margin: 3vh;"
                 class="row">
                 <div style="padding: 2vh;" class="col-md-4">FILTERS</div>
                 <div style="border-left: solid 0.5px rgba(0,154,255,0.15);padding: 2vh;" class="col-md-8">DEVICES FILTER
@@ -216,7 +216,7 @@
                           [valueKey]="'operatorName'" [isSearch]="true" [isCheckbox]="true">
                         </app-select-search>
                       </div>
-                      <div *ngIf="deviceType.deviceTypeName === 'Bus Validator_v2'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                      <div *ngIf="showBusFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                           Facility Name</div>
@@ -230,7 +230,7 @@
                         </app-select-search>
                       </div>
 
-                      <div *ngIf="deviceType.deviceTypeName === 'Bus Validator_v2'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                      <div *ngIf="showBusFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                           Bus ID</div>
@@ -244,7 +244,7 @@
                         </app-select-search>
                       </div>
 
-                      <div *ngIf="deviceType.deviceTypeName === 'Bus Validator_v2'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                      <div *ngIf="showBusFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                           Device Position</div>
@@ -258,7 +258,7 @@
                         </app-select-search>
                       </div>
 
-                      <div *ngIf="deviceType.deviceTypeName !== 'Bus Validator_v2'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                      <div *ngIf="showTvmGateFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                           Station</div>
@@ -272,7 +272,7 @@
                         </app-select-search>
                       </div>
 
-                      <div *ngIf="deviceType.deviceTypeName !== 'Bus Validator_v2'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                      <div *ngIf="showTvmGateFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                           Sub Station</div>
@@ -286,7 +286,7 @@
                         </app-select-search>
                       </div>
 
-                      <div *ngIf="deviceType.deviceTypeName !== 'Bus Validator_v2'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                      <div *ngIf="deviceType.deviceTypeName === 'Ticket Vending Machine'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                           Station Device Position</div>
@@ -311,6 +311,20 @@
                           [key]="'arrayName'" [isSelectAll]="false" [options]="gateArray"
                           (afterSelected)="afterSelectingGateArray($event)" [value]="selectedGateArray"
                           [valueKey]="'arrayName'" [isSearch]="true" [isCheckbox]="true">
+                        </app-select-search>
+                      </div>
+
+                      <div *ngIf="deviceType.deviceTypeName === 'Reversible Gate Barrier'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                        <div
+                          style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
+                          Array Position Name</div>
+                        <p style="color: #7B7B7B; font-family: 'Roboto'; font-size: 12px; letter-spacing: 0">
+                          Filter the Device List based on the Array Position Name
+                        </p>
+                        <app-select-search [disabled]="false" class="multiSelect" [dropdownName]="'Array Position'" style="display: block; width: 100%;"
+                          [key]="'key'" [isSelectAll]="false" [options]="arrayPositions"
+                          (afterSelected)="afterSelectingArrayPosition($event)" [value]="selectedArrayPosition"
+                          [valueKey]="'key'" [isSearch]="true" [isCheckbox]="true">
                         </app-select-search>
                       </div>
 
@@ -406,10 +420,10 @@
                         <button style="box-shadow: none;height: 10px !important;" [ngClass]="showView != 'map' ?'btn-disabled':'btn-primary'"
                       [disabled]="showView != 'map'" mat-button (click)="onGoClicked()">Filter</button>
                       </div>
-                        <app-dropdown *ngIf="showView != 'map'" style="display: block; float: left; margin-left: 100px;  padding-top: 29px; padding-bottom: 24px;font-size: 16px;"  [options]="sortOptions" [key]="'key'"
+                        <app-dropdown *ngIf="showView != 'map'" style="display: block; float: right; margin-right: 10px;  padding-top: 29px; padding-bottom: 24px;font-size: 16px;"  [options]="sortOptions" [key]="'key'"
                           (afterSelected)="afterSelectingSortParams($event)" [value]="'Sort by'" class="filterSelect col-md-4">Sort by
                         </app-dropdown>
-                        <app-select-search *ngIf="showView !== 'list'" [dropdownName]="'Data View'" style="display: block; float: left; margin-left: 10px; padding-top: 29px; padding-bottom: 24px; font-size: 16px;" [options]="selectCols" [key]="'name'" [isSelectAll]="false" [valueKey]="'value'"
+                        <app-select-search *ngIf="showView !== 'list' && showView !== 'map'" [dropdownName]="'Data View'" style="display: block; float: left; margin-left: 51px; padding-top: 29px; padding-bottom: 24px; font-size: 16px;" [options]="selectCols" [key]="'name'" [isSelectAll]="false" [valueKey]="'value'"
                           (afterSelected)="afterColSelect($event)" [selectedLabel]="'Data View'" [isSearch]="true" [isCheckbox]="true"
                           class="filterSelect2 col-md-4" [maxSelection]="2" [showSelectAll]="false"
                           [searchPlaceholder]="'Select max 2 properties'">Data View</app-select-search>
@@ -444,7 +458,7 @@
                             
                             <div *ngIf="showView == 'grid' || showView == 'list'" class="row" id="test2" style="overflow-x: hidden;overflow-y: auto; width: 100%; height: 500px;padding: 22px 20px">
                               <div *ngFor="let one of selectedDevicesView" style="height: fit-content; " class="col-md-3 mt-2 mb-2">
-                                <device-card [one]="one" (onSelectDevice)="onSelectDeviceView(one)"  [dataViewOptions]="cols" x[isDrawerOpen]="true"></device-card>
+                                <device-card [one]="one" (onSelectDevice)="onSelectDeviceView(one)"  [dataViewOptions]="cols" [isDrawerOpen]="true"></device-card>
                               </div>
                   
                             </div>

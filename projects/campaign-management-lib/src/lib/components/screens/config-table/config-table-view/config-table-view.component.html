@@ -58,7 +58,7 @@
                 <ng-container [matColumnDef]="displayedColumns[0]">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF;  
-                      font-family: 'Futura '; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                      font-family: 'Helvetica Neue '; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[0] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[0])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
@@ -72,7 +72,7 @@
                 <ng-container [matColumnDef]="displayedColumns[1]">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF;  
-                        font-family: 'Futura '; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                        font-family: 'Helvetica Neue '; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[1] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[1])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
@@ -85,7 +85,7 @@
                 <ng-container [matColumnDef]="displayedColumns[2]">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF;  
-                        font-family: 'Futura '; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                        font-family: 'Helvetica Neue '; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[2] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[2])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
@@ -113,7 +113,7 @@
                 <ng-container [matColumnDef]="displayedColumns[3]">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF;  
-                        font-family: 'Futura '; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                        font-family: 'Helvetica Neue '; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[3] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[3])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
@@ -128,11 +128,11 @@
                 <ng-container [matColumnDef]="displayedColumns[4]">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
-                        font-family: 'Futura '; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                        font-family: 'Helvetica Neue '; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[4] | uppercase}} &nbsp;
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 0.5em !important;opacity: 0.5;">
-                      <mat-icon style="cursor: pointer;" (click)="snav.toggle();getDevicesWithPkgVersionId(element);">open_in_new</mat-icon>
+                      <mat-icon style="display:none;cursor: pointer;" (click)="snav.toggle();getDevicesWithPkgVersionId(element);">open_in_new</mat-icon>
                       <mat-icon style="cursor: pointer;" (click)="downloadPackage(element);">download</mat-icon>
                   </mat-cell>
                 </ng-container>

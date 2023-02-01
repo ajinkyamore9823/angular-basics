@@ -59,8 +59,8 @@
       </app-dropdown>
     </div>
     <div class="col-md-6" style="display: flex;direction: rtl; align-items: center;">
-      <button class="button" style="width: 210.75px !important; font-family: 'Futura'; font-size: 16px;" (click)="onHumbergClick()">UPLOAD NEW FILE + </button>
-      <button class="button" style="width: 210.75px !important;  font-family: 'Futura'; font-size: 16px;"(click)="snav.toggle();onViewExistingFiles()">VIEW PREVIOUS FILES</button>
+      <button class="button" style="width: 210.75px !important; font-family: 'Helvetica Neue'; font-size: 16px;" (click)="onHumbergClick()">UPLOAD NEW FILE + </button>
+      <button class="button" style="width: 210.75px !important;  font-family: 'Helvetica Neue'; font-size: 16px;"(click)="snav.toggle();onViewExistingFiles()">VIEW PREVIOUS FILES</button>
     </div>
     <!-- <div class="col-md-3"> -->
     <app-dropdown style="display: none;flex: 2;width: 100%;" [options]="sortOptions2" [key]="'key'"
@@ -113,8 +113,8 @@
       Selected</button>
     <div class="row p-3" *ngIf="showView == 'grid'">
       <div *ngFor="let one of filteredRefData" style="height: fit-content;" class="col-md-4 mt-2 mb-2">
-        <lib-customer-details-hierarchy-screen [one]="one" [dataViewOptions]="cols" [cardKeys]="cardKeys">
-        </lib-customer-details-hierarchy-screen>
+        <lib-customer-details-hierarchy-screen (openHierarchy)="openHierarchyNav($event)" [one]="one" [dataViewOptions]="cols" [cardKeys]="cardKeys">
+        </lib-customer-details-hierarchy-screen >
       </div>
     </div>
     <div class="row p-3" *ngIf="showView == 'list'">
@@ -138,7 +138,7 @@
         <mat-nav-list>
           <div id="test1">
             <div class="devices-count">
-              <h2 class="toolbar-filler"> {{totalFiles}} Files Found</h2>
+              <h2 class="toolbar-filler"> {{showHierarchy ? totalHierarchy : totalFiles}} Files Found</h2>
               <button mat-icon-button (click)="snav.toggle();clearSearchText();" class="mat-icon-button sidenav-toggle-button"
                 [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 6px;">
                 <mat-icon aria-label="Menu" class="material-icons" (click)="afterPageSelected(CURR_PAGE)">close
@@ -148,16 +148,19 @@
             <div style="display: inline-flex; width: 100%;padding: 20px 22px;">
               <div class="search-wrapper" style="height: 39px;width: 100%;margin-top: 10px;">
                 <input class="search-input" placeholder="Search File" type="search" [(ngModel)]="searchFile"
-                  (ngModelChange)="
-                    updateSelectedSearchModel($event)
-                  " />
+                  (ngModelChange)="updateSelectedSearchModel($event)" />
                 <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon" />
               </div>
             </div>
-            <div class="row p-3">
+            <div class="row p-3" *ngIf="showPrevious"> <!-- add som condition for hdie show previous file data only when button clicked-->
               <lib-data-table id="file-table" [rows]="filteredFileData" [selectCols]="selectColsForFile"
-                (setSelected)="downloadFile($event)" [cols]="cardKeys"></lib-data-table>
+                (setSelected)="downloadFile($event)" [cols]="cardKeys1"></lib-data-table>
             </div>
+            <div class="row p-3" *ngIf="showHierarchy">
+              <lib-data-table id="file-table" [rows]="hData" [selectColsHierarchy]="selectColsForOperator"
+                 [cols]="colsData"></lib-data-table>
+            </div>
+
           </div>
 
 
