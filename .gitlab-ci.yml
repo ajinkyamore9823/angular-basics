@@ -20,9 +20,9 @@ build:
   script:
     - node -v
     - pwd
-    - npm install
-    - npm run build-libs
-    - npm run build-project
+#    - npm install
+#    - npm run build-libs
+#    - npm run build-project
   artifacts:
     paths:
       - dist/CubicDMSPortal/
@@ -47,8 +47,8 @@ deploy:
   dependencies:
     - build
   script: 
-    - az storage blob delete-batch -s "\\$web\\dms-dev" --connection-string "$AZURE_STORAGE_CONNECTION_STRING_TEMP_OB"
-    - az storage blob upload-batch -d "\\$web\\dms-dev" -s "./dist/CubicDMSPortal/" --connection-string "$AZURE_STORAGE_CONNECTION_STRING_TEMP_OB"
+#    - az storage blob delete-batch -s "\\$web\\dms-dev" --connection-string "$AZURE_STORAGE_CONNECTION_STRING_TEMP_OB"
+#    - az storage blob upload-batch -d "\\$web\\dms-dev" -s "./dist/CubicDMSPortal/" --connection-string "$AZURE_STORAGE_CONNECTION_STRING_TEMP_OB"
   only:
     - dev-deployment-branch
     - npm-install-fix
