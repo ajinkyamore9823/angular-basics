@@ -18,6 +18,8 @@ build:
     - cubic-dms-shell-runner
   stage: build
   script:
+    - node -v
+    - pwd
     - npm install
     - npm run build-libs
     - npm run build-project
