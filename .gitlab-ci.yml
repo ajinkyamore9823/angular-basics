@@ -23,7 +23,7 @@ before_script:
     - npm uninstall ng-chartist
     - npm uninstall -g ng-chartist
     - npm cache clear --force
-    - npm install @angular/cli@112.0.5
+    - npm install @angular/cli@12.0.5
     - npm install -g @angular/cli@12.0.5
     - npm install @angular-devkit/schematics@12.0.5
     - npm install -g @angular-devkit/schematics@12.0.5
