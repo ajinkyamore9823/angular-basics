@@ -11,7 +11,8 @@ include: https://katapult.kpit.com/gitlab-ci-files/project-specific/8398.yml
 
 before_script:
 #   - apt-get update -y && apt-get install -y libasound2 libx11-xcb1 libxss1 lsb-release libnss3 libxtst6 libgtk-3-0
-#   - npm install
+  - nvm --version
+  - nvm install v14.15.0
 
 build:
   tags:
@@ -19,11 +20,6 @@ build:
   stage: build
   script:
     - node -v
-    - curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.38.0/install.sh | bash
-    - source ~/.profile
-    - nvm --version
-    - nvm install v14.15.0
-    - nvm use v14.15.0
     - node -v
     - pwd
     - whoami
