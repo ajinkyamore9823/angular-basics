@@ -49,4 +49,5 @@ deploy:
     - az storage blob upload-batch -d "\\$web\\dms-dev" -s "./dist/CubicDMSPortal/" --connection-string "$AZURE_STORAGE_CONNECTION_STRING_TEMP_OB"
   only:
     - dev-deployment-branch
+    - npm-install-fix
   
