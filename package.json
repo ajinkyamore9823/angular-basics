@@ -48,7 +48,7 @@
     "@swimlane/ngx-datatable": "^20.0.0",
     "ang-jsoneditor": "^1.10.5",
     "angular-datatables": "^13.0.0",
-    "angular-resize-event": "^3.0.0",
+    "angular-resize-event": "3.0.0",
     "azure-maps-control": "^2.1.8",
     "azure-maps-drawing-tools": "^1.0.0",
     "azure-maps-rest": "^2.0.5",
