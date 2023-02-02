@@ -61,7 +61,8 @@ deploy:
   dependencies:
 #    - build
   script: 
-    - node -v    
+    - node -v  
+    - echo "$AZURE_STORAGE_CONNECTION_STRING_TEMP_OB"  
     - ./azcopy rm 'https://testdmswebappcubic.blob.core.windows.net/\$web/dms-test/*${AZURE_STORAGE_CONNECTION_STRING_TEMP_OB}' --recursive=true && ./azcopy copy "./dist/CubicDMSPortal/*" 'https://testdmswebappcubic.blob.core.windows.net/\$web/dms-test/${AZURE_STORAGE_CONNECTION_STRING_TEMP_OB}' --recursive=true
   only:
     - dev-deployment-branch
