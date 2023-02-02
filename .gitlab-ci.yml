@@ -1,6 +1,6 @@
 stages:
-  - KATAPULT
-  - POSTBUILD
+#  - KATAPULT
+#  - POSTBUILD
 #  - build
 #  - test
   - deploy
