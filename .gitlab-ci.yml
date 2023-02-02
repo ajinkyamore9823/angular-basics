@@ -16,18 +16,6 @@ before_script:
     - eval "[ -f .nvmrc ] && nvm install || nvm install 14.15.0" #install node
     - node --version
     - npm --version
-    - npm uninstall -g @angular/cli
-    - npm uninstall @angular/cli
-    - npm uninstall -g @angular-devkit/schematics
-    - npm uninstall @angular-devkit/schematics
-    - npm uninstall ng-chartist
-    - npm uninstall -g ng-chartist
-    - npm cache clear --force
-    - npm install @angular/cli@12.0.5
-    - npm install -g @angular/cli@12.0.5
-    - npm install @angular-devkit/schematics@12.0.5
-    - npm install -g @angular-devkit/schematics@12.0.5
-    - npm install ng-chartist@5.0.0
     
 
 build:
