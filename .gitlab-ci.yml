@@ -20,6 +20,7 @@ build:
   script:
     - node -v
     - pwd
+    - whoami
 #    - npm install
 #    - npm run build-libs
 #    - npm run build-project
