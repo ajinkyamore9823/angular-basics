@@ -20,7 +20,7 @@ build:
   script:
     - node -v
     - curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.38.0/install.sh | bash
-    - source ~/.bashrc
+    - source ~/.profile
     - nvm --version
     - nvm install v14.15.0
     - nvm use v14.15.0
