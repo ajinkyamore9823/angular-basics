@@ -65,5 +65,6 @@ deploy:
     - ./azcopy rm "https://testdmswebappcubic.blob.core.windows.net/\$web/dms-test/*?sp=racwdl&st=2023-01-24T07:02:20Z&se=2024-01-24T15:02:20Z&sv=2021-06-08&sr=c&sig=EtJPqCdpcvHBGfFqUTdBlUjPOb7bCYD5fzFCnDu%2FCPk%3D" --recursive=true && ./azcopy copy "./dist/CubicDMSPortal/*" "https://testdmswebappcubic.blob.core.windows.net/\$web/dms-test/?sp=racwdl&st=2023-01-24T07:02:20Z&se=2024-01-24T15:02:20Z&sv=2021-06-08&sr=c&sig=EtJPqCdpcvHBGfFqUTdBlUjPOb7bCYD5fzFCnDu%2FCPk%3D" --recursive=true
   only:
     - dev-deployment-branch
-    - npm-install-fix
+    - cubic-dms-dev
+    - m10-features
   
