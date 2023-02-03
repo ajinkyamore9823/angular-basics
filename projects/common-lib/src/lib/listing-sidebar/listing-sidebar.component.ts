@@ -77,7 +77,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   gateArray = [];
   selectedGateArray: any;
   arrayPositions = [];
-    selectedArrayPosition: any;
+  selectedArrayPosition: any;
 
   constructor(private deviceTypeControllerService: DeviceTypeControllerService, private intercom: IntercomService, private deviceController: DeviceControllerService, private deviceGroupControllerService: DeviceGroupControllerService) { }
 
@@ -205,7 +205,11 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
         if (this.intercom.getPersist('selectionCustomer') && Object.keys(this.intercom.getPersist('selectionCustomer')).length > 0) {
           this.selectSidebarItem(this.intercom.getPersist('selectionCustomer'))
         } else {
-          this.selectSidebarItem(this.content[0]);
+          if (this.intercom.getPersist('selectedDevice') && Object.keys(this.intercom.getPersist('selectedDevice')).length > 0) {
+            this.selectSidebarItem(this.intercom.getPersist('selectedDevice'))
+          } else {
+            this.selectSidebarItem(this.content[0]);
+          }
           // this.intercom.setPersist('selectionCustomer', this.content[0])
         }
         this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
@@ -241,6 +245,9 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
       return;
     }
     this.selectedItem = item;
+    if (this.selectedModule === 'device-mgmt') {
+      this.intercom.setPersist('selectedDevice', item)
+    }
     this.listOptions.onSelectItem(item);
     console.log('item from bar', item);
     console.log('item from bar1', this.selectedItem);
@@ -702,7 +709,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     this.searchDevices();
   }
 
-  afterSelectingArrayPosition(event){
+  afterSelectingArrayPosition(event) {
 
     this.currentSelectedFilter = 'arrayPosition';
     if (event) {
@@ -955,7 +962,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
             });
           }
           break;
-          case 'gateArray': 
+        case 'gateArray':
           if (response.arrayPosition) {
             this.arrayPositions = response.arrayPosition.map(item => {
               if (item) {
@@ -1307,13 +1314,13 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     }
 
   }
-  showBusFilters(){
-    if(!this.currentDeviceType || this.currentDeviceType.deviceTypeName === 'Bus Validator_v2'){
+  showBusFilters() {
+    if (!this.currentDeviceType || this.currentDeviceType.deviceTypeName === 'Bus Validator_v2') {
       return true;
     }
   }
-  showTvmGateFilters(){
-    if(this.currentDeviceType && (this.currentDeviceType.deviceTypeName === 'Reversible Gate Barrier'  || this.currentDeviceType.deviceTypeName === 'Ticket Vending Machine')){
+  showTvmGateFilters() {
+    if (this.currentDeviceType && (this.currentDeviceType.deviceTypeName === 'Reversible Gate Barrier' || this.currentDeviceType.deviceTypeName === 'Ticket Vending Machine')) {
       return true;
     }
   }
