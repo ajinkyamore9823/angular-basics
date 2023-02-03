@@ -42,8 +42,11 @@
   border: 1px solid #7B7B7B;
   border-left: none;
   border-radius: 0 8px 8px 0;
+  height: 45px;
 }
-
+::ng-deep .form-control, input:disabled, .ng-touched .ng-dirty .ng-valid {
+  height: 45px;
+}
 ::ng-deep .form-control, input:disabled, .form-select {
   background-color: transparent !important;
   color: #FFF;
