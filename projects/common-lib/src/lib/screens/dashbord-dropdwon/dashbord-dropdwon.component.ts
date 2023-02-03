@@ -48,7 +48,7 @@ export class DashbordDropdwonComponent implements OnInit {
           let selectedCusotmer = this.allCustomers.find(c=>{
             c.customerId === this.selectedContent.customerId
           })
-          if(selectedCusotmer === undefined){
+          if(selectedCusotmer === this.changeCustomer){
             this.selectCustomer(this.allCustomers[0])
           }else{
             this.selectCustomer(selectedCusotmer[0])
@@ -91,6 +91,7 @@ export class DashbordDropdwonComponent implements OnInit {
     this.selectedContent = customer;
     this.dropdownToggle = false;
     this.changeCustomer(customer);
+    this.filteredContents=undefined
   }
 
   changeCustomer(item) {
