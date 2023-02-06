@@ -79,7 +79,7 @@ export let multi = [
       },
     ],
   },
-   {
+  {
     name: 'May',
     series: [
       {
@@ -129,7 +129,7 @@ export let multi = [
         value: 0,
       },
     ],
-  },  {
+  }, {
     name: 'Aug',
     series: [
       {
@@ -257,7 +257,7 @@ export class DashboardComponent implements OnInit {
     private router: Router,
     private campaignDataResourceService: CampaignDataResourceService,
     private interCom: IntercomService
-  ) {  }
+  ) { }
 
   loggedinName: any;
   totalDevice = '';
@@ -267,66 +267,66 @@ export class DashboardComponent implements OnInit {
   selectedCustomer;
 
   // element for pie graph 1
-single1: any[];
-view: any[] = [200, 200];
-colorScheme1 = {
+  single1: any[];
+  view: any[] = [200, 200];
+  colorScheme1 = {
     domain: ['#76E9A1']
   };
-designatedTotal = 0;
-Connlabel = 'Connected';
+  designatedTotal = 0;
+  Connlabel = 'Connected';
 
   // element for pie graph 2
-single2: any[];
+  single2: any[];
 
-colorScheme2 = {
+  colorScheme2 = {
     domain: ['#F67570']
   };
 
-Faultlabel = 'Faulty';
+  Faultlabel = 'Faulty';
 
   // element for pie graph 3
-single3: any[];
-colorScheme3 = {
+  single3: any[];
+  colorScheme3 = {
     domain: ['#FFD38B']
   };
 
-Opelabel = 'In Operation';
+  Opelabel = 'In Operation';
   // element for stacked graph
-multi: any[];
-views: any[] = [450, 210];
+  multi: any[];
+  views: any[] = [450, 210];
 
   // options
-showXAxis = true;
-showYAxis = true;
-gradient = false;
-showLegend = true;
-animations = true;
-colorScheme = {
+  showXAxis = true;
+  showYAxis = true;
+  gradient = false;
+  showLegend = true;
+  animations = true;
+  colorScheme = {
     domain: ['#6672FB', '#F8B849', '#E1E1E1'],
   };
 
-isAdmin = false;
-activeDeviceType;
-showMenu = false;
-showC = false;
-selectedDate = moment();
+  isAdmin = false;
+  activeDeviceType;
+  showMenu = false;
+  showC = false;
+  selectedDate = moment();
 
-showCalender() {
-  this.showC = !this.showC;
-}
+  showCalender() {
+    this.showC = !this.showC;
+  }
 
-afterDateSelected(date) {
-  this.selectedDate = date;
-}
+  afterDateSelected(date) {
+    this.selectedDate = date;
+  }
 
-ngOnInit(): void {
-   this.interCom.setSelectedModule('dashboard');
-    for(let i=2000; i<= this.activeYear.year;i++){
-      this.calYears.push({year: i});
+  ngOnInit(): void {
+    this.interCom.setSelectedModule('dashboard');
+    for (let i = 2000; i <= this.activeYear.year; i++) {
+      this.calYears.push({ year: i });
     }
-   this.calYears =  this.calYears.reverse();  
-   if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) { } {
-      this.loggedinName  = JSON.parse(this.localStorageService.getItem('userData'));
+    this.calYears = this.calYears.reverse();
+    if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) { } {
+      this.loggedinName = JSON.parse(this.localStorageService.getItem('userData'));
       console.log(this.loggedinName);
       if (this.loggedinName) {
         if (this.loggedinName.userRoles && this.loggedinName.userRoles.length > 0) {
@@ -335,37 +335,43 @@ ngOnInit(): void {
       }
 
     }
-   this.interCom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.HIDE);
-   this.totalDevice = '67,394';
-   this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
-      this.deviceTypeOptions = resp.content;      
-      this.activeDeviceType = this.deviceTypeOptions[this.deviceTypeOptions.findIndex(d => d['deviceType'] == 47)];
-      if(this.activeDeviceType === null || this.activeDeviceType === undefined){
+    this.interCom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.HIDE);
+    this.totalDevice = '67,394';
+    this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
+      this.deviceTypeOptions = resp.content;
+      let devicetype = this.localStorageService.getItem('dashboardDeviceType')
+      if(devicetype !== null){
+        devicetype = JSON.parse(devicetype)['deviceType'];
+        this.afterSelectingDeviceType(devicetype);
+        this.activeDeviceType = this.deviceTypeOptions[this.deviceTypeOptions.findIndex(d => d['deviceType'] == devicetype)];  
+      }
+      
+      if (this.activeDeviceType === null || this.activeDeviceType === undefined) {
         this.activeDeviceType = this.activeDeviceType = this.deviceTypeOptions[0];
       }
       this.interCom.setPersist('dashboardDeviceType', this.activeDeviceType);
       console.log('active device selected', this.activeDeviceType);
     });
     // data assigend to pie graph
-   Object.assign(this, { single1 });
-   Object.assign(this, { single2 });
-   Object.assign(this, { single3 });
+    Object.assign(this, { single1 });
+    Object.assign(this, { single2 });
+    Object.assign(this, { single3 });
     // data assigend to stacked graph
-   Object.assign(this, { multi });
+    Object.assign(this, { multi });
 
-   this.interCom.getISub('customerChangeEvent').subscribe((data) => {
-     console.log('Customer change event data', data);
-     // hard-coded as per Omkar's req
+    this.interCom.getISub('customerChangeEvent').subscribe((data) => {
+      console.log('Customer change event data', data);
+      // hard-coded as per Omkar's req
       let params;
       if (!data) {
         params = {
-          customerId: 1,
-          deviceTypeId: 55
+          customerId: data.customerId,
+          deviceTypeId: this.activeDeviceType?.deviceTypeId
         };
       } else {
         params = {
           customerId: data.customerId,
-          deviceTypeId: this.activeDeviceType.deviceTypeId
+          deviceTypeId: this.activeDeviceType?.deviceTypeId
         };
       }
 
@@ -397,7 +403,7 @@ ngOnInit(): void {
 
   }
 
-  afterSelectYear(event:any){
+  afterSelectYear(event: any) {
     this.campaignDataResourceService.getCampaignSummaryGraphUsingGET(event.year).subscribe(resp => {
       this.processCampaignGraphResponse(resp);
     });
@@ -408,24 +414,24 @@ ngOnInit(): void {
       const monthName = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       let resp = new Array<Object>();
       monthName.forEach((val, index) => {
-        let swObj = data['software'].find(o=> o.month === (index+1));
-        let configObj = data['config'].find(o=> o.month === (index+1));
-        let completedCntObj = data['completedCampaignCount'].find(o=> o.month === (index+1));
+        let swObj = data['software'].find(o => o.month === (index + 1));
+        let configObj = data['config'].find(o => o.month === (index + 1));
+        let completedCntObj = data['completedCampaignCount'].find(o => o.month === (index + 1));
         const obj =
         {
           name: val,
           series: [
             {
               name: 'Software',
-              value: swObj?swObj['count']:0,
+              value: swObj ? swObj['count'] : 0,
             },
             {
               name: 'Configuration',
-              value: configObj?configObj['count']:0,
+              value: configObj ? configObj['count'] : 0,
             },
             {
               name: 'Completed',
-              value: completedCntObj?completedCntObj['count']:0,
+              value: completedCntObj ? completedCntObj['count'] : 0,
             },
           ],
         }
@@ -465,64 +471,64 @@ ngOnInit(): void {
 
   onSelect(event) {
 
-    }
-    afterSelectingCustomerAccounts(customer) {
-      console.log('Customer selected from dropdown');
-      this.deviceType = this.interCom.getPersist('dashboardDeviceType');
-      this.selectedCustomer = customer;
-      this.interCom.setPersist('selectedCustomer', this.selectedCustomer);
-      console.log('selected customer, device type', this.selectedCustomer, this.deviceType);
-      const params = {
-        customerId: this.selectedCustomer.customerId,
-        deviceTypeId: this.deviceType.deviceTypeId
-      };
-      console.log('Parameter being passed in customer selection', params);
+  }
+  afterSelectingCustomerAccounts(customer) {
+    console.log('Customer selected from dropdown');
+    this.deviceType = this.interCom.getPersist('dashboardDeviceType');
+    this.selectedCustomer = customer;
+    this.interCom.setPersist('selectedCustomer', this.selectedCustomer);
+    console.log('selected customer, device type', this.selectedCustomer, this.deviceType);
+    const params = {
+      customerId: this.selectedCustomer.customerId,
+      deviceTypeId: this.deviceType.deviceTypeId
+    };
+    console.log('Parameter being passed in customer selection', params);
 
-      this.deviceController.getGraphSummaryForDevicesUsingPOST(params).subscribe(resp => {
-        console.log(resp);
-        this.single1[0].value = resp.connectedDevices;
-        this.single2[0].value = resp.faultyDevices;
-        this.single3[0].value = resp.operationalDevices;
-        this.designatedTotal = resp.deviceCount;
-        this.single1 = [...this.single1];
-        this.single2 = [...this.single2];
-        this.single3 = [...this.single3];
-        console.log('Connection status', this.single1);
-        console.log('Connection status', this.single2);
-        console.log('Connection status', this.single3);
-        console.log('designatedTotal ', this.designatedTotal);
+    this.deviceController.getGraphSummaryForDevicesUsingPOST(params).subscribe(resp => {
+      console.log(resp);
+      this.single1[0].value = resp.connectedDevices;
+      this.single2[0].value = resp.faultyDevices;
+      this.single3[0].value = resp.operationalDevices;
+      this.designatedTotal = resp.deviceCount;
+      this.single1 = [...this.single1];
+      this.single2 = [...this.single2];
+      this.single3 = [...this.single3];
+      console.log('Connection status', this.single1);
+      console.log('Connection status', this.single2);
+      console.log('Connection status', this.single3);
+      console.log('designatedTotal ', this.designatedTotal);
 
-      });
-    }
+    });
+  }
 
-    onClickConnectionStatus() {
-      this.selectedCustomer = this.interCom.getPersist('selectedCustomer');
-      this.deviceType = this.interCom.getPersist('dashboardDeviceType');
-      let customerId = this.selectedCustomer.customerId;
-      let deviceTypeId = this.deviceType.deviceTypeId;
-      let url = 'screens/device-mgmt/view-device-monitoring?custId='+customerId+'&deviceTypeId='+deviceTypeId+'&type=connection_state&deviceStatus=Connected';
-      this.router.navigateByUrl(url);
-      console.log('Connection status clicked', deviceTypeId, customerId);
-    }
+  onClickConnectionStatus() {
+    this.selectedCustomer = this.interCom.getPersist('selectedCustomer');
+    this.deviceType = this.interCom.getPersist('dashboardDeviceType');
+    let customerId = this.selectedCustomer.customerId;
+    let deviceTypeId = this.deviceType.deviceTypeId;
+    let url = 'screens/device-mgmt/view-device-monitoring?custId=' + customerId + '&deviceTypeId=' + deviceTypeId + '&type=connection_state&deviceStatus=Connected';
+    this.router.navigateByUrl(url);
+    console.log('Connection status clicked', deviceTypeId, customerId);
+  }
 
-    onClickFaultStatus() {
-      this.selectedCustomer = this.interCom.getPersist('selectedCustomer');
-      this.deviceType = this.interCom.getPersist('dashboardDeviceType');
-      let customerId = this.selectedCustomer.customerId;
-      let deviceTypeId = this.deviceType.deviceTypeId;
-      let url = 'screens/device-mgmt/view-device-monitoring?custId='+customerId+'&deviceTypeId='+deviceTypeId+'&type=fault_status&deviceStatus=None';
-      this.router.navigateByUrl(url);
-      console.log('Fault status clicked', deviceTypeId, customerId);
-    }
+  onClickFaultStatus() {
+    this.selectedCustomer = this.interCom.getPersist('selectedCustomer');
+    this.deviceType = this.interCom.getPersist('dashboardDeviceType');
+    let customerId = this.selectedCustomer.customerId;
+    let deviceTypeId = this.deviceType.deviceTypeId;
+    let url = 'screens/device-mgmt/view-device-monitoring?custId=' + customerId + '&deviceTypeId=' + deviceTypeId + '&type=fault_status&deviceStatus=None';
+    this.router.navigateByUrl(url);
+    console.log('Fault status clicked', deviceTypeId, customerId);
+  }
 
-    onClickOperationalStatus() {
-      this.selectedCustomer = this.interCom.getPersist('selectedCustomer');
-      this.deviceType = this.interCom.getPersist('dashboardDeviceType');
-      let customerId = this.selectedCustomer.customerId;
-      let deviceTypeId = this.deviceType.deviceTypeId;
-      let url = 'screens/device-mgmt/view-device-monitoring?custId='+customerId+'&deviceTypeId='+deviceTypeId+'&type=operational_status&deviceStatus=In+Operation';
-      this.router.navigateByUrl(url);
-      console.log('Operational status clicked', deviceTypeId, customerId);
-    }
+  onClickOperationalStatus() {
+    this.selectedCustomer = this.interCom.getPersist('selectedCustomer');
+    this.deviceType = this.interCom.getPersist('dashboardDeviceType');
+    let customerId = this.selectedCustomer.customerId;
+    let deviceTypeId = this.deviceType.deviceTypeId;
+    let url = 'screens/device-mgmt/view-device-monitoring?custId=' + customerId + '&deviceTypeId=' + deviceTypeId + '&type=operational_status&deviceStatus=In+Operation';
+    this.router.navigateByUrl(url);
+    console.log('Operational status clicked', deviceTypeId, customerId);
+  }
 
 }
