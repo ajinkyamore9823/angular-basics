@@ -760,7 +760,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
 
   afterSelectingConnection(event) {
     this.selectedConnectionStatus = event.status;
-    this.currentSelectedFilter = '';
+    this.currentSelectedFilter = 'connection';
     if (event.status === 'Disconnected') {
       this.filterCriteriaForDevices.selectedConnectionStatus = 'Offline';
     } else {
@@ -815,7 +815,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     }
   }
   afterFaultSelection(event) {
-    this.currentSelectedFilter = '';
+    this.currentSelectedFilter = 'fault';
     this.faultSelectionType = event.type;
     if (this.faultSelectionType === "Select Fault Code") {
       this.getActiveFaults();
@@ -825,7 +825,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     }
   }
   afterSelectingFaults(event) {
-    this.currentSelectedFilter = '';
+    this.currentSelectedFilter = 'fault';
     if (event) {
       this.filterCriteriaForDevices.selectedFaultsStatus = JSON.stringify(event.split(','));
     } else {
@@ -839,7 +839,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     event.status = event.status.replace("Not In Operation", "Not in operation");
     this.filterCriteriaForDevices.selectedOperationalStatus = event.status;
     this.selectedOperationalStatus = event.status;
-    this.currentSelectedFilter = '';
+    this.currentSelectedFilter = 'operation';
     this.searchDevices();
   }
 
@@ -1235,7 +1235,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
 
   getActiveFaults() {
     this.deviceController.getActiveFaultsUsingGET().subscribe((x: any) => {
-      this.faultsList = x.content;
+      //this.faultsList = x.content;
       // setTimeout(()=>{
       //   this.faultsList = [
       //     {
@@ -1529,6 +1529,118 @@ export class NewDeviceGroupScreenComponent implements OnInit {
           this.stations = response.station;
           this.subStation = response.subStation;
           this.gateArray = response.gateArray;
+          this.faultsList = [...response.activeFaultCodes];
+          if (response.positionName) {
+            this.stationDevicePositions = response.positionName.map(item => {
+              if (item) {
+                return { key: item }
+              }
+            });
+          }
+          if (response.vehicleId) {
+            this.busIds = response.vehicleId.map(item => {
+              if (item) {
+                return { busId: item }
+              }
+            });
+          }
+          if (response.devicePositions) {
+
+            this.devicePositions = response.devicePositions.map(item => {
+              if (item) {
+                return { key: item }
+              }
+            });
+          }
+          if (response.arrayPosition) {
+            this.arrayPositions = response.arrayPosition.map(item => {
+              if (item) {
+                return { key: item }
+              }
+            });
+          }
+          break;
+        case 'fault': this.agencies = response.agencies;
+          this.operators = response.operators;
+          this.facilities = response.facilities;
+          this.stations = response.station;
+          this.subStation = response.subStation;
+          this.gateArray = response.gateArray;
+          this.faultsList = [...response.activeFaultCodes];
+          if (response.positionName) {
+            this.stationDevicePositions = response.positionName.map(item => {
+              if (item) {
+                return { key: item }
+              }
+            });
+          }
+          if (response.vehicleId) {
+            this.busIds = response.vehicleId.map(item => {
+              if (item) {
+                return { busId: item }
+              }
+            });
+          }
+          if (response.devicePositions) {
+
+            this.devicePositions = response.devicePositions.map(item => {
+              if (item) {
+                return { key: item }
+              }
+            });
+          }
+          if (response.arrayPosition) {
+            this.arrayPositions = response.arrayPosition.map(item => {
+              if (item) {
+                return { key: item }
+              }
+            });
+          }
+          break;
+        case 'operation': this.agencies = response.agencies;
+          this.operators = response.operators;
+          this.facilities = response.facilities;
+          this.stations = response.station;
+          this.subStation = response.subStation;
+          this.gateArray = response.gateArray;
+          this.faultsList = [...response.activeFaultCodes];
+          if (response.positionName) {
+            this.stationDevicePositions = response.positionName.map(item => {
+              if (item) {
+                return { key: item }
+              }
+            });
+          }
+          if (response.vehicleId) {
+            this.busIds = response.vehicleId.map(item => {
+              if (item) {
+                return { busId: item }
+              }
+            });
+          }
+          if (response.devicePositions) {
+
+            this.devicePositions = response.devicePositions.map(item => {
+              if (item) {
+                return { key: item }
+              }
+            });
+          }
+          if (response.arrayPosition) {
+            this.arrayPositions = response.arrayPosition.map(item => {
+              if (item) {
+                return { key: item }
+              }
+            });
+          }
+          break;
+        case 'connection': this.agencies = response.agencies;
+          this.operators = response.operators;
+          this.facilities = response.facilities;
+          this.stations = response.station;
+          this.subStation = response.subStation;
+          this.gateArray = response.gateArray;
+          this.faultsList = [...response.activeFaultCodes];
           if (response.positionName) {
             this.stationDevicePositions = response.positionName.map(item => {
               if (item) {
@@ -1563,7 +1675,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
           this.facilities = response.facilities;
           this.stations = response.station;
           this.subStation = response.subStation;
-
+          this.faultsList = [...response.activeFaultCodes];
           this.gateArray = response.gateArray;
           if (response.positionName) {
             this.stationDevicePositions = response.positionName.map(item => {
@@ -1598,7 +1710,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
           this.facilities = response.facilities;
           this.stations = response.station;
           this.subStation = response.subStation;
-
+          this.faultsList = [...response.activeFaultCodes];
           this.gateArray = response.gateArray;
           if (response.positionName) {
             this.stationDevicePositions = response.positionName.map(item => {
@@ -1630,7 +1742,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
           }
           break;
         case 'facility':
-
+          this.faultsList = [...response.activeFaultCodes];
           if (response.vehicleId) {
             this.busIds = response.vehicleId.map(item => {
               if (item) {
@@ -1648,7 +1760,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
           }
           break;
         case 'busId': if (response.devicePositions) {
-
+          this.faultsList = [...response.activeFaultCodes];
           this.devicePositions = response.devicePositions.map(item => {
             if (item) {
               return { key: item }
@@ -1658,6 +1770,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
         case 'station':
           this.subStation = response.subStation;
           this.gateArray = response.gateArray;
+          this.faultsList = [...response.activeFaultCodes];
           if (response.positionName) {
             this.stationDevicePositions = response.positionName.map(item => {
               if (item) {
@@ -1674,6 +1787,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
           }
           break;
         case 'subStation': this.gateArray = response.gateArray;
+          this.faultsList = [...response.activeFaultCodes];
           if (response.positionName) {
             this.stationDevicePositions = response.positionName.map(item => {
               if (item) {
@@ -1692,6 +1806,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
         // case 'stationDevicePosition': this.gateArray = response.gateArray;
         //   break;
         case 'gateArray':
+          this.faultsList = [...response.activeFaultCodes];
           if (response.arrayPosition) {
             this.arrayPositions = response.arrayPosition.map(item => {
               if (item) {
@@ -1744,7 +1859,10 @@ export class NewDeviceGroupScreenComponent implements OnInit {
         this.arrayPositions = []
         this.filterCriteriaForDevices.selectedArrayPosition = ""
       }
-
+      if (response.activeFaultCodes && response.activeFaultCodes.length === 0) {
+        this.faultsList = []
+        this.filterCriteriaForDevices.selectedFaultsStatus = ""
+      }
     });
   }
   getBusIds(filter) {
@@ -1873,7 +1991,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
         "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomer.customerId}},${queryArr}]}`
       }
       console.log("query array", filter);
-      if (['deviceType', 'agency', 'operator', 'facility', 'station', 'subStation', 'stationDevicePosition', 'gateArray', 'arrayPosition'].includes(this.currentSelectedFilter)) {
+      if (['deviceType','operation','fault', 'connection','agency', 'operator', 'facility', 'station', 'subStation', 'stationDevicePosition', 'gateArray', 'arrayPosition'].includes(this.currentSelectedFilter)) {
         this.getHierarchyData(filter);
         // this.getBusIds(filter);
       }
