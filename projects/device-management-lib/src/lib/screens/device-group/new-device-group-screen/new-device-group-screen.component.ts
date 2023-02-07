@@ -1991,7 +1991,7 @@ export class NewDeviceGroupScreenComponent implements OnInit {
         "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomer.customerId}},${queryArr}]}`
       }
       console.log("query array", filter);
-      if (['deviceType','operation','fault', 'connection','agency', 'operator', 'facility', 'station', 'subStation', 'stationDevicePosition', 'gateArray', 'arrayPosition'].includes(this.currentSelectedFilter)) {
+      if (['deviceType', 'operation', 'fault', 'connection', 'agency', 'operator', 'facility', 'station', 'subStation', 'stationDevicePosition', 'gateArray', 'arrayPosition'].includes(this.currentSelectedFilter)) {
         this.getHierarchyData(filter);
         // this.getBusIds(filter);
       }
@@ -2222,6 +2222,16 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     } else {
       this.sortOptions = [...this.sortOptionsForBusValidator]
     }
+    this.filterCriteriaForDevices.selectedConnectionStatus = "";
+    this.filterCriteriaForDevices.selectedFaultsStatus = "";
+    this.filterCriteriaForDevices.selectedOperationalStatus = "";
+    this.selectedConnectionStatus = undefined;
+    this.selectedFaultsStatus = undefined;
+    this.selectedOperationalStatus = undefined;
+    this.faultSelectionType = undefined;
+    this.elConnectionState.resetLabel();
+    this.elOperationalState.resetLabel();
+    this.elFaultSelection.resetLabel();
     this.searchDevices();
 
   }

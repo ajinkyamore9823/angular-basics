@@ -20,13 +20,13 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
 
   isDisabled: boolean = true;
   createDBtn = ''
-    contentOptions = {
+  contentOptions = {
     createBtn: this.createDBtn,
     cancleBtn: 'Cancel',
     tab: ['New Campaign'],
     onCreateClicked: this.createCampaign.bind(this),
     onCancleClicked: this.goBack.bind(this),
-   isDisabled : this.isDisabled
+    isDisabled: this.isDisabled
   };
 
   @ViewChild('cfDeviceType') elDeviceType: any;
@@ -94,7 +94,7 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
   };
   rows = [];
   theme: any;
-  selectedDevicesView:any;
+  selectedDevicesView: any;
   createCampaignData = {
     contentType: 'CONFIG',
     packageName: '',
@@ -108,41 +108,41 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
   PAGES = 1;
   PER_PAGE = 18;
   CURR_PAGE = 1;
-packageSelectedCheck : boolean = false;
-conectionStatuses = [
-  {
-    status: 'Any Status'
-  },
-  {
-    status: 'Connected'
-  },
-  {
-    status: 'Disconnected'
-  }
-];
-operationalStatuses = [
-  {
-    status: 'Any Status'
-  },
-  {
-    status: 'In Operation'
-  },
-  {
-    status: 'Not In Operation'
-  }
-]
-faults = [
-  {
-    type: 'None'
-  },
-  {
-    type: 'Degraded'
-  },
-  {
-    type: 'Out of Service'
-  }
-]
-faultsList: [];
+  packageSelectedCheck: boolean = false;
+  conectionStatuses = [
+    {
+      status: 'Any Status'
+    },
+    {
+      status: 'Connected'
+    },
+    {
+      status: 'Disconnected'
+    }
+  ];
+  operationalStatuses = [
+    {
+      status: 'Any Status'
+    },
+    {
+      status: 'In Operation'
+    },
+    {
+      status: 'Not In Operation'
+    }
+  ]
+  faults = [
+    {
+      type: 'None'
+    },
+    {
+      type: 'Degraded'
+    },
+    {
+      type: 'Out of Service'
+    }
+  ]
+  faultsList: [];
   faultSelectionArr = [
     {
       type: 'Any Fault'
@@ -154,7 +154,7 @@ faultsList: [];
       type: 'Select Fault Code'
     },
     {
-    type: 'No Faults'
+      type: 'No Faults'
     },
     {
       type: 'Unfiltered'
@@ -350,17 +350,17 @@ faultsList: [];
   @ViewChild('menu') menu;
   @Input() public showMenu = false;
 
- @ViewChild('child') child: any;
-  @ViewChild('forCampBtnValue') forCampBtnValue : any;
+  @ViewChild('child') child: any;
+  @ViewChild('forCampBtnValue') forCampBtnValue: any;
   selectedBusIds = [];
   agencies = []
-  selectedAgency :any;
-  selectedOperator :any
+  selectedAgency: any;
+  selectedOperator: any
   operators = []
   busIds = []
-  selectedBusId:any;
+  selectedBusId: any;
   facilities = []
-  selectedFacility :any;
+  selectedFacility: any;
   busPositions = [];
   devicePositions = [];
   isHierarchyDisabled = true;
@@ -416,31 +416,31 @@ faultsList: [];
       name: 'Gate Array Name',
       value: 'arrayName'
     }
-    ];
-    cols = [];
-    selectedTableColumn: any = "2 : Values Selected";
-    currentDeviceType: any;
-    stations = [];
-    selectedStation: any;
-    subStation = [];
-    selectedSubStation: any;
-    stationDevicePositions = [];
-    selectedStationDevicePosition: any;
-    gateArray = [];
-    selectedGateArray:any;
-    arrayPositions = [];
-    selectedArrayPosition: any;
+  ];
+  cols = [];
+  selectedTableColumn: any = "2 : Values Selected";
+  currentDeviceType: any;
+  stations = [];
+  selectedStation: any;
+  subStation = [];
+  selectedSubStation: any;
+  stationDevicePositions = [];
+  selectedStationDevicePosition: any;
+  gateArray = [];
+  selectedGateArray: any;
+  arrayPositions = [];
+  selectedArrayPosition: any;
 
-  constructor(private intercom : IntercomService,private router : Router,private dialog: MatDialog
-,private deviceGroupControllerService : DeviceGroupControllerService,private packageVersionResourceService : PackageVersionResourceService,private deviceTypeControllerService : DeviceTypeControllerService,private deviceController: DeviceControllerService) {
-  this.cols = [ 'operationalStatus',  'activeFaults']
- }
-ngAfterViewInit(): void {
-  if(localStorage.getItem('selectedPackageVersionId') !== undefined){
-    this.createCampaignData['packageData'] = JSON.parse(localStorage.getItem('selectedPackageVersionId'))['data'];
-    this.packageDataCount = 1;
+  constructor(private intercom: IntercomService, private router: Router, private dialog: MatDialog
+    , private deviceGroupControllerService: DeviceGroupControllerService, private packageVersionResourceService: PackageVersionResourceService, private deviceTypeControllerService: DeviceTypeControllerService, private deviceController: DeviceControllerService) {
+    this.cols = ['operationalStatus', 'activeFaults']
   }
-}
+  ngAfterViewInit(): void {
+    if (localStorage.getItem('selectedPackageVersionId') !== undefined) {
+      this.createCampaignData['packageData'] = JSON.parse(localStorage.getItem('selectedPackageVersionId'))['data'];
+      this.packageDataCount = 1;
+    }
+  }
 
   ngOnInit(): void {
     this.intercom.setSelectedModule('campaign-mgmt')
@@ -458,7 +458,7 @@ ngAfterViewInit(): void {
   }
 
 
-  changeView(view:string){
+  changeView(view: string) {
     this.showView = view;
   }
 
@@ -515,28 +515,28 @@ ngAfterViewInit(): void {
 
 
   createCampaign() {
-    if(this.activeTab === 'Packages'){
-    // this.packageSelectedEvent(this.packageDataCount);    
-    // this.activeTab = 'Devices';
-    if(this.packageDataCount === null || this.packageDataCount === 0){
-      this.intercom.showToaster('Pacakge Error', `Please select a package to continue`, TOASTER_TYPES.ERROR);
-      return;
+    if (this.activeTab === 'Packages') {
+      // this.packageSelectedEvent(this.packageDataCount);    
+      // this.activeTab = 'Devices';
+      if (this.packageDataCount === null || this.packageDataCount === 0) {
+        this.intercom.showToaster('Pacakge Error', `Please select a package to continue`, TOASTER_TYPES.ERROR);
+        return;
+      }
+      this.contentOptions.createBtn = 'Create Campaign';
+      this.child.selectTab(1);
+      this.forCampBtnValue.changeSftCampBtn();
+      this.checkPageValidation()
     }
-    this.contentOptions.createBtn = 'Create Campaign';
-    this.child.selectTab(1); 
-    this.forCampBtnValue.changeSftCampBtn();
-    this.checkPageValidation()
+    else {
+      const dialogRef = this.dialog.open(CreateCampaignPopupComponent, {
+        data: {
+          ...this.createCampaignData,
+        }
+      });
+      dialogRef.afterClosed().subscribe(d => {
+      });
     }
-    else{
-    const dialogRef = this.dialog.open(CreateCampaignPopupComponent, {
-    data: {
-    ...this.createCampaignData,
-    }
-    });
-    dialogRef.afterClosed().subscribe(d => {
-    });
-    }
-    }
+  }
 
   goBack() {
     this.router.navigateByUrl('/screens/campaign-management/list');
@@ -547,9 +547,9 @@ ngAfterViewInit(): void {
     if (tab === 'Devices') {
       //this.packageDataCount = 0;
       //this.createCampaignData.devices = []
-      setTimeout(()=>{
+      setTimeout(() => {
         this.checkPageValidation();
-      },500);
+      }, 500);
       this.PAGES = this.devices.length;
       this.CURR_PAGE = 1;
     } else {
@@ -586,31 +586,31 @@ ngAfterViewInit(): void {
       this.createCampaignData.devices = []
     }
     this.devicesFound = this.devices.length;
-  this.checkPageValidation();
-  this.resetFilter()
-  console.log('device selected',event.device,this.createCampaignData.deviceGroupId);
+    this.checkPageValidation();
+    this.resetFilter()
+    console.log('device selected', event.device, this.createCampaignData.deviceGroupId);
 
-}
-afterSelectingConnection(event) {
-  this.selectedConnectionStatus = event.status;
-  this.currentSelectedFilter = '';
-  if (event.status === 'Disconnected') {
-    this.filterCriteria.selectedConnectionStatus = 'Offline';
-  } else {
-    this.filterCriteria.selectedConnectionStatus = event.status;
   }
-  this.searchDevices();
-}
-afterFaultSelection(event) {
-  this.currentSelectedFilter = '';
-  this.faultSelectionType = event.type;
-  if (this.faultSelectionType === "Select Fault Code") {
-    this.getActiveFaults();
-  } else {
-    this.filterCriteria.selectedFaultsStatus = event.type;
-    this.searchDevices()
+  afterSelectingConnection(event) {
+    this.selectedConnectionStatus = event.status;
+    this.currentSelectedFilter = '';
+    if (event.status === 'Disconnected') {
+      this.filterCriteria.selectedConnectionStatus = 'Offline';
+    } else {
+      this.filterCriteria.selectedConnectionStatus = event.status;
+    }
+    this.searchDevices();
   }
-}
+  afterFaultSelection(event) {
+    this.currentSelectedFilter = '';
+    this.faultSelectionType = event.type;
+    if (this.faultSelectionType === "Select Fault Code") {
+      this.getActiveFaults();
+    } else {
+      this.filterCriteria.selectedFaultsStatus = event.type;
+      this.searchDevices()
+    }
+  }
   afterSelectingFaults(event) {
     this.currentSelectedFilter = '';
     if (event) {
@@ -620,61 +620,71 @@ afterFaultSelection(event) {
     }
     this.searchDevices();
   }
-afterSelectingOperationalStatus(event) {
-  this.currentSelectedFilter = '';
-  event.status = event.status.replace("Not In Operation", "Not in operation");
-  this.filterCriteria.selectedOperationalStatus = event.status;
-  this.selectedOperationalStatus = event.status;
-  this.searchDevices();
-}
-afterSelectingDeviceType(event) {
-  this.currentSelectedFilter = 'deviceType';
-  this.currentDeviceType = event;
-  this.selectedDeviceType = event.deviceType;
-  this.filterCriteria.location = {};
-  this.createCampaignData.targetType = event.deviceType;
-  this.createCampaignData.targetTypeId = event.deviceTypeId;
-  this.filterCriteria.deviceTypeId = '' + event.deviceTypeId;
-  this.filterCriteria.selectedAgencies = "";
-  this.selectedAgency = undefined;
-  this.agencies = [];
-  this.filterCriteria.selectedOperators = "";
-  this.selectedOperator = undefined;
-  this.operators = [];
-  this.filterCriteria.selectedStations = "";
-  this.stations = [];
-  this.selectedStation = undefined;
-  this.filterCriteria.selectedSubStations = "";
-  this.subStation = [];
-  this.selectedSubStation = undefined;
-  this.filterCriteria.selectedStationDevicePosition = "";
-  this.stationDevicePositions = [];
-  this.selectedStationDevicePosition = undefined;
-  this.filterCriteria.selectedGateArray = "";
-  this.gateArray = [];
-  this.selectedGateArray = undefined;
-  this.filterCriteria.selectedFacilities = "";
-  this.selectedFacility = undefined;
-  this.facilities = [];
-  this.filterCriteria.selectedBusIds = "";
-  this.selectedBusId = undefined;
-  this.busIds = [];
-  this.filterCriteria.selectedDevicePositions = "";
-  this.devicePositions = [];
-  if(this.selectedDeviceType == "27"){
-    this.sortOptions = [...this.sortOptionsForGATE]
-  }else if(this.selectedDeviceType == "30"){
-    this.sortOptions = [...this.sortOptionsForTVM]
-  }else{
-    this.sortOptions = [...this.sortOptionsForBusValidator]
+  afterSelectingOperationalStatus(event) {
+    this.currentSelectedFilter = '';
+    event.status = event.status.replace("Not In Operation", "Not in operation");
+    this.filterCriteria.selectedOperationalStatus = event.status;
+    this.selectedOperationalStatus = event.status;
+    this.searchDevices();
   }
-  this.searchDevices();
-  this.checkPageValidation();
+  afterSelectingDeviceType(event) {
+    this.currentSelectedFilter = 'deviceType';
+    this.currentDeviceType = event;
+    this.selectedDeviceType = event.deviceType;
+    this.filterCriteria.location = {};
+    this.createCampaignData.targetType = event.deviceType;
+    this.createCampaignData.targetTypeId = event.deviceTypeId;
+    this.filterCriteria.deviceTypeId = '' + event.deviceTypeId;
+    this.filterCriteria.selectedAgencies = "";
+    this.selectedAgency = undefined;
+    this.agencies = [];
+    this.filterCriteria.selectedOperators = "";
+    this.selectedOperator = undefined;
+    this.operators = [];
+    this.filterCriteria.selectedStations = "";
+    this.stations = [];
+    this.selectedStation = undefined;
+    this.filterCriteria.selectedSubStations = "";
+    this.subStation = [];
+    this.selectedSubStation = undefined;
+    this.filterCriteria.selectedStationDevicePosition = "";
+    this.stationDevicePositions = [];
+    this.selectedStationDevicePosition = undefined;
+    this.filterCriteria.selectedGateArray = "";
+    this.gateArray = [];
+    this.selectedGateArray = undefined;
+    this.filterCriteria.selectedFacilities = "";
+    this.selectedFacility = undefined;
+    this.facilities = [];
+    this.filterCriteria.selectedBusIds = "";
+    this.selectedBusId = undefined;
+    this.busIds = [];
+    this.filterCriteria.selectedDevicePositions = "";
+    this.devicePositions = [];
+    if (this.selectedDeviceType == "27") {
+      this.sortOptions = [...this.sortOptionsForGATE]
+    } else if (this.selectedDeviceType == "30") {
+      this.sortOptions = [...this.sortOptionsForTVM]
+    } else {
+      this.sortOptions = [...this.sortOptionsForBusValidator]
+    }
+    this.filterCriteria.selectedConnectionStatus = "";
+    this.filterCriteria.selectedFaultsStatus = "";
+    this.filterCriteria.selectedOperationalStatus = "";
+    this.selectedConnectionStatus = undefined;
+    this.selectedFaultsStatus = undefined;
+    this.selectedOperationalStatus = undefined;
+    this.faultSelectionType = undefined;
+    this.elConnectionState.resetLabel();
+    this.elOperationalState.resetLabel();
+    this.elFaultSelection.resetLabel();
+    this.searchDevices();
+    this.checkPageValidation();
 
-}
-afterColSelect(event) {
-  this.cols = [...event.split(',')];
-}
+  }
+  afterColSelect(event) {
+    this.cols = [...event.split(',')];
+  }
   updateSearchModel($event: string) {
     const text = $event.toLowerCase();
     if (text) {
@@ -684,14 +694,14 @@ afterColSelect(event) {
         }
       });
       this.devices = PaginationComponent.processPages(filterData, 0, this.PER_PAGE)
-      this.PAGES  = this.devices.length;
+      this.PAGES = this.devices.length;
       this.CURR_PAGE = 1;
       this.elPagination.resetPage();
       this.devicesFound = filterData.length;
       console.log('filtered devices on search text', this.devices, this.filteredDevices);
     } else {
-      this.devices = PaginationComponent.processPages( this.devicesForFilter, 0, this.PER_PAGE)
-      this.PAGES  = this.devices.length;
+      this.devices = PaginationComponent.processPages(this.devicesForFilter, 0, this.PER_PAGE)
+      this.PAGES = this.devices.length;
       this.CURR_PAGE = 1;
       this.elPagination.resetPage();
       this.devicesFound = this.devicesForFilter.length;
@@ -701,13 +711,13 @@ afterColSelect(event) {
   updateSelectedSearchModel($event: string) {
     const text = $event.toLowerCase();
     if (text) {
-       this.selectedDevicesView  = this.selectedDevicesForFilter.filter((x: any) => {
+      this.selectedDevicesView = this.selectedDevicesForFilter.filter((x: any) => {
         if (x.serialNo.toLowerCase().includes(text)) {
           return x;
         }
       });
     } else {
-       this.selectedDevicesView  = this.createCampaignData.devices;
+      this.selectedDevicesView = this.createCampaignData.devices;
     }
   }
 
@@ -744,15 +754,15 @@ afterColSelect(event) {
       this.sortType.push('position:asc');
     } else if (event.key === 'Sort by Station Name') {
       this.sortType.push('station_name:asc');
-    }else if (event.key === 'Sort by Substation Name') {
+    } else if (event.key === 'Sort by Substation Name') {
       this.sortType.push('sub_station_name:asc');
     } else if (event.key === 'Sort by Station Device Position') {
       this.sortType.push('position_name:asc');
     } else if (event.key === 'Sort by Gate Array') {
       this.sortType.push('array_name:asc');
     }
-    if(this.sortType.length > 0 && previousSortKey[0] === this.sortType[0]){
-      this.sortType[0] = this.sortType[0].replace(":asc",":desc");
+    if (this.sortType.length > 0 && previousSortKey[0] === this.sortType[0]) {
+      this.sortType[0] = this.sortType[0].replace(":asc", ":desc");
     }
     if (type !== 'deviceGroup') {
       this.searchDevices(isSortViewClicked);
@@ -763,11 +773,11 @@ afterColSelect(event) {
   }
   afterSortTypeSelected(event) {
     if (event.key === 'Sort by Descending') {
-       this.selectedDevicesView  =  this.selectedDevicesView .sort((a, b) => (a[event.value] < b[event.value]) ? 1 : -1);
-    } else if(['operationalStatus', 'faultStatus', 'title'].includes(event.value)){
-       this.selectedDevicesView  =  this.selectedDevicesView .sort((a, b) => (a[event.value] > b[event.value]) ? 1 : -1);
+      this.selectedDevicesView = this.selectedDevicesView.sort((a, b) => (a[event.value] < b[event.value]) ? 1 : -1);
+    } else if (['operationalStatus', 'faultStatus', 'title'].includes(event.value)) {
+      this.selectedDevicesView = this.selectedDevicesView.sort((a, b) => (a[event.value] > b[event.value]) ? 1 : -1);
     } else {
-      this.selectedDevicesView  =  this.selectedDevicesView .sort((a, b) => (a.hierarchy[event.value] > b.hierarchy[event.value]) ? 1 : -1);
+      this.selectedDevicesView = this.selectedDevicesView.sort((a, b) => (a.hierarchy[event.value] > b.hierarchy[event.value]) ? 1 : -1);
     }
   }
   selectedViewOptions(event, option) {
@@ -821,7 +831,7 @@ afterColSelect(event) {
   getDeviceTypes() {
     this.deviceTypeControllerService.getDeviceTypesUsingGET(1, 100).subscribe((x: any) => {
       this.deviceTypes = x.content;
-            console.log('deviceTypes',this.deviceTypes);
+      console.log('deviceTypes', this.deviceTypes);
 
     })
   }
@@ -831,7 +841,7 @@ afterColSelect(event) {
       this.faultsList = x.content;
     })
   }
-  
+
   getDeviceGroups() {
     // this.deviceGroupControllerService.getDeviceGroupsUsingGET(1,1000).subscribe((x:any)=>{
     let selectedCustomer = this.intercom.getPersist('selectedCustomer');
@@ -858,12 +868,12 @@ afterColSelect(event) {
 
   }
   objectExists(key, value, arr) {
-    return arr.some(function(el) {
+    return arr.some(function (el) {
       return el[key] === value;
-    }); 
+    });
   }
 
-  
+
   afterSelectingAgency(event) {
     this.currentSelectedFilter = 'agency';
     if (event) {
@@ -891,7 +901,7 @@ afterColSelect(event) {
     }
     this.searchDevices();
   }
-  afterSelectingStation(event){
+  afterSelectingStation(event) {
     this.currentSelectedFilter = 'station';
     if (event) {
       this.filterCriteria.selectedStations = JSON.stringify(event.split(','));
@@ -900,7 +910,7 @@ afterColSelect(event) {
     }
     this.searchDevices();
   }
-  afterSelectingSubStation(event){
+  afterSelectingSubStation(event) {
     this.currentSelectedFilter = 'subStation';
     if (event) {
       this.filterCriteria.selectedSubStations = JSON.stringify(event.split(','));
@@ -909,7 +919,7 @@ afterColSelect(event) {
     }
     this.searchDevices();
   }
-  afterSelectingStDevicePositions(event){
+  afterSelectingStDevicePositions(event) {
     this.currentSelectedFilter = 'stationDevicePosition';
     if (event) {
       this.filterCriteria.selectedStationDevicePosition = JSON.stringify(event.split(','));
@@ -918,7 +928,7 @@ afterColSelect(event) {
     }
     this.searchDevices();
   }
-  afterSelectingGateArray(event){
+  afterSelectingGateArray(event) {
     this.currentSelectedFilter = 'gateArray';
     if (event) {
       this.filterCriteria.selectedGateArray = JSON.stringify(event.split(','));
@@ -927,7 +937,7 @@ afterColSelect(event) {
     }
     this.searchDevices();
   }
-  afterSelectingArrayPosition(event){
+  afterSelectingArrayPosition(event) {
 
     this.currentSelectedFilter = 'arrayPosition';
     if (event) {
@@ -1169,7 +1179,7 @@ afterColSelect(event) {
             });
           }
           break;
-          case 'gateArray': 
+        case 'gateArray':
           if (response.arrayPosition) {
             this.arrayPositions = response.arrayPosition.map(item => {
               if (item) {
@@ -1254,7 +1264,7 @@ afterColSelect(event) {
         }
       });
       devicePos = devicePos.filter((item, i, ar) => ar.indexOf(item) === i);
-      
+
       let arr = devicePos.map(item => {
         return { key: item }
       });
@@ -1268,8 +1278,8 @@ afterColSelect(event) {
     }
   }
 
-  searchDevices(isSortViewClicked?:boolean) {
-    this.mapEnabled  = false;
+  searchDevices(isSortViewClicked?: boolean) {
+    this.mapEnabled = false;
     var filter: any
     let selectedFaultsStatus = `{\"reason_code\":{\"$in\":${this.filterCriteria.selectedFaultsStatus}}}`;
     let selectedOperationalStatus = `{\"operational_status\":\"${this.filterCriteria.selectedOperationalStatus}\"}`;
@@ -1289,13 +1299,13 @@ afterColSelect(event) {
     this.createCampaignData.devices = [];
     for (const property in this.filterCriteria) {
       if (typeof (this.filterCriteria[property]) !== 'object' && this.filterCriteria[property] !== '') {
-        if (property === 'selectedFaultsStatus' && this.faultSelectionType  == "Select Fault Code") {
+        if (property === 'selectedFaultsStatus' && this.faultSelectionType == "Select Fault Code") {
           queryArr.push(selectedFaultsStatus)
         }
-        if (property === 'selectedFaultsStatus'&& this.faultSelectionType  == "No Faults" ) {
+        if (property === 'selectedFaultsStatus' && this.faultSelectionType == "No Faults") {
           queryArr.push(`{\"fault_status\":\"None\"}`)
         }
-        if (property === 'selectedFaultsStatus'&& this.faultSelectionType  == "Any Fault" ) {
+        if (property === 'selectedFaultsStatus' && this.faultSelectionType == "Any Fault") {
           queryArr.push(`{\"fault_status\":{\"$in\":[\"Out of Service\",\"degraded\"]}}`)
         }
         if (property === 'selectedOperationalStatus' && this.selectedOperationalStatus !== 'Any Status') {
@@ -1384,7 +1394,7 @@ afterColSelect(event) {
         this.CURR_PAGE = 1;
         //this.createCampaignData.devices = this.devices;
         console.log('search devices', this.devices);
-        this.mapEnabled  = true;
+        this.mapEnabled = true;
         if (this.mapEnabled) {
           //this.mapEnabled = false;
           setTimeout(() => {
@@ -1402,7 +1412,7 @@ afterColSelect(event) {
 
   }
 
-  ss(x:any){
+  ss(x: any) {
     this.createCampaignData.devices = [...x];
     this.selectedDevicesView = this.createCampaignData.devices;
     this.selectedDevicesForFilter = this.createCampaignData.devices;
@@ -1411,16 +1421,16 @@ afterColSelect(event) {
     this.checkPageValidation();
   }
 
-  updatePaginatedSelection(){
-    for(let i of this.devices){
-      for(let j of i){
-          if(this.createCampaignData.devices.map( ({deviceId}) => deviceId).indexOf(j.deviceId)>=0){
-              j.isChecked = true
-          }else{
-              j.isChecked = false
-          }
+  updatePaginatedSelection() {
+    for (let i of this.devices) {
+      for (let j of i) {
+        if (this.createCampaignData.devices.map(({ deviceId }) => deviceId).indexOf(j.deviceId) >= 0) {
+          j.isChecked = true
+        } else {
+          j.isChecked = false
+        }
       }
-      }
+    }
   }
 
   onSelectDevice(device) {
@@ -1437,17 +1447,17 @@ afterColSelect(event) {
     }
     this.selectedDevicesForFilter = this.createCampaignData.devices;
     //this.filteredSelectedDevices = this.createCampaignData.devices;
-  this.checkPageValidation();
+    this.checkPageValidation();
   }
 
   onSelectDeviceView(device) {
     console.log("device", device)
-    console.log(" this.selectedDevicesView .filter((x:any)=>{if(x.deviceId === device.deviceId){ return x}})",  this.selectedDevicesView .filter((x: any) => { if (x.deviceId === device.deviceId) { return x } }).length)
+    console.log(" this.selectedDevicesView .filter((x:any)=>{if(x.deviceId === device.deviceId){ return x}})", this.selectedDevicesView.filter((x: any) => { if (x.deviceId === device.deviceId) { return x } }).length)
 
-    if ( this.selectedDevicesView .length &&  this.selectedDevicesView .some(e => e.deviceId === device.deviceId)) {
-       this.selectedDevicesView  =  this.selectedDevicesView .filter(e => e.deviceId !== device.deviceId);
+    if (this.selectedDevicesView.length && this.selectedDevicesView.some(e => e.deviceId === device.deviceId)) {
+      this.selectedDevicesView = this.selectedDevicesView.filter(e => e.deviceId !== device.deviceId);
       // this.isDisabled = false;
-    }    
+    }
     this.onSelectDevice(device)
     //this.selectedDevicesView = this.filteredSelectedDevices;
     //this.checkPageValidation();
@@ -1456,8 +1466,8 @@ afterColSelect(event) {
   getDeviceByGroupId(deviceId) {
     this.deviceGroupControllerService.getDeviceGroupSummaryUsingGET(deviceId, 0, 2000, this.sortType).subscribe((x: any) => {
       console.log('devices by groupId', x);
-      let devices = x.content.map( device => {
-        device.activeFaults = (device.activeFaults != undefined && device.activeFaults != null)?device.activeFaults: []
+      let devices = x.content.map(device => {
+        device.activeFaults = (device.activeFaults != undefined && device.activeFaults != null) ? device.activeFaults : []
         return device;
       })
       this.devices = devices;
@@ -1466,20 +1476,20 @@ afterColSelect(event) {
       if (this.devices.length) {
         this.createCampaignData.targetType = this.devices[0].deviceType;
         this.createCampaignData.targetTypeId = this.devices[0].deviceTypeId;
-      }  
-        this.createCampaignData.devices = [...this.devices];
-        this.checkPageValidation();
-        this.devices  = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
-        this.PAGES = this.devices.length;
-        if(this.mapEnabled){
-          this.mapEnabled = false;
+      }
+      this.createCampaignData.devices = [...this.devices];
+      this.checkPageValidation();
+      this.devices = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
+      this.PAGES = this.devices.length;
+      if (this.mapEnabled) {
+        this.mapEnabled = false;
+        setTimeout(() => {
+          this.mapEnabled = true;
           setTimeout(() => {
-            this.mapEnabled = true;
-            setTimeout(()=>{
-              this.loadMap();
-            },100)        
-          }, 50);
-          }
+            this.loadMap();
+          }, 100)
+        }, 50);
+      }
     })
   }
 
@@ -1639,7 +1649,7 @@ afterColSelect(event) {
     this.contentOptions.isDisabled = this.isDisabled;
   }
 
-    removeMapLayers() {
+  removeMapLayers() {
     if (this.map.layers.getLayerById('icon-marker')) {
       this.map.layers.remove('icon-marker');
     }
@@ -1869,8 +1879,8 @@ afterColSelect(event) {
       selectedGateArray: "",
       selectedArrayPosition: ""
     }
-    this.devices = [];  
-    this.devicesForFilter = []; 
+    this.devices = [];
+    this.devicesForFilter = [];
     this.selectedDevicesView = [];
     this.createCampaignData.devices = [];
     this.selectedDeviceType = undefined;
@@ -1934,19 +1944,22 @@ afterColSelect(event) {
     // this.selectedConnectionStatus = data.value;
     this.changeRadioButton(data.value, type);
   }
-  checkTabAfterValue(createDBtn){   
+  checkTabAfterValue(createDBtn) {
     this.contentOptions.createBtn = createDBtn.createBtn
     this.contentOptions.isDisabled = createDBtn.isDisabled
-      console.log('tabsss',this.contentOptions);
+    if(this.showView === 'map'){
+      this.onMapClicked();
+    }
+    console.log('tabsss', this.contentOptions);
   }
 
-  showBusFilters(){
-    if(!this.currentDeviceType || this.currentDeviceType.deviceTypeName === 'Bus Validator_v2'){
+  showBusFilters() {
+    if (!this.currentDeviceType || this.currentDeviceType.deviceTypeName === 'Bus Validator_v2') {
       return true;
     }
   }
-  showTvmGateFilters(){
-    if(this.currentDeviceType && (this.currentDeviceType.deviceTypeName === 'Reversible Gate Barrier'  || this.currentDeviceType.deviceTypeName === 'Ticket Vending Machine')){
+  showTvmGateFilters() {
+    if (this.currentDeviceType && (this.currentDeviceType.deviceTypeName === 'Reversible Gate Barrier' || this.currentDeviceType.deviceTypeName === 'Ticket Vending Machine')) {
       return true;
     }
   }

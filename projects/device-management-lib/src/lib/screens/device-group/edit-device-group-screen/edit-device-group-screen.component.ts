@@ -746,6 +746,9 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   checkTabAfterValue(createDBtn) {
     this.contentOptions.createBtn = createDBtn.createBtn
     this.contentOptions.isDisabled = createDBtn.isDisabled
+    if(this.showView === 'map'){
+      this.onMapClicked();
+    }
   }
 
   onMapClicked() {
