@@ -487,8 +487,8 @@ justify-content: flex-end;
   padding: 10px 12px;
   align-items: center;
   // width: 470px;
-  width: 415px !important;
-  height: 50px;
+  width: 394px !important;
+  height: 39px;
 
   .search-icon {
     height: 16px;
@@ -504,4 +504,17 @@ justify-content: flex-end;
     width: 100%;
   }
 
+}
+::ng-deep .sortby .menu-container{
+  width: 120px !important;
+  background-color: #1F2327 !important;
+  min-width: 120px !important;
+  height: 32px;
+  white-space: nowrap !important;
+ 
+}
+::ng-deep #test1 .menu-option-wrapper {
+  width: auto !important;
+  position: absolute !important;
+  right: 1px;
 }
