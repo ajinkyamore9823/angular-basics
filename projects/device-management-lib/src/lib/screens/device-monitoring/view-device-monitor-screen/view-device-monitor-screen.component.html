@@ -89,7 +89,7 @@
                   <div *ngFor="let one of selectedDevicesView" style="height: fit-content; " class="col-4 mt-2 mb-2">
                     <device-card [one]="one"  [dataViewOptions]="dataview" [allowSelection]="false" [isDrawerOpen]="true"></device-card>
                   </div>
-                  <span *ngIf="deviceCount == 0">No data available.</span>
+                  <span *ngIf="deviceCount == 0" style="font-family: 'Helvetica Neue';">No data available.</span>
                 </div>
               </div>
             </mat-nav-list>
@@ -261,7 +261,7 @@
               <ng-container *ngIf="activeDeviceConfSlide == 'Software Manifest'">
                 <app-nested-collapsible-table [dataSource]="softwareManifestDataSource.data"
                   (rowClicked)="softwareRowClicked($event)" [forSoftware]='false'>
-                  <div style="background: rgba(0,169,255,0.06); padding: 1em; border-radius: 8px;">
+                  <div style="background: rgba(0,169,255,0.06); padding: 1em; border-radius: 8px;font-family: 'Helvetica Neue';">
                     Lorem, ipsum dolor sit amet consectetur adipisicing elit. Rerum similique doloremque ex suscipit
                     deleniti mollitia ut itaque. Ipsam quos ipsa non dolorem commodi accusantium adipisci quia nam
                     provident exercitationem ipsum eos dignissimos repudiandae, ad molestias culpa harum. Nihil aliquam

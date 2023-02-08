@@ -84,6 +84,7 @@ LI {
 .dropdownLabel {
   white-space: nowrap;
   overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 ::ng-deep .cdk-overlay-pane {

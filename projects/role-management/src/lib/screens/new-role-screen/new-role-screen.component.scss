@@ -40,6 +40,8 @@ input:disabled,
   border: 1px solid #7B7B7B;
   border-radius: 8px 8px 8px 8px;
   height:45px;
+  font-size: 16px;
+  font-family: 'Helvetica Neue';
 
   &:focus {
     background-color: transparent;
@@ -128,7 +130,7 @@ input:disabled,
 }
 
 ::ng-deep #rolemgmtTab .tab{
-  width: 264px !important;
+  width: 281px !important;
 }  
 ::ng-deep #rolemgmtTab .tabs-container{
   height: 50px !important;

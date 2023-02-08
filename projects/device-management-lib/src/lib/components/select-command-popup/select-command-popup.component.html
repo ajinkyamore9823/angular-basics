@@ -7,20 +7,20 @@
   </div>
 
   <div class="container px-5 mb-4 py-2" style="margin: 1em">
-    <h2 class="mb-3">Send command to Selected Device</h2>
+    <h2 class="mb-3" style="font-family: 'Helvetica Neue Bold';">Send command to Selected Device</h2>
     <div class="mb-3">
-      <div style="font-size: 12px;">Select Command:</div>
+      <div style="font-size: 12px;font-family: 'Helvetica Neue';">Select Command:</div>
       <app-dropdown style="display: block; width: 100%;" [options]="commandOptions" [key]="'commandName'"
         (afterSelected)="afterSelectingDeviceType($event)"></app-dropdown>
     </div>
   </div>
 
   <div class="container px-5 mb-4 py-2" style="margin: 1em" *ngIf="commandParams?.length > 0">
-    <h2 class="mb-3">Command Parameters</h2>
+    <h2 class="mb-3" style="font-family: 'Helvetica Neue';">Command Parameters</h2>
     <div class="mb-3" *ngFor="let param of commandParams;">
-      <div class="w-100">
+      <div class="w-100" style="font-family: 'Helvetica Neue';">
         {{param.paramName}}:
-        <input placeholder="Enter Default Value" [(ngModel)]="param.defaultValue" class="form-control" type="text" autocomplete="off">
+        <input step="font-family: 'Helvetica Neue';" placeholder="Enter Default Value" [(ngModel)]="param.defaultValue" class="form-control" type="text" autocomplete="off">
       </div>
     </div>
   </div>

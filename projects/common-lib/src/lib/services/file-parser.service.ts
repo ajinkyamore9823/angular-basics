@@ -89,7 +89,7 @@ export class FileParserService {
             }
             if(xmlFound === false){
               this.intercom.showToaster('Invalid File', 'Please select valid zip file with OpSoftwareManifest or OpConfigurationManifest XML file', TOASTER_TYPES.ERROR);            
-              observer.next(null);
+              observer.error('error parsing file');
             }
           });
         });

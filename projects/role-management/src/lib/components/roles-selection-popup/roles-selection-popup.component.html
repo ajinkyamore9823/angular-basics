@@ -2,7 +2,7 @@
   <div class="roles-select-header">
     <div>
       <img src="assets/img/role-icon.svg" alt="">
-      <label style="margin-left: 8px;font-weight: bolder;">ROLES</label>
+      <label style="margin-left: 8px;font-family: 'Helvetica Neue Bold';font-size: 16px;font-weight: 700;">ROLES</label>
     </div>
     <div style="display: flex;">
       <div class="x-icon-wrapper" (click)="onClose()">
@@ -16,7 +16,7 @@
   </div>
   <div style="color: white;" class="roles-select-body">
     <mat-radio-group [(ngModel)]="radioOptions" aria-label="Select an option">
-      <mat-radio-button *ngFor="let r of roles" style="padding: 1em 0.5em;" [value]="r">{{r.name}}</mat-radio-button>
+      <mat-radio-button *ngFor="let r of roles" style="padding: 1em 0.5em;font-family: 'Helvetica Neue';font-size: 16px;font-weight: 400;" [value]="r">{{r.name}}</mat-radio-button>
     </mat-radio-group>
   </div>
 </div>

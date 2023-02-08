@@ -21,7 +21,7 @@
               <mat-nav-list>
                 <div id="test1">
                   <div class="devices-count">
-                    <h2>Device Count</h2>
+                    <h2 style="font-family: 'Helvetica Neue';">Device Count</h2>
                     <span class="toolbar-filler" style="flex: 1 1 auto;"></span>
                     <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
                       [hidden]="!snav.opened" style="float: right; top: 0;">
@@ -65,7 +65,7 @@
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 1em !important;">
                     <div
-                      style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0; cursor: pointer;"
+                      style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0; cursor: pointer;"
                       (click)="onExternalLinkClicked(element)" title="{{element[displayedColumns[0]]}}"> {{
                       element[displayedColumns[0]] }}</div>
                   </mat-cell>
@@ -79,7 +79,7 @@
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 2em !important;">
-                    <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0;"
+                    <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0;"
                       title="{{element[displayedColumns[1]]}}"> {{ element[displayedColumns[1]] }}</div>
                   </mat-cell>
                 </ng-container>
@@ -92,7 +92,7 @@
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 2em !important;">
-                    <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0;"
+                    <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0;"
                       title="{{element[displayedColumns[2]]}}"> {{ element[displayedColumns[2]] }}</div>
                   </mat-cell>
                 </ng-container>
@@ -107,7 +107,7 @@
                   <mat-cell *matCellDef="let element" style="padding-left: 1em !important;">
                     <div style="width: 55%;">
                       <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">
-                        <span style="padding-right: 12px;padding-left: 1em !important;"
+                        <span style="padding-right: 12px;padding-left: 1em !important;font-family: 'Helvetica Neue';"
                           title="{{element[displayedColumns[3]] | date : 'MMM d, y, h:mm:ss a'}}">{{element[displayedColumns[3]]
                           | date : 'MMM d, y, h:mm:ss a' }}</span>
                       </div>
@@ -118,7 +118,7 @@
                         (click)="showCalender(element)" src="assets/img/calender.svg" alt="Calender" />
                       <calender [show]="this.show == element.Id" (afterCancleClicked)="closeCalc($event)" [isCompValid] = "isCompValid"
                         description="Are you sure, do you want to change the package effective date?"
-                        style="display: block; position: absolute;bottom: 0px;z-index: 5;top: 55px;" (afterDateSelected)="afterDateSelected($event)">
+                        style="display: block; position: absolute;bottom: 0px;z-index: 5;top: 55px;font-family: 'Helvetica Neue';" (afterDateSelected)="afterDateSelected($event)">
                       </calender>
                     </span>
                   </mat-cell>
@@ -132,7 +132,7 @@
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 3em !important;">
-                    <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 0 0 0;"
+                    <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 0 0 0;"
                       title="{{element[displayedColumns[4]]}}">
                       {{ element[displayedColumns[4]] }}
                     </div>
@@ -171,7 +171,7 @@
           </mat-sidenav-container>
 
 
-          <h3 *ngIf="!dataSource[0]" class="p-1 px-5" style="align-content: center;">No records
+          <h3 *ngIf="!dataSource[0]" class="p-1 px-5" style="align-content: center;font-family: 'Helvetica Neue';font-size: 16px;">No records
             found
           </h3>
 
@@ -188,7 +188,4 @@
       </div>
     </div>
   </div>
-  <div class="p-5 m-5"></div>
-  <div class="p-2 m-2"></div>
-
 </base-layout>

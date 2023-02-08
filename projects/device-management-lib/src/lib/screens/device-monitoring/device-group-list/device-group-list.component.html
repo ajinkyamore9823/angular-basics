@@ -10,7 +10,7 @@
           style="color: #FFFFFF; font-family: 'Helvetica Neue '; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
           GROUP NAME </mat-header-cell>
         <mat-cell *matCellDef="let element"
-          style="color: #DADDE0; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0px; line-height: 19px; padding-left: 1.75em">
+          style="color: #DADDE0; font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0px; line-height: 19px; padding-left: 1.75em">
           {{element.groupName}} </mat-cell>
       </ng-container>
   
@@ -20,7 +20,7 @@
           style="color: #FFFFFF; font-family: 'Helvetica Neue '; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
           GROUP ID </mat-header-cell>
         <mat-cell *matCellDef="let element"
-          style="color: #DADDE0; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
+          style="color: #DADDE0; font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
           {{element.deviceGroupId}} </mat-cell>
       </ng-container>
   
@@ -30,7 +30,7 @@
           style="color: #FFFFFF; font-family: 'Helvetica Neue '; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
           TIMESTAMP </mat-header-cell>
         <mat-cell *matCellDef="let element"
-          style="color: #DADDE0; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
+          style="color: #DADDE0; font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
           {{element.updatedOn | date : 'MMM d, y, h:mm:ss a'}} </mat-cell>
       </ng-container>
   
@@ -38,6 +38,6 @@
         style="background: #004373; border-radius: 8px; margin: 1em; border-bottom: none; font-size: 18px; min-height: 36px;"></mat-header-row>
       <mat-row *matRowDef="let row; columns: displayedColumns;" style="padding: 0 1em;"></mat-row>
     </mat-table>
-    <h3 *ngIf="dataSource.data.length === 0" class="p-1 px-5" style="align-content: center;">No records found</h3>
+    <h3 *ngIf="dataSource.data.length === 0" class="p-1 px-5" style="align-content: center;font-family: 'Helvetica Neue';">No records found</h3>
   </div>
   

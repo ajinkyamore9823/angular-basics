@@ -166,7 +166,7 @@ h5{
   
     width: 111px;
     height: 16px;  
-    font-family: 'Roboto';
+    font-family: 'Helvetica Neue';
     font-style: normal;
     font-weight: 400;
     font-size: 14px;
@@ -185,7 +185,7 @@ h5{
     width: 148px;
     height: 19px;
 
-    font-family: 'Roboto';
+    font-family: 'Helvetica Neue';
     font-style: normal;
     font-weight: 500;
     font-size: 16px;
@@ -216,7 +216,7 @@ h5{
 
 .content-heading {
   color: #BBBDC0;
-  font-family: "Roboto";
+  font-family: 'Helvetica Neue';
   font-size: 14px;
   letter-spacing: 0;
   line-height: 16px;
@@ -232,7 +232,7 @@ h5{
 
 .other-heading {
   color: #BBBDC0;
-  font-family: 'Roboto';
+  font-family: 'Helvetica Neue';
   font-size: 14px;
   letter-spacing: 0;
   line-height: 16px;
@@ -240,7 +240,7 @@ h5{
 
 .other-heading-data {
   color: #FFFFFF;
-  font-family: 'Roboto';
+  font-family: 'Helvetica Neue';
   font-size: 16px;
   font-weight: 500;
   letter-spacing: 0;
@@ -249,7 +249,7 @@ h5{
 
 .list-heading {
   color: #BBBDC0;
-  font-family: 'Roboto';
+  font-family: 'Helvetica Neue';
   font-size: 14px;
   letter-spacing: 0;
   line-height: 16px;
@@ -257,7 +257,7 @@ h5{
 
 .listing-head-data {
   color: #FFFFFF;
-  font-family: 'Roboto Bold';
+  font-family: 'Helvetica Neue Bold';
   font-size: 16px;
   letter-spacing: 0;
   line-height: 19px;
@@ -265,7 +265,7 @@ h5{
 
 .listing-timestamp {
   color: #BBBDC0;
-  font-family: 'Roboto';
+  font-family: 'Helvetica Neue';
   font-size: 12px;
   letter-spacing: 0;
   line-height: 14px;
@@ -273,7 +273,7 @@ h5{
 
 .view-history-icon {
   color: #BBBDC0;
-  font-family: Roboto;
+  font-family: 'Helvetica Neue';
   font-size: 9px;
   letter-spacing: 0;
   line-height: 10px;
@@ -407,7 +407,7 @@ button>span {
 }
 
 ::ng-deep #testTabStyle .tab{
-  width: 281 !important;
+  width: 281px !important;
 }  
 
 @media screen and (min-width: 1920px)
@@ -502,6 +502,8 @@ justify-content: flex-end;
     border: none;
     color: var(--text);
     width: 100%;
+    font-family: 'Helvetica Neue';
+    font-family: 16px;
   }
 
 }
