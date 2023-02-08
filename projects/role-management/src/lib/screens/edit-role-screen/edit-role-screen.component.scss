@@ -31,6 +31,7 @@
   border: 1px solid #7B7B7B;
   border-left: none;
   border-radius: 0 8px 8px 0;
+  height: 45px;
 }
 
 ::ng-deep .form-control,
@@ -40,7 +41,7 @@ input:disabled,
   color: #FFF;
   border: 1px solid #7B7B7B;
   border-radius: 8px 8px 8px 8px;
-
+  height: 45px;
   &:focus {
     background-color: transparent;
     color: #FFF;

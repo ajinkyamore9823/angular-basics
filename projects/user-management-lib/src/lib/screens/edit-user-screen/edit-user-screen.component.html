@@ -121,7 +121,7 @@
             <img src="assets/img/setting-icon.svg" alt="user-icon" style="margin-top: 1em;">
             <div class="p-2"></div>
             <div class="w-100">
-              <label for="phone">Account Status</label>
+              <label for="phone">Account Status:</label>
               <div style="font-weight: bolder;font-size: 14px;">{{userModel?.active ? "Active" : "Inactive"}}</div>
 
 
@@ -134,7 +134,7 @@
             <img src="assets/img/date-of-creation-icon.svg" alt="user-icon" style="margin-top: 1em;">
             <div class="p-2"></div>
             <div class="w-100">
-              <label for="phone">Date of Creation</label>
+              <label for="phone">Date of Creation:</label>
               <div style="font-weight: bolder;font-size: 14px;">{{userModel?.createdOn | date : 'MMM d, y, h:mm:ss a' ||
                 "NA"}}
               </div>
