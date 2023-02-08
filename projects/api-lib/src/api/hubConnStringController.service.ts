@@ -28,7 +28,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class HubConnStringControllerService {
 
-    protected basePath = 'https://52.172.229.43:8080/services/device-management';
+    protected basePath = 'https://dms-staging-api-bwg3ddccgqakavas.z01.azurefd.net/services/device-management';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -40,7 +40,7 @@ export class HubConnStringControllerService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://dms-test-api.z01.azurefd.net/services/device-management';
+        this.basePath = 'https://dms-staging-api-bwg3ddccgqakavas.z01.azurefd.net/services/device-management';
     }
 
     /**

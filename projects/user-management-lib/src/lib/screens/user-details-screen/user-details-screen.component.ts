@@ -108,7 +108,7 @@ export class UserDetailsScreenComponent implements OnInit {
         this.selectedUser = userDetails;
         this.intercom.setPersist('selectedUser', userDetails);
         console.log('selectedUser from -->',this.selectedUser);
-        this.router.navigateByUrl(`/screens/user-mgmt/user-details`);
+        //this.router.navigateByUrl(`/screens/user-mgmt/user-details`);
       });
     } else {
       this.intercom.setPersist('selectedUser', user);
