@@ -54,13 +54,13 @@
     justify-content: flex-start;
     align-items: center;">
       View List for &nbsp;
-      <app-dropdown style="display: block; width: 55%;" [options]="refDataTyoe" [key]="'key'"
+      <app-dropdown id="refDataTyoe" style="display: block;" [options]="refDataTyoe" [key]="'key'"
         (afterSelected)="afterSelectingRefDataType($event)" [value]="selectedRefDataType">
       </app-dropdown>
     </div>
     <div class="col-md-6" style="display: flex;direction: rtl; align-items: center;">
-      <button class="button" style="width: 210.75px !important; font-family: 'Helvetica Neue'; font-size: 16px;" (click)="onHumbergClick()">UPLOAD NEW FILE + </button>
-      <button class="button" style="width: 210.75px !important;  font-family: 'Helvetica Neue'; font-size: 16px;"(click)="snav.toggle();onViewExistingFiles()">VIEW PREVIOUS FILES</button>
+      <button class="button" style="font-family: 'Helvetica Neue'; font-size: 16px; margin-right: 0px;" (click)="onHumbergClick()">UPLOAD NEW FILE + </button>
+      <button class="button" style="font-family: 'Helvetica Neue'; font-size: 16px;"(click)="snav.toggle();onViewExistingFiles()">VIEW PREVIOUS FILES</button>
     </div>
     <!-- <div class="col-md-3"> -->
     <app-dropdown style="display: none;flex: 2;width: 100%;" [options]="sortOptions2" [key]="'key'"

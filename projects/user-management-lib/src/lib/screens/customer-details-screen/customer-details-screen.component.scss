@@ -641,11 +641,12 @@ justify-content: flex-end;
 .button{
     background: 0 0;
     color: #ffff;
-    width: 210.75px!important;
-    height: 50px;
+    width: 201px !important;
+    height: 40px;
     margin-right: 16px;
     border: 1px solid #fff;
     border-radius: 4px;
+    line-height: 40px;
 }
 
 .text-ellipses{
@@ -740,3 +741,8 @@ justify-content: flex-end;
   padding-top: 22px;
 }
 
+::ng-deep #refDataTyoe .mainDropdwnDiv .menu-container{
+  height: 40px !important;
+  width: 283px !important;
+  border-radius: 4px !important;
+}
