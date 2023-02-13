@@ -1738,7 +1738,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
     //   return;
     // }
     this.selectCols = [...this.selectColsForFile]
-    this.cardKeys1 = ["filename", "uploadedBy", "uploadedOn", 'downnload']
+    this.cardKeys1 = ["filename", "uploadedBy", "uploadedOn", 'download']
     this.totalFiles = 0;
     this.referenceDataFilesControllerService.getAllFileDetailsUsingGET(this.selectionCustomer.customerId, this.snakeToHypen(localStorage.getItem('upload title'))).subscribe(data => {
       this.fileData = data?.content

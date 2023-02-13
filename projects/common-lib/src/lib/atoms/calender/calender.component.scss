@@ -2,23 +2,26 @@
   border: 1px solid #FFA400;
   border-radius: 8px;
   background-color: #1C2E39;
-  width: 400px;
+  width: 350px;
   box-shadow: 0 35px 40px 0 rgba(255, 164, 0, 0.07);
 
   .calendar-inner-wrapper {
-    padding: 2em;
+    padding: 1em;
+    height: 300px;
+    width: 350px;
   }
 
   .calendar-bottom-wrapper {
-    padding: 2em;
+    padding: 1em;
     border-top: 1px solid #FFF;
+    height: 125px;
   }
 
 }
 ::ng-deep .ngx-timepicker-control{
   color: var(--white);
   width: 68px !important;
-  height: 44px !important;
+  height: 35px !important;
 }
 ::ng-deep .ngx-timepicker-control__arrows{
   right: 6px !important;  
@@ -35,7 +38,7 @@
 }
 .setMrgn{
   margin-left: 27%;
-  margin-bottom: 6%;
+  margin-bottom: 3%;
 }
 .calender-row {
   display: flex;

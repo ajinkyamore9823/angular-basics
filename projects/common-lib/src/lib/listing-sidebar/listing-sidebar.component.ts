@@ -4,6 +4,8 @@ import { TOASTER_TYPES } from '../kpit-component/models/all.enum';
 import { PaginationComponent } from '../pagination/pagination.component';
 import { IntercomService } from '../services/intercom.service';
 import * as Atlas from 'azure-maps-control';
+import { Router } from '@angular/router';
+import { ShowHideDirective } from '@angular/flex-layout';
 @Component({
   selector: 'listing-sidebar',
   templateUrl: './listing-sidebar.component.html',
@@ -78,8 +80,8 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   selectedGateArray: any;
   arrayPositions = [];
   selectedArrayPosition: any;
-
-  constructor(private deviceTypeControllerService: DeviceTypeControllerService, private intercom: IntercomService, private deviceController: DeviceControllerService, private deviceGroupControllerService: DeviceGroupControllerService) { }
+  isdisabled:boolean=true
+  constructor(private deviceTypeControllerService: DeviceTypeControllerService, private intercom: IntercomService, private deviceController: DeviceControllerService, private deviceGroupControllerService: DeviceGroupControllerService, private router:Router) { }
 
   sideListOptions = {
     sortKeys: ['groupName', 'deviceCount'],
@@ -499,12 +501,17 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
 
   onFilterClicked() {
     this.showFilter = !this.showFilter;
+    if(this.showMap==true){
+      this.showMap = !this.showMap;
+      this.mapClicked.emit(this.showMap);
+    }
     if (this.intercom.getPersist('selectedDevice')) {
       this.selectSidebarItem(this.intercom.getPersist('selectedDevice'))
     } else if (this.paginatedContent && this.paginatedContent[0] !== undefined && this.paginatedContent[0][0] !== undefined && Object.keys(this.paginatedContent[0][0]).length > 0) {
       this.selectSidebarItem(this.paginatedContent[0][0]);
     }
     this.filterClicked.emit(this.showFilter);
+    this.showMap = false;
   }
 
   afterSelectingDevice(event) {
