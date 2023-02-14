@@ -14,7 +14,9 @@
   <div class="py-3" style="padding: right 50px;overflow-x: hidden;" *ngIf="listOptions['list'].length > 0">
   <div class="upper-container" style="width:100% ; background: rgba(41, 61, 74, 0.457425);" *ngIf="!showMap && !showFilter">
     <div class="frame" style="border-right: 1px solid #636465; ">
-      <img class="" src="assets\img\icon\image 7.svg" alt="">
+      <img *ngIf="selectedDeviceDetails?.deviceType == '47'" class="" src="assets\img\icon\image 7.svg" alt="">
+      <img *ngIf="selectedDeviceDetails?.deviceType == '27'" class="" src="assets\img\icon\gate-icon.png" alt="">
+      <img *ngIf="selectedDeviceDetails?.deviceType == '30'" class="" src="assets\img\icon\tvm-icon.png" alt="">
     </div>
     <div class="field-container">
       <div class="content-1 col-md-12" style="border-bottom: 1px solid #636465; width: -webkit-fill-available;">
