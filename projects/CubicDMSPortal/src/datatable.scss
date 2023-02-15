@@ -432,3 +432,10 @@ datatable-scroller {
       text-transform: uppercase;
       font-size: 12px;
     }
+    .ngx-datatable.bootstrap .datatable-header{
+        max-height: 36px;
+        // width: 892px !important;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }

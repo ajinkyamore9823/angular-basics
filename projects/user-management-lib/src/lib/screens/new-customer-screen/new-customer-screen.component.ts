@@ -109,8 +109,8 @@ export class NewCustomerScreenComponent implements OnInit {
       this.router.navigate(['screens/user-mgmt/customer-details']);
     }
     , (err) => {
-            let title = err?.error?.status;
-let desc = `Customer creation failed due to "${err?.error?.message}"`;
+            let title = 'Customer Creation Failed';
+let desc = `Customer creation failed due to "${err?.error?.detail}"`;
 if(err.status === 403){
   title = "Access Denied"
   desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"

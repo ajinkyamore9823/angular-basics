@@ -15,26 +15,26 @@
     white-space: nowrap;
     text-overflow: ellipsis;color: #f7a700;" >
       <img *ngIf="type !== 'ERROR' && type !== 'SUCCESS'" src="assets/img/upload-cloud.svg" />
-      <span [ngClass]="type === 'ERROR' ? 'error-title' : type === 'SUCCESS' ? 'success-title' : 'regular-title'"
+      <span style="font-family: 'Helvetica Neue';" [ngClass]="type === 'ERROR' ? 'error-title' : type === 'SUCCESS' ? 'success-title' : 'regular-title'"
       title="{{ title }}">{{
         title
         }}</span>
     </div>
     <div *ngIf="showLoading">
-      <small style="color: #2695DF; font-size: 9px;">{{ progressTitle }}</small>
+      <small style="color: #2695DF; font-size: 9px;font-family: 'Helvetica Neue';">{{ progressTitle }}</small>
       <div id="disabledBackgroundContainer">
         <progress id="progressBar" max="100" value="60" style="width: 100%;"></progress>
       </div>
     </div>
     <div *ngIf="showCompleted">
-      <small style="color: #2695DF; font-size: 9px;">{{ progressTitle }}</small>
+      <small style="color: #2695DF; font-size: 9px;font-family: 'Helvetica Neue';">{{ progressTitle }}</small>
       <div id="disabledBackgroundContainer">
         <progress id="progressBar" max="100" value="100" style="width: 100%;"></progress>
       </div>
     </div>
 
     <div *ngIf="showLExecuteCommand">
-      <small style="color: #2695DF; font-size: 9px;">{{ progressTitle }}</small>
+      <small style="color: #2695DF; font-size: 9px;font-family: 'Helvetica Neue';">{{ progressTitle }}</small>
       <div>
         <form class="login-form">
           <mat-form-field>

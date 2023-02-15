@@ -367,6 +367,8 @@
   justify-self: stretch;
   align-self: center;
   grid-area: search-input;
+  font-family: 'Helvetica Neue';
+  font-size: 16px;
 }
 
 .filter-icon {
@@ -458,7 +460,7 @@
       border-radius: 8px;
       align-items: center;
       margin-bottom: 0.8em;
-      font-family: 'Roboto';
+      font-family: 'Helvetica Neue';
 
       div {
         flex: 1;
@@ -490,6 +492,8 @@
     border: none;
     color: var(--text);
     width: 100%;
+    font-family: 'Helvetica Neue';
+    font-size: 16px;
   }
 
 }
@@ -522,8 +526,8 @@
   border-radius: 8px;
   align-items: center;
   margin-bottom: 0.8em;
-  font-size: 14px !important;
-  font-family: 'Roboto Bold' !important;
+  font-size: 16px !important;
+  font-family: 'Helvetica Neue' !important;
 
   div {
     flex: 1;
@@ -568,7 +572,7 @@
 .upper-status-values {
   width: 111px;
   color: #FFFFFF;
-  font-family: 'Roboto Bold';
+  font-family: 'Helvetica Neue Bold';
   font-size: 19px;
   font-weight: bold;
   letter-spacing: 0;
@@ -923,7 +927,7 @@
 
 .label-F16{
   color: #FFFFFF;
-  font-family: 'Roboto Bold';
+  font-family: 'Helvetica Neue Bold';
   font-size: 16px;
   font-weight: bold;
   letter-spacing: 0;
@@ -972,7 +976,7 @@
   background-color: transparent !important;
   color: white;
   font-size: 14px;
-  font-family: 'Roboto';
+  font-family: 'Helvetica Neue';
 }
 ::ng-deep .mat-menu-content {
   background-color: #202e38 !important;
@@ -1027,7 +1031,7 @@
 //   color: #c2c4c7;
 // }
 .forText{
-  font-family: Work Sans;
+  font-family: 'Helvetica Neue';
   font-size: 16px;
   font-weight: 400;
   line-height: 19px;
@@ -1050,7 +1054,7 @@
 }
 
 .upper-card-labels{
-  font-family: 'Roboto';
+  font-family: 'Helvetica Neue';
   font-style: normal;
   font-weight: 400;
   font-size: 14px;
@@ -1062,7 +1066,7 @@
   }
   
   .upper-card-text{
-  font-family: 'Roboto';
+    font-family: 'Helvetica Neue Medium';
   font-style: normal;
   font-weight: 500;
   font-size: 16px;
@@ -1075,13 +1079,13 @@
   padding-top: 0px !important;
   }
   .upper-card-text2{
-  font-family: 'Roboto';
+    font-family: 'Helvetica Neue Medium';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 500;
   font-size: 16px;
   line-height: 19px;
   /* identical to box height */
-  color: #FFFFFF;
+   color: #DADDE0;
   padding-left: 25px;
   }
   
@@ -1099,6 +1103,7 @@
     padding-top:12px;
     display:inline-block;
     vertical-align:middle;
+    font-family: 'Helvetica Neue';
   }
 
 .connected-card{

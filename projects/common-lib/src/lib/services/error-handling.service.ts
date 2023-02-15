@@ -101,7 +101,7 @@ export class ErrorHandlingService {
     } else if (formControl.hasError('doesMatchPassword')) {
       returnValue.getErrorMsg = 'Password mismatch';
     } else if (formControl.hasError('email') || formControl.hasError('invalidEmail')) {
-      returnValue.getErrorMsg = 'invalid email';
+      returnValue.getErrorMsg = 'Invalid email';
     } else if (formControl.hasError('Username') || formControl.hasError('Username')) {
       returnValue.getErrorMsg = 'Username requirements not matching';
     } else if (formControl.hasError('pattern')) {

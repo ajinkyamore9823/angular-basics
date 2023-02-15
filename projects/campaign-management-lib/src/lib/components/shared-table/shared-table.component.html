@@ -11,11 +11,11 @@
         <form class="needs-validation" [formGroup]="newConfigTblPkgForm">
           <div class="form-group form-flat">
             <div class="w-100">
-              <label for="first_name">Configuration Tables Package name</label>
+              <label for="first_name">Configuration Tables Package name:</label>
               <input formControlName="swName" placeholder="Enter Package Name" name="swName"
                 [(ngModel)]="formData.title" id="first_name" class="form-control" type="hidden" autocomplete="off">
               <div
-                style=" color: #FFFFFF; font-size: 16px; font-weight: bold; letter-spacing: 0; padding-top: 16px; line-height: 19px">
+                style=" color: #FFFFFF; font-size: 16px;font-family: 'Helvetica Neue'; font-weight: bold; letter-spacing: 0; padding-top: 16px; line-height: 19px">
                 {{dataSource.data[0]['CONFIGURATION PACKAGE MANIFEST FILE'] || "NA"}}
               </div>
             </div>
@@ -38,7 +38,7 @@
             <div class="w-100">
               <label for="last_name">Package Version #</label>
               <div
-                style=" color: #FFFFFF; font-size: 16px; font-weight: bold; padding-top: 16px; letter-spacing: 0; line-height: 19px">
+                style=" color: #FFFFFF; font-size: 16px;font-family: 'Helvetica Neue'; font-weight: bold; padding-top: 16px; letter-spacing: 0; line-height: 19px">
                 {{versionNumber || "NA"}}
               </div>
             </div>
@@ -46,7 +46,7 @@
 
           <div class="form-group form-flat">
             <div class="w-100">
-              <label for="last_name" style="padding-bottom: 9px;">Target Device Types</label>
+              <label for="last_name" style="padding-bottom: 9px;">Target Device Types:</label>
               <app-dropdown [key]="'deviceType'" style="width: 240px;" [value]="deviceType" [label]="deviceTypeId"
                 [options]="deviceTypeOptions" (afterSelected)="afterSelectingDeviceType($event)" (change)="checkPageValidation({createBtn: 'Upload'})"></app-dropdown>
             </div>
@@ -55,14 +55,14 @@
           <div class="form-group form-flat mt-4" style="flex: 1;margin: 0 auto;">
             <div class="w-100">
               <label for="first_name" style="padding-bottom: 9px;">
-                Effective Date
+                Effective Date:
               </label>
               <div class="input-group mb-2" (click)="showCalender()" style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;
                      border: 1px solid #6D6E70; padding: 0.5em 1em;border-radius: 8px;">
                 <div>
-                  <span *ngIf="selectedDate" style="color: #FFF;font-size: 16px;line-height: 19px;">{{
+                  <span *ngIf="selectedDate" style="color: #FFF;font-size: 16px;font-family: 'Helvetica Neue';line-height: 19px;">{{
                     selectedDate | date : 'MMM d, y, h:mm:ss a' }}</span>
-                  <span *ngIf="!selectedDate" style="color: #6D6E70;font-size: 16px;line-height: 19px;">Add
+                  <span *ngIf="!selectedDate" style="color: #6D6E70;font-size: 16px;font-family: 'Helvetica Neue';line-height: 19px;">Add
                     Effective
                     Date</span>
                 </div>

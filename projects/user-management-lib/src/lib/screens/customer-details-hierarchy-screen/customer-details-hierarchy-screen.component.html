@@ -1,8 +1,8 @@
 
 <mat-card style="padding: 0px;border-radius: 8px;" class="device-card-class card-class card-bg" >
-    <div (click)="showHierarchy($event, one)" style="padding: 10px; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"
+    <div (click)="showHierarchy($event, one)" style="padding: 10px; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px;white-space: nowrap !important;overflow: hidden;text-overflow: ellipsis;"
         title="{{one[cardKeys[0]] || 'NA'}}">
-            <span class="text-wrap">{{one[cardKeys[0]] || "NA"}}</span>
+            <span class="text-wrap" style="white-space: nowrap !important;">{{one[cardKeys[0]] || "NA"}}</span>
     </div>
     <mat-divider></mat-divider>
     <div style="padding-left: 10px;display: flex;align-items: center;text-align: start;border-bottom-left-radius: 8px;">

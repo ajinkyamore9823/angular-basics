@@ -6,7 +6,7 @@
         {{ column | uppercase }}
       </mat-header-cell>
       <mat-cell *matCellDef="let element" title="{{ column === 'TIMESTAMP'?(element[column] | date : 'MMM d, y, h:mm:ss a'):(element[column]) }}"
-        style="font-size: 16px; color: #DADDE0; font-family: 'Roboto';padding: 10px;">
+        style="font-size: 16px; color: #DADDE0; font-family: 'Helvetica Neue';;padding: 10px;">
         {{ column === 'TIMESTAMP'?(element[column] | date : 'MMM d, y, h:mm:ss a'):(element[column] | truncate:[25]) }}
       </mat-cell>
     </div>
@@ -49,9 +49,9 @@
               <div class="px-4">
                 <img [src]='"assets/img/check-grey-icon.svg"'>
               </div>
-              <div style="font-family: 'Roboto Bold'; font-size: 16px; font-weight: 500;margin-bottom: 0.5%;">
+              <div style="font-family: 'Helvetica Neue Medium'; font-size: 16px; font-weight: 500;margin-bottom: 0.5%;">
                 {{one.stepName }}
-                <div style="font-family: Roboto; font-size: 14px;margin-top: 1%;">
+                <div style="font-family: 'Helvetica Neue'; font-size: 14px;margin-top: 1%;">
                   {{ one.description }}
                 </div>
               </div>
@@ -61,7 +61,7 @@
           <div *ngIf="activeTab == 'Software Details'" class="privilages-options"
             style="max-height: 50vh;overflow-y: auto;overflow-x: hidden;">
             <div class="p-3">
-              <div style="font-family: 'Roboto Bold'; font-size: 16px; font-weight: 500;margin-bottom: 0.5%;"  *ngIf="dataSource[expandedElement].children[activeTab]?.length == 0">
+              <div style="font-family: 'Helvetica Neue Medium'; font-size: 16px; font-weight: 500;margin-bottom: 0.5%;"  *ngIf="dataSource[expandedElement].children[activeTab]?.length == 0">
                 Pacakge details are available after manifest is downloaded by device.
               </div>
             </div>
@@ -69,9 +69,9 @@
               <div class="px-4">
                 <img [src]='"assets/img/check-grey-icon.svg"'>
               </div>
-              <div style="font-family: 'Roboto Bold'; font-size: 16px; font-weight: 500;margin-bottom: 0.5%;">
+              <div style="font-family: 'Helvetica Neue Medium'; font-size: 16px; font-weight: 500;margin-bottom: 0.5%;">
                 {{one.stepName }}
-                <div style="font-family: Roboto; font-size: 14px;margin-top: 1%;">
+                <div style="font-family: 'Helvetica Neue'; font-size: 14px;margin-top: 1%;">
                   {{ one.description }}
                 </div>
               </div>
@@ -84,7 +84,7 @@
   </ng-container>
 
   <mat-header-row class="headerIndex"
-    style="background: #004373; margin: 1em; border-bottom: none; font-size: 18px; border-radius: 5px;min-height: 36px;"
+    style="background: #004373; margin: 1em; border-bottom: none; font-size: 18px;font-family: 'Helvetica Neue'; border-radius: 5px;min-height: 36px;"
     *matHeaderRowDef="displayedColumns"></mat-header-row>
   <mat-row *matRowDef="let element; columns: displayedColumns;let i = dataIndex" [class.example-element-row]="4"
     [class.example-expanded-row]="expandedElement === i" (click)="toggleRow(element, i)">
@@ -94,5 +94,5 @@
   </mat-row>
 </mat-table>
 
-<h3 class="p-1 px-5" *ngIf="dataSource.length === 0" style="align-content: center;">No records found</h3>
+<h3 class="p-1 px-5" *ngIf="dataSource.length === 0" style="align-content: center;font-family: 'Helvetica Neue';">No records found</h3>
 </div>

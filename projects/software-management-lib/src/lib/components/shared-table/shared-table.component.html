@@ -11,7 +11,7 @@
         <form class="needs-validation" [formGroup]="newSWPkgForm">
         <div class="form-group form-flat">
           <div class="w-100">
-            <label for="first_name" style="padding-bottom: 9px;">Software package name</label>
+            <label for="first_name" style="padding-bottom: 9px;">Software package name:</label>
             <input placeholder="Enter Package Name" formControlName="swName" name="swName" [(ngModel)]="formData.title" id="first_name"
               class="form-control" type="text" autocomplete="off" (change)="checkPageValidation({})">
               &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
@@ -23,7 +23,7 @@
 
         <div class="form-group form-flat">
           <div class="w-100">
-            <label for="last_name" style="padding-bottom: 9px;">Software package description</label>
+            <label for="last_name" style="padding-bottom: 9px;">Software package description:</label>
             <input formControlName="description" placeholder="Enter Package Description" name="decs" [(ngModel)]="formData.description"
               class="form-control" type="text" autocomplete="off" (change)="checkPageValidation({})">
               &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
@@ -36,7 +36,7 @@
         <div class="form-group form-flat">
           <div class="w-100">
             <label for="last_name">Package Version #</label>
-            <div style=" color: #FFFFFF; font-size: 16px; font-weight: bold; letter-spacing: 0; padding-top: 16px;  line-height: 19px">
+            <div style=" color: #FFFFFF;font-family: 'Helvetica Neue'; font-size: 16px; font-weight: bold; letter-spacing: 0; padding-top: 16px;  line-height: 19px">
               <!-- {{ dataSource.data.OpSoftwareManifest['version-num'] }} -->
               {{versionNumber || "NA"}}
             </div>
@@ -45,7 +45,7 @@
 
         <div class="form-group form-flat">
           <div class="w-100">
-            <label for="last_name" style="padding-bottom: 9px;">Target Device Types</label>
+            <label for="last_name" style="padding-bottom: 9px;">Target Device Types:</label>
             <app-dropdown formControlName="deviceType" [key]="'deviceType'" style="width: 240px;" [value]="deviceType" [label]="deviceType"
               [options]="deviceTypeOptions" (afterSelected)="afterSelectingDeviceType($event)" (change)="checkPageValidation({})"></app-dropdown>
               &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
@@ -59,7 +59,7 @@
         <div class="form-group form-flat mt-4" style="flex: 1;margin: 0 auto;">
           <div class="w-100">
             <label for="first_name" style="padding-bottom: 9px;">
-              Effective Date
+              Effective Date:
             </label>
             <div class="input-group mb-2" (click)="showCalender()" style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;
                      border: 1px solid #6D6E70; padding: 0.5em 1em;border-radius: 8px;">

@@ -17,7 +17,7 @@
                     src="assets/img/sort.svg" />
             </mat-header-cell>
             <mat-cell *matCellDef="let element;let i = dataIndex;" title="{{ element[column] }}"
-                style="align-items:initial;font-size: 16px; color: #DADDE0; font-family: 'Roboto';padding: 10px;position: relative;">
+                style="align-items:initial;font-size: 16px; color: #DADDE0; font-family: 'Helvetica Neue';padding: 10px;position: relative;">
                 <mat-radio-group [(ngModel)]="selectedPackageVersion" (change)="packageSelected(element)"
                     *ngIf="showSelection">
                     <mat-radio-button style="position: absolute;padding: 0px !important;
@@ -61,9 +61,9 @@
                     <ng-content></ng-content>
                     <mat-table style="width: 96% !important;" #innerTables [dataSource]="element.children">
                         <ng-container matColumnDef="{{innerColumn}}" *ngFor="let innerColumn of innerDisplayedColumns">
-                            <mat-header-cell style="flex: 1;" *matHeaderCellDef mat-sort-header> {{innerColumn}}
+                            <mat-header-cell style="flex: 1;font-family: 'Helvetica Neue'; font-size: 12px;" *matHeaderCellDef mat-sort-header> {{innerColumn}}
                             </mat-header-cell>
-                            <mat-cell style="flex: 1;" *matCellDef="let element"> {{element[innerColumn]}}
+                            <mat-cell style="flex: 1;font-family: 'Helvetica Neue';font-size: 16px;" *matCellDef="let element"> {{element[innerColumn]}}
                             </mat-cell>
                         </ng-container>
                         <mat-header-row

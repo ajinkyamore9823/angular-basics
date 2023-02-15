@@ -7,7 +7,7 @@
                letter-spacing: 0.42px;line-height: 15px;border-right: 1px solid rgba(0,154,255,0.15); justify-content: center;">
         {{ column }}
       </mat-header-cell>
-      <mat-cell *matCellDef="let element" style="font-size: 16px !important; color: #DADDE0; font-family: 'Roboto' !important;padding: 10px;">
+      <mat-cell *matCellDef="let element" style="font-size: 16px !important; color: #DADDE0; font-family: 'Helvetica Neue ' !important;padding: 10px;">
         <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis">{{element[column]}}</div>
       </mat-cell>
     </div>
@@ -68,13 +68,13 @@
         </mat-header-cell>
         <mat-cell *matCellDef="let element" title="{{ element[column] }}" 
           style="cursor: pointer; padding-left: 1em !important; {{fontStyleBold}}">
-          <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;padding-left: 12px;" *ngIf="column !== ' '">{{ element[column]}} </div>
+          <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;padding-left: 12px;font-size: 16px;font-family: 'Helvetica Neue'" *ngIf="column !== ' '">{{ element[column]}} </div>
           <mat-icon *ngIf="isdownload == true && column === ' '"  cursor="pointer" (click)="callParent(element)">download</mat-icon>
         </mat-cell>
       </div>
       <ng-template #showE>
-        <mat-header-cell *matHeaderCellDef style="flex:0.5"></mat-header-cell>
-        <mat-cell *matCellDef="let element;let j = index;" style="flex:0.5">
+        <mat-header-cell *matHeaderCellDef style="flex:0.5;"></mat-header-cell>
+        <mat-cell *matCellDef="let element;let j = index;" style="flex:0.5;">
           <div *ngIf="expandedElement == j" class="page-item">
             <mat-icon style="color: #6A7987;">expand_more</mat-icon>
           </div>
@@ -94,8 +94,8 @@
           <div class="inner-table">
             <mat-table #innerTables [dataSource]="element.children">
               <ng-container matColumnDef="{{innerColumn}}" *ngFor="let innerColumn of innerDisplayedColumns">
-                <mat-header-cell style="flex: 1; border-right: 1px solid #3A4F5F; padding: 0 1.8em;" *matHeaderCellDef mat-sort-header> {{innerColumn}} </mat-header-cell>
-                <mat-cell style="flex: 1; padding-left: 2.2em !important;" *matCellDef="let element"> {{element[innerColumn]}} </mat-cell>
+                <mat-header-cell style="flex: 1; border-right: 1px solid #3A4F5F; padding: 0 1.8em;font-size: 12px;font-family: 'Helvetica Neue';" *matHeaderCellDef mat-sort-header> {{innerColumn}} </mat-header-cell>
+                <mat-cell style="flex: 1; padding-left: 2.2em !important; font-size: 16px;font-family: 'Helvetica Neue';" *matCellDef="let element"> {{element[innerColumn]}} </mat-cell>
               </ng-container>
               <mat-header-row style="background-color: rgba(156,211,250,0.3); border: 1px solid #535558; border-radius: 12px; min-height: 36px;" *matHeaderRowDef="innerDisplayedColumns"></mat-header-row>
               <mat-row style="margin: 0 !important;"
@@ -106,7 +106,7 @@
         <ng-template #showElse>
         <div
           class="p-1"
-        style="align-content: center;  font-weight: 500;font-size: 15px;"  [@detailExpand]="expandedElement == 0 ? 'expanded' : 'collapsed'">No 
+        style="align-content: center;  font-weight: 500;font-size: 15px;font-family: 'Helvetica Neue';"  [@detailExpand]="expandedElement == 0 ? 'expanded' : 'collapsed'">No 
         records
         found
       </div></ng-template>

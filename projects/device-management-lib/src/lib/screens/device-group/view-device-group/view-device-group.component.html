@@ -349,7 +349,7 @@
   src="assets/img/sort-icon.png"></button>
   <mat-menu #filterMenu="matMenu" xPosition="before">
   <button (click)="$event.stopPropagation();filterToggle(filter.connected,'connected')"
-  (keydown)="$event.stopPropagation()" style="text-align:start" class="menu-btn" mat-menu-item>
+  (keydown)="$event.stopPropagation()" style="text-align:start;font-size: 14px !important;" class="menu-btn" mat-menu-item>
   <mat-checkbox (change)="filterChanged(filter.connected,'connected')" [checked]="filter.connected"
   [(ngModel)]="filter.connected" class="example-margin">
   Connected</mat-checkbox>
@@ -407,13 +407,13 @@
   style="
   border-radius: 8px;" class="card bg-primary text-white h-100 m-2">
   <div class="card-header"
-  style=" font-family: 'Roboto'; font-size: 14px; letter-spacing: 0;padding: 5px;">
+  style=" font-family: 'Helvetica Neue'; font-size: 14px; letter-spacing: 0;padding: 5px;">
   <div id="content">
   <div id="left" style="padding-left: 1em;">
   <div
-  style="font-family: 'Roboto'; font-size: 14px; letter-spacing: 0;line-height: 25px;font-weight: lighter;">
+  style="font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0;line-height: 25px;font-weight: lighter;color: #DADDE0;">
   Device ID</div>
-  <div style=" font-family: 'Roboto'; font-size: 16px; letter-spacing: 0;">{{item.deviceId}}
+  <div style=" font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0;">{{item.deviceId}}
   </div>
   </div>
   <div id="right" style="text-align: end;">
@@ -430,10 +430,10 @@
   <div id="content">
   <div id="left" style="padding-left: 1em;">
   <div
-  style="font-family: 'Roboto'; font-size: 14px; letter-spacing: 0;line-height: 25px;font-weight: lighter;">
+  style="font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0;line-height: 25px;font-weight: lighter;color: #DADDE0;">
   Serial No</div>
   <div title="{{item.serialNo}}"
-  style=" font-family: 'Roboto'; font-size: 16px; letter-spacing: 0;">{{item.serialNo |
+  style=" font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0;">{{item.serialNo |
   truncate:[12]}}
   </div>
   </div>
@@ -624,7 +624,7 @@
   <div class="device-group-lower-card">
   <div class="search-bar-container-2 p-3">
   <searchbar [content]="dataSource.data" [searchLabels]="displayedColumns" [(searchModel)]="searchCommand"
-  (afterSearch)="updateCommandList($event)" style="display: inline-block;width: 100%;"></searchbar>
+  (afterSearch)="updateCommandList($event)" style="display: inline-block;width: 100%;font-family: 'Helvetica Neue';font-size: 16px;"></searchbar>
   </div>
   <div class="device-commands-container">
   <div class="list-container" style="min-height: 200px;">
@@ -633,18 +633,18 @@
   <mat-table [dataSource]="dataSource">
   <!-- Position Column -->
   <ng-container matColumnDef="command">
-  <mat-header-cell *matHeaderCellDef style="font-size: 18px;"> Command </mat-header-cell>
-  <mat-cell *matCellDef="let element"> {{element.commandName}} </mat-cell>
+  <mat-header-cell *matHeaderCellDef style="font-size: 16px;font-family: 'Helvetica Neue Bold';"> Command </mat-header-cell>
+  <mat-cell *matCellDef="let element" style="font-family: 'Helvetica Neue';font-size:16px"> {{element.commandName}} </mat-cell>
   </ng-container>
   <!-- Name Column -->
   <ng-container matColumnDef="description">
-  <mat-header-cell *matHeaderCellDef style="font-size: 18px;"> Message </mat-header-cell>
-  <mat-cell *matCellDef="let element"> {{element.description}} </mat-cell>
+  <mat-header-cell *matHeaderCellDef style="font-size: 16px;font-family: 'Helvetica Neue Bold';"> Message </mat-header-cell>
+  <mat-cell *matCellDef="let element" style="font-family: 'Helvetica Neue';font-size:14px"> {{element.description}} </mat-cell>
   </ng-container>
   <!-- Weight Column -->
   <ng-container matColumnDef="action">
-  <mat-header-cell *matHeaderCellDef style="font-size: 18px;"> Action </mat-header-cell>
-  <mat-cell *matCellDef="let element" style="cursor:pointer;" (click)="executeCommand(element)">
+  <mat-header-cell *matHeaderCellDef style="font-size: 16px;font-family: 'Helvetica Neue Bold';"> Action </mat-header-cell>
+  <mat-cell *matCellDef="let element" style="cursor:pointer;font-family: 'Helvetica Neue';font-size: 14px;" (click)="executeCommand(element)">
   Execute {{element.commandName}}
   </mat-cell>
   </ng-container>
@@ -656,7 +656,7 @@
   </mat-cell>
   </ng-container>
   <mat-header-row *matHeaderRowDef="displayedColumns"
-  style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px; border-radius: 5px;">
+  style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 16px; border-radius: 5px;min-height: 39px">
   </mat-header-row>
   <mat-row *matRowDef="let row; columns: displayedColumns;" style="padding: 0 1em;"></mat-row>
   </mat-table>

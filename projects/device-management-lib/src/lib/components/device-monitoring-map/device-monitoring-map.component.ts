@@ -51,17 +51,17 @@ export class DeviceMonitoringMapComponent implements OnInit {
     }, 500);
   }
   ngOnChanges(){
-    if(this.devices === undefined){
+    if(this.devices !== undefined && this.devices.length > 0){
       console.log("devices changed in map",this.devices)
       setTimeout(() => {
-      this.loadMap();
+        this.getDevicessByGeofence()
     }, 500);
     }
   }
 
 
   loadMap() {
-    this.map = new Atlas.Map('geoFenceMap', {
+    this.map = new Atlas.Map('geoFenceMap2', {
       center: [-100.000000, 41.500000],
       zoom: 2,
       language: 'en-US',
