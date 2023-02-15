@@ -633,6 +633,18 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     this.busIds = [];
     this.filterCriteria.selectedDevicePositions = "";
     this.devicePositions = [];
+    this.filterCriteria.selectedConnectionStatus = "";
+    this.filterCriteria.selectedFaultsStatus = "";
+    this.filterCriteria.selectedOperationalStatus = "";
+    this.faultSelectionType = 'Unfiltered';
+    this.faultsList = [];
+    this.selectedFaultsStatus = undefined;
+    this.selectedConnectionStatus
+    this.elFaultSelection.resetLabel();
+    this.selectedConnectionStatus = undefined;
+    this.selectedOperationalStatus = undefined;
+    this.elConnectionState.resetLabel();
+    this.elOperationalState.resetLabel();
     this.searchDevices();
   }
 
