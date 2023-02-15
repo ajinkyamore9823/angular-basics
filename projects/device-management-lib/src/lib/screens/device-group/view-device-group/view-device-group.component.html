@@ -349,7 +349,7 @@
   src="assets/img/sort-icon.png"></button>
   <mat-menu #filterMenu="matMenu" xPosition="before">
   <button (click)="$event.stopPropagation();filterToggle(filter.connected,'connected')"
-  (keydown)="$event.stopPropagation()" style="text-align:start" class="menu-btn" mat-menu-item>
+  (keydown)="$event.stopPropagation()" style="text-align:start;font-size: 14px !important;" class="menu-btn" mat-menu-item>
   <mat-checkbox (change)="filterChanged(filter.connected,'connected')" [checked]="filter.connected"
   [(ngModel)]="filter.connected" class="example-margin">
   Connected</mat-checkbox>
@@ -411,7 +411,7 @@
   <div id="content">
   <div id="left" style="padding-left: 1em;">
   <div
-  style="font-family: 'Helvetica Neue'; font-size: 14px; letter-spacing: 0;line-height: 25px;font-weight: lighter;">
+  style="font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0;line-height: 25px;font-weight: lighter;color: #DADDE0;">
   Device ID</div>
   <div style=" font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0;">{{item.deviceId}}
   </div>
@@ -430,7 +430,7 @@
   <div id="content">
   <div id="left" style="padding-left: 1em;">
   <div
-  style="font-family: 'Helvetica Neue'; font-size: 14px; letter-spacing: 0;line-height: 25px;font-weight: lighter;">
+  style="font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0;line-height: 25px;font-weight: lighter;color: #DADDE0;">
   Serial No</div>
   <div title="{{item.serialNo}}"
   style=" font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0;">{{item.serialNo |
@@ -656,7 +656,7 @@
   </mat-cell>
   </ng-container>
   <mat-header-row *matHeaderRowDef="displayedColumns"
-  style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 16px; border-radius: 5px;">
+  style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 16px; border-radius: 5px;min-height: 39px">
   </mat-header-row>
   <mat-row *matRowDef="let row; columns: displayedColumns;" style="padding: 0 1em;"></mat-row>
   </mat-table>

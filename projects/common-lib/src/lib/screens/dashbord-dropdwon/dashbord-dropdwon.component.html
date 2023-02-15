@@ -7,7 +7,7 @@
         <div class="user-fab">
           {{ getCustomerProfileLetters(selectedContent?.name) }}
         </div>
-        <div style="font-family: 'Helvetica Neue Medium';width: 100%;">
+        <div style="font-family: 'Helvetica Neue Medium';font-size: 16px;width: 100%;">
           {{ selectedContent?.name }}
         </div>
       </div>
@@ -46,8 +46,8 @@
             {{ item.name }}
           </div>
           <div style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;">
-            <div style="font-size: 12px;">Users: {{ item.userCount }}</div>
-            <div style="font-size: 12px;">Device: {{ item.deviceCount }}</div>
+            <div style="font-size: 12px;font-family: 'Helvetica Neue';">Users: {{ item.userCount }}</div>
+            <div style="font-size: 12px;font-family: 'Helvetica Neue';">Device: {{ item.deviceCount }}</div>
           </div>
         </div>
       </div>

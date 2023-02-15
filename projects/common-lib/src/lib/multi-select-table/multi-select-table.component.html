@@ -4,7 +4,7 @@
   [isSearch]="true" [isCheckbox]="true" class="multiSelect"></app-select-search>
 <div style="float:left;width:100%">
   <ngx-datatable style="width: 100%;" class="bootstrap" [rows]="rows" [columnMode]="ColumnMode.force"
-    [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [limit]="18" [selected]="selected"
+    [headerHeight]="50" [footerHeight]="50" rowHeight="39px" [limit]="18" [selected]="selected"
     [selectionType]="SelectionType.checkbox" (activate)="onActivate($event)" (select)="onSelect($event)"
     [rowClass]="getRowClass">
     <ngx-datatable-column [width]="30" [sortable]="false" [canAutoResize]="false" [draggable]="false"

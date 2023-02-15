@@ -58,7 +58,7 @@
                 <ng-container [matColumnDef]="displayedColumns[0]">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF;  
-                      font-family: 'Helvetica Neue '; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                      font-family: 'Helvetica Neue Medium '; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[0] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[0])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
@@ -72,7 +72,7 @@
                 <ng-container [matColumnDef]="displayedColumns[1]">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF;  
-                        font-family: 'Helvetica Neue '; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                        font-family: 'Helvetica Neue Medium '; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[1] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[1])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
@@ -85,7 +85,7 @@
                 <ng-container [matColumnDef]="displayedColumns[2]">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF;  
-                        font-family: 'Helvetica Neue '; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                        font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[2] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[2])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
@@ -113,7 +113,7 @@
                 <ng-container [matColumnDef]="displayedColumns[3]">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF;  
-                        font-family: 'Helvetica Neue '; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                        font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[3] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[3])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
@@ -128,7 +128,7 @@
                 <ng-container [matColumnDef]="displayedColumns[4]">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
-                        font-family: 'Helvetica Neue '; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                        font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[4] | uppercase}} &nbsp;
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 0.5em !important;opacity: 0.5;">
@@ -139,7 +139,7 @@
 
 
                 <mat-header-row *matHeaderRowDef="displayedColumns"
-                  style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;font-family: 'Helvetica Neue';border-radius: 12px; min-height: 36px !important;">
+                  style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;font-family: 'Helvetica Neue Medium';border-radius: 12px; min-height: 36px !important;">
                 </mat-header-row>
                 <mat-row class="row-details" *matRowDef="let row; columns: displayedColumns;" style="padding: 0 1em;font-family: 'Helvetica Neue';font-size: 16px;"
                   (mouseenter)="mouseEnter(row)" (mouseleave)="mouseLeave(row)">
