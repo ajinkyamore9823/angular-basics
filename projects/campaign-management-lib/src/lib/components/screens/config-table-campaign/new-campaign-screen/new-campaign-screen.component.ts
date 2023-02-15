@@ -838,7 +838,7 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
 
   getActiveFaults() {
     this.deviceController.getActiveFaultsUsingGET().subscribe((x: any) => {
-      this.faultsList = x.content;
+      // this.faultsList = x.content;
     })
   }
 
