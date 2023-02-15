@@ -345,7 +345,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
 
   getActiveFaults() {
     this.deviceController.getActiveFaultsUsingGET().subscribe((x: any) => {
-      this.faultsList = x.content;
+      // this.faultsList = x.content;
     })
   }
 
