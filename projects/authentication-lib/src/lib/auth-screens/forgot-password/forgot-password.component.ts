@@ -48,7 +48,7 @@ export class ForgotPasswordComponent implements OnDestroy {
       'height': '50px',
       'border-radius': '8px',
       'color': '#FFFFFF',
-      'font-family': 'Roboto',
+      'font-family' :'Helvetica Neue ',
       'font-size': '14px',
       'letter-spacing': '0',
       'line-height': '16px'

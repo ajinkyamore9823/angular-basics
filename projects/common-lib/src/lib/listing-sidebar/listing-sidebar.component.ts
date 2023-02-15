@@ -81,7 +81,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   arrayPositions = [];
   selectedArrayPosition: any;
   isdisabled:boolean=true
-  constructor(private deviceTypeControllerService: DeviceTypeControllerService, private intercom: IntercomService, private deviceController: DeviceControllerService, private deviceGroupControllerService: DeviceGroupControllerService, private router:Router) { }
+  constructor(private deviceTypeControllerService: DeviceTypeControllerService, private intercom: IntercomService, private deviceController: DeviceControllerService, private deviceGroupControllerService: DeviceGroupControllerService,) { }
 
   sideListOptions = {
     sortKeys: ['groupName', 'deviceCount'],
