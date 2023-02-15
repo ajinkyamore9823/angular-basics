@@ -159,7 +159,7 @@
           width: 100%;
           justify-content: flex-end;
       ">
-            <pagination style="margin:0" [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
+            <pagination style="margin:0" *ngIf="PAGES > 1" [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
             </pagination>
           </div>
         </div>
