@@ -603,6 +603,9 @@ export class DeviceTypeScreenComponent implements OnInit {
       this.selectedDevicesView = this.devicesForfilter.filter(file => file["serialNo"].toLowerCase().indexOf(deviceName.toLowerCase()) >= 0)
     ]
   }
-
+  clearSearchText() {
+    this.searchDevice = '';
+  
+  }
 
 }
