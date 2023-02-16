@@ -957,8 +957,8 @@
   border: 1px solid var(--yellow);
   border-radius: 4px;
   background-color: #16191C;
-  font-size: 14px;
-  font-family: 'Helvetica Neue Medium';
+  font-size: 14px !important;
+  font-family: 'Helvetica Neue'!important;
 }
 
 #content {

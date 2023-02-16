@@ -61,7 +61,7 @@
                     <ng-content></ng-content>
                     <mat-table style="width: 96% !important;" #innerTables [dataSource]="element.children">
                         <ng-container matColumnDef="{{innerColumn}}" *ngFor="let innerColumn of innerDisplayedColumns">
-                            <mat-header-cell style="flex: 1;font-family: 'Helvetica Neue'; font-size: 12px;" *matHeaderCellDef mat-sort-header> {{innerColumn}}
+                            <mat-header-cell style="flex: 1;font-family: 'Helvetica Neue Medium'; font-size: 12px;" *matHeaderCellDef mat-sort-header> {{innerColumn}}
                             </mat-header-cell>
                             <mat-cell style="flex: 1;font-family: 'Helvetica Neue';font-size: 16px;" *matCellDef="let element"> {{element[innerColumn]}}
                             </mat-cell>

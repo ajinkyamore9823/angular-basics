@@ -316,13 +316,13 @@
             <div
               style="padding-left: 10px;display: flex;align-items: center;text-align: start;border-bottom-left-radius: 8px;">
               <div style="flex: 1;">
-                <div style="font-family: 'Helvetica Neue'; font-size: 10px; letter-spacing: 0; line-height: 24px;font-weight: 500;">
+                <div style="font-family: 'Helvetica Neue Light'; font-size: 10px; letter-spacing: 0; line-height: 24px;font-weight: 500;">
                   Operational Status: </div>
                 <div style=" font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 24px;">
                   {{item.operationalStatus || "NA"}}</div>
               </div>
               <div style="flex: 1;margin-left: 10px;">
-                <div style=" font-family: 'Helvetica Neue'; font-size: 10px; letter-spacing: 0; line-height: 24px;font-weight: 500;">
+                <div style=" font-family: 'Helvetica Neue Light'; font-size: 10px; letter-spacing: 0; line-height: 24px;font-weight: 500;">
                   Fault Code:
                 </div>
                 <div>
@@ -338,7 +338,7 @@
         </div>
 
       <div *ngIf="content?.length === 0" style="font-family: 'Helvetica Neue';">
-        No Entries Found with Text <br /> <b>{{ searchModel }}</b>
+        No Devices Found with Selected Filter <br /> <b>{{ searchModel }}</b>
       </div>
     </div>
     <div class="px-4 py-2" style="background: #293746;" *ngIf="listOptions.paginationEnabled && PAGES>1">

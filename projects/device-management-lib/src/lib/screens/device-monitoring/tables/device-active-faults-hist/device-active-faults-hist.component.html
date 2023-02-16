@@ -3,16 +3,16 @@
   
       <ng-container matColumnDef="reportedOn">
         <mat-header-cell *matHeaderCellDef
-          style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px ;  cursor: pointer !important;" (click)="sort(displayedColumns[0])">
+          style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px ;  cursor: pointer !important;" (click)="sort(displayedColumns[0])">
           DATE & TIME &nbsp; <img style="cursor: pointer;" (click)="sort(displayedColumns[0])" src="assets/img/sort.svg" /> </mat-header-cell>
         <mat-cell *matCellDef="let element"
           style="color: #DADDE0; font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
           <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;" title="{{element.reportedOn | date : 'MMM d, y, h:mm:ss a'}}"> <span> {{element.reportedOn | date : 'MMM d, y, h:mm:ss a'}} </span></div> </mat-cell>
-      </ng-container>  
+      </ng-container> 
   
       <ng-container matColumnDef="description">
         <mat-header-cell *matHeaderCellDef
-          style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px ;  cursor: pointer !important;" (click)="sort(displayedColumns[1])">
+          style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px ;  cursor: pointer !important;" (click)="sort(displayedColumns[1])">
           FAULT DESCRIPTION  &nbsp;  <img style="cursor: pointer;" (click)="sort(displayedColumns[1])" src="assets/img/sort.svg" /></mat-header-cell>
         <mat-cell *matCellDef="let element"
         style="color: #DADDE0; font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
@@ -21,7 +21,7 @@
   
       <ng-container matColumnDef="reasonCode">
         <mat-header-cell *matHeaderCellDef
-          style="color: #FFFFFF; font-family: 'Helvetica Neue '; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;  cursor: pointer !important;" (click)="sort(displayedColumns[2])">
+          style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;  cursor: pointer !important;" (click)="sort(displayedColumns[2])">
           REASON CODE  &nbsp;  <img style="cursor: pointer;" (click)="sort(displayedColumns[2])" src="assets/img/sort.svg" /> </mat-header-cell>
         <mat-cell *matCellDef="let element"
           style="color: #DADDE0; font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
@@ -30,13 +30,14 @@
   
       <ng-container matColumnDef="hardwareId">
         <mat-header-cell *matHeaderCellDef
-          style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px; cursor: pointer !important;" (click)="sort(displayedColumns[3])">
+          style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px; cursor: pointer !important;" (click)="sort(displayedColumns[3])">
           HARDWARE ID  &nbsp; <img style="cursor: pointer;" (click)="sort(displayedColumns[3])" src="assets/img/sort.svg" /> </mat-header-cell>
         <mat-cell *matCellDef="let element"
           style="color: #DADDE0; font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
           <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;" title="{{element.hardwareId}}"> <span>{{element.hardwareId}}</span></div> </mat-cell>
       </ng-container>
   
+
       <mat-header-row *matHeaderRowDef="displayedColumns"
         style="background: #004373; margin: 1em; border-bottom: none;  font-size: 18px; border-radius: 8px; letter-spacing: 0.42px; line-height: 15px; letter-spacing: 0.42px; line-height: 15px;min-height: 36px;">
       </mat-header-row>
