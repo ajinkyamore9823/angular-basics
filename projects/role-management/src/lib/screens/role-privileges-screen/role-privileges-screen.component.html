@@ -12,20 +12,20 @@
             </div>
 
             <!-- 2nd row -->
-            <div id="testTabStyle" style="display: flex;padding: 3%;justify-content: center;border-bottom: 1px solid #7B7B7B;">
+            <div id="testTabStyle" *ngIf="showPermissions" style="display: flex;padding: 3%;justify-content: center;border-bottom: 1px solid #7B7B7B;">
               <app-scrollabel-tabs [tabs]="tabs" (emitSelectedTab)="selectedTab($event)"></app-scrollabel-tabs>
             </div>
 
             <!-- 3rd row -->
-            <div class="privilages-options" style="max-height: 50vh;overflow-y: auto;overflow-x: hidden; width: 95%;">
+            <div class="privilages-options" *ngIf="showPermissions" style="max-height: 50vh;overflow-y: auto;overflow-x: hidden; width: 95%;">
               <div class="row" *ngFor="let one of privileges" style="display: flex; margin-top: 2%; margin-bottom: 2%;">
                 <div class="col-md-2">
                   <img style="float: right;" src="assets/img/Permission Icon.png">
                 </div>
                 <div class="col-md-10"
-                  style="font-family: 'Roboto Bold'; font-size: 16px; font-weight: 500;margin-bottom: 0.5%;">
+                  style="font-family: 'Helvetica Neue Bold'; font-size: 16px; font-weight: 700;line-height: 20px; margin-bottom: 0.5%;">
                   {{one.authorityName }}
-                  <div style="font-family: Roboto; font-size: 14px;margin-top: 1%;">{{ one.description }}</div>
+                  <div style="font-family: 'Helvetica Neue';; font-size: 14px;font-weight: 400;line-height: 17px; margin-top: 1%;">{{ one.description }}</div>
                 </div>
               </div>
             </div>

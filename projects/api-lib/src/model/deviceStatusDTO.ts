@@ -12,6 +12,6 @@
 
 
 export interface DeviceStatusDTO { 
+    connectionState?: string;
     deviceCount?: number;
-    deviceStatus?: string;
 }

@@ -9,7 +9,6 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
-import { JsonNode } from './jsonNode';
 import { Timestamp } from './timestamp';
 
 
@@ -19,8 +18,9 @@ export interface BasicDevicePropertiesDTO {
     faultStatus?: string;
     faultStatusUpdatedAt?: Timestamp;
     id?: number;
-    location?: JsonNode;
+    latitude?: number;
     logicalId?: string;
+    longitude?: number;
     operationalState?: string;
     operationalStateUpdatedAt?: Timestamp;
     serial?: string;

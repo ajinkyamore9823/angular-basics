@@ -11,7 +11,7 @@ import { IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 export class SelectCommandPopupComponent implements OnInit {
 
   commandOptions: object[] = [];
-  command: any = false;
+  command: any ;
   wbCommands;
   commandParams: any;
   commandDetails: any;
@@ -26,7 +26,8 @@ export class SelectCommandPopupComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.commandResourceService.getAllWritebackCommmandsUsingGET().subscribe(wbCommands => {
+    let selectedDevice = this.intercom.getPersist('selectedDevice');
+    this.commandResourceService.getByDeviceTypeIDUsingGET(selectedDevice.deviceTypeId).subscribe(wbCommands => {
       this.commandOptions = wbCommands;
       console.log('WV: ', wbCommands);
     });

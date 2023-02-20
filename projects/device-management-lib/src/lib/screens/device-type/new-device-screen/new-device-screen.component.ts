@@ -49,7 +49,8 @@ export class NewDeviceScreenComponent implements OnInit {
     if (this.getformControls()) {
       const newDeviceType = {
         deviceType: this.getformControls().deviceType.value,
-        deviceTypeName: this.getformControls().deviceTypeName.value
+        deviceTypeName: this.getformControls().deviceTypeName.value,
+        acronym: this.getformControls().acronym.value
       };
       this.deviceTypeController.createDeviceTypeUsingPOST(newDeviceType).subscribe((resp) => {
             this.intercom.showToaster('Please wait', `Creating new device type !`, TOASTER_TYPES.LOADING, 30);
@@ -58,10 +59,12 @@ export class NewDeviceScreenComponent implements OnInit {
           deviceType: resp.deviceType,
           deviceTypeId: resp.deviceTypeId,
           deviceTypeName: resp.deviceTypeName,
-          initConfigStatus: resp.initConfigStatus
+          initConfigStatus: resp.initConfigStatus,
+          acronym: resp.acronym
         };
         this.intercom.showToaster('Device type created!', `Device Type is created successfully`, TOASTER_TYPES.SUCCESS);
         this.intercom.publish('selectedDevice', createdDeviceType);
+        this.intercom.setPersist('selectedDevice', createdDeviceType);
         this.router.navigateByUrl('/screens/device-mgmt/device-type/' + resp.deviceTypeId);
       }, (err) => {
         console.log("err creating device type",err)
@@ -97,6 +100,8 @@ if(err.status === 403){
         [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z0-9])([-. &_a-zA-Z0-9]+[a-zA-Z0-9])?$/)), Validators.maxLength(255), Validators.minLength(3)]),
       deviceType: new FormControl(null,
         [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z0-9])([_a-zA-Z0-9]+[a-zA-Z0-9])?$/)), Validators.maxLength(20), Validators.minLength(3)]),
+        acronym : new FormControl(null,
+          [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z0-9])([_a-zA-Z0-9]+[a-zA-Z0-9])?$/)), Validators.maxLength(20), Validators.minLength(2)])
     });
     this.intercom.setSelectedModule('device-mgmt');
   }

@@ -6,7 +6,9 @@
   
   .form-group {
     label {
-      font-size: 12px;
+      font-size: 14px;
+      font-family: 'Helvetica Neue';
+      color: #DADDE0;
     }
   }
   
@@ -21,7 +23,7 @@
     height: 9px;
     width: 26px;
     color: #4C555C;
-    font-family: Roboto;
+    font-family: 'Helvetica Neue';
     font-size: 8px;
     letter-spacing: 0;
     line-height: 9px;
@@ -66,6 +68,8 @@
     background-color: transparent;
     color: #FFF;
     border: 1px solid #7B7B7B;
+    font-family: 'Helvetica Neue';
+    font-size: 16px;
   
     &:focus {
       background-color: transparent;
@@ -126,6 +130,7 @@
     background: #2695DF;
     border-radius: 8px;
     font-size: 16px;
+    font-family: 'Helvetica Neue';
     min-width: auto;
     width: auto;
     height: 45px;
@@ -270,6 +275,7 @@
     background: #2695DF;
     border-radius: 8px;
     font-size: 16px;
+    font-family: 'Helvetica Neue';
     min-width: auto;
     width: auto;
     height: 45px;
@@ -288,6 +294,7 @@
     border: solid 1px #7b7b7b;
     border-radius: 8px;
     font-size: 16px;
+    font-family: 'Helvetica Neue';
     min-width: auto;
     width: auto;
     height: 45px;
@@ -306,6 +313,7 @@
     border: solid 1px #2695DF;
     border-radius: 8px;
     font-size: 16px;
+    font-family: 'Helvetica Neue';
     min-width: auto;
     width: auto;
     height: 45px;

@@ -10,6 +10,7 @@ import { DeviceControllerService } from './api/deviceController.service';
 import { DeviceGroupControllerService } from './api/deviceGroupController.service';
 import { DeviceTypeControllerService } from './api/deviceTypeController.service';
 import { HubConnStringControllerService } from './api/hubConnStringController.service';
+import { ReferenceDataFilesControllerService } from './api/referenceDataFilesController.service';
 
 import { ContentDataMappingResourceService } from './api/contentDataMappingResource.service';
 import { ContentDataResourceService } from './api/contentDataResource.service';
@@ -95,8 +96,9 @@ import { FaultControllerService } from './api/faultController.service';
     UpdateResourceService,
     CampaignDataResourceService,
     CampaignRequestResourceService,
-    FaultControllerService	
-]
+    FaultControllerService,
+    HubConnStringControllerService,
+    ReferenceDataFilesControllerService ]
 })
 export class ApiModule {
     public static forRoot(configurationFactory: () => Configuration): ModuleWithProviders<ApiModule> {

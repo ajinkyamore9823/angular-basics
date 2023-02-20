@@ -2,7 +2,7 @@
   <div class="customer-select-header">
     <div>
       <img src="assets/img/user-icon.svg" alt="">
-      <label style="margin-left: 8px;font-weight: bolder;">CUSTOMERS</label>
+      <label style="margin-left: 8px;font-weight: bolder;font-family: 'Helvetica Neue Medium'">CUSTOMERS</label>
     </div>
     <div style="display: flex;">
       <div class="x-icon-wrapper" (click)="onClose()">
@@ -19,13 +19,13 @@
       <div style="flex: 1;overflow-x: hidden;">
         <!-- Selection Part -->
         <mat-checkbox [(ngModel)]="item.selected" *ngFor="let item of selectionList" title="{{item.name}}"
-          (click)="onSelection(item, true)">
+          (click)="onSelectionRight(item, true)" style="font-family: 'Helvetica Neue';font-size: 16px;font-weight: 400;">
           {{item.name }}</mat-checkbox>
       </div>
       <div style="overflow-x: hidden;">
         <!-- Selected Part -->
         <mat-checkbox [(ngModel)]="item.selected" *ngFor="let item of selectedCustomers" title="{{item.name}}"
-          (click)="onSelection(item, false)">{{ item.name }}</mat-checkbox>
+          (click)="onSelectionLeft(item, false)" style="font-family: 'Helvetica Neue';font-size: 16px;font-weight: 400;">{{ item.name }}</mat-checkbox>
       </div>
     </div>
   </div>

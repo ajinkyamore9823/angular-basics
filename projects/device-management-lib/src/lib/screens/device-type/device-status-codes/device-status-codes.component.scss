@@ -1,0 +1,215 @@
+.form-flat {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin: 1.5em 0;
+}
+
+.form-group {
+  label {
+    font-size: 12px;
+  }
+}
+
+.eye-grey {
+  color: #4C555C;
+}
+
+.x-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  width: 40px;
+  border-radius: 1000px;
+  background-color: #3F6179;
+  text-align: center;
+}
+
+.user-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  width: 40px;
+  border-radius: 1000px;
+  background-color: var(--yellow);
+  // display: inline-block;
+  text-align: center;
+}
+
+.ribbon-wrapper {
+  padding: 12px;
+  background: rgba(52, 79, 97, 0.69);
+}
+
+.alt-content {
+  border: 1px solid var(--yellow);
+  padding: 0px !important;
+  margin: 2em;
+  border-radius: 8px;
+  background-color: rgba(41, 61, 74, .46);
+}
+
+::ng-deep .input-group-append {
+  border: 1px solid #7B7B7B;
+  border-left: none;
+  border-radius: 0 4px 4px 0;
+}
+
+::ng-deep .form-control,
+input:disabled {
+  background-color: transparent;
+  color: #FFF;
+  border: 1px solid #7B7B7B;
+
+  &:focus {
+    background-color: transparent;
+    color: #FFF;
+    border: 1px solid #7B7B7B;
+  }
+}
+
+.privilages-options {
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: #293645;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: #3F6179;
+    border: 0.2px solid #293645;
+    border-radius: 4px;
+  }
+}
+
+
+::ng-deep .mat-tab-label .mat-tab-label-content {
+  color: #DADDE0 !important;
+}
+
+::ng-deep .mat-tab-label-active>.mat-tab-label-content {
+  color: var(--yellow) !important;
+}
+
+::ng-deep .mat-tab-header {
+  margin: 0 1em;
+  border: none !important;
+}
+
+::ng-deep .mat-tab-group.mat-primary .mat-ink-bar,
+.mat-tab-nav-bar.mat-primary .mat-ink-bar {
+  background-color: var(--yellow);
+}
+
+::ng-deep .mat-ink-bar {
+  height: 6px !important;
+  border-radius: 10px 10px 0 0;
+}
+
+::ng-deep .mat-tab-group {
+  padding: 2em;
+}
+
+::ng-deep .mat-tab-body-wrapper {
+  // border: 1px solid var(--yellow);
+  padding: 0 !important;
+  border-radius: 8px;
+  background-color: rgba(41, 61, 74, 0.46);
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: #293645;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: #3F6179;
+    border: 0.2px solid #293645;
+    border-radius: 4px;
+  }
+}
+
+
+::ng-deep .mat-checkbox-frame {
+  border-color: var(--border) !important;
+}
+
+::ng-deep .mat-radio-outer-circle {
+  border: 1px solid var(--border) !important;
+}
+
+::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
+  border: 1px solid var(--yellow) !important;
+}
+
+::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
+.mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
+.mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
+.mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
+  background-color: var(--yellow) !important;
+}
+
+::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
+.mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
+.mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
+.mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
+  background-color: var(--yellow) !important;
+}
+
+::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
+.mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
+.mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
+.mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
+  background-color: var(--yellow) !important;
+}
+
+::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background,
+.mat-checkbox-checked.mat-accent .mat-checkbox-background {
+  background-color: var(--yellow) !important;
+}
+
+::ng-deep mat-checkbox.mat-checkbox-checked {
+  .mat-checkbox-background {
+    background-color: var(--yellow) !important;
+  }
+}
+
+
+::ng-deep .mat-checkbox-inner-container {
+  margin-right: 2em !important;
+}
+
+::ng-deep .mat-checkbox {
+  padding: 5px 10px;
+}
+
+::ng-deep #parentTable mat-header-row {
+  background-color: rgba(121, 135, 148, 1);
+  position: sticky;
+  left: 0;
+  top: 0;
+  z-index: 10000;
+}
+
+::ng-deep #parentTable mat-row,
+#parentTable mat-header-row,
+#parentTable mat-footer-row {
+  border-bottom: 1px solid #636465;
+}
+
+.uploadContent{
+  font-family: 'Helvetica Neue';
+  font-size: 16px;
+  letter-spacing: 0.1px;
+  color: #BBBDC0;
+}
+.dragDropcontent{
+  font-size: 12px;
+  font-family: 'Helvetica Neue';
+}

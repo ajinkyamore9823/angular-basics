@@ -35,6 +35,11 @@ export class MultiSelectTableComponent implements OnInit {
     "hierarchy.facilityName": "FACILITY NAME",
     "hierarchy.busId": "BUS ID",
     "hierarchy.position": "POSITION",
+    "hierarchy.stationName": "STATION NAME",
+    "hierarchy.subStationName": "SUB STATION NAME",
+    "hierarchy.positionName": "STATION DEVICE POSITION",
+    "hierarchy.arrayName": "GATE ARRAY",
+    "hierarchy.arrayPosition": "ARRAY POSITION"
   }
 
   selectCols = [{
@@ -72,6 +77,26 @@ export class MultiSelectTableComponent implements OnInit {
   {
     name: 'Position',
     value: 'hierarchy.position'
+  },
+  {
+    name: 'Station Name',
+    value: 'hierarchy.stationName'
+  },
+  {
+    name: 'Sub Station Name',
+    value: 'hierarchy.subStationName'
+  },
+  {
+    name: 'Station Device Position',
+    value: 'hierarchy.positionName'
+  },
+  {
+    name: 'Gate Array Name',
+    value: 'hierarchy.arrayName'
+  },
+  {
+    name: 'Array Postiion',
+    value: 'hierarchy.arrayPosition'
   }
   ];
 
@@ -79,6 +104,7 @@ export class MultiSelectTableComponent implements OnInit {
     this.cols = ['serialNo', 'operationalStatus', 'hierarchy.agencyName', 'activeFaults']
   }
   ngOnInit(): void {
+    console.log('######################',this)
   }
   getRowClass = (row) => {
     return {

@@ -38,7 +38,24 @@
                 </div>
                 </div>
             </div>
-          
+            <div style="padding: 20px 0;">
+                <div class="form-group form-flat">
+                <img src="assets/img/device-management-logo.svg" alt="device-management-logo"
+                    style="margin-top: -2em; height: 44px; width: 22px;">
+                <div class="p-2"></div>
+                <div class="w-100">
+                    <label for="email">Acronym:</label>
+                    <input placeholder="Enter Acronym" formControlName="acronym" id="acronym"
+                    class="form-control" type="text" autocomplete="off">
+                    &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+                    *ngIf="errorHandlingService.getErrorMsgsForFields(editDeviceForm.get('acronym')).hasError">
+                    {{
+                    errorHandlingService.getErrorMsgsForFields(editDeviceForm.get('acronym')).getErrorMsg
+                    }}
+                    </small>
+                </div>
+                </div>
+            </div>
         </form>
     </creation-content-area>
   </div>

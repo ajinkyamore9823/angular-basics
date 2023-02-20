@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { DeviceTypeControllerService } from 'api-lib';
+import { DeviceTypeControllerService, CommandResourceService } from 'api-lib';
 import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES } from 'common-lib';
 
 
@@ -20,7 +20,7 @@ export class WritebackCommandListComponent implements OnInit {
   public selectedDevice;
 
   contentOptions = {
-    createBtn: 'Save',
+    createBtn: 'Upload',
     cancleBtn: 'Cancel',
     tab: ['Writeback Commands'],
     onCreateClicked: this.uploadWriteBackCommandFile.bind(this),
@@ -41,6 +41,7 @@ export class WritebackCommandListComponent implements OnInit {
     private fileParser: FileParserService,
     private deviceTypeController: DeviceTypeControllerService,
     private router: Router,
+    private cmdResourceService: CommandResourceService
   ) { }
 
 
@@ -67,10 +68,26 @@ export class WritebackCommandListComponent implements OnInit {
     });
     return z;
   }
+
+  checkDeviceType(data) {
+    let arr = data.filter(item => {
+      return `${item.target_type}` !== `${this.selectedDevice.deviceType}`
+    })
+    if (arr.length) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+  checkProps(obj) {
+    let arr = Object.keys(obj);
+    return ['command', 'description', 'parameter_count', 'target_type'].every(v => arr.includes(v));
+  }
+
   onFileDropped(event) {
     console.log('on file drop', event);
     const fileList = event;
-    if(fileList[0] !== undefined && fileList[0].type !== "text/csv"){
+    if (fileList[0] !== undefined && fileList[0].type !== "text/csv") {
       this.intercom.showToaster('Invalid File', 'Please select a valid csv file that contains valid writeback command details.', TOASTER_TYPES.ERROR);
       return false;
     }
@@ -90,13 +107,22 @@ export class WritebackCommandListComponent implements OnInit {
       this.loading = true;
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
         console.log('Arg: ', arg);
-        this.data = arg;
-        this.dataSource = this.process(arg);
-        console.log('s: ', this.dataSource);
-        setTimeout(() => {
-          this.loading = false;
+        if (!this.checkProps(arg[0]) && this.checkDeviceType(arg)) {
+          this.intercom.showToaster('Invalid File', 'Please select a valid csv file that contains valid writeback command details.', TOASTER_TYPES.ERROR);
+          this.dataSource = [];
           dialogRef.close();
-        }, 1000);
+          this.loading = false;
+          this.file = null;
+          return false;
+        } else {
+          this.data = arg;
+          this.dataSource = this.process(arg);
+          console.log('s: ', this.dataSource);
+          setTimeout(() => {
+            this.loading = false;
+            dialogRef.close();
+          }, 1000);
+        }
       });
       this.loading = true;
     }
@@ -128,13 +154,23 @@ export class WritebackCommandListComponent implements OnInit {
             .parseFileData(fileList)
             .subscribe(arg => {
               console.log('Arg: ', arg);
-              this.data = arg;
-              this.dataSource = this.process(arg);
-              console.log('s: ', this.dataSource);
-              setTimeout(() => {
-                this.loading = false;
+              if (!this.checkProps(arg[0]) && this.checkDeviceType(arg)) {
+                this.intercom.showToaster('Invalid File', 'Please select a valid csv file that contains valid writeback command details.', TOASTER_TYPES.ERROR);
+                this.dataSource = [];
                 dialogRef.close();
-              }, 1000);
+                this.loading = false;
+                inp.value = null;
+                this.file = null;
+                return false;
+              } else {
+                this.data = arg;
+                this.dataSource = this.process(arg);
+                console.log('s: ', this.dataSource);
+                setTimeout(() => {
+                  this.loading = false;
+                  dialogRef.close();
+                }, 1000);
+              }
             });
         }
       }
@@ -153,10 +189,11 @@ export class WritebackCommandListComponent implements OnInit {
           description: 'The file is Uploading please wait…',
           progressTitle: '',
           showLoading: true,
-    }
+        }
       });
       uploadingPopup.disableClose = true;
       const z = [];
+      const wbcommands = [];
       this.data.forEach(d => {
         const t = {
           command: d.command,
@@ -171,11 +208,28 @@ export class WritebackCommandListComponent implements OnInit {
             }
           ],
         };
+        let y = {
+          commandName: d.command,
+      description: d.description,
+      parametercount: d.parameter_count,
+      }
+      let params = []
+      d.paramters.forEach(e =>{
+          let arg = {
+          paramType: e.dataType,
+          defaultValue: e.defaultValue,
+          paramName: e.name
+        }
+          params.push(arg)
+      })
+      y['commandParam'] = params
+      wbcommands.push(y)
         z.push(t);
       });
       this.deviceTypeController.mapWriteBackCommandsToDeviceTypeUsingPOST(this.device.deviceTypeId, z).subscribe(d => {
         console.log(d);
-        uploadingPopup.close();
+        this.cmdResourceService.createAllCommandUsingPOST(this.device.deviceTypeId,wbcommands).subscribe(data =>{
+          uploadingPopup.close();
         const successPopup = this.dialog.open(PopupComponent, {
           data: {
             title: this.file.name,
@@ -183,7 +237,7 @@ export class WritebackCommandListComponent implements OnInit {
             progressTitle: '',
             showLoading: false,
             showCompleted: true
-      }
+          }
         });
         successPopup.afterClosed().subscribe(() => {
           this.intercom.setPersist('selectedDevice', this.selectedDevice);
@@ -191,6 +245,10 @@ export class WritebackCommandListComponent implements OnInit {
           console.log("This");
           this.router.navigate(['/screens/device-mgmt/device-type']);
         });
+        },error=>{
+
+        })
+        
       });
     }
   }

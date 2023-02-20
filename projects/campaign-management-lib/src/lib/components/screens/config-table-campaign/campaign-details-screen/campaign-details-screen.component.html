@@ -12,10 +12,10 @@
 
                                     <div class="row" style="padding-bottom: 2em;">
                                         <div class="col-md-6">
-                                            <div style="    font-family: 'Roboto Regular';
+                                            <div style="   font-family: 'Helvetica Neue';
     font-size: 14px;
     color: #DADDE0;">Configuration Tables Package Component Details:</div>
-                                            <div style="font-family: 'Roboto Regular';
+                                            <div style="font-family: 'Helvetica Neue';
     font-size: 16px;
     font-weight: bold;">{{packageDetails&&packageDetails.title? packageDetails.title: ''}}</div>
                                         </div>
@@ -30,7 +30,7 @@
                                     </div>
                                 </lib-config-table>
                                 <h3 *ngIf="campaignDataSource.data.length === 0" class="p-1 px-5"
-                                    style="align-content: center;">No
+                                    style="align-content: center;font-family: 'Helvetica Neue';">No
                                     records
                                     found</h3>
                                 <div class="row-sb p-3 vcenter" style="border-top: 1px solid #636465;">
@@ -60,10 +60,10 @@
                                     [forSoftware]='false'>
                                     <div class="row" style="padding-bottom: 2em;">
                                         <div class="col-md-6">
-                                            <div style="    font-family: 'Roboto Regular';
+                                            <div style="   font-family: 'Helvetica Neue';
                                         font-size: 14px;
                                         color: #DADDE0;">Configuration Tables Package Component Details:</div>
-                                            <div style="font-family: 'Roboto Regular';
+                                            <div style="font-family: 'Helvetica Neue';
                                         font-size: 16px;
                                         font-weight: bold;">{{packageDetails&&packageDetails.title? packageDetails.title: ''}}</div>
                                         </div>
@@ -78,9 +78,7 @@
                                     </div>
                                 </lib-config-table>
                                 <h3 *ngIf="configTableDataSource.data.length === 0" class="p-1 px-5"
-                                    style="align-content: center;">No
-                                    records
-                                    found</h3>
+                                    style="align-content: center;font-family: 'Helvetica Neue';"> Please wait, currently fetching configuration campaign details from server.</h3>
                                 <div class="row-sb p-3 vcenter" style="border-top: 1px solid #636465;">
                                     <div>
                                         <div class="page-item act-btn" (click)="onPrevClick()">

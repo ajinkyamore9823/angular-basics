@@ -20,11 +20,12 @@ export class EditUserScreenComponent implements OnInit {
   userModel: any;
   updateUserForm: FormGroup;
   // newUserForm: FormGroup;
-  roles: RoleGroupAuthoritiesDTO[];
+  roles: any;
   customers: any;
   selectedRoles: any;
   selectedUser;
   missedFields = [];
+  allRoles: any;
 
   contentOptions = {
     createBtn: 'Save',
@@ -46,8 +47,10 @@ export class EditUserScreenComponent implements OnInit {
     // this.intercom.selectedUser.subscribe(d => { this.selectedUser = d; });
     this.intercom.setSelectedModule('user-mgmt');
     this.updateUserForm = new FormGroup({
-      firstName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)), Validators.maxLength(255), Validators.minLength(3)]),
-      lastName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)), Validators.maxLength(255), Validators.minLength(3)]),
+      firstName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)),
+                                        Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(255), Validators.minLength(3)]),
+      lastName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)),
+                                       Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(255), Validators.minLength(3)]),
       email: new FormControl(null,
         [Validators.email, Validators.required, emailValidator, Validators.maxLength(50), Validators.minLength(3)]),
       phoneNo: new FormControl(null, [Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
@@ -81,8 +84,9 @@ export class EditUserScreenComponent implements OnInit {
       this.customers = this.selectedUser.customers;
     }
     this.userResourceService.rolesWithAuthorityGroupsUsingGET().subscribe(roles => {
-      this.roles = roles;
+    this.allRoles = [...roles];
     });
+    
   }
 
   checkMultipleSpace(ele) {
@@ -92,17 +96,18 @@ export class EditUserScreenComponent implements OnInit {
   onRolesClicked() {
     const dialogRef = this.dialog.open(RolesSelectionPopupComponent, {
       data: {
-        roles: this.roles
+        roles: this.roles || this.selectedUser.roles, allRoles: this.allRoles
       }
     });
     dialogRef.afterClosed().subscribe(result => {
+      this.roles = result;
       console.log('The dialog was closed', result);
-            this.intercom.setPersist('selectedRoleId',result.roleId)
-
-      this.updateUserForm.patchValue({
-        roles: [result.name]
-      });
-      this.selectedRoles = result;
+                this.updateUserForm.patchValue({
+              roles: result.map((r: {
+                name: any;
+              }) => r.name).join(', ')
+            });
+            console.log('editroles--',this.roles);     
     });
   }
 
@@ -120,6 +125,7 @@ export class EditUserScreenComponent implements OnInit {
           name: any;
         }) => r.name).join(', ')
       });
+      console.log('editCustomer--',this.customers);
     });
   }
 
@@ -171,6 +177,8 @@ export class EditUserScreenComponent implements OnInit {
         if (this.userModel) {
           this.userResourceService.getUserDetailsByIdUsingGET(this.userModel.userId).subscribe((userDetails: any) => {
             this.intercom.setPersist('selectedUser', userDetails);
+            localStorage.removeItem('backupCustomers');
+            localStorage.removeItem('backupRoles');
             this.intercom.showToaster('Success', 'User updated successfully !', TOASTER_TYPES.SUCCESS);
             console.log('next', userDetails);
           });
@@ -191,14 +199,17 @@ if(e.status === 403){
     });
   }
   goBack() {
+    localStorage.removeItem('backupCustomers');
+    localStorage.removeItem('backupRoles');
     window.history.back();
   }
 
   patchCustomers(userId: number) {
     let customers = this.updateUserForm.get('customers').value;
     if (customers instanceof Array) { } else {
-      customers = customers.split(',');
+      customers = customers.split(', ');
     }
+    console.log('customers from patch--',customers);
     this.userResourceService.updateUserCustomerUsingPUT({
       customers
     }, userId).subscribe((d) => {
@@ -207,10 +218,16 @@ if(e.status === 403){
   }
 
   patchRoles(userId: number) {
+    let roles = this.updateUserForm.get('roles').value;
+    if (roles instanceof Array) { } else {
+      roles = roles.split(',').map(s => s.trim());
+      // roles = [...roles.trim()];
+    }
+    console.log('roles from patch--',roles);
     this.userResourceService.updateUserRoleUsingPUT(userId, {
-      roles: this.updateUserForm.get('roles').value
+      roles
     }).subscribe((d) => {
-      console.log(d);
+      console.log('d from edit role',d);
     });
   }
 }
