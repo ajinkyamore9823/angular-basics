@@ -123,14 +123,14 @@
               <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
             </div>
             <!-- </div> -->
-            <div  *ngIf="isLatestView==true; else ispreviousView">
+            <!-- <div  *ngIf="isLatestView==true; else ispreviousView">
               <button class="button" type="button" btnvalue="true" (click)="IslatestView(componentSelected);" [hidden]="componentSelected == 'software-component' || componentSelected == 'Writeback Commands'">VIEW LATEST
                 FILES</button>
-            </div>
-            <ng-template #ispreviousView>
+            </div> -->
+            <div>
               <button class="button" style="width:210.75px !important ;font-family: 'Helvetica Neue';font-size: 16px;" (click)="snav1.toggle();IspreviousView()" [hidden]="componentSelected == 'software-component' || componentSelected == 'Writeback Commands'">VIEW PREVIOUS
                 FILES</button>
-            </ng-template>
+            </div>
             <div class="upload" style="font-family: 'Helvetica Neue';font-size: 16px;" *ngIf="activeTab !== 'Software Components' && activeTab !== 'Writeback Commands'"><button class="button" (click)="onUploadClicked()">+ UPLOAD NEW FILE</button></div>
           </div>
           <div *ngIf="data.length == 0;else onData">

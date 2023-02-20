@@ -9,7 +9,7 @@
   <div class="container px-5 mb-4 py-2" style="margin: 1em">
     <h2 class="mb-3" style="font-family: 'Helvetica Neue Medium'; font-size: 16px;">Send command to Selected Device</h2>
     <div class="mb-3">
-      <div style="font-size: 12px;font-family: 'Helvetica Neue';color:#DADDE0">Select Command:</div>
+      <div style="font-size: 14px;font-family: 'Helvetica Neue';color:#DADDE0">Select Command:</div>
       <app-dropdown class="select-command" style="display: block; width: 100%; font-size: 14px !important;" [options]="commandOptions" [key]="'commandName'"
         (afterSelected)="afterSelectingDeviceType($event)"></app-dropdown>
     </div>
