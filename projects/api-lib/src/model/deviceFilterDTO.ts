@@ -9,17 +9,27 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
+import { ActiveFaultsDTO } from './activeFaultsDTO';
+import { HierarchyDTO } from './hierarchyDTO';
 
 
 export interface DeviceFilterDTO { 
     activationDate?: Date;
+    activeFaults?: Array<ActiveFaultsDTO>;
+    connectionState?: string;
     createdAt?: Date;
     createdBy?: string;
     customerId?: number;
     deviceId?: number;
     deviceType?: string;
+    deviceTypeId?: number;
+    faultStatus?: string;
+    hierarchy?: HierarchyDTO;
     isDeleted?: boolean;
+    latitude?: number;
     logicalDeviceId?: string;
+    longitude?: number;
+    operationalStatus?: string;
     serialNo?: string;
     status?: string;
     title?: string;

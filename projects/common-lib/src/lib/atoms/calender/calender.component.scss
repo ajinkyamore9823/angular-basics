@@ -2,23 +2,26 @@
   border: 1px solid #FFA400;
   border-radius: 8px;
   background-color: #1C2E39;
-  width: 400px;
+  width: 350px;
   box-shadow: 0 35px 40px 0 rgba(255, 164, 0, 0.07);
 
   .calendar-inner-wrapper {
-    padding: 2em;
+    padding: 1em;
+    height: 300px;
+    width: 350px;
   }
 
   .calendar-bottom-wrapper {
-    padding: 2em;
+    padding: 1em;
     border-top: 1px solid #FFF;
+    height: 125px;
   }
 
 }
 ::ng-deep .ngx-timepicker-control{
   color: var(--white);
   width: 68px !important;
-  height: 44px !important;
+  height: 35px !important;
 }
 ::ng-deep .ngx-timepicker-control__arrows{
   right: 6px !important;  
@@ -35,7 +38,7 @@
 }
 .setMrgn{
   margin-left: 27%;
-  margin-bottom: 6%;
+  margin-bottom: 3%;
 }
 .calender-row {
   display: flex;
@@ -64,7 +67,7 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  font-family: 'Futura Bold';
+  font-family: 'Helvetica Neue Bold';
   justify-content: space-between;
   margin: 0 0 .5em 0;
 }
@@ -80,7 +83,7 @@
 .d {
   display: flex;
   color: #FFFFFF;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: bold;
   letter-spacing: 0.59px;
   line-height: 24px;
@@ -110,7 +113,8 @@
   height: 40px;
   width: 100%;
   color: #009AFF;
-  font-size: 15.65px;
+  font-size: 16px;
+  font-family: 'Helvetica Neue';
   letter-spacing: 0;
   line-height: 19.01px;
   text-align: center;
@@ -125,10 +129,13 @@
   width: 100%;
   color: #BBBDC0;
   cursor: pointer;
+  font-size: 14px;
+  font-family: 'Helvetica Neue';
 
   &.disabled {
     color: #6D6E70;
-    font-size: 14.54px;
+    font-size: 14px;
+    font-family: 'Helvetica Neue';
     letter-spacing: 0;
     line-height: 17px;
     text-align: center;

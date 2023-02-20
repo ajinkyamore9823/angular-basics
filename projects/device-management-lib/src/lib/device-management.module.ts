@@ -24,7 +24,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { AzureMapsModule } from 'ng-azure-maps';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { NewDeviceGroupScreenComponent } from './screens/device-group/new-device-group-screen/new-device-group-screen.component';
-
+import { MatInputModule } from '@angular/material/input';
 import * as atlas from 'azure-maps-control';
 import { ViewDeviceGroupComponent } from './screens/device-group/view-device-group/view-device-group.component';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
@@ -56,8 +56,21 @@ import {MatToolbarModule} from '@angular/material/toolbar';
 import { DeviceActiveFaultsHistComponent } from './screens/device-monitoring/tables/device-active-faults-hist/device-active-faults-hist.component';
 import { DeviceHierarchyComponent } from './screens/device-monitoring/device-hierarchy/device-hierarchy.component';
 import { DeviceMonEventHistComponent } from './screens/device-monitoring/tables/device-mon-event-hist/device-mon-event-hist.component';
+import { DeviceStatusCodesComponent } from './screens/device-type/device-status-codes/device-status-codes.component';
+import { EditableParameterComponent } from './screens/device-type/editable-parameter/editable-parameter.component';
 
-
+import { MatTreeModule } from '@angular/material/tree';
+import { AddNodeComponent, NewNodeDialog } from './components/shared-json-editor/add-node/add-node.component';
+import { DeleteNodeComponent } from './components/shared-json-editor/delete-node/delete-node.component';
+// import { TreeNodesComponent } from './components/shared-json-editor/tree-nodes/tree-nodes.component';
+import {CdkTableModule} from '@angular/cdk/table';
+import {CdkTreeModule} from '@angular/cdk/tree';
+import {HttpClientModule} from '@angular/common/http';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { NodePopupComponent, AddNodeDialog } from './components/shared-json-editor/node-popup/node-popup.component';
+import { RemoveConfirmPopupComponent } from './components/shared-json-editor/remove-confirm-popup/remove-confirm-popup.component';
+import { AddPopupComponent } from './components/shared-json-editor/add-popup/add-popup.component';
+import { DataTableComponent } from './components/data-table/data-table.component';
 @NgModule({
   declarations: [
     DeviceManagementLibComponent,
@@ -86,7 +99,18 @@ import { DeviceMonEventHistComponent } from './screens/device-monitoring/tables/
     DeviceMonEventHistComponent,
     EditDeviceTypeScreenComponent,
     DeviceActiveFaultsHistComponent,
-    DeviceHierarchyComponent
+    DeviceHierarchyComponent,
+    DeviceStatusCodesComponent,
+    EditableParameterComponent,
+    AddNodeComponent,
+    NewNodeDialog,
+    AddNodeDialog,
+    DeleteNodeComponent,
+    // TreeNodesComponent,
+    NodePopupComponent,
+    RemoveConfirmPopupComponent,
+    AddPopupComponent,
+    DataTableComponent
   ],
   imports: [
     NgxDatatableModule.forRoot({
@@ -97,6 +121,7 @@ import { DeviceMonEventHistComponent } from './screens/device-monitoring/tables/
       }
     }),
     CommonModule,
+    NgbModule,
     DeviceManagementRoutingModule,
     SharedMaterialLibModule,
     CommonLibModule,
@@ -112,9 +137,14 @@ import { DeviceMonEventHistComponent } from './screens/device-monitoring/tables/
     MatCheckboxModule,
     MatRadioModule,
     MatMenuModule,
+    MatInputModule,
     MatTooltipModule,
     MatSidenavModule,
     MatToolbarModule,
+    MatTreeModule,
+    CdkTableModule,
+    CdkTreeModule,
+    HttpClientModule,
     AzureMapsModule.forRoot({
       authOptions: {
         authType: atlas.AuthenticationType.subscriptionKey,

@@ -11,7 +11,7 @@
   span{
     padding-left: 1rem;
     font-size: 1rem;
-    font-family: 'Futura Medium';
+    font-family: 'Helvetica Neue Medium';
   }
 }
 
@@ -41,12 +41,25 @@
 .fab-lg {
   height: 120px;
   width: 120px;
-  font-size: 38px;
+  font-size: 50px;
+  font-weight: 400;
+  font-family: 'Helvetica Neue';
   margin-right: 0.8em;
   border-radius: 50%;
 }
+label{
+  font-family: 'Helvetica Neue';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 17px;
+  color:#DADDE0;
+}
 .bindWord{
-  font-family: 'Futura Bold';
+  font-family: 'Helvetica Neue Bold';
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 37px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -55,3 +68,16 @@
 ::ng-deep .tabs-content-area div div div {
   margin-right: 11px;
 }
+
+.textBind{
+  text-overflow: ellipsis;
+  font-family: 'Helvetica Neue';
+  font-size: 12px;
+  line-height: 19px;
+  width: 150px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+::ng-deep .main-content-wrapper{
+  width: 90% !important;
+ }  

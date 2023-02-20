@@ -7,18 +7,19 @@
 
 .mat-table {
   overflow: auto;
+  z-index: 10000;
 }
 
 .mat-header-cell-wrapper {
   color: #FFFFFF;
-  font-family: 'Futura Medium';
+  font-family: 'Helvetica Neue Medium'!important;
   font-size: 12px;
   letter-spacing: 0.42px;
   line-height: 15px;
-  border-right: 1px solid rgba(0, 154, 255, 0.15);
+  // border-right: 1px solid rgba(0, 154, 255, 0.15);
   justify-content: flex-start;
   //margin: 0 10px;
-  padding: 0;
+  padding: 10px 16px;
 }
 
 .mat-header-cell-wrapper:last-child {
@@ -46,7 +47,7 @@
   position: sticky;
   left: 0;
   top: 0;
-  z-index: 100;
+  z-index: 100 !important;
 }
 
 ::ng-deep #parentTable mat-row,
@@ -77,7 +78,7 @@
 //   border: none !important;
 // }
 ::ng-deep #parentTable>mat-row>mat-cell:last-child>div{
-  margin-left: 13px;
+  margin-right: 13px;
 }
 
 // #parentTable > mat-row > mat-cell:last-child > div
@@ -92,7 +93,7 @@
 
 
 .mat-row {
-  border: none !important;
+  border-bottom:1px solid rgba(109, 110, 112, 0.4) !important;
   margin: 0 1em;
 }
 // ::ng-deep  mat-cell:first-of-type{
@@ -135,4 +136,13 @@
   border-radius: 80px;
   border: 1.5px solid #6A7987;
 }
-
+p, div, small, input, select, option {
+  font-family: 'Helvetica Neue ';
+  font-size: 16px;
+}
+::ng-deep .mat-row,mat-footer-row{
+  min-height: 47px !important;
+}
+::ng-deep #parentTable mat-header-row{
+  max-height: 36px !important;
+}

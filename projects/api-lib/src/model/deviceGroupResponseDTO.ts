@@ -17,9 +17,9 @@ import { Timestamp } from './timestamp';
 
 
 export interface DeviceGroupResponseDTO { 
+    countByConnectionState?: Array<DeviceStatusDTO>;
     countByFaultStatus?: Array<DeviceFaultStatusDTO>;
     countByOpearationalStatus?: Array<DeviceOperationalStatusDTO>;
-    countByStatus?: Array<DeviceStatusDTO>;
     createdBy?: string;
     createdOn?: Timestamp;
     customerId?: number;

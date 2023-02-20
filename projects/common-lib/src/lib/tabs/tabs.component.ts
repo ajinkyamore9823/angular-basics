@@ -18,7 +18,7 @@ export class TabsComponent implements OnInit {
 
   ngOnInit(): void {
     this.active = this.tabs[0];
-    this.showRefreshBtn = this.route.snapshot.routeConfig.path === 'view-device-monitoring' ? true: false;
+    // this.showRefreshBtn = this.route.snapshot.routeConfig.path === 'view-device-monitoring' ? true: false;
   }
 
   onClick(tab: string) {

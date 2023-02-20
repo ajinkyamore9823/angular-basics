@@ -95,10 +95,6 @@ export class UploadTablePackagesComponent implements OnInit {
   fileName;
   deviceType: string;
 
-  // @ViewChild('shlib') child: any;
-  // @ViewChild('forBtnValue') forBtnValue : any;
-
-
   afterTabSelected() { }
 
   onEditClicked() { }

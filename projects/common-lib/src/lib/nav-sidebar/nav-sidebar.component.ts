@@ -280,4 +280,8 @@ export class NavSidebarComponent implements OnInit {
       }
     })
   }
+  checkLocalStorage(item){
+      this.intercom.setPersist('selectedDevice', undefined);
+      this.intercom.setPersist('selectionCustomer', undefined)
+  }
 }

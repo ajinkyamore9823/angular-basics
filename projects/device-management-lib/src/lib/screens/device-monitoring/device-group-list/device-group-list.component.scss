@@ -3,9 +3,15 @@ mat-header-row, mat-row{
 }
 .group-list {
     color: #DADDE0;
-    font-family: "Futura Bold";
+    font-family: "Helvetica Neue Bold";
     font-size: 16px;
     font-weight: bold;
     letter-spacing: 0;
     line-height: 24px;  
+  }
+  ::ng-deep .mat-row,mat-footer-row{
+    min-height: 47px !important;
+  }
+::ng-deep .mat-row {
+    border-bottom:1px solid rgba(109, 110, 112, 0.4) !important;
   }

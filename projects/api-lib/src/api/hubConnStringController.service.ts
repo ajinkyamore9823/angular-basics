@@ -20,6 +20,7 @@ import { Observable }                                        from 'rxjs';
 
 import { HubDetailDTO } from '../model/hubDetailDTO';
 import { HubResponseDTO } from '../model/hubResponseDTO';
+import { IConnStringResponseDTO } from '../model/iConnStringResponseDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
@@ -28,7 +29,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class HubConnStringControllerService {
 
-    protected basePath = 'https://52.172.229.43:8080/services/device-management';
+    protected basePath = 'https://dms-staging-api-bwg3ddccgqakavas.z01.azurefd.net/services/device-management';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -40,7 +41,7 @@ export class HubConnStringControllerService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://dms-test-api.z01.azurefd.net/services/device-management';
+        this.basePath = 'https://dms-staging-api-bwg3ddccgqakavas.z01.azurefd.net/services/device-management';
     }
 
     /**
@@ -96,6 +97,47 @@ export class HubConnStringControllerService {
 
         return this.httpClient.post<HubResponseDTO>(`${this.basePath}/api/hub-details`,
             hubDetailDTO,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getHubDetailsById
+     * 
+     * @param deviceId device_id
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getHubDetailsByIdUsingGET(deviceId: number, observe?: 'body', reportProgress?: boolean): Observable<IConnStringResponseDTO>;
+    public getHubDetailsByIdUsingGET(deviceId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<IConnStringResponseDTO>>;
+    public getHubDetailsByIdUsingGET(deviceId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<IConnStringResponseDTO>>;
+    public getHubDetailsByIdUsingGET(deviceId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (deviceId === null || deviceId === undefined) {
+            throw new Error('Required parameter deviceId was null or undefined when calling getHubDetailsByIdUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<IConnStringResponseDTO>(`${this.basePath}/api/v1/devices/${encodeURIComponent(String(deviceId))}/hub-string`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,

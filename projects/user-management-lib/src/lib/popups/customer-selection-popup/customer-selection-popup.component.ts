@@ -20,17 +20,13 @@ export class CustomerSelectionPopupComponent implements OnInit {
   currentUserId = null;
   selectedCustomers: Array < any > = [];
   selectionList = [];
-
+  backupCustomers = [];
   constructor(private intercom : IntercomService,private userResourceService: UserResourceService, @Inject(MAT_DIALOG_DATA) public data: any, public dialogRef: MatDialogRef < CustomerSelectionPopupComponent > ) {}
 
   ngOnInit(): void {
     console.log("selected cust1",this.data,this.intercom.getPersist('customersVal'))
 
     this.selectedCustomers = [];
-//     if(this.intercom.getPersist('selectedCustomersVal') != undefined){
-//     this.data = this.intercom.getPersist('selectedCustomersVal')
-// console.log("selected cust",this.data,this.intercom.getPersist('selectedCustomersVal'))
-//     }
     this.userResourceService.getCustomersUsingGET().subscribe((customers: any) => {
       customers.forEach((ac) => {
         if (this.data && this.data.customers.length) {
@@ -46,33 +42,39 @@ export class CustomerSelectionPopupComponent implements OnInit {
         }
       });
       this.selectionList = customers;
+      if(this.selectedCustomers.length == 0){
+      this.backupCustomers = JSON.parse(localStorage.getItem('backupCustomers'))
+    }else{
+      this.backupCustomers = [...this.selectedCustomers]
+    }
     });
 
   }
   onDone() {
+    this.backupCustomers = this.selectedCustomers 
+    localStorage.setItem('backupCustomers',JSON.stringify(this.backupCustomers));
     this.dialogRef.close(this.selectedCustomers);
   }
-  onSelection(item, fromLeftToRight) {
+  onSelectionRight(item, fromLeftToRight) {
+    
     const ind = this.selectedCustomers.findIndex(c => c.customerId === item.customerId);
-    console.log("on item select",item, ind,this.selectedCustomers);
-
     if (ind === -1) {
-      this.selectedCustomers.push(item);
-    } else {
-      this.selectedCustomers.splice(ind, 1);
-    }
-    item.selected = (ind === -1 ? false : true);
-    this.selectionList.map((ac) => {
-      ac["isChecked"] = true;
-      return ac;
-      const c = this.selectedCustomers.find(s => s.customerId === ac.customerId);
-      ac.selected = this.selectedCustomers.find(s => c ? c.selected : false);
-      console.log(item, ac);
+         this.selectedCustomers.push({...item, selected:true});
+       } else {
+        this.selectedCustomers.splice(ind, 1);
+      }
+}
 
-    });
+  onSelectionLeft(item,ex){
+    const ind = this.selectionList.findIndex(c => c.customerId === item.customerId);
+    if (ind > -1) {
+      this.selectionList[ind]['selected'] = false;
+    }
+    this.selectedCustomers.splice(this.selectedCustomers.findIndex(c => c.customerId === item.customerId), 1)
   }
+
   onClose() {
-    this.dialogRef.close([]);
+    this.dialogRef.close(this.backupCustomers);
   }
 
 

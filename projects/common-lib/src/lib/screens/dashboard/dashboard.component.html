@@ -8,7 +8,7 @@
           <div style="padding-left: 3em; padding-top: 1.5em;padding-bottom: 1.5em; flex: 7;">
             <div class="hello-text"><span>Hello</span>&nbsp;{{loggedinName.firstName }}!</div>
             <div class="row"
-              style="font-family: 'Roboto'; font-size: 16px; font-weight: 300; color:#BBBDC0; letter-spacing: 0.77px; line-height: 22px;">
+              style="font-family: 'Helvetica Neue'; font-size: 16px; font-weight: 300; color:#BBBDC0; letter-spacing: 0.77px; line-height: 22px;">
               <div>
                 Let's take a look at what's happening with your
               </div>
@@ -17,7 +17,7 @@
               </div>
             </div>
             <div class="row"
-              style="font-family: 'Roboto'; font-size: 18px; color:#FFFFFF; letter-spacing: 0.77px; line-height: 22px; font-style: italic;">
+              style="font-family:'Helvetica Neue Medium'; font-size: 18px; color:#FFFFFF; letter-spacing: 0.77px; line-height: 22px; font-style: italic;">
               <div>
                 Select Customer Account to view the Devices
               </div>
@@ -52,13 +52,13 @@
           <div style="flex: 9;">
             <p class="f-18-FB card-heading">Devices Information</p>
             <p
-              style="color: #BBBDC0; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0.86px; line-height: 22px;">
+              style="color: #BBBDC0; font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0.86px; line-height: 22px;">
                Device Count <span>{{designatedTotal}}</span></p>
           </div>
-          <div style="flex: 2.5;">
+          <div style="flex: block; width: 250px !important;" *ngIf="deviceTypeOptions.length > 0">
             <div>
               <div
-                style="color: #BBBDC0; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
+                style="color: #BBBDC0; font-family: 'Helvetica Neue'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
                 Device Type</div>
               <app-dropdown style="width: 180px;" [options]="deviceTypeOptions" [key]="'deviceType'" [label]="activeDeviceType.deviceTypeName + ' - ' + activeDeviceType.deviceType"
                 (afterSelected)="afterSelectingDeviceType($event)" [(showMenu)]="showMenu"
@@ -106,7 +106,7 @@
             display: flex;
             position: relative;">
             <!-- <div (click)="showCalender()"
-              style="display: flex; justify-content: center; cursor: pointer; align-items: center; justify-content: center; text-align: center; color: #FFFFFF; font-family: 'Futura Medium'; font-size: 14px; letter-spacing: 0;">
+              style="display: flex; justify-content: center; cursor: pointer; align-items: center; justify-content: center; text-align: center; color: #FFFFFF; font-family: 'Helvetica Neue Medium'; font-size: 14px; letter-spacing: 0;">
               <div style="line-height: 21px;"> Year {{ selectedDate.format('YYYY') }} </div>
               <div class="mx-1"><img src="/assets/img/icon/dash_calendar.svg"></div>
             </div>

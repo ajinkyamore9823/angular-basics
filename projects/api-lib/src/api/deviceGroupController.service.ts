@@ -41,7 +41,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class DeviceGroupControllerService {
 
-    protected basePath = 'https://52.172.229.43:8080/services/device-management';
+    protected basePath = 'https://dms-staging-api-bwg3ddccgqakavas.z01.azurefd.net/services/device-management';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -53,7 +53,7 @@ export class DeviceGroupControllerService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://dms-test-api.z01.azurefd.net/services/device-management';
+        this.basePath = 'https://dms-staging-api-bwg3ddccgqakavas.z01.azurefd.net/services/device-management';
     }
 
     /**
@@ -72,7 +72,7 @@ export class DeviceGroupControllerService {
 
 
     /**
-     * addDevicesForDeviceGroupByList
+     * To add devices in existing and non-deleted device group
      * 
      * @param deviceGroupId device-group-id
      * @param deviceAttribute device_attribute
@@ -135,7 +135,7 @@ export class DeviceGroupControllerService {
     }
 
     /**
-     * createDeviceGroup
+     * To create device group with devices available as list
      * 
      * @param deviceGroupDTO deviceGroupDTO
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
@@ -182,7 +182,7 @@ export class DeviceGroupControllerService {
     }
 
     /**
-     * createGroupFilterCriteria
+     * To create device group with devices based on filter criteria
      * 
      * @param deviceGroupCriteriaDTO deviceGroupCriteriaDTO
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
@@ -229,7 +229,7 @@ export class DeviceGroupControllerService {
     }
 
     /**
-     * deleteDeviceGroups
+     * To delete device group by specific id
      * 
      * @param deviceGroupId device-group-id
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
@@ -270,7 +270,7 @@ export class DeviceGroupControllerService {
     }
 
     /**
-     * getDeviceGroupById
+     * To get device group details by id
      * 
      * @param deviceGroupId device-group-id
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
@@ -311,7 +311,7 @@ export class DeviceGroupControllerService {
     }
 
     /**
-     * getDeviceGroupSummary
+     * To get device group summary by specific id
      * 
      * @param deviceGroupId device-group-id
      * @param page Page number of the requested page
@@ -372,7 +372,7 @@ export class DeviceGroupControllerService {
     }
 
     /**
-     * getDeviceGroupsByDevice
+     * To get device groups of specific device by id
      * 
      * @param deviceId device-id
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
@@ -413,7 +413,7 @@ export class DeviceGroupControllerService {
     }
 
     /**
-     * getDeviceGroups
+     * To get device groups
      * 
      * @param page Page number of the requested page
      * @param size Size of a page
@@ -536,7 +536,7 @@ export class DeviceGroupControllerService {
     }
 
     /**
-     * removeDevicesFilter
+     * To remove devices from existing and non-deleted device group
      * 
      * @param deviceGroupId device-group-id
      * @param filterCriteria Filter Criteria
@@ -765,7 +765,7 @@ export class DeviceGroupControllerService {
     }
 
     /**
-     * updateDeviceGroup
+     * To add devices in existing and non-deleted device group
      * 
      * @param deviceGroupId device-group-id
      * @param filterCriteria Filter Criteria
@@ -817,7 +817,7 @@ export class DeviceGroupControllerService {
     }
 
     /**
-     * updateDeviceGroup
+     * To update device group by id which is not deleted
      * 
      * @param deviceGroupId device-group-id
      * @param updateDeviceGroupDTO updateDeviceGroupDTO

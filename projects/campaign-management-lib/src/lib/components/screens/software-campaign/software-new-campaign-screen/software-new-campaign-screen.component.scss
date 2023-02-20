@@ -7,6 +7,7 @@
   // width: 470px;
   width: 80%;
   height: 48px;
+  font-family: 'Helvetica Neue Bold';
 
   .search-icon {
     height: 16px;
@@ -360,7 +361,7 @@ h1.example-app-name {
   align-items: center;
   width: 100%;
   height: 48px;
-  font-family: 'Roboto';
+  font-family: 'Helvetica Neue';
   font-size: 32px;
   font-weight: 400;
   line-height: 38px;
@@ -489,4 +490,7 @@ h1.example-app-name {
 
 ::ng-deep mat-sidenav{
   box-shadow: 0 0 5px 4px #13496d;
+}
+::ng-deep button.mat-menu-item {
+  font-family: 'Helvetica Neue';
 }
