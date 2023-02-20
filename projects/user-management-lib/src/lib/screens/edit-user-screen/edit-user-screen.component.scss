@@ -7,7 +7,9 @@
 
 .form-group{
   label{
-      font-size: 12px;
+      font-size: 14px;
+      font-family: 'Helvetica Neue';
+      color: #DADDE0;;
   }
 }
 
@@ -42,13 +44,21 @@
   border: 1px solid #7B7B7B;
   border-left: none;
   border-radius: 0 8px 8px 0;
+  height: 45px;
 }
-
+::ng-deep .form-control, input:disabled, .ng-touched .ng-dirty .ng-valid {
+  height: 45px;
+}
 ::ng-deep .form-control, input:disabled, .form-select {
   background-color: transparent !important;
   color: #FFF;
   border: 1px solid #7B7B7B;
   border-radius: 8px 8px 8px 8px;
+  font-family: 'Helvetica Neue';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 19px;
 
   &:focus {
     background-color: transparent;

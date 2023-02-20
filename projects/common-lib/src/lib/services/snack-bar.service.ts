@@ -23,11 +23,11 @@ export class SnackBarService {
     } else {
       panelClassValue = 'snackbar-error';
     }
-    this.snackBar.open(msg, '', {
-      duration: 3000,
-      verticalPosition: vPosition ? vPosition : 'top',
-      horizontalPosition: hPosition ? hPosition : 'right',
-      panelClass: panelClassValue
-    });
+    // this.snackBar.open(msg, '', {
+    //   duration: 3000,
+    //   verticalPosition: vPosition ? vPosition : 'top',
+    //   horizontalPosition: hPosition ? hPosition : 'right',
+    //   panelClass: panelClassValue
+    // });
   }
 }

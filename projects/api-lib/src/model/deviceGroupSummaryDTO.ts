@@ -9,10 +9,13 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
+import { HierarchyDTO } from './hierarchyDTO';
+import { IActiveFaultsDTO } from './iActiveFaultsDTO';
 import { Timestamp } from './timestamp';
 
 
 export interface DeviceGroupSummaryDTO { 
+    activeFaults?: Array<IActiveFaultsDTO>;
     connString?: string;
     connectionState?: string;
     createdAt?: Timestamp;
@@ -22,6 +25,7 @@ export interface DeviceGroupSummaryDTO {
     deviceTypeId?: number;
     deviceTypeName?: string;
     faultStatus?: string;
+    hierarchy?: HierarchyDTO;
     hubName?: string;
     isDeleted?: boolean;
     latitude?: number;

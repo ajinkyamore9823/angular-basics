@@ -16,7 +16,7 @@
 .dispalye-role-name {
   font-size: 16px;
   line-height: 21px;
-  font-family: 'Roboto Bold';
+  font-family: 'Helvetica Neue Bold';
   display: flex;
   background-color: rgba(97, 151, 187, 0.5);
   padding-left: 5%;
@@ -30,10 +30,10 @@
 }
 
 ::ng-deep #testTabStyle .tab{
-  width: 264px !important;
+  width: 270px !important;
 }  
 ::ng-deep #testTabStyle .tabs-container{
-  height: 50px !important;
+  height: 51px !important;
 }  
 ::ng-deep #btnMrgnStyle .commonStyle{
   margin-right: 4px !important;

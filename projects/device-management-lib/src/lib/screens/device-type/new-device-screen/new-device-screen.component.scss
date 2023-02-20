@@ -6,7 +6,9 @@
 
 .form-group{
   label{
-      font-size: 12px;
+      font-size: 14px;
+      font-family: 'Helvetica Neue';
+      color: #DADDE0;
   }
 }
 
@@ -47,6 +49,8 @@
   background-color: transparent;
   color: #FFF;
   border: 1px solid #7B7B7B;
+  font-family: 'Helvetica Neue';
+  font-size: 16px;
 
   &:focus {
     background-color: transparent;
@@ -105,4 +109,5 @@
 
 .devLabel{
   font-size: 14px !important;
+  font-family: 'Helvetica Neue';
 }

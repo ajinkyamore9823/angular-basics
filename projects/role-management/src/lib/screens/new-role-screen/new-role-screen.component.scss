@@ -14,7 +14,7 @@
   font-size: 14px;
   line-height: 16px;
   color:#DADDE0; 
-  font-family: 'Roboto Regular';
+  font-family: 'Helvetica Neue ';
 }
 .eye-grey {
   color: #4C555C;
@@ -29,6 +29,7 @@
   border: 1px solid #7B7B7B;
   border-left: none;
   border-radius: 0 8px 8px 0;
+  height: 45px;
 }
 
 ::ng-deep .form-control,
@@ -38,6 +39,9 @@ input:disabled,
   color: #FFF;
   border: 1px solid #7B7B7B;
   border-radius: 8px 8px 8px 8px;
+  height:45px;
+  font-size: 16px;
+  font-family: 'Helvetica Neue';
 
   &:focus {
     background-color: transparent;
@@ -126,7 +130,7 @@ input:disabled,
 }
 
 ::ng-deep #rolemgmtTab .tab{
-  width: 264px !important;
+  width: 270px !important;
 }  
 ::ng-deep #rolemgmtTab .tabs-container{
   height: 50px !important;

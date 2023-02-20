@@ -60,7 +60,7 @@ $dark-theme: mat.define-dark-theme((
 
 // Fonts
 $custom-typography: mat-typography-config(
-  $font-family: 'Roboto, sans-serif'
+  $font-family:  'Helvetica Neue '
 );
 
 @include angular-material-typography($custom-typography);

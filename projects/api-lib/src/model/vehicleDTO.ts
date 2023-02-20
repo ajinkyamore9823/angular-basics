@@ -1,6 +1,6 @@
 /**
- * vehicles service API
- * vehicles service API documentation
+ * device management API
+ * device management API documentation
  *
  * OpenAPI spec version: 0.0.1
  * 
@@ -9,28 +9,24 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
-import { Timestamp } from './timestamp';
 
 
 export interface VehicleDTO { 
     capacity?: number;
     chassisNo?: string;
-    createdAt?: Timestamp;
     createdBy?: string;
     engineNo?: string;
+    facilityId?: number;
     isActive?: boolean;
     make?: string;
     manufacturerId?: number;
     model?: string;
     noOfAxle?: number;
     odometerOnboard?: number;
-    onboardingDate?: Timestamp;
-    registrationDate?: Timestamp;
+    operatorId?: number;
     registrationNo?: string;
     seats?: number;
-    tags?: Array<string>;
     tollClass?: string;
-    updatedAt?: Timestamp;
     updatedBy?: string;
     vehicleId?: number;
     vehicleTypeId?: number;

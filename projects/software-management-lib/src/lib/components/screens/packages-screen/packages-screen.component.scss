@@ -1,5 +1,5 @@
 ::ng-deep .mat-row {
-  border: none !important;
+  border-bottom:1px solid rgba(109, 110, 112, 0.4) !important;
 }
 
 .row-details {
@@ -237,8 +237,7 @@ h1.example-app-name {
 
 .pckg-label {
   margin-right: 10px;
-  font-family: 'Roboto';
-  font-style: normal;
+  font-family: 'Helvetica Neue';
   font-weight: 400;
   font-size: 16px;
   line-height: 20px;
@@ -247,7 +246,7 @@ h1.example-app-name {
 }
 
 .pckg-span {
-  font-family: 'Roboto';
+  font-family: 'Helvetica Neue';
   font-style: normal;
   font-weight: 700;
   font-size: 16px;
@@ -258,4 +257,11 @@ h1.example-app-name {
 
 .mat-column--{
   flex: 0 0 7%;
+}
+::ng-deep .mat-header-cell{
+  font-size: 12px;
+  font-family: 'Helvetica Neue Medium'!important;
+}
+::ng-deep .mat-row,mat-footer-row{
+  min-height: 47px !important;
 }

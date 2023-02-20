@@ -19,10 +19,16 @@ import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 import { Observable }                                        from 'rxjs';
 
 import { AddHardwareComponentsToDeviceDTO } from '../model/addHardwareComponentsToDeviceDTO';
+import { ApiAuthorityMapDTO } from '../model/apiAuthorityMapDTO';
 import { BasicDevicePropertiesDTO } from '../model/basicDevicePropertiesDTO';
+
+import { CustomerCnMappingDTO } from '../model/customerCnMappingDTO';
 import { CustomerSummaryInfoDTO } from '../model/customerSummaryInfoDTO';
+import { DeviceConfigPropertiesDTO } from '../model/deviceConfigPropertiesDTO';
 import { DeviceFilterRequestDTO } from '../model/deviceFilterRequestDTO';
+import { DeviceFilterResponseDTO } from '../model/deviceFilterResponseDTO';
 import { DeviceGraphRequsetDTO } from '../model/deviceGraphRequsetDTO';
+import { DeviceHirarchyDTO } from '../model/deviceHirarchyDTO';
 import { DeviceInitializeDTO } from '../model/deviceInitializeDTO';
 import { DevicePropertyDTO } from '../model/devicePropertyDTO';
 import { DeviceResponseDTO } from '../model/deviceResponseDTO';
@@ -30,26 +36,46 @@ import { DeviceSearchCriteria } from '../model/deviceSearchCriteria';
 import { EventDataDTO } from '../model/eventDataDTO';
 import { FilterCriteriaReqDTO } from '../model/filterCriteriaReqDTO';
 import { IDeviceGraphData } from '../model/iDeviceGraphData';
+import { PageOfActiveFaultsDTO } from '../model/pageOfActiveFaultsDTO';
+import { PageOfAgencyRespDTO } from '../model/pageOfAgencyRespDTO';
 import { PageOfCustomerSummaryInfoDTO } from '../model/pageOfCustomerSummaryInfoDTO';
+import { PageOfDeviceConfigRespDTO } from '../model/pageOfDeviceConfigRespDTO';
+import { PageOfDeviceConfigResponseDTO } from '../model/pageOfDeviceConfigResponseDTO';
 import { PageOfDeviceFilterDTO } from '../model/pageOfDeviceFilterDTO';
 import { PageOfDeviceHubNameDTO } from '../model/pageOfDeviceHubNameDTO';
+import { PageOfDeviceLogicalComponentDTO } from '../model/pageOfDeviceLogicalComponentDTO';
+import { PageOfDeviceStatusCodeDTO } from '../model/pageOfDeviceStatusCodeDTO';
+import { PageOfFacilityResponseDTO } from '../model/pageOfFacilityResponseDTO';
+import { PageOfGateArrayRespDTO } from '../model/pageOfGateArrayRespDTO';
 import { PageOfHardwareComponentsResponseDTO } from '../model/pageOfHardwareComponentsResponseDTO';
 import { PageOfIDeviceFilterDTO } from '../model/pageOfIDeviceFilterDTO';
+import { PageOfOperatorResponseDTO } from '../model/pageOfOperatorResponseDTO';
+import { PageOfStationDevicePositionsRespDTO } from '../model/pageOfStationDevicePositionsRespDTO';
+import { PageOfStationRespDTO } from '../model/pageOfStationRespDTO';
+import { PageOfSubStationRespDTO } from '../model/pageOfSubStationRespDTO';
+import { PageOfVehicleDevicePositonDTO } from '../model/pageOfVehicleDevicePositonDTO';
+import { PageOfVehicleResponseDTO } from '../model/pageOfVehicleResponseDTO';
 import { RegisterDTO } from '../model/registerDTO';
+import { ResponseMessageDTO } from '../model/responseMessageDTO';
 import { TblDevice } from '../model/tblDevice';
 import { TblDeviceHwComponent } from '../model/tblDeviceHwComponent';
+import { UploadReqDTO } from '../model/uploadReqDTO';
+import { UploadRespDTO } from '../model/uploadRespDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
-import { PageOfActiveFaultsDTO } from '../model/pageOfActiveFaultsDTO';
 import { PageOfBusPositionDTO } from '../model/pageOfBusPositionDTO';
-import { DeviceFilterResponseDTO } from '../model/deviceFilterResponseDTO';
-import { DeviceHirarchyDTO } from '../model/deviceHirarchyDTO';
+import { CreateCustomerCnMappingDTO } from '../model/createCustomerCnMappingDTO';
+import { data } from 'jquery';
+import { CustomReportedDataReqDTO } from '../model/customReportedDataReqDTO';
+import { CustomReportedDataRespDTO } from '../model/customReportedDataRespDTO';
+import { CustomDesiredDataRespDTO } from '../model/customDesiredDataRespDTO';
+import { IntermediateHierarchyRespDTO } from '../model/intermediateHierarchyRespDTO';
 
 @Injectable()
 export class DeviceControllerService {
 
-    protected basePath = 'https://52.172.229.43:8080/services/device-management';
+    protected basePath = 'https://dms-staging-api-bwg3ddccgqakavas.z01.azurefd.net/services/device-management';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -61,7 +87,7 @@ export class DeviceControllerService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://dms-test-api.z01.azurefd.net/services/device-management';
+        this.basePath = 'https://dms-staging-api-bwg3ddccgqakavas.z01.azurefd.net/services/device-management';
     }
 
     /**
@@ -78,6 +104,58 @@ export class DeviceControllerService {
         return false;
     }
 
+
+    /**
+     * addCACertificateMappingForCustomer
+     * 
+     * @param customerCnMappingDto customerCnMappingDto
+     * @param id id
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public addCACertificateMappingForCustomerUsingPOST(customerCnMappingDto: CreateCustomerCnMappingDTO, id: number, observe?: 'body', reportProgress?: boolean): Observable<CustomerCnMappingDTO>;
+    public addCACertificateMappingForCustomerUsingPOST(customerCnMappingDto: CreateCustomerCnMappingDTO, id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<CustomerCnMappingDTO>>;
+    public addCACertificateMappingForCustomerUsingPOST(customerCnMappingDto: CreateCustomerCnMappingDTO, id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<CustomerCnMappingDTO>>;
+    public addCACertificateMappingForCustomerUsingPOST(customerCnMappingDto: CreateCustomerCnMappingDTO, id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (customerCnMappingDto === null || customerCnMappingDto === undefined) {
+            throw new Error('Required parameter customerCnMappingDto was null or undefined when calling addCACertificateMappingForCustomerUsingPOST.');
+        }
+
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling addCACertificateMappingForCustomerUsingPOST.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<CustomerCnMappingDTO>(`${this.basePath}/api/v1/device/customers/${encodeURIComponent(String(id))}/map-cn`,
+            customerCnMappingDto,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
 
     /**
      * addHardwareComponets
@@ -118,6 +196,246 @@ export class DeviceControllerService {
         return this.httpClient.post<Array<TblDeviceHwComponent>>(`${this.basePath}/api/v1/device/add-hardware-components`,
             addHardwareComponentsToDeviceDTO,
             {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * createFilelUpldRequest
+     * 
+     * @param uploadReqDTO uploadReqDTO
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public createFilelUpldRequestUsingPOST(uploadReqDTO: UploadReqDTO, observe?: 'body', reportProgress?: boolean): Observable<UploadRespDTO>;
+    public createFilelUpldRequestUsingPOST(uploadReqDTO: UploadReqDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<UploadRespDTO>>;
+    public createFilelUpldRequestUsingPOST(uploadReqDTO: UploadReqDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<UploadRespDTO>>;
+    public createFilelUpldRequestUsingPOST(uploadReqDTO: UploadReqDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (uploadReqDTO === null || uploadReqDTO === undefined) {
+            throw new Error('Required parameter uploadReqDTO was null or undefined when calling createFilelUpldRequestUsingPOST.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<UploadRespDTO>(`${this.basePath}/api/v1/device/file-upload`,
+            uploadReqDTO,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * downloadFile
+     * 
+     * @param customerId 
+     * @param fileId fileId
+     * @param referenceDataFileType 
+     * @param fileType 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public downloadFileUsingGET(customerId: number, fileId: string, referenceDataFileType: string, fileType?: 'DEVICE_TYPE' | 'DEVICE_HIERARCHY', observe?: 'body', reportProgress?: boolean): Observable<any>;
+    public downloadFileUsingGET(customerId: number, fileId: string, referenceDataFileType: string, fileType?: 'DEVICE_TYPE' | 'DEVICE_HIERARCHY', observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
+    public downloadFileUsingGET(customerId: number, fileId: string, referenceDataFileType: string, fileType?: 'DEVICE_TYPE' | 'DEVICE_HIERARCHY', observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
+    public downloadFileUsingGET(customerId: number, fileId: string, referenceDataFileType: string, fileType?: 'DEVICE_TYPE' | 'DEVICE_HIERARCHY', observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (customerId === null || customerId === undefined) {
+            throw new Error('Required parameter customerId was null or undefined when calling downloadFileUsingGET.');
+        }
+
+        if (fileId === null || fileId === undefined) {
+            throw new Error('Required parameter fileId was null or undefined when calling downloadFileUsingGET.');
+        }
+
+        if (referenceDataFileType === null || referenceDataFileType === undefined) {
+            throw new Error('Required parameter referenceDataFileType was null or undefined when calling downloadFileUsingGET.');
+        }
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (customerId !== undefined && customerId !== null) {
+            queryParameters = queryParameters.set('customerId', <any>customerId);
+        }
+        if (fileType !== undefined && fileType !== null) {
+            queryParameters = queryParameters.set('fileType', <any>fileType);
+        }
+        if (referenceDataFileType !== undefined && referenceDataFileType !== null) {
+            queryParameters = queryParameters.set('referenceDataFileType', <any>referenceDataFileType);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        this.httpClient.get<any>(`${this.basePath}/api/v1/device/download/${encodeURIComponent(String(fileId))}`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        ).subscribe(data =>{console.log(data)},error =>{
+            console.log(error)
+        });
+        return this.httpClient.get<any>(`${this.basePath}/api/v1/device/download/${encodeURIComponent(String(fileId))}`,
+        {
+            params: queryParameters,
+            withCredentials: this.configuration.withCredentials,
+            headers: headers,
+            observe: observe,
+            reportProgress: reportProgress
+        }
+    )
+    }
+
+    /**
+     * getAllAgencyByCustomerId
+     * 
+     * @param customerId customerId
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllAgencyByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfAgencyRespDTO>;
+    public getAllAgencyByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfAgencyRespDTO>>;
+    public getAllAgencyByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfAgencyRespDTO>>;
+    public getAllAgencyByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (customerId === null || customerId === undefined) {
+            throw new Error('Required parameter customerId was null or undefined when calling getAllAgencyByCustomerIdUsingGET.');
+        }
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfAgencyRespDTO>(`${this.basePath}/api/v1/device/${encodeURIComponent(String(customerId))}/agency`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getAllAgency
+     * 
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllAgencyUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfAgencyRespDTO>;
+    public getAllAgencyUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfAgencyRespDTO>>;
+    public getAllAgencyUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfAgencyRespDTO>>;
+    public getAllAgencyUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfAgencyRespDTO>(`${this.basePath}/api/v1/device/agency`,
+            {
+                params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,
@@ -172,6 +490,62 @@ export class DeviceControllerService {
         ];
 
         return this.httpClient.get<PageOfCustomerSummaryInfoDTO>(`${this.basePath}/api/v1/device/customers/summary`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To get all device logical component
+     * 
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllDeviceLogicalComponentsUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfDeviceLogicalComponentDTO>;
+    public getAllDeviceLogicalComponentsUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfDeviceLogicalComponentDTO>>;
+    public getAllDeviceLogicalComponentsUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfDeviceLogicalComponentDTO>>;
+    public getAllDeviceLogicalComponentsUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfDeviceLogicalComponentDTO>(`${this.basePath}/api/v1/device/logical-component`,
             {
                 params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
@@ -356,6 +730,240 @@ export class DeviceControllerService {
     }
 
     /**
+     * getAllFacilityByCustomerId
+     * 
+     * @param customerId customer-id
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllFacilityByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfFacilityResponseDTO>;
+    public getAllFacilityByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfFacilityResponseDTO>>;
+    public getAllFacilityByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfFacilityResponseDTO>>;
+    public getAllFacilityByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (customerId === null || customerId === undefined) {
+            throw new Error('Required parameter customerId was null or undefined when calling getAllFacilityByCustomerIdUsingGET.');
+        }
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfFacilityResponseDTO>(`${this.basePath}/api/v1/device/facility/${encodeURIComponent(String(customerId))}`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getAllFacility
+     * 
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllFacilityUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfFacilityResponseDTO>;
+    public getAllFacilityUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfFacilityResponseDTO>>;
+    public getAllFacilityUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfFacilityResponseDTO>>;
+    public getAllFacilityUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfFacilityResponseDTO>(`${this.basePath}/api/v1/device/get-facility`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getAllGateArrayByCustomerId
+     * 
+     * @param customerId customer-id
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllGateArrayByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfGateArrayRespDTO>;
+    public getAllGateArrayByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfGateArrayRespDTO>>;
+    public getAllGateArrayByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfGateArrayRespDTO>>;
+    public getAllGateArrayByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (customerId === null || customerId === undefined) {
+            throw new Error('Required parameter customerId was null or undefined when calling getAllGateArrayByCustomerIdUsingGET.');
+        }
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfGateArrayRespDTO>(`${this.basePath}/api/v1/device/gate-array/${encodeURIComponent(String(customerId))}`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getAllGateArray
+     * 
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllGateArrayUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfGateArrayRespDTO>;
+    public getAllGateArrayUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfGateArrayRespDTO>>;
+    public getAllGateArrayUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfGateArrayRespDTO>>;
+    public getAllGateArrayUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfGateArrayRespDTO>(`${this.basePath}/api/v1/device/get-gate-array`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * getAllHardwareComponentsByDeviceId
      * 
      * @param id id
@@ -408,6 +1016,846 @@ export class DeviceControllerService {
         return this.httpClient.get<PageOfHardwareComponentsResponseDTO>(`${this.basePath}/api/v1/device/${encodeURIComponent(String(id))}/hardware-components`,
             {
                 params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getAllOperatorByCustomerId
+     * 
+     * @param customerId customer-id
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllOperatorByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfOperatorResponseDTO>;
+    public getAllOperatorByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfOperatorResponseDTO>>;
+    public getAllOperatorByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfOperatorResponseDTO>>;
+    public getAllOperatorByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (customerId === null || customerId === undefined) {
+            throw new Error('Required parameter customerId was null or undefined when calling getAllOperatorByCustomerIdUsingGET.');
+        }
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfOperatorResponseDTO>(`${this.basePath}/api/v1/device/operator/${encodeURIComponent(String(customerId))}`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getAllOperators
+     * 
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllOperatorsUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfOperatorResponseDTO>;
+    public getAllOperatorsUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfOperatorResponseDTO>>;
+    public getAllOperatorsUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfOperatorResponseDTO>>;
+    public getAllOperatorsUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfOperatorResponseDTO>(`${this.basePath}/api/v1/device/get-operators`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getAllStationByCustomerId
+     * 
+     * @param customerId customerId
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllStationByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfStationRespDTO>;
+    public getAllStationByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfStationRespDTO>>;
+    public getAllStationByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfStationRespDTO>>;
+    public getAllStationByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (customerId === null || customerId === undefined) {
+            throw new Error('Required parameter customerId was null or undefined when calling getAllStationByCustomerIdUsingGET.');
+        }
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfStationRespDTO>(`${this.basePath}/api/v1/device/${encodeURIComponent(String(customerId))}/station`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getAllStationDevicePositionByCustomerId
+     * 
+     * @param customerId customerId
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllStationDevicePositionByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfStationDevicePositionsRespDTO>;
+    public getAllStationDevicePositionByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfStationDevicePositionsRespDTO>>;
+    public getAllStationDevicePositionByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfStationDevicePositionsRespDTO>>;
+    public getAllStationDevicePositionByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (customerId === null || customerId === undefined) {
+            throw new Error('Required parameter customerId was null or undefined when calling getAllStationDevicePositionByCustomerIdUsingGET.');
+        }
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfStationDevicePositionsRespDTO>(`${this.basePath}/api/v1/device/${encodeURIComponent(String(customerId))}/station-device-positions`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getAllStationDevicePosition
+     * 
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllStationDevicePositionUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfStationDevicePositionsRespDTO>;
+    public getAllStationDevicePositionUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfStationDevicePositionsRespDTO>>;
+    public getAllStationDevicePositionUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfStationDevicePositionsRespDTO>>;
+    public getAllStationDevicePositionUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfStationDevicePositionsRespDTO>(`${this.basePath}/api/v1/device/station-device-positions`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getAllStation
+     * 
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllStationUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfStationRespDTO>;
+    public getAllStationUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfStationRespDTO>>;
+    public getAllStationUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfStationRespDTO>>;
+    public getAllStationUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfStationRespDTO>(`${this.basePath}/api/v1/device/station`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getAllSubStationByCustomerId
+     * 
+     * @param customerId customer-id
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllSubStationByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfSubStationRespDTO>;
+    public getAllSubStationByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfSubStationRespDTO>>;
+    public getAllSubStationByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfSubStationRespDTO>>;
+    public getAllSubStationByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (customerId === null || customerId === undefined) {
+            throw new Error('Required parameter customerId was null or undefined when calling getAllSubStationByCustomerIdUsingGET.');
+        }
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfSubStationRespDTO>(`${this.basePath}/api/v1/device/sub-station/${encodeURIComponent(String(customerId))}`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getAllSubStations
+     * 
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllSubStationsUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfSubStationRespDTO>;
+    public getAllSubStationsUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfSubStationRespDTO>>;
+    public getAllSubStationsUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfSubStationRespDTO>>;
+    public getAllSubStationsUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfSubStationRespDTO>(`${this.basePath}/api/v1/device/get-sub-station`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getAllToolTipByDeviceType
+     * 
+     * @param deviceType deviceType
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllToolTipByDeviceTypeUsingGET(deviceType: string, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfDeviceConfigRespDTO>;
+    public getAllToolTipByDeviceTypeUsingGET(deviceType: string, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfDeviceConfigRespDTO>>;
+    public getAllToolTipByDeviceTypeUsingGET(deviceType: string, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfDeviceConfigRespDTO>>;
+    public getAllToolTipByDeviceTypeUsingGET(deviceType: string, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (deviceType === null || deviceType === undefined) {
+            throw new Error('Required parameter deviceType was null or undefined when calling getAllToolTipByDeviceTypeUsingGET.');
+        }
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfDeviceConfigRespDTO>(`${this.basePath}/api/v1/device/device-config-properties/${encodeURIComponent(String(deviceType))}`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getAllVehicleByCustomerId
+     * 
+     * @param customerId customer-id
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllVehicleByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfVehicleResponseDTO>;
+    public getAllVehicleByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfVehicleResponseDTO>>;
+    public getAllVehicleByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfVehicleResponseDTO>>;
+    public getAllVehicleByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (customerId === null || customerId === undefined) {
+            throw new Error('Required parameter customerId was null or undefined when calling getAllVehicleByCustomerIdUsingGET.');
+        }
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfVehicleResponseDTO>(`${this.basePath}/api/v1/device/vehicle/${encodeURIComponent(String(customerId))}`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getAllVehicleDevicePositionByCustomerId
+     * 
+     * @param customerId customerId
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllVehicleDevicePositionByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfVehicleDevicePositonDTO>;
+    public getAllVehicleDevicePositionByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfVehicleDevicePositonDTO>>;
+    public getAllVehicleDevicePositionByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfVehicleDevicePositonDTO>>;
+    public getAllVehicleDevicePositionByCustomerIdUsingGET(customerId: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (customerId === null || customerId === undefined) {
+            throw new Error('Required parameter customerId was null or undefined when calling getAllVehicleDevicePositionByCustomerIdUsingGET.');
+        }
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfVehicleDevicePositonDTO>(`${this.basePath}/api/v1/device/${encodeURIComponent(String(customerId))}/vehicle-device-positions`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getAllVehicleDevicePosition
+     * 
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllVehicleDevicePositionUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfVehicleDevicePositonDTO>;
+    public getAllVehicleDevicePositionUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfVehicleDevicePositonDTO>>;
+    public getAllVehicleDevicePositionUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfVehicleDevicePositonDTO>>;
+    public getAllVehicleDevicePositionUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfVehicleDevicePositonDTO>(`${this.basePath}/api/v1/device/vehicle-device-positions`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getAllVehicle
+     * 
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllVehicleUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfVehicleResponseDTO>;
+    public getAllVehicleUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfVehicleResponseDTO>>;
+    public getAllVehicleUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfVehicleResponseDTO>>;
+    public getAllVehicleUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfVehicleResponseDTO>(`${this.basePath}/api/v1/device/get-vehicle`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getApiAuthorities
+     * 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getApiAuthoritiesUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<ApiAuthorityMapDTO>>;
+    public getApiAuthoritiesUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<ApiAuthorityMapDTO>>>;
+    public getApiAuthoritiesUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<ApiAuthorityMapDTO>>>;
+    public getApiAuthoritiesUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<Array<ApiAuthorityMapDTO>>(`${this.basePath}/api/v1/device/api-authorities`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getCACertificateMappingForCustomer
+     * 
+     * @param id id
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getCACertificateMappingForCustomerUsingGET(id: number, observe?: 'body', reportProgress?: boolean): Observable<Array<CustomerCnMappingDTO>>;
+    public getCACertificateMappingForCustomerUsingGET(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<CustomerCnMappingDTO>>>;
+    public getCACertificateMappingForCustomerUsingGET(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<CustomerCnMappingDTO>>>;
+    public getCACertificateMappingForCustomerUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling getCACertificateMappingForCustomerUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<Array<CustomerCnMappingDTO>>(`${this.basePath}/api/v1/device/customers/${encodeURIComponent(String(id))}/cn-mappings`,
+            {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,
@@ -490,6 +1938,62 @@ export class DeviceControllerService {
 
         return this.httpClient.get<DeviceResponseDTO>(`${this.basePath}/api/v1/device/getById/${encodeURIComponent(String(deviceId))}`,
             {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getDeviceConfigProperties
+     * 
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getDeviceConfigPropertiesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfDeviceConfigResponseDTO>;
+    public getDeviceConfigPropertiesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfDeviceConfigResponseDTO>>;
+    public getDeviceConfigPropertiesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfDeviceConfigResponseDTO>>;
+    public getDeviceConfigPropertiesUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfDeviceConfigResponseDTO>(`${this.basePath}/api/v1/device/get-device-config-properties`,
+            {
+                params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,
@@ -633,7 +2137,7 @@ export class DeviceControllerService {
      }
 
     /**
-     * getDeviceList
+     * Get all device list
      * 
      * @param page Page number of the requested page
      * @param size Size of a page
@@ -689,6 +2193,67 @@ export class DeviceControllerService {
     }
 
     /**
+     * To get device logical components by device type
+     * 
+     * @param deviceType deviceType
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getDeviceLogicalComponentByDeviceTypeUsingGET(deviceType: string, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfDeviceLogicalComponentDTO>;
+    public getDeviceLogicalComponentByDeviceTypeUsingGET(deviceType: string, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfDeviceLogicalComponentDTO>>;
+    public getDeviceLogicalComponentByDeviceTypeUsingGET(deviceType: string, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfDeviceLogicalComponentDTO>>;
+    public getDeviceLogicalComponentByDeviceTypeUsingGET(deviceType: string, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (deviceType === null || deviceType === undefined) {
+            throw new Error('Required parameter deviceType was null or undefined when calling getDeviceLogicalComponentByDeviceTypeUsingGET.');
+        }
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfDeviceLogicalComponentDTO>(`${this.basePath}/api/v1/device/logical-component/${encodeURIComponent(String(deviceType))}`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * getDeviceProperties
      * 
      * @param id id
@@ -721,6 +2286,123 @@ export class DeviceControllerService {
 
         return this.httpClient.get<BasicDevicePropertiesDTO>(`${this.basePath}/api/v1/device/${encodeURIComponent(String(id))}/device-properties`,
             {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To get device status codes by device type
+     * 
+     * @param deviceType deviceType
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getDeviceStatusCodesByDeviceTypeUsingGET(deviceType: string, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfDeviceStatusCodeDTO>;
+    public getDeviceStatusCodesByDeviceTypeUsingGET(deviceType: string, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfDeviceStatusCodeDTO>>;
+    public getDeviceStatusCodesByDeviceTypeUsingGET(deviceType: string, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfDeviceStatusCodeDTO>>;
+    public getDeviceStatusCodesByDeviceTypeUsingGET(deviceType: string, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (deviceType === null || deviceType === undefined) {
+            throw new Error('Required parameter deviceType was null or undefined when calling getDeviceStatusCodesByDeviceTypeUsingGET.');
+        }
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfDeviceStatusCodeDTO>(`${this.basePath}/api/v1/device/status-codes/${encodeURIComponent(String(deviceType))}`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To get all device status codes
+     * 
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getDeviceStatusCodesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfDeviceStatusCodeDTO>;
+    public getDeviceStatusCodesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfDeviceStatusCodeDTO>>;
+    public getDeviceStatusCodesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfDeviceStatusCodeDTO>>;
+    public getDeviceStatusCodesUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfDeviceStatusCodeDTO>(`${this.basePath}/api/v1/device/status-codes`,
+            {
+                params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,
@@ -774,6 +2456,9 @@ export class DeviceControllerService {
             }
         );
     }
+
+
+
 
     /**
      * getEventDataForDevice
@@ -901,6 +2586,52 @@ export class DeviceControllerService {
 
         return this.httpClient.post<Array<CustomerSummaryInfoDTO>>(`${this.basePath}/api/v1/device/customers/summary`,
             customerIds,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getToolTipByDeviceTypeAndTwinLabel
+     * 
+     * @param deviceType deviceType
+     * @param twinLabel twinLabel
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getToolTipByDeviceTypeAndTwinLabelUsingGET(deviceType: string, twinLabel: string, observe?: 'body', reportProgress?: boolean): Observable<DeviceConfigPropertiesDTO>;
+    public getToolTipByDeviceTypeAndTwinLabelUsingGET(deviceType: string, twinLabel: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<DeviceConfigPropertiesDTO>>;
+    public getToolTipByDeviceTypeAndTwinLabelUsingGET(deviceType: string, twinLabel: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<DeviceConfigPropertiesDTO>>;
+    public getToolTipByDeviceTypeAndTwinLabelUsingGET(deviceType: string, twinLabel: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (deviceType === null || deviceType === undefined) {
+            throw new Error('Required parameter deviceType was null or undefined when calling getToolTipByDeviceTypeAndTwinLabelUsingGET.');
+        }
+
+        if (twinLabel === null || twinLabel === undefined) {
+            throw new Error('Required parameter twinLabel was null or undefined when calling getToolTipByDeviceTypeAndTwinLabelUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<DeviceConfigPropertiesDTO>(`${this.basePath}/api/v1/device/device-config-properties/${encodeURIComponent(String(deviceType))}/${encodeURIComponent(String(twinLabel))}`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -1390,5 +3121,461 @@ export class DeviceControllerService {
             }
         );
     }
+
+    /**
+     * uploadFile
+     * 
+     * @param file file
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public uploadFileUsingPOST(file?: Blob, observe?: 'body', reportProgress?: boolean): Observable<ResponseMessageDTO>;
+    public uploadFileUsingPOST(file?: Blob, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ResponseMessageDTO>>;
+    public uploadFileUsingPOST(file?: Blob, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ResponseMessageDTO>>;
+    public uploadFileUsingPOST(file?: Blob, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'multipart/form-data'
+        ];
+
+        const canConsumeForm = this.canConsumeForm(consumes);
+
+        let formParams: { append(param: string, value: any): void | HttpParams; };
+        let useForm = false;
+        let convertFormParamsToString = false;
+        // use FormData to transmit files using content-type "multipart/form-data"
+        // see https://stackoverflow.com/questions/4007969/application-x-www-form-urlencoded-or-multipart-form-data
+        useForm = canConsumeForm;
+        if (useForm) {
+            formParams = new FormData();
+        } else {
+            formParams = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        }
+
+        if (file !== undefined) {
+            formParams = formParams.append('file', <any>file) || formParams;
+        }
+
+        return this.httpClient.post<ResponseMessageDTO>(`${this.basePath}/api/v1/device/upload-agencies`,
+            convertFormParamsToString ? formParams.toString() : formParams,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * uploadTblDeviceFile
+     * 
+     * @param file file
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public uploadTblDeviceFileUsingPOST(file?: Blob, observe?: 'body', reportProgress?: boolean): Observable<ResponseMessageDTO>;
+    public uploadTblDeviceFileUsingPOST(file?: Blob, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ResponseMessageDTO>>;
+    public uploadTblDeviceFileUsingPOST(file?: Blob, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ResponseMessageDTO>>;
+    public uploadTblDeviceFileUsingPOST(file?: Blob, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'multipart/form-data'
+        ];
+
+        const canConsumeForm = this.canConsumeForm(consumes);
+
+        let formParams: { append(param: string, value: any): void | HttpParams; };
+        let useForm = false;
+        let convertFormParamsToString = false;
+        // use FormData to transmit files using content-type "multipart/form-data"
+        // see https://stackoverflow.com/questions/4007969/application-x-www-form-urlencoded-or-multipart-form-data
+        useForm = canConsumeForm;
+        if (useForm) {
+            formParams = new FormData();
+        } else {
+            formParams = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        }
+
+        if (file !== undefined) {
+            formParams = formParams.append('file', <any>file) || formParams;
+        }
+
+        return this.httpClient.post<ResponseMessageDTO>(`${this.basePath}/api/v1/device/upload-device`,
+            convertFormParamsToString ? formParams.toString() : formParams,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * uploadTblFacilityFile
+     * 
+     * @param file file
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public uploadTblFacilityFileUsingPOST(file?: Blob, observe?: 'body', reportProgress?: boolean): Observable<ResponseMessageDTO>;
+    public uploadTblFacilityFileUsingPOST(file?: Blob, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ResponseMessageDTO>>;
+    public uploadTblFacilityFileUsingPOST(file?: Blob, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ResponseMessageDTO>>;
+    public uploadTblFacilityFileUsingPOST(file?: Blob, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'multipart/form-data'
+        ];
+
+        const canConsumeForm = this.canConsumeForm(consumes);
+
+        let formParams: { append(param: string, value: any): void | HttpParams; };
+        let useForm = false;
+        let convertFormParamsToString = false;
+        // use FormData to transmit files using content-type "multipart/form-data"
+        // see https://stackoverflow.com/questions/4007969/application-x-www-form-urlencoded-or-multipart-form-data
+        useForm = canConsumeForm;
+        if (useForm) {
+            formParams = new FormData();
+        } else {
+            formParams = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        }
+
+        if (file !== undefined) {
+            formParams = formParams.append('file', <any>file) || formParams;
+        }
+
+        return this.httpClient.post<ResponseMessageDTO>(`${this.basePath}/api/v1/device/upload-facility`,
+            convertFormParamsToString ? formParams.toString() : formParams,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * uploadTblOperatosFile
+     * 
+     * @param file file
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public uploadTblOperatosFileUsingPOST(file?: Blob, observe?: 'body', reportProgress?: boolean): Observable<ResponseMessageDTO>;
+    public uploadTblOperatosFileUsingPOST(file?: Blob, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ResponseMessageDTO>>;
+    public uploadTblOperatosFileUsingPOST(file?: Blob, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ResponseMessageDTO>>;
+    public uploadTblOperatosFileUsingPOST(file?: Blob, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'multipart/form-data'
+        ];
+
+        const canConsumeForm = this.canConsumeForm(consumes);
+
+        let formParams: { append(param: string, value: any): void | HttpParams; };
+        let useForm = false;
+        let convertFormParamsToString = false;
+        // use FormData to transmit files using content-type "multipart/form-data"
+        // see https://stackoverflow.com/questions/4007969/application-x-www-form-urlencoded-or-multipart-form-data
+        useForm = canConsumeForm;
+        if (useForm) {
+            formParams = new FormData();
+        } else {
+            formParams = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        }
+
+        if (file !== undefined) {
+            formParams = formParams.append('file', <any>file) || formParams;
+        }
+
+        return this.httpClient.post<ResponseMessageDTO>(`${this.basePath}/api/v1/device/upload-operator`,
+            convertFormParamsToString ? formParams.toString() : formParams,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * uploadTblVehicleFile
+     * 
+     * @param file file
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public uploadTblVehicleFileUsingPOST(file?: Blob, observe?: 'body', reportProgress?: boolean): Observable<ResponseMessageDTO>;
+    public uploadTblVehicleFileUsingPOST(file?: Blob, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ResponseMessageDTO>>;
+    public uploadTblVehicleFileUsingPOST(file?: Blob, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ResponseMessageDTO>>;
+    public uploadTblVehicleFileUsingPOST(file?: Blob, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'multipart/form-data'
+        ];
+
+        const canConsumeForm = this.canConsumeForm(consumes);
+
+        let formParams: { append(param: string, value: any): void | HttpParams; };
+        let useForm = false;
+        let convertFormParamsToString = false;
+        // use FormData to transmit files using content-type "multipart/form-data"
+        // see https://stackoverflow.com/questions/4007969/application-x-www-form-urlencoded-or-multipart-form-data
+        useForm = canConsumeForm;
+        if (useForm) {
+            formParams = new FormData();
+        } else {
+            formParams = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        }
+
+        if (file !== undefined) {
+            formParams = formParams.append('file', <any>file) || formParams;
+        }
+
+        return this.httpClient.post<ResponseMessageDTO>(`${this.basePath}/api/v1/device/upload-buses`,
+            convertFormParamsToString ? formParams.toString() : formParams,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To update devices by device-id and property Name which is not deleted
+     * 
+     * @param cReportedDataDTO cReportedDataDTO
+     * @param deviceId deviceId
+     * @param propertyName propertyName
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+     public updateDeviceByDeviceIdAndPropertyNameUsingPUT(cReportedDataDTO: CustomReportedDataReqDTO, deviceId: number, propertyName: string, observe?: 'body', reportProgress?: boolean): Observable<CustomReportedDataRespDTO>;
+     public updateDeviceByDeviceIdAndPropertyNameUsingPUT(cReportedDataDTO: CustomReportedDataReqDTO, deviceId: number, propertyName: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<CustomReportedDataRespDTO>>;
+     public updateDeviceByDeviceIdAndPropertyNameUsingPUT(cReportedDataDTO: CustomReportedDataReqDTO, deviceId: number, propertyName: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<CustomReportedDataRespDTO>>;
+     public updateDeviceByDeviceIdAndPropertyNameUsingPUT(cReportedDataDTO: CustomReportedDataReqDTO, deviceId: number, propertyName: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+ 
+         if (cReportedDataDTO === null || cReportedDataDTO === undefined) {
+             throw new Error('Required parameter cReportedDataDTO was null or undefined when calling updateDeviceByDeviceIdAndPropertyNameUsingPUT.');
+         }
+ 
+         if (deviceId === null || deviceId === undefined) {
+             throw new Error('Required parameter deviceId was null or undefined when calling updateDeviceByDeviceIdAndPropertyNameUsingPUT.');
+         }
+ 
+         if (propertyName === null || propertyName === undefined) {
+             throw new Error('Required parameter propertyName was null or undefined when calling updateDeviceByDeviceIdAndPropertyNameUsingPUT.');
+         }
+ 
+         let headers = this.defaultHeaders;
+ 
+         // to determine the Accept header
+         let httpHeaderAccepts: string[] = [
+             '*/*'
+         ];
+         const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+         if (httpHeaderAcceptSelected != undefined) {
+             headers = headers.set('Accept', httpHeaderAcceptSelected);
+         }
+ 
+         // to determine the Content-Type header
+         const consumes: string[] = [
+             'application/json'
+         ];
+         const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+         if (httpContentTypeSelected != undefined) {
+             headers = headers.set('Content-Type', httpContentTypeSelected);
+         }
+ 
+         return this.httpClient.put<CustomReportedDataRespDTO>(`${this.basePath}/api/v1/device/${encodeURIComponent(String(deviceId))}/reported/${encodeURIComponent(String(propertyName))}`,
+             cReportedDataDTO,
+             {
+                 withCredentials: this.configuration.withCredentials,
+                 headers: headers,
+                 observe: observe,
+                 reportProgress: reportProgress
+             }
+         );
+     }
+
+     /**
+     * getDeviceByIdAndPropertyName
+     * 
+     * @param id id
+     * @param propertyName propertyName
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getDeviceByIdAndPropertyNameUsingGET(id: number, propertyName: string, observe?: 'body', reportProgress?: boolean): Observable<CustomDesiredDataRespDTO>;
+    public getDeviceByIdAndPropertyNameUsingGET(id: number, propertyName: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<CustomDesiredDataRespDTO>>;
+    public getDeviceByIdAndPropertyNameUsingGET(id: number, propertyName: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<CustomDesiredDataRespDTO>>;
+    public getDeviceByIdAndPropertyNameUsingGET(id: number, propertyName: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling getDeviceByIdAndPropertyNameUsingGET.');
+        }
+
+        if (propertyName === null || propertyName === undefined) {
+            throw new Error('Required parameter propertyName was null or undefined when calling getDeviceByIdAndPropertyNameUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<CustomDesiredDataRespDTO>(`${this.basePath}/api/v1/device/${encodeURIComponent(String(id))}/desired/${encodeURIComponent(String(propertyName))}`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getIntermediateHierarchy
+     * 
+     * @param customerId customerId
+     * @param hierarchyType hierarchyType
+     * @param id id
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+     public getIntermediateHierarchyUsingGET(customerId: number, hierarchyType: string, id: number, observe?: 'body', reportProgress?: boolean): Observable<IntermediateHierarchyRespDTO>;
+     public getIntermediateHierarchyUsingGET(customerId: number, hierarchyType: string, id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<IntermediateHierarchyRespDTO>>;
+     public getIntermediateHierarchyUsingGET(customerId: number, hierarchyType: string, id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<IntermediateHierarchyRespDTO>>;
+     public getIntermediateHierarchyUsingGET(customerId: number, hierarchyType: string, id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+         if (customerId === null || customerId === undefined) {
+             throw new Error('Required parameter customerId was null or undefined when calling getIntermediateHierarchyUsingGET.');
+         }
+ 
+         if (hierarchyType === null || hierarchyType === undefined) {
+             throw new Error('Required parameter hierarchyType was null or undefined when calling getIntermediateHierarchyUsingGET.');
+         }
+ 
+         if (id === null || id === undefined) {
+             throw new Error('Required parameter id was null or undefined when calling getIntermediateHierarchyUsingGET.');
+         }
+ 
+         let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+         if (customerId !== undefined && customerId !== null) {
+             queryParameters = queryParameters.set('customerId', <any>customerId);
+         }
+         if (hierarchyType !== undefined && hierarchyType !== null) {
+             queryParameters = queryParameters.set('hierarchyType', <any>hierarchyType);
+         }
+         if (id !== undefined && id !== null) {
+             queryParameters = queryParameters.set('id', <any>id);
+         }
+ 
+         let headers = this.defaultHeaders;
+ 
+         // to determine the Accept header
+         let httpHeaderAccepts: string[] = [
+             '*/*'
+         ];
+         const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+         if (httpHeaderAcceptSelected != undefined) {
+             headers = headers.set('Accept', httpHeaderAcceptSelected);
+         }
+ 
+         // to determine the Content-Type header
+         const consumes: string[] = [
+         ];
+ 
+         return this.httpClient.get<IntermediateHierarchyRespDTO>(`${this.basePath}/api/v1/device/get-intermediate-hierarchy`,
+             {
+                 params: queryParameters,
+                 withCredentials: this.configuration.withCredentials,
+                 headers: headers,
+                 observe: observe,
+                 reportProgress: reportProgress
+             }
+         );
+     }
 
 }

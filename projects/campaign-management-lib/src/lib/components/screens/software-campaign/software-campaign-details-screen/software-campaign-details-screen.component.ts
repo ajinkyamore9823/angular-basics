@@ -106,11 +106,11 @@ customerId = this.selectedCustomer.customerId;
 
 
     this.campaignDataSource.data = this.campaignDetails.map(x => {
-    return {data : {id : x.campaignId},'NAME' : x?.title === undefined?'NA':x.title,'DESCRIPTION' :  'NA', 'TARGET DEVICE TYPE': x.targetType, 'DEVICE COUNT' : x.count,'IN PROGRESS': this.inprogressDevices,'FAILED': this.failedDevices, 'CAMPAIGN STATUS' : x.status, 'CREATED BY' : x.createdBy, 'DATE' : new Date(x.activationTime).toLocaleTimeString('en-US', { year:"numeric", month:"short", day:"numeric"}), children : []};
+    return {data : {id : x.campaignId},'NAME' : x?.title === undefined?'NA':x.title,'DESCRIPTION' :  x?.description === undefined?'NA':x?.description, 'TARGET DEVICE TYPE': x.targetType, 'DEVICE COUNT' : x.count,'IN PROGRESS': this.inprogressDevices,'FAILED': this.failedDevices, 'CAMPAIGN STATUS' :  x.status, 'CREATED BY' : x.createdBy, 'DATE' : new Date(x.activationTime).toLocaleTimeString('en-US', { year:"numeric", month:"short", day:"numeric"}), children : []};
   });
 
       this.configTableDataSource.data = this.campaignDetails.map(x => {
-    return {data : {id : x.campaignId},'NAME' : x?.title === undefined?'NA':x.title,'DESCRIPTION' :  'NA', 'TARGET DEVICE TYPE': x.targetType, 'DEVICE COUNT' : x.count,'IN PROGRESS': this.inprogressDevices,'FAILED': this.failedDevices, 'CAMPAIGN STATUS' : x.status, 'CREATED BY' : x.createdBy, 'DATE' : new Date(x.activationTime).toLocaleTimeString('en-US', { year:"numeric", month:"short", day:"numeric"}), children : []};
+    return {data : {id : x.campaignId},'NAME' : x?.title === undefined?'NA':x.title,'DESCRIPTION' :  x?.description === undefined?'NA':x?.description, 'TARGET DEVICE TYPE': x.targetType, 'DEVICE COUNT' : x.count,'IN PROGRESS': this.inprogressDevices,'FAILED': this.failedDevices, 'CAMPAIGN STATUS' :  x.status, 'CREATED BY' : x.createdBy, 'DATE' : new Date(x.activationTime).toLocaleTimeString('en-US', { year:"numeric", month:"short", day:"numeric"}), children : []};
   });
 
     this.campaignDataSource.data = [...this.campaignDataSource.data];

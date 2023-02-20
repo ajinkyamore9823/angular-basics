@@ -1,84 +1,173 @@
 <listing-content-area [listOptions]="listOptions" pageTitle="Customer Management"
   breadcrumb="Customer Management > Customer Details">
-  <tabs-content-area [mainContentOptions]="mainContentOptions" id="setBtnRgt">
-    <div class="py-3">
-      <div style="display: flex;background-color: rgba(41,61,74,0.46); 
-        border-radius: 8px; margin: 1em 0;flex-direction: column;">
+  <div style="position: sticky;top: 0vh;background-color: #1f2327; z-index: 10000;"[ngStyle]="{'top': breadHeight}">
+    <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
+      <app-button style="margin-left: 10px;" (click)="onCreateClicked()">New Customer</app-button>
+    </div>
+    <tabs [tabs]='["Customer Details"]' style="display: block;margin: 0 10px;"></tabs>
+  </div>
+  <div class="py-3" style="padding: right 50px;overflow-x: hidden;">
+    <div class="upper-container" style="width:100% ; background: rgba(41, 61, 74, 0.457425);">
+      <div class="frame" style="border-right: 1px solid #636465; ">
+        <img class="img-resize" src="assets\img\icon\customerShape.png" alt="">
+      </div>
+      <div class="field-container">
+        <div class="content-1 col-md-12" style="border-bottom: 1px solid #636465; width: -webkit-fill-available;">
+          <div class="device-name col-md-4">
+            <h5 class="mb-1 content-heading">Customer Name:</h5>
+            <h3 class="text-ellipses" title="{{selectionCustomer?.name}}">{{selectionCustomer?.name}}</h3>
+          </div>
 
-        <div style="display: flex;border-bottom: 1px solid #4E5458;">
-          <div class="cell-lg" style="padding-bottom: 1em;">
-            <div class="d-flex ">
-              <div class="user-fab fab-lg pr-5">{{selectionCustomer?.imageUrl}}</div>
-              <div>
-                <label >Customer Name:</label>
-                <h1 title="{{selectionCustomer?.name}}" class="mb-3 wordWrap">{{selectionCustomer?.name}}</h1>
-                <div style="display: flex;padding-bottom: 1em;">
-                  <div class="d-flex center" style="flex: 1;">
-                    <div class="cell-i" style="margin-left: 10px; align-items: center;">
-                      <img style="width: 18px;" src="../../../assets/img/user-icon.svg" alt="">
-                      <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                        <h4 class="customer-text">Users:</h4>
-                        <div style="margin: 0;">{{selectionCustomer?.userCount}}</div>
-                      </div>
-                    </div>
-                    <div class="px-5"></div>
-                    <div class="cell-i" style="margin-left: 10px; align-items: center;">
-                      <img style="width: 18px;" src="../../../assets/img/device-management-logo.svg" alt="">
-                      <div style="display: flex; flex-direction: column;align-items: center; justify-content: center;">
-                        <h4 class="customer-text">Devices:</h4>
-                        <div style="margin: 0;">{{selectionCustomer?.deviceCount}}</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div class="device-type col-md-4" style="border-left: 1px solid #636465; ">
+            <h5 class="mb-1 content-heading">Users:</h5>
+            <h3 class="text-ellipses" title="{{selectionCustomer?.userCount}}">{{selectionCustomer?.userCount}}</h3>
+          </div>
+          <div class="device-type col-md-4" style="border-left: 1px solid #636465; ">
+            <h5 class="mb-1 content-heading">Devices:</h5>
+            <h3 class="text-ellipses" style="width:225px ;" title="{{selectionCustomer?.deviceCount}}">
+              {{selectionCustomer?.deviceCount}}</h3>
+          </div>
+          <!-- <div class="device-type col-md-3"  >
+              <h5 class="mb-1 content-heading">Device Type</h5>
+              <h3 >Bus Validator </h3>
+          </div> -->
+        </div>
+        <div class="content-1 col-md-12" style="width: -webkit-fill-available">
+          <div class="device-name col-md-4">
+            <h5 class="mb-1 content-heading">Email:</h5>
+            <h3 class="text-ellipses" title="{{selectionCustomer?.email}}">{{selectionCustomer?.email}} </h3>
+          </div>
+          <div class="device-type col-md-4" style="border-left: 1px solid #636465; ">
+            <h5 class="mb-1 content-heading">Location:</h5>
+            <h3 class="text-ellipses" title="{{selectionCustomer?.location}}">{{selectionCustomer?.location}}</h3>
+          </div>
+          <div class="device-type col-md-4" style="border-left: 1px solid #636465; ">
+            <h5 class="mb-1 content-heading" style="width:225px ;">Contact Number:</h5>
+            <h3 class="text-ellipses" title="{{selectionCustomer?.contactNo}}">{{selectionCustomer?.contactNo}}</h3>
           </div>
         </div>
-
-        <div style="display: flex;border-bottom: 1px solid #4E5458;align-items: center;">
-          <div class="cell-wrapper">
-            <div class="cell-i">
-              <img style="height: 25px;width: 25px;" src="../../../assets/img/email-icon.svg" alt="">
-              <div>
-                <label>Email:</label>
-                <h4 class="customer-info">{{selectionCustomer?.email}}</h4>
-              </div>
-            </div>
-          </div>
-          <div class="cell-wrapper">
-            <div class="cell-i">
-              <img style="height: 25px;width: 25px;" src="../../../assets/img/city.svg" alt="">
-              <div>
-                <label>Location:</label>
-                <h4 class="customer-info">{{selectionCustomer?.location}}</h4>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div style="display: flex;align-items: center;">
-          <div class="cell-wrapper" style="border-bottom: none;">
-            <div class="cell-i">
-              <img style="height: 25px;width: 25px;" src="../../../assets/img/setting-icon.svg" alt="">
-              <div>
-                <label>Account Status:</label>
-                <h4 class="customer-info">{{selectionCustomer?.isActive ? 'Activated' : 'Not Active'}}</h4>
-              </div>
-            </div>
-          </div>
-          <div class="cell-wrapper" style="border-bottom: none;">
-            <div class="cell-i">
-              <img style="height: 25px;width: 25px;" src="../../../assets/img/date-of-creation-icon.svg" alt="">
-              <div>
-                <label>Date of Creation:</label>
-                <h4 class="customer-info">{{selectionCustomer?.createdOn | date : 'MMM d, y, h:mm:ss a'}}</h4>
-              </div>
-            </div>
-          </div>
-        </div>
-
       </div>
     </div>
-  </tabs-content-area>
+  </div>
+  <div class="row">
+    <div class="col-md-6" style="display: inline-flex;
+    justify-content: flex-start;
+    align-items: center;">
+      View List for &nbsp;
+      <app-dropdown id="refDataTyoe" style="display: block;" [options]="refDataTyoe" [key]="'key'"
+        (afterSelected)="afterSelectingRefDataType($event)" [value]="selectedRefDataType">
+      </app-dropdown>
+    </div>
+    <div class="col-md-6" style="display: flex;direction: rtl; align-items: center;">
+      <button class="button" style="font-family: 'Helvetica Neue'; font-size: 16px; margin-right: 0px;" (click)="onHumbergClick()">UPLOAD NEW FILE + </button>
+      <button class="button" style="font-family: 'Helvetica Neue'; font-size: 16px;"(click)="snav.toggle();onViewExistingFiles()">VIEW PREVIOUS FILES</button>
+    </div>
+    <!-- <div class="col-md-3"> -->
+    <app-dropdown style="display: none;flex: 2;width: 100%;" [options]="sortOptions2" [key]="'key'"
+      (afterSelected)="afterSelectingSortKey($event)">
+    </app-dropdown>
+
+    <!-- </div> -->
+  </div>
+  <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px;margin: 2em 0; padding: 0;">
+    <div class="p-3 row-set vcenter" style="margin: 0; background: transparent;  z-index: 1000;">
+      <div class="col-md-12" style="display: inline-flex">
+        <div class="py-2" style="
+        display: inline-flex;flex-direction: row;align-items: center;width: 100%;justify-content: space-between;
+      ">
+          <!-- Search Bar -->
+          <div class="search-wrapper" style="margin-right: 1em;width: 100%;">
+            <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel"
+              (ngModelChange)="updateSelectedSearchModelForData($event)" />
+            <img class="search-icon" src="assets/img/search-icon.svg" style="margin: 6px 4px 0 0;" alt="search-icon" />
+          </div>
+          <div style="display: inline-flex;" *ngIf="showView != 'files'">
+            <div style="padding: 0" class="" mat-button (click)="changeView('grid')" [ngStyle]="">
+              <img *ngIf="showView != 'grid'" class="select-deselect-icon icon-border-right"
+                src="assets/img/grid-deselected.png" alt="Globe Icon" />
+              <img *ngIf="showView == 'grid'" class="select-deselect-icon icon-border-right"
+                src="assets/img/grid-selected.png" alt="Globe Icon" />
+            </div>
+            <div style="padding: 0" class="" mat-button (click)="changeView('list')" [ngStyle]="">
+              <img *ngIf="showView != 'list'" class="select-deselect-icon icon-border-left"
+                src="assets/img/list2-deselected.png" alt="Globe Icon" />
+              <img *ngIf="showView == 'list'" class="select-deselect-icon icon-border-left"
+                src="assets/img/list2-selected.png" alt="Globe Icon" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="p-3 col-md-12" style="display: inline-flex; padding: 0rem 1rem !important;">
+      <h2 style="display: flex;flex: 2;justify-content: start;color: #FFFFFF;
+      font-family: 'Helvetica Neue Medium';font-style: normal;font-weight: 700;font-size: 16px;line-height: 19px;">Total {{totalItems}} {{getLabel(totalItems,activeSlide)}}</h2>
+      <div class="filterSelect">
+        <app-dropdown #sortRefData style="display: block;justify-content: end;width: 200px; background: #202B38 !important; " [options]="allSortType"
+          [key]="'key'" (afterSelected)="afterSelectingSortKey($event)">
+        </app-dropdown>
+      </div>
+    </div>
+    <button *ngIf="isBtnShow" class="col-md-2" style="height:32px ; position: relative;  top: 29px;left:20px; font-size: 16px;border: 1px solid #2695DF;
+  border-radius: 8px;" mat-stroked-button color="primary">View
+      Selected</button>
+    <div class="row p-3" *ngIf="showView == 'grid'">
+      <div *ngFor="let one of filteredRefData" style="height: fit-content;" class="col-md-4 mt-2 mb-2">
+        <lib-customer-details-hierarchy-screen (openHierarchy)="openHierarchyNav($event)" [one]="one" [dataViewOptions]="cols" [cardKeys]="cardKeys">
+        </lib-customer-details-hierarchy-screen >
+      </div>
+    </div>
+    <div class="row p-3" *ngIf="showView == 'list'">
+      <lib-data-table [rows]="filteredRefData" [selectCols]="selectableCols" (setSelected)="ss($event)"
+        [cols]="cardKeys">
+      </lib-data-table>
+    </div>
+    <div class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
+      <div>
+      </div>
+      <div class="px-3" *ngIf="PAGES > 1 && searchModel == ''">
+        <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
+        </pagination>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-12">
+    <mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="true ? 56 : 0">
+      <mat-sidenav #snav [mode]="'over'" [fixedInViewport]="true" [fixedTopGap]="0" [fixedBottomGap]="0" position="end"
+        class="row">
+        <mat-nav-list>
+          <div id="test1">
+            <div class="devices-count">
+              <h2 class="toolbar-filler"> {{showHierarchy ? totalHierarchy : totalFiles}} Files Found</h2>
+              <button mat-icon-button (click)="snav.toggle();clearSearchText();" class="mat-icon-button sidenav-toggle-button"
+                [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 6px;">
+                <mat-icon aria-label="Menu" class="material-icons" (click)="afterPageSelected(CURR_PAGE)">close
+                </mat-icon>
+              </button>
+            </div>
+            <div style="display: inline-flex; width: 100%;padding: 20px 22px;">
+              <div class="search-wrapper" style="height: 39px;width: 100%;margin-top: 10px;">
+                <input class="search-input" placeholder="Search File" type="search" [(ngModel)]="searchFile"
+                  (ngModelChange)="updateSelectedSearchModel($event)" />
+                <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon" />
+              </div>
+            </div>
+            <div class="row p-3" *ngIf="showPrevious"> <!-- add som condition for hdie show previous file data only when button clicked-->
+              <lib-data-table id="file-table" [rows]="filteredFileData" [selectCols]="selectColsForFile"
+                (setSelected)="downloadFile($event)" [cols]="cardKeys1"></lib-data-table>
+            </div>
+            <div class="row p-3" *ngIf="showHierarchy">
+              <lib-data-table id="file-table" [rows]="hData" [selectColsHierarchy]="selectColsForOperator"
+                 [cols]="colsData"></lib-data-table>
+            </div>
+
+          </div>
+
+
+
+        </mat-nav-list>
+      </mat-sidenav>
+
+    </mat-sidenav-container>
+  </div>
 </listing-content-area>

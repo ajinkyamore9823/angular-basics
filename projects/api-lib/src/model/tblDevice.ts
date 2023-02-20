@@ -9,11 +9,14 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
+import { Character } from './character';
 import { JsonNode } from './jsonNode';
 import { Timestamp } from './timestamp';
 
 
 export interface TblDevice { 
+    arrayId?: number;
+    arrayPosition?: number;
     connectionState?: string;
     createdAt?: Timestamp;
     customerId?: number;
@@ -21,6 +24,8 @@ export interface TblDevice {
     deleted?: boolean;
     deviceId?: number;
     faultStatus?: string;
+    hostDevice?: Character;
+    hostDeviceId?: number;
     id?: number;
     isDeleted?: boolean;
     latitude?: number;
@@ -29,6 +34,12 @@ export interface TblDevice {
     logicalDeviceId?: string;
     longitude?: number;
     operationalStatus?: string;
+    operatorId?: number;
+    position?: number;
+    positionName?: string;
     serialNo?: string;
+    stationId?: number;
+    subStationId?: number;
     title?: string;
+    vehicleId?: number;
 }

@@ -11,7 +11,7 @@
  */
 
 
- export interface TblDeviceTypeDTO { 
+export interface TblDeviceTypeDTO { 
     deviceType?: string;
     deviceTypeName?: string;
 }

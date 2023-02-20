@@ -12,6 +12,8 @@ input:disabled,
   color: #FFF;
   border: 1px solid #7B7B7B;
   border-radius: 8px;
+  font-size: 16px;
+  font-family: 'Helvetica Neue';
 
   &:focus {
     background-color: transparent;
@@ -46,6 +48,7 @@ input:disabled,
   label {
     color: #BBBDC0;
     font-size: 14px;
+    font-family: 'Helvetica Neue';
     letter-spacing: 0;
     line-height: 16px;
 
@@ -90,4 +93,8 @@ input:disabled,
   padding: 2px;
   border-radius: 80px;
   border: 1.5px solid #6A7987;
+}
+::ng-deep button.mat-menu-item{
+  font-family: 'Helvetica Neue';
+  font-size: 16px;
 }

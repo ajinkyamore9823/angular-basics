@@ -101,7 +101,7 @@ johnsonRod = {
 
             } else {
                 jR.jsonFormDIV_JQ.text("");
-                alert("Source was invalid.\n\n" + msg_str);
+                // alert("Source was invalid.\n\n" + msg_str);
             }
 
         }

@@ -12,6 +12,9 @@
 
 
 export interface OperatorDTO { 
+    agencyId?: number;
+    geographicalArea?: string;
     operatorId?: number;
     operatorName?: string;
+    operatorType?: number;
 }

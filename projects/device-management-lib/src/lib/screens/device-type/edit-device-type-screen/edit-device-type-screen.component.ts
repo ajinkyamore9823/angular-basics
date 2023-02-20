@@ -16,6 +16,7 @@ export class EditDeviceTypeScreenComponent implements OnInit {
   deviceTypeValue: any;
   deviceTypeIdValue: any;
   deviceTypeNameValue: any;
+  acronym: any;
 
   constructor(
     private intercom: IntercomService,
@@ -48,6 +49,7 @@ export class EditDeviceTypeScreenComponent implements OnInit {
         deviceTypeId : "",
         deviceTypeName : "",
         deviceType : "",
+        acronym: ""
         }
 
   cancleClicked() {
@@ -57,12 +59,14 @@ export class EditDeviceTypeScreenComponent implements OnInit {
   saveDevice() {
     this.updateData.deviceType = this.getformControls().deviceType.value;
     this.updateData.deviceTypeName = this.getformControls().deviceTypeName.value;
+    this.updateData.acronym = this.getformControls().acronym.value;
         
         if (!this.validate()) {
           console.log(this.editDeviceForm.hasError);
           console.log("missed fields>>>>>>>>>",this.missedFields);
-          let errorField1 = "device Type Name"
-          let errorField2 = "device Type"
+          let errorField1 = "Device Type Name"
+          let errorField2 = "Device Type"
+          let errorField3 = "Acronym"
           let errText = ""
           this.missedFields.forEach(el => {
             if(el === "deviceType"){
@@ -70,6 +74,9 @@ export class EditDeviceTypeScreenComponent implements OnInit {
             }
             if(el === "deviceTypeName"){
                 errText += " "+errorField1
+            }
+            if(el == "acronym"){
+              errText += " "+errorField3
             }
           });
           this.intercom.showToaster('Please fill missing details', `Please fill information for ${errText} `, TOASTER_TYPES.ERROR);
@@ -85,6 +92,7 @@ export class EditDeviceTypeScreenComponent implements OnInit {
           params = {
             deviceTypeName: this.getformControls().deviceTypeName.value,
             deviceType: this.getformControls().deviceType.value,
+            acronym : this.getformControls().acronym.value
           }
           console.log("Pyshed: ", params);
 
@@ -129,10 +137,13 @@ export class EditDeviceTypeScreenComponent implements OnInit {
         [Validators.required, Validators.maxLength(255), Validators.minLength(2)]),
       deviceType: new FormControl(null,
       [Validators.required, Validators.maxLength(50), Validators.minLength(2)]),
+      acronym : new FormControl(null,
+        [Validators.required, Validators.maxLength(50), Validators.minLength(2)])
     });
     this.editDeviceForm.patchValue({
       deviceTypeName: this.selectedDeviceType.deviceTypeName,
-      deviceType: this.selectedDeviceType.deviceType
+      deviceType: this.selectedDeviceType.deviceType,
+      acronym : this.selectedDeviceType.acronym
     });
     this.selectedDeviceTypeId = this.selectedDeviceType.deviceTypeId;
     if (this.selectedDeviceTypeId != null) {
@@ -141,6 +152,7 @@ export class EditDeviceTypeScreenComponent implements OnInit {
         this.deviceTypeValue = respd.content[0].deviceType;
         this.deviceTypeNameValue = respd.content[0].deviceTypeName
         this.deviceTypeIdValue = respd.content[0].deviceTypeId;
+        this.acronym = respd.content[0].acronym;
       });
     }
   }
@@ -152,7 +164,7 @@ export class EditDeviceTypeScreenComponent implements OnInit {
   validate() {
     this.missedFields = [];
     this.editDeviceForm.markAllAsTouched();
-    if (this.getVal('deviceTypeName').length === 0 || this.getVal('deviceType').length === 0) {
+    if (this.getVal('deviceTypeName').length === 0 || this.getVal('deviceType').length === 0 || this.getVal('acronym').length === 0) {
       return false;
     }
     return true;
