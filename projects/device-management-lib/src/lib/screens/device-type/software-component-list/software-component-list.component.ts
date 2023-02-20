@@ -117,6 +117,12 @@ export class SoftwareComponentListComponent implements OnInit {
           this.loading = false;
           dialogRef.close();
         }, 1000);
+      },
+      error =>{
+            this.dataSource = [];
+            // this.loading = false;
+            //inp.value = null;
+            this.file = null;
       });
       this.loading = true;
     }
@@ -179,18 +185,24 @@ export class SoftwareComponentListComponent implements OnInit {
                 } else {
                   this.dataSource.data = arg.map(x => {
                     this.swVersion = x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'];
-                    return {
-                      'COLLECTION NAME': 'OpSoftwareManifestCollection',
-                      'DEVICE TYPE': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'],
-                      'VERSION NUMBER': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'],
-                      'SOFTWARE MANIFEST FILE': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'],
-                      children: x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest.map((y: any) => {
-                        return {
-                          'COMPONENT FILE NAME': y['component-file-name'],
-                          'VERSION NUMBER': y['version-number']
-                        };
-                      })
-                    };
+              let submanifest;
+              if (Array.isArray(x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest)) {
+                submanifest = x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest;
+              } else if (typeof x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest === 'object') {
+                submanifest = [x?.OpSoftwareManifestCollection?.OpSoftwareManifest?.submanifest?.OpSoftwareSubmanifest];
+              }
+              return {
+                'COLLECTION NAME': 'OpSoftwareManifestCollection',
+                'DEVICE TYPE': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'],
+                'VERSION NUMBER': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['version-num'],
+                'SOFTWARE MANIFEST FILE': x?.OpSoftwareManifestCollection?.OpSoftwareManifest['component-file-name'],
+                children: submanifest.map((y: any) => {
+                  return {
+                    'COMPONENT FILE NAME': y['component-file-name'],
+                    'VERSION NUMBER': y['version-number']
+                  };
+                })
+              };
                   });
                   console.log('args', arg, this.dataSource.data);
                 }
@@ -201,6 +213,12 @@ export class SoftwareComponentListComponent implements OnInit {
                 dialogRef.close();
               }, 1000);
               this.loading = true;
+            },
+            error =>{
+                  this.dataSource = [];
+                  // this.loading = false;
+                  inp.value = null;
+                  this.file = null;
             });
         }
       }

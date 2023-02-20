@@ -1,27 +1,27 @@
 
 <mat-card style="padding: 0px;border-radius: 8px;" class="device-card-class card-class card-bg" >
-    <div (click)="showHierarchy($event, one)" style="padding: 10px; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0; line-height: 30px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"
+    <div (click)="showHierarchy($event, one)" style="padding: 10px; font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0; line-height: 30px;white-space: nowrap !important;overflow: hidden;text-overflow: ellipsis;"
         title="{{one[cardKeys[0]] || 'NA'}}">
-            <span class="text-wrap">{{one[cardKeys[0]] || "NA"}}</span>
+            <span class="text-wrap" style="white-space: nowrap !important;">{{one[cardKeys[0]] || "NA"}}</span>
     </div>
     <mat-divider></mat-divider>
     <div style="padding-left: 10px;display: flex;align-items: center;text-align: start;border-bottom-left-radius: 8px;">
         <div (click)="showHierarchy($event, one)" style="flex: 1; white-space: nowrap;
     overflow: hidden;">
-            <div style="font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 24px;">
+            <div style="font-family: 'Helvetica Neue'; font-size: 10px; letter-spacing: 0; line-height: 24px;">
                 {{keyColumnMappaing[cardKeys[1]]}}: </div>
-            <div style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 24px; ">
+            <div style=" font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 24px; ">
                 {{one[cardKeys[1]] || "NA"}}</div>
         </div>
 
         <div (click)="showHierarchy($event, one)" style="flex: 1; white-space: nowrap;
     overflow: hidden;margin-left: 10px;" *ngIf="checkToShow('activeFaults')">
-            <div style=" font-family: 'Roboto'; font-size: 10px; letter-spacing: 0; line-height: 24px;">
+            <div style=" font-family: 'Helvetica Neue'; font-size: 10px; letter-spacing: 0; line-height: 24px;">
                 {{keyColumnMappaing[cardKeys[2]]}}:
             </div>
             <div>
                 <div
-                    style=" font-family: 'Roboto'; font-size: 12px; letter-spacing: 0; line-height: 24px;  float: left;">
+                    style=" font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 24px;  float: left;">
                     {{one[cardKeys[2]] || "None"}}</div>
             </div>
         </div>
@@ -40,23 +40,23 @@
  <ng-template #infoicon>
     <div>
         <div *ngIf="keyColumnMappaing[cardKeys[3]] != null">    
-        <label style="font-weight: 100;font-size: 10px;"> {{keyColumnMappaing[cardKeys[3]]}} </label><br />
+        <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';"> {{keyColumnMappaing[cardKeys[3]]}} </label><br />
         <span style="white-space: nowrap;
-        text-overflow: ellipsis;overflow: hidden;">{{one[cardKeys[3]] || "NA"}}
+        text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';">{{one[cardKeys[3]] || "NA"}}
             <br /></span>
         </div>
         <div *ngIf="keyColumnMappaing[cardKeys[4]] != null">    
         <mat-divider style="padding-top: 7px;"></mat-divider>
-        <label style="font-weight: 100;font-size: 10px;"> {{keyColumnMappaing[cardKeys[4]]}} </label><br />
+        <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';"> {{keyColumnMappaing[cardKeys[4]]}} </label><br />
         <span style="white-space: nowrap;
-        text-overflow: ellipsis;overflow: hidden;">{{one[cardKeys[4]] || "NA"}}
+        text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';">{{one[cardKeys[4]] || "NA"}}
             <br /></span>
         </div>
         <div *ngIf="keyColumnMappaing[cardKeys[5]] != null">    
             <mat-divider style="padding-top: 7px;"></mat-divider>
-            <label style="font-weight: 100;font-size: 10px;"> {{keyColumnMappaing[cardKeys[5]]}} </label><br />
+            <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';"> {{keyColumnMappaing[cardKeys[5]]}} </label><br />
             <span style="white-space: nowrap;
-            text-overflow: ellipsis;overflow: hidden;">{{one[cardKeys[5]] || "NA"}}
+            text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';">{{one[cardKeys[5]] || "NA"}}
                 <br /></span>
             </div>
         <!-- <label style="font-weight: 100;font-size: 10px;">Agency Name</label><br />

@@ -80,7 +80,7 @@ export class DeviceTypeScreenComponent implements OnInit {
   SWColumns = ['Component File Name', 'Version'];
   DSCColumns = ['Status Code', 'Description', 'type'];
   EPColumns = ['Device type', 'Configuration label', 'Description'];
-  ViewPreviousColumns = ['file name', 'date & time', 'uploaded by', 'downnload']
+  ViewPreviousColumns = ['file name', 'date & time', 'uploaded by', 'download']
   selectColsForFile = [{
     name: "File Id",
     value: "File Id",
@@ -603,6 +603,9 @@ export class DeviceTypeScreenComponent implements OnInit {
       this.selectedDevicesView = this.devicesForfilter.filter(file => file["serialNo"].toLowerCase().indexOf(deviceName.toLowerCase()) >= 0)
     ]
   }
-
+  clearSearchText() {
+    this.searchDevice = '';
+  
+  }
 
 }

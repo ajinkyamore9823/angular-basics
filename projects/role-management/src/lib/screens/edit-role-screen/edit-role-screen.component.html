@@ -11,7 +11,7 @@
           <img src="assets/img/customer-icon.svg" alt="user-icon" style="margin-top: 1em;">
           <div class="p-2"></div>
           <div class="w-100">
-            <label for="role_name" class="new-role-text" >Role Name</label>
+            <label for="role_name" class="new-role-text" style="font-size: 14px;font-family: 'Helvetica Neue';"  >Role Name:</label>
             <input [(ngModel)]="selectedRole.name"
               [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError}"
               formControlName="roleInput" placeholder="Enter New Role Name" id="role_name" class="form-control"
@@ -32,7 +32,7 @@
           <div style="max-width: 60%;flex: 1;margin: auto;   font-size: 16px;
           line-height: 21px;
           color:#DADDE0; 
-          font-family: 'Roboto Bold';
+          font-family: 'Helvetica Neue Bold';
           ">
             Assign Privileges
           </div>
@@ -42,7 +42,7 @@
             <label for="first_name" style="  font-size: 14px;
             line-height: 16px;
             color:#DADDE0; 
-            font-family: 'Roboto Regular';">Duplicate privileges from existing roles
+            font-family: 'Helvetica Neue';">Duplicate privileges from existing roles:
             </label>
             <div class="input-group mb-2" (click)="onRolesClicked()">
               <input disabled="true" formControlName="selectedRoleInput" id="password_input" style="border-right: none;"
@@ -74,8 +74,8 @@
                   {{ item | json }} -->
               <mat-checkbox [(ngModel)]="item.enabled">
                 <div>
-                  <div style="font-family: 'Roboto Bold'; font-size: 14px;">{{ item.authorityName | titlecase }}</div>
-                  <div style="font-size: 12px;line-height: 16px;white-space: pre-wrap;font-weight: 300;">
+                  <div style="font-family: 'Helvetica Neue Bold'; font-size: 16px;">{{ item.authorityName | titlecase }}</div>
+                  <div style="font-size: 14px;line-height: 16px;white-space: pre-wrap;font-weight: 400;font-family: 'Helvetica Neue'">
                     {{ item.description }}</div>
                 </div>
               </mat-checkbox>

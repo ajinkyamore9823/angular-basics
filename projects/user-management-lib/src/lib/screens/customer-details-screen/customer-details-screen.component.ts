@@ -1738,7 +1738,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
     //   return;
     // }
     this.selectCols = [...this.selectColsForFile]
-    this.cardKeys1 = ["filename", "uploadedBy", "uploadedOn", 'downnload']
+    this.cardKeys1 = ["filename", "uploadedBy", "uploadedOn", 'download']
     this.totalFiles = 0;
     this.referenceDataFilesControllerService.getAllFileDetailsUsingGET(this.selectionCustomer.customerId, this.snakeToHypen(localStorage.getItem('upload title'))).subscribe(data => {
       this.fileData = data?.content
@@ -1954,5 +1954,23 @@ export class CustomerDetailsScreenComponent implements OnInit {
     this.showHierarchy = true;
     this.showPrevious = false;
     this.myNav.toggle();
+  }
+  
+  getLabel(size, label){
+    if(size <= 1){
+      return label
+    }else if(label != undefined){
+      switch (this.activeSlide) {
+        case 'Agency': return 'Agencies'
+        case 'Operator': return 'Operators'        
+        case 'Facility': return 'Facilities'
+        case 'Station': return 'Stations'
+        case 'Sub Station': return 'Sub Stations'
+        case 'Vehicle': return 'Vehicles'
+        case 'Vehicle Device Position': return 'Vehicle Device Positions'
+        case 'Gate Array': return 'Gate Arrays'
+        case 'Station Device Position': return 'Station Device Positions'
+      }
+    }
   }
 }

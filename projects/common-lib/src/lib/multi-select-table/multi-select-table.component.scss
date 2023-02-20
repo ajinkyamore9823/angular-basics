@@ -1,5 +1,5 @@
 :host::ng-deep .ngx-datatable.bootstrap .datatable-header {
-  background: #1C394D !important;
+  background: rgb(0, 67, 115)!important;
   border-radius: 8px !important;
   padding-left: 0 !important;
   padding-right: 0 !important;
@@ -29,6 +29,7 @@
   padding-top: 5px;
   padding-bottom: 5px;
   background-color: #252d3700;
+  font-family: 'Helvetica Neue';
 }
 
 :host::ng-deep .datatable-row-wrapper {

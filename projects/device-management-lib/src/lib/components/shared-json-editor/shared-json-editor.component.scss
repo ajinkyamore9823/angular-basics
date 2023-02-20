@@ -64,6 +64,7 @@ ol {
   border: 1px solid #7B7B7B;
   border-radius: 8px;
   color: #fff;
+  font-family: 'Helvetica Neue';
 }
 
 .example-tree li {
@@ -125,6 +126,7 @@ LI {
   z-index: 100000000;
   justify-content: space-between;
   font-size: 16px !important;
+  font-family: 'Helvetica Neue';
 }
 
 ::ng-deep .cdk-overlay-connected-position-bounding-box {
@@ -137,6 +139,7 @@ LI {
   border-bottom: 1px solid #636465;
   padding: 0 2em !important;
   font-size: 16px !important;
+  font-family: 'Helvetica Neue';
 
   &:hover {
     background: rgba(183, 226, 255, 0.11);
@@ -155,6 +158,7 @@ LI {
 .dropdownLabel {
   white-space: nowrap;
   overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .mainDropdwnDiv {
@@ -169,7 +173,7 @@ LI {
 
 
 ::ng-deep .newProp button.app-btn {
-  font-family: 'Roboto' !important;
+  font-family: 'Helvetica Neue';
   font-style: normal;
   font-weight: 400;
   font-size: 14px;

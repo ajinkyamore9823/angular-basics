@@ -14,7 +14,9 @@
   <div class="py-3" style="padding: right 50px;overflow-x: hidden;" *ngIf="listOptions['list'].length > 0">
   <div class="upper-container" style="width:100% ; background: rgba(41, 61, 74, 0.457425);" *ngIf="!showMap && !showFilter">
     <div class="frame" style="border-right: 1px solid #636465; ">
-      <img class="" src="assets\img\icon\image 7.svg" alt="">
+      <img *ngIf="selectedDeviceDetails?.deviceType == '47'" class="" src="assets\img\icon\image 7.svg" alt="">
+      <img *ngIf="selectedDeviceDetails?.deviceType == '27'" class="" src="assets\img\icon\gate-icon.png" alt="">
+      <img *ngIf="selectedDeviceDetails?.deviceType == '30'" class="" src="assets\img\icon\tvm-icon.png" alt="">
     </div>
     <div class="field-container">
       <div class="content-1 col-md-12" style="border-bottom: 1px solid #636465; width: -webkit-fill-available;">
@@ -61,28 +63,35 @@
             position="end" class="row">
             <mat-nav-list>
               <div id="test1">
-                <div class="devices-count" >
-                  <span class="toolbar-filler" style="flex: 1 1 auto;"> {{deviceCount}} Devices Found</span>
+                <div class="devices-count"  style="padding:10px">
+                  <span class="toolbar-filler" style="flex: 1 1 auto;font-size: 32px;
+                  font-family: 'Helvetica Neue ';font-weight: 400;"> {{deviceCount}} Devices Found</span>
                   <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
                     [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 6px;">
                     <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
                   </button>
                 </div>
                 <mat-divider></mat-divider>
-                <div style="display: inline-flex; width: 100%;padding: 0px 22px;">
-                  <div class="search-wrapper" style="height: 39px;width: 100% !important;margin-top: 10px;">
+                <div style="display: inline-flex; width: 100%;padding: 20px 22px;">
+                  <div class="search-wrapper" style="height: 39px;width: 394px;margin-top: 10px;">
                     <input class="search-input" placeholder="Search Device" type="search" [ngModel]="searchDevice"
                       (ngModelChange)="
                         updateSelectedSearchModelForDevice($event)
                       " />
+                      
                     <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon" />
                   </div>
+                    <app-dropdown style="display: flex; float: right; margin-right: 5px;margin-top:10px;position: absolute; right: 5em;height: 32px !important;width: 120px !important;"
+                                  [options]="sortOptions" [key]="'key'" (afterSelected)="afterSortTypeSelected($event)"
+                                  [value]="'Sort by'" class="sortby">Sort by
+                    </app-dropdown>
+                  
                 </div>
                 <div class="row" id="test2" style="overflow-x: hidden;overflow-y: auto; width: 100%; max-height: 100vh;padding: 22px 20px">
-                  <div *ngFor="let one of selectedDevicesView" style="height: fit-content; " class="col-md-3 mt-2 mb-2">
+                  <div *ngFor="let one of selectedDevicesView" style="height: fit-content; " class="col-4 mt-2 mb-2">
                     <device-card [one]="one"  [dataViewOptions]="dataview" [allowSelection]="false" [isDrawerOpen]="true"></device-card>
                   </div>
-                  <span *ngIf="deviceCount == 0">No data available.</span>
+                  <span *ngIf="deviceCount == 0" style="font-family: 'Helvetica Neue';">No data available.</span>
                 </div>
               </div>
             </mat-nav-list>
@@ -254,7 +263,7 @@
               <ng-container *ngIf="activeDeviceConfSlide == 'Software Manifest'">
                 <app-nested-collapsible-table [dataSource]="softwareManifestDataSource.data"
                   (rowClicked)="softwareRowClicked($event)" [forSoftware]='false'>
-                  <div style="background: rgba(0,169,255,0.06); padding: 1em; border-radius: 8px;">
+                  <div style="background: rgba(0,169,255,0.06); padding: 1em; border-radius: 8px;font-family: 'Helvetica Neue';">
                     Lorem, ipsum dolor sit amet consectetur adipisicing elit. Rerum similique doloremque ex suscipit
                     deleniti mollitia ut itaque. Ipsam quos ipsa non dolorem commodi accusantium adipisci quia nam
                     provident exercitationem ipsum eos dignissimos repudiandae, ad molestias culpa harum. Nihil aliquam
