@@ -11,7 +11,7 @@ import { IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 export class SelectCommandPopupComponent implements OnInit {
 
   commandOptions: object[] = [];
-  command: any = false;
+  command: any ;
   wbCommands;
   commandParams: any;
   commandDetails: any;
