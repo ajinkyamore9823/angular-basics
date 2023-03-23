@@ -10,7 +10,7 @@ import { UpdateDeviceTypeRequestDTO } from 'api-lib/model/updateDeviceTypeReques
 @Component({
   selector: 'lib-edit-device-type-screen',
   templateUrl: './edit-device-type-screen.component.html',
-  styleUrls: ['./edit-device-type-screen.component.scss']
+  styleUrls: ['../../device-common-screen.scss']
 })
 export class EditDeviceTypeScreenComponent implements OnInit {
   deviceTypeValue: any;

@@ -8,7 +8,7 @@ import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES } fro
 @Component({
   selector: 'lib-device-status-codes',
   templateUrl: './device-status-codes.component.html',
-  styleUrls: ['./device-status-codes.component.scss']
+  styleUrls: ['../../device-type.scss']
 })
 export class DeviceStatusCodesComponent implements OnInit {
 

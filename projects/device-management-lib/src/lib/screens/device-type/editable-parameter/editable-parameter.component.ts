@@ -8,7 +8,7 @@ import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES } fro
 @Component({
   selector: 'lib-editable-parameter',
   templateUrl: './editable-parameter.component.html',
-  styleUrls: ['./editable-parameter.component.scss']
+  styleUrls: ['../../device-type.scss']
 })
 export class EditableParameterComponent implements OnInit {
 

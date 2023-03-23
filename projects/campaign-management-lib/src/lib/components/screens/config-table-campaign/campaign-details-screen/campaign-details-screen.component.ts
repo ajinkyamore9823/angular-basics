@@ -9,7 +9,7 @@ declare var bigInt;
 @Component({
   selector: 'lib-campaign-details-screen',
   templateUrl: './campaign-details-screen.component.html',
-  styleUrls: ['./campaign-details-screen.component.scss']
+  styleUrls: ['../../common5.scss']
 })
 export class CampaignDetailsScreenComponent implements OnInit {
 

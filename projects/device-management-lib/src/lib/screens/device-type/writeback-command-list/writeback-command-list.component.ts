@@ -8,7 +8,7 @@ import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES } fro
 @Component({
   selector: 'lib-writeback-command-list',
   templateUrl: './writeback-command-list.component.html',
-  styleUrls: ['./writeback-command-list.component.scss']
+  styleUrls: ['../../device-type.scss']
 })
 export class WritebackCommandListComponent implements OnInit {
   public file: any;

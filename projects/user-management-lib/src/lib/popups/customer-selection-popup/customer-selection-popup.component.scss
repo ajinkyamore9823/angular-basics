@@ -1,40 +1,44 @@
-.x-icon-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 35px;
-  width: 35px;
-  border-radius: 1000px;
-  background-color: #3F6179;
-  text-align: center;
+@import "../selection-popup.scss" ;
 
-  mat-icon {
-    font-size: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-}
+@import "../../../../../role-management/src/lib/components/roles-selection-popup/roles-selection.scss" ;
+
+// .x-icon-wrapper {
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   height: 35px;
+//   width: 35px;
+//   border-radius: 1000px;
+//   background-color: #3F6179;
+//   text-align: center;
+
+//   mat-icon {
+//     font-size: 20px;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//   }
+// }
 
 
-.y-icon-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 35px;
-  width: 35px;
-  border-radius: 1000px;
-  background-color: var(--yellow);
-  // display: inline-block;
-  text-align: center;
+// .y-icon-wrapper {
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   height: 35px;
+//   width: 35px;
+//   border-radius: 1000px;
+//   background-color: var(--yellow);
+//   // display: inline-block;
+//   text-align: center;
 
-  mat-icon {
-    font-size: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-}
+//   mat-icon {
+//     font-size: 20px;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//   }
+// }
 
 .customer-select-wrapper {
   display: block;
@@ -55,64 +59,64 @@
     border-bottom: 1px solid #7B7B7B;
   }
 
-  .customer-select-body {
-    padding: 1em;
-    display: flex;
-    // flex-direction: column;
-    overflow: auto;
-    height: 50vh;
+//   .select-body {
+//     padding: 1em;
+//     display: flex;
+//     // flex-direction: column;
+//     overflow: auto;
+//     height: 50vh;
 
 
-    div {
-      display: block;
+//     div {
+//       display: block;
 
-      div {
-        flex: 1;
-        flex-direction: column;
-        overflow: auto;
-        height: 100%;
+//       div {
+//         flex: 1;
+//         flex-direction: column;
+//         overflow: auto;
+//         height: 100%;
 
-        mat-checkbox {
-          width: 100%;
-        }
+//         mat-checkbox {
+//           width: 100%;
+//         }
 
-        &::-webkit-scrollbar {
-          width: 8px;
-        }
+//         &::-webkit-scrollbar {
+//           width: 8px;
+//         }
 
-        &::-webkit-scrollbar-track {
-          background-color: #293645;
-        }
+//         &::-webkit-scrollbar-track {
+//           background-color: #293645;
+//         }
 
-        &::-webkit-scrollbar-thumb {
-          background-color: #3F6179;
-          border: 0.2px solid #293645;
-          border-radius: 4px;
-        }
-      }
-    }
+//         &::-webkit-scrollbar-thumb {
+//           background-color: #3F6179;
+//           border: 0.2px solid #293645;
+//           border-radius: 4px;
+//         }
+//       }
+//     }
 
-    &::-webkit-scrollbar {
-      width: 8px;
-    }
+//     &::-webkit-scrollbar {
+//       width: 8px;
+//     }
 
-    &::-webkit-scrollbar-track {
-      background-color: #293645;
-    }
+//     &::-webkit-scrollbar-track {
+//       background-color: #293645;
+//     }
 
-    &::-webkit-scrollbar-thumb {
-      background-color: #3F6179;
-      border: 0.2px solid #293645;
-      border-radius: 4px;
-    }
+//     &::-webkit-scrollbar-thumb {
+//       background-color: #3F6179;
+//       border: 0.2px solid #293645;
+//       border-radius: 4px;
+//     }
 
-    mat-radio-button {
-      display: block;
-      width: 100%;
-      padding: 0.5em;
-    }
-  }
-}
+//     mat-radio-button {
+//       display: block;
+//       width: 100%;
+//       padding: 0.5em;
+//     }
+//   }
+ }
 
 ::ng-deep .mat-checkbox-frame {
   border-color: var(--border) !important;

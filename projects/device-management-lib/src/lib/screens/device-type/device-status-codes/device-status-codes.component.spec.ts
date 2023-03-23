@@ -8,9 +8,9 @@ describe('DeviceStatusCodesComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ DeviceStatusCodesComponent ]
+      declarations: [DeviceStatusCodesComponent]
     })
-    .compileComponents();
+      .compileComponents();
   });
 
   beforeEach(() => {
@@ -21,5 +21,12 @@ describe('DeviceStatusCodesComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  fit("calling createNewGroup function", () => {
+
+    component.onUploadClicked();
+    component.createNewGroup();
+    expect(component.createNewGroup).toBeTruthy;
   });
 });

@@ -1,48 +1,50 @@
-.x-icon-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 35px;
-  width: 35px;
-  border-radius: 1000px;
-  background-color: #3F6179;
-  text-align: center;
+@import "../../components/roles-selection-popup/roles-selection.scss" ;
 
-  mat-icon {
-    font-size: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-}
+// .x-icon-wrapper {
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   height: 35px;
+//   width: 35px;
+//   border-radius: 1000px;
+//   background-color: #3F6179;
+//   text-align: center;
 
-.done-icon {
-  color: #000;
-}
-/* Note: If you're using an SVG icon, you should make the class target the `<svg>` element */
-.done-icon svg {
-  fill: #000;
-}
+//   mat-icon {
+//     font-size: 20px;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//   }
+// }
+
+// .done-icon {
+//   color: #000;
+// }
+// /* Note: If you're using an SVG icon, you should make the class target the `<svg>` element */
+// .done-icon svg {
+//   fill: #000;
+// }
 
 
-.y-icon-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 35px;
-  width: 35px;
-  border-radius: 1000px;
-  background-color: var(--yellow);
-  // display: inline-block;
-  text-align: center;
+// .y-icon-wrapper {
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   height: 35px;
+//   width: 35px;
+//   border-radius: 1000px;
+//   background-color: var(--yellow);
+//   // display: inline-block;
+//   text-align: center;
 
-  mat-icon {
-    font-size: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-}
+//   mat-icon {
+//     font-size: 20px;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//   }
+// }
 
 .roles-select-wrapper {
   display: block;

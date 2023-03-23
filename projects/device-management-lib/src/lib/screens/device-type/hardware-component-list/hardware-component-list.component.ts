@@ -9,7 +9,7 @@ import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES } fro
 @Component({
   selector: 'lib-hardware-component-list',
   templateUrl: './hardware-component-list.component.html',
-  styleUrls: ['./hardware-component-list.component.scss']
+  styleUrls: ['../../device-type.scss']
 })
 export class HardwareComponentListComponent implements OnInit {
   public file: any;

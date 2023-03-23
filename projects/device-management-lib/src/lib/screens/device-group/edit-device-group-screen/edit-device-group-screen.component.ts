@@ -19,7 +19,7 @@ declare let FullscreenControl;
 @Component({
   selector: 'lib-edit-device-group-screen',
   templateUrl: './edit-device-group-screen.component.html',
-  styleUrls: ['./edit-device-group-screen.component.scss']
+  styleUrls: ['../../device-common-screen.scss']
 })
 export class EditDeviceGroupScreenComponent implements OnInit {
   @ViewChild('child') child: any;

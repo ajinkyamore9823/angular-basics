@@ -1,0 +1,76 @@
+.example-container {
+    display: contents;
+    flex-direction: column;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+  
+  .example-is-mobile .example-toolbar {
+    position: absolute;
+    /* Make sure the toolbar will stay on top of the content as it scrolls past. */
+    z-index: 2;
+  }
+  
+  h1.example-app-name {
+    margin-left: 8px;
+  }
+  
+  .example-sidenav-container {
+    /* When the sidenav is not fixed, stretch the sidenav container to fill the available space. This
+       causes `<mat-sidenav-content>` to act as our scrolling element for desktop layouts. */
+    flex: 1;
+  }
+  
+  .example-is-mobile .example-sidenav-container {
+    /* When the sidenav is fixed, don't constrain the height of the sidenav container. This allows the
+       `<body>` to be our scrolling element for mobile layouts. */
+    flex: 1 0 auto;
+  }
+  
+  ::ng-deep .mat-drawer-backdrop.mat-drawer-shown {
+    background-color: rgba(0, 0, 0, 0.6);
+    right: 0;
+    position: fixed;
+    z-index: 10000000;
+  }
+  
+  ::ng-deep .mat-drawer {
+    background-color: #1F2327;
+    width: 80%;
+    z-index: 10000000 !important;
+  }
+  
+  ::ng-deep .mat-drawer-container {
+    display: contents !important;
+  }
+  
+  ::ng-deep .popover {
+    background-color: #212529;
+  }
+  
+  ::ng-deep .popover-body {
+    color: #fff;
+  }
+  
+  
+  ::ng-deep .mat-stroked-button {
+    color: #3c9add;
+    border-color: #004373 !important;
+    line-height: 30px !important;
+    font-weight: 400 !important;
+  }
+  
+  ::ng-deep .filterSelect .menu-container,
+  ::ng-deep .filterSelect2 .menu-container {
+    opacity: 1;
+    // border: 1px solid currentColor;
+    padding: 0 15px !important;
+    line-height: 30px;
+    min-width: 120px !important;
+    background: rgba(41, 61, 74, 0.457425) !important;
+    border: 1px solid #4C555C !important;
+  
+  }

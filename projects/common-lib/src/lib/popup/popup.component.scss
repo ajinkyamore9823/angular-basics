@@ -1,3 +1,5 @@
+@import "../../../../role-management/src/lib/components/roles-selection-popup/roles-selection.scss" ;
+
 .popup-title{
   color: var(--yellow);
   margin-bottom: 10px;
@@ -11,42 +13,42 @@
   font-family: "Helvetica Neue";
 }
 
-.x-icon-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 35px;
-  width: 35px;
-  border-radius: 1000px;
-  background-color: #3F6179;
-  text-align: center;
+// .x-icon-wrapper {
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   height: 35px;
+//   width: 35px;
+//   border-radius: 1000px;
+//   background-color: #3F6179;
+//   text-align: center;
 
-  mat-icon {
-    font-size: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-}
+//   mat-icon {
+//     font-size: 20px;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//   }
+// }
 
-.y-icon-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 35px;
-  width: 35px;
-  border-radius: 1000px;
-  background-color: var(--yellow);
-  // display: inline-block;
-  text-align: center;
+// .y-icon-wrapper {
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   height: 35px;
+//   width: 35px;
+//   border-radius: 1000px;
+//   background-color: var(--yellow);
+//   // display: inline-block;
+//   text-align: center;
 
-  mat-icon {
-    font-size: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-}
+//   mat-icon {
+//     font-size: 20px;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//   }
+// }
 
 .roles-select-wrapper {
   display: block;

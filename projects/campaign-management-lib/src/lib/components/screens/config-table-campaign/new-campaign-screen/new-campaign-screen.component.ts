@@ -1,3 +1,4 @@
+import { from } from 'rxjs';
 import { AfterViewInit, Component, OnChanges, OnInit, SimpleChange, SimpleChanges, Inject, ViewChild, Input } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
@@ -14,7 +15,7 @@ declare let FullscreenControl;
 @Component({
   selector: 'lib-new-campaign-screen',
   templateUrl: './new-campaign-screen.component.html',
-  styleUrls: ['./new-campaign-screen.component.scss']
+  styleUrls: ["../../common-screen.scss"]
 })
 export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewInit {
 

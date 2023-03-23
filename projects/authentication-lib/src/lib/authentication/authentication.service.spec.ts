@@ -240,7 +240,7 @@ xdescribe('AuthenticationService', () => {
   });
 
   it('forgotPasswordSubmit Success', (done) => {
-    spyOn(Auth, 'forgotPasswordSubmit').and.returnValue(Promise.resolve());
+    //spyOn(Auth, 'forgotPasswordSubmit').and.returnValue(Promise.resolve());
    // authService.user = { username: 'username' };
 
     const forgotPassword = authService.forgotPasswordSubmit('username', 'code', 'newPassword');

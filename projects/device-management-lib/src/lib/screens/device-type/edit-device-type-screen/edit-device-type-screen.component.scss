@@ -1,510 +1,510 @@
-.form-flat {
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-  }
+// .form-flat {
+//     display: flex;
+//     align-items: center;
+//     justify-content: space-around;
+//   }
   
-  .form-group {
-    label {
-      font-size: 14px;
-      font-family: 'Helvetica Neue';
-      color: #DADDE0;
-    }
-  }
+//   .form-group {
+//     label {
+//       font-size: 14px;
+//       font-family: 'Helvetica Neue';
+//       color: #DADDE0;
+//     }
+//   }
   
-  .textarea-wrapper {
-    position: relative;
-  }
+//   .textarea-wrapper {
+//     position: relative;
+//   }
   
-  .remaning {
-    position: absolute;
-    bottom: 10px;
-    right: 10px;
-    height: 9px;
-    width: 26px;
-    color: #4C555C;
-    font-family: 'Helvetica Neue';
-    font-size: 8px;
-    letter-spacing: 0;
-    line-height: 9px;
-  }
+//   .remaning {
+//     position: absolute;
+//     bottom: 10px;
+//     right: 10px;
+//     height: 9px;
+//     width: 26px;
+//     color: #4C555C;
+//     font-family: 'Helvetica Neue';
+//     font-size: 8px;
+//     letter-spacing: 0;
+//     line-height: 9px;
+//   }
   
-  .eye-grey {
-    color: #4C555C;
-  }
+//   .eye-grey {
+//     color: #4C555C;
+//   }
   
-  .x-icon-wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 40px;
-    width: 40px;
-    border-radius: 1000px;
-    background-color: #3F6179;
-    text-align: center;
-  }
+//   .x-icon-wrapper {
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//     height: 40px;
+//     width: 40px;
+//     border-radius: 1000px;
+//     background-color: #3F6179;
+//     text-align: center;
+//   }
   
-  .user-icon-wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 40px;
-    width: 40px;
-    border-radius: 1000px;
-    background-color: var(--yellow);
-    // display: inline-block;
-    text-align: center;
-  }
+//   .user-icon-wrapper {
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//     height: 40px;
+//     width: 40px;
+//     border-radius: 1000px;
+//     background-color: var(--yellow);
+//     // display: inline-block;
+//     text-align: center;
+//   }
   
-  ::ng-deep .input-group-append {
-    border: 1px solid #7B7B7B;
-    border-left: none;
-    border-radius: 0 4px 4px 0;
-  }
+//   ::ng-deep .input-group-append {
+//     border: 1px solid #7B7B7B;
+//     border-left: none;
+//     border-radius: 0 4px 4px 0;
+//   }
   
-  ::ng-deep .form-control,
-  input:disabled,
-  .ng-touched .ng-dirty .ng-valid {
-    background-color: transparent;
-    color: #FFF;
-    border: 1px solid #7B7B7B;
-    font-family: 'Helvetica Neue';
-    font-size: 16px;
+//   ::ng-deep .form-control,
+//   input:disabled,
+//   .ng-touched .ng-dirty .ng-valid {
+//     background-color: transparent;
+//     color: #FFF;
+//     border: 1px solid #7B7B7B;
+//     font-family: 'Helvetica Neue';
+//     font-size: 16px;
   
-    &:focus {
-      background-color: transparent;
-      color: #FFF;
-      border: 1px solid #7B7B7B;
-    }
-  }
+//     &:focus {
+//       background-color: transparent;
+//       color: #FFF;
+//       border: 1px solid #7B7B7B;
+//     }
+//   }
   
-  ::ng-deep .mat-tab-label .mat-tab-label-content {
-    color: #DADDE0 !important;
-  }
+//   ::ng-deep .mat-tab-label .mat-tab-label-content {
+//     color: #DADDE0 !important;
+//   }
   
-  ::ng-deep .mat-tab-label-active>.mat-tab-label-content {
-    color: var(--yellow) !important;
-  }
+//   ::ng-deep .mat-tab-label-active>.mat-tab-label-content {
+//     color: var(--yellow) !important;
+//   }
   
-  ::ng-deep .mat-tab-header {
-    margin: 0 1em;
-    border: none !important;
-  }
+//   ::ng-deep .mat-tab-header {
+//     margin: 0 1em;
+//     border: none !important;
+//   }
   
-  ::ng-deep .mat-tab-group.mat-primary .mat-ink-bar,
-  .mat-tab-nav-bar.mat-primary .mat-ink-bar {
-    background-color: var(--yellow);
-  }
+//   ::ng-deep .mat-tab-group.mat-primary .mat-ink-bar,
+//   .mat-tab-nav-bar.mat-primary .mat-ink-bar {
+//     background-color: var(--yellow);
+//   }
   
-  ::ng-deep .mat-ink-bar {
-    height: 6px !important;
-    border-radius: 10px 10px 0 0;
-  }
+//   ::ng-deep .mat-ink-bar {
+//     height: 6px !important;
+//     border-radius: 10px 10px 0 0;
+//   }
   
-  ::ng-deep .mat-tab-group {
-    padding: 2em;
-  }
+//   ::ng-deep .mat-tab-group {
+//     padding: 2em;
+//   }
   
-  ::ng-deep .mat-tab-body-wrapper {
-    border: 1px solid var(--yellow);
-    padding: 1em 0;
-    border-radius: 8px;
-    background-color: rgba(41, 61, 74, 0.46);
+//   ::ng-deep .mat-tab-body-wrapper {
+//     border: 1px solid var(--yellow);
+//     padding: 1em 0;
+//     border-radius: 8px;
+//     background-color: rgba(41, 61, 74, 0.46);
   
-    &::-webkit-scrollbar {
-      width: 4px;
-    }
+//     &::-webkit-scrollbar {
+//       width: 4px;
+//     }
   
-    &::-webkit-scrollbar-track {
-      background-color: #293645;
-    }
+//     &::-webkit-scrollbar-track {
+//       background-color: #293645;
+//     }
   
-    &::-webkit-scrollbar-thumb {
-      background-color: #3F6179;
-      border: 0.2px solid #293645;
-      border-radius: 4px;
-    }
-  }
+//     &::-webkit-scrollbar-thumb {
+//       background-color: #3F6179;
+//       border: 0.2px solid #293645;
+//       border-radius: 4px;
+//     }
+//   }
   
-  ::ng-deep .blue-btn {
-    background: #2695DF;
-    border-radius: 8px;
-    font-size: 16px;
-    font-family: 'Helvetica Neue';
-    min-width: auto;
-    width: auto;
-    height: 45px;
-    margin-top: 1em;
-    text-align: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1em 1.5em;
-    text-transform: uppercase;
-  }
+//   ::ng-deep .blue-btn {
+//     background: #2695DF;
+//     border-radius: 8px;
+//     font-size: 16px;
+//     font-family: 'Helvetica Neue';
+//     min-width: auto;
+//     width: auto;
+//     height: 45px;
+//     margin-top: 1em;
+//     text-align: center;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//     padding: 1em 1.5em;
+//     text-transform: uppercase;
+//   }
   
-  .search-wrapper {
-    display: flex;
-    border: 1px solid #7B7B7B;
-    border-radius: 5px;
-    padding: 10px 12px;
-    align-items: center;
-    width: 300px;
+//   .search-wrapper {
+//     display: flex;
+//     border: 1px solid #7B7B7B;
+//     border-radius: 5px;
+//     padding: 10px 12px;
+//     align-items: center;
+//     width: 300px;
   
-    .search-icon {
-      height: 16px;
-      width: 16px;
-      margin: 0px 4px 0px 0px;
-    }
+//     .search-icon {
+//       height: 16px;
+//       width: 16px;
+//       margin: 0px 4px 0px 0px;
+//     }
   
-    .search-input {
-      background: transparent;
-      outline: none;
-      border: none;
-      color: var(--text);
-      width: 100%;
-    }
+//     .search-input {
+//       background: transparent;
+//       outline: none;
+//       border: none;
+//       color: var(--text);
+//       width: 100%;
+//     }
   
-  }
+//   }
   
-  table {
-    width: 100%;
-  }
+//   table {
+//     width: 100%;
+//   }
   
-  .map-container-ota-group {
-    padding: 0px 24px;
-    width: 100%;
-    height: calc(100vh - 42px);
-    padding-top: 20px;
-  }
+//   .map-container-ota-group {
+//     padding: 0px 24px;
+//     width: 100%;
+//     height: calc(100vh - 42px);
+//     padding-top: 20px;
+//   }
   
-  #geoFenceMap {
-    height: 100%;
-    width: 100%;
-  }
+//   #geoFenceMap {
+//     height: 100%;
+//     width: 100%;
+//   }
   
-  :host::ng-deep .mapboxgl-canvas {
-    outline: none;
-  }
+//   :host::ng-deep .mapboxgl-canvas {
+//     outline: none;
+//   }
   
-  .mat-row {
-    border-bottom: 1px solid #636465;
-  }
+//   .mat-row {
+//     border-bottom: 1px solid #636465;
+//   }
   
-  ::ng-deep .mat-checkbox-frame {
-    border-color: var(--border) !important;
-  }
+//   ::ng-deep .mat-checkbox-frame {
+//     border-color: var(--border) !important;
+//   }
   
-  ::ng-deep .mat-radio-outer-circle {
-    border: 1px solid var(--border) !important;
-  }
+//   ::ng-deep .mat-radio-outer-circle {
+//     border: 1px solid var(--border) !important;
+//   }
   
-  ::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
-    border: 1px solid var(--yellow) !important;
-  }
+//   ::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
+//     border: 1px solid var(--yellow) !important;
+//   }
   
-  ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
-  .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
-  .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
-  .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
-    background-color: var(--yellow) !important;
-  }
+//   ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
+//   .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
+//   .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
+//   .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
+//     background-color: var(--yellow) !important;
+//   }
   
-  ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
-  .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
-  .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
-  .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
-    background-color: var(--yellow) !important;
-  }
+//   ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
+//   .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
+//   .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
+//   .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
+//     background-color: var(--yellow) !important;
+//   }
   
-  ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
-  .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
-  .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
-  .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
-    background-color: var(--yellow) !important;
-  }
+//   ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
+//   .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
+//   .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
+//   .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
+//     background-color: var(--yellow) !important;
+//   }
   
-  ::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background,
-  .mat-checkbox-checked.mat-accent .mat-checkbox-background {
-    background-color: var(--yellow) !important;
-  }
+//   ::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background,
+//   .mat-checkbox-checked.mat-accent .mat-checkbox-background {
+//     background-color: var(--yellow) !important;
+//   }
   
-  ::ng-deep mat-checkbox.mat-checkbox-checked {
-    .mat-checkbox-background {
-      background-color: var(--yellow) !important;
-    }
-  }
-  
-  
-  ::ng-deep .mat-checkbox-inner-container {
-    margin-right: 10px !important;
-  }
-  
-  // ::ng-deep .mat-checkbox {
-  //   padding: 5px 10px;
-  // }
+//   ::ng-deep mat-checkbox.mat-checkbox-checked {
+//     .mat-checkbox-background {
+//       background-color: var(--yellow) !important;
+//     }
+//   }
   
   
-  .search-wrapper {
-    display: flex;
-    border: 1px solid #7B7B7B;
-    border-radius: 5px;
-    padding: 10px 12px;
-    align-items: center;
-    // width: 470px;
-    width: 80%;
-    height: 48px;
+//   ::ng-deep .mat-checkbox-inner-container {
+//     margin-right: 10px !important;
+//   }
   
-    .search-icon {
-      height: 16px;
-      width: 16px;
-      margin: 0px 4px 0px 0px;
-    }
-  
-    .search-input {
-      background: transparent;
-      outline: none;
-      border: none;
-      color: var(--text);
-      width: 100%;
-    }
-  
-  }
-  
-  ::ng-deep .blue-btn {
-    background: #2695DF;
-    border-radius: 8px;
-    font-size: 16px;
-    font-family: 'Helvetica Neue';
-    min-width: auto;
-    width: auto;
-    height: 45px;
-    margin-top: 0em;
-    text-align: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1em 1.5em;
-    text-transform: uppercase;
-    color: #FFFFFF;
-  }
-  
-   .btn-disabled {
-    background: transparent;
-    border: solid 1px #7b7b7b;
-    border-radius: 8px;
-    font-size: 16px;
-    font-family: 'Helvetica Neue';
-    min-width: auto;
-    width: auto;
-    height: 45px;
-    margin-top: 0em;
-    text-align: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1em 1.5em;
-    text-transform: uppercase;
-    color: #FFFFFF;
-  }
-  
-  .btn-primary {
-    background: #2695DF;
-    border: solid 1px #2695DF;
-    border-radius: 8px;
-    font-size: 16px;
-    font-family: 'Helvetica Neue';
-    min-width: auto;
-    width: auto;
-    height: 45px;
-    margin-top: 0em;
-    text-align: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1em 1.5em;
-    text-transform: uppercase;
-    color: #FFFFFF;
-  }
-  
-  ::ng-deep .mat-checkbox-ripple .mat-ripple-element {
-    background-color: 
-  
-  #FFAD09 !important;
-  }
-  
-  ::ng-deep .mat-checkbox-checked.mat-accent .mat-checkbox-background {
-    background-color: 
-  
-  #FFAD09 !important;
-  }
-  
-  ::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
-    background-color: 
-  
-  #FFAD09 !important;
-  }
-  
-  .mat-divider{
-      border-top-width: 0.5px !important;
-      border-color: #7B7B7B !important;
-  }
+//   // ::ng-deep .mat-checkbox {
+//   //   padding: 5px 10px;
+//   // }
   
   
-  ::ng-deep .form-check-input:checked {
-      background-color: #FFAD09;
-      border-color: #FFAD09;
-  }
+//   .search-wrapper {
+//     display: flex;
+//     border: 1px solid #7B7B7B;
+//     border-radius: 5px;
+//     padding: 10px 12px;
+//     align-items: center;
+//     // width: 470px;
+//     width: 80%;
+//     height: 48px;
   
-  .status1{
-      border-left: solid 5px #00B918;
-  }
+//     .search-icon {
+//       height: 16px;
+//       width: 16px;
+//       margin: 0px 4px 0px 0px;
+//     }
   
-  .status2-upper{
-      border-left: solid 5px #FFD600
-  ;   
-  }
-  .status2-lower{
-      border-left: solid 5px #00B918;   
-  }
-  .status3-upper{
-      border-left: solid 5px orange
-  ;   
-  }
-  .status3-lower{
-      border-left: solid 5px #ff7f00;   
-  }
+//     .search-input {
+//       background: transparent;
+//       outline: none;
+//       border: none;
+//       color: var(--text);
+//       width: 100%;
+//     }
   
-  .status4{
-      border-left: solid 5px #DF1E16;
-  }
+//   }
   
-  // Variables
-  $accent-color: #FFAD09;
-  $border-color: #7B7B7B;
+//   ::ng-deep .blue-btn {
+//     background: #2695DF;
+//     border-radius: 8px;
+//     font-size: 16px;
+//     font-family: 'Helvetica Neue';
+//     min-width: auto;
+//     width: auto;
+//     height: 45px;
+//     margin-top: 0em;
+//     text-align: center;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//     padding: 1em 1.5em;
+//     text-transform: uppercase;
+//     color: #FFFFFF;
+//   }
   
-  // Radio
-  .radio {
-      // display: inline-block;
-      position: relative;
-      // margin: 0 0 10px;
-      font-size: 16px;
-      line-height: 24px;
+//    .btn-disabled {
+//     background: transparent;
+//     border: solid 1px #7b7b7b;
+//     border-radius: 8px;
+//     font-size: 16px;
+//     font-family: 'Helvetica Neue';
+//     min-width: auto;
+//     width: auto;
+//     height: 45px;
+//     margin-top: 0em;
+//     text-align: center;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//     padding: 1em 1.5em;
+//     text-transform: uppercase;
+//     color: #FFFFFF;
+//   }
+  
+//   .btn-primary {
+//     background: #2695DF;
+//     border: solid 1px #2695DF;
+//     border-radius: 8px;
+//     font-size: 16px;
+//     font-family: 'Helvetica Neue';
+//     min-width: auto;
+//     width: auto;
+//     height: 45px;
+//     margin-top: 0em;
+//     text-align: center;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//     padding: 1em 1.5em;
+//     text-transform: uppercase;
+//     color: #FFFFFF;
+//   }
+  
+//   ::ng-deep .mat-checkbox-ripple .mat-ripple-element {
+//     background-color: 
+  
+//   #FFAD09 !important;
+//   }
+  
+//   ::ng-deep .mat-checkbox-checked.mat-accent .mat-checkbox-background {
+//     background-color: 
+  
+//   #FFAD09 !important;
+//   }
+  
+//   ::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
+//     background-color: 
+  
+//   #FFAD09 !important;
+//   }
+  
+//   .mat-divider{
+//       border-top-width: 0.5px !important;
+//       border-color: #7B7B7B !important;
+//   }
+  
+  
+//   ::ng-deep .form-check-input:checked {
+//       background-color: #FFAD09;
+//       border-color: #FFAD09;
+//   }
+  
+//   .status1{
+//       border-left: solid 5px #00B918;
+//   }
+  
+//   .status2-upper{
+//       border-left: solid 5px #FFD600
+//   ;   
+//   }
+//   .status2-lower{
+//       border-left: solid 5px #00B918;   
+//   }
+//   .status3-upper{
+//       border-left: solid 5px orange
+//   ;   
+//   }
+//   .status3-lower{
+//       border-left: solid 5px #ff7f00;   
+//   }
+  
+//   .status4{
+//       border-left: solid 5px #DF1E16;
+//   }
+  
+//   // Variables
+//   $accent-color: #FFAD09;
+//   $border-color: #7B7B7B;
+  
+//   // Radio
+//   .radio {
+//       // display: inline-block;
+//       position: relative;
+//       // margin: 0 0 10px;
+//       font-size: 16px;
+//       line-height: 24px;
       
-      &__input {
-          position: absolute;
-          top: 4px;
-          left: 0;
-          width: 36px;
-          height: 20px;
-          opacity: 0;
-          z-index: 0;
-      }
+//       &__input {
+//           position: absolute;
+//           top: 4px;
+//           left: 0;
+//           width: 36px;
+//           height: 20px;
+//           opacity: 0;
+//           z-index: 0;
+//       }
       
-      // Unchecked
-      &__label {
-          display: block;
-          padding: 0 0 0 24px;
-          cursor: pointer;
+//       // Unchecked
+//       &__label {
+//           display: block;
+//           padding: 0 0 0 24px;
+//           cursor: pointer;
           
-          &:before {
-              content: '';
-              position: absolute;
-              top: 4px;
-              left: 0;
-              width: 16px;
-              height: 16px;
-              background-color: transparent;
-              border: 2px solid $border-color;
-              border-radius: 14px;
-              z-index: 1;
-              transition: border-color 0.28s cubic-bezier(.4, 0, .2, 1);
-          }
+//           &:before {
+//               content: '';
+//               position: absolute;
+//               top: 4px;
+//               left: 0;
+//               width: 16px;
+//               height: 16px;
+//               background-color: transparent;
+//               border: 2px solid $border-color;
+//               border-radius: 14px;
+//               z-index: 1;
+//               transition: border-color 0.28s cubic-bezier(.4, 0, .2, 1);
+//           }
            
-          &:after {
-              content: '';
-              position: absolute;
-              top: 8px;
-              left: 4px;
-              width: 8px;
-              height: 8px;
-              background-color: $accent-color;
-              border-radius: 50%;
-              z-index: 2;
-              transform: scale(0, 0);
-              transition: transform 0.28s cubic-bezier(.4, 0, .2, 1);
-          }
-      }
+//           &:after {
+//               content: '';
+//               position: absolute;
+//               top: 8px;
+//               left: 4px;
+//               width: 8px;
+//               height: 8px;
+//               background-color: $accent-color;
+//               border-radius: 50%;
+//               z-index: 2;
+//               transform: scale(0, 0);
+//               transition: transform 0.28s cubic-bezier(.4, 0, .2, 1);
+//           }
+//       }
       
-      // Checked
-      &__input:checked + &__label {
-          &:before {
-              border-color: $accent-color;
-          }
+//       // Checked
+//       &__input:checked + &__label {
+//           &:before {
+//               border-color: $accent-color;
+//           }
           
-          &:after {
-              transform: scale(1, 1);
-          }
-      }
+//           &:after {
+//               transform: scale(1, 1);
+//           }
+//       }
       
-      // Focus
-      // Uncomment for accessible outline
-      // &__input:focus + &__label {
-      //     &:before {
-      //         outline: 1px dotted currentColor;
-      //     }
-      // }
-  }
+//       // Focus
+//       // Uncomment for accessible outline
+//       // &__input:focus + &__label {
+//       //     &:before {
+//       //         outline: 1px dotted currentColor;
+//       //     }
+//       // }
+//   }
   
-  // @media screen and (max-width: 2560px) 
-  //               and (max-height: 1600px) {
-  // .map-container-ota-group {
-  //     height: calc(100vh - 40em) !important;
-  // }
-  // }
-  @media screen and (min-width: 2880px) 
-                and (min-height: 1800px) {
-  .map-container-ota-group {
-      height: calc(100vh - 70em) !important;
-  }
-  }
+//   // @media screen and (max-width: 2560px) 
+//   //               and (max-height: 1600px) {
+//   // .map-container-ota-group {
+//   //     height: calc(100vh - 40em) !important;
+//   // }
+//   // }
+//   @media screen and (min-width: 2880px) 
+//                 and (min-height: 1800px) {
+//   .map-container-ota-group {
+//       height: calc(100vh - 70em) !important;
+//   }
+//   }
   
-  ::ng-deep{
-    canvas{
-      height: 100%;
-      width: 100%;
-    }
-  }
+//   ::ng-deep{
+//     canvas{
+//       height: 100%;
+//       width: 100%;
+//     }
+//   }
   
-  .connected-card{
-    background-color: #13496D;
-    color: #FFFFFF !important;
-  }
+//   .connected-card{
+//     background-color: #13496D;
+//     color: #FFFFFF !important;
+//   }
   
-  .offline-card{
-    background-color: rgba(88,85,88,0.6);
-    color: #a9a9a9 !important;
-  }
+//   .offline-card{
+//     background-color: rgba(88,85,88,0.6);
+//     color: #a9a9a9 !important;
+//   }
   
-  ::ng-deep mat-checkbox>label {
-    width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    display: block !important;    
-  }
+//   ::ng-deep mat-checkbox>label {
+//     width: 100%;
+//     overflow: hidden;
+//     text-overflow: ellipsis;
+//     display: block !important;    
+//   }
   
-  ::ng-deep .mat-checkbox-inner-container{
-  margin: 0 auto;
-  }
+//   ::ng-deep .mat-checkbox-inner-container{
+//   margin: 0 auto;
+//   }
   
-  .example-radio-group {
-    display: flex;
-    flex-direction: column;
-    margin: 15px 0;
-    align-items: flex-start;
-  }
-  .example-radio-button {
-    margin: 5px;
-    font-size: 16px;
-  }
+//   .example-radio-group {
+//     display: flex;
+//     flex-direction: column;
+//     margin: 15px 0;
+//     align-items: flex-start;
+//   }
+//   .example-radio-button {
+//     margin: 5px;
+//     font-size: 16px;
+//   }
   

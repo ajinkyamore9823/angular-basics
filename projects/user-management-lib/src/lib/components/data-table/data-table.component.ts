@@ -4,7 +4,7 @@ import { ColumnMode, SelectionType } from '@swimlane/ngx-datatable';
 @Component({
   selector: 'lib-data-table',
   templateUrl: './data-table.component.html',
-  styleUrls: ['./data-table.component.scss']
+  styleUrls: ['../../../../../device-management-lib/src/lib/components/data-device.scss']
 
 })
 export class DataTableComponent implements OnInit {

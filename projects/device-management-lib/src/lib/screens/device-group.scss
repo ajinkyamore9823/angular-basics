@@ -1,0 +1,50 @@
+.devices-count {
+    display: flex;
+    border: 0px;
+    border-radius: 0px;
+    padding: 34px 22px;
+    align-items: center;
+    width: 100%;
+    height: 48px;
+    font-family: 'Helvetica Neue';
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 38px;
+    letter-spacing: 0px;
+    text-align: left;  
+    }
+  
+  .menu-option-wrapper {
+    background: #202E38 !important;
+    outline: 1px solid #FFAD09 !important;
+    border-radius: 8px !important;
+    padding: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    position: absolute;
+    top: 4em;
+    width: 100%;
+    height: auto !important;
+    max-height: 200px !important;
+    z-index: 999;
+  }
+  
+  
+  .menu-option-wrapper::-webkit-scrollbar-track {
+    background: #f5c43a4d;
+  }
+  
+  .menu-container {
+    display: inline-flex;
+    padding: 0.3em 1em;
+    border: 1px solid #7B7B7B;
+    border-radius: 8px;
+    flex-direction: row;
+    align-items: center;
+    background: #344754;
+    min-width: 200px;
+    width: 100%;
+    overflow: hidden;
+    z-index: 100000000;
+    justify-content: space-between;
+  }

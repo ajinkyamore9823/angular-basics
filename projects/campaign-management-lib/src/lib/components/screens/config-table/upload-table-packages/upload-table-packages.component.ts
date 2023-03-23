@@ -1,3 +1,4 @@
+import { UpdatepackageService } from '../../../../../../../software-management-lib/src/lib/components/screens/updatepackage.service';
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
@@ -32,6 +33,7 @@ export class UploadTablePackagesComponent implements OnInit {
     private fileUploadResource: FileUploadRequestResourceService,
     private httpClient: HttpClient,
     private packageDataResourceService: PackageDataResourceService,
+    private updatepackageService: UpdatepackageService 
 
   ) { }
 
@@ -313,7 +315,8 @@ let desc = "It was not possible to upload this file at moment please try again l
           this.createPackage();
         } else {
           if (data.packageDataId)
-            this.updatePackage(data)
+            //this.updatePackage(data)
+            this.updatepackageService.updatePackage(data)
           if (data.packageVersionId)
             this.updatePackageVersion(data)
           else
@@ -422,17 +425,17 @@ let desc = "It was not possible to upload this file at moment please try again l
     this.uploadInfo.hardwareType = this.formData.deviceType;
     this.uploadInfo.deviceType = this.formData.deviceType;
   }
-  updatePackage(data) {
-    const payload = {
-      id: this.uploadInfo.packageDataId,
-      metadata: this.uploadInfo.metaData,
-      title: this.uploadInfo.title
-    };
+  // updatePackage(data) {
+  //   const payload = {
+  //     id: this.uploadInfo.packageDataId,
+  //     metadata: this.uploadInfo.metaData,
+  //     title: this.uploadInfo.title
+  //   };
 
-    this.packageDataResourceService.updatePackageDataUsingPUT(payload as any).subscribe((data: any) => {
-      console.log('package update', data);
-    });
-  }
+  //   this.packageDataResourceService.updatePackageDataUsingPUT(payload as any).subscribe((data: any) => {
+  //     console.log('package update', data);
+  //   });
+  // }
   updatePackageVersion(data) {
     const payload = {
 

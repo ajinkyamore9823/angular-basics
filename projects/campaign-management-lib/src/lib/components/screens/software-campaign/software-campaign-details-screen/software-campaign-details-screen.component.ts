@@ -8,7 +8,7 @@ declare var bigInt;
 @Component({
   selector: 'lib-soft-campaign-details-screen',
   templateUrl: './software-campaign-details-screen.component.html',
-  styleUrls: ['./software-campaign-details-screen.component.scss']
+  styleUrls: ['../../common5.scss']
 })
 export class SoftwareCampaignDetailsScreenComponent implements OnInit {
  constructor(private manifestVersionResourceService : ManifestVersionResourceService,private router: Router, private activatedRoute: ActivatedRoute, private deviceUpdateResourceService: DeviceUpdateResourceService, private campaignResourceService: CampaignRequestResourceService, private intercom: IntercomService) { }

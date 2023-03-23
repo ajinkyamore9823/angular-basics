@@ -8,7 +8,7 @@ import { HttpClient } from '@angular/common/http';
 @Component({
   selector: 'lib-software-component-list',
   templateUrl: './software-component-list.component.html',
-  styleUrls: ['./software-component-list.component.scss'],
+  styleUrls: ['../../device-type.scss'],
 })
 export class SoftwareComponentListComponent implements OnInit {
   public file: any;
