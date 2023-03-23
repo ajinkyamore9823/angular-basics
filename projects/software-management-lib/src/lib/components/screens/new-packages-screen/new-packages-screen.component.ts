@@ -1,4 +1,3 @@
-import { UpdatepackageService } from '../updatepackage.service';
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit, Output, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
@@ -31,7 +30,6 @@ export class NewPackagesScreenComponent implements OnInit {
     private fileUploadResource: FileUploadRequestResourceService,
     private httpClient: HttpClient,
     private packageDataResourceService: PackageDataResourceService,
-    private updatepackageService: UpdatepackageService,
     public errorHandlingService: ErrorHandlingService,
   ) { }
 
@@ -296,8 +294,7 @@ export class NewPackagesScreenComponent implements OnInit {
           this.createPackage();
         } else {
           if (data.packageDataId) {
-            //this.updatePackage(data)
-           this.updatepackageService.updatePackage(data)
+            this.updatePackage(data)           
           }
           if (data.packageVersionId) {
             this.updatePackageVersion(data)
@@ -402,17 +399,17 @@ export class NewPackagesScreenComponent implements OnInit {
 
   }
 
-  // updatePackage(data) {
-  //   const payload = {
-  //     id: this.uploadInfo.packageDataId,
-  //     metadata: this.uploadInfo.metaData,
-  //     title: this.uploadInfo.title
-  //   };
+  updatePackage(data) {
+    const payload = {
+      id: this.uploadInfo.packageDataId,
+      metadata: this.uploadInfo.metaData,
+      title: this.uploadInfo.title
+    };
 
-  //   this.packageDataResourceService.updatePackageDataUsingPUT(payload as any).subscribe((data: any) => {
-  //     console.log('package update', data);
-  //   });
-  // }
+    this.packageDataResourceService.updatePackageDataUsingPUT(payload as any).subscribe((data: any) => {
+      console.log('package update', data);
+    });
+  }
 
   updatePackageVersion(data) {
     const payload = {
