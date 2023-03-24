@@ -1,5 +1,7 @@
 @import '../mat-input.scss';
 
+@import '../password.scss' ;
+
 :host{
     height: 100%;
     display: flex;
@@ -146,24 +148,6 @@ label{
     width: 100%;
     line-height: 20px;
     color: #7B7B7B;
-}
-
-mat-error {
-    text-align: right;
-}
-
-mat-spinner {
-    z-index: 100;
-    position: relative;
-    overflow: show;
-    margin: auto;
-    top: 0;
-    right: 50%;
-    bottom: 0;
-    left: 0;
-    display: inline;
-    align-self: flex-end;
-    justify-self: flex-end;
 }
 
 :host::ng-deep #login-submit .mat-button-wrapper {

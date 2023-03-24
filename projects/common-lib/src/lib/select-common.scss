@@ -56,24 +56,3 @@
           border-bottom: none;
       }
   }
-  
-  ::ng-deep mat-option {
-      background: #202E38 !important;
-      color: #FFF !important;
-      border-bottom: 1px solid #636465;
-      padding: 0 2em !important;
-      font-size: 14px !important;
-  
-      &:hover{
-         background: rgba(183,226,255,0.11);
-      }
-  
-      &:first-child {
-          border-radius: 8px 8px 0 0;
-      }
-  
-      &:last-child {
-          border-radius: 0 0 8px 8px;
-          border-bottom: none;
-      }
-  }

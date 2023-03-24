@@ -1,4 +1,6 @@
-@import "../../components/roles-selection-popup/roles-selection.scss" ;
+@import "./roles-selection.scss" ;
+
+@import "../../../../../user-management-lib/src/lib/popups/selection-popup2.scss" ;
 
 // .x-icon-wrapper {
 //   display: flex;
@@ -92,25 +94,4 @@
       padding: 0.5em;
     }
   }
-}
-
-
-::ng-deep .mat-radio-outer-circle{
-    border: 1px solid var(--border) !important;
-}
-
-::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle{
-    border: 1px solid var(--yellow) !important;
-}
-
-::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle, .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple), .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple, .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple{
-    background-color: var(--yellow) !important;
-}
-
-::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle, .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple), .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple, .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple{
-    background-color: var(--yellow) !important;
-}
-
-::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle, .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple), .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple, .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple{
-    background-color: var(--yellow) !important;
 }
