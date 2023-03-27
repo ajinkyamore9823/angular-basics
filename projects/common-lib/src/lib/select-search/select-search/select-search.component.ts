@@ -271,6 +271,7 @@ return false;
       }
       return arr;
     } else {
+      this.dataFound = true;
       return this.optionArray;
     }
   }

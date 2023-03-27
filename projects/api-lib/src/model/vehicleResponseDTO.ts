@@ -1,6 +1,6 @@
 /**
- * ams service API
- * AMS service API documentation
+ * device management API
+ * device management API documentation
  *
  * OpenAPI spec version: 0.0.1
  * 
@@ -9,30 +9,12 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
-import { Timestamp } from './timestamp';
 
 
 export interface VehicleResponseDTO { 
-    capacity?: number;
-    chassisNo?: string;
-    createdAt?: Timestamp;
-    createdBy?: string;
-    engineNo?: string;
-    isActive?: boolean;
-    make?: string;
-    model?: string;
-    noOfAxle?: number;
-    odoOnboarding?: number;
-    onboardingDate?: Timestamp;
-    registrationDate?: Timestamp;
-    registrationNo?: string;
-    seats?: number;
-    tblManufacturer?: any;
-    tblVehicleType?: any;
-    tollClassifi?: string;
-    updatedAt?: Timestamp;
-    updatedBy?: string;
+    customerId?: number;
+    facilityId?: number;
+    fileId?: string;
+    operatorId?: number;
     vehicleId?: number;
-    vin?: string;
-    year?: number;
 }

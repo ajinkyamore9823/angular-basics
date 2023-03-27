@@ -17,6 +17,7 @@ export class RolePrivilegesScreenComponent implements OnInit {
   privileges: any;
   rolesList;
   activeTab;
+  showPermissions = false;
 
   listOptions = {
     sortKeys: ['name'],
@@ -102,7 +103,9 @@ let desc = "It was not possible to upload this file at moment please try again l
   }
 
   updateContent(name) {
+    this.showPermissions = false;
     this.userService.authorityGroupsByRoleUsingGET(name).subscribe((userAuthorityGroups) => {
+      this.showPermissions = true;
       this.roleInfo = userAuthorityGroups;
       this.privileges = this.roleInfo.authorities[0]?.authorities;
       this.processOnTabs(this.roleInfo.authorities);

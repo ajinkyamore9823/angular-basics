@@ -1,4 +1,4 @@
-import { AuthenticationService } from '../authentication/authentication.service';
+//import { AuthenticationService } from '../authentication/authentication.service';
 import { RouterTestingModule } from '@angular/router/testing';
 import { BrowserModule, By } from '@angular/platform-browser';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -6,7 +6,7 @@ import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { AuthScreensLayoutComponent } from './auth-screens-layout.component';
 import { DebugElement } from '@angular/core';
-import { MatInputModule , MatProgressSpinnerModule, MatIconModule} from '@angular/material';
+//import { MatInputModule , MatProgressSpinnerModule, MatIconModule} from '@angular/material';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { CommonLibModule } from 'common-lib';
 

@@ -1,0 +1,146 @@
+.search-wrapper {
+    display: flex;
+    border: 1px solid #7B7B7B;
+    border-radius: 5px;
+    padding: 10px 12px;
+    align-items: center;
+    // width: 470px;
+    width: 80%;
+    height: 48px;
+  
+    .search-icon {
+      height: 16px;
+      width: 16px;
+      margin: 0px 4px 0px 0px;
+    }
+  
+    .search-input {
+      background: transparent;
+      outline: none;
+      border: none;
+      color: var(--text);
+      width: 100%;
+      font-family: 'Helvetica Neue';
+    }
+  
+  }
+  
+  ::ng-deep .blue-btn {
+    background: #2695DF;
+    border-radius: 8px;
+    font-size: 16px;
+    min-width: auto;
+    width: auto;
+    height: 45px;
+    margin-top: 0em;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1em 1.5em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+  }
+  
+   .btn-disabled {
+    background: transparent;
+    border: solid 1px #7b7b7b;
+    border-radius: 8px;
+    font-size: 16px;
+    min-width: auto;
+    width: auto;
+    height: 45px;
+    margin-top: 0em;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1em 1.5em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+  }
+  
+  .btn-primary {
+    background: #2695DF;
+    border: solid 1px #2695DF;
+    border-radius: 8px;
+    font-size: 16px;
+    min-width: auto;
+    width: auto;
+    height: 45px;
+    margin-top: 0em;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1em 1.5em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+  }
+  
+  ::ng-deep .mat-checkbox-ripple .mat-ripple-element {
+    background-color: 
+  
+  #FFAD09 !important;
+  }
+  
+  ::ng-deep .mat-checkbox-checked.mat-accent .mat-checkbox-background {
+    background-color: 
+  
+  #FFAD09 !important;
+  }
+  
+  ::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
+    background-color: 
+  
+  #FFAD09 !important;
+  }
+  
+  .mat-divider{
+      border-top-width: 0.5px !important;
+      border-color: #7B7B7B !important;
+  }
+  
+  .map-container-ota-group {
+    padding: 0px 24px;
+    width: 100%;
+    height: 100%;
+    padding-top: 20px;
+  }
+  
+  #geoFenceMap {
+    height: 100%;
+    width: 100%;
+  }
+  
+  :host::ng-deep .mapboxgl-canvas {
+    outline: none;
+  }
+  
+  ::ng-deep .form-check-input:checked {
+      background-color: #FFAD09;
+      border-color: #FFAD09;
+  }
+  
+  .status1{
+      border-left: solid 5px #00B918;
+  }
+  
+  .status2-upper{
+      border-left: solid 5px #FFD600
+  ;   
+  }
+  .status2-lower{
+      border-left: solid 5px #00B918;   
+  }
+  .status3-upper{
+      border-left: solid 5px orange
+  ;   
+  }
+  .status3-lower{
+      border-left: solid 5px #ff7f00;   
+  }
+  
+  .status4{
+      border-left: solid 5px #DF1E16;
+  }

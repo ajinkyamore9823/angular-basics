@@ -6,7 +6,7 @@ import { IntercomService } from '../services/intercom.service';
 @Component({
   selector: 'lib-config-listing-sidebar',
   templateUrl: './config-listing-sidebar.component.html',
-  styleUrls: ['./config-listing-sidebar.component.scss']
+  styleUrls: ['../config-listing.scss']
 })
 
 export class ConfigListingSidebarComponent implements OnInit, OnChanges {

@@ -1,82 +1,4 @@
-.menu-option-wrapper {
-  background: #202E38 !important;
-  outline: 1px solid #FFAD09 !important;
-  border-radius: 8px !important;
-  padding: 0 !important;
-  overflow-y: auto !important;
-  overflow-x: hidden;
-  position: absolute;
-  top: 4em;
-  width: 100%;
-  height: auto !important;
-  max-height: 200px !important;
-  z-index: 999;
-}
-
-
-.menu-option-wrapper::-webkit-scrollbar-track {
-    background: #f5c43a4d; 
-  }
-.menu-container {
-    display: inline-flex;
-    padding: 0.8em 1em;
-    border: 1px solid #7B7B7B;
-    border-radius: 8px;
-    flex-direction: row;
-    align-items: center;
-    background: #344754;
-    min-width: 200px;
-    width: 100%;
-    overflow: hidden;
-    z-index: 100000000;
-    justify-content: space-between;
-}
-
-::ng-deep .cdk-overlay-connected-position-bounding-box {
-    z-index: 10000000000;
-}
-
-::ng-deep .mat-menu-item {
-    background: #202E38 !important;
-    color: #FFF !important;
-    border-bottom: 1px solid #636465;
-    padding: 0 2em !important;
-    font-size: 14px !important;
-
-    &:hover{
-       background: rgba(183,226,255,0.11);
-    }
-
-    &:first-child {
-        border-radius: 8px 8px 0 0;
-    }
-
-    &:last-child {
-        border-radius: 0 0 8px 8px;
-        border-bottom: none;
-    }
-}
-
-::ng-deep mat-option {
-    background: #202E38 !important;
-    color: #FFF !important;
-    border-bottom: 1px solid #636465;
-    padding: 0 2em !important;
-    font-size: 14px !important;
-
-    &:hover{
-       background: rgba(183,226,255,0.11);
-    }
-
-    &:first-child {
-        border-radius: 8px 8px 0 0;
-    }
-
-    &:last-child {
-        border-radius: 0 0 8px 8px;
-        border-bottom: none;
-    }
-}
+@import "../../select-common.scss" ;
 
 ::ng-deep .mat-select-panel{
     width: 100%;
@@ -85,4 +7,5 @@
 .dropdownLabel{
     white-space: nowrap;
     overflow: hidden;
+    text-overflow: ellipsis;
 }

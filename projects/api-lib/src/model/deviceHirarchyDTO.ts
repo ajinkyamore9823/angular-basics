@@ -14,7 +14,6 @@
 export interface DeviceHirarchyDTO { 
     agencyId?: number;
     agencyName?: string;
-    busId?: number;
     customerId?: number;
     deviceId?: number;
     deviceType?: string;
@@ -25,4 +24,5 @@ export interface DeviceHirarchyDTO {
     operatorId?: number;
     operatorName?: string;
     position?: number;
+    vehicleId?: number;
 }

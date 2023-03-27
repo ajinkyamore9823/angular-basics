@@ -1,6 +1,6 @@
 /**
- * packaging API
- * packaging API documentation
+ * device management API
+ * device management API documentation
  *
  * OpenAPI spec version: 0.0.1
  * 
@@ -12,26 +12,16 @@
 
 
 export interface UploadReqDTO { 
-    blobPath: string;
     createdOn?: Date;
-    expiryOn?: Date;
-    fileSize: number;
+    customerId?: number;
     fileType: UploadReqDTO.FileTypeEnum;
     filename: string;
-    signingAgent?: UploadReqDTO.SigningAgentEnum;
+    referenceDataFileType?: string;
 }
 export namespace UploadReqDTO {
-    export type FileTypeEnum = 'CONTENT_FILE' | 'PACKAGE_FILE' | 'DD_FILE' | 'SW_BUNDLE_FILE';
+    export type FileTypeEnum = 'DEVICE_TYPE' | 'DEVICE_HIERARCHY';
     export const FileTypeEnum = {
-        CONTENTFILE: 'CONTENT_FILE' as FileTypeEnum,
-        PACKAGEFILE: 'PACKAGE_FILE' as FileTypeEnum,
-        DDFILE: 'DD_FILE' as FileTypeEnum,
-        SWBUNDLEFILE: 'SW_BUNDLE_FILE' as FileTypeEnum
-    };
-    export type SigningAgentEnum = 'CLIENT_SIGNED' | 'SERVER_SIGNED' | 'NO_SIGNING';
-    export const SigningAgentEnum = {
-        CLIENTSIGNED: 'CLIENT_SIGNED' as SigningAgentEnum,
-        SERVERSIGNED: 'SERVER_SIGNED' as SigningAgentEnum,
-        NOSIGNING: 'NO_SIGNING' as SigningAgentEnum
+        TYPE: 'DEVICE_TYPE' as FileTypeEnum,
+        HIERARCHY: 'DEVICE_HIERARCHY' as FileTypeEnum
     };
 }

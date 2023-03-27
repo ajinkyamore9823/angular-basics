@@ -1,0 +1,118 @@
+.notification-bar {
+    background-color: var(--brand-light);
+    padding: 0.5em 1em;
+    color: #FFF;
+    font-size: 14px;
+    width: 100%;
+    height: 30px;
+  }
+    .upper-container{
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      background: rgba(41, 61, 74, 0.457425);
+      width: 883px;
+      height: 128px;
+      border:  #202e38;
+      
+      border-radius: 8px;
+    }
+    .frame{
+      box-sizing: border-box;
+  
+      /* Auto layout */
+      
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      padding: 0px;
+      gap: 10px;
+      
+      width: 104px;
+      height: 128px;
+      
+      // border-right: 1px solid #4E5458;
+      /* dialog */
+      
+      // filter: drop-shadow(0px 0px 50px rgba(0, 151, 255, 0.5));
+      
+      /* Inside auto layout */
+      
+      flex: none;
+      order: 0;
+      align-self: stretch;
+      flex-grow: 0;
+    }
+    img{
+    /* image 7 */
+  
+  
+      width: 72px;
+      height: 128px;
+  
+      background: url(.png);
+  
+      /* Inside auto layout */
+  
+      flex: none;
+      order: 0;
+      align-self: stretch;
+      flex-grow: 0;
+    }
+  .field-container{
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 0px;
+      
+      width: 760px;
+      height: 128px;
+      
+      
+      /* Inside auto layout */
+      
+      flex: none;
+      order: 2;
+      flex-grow: 1;
+  }
+  .content-1{
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      padding: 0px;
+      gap: 12px;
+  
+      // width: 779px;
+      height: 64px;
+  
+  
+      /* Inside auto layout */
+  
+      flex: none;
+      order: 0;
+      flex-grow: 0;
+      
+  }
+  .device-name{
+      box-sizing: border-box;
+  
+      /* Auto layout */
+  
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 12px 20px;
+      gap: 5px;
+  
+      width: 181px;
+      height: 64px;
+  
+      // border-right: 1px solid #4E5458;
+  
+      /* Inside auto layout */
+  
+      flex: none;
+      order: 0;
+      flex-grow: 1;
+  }

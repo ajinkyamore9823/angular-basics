@@ -1,0 +1,20 @@
+@import "../../../../../common-lib/src/lib/card-screen.scss" ;
+
+.card-bg {
+    background-color: #293746;
+    color: #FFFFFF !important;
+  }
+
+  .card-class{
+transition: box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1);
+display: block;
+position: relative;
+  }
+
+  ::ng-deep .popover {
+    background-color: #212529;
+  }
+  
+  ::ng-deep .popover-body {
+    color: #fff;
+  }

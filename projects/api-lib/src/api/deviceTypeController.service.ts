@@ -21,26 +21,28 @@ import { Observable }                                        from 'rxjs';
 import { DeviceNewDTO } from '../model/deviceNewDTO';
 import { DeviceRequestDTO } from '../model/deviceRequestDTO';
 import { DeviceTypeRequestDTO } from '../model/deviceTypeRequestDTO';
+import { DeviceTypeRespDTO } from '../model/deviceTypeRespDTO';
 import { DeviceTypeResponseDTO } from '../model/deviceTypeResponseDTO';
 import { HardwareManifestComponentResponseDTO } from '../model/hardwareManifestComponentResponseDTO';
 import { HardwareManifestJson } from '../model/hardwareManifestJson';
 import { PageOfDeviceTypeResponseDTO } from '../model/pageOfDeviceTypeResponseDTO';
+import { PageOfDeviceTypeRespDTO } from '../model/pageOfDeviceTypeRespDTO';
 import { TblDeviceHwComponent } from '../model/tblDeviceHwComponent';
 import { TblDeviceType } from '../model/tblDeviceType';
+import { TblDeviceTypeDTO } from '../model/tblDeviceTypeDTO';
 import { UpdateDeviceTypeDTO } from '../model/updateDeviceTypeDTO';
+import { UpdateDeviceTypeRequestDTO } from '../model/updateDeviceTypeRequestDTO';
 import { WriteBackCommandsDTO } from '../model/writeBackCommandsDTO';
 import { WriteBackCommandsResponseDTO } from '../model/writeBackCommandsResponseDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
-import { UpdateDeviceTypeRequestDTO } from '../model/updateDeviceTypeRequestDTO';
-import { TblDeviceTypeDTO } from '../model/tblDeviceTypeDTO';
 
 
 @Injectable()
 export class DeviceTypeControllerService {
 
-    protected basePath = 'https://52.172.229.43:8080/services/device-management';
+    protected basePath = 'https://dms-staging-api-bwg3ddccgqakavas.z01.azurefd.net/services/device-management';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -52,7 +54,7 @@ export class DeviceTypeControllerService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://dms-test-api.z01.azurefd.net/services/device-management';
+        this.basePath = 'https://dms-staging-api-bwg3ddccgqakavas.z01.azurefd.net/services/device-management';
     }
 
     /**
@@ -71,7 +73,7 @@ export class DeviceTypeControllerService {
 
 
     /**
-     * createDeviceType
+     * To create a new device type
      * 
      * @param deviceTypeRequestDTO deviceTypeRequestDTO
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
@@ -165,15 +167,15 @@ export class DeviceTypeControllerService {
     }
 
     /**
-     * getDeviceTypeById
+     * To get device type details by specific id
      * 
      * @param deviceTypeId device-type-id
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getDeviceTypeByIdUsingGET(deviceTypeId: number, observe?: 'body', reportProgress?: boolean): Observable<DeviceTypeResponseDTO>;
-    public getDeviceTypeByIdUsingGET(deviceTypeId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<DeviceTypeResponseDTO>>;
-    public getDeviceTypeByIdUsingGET(deviceTypeId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<DeviceTypeResponseDTO>>;
+    public getDeviceTypeByIdUsingGET(deviceTypeId: number, observe?: 'body', reportProgress?: boolean): Observable<DeviceTypeRespDTO>;
+    public getDeviceTypeByIdUsingGET(deviceTypeId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<DeviceTypeRespDTO>>;
+    public getDeviceTypeByIdUsingGET(deviceTypeId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<DeviceTypeRespDTO>>;
     public getDeviceTypeByIdUsingGET(deviceTypeId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (deviceTypeId === null || deviceTypeId === undefined) {
@@ -195,7 +197,7 @@ export class DeviceTypeControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<DeviceTypeResponseDTO>(`${this.basePath}/api/v1/device-types/${encodeURIComponent(String(deviceTypeId))}`,
+        return this.httpClient.get<DeviceTypeRespDTO>(`${this.basePath}/api/v1/device-types/${encodeURIComponent(String(deviceTypeId))}`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -206,7 +208,7 @@ export class DeviceTypeControllerService {
     }
 
     /**
-     * getDeviceTypes
+     * To get all device types
      * 
      * @param page Page number of the requested page
      * @param size Size of a page
@@ -214,9 +216,9 @@ export class DeviceTypeControllerService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getDeviceTypesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfDeviceTypeResponseDTO>;
-    public getDeviceTypesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfDeviceTypeResponseDTO>>;
-    public getDeviceTypesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfDeviceTypeResponseDTO>>;
+    public getDeviceTypesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfDeviceTypeRespDTO>;
+    public getDeviceTypesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfDeviceTypeRespDTO>>;
+    public getDeviceTypesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfDeviceTypeRespDTO>>;
     public getDeviceTypesUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
 
@@ -250,7 +252,7 @@ export class DeviceTypeControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<PageOfDeviceTypeResponseDTO>(`${this.basePath}/api/v1/device-types`,
+        return this.httpClient.get<PageOfDeviceTypeRespDTO>(`${this.basePath}/api/v1/device-types`,
             {
                 params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
@@ -450,18 +452,18 @@ export class DeviceTypeControllerService {
     /**
      * updateDeviceType
      * 
-     * @param id id
+     * @param deviceType device-type
      * @param updateDto updateDto
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public updateDeviceTypeUsingPOST(id: number, updateDto: UpdateDeviceTypeDTO, observe?: 'body', reportProgress?: boolean): Observable<DeviceTypeResponseDTO>;
-    public updateDeviceTypeUsingPOST(id: number, updateDto: UpdateDeviceTypeDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<DeviceTypeResponseDTO>>;
-    public updateDeviceTypeUsingPOST(id: number, updateDto: UpdateDeviceTypeDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<DeviceTypeResponseDTO>>;
-    public updateDeviceTypeUsingPOST(id: number, updateDto: UpdateDeviceTypeDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public updateDeviceTypeUsingPOST(deviceType: string, updateDto: UpdateDeviceTypeDTO, observe?: 'body', reportProgress?: boolean): Observable<DeviceTypeResponseDTO>;
+    public updateDeviceTypeUsingPOST(deviceType: string, updateDto: UpdateDeviceTypeDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<DeviceTypeResponseDTO>>;
+    public updateDeviceTypeUsingPOST(deviceType: string, updateDto: UpdateDeviceTypeDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<DeviceTypeResponseDTO>>;
+    public updateDeviceTypeUsingPOST(deviceType: string, updateDto: UpdateDeviceTypeDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
-        if (id === null || id === undefined) {
-            throw new Error('Required parameter id was null or undefined when calling updateDeviceTypeUsingPOST.');
+        if (deviceType === null || deviceType === undefined) {
+            throw new Error('Required parameter deviceType was null or undefined when calling updateDeviceTypeUsingPOST.');
         }
 
         if (updateDto === null || updateDto === undefined) {
@@ -488,7 +490,7 @@ export class DeviceTypeControllerService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.post<DeviceTypeResponseDTO>(`${this.basePath}/api/v1/device-types/update-device-type/${encodeURIComponent(String(id))}`,
+        return this.httpClient.post<DeviceTypeResponseDTO>(`${this.basePath}/api/v1/device-types/update-device-type/${encodeURIComponent(String(deviceType))}`,
             updateDto,
             {
                 withCredentials: this.configuration.withCredentials,
@@ -500,54 +502,54 @@ export class DeviceTypeControllerService {
     }
 
     /**
-    * To update device Type by id which is not deleted
-    * 
-    * @param deviceTypeId device-type-id
-    * @param updateDeviceTypeRequestDTO updateDeviceTypeRequestDTO
-    * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
-    * @param reportProgress flag to report request and response progress.
-    */
-        public updateDeviceTypeUsingPUT(deviceTypeId: number, updateDeviceTypeRequestDTO: UpdateDeviceTypeRequestDTO, observe?: 'body', reportProgress?: boolean): Observable<TblDeviceTypeDTO>;
-        public updateDeviceTypeUsingPUT(deviceTypeId: number, updateDeviceTypeRequestDTO: UpdateDeviceTypeRequestDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblDeviceTypeDTO>>;
-        public updateDeviceTypeUsingPUT(deviceTypeId: number, updateDeviceTypeRequestDTO: UpdateDeviceTypeRequestDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblDeviceTypeDTO>>;
-        public updateDeviceTypeUsingPUT(deviceTypeId: number, updateDeviceTypeRequestDTO: UpdateDeviceTypeRequestDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
-    
-            if (deviceTypeId === null || deviceTypeId === undefined) {
-                throw new Error('Required parameter deviceTypeId was null or undefined when calling updateDeviceTypeUsingPUT.');
+     * To update device Type by id which is not deleted
+     * 
+     * @param deviceTypeId device-type-id
+     * @param updateDeviceTypeRequestDTO updateDeviceTypeRequestDTO
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public updateDeviceTypeUsingPUT(deviceTypeId: number, updateDeviceTypeRequestDTO: UpdateDeviceTypeRequestDTO, observe?: 'body', reportProgress?: boolean): Observable<TblDeviceTypeDTO>;
+    public updateDeviceTypeUsingPUT(deviceTypeId: number, updateDeviceTypeRequestDTO: UpdateDeviceTypeRequestDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblDeviceTypeDTO>>;
+    public updateDeviceTypeUsingPUT(deviceTypeId: number, updateDeviceTypeRequestDTO: UpdateDeviceTypeRequestDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblDeviceTypeDTO>>;
+    public updateDeviceTypeUsingPUT(deviceTypeId: number, updateDeviceTypeRequestDTO: UpdateDeviceTypeRequestDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (deviceTypeId === null || deviceTypeId === undefined) {
+            throw new Error('Required parameter deviceTypeId was null or undefined when calling updateDeviceTypeUsingPUT.');
+        }
+
+        if (updateDeviceTypeRequestDTO === null || updateDeviceTypeRequestDTO === undefined) {
+            throw new Error('Required parameter updateDeviceTypeRequestDTO was null or undefined when calling updateDeviceTypeUsingPUT.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.put<TblDeviceTypeDTO>(`${this.basePath}/api/v1/device-types/${encodeURIComponent(String(deviceTypeId))}`,
+            updateDeviceTypeRequestDTO,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
             }
-    
-            if (updateDeviceTypeRequestDTO === null || updateDeviceTypeRequestDTO === undefined) {
-                throw new Error('Required parameter updateDeviceTypeRequestDTO was null or undefined when calling updateDeviceTypeUsingPUT.');
-            }
-    
-            let headers = this.defaultHeaders;
-    
-            // to determine the Accept header
-            let httpHeaderAccepts: string[] = [
-                '*/*'
-            ];
-            const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
-            if (httpHeaderAcceptSelected != undefined) {
-                headers = headers.set('Accept', httpHeaderAcceptSelected);
-            }
-    
-            // to determine the Content-Type header
-            const consumes: string[] = [
-                'application/json'
-            ];
-            const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
-            if (httpContentTypeSelected != undefined) {
-                headers = headers.set('Content-Type', httpContentTypeSelected);
-            }
-    
-            return this.httpClient.put<TblDeviceTypeDTO>(`${this.basePath}/api/v1/device-types/${encodeURIComponent(String(deviceTypeId))}`,
-                updateDeviceTypeRequestDTO,
-                {
-                    withCredentials: this.configuration.withCredentials,
-                    headers: headers,
-                    observe: observe,
-                    reportProgress: reportProgress
-                }
             );
     }
 

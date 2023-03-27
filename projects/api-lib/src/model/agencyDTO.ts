@@ -14,4 +14,5 @@
 export interface AgencyDTO { 
     agencyId?: number;
     agencyName?: string;
+    geographicArea?: string;
 }

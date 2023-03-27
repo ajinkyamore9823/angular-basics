@@ -40,7 +40,7 @@
                       
                             <div #menu style="position: relative;white-space: nowrap;">
                               <div class="menu-container" (click)="showMenu = !showMenu" style="opacity: 1; width: auto; background: #0C7FCC;">
-                                <div  style="font:300 16px / 20px Roboto, sans-serif">{{selectedDevices.length}} &nbsp;<span *ngIf="selectedDevices.length==1">Device Selected</span> 
+                                <div  style="font:300 16px / 20px  'Helvetica Neue';">{{selectedDevices.length}} &nbsp;<span *ngIf="selectedDevices.length==1">Device Selected</span> 
                                   <span *ngIf="selectedDevices.length>1">Devices Selected</span>
                                 </div>
                                 <mat-icon>expand_more</mat-icon>
@@ -56,10 +56,10 @@
                                     option }}</button>
                                 </ng-template>
                               </div>
-                              <span style="margin-top: 7px;margin-left: 4px;word-spacing: -0.5px;font: 300 16px / 20px Roboto, sans-serif;opacity: 0.5;"> out of {{devices.length}} </span>
+                              <span style="margin-top: 7px;margin-left: 4px;word-spacing: -0.5px;font: 300 16px / 20px  'Helvetica Neue';opacity: 0.5;"> out of {{devices.length}} </span>
                             </div>
                           </div>
-                          <button class="col-md-2" style="height:32px ; position: relative;  top: 29px;left:20px; font-size: 16px;border: 1px solid #2695DF;
+                          <button class="col-md-2" style="height:32px ; position: relative;  top: 29px;left:20px; font-size: 16px;font-family: 'Helvetica Neue';border: 1px solid #2695DF;
                           border-radius: 8px;" mat-stroked-button color="primary"
                             [ngStyle]="{'visibility': selectedDevices.length>0 ? 'visible' : 'hidden'}" (click)="snav.toggle(); selectedDevicesView = selectedDevices">View
                             Selected</button>
@@ -135,7 +135,7 @@
                                       <img src="assets/img/no_devices.svg">
                                       <br>
                                       <div
-                                        style="font-family: 'Roboto Regular';font-size: 18px;width: 35%;margin: 0px auto;font-weight: bold;">
+                                        style="font-family: 'Helvetica Neue Medium';font-size: 18px;width: 35%;margin: 0px auto;font-weight: bold;">
                                         Please select
                                         View
                                         Devices & Device Type filters to view the device

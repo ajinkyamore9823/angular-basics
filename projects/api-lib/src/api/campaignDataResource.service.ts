@@ -29,7 +29,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class CampaignDataResourceService {
 
-    protected basePath = 'https://52.172.229.43:8080/services/campaignmgmt-v1';
+    protected basePath = 'https://dms-staging-api-bwg3ddccgqakavas.z01.azurefd.net/services/campaignmgmt-v1';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -41,7 +41,7 @@ export class CampaignDataResourceService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://dms-test-api.z01.azurefd.net/services/campaignmgmt-v1';
+        this.basePath = 'https://dms-staging-api-bwg3ddccgqakavas.z01.azurefd.net/services/campaignmgmt-v1';
     }
 
     /**

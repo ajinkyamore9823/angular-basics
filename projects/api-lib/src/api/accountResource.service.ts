@@ -45,7 +45,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class AccountResourceService {
 
-    protected basePath = 'https://52.172.229.43:8080/services/profileservice';
+    protected basePath = 'https://dms-staging-api-bwg3ddccgqakavas.z01.azurefd.net/services/profileservice';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -57,6 +57,7 @@ export class AccountResourceService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
+        this.basePath = 'https://dms-staging-api-bwg3ddccgqakavas.z01.azurefd.net/services/profileservice';
     }
 
     /**

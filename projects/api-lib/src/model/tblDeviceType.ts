@@ -10,10 +10,12 @@
  * Do not edit the class manually.
  */
 import { JsonNode } from './jsonNode';
+import { TblDeviceHierarchyAudit } from './tblDeviceHierarchyAudit';
 import { Timestamp } from './timestamp';
 
 
 export interface TblDeviceType { 
+    acronym?: string;
     createdAt?: Timestamp;
     createdBy?: string;
     deviceType?: string;
@@ -21,6 +23,7 @@ export interface TblDeviceType {
     deviceTypeName?: string;
     initConfigStatus?: JsonNode;
     packageVersionId?: number;
+    tblDeviceHierarchyAudit?: Array<TblDeviceHierarchyAudit>;
     updatedAt?: Timestamp;
     updatedBy?: string;
 }

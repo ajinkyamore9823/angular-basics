@@ -44,25 +44,28 @@ export class DashbordDropdwonComponent implements OnInit {
             cust.imageUrl = this.getCustomerProfileLetters(cust.name);
           }
         });
-        if(this.selectedContent !== undefined && this.selectedContent !== null){
-          let selectedCusotmer = this.allCustomers.find(c=>{
-            c.customerId === this.selectedContent.customerId
-          })
-          if(selectedCusotmer === undefined){
-            this.selectCustomer(this.allCustomers[0])
-          }else{
-            this.selectCustomer(selectedCusotmer[0])
-          }          
+        this.selectedContent = this.intercom.getPersist('selectedCustomer');
+        if (this.selectedContent !== undefined && this.selectedContent !== null) {
+          this.selectedCustomerId = this.selectedContent.customerId;
+          this.selectCustomer(this.selectedContent);
         }
-        if(this.selectedContent === undefined || this.selectedContent === null){
+        if (this.selectedContent !== undefined && this.selectedContent !== null) {
+          let selectedCusotmer = this.allCustomers.find(c => c.customerId === this.selectedContent.customerId)
+          if (selectedCusotmer !== undefined && selectedCusotmer === this.changeCustomer) {
+            this.selectCustomer(this.allCustomers[0])
+          } else if (selectedCusotmer === undefined) {
+            this.selectCustomer(this.allCustomers[0])
+          }
+          else {
+            this.selectCustomer(selectedCusotmer)
+          }
+        }
+        if (this.selectedContent === undefined || this.selectedContent === null) {
           this.selectCustomer(this.allCustomers[0]);
         }
         //this.selectCustomer(this.allCustomers[0])
       })
     }
-    this.selectedContent = this.intercom.getPersist('selectedCustomer');
-    this.selectedCustomerId = this.selectedContent.customerId;
-    this.selectCustomer(this.selectedContent);
     // this.intercom.getISub('selectedCustomer').subscribe((customer) => {
     //   if (customer) {
     //     this.selectedCustomerId = customer.customerId;
@@ -91,17 +94,19 @@ export class DashbordDropdwonComponent implements OnInit {
     this.selectedContent = customer;
     this.dropdownToggle = false;
     this.changeCustomer(customer);
+    this.filteredContents = undefined
   }
 
   changeCustomer(item) {
     this.userResourceService.getCustomersByIdUsingGET(item.customerId).subscribe((d) => {
       this.intercom.setPersist('selectedCustomer', d);
       this.intercom.publish('customerChangeEvent', item);
+      this.localStorageService.setItem('selectedCustomer', JSON.stringify(d));
     });
   }
 
   getCustomerProfileLetters(name = ' ') {
-    if(name === undefined || name === null ){
+    if (name === undefined || name === null) {
       name = " ";
     }
     const result = name.split(' ');
@@ -112,7 +117,7 @@ export class DashbordDropdwonComponent implements OnInit {
   }
 
   getProfileLetters(firstName = " ", lastName = " ") {
-    if(firstName[0] === undefined && lastName[0] === undefined){
+    if (firstName[0] === undefined && lastName[0] === undefined) {
       return "";
     }
     return (firstName[0] + lastName[0]).trim().toUpperCase();

@@ -5,7 +5,7 @@ import { IntercomService, PaginationComponent } from 'common-lib';
 @Component({
   selector: 'config-listing-sidebar',
   templateUrl: './config-listing-sidebar.component.html',
-  styleUrls: ['./config-listing-sidebar.component.scss']
+  styleUrls: ['../../../../../../common-lib/src/lib/config-listing.scss']
 })
 export class ConfigListingSidebarComponent implements OnInit, OnChanges {
 

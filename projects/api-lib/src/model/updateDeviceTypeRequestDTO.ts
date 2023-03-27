@@ -11,7 +11,7 @@
  */
 
 
- export interface UpdateDeviceTypeRequestDTO { 
+export interface UpdateDeviceTypeRequestDTO { 
     deviceType?: string;
     deviceTypeName?: string;
 }

@@ -30,7 +30,7 @@ export class NewPackagesScreenComponent implements OnInit {
     private fileUploadResource: FileUploadRequestResourceService,
     private httpClient: HttpClient,
     private packageDataResourceService: PackageDataResourceService,
-    public errorHandlingService: ErrorHandlingService
+    public errorHandlingService: ErrorHandlingService,
   ) { }
 
   formData: any;
@@ -294,7 +294,7 @@ export class NewPackagesScreenComponent implements OnInit {
           this.createPackage();
         } else {
           if (data.packageDataId) {
-            this.updatePackage(data)
+            this.updatePackage(data)           
           }
           if (data.packageVersionId) {
             this.updatePackageVersion(data)

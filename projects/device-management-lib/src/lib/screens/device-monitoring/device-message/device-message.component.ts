@@ -151,7 +151,8 @@ export class DeviceMessageComponent implements OnInit {
     //   console.log('response', resp);
     //   this.fileDetails = [...resp];
     // });
-
+    this.toDate = new Date();
+    this.fromDate = new Date(new Date().setDate(this.toDate.getDate() - 1))
   }
 
   lastBlanks(lastRow: any[]) {

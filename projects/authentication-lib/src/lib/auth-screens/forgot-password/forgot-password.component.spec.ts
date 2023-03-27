@@ -6,10 +6,13 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { DebugElement } from '@angular/core';
 import { AuthenticationService } from '../../authentication/authentication.service';
 import { BrowserModule, By } from '@angular/platform-browser';
-import { MatInputModule , MatProgressSpinnerModule, MatIconModule} from '@angular/material';
+//import { MatInputModule , MatProgressSpinnerModule, MatIconModule} from '@angular/material';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { TooltipModule } from 'ngx-bootstrap/tooltip';
 import { CommonLibModule } from 'common-lib';
+import { MatInputModule } from '@angular/material/input';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatIconModule } from '@angular/material/icon';
 
 describe('ForgotPasswordComponent', () => {
   let component: ForgotPasswordComponent;
@@ -211,7 +214,7 @@ describe('ForgotPasswordComponent', () => {
       expect(forgotpasswordSpy).toHaveBeenCalled();
       expect(component.router.navigate).toHaveBeenCalledWith(['auth/login']);
       expect(component.errMessage).toBe('');
-      this.isLoading = false;
+      component.isLoading = false;
     });
   });
 
@@ -233,7 +236,7 @@ describe('ForgotPasswordComponent', () => {
     expect(forgotpasswordSpy).toHaveBeenCalled();
     fixture.whenStable().catch((err) => {
       expect(component.errMessage).toBe(err);
-      this.isLoading = false;
+      component.isLoading = false;
     });
   });
 
@@ -255,7 +258,7 @@ describe('ForgotPasswordComponent', () => {
     expect(forgotpasswordSpy).toHaveBeenCalled();
     fixture.whenStable().catch((err) => {
       expect(component.errMessage).toBe(err);
-      this.isLoading = false;
+      component.isLoading = false;
     });
   });
 

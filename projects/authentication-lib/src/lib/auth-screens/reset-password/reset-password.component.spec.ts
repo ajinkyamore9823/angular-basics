@@ -5,11 +5,12 @@ import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 import { ResetPasswordComponent } from './reset-password.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { DebugElement } from '@angular/core';
-import { AuthenticationService } from '../authentication/authentication.service';
+//import { AuthenticationService } from '../authentication/authentication.service';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { TooltipModule } from 'ngx-bootstrap/tooltip';
 import { SharedMaterialLibModule } from 'shared-material-lib';
 import { CommonLibModule } from 'common-lib';
+import { AuthenticationService } from '../../authentication/authentication.service';
 
 describe('ResetPasswordComponent', () => {
   let component: ResetPasswordComponent;
