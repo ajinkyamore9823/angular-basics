@@ -9,6 +9,7 @@ import { DebugElement } from '@angular/core';
 //import { MatInputModule , MatProgressSpinnerModule, MatIconModule} from '@angular/material';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { CommonLibModule } from 'common-lib';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 
 describe('AuthScreensLayoutComponent', () => {
@@ -22,7 +23,8 @@ describe('AuthScreensLayoutComponent', () => {
         imports: [
             BrowserModule,
             RouterTestingModule,
-            CommonLibModule
+            CommonLibModule,
+            HttpClientTestingModule
         ]
         })
         .compileComponents();

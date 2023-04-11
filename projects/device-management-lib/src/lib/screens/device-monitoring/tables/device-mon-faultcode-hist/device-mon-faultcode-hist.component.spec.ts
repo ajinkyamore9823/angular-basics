@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { DeviceMonFaultcodeHistComponent } from './device-mon-faultcode-hist.component';
+import { DeviceMonEventHistComponent} from './device-mon-faultcode-hist.component';
 
-describe('DeviceMonFaultcodeHistComponent', () => {
-  let component: DeviceMonFaultcodeHistComponent;
-  let fixture: ComponentFixture<DeviceMonFaultcodeHistComponent>;
+describe('DeviceMonEventHistComponent', () => {
+  let component: DeviceMonEventHistComponent;
+  let fixture: ComponentFixture<DeviceMonEventHistComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ DeviceMonFaultcodeHistComponent ]
+      declarations: [ DeviceMonEventHistComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(DeviceMonFaultcodeHistComponent);
+    fixture = TestBed.createComponent(DeviceMonEventHistComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

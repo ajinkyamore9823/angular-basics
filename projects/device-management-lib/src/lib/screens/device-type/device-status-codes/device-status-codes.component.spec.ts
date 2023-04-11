@@ -23,7 +23,7 @@ describe('DeviceStatusCodesComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  fit("calling createNewGroup function", () => {
+  it("calling createNewGroup function", () => {
 
     component.onUploadClicked();
     component.createNewGroup();

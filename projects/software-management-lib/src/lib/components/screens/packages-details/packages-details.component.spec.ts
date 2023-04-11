@@ -1,6 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PackagesDetailsComponent } from './packages-details.component';
+import { MatDialogModule } from '@angular/material/dialog';
+import { RouterTestingModule } from '@angular/router/testing';
+import { ContentDataMappingResourceService, PackageDataResourceService, PackageVersionResourceService } from 'api-lib';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+
+
 
 describe('PackagesDetailsComponent', () => {
   let component: PackagesDetailsComponent;
@@ -8,7 +14,13 @@ describe('PackagesDetailsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PackagesDetailsComponent ]
+      declarations: [ PackagesDetailsComponent ],
+      imports : [
+        MatDialogModule,
+        RouterTestingModule,
+        HttpClientTestingModule
+      ],
+      providers: [PackageDataResourceService, PackageVersionResourceService, ContentDataMappingResourceService]
     })
     .compileComponents();
   });

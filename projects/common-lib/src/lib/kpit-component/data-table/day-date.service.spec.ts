@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
+import { DayDateService } from 'projects/common-lib/src/public-api';
 
-import { DayDateService } from '../services/day-date.service';
 
 describe('DayDateService', () => {
   beforeEach(() => TestBed.configureTestingModule({}));

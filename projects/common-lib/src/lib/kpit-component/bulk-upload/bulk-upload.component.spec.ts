@@ -132,7 +132,7 @@ describe('BulkUploadComponent', () => {
     component.objectOfView = service;
 
     let file={file: {name: "imei_numbers_20191204_143104 (1).json", lastModified: 1575961291246, lastModifiedDate: 'Tue Dec 10 2019 12:31:31 GMT+0530 (India Standard Time)', webkitRelativePath: "", size: 206}, size: 8, type: 'json', slice: null};
-    const mockFile = new File([file], 'filename.json', { type: 'json' });
+    const mockFile = new File([], 'filename.json', { type: 'json' });
     const mockEvt = { target: { files: [mockFile] , result: file} };
     component.onFileChange(mockEvt,'upload');
     expect(component.modalTitle).toEqual('bulkUpload');
@@ -144,7 +144,7 @@ describe('BulkUploadComponent', () => {
   it(' should read file content with mock text', () => {
     (window as WindowWithFileReader).FileReader = MockFileReader;
     let file={file: {name: "imei_numbers_20191204_143104 (1).text", lastModified: 1575961291246, lastModifiedDate: 'Tue Dec 10 2019 12:31:31 GMT+0530 (India Standard Time)', webkitRelativePath: "", size: 206}, size: 8, type: 'text', slice: null};
-    const mockFile = new File([file], 'filename.text', { type: 'text' });
+    const mockFile = new File([], 'filename.text', { type: 'text' });
     const mockEvt = { target: { files: [mockFile] } };
     component.onFileChange(mockEvt,'upload');
     expect(component.modalTitle).toEqual('wrong_file_format');
@@ -154,7 +154,7 @@ describe('BulkUploadComponent', () => {
     mockBulkUploadJson = '[{"SOLDTO":"77777","CONTRACTNUMBER":"PEE111222333","DEVICES":[{"IMEI_NUMBER":"954337100108297"}';
     (window as WindowWithFileReader).FileReader = MockFileReader;
     let file={file: {name: "imei_numbers_20191204_143104 (1).json", lastModified: 1575961291246, lastModifiedDate: 'Tue Dec 10 2019 12:31:31 GMT+0530 (India Standard Time)', webkitRelativePath: "", size: 206}, size: 8, type: 'text', slice: null};
-    const mockFile = new File([file], 'filename.json', { type: 'json' });
+    const mockFile = new File([], 'filename.json', { type: 'json' });
     const mockEvt = { target: { files: [mockFile] } };
     component.onFileChange(mockEvt,'upload');
     expect(component.modalTitle).toEqual('wrong_file_format1');
@@ -164,7 +164,7 @@ describe('BulkUploadComponent', () => {
     mockBulkUploadJson = '[{"SOLDTO":"77777"}]';
     (window as WindowWithFileReader).FileReader = MockFileReader;
     let file={file: {name: "imei_numbers_20191204_143104 (1).json", lastModified: 1575961291246, lastModifiedDate: 'Tue Dec 10 2019 12:31:31 GMT+0530 (India Standard Time)', webkitRelativePath: "", size: 206}, size: 8, type: 'text', slice: null};
-    const mockFile = new File([file], 'filename.json', { type: 'json' });
+    const mockFile = new File([], 'filename.json', { type: 'json' });
     const mockEvt = { target: { files: [mockFile] } };
     component.onFileChange(mockEvt,'upload');
     expect(component.modalTitle).toEqual('wrong_file_format1');
@@ -174,7 +174,7 @@ describe('BulkUploadComponent', () => {
     mockBulkUploadJson = '[]';
     (window as WindowWithFileReader).FileReader = MockFileReader;
     let file={file: {name: "imei_numbers_20191204_143104 (1).json", lastModified: 1575961291246, lastModifiedDate: 'Tue Dec 10 2019 12:31:31 GMT+0530 (India Standard Time)', webkitRelativePath: "", size: 206}, size: 8, type: 'text', slice: null};
-    const mockFile = new File([file], 'filename.json', { type: 'json' });
+    const mockFile = new File([], 'filename.json', { type: 'json' });
     const mockEvt = { target: { files: [mockFile] } };
     component.onFileChange(mockEvt,'upload');
     expect(component.modalTitle).toEqual('wrong_file_format1');

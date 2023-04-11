@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PackagesScreenComponent } from './packages-screen.component';
+import { MatDialogModule } from '@angular/material/dialog';
+import { RouterModule } from '@angular/router';
 
 describe('PackagesScreenComponent', () => {
   let component: PackagesScreenComponent;
@@ -8,7 +10,11 @@ describe('PackagesScreenComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PackagesScreenComponent ]
+      declarations: [ PackagesScreenComponent ],
+      imports : [
+        MatDialogModule,
+        RouterModule
+      ]
     })
     .compileComponents();
   });
