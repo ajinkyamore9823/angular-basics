@@ -18,7 +18,7 @@ describe('PackagesDetailsComponent', () => {
       imports : [
         MatDialogModule,
         RouterTestingModule,
-        HttpClientTestingModule
+        HttpClientTestingModule,
       ],
       providers: [PackageDataResourceService, PackageVersionResourceService, ContentDataMappingResourceService]
     })
