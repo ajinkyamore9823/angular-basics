@@ -8,7 +8,6 @@ stages:
   # -  Project Specific Stage
 
 #Including Katapult Jobs
-#include: https://katapult.kpit.com/gitlab-ci-files/project-specific/8398.yml
 include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740.yml
 
 before_script:
