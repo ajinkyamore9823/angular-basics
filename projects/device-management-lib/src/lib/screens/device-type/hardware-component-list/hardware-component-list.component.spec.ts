@@ -13,7 +13,7 @@ import { FileParserService } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { HardwareComponentListComponent } from './hardware-component-list.component';
 
-xdescribe('HardwareComponentListComponent', () => {
+describe('HardwareComponentListComponent', () => {
   let component: HardwareComponentListComponent;
   let fixture: ComponentFixture<HardwareComponentListComponent>;
 

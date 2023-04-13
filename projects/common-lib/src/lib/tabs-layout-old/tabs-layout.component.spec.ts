@@ -1,26 +1,28 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
-import { TabsLayoutComponent } from '../../public-api';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { CryptoServiceService } from '../services/crypto-service.service';
+import { TabsLayoutComponentOld } from './tabs-layout.component';
 
-
-
-describe('TabsLayoutComponent', () => {
-  let component: TabsLayoutComponent;
-  let fixture: ComponentFixture<TabsLayoutComponent>;
-
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [ TabsLayoutComponent ]
-    })
-    .compileComponents();
-  }));
+describe('TabsLayoutComponentOld', () => {
+  let component: TabsLayoutComponentOld;
+  let fixture: ComponentFixture<TabsLayoutComponentOld>;
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(TabsLayoutComponent);
+    const cryptoServiceServiceStub = () => ({
+      decryptData: arg => ({ theme: {} })
+    });
+    TestBed.configureTestingModule({
+      schemas: [NO_ERRORS_SCHEMA],
+      declarations: [TabsLayoutComponentOld],
+      providers: [
+        { provide: CryptoServiceService, useFactory: cryptoServiceServiceStub }
+      ]
+    });
+    fixture = TestBed.createComponent(TabsLayoutComponentOld);
     component = fixture.componentInstance;
-    fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it('can load instance', () => {
     expect(component).toBeTruthy();
   });
 });

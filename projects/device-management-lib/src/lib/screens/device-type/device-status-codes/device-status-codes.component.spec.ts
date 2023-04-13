@@ -13,7 +13,7 @@ import { FileParserService } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { DeviceStatusCodesComponent } from './device-status-codes.component';
 
-xdescribe('DeviceStatusCodesComponent', () => {
+describe('DeviceStatusCodesComponent', () => {
   let component: DeviceStatusCodesComponent;
   let fixture: ComponentFixture<DeviceStatusCodesComponent>;
 

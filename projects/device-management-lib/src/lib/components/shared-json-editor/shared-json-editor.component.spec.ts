@@ -6,7 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { FileDatabase } from './shared-json-editor.component';
 import { SharedJsonEditorComponent } from './shared-json-editor.component';
 
-xdescribe('FileDatabase', () => {
+describe('FileDatabase', () => {
   let service: FileDatabase;
 
   beforeEach(() => {
@@ -31,7 +31,7 @@ xdescribe('FileDatabase', () => {
   });
 });
 
-xdescribe('SharedJsonEditorComponent', () => {
+describe('SharedJsonEditorComponent', () => {
   let component: SharedJsonEditorComponent;
   let fixture: ComponentFixture<SharedJsonEditorComponent>;
 

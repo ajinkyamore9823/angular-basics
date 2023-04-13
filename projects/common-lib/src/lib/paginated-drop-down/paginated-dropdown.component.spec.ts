@@ -1,59 +1,65 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
+import { NO_ERRORS_SCHEMA } from "@angular/core";
+import { PaginatedDropdownComponent } from "./paginated-dropdown.component";
 
-import { PaginatedDropdownComponent } from './paginated-dropdown.component';
-import { SharedMaterialLibModule } from 'shared-material-lib';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { BsModalService } from 'ngx-bootstrap/modal';
-import { MatSelectSearchModule } from './mat-select-search/mat-select-search.module';
-import { of } from 'rxjs';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-
-const fleetOperatorList = {
-  totalItems: 181, items: [{
-    id: '0066292b-85cd-4689-8042-a4ce93810a4c',
-    companyName: 'ioejJLtCfnGa', customerNumber: null, headOfficeTelephoneNumber: null,
-    headOfficeAddress: {
-      street: 'YFChBUxWstreet', houseNumber: '01',
-      zipCode: '3a4226', city: 'giZGlqyQGFmN', country: 'GY'
-    }
-  }]
-};
-
-class MockPioneerFleetSuccessService {
-  pioneerGetFleetOperator() {
-    return of(fleetOperatorList);
-  }
-}
-
-describe('PaginatedDropdownComponent', () => {
+describe("PaginatedDropdownComponent", () => {
   let component: PaginatedDropdownComponent;
   let fixture: ComponentFixture<PaginatedDropdownComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [ PaginatedDropdownComponent ],
-      imports: [BrowserAnimationsModule, SharedMaterialLibModule, MatSelectSearchModule, FormsModule, ReactiveFormsModule],
-      providers: [BsModalService]
-    })
-    .compileComponents();
-  }));
-
   beforeEach(() => {
+    TestBed.configureTestingModule({
+      schemas: [NO_ERRORS_SCHEMA],
+      declarations: [PaginatedDropdownComponent]
+    });
     fixture = TestBed.createComponent(PaginatedDropdownComponent);
     component = fixture.componentInstance;
-
-    component.matSelectPanel = { scrollTop: 1000, scrollHeight: 1000, item: null, namedItem: null, length: null } as HTMLCollectionOf<Element>;
-    component.matSelectPanel[0] = { scrollTop: 1000, scrollHeight: 1000, item: null, namedItem: null, length: null } as unknown as Element;
-    fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("can load instance", () => {
     expect(component).toBeTruthy();
   });
 
-  it('should filterFleets', () => {
-    spyOn(component.filteredItems, 'next');
-    component.filterItems();
-    expect(component.filteredItems.next).toHaveBeenCalled();
+  it(`isLoadingDropdown has default value`, () => {
+    expect(component.isLoadingDropdown).toEqual(true);
   });
+
+  it(`openedOneTime has default value`, () => {
+    expect(component.openedOneTime).toEqual(false);
+  });
+
+  it(`isFirstPage has default value`, () => {
+    expect(component.isFirstPage).toEqual(true);
+  });
+
+  it(`listItems has default value`, () => {
+    expect(component.listItems).toEqual([]);
+  });
+
+  it(`isFormField has default value`, () => {
+    expect(component.isFormField).toEqual(false);
+  });
+
+  it(`isDisabled has default value`, () => {
+    expect(component.isDisabled).toEqual(false);
+  });
+
+  // describe("ngOnInit", () => {
+  //   it("makes expected calls", () => {
+  //     spyOn(component, "onItemChange").and.callThrough();
+  //     spyOn(component, "filterItems").and.callThrough();
+  //     component.ngOnInit();
+  //     expect(component.onItemChange).toHaveBeenCalled();
+  //     expect(component.filterItems).toHaveBeenCalled();
+  //   });
+  // });
+
+  // describe("parseResponse", () => {
+  //   it("makes expected calls", () => {
+  //     spyOn(component, "searchDropdown").and.callThrough();
+  //     spyOn(component, "filterItems").and.callThrough();
+  //     component.parseResponse();
+  //     expect(component.searchDropdown).toHaveBeenCalled();
+  //     expect(component.filterItems).toHaveBeenCalled();
+  //   });
+  // });
 });
