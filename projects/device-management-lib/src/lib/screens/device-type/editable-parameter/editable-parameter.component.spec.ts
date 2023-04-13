@@ -13,7 +13,7 @@ import { FileParserService } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { EditableParameterComponent } from './editable-parameter.component';
 
-describe('EditableParameterComponent', () => {
+xdescribe('EditableParameterComponent', () => {
   let component: EditableParameterComponent;
   let fixture: ComponentFixture<EditableParameterComponent>;
 

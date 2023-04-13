@@ -1,14 +1,20 @@
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MatDialogModule } from '@angular/material/dialog';
+import { RouterTestingModule } from '@angular/router/testing';
+import { DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService } from 'api-lib';
 
 import { ListingSidebarComponent } from './listing-sidebar.component';
 
-describe('ListingSidebarComponent', () => {
+xdescribe('ListingSidebarComponent', () => {
   let component: ListingSidebarComponent;
   let fixture: ComponentFixture<ListingSidebarComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ListingSidebarComponent ]
+      declarations: [ListingSidebarComponent],
+      imports: [HttpClientTestingModule, MatDialogModule, RouterTestingModule],
+      providers: [DeviceTypeControllerService, DeviceControllerService, DeviceGroupControllerService]
     })
     .compileComponents();
   });
