@@ -5,8 +5,9 @@ import { MatDialogRef } from '@angular/material/dialog';
 import { FormsModule } from '@angular/forms';
 import { FileDatabase } from './shared-json-editor.component';
 import { SharedJsonEditorComponent } from './shared-json-editor.component';
+import { BrowserDynamicTestingModule } from '@angular/platform-browser-dynamic/testing';
 
-xdescribe('FileDatabase', () => {
+describe('FileDatabase', () => {
   let service: FileDatabase;
 
   beforeEach(() => {
@@ -18,7 +19,7 @@ xdescribe('FileDatabase', () => {
     const matDialogRefStub = () => ({});
     TestBed.configureTestingModule({
       providers: [
-        
+        { provide: FileDatabase, useFactory: service },
         { provide: MatDialog, useFactory: matDialogStub },
         { provide: MatDialogRef, useFactory: matDialogRefStub }
       ]
@@ -31,7 +32,7 @@ xdescribe('FileDatabase', () => {
   });
 });
 
-xdescribe('SharedJsonEditorComponent', () => {
+describe('SharedJsonEditorComponent', () => {
   let component: SharedJsonEditorComponent;
   let fixture: ComponentFixture<SharedJsonEditorComponent>;
 
@@ -43,9 +44,9 @@ xdescribe('SharedJsonEditorComponent', () => {
     });
     const matDialogRefStub = () => ({});
     TestBed.configureTestingModule({
-      imports: [FormsModule],
+      imports: [FormsModule, BrowserDynamicTestingModule],
       schemas: [NO_ERRORS_SCHEMA],
-      declarations: [FileDatabase, SharedJsonEditorComponent],
+      declarations: [ SharedJsonEditorComponent],
       providers: [
         FileDatabase,
         { provide: MatDialog, useFactory: matDialogStub },
