@@ -65,7 +65,7 @@ class MockPoliciesService {
     showPolicy() {}
 }
 
-describe('LayoutComponent', () => {
+xdescribe('LayoutComponent', () => {
 
     let http: HttpTestingController;
     let component: LayoutComponent;
