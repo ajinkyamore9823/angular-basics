@@ -32,6 +32,7 @@ export class VehiclesUpdateDataService {
     protected basePath = 'http://localhost:8090/api';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
+    getAllVehicleUpdates: any;
 
     constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
         private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {

@@ -1,9 +1,12 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { VehiclesUpdateDataService, TriggerUpdateServiceForVehicleService, StatusUpdateDTO, CurrentStatusOfUpdateForVehicleService, CheckPackageUpdateServiceForVehicleService } from 'api-lib';
+//import { VehiclesUpdateDataService, TriggerUpdateServiceForVehicleService, StatusUpdateDTO, CurrentStatusOfUpdateForVehicleService, CheckPackageUpdateServiceForVehicleService } from 'api-lib';
 import { SnackBarService } from 'common-lib';
 import { Router } from '@angular/router';
-import { PageEvent } from '@angular/material';
 import { Subscription } from 'rxjs';
+import { VehiclesUpdateDataService } from 'projects/api-lib/src/api/vehiclesUpdateData.service';
+import { TriggerUpdateServiceForVehicleService } from 'projects/api-lib/src/api/triggerUpdateServiceForVehicle.service';
+import { CurrentStatusOfUpdateForVehicleService } from 'projects/api-lib/src/api/currentStatusOfUpdateForVehicle.service';
+import { CheckPackageUpdateServiceForVehicleService } from 'projects/api-lib/src/api/checkPackageUpdateServiceForVehicle.service';
 
 @Component({
   selector: 'app-vehicle-ota-list',
