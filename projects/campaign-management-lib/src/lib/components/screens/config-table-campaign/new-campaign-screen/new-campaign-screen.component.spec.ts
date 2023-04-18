@@ -6,24 +6,28 @@ import { DeviceControllerService, DeviceGroupControllerService, DeviceTypeContro
 
 import { NewCampaignScreenComponent } from './new-campaign-screen.component';
 
-xdescribe('NewCampaignScreenComponent', () => {
+import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { SimpleChanges } from '@angular/core';
+import { IntercomService } from 'common-lib';
+
+describe('NewCampaignScreenComponent', () => {
   let component: NewCampaignScreenComponent;
   let fixture: ComponentFixture<NewCampaignScreenComponent>;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      declarations: [NewCampaignScreenComponent],
-      imports: [MatDialogModule, RouterTestingModule,HttpClientTestingModule],
-      providers: [DeviceGroupControllerService, PackageVersionResourceService, DeviceTypeControllerService, DeviceControllerService]
-    })
-    .compileComponents();
-  });
-
   beforeEach(() => {
+    const intercomServiceStub = () => ({
+      getISub: string => ({ subscribe: f => f({}) })
+    });
+    TestBed.configureTestingModule({
+      schemas: [NO_ERRORS_SCHEMA],
+      declarations: [NewCampaignScreenComponent],
+      imports : [MatDialogModule, RouterTestingModule , HttpClientTestingModule],
+      providers: [DeviceTypeControllerService,DeviceControllerService,DeviceGroupControllerService,PackageVersionResourceService ,{ provide: IntercomService, useFactory: intercomServiceStub }]
+    });
     fixture = TestBed.createComponent(NewCampaignScreenComponent);
     component = fixture.componentInstance;
-    fixture.detectChanges();
   });
+
 
   it('should create', () => {
     expect(component).toBeTruthy();

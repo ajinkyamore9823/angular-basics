@@ -4,6 +4,7 @@ import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/materia
 import { IntercomService } from 'common-lib';
 import { FormsModule } from '@angular/forms';
 import { RolesSelectionPopupComponent } from './roles-selection-popup.component';
+import { RouterTestingModule } from '@angular/router/testing';
 
 describe('RolesSelectionPopupComponent', () => {
   let component: RolesSelectionPopupComponent;
@@ -16,7 +17,7 @@ describe('RolesSelectionPopupComponent', () => {
       getISub: string => ({ subscribe: f => f({}) })
     });
     TestBed.configureTestingModule({
-      imports: [FormsModule , MatDialogModule],
+      imports: [FormsModule , MatDialogModule , RouterTestingModule],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [RolesSelectionPopupComponent],
       providers: [{ provide: MAT_DIALOG_DATA, useFactory: dialogDataStub },
@@ -27,6 +28,7 @@ describe('RolesSelectionPopupComponent', () => {
     fixture = TestBed.createComponent(RolesSelectionPopupComponent);
     component = fixture.componentInstance;
   });
+  
 
   it('can load instance', () => {
     expect(component).toBeTruthy();

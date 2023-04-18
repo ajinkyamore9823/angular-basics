@@ -65,20 +65,20 @@ describe('ForgotPasswordComponent', () => {
     expect(component.forgotPasswordForm.valid).toBeFalsy();
   });
 
-  // it('filled form is valid', () => {
-  //   const usernameControl = component.usernameSubmitForm.controls.username;
-  //   usernameControl.setValue(username);
+  it('filled form is valid', () => {
+    const usernameControl = component.usernameSubmitForm.controls.username;
+    usernameControl.setValue(username);
 
-  //   const verificationCode = component.forgotPasswordForm.controls.verificationCode;
-  //   verificationCode.setValue(mockData.verificationCode);
-  //   const password = component.passwordFormGroup.controls.password;
-  //   password.setValue(mockData.passwordFormGroup.password);
-  //   const confirmPassword = component.passwordFormGroup.controls.confirmPassword;
-  //   confirmPassword.setValue(mockData.passwordFormGroup.confirmPassword);
+    const verificationCode = component.forgotPasswordForm.controls.verificationCode;
+    verificationCode.setValue(mockData.verificationCode);
+    const password = component.passwordFormGroup.controls.password;
+    password.setValue(mockData.passwordFormGroup.password);
+    const confirmPassword = component.passwordFormGroup.controls.confirmPassword;
+    confirmPassword.setValue(mockData.passwordFormGroup.confirmPassword);
 
 
-  //   expect(component.forgotPasswordForm.valid).toBeTruthy();
-  // });
+    expect(component.forgotPasswordForm.valid).toBeTruthy();
+  });
 
   // it('Test for invalid username, VerficationCode and password', () => {
   //   const usernameControl = component.usernameSubmitForm.controls.username;
