@@ -19,7 +19,10 @@
     "s": "ng serve",
     "build-project": "ng build CubicDMSPortal --configuration production --aot --build-optimizer",
     "sonarall": "sonar-scanner -D projectName=AuthenticationLib -D projectPath=authentication-lib && sonar-scanner -D projectName=CommonLib -D projectPath=common-lib && sonar-scanner -D projectName=AccessControlLib -D projectPath=access-control-lib && sonar-scanner -D projectName=CubicDMSPortal -D projectPath=CubicDMSPortal",
-    "test": "ng test"
+    "test": "ng test",
+    "test-all-libs": "ng test AuthenticationLib --code-coverage --watch=false --browsers=ChromeHeadlessCI && ng test CampaignManagementLib --code-coverage --watch=false --browsers=ChromeHeadlessCI && ng test CommonLib --code-coverage --watch=false --browsers=ChromeHeadlessCI && ng test DeviceManagementLib --code-coverage --watch=false --browsers=ChromeHeadlessCI && ng test RoleManagementLib --code-coverage --watch=false --browsers=ChromeHeadlessCI && ng test SharedMaterialLib --code-coverage --watch=false --browsers=ChromeHeadlessCI && ng test SoftwareManagementLib --code-coverage --watch=false --browsers=ChromeHeadlessCI && ng test UserManagementLib --code-coverage --watch=false --browsers=ChromeHeadlessCI && ng test OverTheAirUpdatesLib --code-coverage --watch=false --browsers=ChromeHeadlessCI ",
+    "test-cubicdmsportal": "ng test CubicDMSPortal --code-coverage --watch=false --browsers=ChromeHeadlessCI",
+    "test-all": "npm run test-all-libs && npm run test-cubicdmsportal"
   },
   "private": true,
   "dependencies": {
@@ -72,6 +75,7 @@
     "jquery": "^3.6.0",
     "jsoneditor": "^9.6.0",
     "jszip": "^3.7.1",
+    "junit": "^1.4.9",
     "mat-progress-buttons": "^9.3.1",
     "mat-select-search": "^1.1.3",
     "moment": "^2.29.1",
@@ -117,8 +121,10 @@
     "karma-coverage-istanbul-reporter": "^2.0.6",
     "karma-jasmine": "^2.0.1",
     "karma-jasmine-html-reporter": "^1.4.0",
+    "karma-junit-reporter": "^2.0.1",
     "ng-packagr": "^5.7.1",
     "protractor": "~5.4.0",
+    "puppeteer": "^2.1.1",
     "ts-node": "~7.0.0",
     "tsickle": "^0.35.0",
     "tslint": "~5.15.0",
