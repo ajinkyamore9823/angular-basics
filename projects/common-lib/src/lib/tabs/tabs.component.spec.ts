@@ -25,4 +25,23 @@ describe('TabsComponent', () => {
   it(`showRefreshBtn has default value`, () => {
     expect(component.showRefreshBtn).toEqual(false);
   });
+
+  // it('ngOnInit', () => {
+  //   spyOn(component, 'ngOnInit').and.callThrough();
+  //   component.ngOnInit();
+  //   component.tabs = ['1'];
+  //   expect(component.ngOnInit).toHaveBeenCalled();
+  // });
+
+  it('onClick', () => {
+    spyOn(component, 'onClick').and.callThrough();
+    component.onClick('');
+    expect(component.onClick).toHaveBeenCalled();
+  });
+
+  it('onRefreshBtn', () => {
+    spyOn(component, 'onRefreshBtn').and.callThrough();
+    component.onRefreshBtn();
+    expect(component.onRefreshBtn).toHaveBeenCalled();
+  });
 });

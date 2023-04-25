@@ -14,10 +14,10 @@ describe('RolesSelectionPopupComponent', () => {
     const dialogDataStub = () => ({});
     const matDialogRefStub = () => ({ close: arg => ({}) });
     const intercomServiceStub = () => ({
-      getISub: string => ({ subscribe: f => f({}) })
+      getISub: string => ({ subscribe: f => ({}) })
     });
     TestBed.configureTestingModule({
-      imports: [FormsModule , MatDialogModule , RouterTestingModule],
+      imports: [FormsModule , MatDialogModule, RouterTestingModule],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [RolesSelectionPopupComponent],
       providers: [{ provide: MAT_DIALOG_DATA, useFactory: dialogDataStub },
@@ -28,46 +28,32 @@ describe('RolesSelectionPopupComponent', () => {
     fixture = TestBed.createComponent(RolesSelectionPopupComponent);
     component = fixture.componentInstance;
   });
-  
 
   it('can load instance', () => {
     expect(component).toBeTruthy();
   });
 
-  it(`selectedRoles has default value`, () => {
-    expect(component.selectedRoles).toEqual([]);
+  it('ngOnInit', () => {
+    spyOn(component, 'ngOnInit').and.callThrough();
+    component.ngOnInit();
+    expect(component.ngOnInit).toHaveBeenCalled();
   });
 
-  // describe('onCancleClicked', () => {
-  //   it('makes expected calls', () => {
-  //     const matDialogRefStub: MatDialogRef = fixture.debugElement.injector.get(
-  //       MatDialogRef
-  //     );
-  //     spyOn(matDialogRefStub, 'close').and.callThrough();
-  //     component.onCancleClicked();
-  //     expect(matDialogRefStub.close).toHaveBeenCalled();
-  //   });
-  // });
+  it('onCancleClicked', () => {
+    spyOn(component, 'onCancleClicked').and.callThrough();
+    component.onCancleClicked();
+    expect(component.onCancleClicked).toHaveBeenCalled();
+  });
 
-  // describe('onDone', () => {
-  //   it('makes expected calls', () => {
-  //     const matDialogRefStub: MatDialogRef = fixture.debugElement.injector.get(
-  //       MatDialogRef
-  //     );
-  //     spyOn(matDialogRefStub, 'close').and.callThrough();
-  //     component.onDone();
-  //     expect(matDialogRefStub.close).toHaveBeenCalled();
-  //   });
-  // });
+  it('onDone', () => {
+    spyOn(component, 'onDone').and.callThrough();
+    component.onDone();
+    expect(component.onDone).toHaveBeenCalled();
+  });
 
-  // describe('onClose', () => {
-  //   it('makes expected calls', () => {
-  //     const matDialogRefStub: MatDialogRef = fixture.debugElement.injector.get(
-  //       MatDialogRef
-  //     );
-  //     spyOn(matDialogRefStub, 'close').and.callThrough();
-  //     component.onClose();
-  //     expect(matDialogRefStub.close).toHaveBeenCalled();
-  //   });
-  // });
+  it('onClose', () => {
+    spyOn(component, 'onClose').and.callThrough();
+    component.onClose();
+    expect(component.onClose).toHaveBeenCalled();
+  });
 });

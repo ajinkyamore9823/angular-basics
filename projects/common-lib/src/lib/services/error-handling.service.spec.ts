@@ -1,16 +1,35 @@
 import { TestBed } from '@angular/core/testing';
-
+import { SnackBarService } from './snack-bar.service';
+import { Router } from '@angular/router';
+import { ErrorType } from '../kpit-component/models/error-config.model';
+import { AbstractControl } from '@angular/forms';
 import { ErrorHandlingService } from './error-handling.service';
-import { SharedMaterialLibModule } from 'shared-material-lib';
-import { RouterTestingModule } from '@angular/router/testing';
 
 describe('ErrorHandlingService', () => {
-  beforeEach(() => TestBed.configureTestingModule({
-    imports: [SharedMaterialLibModule, RouterTestingModule]
-  }));
+  let service: ErrorHandlingService;
 
-  it('should be created', () => {
-    const service: ErrorHandlingService = TestBed.get(ErrorHandlingService);
+  beforeEach(() => {
+    const snackBarServiceStub = () => ({
+      openSnackBar: (message, string) => ({})
+    });
+    const routerStub = () => ({ navigate: (array, object) => ({}) });
+    TestBed.configureTestingModule({
+      providers: [
+        ErrorHandlingService,
+        { provide: SnackBarService, useFactory: snackBarServiceStub },
+        { provide: Router, useFactory: routerStub }
+      ]
+    });
+    service = TestBed.get(ErrorHandlingService);
+  });
+
+  it('can load instance', () => {
     expect(service).toBeTruthy();
   });
+
+  // it('goToErrorPage', () => {
+  //   spyOn(service, 'goToErrorPage').and.callThrough();
+  //   service.goToErrorPage('','');
+  //   expect(service.goToErrorPage).toHaveBeenCalled();
+  // });
 });

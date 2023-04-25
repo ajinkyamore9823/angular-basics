@@ -50,39 +50,35 @@ describe('CustomerSelectionDropdownComponent', () => {
     expect(component.dropdownToggle).toEqual(false);
   });
 
-  // it(`componentState has default value`, () => {
-  //   expect(component.componentState).toEqual(COMPONENT_STATE.SHOW);
+  it('toggle', () => {
+    spyOn(component, 'toggle').and.callThrough();
+    component.toggle();
+    expect(component.toggle).toHaveBeenCalled();
+  });
+
+  it('updateSearchModel', () => {
+    spyOn(component, 'updateSearchModel').and.callThrough();
+    component.updateSearchModel('');
+    expect(component.updateSearchModel).toHaveBeenCalled();
+  });
+
+  it('selectCustomer', () => {
+    spyOn(component, 'selectCustomer').and.callThrough();
+    component.selectCustomer('');
+    expect(component.selectCustomer).toHaveBeenCalled();
+  });
+
+  it('changeCustomer', () => {
+    spyOn(component, 'changeCustomer').and.callThrough();
+    component.changeCustomer('');
+    expect(component.changeCustomer).toHaveBeenCalled();
+  });
+
+  // it('getCustomerProfileLetters', () => {
+  //   spyOn(component, 'getCustomerProfileLetters').and.callThrough();
+  //   component.getProfileLetters('','');
+  //   component.getCustomerProfileLetters('');
+  //   expect(component.getProfileLetters).toHaveBeenCalled();
   // });
 
-  // describe('ngOnInit', () => {
-  //   it('makes expected calls', () => {
-  //     const userResourceServiceStub: UserResourceService = fixture.debugElement.injector.get(
-  //       UserResourceService
-  //     );
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     const localStorageServiceStub: LocalStorageService = fixture.debugElement.injector.get(
-  //       LocalStorageService
-  //     );
-  //     spyOn(component, 'selectCustomer').and.callThrough();
-  //     spyOn(component, 'getCustomerProfileLetters').and.callThrough();
-  //     spyOn(
-  //       userResourceServiceStub,
-  //       'getSpecificDetailsForCustomerUsingGET'
-  //     ).and.callThrough();
-  //     spyOn(intercomServiceStub, 'getPersist').and.callThrough();
-  //     spyOn(intercomServiceStub, 'subscribeComponentState').and.callThrough();
-  //     spyOn(localStorageServiceStub, 'getItem').and.callThrough();
-  //     component.ngOnInit();
-  //     expect(component.selectCustomer).toHaveBeenCalled();
-  //     expect(component.getCustomerProfileLetters).toHaveBeenCalled();
-  //     expect(
-  //       userResourceServiceStub.getSpecificDetailsForCustomerUsingGET
-  //     ).toHaveBeenCalled();
-  //     expect(intercomServiceStub.getPersist).toHaveBeenCalled();
-  //     expect(intercomServiceStub.subscribeComponentState).toHaveBeenCalled();
-  //     expect(localStorageServiceStub.getItem).toHaveBeenCalled();
-  //   });
-  // });
 });

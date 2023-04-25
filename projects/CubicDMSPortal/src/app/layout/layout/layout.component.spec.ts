@@ -110,4 +110,40 @@ describe('LayoutComponent', () => {
   //     expect(routerStub.navigate).toHaveBeenCalled();
   //   });
   // });
+
+  // it('ngOnInit', () => {
+  //   spyOn(component, 'ngOnInit').and.callThrough();
+  //   component.ngOnInit();
+  //   expect(component.ngOnInit).toBeTruthy();
+  // });
+
+  // it('listenRouting', () => {
+  //   spyOn(component, 'listenRouting').and.callThrough();
+  //   component.listenRouting();
+  //   expect(component.listenRouting).toBeTruthy();
+  // });
+
+  it('disableSidenav', () => {
+    spyOn(component, 'disableSidenav').and.callThrough();
+    component.disableSidenav('');
+    expect(component.disableSidenav).toBeTruthy();
+  });
+
+  it('clickTopMenuButton', () => {
+    spyOn(component, 'clickTopMenuButton').and.callThrough();
+    component.clickTopMenuButton('');
+    expect(component.clickTopMenuButton).toBeTruthy();
+  });
+
+  it('logout', () => {
+    spyOn(component, 'logout').and.callThrough();
+    component.logout();
+    expect(component.logout).toBeTruthy();
+  });
+
+  it('getUserRole', () => {
+    spyOn(component, 'getUserRole').and.callThrough();
+    component.getUserRole('');
+    expect(component.getUserRole).toBeTruthy();
+  });
 });

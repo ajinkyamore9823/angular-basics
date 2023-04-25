@@ -5,6 +5,7 @@ import { MediaMatcher } from '@angular/cdk/layout';
 import { ResizedEvent } from 'angular-resize-event';
 import { CryptoServiceService } from '../services/crypto-service.service';
 import { LayoutComponent } from './layout.component';
+import { addListener } from 'process';
 
 xdescribe('LayoutComponent', () => {
   let component: LayoutComponent;

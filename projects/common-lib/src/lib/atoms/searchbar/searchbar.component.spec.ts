@@ -20,4 +20,19 @@ describe('SearchbarComponent', () => {
   it('can load instance', () => {
     expect(component).toBeTruthy();
   });
+
+  it('ngOnInit', () => {
+    spyOn(component, 'ngOnInit').and.callThrough();
+    component.searchLabels = [0] ;
+    component.ngOnInit();
+    expect(component.ngOnInit).toHaveBeenCalled();
+  });
+
+  it('updateSearchModel', () => {
+    spyOn(component, 'updateSearchModel').and.callThrough();
+    component.searchLabels = [0] ;
+    component.filteredContents = [];
+    component.updateSearchModel('');
+    expect(component.updateSearchModel).toHaveBeenCalled();
+  });
 });

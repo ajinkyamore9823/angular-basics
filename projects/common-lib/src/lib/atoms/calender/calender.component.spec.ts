@@ -87,11 +87,10 @@ describe('CalenderComponent', () => {
   //   });
   // });
 
-  // describe('afterDateSaved', () => {
-  //   it('makes expected calls', () => {
-  //     spyOn(component, 'checkValidTime').and.callThrough();
-  //     component.afterDateSaved();
-  //     expect(component.checkValidTime).toHaveBeenCalled();
-  //   });
+  
+  // it('makes expected calls', () => {
+  //   spyOn(component, 'checkValidTime').and.callThrough();
+  //   component.checkValidTime();
+  //   expect(component.checkValidTime).toHaveBeenCalled();
   // });
 });

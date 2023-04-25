@@ -8,6 +8,7 @@ import { ErrorHandlingService } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { EditRoleScreenComponent } from './edit-role-screen.component';
+import { forEach } from 'jszip';
 
 describe('EditRoleScreenComponent', () => {
   let component: EditRoleScreenComponent;
@@ -33,7 +34,7 @@ describe('EditRoleScreenComponent', () => {
       showToaster: (string, string1, eRROR) => ({}),
       setPersist: (string, resp) => ({}),
       getPersist: string => ({}),
-      setSelectedModule: string => ({})
+      setSelectedModule: string => ({}),
     });
     TestBed.configureTestingModule({
       imports: [FormsModule , ReactiveFormsModule],
@@ -80,85 +81,15 @@ describe('EditRoleScreenComponent', () => {
     });
   });
 
-  // describe('createRole', () => {
-  //   it('makes expected calls', () => {
-  //     const routerStub: Router = fixture.debugElement.injector.get(Router);
-  //     const accountResourceServiceStub: AccountResourceService = fixture.debugElement.injector.get(
-  //       AccountResourceService
-  //     );
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(routerStub, 'navigateByUrl').and.callThrough();
-  //     spyOn(accountResourceServiceStub, 'updateRoleUsingPUT').and.callThrough();
-  //     spyOn(intercomServiceStub, 'showToaster').and.callThrough();
-  //     spyOn(intercomServiceStub, 'setPersist').and.callThrough();
-  //     component.createRole();
-  //     expect(routerStub.navigateByUrl).toHaveBeenCalled();
-  //     expect(accountResourceServiceStub.updateRoleUsingPUT).toHaveBeenCalled();
-  //     expect(intercomServiceStub.showToaster).toHaveBeenCalled();
-  //     expect(intercomServiceStub.setPersist).toHaveBeenCalled();
-  //   });
+  // it('ngOnInit', () => {
+  //   spyOn(component, 'ngOnInit').and.callThrough();
+  //   component.ngOnInit();
+  //   expect(component.ngOnInit).toHaveBeenCalled();
   // });
 
-  // describe('ngOnInit', () => {
-  //   it('makes expected calls', () => {
-  //     const routerStub: Router = fixture.debugElement.injector.get(Router);
-  //     const accountResourceServiceStub: AccountResourceService = fixture.debugElement.injector.get(
-  //       AccountResourceService
-  //     );
-  //     const userResourceServiceStub: UserResourceService = fixture.debugElement.injector.get(
-  //       UserResourceService
-  //     );
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(component, 'processOnData').and.callThrough();
-  //     spyOn(routerStub, 'navigateByUrl').and.callThrough();
-  //     spyOn(
-  //       accountResourceServiceStub,
-  //       'getAuthorityGroupsUsingGET'
-  //     ).and.callThrough();
-  //     spyOn(userResourceServiceStub, 'getAllRolesUsingGET').and.callThrough();
-  //     spyOn(
-  //       userResourceServiceStub,
-  //       'authorityGroupsByRoleUsingGET'
-  //     ).and.callThrough();
-  //     spyOn(intercomServiceStub, 'getPersist').and.callThrough();
-  //     spyOn(intercomServiceStub, 'setSelectedModule').and.callThrough();
-  //     component.ngOnInit();
-  //     expect(component.processOnData).toHaveBeenCalled();
-  //     expect(routerStub.navigateByUrl).toHaveBeenCalled();
-  //     expect(
-  //       accountResourceServiceStub.getAuthorityGroupsUsingGET
-  //     ).toHaveBeenCalled();
-  //     expect(userResourceServiceStub.getAllRolesUsingGET).toHaveBeenCalled();
-  //     expect(
-  //       userResourceServiceStub.authorityGroupsByRoleUsingGET
-  //     ).toHaveBeenCalled();
-  //     expect(intercomServiceStub.getPersist).toHaveBeenCalled();
-  //     expect(intercomServiceStub.setSelectedModule).toHaveBeenCalled();
-  //   });
-  // });
-
-  // describe('onRolesClicked', () => {
-  //   it('makes expected calls', () => {
-  //     const matDialogStub: MatDialog = fixture.debugElement.injector.get(
-  //       MatDialog
-  //     );
-  //     const userResourceServiceStub: UserResourceService = fixture.debugElement.injector.get(
-  //       UserResourceService
-  //     );
-  //     spyOn(matDialogStub, 'open').and.callThrough();
-  //     spyOn(
-  //       userResourceServiceStub,
-  //       'authorityGroupsByRoleUsingGET'
-  //     ).and.callThrough();
-  //     component.onRolesClicked();
-  //     expect(matDialogStub.open).toHaveBeenCalled();
-  //     expect(
-  //       userResourceServiceStub.authorityGroupsByRoleUsingGET
-  //     ).toHaveBeenCalled();
-  //   });
+  // it('processOnData', () => {
+  //   spyOn(component, 'processOnData').and.callThrough();
+  //   component.processOnData('authoritiesList');
+  //   expect(component.processOnData).toHaveBeenCalled();
   // });
 });

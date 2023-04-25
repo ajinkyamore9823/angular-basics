@@ -53,25 +53,46 @@ describe('ConfigListingSidebarComponent', () => {
     expect(component.PAGES).toEqual(1);
   });
 
-  // describe('ngOnChanges', () => {
-  //   it('makes expected calls', () => {
-  //     const simpleChangesStub: SimpleChanges = <any>{};
-  //     spyOn(component, 'sort').and.callThrough();
-  //     spyOn(component, 'selectSidebarItem').and.callThrough();
-  //     component.ngOnChanges(simpleChangesStub);
-  //     expect(component.sort).toHaveBeenCalled();
-  //     expect(component.selectSidebarItem).toHaveBeenCalled();
-  //   });
+  
+  it('ngOnInit', () => {
+    spyOn(component, 'ngOnInit').and.callThrough();
+    component.ngOnInit();
+    expect(component.ngOnInit).toHaveBeenCalled();
+  });
+
+  it('afterPageSelected', () => {
+    spyOn(component, 'afterPageSelected').and.callThrough();
+    component.afterPageSelected('');
+    expect(component.afterPageSelected).toHaveBeenCalled();
+  });
+
+  it('selectSidebarItem', () => {
+    spyOn(component, 'selectSidebarItem').and.callThrough();
+    component.selectSidebarItem('');
+    expect(component.selectSidebarItem).toHaveBeenCalled();
+  });
+
+  // it('afterSearch', () => {
+  //   spyOn(component, 'afterSearch').and.callThrough();
+  //   component.afterSearch();
+  //   expect(component.afterSearch).toHaveBeenCalled();
   // });
 
-  describe('ngOnInit', () => {
-    it('makes expected calls', () => {
-      const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-        IntercomService
-      );
-      spyOn(intercomServiceStub, 'getISub').and.callThrough();
-      component.ngOnInit();
-      expect(intercomServiceStub.getISub).toHaveBeenCalled();
-    });
+  it('sort', () => {
+    spyOn(component, 'sort').and.callThrough();
+    component.sort('');
+    expect(component.sort).toHaveBeenCalled();
   });
+
+  it('sortAlphabateically', () => {
+    spyOn(component, 'sortAlphabateically').and.callThrough();
+    component.sortAlphabateically('','',true);
+    expect(component.sortAlphabateically).toHaveBeenCalled();
+  });
+
+  // it('ngOnChanges', () => {
+  //   spyOn(component, 'ngOnChanges').and.callThrough();
+  //   component.ngOnChanges();
+  //   expect(component.sort).toHaveBeenCalled();
+  // });
 });

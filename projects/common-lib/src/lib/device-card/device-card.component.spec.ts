@@ -18,4 +18,28 @@ describe('DeviceCardComponent', () => {
   it('can load instance', () => {
     expect(component).toBeTruthy();
   });
+
+  it('ngOnInit', () => {
+    spyOn(component, 'ngOnInit').and.callThrough();
+    component.ngOnInit();
+    expect(component.ngOnInit).toHaveBeenCalled();
+  });
+
+  // it('checkToShow', () => {
+  //   spyOn(component, 'checkToShow').and.callThrough();
+  //   component.checkToShow('');
+  //   expect(component.checkToShow).toHaveBeenCalled();
+  // });
+
+  // it('onChecked', () => {
+  //   spyOn(component, 'onChecked').and.callThrough();
+  //   component.onChecked('');
+  //   expect(component.onChecked).toHaveBeenCalled();
+  // });
+
+  // it('getConenctionColor', () => {
+  //   spyOn(component, 'getConenctionColor').and.callThrough();
+  //   component.getConenctionColor();
+  //   expect(component.getConenctionColor).toHaveBeenCalled();
+  // });
 });

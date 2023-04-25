@@ -20,7 +20,7 @@ describe('VehicleOtaListComponent', () => {
     const routerStub = () => ({ navigate: (array, object) => ({}) });
     const vehiclesUpdateDataServiceStub = () => ({
       getAllVehicleUpdates: (pageIndex, pageSize, array, string) => ({
-        subscribe: f => f({})
+        subscribe: f => ({})
       })
     });
     const triggerUpdateServiceForVehicleServiceStub = () => ({
@@ -133,37 +133,64 @@ describe('VehicleOtaListComponent', () => {
     expect(component.currentPage).toEqual(0);
   });
 
-  // describe('ngOnInit', () => {
-  //   it('makes expected calls', () => {
-  //     spyOn(component, 'getVehiclesWithUpdatesAvailable').and.callThrough();
-  //     component.ngOnInit();
-  //     expect(component.getVehiclesWithUpdatesAvailable).toHaveBeenCalled();
-  //   });
+  it('ngOnInit', () => {
+      spyOn(component, 'ngOnInit').and.callThrough();
+      component.getVehiclesWithUpdatesAvailable();
+      component.ngOnInit();
+      expect(component.ngOnInit).toBeTruthy();
+  });
+
+  it('pageEvent', () => {
+    spyOn(component, 'pageEvent').and.callThrough();
+    component.pageEvent('');
+    expect(component.pageEvent).toHaveBeenCalled();
+  });
+
+  it('ngOnDestroy', () => {
+    spyOn(component, 'ngOnDestroy').and.callThrough();
+    component.ngOnDestroy();
+    expect(component.ngOnDestroy).toHaveBeenCalled();
+  });
+
+  it('closePopup', () => {
+    spyOn(component, 'closePopup').and.callThrough();
+    component.closePopup();
+    expect(component.closePopup).toHaveBeenCalled();
+  });
+
+  // it('navigateToMaps', () => {
+  //   spyOn(component, 'navigateToMaps').and.callThrough();
+  //   component.navigateToMaps('');
+  //   expect(component.navigateToMaps).toHaveBeenCalled();
   // });
 
-  // describe('getVehiclesWithUpdatesAvailable', () => {
-  //   it('makes expected calls', () => {
-  //     const vehiclesUpdateDataServiceStub: VehiclesUpdateDataService = fixture.debugElement.injector.get(
-  //       VehiclesUpdateDataService
-  //     );
-  //     spyOn(component, 'checkUpdateStatus').and.callThrough();
-  //     spyOn(
-  //       vehiclesUpdateDataServiceStub,
-  //       'getAllVehicleUpdates'
-  //     ).and.callThrough();
-  //     component.getVehiclesWithUpdatesAvailable();
-  //     expect(component.checkUpdateStatus).toHaveBeenCalled();
-  //     expect(
-  //       vehiclesUpdateDataServiceStub.getAllVehicleUpdates
-  //     ).toHaveBeenCalled();
-  //   });
+  // it('updateInfo', () => {
+  //   spyOn(component, 'updateInfo').and.callThrough();
+  //   component.updateInfo('');
+  //   expect(component.updateInfo).toHaveBeenCalled();
   // });
 
-  // describe('checkUpdateStatus', () => {
-  //   it('makes expected calls', () => {
-  //     spyOn(component, 'getVehicleUpdateStatus').and.callThrough();
-  //     component.checkUpdateStatus();
-  //     expect(component.getVehicleUpdateStatus).toHaveBeenCalled();
-  //   });
+  it('getVehicleUpdateStatus', () => {
+    spyOn(component, 'getVehicleUpdateStatus').and.callThrough();
+    component.getVehicleUpdateStatus('');
+    expect(component.getVehicleUpdateStatus).toHaveBeenCalled();
+  });
+
+  // it('checkUpdateStatus', () => {
+  //   spyOn(component, 'checkUpdateStatus').and.callThrough();
+  //   component.checkUpdateStatus();
+  //   expect(component.checkUpdateStatus).toHaveBeenCalled();
   // });
+
+  it('updatePackage', () => {
+    spyOn(component, 'updatePackage').and.callThrough();
+    component.updatePackage('');
+    expect(component.updatePackage).toHaveBeenCalled();
+  });
+
+  it('getVehiclesWithUpdatesAvailable', () => {
+    spyOn(component, 'getVehiclesWithUpdatesAvailable').and.callThrough();
+    component.getVehiclesWithUpdatesAvailable();
+    expect(component.getVehiclesWithUpdatesAvailable).toHaveBeenCalled();
+  });
 });

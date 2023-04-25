@@ -29,16 +29,23 @@ describe('HeaderComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  // describe('ngOnInit', () => {
-  //   it('makes expected calls', () => {
-  //     const localStorageServiceStub: LocalStorageService = fixture.debugElement.injector.get(
-  //       LocalStorageService
-  //     );
-  //     spyOn(component, 'getCustomerProfileLetters').and.callThrough();
-  //     spyOn(localStorageServiceStub, 'getItem').and.callThrough();
-  //     component.ngOnInit();
-  //     expect(component.getCustomerProfileLetters).toHaveBeenCalled();
-  //     expect(localStorageServiceStub.getItem).toHaveBeenCalled();
-  //   });
+  // it('ngOnInit', () => {
+  //   spyOn(component, 'ngOnInit').and.callThrough();
+  //   typeof (component.loggedInUser = []);
+  //   component.ngOnInit();
+  //   expect(component.ngOnInit).toHaveBeenCalled();
+  // });
+
+  it('logout', () => {
+    spyOn(component, 'logout').and.callThrough();
+    component.logout();
+    expect(component.logout).toHaveBeenCalled();
+  });
+
+  // it('getCustomerProfileLetters', () => {
+  //   spyOn(component, 'getCustomerProfileLetters').and.callThrough();
+  //   component.getCustomerProfileLetters('');
+  //   component.getProfileLetters('','');
+  //   expect(component.getCustomerProfileLetters).toHaveBeenCalled();
   // });
 });
