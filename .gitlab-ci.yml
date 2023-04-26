@@ -44,7 +44,7 @@ test:karma:
     before_script:
         # - sudo apt-get update -y && sudo apt-get install -y libasound2 libx11-xcb1 libxss1 lsb-release libnss3 libxtst6 libgtk-3-0
         - source ~/.bashrc
-        - cd ${CI_PROJECT_DIR}/CubicDMSPortal
+        - cd ${CI_PROJECT_DIR}/frontend-DMS/coverage
         - npm install
   
     script:
@@ -55,7 +55,7 @@ test:karma:
   
     artifacts:
         paths:
-        - ${CI_PROJECT_DIR}/CubicDMSPortal/coverage/
+        - ${CI_PROJECT_DIR}/frontend-DMS/coverage
         expire_in: 5 days
     tags:
         - shell_fmp_01
