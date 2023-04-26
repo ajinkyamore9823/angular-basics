@@ -58,7 +58,7 @@ test:karma:
         - ${CI_PROJECT_DIR}/CubicDMSPortal/coverage/
         expire_in: 5 days
     tags:
-        - rsm
+        - shell_fmp_01
 
   # artifacts:
   #   paths:
