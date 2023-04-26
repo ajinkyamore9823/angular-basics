@@ -36,12 +36,13 @@ build:
     - whoami
     - npm install
     - bash build.sh
+  
   test:karma:
     stage: test
     # image: node:14
 
   before_script:
-  #   - sudo apt-get update -y && sudo apt-get install -y libasound2 libx11-xcb1 libxss1 lsb-release libnss3 libxtst6 libgtk-3-0
+     - sudo apt-get update -y && sudo apt-get install -y libasound2 libx11-xcb1 libxss1 lsb-release libnss3 libxtst6 libgtk-3-0
     - source ~/.bashrc
     - cd ${CI_PROJECT_DIR}/CubicDMSPortal
     - npm install
