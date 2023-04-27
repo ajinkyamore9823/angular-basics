@@ -39,7 +39,7 @@ build:
   
 test:karma:
     stage: test
-    # image: node:14
+    image: node:14.15
 
     before_script:
         # - sudo apt-get update -y && sudo apt-get install -y libasound2 libx11-xcb1 libxss1 lsb-release libnss3 libxtst6 libgtk-3-0
