@@ -19,47 +19,47 @@ before_script:
 #    - npm --version
 
 build:
-  tags:
-    - shell_fmp_01
-  stage: build
-  before_script:
+    stage: build
+    before_script:
     #   - apt-get update -y && apt-get install -y libasound2 libx11-xcb1 libxss1 lsb-release libnss3 libxtst6 libgtk-3-0
-    - wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.38.0/install.sh | bash #install nvm
-    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use #load nvm
-    - eval "[ -f .nvmrc ] && nvm install || nvm install 14.15.0" #install node
-    - node --version
-    - npm --version
-  script:
+        - wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.38.0/install.sh | bash #install nvm
+        - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use #load nvm
+        - eval "[ -f .nvmrc ] && nvm install || nvm install 14.15.0" #install node
+        - node --version
+        - npm --version
+    script:
     - node -v
     - node -v
     - pwd
     - whoami
     - npm install
     - bash build.sh
+    tags:
+        - shell_fmp_01
   
-  test:karma:
+test:karma:
     stage: test
     # image: node:14
 
-  before_script:
-    # - sudo apt-get update -y && sudo apt-get install -y libasound2 libx11-xcb1 libxss1 lsb-release libnss3 libxtst6 libgtk-3-0
-    - source ~/.bashrc
-    - cd ${CI_PROJECT_DIR}/CubicDMSPortal
-    - npm install
+    before_script:
+        # - sudo apt-get update -y && sudo apt-get install -y libasound2 libx11-xcb1 libxss1 lsb-release libnss3 libxtst6 libgtk-3-0
+        - source ~/.bashrc
+        - mkdir -p ${CI_PROJECT_DIR}/frontend-DMS/coverage
+        - cd ${CI_PROJECT_DIR}/frontend-DMS/coverage
+        - npm install
   
-  script:
-    - npm run build-libs
-    - npm run test-all | tee >(split -d -b 10000000000 - debug.log.0)
+    script:
+        - npm run build-libs
+        - npm run test-all | tee >(split -d -b 10000000000 - debug.log.0)
   
-  coverage: '/Lines \W+: (\d+\.\d+)%.*/'
+    coverage: '/Lines \W+: (\d+\.\d+)%.*/'
   
-  artifacts:
-    paths:
-      - ${CI_PROJECT_DIR}/CubicDMSPortal/coverage/
-    expire_in: 5 days
-  
-  tags:
-    - rsm
+    artifacts:
+        paths:
+        - ${CI_PROJECT_DIR}/frontend-DMS/coverage
+        expire_in: 5 days
+    tags:
+        - shell_fmp_01
 
   # artifacts:
   #   paths:
