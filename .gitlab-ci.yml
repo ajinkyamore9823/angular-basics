@@ -23,8 +23,6 @@ build:
     - npm install
     - whoami
     - node --version
-    - export PATH=${CI_PROJECT_DIR}/frontend-DMS/node_modules/.bin
-    - ng v
     - npm --version
     - bash build.sh
   tags:
@@ -35,8 +33,7 @@ test:karma:
   stage: test
   image: node:14.15.0-alpine
   before_script:
-    - mkdir -p ${CI_PROJECT_DIR}/frontend-DMS/coverage
-    - cd ${CI_PROJECT_DIR}/frontend-DMS/coverage
+    - cd ${CI_PROJECT_DIR}/frontend-DMS
     - npm ci --no-optional --progress=false
   script:
     - node --version
