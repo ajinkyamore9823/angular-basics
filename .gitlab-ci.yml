@@ -23,7 +23,7 @@ build:
     - npm install
     - whoami
     - node --version
-    - ng --version
+    - ng v
     - npm --version
     - bash build.sh
   tags:
