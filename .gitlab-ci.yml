@@ -9,11 +9,11 @@ stages:
 # include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740.yml
 
 # Cache dependencies to speed up builds
-# cache:
-#   paths:
-#     - node_modules/
-#     - ~/.npm/
-#     - package-lock.json
+cache:
+  paths:
+    - node_modules/
+    - ~/.npm/
+    - package-lock.json
 
 # Build stage
 build:
@@ -23,6 +23,7 @@ build:
     - npm install
     - whoami
     - node --version
+    - export PATH=${CI_PROJECT_DIR}/frontend-DMS/node_modules/.bin
     - ng v
     - npm --version
     - bash build.sh
