@@ -5,89 +5,45 @@ stages:
   - test
   #- deploy
 
-  # -  Project Specific Stage
-
 #Including Katapult Jobs
 include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740.yml
 
-before_script:
-#   - apt-get update -y && apt-get install -y libasound2 libx11-xcb1 libxss1 lsb-release libnss3 libxtst6 libgtk-3-0
-#    - wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.38.0/install.sh | bash #install nvm
-#    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use #load nvm
-#    - eval "[ -f .nvmrc ] && nvm install || nvm install 14.15.0" #install node
-#    - node --version
-#    - npm --version
+# Cache dependencies to speed up builds
+cache:
+  paths:
+    - node_modules/
+    - ~/.npm/
+    - package-lock.json
 
+# Build stage
 build:
-    stage: build
-    before_script:
-    #   - apt-get update -y && apt-get install -y libasound2 libx11-xcb1 libxss1 lsb-release libnss3 libxtst6 libgtk-3-0
-        - wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.38.0/install.sh | bash #install nvm
-        - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use #load nvm
-        - eval "[ -f .nvmrc ] && nvm install || nvm install 14.15.0" #install node
-        - node --version
-        - npm --version
-    script:
-    - node -v
-    - node -v
-    - pwd
-    - whoami
+  image: node:14.15.0-alpine
+  stage: build
+  script:
     - npm install
     - bash build.sh
-    tags:
-        - shell_fmp_01
-  
+  tags:
+    - shell_fmp_01
+
+# Test job using karma framework
 test:karma:
-    stage: test
-    image: node:14.15
-
-    before_script:
-        # - sudo apt-get update -y && sudo apt-get install -y libasound2 libx11-xcb1 libxss1 lsb-release libnss3 libxtst6 libgtk-3-0
-        - source ~/.bashrc
-        - mkdir -p ${CI_PROJECT_DIR}/frontend-DMS/coverage
-        - cd ${CI_PROJECT_DIR}/frontend-DMS/coverage
-        - npm install
-  
-    script:
-        - npm run build-libs
-        - npm run test-all | tee >(split -d -b 10000000000 - debug.log.0)
-  
-    coverage: '/Lines \W+: (\d+\.\d+)%.*/'
-  
-    artifacts:
-        paths:
-        - ${CI_PROJECT_DIR}/frontend-DMS/coverage
-        expire_in: 5 days
-    tags:
-        - shell_fmp_01
-
-  # artifacts:
-  #   paths:
-  #     - dist/CubicDMSPortal/
-  #   expire_in: 30 days
-#test:
-#  tags:
-#    - shell_fmp_01
-#  stage: test
-#  script:
-#    - bash ${CI_PROJECT_DIR}/replace.sh
-#    - ./mvnw $MAVEN_CLI_OPTS clean verify -P all-tests
-#  artifacts:
-#    paths:
-#      - target/jacoco/
-#    expire_in: 30 days
-
-# deploy:
-#   tags:
-#     - shell_fmp_01
-#   stage: deploy
-#   dependencies:
-#   #    - build
-#   script:
-#     - node -v
-#     - ./azcopy rm "https://testdmswebappcubic.blob.core.windows.net/\$web/dms-test/*?sp=racwdl&st=2023-01-24T07:02:20Z&se=2024-01-24T15:02:20Z&sv=2021-06-08&sr=c&sig=EtJPqCdpcvHBGfFqUTdBlUjPOb7bCYD5fzFCnDu%2FCPk%3D" --recursive=true && ./azcopy copy "./dist/CubicDMSPortal/*" "https://testdmswebappcubic.blob.core.windows.net/\$web/dms-test/?sp=racwdl&st=2023-01-24T07:02:20Z&se=2024-01-24T15:02:20Z&sv=2021-06-08&sr=c&sig=EtJPqCdpcvHBGfFqUTdBlUjPOb7bCYD5fzFCnDu%2FCPk%3D" --recursive=true
-#   only:
-#     - dev-deployment-branch
-#     - cubic-dms-dev
-#     - m10-features
-#     - font-changes-from-daniel
+  stage: test
+  image: node:14.15.0-alpine
+  before_script:
+    - apk update && apk add git
+    - mkdir -p ${CI_PROJECT_DIR}/frontend-DMS/coverage
+    - cd ${CI_PROJECT_DIR}/frontend-DMS/coverage
+    - npm ci --no-optional --progress=false
+  script:
+    - node --version
+    - ng --version
+    - npm --version
+    - npm run build-libs
+    - npm run test-all -- -j 4 | tee >(split -d -b 10000000000 - debug.log.0)
+  coverage: '/Lines \W+: (\d+\.\d+)%.*/'
+  artifacts:
+    paths:
+      - ${CI_PROJECT_DIR}/frontend-DMS/coverage
+    expire_in: 5 days
+  tags:
+    - shell_fmp_01
