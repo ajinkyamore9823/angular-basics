@@ -9,11 +9,11 @@ stages:
 # include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740.yml
 
 # Cache dependencies to speed up builds
-cache:
-  paths:
-    - node_modules/
-    - ~/.npm/
-    - package-lock.json
+# cache:
+#   paths:
+#     - node_modules/
+#     - ~/.npm/
+#     - package-lock.json
 
 # Build stage
 build:
@@ -27,14 +27,13 @@ build:
     - npm --version
     - bash build.sh
   tags:
-    - shell_fmp_01
+    - shell_fmp_04
 
 # Test job using karma framework
 test:karma:
   stage: test
   image: node:14.15.0-alpine
   before_script:
-    - apk update && apk add git
     - mkdir -p ${CI_PROJECT_DIR}/frontend-DMS/coverage
     - cd ${CI_PROJECT_DIR}/frontend-DMS/coverage
     - npm ci --no-optional --progress=false
@@ -50,4 +49,4 @@ test:karma:
       - ${CI_PROJECT_DIR}/frontend-DMS/coverage
     expire_in: 5 days
   tags:
-    - shell_fmp_01
+    - shell_fmp_04
