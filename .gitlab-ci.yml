@@ -1,12 +1,12 @@
 stages:
-  - KATAPULT
-  - POSTBUILD
+  # - KATAPULT
+  # - POSTBUILD
   - build
   - test
   #- deploy
 
 #Including Katapult Jobs
-include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740.yml
+# include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740.yml
 
 # Cache dependencies to speed up builds
 cache:
@@ -20,11 +20,11 @@ build:
   image: node:14.15.0-alpine
   stage: build
   script:
+    - npm install
     - whoami
     - node --version
     - ng --version
     - npm --version
-    - npm install
     - bash build.sh
   tags:
     - shell_fmp_01
