@@ -17,6 +17,7 @@ before_script:
  - nvm install 14.15.0
  - nvm use 14.15.0
  - npm install
+ - npm run build-libs
  
 # Cache dependencies to speed up builds
 cache:
@@ -27,18 +28,8 @@ cache:
 
 # Build stage
 build:
-  #image: node:14.15.0-alpine
   stage: build
-  # before_script:
-  #   - pwd
-  #   - wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.38.0/install.sh | bash # install nvm
-  #   - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
-  #   - nvm install 14.15.0
-  #   - nvm use 14.15.0
   script:
-    # - cd ${CI_PROJECT_DIR}/frontend-DMS
-    # - npm install
-    - whoami
     - node --version
     - npm --version
     - bash build.sh
@@ -48,19 +39,9 @@ build:
 # Test job using karma framework
 test:karma:
   stage: test
-  #image: node:14.15.0-alpine
-  # before_script:
-  #   - pwd
-  #   # - cd ${CI_PROJECT_DIR}/frontend-DMS
-  #   - wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.38.0/install.sh | bash # install nvm
-  #   - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
-  #   - nvm install 14.15.0
-  #   - nvm use 14.15.0
-  #   - npm install
   script:
     - node --version
     - npm --version
-    - npm run build-libs
     - npm run test-all -j 4 | tee >(split -d -b 10000000000 - debug.log.0)
   coverage: '/Lines \W+: (\d+\.\d+)%.*/'
   artifacts:
