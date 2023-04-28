@@ -54,7 +54,7 @@ test:karma:
   
     artifacts:
         paths:
-        - ${CI_PROJECT_DIR}/frontend-DMS/coverage
+        - ${CI_PROJECT_DIR}/frontend-DMS/
         expire_in: 5 days
     tags:
         - shell_fmp_04
