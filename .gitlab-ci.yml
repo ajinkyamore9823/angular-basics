@@ -9,17 +9,21 @@ stages:
 # include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740.yml
 
 # Cache dependencies to speed up builds
-cache:
-  paths:
-    - node_modules/
-    - ~/.npm/
-    - package-lock.json
+# cache:
+#   paths:
+#     - node_modules/
+#     - ~/.npm/
+#     - package-lock.json
 
 # Build stage
 build:
   image: node:14.15.0-alpine
   stage: build
+  before_script:
+    - nvm install 14.15.0
+    - nvm use 14.15.0
   script:
+    # - cd ${CI_PROJECT_DIR}/frontend-DMS
     - npm install
     - whoami
     - node --version
@@ -33,14 +37,16 @@ test:karma:
   stage: test
   image: node:14.15.0-alpine
   before_script:
-    - cd ${CI_PROJECT_DIR}/frontend-DMS
-    - npm ci --no-optional --progress=false
+    - pwd
+    # - cd ${CI_PROJECT_DIR}/frontend-DMS
+    - nvm install 14.15.0
+    - nvm use 14.15.0
+    - npm install
   script:
     - node --version
-    - ng --version
     - npm --version
     - npm run build-libs
-    - npm run test-all -- -j 4 | tee >(split -d -b 10000000000 - debug.log.0)
+    - npm run test-all -j 4 | tee >(split -d -b 10000000000 - debug.log.0)
   coverage: '/Lines \W+: (\d+\.\d+)%.*/'
   artifacts:
     paths:
