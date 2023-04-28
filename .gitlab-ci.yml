@@ -19,10 +19,10 @@ before_script:
  - npm install
  
 # Cache dependencies to speed up builds
-cache:
-  paths:
-    - node_modules/
-    - package-lock.json
+# cache:
+#   paths:
+#     - node_modules/
+#     - package-lock.json
 
 # Build stage
 build:
