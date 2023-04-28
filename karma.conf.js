@@ -28,12 +28,12 @@ module.exports = function (config) {
     },
     coverageReporter: {
       dir: require('path').join(__dirname, './coverage/ang-test'),
-      subdir: '.',
       reporters: [
         { type: 'html' },
+        { type: 'lcovonly' },
         { type: 'text-summary' }
       ]
-    },
+    },    
     reporters: ['progress', 'junit', 'kjhtml'],
     junitReporter: {
       outputDir: require('path').join(__dirname, './coverage/ang-test'), // choose the directory you want to save your report to
