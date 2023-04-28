@@ -1,14 +1,14 @@
 image: node:14.15.0-alpine
 
 stages:
-  # - KATAPULT
-  # - POSTBUILD
+  - KATAPULT
+  - POSTBUILD
   - build
   - test
   #- deploy
 
 #Including Katapult Jobs
-# include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740.yml
+include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740.yml
 
 before_script:
  - pwd
@@ -40,10 +40,27 @@ test:karma:
   script:
     - npm run build-libs
     - npm run tests-libs | tee >(split -d -b 10000000000 - debug.log.0)
+    - ls
   coverage: '/Lines \W+: (\d+\.\d+)%.*/'
   artifacts:
     paths:
-    - /coverage
+    - coverage/
     expire_in: 5 days
   tags:
     - shell_fmp_04
+
+# deploy:
+#   tags:
+#     - shell_fmp_01
+#   stage: deploy
+#   dependencies:
+#   #    - build
+#   script:
+#     - node -v
+#     - ./azcopy rm "https://testdmswebappcubic.blob.core.windows.net/\$web/dms-test/*?sp=racwdl&st=2023-01-24T07:02:20Z&se=2024-01-24T15:02:20Z&sv=2021-06-08&sr=c&sig=EtJPqCdpcvHBGfFqUTdBlUjPOb7bCYD5fzFCnDu%2FCPk%3D" --recursive=true && ./azcopy copy "./dist/CubicDMSPortal/*" "https://testdmswebappcubic.blob.core.windows.net/\$web/dms-test/?sp=racwdl&st=2023-01-24T07:02:20Z&se=2024-01-24T15:02:20Z&sv=2021-06-08&sr=c&sig=EtJPqCdpcvHBGfFqUTdBlUjPOb7bCYD5fzFCnDu%2FCPk%3D" --recursive=true
+#   only:
+#     - dev-deployment-branch
+#     - cubic-dms-dev
+#     - m10-features
+#     - font-changes-from-daniel
+
