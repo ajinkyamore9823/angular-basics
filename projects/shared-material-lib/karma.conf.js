@@ -24,7 +24,11 @@ module.exports = function (config) {
         { type: 'lcovonly' },
         { type: 'text-summary' }
       ],
-      fixWebpackSourcePaths: true
+      fixWebpackSourcePaths: true,
+      exclude: [
+        '**/node_modules/**',
+        '**/other-library/**'
+      ]
     }, 
     reporters: ['progress', 'junit', 'kjhtml'],
     junitReporter: {reporters: ['progress', 'kjhtml'],
@@ -37,8 +41,13 @@ module.exports = function (config) {
     colors: true,
     logLevel: config.LOG_INFO,
     autoWatch: true,
-    browsers: ['Chrome'],
-
+    browsers: ['Chrome', 'ChromeHeadlessCI'],
+    customLaunchers: {
+      ChromeHeadlessCI: {
+        base: 'ChromeHeadless',
+        flags: [' -- headless', ' --no-sandbox']
+      }
+    },
     singleRun: false,
     restartOnFileChange: true
   });

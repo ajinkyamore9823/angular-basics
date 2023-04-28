@@ -24,7 +24,11 @@ module.exports = function (config) {
         { type: 'lcovonly' },
         { type: 'text-summary' }
       ],
-      fixWebpackSourcePaths: true
+      fixWebpackSourcePaths: true,
+      exclude: [
+        '**/node_modules/**',
+        '**/other-library/**'
+      ]
     }, 
     reporters: ['progress', 'junit', 'kjhtml'],
     junitReporter: {
@@ -41,7 +45,7 @@ module.exports = function (config) {
     customLaunchers: {
       ChromeHeadlessCI: {
         base: 'ChromeHeadless',
-        flags: [' — headless', ' --no-sandbox']
+        flags: [' -- headless', ' --no-sandbox']
       }
     },
     singleRun: false,

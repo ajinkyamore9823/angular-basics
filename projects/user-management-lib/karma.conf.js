@@ -41,7 +41,7 @@ module.exports = function (config) {
     customLaunchers: {
       ChromeHeadlessCI: {
         base: 'ChromeHeadless',
-        flags: [' — headless', ' --no-sandbox']
+        flags: [' -- headless', ' --no-sandbox']
       }
     },
     singleRun: false,

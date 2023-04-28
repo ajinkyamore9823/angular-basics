@@ -39,7 +39,7 @@ test:karma:
   stage: test
   script:
     - npm run build-libs
-    - npm run test-all | tee >(split -d -b 10000000000 - debug.log.0)
+    - npm run tests-libs | tee >(split -d -b 10000000000 - debug.log.0)
   coverage: '/Lines \W+: (\d+\.\d+)%.*/'
   artifacts:
     paths:

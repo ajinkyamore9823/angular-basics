@@ -1,8 +1,7 @@
-// Karma configuration file, see link for more information
-// https://karma-runner.github.io/1.0/config/configuration-file.html
+// Karma configuration
 process.env.CHROME_BIN = require('puppeteer').executablePath();
 
-module.exports = function (config) {
+module.exports = function(config) {
   config.set({
     basePath: '',
     frameworks: ['jasmine', '@angular-devkit/build-angular'],
@@ -32,8 +31,9 @@ module.exports = function (config) {
         { type: 'html' },
         { type: 'lcovonly' },
         { type: 'text-summary' }
-      ]
-    },    
+      ],
+      fixWebpackSourcePaths: true
+    }, 
     reporters: ['progress', 'junit', 'kjhtml'],
     junitReporter: {
       outputDir: require('path').join(__dirname, './coverage/ang-test'), // choose the directory you want to save your report to
@@ -49,10 +49,12 @@ module.exports = function (config) {
     customLaunchers: {
       ChromeHeadlessCI: {
         base: 'ChromeHeadless',
-        flags: [' — headless', ' --no-sandbox']
+        flags: [' -- headless', ' --no-sandbox']
       }
     },
     singleRun: false,
-    restartOnFileChange: true
-  });
-};
+    // Concurrency level
+    // how many browser instances should be started simultaneously
+    concurrency: Infinity
+  })
+}
