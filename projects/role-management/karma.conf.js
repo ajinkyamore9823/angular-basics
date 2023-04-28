@@ -11,18 +11,21 @@ module.exports = function (config) {
       require('karma-chrome-launcher'),
       require('karma-jasmine-html-reporter'),
       require('karma-junit-reporter'),
-      require('karma-coverage-istanbul-reporter'),
+      require('karma-coverage'),
       require('@angular-devkit/build-angular/plugins/karma')
     ],
     client: {
       clearContext: false // leave Jasmine Spec Runner output visible in browser
     },
-    coverageIstanbulReporter: {
+    coverageReporter: {
       dir: require('path').join(__dirname, '../../coverage/role-management'),
-      subdir: '.',
-      reports: ['html', 'lcovonly', 'text-summary'],
+      reporters: [
+        { type: 'html' },
+        { type: 'lcovonly' },
+        { type: 'text-summary' }
+      ],
       fixWebpackSourcePaths: true
-    },
+    }, 
     reporters: ['progress', 'junit', 'kjhtml'],
     junitReporter: {
       outputDir: require('path').join(__dirname, '../../coverage/role-management/test-results'), // choose the directory you want to save your report to

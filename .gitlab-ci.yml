@@ -22,7 +22,6 @@ before_script:
 cache:
   paths:
     - node_modules/
-    - ~/.npm/
     - package-lock.json
 
 # Build stage
@@ -39,10 +38,8 @@ build:
 test:karma:
   stage: test
   script:
-    - node --version
-    - npm --version
     - npm run build-libs
-    - npm run test-all -j 4 | tee >(split -d -b 10000000000 - debug.log.0)
+    - npm run test-all | tee >(split -d -b 10000000000 - debug.log.0)
   coverage: '/Lines \W+: (\d+\.\d+)%.*/'
   artifacts:
     paths:
