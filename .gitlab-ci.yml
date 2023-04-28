@@ -20,6 +20,9 @@ build:
   image: node:14.15.0-alpine
   stage: build
   before_script:
+    - pwd
+    - wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.38.0/install.sh | bash # install nvm
+    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
     - nvm install 14.15.0
     - nvm use 14.15.0
   script:
@@ -39,6 +42,8 @@ test:karma:
   before_script:
     - pwd
     # - cd ${CI_PROJECT_DIR}/frontend-DMS
+    - wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.38.0/install.sh | bash # install nvm
+    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
     - nvm install 14.15.0
     - nvm use 14.15.0
     - npm install
