@@ -1,6 +1,6 @@
 stages:
-  - KATAPULT
-  - POSTBUILD
+  #- KATAPULT
+  #- POSTBUILD
   - build
   - test
   #- deploy
@@ -29,13 +29,12 @@ build:
         - npm --version
     script:
     - node -v
-    - node -v
     - pwd
     - whoami
     - npm install
     - bash build.sh
     tags:
-        - shell_fmp_01
+        - shell_fmp_04
   
 test:karma:
     stage: test
@@ -44,8 +43,7 @@ test:karma:
     before_script:
         # - sudo apt-get update -y && sudo apt-get install -y libasound2 libx11-xcb1 libxss1 lsb-release libnss3 libxtst6 libgtk-3-0
         - source ~/.bashrc
-        - mkdir -p ${CI_PROJECT_DIR}/frontend-DMS/coverage
-        - cd ${CI_PROJECT_DIR}/frontend-DMS/coverage
+        - cd ${CI_PROJECT_DIR}/frontend-DMS/
         - npm install
   
     script:
@@ -59,8 +57,8 @@ test:karma:
         - ${CI_PROJECT_DIR}/frontend-DMS/coverage
         expire_in: 5 days
     tags:
-        - shell_fmp_01
-
+        - shell_fmp_04
+        
   # artifacts:
   #   paths:
   #     - dist/CubicDMSPortal/
