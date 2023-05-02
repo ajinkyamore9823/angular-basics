@@ -9,10 +9,11 @@ stages:
 include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740.yml
 
 # Cache dependencies to speed up builds
-# cache:
-#   paths:
-#     - node_modules/
-#     - package-lock.json
+cache:
+  key: "$${CI_COMMIT_SHA:0:8}"
+  paths:
+    - node_modules/
+    - package-lock.json
 
 # Build stage
 build:
@@ -25,9 +26,9 @@ build:
   - nvm install 14.15.0
   - nvm use 14.15.0
   - npm install
+  - node --version
+  - npm --version
   script:
-    - node --version
-    - npm --version
     - bash build.sh
   tags:
     - shell_fmp_04
@@ -37,16 +38,11 @@ test:karma:
   image: node:14.15.0-alpine
   stage: test
   before_script:
-    - pwd
-    - wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.38.0/install.sh | bash # install nvm
-    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
-    - nvm install 14.15.0
     - nvm use 14.15.0
-    - npm install
+    - node --version
+    - npm --version
   script:
-    - npm run build-libs
     - npm run tests-libs | tee >(split -d -b 10000000000 - debug.log.0)
-    - ls
   coverage: '/Lines \W+: (\d+\.\d+)%.*/'
   artifacts:
     paths:
@@ -69,4 +65,3 @@ test:karma:
 #     - cubic-dms-dev
 #     - m10-features
 #     - font-changes-from-daniel
-
