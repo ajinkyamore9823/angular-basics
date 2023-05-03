@@ -1,8 +1,9 @@
 stages:
-  - KATAPULT
-  - POSTBUILD
   - build
   - test
+  - TEST
+  - KATAPULT
+  - POSTBUILD
   #- deploy
 
 #Including Katapult Jobs
