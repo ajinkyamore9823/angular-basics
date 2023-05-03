@@ -3,7 +3,6 @@ import { BehaviorSubject, Observable } from 'rxjs';
 import { Router } from '@angular/router';
 import { HttpErrorResponse, HttpClient } from '@angular/common/http';
 import { LocalStorageService, IntercomService } from 'common-lib';
-import { AnyRecord } from 'dns';
 import { AccountResourceService, UserDTO, AccessTokenResponse,
   LoginUserDTO, UserResourceService, ReTokenDTO,
   ResetEmailDTO, VerifyUserOtp, UserPasswordResetDto } from 'api-lib';

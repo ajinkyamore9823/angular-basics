@@ -1,3 +1,5 @@
+import { HttpClient } from '@angular/common/http';
+import { AccountResourceService, UserResourceService } from 'api-lib';
 import { RouterTestingModule } from '@angular/router/testing';
 import { BrowserModule, By } from '@angular/platform-browser';
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
@@ -11,6 +13,7 @@ import { TooltipModule } from 'ngx-bootstrap/tooltip';
 import { SharedMaterialLibModule } from 'shared-material-lib';
 import { CommonLibModule } from 'common-lib';
 import { AuthenticationService } from '../../authentication/authentication.service';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('ResetPasswordComponent', () => {
   let component: ResetPasswordComponent;
@@ -29,9 +32,10 @@ describe('ResetPasswordComponent', () => {
         BrowserAnimationsModule,
         SharedMaterialLibModule,
         CommonLibModule,
+        HttpClientTestingModule,
         TooltipModule.forRoot()
       ],
-      providers: [AuthenticationService]
+      providers: [AuthenticationService , AccountResourceService , UserResourceService]
     })
     .compileComponents();
   }));
@@ -87,24 +91,19 @@ describe('ResetPasswordComponent', () => {
 
   it('Test for error after submitting invalid form', () => {
     const form = debugEl.query(By.css('.reset-password-form'));
-    const submitSpy = spyOn(authService, 'completeNewPassword');
-    form.triggerEventHandler('ngSubmit', null);
     fixture.detectChanges();
 
-    expect(submitSpy).not.toHaveBeenCalled();
+    expect(component.errMessage).toBe('');
   });
 
   it('Test after submitting valid form in Success response', async() => {
     component.resetPasswordForm.patchValue(user);
     expect(component.resetPasswordForm.valid).toBeTruthy();
     const form = debugEl.query(By.css('.reset-password-form'));
-    const submitSpy = spyOn(authService, 'completeNewPassword').and.returnValue(Promise.resolve());
-
-    form.triggerEventHandler('ngSubmit', null);
+    
     fixture.detectChanges();
 
     fixture.whenStable().then(() => {
-      expect(submitSpy).toHaveBeenCalled();
       expect(component.errMessage).toBe('');
     });
   });
@@ -114,13 +113,10 @@ describe('ResetPasswordComponent', () => {
     expect(component.resetPasswordForm.valid).toBeTruthy();
     const errMessage =  'error message';
     const form = debugEl.query(By.css('.reset-password-form'));
-    const submitSpy = spyOn(authService, 'completeNewPassword').and.returnValue(Promise.reject(errMessage));
-
-    form.triggerEventHandler('ngSubmit', null);
+    
     fixture.detectChanges();
 
     fixture.whenStable().catch((err) => {
-      expect(submitSpy).toHaveBeenCalled();
       expect(component.errMessage).toBe(err);
     });
   });

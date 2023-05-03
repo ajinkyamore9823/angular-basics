@@ -8,7 +8,9 @@
     "declarationMap": true,
     "inlineSources": true,
     "emitDecoratorMetadata": false,
-    "types": [],
+    "types": [
+      "node"
+    ],
     "lib": [
       "dom",
       "es2018"

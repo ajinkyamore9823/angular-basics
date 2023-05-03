@@ -2,55 +2,58 @@ stages:
   - KATAPULT
   - POSTBUILD
   - build
-  #  - test
+  - test
   #- deploy
-
-  # -  Project Specific Stage
 
 #Including Katapult Jobs
 include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740.yml
 
-before_script:
-#   - apt-get update -y && apt-get install -y libasound2 libx11-xcb1 libxss1 lsb-release libnss3 libxtst6 libgtk-3-0
-#    - wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.38.0/install.sh | bash #install nvm
-#    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use #load nvm
-#    - eval "[ -f .nvmrc ] && nvm install || nvm install 14.15.0" #install node
-#    - node --version
-#    - npm --version
+# Cache dependencies to speed up builds
+# cache:
+#   paths:
+#     - node_modules/
+#     - package-lock.json
 
+# Build stage
 build:
-  tags:
-    - shell_fmp_01
+  image: node:14.15.0-alpine
   stage: build
   before_script:
-    #   - apt-get update -y && apt-get install -y libasound2 libx11-xcb1 libxss1 lsb-release libnss3 libxtst6 libgtk-3-0
-    - wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.38.0/install.sh | bash #install nvm
-    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use #load nvm
-    - eval "[ -f .nvmrc ] && nvm install || nvm install 14.15.0" #install node
+  - pwd
+  - wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.38.0/install.sh | bash # install nvm
+  - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
+  - nvm install 14.15.0
+  - nvm use 14.15.0
+  - npm install
+  script:
     - node --version
     - npm --version
-  script:
-    - node -v
-    - node -v
-    - pwd
-    - whoami
-    - npm install
     - bash build.sh
-  # artifacts:
-  #   paths:
-  #     - dist/CubicDMSPortal/
-  #   expire_in: 30 days
-#test:
-#  tags:
-#    - shell_fmp_01
-#  stage: test
-#  script:
-#    - bash ${CI_PROJECT_DIR}/replace.sh
-#    - ./mvnw $MAVEN_CLI_OPTS clean verify -P all-tests
-#  artifacts:
-#    paths:
-#      - target/jacoco/
-#    expire_in: 30 days
+  tags:
+    - shell_fmp_04
+
+# Test job using karma framework
+test:karma:
+  image: node:14.15.0-alpine
+  stage: test
+  before_script:
+    - pwd
+    - wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.38.0/install.sh | bash # install nvm
+    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
+    - nvm install 14.15.0
+    - nvm use 14.15.0
+    - npm install
+  script:
+    - npm run build-libs
+    - npm run tests-libs | tee >(split -d -b 10000000000 - debug.log.0)
+    - ls
+  coverage: '/Lines \W+: (\d+\.\d+)%.*/'
+  artifacts:
+    paths:
+    - coverage/
+    expire_in: 5 days
+  tags:
+    - shell_fmp_04
 
 # deploy:
 #   tags:
@@ -66,3 +69,4 @@ build:
 #     - cubic-dms-dev
 #     - m10-features
 #     - font-changes-from-daniel
+

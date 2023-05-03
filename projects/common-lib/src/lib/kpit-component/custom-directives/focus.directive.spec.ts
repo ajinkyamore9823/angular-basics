@@ -4,7 +4,6 @@ import { Component, DebugElement, ElementRef } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import { SharedMaterialLibModule } from 'shared-material-lib';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { MatFormField } from '@angular/material';
 
 @Component({
     template: '<mat-form-field  #matFormField><mat-select type="text" [dropdownFocusToggler]="matFormField"></mat-select></mat-form-field>'

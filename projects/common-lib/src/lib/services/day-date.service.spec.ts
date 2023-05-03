@@ -1,12 +1,21 @@
 import { TestBed } from '@angular/core/testing';
-
 import { DayDateService } from './day-date.service';
 
 describe('DayDateService', () => {
-  beforeEach(() => TestBed.configureTestingModule({}));
+  let service: DayDateService;
 
-  it('should be created', () => {
-    const service: DayDateService = TestBed.get(DayDateService);
+  beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [DayDateService] });
+    service = TestBed.get(DayDateService);
+  });
+
+  it('can load instance', () => {
     expect(service).toBeTruthy();
   });
+
+  // it('transformDayDate', () => {
+  //   spyOn(service, 'transformDayDate').and.callThrough();
+  //   service.transformDayDate('');
+  //   expect(service.transformDayDate).toHaveBeenCalled();
+  // });
 });

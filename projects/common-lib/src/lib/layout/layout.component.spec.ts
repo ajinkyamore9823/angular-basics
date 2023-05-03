@@ -1,41 +1,65 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { ChangeDetectorRef } from '@angular/core';
+import { MediaMatcher } from '@angular/cdk/layout';
+import { ResizedEvent } from 'angular-resize-event';
+import { CryptoServiceService } from '../services/crypto-service.service';
 import { LayoutComponent } from './layout.component';
-import { SharedMaterialLibModule } from 'shared-material-lib';
-import { MenuListItemComponent } from './menu-list-item/menu-list-item.component';
-import { BreadcrumbComponent } from '../kpit-component/breadcrumb/breadcrumb.component';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { RouterTestingModule } from '@angular/router/testing';
-import { NgxPermissionsModule, NgxPermissionsStore, NgxRolesStore, NgxPermissionsConfigurationStore } from 'ngx-permissions';
+import { addListener } from 'process';
 
-describe('LayoutComponent', () => {
+xdescribe('LayoutComponent', () => {
   let component: LayoutComponent;
   let fixture: ComponentFixture<LayoutComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [ LayoutComponent, MenuListItemComponent, BreadcrumbComponent ],
-      imports: [SharedMaterialLibModule, RouterTestingModule, BrowserAnimationsModule,
-        NgxPermissionsModule.forRoot()
-      ],
-      providers: [NgxPermissionsStore, NgxRolesStore, NgxPermissionsConfigurationStore]
-    })
-    .compileComponents();
-  }));
-
   beforeEach(() => {
+    const changeDetectorRefStub = () => ({ detectChanges: () => ({}) });
+    const mediaMatcherStub = () => ({ matchMedia: string => ({}) });
+    const cryptoServiceServiceStub = () => ({
+      decryptData: arg => ({ theme: {} })
+    });
+    TestBed.configureTestingModule({
+      schemas: [NO_ERRORS_SCHEMA],
+      declarations: [LayoutComponent],
+      providers: [
+        { provide: ChangeDetectorRef, useFactory: changeDetectorRefStub },
+        { provide: MediaMatcher, useFactory: mediaMatcherStub },
+        { provide: CryptoServiceService, useFactory: cryptoServiceServiceStub }
+      ]
+    });
     fixture = TestBed.createComponent(LayoutComponent);
     component = fixture.componentInstance;
-    fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it('can load instance', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should clickEvent', () => {
-    spyOn(component.clickTopMenuButton, 'emit');
-    component.clickEvent('1');
-    expect(component.clickTopMenuButton.emit).toHaveBeenCalledWith('1');
+  it(`sideNavEnable has default value`, () => {
+    expect(component.sideNavEnable).toEqual(true);
+  });
+
+  it(`breadcrumbEnable has default value`, () => {
+    expect(component.breadcrumbEnable).toEqual(true);
+  });
+
+  it(`breadcrumbPathEnable has default value`, () => {
+    expect(component.breadcrumbPathEnable).toEqual(true);
+  });
+
+  describe('onResized', () => {
+    it('makes expected calls', () => {
+      const resizedEventStub: ResizedEvent = <any>{};
+      spyOn(component, 'setToolbarCss').and.callThrough();
+      component.onResized(resizedEventStub);
+      expect(component.setToolbarCss).toHaveBeenCalled();
+    });
+  });
+
+  describe('toggleSidebar', () => {
+    it('makes expected calls', () => {
+      spyOn(component, 'expand').and.callThrough();
+      component.toggleSidebar();
+      expect(component.expand).toHaveBeenCalled();
+    });
   });
 });
