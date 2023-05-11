@@ -61,7 +61,7 @@ export class FileParserService {
             const parsedFiles: any = [];
             let xmlFound = false;
             Object.keys(zip.files).forEach((filename) => {
-              if ((filename.includes('ConfigurationManifest') || filename.includes('SoftwareManifest')) &&  filename.includes('.xml')) {
+              if ((filename.includes('ConfigurationManifest') || filename.includes('download_descriptor') || filename.includes('SoftwareManifest')) &&  filename.includes('.xml')) {
                 xmlFound = true;
                 zip.files[filename].async('string').then((fileData) => {
                   let x2js = new X2JS();
@@ -71,7 +71,7 @@ export class FileParserService {
                     console.log("SW Manifest JSON : ", parsedFileData);
                     parsedFiles.push(parsedFileData);
                     if (!skipFileCheck)
-                      if (!parsedFileData || !parsedFileData.OpSoftwareManifestCollection) {
+                      if (!parsedFileData || !parsedFileData.download_descriptor) {
                         this.intercom.showToaster('Invalid file uploaded', 'please select valid zip file', TOASTER_TYPES.ERROR)
                         return;
                       }
