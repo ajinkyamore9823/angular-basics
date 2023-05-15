@@ -11,15 +11,19 @@ module.exports = function (config) {
       require('karma-chrome-launcher'),
       require('karma-jasmine-html-reporter'),
       require('karma-junit-reporter'),
-      require('karma-coverage-istanbul-reporter'),
+      require('karma-coverage'),
       require('@angular-devkit/build-angular/plugins/karma')
     ],
     client: {
       clearContext: false // leave Jasmine Spec Runner output visible in browser
     },
-    coverageIstanbulReporter: {
+    coverageReporter: {
       dir: require('path').join(__dirname, '../../coverage/campaign-management-lib'),
-      reports: ['html', 'lcovonly', 'text-summary'],
+      reporters: [
+        { type: 'html' },
+        { type: 'lcovonly' },
+        { type: 'text-summary' }
+      ],
       fixWebpackSourcePaths: true
     },
     reporters: ['progress', 'junit', 'kjhtml'],
@@ -37,7 +41,7 @@ module.exports = function (config) {
     customLaunchers: {
       ChromeHeadlessCI: {
         base: 'ChromeHeadless',
-        flags: [' — headless', ' --no-sandbox']
+        flags: [' -- headless', ' --no-sandbox']
       }
     },
     singleRun: false,

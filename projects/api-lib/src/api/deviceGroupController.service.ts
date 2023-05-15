@@ -41,7 +41,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class DeviceGroupControllerService {
 
-    protected basePath = 'https://dms-staging-api-bwg3ddccgqakavas.z01.azurefd.net/services/device-management';
+    protected basePath = 'https://backend-dev.azurefd.net/services/device-management';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -53,7 +53,7 @@ export class DeviceGroupControllerService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://dms-staging-api-bwg3ddccgqakavas.z01.azurefd.net/services/device-management';
+        this.basePath = 'https://backend-dev.azurefd.net/services/device-management';
     }
 
     /**
