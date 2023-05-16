@@ -45,7 +45,7 @@ export class FileUploadRequestResourceService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://backend-dev.azurefd.net/services/packaging';
+        this.basePath = 'https://backend-dev.azurefd.net/services/packaging-v1';
     }
 
     /**

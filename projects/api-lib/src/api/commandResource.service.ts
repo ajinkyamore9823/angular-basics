@@ -35,7 +35,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class CommandResourceService {
 
-    protected basePath = 'https://dms-staging-api-bwg3ddccgqakavas.z01.azurefd.net/services/writebackcommands-v1';
+    protected basePath = 'https://backend-dev.azurefd.net/services/writebackcommands-v1';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -47,7 +47,7 @@ export class CommandResourceService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://dms-staging-api-bwg3ddccgqakavas.z01.azurefd.net/services/writebackcommands-v1';
+        this.basePath = 'https://backend-dev.azurefd.net/services/writebackcommands-v1';
     }
 
     /**
