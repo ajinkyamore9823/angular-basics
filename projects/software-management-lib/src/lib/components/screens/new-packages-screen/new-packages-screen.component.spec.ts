@@ -17,7 +17,7 @@ import { NewPackagesScreenComponent } from './new-packages-screen.component';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { PopupComponent } from 'projects/common-lib/src/public-api';
 
-fdescribe('NewPackagesScreenComponent', () => {
+describe('NewPackagesScreenComponent', () => {
   let component: NewPackagesScreenComponent;
   let fixture: ComponentFixture<NewPackagesScreenComponent>;
 
