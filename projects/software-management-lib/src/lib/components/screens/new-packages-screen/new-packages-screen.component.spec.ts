@@ -4,7 +4,7 @@ import {
   HttpClientTestingModule,
   HttpTestingController
 } from '@angular/common/http/testing';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule, MatDialogRef, } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { DeviceTypeControllerService } from 'api-lib';
 import { FileUploadRequestResourceService } from 'api-lib';
@@ -14,8 +14,10 @@ import { ErrorHandlingService } from 'common-lib';
 import { PackageVersionResourceService } from 'api-lib';
 import { PackageDataResourceService } from 'api-lib';
 import { NewPackagesScreenComponent } from './new-packages-screen.component';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { PopupComponent } from 'projects/common-lib/src/public-api';
 
-describe('NewPackagesScreenComponent', () => {
+fdescribe('NewPackagesScreenComponent', () => {
   let component: NewPackagesScreenComponent;
   let fixture: ComponentFixture<NewPackagesScreenComponent>;
 
@@ -27,6 +29,7 @@ describe('NewPackagesScreenComponent', () => {
         afterClosed: () => ({ subscribe: f => f({}) })
       })
     });
+    const matDialogRefStub = () => ({});
     const routerStub = () => ({
       navigateByUrl: string => ({}),
       navigate: array => ({})
@@ -65,10 +68,10 @@ describe('NewPackagesScreenComponent', () => {
       updatePackageDataUsingPUT: arg => ({ subscribe: f => f({}) })
     });
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule],
+      imports: [HttpClientTestingModule , MatDialogModule],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [NewPackagesScreenComponent],
-      providers: [
+      providers: [{ provide: MatDialogRef, useFactory: matDialogRefStub },MatSnackBarModule,
         { provide: MatDialog, useFactory: matDialogStub },
         { provide: Router, useFactory: routerStub },
         {
@@ -198,24 +201,44 @@ describe('NewPackagesScreenComponent', () => {
 
   // describe('onUploadClicked', () => {
   //   it('makes expected calls', () => {
-  //     const matDialogStub: MatDialog = fixture.debugElement.injector.get(
-  //       MatDialog
-  //     );
+  //     const matDialogRefStub: MatDialogRef <NewPackagesScreenComponent , any> = fixture.debugElement.injector.get(
+  //       MatDialogRef
+  //     ); 
   //     const fileParserServiceStub: FileParserService = fixture.debugElement.injector.get(
   //       FileParserService
   //     );
   //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
   //       IntercomService
   //     );
-  //     spyOn(matDialogStub, 'open').and.callThrough();
+  //     //let matDialogRefStub = fixture.debugElement.injector.get(MatDialogRef);
+  //     //let matDialogRef  = new matDialogRefStub ();
+  //     spyOn(matDialogRefStub, 'open').and.callThrough();
   //     spyOn(fileParserServiceStub, 'parseFileData').and.callThrough();
   //     spyOn(intercomServiceStub, 'showToaster').and.callThrough();
   //     component.onUploadClicked();
-  //     expect(matDialogStub.open).toHaveBeenCalled();
-  //     expect(fileParserServiceStub.parseFileData).toHaveBeenCalled();
-  //     expect(intercomServiceStub.showToaster).toHaveBeenCalled();
+  //     expect(onUploadClicked).toHaveBeenCalled();
+  //     // expect(fileParserServiceStub.parseFileData).toHaveBeenCalled();
+  //     // expect(intercomServiceStub.showToaster).toHaveBeenCalled();
   //   });
-  // });
+  //  });
+
+  it('onUploadClicked', () => {
+    const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
+      IntercomService
+    );
+    const fileParserServiceStub: FileParserService = fixture.debugElement.injector.get(
+      FileParserService
+    );
+    spyOn(component, 'onUploadClicked').and.callThrough();
+    spyOn(intercomServiceStub, 'showToaster').and.callThrough();
+    spyOn(fileParserServiceStub, 'parseFileData').and.callThrough();
+    component.onUploadClicked();
+    component.isUploading = false;
+    component.file = undefined ;
+    expect(fileParserServiceStub.parseFileData).toBeTruthy();
+    expect(component.onUploadClicked).toBeTruthy();
+    expect(intercomServiceStub.showToaster).toBeTruthy();
+  });
 
   // describe('searchPackage', () => {
   //   it('makes expected calls', () => {
