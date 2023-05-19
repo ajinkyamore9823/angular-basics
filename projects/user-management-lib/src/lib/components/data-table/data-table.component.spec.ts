@@ -60,4 +60,22 @@ describe('DataTableComponent', () => {
   it(`selectedTableColumn has default value`, () => {
     expect(component.selectedTableColumn).toEqual(`4 : Columns Selected`);
   });
+
+  it('ngOnInit', () => {
+    spyOn(component, 'ngOnInit').and.callThrough();
+    component.ngOnInit();
+    expect(component.ngOnInit).toHaveBeenCalled();
+  });
+
+  it('getRowClass', () => {
+    spyOn(component, 'getRowClass').and.callThrough();
+    component.getRowClass('');
+    expect(component.getRowClass).toHaveBeenCalled();
+  });
+
+  // it('onSelect', () => {
+  //   spyOn(component, 'onSelect').and.callThrough();
+  //   //component.onSelect{('')};
+  //   expect(component.onSelect).toHaveBeenCalled();
+  // });
 });

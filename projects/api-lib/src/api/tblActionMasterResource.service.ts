@@ -27,7 +27,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class TblActionMasterResourceService {
 
-    protected basePath = 'https://dms-staging-api-bwg3ddccgqakavas.z01.azurefd.net/services/healthmonitoring-management';
+    protected basePath = 'https://backend-dev.azurefd.net/services/healthmonitoring-management';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
