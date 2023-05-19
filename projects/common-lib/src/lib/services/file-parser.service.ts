@@ -61,17 +61,16 @@ export class FileParserService {
             const parsedFiles: any = [];
             let xmlFound = false;
             Object.keys(zip.files).forEach((filename) => {
-              if ((filename.includes('ConfigurationManifest') || filename.includes('download_descriptor') || filename.includes('SoftwareManifest')) &&  filename.includes('.xml')) {
+              if ((filename.includes('DownloadDescriptor')) &&  filename.includes('.xml')) {
                 xmlFound = true;
                 zip.files[filename].async('string').then((fileData) => {
                   let x2js = new X2JS();
                   try {
                     let parsedFileData = x2js.xml2js(fileData) as any;
-
-                    console.log("SW Manifest JSON : ", parsedFileData);
+                    //console.log("SW Manifest JSON : ", parsedFileData);
                     parsedFiles.push(parsedFileData);
                     if (!skipFileCheck)
-                      if (!parsedFileData || !parsedFileData.download_descriptor) {
+                      if (!parsedFileData || !parsedFileData.DownloadDescriptor) {
                         this.intercom.showToaster('Invalid file uploaded', 'please select valid zip file', TOASTER_TYPES.ERROR)
                         return;
                       }
@@ -88,7 +87,7 @@ export class FileParserService {
               observer.next(null);
             }
             if(xmlFound === false){
-              this.intercom.showToaster('Invalid File', 'Please select valid zip file with OpSoftwareManifest or OpConfigurationManifest XML file', TOASTER_TYPES.ERROR);            
+              this.intercom.showToaster('Invalid File', 'Please select valid zip file with DownloadDescriptor XML file', TOASTER_TYPES.ERROR);            
               observer.error('error parsing file');
             }
           });
