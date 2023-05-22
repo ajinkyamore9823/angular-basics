@@ -83,4 +83,4 @@ deploy-frontend:
   when: manual
   only:
     - dev
-    - rms-dev
+    - rsm-dev
