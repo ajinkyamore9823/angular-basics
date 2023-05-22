@@ -4,7 +4,7 @@ stages:
   - TEST
   - KATAPULT
   - POSTBUILD
-  #- deploy
+  - deploy
 
 #Including Katapult Jobs
 include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740.yml
@@ -71,3 +71,16 @@ test:karma:
 #     - m10-features
 #     - font-changes-from-daniel
 
+deploy:
+  stage: deploy
+  dependencies:
+    - build
+  script:
+    - az storage blob delete-batch -s "\$web" --connection-string $AZURE_STORAGE_CONNECTION_STRING
+    - az storage blob upload-batch -d "\$web" -s dist/CubicDMSPortal/ --connection-string $AZURE_STORAGE_CONNECTION_STRING
+  tags:
+        - shell_fmp_04
+  when: manual
+  only:
+    - dev
+    - rsm-dev
