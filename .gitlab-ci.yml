@@ -71,7 +71,7 @@ test:karma:
 #     - m10-features
 #     - font-changes-from-daniel
 
-deploy-frontend:
+deploy:
   stage: deploy
   dependencies:
     - build
