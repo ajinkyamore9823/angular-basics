@@ -77,7 +77,7 @@ deploy:
     - build
   script:
     - az storage blob delete-batch -s "\$web" --connection-string $AZURE_STORAGE_CONNECTION_STRING
-    - az storage blob upload-batch -d "\$web" -s dist/CubicDMSPortal/ --connection-string $AZURE_STORAGE_CONNECTION_STRING
+    - az storage blob upload-batch -d "\$web" -s ./dist/CubicDMSPortal/* --connection-string $AZURE_STORAGE_CONNECTION_STRING
   tags:
         - shell_fmp_04
   when: manual
