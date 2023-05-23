@@ -30,6 +30,12 @@ build:
     - node --version
     - npm --version
     - bash build.sh
+  artifacts:
+    paths:
+      - dist/
+    exclude:
+      - node_modules/
+      - package-lock.json
   tags:
     - shell_fmp_04
 
@@ -78,9 +84,14 @@ deploy-frontend:
   script:
     - pwd 
     - ls 
-    - npm run build
     - ls ./dist/CubicDMSPortal/*
     - az storage blob upload-batch -d "\$web/rsm-test/" -s ./dist/CubicDMSPortal/* --connection-string $AZ_WEB_RSM_STORAGE_CONNECTION_STRING
+  artifacts:
+    paths:
+      - dist/
+    exclude:
+      - node_modules/
+      - package-lock.json
   tags:
     - shell_fmp_04
   when: manual
