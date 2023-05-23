@@ -82,7 +82,8 @@ deploy-frontend:
   dependencies:
     - build
   script:
-    - az storage blob delete-batch -s "\$web/rsm-test" --connection-string $AZURE_STORAGE_CONNECTION_STRING
+    - az storage blob delete-batch -s "\$web/rsm-test" --connection-string $AZ_WEB_RSM_STORAGE_CONNECTION_STRING
+    - az storage blob delete-batch -s "\$web/rsm-test/" --connection-string $AZ_WEB_RSM_STORAGE_CONNECTION_STRING
     - az storage blob upload-batch -d "\$web/rsm-test" -s ./dist/CubicDMSPortal/ --connection-string $AZ_WEB_RSM_STORAGE_CONNECTION_STRING
   artifacts:
     paths:
