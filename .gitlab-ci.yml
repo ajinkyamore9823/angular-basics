@@ -85,7 +85,8 @@ deploy-frontend:
     - pwd 
     - ls 
     - ls ./dist/CubicDMSPortal/*
-    - az storage blob upload-batch -d "\$web/rsm-test/" -s ./dist/CubicDMSPortal/* --connection-string $AZ_WEB_RSM_STORAGE_CONNECTION_STRING
+    # - az storage blob upload-batch -d "\$web/rsm-test/" -s ./dist/CubicDMSPortal/* --connection-string $AZ_WEB_RSM_STORAGE_CONNECTION_STRING
+    - az storage blob upload-batch -d "\$web/rsm-test/" -s ./dist/CubicDMSPortal/ --connection-string $AZ_WEB_RSM_STORAGE_CONNECTION_STRING
   artifacts:
     paths:
       - dist/
