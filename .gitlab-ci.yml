@@ -9,18 +9,11 @@ stages:
 #Including Katapult Jobs
 # include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740.yml
 
-# Cache dependencies to speed up builds
-# cache:
-#   paths:
-#     - node_modules/
-#     - package-lock.json
-
 # Build stage
 build:
   image: node:14.15.0-alpine
   stage: build
   before_script:
-  - pwd
   - wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.38.0/install.sh | bash # install nvm
   - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
   - nvm install 14.15.0
@@ -32,10 +25,7 @@ build:
     - bash build.sh
   artifacts:
     paths:
-      - dist/
-    exclude:
-      - node_modules/
-      - package-lock.json
+      - dist/CubicDMSPortal/
   tags:
     - shell_fmp_04
 
@@ -82,15 +72,7 @@ deploy-frontend:
   dependencies:
     - build
   script:
-    - az storage blob delete-batch -s "\$web/rsm-test" --connection-string $AZ_WEB_RSM_STORAGE_CONNECTION_STRING
-    - az storage blob delete-batch -s "\$web/rsm-test/" --connection-string $AZ_WEB_RSM_STORAGE_CONNECTION_STRING
     - az storage blob upload-batch -d "\$web/rsm-test" -s ./dist/CubicDMSPortal/ --connection-string $AZ_WEB_RSM_STORAGE_CONNECTION_STRING
-  artifacts:
-    paths:
-      - dist/
-    exclude:
-      - node_modules/
-      - package-lock.json
   tags:
     - shell_fmp_04
   when: manual
