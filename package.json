@@ -82,7 +82,7 @@
     "ng-chartist": "^5.0.0",
     "ng-circle-progress": "^1.6.0",
     "ng-multiselect-dropdown": "^0.3.7",
-    "ng-otp-input": "^1.8.1",
+    "ng-otp-input": "^1.9.2",
     "ngx-avatar": "^4.1.0",
     "ngx-bootstrap": "^7.1.0",
     "ngx-infinite-scroll": "^10.0.1",
