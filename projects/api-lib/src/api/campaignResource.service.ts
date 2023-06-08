@@ -28,7 +28,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class CampaignResourceService {
 
-    protected basePath = 'https://backend-dev.azurefd.net/services/updatemgmt-v1';
+    protected basePath = 'https://backend-dev.azurefd.net/services/updatemgmt';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -40,7 +40,7 @@ export class CampaignResourceService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://backend-dev.azurefd.net/services/updatemgmt-v1';
+        this.basePath = 'https://backend-dev.azurefd.net/services/updatemgmt';
     }
 
     /**

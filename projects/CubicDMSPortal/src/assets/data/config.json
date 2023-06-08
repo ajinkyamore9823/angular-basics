@@ -9,7 +9,7 @@
     "maintenanceServiceBasePath": "http://52.172.178.215:8079/services/maintenance-management",
     "dashboardMapServiceBasePath": "http://52.172.178.215:8079/services/asset-management-service",
     "vehicleStateServiceBasePath": "http://52.172.178.215:8079/services/vehiclestate-services",
-    "otaServiceBasePath": "http://52.172.178.215:8079/services/updatemgmt-v1/api",
+    "otaServiceBasePath": "http://52.172.178.215:8079/services/updatemgmt/api",
     "mapKey": "",
     "webhookEndpoint": "https://otalab.azurewebsites.net/hubs/gridevents",
     "webhookEvent": "gridupdate",
