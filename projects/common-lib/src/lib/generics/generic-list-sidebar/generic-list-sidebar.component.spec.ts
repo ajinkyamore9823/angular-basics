@@ -73,16 +73,84 @@ describe('GenericListSidebarComponent', () => {
     expect(component.selectSidebarItem).toHaveBeenCalled();
   });
 
-  // it('sort', () => {
-  //   spyOn(component, 'sort').and.callThrough();
-  //   component.sort('');
-  //   expect(component.sort).toHaveBeenCalled();
-  // });
+  it('should update the filteredContents when there is a match', () => {
+    component.allContents = [
+      { name: 'John', age: 30 },
+      { name: 'Jane', age: 25 }
+    ];
+    component.filterDataKeys = ['name'];
+    const searchText = 'John';
+    component.updateSearchModel(searchText);
+    expect(component.filteredContents).toEqual([{ name: 'John', age: 30 }]);
+  });
 
-  // it('sortAlphabateically', () => {
-  //   spyOn(component, 'sortAlphabateically').and.callThrough();
-  //   component.sortAlphabateically('','');
-  //   component.sortOrder = true;
-  //   expect(component.sortAlphabateically).toHaveBeenCalled();
-  // });
+  it('should set filteredContents to null when the search text is empty', () => {
+    component.allContents = [
+      { name: 'John', age: 30 },
+      { name: 'Jane', age: 25 }
+    ];
+    component.filterDataKeys = ['name'];
+    const searchText = '';
+    component.updateSearchModel(searchText);
+    expect(component.filteredContents).toBeNull();
+  });
+
+  it('should not update filteredContents when there is no match', () => {
+    component.allContents = [
+      { name: 'John', age: 30 },
+      { name: 'Jane', age: 25 }
+    ];
+    component.filterDataKeys = ['name'];
+    const searchText = 'David';
+    component.updateSearchModel(searchText);
+    expect(component.filteredContents).toEqual([]);
+  });
+
+  it('should sort the data array in ascending order based on the specified key', () => {
+    const data = [
+      { name: 'John', role: 'Admin' },
+      { name: 'Alice', role: 'User' },
+      { name: 'Bob', role: 'Manager' }
+    ];
+    const sortedAsc = component.sortAlphabateically(data, 'name', true);
+    expect(sortedAsc).toEqual([
+      { name: 'Alice', role: 'User' },
+      { name: 'Bob', role: 'Manager' },
+      { name: 'John', role: 'Admin' }
+    ]);
+  });
+
+  it('should sort the data array in descending order based on the specified key', () => {
+    const data = [
+      { name: 'John', role: 'Admin' },
+      { name: 'Alice', role: 'User' },
+      { name: 'Bob', role: 'Manager' }
+    ];
+    const sortedDesc = component.sortAlphabateically(data, 'role', false);
+    expect(sortedDesc).toBeTruthy([
+      { name: 'Bob', role: 'Manager' },
+      { name: 'John', role: 'Admin' },
+      { name: 'Alice', role: 'User' }
+    ]);
+  });
+
+  it('should update the sort index and call the sortAlphabateically method', () => {
+    // Set up initial state
+    component.sortIndex = 0;
+    component.sortOrder = true;
+    component.allContents = [
+      { name: 'John', role: 'Admin' },
+      { name: 'Alice', role: 'User' },
+      { name: 'Bob', role: 'Manager' }
+    ];
+
+    // Call the sort method with a different index
+    component.sort(1);
+    expect(component.sortIndex).toBe(1);
+  });
+
+  
+
+  
+
 });

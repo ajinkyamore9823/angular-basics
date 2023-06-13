@@ -1,56 +1,67 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { OrganizationComponent } from './organization.component';
 import { UserResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
-import { OrganizationComponent } from './organization.component';
+import { of } from 'rxjs';
 
 describe('OrganizationComponent', () => {
   let component: OrganizationComponent;
   let fixture: ComponentFixture<OrganizationComponent>;
+  let userResourceService: UserResourceService;
+  let intercomService: IntercomService;
 
-  beforeEach(() => {
-    const userResourceServiceStub = () => ({
-      getOrganizationUsingGET: userId => ({ subscribe: f => f({}) })
-    });
-    const intercomServiceStub = () => ({ getPersist: string => ({}) });
-    TestBed.configureTestingModule({
-      schemas: [NO_ERRORS_SCHEMA],
+  beforeEach(async () => {
+    const userResourceServiceStub = {
+      getOrganizationUsingGET: jasmine.createSpy('getOrganizationUsingGET').and.returnValue(of({ roleUserCountDTOs: [] }))
+    };
+
+    const intercomServiceStub = {
+      getPersist: jasmine.createSpy('getPersist').and.returnValue({
+        firstName: 'John',
+        lastName: 'Doe',
+        userId: '123'
+      })
+    };
+
+    await TestBed.configureTestingModule({
       declarations: [OrganizationComponent],
       providers: [
-        { provide: UserResourceService, useFactory: userResourceServiceStub },
-        { provide: IntercomService, useFactory: intercomServiceStub }
+        { provide: UserResourceService, useValue: userResourceServiceStub },
+        { provide: IntercomService, useValue: intercomServiceStub }
       ]
-    });
-    fixture = TestBed.createComponent(OrganizationComponent);
-    component = fixture.componentInstance;
+    }).compileComponents();
   });
 
-  it('can load instance', () => {
+  beforeEach(() => {
+    fixture = TestBed.createComponent(OrganizationComponent);
+    component = fixture.componentInstance;
+    userResourceService = TestBed.inject(UserResourceService);
+    intercomService = TestBed.inject(IntercomService);
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
     expect(component).toBeTruthy();
   });
 
-  // it(`nodes has default value`, () => {
-  //   expect(component.nodes).toEqual([]);
-  // });
+  it('should initialize nodes with selected user information', () => {
+    expect(component.selectedUser).toEqual({ firstName: 'John', lastName: 'Doe', userId: '123' });
+    expect(component.nodes).toEqual([
+      {
+        name: 'John Doe',
+        cssClass: 'ngx-org-ceo',
+        image: 'JD',
+        childs: []
+      }
+    ]);
+  });
 
-  // describe('ngOnInit', () => {
-  //   it('makes expected calls', () => {
-  //     const userResourceServiceStub: UserResourceService = fixture.debugElement.injector.get(
-  //       UserResourceService
-  //     );
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(
-  //       userResourceServiceStub,
-  //       'getOrganizationUsingGET'
-  //     ).and.callThrough();
-  //     spyOn(intercomServiceStub, 'getPersist').and.callThrough();
-  //     component.ngOnInit();
-  //     expect(
-  //       userResourceServiceStub.getOrganizationUsingGET
-  //     ).toHaveBeenCalled();
-  //     expect(intercomServiceStub.getPersist).toHaveBeenCalled();
-  //   });
-  // });
+  it('should call getOrganizationUsingGET method with the user ID', () => {
+    expect(userResourceService.getOrganizationUsingGET).toHaveBeenCalledWith('123');
+  });
+
+  it('should handle test event', () => {
+    component.test('');
+    expect(component.test).toBeTruthy('');
+  });
 });

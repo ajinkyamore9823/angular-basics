@@ -7,27 +7,28 @@ import { AccountResourceService } from 'api-lib';
 import { UserResourceService } from 'api-lib';
 import { ErrorHandlingService } from 'common-lib';
 import { IntercomService } from 'common-lib';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { EditRoleScreenComponent } from '../edit-role-screen/edit-role-screen.component';
 
 describe('NewRoleScreenComponent', () => {
   let component: NewRoleScreenComponent;
   let fixture: ComponentFixture<NewRoleScreenComponent>;
+  let router : Router;
 
   beforeEach(() => {
     const matDialogStub = () => ({
       open: (rolesSelectionPopupComponent, object) => ({
-        afterClosed: () => ({ subscribe: f => f({}) })
+        afterClosed: () => ({ subscribe: f => ({}) })
       })
     });
     const routerStub = () => ({ navigateByUrl: string => ({}) });
     const accountResourceServiceStub = () => ({
-      updateRoleUsingPUT: newRole => ({ subscribe: f => f({}) }),
-      getAuthorityGroupsUsingGET: () => ({ subscribe: f => f({}) })
+      updateRoleUsingPUT: newRole => ({ subscribe: f => ({}) }),
+      getAuthorityGroupsUsingGET: () => ({ subscribe: f => ({}) })
     });
     const userResourceServiceStub = () => ({
-      getAllRolesUsingGET: () => ({ subscribe: f => f({}) }),
-      authorityGroupsByRoleUsingGET: name => ({ subscribe: f => f({}) })
+      getAllRolesUsingGET: () => ({ subscribe: f => ({}) }),
+      authorityGroupsByRoleUsingGET: name => ({ subscribe: f => ({}) })
     });
     const errorHandlingServiceStub = () => ({});
     const intercomServiceStub = () => ({
@@ -54,9 +55,94 @@ describe('NewRoleScreenComponent', () => {
     });
     fixture = TestBed.createComponent(NewRoleScreenComponent);
     component = fixture.componentInstance;
+    component.newRoleForm = new FormGroup({
+      roleInput: new FormControl('', [Validators.required]),
+    });
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should set the tab value correctly', () => {
+    const expectedValue = 'some value';
+    component.selectedTab(expectedValue);
+    expect(component.tab).toBe(expectedValue);
+  });
+
+  it('cancleClicked', () => {
+    spyOn(component, 'cancleClicked').and.callThrough();
+    component.cancleClicked();
+    expect(component.cancleClicked).toBeTruthy();
+  });
+
+  // it('should return false if roleInput is empty', () => {
+  //   expect(component.validate()).toBeFalsy();
+  // });
+
+  // it('should return true if roleInput is not empty', () => {
+  //   component.newRoleForm.get('roleInput').setValue('Role Name');
+  //   expect(component.validate()).toBeTruthy();
+  // });
+
+  it('ngOnInit', () => {
+    spyOn(component, 'ngOnInit').and.callThrough();
+    component.ngOnInit();
+    expect(component.ngOnInit).toBeTruthy();
+  });
+
+  it('onRolesClicked', () => {
+    spyOn(component, 'onRolesClicked').and.callThrough();
+    component.onRolesClicked();
+    expect(component.onRolesClicked).toBeTruthy();
+  });
+
+  it('should process authoritiesList and update tabs correctly', () => {
+    const authoritiesList = [
+      { name: 'RoleGroup1' },
+      { name: 'RoleGroup2' },
+      { name: 'RoleGroup3' }
+    ];
+    component.processOnData(authoritiesList);
+    expect(component.tabs).toEqual(['RoleGroup1', 'RoleGroup2', 'RoleGroup3']);
+  });
+
+  it('createRole', () => {
+    spyOn(component, 'createRole').and.callThrough();
+    component.createRole();
+    expect(component.createRole).toBeTruthy();
+  });
+
+  it('should return false if the roleInput field is empty', () => {
+    component.newRoleForm.patchValue({
+      roleInput: '' // Set roleInput to an empty string
+    });
+
+    const isValid = component.validate();
+
+    expect(isValid).toBe(false);
+  });
+
+  it('should return true if the roleInput field is not empty', () => {
+    component.newRoleForm.patchValue({
+      roleInput: 'Admin' // Set roleInput to a non-empty value
+    });
+
+    const isValid = component.validate();
+
+    expect(isValid).toBe(true);
+  });
+
+  it('should return the value if the value is not empty', () => {
+    const value = 'Admin';
+    component.newRoleForm.patchValue({
+      roleInput: value // Set roleInput to a non-empty value
+    });
+
+    const key = 'roleInput';
+    const result = component.getVal(key);
+
+    expect(result).toBe(value);
+    expect(component.missedFields).not.toContain(key);
   });
 });

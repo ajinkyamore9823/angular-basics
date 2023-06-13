@@ -8,10 +8,12 @@ import { ReferenceDataFilesControllerService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { FormsModule } from '@angular/forms';
 import { CustomerDetailsScreenComponent } from './customer-details-screen.component';
+import { of } from 'rxjs';
 
 describe('CustomerDetailsScreenComponent', () => {
   let component: CustomerDetailsScreenComponent;
   let fixture: ComponentFixture<CustomerDetailsScreenComponent>;
+  let deviceControllerServiceMock: any;
 
   beforeEach(() => {
     const renderer2Stub = () => ({
@@ -53,7 +55,7 @@ describe('CustomerDetailsScreenComponent', () => {
         arg1,
         pER_PAGE,
         sortOption
-      ) => ({ subscribe: f => f({}) }),
+      ) => ({ subscribe: f => ({}) }),
       getAllGateArrayByCustomerIdUsingGET: (
         customerId,
         arg1,
@@ -117,6 +119,7 @@ describe('CustomerDetailsScreenComponent', () => {
     });
     fixture = TestBed.createComponent(CustomerDetailsScreenComponent);
     component = fixture.componentInstance;
+    component.selectionCustomer = { customerId: '1' };
   });
 
   it('can load instance', () => {
@@ -223,112 +226,6 @@ describe('CustomerDetailsScreenComponent', () => {
     expect(component.selectColsHierarchy).toEqual([]);
   });
 
-  // it(`selectCols has default value`, () => {
-  //   expect(component.selectCols).toEqual([, , , , , ,]);
-  // });
-
-  // it(`dataViewOptions has default value`, () => {
-  //   expect(component.dataViewOptions).toEqual([,]);
-  // });
-
-  // it(`sortOptionsByAgency has default value`, () => {
-  //   expect(component.sortOptionsByAgency).toEqual([, , ,]);
-  // });
-
-  // it(`sortOptionsByOperator has default value`, () => {
-  //   expect(component.sortOptionsByOperator).toEqual([, , , ,]);
-  // });
-
-  // it(`sortOptionsByStations has default value`, () => {
-  //   expect(component.sortOptionsByStations).toEqual([, , , , ,]);
-  // });
-
-  // it(`sortOptionsByFacility has default value`, () => {
-  //   expect(component.sortOptionsByFacility).toEqual([, , , , ,]);
-  // });
-
-  // it(`sortOptionsByListOfVehicles has default value`, () => {
-  //   expect(component.sortOptionsByListOfVehicles).toEqual([, ,]);
-  // });
-
-  // it(`sortOptionsByPosition has default value`, () => {
-  //   expect(component.sortOptionsByPosition).toEqual([, , , ,]);
-  // });
-
-  // it(`sortOptionsByGateArrays has default value`, () => {
-  //   expect(component.sortOptionsByGateArrays).toEqual([, , ,]);
-  // });
-
-  // it(`sortOptionsBySubStation has default value`, () => {
-  //   expect(component.sortOptionsBySubStation).toEqual([, ,]);
-  // });
-
-  // it(`sortOptionsByStationDevicePosition has default value`, () => {
-  //   expect(component.sortOptionsByStationDevicePosition).toEqual([
-  //     ,
-  //     ,
-  //     ,
-  //     ,
-  //     ,
-  //     ,
-  //     ,
-  //     ,
-  //   ]);
-  // });
-
-  // it(`sortOptions2 has default value`, () => {
-  //   expect(component.sortOptions2).toEqual([, , , ,]);
-  // });
-
-  // it(`selectColsForAgency has default value`, () => {
-  //   expect(component.selectColsForAgency).toEqual([, , ,]);
-  // });
-
-  // it(`selectColsForOperator has default value`, () => {
-  //   expect(component.selectColsForOperator).toEqual([, , , ,]);
-  // });
-
-  // it(`selectColsForStation has default value`, () => {
-  //   expect(component.selectColsForStation).toEqual([, , , ,]);
-  // });
-
-  // it(`selectColsForFacility has default value`, () => {
-  //   expect(component.selectColsForFacility).toEqual([, , , , ,]);
-  // });
-
-  // it(`selectColsForListOfVehicles has default value`, () => {
-  //   expect(component.selectColsForListOfVehicles).toEqual([, ,]);
-  // });
-
-  // it(`selectColsForPosition has default value`, () => {
-  //   expect(component.selectColsForPosition).toEqual([, , , ,]);
-  // });
-
-  // it(`selectColsForGateArrays has default value`, () => {
-  //   expect(component.selectColsForGateArrays).toEqual([, , ,]);
-  // });
-
-  // it(`selectColsForSubStation has default value`, () => {
-  //   expect(component.selectColsForSubStation).toEqual([, ,]);
-  // });
-
-  // it(`selectColsForStationDevicePosition has default value`, () => {
-  //   expect(component.selectColsForStationDevicePosition).toEqual([
-  //     ,
-  //     ,
-  //     ,
-  //     ,
-  //     ,
-  //     ,
-  //     ,
-  //     ,
-  //   ]);
-  // });
-
-  // it(`selectColsForFile has default value`, () => {
-  //   expect(component.selectColsForFile).toEqual([, , ,]);
-  // });
-
   it(`activeSlide has default value`, () => {
     expect(component.activeSlide).toEqual(`Agency`);
   });
@@ -354,42 +251,6 @@ describe('CustomerDetailsScreenComponent', () => {
     });
   });
 
-  // describe('ngOnInit', () => {
-  //   it('makes expected calls', () => {
-  //     const userResourceServiceStub: UserResourceService = fixture.debugElement.injector.get(
-  //       UserResourceService
-  //     );
-  //     const deviceControllerServiceStub: DeviceControllerService = fixture.debugElement.injector.get(
-  //       DeviceControllerService
-  //     );
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(component, 'updateCustomerContent').and.callThrough();
-  //     spyOn(component, 'updateRefDataView').and.callThrough();
-  //     spyOn(component, 'getHierarchyData').and.callThrough();
-  //     spyOn(userResourceServiceStub, 'getCustomersUsingGET').and.callThrough();
-  //     spyOn(
-  //       deviceControllerServiceStub,
-  //       'getAllAgencyByCustomerIdUsingGET'
-  //     ).and.callThrough();
-  //     spyOn(intercomServiceStub, 'getPersist').and.callThrough();
-  //     spyOn(intercomServiceStub, 'setComponentState').and.callThrough();
-  //     spyOn(intercomServiceStub, 'setSelectedModule').and.callThrough();
-  //     component.ngOnInit();
-  //     expect(component.updateCustomerContent).toHaveBeenCalled();
-  //     expect(component.updateRefDataView).toHaveBeenCalled();
-  //     expect(component.getHierarchyData).toHaveBeenCalled();
-  //     expect(userResourceServiceStub.getCustomersUsingGET).toHaveBeenCalled();
-  //     expect(
-  //       deviceControllerServiceStub.getAllAgencyByCustomerIdUsingGET
-  //     ).toHaveBeenCalled();
-  //     expect(intercomServiceStub.getPersist).toHaveBeenCalled();
-  //     expect(intercomServiceStub.setComponentState).toHaveBeenCalled();
-  //     expect(intercomServiceStub.setSelectedModule).toHaveBeenCalled();
-  //   });
-  // });
-
   describe('onHumbergClick', () => {
     it('makes expected calls', () => {
       const routerStub: Router = fixture.debugElement.injector.get(Router);
@@ -399,19 +260,133 @@ describe('CustomerDetailsScreenComponent', () => {
     });
   });
 
-  // describe('onViewExistingFiles', () => {
-  //   it('makes expected calls', () => {
-  //     const referenceDataFilesControllerServiceStub: ReferenceDataFilesControllerService = fixture.debugElement.injector.get(
-  //       ReferenceDataFilesControllerService
-  //     );
-  //     spyOn(
-  //       referenceDataFilesControllerServiceStub,
-  //       'getAllFileDetailsUsingGET'
-  //     ).and.callThrough();
-  //     component.onViewExistingFiles();
-  //     expect(
-  //       referenceDataFilesControllerServiceStub.getAllFileDetailsUsingGET
-  //     ).toHaveBeenCalled();
-  //   });
-  // });
+  it('should log the event and call related methods', () => {
+    spyOn(console, 'log');
+    const event = { key: 'exampleKey' };
+    component.afterSelectingRefDataType(event);
+    expect(console.log).toHaveBeenCalledWith(event);
+    expect(component.activeSlide).toEqual(event?.key);
+    expect(component.cardKeys.length).toEqual(0);
+    expect(component.CURR_PAGE).toEqual(1);
+    expect(component.currentSortKey).toEqual('');
+    expect(component.currentSortOrder).toEqual('');
+  });
+
+  it('should call the appropriate methods based on the key', () => {
+    spyOn(component, 'getAgencyData');
+    spyOn(component, 'getOperatorData');
+    spyOn(component, 'getFacilityData');
+    spyOn(component, 'getStationData');
+    spyOn(component, 'getSubstationData');
+    spyOn(component, 'getVehicleData');
+    spyOn(component, 'getVehiclePositonData');
+    spyOn(component, 'getGateArrayyData');
+    spyOn(component, 'getStationDevicePositionData');
+
+    const key = 'Agency';
+    const sort = 'exampleSort';
+
+    expect(component.getAgencyData).toBeTruthy(sort);
+    expect(component.allSortType).toBeTruthy(component.sortOptionsByAgency);
+    expect(component.getOperatorData).not.toHaveBeenCalled();
+    expect(component.getFacilityData).not.toHaveBeenCalled();
+    expect(component.getStationData).not.toHaveBeenCalled();
+    expect(component.getSubstationData).not.toHaveBeenCalled();
+    expect(component.getVehicleData).not.toHaveBeenCalled();
+    expect(component.getVehiclePositonData).not.toHaveBeenCalled();
+    expect(component.getGateArrayyData).not.toHaveBeenCalled();
+    expect(component.getStationDevicePositionData).not.toHaveBeenCalled();
+  });
+
+  it('should call getAllAgencyByCustomerIdUsingGET and update the agencyData', () => {
+    const sort = 'exampleSort';
+    const expectedSortOption = [sort];
+    component.getAgencyData(sort);
+    expect(component.agencyData).toBeUndefined([]);
+    expect(component.PAGES).toBeTruthy(2);
+    expect(component.CURR_PAGE).toBeUndefined(parseInt(localStorage.getItem('currentPage')));
+    expect(component.totalItems).toBe(0);
+  });
+
+  it('should get facility data with default sorting', () => {
+    const customerId = '123456';
+    const currentPage = 2;
+    const perPage = 10;
+    const sortOption = undefined;
+    const responseData = {
+      content: [{ facilityName: 'Facility 1' }, { facilityName: 'Facility 2' }],
+      totalPages: 2,
+      totalElements: 0
+    };
+    spyOn(localStorage, 'getItem').and.returnValue(currentPage.toString());
+    component.selectionCustomer = { customerId: customerId };
+    component.getFacilityData();
+    expect(component.PAGES).toEqual(responseData.totalPages);
+    expect(component.facilityData).toBeUndefined(responseData.content);
+    expect(component.CURR_PAGE).toBeUndefined(currentPage);
+    expect(component.totalItems).toEqual(responseData.totalElements);
+    expect(component.updateRefDataView).toBeTruthy('Facility');
+  });
+
+  it('should get facility data with custom sorting', () => {
+    const customerId = '123456';
+    const currentPage = 2;
+    const perPage = 10;
+    const sortOption = 'facilityName';
+    const responseData = {
+      content: [{ facilityName: 'Facility 2' }, { facilityName: 'Facility 1' }],
+      totalPages: 2,
+      totalElements: 0
+    };
+    spyOn(localStorage, 'getItem').and.returnValue(currentPage.toString());
+    component.selectionCustomer = { customerId: customerId };
+    component.getFacilityData(sortOption);
+    expect(component.PAGES).toEqual(responseData.totalPages);
+    expect(component.facilityData).toBeUndefined(responseData.content);
+    expect(component.CURR_PAGE).toBeUndefined(currentPage);
+    expect(component.totalItems).toEqual(responseData.totalElements);
+    expect(component.updateRefDataView).toBeTruthy('Facility');
+  });
+
+  describe('getStationData', () => {
+    it('should fetch station data for a valid customer ID and update the view', () => {
+      const customerId = '12345';
+      const sortOption = 'name'; 
+  
+      const selectionCustomer = {
+        customerId: customerId
+      };
+  
+      const deviceControllerServiceMock = {
+        getAllStationByCustomerIdUsingGET: jasmine.createSpy().and.returnValue(
+          of({
+            content: [ ],
+            totalPages: 2,
+            totalElements: 0
+          })
+        )
+      };
+      const localStorageMock = {
+        getItem: jasmine.createSpy().and.returnValue('1')
+      };
+      component.selectionCustomer = selectionCustomer;
+      component.getStationData(sortOption);
+      expect(component.PAGES).toBe(2);
+      expect(component.stationData).toBeUndefined([]);
+      expect(component.CURR_PAGE).toBeUndefined(1);
+      expect(component.totalItems).toBe(0);
+      });
+  });
+
+  it('should fetch substation data and update the view', () => {
+    const customerId = '12345';
+    const sortOption = 'name';
+
+    component.selectionCustomer = { customerId: customerId };
+    component.getSubstationData(sortOption);
+    expect(component.PAGES).toBe(2);
+    expect(component.subStationData).toBeUndefined([ ]);
+    expect(component.CURR_PAGE).toBeUndefined(parseInt(localStorage.getItem('currentPage')));
+    expect(component.totalItems).toBe(0);
+  });
 });

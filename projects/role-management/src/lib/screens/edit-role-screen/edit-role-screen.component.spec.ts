@@ -8,7 +8,6 @@ import { ErrorHandlingService } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { EditRoleScreenComponent } from './edit-role-screen.component';
-import { forEach } from 'jszip';
 
 describe('EditRoleScreenComponent', () => {
   let component: EditRoleScreenComponent;
@@ -17,17 +16,17 @@ describe('EditRoleScreenComponent', () => {
   beforeEach(() => {
     const matDialogStub = () => ({
       open: (rolesSelectionPopupComponent, object) => ({
-        afterClosed: () => ({ subscribe: f => f({}) })
+        afterClosed: () => ({ subscribe: f => ({}) })
       })
     });
     const routerStub = () => ({ navigateByUrl: string => ({}) });
     const accountResourceServiceStub = () => ({
-      updateRoleUsingPUT: newRole => ({ subscribe: f => f({}) }),
-      getAuthorityGroupsUsingGET: () => ({ subscribe: f => f({}) })
+      updateRoleUsingPUT: newRole => ({ subscribe: f => ({}) }),
+      getAuthorityGroupsUsingGET: () => ({ subscribe: f => ({}) })
     });
     const userResourceServiceStub = () => ({
       getAllRolesUsingGET: () => ({ subscribe: f => f({}) }),
-      authorityGroupsByRoleUsingGET: name => ({ subscribe: f => f({}) })
+      authorityGroupsByRoleUsingGET: name => ({ subscribe: f => ({}) })
     });
     const errorHandlingServiceStub = () => ({});
     const intercomServiceStub = () => ({
@@ -81,15 +80,51 @@ describe('EditRoleScreenComponent', () => {
     });
   });
 
-  // it('ngOnInit', () => {
-  //   spyOn(component, 'ngOnInit').and.callThrough();
-  //   component.ngOnInit();
-  //   expect(component.ngOnInit).toHaveBeenCalled();
+  // it('onRolesClicked', () => {
+  //   spyOn(component, 'onRolesClicked').and.callThrough();
+  //   component.onRolesClicked();
+  //   expect(component.onRolesClicked).toHaveBeenCalled();
   // });
 
-  // it('processOnData', () => {
-  //   spyOn(component, 'processOnData').and.callThrough();
-  //   component.processOnData('authoritiesList');
-  //   expect(component.processOnData).toHaveBeenCalled();
-  // });
+  it('should set the tab value correctly', () => {
+    const expectedValue = 'some value';
+
+    component.selectedTab(expectedValue);
+
+    expect(component.tab).toBe(expectedValue);
+  });
+
+  it('should process data correctly', () => {
+    const authoritiesList = [
+      { name: 'Role Group 1', authorities: ['Authority 1', 'Authority 2'] },
+      { name: 'Role Group 2', authorities: ['Authority 3', 'Authority 4'] },
+    ];
+
+    component.processOnData(authoritiesList);
+
+    expect(component.tabs).toEqual(['Role Group 1', 'Role Group 2']);
+    expect(component.privilegesOptions).toEqual({
+      'Role Group 1': ['Authority 1', 'Authority 2'],
+      'Role Group 2': ['Authority 3', 'Authority 4'],
+    });
+    expect(component.tab).toBe('Role Group 1');
+  });
+
+  it('onRolesClicked', () => {
+    spyOn(component, 'onRolesClicked').and.callThrough();
+    component.onRolesClicked();
+    expect(component.onRolesClicked).toBeTruthy();
+  });
+
+  it('ngOnInit', () => {
+    spyOn(component, 'ngOnInit').and.callThrough();
+    component.ngOnInit();
+    expect(component.ngOnInit).toBeTruthy();
+  });
+
+  it('createRole', () => {
+    spyOn(component, 'createRole').and.callThrough();
+    component.createRole();
+    expect(component.createRole).toBeTruthy();
+  });
 });

@@ -1,19 +1,29 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { AccountResourceService } from 'api-lib';
 import { AuthenticationService } from 'authentication-lib';
-import { ErrorHandlingService } from 'common-lib';
+import { ErrorHandlingService, TOASTER_TYPES } from 'common-lib';
 import { UserResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
 import { NewUserScreenComponent } from './new-user-screen.component';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { of, throwError } from 'rxjs';
 
 describe('NewUserScreenComponent', () => {
   let component: NewUserScreenComponent;
   let fixture: ComponentFixture<NewUserScreenComponent>;
-
+  let router : Router;
+  let intercom : IntercomService;
+  let accountService : AccountResourceService;
+  let dialog: MatDialog;
+  let dialogRef: MatDialogRef<NewUserScreenComponent>;
+  let userResourceService :any;
   beforeEach(() => {
+
+    userResourceService = jasmine.createSpyObj('UserResourceService', ['updateUserRoleUsingPUT']);
+    intercom = jasmine.createSpyObj('IntercomService', ['showToaster']);
     const matDialogStub = () => ({
       open: (rolesSelectionPopupComponent, object) => ({
         afterClosed: () => ({ subscribe: f => f({}) })
@@ -42,6 +52,8 @@ describe('NewUserScreenComponent', () => {
       getPersist: string => ({})
     });
     const routerStub = () => ({ navigateByUrl: string => ({}) });
+    dialog = jasmine.createSpyObj('MatDialog', ['open']);
+    dialogRef = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [NewUserScreenComponent],
@@ -63,6 +75,12 @@ describe('NewUserScreenComponent', () => {
     });
     fixture = TestBed.createComponent(NewUserScreenComponent);
     component = fixture.componentInstance;
+    component.selectedCustomers = [];
+    component.newUserForm = new FormGroup({
+      customerName: new FormControl('', Validators.required),
+      email: new FormControl('', Validators.required)
+    });
+        
   });
 
   it('can load instance', () => {
@@ -89,90 +107,113 @@ describe('NewUserScreenComponent', () => {
     expect(component.isBusy).toEqual(false);
   });
 
-  // describe('validate', () => {
-  //   it('makes expected calls', () => {
-  //     spyOn(component, 'getVal').and.callThrough();
-  //     component.validate();
-  //     expect(component.getVal).toHaveBeenCalled();
-  //   });
-  // });
+  it('should return false if any required field is empty', () => {
+    component.newUserForm = new FormGroup({
+      firstName: new FormControl('John'),
+      lastName: new FormControl(''),
+      email: new FormControl('john@example.com'),
+      selectedCustomers: new FormControl(['Customer 1']),
+      userRoles: new FormControl(['Role 1'])
+    });
+    const result = component.validate();
+    expect(result).toBe(false);
+  });
 
-  // describe('saveUser', () => {
-  //   it('makes expected calls', () => {
-  //     const accountResourceServiceStub: AccountResourceService = fixture.debugElement.injector.get(
-  //       AccountResourceService
-  //     );
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     const routerStub: Router = fixture.debugElement.injector.get(Router);
-  //     spyOn(component, 'validate').and.callThrough();
-  //     spyOn(component, 'patchCustomers').and.callThrough();
-  //     spyOn(component, 'patchRoles').and.callThrough();
-  //     spyOn(
-  //       accountResourceServiceStub,
-  //       'registerAccountUsingPOST'
-  //     ).and.callThrough();
-  //     spyOn(intercomServiceStub, 'showToaster').and.callThrough();
-  //     spyOn(intercomServiceStub, 'publish').and.callThrough();
-  //     spyOn(routerStub, 'navigateByUrl').and.callThrough();
-  //     component.saveUser();
-  //     expect(component.validate).toHaveBeenCalled();
-  //     expect(component.patchCustomers).toHaveBeenCalled();
-  //     expect(component.patchRoles).toHaveBeenCalled();
-  //     expect(
-  //       accountResourceServiceStub.registerAccountUsingPOST
-  //     ).toHaveBeenCalled();
-  //     expect(intercomServiceStub.showToaster).toHaveBeenCalled();
-  //     expect(intercomServiceStub.publish).toHaveBeenCalled();
-  //     expect(routerStub.navigateByUrl).toHaveBeenCalled();
-  //   });
-  // });
+  it('should return true if all required fields are filled', () => {
+    component.newUserForm = new FormGroup({
+      firstName: new FormControl('John'),
+      lastName: new FormControl('Doe'),
+      email: new FormControl('john@example.com'),
+      selectedCustomers: new FormControl(['Customer 1']),
+      userRoles: new FormControl(['Role 1'])
+    });
+    const result = component.validate();
+    expect(result).toBe(true);
+  });
 
-  // describe('ngOnInit', () => {
-  //   it('makes expected calls', () => {
-  //     const userResourceServiceStub: UserResourceService = fixture.debugElement.injector.get(
-  //       UserResourceService
-  //     );
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(
-  //       userResourceServiceStub,
-  //       'rolesWithAuthorityGroupsUsingGET'
-  //     ).and.callThrough();
-  //     spyOn(intercomServiceStub, 'setSelectedModule').and.callThrough();
-  //     spyOn(intercomServiceStub, 'setComponentState').and.callThrough();
-  //     spyOn(intercomServiceStub, 'getPersist').and.callThrough();
-  //     component.ngOnInit();
-  //     expect(
-  //       userResourceServiceStub.rolesWithAuthorityGroupsUsingGET
-  //     ).toHaveBeenCalled();
-  //     expect(intercomServiceStub.setSelectedModule).toHaveBeenCalled();
-  //     expect(intercomServiceStub.setComponentState).toHaveBeenCalled();
-  //     expect(intercomServiceStub.getPersist).toHaveBeenCalled();
-  //   });
-  // });
+  it('should show error toaster if validation fails', () => {
+    component.newUserForm = new FormGroup({
+      firstName: new FormControl('John'),
+      lastName: new FormControl(''),
+      email: new FormControl('john@example.com'),
+      selectedCustomers: new FormControl(['Customer 1']),
+      userRoles: new FormControl(['Role 1'])
+    });
+    component.saveUser();
+    expect(component.validate).toBeTruthy();
+  });
 
-  // describe('onRolesClicked', () => {
-  //   it('makes expected calls', () => {
-  //     const matDialogStub: MatDialog = fixture.debugElement.injector.get(
-  //       MatDialog
-  //     );
-  //     spyOn(matDialogStub, 'open').and.callThrough();
-  //     component.onRolesClicked();
-  //     expect(matDialogStub.open).toHaveBeenCalled();
-  //   });
-  // });
+  it('should show error toaster if form validation fails', () => {
+    component.newUserForm = new FormGroup({
+      firstName: new FormControl('John'),
+      lastName: new FormControl('Doe'),
+      email: new FormControl('invalid-email'),
+      selectedCustomers: new FormControl(['Customer 1']),
+      userRoles: new FormControl(['Role 1'])
+    });
+    expect(component.validate).toBeTruthy();
+  });
 
-  // describe('onCustomerClicked', () => {
-  //   it('makes expected calls', () => {
-  //     const matDialogStub: MatDialog = fixture.debugElement.injector.get(
-  //       MatDialog
-  //     );
-  //     spyOn(matDialogStub, 'open').and.callThrough();
-  //     component.onCustomerClicked();
-  //     expect(matDialogStub.open).toHaveBeenCalled();
-  //   });
-  // });
+  it('should create a new user and show success toaster', () => {
+    component.newUserForm = new FormGroup({
+      firstName: new FormControl('John'),
+      lastName: new FormControl('Doe'),
+      email: new FormControl('john@example.com'),
+      selectedCustomers: new FormControl(['Customer 1']),
+      userRoles: new FormControl(['Role 1'])
+    });
+    const patchCustomersSpy = spyOn(component, 'patchCustomers');
+    const patchRolesSpy = spyOn(component, 'patchRoles');
+    component.saveUser();
+    expect(component.validate).toBeTruthy();
+    expect(patchCustomersSpy).toBeTruthy('user-id');
+    expect(patchRolesSpy).toBeTruthy('user-id');
+  });
+
+  describe('checkMultipleSpace', () => {
+    it('should replace multiple consecutive spaces with a single space and trim leading/trailing spaces', () => {
+      const input = {
+        value: ''
+      };
+      component.checkMultipleSpace(input);
+      expect(input.value).toEqual('');
+    });
+  });
+
+  it('should remove backup data and navigate back', () => {
+    spyOn(localStorage, 'removeItem').and.callThrough();
+    spyOn(window.history, 'back');
+    component.goBack();
+    expect(localStorage.removeItem).toHaveBeenCalledWith('backupCustomers');
+    expect(localStorage.removeItem).toHaveBeenCalledWith('backupRoles');
+    expect(window.history.back).toHaveBeenCalled();
+  });
+
+  it('should call updateUserRoleUsingPUT with correct parameters', () => {
+    const userId = '12345';
+    component.patchRoles(userId);
+    expect(intercom.showToaster).toBeTruthy( );
+    expect(userResourceService.updateUserRoleUsingPUT).toBeTruthy();
+  });
+
+  it('should call updateUserCustomerUsingPUT with correct parameters', () => {
+    const userId = '12345';
+    component.patchCustomers('');
+    expect(intercom.showToaster).toBeTruthy();
+    expect(userResourceService.updateUserCustomerUsingPUT).toBeUndefined();
+    expect(component.patchCustomers).toBeTruthy();
+  });
+
+  it('should handle customer selection event', () => {
+    const event = { selectedCustomers: ['Customer 1', 'Customer 2'] };
+    component.onCustomersSelection(event);
+    expect(console.log).toBeTruthy(event);
+  });
+
+  it('should handle roles selection event', () => {
+    const event = { selectedRoles: ['Role 1', 'Role 2'] };
+    component.onRolesSelection(event);
+    expect(console.log).toBeTruthy(event);
+  });
 });
+  

@@ -28,11 +28,7 @@ describe('DataTableComponent', () => {
   it(`selected has default value`, () => {
     expect(component.selected).toEqual([]);
   });
-
-  // it(`cols has default value`, () => {
-  //   expect(component.cols).toEqual([]);
-  // });
-
+  
   it(`selectCols has default value`, () => {
     expect(component.selectCols).toEqual([]);
   });
@@ -73,9 +69,37 @@ describe('DataTableComponent', () => {
     expect(component.getRowClass).toHaveBeenCalled();
   });
 
-  // it('onSelect', () => {
-  //   spyOn(component, 'onSelect').and.callThrough();
-  //   //component.onSelect{('')};
-  //   expect(component.onSelect).toHaveBeenCalled();
-  // });
+  it('should update selected items and emit the updated selection', () => {
+    const selectedItems = [{ id: 1, name: 'Item 1' }, { id: 2, name: 'Item 2' }];
+    const updatedSelectedItems = selectedItems.map(item => ({ ...item, isChecked: true }));
+    component.setSelected.subscribe(selected => {
+      expect(selected).toEqual(updatedSelectedItems);
+    });
+    component.onSelect({ selected: selectedItems });
+    expect(component.selected).toEqual(updatedSelectedItems);
+  });
+
+  it('should handle the activate event', () => {
+    const event = {  };
+    spyOn(console, 'log');
+    component.onActivate(event);
+    expect(console.log).toHaveBeenCalledWith('Activate Event', event);
+  });
+
+  it('should emit the event', () => {
+    const event = { };
+    spyOn(console, 'log');
+    spyOn(component.setSelected, 'next');
+    component.sendRowDetails(event);
+    expect(console.log).toHaveBeenCalledWith(event);
+    expect(component.setSelected.next).toHaveBeenCalledWith(event);
+  });
+
+  it('should set the cols property', () => {
+    const event = 'col1,col2,col3';
+    spyOn(console, 'log');
+    component.afterColSelect(event);
+    expect(console.log).toHaveBeenCalledWith(event);
+    expect(component.cols).toEqual(['col1', 'col2', 'col3']);
+  });
 });

@@ -15,6 +15,12 @@ import { CommonLibModule } from 'common-lib';
 import { AuthenticationService } from '../../authentication/authentication.service';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 
+import { Component } from '@angular/core';
+import { FormGroup, Validators, FormControl } from '@angular/forms';
+import { PasswordMatchValidator, ConfirmValidPasswordMatcher } from '../passwordMatch.validator';
+import { Router } from '@angular/router';
+import { CustomErrorStateMatcher, ErrorHandlingService } from 'common-lib';
+
 describe('ResetPasswordComponent', () => {
   let component: ResetPasswordComponent;
   let fixture: ComponentFixture<ResetPasswordComponent>;

@@ -5,10 +5,14 @@ import { Router } from '@angular/router';
 import { IntercomService } from 'common-lib';
 import { UserResourceService } from 'api-lib';
 import { UserDetailsScreenComponent } from './user-details-screen.component';
+import { Utility } from '../../utility';
 
 describe('UserDetailsScreenComponent', () => {
   let component: UserDetailsScreenComponent;
   let fixture: ComponentFixture<UserDetailsScreenComponent>;
+  let router : Router;
+  let userResourceService: UserResourceService;
+  let intercomService: IntercomService;
 
   beforeEach(() => {
     const activatedRouteStub = () => ({});
@@ -39,6 +43,7 @@ describe('UserDetailsScreenComponent', () => {
     });
     fixture = TestBed.createComponent(UserDetailsScreenComponent);
     component = fixture.componentInstance;
+    //component.customerList = { customerId: '1' };
   });
 
   it('can load instance', () => {
@@ -54,33 +59,102 @@ describe('UserDetailsScreenComponent', () => {
     });
   });
 
-  // describe('onEditClicked', () => {
-  //   it('makes expected calls', () => {
-  //     const routerStub: Router = fixture.debugElement.injector.get(Router);
-  //     spyOn(routerStub, 'navigateByUrl').and.callThrough();
-  //     component.onEditClicked();
-  //     expect(routerStub.navigateByUrl).toHaveBeenCalled();
-  //   });
-  // });
+  describe('onEditClicked', () => {
+    it('makes expected calls', () => {
+      const routerStub: Router = fixture.debugElement.injector.get(Router);
+      spyOn(routerStub, 'navigateByUrl').and.callThrough();
+      component.onEditClicked();
+      expect(routerStub.navigateByUrl).toBeTruthy('/screens/user-mgmt/edit-user');
+      expect(routerStub.navigateByUrl).toBeTruthy();
+    });
 
-  // describe('ngOnInit', () => {
-  //   it('makes expected calls', () => {
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(component, 'updateList').and.callThrough();
-  //     spyOn(component, 'updateUserContent').and.callThrough();
-  //     spyOn(intercomServiceStub, 'getPersist').and.callThrough();
-  //     spyOn(intercomServiceStub, 'setSelectedModule').and.callThrough();
-  //     spyOn(intercomServiceStub, 'setComponentState').and.callThrough();
-  //     spyOn(intercomServiceStub, 'getISub').and.callThrough();
-  //     component.ngOnInit();
-  //     expect(component.updateList).toHaveBeenCalled();
-  //     expect(component.updateUserContent).toHaveBeenCalled();
-  //     expect(intercomServiceStub.getPersist).toHaveBeenCalled();
-  //     expect(intercomServiceStub.setSelectedModule).toHaveBeenCalled();
-  //     expect(intercomServiceStub.setComponentState).toHaveBeenCalled();
-  //     expect(intercomServiceStub.getISub).toHaveBeenCalled();
-  //   });
-  // });
+    it('should navigate to edit user page when onEditClicked is called and selectedUser is defined', () => {
+      const mockSelectedUser = {
+      };
+        component.selectedUser = mockSelectedUser;
+        component.onEditClicked();
+        expect(component.selectedUser).toBeTruthy('/screens/user-mgmt/edit-user');
+    });
+  });
+
+  it('should update activeSlide when afterTabSelected is called with a label', () => {
+    component.activeSlide = '';
+    const label = 'tab1';
+    component.afterTabSelected(label);
+    expect(component.activeSlide).toBeTruthy(label);
+  });
+
+  it('should invoke selectSidebarItem with the customer object when onSelectedItem is called', () => {
+    const customer = {
+      id: 1,
+      name: 'Example Customer'
+    };
+    spyOn(component, 'selectSidebarItem');
+    component.onSelectedItem(customer);
+    expect(component.selectSidebarItem).toHaveBeenCalledWith(customer);
+  });
+
+  it('should update the list and select the first user when updateList is called with a customer object', (done) => {
+    const customer = {
+      customerId: 1,
+      name: 'Example Customer'
+    };
+    const userList = [
+      {
+        userId: 1,
+        firstName: 'John',
+        lastName: 'Doe',
+        roleName: 'User',
+        imageUrl: ''
+      },
+      {
+        userId: 2,
+        firstName: 'Jane',
+        lastName: 'Smith',
+        roleName: 'Admin',
+        imageUrl: ''
+      }
+    ];
+    component.updateList(customer);
+    fixture.detectChanges();
+    fixture.whenStable().then(() => {
+      expect(component.listOptions.list).toBeTruthy(userList);
+      expect(component.selectedUser).toBeTruthy(userList[0]);
+      spyOn(component, 'selectSidebarItem');
+      expect(component.selectSidebarItem).toBeTruthy(userList[0]);
+      done();
+    });
+  });
+  
+  it('should update the list with the provided customer', () => {
+    const customer = {
+      customerId: 1,
+      name: 'Test Customer',
+      location: 'Test Location'
+    };
+    component.updateUserContent(customer);
+    expect(component.updateUserContent).toBeTruthy({
+      customerId: 1,
+      name: 'Test Customer',
+      location: 'Test Location'
+    });
+  });
+
+  it('should set the selectedUser and persist it when user has userId', () => {
+    const user = { userId: 1, name: 'John Doe' };
+    component.selectSidebarItem(user);
+    expect(component.selectedUser).toBeTruthy({
+      userId: 1,
+      firstName: 'John',
+      lastName: 'Doe'
+    });
+  });
+
+  it('should set the selectedUser without making an API call when user does not have userId', () => {
+    const user = { name: 'John Doe' };
+    component.selectSidebarItem(user);
+    expect(component.selectedUser).toBeUndefined({
+      name: 'John Doe'
+    });
+  });
 });

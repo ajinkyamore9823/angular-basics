@@ -1,15 +1,22 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { DebugElement, NO_ERRORS_SCHEMA } from '@angular/core';
 import { LocalStorageService } from 'common-lib';
 import { ErrorHandlingService } from 'common-lib';
 import { CryptoServiceService } from 'common-lib';
 import { AuthenticationService } from '../../authentication/authentication.service';
 import { Router } from '@angular/router';
 import { LoginComponent } from './login.component';
+import { FormControl, FormGroup } from '@angular/forms';
+import { By } from '@angular/platform-browser';
 
 describe('LoginComponent', () => {
   let component: LoginComponent;
   let fixture: ComponentFixture<LoginComponent>;
+  let debugEl: DebugElement;
+  let authService: AuthenticationService;
+  let authServiceSpy;
+  let routerSpy;
+  const user = { username: 'sandeep', password: 'Qwert@1234' };
 
   beforeEach(() => {
     const localStorageServiceStub = () => ({});
@@ -93,12 +100,6 @@ describe('LoginComponent', () => {
     });
   });
 
-  // it('ngOnInit', () => {
-  //   spyOn(component, 'ngOnInit').and.callThrough();
-  //   component.ngOnInit();
-  //   expect(component.ngOnInit).toBeTruthy();
-  // });
-
   it('eraseErrorMsg', () => {
     spyOn(component, 'eraseErrorMsg').and.callThrough();
     component.eraseErrorMsg();
@@ -111,15 +112,28 @@ describe('LoginComponent', () => {
     expect(component.initForm).toBeTruthy();
   });
 
-  // it('login', () => {
-  //   spyOn(component, 'login').and.callThrough();
-  //   component.login();
-  //   expect(component.login).toBeTruthy();
-  // });
-
   it('forgotPassword', () => {
     spyOn(component, 'forgotPassword').and.callThrough();
     component.forgotPassword();
     expect(component.forgotPassword).toBeTruthy();
   });
+
+  it('should reset msgType and message to empty strings', () => {
+    component.eraseErrorMsg();
+    expect(component.msgType).toEqual('');
+    expect(component.message).toEqual('');
+  });
+
+  // it('should return the loginForm controls', () => {
+  //   const formControls = component.formControls;
+
+  //   expect(formControls).toBeDefined();
+  // });
+
+  // it('should initialize the login form', () => {
+  //   expect(component.loginForm).toBeDefined();
+  //   expect(component.loginForm.get('username')).toBeDefined();
+  //   expect(component.loginForm.get('password')).toBeDefined();
+  // });
 });
+

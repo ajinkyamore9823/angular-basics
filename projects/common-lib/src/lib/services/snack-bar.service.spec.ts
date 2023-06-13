@@ -12,4 +12,11 @@ describe('SnackBarService', () => {
     const service: SnackBarService = TestBed.get(SnackBarService);
     expect(service).toBeTruthy();
   });
+
+  // it('openSnackBar', () => {
+  //   const service: SnackBarService = TestBed.get(SnackBarService);
+  //   spyOn(service, 'openSnackBar').and.callThrough();
+  //   service.openSnackBar();
+  //   expect(service.openSnackBar).toBeTruthy();
+  // });
 });

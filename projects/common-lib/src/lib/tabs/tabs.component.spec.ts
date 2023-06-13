@@ -16,6 +16,8 @@ describe('TabsComponent', () => {
     });
     fixture = TestBed.createComponent(TabsComponent);
     component = fixture.componentInstance;
+    component.tabs = ['Tab 1', 'Tab 2', 'Tab 3'];
+    fixture.detectChanges();
   });
 
   it('can load instance', () => {
@@ -29,9 +31,12 @@ describe('TabsComponent', () => {
   // it('ngOnInit', () => {
   //   spyOn(component, 'ngOnInit').and.callThrough();
   //   component.ngOnInit();
-  //   component.tabs = ['1'];
-  //   expect(component.ngOnInit).toHaveBeenCalled();
+  //   expect(component.ngOnInit).toBeTruthy();
   // });
+
+  it('should set the active tab', () => {
+    expect(component.active).toEqual(component.tabs[0]);
+  });
 
   it('onClick', () => {
     spyOn(component, 'onClick').and.callThrough();
@@ -44,4 +49,5 @@ describe('TabsComponent', () => {
     component.onRefreshBtn();
     expect(component.onRefreshBtn).toHaveBeenCalled();
   });
+
 });
