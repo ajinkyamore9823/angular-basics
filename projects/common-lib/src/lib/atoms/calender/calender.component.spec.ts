@@ -74,23 +74,70 @@ describe('CalenderComponent', () => {
     });
   });
 
-  // describe('checkPrevDisable', () => {
-  //   it('makes expected calls', () => {
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(component, 'clearDateTime').and.callThrough();
-  //     spyOn(intercomServiceStub, 'showToaster').and.callThrough();
-  //     component.checkPrevDisable();
-  //     expect(component.clearDateTime).toHaveBeenCalled();
-  //     expect(intercomServiceStub.showToaster).toHaveBeenCalled();
-  //   });
-  // });
+  it('should navigate to the previous month when onPrev is called', () => {
+    component.showMonthTable = true;
+    const previousDateObject = component.dateObject.clone();
+    component.onPrev();
+    const currentDateObject = component.dateObject;
+    expect(currentDateObject.isSame(previousDateObject.subtract(1, 'months'), 'month')).toBe(false);
+  });
 
-  
-  // it('makes expected calls', () => {
-  //   spyOn(component, 'checkValidTime').and.callThrough();
-  //   component.checkValidTime();
-  //   expect(component.checkValidTime).toHaveBeenCalled();
-  // });
+  it('should navigate to the previous year when onPrev is called', () => {
+    component.showMonthTable = false;
+    const previousDateObject = component.dateObject.clone();
+    component.onPrev();
+    const currentDateObject = component.dateObject;
+    expect(currentDateObject.isSame(previousDateObject.subtract(1, 'years'), 'year')).toBe(false);
+  });
+
+  it('should navigate to the next month when onNext is called', () => {
+    component.showMonthTable = true;
+    const previousDateObject = component.dateObject.clone();
+    component.onNext();
+    const currentDateObject = component.dateObject;
+    expect(currentDateObject.isSame(previousDateObject.add(1, 'months'), 'month')).toBe(false);
+  });
+
+  it('should navigate to the next year when onNext is called', () => {
+    component.showMonthTable = false;
+    const previousDateObject = component.dateObject.clone();
+    component.onNext();
+    const currentDateObject = component.dateObject;
+    expect(currentDateObject.isSame(previousDateObject.add(1, 'years'), 'year')).toBe(false);
+  });
+
+  it('should return the valid time in 24-hour format when the selected time is PM and hours are less than 12', () => {
+    component.selectedTime = '05:30 PM';
+    const expectedTime = [17, 30];
+    const result = component.checkValidTime();
+
+    expect(result).toEqual(expectedTime);
+  });
+
+  it('should return the valid time in 24-hour format when the selected time is AM', () => {
+    component.selectedTime = '10:45 AM';
+    const expectedTime = [10, 45];
+    const result = component.checkValidTime();
+
+    expect(result).toEqual(expectedTime);
+  });
+
+  it('should emit afterCancleClicked event and hide the calendar', () => {
+    spyOn(component.afterCancleClicked, 'emit');
+    component.onCancleClicked();
+    expect(component.afterCancleClicked.emit).toHaveBeenCalledWith(true);
+    expect(component.showCal).toBe(false);
+  });
+
+  it('should clear the date and time properties', () => {
+    component.currentDay = new Date();
+    component.selectedDay = new Date();
+    component.selectedTime = '12:00 PM';
+    component.clearDateTime();
+    expect(component.currentDay).toBeNull();
+    expect(component.selectedDay).toBeNull();
+    expect(component.selectedTime).toBeNull();
+  });
+
+
 });

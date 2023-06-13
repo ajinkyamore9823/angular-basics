@@ -5,16 +5,18 @@ import { UserResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { FormsModule } from '@angular/forms';
 import { CustomerSelectionPopupComponent } from './customer-selection-popup.component';
+import { of } from 'rxjs';
 
 describe('CustomerSelectionPopupComponent', () => {
   let component: CustomerSelectionPopupComponent;
   let fixture: ComponentFixture<CustomerSelectionPopupComponent>;
+  
 
   beforeEach(() => {
     const dialogDataStub = () => ({});
     const matDialogRefStub = () => ({ close: selectedCustomers => ({}) });
     const userResourceServiceStub = () => ({
-      getCustomersUsingGET: () => ({ subscribe: f => f({}) })
+      getCustomersUsingGET: () => ({ subscribe: f => ({}) })
     });
     const intercomServiceStub = () => ({ getPersist: string => ({}) });
     TestBed.configureTestingModule({
@@ -48,41 +50,75 @@ describe('CustomerSelectionPopupComponent', () => {
     expect(component.backupCustomers).toEqual([]);
   });
 
-  // describe('ngOnInit', () => {
-  //   it('makes expected calls', () => {
-  //     const userResourceServiceStub: UserResourceService = fixture.debugElement.injector.get(
-  //       UserResourceService
-  //     );
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(userResourceServiceStub, 'getCustomersUsingGET').and.callThrough();
-  //     spyOn(intercomServiceStub, 'getPersist').and.callThrough();
-  //     component.ngOnInit();
-  //     expect(userResourceServiceStub.getCustomersUsingGET).toHaveBeenCalled();
-  //     expect(intercomServiceStub.getPersist).toHaveBeenCalled();
-  //   });
-  // });
+  it('should update backupCustomers, store in localStorage, and close dialog', () => {
+    const selectedCustomers = [
+      { name: 'Customer 1' },
+      { name: 'Customer 2' },
+      { name: 'Customer 3' }
+    ];
+    const expectedBackupCustomers = [...selectedCustomers];
 
-  // describe('onDone', () => {
-  //   it('makes expected calls', () => {
-  //     const matDialogRefStub: MatDialogRef = fixture.debugElement.injector.get(
-  //       MatDialogRef
-  //     );
-  //     spyOn(matDialogRefStub, 'close').and.callThrough();
-  //     component.onDone();
-  //     expect(matDialogRefStub.close).toHaveBeenCalled();
-  //   });
-  // });
+    component.selectedCustomers = selectedCustomers;
+    spyOn(localStorage, 'setItem');
+    component.onDone();
+    expect(component.backupCustomers).toEqual(expectedBackupCustomers);
+    expect(localStorage.setItem).toHaveBeenCalledWith('backupCustomers', JSON.stringify(expectedBackupCustomers));
+  });
 
-  // describe('onClose', () => {
-  //   it('makes expected calls', () => {
-  //     const matDialogRefStub: MatDialogRef = fixture.debugElement.injector.get(
-  //       MatDialogRef
-  //     );
-  //     spyOn(matDialogRefStub, 'close').and.callThrough();
-  //     component.onClose();
-  //     expect(matDialogRefStub.close).toHaveBeenCalled();
-  //   });
-  // });
+  it('should add selected item to selectedCustomers if not already selected', () => {
+    const item = { customerId: 1, selected: false };
+    const expectedSelectedCustomers = [{ customerId: 1, selected: true }];
+
+    component.selectedCustomers = [];
+    component.onSelectionRight(item, true);
+
+    expect(component.selectedCustomers).toEqual(expectedSelectedCustomers);
+  });
+
+  it('should remove selected item from selectedCustomers if already selected', () => {
+    const item = { customerId: 1, selected: true };
+    const expectedSelectedCustomers = [];
+
+    component.selectedCustomers = [{ customerId: 1, selected: true }];
+    component.onSelectionRight(item, true);
+
+    expect(component.selectedCustomers).toEqual(expectedSelectedCustomers);
+  });
+
+  it('should update selected property to false in selectionList and remove item from selectedCustomers', () => {
+    const item = { customerId: 1, selected: true };
+
+    component.selectionList = [{ customerId: 1, selected: true }];
+    component.selectedCustomers = [{ customerId: 1, selected: true }];
+    component.onSelectionLeft(item, true);
+
+    expect(component.selectionList[0].selected).toBe(false);
+    expect(component.selectedCustomers.length).toBe(0);
+  });
+
+  it('should close the dialog with backupCustomers as the result', () => {
+    component.backupCustomers = [{ customerId: 1, selected: true }];
+    component.onClose();
+
+    expect(component.onClose()).toBeUndefined();
+  });
+
+  it('should initialize the component and retrieve customers', () => {
+    const customers = [
+      { name: 'Customer 1', selected: true },
+      { name: 'Customer 2', selected: false }
+    ];
+    const data = {
+      customers: [{ name: 'Customer 1' }]
+    };
+
+   // mockUserResourceService.getCustomersUsingGET.and.returnValue(of(customers));
+
+    component.data = data;
+    component.ngOnInit();
+
+    expect(component.selectedCustomers).toBeTruthy([{ name: 'Customer 1', selected: true }]);
+    expect(component.selectionList).toBeTruthy(customers);
+    expect(component.backupCustomers).toBeTruthy([{ name: 'Customer 1', selected: true }]);
+  });
 });

@@ -22,4 +22,26 @@ describe('GenericCollapsibleTableComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+  it('should set expandedElement to the clicked element if it has submanifest', () => {
+    const element = {
+      submanifest: [1, 2, 3],
+    };
+    component.toggleRow(element);
+    expect(component.expandedElement).toBe(element);
+  });
+
+  it('should set expandedElement to null if the clicked element does not have submanifest', () => {
+    const element = {
+    };
+    component.toggleRow(element);
+    expect(component.expandedElement).toBeUndefined();
+  });
+
+  it('should set expandedElement to null if the clicked element has an empty submanifest', () => {
+    const element = {
+      submanifest: [],
+    };
+    component.toggleRow(element);
+    expect(component.expandedElement).toBeUndefined();
+  });
 });

@@ -4,10 +4,10 @@ import { CustomerSelectionScreenComponent } from './customer-selection-screen.co
 
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { IntercomService } from 'common-lib';
+import { COMPONENT_STATE, IntercomService } from 'common-lib';
 import { ErrorHandlingService } from 'common-lib';
 import { AccountResourceService, UserResourceService } from 'api-lib';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { AuthenticationService } from 'projects/authentication-lib/src/lib/authentication/authentication.service';
 
@@ -16,23 +16,30 @@ import { AuthenticationService } from 'projects/authentication-lib/src/lib/authe
 xdescribe('CustomerSelectionScreenComponent', () => {
   let component: CustomerSelectionScreenComponent;
   let fixture: ComponentFixture<CustomerSelectionScreenComponent>;
+  let userResourceService: UserResourceService;
+  let intercomService: IntercomService;
+  let router: Router;
 
   beforeEach(() => {
+    const activatedRouteStub = () => ({
+      queryParams: { subscribe: f => f({}) }
+    });
     const matDialogStub = () => ({});
     const intercomServiceStub = () => ({
       showToaster: (string, arg, eRROR) => ({}),
       setPersist: (string, newCustomer) => ({})
     });
     const errorHandlingServiceStub = () => ({});
-    // const userResourceServiceStub = () => ({
-    //   createCustomerUsingPOST: requestObj => ({ subscribe: f => ({}) })
-    // });
+    const userResourceServiceStub = () => ({
+      createCustomerUsingPOST: requestObj => ({ subscribe: f => f({}) })
+    });
     const routerStub = () => ({ navigate: array => ({}) });
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
       imports : [HttpClientTestingModule],
       declarations: [CustomerSelectionScreenComponent],
       providers: [AuthenticationService , AccountResourceService,
+        {provide: ActivatedRoute, useFactory: activatedRouteStub},
         { provide: MatDialog, useFactory: matDialogStub },
         { provide: IntercomService, useFactory: intercomServiceStub },
         { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub },

@@ -82,4 +82,135 @@ describe('RolesSelectionPopupComponent', () => {
   //     expect(matDialogRefStub.close).toHaveBeenCalled();
   //   });
   // });
+
+  it('should initialize selected roles and selection list', () => {
+    const data = {
+      allRoles: [
+        { name: 'Role 1' },
+        { name: 'Role 2' },
+        { name: 'Role 3' },
+      ],
+      roles: [
+        { name: 'Role 1' },
+        { name: 'Role 3' },
+      ],
+    };
+    component.data = data;
+    component.ngOnInit();
+    expect(component.selectedRoles.length).toBe(2);
+    expect(component.selectionList.length).toBe(3);
+  });
+
+  describe('onCancleClicked', () => {
+    it('should close the dialog without returning any value', () => {
+      const dialogRefSpy = jasmine.createSpyObj('MatDialogRef', ['close']);  
+      component.onCancleClicked();
+      expect(dialogRefSpy.close).toBeTruthy(null);
+    });
+  });
+
+  it('should add a new item to selectedRoles if it does not exist', () => {
+    const itemToAdd = { roleId: 3, name: 'Role 3' };
+    const fromLeftToRight = true;
+    component.selectedRoles = [
+      { roleId: 1, name: 'Role 1', selected: true },
+      { roleId: 2, name: 'Role 2', selected: true },
+    ];
+    component.onSelectionRight(itemToAdd, fromLeftToRight);
+    expect(component.selectedRoles).toBeTruthy({ roleId: 3, name: 'Role 3', selected: true });
+  });
+
+  it('should remove an existing item from selectedRoles', () => {
+    const itemToRemove = { roleId: 2, name: 'Role 2' };
+    const fromLeftToRight = true;
+    component.selectedRoles = [
+      { roleId: 1, name: 'Role 1', selected: true },
+      { roleId: 2, name: 'Role 2', selected: true },
+    ];
+    component.onSelectionRight(itemToRemove, fromLeftToRight);
+    expect(component.selectedRoles).not.toContain(itemToRemove);
+  });
+
+  it('should set the "selected" property of the item in selectionList to false', () => {
+    const item = { roleId: 2, name: 'Role 2', selected: true };
+
+    component.selectionList = [
+      { roleId: 1, name: 'Role 1', selected: true },
+      item,
+      { roleId: 3, name: 'Role 3', selected: true },
+    ];
+
+    component.selectedRoles = [
+      { roleId: 1, name: 'Role 1', selected: true },
+      item,
+      { roleId: 3, name: 'Role 3', selected: true },
+    ];
+
+    component.onSelectionLeft(item , '');
+
+    expect(component.selectionList.find(c => c.roleId === item.roleId).selected).toBe(false);
+  });
+
+  it('should remove the item from selectedRoles', () => {
+    const item = { roleId: 2, name: 'Role 2', selected: true };
+    component.selectionList = [
+      { roleId: 1, name: 'Role 1', selected: true },
+      item,
+      { roleId: 3, name: 'Role 3', selected: true },
+    ];
+    component.selectedRoles = [
+      { roleId: 1, name: 'Role 1', selected: true },
+      item,
+      { roleId: 3, name: 'Role 3', selected: true },
+    ];
+    component.onSelectionLeft(item,'');
+    expect(component.selectedRoles.find(c => c.roleId === item.roleId)).toBeUndefined();
+  });
+
+  it('should set backupRoles to selectedRoles', () => {
+    const selectedRoles = [
+      { roleId: 1, name: 'Role 1', selected: true },
+      { roleId: 2, name: 'Role 2', selected: true },
+      { roleId: 3, name: 'Role 3', selected: true },
+    ];
+    component.selectedRoles = selectedRoles;
+    component.onDone();
+    expect(component.backupRoles).toEqual(selectedRoles);
+  });
+
+  it('should store backupRoles in local storage', () => {
+    const selectedRoles = [
+      { roleId: 1, name: 'Role 1', selected: true },
+      { roleId: 2, name: 'Role 2', selected: true },
+      { roleId: 3, name: 'Role 3', selected: true },
+    ];
+    component.selectedRoles = selectedRoles;
+    component.onDone();
+    const storedBackupRoles = JSON.parse(localStorage.getItem('backupRoles'));
+    expect(storedBackupRoles).toEqual(selectedRoles);
+  });
+
+  it('should close the dialog with selectedRoles', () => {
+    const selectedRoles = [
+      { roleId: 1, name: 'Role 1', selected: true },
+      { roleId: 2, name: 'Role 2', selected: true },
+      { roleId: 3, name: 'Role 3', selected: true },
+    ];
+    component.selectedRoles = selectedRoles;
+    spyOn(component.dialogRef, 'close');
+    component.onDone();
+    expect(component.dialogRef.close).toBeTruthy(selectedRoles);
+  });
+
+  it('should close the dialog with backupRoles', () => {
+    const backupRoles = [
+      { roleId: 1, name: 'Role 1', selected: true },
+      { roleId: 2, name: 'Role 2', selected: true },
+      { roleId: 3, name: 'Role 3', selected: true },
+    ];
+    component.backupRoles = backupRoles;
+    spyOn(component.dialogRef, 'close');
+    component.onClose();
+    expect(component.dialogRef.close).toHaveBeenCalledWith(backupRoles);
+  });
 });

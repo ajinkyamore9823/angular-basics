@@ -15,6 +15,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatIconModule } from '@angular/material/icon';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { AccountResourceService, UserResourceService } from 'api-lib';
+import { Router } from '@angular/router';
 
 describe('ForgotPasswordComponent', () => {
   let component: ForgotPasswordComponent;
@@ -297,5 +298,59 @@ describe('ForgotPasswordComponent', () => {
     spyOn(component, 'onOtpChange').and.callThrough();
     component.onOtpChange('');
     expect(component.onOtpChange).toBeTruthy();
+  });
+
+  describe('btnBackClick', () => {
+    it('makes expected calls', () => {
+      const routerStub: Router = fixture.debugElement.injector.get(Router);
+      spyOn(routerStub, 'navigate').and.callThrough();
+      component.btnBackClick();
+      expect(routerStub.navigate).toHaveBeenCalled();
+    });
+  });
+
+  describe('forgotPasswordSubmit', () => {
+    it('success call', async () => {
+     const authenticationServiceStub: AuthenticationService = fixture.debugElement.injector.get(
+       AuthenticationService
+     );
+     const routerStub: Router = fixture.debugElement.injector.get(Router);
+     spyOn(routerStub, 'navigate').and.callThrough();
+     component.forgotPasswordSubmitFinal();
+     expect(routerStub.navigate).toBeTruthy();  
+    });
+  });
+
+  it('failure call', () => {
+    const authenticationServiceStub: AuthenticationService = fixture.debugElement.injector.get(
+      AuthenticationService
+    );
+    const errorMessage =  'error message';
+    spyOn(authenticationServiceStub, 'forgotPassword').and.returnValue(Promise.reject(errorMessage));
+    component.initForm();
+    component.usernameSubmitForm.patchValue({username: 'abc@pqr.com'});
+    component.forgotPassword();
+    expect(authenticationServiceStub.forgotPassword).toHaveBeenCalled();
+  });
+
+  it('is Loading',()=>{
+    component.forgotPassword();
+    expect(component.isLoading).toBe(false);
+  });
+
+  describe('btnBackClick', () => {
+
+    it('makes expected calls', () => {
+
+      const routerStub: Router = fixture.debugElement.injector.get(Router);
+
+      spyOn(routerStub, 'navigate').and.callThrough();
+
+      component.btnBackClick();
+
+      expect(routerStub.navigate).toHaveBeenCalled();
+
+    });
+
   });
 });

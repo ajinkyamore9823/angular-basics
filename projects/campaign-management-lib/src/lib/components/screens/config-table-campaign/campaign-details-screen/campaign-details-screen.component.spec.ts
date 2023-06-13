@@ -154,4 +154,34 @@ describe('CampaignDetailsScreenComponent', () => {
       expect(routerStub.navigateByUrl).toHaveBeenCalled();
     });
   });
+
+  it('onNewCampaignClicked', () => {
+    spyOn(component, 'onNewCampaignClicked').and.callThrough();
+    component.onNewCampaignClicked();
+    expect(component.onNewCampaignClicked).toBeTruthy();
+  });
+
+  it('afterTabSelected', () => {
+    spyOn(component, 'afterTabSelected').and.callThrough();
+    component.afterTabSelected('');
+    expect(component.afterTabSelected).toBeTruthy();
+  });
+
+  // it('campaignDeviceRowClicked', () => {
+  //   spyOn(component, 'campaignDeviceRowClicked').and.callThrough();
+  //   component.campaignDeviceRowClicked('');
+  //   expect(component.campaignDeviceRowClicked).toBeTruthy();
+  // });
+
+  it('afterPageSelected', () => {
+    spyOn(component, 'afterPageSelected').and.callThrough();
+    component.afterPageSelected('');
+    expect(component.afterPageSelected).toBeTruthy();
+  });
+
+  it('onPrevClick', () => {
+    spyOn(component, 'onPrevClick').and.callThrough();
+    component.onPrevClick();
+    expect(component.onPrevClick).toBeTruthy();
+  });
 });

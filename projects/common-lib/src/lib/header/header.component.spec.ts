@@ -8,6 +8,7 @@ import { MatMenuModule } from '@angular/material/menu';
 describe('HeaderComponent', () => {
   let component: HeaderComponent;
   let fixture: ComponentFixture<HeaderComponent>;
+  let localStorageService: Partial<LocalStorageService>;
 
   beforeEach(() => {
     const intercomServiceStub = () => ({ doLogout: {} });
@@ -29,23 +30,10 @@ describe('HeaderComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  // it('ngOnInit', () => {
-  //   spyOn(component, 'ngOnInit').and.callThrough();
-  //   typeof (component.loggedInUser = []);
-  //   component.ngOnInit();
-  //   expect(component.ngOnInit).toHaveBeenCalled();
-  // });
-
   it('logout', () => {
     spyOn(component, 'logout').and.callThrough();
     component.logout();
     expect(component.logout).toHaveBeenCalled();
   });
 
-  // it('getCustomerProfileLetters', () => {
-  //   spyOn(component, 'getCustomerProfileLetters').and.callThrough();
-  //   component.getCustomerProfileLetters('');
-  //   component.getProfileLetters('','');
-  //   expect(component.getCustomerProfileLetters).toHaveBeenCalled();
-  // });
 });

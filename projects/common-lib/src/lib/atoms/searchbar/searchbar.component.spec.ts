@@ -1,38 +1,59 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { SearchbarComponent } from './searchbar.component';
 
 describe('SearchbarComponent', () => {
   let component: SearchbarComponent;
   let fixture: ComponentFixture<SearchbarComponent>;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      imports: [FormsModule],
-      schemas: [NO_ERRORS_SCHEMA],
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       declarations: [SearchbarComponent]
-    });
+    }).compileComponents();
+  });
+
+  beforeEach(() => {
     fixture = TestBed.createComponent(SearchbarComponent);
     component = fixture.componentInstance;
   });
 
-  it('can load instance', () => {
-    expect(component).toBeTruthy();
+  it('should update the search model and emit the search event', () => {
+    const content = [
+      { name: 'John', age: 30 },
+      { name: 'Jane', age: 25 },
+      { name: 'Alice', age: 35 }
+    ];
+    const searchLabels = ['name'];
+    const searchModel = '';
+    const filterDataKeys = [];
+    component.content = content;
+    component.searchLabels = searchLabels;
+    component.searchModel = searchModel;
+    component.filterDataKeys = filterDataKeys;
+    spyOn(component.afterSearch, 'emit');
+    const searchText = 'John';
+    component.updateSearchModel(searchText);
+    expect(component.filterDataKeys).toEqual(searchLabels);
+    expect(component.filteredContents).toEqual([{ name: 'John', age: 30 }]);
+    expect(component.afterSearch.emit).toBeTruthy({ search: searchText, value: component.filteredContents });
   });
 
-  it('ngOnInit', () => {
-    spyOn(component, 'ngOnInit').and.callThrough();
-    component.searchLabels = [0] ;
+  it('should initialize the filterDataKeys based on searchLabels or content', () => {
+    const content = [
+      { name: 'John', age: 30 },
+      { name: 'Jane', age: 25 },
+      { name: 'Alice', age: 35 }
+    ];
+    const searchLabels = ['name'];
+    const searchModel = '';
+    const filterDataKeys = [];
+    component.content = content;
+    component.searchLabels = searchLabels;
+    component.searchModel = searchModel;
+    component.filterDataKeys = filterDataKeys;
     component.ngOnInit();
-    expect(component.ngOnInit).toHaveBeenCalled();
-  });
-
-  it('updateSearchModel', () => {
-    spyOn(component, 'updateSearchModel').and.callThrough();
-    component.searchLabels = [0] ;
-    component.filteredContents = [];
-    component.updateSearchModel('');
-    expect(component.updateSearchModel).toHaveBeenCalled();
+    expect(component.filterDataKeys).toEqual(searchLabels);
+    component.searchLabels = [];
+    component.ngOnInit();
+    expect(component.filterDataKeys).toEqual(Object.keys(content[0]));
   });
 });

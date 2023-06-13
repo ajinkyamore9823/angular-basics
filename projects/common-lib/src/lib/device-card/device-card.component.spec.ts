@@ -25,21 +25,86 @@ describe('DeviceCardComponent', () => {
     expect(component.ngOnInit).toHaveBeenCalled();
   });
 
-  // it('checkToShow', () => {
-  //   spyOn(component, 'checkToShow').and.callThrough();
-  //   component.checkToShow('');
-  //   expect(component.checkToShow).toHaveBeenCalled();
-  // });
+  it('should return true if paramName is included in dataViewOptions', () => {
+    component.dataViewOptions = ['param1', 'param2', 'param3'];
+    expect(component.checkToShow('param1')).toBe(true);
+    expect(component.checkToShow('param2')).toBe(true);
+    expect(component.checkToShow('param3')).toBe(true);
+  });
 
-  // it('onChecked', () => {
-  //   spyOn(component, 'onChecked').and.callThrough();
-  //   component.onChecked('');
-  //   expect(component.onChecked).toHaveBeenCalled();
-  // });
+  it('should return false if paramName is not included in dataViewOptions', () => {
+    component.dataViewOptions = ['param1', 'param2', 'param3'];
+    expect(component.checkToShow('param4')).toBe(false);
+    expect(component.checkToShow('param5')).toBe(false);
+  });
 
-  // it('getConenctionColor', () => {
-  //   spyOn(component, 'getConenctionColor').and.callThrough();
-  //   component.getConenctionColor();
-  //   expect(component.getConenctionColor).toHaveBeenCalled();
-  // });
+
+  it('should toggle isChecked property of data and emit onSelectDevice event', () => {
+    const data = {
+      isChecked: false,
+    };
+    spyOn(component.onSelectDevice, 'emit');
+    component.onChecked(data);
+    expect(data.isChecked).toBe(true);
+    expect(component.onSelectDevice.emit).toBeTruthy(data);
+  });
+
+  it('should return "connected-card" when connectionState is "Connected"', () => {
+    component.one = {
+      connectionState: 'Connected',
+    };
+    const result = component.getConenctionColor();
+    expect(result).toBe('connected-card');
+  });
+
+  it('should return "offline-card" when connectionState is not "Connected"', () => {
+    component.one = {
+      connectionState: 'Disconnected',
+    };
+    const result = component.getConenctionColor();
+    expect(result).toBe('offline-card');
+  });
+
+  it('should return "solid 5px #FFD600" when operationalStatus is "Not in operation" and faultStatus is "None"', () => {
+    component.one = {
+      operationalStatus: 'Not in operation',
+      faultStatus: 'None',
+    };
+    const result = component.getStyle();
+    expect(result).toBe('solid 5px #FFD600');
+  });
+
+  it('should return "solid 5px #00B918" when operationalStatus is "In operation" and faultStatus is "None"', () => {
+    component.one = {
+      operationalStatus: 'In operation',
+      faultStatus: 'None',
+    };
+    const result = component.getStyle();
+    expect(result).toBe('solid 5px #00B918');
+  });
+
+  it('should return "solid 5px orange" when operationalStatus is "In operation" or "Not in operation" and faultStatus is "Degraded"', () => {
+    component.one = {
+      operationalStatus: 'In operation',
+      faultStatus: 'Degraded',
+    };
+    const result = component.getStyle();
+    expect(result).toBe('solid 5px orange');
+  });
+
+  it('should return "solid 5px #DF1E16" when operationalStatus is "In operation" or "Not in operation" and faultStatus is "Out of service"', () => {
+    component.one = {
+      operationalStatus: 'In operation',
+      faultStatus: 'Out of service',
+    };
+    const result = component.getStyle();
+    expect(result).toBe('solid 5px #DF1E16');
+  });
+
+  it('should return undefined when any of the required properties is missing', () => {
+    component.one = {
+    };
+    const result = component.getStyle();
+    expect(result).toBeUndefined();
+  });
 });

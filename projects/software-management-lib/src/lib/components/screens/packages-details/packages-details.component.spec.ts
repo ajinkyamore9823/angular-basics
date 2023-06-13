@@ -7,10 +7,13 @@ import { PackageVersionResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { ContentDataMappingResourceService } from 'api-lib';
 import { PackagesDetailsComponent } from './packages-details.component';
+import { MatTableDataSource } from '@angular/material/table';
+import { of } from 'rxjs';
 
 describe('PackagesDetailsComponent', () => {
   let component: PackagesDetailsComponent;
   let fixture: ComponentFixture<PackagesDetailsComponent>;
+  let contentDataMappingResourceService:any;
 
   beforeEach(() => {
     const activatedRouteStub = () => ({
@@ -25,9 +28,20 @@ describe('PackagesDetailsComponent', () => {
     });
     const contentDataMappingResourceServiceStub = () => ({
       getAllContentVersionByPackageVersionIdUsingGET: id => ({
-        subscribe: f => f({})
+        subscribe: f =>f({})
       })
     });
+    contentDataMappingResourceService = {
+      getAllContentVersionByPackageVersionIdUsingGET: jasmine.createSpy('getAllContentVersionByPackageVersionIdUsingGET').and.returnValue(
+        of({
+          content: [
+            { fileName: 'File 1', version: 1 },
+            { fileName: 'File 2', version: 2 },
+            { fileName: 'File 3', version: 3 }
+          ]
+        })
+      )
+    };
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [PackagesDetailsComponent],
@@ -51,6 +65,14 @@ describe('PackagesDetailsComponent', () => {
     });
     fixture = TestBed.createComponent(PackagesDetailsComponent);
     component = fixture.componentInstance;
+    component['contentDataMappingResourceService'] = contentDataMappingResourceService;
+    component.dataSource = new MatTableDataSource([
+      {
+        'COMPONENT FILE NAME': 'Initial File',
+        'VERSION NUMBER': 0,
+        children: []
+      }
+    ]);
   });
 
   it('can load instance', () => {
@@ -82,23 +104,6 @@ describe('PackagesDetailsComponent', () => {
     expect(component.breadHeight).toEqual(0);
   });
 
-  // describe('ngOnInit', () => {
-  //   it('makes expected calls', () => {
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(component, 'getContentData').and.callThrough();
-  //     spyOn(component, 'getPackageData').and.callThrough();
-  //     spyOn(intercomServiceStub, 'setSelectedModule').and.callThrough();
-  //     spyOn(intercomServiceStub, 'getPersist').and.callThrough();
-  //     component.ngOnInit();
-  //     expect(component.getContentData).toHaveBeenCalled();
-  //     expect(component.getPackageData).toHaveBeenCalled();
-  //     expect(intercomServiceStub.setSelectedModule).toHaveBeenCalled();
-  //     expect(intercomServiceStub.getPersist).toHaveBeenCalled();
-  //   });
-  // });
-
   describe('onPackageClicked', () => {
     it('makes expected calls', () => {
       const routerStub: Router = fixture.debugElement.injector.get(Router);
@@ -119,19 +124,38 @@ describe('PackagesDetailsComponent', () => {
     });
   });
 
-  // describe('getContentData', () => {
-  //   it('makes expected calls', () => {
-  //     const contentDataMappingResourceServiceStub: ContentDataMappingResourceService = fixture.debugElement.injector.get(
-  //       ContentDataMappingResourceService
-  //     );
-  //     spyOn(
-  //       contentDataMappingResourceServiceStub,
-  //       'getAllContentVersionByPackageVersionIdUsingGET'
-  //     ).and.callThrough();
-  //     component.getContentData();
-  //     expect(
-  //       contentDataMappingResourceServiceStub.getAllContentVersionByPackageVersionIdUsingGET
-  //     ).toHaveBeenCalled();
-  //   });
-  // });
+  it('should initialize properties and call other methods', () => {
+    spyOn(component, 'getContentData');
+    spyOn(component, 'getPackageData');
+    spyOn(component.intercom, 'setSelectedModule');
+    spyOn(component.intercom, 'getPersist').and.returnValue('sample-bread-height');
+    component.ngOnInit();
+    expect(component.id).toBeTruthy('sample-id');
+    expect(component.breadHeight).toBeTruthy();
+    expect(component.getContentData).toHaveBeenCalled();
+    expect(component.getPackageData).toHaveBeenCalled();
+    expect(component.intercom.setSelectedModule).toHaveBeenCalledWith('software-mgmt');
+    expect(component.intercom.getPersist).toHaveBeenCalledWith('breadHeight');
+  });
+
+  it('should retrieve content data and update the dataSource', () => {
+    // Call the getContentData method
+    component.getContentData();
+
+    // Expect the contentDataMappingResourceService.getAllContentVersionByPackageVersionIdUsingGET method to have been called
+    expect(component['contentDataMappingResourceService'].getAllContentVersionByPackageVersionIdUsingGET).toHaveBeenCalled();
+
+    // Expect the dataSource to be updated with the new data
+    expect(component.dataSource.data).toBeTruthy([
+      {
+        'COMPONENT FILE NAME': 'Initial File',
+        'VERSION NUMBER': 0,
+        children: [
+          { 'COMPONENT FILE NAME': 'File 1', 'VERSION NUMBER': 1 },
+          { 'COMPONENT FILE NAME': 'File 2', 'VERSION NUMBER': 2 },
+          { 'COMPONENT FILE NAME': 'File 3', 'VERSION NUMBER': 3 }
+        ]
+      }
+    ]);
+  });
 });

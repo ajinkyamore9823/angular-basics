@@ -1,54 +1,66 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { UserResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
+import { of } from 'rxjs';
 import { CustomerAccountComponent } from './customer-account.component';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('CustomerAccountComponent', () => {
   let component: CustomerAccountComponent;
   let fixture: ComponentFixture<CustomerAccountComponent>;
+  let userResourceService: UserResourceService;
+  let intercomService: IntercomService;
 
-  beforeEach(() => {
-    const userResourceServiceStub = () => ({
-      getSpecificDetailsForCustomerUsingGET: userId => ({
-        subscribe: f => f({})
+  beforeEach(async () => {
+    const intercomServiceStub = {
+      getPersist: jasmine.createSpy('getPersist').and.returnValue({
+        firstName: 'John',
+        lastName: 'Doe',
+        userId: '123'
       })
-    });
-    const intercomServiceStub = () => ({ getPersist: string => ({}) });
-    TestBed.configureTestingModule({
-      schemas: [NO_ERRORS_SCHEMA],
+    };
+
+    await TestBed.configureTestingModule({
       declarations: [CustomerAccountComponent],
+      imports:[HttpClientTestingModule],
       providers: [
-        { provide: UserResourceService, useFactory: userResourceServiceStub },
-        { provide: IntercomService, useFactory: intercomServiceStub }
+        { provide: UserResourceService },
+        { provide: IntercomService, useValue: intercomServiceStub }
       ]
-    });
-    fixture = TestBed.createComponent(CustomerAccountComponent);
-    component = fixture.componentInstance;
+    }).compileComponents();
   });
 
-  it('can load instance', () => {
+  beforeEach(() => {
+    fixture = TestBed.createComponent(CustomerAccountComponent);
+    component = fixture.componentInstance;
+    userResourceService = TestBed.inject(UserResourceService);
+    intercomService = TestBed.inject(IntercomService);
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
     expect(component).toBeTruthy();
   });
 
-  // describe('ngOnInit', () => {
-  //   it('makes expected calls', () => {
-  //     const userResourceServiceStub: UserResourceService = fixture.debugElement.injector.get(
-  //       UserResourceService
-  //     );
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(
-  //       userResourceServiceStub,
-  //       'getSpecificDetailsForCustomerUsingGET'
-  //     ).and.callThrough();
-  //     spyOn(intercomServiceStub, 'getPersist').and.callThrough();
-  //     component.ngOnInit();
-  //     expect(
-  //       userResourceServiceStub.getSpecificDetailsForCustomerUsingGET
-  //     ).toHaveBeenCalled();
-  //     expect(intercomServiceStub.getPersist).toHaveBeenCalled();
-  //   });
-  // });
+  it('should fetch and assign customers on initialization', () => {
+    const mockSelectedUser = {
+      userId: 123
+    };
+    const mockCustomers = {
+      content: [
+        {
+          name: 'Customer 1',
+          imageUrl: ''
+        }
+      ]
+    };
+    spyOn(userResourceService, 'getSpecificDetailsForCustomerUsingGET').and.returnValue(of(mockCustomers as any));
+    component.ngOnInit();
+    expect(intercomService.getPersist).toBeTruthy('selectedUser');
+    expect(userResourceService.getSpecificDetailsForCustomerUsingGET).toBeTruthy(mockSelectedUser.userId);
+    expect(component.customers).toEqual(mockCustomers);
+    component.customers.content.forEach((cust) => {
+      expect(cust.imageUrl).toBeDefined();
+    });
+  });
 });

@@ -13,7 +13,7 @@ export class LoginComponent implements OnInit {
   loginForm: FormGroup;
   isLoading = false;
   hide = true;
-  message: string = null;
+  message: string = '';
   msgType: string = null;
   theme: any;
 

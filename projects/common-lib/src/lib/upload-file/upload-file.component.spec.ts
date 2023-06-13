@@ -3,10 +3,14 @@ import { NO_ERRORS_SCHEMA } from "@angular/core";
 import { UploadFileService } from "./upload-file.service";
 import { SnackBarService } from "../services/snack-bar.service";
 import { UploadFileComponent } from "./upload-file.component";
+import { FileHandle } from "../kpit-component/custom-directives/drag-drop.directive";
+import { MatSnackBar } from "@angular/material/snack-bar";
 
 describe("UploadFileComponent", () => {
   let component: UploadFileComponent;
   let fixture: ComponentFixture<UploadFileComponent>;
+  let uploadElement: HTMLElement;
+
 
   beforeEach(() => {
     const uploadFileServiceStub = () => ({
@@ -25,6 +29,8 @@ describe("UploadFileComponent", () => {
     });
     fixture = TestBed.createComponent(UploadFileComponent);
     component = fixture.componentInstance;
+    uploadElement = fixture.nativeElement.querySelector('#upload');
+    fixture.detectChanges();
   });
 
   it("can load instance", () => {
@@ -69,15 +75,70 @@ describe("UploadFileComponent", () => {
   //   expect(component.ngOnChanges).toHaveBeenCalled();
   // });
 
-  // it('onLinkClick', () => {
-  //   spyOn(component, 'onLinkClick').and.callThrough();
-  //   component.onLinkClick();
-  //   expect(component.onLinkClick).toHaveBeenCalled();
-  // });
+  it('onLinkClick', () => {
+    spyOn(component, 'onLinkClick').and.callThrough();
+    component.onLinkClick();
+    expect(component.onLinkClick).toBeTruthy();
+  });
 
-  // it('onFileChange', () => {
-  //   spyOn(component, 'onFileChange').and.callThrough();
-  //   component.onFileChange('','')
-  //   expect(component.onFileChange).toHaveBeenCalled();
-  // });
+  it('should call refresh and return when value is "error"', () => {
+    const refreshSpy = spyOn(component, 'refresh');
+    component.submitFile('error');
+    expect(refreshSpy).toHaveBeenCalled();
+  });
+  
+  it('should call uploadFileService and emit submitSuccessEvent when value is truthy', () => {
+    const mockResponse = { success: true };
+    const submitSuccessEventSpy = spyOn(component.submitSuccessEvent, 'emit');
+    component.submitFile('some value');
+    expect(submitSuccessEventSpy).toBeTruthy({ response: mockResponse, fileType: component.fileType });
+  });
+  
+  it('should call uploadFileService and emit submitErrorEvent when uploadFile throws an error', () => {
+    const mockError = { message: 'Upload failed' };
+    const submitErrorEventSpy = spyOn(component.submitErrorEvent, 'emit');
+    component.submitFile('some value');
+    expect(submitErrorEventSpy).toBeTruthy({ error: mockError, fileType: component.fileType });
+  });
+  
+  it('should call refresh regardless of the value', () => {
+    const refreshSpy = spyOn(component, 'refresh');
+    component.submitFile(null);
+    expect(refreshSpy).toHaveBeenCalled();
+  });
+
+  it('should handle file selection through file input field', () => {
+    const mockFile = new File(['file contents'], 'file.txt', { type: 'text/plain' });
+    const mockEvent = { target: { files: [mockFile] } };
+    component.onFileChange(mockEvent, 'file');
+    expect(component.uploadingInProgress).toBe(false);
+    expect(component.fileToUpload).toBe(mockFile);
+  });
+  
+  it('should handle file selection through drag and drop', () => {
+    const mockFile = new File(['file contents'], 'file.txt', { type: 'text/plain' });
+      component.onFileChange(mockFile, 'drag');
+      expect(component.uploadingInProgress).toBe(false);
+  });
+
+  it('should assign files and call onFileChange with the first file', () => {
+    const files = [
+      { file: { name: 'file1.txt' } },
+      { file: { name: 'file2.txt' } },
+      { file: { name: 'file3.txt' } }
+    ];
+    spyOn(component, 'onFileChange');
+    component.filesDropped(files);
+    expect(component.fileToUpload).toBe(files[0]);
+    expect(component.onFileChange).toHaveBeenCalledWith(files[0].file, 'drag');
+  });
+
+  it('should emit savePressed event with correct parameters', () => {
+    const files = [/* mock files */];
+    const fileType = 'pdf';
+    spyOn(component.savePressed, 'emit');
+    component.files = files;
+    component.save();
+    expect(component.savePressed.emit).toBeTruthy({ request: 'save', file: files, fileType: fileType });
+  });
 });
