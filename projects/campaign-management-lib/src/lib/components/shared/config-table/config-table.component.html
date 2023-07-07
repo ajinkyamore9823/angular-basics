@@ -50,6 +50,7 @@
             <h1>Configuration Tables Package Component Details:</h1>
         </div>
     </ng-container>
+    
     <!-- Expandable Table -->
     <ng-container matColumnDef="expandedDetail">
 
@@ -63,9 +64,15 @@
                         <ng-container matColumnDef="{{innerColumn}}" *ngFor="let innerColumn of innerDisplayedColumns">
                             <mat-header-cell style="flex: 1;font-family: 'Helvetica Neue Medium'; font-size: 12px;" *matHeaderCellDef mat-sort-header> {{innerColumn}}
                             </mat-header-cell>
-                            <mat-cell style="flex: 1;font-family: 'Helvetica Neue';font-size: 16px;" *matCellDef="let element"> {{element[innerColumn]}}
+                            <mat-cell style="flex: 1;font-family: 'Helvetica Neue';font-size: 16px;" *matCellDef="let element"> 
+                                <span *ngIf="innerColumn != 'DOWNLOAD'" >{{element[innerColumn]}}</span>
+                                <div *ngIf="innerColumn == 'DOWNLOAD' && element['FILE NAME']">
+                                    <mat-icon style="cursor: pointer;" (click)="downloadPackage(element)">download</mat-icon>
+                                  </div>
                             </mat-cell>
-                        </ng-container>
+                           
+                              
+                        </ng-container> 
                         <mat-header-row
                             style="background-color: rgba(156,211,250,0.3); border: 1px solid #535558; border-radius: 12px;"
                             *matHeaderRowDef="innerDisplayedColumns"></mat-header-row>

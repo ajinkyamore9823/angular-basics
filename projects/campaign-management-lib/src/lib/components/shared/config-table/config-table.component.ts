@@ -25,6 +25,7 @@ import { MultipleSelectionPopupComponent } from '../multiple-selection-popup/mul
 })
 export class ConfigTableComponent implements OnInit, OnChanges,AfterViewInit {
   @ViewChildren('innerTables') innerTables: any;
+  @Input() downloadPackage: any;
   @Input() dataSource: any;
   @Input() forSoftware = true;
   @Input() forDetails = true;
@@ -56,6 +57,8 @@ allPackageSelectedCheck : boolean=false;
         this.expandedElement = index;
       }
     }
+    console.log("expanssssas",this.expandedElement);
+    console.log("expanssssas",element);
     // element.children && (element.children as any).length ? (this.expandedElement = this.expandedElement === element ? null : element) : null;
   }
 
@@ -68,7 +71,7 @@ allPackageSelectedCheck : boolean=false;
   }
 
   ngOnInit(): void {
-   // console.log("datasource",this.dataSource)
+    console.log("datasource&&&&&&&&&&",this.dataSource);
       this.process(this.dataSource);
     if (typeof this.openedElement === 'number') {
       this.expandedElement =  0; // this.openedElement; // parseInt(this.openedElement, 0);
@@ -86,8 +89,7 @@ allPackageSelectedCheck : boolean=false;
       this.expandedElement =  0; // this.openedElement; // parseInt(this.openedElement, 0);
     }
   }
-
- 
+  
 
   process(data) {
     if (!data || !data.length) { return; }
@@ -113,7 +115,10 @@ allPackageSelectedCheck : boolean=false;
     } else {
       this.displayedColumns = labels;
     }
+    console.log("checkkkkkkkkk",this.displayedColumns);
+    console.log("checkkkkkkkkk1",this.innerDisplayedColumns);
     return data;
+   
   }
 
   mouseEnter(row) {
