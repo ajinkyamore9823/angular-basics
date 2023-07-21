@@ -53,6 +53,7 @@
       "api-lib/*": [
         "dist/api-lib/*"
       ],
+      
       "access-control-lib": [
         "dist/access-control-lib"
       ],
@@ -78,6 +79,11 @@
       "software-management-lib": [
         "dist/software-management-lib/software-management-lib",
         "dist/software-management-lib"
+      ],
+      
+      "software-packagenew-lib": [
+        "dist/software-packagenew-lib/software-packagenew-lib/*",
+        "dist/software-packagenew-lib"
       ],
       "user-management-lib": [
          "dist/user-management-lib"
