@@ -1,5 +1,6 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, Renderer2, SimpleChanges, ViewChildren } from '@angular/core';
+import { MatTableDataSource } from '@angular/material/table';
 import { DeviceControllerService } from 'api-lib';
 
 
@@ -38,31 +39,16 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
 
   fontStyleBold = 'font-weight: normal';
 
-  public displayedColumns = ['Software components file name', 'Version No.', 'Collection Name', 'Device Type', '#'];
+  public displayedColumns = ['Software components file name', 'Version No.', 'Ddversion', 'Device Type', '#'];
   public innerDisplayedColumns = ['Component File Name', 'Version No.', 'Activation Time'];
   public expandedElement: any;
   selectionCustomer;
   
   
 
-  toggleRow(element: any, index: number) {
-    if (this.forSoftware) {
-      element.submanifest && (element.submanifest as any).length ? (this.expandedElement = this.expandedElement === element ? null : element) : null;
-    }
+  toggleRow(element: any, index) {
     this.rowClicked.emit({element, index});
-    if (element && element.children.length > 0) {
-      if (this.expandedElement === index) {
-        this.expandedElement = null;
-      } else {
-        this.expandedElement = index;
-      }
-    }
-    else if(element && element.children.length == 0){
-      if (this.expandedElement === index) {
-        this.expandedElement = null;
-      } else {
-        this.expandedElement = 0;
-      }}
+    this.expandedElement = this.expandedElement === element ? null : element;
   }
 
   constructor(
@@ -70,64 +56,93 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
     private renderer:Renderer2
   ) { }
 
+  
   ngOnInit(): void {
-    console.log(this.isdownload)
+    this.debugOutput(); 
+    console.log("datasource>>>>>>>>>>.", this.dataSource);
     if (this.forSoftware) {
       this.dataSource = this.processSW(this.dataSource);
     } else {
       this.process(this.dataSource);
     }
+    
     if (typeof this.openedElement === 'number') {
-      this.expandedElement =  0; // this.openedElement; // parseInt(this.openedElement, 0);
+      this.expandedElement = this.openedElement;
       this.fontStyleBold = 'font-weight: bold';
     }
+    
     console.log('Opened Element: ', typeof this.openedElement);
+    console.log('Data source:', this.dataSource);
   }
-
+  
+  
   ngOnChanges(changes: SimpleChanges) {
+    this.debugOutput(); 
     if (this.forSoftware) {
       this.dataSource = this.processSW(this.dataSource);
     } else {
       this.process(this.dataSource);
     }
     if (typeof this.openedElement === 'number') {
-      this.expandedElement =  0; // this.openedElement; // parseInt(this.openedElement, 0);
+      this.expandedElement = this.openedElement;
+    }
+    if (changes.dataSource && changes.dataSource.currentValue) {
+      this.dataSource = changes.dataSource.currentValue;
     }
   }
-
-  processSW(data) {
-    const z = [];
-    if (!data || !data.length) {
-      return;
-    }
-    data.forEach(element => {
-      const labels = Object.keys(element.OpSoftwareManifestCollection);
-      labels.forEach(label => {
+   private debugOutput() {
+    console.log("Data Source:", this.dataSource);
+    console.log("Displayed Columns:", this.displayedColumns);
+    console.log("Expanded Element:", this.expandedElement);
+  }
+  processSW(data: any[]): any[] {
+    const processedData = [];
+    
+    if (Array.isArray(data)) {
+      data.forEach(element => {
         const subs = [];
-        const submanifests: Array<object> = element.OpSoftwareManifestCollection[label].submanifest.OpSoftwareSubmanifest;
-        submanifests.forEach(sub => {
-          const d = {};
-          d['Activation Time'] = '';
-          d['Version No.'] = sub['version-number'];
-          d['Component File Name'] = sub['component-file-name'];
+  
+        // Handle multiple submanifests
+        if (Array.isArray(element.ModuleDownloadDescriptor)) {
+          element.ModuleDownloadDescriptor.forEach(sub => {
+            const d = {
+              'VERSION NUMBER': sub.UpdateVersion,
+              'COMPONENT FILE NAME': sub['File-name']
+            };
+  
+            subs.push(d);
+          });
+        } else if (typeof element.ModuleDownloadDescriptor === 'object') {
+          // Handle single submanifest
+          const sub = element.ModuleDownloadDescriptor;
+          const d = {
+            'VERSION NUMBER': sub.UpdateVersion,
+            'COMPONENT FILE NAME': sub['File-name']
+          };
+  
           subs.push(d);
-        });
+        }
+  
         const c = {
-          'Collection Name': label,
-          'Device Type': element.OpSoftwareManifestCollection.OpSoftwareManifest['device-type'],
-          'Version No.': element.OpSoftwareManifestCollection.OpSoftwareManifest['version-num'],
-          'Software components file name': element.OpSoftwareManifestCollection.OpSoftwareManifest['component-file-name'],
+          'DDVERSION': 'VehicleDownloadDescriptor',
+          'DEVICE TYPE': element.ModuleDownloadDescriptor['device-type'],
+          'VERSION NUMBER': element.ModuleDownloadDescriptor.UpdateVersion,
+          'FILE NAME': element.ModuleDownloadDescriptor['File-name'],
           submanifest: subs
         };
-        z.push(c);
+  
+        processedData.push(c);
       });
-      console.log('Z: ', z);
-    });
-    return z;
+    }
+  
+    return processedData;
   }
-
-  process(data) {
-    if (!data || !data.length) { return; }
+  
+  process(data: any[]): any[] {
+    if (!data || !data.length) {
+      return [];
+    }
+  
     const labels = Object.keys(data[0]);
     if (labels.indexOf('children') > -1) {
       labels.splice(labels.indexOf('children'), 1);
@@ -145,14 +160,16 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
     } else {
       this.displayedColumns = labels;
     }
+  
     return data;
   }
-
-  snakeToHypen = str => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
+  
+  snakeToHypen = (str: string): string => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
     group
       .toUpperCase()
       .replace(' ', '-')
-  )
+  );
+  
   // downloadFile(event:any){
   //   console.log(event);
   //   if(event?.fileId){
