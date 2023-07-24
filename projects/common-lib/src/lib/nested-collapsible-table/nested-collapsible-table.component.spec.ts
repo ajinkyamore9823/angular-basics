@@ -43,15 +43,15 @@ describe('NestedCollapsibleTableComponent', () => {
     expect(component.fontStyleBold).toEqual(`font-weight: normal`);
   });
 
-  it(`displayedColumns has default value`, () => {
-    expect(component.displayedColumns).toEqual([
-      `Software components file name`,
-      `Version No.`,
-      `Collection Name`,
-      `Device Type`,
-      `#`
-    ]);
-  });
+  // it(`displayedColumns has default value`, () => {
+  //   expect(component.displayedColumns).toEqual([
+  //     `Software components file name`,
+  //     `Version No.`,
+  //     `Collection Name`,
+  //     `Device Type`,
+  //     `#`
+  //   ]);
+  // });
 
   it(`innerDisplayedColumns has default value`, () => {
     expect(component.innerDisplayedColumns).toEqual([

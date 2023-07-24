@@ -130,17 +130,19 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
         x.children = this.campaignDevices.map((device: any) => {
           console.log("x",x);
           console.log("device",device);
-          const fileUrl = device.fileUrl ? device.fileUrl : '';
+          const fileUrl = device.fileUrl;
+          const securityData = device.securityData;
          // const fileName = fileUrl.split('/').pop();
-          console.log("hee",fileUrl.split('/').pop());
-          const fileNameWithExtension = fileUrl ? fileUrl.split('/').pop().split('?')[0] : '';
-          const fileName = fileNameWithExtension ? fileNameWithExtension.split('.').slice(0, -1).join('.') : '';
+         // console.log("hee",fileUrl.split('/').pop());
+          const fileNameWithExtension = fileUrl ? fileUrl.split('/').pop().split('?')[0] : null;
+          const fileName = fileNameWithExtension ? fileNameWithExtension.split('.').slice(0, -1).join('.') : null;
+
           return {
             'DEVICE ID': device.srNo,
             'UPDATE STATUS': device.updateStatus,
             'TIMESTAMP': new Date(device.statusOn).toLocaleTimeString('en-US', { year: "numeric", month: "short", day: "numeric" }),
-            'FILE NAME': fileUrl, // Assign the complete file URL to 'FILE NAME'
-            'DOWNLOAD': device.fileUrl ? device.securityData : ''
+            'FILE NAME': fileName,
+            'DOWNLOAD' : fileUrl + '?' + securityData
           };
         });
       });
@@ -150,28 +152,17 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
       console.log("campaign devices", this.campaignDevices);
     });
   }
-  
-  
   downloadPackage(element: any) {
-    console.log('Download clicked!');
-    console.log('element:', element);
-    
-    const fileUrl = element['FILE NAME'];
-    const securityData = element['DOWNLOAD'];
-  
-    console.log('fileUrl:', fileUrl);
-    console.log('securityData:', securityData);
-  
-    const downloadUrl = fileUrl + '?' + securityData;
-    console.log('downloadUrl:', downloadUrl);
+   
+    const downloadUrl = element['DOWNLOAD'];
     const link = document.createElement('a');
     link.href = downloadUrl;
-    link.download = fileUrl.split('/').pop();
+   
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
   }
-  
+
   
   afterPageSelected(page: any) {
     this.CURR_PAGE = page;
