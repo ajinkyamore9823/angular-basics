@@ -21,7 +21,7 @@ export class PackagesScreenComponent implements OnInit {
     public packageService: PackageVersionResourceService, private renderer: Renderer2,
     public deviceControllerService: DeviceControllerService, public fileUploadRequestService: FileUploadRequestResourceService
   ) { }
-  displayedColumns: string[] = ['Name', 'Description', 'Target Device', 'Effective Date', 'Upload Information', ' '];
+  displayedColumns: string[] = ['Name', 'Description', 'Device Type', 'Effective Date', 'Upload Information', ' ', 'Actions'];
   moment: any = moment_;
   dataSource = [];
   dataSource1 = [];
@@ -93,7 +93,7 @@ export class PackagesScreenComponent implements OnInit {
         return {
           Name: x.title,
           Description: x.description || x.targetType,
-          'Target Device': x.target,
+          'Device Type': x.targetType,
           'Effective Date': x.activationTime,
           'Upload Information': x.uploadInformation || x.version,
           Id: x.packageVersionId,
@@ -209,4 +209,9 @@ export class PackagesScreenComponent implements OnInit {
       this.intercom.showToaster('Data Not Found', 'Currently there is no data in package to download! Please try again later.', TOASTER_TYPES.ERROR);
     });
   }
+
+  onApproveClicked(){
+    
+  } 
+
 }
