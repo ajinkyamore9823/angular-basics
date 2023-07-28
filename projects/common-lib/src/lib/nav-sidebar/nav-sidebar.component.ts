@@ -123,6 +123,10 @@ export class NavSidebarComponent implements OnInit {
         name: 'Software Campaign Management',
         link: '/screens/campaign-management/software-list'
       },
+      {
+        name: 'Software Package Management',
+        link: '/screens/software-packagenew/packages'
+      },
       ]
     },
     {

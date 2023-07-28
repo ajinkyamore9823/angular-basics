@@ -54,6 +54,33 @@
           </div>
         </div>
 
+        <div style="padding: 20px 0;">
+          <div class="form-group form-flat">
+          <img src="assets/img/device-management-logo.svg" alt="device-management-logo"
+              style="margin-top: -2em; height: 33px; width: 22px;">
+          <div class="p-2"></div>
+          <div class="w-100">
+              <label for="email">Protocol:</label>
+              <app-dropdown id="protolId" style="display: block;line-height: 1.5;background-color: transparent;" [options]="protolOption" [key]="'key'"
+  (afterSelected)="afterSelectingProtocol($event)" [value]="selectedProtocolOption">
+</app-dropdown>
+          </div>
+          </div>
+      </div>
+      <div style="padding: 20px 0;">
+          <div class="form-group form-flat">
+          <img src="assets/img/device-management-logo.svg" alt="device-management-logo"
+              style="margin-top: -2em; height: 33px; width: 22px;">
+          <div class="p-2"></div>
+          <div class="w-100">
+              <label for="email">OTA Type:</label>
+              <app-dropdown id="otaId" style="display: block;line-height: 1.5;background-color: transparent;" [options]="otaOption" [key]="'key'"
+  (afterSelected)="afterSelectingOTA($event)" [value]="selectedOTAOption">
+</app-dropdown>
+          </div>
+          </div>
+      </div>
+
       </form>
     </creation-content-area>
   </div>
