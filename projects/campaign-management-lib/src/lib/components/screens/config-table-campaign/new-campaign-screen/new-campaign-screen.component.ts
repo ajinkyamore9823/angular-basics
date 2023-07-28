@@ -560,7 +560,7 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
   }
 
   getAllPackages() {
-    this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({ filter_criteria: '{"content_type":"CONFIG"}' } as any, 0, 2000).subscribe((x: any) => {
+    this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({ filter_criteria: '{"content_type":"CONFIG"}' } as any,'APPROVED', 0, 2000).subscribe((x: any) => {
       console.log('package data', x);
       x.content.sort((a, b) => b.updatedOn.localeCompare(a.updatedOn));
       this.packageDetails = x.content;
