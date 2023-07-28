@@ -14,24 +14,35 @@
 
     <div class="row"
       style=" border-radius: 8px;height: 64px;margin-left: 0.5px; width: 100%; background-color: rgba(41,61,74,0.46); box-shadow: 0 1px 4px 0 rgba(0,0,0,0.2);margin-top: 15px;">
-      <div class="col-md-4" style="border-right: 1px solid #4E5458;height: 64px;">
+      <div class="col" style="border-right: 1px solid #4E5458;height: 64px;">
         <p class="m-0 pt-1"><label for="inputPassword5" style="white-space: nowrap;padding-top: 4px;"
             class="form-label upper-card-labels">Device Type Name</label></p>
         <p class="upper-card-text2 bindWord" title="{{selectedDevice?.deviceTypeName}}">
           {{selectedDevice?.deviceTypeName}}</p>
       </div>
-      <div class="col-md-4" style="border-right: 1px solid #4E5458; height: 64px;">
+      <div class="col" style="border-right: 1px solid #4E5458; height: 64px;">
         <p class="m-0 pt-1"><label style="padding-top: 4px;" for="inputPassword5"
             class="form-label upper-card-labels">Device Type</label></p>
         <p class="upper-card-text2 bindWord" title="{{selectedDevice?.deviceType}}">{{selectedDevice?.deviceType}}</p>
       </div>
-      <div class="col-xs-12 col-md-4">
+      <div class="col" style="border-right: 1px solid #4E5458; height: 64px;">
         <p class="m-0 pt-1"><label style="padding-top: 4px;" for="inputPassword5"
             class="form-label upper-card-labels">Acronym</label></p>
         <p class="upper-card-text2 bindWordForAsgnDvce" title="{{selectedDevice?.acronym}}">
           {{selectedDevice?.acronym == null ? '-' : selectedDevice?.acronym}}</p>
 
-        <h3 class="col-md-2" style="height:32px ;position: relative;  bottom: 36px;left: 67%; font-size: 16px; font-family: 'Helvetica Neue';
+  
+      </div>
+      <div class="col" style="border-right: 1px solid #4E5458; height: 64px;">
+        <p class="m-0 pt-1"><label style="padding-top: 4px;" for="inputPassword5"
+            class="form-label upper-card-labels">Protocol</label></p>
+        <p class="upper-card-text2 bindWord" title="{{selectedDevice?.deviceType}}">{{selectedDevice?.deviceType}}</p>
+      </div>
+      <div class="col-xs-12 col" style=" height: 64px;">
+        <p class="m-0 pt-1"><label style="padding-top: 4px;" for="inputPassword5"
+            class="form-label upper-card-labels">OTA Type</label></p>
+        <p class="upper-card-text2 bindWord" title="{{selectedDevice?.deviceType}}">{{selectedDevice?.deviceType}}</p>
+         <h3 class="col-md-2" style="height:32px ;position: relative;  bottom: 36px;left: 63%; font-size: 16px; font-family: 'Helvetica Neue';
       color: #C1D82F;white-space: nowrap; " mat-stroked-button color="primary" (click)="snav.toggle();getDevicesForDeviceType()">View Devices
         </h3>
       </div>

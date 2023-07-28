@@ -89,7 +89,7 @@ export class ConfigTableViewComponent implements OnInit {
 
   getPackageData() {
     const params = { filter_criteria: '{"content_type":"CONFIG"}' };
-    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, 0, 1000).subscribe((data: any) => {
+    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, null, 0, 1000).subscribe((data: any) => {
       this.content = data.content.map(x => {
         return {
           Name: x.title,

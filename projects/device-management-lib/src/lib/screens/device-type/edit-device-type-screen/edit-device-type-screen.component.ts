@@ -44,6 +44,28 @@ export class EditDeviceTypeScreenComponent implements OnInit {
 
   selectedDeviceType;
 
+  protolOption = [
+    { 
+      key :'Protocol 1'
+    },
+    {
+      key : 'Protocol 2'
+    }
+  ];
+
+  selectedProtocolOption = 'Select ';
+
+  otaOption = [
+    {
+      key : 'OTA 1'
+    },
+    {
+      key : 'OTA 2'
+    }
+  ];
+
+  selectedOTAOption = 'Select';
+
   updateData = {
         editDeviceType : false,
         deviceTypeId : "",
@@ -179,6 +201,14 @@ export class EditDeviceTypeScreenComponent implements OnInit {
 
   onCancel() {
     this.router.navigateByUrl('/screens/device-mgmt/device-type');
+  }
+
+  afterSelectingProtocol(event) {
+
+  }
+
+  afterSelectingOTA(event) {
+    
   }
 
 }

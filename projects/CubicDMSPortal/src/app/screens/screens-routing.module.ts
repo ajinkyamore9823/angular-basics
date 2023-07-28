@@ -48,6 +48,14 @@ const routes: Routes = [
         },
       },
       {
+        path: 'software-packagenew',
+        loadChildren: () => import('../software-packagenew/software-packagenew.module').then(m => m.SoftwarePackagenewModule),
+        data: {
+          breadcrumb: 'Campaign Management',
+          subTitle: 'Campaign Management'
+        },
+      },
+      {
         path: 'device-mgmt',
         loadChildren: () => import('../device-management/device-management.module').then(m => m.DeviceManagementModule),
         data: {

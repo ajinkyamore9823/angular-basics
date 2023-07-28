@@ -21,7 +21,7 @@ export class PackagesScreenComponent implements OnInit {
     public packageService: PackageVersionResourceService, private renderer: Renderer2,
     public deviceControllerService: DeviceControllerService, public fileUploadRequestService: FileUploadRequestResourceService
   ) { }
-  displayedColumns: string[] = ['Name', 'Description', 'Target Device', 'Effective Date', 'Upload Information', ' '];
+  displayedColumns: string[] = ['Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
   moment: any = moment_;
   dataSource = [];
   dataSource1 = [];
@@ -88,12 +88,13 @@ export class PackagesScreenComponent implements OnInit {
 
   getPackageData() {
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
-    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, 0, 1000).subscribe((data: any) => {
+    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, null , 0, 1000).subscribe((data: any) => {
       this.content = data.content.map(x => {
         return {
           Name: x.title,
           Description: x.description || x.targetType,
-          'Target Device': x.target,
+          'Target Device': x.targetType,
+          'Status': x.packageApprovalStatus,
           'Effective Date': x.activationTime,
           'Upload Information': x.uploadInformation || x.version,
           Id: x.packageVersionId,

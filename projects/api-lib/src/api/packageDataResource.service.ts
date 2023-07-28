@@ -608,6 +608,60 @@ export class PackageDataResourceService {
         );
     }
 
+      /**
+     * To change the package status Approved/Rejected
+     * This API endpoint will change the status of package data /nUser who have permission Software_Package_Approver can only approve/reject it.
+     * @param id id
+     * @param packageApprovalStatus packageApprovalStatus
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+      public updatePackageDataStatusUsingPUT(id: number, packageApprovalStatus: string, observe?: 'body', reportProgress?: boolean): Observable<any>;
+      public updatePackageDataStatusUsingPUT(id: number, packageApprovalStatus: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
+      public updatePackageDataStatusUsingPUT(id: number, packageApprovalStatus: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
+      public updatePackageDataStatusUsingPUT(id: number, packageApprovalStatus: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+  
+          if (id === null || id === undefined) {
+              throw new Error('Required parameter id was null or undefined when calling updatePackageDataStatusUsingPUT.');
+          }
+  
+          if (packageApprovalStatus === null || packageApprovalStatus === undefined) {
+              throw new Error('Required parameter packageApprovalStatus was null or undefined when calling updatePackageDataStatusUsingPUT.');
+          }
+  
+          let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+          if (packageApprovalStatus !== undefined && packageApprovalStatus !== null) {
+              queryParameters = queryParameters.set('packageApprovalStatus', <any>packageApprovalStatus);
+          }
+  
+          let headers = this.defaultHeaders;
+  
+          // to determine the Accept header
+          let httpHeaderAccepts: string[] = [
+              '*/*'
+          ];
+          const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+          if (httpHeaderAcceptSelected != undefined) {
+              headers = headers.set('Accept', httpHeaderAcceptSelected);
+          }
+  
+          // to determine the Content-Type header
+          const consumes: string[] = [
+              'application/json'
+          ];
+  
+          return this.httpClient.put<any>(`${this.basePath}/api/update-package-status/${encodeURIComponent(String(id))}`,
+              null,
+              {
+                  params: queryParameters,
+                  withCredentials: this.configuration.withCredentials,
+                  headers: headers,
+                  observe: observe,
+                  reportProgress: reportProgress
+              }
+          );
+      }
+      
     /**
      * getPackageData
      * 

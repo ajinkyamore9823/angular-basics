@@ -581,10 +581,11 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
       this.CURR_PAGE = 1;
       this.PAGES = this.packageDataSource.data.length;
     }
+    
   }
 
   getAllPackages() {
-    this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({ filter_criteria: '{"content_type":"SOFTWARE"}' } as any, 0, 1000).subscribe((x: any) => {
+    this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({ filter_criteria: '{"content_type":"SOFTWARE"}' } as any, 'APPROVED', 0, 1000).subscribe((x: any) => {
       x.content.sort((a, b) => b.updatedOn.localeCompare(a.updatedOn));
       this.packageDetails = x.content;
       this.packageDataSource.data = this.packageDetails.map((x: any) => {

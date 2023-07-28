@@ -104,11 +104,24 @@
                     {{ displayedColumns[3] | uppercase}}&nbsp; <img (click)="sort(displayedColumns[3])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
+                  <mat-cell *matCellDef="let element" style="padding-left: 2em !important;">
+                    <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0;"
+                      title="{{element[displayedColumns[3]]}}"> {{ element[displayedColumns[3]] }}</div>
+                  </mat-cell>
+                </ng-container>
+
+                <ng-container [matColumnDef]="displayedColumns[4]">
+                  <mat-header-cell *matHeaderCellDef
+                    style="color: #FFFFFF; 
+                        font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                    {{ displayedColumns[4] | uppercase}}&nbsp; <img (click)="sort(displayedColumns[4])"
+                      src="assets/img/sort.svg" />
+                  </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 1em !important;">
                     <div style="width: 55%;">
                       <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">
                         <span style="padding-right: 12px;padding-left: 1em !important;font-family: 'Helvetica Neue';"
-                          title="{{element[displayedColumns[3]] | date : 'MMM d, y, h:mm:ss a'}}">{{element[displayedColumns[3]]
+                          title="{{element[displayedColumns[4]] | date : 'MMM d, y, h:mm:ss a'}}">{{element[displayedColumns[4]]
                           | date : 'MMM d, y, h:mm:ss a' }}</span>
                       </div>
                     </div>
@@ -124,17 +137,17 @@
                   </mat-cell>
                 </ng-container>
 
-                <ng-container [matColumnDef]="displayedColumns[4]">
+                <ng-container [matColumnDef]="displayedColumns[5]">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
                         font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ displayedColumns[4] | uppercase}}&nbsp; <img (click)="sort(displayedColumns[3])"
+                    {{ displayedColumns[5] | uppercase}}&nbsp; <img (click)="sort(displayedColumns[5])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 3em !important;">
                     <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 0 0 0;"
-                      title="{{element[displayedColumns[4]]}}">
-                      {{ element[displayedColumns[4]] }}
+                      title="{{element[displayedColumns[5]]}}">
+                      {{ element[displayedColumns[5]] }}
                     </div>
                     <!-- <ng-template #showBtn>
                   <div class="vcenter w-100" style="display:flex; padding: 10px 20px;flex-wrap: nowrap;">
@@ -145,11 +158,11 @@
                 </ng-template> -->
                   </mat-cell>
                 </ng-container>
-                <ng-container [matColumnDef]="displayedColumns[5]">
+                <ng-container [matColumnDef]="displayedColumns[6]">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
                         font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ displayedColumns[5] | uppercase}} &nbsp;
+                    {{ displayedColumns[6] | uppercase}} &nbsp;
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 0.5em !important;opacity: 0.5;">
                     <mat-icon style="display:none;cursor: pointer;" (click)="snav.toggle();getDevicesWithPkgVersionId(element);">open_in_new</mat-icon>

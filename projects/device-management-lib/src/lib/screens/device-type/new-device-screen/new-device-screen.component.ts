@@ -27,6 +27,28 @@ export class NewDeviceScreenComponent implements OnInit {
 
   newDeviceForm: FormGroup;
   missedFields: string[] = [];
+
+  protolOption = [
+    { 
+      key :'Protocol 1'
+    },
+    {
+      key : 'Protocol 2'
+    }
+  ];
+
+  selectedProtocolOption = 'Select ';
+
+  otaOption = [
+    {
+      key : 'OTA 1'
+    },
+    {
+      key : 'OTA 2'
+    }
+  ];
+
+  selectedOTAOption = 'Select';
   cancleClicked() {
     this.router.navigateByUrl('/screens/device-mgmt/device-type');
   }
@@ -108,6 +130,14 @@ if(err.status === 403){
 
   getformControls() {
     return this.newDeviceForm.controls;
+  }
+
+  afterSelectingProtocol(event) {
+
+  }
+
+  afterSelectingOTA(event) {
+    
   }
 
 }
