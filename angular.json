@@ -575,6 +575,37 @@
           }
         }
       }
+    },
+    "my-package-lib": {
+      "projectType": "library",
+      "root": "projects/my-package-lib",
+      "sourceRoot": "projects/my-package-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/my-package-lib/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/my-package-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/my-package-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/my-package-lib/src/test.ts",
+            "tsConfig": "projects/my-package-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/my-package-lib/karma.conf.js"
+          }
+        }
+      }
     }
     
   },

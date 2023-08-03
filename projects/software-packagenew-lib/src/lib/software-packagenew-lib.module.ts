@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { SoftwarePackagenewLibComponent } from './software-packagenew-lib.component';
 import { PackagesDetailsComponent } from './components/screens/packages-details/packages-details.component';
 import { PackagesScreenComponent } from './components/screens/packages-screen/packages-screen.component';
@@ -11,6 +11,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import {MatSidenavModule} from '@angular/material/sidenav';
 import { MatListModule } from '@angular/material/list';
 import { CommonLibModule } from 'common-lib';
+import { MatPaginatorModule } from '@angular/material/paginator';
 
 
 
@@ -30,10 +31,13 @@ import { CommonLibModule } from 'common-lib';
     MatIconModule,
     MatSidenavModule,
     MatDividerModule,
-    MatListModule
+    MatListModule,
+    MatPaginatorModule
   ],
   exports: [
     SoftwarePackagenewLibComponent
-  ]
+  ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
+
 })
 export class SoftwarePackagenewLibModule { }

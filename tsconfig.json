@@ -60,6 +60,11 @@
       "access-control-lib/*": [
         "dist/access-control-lib/*"
       ],
+      "my-package-lib": [
+        
+        "dist/my-package-lib/my-package-lib",
+        "dist/my-package-lib/*"
+      ],
       "device-management-lib": [
         "dist/device-management-lib"
       ],
