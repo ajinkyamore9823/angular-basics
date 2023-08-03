@@ -14,7 +14,6 @@ import { CommonLibModule } from 'common-lib';
 import { MatPaginatorModule } from '@angular/material/paginator';
 
 
-
 @NgModule({
   declarations: [
     SoftwarePackagenewLibComponent,
