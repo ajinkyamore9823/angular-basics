@@ -83,5 +83,27 @@ export * from './hubConnStringController.service';
 import { HubConnStringControllerService } from './hubConnStringController.service';
 export * from './referenceDataFilesController.service';
 import { ReferenceDataFilesControllerService } from './referenceDataFilesController.service';
+import { ProtocolResourceService } from './protocolResource.service';
 
-export const APIS = [AccountResourceService, UserAssetPermissionResourceService, UserResourceService,DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService, HubConnStringControllerService, ContentDataMappingResourceService, ContentDataResourceService, ContentDataTagsResourceService, ContentVersionResourceService, DevicePackageResourceService, FileUploadRequestResourceService, ManifestVersionResourceService, PackageDataResourceService, PackageDataTagsResourceService, PackageFileResourceService, PackageVersionResourceService, PackageVersionRuleResourceService, TagMasterResourceService, VehiclePackageResourceService, ResetFaultResourceService, TblActionMasterResourceService, TblActionResourceService, TblActionStatusHistoryResourceService, TblFaultMasterResourceService, TblFaultResourceService, TblParamCustomThresholdResourceService, TblParameterMasterResourceService, TblParameterResourceService, TblStatusMasterResourceService, CommandExecutionResourceService, CommandResourceService, DeviceResourcesService, CampaignResourceService, DeviceResourceService, DeviceUpdateResourceService, UpdateResourceService, CommandExecutionResourceService, CommandResourceService, CampaignDataResourceService, CampaignRequestResourceService, FaultControllerService, HubConnStringControllerService, ReferenceDataFilesControllerService];
+export const APIS = [AccountResourceService, ProtocolResourceService,
+    UserAssetPermissionResourceService, UserResourceService, DeviceControllerService,
+    DeviceGroupControllerService, DeviceTypeControllerService,
+    HubConnStringControllerService, ContentDataMappingResourceService,
+    ContentDataResourceService, ContentDataTagsResourceService,
+    ContentVersionResourceService, DevicePackageResourceService,
+    FileUploadRequestResourceService, ManifestVersionResourceService,
+    PackageDataResourceService, PackageDataTagsResourceService,
+    PackageFileResourceService, PackageVersionResourceService,
+    PackageVersionRuleResourceService, TagMasterResourceService,
+    VehiclePackageResourceService, ResetFaultResourceService,
+    TblActionMasterResourceService, TblActionResourceService,
+    TblActionStatusHistoryResourceService, TblFaultMasterResourceService,
+    TblFaultResourceService, TblParamCustomThresholdResourceService,
+    TblParameterMasterResourceService, TblParameterResourceService,
+    TblStatusMasterResourceService, CommandExecutionResourceService,
+    CommandResourceService, DeviceResourcesService, CampaignResourceService,
+    DeviceResourceService, DeviceUpdateResourceService, UpdateResourceService,
+    CommandExecutionResourceService, CommandResourceService,
+    CampaignDataResourceService, CampaignRequestResourceService,
+    FaultControllerService, HubConnStringControllerService,
+    ReferenceDataFilesControllerService];
