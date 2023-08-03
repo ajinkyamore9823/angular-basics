@@ -51,8 +51,16 @@ const routes: Routes = [
         path: 'software-packagenew',
         loadChildren: () => import('../software-packagenew/software-packagenew.module').then(m => m.SoftwarePackagenewModule),
         data: {
-          breadcrumb: 'Campaign Management',
-          subTitle: 'Campaign Management'
+          breadcrumb: 'Software Management',
+          subTitle: 'Software Management'
+        },
+      },
+      {
+        path: 'my-package',
+        loadChildren: () => import('../my-package/my-package.module').then(m => m.MyPackageModule),
+        data: {
+          breadcrumb: 'Software Management',
+          subTitle: 'Software Management'
         },
       },
       {

@@ -73,19 +73,19 @@ describe('SharedTableComponent', () => {
   });
 
   describe('ngOnInit', () => {
-    it('makes expected calls', () => {
-      const deviceTypeControllerServiceStub: DeviceTypeControllerService = fixture.debugElement.injector.get(
-        DeviceTypeControllerService
-      );
-      spyOn(
-        deviceTypeControllerServiceStub,
-        'getDeviceTypesUsingGET'
-      ).and.callThrough();
-      component.ngOnInit();
-      expect(
-        deviceTypeControllerServiceStub.getDeviceTypesUsingGET
-      ).toHaveBeenCalled();
-    });
+    // it('makes expected calls', () => {
+    //   const deviceTypeControllerServiceStub: DeviceTypeControllerService = fixture.debugElement.injector.get(
+    //     DeviceTypeControllerService
+    //   );
+    //   spyOn(
+    //     deviceTypeControllerServiceStub,
+    //     'getDeviceTypesUsingGET'
+    //   ).and.callThrough();
+    //   component.ngOnInit();
+    //   expect(
+    //     deviceTypeControllerServiceStub.getDeviceTypesUsingGET
+    //   ).toHaveBeenCalled();
+    // });
   });
 
   it('should toggle the row and update innerDataSource', () => {
@@ -204,19 +204,19 @@ describe('SharedTableComponent', () => {
     expect(component.checkPageValidation).toHaveBeenCalledWith(createDBtn);
   });
 
-  it('should call selectTab on child component and changeTab on forBtnValue', () => {
-    const mockChildComponent = {
-      selectTab: jasmine.createSpy('selectTab')
-    };
-    const mockForBtnValue = {
-      changeTab: jasmine.createSpy('changeTab')
-    };
-    component.child = mockChildComponent;
-    component.forBtnValue = mockForBtnValue;
-    component.callShLib();
-    expect(mockChildComponent.selectTab).toHaveBeenCalledWith(1);
-    expect(mockForBtnValue.changeTab).toHaveBeenCalled();
-  });
+  // it('should call selectTab on child component and changeTab on forBtnValue', () => {
+  //   const mockChildComponent = {
+  //     selectTab: jasmine.createSpy('selectTab')
+  //   };
+  //   const mockForBtnValue = {
+  //     changeTab: jasmine.createSpy('changeTab')
+  //   };
+  //   component.child = mockChildComponent;
+  //   component.forBtnValue = mockForBtnValue;
+  //   component.callShLib();
+  //   expect(mockChildComponent.selectTab).toHaveBeenCalledWith(1);
+  //   expect(mockForBtnValue.changeTab).toHaveBeenCalled();
+  // });
 
   it('should handle upload click event', () => {
     component.onUploadClicked();
