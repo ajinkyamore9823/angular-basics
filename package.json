@@ -13,7 +13,7 @@
     "build-device": "ng build DeviceManagementLib --watch",
     "build-sw": "ng build SoftwareManagementLib --watch",
     "build-camp": "ng build CampaignManagementLib --watch",
-    "build-libs": "ng build SharedMaterialLib && ng build my-package-lib && ng build ApiLib && ng build CommonLib && ng build AuthenticationLib && ng build AccessControlLib && ng build UserManagementLib && ng build RoleManagementLib && ng build DeviceManagementLib && ng build SoftwareManagementLib  &&  ng build software-packagenew-lib  && ng build CampaignManagementLib",
+    "build-libs": "ng build SharedMaterialLib && ng build ApiLib && ng build CommonLib && ng build AuthenticationLib && ng build AccessControlLib && ng build UserManagementLib && ng build RoleManagementLib && ng build DeviceManagementLib && ng build SoftwareManagementLib  &&  ng build software-packagenew-lib  && ng build CampaignManagementLib &&  ng build my-package-lib ",
     "b": "ng build CubicDMSPortal --configuration production --aot --build-optimizer",
     "build-project": "ng build CubicDMSPortal --configuration production --aot --build-optimizer",
     "sonarall": "sonar-scanner -D projectName=AuthenticationLib -D projectPath=authentication-lib && sonar-scanner -D projectName=CommonLib -D projectPath=common-lib && sonar-scanner -D projectName=AccessControlLib -D projectPath=access-control-lib && sonar-scanner -D projectName=CubicDMSPortal -D projectPath=CubicDMSPortal",
