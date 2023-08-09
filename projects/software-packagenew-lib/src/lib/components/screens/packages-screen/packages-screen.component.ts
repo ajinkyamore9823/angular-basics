@@ -25,9 +25,7 @@ export class PackagesScreenComponent implements OnInit {
     public fileUploadRequestService: FileUploadRequestResourceService,
     private cdRef: ChangeDetectorRef
   ) { }
-  displayedColumns2: string[] = ['Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
-  dataSource2 = [];
-  dataSourceA = [];
+
   displayedColumns: string[] = ['Name', 'Description', 'Device Type', 'Effective Date', 'Upload Information', ' ', 'Actions'];
   moment: any = moment_;
   dataSource = [];
@@ -35,9 +33,7 @@ export class PackagesScreenComponent implements OnInit {
   selectedDevice;
   content;
   CURR_PAGE = 1;
-  CURR_PAGE2 = 1;
   PAGES = 1;
-  PAGES1 = 1;
   PER_PAGE = 10;
   selectedRow = null;
   show: number = 0;
@@ -47,7 +43,6 @@ export class PackagesScreenComponent implements OnInit {
   breadHeight = 0;
   deviceData: any = [];
   packageName = '';
-  
 
   onPackageClicked() {
     this.router.navigateByUrl('/screens/software-management/new');
@@ -60,38 +55,15 @@ export class PackagesScreenComponent implements OnInit {
       this.show = 0;
     }
   }
-  updatePagination() {
-    this.PAGES1 = Math.ceil(this.dataSource2.length / this.PER_PAGE);
-  }
+
   ngOnInit(): void {
+    
     this.intercom.setSelectedModule('software-pckg');
     this.getPackageData();
-    this.getSecondTableData();
     this.breadHeight = this.intercom.getPersist('breadHeight');
   }
 
 
-  getSecondTableData() {
-    const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
-    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, 'APPROVED' , 0, 1000).subscribe((data: any) => {
-      this.content = data.content.map(x => {
-        return {
-          Name: x.title,
-          Description: x.description || x.targetType,
-          'Target Device': x.targetType,
-          'Status': x.packageApprovalStatus,
-          'Effective Date': x.activationTime,
-          'Upload Information': x.uploadInformation || x.version,
-          Id: x.packageVersionId,
-          data: x
-        };
-      });
-      this.content.sort((a, b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
-      this.dataSourceA = this.content; // Stored for sorting
-      this.dataSource2 = PaginationComponent.processPages(this.content, this.PAGES1, this.PER_PAGE);
-      this.PAGES1 = this.dataSource2.length;
-    });
-  }
 
 onApproveClicked(packageVersion: any) {
   console.log('Approving package version...');
@@ -105,7 +77,7 @@ onApproveClicked(packageVersion: any) {
         console.log('Package version approval response:', response);
         console.log('Response Type:', typeof response);
         this.dataSource[0] = this.dataSource[0].filter(x=> x.Id != packageVersion.Id);
-        this.getSecondTableData();
+  
       },
       (error) => {
         console.error('Error occurred while approving package version:', error);
@@ -122,7 +94,7 @@ onApproveClicked(packageVersion: any) {
         console.log('Subscription completed.'); // This will be printed if the subscription is completed successfully.
       }
     );
-   
+
   console.log('After subscription');
 }
 
@@ -141,6 +113,7 @@ onRejectClicked(packageVersion: any) {
         console.log('Response Type:', typeof response);
         this.dataSource[0] = this.dataSource[0].filter(x=> x.Id != packageVersion.Id);
         
+       
       },
       (error) => {
         console.error('Error occurred while rejecting package version:', error);
@@ -157,18 +130,15 @@ onRejectClicked(packageVersion: any) {
         console.log('Subscription completed.'); // This will be printed if the subscription is completed successfully.
       }
     );
-    
+
   console.log('After subscription');
 }
 
-afterPageSelected(page: number, dataSource: 'dataSource' | 'dataSource2') {
-  if (dataSource === 'dataSource') {
-    this.CURR_PAGE = page;
-  } else if (dataSource === 'dataSource2') {
-    this.CURR_PAGE2 = page;
-  }
-}
 
+  afterPageSelected(page) {
+    console.log(page);
+    this.CURR_PAGE = page;
+  }
 
   onAddToCampaignClicked() {
     this.intercom
@@ -238,7 +208,6 @@ afterPageSelected(page: number, dataSource: 'dataSource' | 'dataSource2') {
       });
     }
     this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
-    this.dataSource2 = PaginationComponent.processPages(this.content, this.PAGES1, this.PER_PAGE);
   }
   
 
