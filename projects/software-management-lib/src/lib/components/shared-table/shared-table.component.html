@@ -1,121 +1,229 @@
-
-
 <div class="">
+
+
 
   <div>
 
+
+
     <div>
 
+
+
       <div style="justify-content: center;padding-bottom: 1rem;" class="row-vc">
+
+
 
         <app-scrollabel-tabs #child [showBtn]="false" [scrollable]='false' [tabs]="tabs"
           (emitSelectedTab)="selectedTab($event)" (tabValue)="checkTabAfterValue($event)">
 
+
+
         </app-scrollabel-tabs>
+
+
 
       </div>
 
 
 
+
+
+
+
       <div *ngIf="activeTab === 'Upload File'" style="max-width: 60%;flex: 1;margin: 2em auto;">
+
+
 
         <form class="needs-validation" [formGroup]="newSWPkgForm">
 
+
+
           <div class="form-group form-flat">
+
+
 
             <div class="w-100">
 
+
+
               <label for="first_name" style="padding-bottom: 9px;">Software package name:</label>
+
+
 
               <input placeholder="Enter Package Name" formControlName="swName" name="swName"
                 [(ngModel)]="formData.title" id="first_name" class="form-control" type="text" autocomplete="off"
                 (change)="checkPageValidation({})">
 
+
+
               &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('swName')).hasError">
 
+
+
                 {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('swName')).getErrorMsg }}
+
+
 
               </small>
 
+
+
             </div>
+
+
 
           </div>
 
 
 
+
+
+
+
           <div class="form-group form-flat">
+
+
 
             <div class="w-100">
 
+
+
               <label for="last_name" style="padding-bottom: 9px;">Software package description:</label>
+
+
 
               <input formControlName="description" placeholder="Enter Package Description" name="decs"
                 [(ngModel)]="formData.description" class="form-control" type="text" autocomplete="off"
                 (change)="checkPageValidation({})">
 
+
+
               &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('description')).hasError">
 
+
+
                 {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('description')).getErrorMsg }}
+
+
 
               </small>
 
+
+
             </div>
+
+
 
           </div>
 
 
 
+
+
+
+
           <div class="form-group form-flat">
+
+
 
             <div class="w-100">
 
+
+
               <label for="last_name">Package Version #</label>
+
+
 
               <div
                 style=" color: #FFFFFF;font-family: 'Helvetica Neue Bold'; font-size: 16px; font-weight: bold; letter-spacing: 0; padding-top: 16px;  line-height: 19px">
 
+
+
                 <!-- {{ dataSource.data.OpSoftwareManifest['version-num'] }} -->
+
+
 
                 {{versionNumber || "NA"}}
 
+
+
               </div>
 
+
+
             </div>
+
+
 
           </div>
 
 
 
+
+
+
+
           <div class="form-group form-flat">
+
+
 
             <div class="w-100">
 
+
+
               <label for="last_name" style="padding-bottom: 9px;">Target Device Types:</label>
 
-              <app-dropdown formControlName="deviceType" [key]="'displayName'" style="width: 240px;"
+
+
+              <app-dropdown formControlName="deviceType" [key]="'deviceOptions'" style="width: 240px;"
                 [value]="deviceType" [label]="deviceType" [options]="deviceTypeOptions"
                 (afterSelected)="afterSelectingDeviceType($event)" (change)="checkPageValidation({})">
 
-              </app-dropdown>
 
-              <span class="protocol-name" *ngIf="deviceType">{{ deviceType.protocolSupport.protocolName }}</span>
+
+              </app-dropdown>
 
 
 
               &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('deviceType')).hasError">
 
+
+
                 {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('deviceType')).getErrorMsg }}
+
+
 
               </small>
 
 
 
+
+
+
+
             </div>
 
+
+
           </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -131,40 +239,78 @@
 
           <div class="form-group form-flat mt-4" style="flex: 1;margin: 0 auto;">
 
+
+
             <div class="w-100">
+
+
 
               <label for="first_name" style="padding-bottom: 9px;">
 
+
+
                 Effective Date:
+
+
 
               </label>
 
+
+
               <div class="input-group mb-2" (click)="showCalender()" style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;
+
+ 
 
                      border: 1px solid #6D6E70; padding: 0.5em 1em;border-radius: 8px;">
 
+
+
                 <div>
+
+
 
                   <span *ngIf="selectedDate" style="color: #FFF;font-size: 16px;line-height: 19px;">{{
 
+
+
                     selectedDate | date : 'MMM d, y, h:mm:ss a'}}</span>
+
+
 
                   <span *ngIf="!selectedDate" style="color: #6D6E70;font-size: 16px;line-height: 19px;">Add Effective
 
+
+
                     Date</span>
+
+
 
                 </div>
 
+
+
                 <img src="assets/img/calender.svg" alt="">
 
+
+
               </div>
+
+
 
               &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('selectedDate')).hasError">
 
+
+
                 {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('selectedDate')).getErrorMsg }}
 
+
+
               </small>
+
+
+
+
 
 
 
@@ -172,26 +318,50 @@
                 description="Are you sure, do you want to add the package effective date ?"
                 style="display: block; position: absolute; left: 30vw; top: 30vh;z-index: 10000;">
 
+
+
               </calender>
+
+
 
             </div>
 
+
+
           </div>
+
+
 
         </form>
 
+
+
       </div>
+
+
 
       <div *ngIf="activeTab == 'Package Components'">
 
+
+
         <app-nested-collapsible-table [forSoftware]='false' [dataSource]='dataSource.data' [openedElement]='0'>
+
+
 
         </app-nested-collapsible-table>
 
+
+
       </div>
+
+
 
     </div>
 
+
+
   </div>
+
+
 
 </div>

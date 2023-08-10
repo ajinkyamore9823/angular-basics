@@ -41,7 +41,9 @@ export class ProtocolResourceService {
         if (configuration) {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
+        
         }
+        this.basePath = 'https://backend-dev.azurefd.net/services/device-management';
     }
 
     /**

@@ -3,8 +3,12 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib';
 // import { IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
-import { DeviceTypeControllerService } from 'api-lib';
+import { DeviceTypeControllerService, ProtocolResourceService } from 'api-lib';
 import { Utility } from '../../../utility';
+import { HttpClient } from '@angular/common/http';
+import { ProtocolDTO } from 'api-lib/model/protocolDTO';
+import { PageOfProtocolDTO } from 'api-lib/model/pageOfProtocolDTO';
+import { DeviceManagementLibService } from '../../../device-management-lib.service';
 
 @Component({
   selector: 'lib-new-device-screen',
@@ -14,9 +18,13 @@ import { Utility } from '../../../utility';
 export class NewDeviceScreenComponent implements OnInit {
   constructor(
     private intercom: IntercomService,
+    private protocolResourceService: ProtocolResourceService,
+    private deviceManagementService: DeviceManagementLibService,
     public errorHandlingService: ErrorHandlingService,
     private router: Router,
+    private http: HttpClient,
     private deviceTypeController: DeviceTypeControllerService) { }
+
   contentOptions = {
     createBtn: 'Create New Device Type',
     cancleBtn: 'Cancel',
@@ -27,25 +35,16 @@ export class NewDeviceScreenComponent implements OnInit {
 
   newDeviceForm: FormGroup;
   missedFields: string[] = [];
-
+  selectedProtocolId: number ;
+  selectedOTAId: number;
   protolOption = [
-    { 
-      key :'Protocol 1'
-    },
-    {
-      key : 'Protocol 2'
-    }
+
   ];
 
   selectedProtocolOption = 'Select ';
 
   otaOption = [
-    {
-      key : 'OTA 1'
-    },
-    {
-      key : 'OTA 2'
-    }
+
   ];
 
   selectedOTAOption = 'Select';
@@ -72,33 +71,37 @@ export class NewDeviceScreenComponent implements OnInit {
       const newDeviceType = {
         deviceType: this.getformControls().deviceType.value,
         deviceTypeName: this.getformControls().deviceTypeName.value,
-        acronym: this.getformControls().acronym.value
+        acronym: this.getformControls().acronym.value,
+        protocolId: this.selectedProtocolId,
+        otaTypeId: this.selectedOTAId
       };
       this.deviceTypeController.createDeviceTypeUsingPOST(newDeviceType).subscribe((resp) => {
-            this.intercom.showToaster('Please wait', `Creating new device type !`, TOASTER_TYPES.LOADING, 30);
+        this.intercom.showToaster('Please wait', `Creating new device type !`, TOASTER_TYPES.LOADING, 30);
 
         const createdDeviceType = {
           deviceType: resp.deviceType,
           deviceTypeId: resp.deviceTypeId,
           deviceTypeName: resp.deviceTypeName,
           initConfigStatus: resp.initConfigStatus,
-          acronym: resp.acronym
+          acronym: resp.acronym,
+          protocolId: this.selectedProtocolId, 
+          otaTypeId: this.selectedOTAId 
         };
         this.intercom.showToaster('Device type created!', `Device Type is created successfully`, TOASTER_TYPES.SUCCESS);
         this.intercom.publish('selectedDevice', createdDeviceType);
         this.intercom.setPersist('selectedDevice', createdDeviceType);
         this.router.navigateByUrl('/screens/device-mgmt/device-type/' + resp.deviceTypeId);
       }, (err) => {
-        console.log("err creating device type",err)
-            let title = "Failed to create device type";
-let desc = err?.error?.title.split('_').map(w => w[0].toUpperCase() + w.substring(1).toLowerCase()).join(' ') || `Device type creation failed`;
-if(err.status === 403){
-  title = "Access Denied"
-  desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
-}
-      this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
-       console.log("err in creating new device",err)
-    });
+        console.log("err creating device type", err)
+        let title = "Failed to create device type";
+        let desc = err?.error?.title.split('_').map(w => w[0].toUpperCase() + w.substring(1).toLowerCase()).join(' ') || `Device type creation failed`;
+        if (err.status === 403) {
+          title = "Access Denied"
+          desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+        }
+        this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+        console.log("err in creating new device", err)
+      });
     }
   }
   validate() {
@@ -117,27 +120,65 @@ if(err.status === 403){
     return v;
   }
   ngOnInit(): void {
+    this.deviceManagementService.getProtocolList().subscribe(
+      protocolNames => {
+        console.log("hii");
+        this.protolOption = protocolNames; 
+        console.log("protoloption",this.protolOption);
+      },
+      error => {
+        console.error('Error fetching Protocol List:', error);
+        
+      }
+      
+    );
+    
+    this.deviceManagementService.getOTAListList().subscribe(
+      otaTypeNames => {
+        this.otaOption = otaTypeNames; 
+      },
+      error => {
+        console.error('Error fetching OTA Type List:', error);
+        
+      }
+    );
+   
     this.newDeviceForm = new FormGroup({
       deviceTypeName: new FormControl(null,
         [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z0-9])([-. &_a-zA-Z0-9]+[a-zA-Z0-9])?$/)), Validators.maxLength(255), Validators.minLength(3)]),
       deviceType: new FormControl(null,
         [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z0-9])([_a-zA-Z0-9]+[a-zA-Z0-9])?$/)), Validators.maxLength(20), Validators.minLength(3)]),
-        acronym : new FormControl(null,
-          [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z0-9])([_a-zA-Z0-9]+[a-zA-Z0-9])?$/)), Validators.maxLength(20), Validators.minLength(2)])
+      acronym: new FormControl(null,
+        [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z0-9])([_a-zA-Z0-9]+[a-zA-Z0-9])?$/)), Validators.maxLength(20), Validators.minLength(2)])
+
     });
+   // this.getProtocolList();
     this.intercom.setSelectedModule('device-mgmt');
   }
+
+
+
 
   getformControls() {
     return this.newDeviceForm.controls;
   }
-
   afterSelectingProtocol(event) {
-
+    console.log("Event Object:", event);
+  
+    this.selectedProtocolOption = event.protocolName;
+    this.selectedProtocolId = event.protocolId;
+  
+    console.log('Selected Protocol Name:', event.protocolName);
+    console.log('Selected Protocol ID:', this.selectedProtocolId);
   }
-
+  
   afterSelectingOTA(event) {
-    
+    console.log("Event Object:", event);
+  
+    this.selectedOTAOption = event.otaTypeName; // Display OTA type name
+    this.selectedOTAId = event.otaTypeId; // Store OTA type ID for internal use
+  
+    console.log('Selected OTA Type Name:', event.otaTypeName);
+    console.log('Selected OTA Type ID:', this.selectedOTAId);
   }
-
 }
