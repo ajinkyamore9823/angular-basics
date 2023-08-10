@@ -1,12 +1,16 @@
 import { Injectable } from '@angular/core';
-import { DeviceTypeControllerService, DeviceTypeRequestDTO, HardwareManifestJson, WriteBackCommandsDTO } from 'api-lib';
-
+import { DeviceTypeControllerService, DeviceTypeRequestDTO,
+   HardwareManifestJson, OtaTypeResourceService, WriteBackCommandsDTO } from 'api-lib';
+import { ProtocolResourceService } from 'api-lib';
+import { Observable, map, tap } from 'rxjs';
 @Injectable({
   providedIn: 'root'
 })
 export class DeviceManagementLibService {
 
-  constructor(private deviceTypeController: DeviceTypeControllerService) { }
+  constructor(private deviceTypeController: DeviceTypeControllerService,
+    private otaTypeResourceService: OtaTypeResourceService,
+              private protocolResourceService: ProtocolResourceService) { }
 
   getDeviceTypeList() {
     this.deviceTypeController.getDeviceTypesUsingGET().subscribe((resp) => {
@@ -20,7 +24,7 @@ export class DeviceManagementLibService {
     deviceTypeRequestDTO = {
       deviceType,
       deviceTypeName
-    }
+    };
     this.deviceTypeController.createDeviceTypeUsingPOST(deviceTypeRequestDTO).subscribe((resp) => {
       return resp;
     });
@@ -31,15 +35,26 @@ export class DeviceManagementLibService {
       return deviceTypeResponseDTO;
     });
   }
+  getProtocolList(): Observable<{ protocolName: string, protocolId: number }[]> {
+    return this.protocolResourceService.getAllVehicleProtocolUsingGET().pipe(
+      map(response => response.content.map(protocol => ({ protocolName: protocol.protocolName, protocolId: protocol.protocolId }))),
+      tap(protocols => console.log('Protocols:', protocols))
+    );
+  }
+  getOTAListList(): Observable<{ otaTypeId: number, otaTypeName: string }[]> {
+    return this.otaTypeResourceService.getAllOtaTypeUsingGET().pipe(
+      map(response => response.content.map(otaType => ({ otaTypeId: otaType.otaTypeId, otaTypeName: otaType.otaTypeName }))),
+      tap(otaTypes => console.log('OTA Types:', otaTypes))
+    );
+  }
+  // To upload hardware components --> mapHardwareComponentsToDeviceTypeUsingPOST
+  // To upload writeback commands --> mapWriteBackCommandsToDeviceTypeUsingPOST
+  // To get hardware components --> getHardwareComponentsForDeviceTypeUsingGET
+  // To get writeback commands --> getWbCommandsForDeviceTypeUsingGET
 
-  //To upload hardware components --> mapHardwareComponentsToDeviceTypeUsingPOST
-  //To upload writeback commands --> mapWriteBackCommandsToDeviceTypeUsingPOST
-  //To get hardware components --> getHardwareComponentsForDeviceTypeUsingGET
-  //To get writeback commands --> getWbCommandsForDeviceTypeUsingGET
-  
   // Please update the below method appropriately for your need
 
-  //Request : deviceTypeId: number, hardwareComponents: Array<HardwareManifestJson>
+  // Request : deviceTypeId: number, hardwareComponents: Array<HardwareManifestJson>
   saveHardwareComponentsToDeviceTypeByID(deviceTypeId: number, hardwareComponents: Array<HardwareManifestJson>) {
     // write a business logic
     // let hardwareComponents:  Array<HardwareManifestJson> | any;
@@ -52,15 +67,15 @@ export class DeviceManagementLibService {
     });
   }
 
-  //Request : id: number, writeBackCommand: Array<WriteBackCommandsDTO>
+  // Request : id: number, writeBackCommand: Array<WriteBackCommandsDTO>
   saveWriteBackCommandsToDeviceTypeByID(deviceTypeId: number, writeBackCommand: Array<WriteBackCommandsDTO>) {
     // write a business logic
     this.deviceTypeController.mapWriteBackCommandsToDeviceTypeUsingPOST(deviceTypeId, writeBackCommand).subscribe((resp) => {
       return resp;
     });
-  }  
+  }
 
-  //Response : Array<WriteBackCommandsResponseDTO>
+  // Response : Array<WriteBackCommandsResponseDTO>
   getDeviceTypeWBCommandsByID(deviceTypeId: number) {
     this.deviceTypeController.getWbCommandsForDeviceTypeUsingGET(deviceTypeId).subscribe((resp) => {
       // write a business logic
