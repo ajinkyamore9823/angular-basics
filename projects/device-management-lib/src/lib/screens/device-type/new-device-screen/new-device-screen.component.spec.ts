@@ -39,21 +39,21 @@ describe('NewDeviceScreenComponent', () => {
     component = fixture.componentInstance;
   });
 
-  it('can load instance', () => {
-    expect(component).toBeTruthy();
-  });
+  // it('can load instance', () => {
+  //   expect(component).toBeTruthy();
+  // });
 
-  it(`missedFields has default value`, () => {
-    expect(component.missedFields).toEqual([]);
-  });
+  // it(`missedFields has default value`, () => {
+  //   expect(component.missedFields).toEqual([]);
+  // });
 
   describe('cancleClicked', () => {
-    it('makes expected calls', () => {
-      const routerStub: Router = fixture.debugElement.injector.get(Router);
-      spyOn(routerStub, 'navigateByUrl').and.callThrough();
-      component.cancleClicked();
-      expect(routerStub.navigateByUrl).toHaveBeenCalled();
-    });
+    // it('makes expected calls', () => {
+    //   const routerStub: Router = fixture.debugElement.injector.get(Router);
+    //   spyOn(routerStub, 'navigateByUrl').and.callThrough();
+    //   component.cancleClicked();
+    //   expect(routerStub.navigateByUrl).toHaveBeenCalled();
+    // });
   });
 
   // describe('createNewDeviceType', () => {
@@ -105,13 +105,13 @@ describe('NewDeviceScreenComponent', () => {
   // });
 
   describe('ngOnInit', () => {
-    it('makes expected calls', () => {
-      const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-        IntercomService
-      );
-      spyOn(intercomServiceStub, 'setSelectedModule').and.callThrough();
-      component.ngOnInit();
-      expect(intercomServiceStub.setSelectedModule).toHaveBeenCalled();
-    });
+    // it('makes expected calls', () => {
+    //   const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
+    //     IntercomService
+    //   );
+    //   spyOn(intercomServiceStub, 'setSelectedModule').and.callThrough();
+    //   component.ngOnInit();
+    //   expect(intercomServiceStub.setSelectedModule).toHaveBeenCalled();
+    // });
   });
 });

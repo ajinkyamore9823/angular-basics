@@ -83,9 +83,12 @@ export * from './hubConnStringController.service';
 import { HubConnStringControllerService } from './hubConnStringController.service';
 export * from './referenceDataFilesController.service';
 import { ReferenceDataFilesControllerService } from './referenceDataFilesController.service';
+export * from './protocolResource.service';
 import { ProtocolResourceService } from './protocolResource.service';
+export * from './otaTypeResource.service';
+import { OtaTypeResourceService } from './otaTypeResource.service';
 
-export const APIS = [AccountResourceService, ProtocolResourceService,
+export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeResourceService,
     UserAssetPermissionResourceService, UserResourceService, DeviceControllerService,
     DeviceGroupControllerService, DeviceTypeControllerService,
     HubConnStringControllerService, ContentDataMappingResourceService,
@@ -106,4 +109,4 @@ export const APIS = [AccountResourceService, ProtocolResourceService,
     CommandExecutionResourceService, CommandResourceService,
     CampaignDataResourceService, CampaignRequestResourceService,
     FaultControllerService, HubConnStringControllerService,
-    ReferenceDataFilesControllerService];
+    ReferenceDataFilesControllerService, PackageVersionRuleResourceService];

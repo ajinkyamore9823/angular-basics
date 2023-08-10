@@ -65,12 +65,14 @@ import { DeleteNodeComponent } from './components/shared-json-editor/delete-node
 // import { TreeNodesComponent } from './components/shared-json-editor/tree-nodes/tree-nodes.component';
 import {CdkTableModule} from '@angular/cdk/table';
 import {CdkTreeModule} from '@angular/cdk/tree';
-import {HttpClientModule} from '@angular/common/http';
+import {HttpClient, HttpClientModule} from '@angular/common/http';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { NodePopupComponent, AddNodeDialog } from './components/shared-json-editor/node-popup/node-popup.component';
 import { RemoveConfirmPopupComponent } from './components/shared-json-editor/remove-confirm-popup/remove-confirm-popup.component';
 import { AddPopupComponent } from './components/shared-json-editor/add-popup/add-popup.component';
 import { DataTableComponent } from './components/data-table/data-table.component';
+import { Configuration, OtaTypeResourceService, ProtocolResourceService } from 'api-lib';
+import { DeviceManagementLibService } from './device-management-lib.service';
 @NgModule({
   declarations: [
     DeviceManagementLibComponent,
@@ -110,7 +112,7 @@ import { DataTableComponent } from './components/data-table/data-table.component
     NodePopupComponent,
     RemoveConfirmPopupComponent,
     AddPopupComponent,
-    DataTableComponent
+    DataTableComponent,
   ],
   imports: [
     NgxDatatableModule.forRoot({
@@ -122,6 +124,7 @@ import { DataTableComponent } from './components/data-table/data-table.component
     }),
     CommonModule,
     NgbModule,
+    HttpClientModule,
     DeviceManagementRoutingModule,
     SharedMaterialLibModule,
     CommonLibModule,
@@ -153,11 +156,33 @@ import { DataTableComponent } from './components/data-table/data-table.component
     }),
     NgxChartsModule,
   ],
+  providers: [
+    // Provide the services with appropriate configurations
+    {
+      provide: ProtocolResourceService,
+      useFactory: (httpClient: HttpClient) => {
+        const deviceManagementBasePath = 'https://your-device-management-api-url';
+        const configuration = new Configuration();
+        return new ProtocolResourceService(httpClient, deviceManagementBasePath, configuration);
+      },
+      deps: [HttpClient],
+    },
+    {
+      provide: OtaTypeResourceService,
+      useFactory: (httpClient: HttpClient) => {
+        const deviceManagementBasePath = 'https://your-device-management-api-url';
+        const configuration = new Configuration();
+        return new OtaTypeResourceService(httpClient, deviceManagementBasePath, configuration);
+      },
+      deps: [HttpClient],
+    },
+    // Other providers
+  ],
   exports: [
     DeviceManagementLibComponent,
-    
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
+  
 })
 
 export class DeviceManagementLibModule { }

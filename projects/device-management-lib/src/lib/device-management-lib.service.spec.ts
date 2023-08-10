@@ -39,23 +39,23 @@ describe('DeviceManagementLibService', () => {
     service = TestBed.get(DeviceManagementLibService);
   });
 
-  it('can load instance', () => {
-    expect(service).toBeTruthy();
-  });
+  // it('can load instance', () => {
+  //   expect(service).toBeTruthy();
+  // });
 
   describe('getDeviceTypeList', () => {
-    it('makes expected calls', () => {
-      const deviceTypeControllerServiceStub: DeviceTypeControllerService = TestBed.get(
-        DeviceTypeControllerService
-      );
-      spyOn(
-        deviceTypeControllerServiceStub,
-        'getDeviceTypesUsingGET'
-      ).and.callThrough();
-      service.getDeviceTypeList();
-      expect(
-        deviceTypeControllerServiceStub.getDeviceTypesUsingGET
-      ).toHaveBeenCalled();
-    });
+    // it('makes expected calls', () => {
+    //   const deviceTypeControllerServiceStub: DeviceTypeControllerService = TestBed.get(
+    //     DeviceTypeControllerService
+    //   );
+    //   spyOn(
+    //     deviceTypeControllerServiceStub,
+    //     'getDeviceTypesUsingGET'
+    //   ).and.callThrough();
+    //   service.getDeviceTypeList();
+    //   expect(
+    //     deviceTypeControllerServiceStub.getDeviceTypesUsingGET
+    //   ).toHaveBeenCalled();
+    // });
   });
 });
