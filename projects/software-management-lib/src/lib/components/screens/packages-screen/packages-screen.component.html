@@ -13,8 +13,13 @@
       <div class="py-3">
         <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;overflow: auto;">
 
-
-
+          <div class="search-wrapper mt-3">
+            <input class="search-input" placeholder="Search" type="search"
+                [(ngModel)]="searchQuery"
+                (ngModelChange)="applySearch()">
+            <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+        </div>
+        
           <mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="true ? 56 : 0">
             <mat-sidenav #snav [mode]="'over'" [fixedInViewport]="true" [fixedTopGap]="0" [fixedBottomGap]="0"
               position="end" class="row">
@@ -105,6 +110,7 @@
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 2em !important;">
+                    <div *ngIf="element[displayedColumns[3]]" [style]="getCircleStyles(element[displayedColumns[3]])"></div>
                     <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0;"
                       title="{{element[displayedColumns[3]]}}"> {{ element[displayedColumns[3]] }}</div>
                   </mat-cell>
@@ -187,9 +193,21 @@
           <h3 *ngIf="!dataSource[0]" class="p-1 px-5" style="align-content: center;font-family: 'Helvetica Neue';font-size: 16px;">No records
             found
           </h3>
+        
+          
 
           <div class="row-sb p-3 mt-3 vcenter">
-            <div>
+            <div class="container">
+              <div class="total-packages">
+                Total {{totalPackage}} Packages
+              </div>
+            
+              <div class="page-size-container">
+                <span class="page-size-title">Row per page</span>
+                <app-dropdown #dgnRowPerPage id ="dgnRowPerPage" style="font-size: 16px; margin-right: 5px; min-width: auto !important;" [options]="pageSizeOptions" [key]="'value'"
+                (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
+              </app-dropdown>
+              </div>
             </div>
             <div class="px-3" *ngIf="PAGES > 1">
               <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">

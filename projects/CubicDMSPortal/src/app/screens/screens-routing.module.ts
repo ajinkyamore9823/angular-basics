@@ -64,6 +64,14 @@ const routes: Routes = [
         },
       },
       {
+        path: 'software-version',
+        loadChildren: () => import('../software-version/software-version.module').then(m => m.SoftwareVersionModule),
+        data: {
+          breadcrumb: 'Software Management',
+          subTitle: 'Software Management'
+        },
+      },
+      {
         path: 'device-mgmt',
         loadChildren: () => import('../device-management/device-management.module').then(m => m.DeviceManagementModule),
         data: {
