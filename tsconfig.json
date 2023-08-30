@@ -90,6 +90,10 @@
         "dist/software-packagenew-lib/software-packagenew-lib/*",
         "dist/software-packagenew-lib"
       ],
+      "software-version-lib": [
+        "dist/software-version-lib/software-version-lib",
+        "dist/software-version-lib"
+      ],
       "user-management-lib": [
          "dist/user-management-lib"
       ]

@@ -90,6 +90,29 @@ export class PackagesScreenComponent implements OnInit {
 
   packageName = '';
 
+  selectedPageSize: number = 10;
+  pageSizeOptions =[
+    {
+      value :"5"
+    },
+    {
+      value : "10"
+    },
+    {
+      value :"15"
+    },
+    {
+      value :"20"
+    },
+    {
+      value :"25"
+    }
+  ];
+
+  searchQuery: string = '';
+  totalPackage =0;
+
+
  
 
   onPackageClicked() {
@@ -340,7 +363,7 @@ onRejectClicked(packageVersion: any) {
 
     const packageApprovalStatus = 'pending';
 
- 
+
 
     this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, packageApprovalStatus, 0, 1000).subscribe(
 
@@ -378,7 +401,8 @@ onRejectClicked(packageVersion: any) {
 
       this.PAGES = this.dataSource.length;
 
- 
+      this.totalPackage = this.content.length;
+      
 
       console.log('Updated dataSource:', this.dataSource);
 
@@ -531,8 +555,35 @@ onRejectClicked(packageVersion: any) {
   }
 
  
-
+  afterSelectingPageSize(event){
+    this.selectedPageSize = event.value;
+    this.dataSource = PaginationComponent.processPages(this.content,this.PAGES,this.selectedPageSize)
+  }
  
+  
+  
+
+  applySearch() {
+    if (this.searchQuery.trim() === '') {
+      this.content = this.dataSource1; // Reset to original data when search query is empty
+    } else {
+      const searchTerm = this.searchQuery.toLowerCase();
+      this.content = this.dataSource1.filter(item =>
+        (item.Name && item.Name.toLowerCase().includes(searchTerm)) ||
+        (item.Description && item.Description.toLowerCase().includes(searchTerm)) ||
+        (item['Target Device'] && item['Target Device'].toLowerCase().includes(searchTerm))
+      );
+    }
+  
+  console.log('Updated content:', this.content);
+  this.PAGES = this.dataSource.length;
+  this.CURR_PAGE = 1; // Reset to first page when search query changes
+  this.dataSource = PaginationComponent.processPages(this.content, this.CURR_PAGE, this.PER_PAGE);
+}
+
+
+
+
 
 }
 

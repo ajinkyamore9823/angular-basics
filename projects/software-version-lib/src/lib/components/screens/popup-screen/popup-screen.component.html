@@ -1,0 +1,52 @@
+<div
+    style="border: solid 1px#009AFF;border-radius: 20px; background-color: #202E38; box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);padding: 1em 1em;color: #FFF; position: relative;">
+    <!-- <div (click)="onCancleClicked();">
+        <img src="assets/img/delete.svg" alt="Cancel Icon"
+            style="height: 25px;width: 25px;position: absolute;top: 20px;right: 20px;">
+    </div> -->
+    <form [formGroup]="newSWVersionForm">
+        <div class="container px-5 mb-4 py-2">
+            <h2 style="font-family: 'Helvetica Neue Bold';font-size: 18px;">{{data?.contentType == 'SOFTWARE'?'Create Software Campaign':'Create Software Package Version'}}</h2>
+
+            <div>
+                <div style="font-size: 12px;font-family: 'Helvetica Neue';">Package Version Name:</div>
+                <input placeholder="Enter Version Name" formControlName="versionName" id="versionName"
+                    name="versionName" [(ngModel)]="createCampaignPayload.title" class="form-control popup-input"
+                    type="text" autocomplete="off">
+                &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                    *ngIf="errorHandlingService.getErrorMsgsForFields(newSWVersionForm.get('versionName')).hasError">
+                    {{ errorHandlingService.getErrorMsgsForFields(newSWVersionForm.get('versionName')).getErrorMsg }}
+                </small>
+            </div>
+
+            <div class="mt-2">
+                <div style="font-size: 12px;font-family: 'Helvetica Neue';">Package version Description:</div>
+                <input formControlName="versionDescription" id="campaignDesc" name="campaignDesc"
+                    placeholder="Enter Version Description" [(ngModel)]="data.versionDescription"
+                    class="form-control popup-input" type="text" autocomplete="off">
+                &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                    *ngIf="errorHandlingService.getErrorMsgsForFields(newSWVersionForm.get('versionDescription')).hasError">
+                    {{
+                    errorHandlingService.getErrorMsgsForFields(newSWVersionForm.get('versionDescription')).getErrorMsg
+                    }}
+                </small>
+            </div>
+
+            <div class="mt-2">
+                <div style="font-size: 16px;font-family: 'Helvetica Neue';">Do you want to create the software version with name and description?
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div style="text-align: right;">
+            <div style="display: inline-block;">
+                <app-button color="secondary" (click)="onCancleClicked()">Cancel</app-button>
+                <app-button style="margin-left: 10px;" (click)="confirmCreateSWVersion()">Save</app-button>
+            </div>
+        </div>
+    </form>
+
+</div>
