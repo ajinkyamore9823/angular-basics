@@ -72,6 +72,14 @@ const routes: Routes = [
         },
       },
       {
+        path: 'binary-upload',
+        loadChildren: () => import('../binary-upload/binary-upload.module').then(m => m.BinaryUploadModule),
+        data: {
+          breadcrumb: 'Software Management',
+          subTitle: 'Software Management'
+        },
+      },
+      {
         path: 'device-mgmt',
         loadChildren: () => import('../device-management/device-management.module').then(m => m.DeviceManagementModule),
         data: {

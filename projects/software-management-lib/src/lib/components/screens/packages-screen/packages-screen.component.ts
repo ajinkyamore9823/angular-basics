@@ -64,6 +64,10 @@ export class PackagesScreenComponent implements OnInit {
     this.router.navigateByUrl('/screens/software-management/new');
   }
 
+  onBinaryClicked(){
+    this.router.navigateByUrl('/screens/software-management/binary');
+  }
+
   showCalender(element) {
     if (this.selectedRow === element) {
       this.show = element.Id;

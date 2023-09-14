@@ -27,13 +27,18 @@
         <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;overflow: auto;">
 
          
+          <div class="row-sb p-3  vcenter">
+            
+            <div class="total-packages">
+              Total {{totalPackage}} Packages
+            </div>
+         
           <div class="search-wrapper mt-3">
             <input class="search-input" placeholder="Search" type="search"
                 [(ngModel)]="searchQuery"
                 (ngModelChange)="applySearch()">
             <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
-        </div>
-
+        </div></div>
           <mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="true ? 56 : 0">
 
             <mat-sidenav #snav [mode]="'over'" [fixedInViewport]="true" [fixedTopGap]="0" [fixedBottomGap]="0"
@@ -155,7 +160,7 @@
                   <mat-cell *matCellDef="let element" style="padding-left: 2em !important;">
 
                     <div
-                      style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0;"
+                      style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 0px 0 0;"
                       title="{{element[displayedColumns[1]]}}"> {{ element[displayedColumns[1]] }}</div>
 
                   </mat-cell>
@@ -179,7 +184,7 @@
                   <mat-cell *matCellDef="let element" style="padding-left: 2em !important;">
 
                     <div
-                      style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0;"
+                      style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 0px 0 0;"
                       title="{{element[displayedColumns[2]]}}"> {{ element[displayedColumns[2]] }}</div>
 
                   </mat-cell>
@@ -200,38 +205,30 @@
 
                   </mat-header-cell>
 
-                  <mat-cell *matCellDef="let element" style="padding-left: 1em !important;">
-
-                    <div style="width: 55%;">
-
-                      <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">
-
-                        <span style="padding-right: 12px;padding-left: 1em !important;font-family: 'Helvetica Neue';"
-                          title="{{element[displayedColumns[3]] | date : 'MMM d, y, h:mm:ss a'}}">{{element[displayedColumns[3]]
-
-                          | date : 'MMM d, y, h:mm:ss a' }}</span>
-
-                      </div>
-
-                    </div>
-
-                    <span>
-
+                  <mat-cell *matCellDef="let element" style="padding-left: 1em !important; white-space: nowrap;">
+                    <div style="display: flex; align-items: center;">
+                      <span style="flex: 1; padding-right: 0px; font-family: 'Helvetica Neue';">
+                        {{ element[displayedColumns[3]] | date : 'MMM d, y, h:mm:ss a' }}
+                      </span>
+                  
                       <img *ngIf="selectedRow == element"
-                        style="cursor: pointer;padding: 0;height: 20.53px; width: 23.23px;"
-                        (click)="showCalender(element)" src="assets/img/calender.svg" alt="Calender" />
-
-                      <calender [show]="this.show == element.Id" (afterCancleClicked)="closeCalc($event)"
-                        [isCompValid]="isCompValid"
-                        description="Are you sure, do you want to change the package effective date?"
-                        style="display: block; position: absolute;bottom: 0px;z-index: 5;top: 55px;font-family: 'Helvetica Neue';"
-                        (afterDateSelected)="afterDateSelected($event)">
-
+                           style="cursor: pointer; padding: 0; height: 20.53px; width: 23.23px;"
+                           (click)="showCalender(element)"
+                           src="assets/img/calender.svg"
+                           alt="Calendar"
+                      >
+                  
+                      <calender [show]="this.show == element.Id"
+                                (afterCancleClicked)="closeCalc($event)"
+                                [isCompValid]="isCompValid"
+                                description="Are you sure, do you want to change the package effective date?"
+                                style="display: block; position: absolute; bottom: 0px; z-index: 5; top: 55px; font-family: 'Helvetica Neue';"
+                                (afterDateSelected)="afterDateSelected($event)"
+                      >
                       </calender>
-
-                    </span>
-
+                    </div>
                   </mat-cell>
+                  
 
                 </ng-container>
 
@@ -242,7 +239,7 @@
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF;
 
-                        font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                        font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;">
 
                     {{ displayedColumns[4] | uppercase}}&nbsp; <img (click)="sort(displayedColumns[3])"
                       src="assets/img/sort.svg" />
@@ -252,7 +249,7 @@
                   <mat-cell *matCellDef="let element" style="padding-left: 3em !important;">
 
                     <div
-                      style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 0 0 0;"
+                      style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 20px 0 0;margin-left: 20px;"
                       title="{{element[displayedColumns[4]]}}">
 
                       {{ element[displayedColumns[4]] }}
@@ -369,9 +366,6 @@
 
           <div class="row-sb p-3 mt-3 vcenter">
             <div class="container">
-              <div class="total-packages">
-                Total {{totalPackage}} Packages
-              </div>
             
               <div class="page-size-container">
                 <span class="page-size-title">Row per page</span>
