@@ -43,6 +43,10 @@
       "common-lib/*": [
         "dist/common-lib/*"
       ],
+      "binary-upload-lib": [
+        "dist/binary-upload-lib/binary-upload-lib",
+        "dist/binary-upload-lib"
+      ],
       "campaign-management-lib": [
         "dist/campaign-management-lib/campaign-management-lib",
         "dist/campaign-management-lib"

@@ -135,6 +135,10 @@ export class NavSidebarComponent implements OnInit {
       {
         name : 'Software Version Management',
         link: '/screens/software-version/packages'
+      },
+      {
+        name : 'Binary File Upload',
+        link: '/screens/binary-upload/packages'
       }
       ]
     },
