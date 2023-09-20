@@ -75,7 +75,7 @@ export class PackagesScreenComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.intercom.setSelectedModule('software-mgmt');
+    this.intercom.setSelectedModule('binary-mgmt');
     this.getPackageData();
     this.breadHeight = this.intercom.getPersist('breadHeight');
     
@@ -184,33 +184,6 @@ export class PackagesScreenComponent implements OnInit {
     this.dataSource = PaginationComponent.processPages(this.dataSource1, this.PAGES, this.PER_PAGE)
   }
 
-
-  afterDateSelected(event: any) {
-    console.log(event);
-    console.log(this.selectedRow);
-    let payload = {
-      "activationTime": event,//event+"T18:12:05.415Z",
-      "description": this.selectedRow.Description,
-      "packageVersionId": this.selectedRow.Id
-    }
-    this.packageService.updatePackageVersionUsingPUT(payload).subscribe(data => {
-      console.log("Updated date for : " + payload.packageVersionId);
-      this.intercom
-        .showToaster(
-          'Packge Version Updated',
-          `The package activation date updated successfully`,
-          TOASTER_TYPES.SUCCESS);
-      this.show = 0;
-      this.getPackageData();
-    }, error => {
-      this.intercom
-        .showToaster(
-          'Packge Version Update',
-          `The package activation date update failed`,
-          TOASTER_TYPES.ERROR);
-    });
-  }
-
   closeCalc(event: any) {
     this.show = 0;
   }
@@ -237,24 +210,6 @@ export class PackagesScreenComponent implements OnInit {
     });
   }
 
-  getStatusColor(status: string): string {
-    const statusColorMap = {
-      'pending': '#FFBF00',
-      'approved': '#00B918',
-      'rejected': '#DF1E16'
-    };
-    const defaultColor = 'gray'; // Default color if status doesn't match any mapping
-    return statusColorMap[status.toLowerCase()] || defaultColor;
-  }
-
-  getCircleStyles(status: string): string {
-    const circleColor = this.getStatusColor(status);
-    if (circleColor) {
-      return `width: 12px; height: 12px; border-radius: 50%; background-color: ${circleColor}; margin-right: 10px;`;
-    } else {
-      return ''; 
-    }
-  }
 
  
 
