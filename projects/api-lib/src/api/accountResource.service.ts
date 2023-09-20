@@ -123,6 +123,42 @@ export class AccountResourceService {
     }
 
     /**
+     * First time User login through SSO
+     * This API endpoint will register the user in DB.  It decrypt the access token and get the details of the user and save it in DB if user doesn&#39;t exist, &amp; return response DTO with HTTP status (201)   If user already exists, then it will return the response DTO with HTTP status (200), instead of creating in DB.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAccountDetailsUsingGET(observe?: 'body', reportProgress?: boolean): Observable<UserDTO>;
+    public getAccountDetailsUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<UserDTO>>;
+    public getAccountDetailsUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<UserDTO>>;
+    public getAccountDetailsUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<UserDTO>(`${this.basePath}/api/v1/profile/account-details`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * API to register tenant with type
      * 
      * @param tenantDTO Provide the tenant information

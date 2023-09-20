@@ -76,7 +76,19 @@
             </span></button>
         </p>
 
+        <!--***************************** SSO SIGN IN *************************************-->
+        <p class="mt-1" [class.old-theme]="theme === 'old'">
+          <button id="login-submit" mat-raised-button class="submit-button" type="button" color="primary"
+            [disabled]="isLoading" (click)="ssologin()"><span id="signin-span">SSO SIGN
+              IN </span><span id="loader-signin">
+              <mat-spinner *ngIf="isLoading" diameter=20></mat-spinner>
+            </span></button>
+        </p>
+        <!--***************************** SSO SIGN IN *************************************-->
+
       </form>
+
+    
     </div>
   </div>
 </div>
