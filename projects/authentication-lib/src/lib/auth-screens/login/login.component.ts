@@ -29,15 +29,31 @@ export class LoginComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.authService.getAllTenant();
-    if (history.state.errorMessage === 'Session Expired') {
-      this.msgType = 'error';
-      this.message = 'Session expired. Please sign in again.';
-    }
-
-    if (history.state.errorMessage === 'Password reset') {
-      this.msgType = 'success';
-      this.message = 'Password reset successful!';
+    // Create user and redirect to dashboard for SSO login
+    if(this.authService.isSSOLoggedIn()) {
+      this.isLoading = true;
+      this.authService.fetchUserAfterSSOLogin()
+      .then(() => {
+        this.message = null;
+        this.msgType = null;
+        this.isLoading = false;
+        this.router.navigate(['screens']);
+      }).catch(err => {
+        this.isLoading = false;
+        this.message = err;
+        this.msgType = 'error';
+      });
+    } else {
+      this.authService.getAllTenant();
+      if (history.state.errorMessage === 'Session Expired') {
+        this.msgType = 'error';
+        this.message = 'Session expired. Please sign in again.';
+      }
+  
+      if (history.state.errorMessage === 'Password reset') {
+        this.msgType = 'success';
+        this.message = 'Password reset successful!';
+      }
     }
   }
 
@@ -55,6 +71,12 @@ export class LoginComponent implements OnInit {
 
   get formControls() {
     return this.loginForm.controls;
+  }
+
+  // Method for SSO login
+  ssologin() {
+    this.isLoading = true;
+    this.authService.ssoSignIn();
   }
 
   login() { // calling login on Form Submit Button
@@ -80,4 +102,4 @@ export class LoginComponent implements OnInit {
   forgotPassword() { // navigating to forgot-password page
     this.router.navigate(['auth/forgot-password']);
   }
-  }
+}

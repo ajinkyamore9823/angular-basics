@@ -32,6 +32,27 @@ import * as atlas from 'azure-maps-control';
 //   return new TranslateHttpLoader(http, 'assets/i18n/', `.json`);
 // }
 
+/* *****************************************************************************/
+
+import { KeycloakAngularModule, KeycloakService } from 'keycloak-angular';
+
+function initializeKeycloak(keycloak: KeycloakService) {
+  return () =>
+    keycloak.init({
+      config: {
+        url: environment.keycloak.issuer,
+        realm: environment.keycloak.realm,
+        clientId: environment.keycloak.clientId,
+      },
+      initOptions: {
+        onLoad: 'check-sso',
+        silentCheckSsoRedirectUri: window.location.origin + '/assets/silent-check-sso.html',
+      }
+    });
+}
+
+/* ***************************************************** */
+
 export function apiConfigFactory(): Configuration {
   /*  setting authorization key's value null here as it will be set from interceptor while
    making api calls */
@@ -61,6 +82,7 @@ export function apiConfigFactory(): Configuration {
     FormsModule,
     ReactiveFormsModule,
     MatTableModule,
+    KeycloakAngularModule,
     ApiModule.forRoot(apiConfigFactory),    // TODO: proper api initialisation
     // TranslateModule.forRoot({
     //   loader: {
@@ -84,7 +106,18 @@ export function apiConfigFactory(): Configuration {
     useFactory: InitConfig,
     deps: [AppConfig],
     multi: true
-  }, { provide: LocationStrategy, useClass: HashLocationStrategy },
+  }, 
+
+  /* **************************************** */
+  {
+    provide: APP_INITIALIZER,
+    useFactory: initializeKeycloak,
+    multi: true,
+    deps: [KeycloakService],
+  },
+
+  /* **************************************** */
+  { provide: LocationStrategy, useClass: HashLocationStrategy },
   { provide: HTTP_INTERCEPTORS, useClass: ApplicationInterceptor, multi: true },
   { provide: BASE_PATH, useValue: environment.baseUrl },  // TODO: proper base path
     RouterEventsService
