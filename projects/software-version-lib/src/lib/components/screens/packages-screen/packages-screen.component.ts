@@ -137,7 +137,7 @@ export class PackagesScreenComponent implements OnInit {
 
     
 
-    this.intercom.setSelectedModule('software-pckg');
+    this.intercom.setSelectedModule('binary-mgmt');
 
     this.getPackageData();
 

@@ -1,0 +1,312 @@
+<base-layout pageTitle="Software Management" breadcrumb="Software Management > Binary Mapping">
+  <div class="container-fluid py-4 px-5" >
+    <div style="position: relative;">
+        <div style="position: sticky;top: 0vh;background-color: #1f2327;z-index: 10000;" >
+          <creation-content-area [contentOptions]="contentOptions">
+
+            <!-- <div style="position: absolute; right: 0; z-index: 10000; top: 0.5em;">
+              <app-button style="margin-right: 10px;">Cancel</app-button>
+              <app-button >Create</app-button>
+            </div> -->
+            
+    
+            <!-- <tabs [tabs]='["Binary Mapping"]' style="display: block;margin: 0 10px;"></tabs> -->
+          </creation-content-area>
+
+          </div>
+          <div class="py-3">
+<div class="">
+
+    <div>
+  
+      <div>
+  
+  
+  
+        <div style="justify-content: center;padding-bottom: 1rem;" class="row-vc">
+          <!-- <app-scrollabel-tabs #child [showBtn]="false" [scrollable]='false' [tabs]="tabs"
+            (emitSelectedTab)="selectedTab($event)" (tabValue)="checkTabAfterValue($event)">
+          </app-scrollabel-tabs> -->
+
+        </div>
+  
+  
+        <div  style="max-width: 60%;flex: 1;margin: 2em auto;">
+  
+          <form class="needs-validation" [formGroup]="newSWPkgForm">
+  
+            <div class="d-flex">
+              <div style="flex: 1;width: 400px;height: 471px;margin-right: 15px;">
+            <div class="form-group form-flat" style="display: inline-block; margin-right: 100px;">
+              <div class="w-100">
+                <label for="first_name" style="padding-bottom: 9px;">Package name:</label>
+                <input placeholder="Enter Package Name" formControlName="swName" name="swName"
+                  [(ngModel)]="formData.title" id="first_name" class="form-control" type="text" autocomplete="off"
+                  >
+                &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+                  *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('swName')).hasError">
+                  {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('swName')).getErrorMsg }}
+                </small>
+              </div>
+            </div>
+  
+
+            <div class="form-group form-flat" style="display: inline-block; margin-right: 100px;">
+              <div class="w-100">
+                <label for="last_name" style="padding-bottom: 9px;">Package description:</label>
+                <input formControlName="description" placeholder="Enter Package Description" name="decs"
+                  [(ngModel)]="formData.description" class="form-control" type="text" autocomplete="off"
+                   style="height: 146px; width: 400px;">
+                &nbsp;
+                <small style="font-size: 12px;" class="form-text text-danger"
+                  *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('description')).hasError">
+                  {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('description')).getErrorMsg }}
+                </small>
+              </div>
+            </div>
+
+            <div class="form-group form-flat" style="display: inline-block;margin-right: 100px;">
+              <div class="w-100">
+                <label for="last_name" style="padding-bottom: 9px;width: 200px;">Target Device Types:</label>
+                <div style="width: 400px;">
+                <app-dropdown formControlName="deviceType" [key]="'deviceOptions'"
+                  [value]="deviceType" [label]="deviceType" [options]="deviceTypeOptions"
+                  (afterSelected)="afterSelectingDeviceType($event)" >
+                </app-dropdown></div>
+                &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+                  *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('deviceType')).hasError">
+                  {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('deviceType')).getErrorMsg }}
+                </small>
+              </div>
+            </div>
+
+            <div class="form-group form-flat " style="display: inline-block;margin-right: 120px;">
+              <div class="w-100">
+                <label for="first_name" style="padding-bottom: 9px;">
+                  Effective Date:
+                </label>
+                <div class="input-group mb-2" (click)="showCalender()" style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;
+                       border: 1px solid #6D6E70; padding: 0.5em 1em;border-radius: 8px;width: 400px;height: 75px;">
+                  <div>
+                    <span *ngIf="selectedDate" style="color: #FFF;font-size: 16px;line-height: 19px;">{{
+                      selectedDate | date : 'MMM d, y, h:mm:ss a'}}</span>
+                    <span *ngIf="!selectedDate" style="color: #6D6E70;font-size: 16px;line-height: 19px;">Add Effective
+                      Date</span>
+                  </div>
+                  <img src="assets/img/calender.svg" alt="">
+                </div>
+                &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+                  *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('selectedDate')).hasError">
+                  {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('selectedDate')).getErrorMsg }}
+                </small>
+                <calender [(show)]="showC"  [isCompValid]="isCompValid"
+                  description="Are you sure, do you want to add the package effective date ?"
+                  style="display: block; position: absolute; left: 30vw; top: 30vh;z-index: 10000;">
+                </calender>
+              </div>
+            </div>
+  
+            <!-- <div class="form-group form-flat">
+                <div class="w-100">
+                  <label for="last_name" style="padding-bottom: 9px;">Package Version:</label>
+                  <app-dropdown formControlName="deviceType" [key]="'deviceOptions'" style="width: 240px;"
+                    [value]="deviceType" [label]="deviceType" [options]="deviceTypeOptions"
+                    (afterSelected)="afterSelectingDeviceType($event)" (change)="checkPageValidation({})">
+                  </app-dropdown>
+                  &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+                    *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('deviceType')).hasError">
+                    {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('deviceType')).getErrorMsg }}
+                  </small>
+                </div>
+              </div> -->
+  
+            </div>
+  
+           
+                <!-- Left Column -->
+              
+              
+                <div style="flex: 1;width: 400px;height: 471px;margin-left: 15px;">
+                <div class="form-group form-flat" style="display: inline-block; margin-right: 70px;">
+                  <div class="w-100">
+                    <label for="last_name" style="padding-bottom: 9px;">Package Version:</label>
+                    <div style="width: 400px;">
+                    <app-dropdown formControlName="deviceType" [key]="'deviceOptions'" style="width: 240px;"
+                      [value]="deviceType" [label]="deviceType" [options]="deviceTypeOptions"
+                      (afterSelected)="afterSelectingDeviceType($event)" >
+                    </app-dropdown></div>
+                    &nbsp;
+                    <small style="font-size: 12px;" class="form-text text-danger"
+                      *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('deviceType')).hasError">
+                      {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('deviceType')).getErrorMsg }}
+                    </small>
+                  </div>
+                </div>
+              
+                <!-- Below the Right Column -->
+                <div class="form-group form-flat" style="display: inline-block; margin-right: 70px;">
+                  <div class="w-100" style="margin-left: auto;padding-top: 10px;">
+                    <label for="last_name" style="padding-bottom: 9px;">Binary File:</label>
+                    <div style="width: 400px;">
+                    <app-dropdown formControlName="deviceType" [key]="'deviceOptions'" style="width: 240px;"
+                      [value]="deviceType" [label]="deviceType" [options]="deviceTypeOptions"
+                      (afterSelected)="afterSelectingDeviceType($event)">
+                    </app-dropdown></div>
+                    &nbsp;
+                    <small style="font-size: 12px;" class="form-text text-danger"
+                      *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('deviceType')).hasError">
+                      {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('deviceType')).getErrorMsg }}
+                    </small>
+                  </div>
+                </div>
+             
+             
+              
+  
+  
+  
+  
+            <!-- <div class="form-group form-flat">
+  
+  
+  
+              <div class="w-100">
+  
+  
+  
+                <label for="last_name">Package Version #</label>
+  
+  
+  
+                <div
+                  style=" color: #FFFFFF;font-family: 'Helvetica Neue Bold'; font-size: 16px; font-weight: bold; letter-spacing: 0; padding-top: 16px;  line-height: 19px">
+  
+  
+  
+                  {{ dataSource.data.OpSoftwareManifest['version-num'] }} -->
+  
+  
+  
+                  <!-- {{versionNumber || "NA"}}
+  
+  
+  
+                </div>
+  
+  
+  
+              </div>
+  
+  
+  
+            </div> -->
+  
+  
+  
+  
+  
+  
+           
+            <!-- <div class="form-group form-flat" style="display: inline-block;margin-right: 100px;">
+              <div class="w-100">
+                <label for="last_name" style="padding-bottom: 9px;">Target Device Types:</label>
+                <app-dropdown formControlName="deviceType" [key]="'deviceOptions'" style="width: 240px;"
+                  [value]="deviceType" [label]="deviceType" [options]="deviceTypeOptions"
+                  (afterSelected)="afterSelectingDeviceType($event)" (change)="checkPageValidation({})">
+                </app-dropdown>
+                &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+                  *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('deviceType')).hasError">
+                  {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('deviceType')).getErrorMsg }}
+                </small>
+              </div>
+            </div> -->
+  
+            <div class="form-group form-flat" style="display: inline-block; margin-right: 70px;">
+                <div class="w-100">
+                  <label for="last_name" style="padding-bottom: 9px;">Digest Data:</label>
+                  <div style="width: 400px;">
+                  <app-dropdown formControlName="deviceType" [key]="'deviceOptions'" style="width: 240px;"
+                    [value]="deviceType" [label]="deviceType" [options]="deviceTypeOptions"
+                    (afterSelected)="afterSelectingDeviceType($event)" >
+                  </app-dropdown></div>
+                  &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+                    *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('deviceType')).hasError">
+                    {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('deviceType')).getErrorMsg }}
+                  </small>
+                </div>
+              </div>
+
+              <div class="form-group form-flat" style="display: inline-block; margin-right: 70px;">
+                <div class="w-100" style="padding-top: 10px;">
+                  <label for="last_name" style="padding-bottom: 9px;">Digest Method:</label>
+                  <div style="width: 400px;">
+                  <app-dropdown formControlName="deviceType" [key]="'deviceOptions'" style="width: 240px;"
+                    [value]="deviceType" [label]="deviceType" [options]="deviceTypeOptions"
+                    (afterSelected)="afterSelectingDeviceType($event)" >
+                  </app-dropdown></div>
+                  &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+                    *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('deviceType')).hasError">
+                    {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('deviceType')).getErrorMsg }}
+                  </small>
+                </div>
+              </div>
+           
+  
+            <!-- <div class="form-group form-flat " style="display: inline-block;margin-right: 120px;">
+              <div class="w-100">
+                <label for="first_name" style="padding-bottom: 9px;">
+                  Effective Date:
+                </label>
+                <div class="input-group mb-2" (click)="showCalender()" style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;
+                       border: 1px solid #6D6E70; padding: 0.5em 1em;border-radius: 8px;width: auto;">
+                  <div>
+                    <span *ngIf="selectedDate" style="color: #FFF;font-size: 16px;line-height: 19px;">{{
+                      selectedDate | date : 'MMM d, y, h:mm:ss a'}}</span>
+                    <span *ngIf="!selectedDate" style="color: #6D6E70;font-size: 16px;line-height: 19px;">Add Effective
+                      Date</span>
+                  </div>
+                  <img src="assets/img/calender.svg" alt="">
+                </div>
+                &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+                  *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('selectedDate')).hasError">
+                  {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('selectedDate')).getErrorMsg }}
+                </small>
+                <calender [(show)]="showC" (afterDateSelected)="afterDateSelected($event)" [isCompValid]="isCompValid"
+                  description="Are you sure, do you want to add the package effective date ?"
+                  style="display: block; position: absolute; left: 30vw; top: 30vh;z-index: 10000;">
+                </calender>
+              </div>
+            </div> -->
+  
+            <div class="form-group form-flat" style="display: inline-block; margin-right: 70px;">
+                <div class="w-100">
+                  <label for="second_name" style="padding-bottom: 9px;">Estimate Time:</label>
+                  <input placeholder="Enter Estimate Time:" formControlName="esTime" name="esTime"
+                    [(ngModel)]="formData.Estimate" id="second_name" class="form-control" type="text" autocomplete="off"
+                    >
+                  &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+                    *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('esTime')).hasError">
+                    {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('esTime')).getErrorMsg }}
+                  </small>
+                </div>
+              </div>
+            </div>
+            </div>
+          </form>
+  
+
+        </div>
+  
+  
+      </div>
+  
+    </div>
+  
+  
+  
+  </div>
+  </div>
+</div>
+<!-- </creation-content-area> -->
+</div>
+</base-layout>
