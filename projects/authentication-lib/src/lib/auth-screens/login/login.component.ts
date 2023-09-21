@@ -29,20 +29,22 @@ export class LoginComponent implements OnInit {
   }
 
   ngOnInit() {
-    // Create user and redirect to dashboard for SSO login
+        // Create user and redirect to dashboard for SSO login
     if(this.authService.isSSOLoggedIn()) {
-      this.isLoading = true;
-      this.authService.fetchUserAfterSSOLogin()
-      .then(() => {
-        this.message = null;
-        this.msgType = null;
-        this.isLoading = false;
-        this.router.navigate(['screens']);
-      }).catch(err => {
-        this.isLoading = false;
-        this.message = err;
-        this.msgType = 'error';
-      });
+      if(this.authService.authTokens.accessToken) {
+        this.isLoading = true;
+        this.authService.fetchUserAfterSSOLogin()
+        .then(() => {
+          this.message = null;
+          this.msgType = null;
+          this.isLoading = false;
+          this.router.navigate(['screens']);
+        }).catch(err => {
+          this.isLoading = false;
+          this.message = err;
+          this.msgType = 'error';
+        });
+      }
     } else {
       this.authService.getAllTenant();
       if (history.state.errorMessage === 'Session Expired') {
