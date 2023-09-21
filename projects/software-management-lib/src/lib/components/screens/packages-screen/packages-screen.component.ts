@@ -7,6 +7,7 @@ import * as moment_ from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
 
 
+
 @Component({
   selector: 'lib-packages-screen',
   templateUrl: './packages-screen.component.html',
@@ -38,9 +39,33 @@ export class PackagesScreenComponent implements OnInit {
   breadHeight = 0;
   deviceData: any = [];
   packageName = '';
+  searchQuery: string = '';
+  totalPackage =0;
+  selectedPageSize: number = 10;
+  pageSizeOptions =[
+    {
+      value :"5"
+    },
+    {
+      value : "10"
+    },
+    {
+      value :"15"
+    },
+    {
+      value :"20"
+    },
+    {
+      value :"25"
+    }
+  ];
 
   onPackageClicked() {
     this.router.navigateByUrl('/screens/software-management/new');
+  }
+
+  onBinaryClicked(){
+    this.router.navigateByUrl('/screens/software-management/binary');
   }
 
   showCalender(element) {
@@ -55,6 +80,7 @@ export class PackagesScreenComponent implements OnInit {
     this.intercom.setSelectedModule('software-mgmt');
     this.getPackageData();
     this.breadHeight = this.intercom.getPersist('breadHeight');
+    
   }
 
   afterPageSelected(page) {
@@ -105,6 +131,7 @@ export class PackagesScreenComponent implements OnInit {
       this.dataSource1 = this.content; // Stored for sorting
       this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
       this.PAGES = this.dataSource.length;
+      this.totalPackage = this.content.length;
     });
   }
 
@@ -210,4 +237,50 @@ export class PackagesScreenComponent implements OnInit {
       this.intercom.showToaster('Data Not Found', 'Currently there is no data in package to download! Please try again later.', TOASTER_TYPES.ERROR);
     });
   }
+
+  getStatusColor(status: string): string {
+    const statusColorMap = {
+      'pending': '#FFBF00',
+      'approved': '#00B918',
+      'rejected': '#DF1E16'
+    };
+    const defaultColor = 'gray'; // Default color if status doesn't match any mapping
+    return statusColorMap[status.toLowerCase()] || defaultColor;
+  }
+
+  getCircleStyles(status: string): string {
+    const circleColor = this.getStatusColor(status);
+    if (circleColor) {
+      return `width: 12px; height: 12px; border-radius: 50%; background-color: ${circleColor}; margin-right: 10px;`;
+    } else {
+      return ''; 
+    }
+  }
+
+ 
+
+  applySearch() {    
+    if (this.searchQuery.trim() === '') {
+      this.content = this.dataSource1; // Reset to original data when search query is empty
+    } else {
+      const searchTerm = this.searchQuery.toLowerCase();
+      this.content = this.dataSource1.filter(item =>
+        item.Name.toLowerCase().includes(searchTerm) ||
+        item.Description.toLowerCase().includes(searchTerm) ||
+        item['Target Device'].toLowerCase().includes(searchTerm)
+      );
+    }
+    
+    console.log('Updated content:', this.content);
+    this.PAGES = this.dataSource.length;
+    this.CURR_PAGE = 1; // Reset to first page when search query changes
+    this.dataSource = PaginationComponent.processPages(this.content, this.CURR_PAGE, this.PER_PAGE);
+  }
+  
+  afterSelectingPageSize(event){
+    this.selectedPageSize = event.value;
+    this.dataSource = PaginationComponent.processPages(this.content,this.PAGES,this.selectedPageSize)
+  }
+ 
+  
 }

@@ -1,5 +1,4 @@
 
-
 import { ChangeDetectorRef, Component, OnInit, Renderer2 } from '@angular/core';
 
 import { MatTableDataSource } from '@angular/material/table';
@@ -16,7 +15,7 @@ import { TOASTER_TYPES } from 'common-lib';
 
 import { HttpErrorResponse } from '@angular/common/http';
 
- 
+
 
 @Component({
 
@@ -30,7 +29,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 
 export class PackagesScreenComponent implements OnInit {
 
- 
+
 
   constructor(
 
@@ -54,7 +53,7 @@ export class PackagesScreenComponent implements OnInit {
 
   ) { }
 
- 
+
 
   displayedColumns: string[] = ['Name', 'Description', 'Device Type', 'Effective Date', 'Upload Information', ' ', 'Actions'];
 
@@ -90,7 +89,30 @@ export class PackagesScreenComponent implements OnInit {
 
   packageName = '';
 
- 
+  selectedPageSize: number = 10;
+  pageSizeOptions = [
+    {
+      value: "5"
+    },
+    {
+      value: "10"
+    },
+    {
+      value: "15"
+    },
+    {
+      value: "20"
+    },
+    {
+      value: "25"
+    }
+  ];
+
+  searchQuery: string = '';
+  totalPackage = 0;
+
+
+
 
   onPackageClicked() {
 
@@ -98,7 +120,7 @@ export class PackagesScreenComponent implements OnInit {
 
   }
 
- 
+
 
   showCalender(element) {
 
@@ -114,11 +136,11 @@ export class PackagesScreenComponent implements OnInit {
 
   }
 
- 
+
 
   ngOnInit(): void {
 
-    
+
 
     this.intercom.setSelectedModule('software-pckg');
 
@@ -128,151 +150,151 @@ export class PackagesScreenComponent implements OnInit {
 
   }
 
- 
 
- 
 
- 
 
-onApproveClicked(packageVersion: any) {
 
-  console.log('Approving package version...');
 
-  const packageDataId = packageVersion.Id;
 
- 
+  onApproveClicked(packageVersion: any) {
 
-  
+    console.log('Approving package version...');
 
-  
+    const packageDataId = packageVersion.Id;
 
-  this.packageDataService.updatePackageDataStatusUsingPUT(packageDataId, 'approved')
 
-    .subscribe(
 
-      (response: any) => {
 
-        console.log('Package version approval response:', response);
 
-        console.log('Response Type:', typeof response);
 
-        this.dataSource[0] = this.dataSource[0].filter(x=> x.Id != packageVersion.Id);
 
-  
+    this.packageDataService.updatePackageDataStatusUsingPUT(packageDataId, 'approved')
 
-      },
+      .subscribe(
 
-      (error) => {
+        (response: any) => {
 
-        console.error('Error occurred while approving package version:', error);
+          console.log('Package version approval response:', response);
 
-        console.log('Inside error callback');
+          console.log('Response Type:', typeof response);
 
-        if (error instanceof HttpErrorResponse) {
+          this.dataSource[0] = this.dataSource[0].filter(x => x.Id != packageVersion.Id);
 
-          console.log('HttpErrorResponse:', error);
 
-          console.log('Status:', error.status);
 
-          console.log('Status Text:', error.statusText);
+        },
 
-          console.log('Response Body:', error.error);
+        (error) => {
 
-        }
+          console.error('Error occurred while approving package version:', error);
 
-        // Handle the error or show an error message to the user if necessary.
+          console.log('Inside error callback');
 
-      },
+          if (error instanceof HttpErrorResponse) {
 
-      () => {
+            console.log('HttpErrorResponse:', error);
 
-        console.log('Subscription completed.'); // This will be printed if the subscription is completed successfully.
+            console.log('Status:', error.status);
 
-      }
+            console.log('Status Text:', error.statusText);
 
-    );
+            console.log('Response Body:', error.error);
 
- 
+          }
 
-  console.log('After subscription');
+          // Handle the error or show an error message to the user if necessary.
 
-}
+        },
 
- 
+        () => {
 
- 
-
- 
-
- 
-
-onRejectClicked(packageVersion: any) {
-
-  console.log('Rejecting package version...');
-
-  const packageDataId = packageVersion.Id;
-
-  
-
-  console.log('Before subscription');
-
-  this.packageDataService.updatePackageDataStatusUsingPUT(packageDataId, 'rejected')
-
-    .subscribe(
-
-      (response: any) => {
-
-        console.log('Package version rejection response:', response);
-
-        console.log('Response Type:', typeof response);
-
-        this.dataSource[0] = this.dataSource[0].filter(x=> x.Id != packageVersion.Id);
-
-        
-
-       
-
-      },
-
-      (error) => {
-
-        console.error('Error occurred while rejecting package version:', error);
-
-        console.log('Inside error callback');
-
-        if (error instanceof HttpErrorResponse) {
-
-          console.log('HttpErrorResponse:', error);
-
-          console.log('Status:', error.status);
-
-          console.log('Status Text:', error.statusText);
-
-          console.log('Response Body:', error.error);
+          console.log('Subscription completed.'); // This will be printed if the subscription is completed successfully.
 
         }
 
-        // Handle the error or show an error message to the user if necessary.
+      );
 
-      },
 
-      () => {
 
-        console.log('Subscription completed.'); // This will be printed if the subscription is completed successfully.
+    console.log('After subscription');
 
-      }
+  }
 
-    );
 
- 
 
-  console.log('After subscription');
 
-}
 
- 
 
- 
+
+
+
+  onRejectClicked(packageVersion: any) {
+
+    console.log('Rejecting package version...');
+
+    const packageDataId = packageVersion.Id;
+
+
+
+    console.log('Before subscription');
+
+    this.packageDataService.updatePackageDataStatusUsingPUT(packageDataId, 'rejected')
+
+      .subscribe(
+
+        (response: any) => {
+
+          console.log('Package version rejection response:', response);
+
+          console.log('Response Type:', typeof response);
+
+          this.dataSource[0] = this.dataSource[0].filter(x => x.Id != packageVersion.Id);
+
+
+
+
+
+        },
+
+        (error) => {
+
+          console.error('Error occurred while rejecting package version:', error);
+
+          console.log('Inside error callback');
+
+          if (error instanceof HttpErrorResponse) {
+
+            console.log('HttpErrorResponse:', error);
+
+            console.log('Status:', error.status);
+
+            console.log('Status Text:', error.statusText);
+
+            console.log('Response Body:', error.error);
+
+          }
+
+          // Handle the error or show an error message to the user if necessary.
+
+        },
+
+        () => {
+
+          console.log('Subscription completed.'); // This will be printed if the subscription is completed successfully.
+
+        }
+
+      );
+
+
+
+    console.log('After subscription');
+
+  }
+
+
+
+
 
   afterPageSelected(page) {
 
@@ -282,7 +304,7 @@ onRejectClicked(packageVersion: any) {
 
   }
 
- 
+
 
   onAddToCampaignClicked() {
 
@@ -302,7 +324,7 @@ onRejectClicked(packageVersion: any) {
 
   }
 
- 
+
 
   onExternalLinkClicked(element) {
 
@@ -314,7 +336,7 @@ onRejectClicked(packageVersion: any) {
 
   }
 
- 
+
 
   mouseEnter(row) {
 
@@ -322,7 +344,7 @@ onRejectClicked(packageVersion: any) {
 
   }
 
- 
+
 
   mouseLeave(row) {
 
@@ -330,7 +352,7 @@ onRejectClicked(packageVersion: any) {
 
   }
 
- 
+
 
   getPackageData() {
 
@@ -340,7 +362,7 @@ onRejectClicked(packageVersion: any) {
 
     const packageApprovalStatus = 'pending';
 
- 
+
 
     this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, packageApprovalStatus, 0, 1000).subscribe(
 
@@ -350,45 +372,46 @@ onRejectClicked(packageVersion: any) {
 
         this.content = data.content.map(x => {
 
-        return {
+          return {
 
-          Name: x.title,
+            Name: x.title,
 
-          Description: x.description || x.targetType,
+            Description: x.description || x.targetType,
 
-          'Device Type': x.targetType,
+            'Device Type': x.targetType,
 
-          'Effective Date': x.activationTime,
+            'Effective Date': x.activationTime,
 
-          'Upload Information': x.uploadInformation || x.version,
+            'Upload Information': x.uploadInformation || x.version,
 
-          Id: x.packageDataId,
+            Id: x.packageDataId,
 
-          data: x
+            data: x
 
-        };
+          };
+
+        });
+
+        this.content.sort((a, b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
+
+        this.dataSource1 = this.content; // Stored for sorting
+
+        this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
+
+        this.PAGES = this.dataSource.length;
+
+        this.totalPackage = this.content.length;
+
+
+        console.log('Updated dataSource:', this.dataSource);
 
       });
 
-      this.content.sort((a, b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
-
-      this.dataSource1 = this.content; // Stored for sorting
-
-      this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
-
-      this.PAGES = this.dataSource.length;
-
- 
-
-      console.log('Updated dataSource:', this.dataSource);
-
-    });
-
   }
 
- 
 
- 
+
+
 
   sort(property) {
 
@@ -422,11 +445,11 @@ onRejectClicked(packageVersion: any) {
 
   }
 
-  
 
- 
 
- 
+
+
+
 
   afterDateSelected(event: any) {
 
@@ -478,7 +501,7 @@ onRejectClicked(packageVersion: any) {
 
   }
 
- 
+
 
   closeCalc(event: any) {
 
@@ -486,7 +509,7 @@ onRejectClicked(packageVersion: any) {
 
   }
 
- 
+
 
   getDevicesWithPkgVersionId(element) {
 
@@ -502,7 +525,7 @@ onRejectClicked(packageVersion: any) {
 
   }
 
- 
+
 
   downloadPackage(file) {
 
@@ -530,10 +553,36 @@ onRejectClicked(packageVersion: any) {
 
   }
 
- 
 
- 
+  afterSelectingPageSize(event) {
+    this.selectedPageSize = event.value;
+    this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.selectedPageSize)
+  }
+
+
+
+
+  applySearch() {
+    if (this.searchQuery.trim() === '') {
+      this.content = this.dataSource1; // Reset to original data when search query is empty
+    } else {
+      const searchTerm = this.searchQuery.toLowerCase();
+      this.content = this.dataSource1.filter(item =>
+        (item.Name && item.Name.toLowerCase().includes(searchTerm)) ||
+        (item.Description && item.Description.toLowerCase().includes(searchTerm)) ||
+        (item['Target Device'] && item['Target Device'].toLowerCase().includes(searchTerm))
+      );
+    }
+
+    console.log('Updated content:', this.content);
+    this.PAGES = this.dataSource.length;
+    this.CURR_PAGE = 1; // Reset to first page when search query changes
+    this.dataSource = PaginationComponent.processPages(this.content, this.CURR_PAGE, this.PER_PAGE);
+  }
+
+
+
+
 
 }
 
- 

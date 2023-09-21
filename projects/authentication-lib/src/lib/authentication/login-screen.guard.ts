@@ -17,6 +17,10 @@ export class LoginScreenGuard implements CanActivate {
    *
    */
   loginGuard(): boolean {
+    // After SSO login redirect: Set access and refresh token details for SSO login
+    if(this.authService.isSSOLoggedIn()) {
+      this.authService.setSSOTokens();
+    }
     // TODO: use current backend to check whether session is active or not and do the same
     // return new Promise<boolean>((resolve, reject) => {
     //   Auth.currentSession().then(user => {
@@ -28,7 +32,7 @@ export class LoginScreenGuard implements CanActivate {
     //     resolve(true);
     //   });
     // });
-    return !this.authService.currentAuthState.isLoggedIn;
+    return !this.authService.currentAuthState.isLoggedIn || !this.authService.isSSOLoggedIn();
   }
 
   canActivate(

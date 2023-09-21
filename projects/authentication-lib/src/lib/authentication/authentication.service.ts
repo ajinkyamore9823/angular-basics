@@ -6,8 +6,7 @@ import { LocalStorageService, IntercomService } from 'common-lib';
 import { AccountResourceService, UserDTO, AccessTokenResponse,
   LoginUserDTO, UserResourceService, ReTokenDTO,
   ResetEmailDTO, VerifyUserOtp, UserPasswordResetDto } from 'api-lib';
-
-
+import { KeycloakService } from 'keycloak-angular';
 
 
 /**
@@ -66,7 +65,8 @@ export class AuthenticationService  {
     private accountResourceService: AccountResourceService,
     private userResourceService: UserResourceService,
     private localStorageService: LocalStorageService,
-    private intercom: IntercomService
+    private intercom: IntercomService,
+    private keyclockService: KeycloakService
   ) {
     if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
       this.authTokens = JSON.parse(this.localStorageService.getItem('authTokens'));
@@ -209,6 +209,55 @@ export class AuthenticationService  {
     });
   }
 
+  /*****Methods used for SSO login *****/
+
+  ssoSignIn() {
+    this.keyclockService.login();
+  }
+
+  isSSOLoggedIn(): boolean {
+    return this.keyclockService.getKeycloakInstance().authenticated ? true : false
+  }
+
+  setSSOTokens() {
+    if(!this.localStorageService.getItem('authTokens')) {
+      const tokenResponse = this.keyclockService.getKeycloakInstance();
+      const tokens = {
+        accessToken: tokenResponse.token,
+        refreshToken: tokenResponse.refreshToken,
+        isSSOToken: true
+      }
+      this.authTokens = tokens;
+      this.localStorageService.setItem('authTokens', JSON.stringify(tokens));
+    }
+  }
+
+  /**
+   * Fetch user account details when login through SSO
+   */
+  getAccountDetails(resolve, reject): void {
+    this.accountResourceService.getAccountDetailsUsingGET().subscribe(user => {
+      this.setUser(user);
+      this.localStorageService.setItem('userData', JSON.stringify(user));
+      resolve();
+    }, (err) => {
+      this.userDTO = null;
+      this.currentAuthState = {
+        isLoggedIn: false, userId: null, email: null, lastname: null,
+        firstname: null, role: null, fleetOperatorId: null
+      };
+      this.authState.next(this.currentAuthState);
+      reject(err.error.message);
+    });
+  }
+
+  fetchUserAfterSSOLogin() {
+    return new Promise((resolve, reject) => {
+      this.getAccountDetails(resolve, reject);
+    });
+  }
+
+  /*******************************************/
 
   /**
    * user is forced to reset Password when user has logged in

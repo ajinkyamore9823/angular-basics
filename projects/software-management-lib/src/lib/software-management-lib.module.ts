@@ -13,6 +13,8 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { PackagesDetailsComponent } from './components/screens/packages-details/packages-details.component';
 import {MatSidenavModule} from '@angular/material/sidenav';
 import {MatDividerModule} from '@angular/material/divider';
+import { BinaryScreenComponent } from './components/screens/binary-screen/binary-screen.component';
+import { BinaryPopupComponent } from './components/screens/binary-popup/binary-popup.component';
 
 @NgModule({
   declarations: [
@@ -20,7 +22,9 @@ import {MatDividerModule} from '@angular/material/divider';
     SoftwareManagementLibComponent,
     PackagesScreenComponent,
     NewPackagesScreenComponent,
-    SharedTableComponent
+    SharedTableComponent,
+    BinaryScreenComponent,
+    BinaryPopupComponent
   ],
   imports: [
     SoftwareManagementRoutingModule,

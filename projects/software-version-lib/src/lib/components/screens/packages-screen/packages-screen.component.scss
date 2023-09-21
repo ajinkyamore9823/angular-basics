@@ -1,0 +1,47 @@
+@import "../software-screen.scss" ;
+
+::ng-deep .mat-row {
+  border-bottom:1px solid rgba(109, 110, 112, 0.4) !important;
+}
+
+.row-details {
+
+  &:hover {
+    background: rgba(183,226,255,0.1);
+  }
+}
+
+
+::ng-deep .mat-cell, .mat-footer-cell{
+  font-size: 16px !important;
+  
+}
+
+.mat-column--{
+  flex: 0 0 7%;
+}
+::ng-deep .mat-header-cell{
+  font-size: 12px;
+  font-family: 'Helvetica Neue Medium'!important;
+ 
+}
+::ng-deep .mat-row,mat-footer-row{
+  min-height: 47px !important;
+}
+
+// .eye-grey {
+//   color: #4C555C;
+// }
+
+.custom-cell {
+  text-align: right; /* Align content to the right */
+  padding-right: 0px; /* Add padding for spacing */
+  display: contents;
+}
+
+
+.input-group{
+  display: contents;
+}
+
+

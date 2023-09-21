@@ -28,6 +28,7 @@ export class NavSidebarComponent implements OnInit {
     'role-mgmt': 'assets/img/Role.svg',
     'device-mgmt': 'assets/img/Device.svg',
     'software-mgmt': 'assets/img/Software.svg',
+    'binary-mgmt': 'assets/img/software-component.svg',
     'campaign-mgmt': 'assets/img/Configuration.svg',
     'customer-mgmt': 'assets/img/Customer.svg',
   };
@@ -38,6 +39,7 @@ export class NavSidebarComponent implements OnInit {
     'role-mgmt': 'assets/img/Role.svg',
     'device-mgmt': 'assets/img/Device.svg',
     'software-mgmt': 'assets/img/Software.svg',
+    'binary-mgmt': 'assets/img/software-component.svg',
     'campaign-mgmt': 'assets/img/Configuration.svg',
     'customer-mgmt': 'assets/img/Customer.svg',
   };
@@ -132,8 +134,29 @@ export class NavSidebarComponent implements OnInit {
         name: 'My Packages',
         link: '/screens/my-package/packages'
       },
+      
       ]
     },
+    {
+      mode: 'binary-mgmt',
+      tooltip: 'Binary Management',
+      link: '',
+      img: 'assets/img/software-component.svg',
+      showMenu: false,
+      onClick: () => { },
+      children :[
+        
+      {
+        name : 'Binary File Upload',
+        link: '/screens/binary-upload/packages'
+      },
+      {
+        name : 'Package Version Management',
+        link: '/screens/software-version/packages'
+      },
+      ]
+    },
+    
     {
       mode: 'campaign-mgmt',
       tooltip: 'Configuration Tables Management',
