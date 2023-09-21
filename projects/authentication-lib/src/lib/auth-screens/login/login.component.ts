@@ -1,4 +1,4 @@
-import { LocalStorageService, ErrorHandlingService, CryptoServiceService } from 'common-lib';
+import { LocalStorageService, ErrorHandlingService, CryptoServiceService, LoggingService } from 'common-lib';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup , Validators, FormControl } from '@angular/forms';
 import { AuthenticationService } from '../../authentication/authentication.service';
@@ -22,7 +22,8 @@ export class LoginComponent implements OnInit {
     public router: Router,
     public localStorageService: LocalStorageService,
     public errorHandlingService: ErrorHandlingService,
-    private cryptoService: CryptoServiceService
+    private cryptoService: CryptoServiceService,
+    private loggingService: LoggingService
   ) {
     this.theme = cryptoService.decryptData(localStorage.getItem('config')).theme;
     this.initForm();
@@ -93,6 +94,8 @@ export class LoginComponent implements OnInit {
         this.isLoading = false;
         this.router.navigate(['screens']);
       }).catch(err => {
+        //Error log added
+        this.loggingService.logException(err);
         this.isLoading = false;
         this.message = err;
         this.msgType = 'error';
