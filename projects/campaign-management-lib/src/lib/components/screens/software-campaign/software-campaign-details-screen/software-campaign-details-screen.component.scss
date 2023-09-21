@@ -1,29 +1,5 @@
-// ::ng-deep tabs{
-//     display:block;
-//     margin: 0px 15px;
-// }
-
-// .act-btn {
-//   border-radius: 8px;
-//   border: 1px solid #7B7B7B;
-//   height: 36px;
-//   width: 36px;
-// }
-
-// .page-item {
-//   height: 36px;
-//   width: 36px;
-//   text-align: center;
-//   height: 100%;
-//   display: flex;
-//   align-items: center;
-//   justify-content: center;
-//   cursor: pointer;
-//   margin: 0 4px;
-//   padding: 2px 0;
-
-//   &.active {
-//     background-color: #2695DF;
-//     border-radius: 8px;
-//   }
-// }
+.play-icon {
+    font-size: 18px; /* Adjust as needed */
+    cursor: pointer; /* If you want a pointer cursor when hovering */
+    /* Add any other styling you need */
+  }

@@ -87,6 +87,9 @@ export * from './protocolResource.service';
 import { ProtocolResourceService } from './protocolResource.service';
 export * from './otaTypeResource.service';
 import { OtaTypeResourceService } from './otaTypeResource.service';
+export * from './batchDetailResource.service';
+import { BatchDetailResourceService } from './batchDetailResource.service';
+
 
 export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeResourceService,
     UserAssetPermissionResourceService, UserResourceService, DeviceControllerService,
@@ -109,4 +112,5 @@ export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeRes
     CommandExecutionResourceService, CommandResourceService,
     CampaignDataResourceService, CampaignRequestResourceService,
     FaultControllerService, HubConnStringControllerService,
-    ReferenceDataFilesControllerService, PackageVersionRuleResourceService];
+    ReferenceDataFilesControllerService, PackageVersionRuleResourceService,
+    BatchDetailResourceService];
