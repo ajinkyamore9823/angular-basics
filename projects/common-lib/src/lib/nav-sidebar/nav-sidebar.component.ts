@@ -1,9 +1,8 @@
 import { ChangeDetectorRef, Component, ElementRef, NgZone, OnInit, ViewChild } from '@angular/core';
 import { LocalStorageService } from '../services/local-storage.service';
 import { IntercomService } from '../services/intercom.service';
-import { ApiAuthorityMapDTO, UserDTO } from 'api-lib';
+import { UserDTO } from 'api-lib';
 import { Router } from '@angular/router';
-
 
 @Component({
   selector: 'app-nav-sidebar',
@@ -20,7 +19,7 @@ export class NavSidebarComponent implements OnInit {
   private user: UserDTO | any;
   public isAdmin: boolean;
 
-  public children: any = [];
+  public children: any =  [];
   public selectedItem: any = {};
 
   public inActiveIcons = {
@@ -52,13 +51,13 @@ export class NavSidebarComponent implements OnInit {
       link: '',
       img: 'assets/img/Dashboard.svg',
       showMenu: false,
-      onClick: () => { },
+      onClick: () => {},
       children: [
         {
           name: 'Dashboard',
           link: '/screens/dashboard'
         }
-      ]
+        ]
     },
     {
       mode: 'user-mgmt',
@@ -72,7 +71,7 @@ export class NavSidebarComponent implements OnInit {
           name: 'User Management',
           link: '/screens/user-mgmt/user-details'
         }
-      ]
+        ]
     },
     {
       mode: 'role-mgmt',
@@ -86,7 +85,7 @@ export class NavSidebarComponent implements OnInit {
           name: 'Role Management',
           link: '/screens/role-mgmt/role-privileges'
         }
-      ]
+        ]
     },
     {
       mode: 'device-mgmt',
@@ -135,7 +134,7 @@ export class NavSidebarComponent implements OnInit {
         name: 'My Packages',
         link: '/screens/my-package/packages'
       },
-      
+     
       ]
     },
     {
@@ -146,7 +145,7 @@ export class NavSidebarComponent implements OnInit {
       showMenu: false,
       onClick: () => { },
       children :[
-        
+       
       {
         name : 'Binary File Upload',
         link: '/screens/binary-upload/packages'
@@ -157,7 +156,7 @@ export class NavSidebarComponent implements OnInit {
       },
       ]
     },
-    
+   
     {
       mode: 'campaign-mgmt',
       tooltip: 'Configuration Tables Management',
@@ -166,42 +165,16 @@ export class NavSidebarComponent implements OnInit {
       showMenu: false,
       onClick: () => {  },
       children: [
-        {
-          name: 'Software Management',
-          link: '/screens/software-management/packages'
-        },
-        {
-          name: 'Software Campaign Management',
-          link: '/screens/campaign-management/software-list'
-        },
-        {
-          name: 'Software Package Management',
-          link: '/screens/software-packagenew/packages'
-        },
-        {
-          name: 'My Packages',
-          link: '/screens/my-package/packages'
-        },
+      {
+        name: 'Configuration Tables Management',
+        link: '/screens/campaign-management/config-table-view'
+      },
+      {
+        name: 'Configuration Tables Campaign Management',
+        link: '/screens/campaign-management/list'
+      },
       ]
     },
-    // {
-    //   mode: 'campaign-mgmt',
-    //   tooltip: 'Configuration Tables Management',
-    //   link: '',
-    //   img: 'assets/img/Configuration.svg',
-    //   showMenu: false,
-    //   onClick: () => { },
-    //   children: [
-    //     {
-    //       name: 'Configuration Tables Management',
-    //       link: '/screens/campaign-management/config-table-view'
-    //     },
-    //     {
-    //       name: 'Configuration Tables Campaign Management',
-    //       link: '/screens/campaign-management/list'
-    //     },
-    //   ]
-    // },
     {
       mode: 'customer-mgmt',
       tooltip: 'Customer Management',
@@ -214,7 +187,7 @@ export class NavSidebarComponent implements OnInit {
           name: 'Customer Management',
           link: '/screens/user-mgmt/customer-details'
         }
-      ]
+        ]
     }
   ];
 
@@ -368,4 +341,3 @@ export class NavSidebarComponent implements OnInit {
     this.intercom.setPersist('selectionCustomer', undefined)
   }
 }
- 
