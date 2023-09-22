@@ -7,6 +7,8 @@ import * as moment_ from 'moment';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { BinaryPopupComponent } from '../binary-popup/binary-popup.component';
+import { AbstractControl } from '@angular/forms';
+
 
 
 
@@ -114,14 +116,22 @@ export class BinaryScreenComponent implements OnInit {
     this.showC = !this.showC;
   }
 
+  // Assume you have a function in your calendar component that handles date selection
+handleDateSelection(selectedDate: Date) {
+  // Update the selectedDate property with the selected date
+  this.selectedDate = selectedDate;
 
-  // afterDateSelected(date) {
-  //   this.selectedDate = date;
-  //   this.formData.activationDate = date;
-  //   this.checkPageValidation({ createBtn: 'Upload' });
-  //   console.log('selected--', this.selectedDate);
-  //   console.log('newSWPkgForm', this.newSWPkgForm);
-  // }
+  // Hide the calendar after selecting a date (optional)
+  this.showC = false;
+}
+
+
+  afterDateSelected(date) {
+    this.selectedDate = date;
+    this.formData.activationDate = date;
+    console.log('selected--', this.selectedDate);
+    console.log('newSWPkgForm', this.newSWPkgForm);
+  }
 
 
   // checkPageValidation(data: any) {
@@ -138,7 +148,7 @@ export class BinaryScreenComponent implements OnInit {
   //     this.contentOptions.createBtn = 'Next';
   //     this.contentOptionValue.emit({ ...this.contentOptions });
   //   }
-  //   this.contentOptions.isDisabled = this.isDisabled;
+  //   // this.contentOptions.isDisabled = this.isDisabled;
   //   this.contentOptionValue.emit({ ...this.contentOptions });
   // }
 
@@ -154,7 +164,7 @@ export class BinaryScreenComponent implements OnInit {
     this.newSWPkgForm = new FormGroup({
       swName: new FormControl(null, [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
       description: new FormControl(null, [Validators.required, Validators.maxLength(500), Validators.minLength(3)]),
-      esTime: new FormControl(null, [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
+      esTime: new FormControl(null, [this.estimateTimeValidator]),
 
     });
     console.log("datasource>>>>>>>>>>.", this.dataSource)
@@ -265,6 +275,23 @@ export class BinaryScreenComponent implements OnInit {
   });
     console.log('form clear no error');
   }
+
+  estimateTimeValidator(control: AbstractControl): { [key: string]: any } | null {
+    const value = control.value;
+  
+    if (value === null || value === undefined || value === '') {
+      return null; // Return null if the value is empty
+    }
+  
+    const parsedValue = parseInt(value, 10); // Parse the value as an integer
+  
+    if (isNaN(parsedValue) || parsedValue < 1 || parsedValue > 100) {
+      return { 'invalidEstimateTime': true }; // Return an error if it's not a valid number from 1 to 100
+    }
+  
+    return null; // Value is valid
+  }
+  
 
 }
 
