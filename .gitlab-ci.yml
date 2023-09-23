@@ -29,7 +29,7 @@ build:
   tags:
     - shell_fmp_04
 
-Test job using karma framework
+#Test job using karma framework
 test:karma:
   image: node:14.15.0-alpine
   stage: test
@@ -51,6 +51,7 @@ test:karma:
     expire_in: 5 days
   tags:
     - shell_fmp_04
+
 
 
 deploy-frontend:
