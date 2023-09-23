@@ -222,7 +222,7 @@ export class AuthenticationService  {
   setSSOTokens() {
     if(!this.localStorageService.getItem('authTokens')) {
       const tokenResponse = this.keyclockService.getKeycloakInstance();
-      const tokens = {
+            const tokens = {
         accessToken: tokenResponse.token,
         refreshToken: tokenResponse.refreshToken,
         isSSOToken: true
@@ -289,6 +289,7 @@ export class AuthenticationService  {
         this.localStorageService.removeItem('regionsData');        
         this.localStorageService.clearStorage();
         this.localStorageService.setItem('config',conf);
+        this.keyclockService.getKeycloakInstance().clearToken();
         this.router.navigate(['auth/login']);
         resolve(true);
       }, error => {
@@ -306,6 +307,7 @@ export class AuthenticationService  {
         this.localStorageService.removeItem('regionsData');
         this.localStorageService.clearStorage();
         this.localStorageService.setItem('config',conf);
+        this.keyclockService.getKeycloakInstance().clearToken();
         this.router.navigate(['auth/login']);
         resolve(true);
       });
