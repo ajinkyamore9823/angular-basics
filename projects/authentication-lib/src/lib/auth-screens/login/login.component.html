@@ -3,10 +3,9 @@
 
     <div class="cubic-logo">
       <div>
-        <img class="mr-2" style="height: 69px; width:329px; padding-left: 75px" src="assets/img/icon/KPIT-logo-green.svg"  alt="bitmap-logo">
-        <div>
-          <hr>
-          <h6>Remote Software Management System</h6>
+        <img class="mr-2" style="height: 95px; width:329px;" src="assets/img/icon/KPIT-logo-green.svg"  alt="bitmap-logo">
+        <div style="margin-top: 20px;margin-bottom: 40px;">
+          <div class="logo-label">Remote Software Management System</div>
         </div>
       </div>
     </div>
@@ -15,18 +14,20 @@
     style="display: flex;
     flex-direction: column;"
 >
-      <div class="login-header">SIGN IN</div>
+      <!-- <div class="login-header">SIGN IN</div> -->
 
-      <div id="login-header-subtitle">Enter your credentials to proceed</div>
-      <div style="height: 25px;"></div>
+      <!-- <div id="login-header-subtitle">Enter your credentials to proceed</div>
+      <div style="height: 25px;"></div> -->
       <form [formGroup]="loginForm" style="min-height: 310px;" class="login-form" (ngSubmit)="login()" [class.old-theme]="theme === 'old'">
 
-        <div style="display: flex; margin-left: -30px;">
-          <img style="margin-bottom: 20px;" src="assets/authentication-assets/img/user-icon.svg" alt="" srcset="">
-          <div style="margin-left: 10px;" class="form-group w-100 mb-3">
+        <div style="display: flex;">
+          <div class="form-group w-100 mb-3">
             <label for="user_input" class="mb-1">Username</label>
-            <input type="text" id="username" placeholder="Enter Username" formControlName="username" autocomplete="off"
-              name="username" class="form-control" (input)="eraseErrorMsg()">
+            <div style="position: relative;">
+              <input type="text" id="username" placeholder="Enter Username" formControlName="username" autocomplete="off"
+                name="username" class="form-control" style="padding-left: 40px;" (input)="eraseErrorMsg()">
+              <img style="position: absolute; top: 8px; left: 8px;color: #FFFF;" src="assets/authentication-assets/img/user-icon.svg" alt="" srcset="">
+            </div>
             <div class="form-text text-danger">
               <small style="font-size: 12px;">&nbsp;
                 {{ errorHandlingService.getErrorMsgsForFields(loginForm.get('username')).getErrorMsg }}
@@ -36,21 +37,22 @@
         </div>
 
 
-        <div style="display: flex; margin-left: -30px;">
-          <img style="margin-bottom: 40px;" src="assets/authentication-assets/img/Password Icon.svg" alt="" srcset="">
-          <div style="margin-left: 10px;" class="form-group w-100 mb-3">
+        <div style="display: flex;">
+          <div class="form-group w-100 mb-3">
             <label for="password_input" class="mb-1">Password</label>
-            <div class="input-group mb-2">
-              <input id="password_input" (input)="eraseErrorMsg()" style="border-right: none;" class="form-control"
-                type="password" placeholder="Enter Password" formControlName="password"
-                [type]="hide ? 'password' : 'text'">
-              <div class="input-group-append">
-                <button class="mr-2" type="button" mat-icon-button matSuffix (click)="hide = !hide"
-                  [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
-                  <img style="height: 10px; width: 21px;" src="assets/authentication-assets/img/Password check Icon.svg"
-                    alt="" srcset="">
-                </button>
-              </div>
+            <div class="input-group mb-2" style="position: relative;">
+                <input id="password_input" (input)="eraseErrorMsg()" style="border-right: none;padding-left: 40px;" class="form-control"
+                  type="password" placeholder="Enter Password" formControlName="password"
+                  [type]="hide ? 'password' : 'text'">
+                  <img style="position: absolute; top: 8px; left: 8px;color: #FFFF;" src="assets/authentication-assets/img/Password Icon.svg" alt="" srcset="">
+
+                <div class="input-group-append">
+                  <button class="mr-2" type="button" mat-icon-button matSuffix (click)="hide = !hide"
+                    [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
+                    <img style="height: 10px; width: 21px;" src="assets/authentication-assets/img/Password check Icon.svg"
+                      alt="" srcset="">
+                  </button>
+                </div>
             </div>
             <div style="display: flex; align-items: center; justify-content: space-between;" class="text-danger">
               <small style="font-size: 12px;">&nbsp;
@@ -68,22 +70,28 @@
             <alert *ngIf="message" [alertMsg]="message" [type]="msgType"></alert>
           </div>
         </div>
-        <p class="mt-1" [class.old-theme]="theme === 'old'">
+        <p [class.old-theme]="theme === 'old'">
           <button id="login-submit" mat-raised-button class="submit-button" type="submit" color="primary"
-            [disabled]="isLoading"><span id="signin-span">SIGN
-              IN </span><span id="loader-signin">
+            [disabled]="isLoading"><span id="signin-span">Sign
+              in </span><span id="loader-signin">
               <mat-spinner *ngIf="isLoading" diameter=20></mat-spinner>
             </span></button>
         </p>
 
+        <div class="btn-separator">
+          <div class="hr-line"></div>or<div class="hr-line"></div>
+        </div>
+
         <!--***************************** SSO SIGN IN *************************************-->
-        <p class="mt-1" [class.old-theme]="theme === 'old'">
-          <button id="login-submit" mat-raised-button class="submit-button" type="button" color="primary"
-            [disabled]="isLoading" (click)="ssologin()"><span id="signin-span">SSO SIGN
-              IN </span><span id="loader-signin">
+        <p [class.old-theme]="theme === 'old'">
+          <button id="login-submit" mat-stroked-button class="sso-button" type="button" color="primary"
+            [disabled]="isLoading" (click)="ssologin()"><span id="signin-span">Continue with Azure AD</span>
+            <span id="loader-signin">
               <mat-spinner *ngIf="isLoading" diameter=20></mat-spinner>
-            </span></button>
+            </span>
+          </button>
         </p>
+        <div class="sso-btn-text">Sign in with your KPIT account</div>
         <!--***************************** SSO SIGN IN *************************************-->
 
       </form>
