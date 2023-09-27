@@ -29,12 +29,13 @@
 
                 </mat-radio-group>
                 <ng-container *ngIf="column == 'ACTION'">
-                  <img src="assets/img/Status.svg"/>
-                  <img src="assets/img/Pause.svg"/>
-                  <img src="assets/img/Play1.svg"/>
-                  
-                </ng-container>
-                
+                  <div (click)="onEventClicked($event)">
+                      <img src="assets/img/Status.svg" (click)="onPauseClicked(element)" id="pause">&nbsp;
+                      <img src="assets/img/Pause.svg" (click)="onResumeClicked(element)" id="resume">&nbsp;
+                      <img src="assets/img/Play1.svg" (click)="onPlayClicked(element)" id="play" style="pointer-events: none"/>
+                  </div>
+              </ng-container>
+              
                 <ng-container *ngIf="column == 'CAMPAIGN STATUS' else otherColumns">
                     <div class="status-container">
                         <div class="icon-status-container">
@@ -54,6 +55,7 @@
                 </ng-container>
 
                 <ng-template #otherColumns>
+                 
                     <!-- Render other columns here -->
                     <div>{{ element[column] }}</div>
                 </ng-template>
@@ -110,7 +112,9 @@
                 
                  
                   <div *ngIf="column == 'BATCH STATUS'">
-                    <div *ngIf="element['BATCH STATUS'] === 'in-progress'" [style.background-color]="'#00B918'" class="circle-element"></div>
+                    <div *ngIf="element['BATCH STATUS'] === 'successful'" [style.background-color]="'#00B918'" class="circle-element"></div>
+                    <div *ngIf="element['BATCH STATUS'] === 'paused'" [style.background-color]="'#B0C4DE'" class="circle-element"></div>
+                    <div *ngIf="element['BATCH STATUS'] === 'in-progress'" [style.background-color]="'#4169E1'" class="circle-element"></div>
                     <div *ngIf="element['BATCH STATUS'] === 'pending'" [style.background-color]="'#FFBF00'" class="circle-element"></div>
                     <div *ngIf="element['BATCH STATUS'] === 'failed'" [style.background-color]="'#DF1E16'" class="circle-element"></div>
                   </div>
@@ -124,7 +128,7 @@
                           <img class="fadedicon" src="assets/img/Play Disable.svg" alt="Faded" />
                         </ng-container>
                       </ng-container>
-                      <ng-container *ngIf="dataSource[0]['ORCHESTRATION TYPE'] !== 'MANUAL' || element['BATCH STATUS'] === 'in-progress' || element['BATCH STATUS'] === 'successful'">
+                      <ng-container *ngIf="dataSource[0]['ORCHESTRATION TYPE'] !== 'MANUAL' || element['BATCH STATUS'] === 'paused' || element['BATCH STATUS'] === 'in-progress' || element['BATCH STATUS'] === 'successful'">
                         <img class="fadedicon" src="assets/img/Play Disable.svg" alt="Faded" />
                       </ng-container>
                     </button>

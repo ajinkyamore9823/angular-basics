@@ -8,6 +8,7 @@ import { element } from 'protractor';
 import { MatTable, MatTableDataSource } from '@angular/material/table';
 import { MatSort } from '@angular/material/sort';
 import { Address } from 'cluster';
+import { event } from 'jquery';
 @Component({
   selector: 'lib-config-table',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -33,6 +34,8 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   @Input() openedElement: any = false;
   @Output() rowClicked = new EventEmitter<any>();
   @Output() actionButtonClick: EventEmitter<any> = new EventEmitter<any>();
+  @Output() pauseButtonClicked: EventEmitter<any> = new EventEmitter<any>();
+  @Output() resumeButtonClicked: EventEmitter<any> = new EventEmitter<any>();
   @Output() batchRowClicked = new EventEmitter<any>();
   @Output() packageSelectedEvent = new EventEmitter<any>();
   @Input() isButtonDisabled: boolean;
@@ -84,6 +87,21 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
     this.expandedElement = 0;
   }
 
+  onPlayClicked(element){
+console.log("play button clicked",element)
+
+  }
+  onPauseClicked(element){
+    console.log("pause button clicked",element)
+    this.pauseButtonClicked.emit(element)
+  }
+  onResumeClicked(element){
+    console.log("resume button clicked",element)
+    this.resumeButtonClicked.emit(element)
+  }
+  onEventClicked(event){
+    event.stopPropagation(); 
+  }
   parentRowClick(){
     console.log("parent row click",this.dataSource[0].children)
   }
