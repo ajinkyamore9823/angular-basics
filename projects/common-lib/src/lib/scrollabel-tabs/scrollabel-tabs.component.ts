@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Router } from '@angular/router';
 import { Observable, Subscription } from 'rxjs';
 //import { IntercomService } from 'common-lib';
 import { Subject } from 'rxjs';
@@ -25,7 +26,8 @@ export class ScrollabelTabsComponent implements OnInit, OnDestroy {
   @Output() tabSaveValue: EventEmitter<any> = new EventEmitter();
   @Input() events: Observable<number>;
   @Input() contentOptions: any = {};
-  constructor() { }
+  
+  constructor(private router: Router) { }
 
   ngOnInit() {
     this.emitSelectedTab.emit(this.tabs[0]);
@@ -48,12 +50,12 @@ export class ScrollabelTabsComponent implements OnInit, OnDestroy {
     this.selectedIndex = index;
     this.activeTabIndex = index;
     this.emitSelectedTab.emit(this.tabs[index]);
+  
     if (this.scrollable && index < this.tabs.length - 1) {
       this.scrollTab(index - this.leftTabIdx - 1);
     }
     // this.changingValue.next(true);
   }
-
 
 
   scrollTab(x) {
@@ -111,10 +113,16 @@ export class ScrollabelTabsComponent implements OnInit, OnDestroy {
 
     }
     else if (this.selectedIndex == 1) {
-      this.contentOptions.createBtn = 'Create Campaign'
+      this.contentOptions.createBtn = 'Next'
       this.contentOptions.isDisabled = true;
       this.tabsftCampValue.emit({ createBtn: this.contentOptions.createBtn, isDisabled: this.contentOptions.isDisabled });
 
+    }
+    else if (this.selectedIndex == 2) {
+      this.contentOptions.createBtn = 'Create Campaign'
+      this.contentOptions.isDisabled = false;
+      this.tabsftCampValue.emit({ createBtn: this.contentOptions.createBtn, isDisabled: this.contentOptions.isDisabled });
+      
     }
   }
 

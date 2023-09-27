@@ -29,6 +29,9 @@ import {MatSidenavModule} from '@angular/material/sidenav';
 import {MatToolbarModule} from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
+import { CreateSoftwareCampaignComponent } from './components/screens/software-campaign/create-software-campaign/create-software-campaign.component';
+import { BatchCampaignDetailsScreenComponent } from './components/screens/batch-campaign-details-screen/batch-campaign-details-screen.component';
+import { MatStepperModule } from '@angular/material/stepper';
 @NgModule({
   declarations: [
     CampaignManagementLibComponent,
@@ -46,7 +49,9 @@ import { MatMenuModule } from '@angular/material/menu';
     SoftwareCampaignListScreenComponent,
     SoftwareNewCampaignScreenComponent,
     MultipleSelectionPopupComponent,
-    ConfigListingSidebarComponent
+    ConfigListingSidebarComponent,
+    CreateSoftwareCampaignComponent,
+    BatchCampaignDetailsScreenComponent
   ],
   imports: [
     CommonModule,
@@ -64,7 +69,8 @@ import { MatMenuModule } from '@angular/material/menu';
     MatSidenavModule,
     MatToolbarModule,
     MatButtonModule,
-    MatMenuModule
+    MatMenuModule,
+    MatStepperModule,
   ],
   exports: [
     CampaignManagementLibComponent

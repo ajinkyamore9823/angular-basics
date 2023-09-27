@@ -134,7 +134,7 @@ export class NavSidebarComponent implements OnInit {
         name: 'My Packages',
         link: '/screens/my-package/packages'
       },
-      
+     
       ]
     },
     {
@@ -145,7 +145,7 @@ export class NavSidebarComponent implements OnInit {
       showMenu: false,
       onClick: () => { },
       children :[
-        
+       
       {
         name : 'Binary File Upload',
         link: '/screens/binary-upload/packages'
@@ -156,7 +156,7 @@ export class NavSidebarComponent implements OnInit {
       },
       ]
     },
-    
+   
     {
       mode: 'campaign-mgmt',
       tooltip: 'Configuration Tables Management',
@@ -200,16 +200,16 @@ export class NavSidebarComponent implements OnInit {
   ngOnInit(): void {
     document.addEventListener('click', (e) => {
       // e.stopPropagation();
-     // console.log('event menu,nav ', e, this.menuElement, this.navElement);
+      // console.log('event menu,nav ', e, this.menuElement, this.navElement);
       if (this.menuElement && this.menuElement.nativeElement.contains(e.target)) {
-        this.navItems.forEach(e=>e.showMenu = false);
+        this.navItems.forEach(e => e.showMenu = false);
         //console.log('event target matched', e);
       } else {
         //console.log('event target not matched');
         if (this.navElement && !this.navElement.nativeElement.contains(e.target)) {
           // this.showMenu = false;
           //console.log('nav element but target not matched true');
-          this.navItems.forEach(e=>e.showMenu = false);
+          this.navItems.forEach(e => e.showMenu = false);
         } else {
           if (document.querySelector('#dashboard').contains(e.target as any)) {
             this.navItems[0].showMenu = !this.navItems[0].showMenu;
@@ -238,7 +238,7 @@ export class NavSidebarComponent implements OnInit {
             this.navItems[5].showMenu = false;
             this.navItems[6].showMenu = false;
           }
-        //  console.log('nav element but target matched', e.target);
+          //  console.log('nav element but target matched', e.target);
           if (document.querySelector('#campaign-mgmt').contains(e.target as any)) {
             this.navItems[0].showMenu = false;
             this.navItems[1].showMenu = false;
@@ -275,7 +275,7 @@ export class NavSidebarComponent implements OnInit {
             this.navItems[3].showMenu = false;
             this.navItems[6].showMenu = !this.navItems[4].showMenu;
           }
-          this.navItems.forEach(e=>e.showMenu = false);
+          this.navItems.forEach(e => e.showMenu = false);
         }
       }
     });
@@ -294,26 +294,50 @@ export class NavSidebarComponent implements OnInit {
     });
   }
 
-  public setChildern(item:any){
+  hasAuthority(authorityName: string): boolean {
+    console.log('Checking authority:', authorityName);
+    console.log('User Authorities:', this.user.authorities);
+
+    const hasAuth = this.user.authorities.includes(authorityName);
+    console.log('Has Authority:', hasAuth);
+    return hasAuth;
+  }
+  public setChildern(item: any) {
     this.children = [...item.children];
-    this.selectedItem =  item;
+    this.selectedItem = item;
   }
 
-  routeToURL(path:string){
-     this.router.navigate([path]);
+  routeToURL(path: string) {
+    this.router.navigate([path]);
   }
-
-  showMenu(node:String){
-    this.navItems.forEach( item =>{
-      if(item.mode == node){
+  showMenu(node: string) {
+    this.navItems.forEach(item => {
+      if (item.mode === node) {
+        if (item.mode === 'software-mgmt') {
+          item.children.forEach(child => {
+            if (child.name === 'Software Package Management') {
+              if (!this.hasAuthority('packages:approve-package')) {
+                // Remove the entire child from the children array
+                item.children = item.children.filter(c => c !== child);
+              } else {
+                // Enable the link
+                child.link = '/screens/software-packagenew/packages';
+              }
+            }
+          });
+        }
+        // For the selected menu item, show the menu
         item.showMenu = true;
-      }else{
+      } else {
+        // For other menu items, hide the menu
         item.showMenu = false;
       }
-    })
+    });
   }
-  checkLocalStorage(item){
-      this.intercom.setPersist('selectedDevice', undefined);
-      this.intercom.setPersist('selectionCustomer', undefined)
+
+
+  checkLocalStorage(item) {
+    this.intercom.setPersist('selectedDevice', undefined);
+    this.intercom.setPersist('selectionCustomer', undefined)
   }
 }

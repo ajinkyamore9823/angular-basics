@@ -1,55 +1,117 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
-import { AfterViewInit, Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChildren } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, OnInit, Output, QueryList, SimpleChanges, ViewChild, ViewChildren } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { IntercomService,TOASTER_TYPES } from 'common-lib';
+import { IntercomService, TOASTER_TYPES } from 'common-lib';
 import { MultipleSelectionPopupComponent } from '../multiple-selection-popup/multiple-selection-popup.component';
-
+import { Router } from '@angular/router';
+import { element } from 'protractor';
+import { MatTable, MatTableDataSource } from '@angular/material/table';
+import { MatSort } from '@angular/material/sort';
+import { Address } from 'cluster';
 @Component({
   selector: 'lib-config-table',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './config-table.component.html',
   styleUrls: ['./config-table.component.scss'],
-   animations: [
+  animations: [
     trigger('detailExpand', [
-      state('collapsed', style({
-        height: '0px',
-        minHeight: '0',
-        visibility: 'hidden'
-      })),
-      state('expanded', style({
-        height: '*',
-        visibility: 'visible'
-      })),
+      state('collapsed', style({ height: '0px', minHeight: '0' })),
+      state('expanded', style({ height: '*' })),
       transition('expanded <=> collapsed', animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
     ]),
   ],
 })
-export class ConfigTableComponent implements OnInit, OnChanges,AfterViewInit {
+export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
+
   @ViewChildren('innerTables') innerTables: any;
   @Input() downloadPackage: any;
+ 
   @Input() dataSource: any;
   @Input() forSoftware = true;
   @Input() forDetails = true;
   @Input() forNewCampaign = false;
   @Input() openedElement: any = false;
   @Output() rowClicked = new EventEmitter<any>();
+  @Output() actionButtonClick: EventEmitter<any> = new EventEmitter<any>();
+  @Output() batchRowClicked = new EventEmitter<any>();
   @Output() packageSelectedEvent = new EventEmitter<any>();
-  @Input() showSelection: boolean = false; 
-  selectedPackageVersion:number;  
+  @Input() isButtonDisabled: boolean;
+  @Input() showSelection: boolean = false;
+  selectedPackageVersion: number;
+  showFirstChildTable: boolean = false ;
+  showSecondChildTable: boolean = true;
+  currentExpandedElement: any = null;
+  isExpanded: boolean = false;
 
   public displayedColumns = ['Software components file name', 'Version No.', 'Collection Name', 'Device Type', '#'];
   public innerDisplayedColumns = ['Component File Name', 'Version No.', 'Activation Time'];
+  public innerDisplayedColumns2 = ['Component File Name', 'Version No.', 'Activation Time'];
   public expandedElement: any;
-  public selectedRow : any;
-  public selectedPackage : any;
+  public selectedRow: any;
+  public selectedPackage: any;
   isDesc: boolean = false;
-allPackageSelectedCheck : boolean=false;
-  fontStyleBold = 'font-weight: normal';
+  //@ViewChild('outerSort', { static: true }) sort: MatSort;
+  @ViewChildren('innerSort') innerSort: QueryList<MatSort>;
+  public expandedElement2: any;
 
+  allPackageSelectedCheck: boolean = false;
+  fontStyleBold = 'font-weight: normal';
+ 
+  constructor(private router: Router,
+    private changeDetectorRef: ChangeDetectorRef,private dialog: MatDialog, public intercom: IntercomService) { }
+   
+  ngAfterViewInit(): void {
+    if (localStorage.getItem('selectedPackageVersionId') !== undefined) {
+      const storedData = localStorage.getItem('selectedPackageVersionId');
+      if (storedData) {
+        this.selectedPackageVersion = JSON.parse(storedData)['data']['packageVersionId'];
+        this.packageSelected(JSON.parse(storedData));
+      }
+     
+    }
+  }
+
+  ngOnInit(): void {
+ 
+    console.log('dataSource:', this.dataSource);
+    this.process(this.dataSource);
+    console.log("datasource&&&&&&&&&&", this.dataSource);
+    if (typeof this.openedElement === 'number') {
+      this.expandedElement = 0; // this.openedElement; // parseInt(this.openedElement, 0);
+      this.fontStyleBold = 'font-weight: bold';
+    }
+    console.log('Opened Element: ', typeof this.openedElement);
+    this.expandedElement = 0;
+  }
+
+  parentRowClick(){
+    console.log("parent row click",this.dataSource[0].children)
+  }
+  handleButtonClick(element: any, event: any) {
+    console.log("inprogresssssss", element);
+    event.stopPropagation();
+    
+    if (this.dataSource[0]['ORCHESTRATION TYPE'] === 'MANUAL' && 
+    element['BATCH STATUS'] !== 'in-progress' && 
+    element['BATCH STATUS'] !== 'successful' && element['ACTION'] !== false) {
+      let index = 0;
+      this.dataSource[0].children2.forEach(data => {
+        if (data.NAME === element.NAME) {
+          this.actionButtonClick.emit({ element, index });
+          console.log('BatchRowClicked event emitted:', { element, index });
+        }
+        index++;
+        console.log("111", data);
+      });
+    }
+  }
+  
   toggleRow(element: any, index: number) {
+   
     if (this.forSoftware) {
       element.submanifest && (element.submanifest as any).length ? (this.expandedElement = this.expandedElement === element ? null : element) : null;
     }
-    this.rowClicked.emit({element, index});
+    this.rowClicked.emit({ element, index });
     if (element && element?.children?.length > 0) {
       if (this.expandedElement == index) {
         this.expandedElement = null;
@@ -57,116 +119,151 @@ allPackageSelectedCheck : boolean=false;
         this.expandedElement = index;
       }
     }
-    console.log("expanssssas",this.expandedElement);
-    console.log("expanssssas",element);
+    if (element && element?.children2?.length > 0) {
+      if (this.expandedElement == index) {
+        this.expandedElement = null;
+      } else {
+        this.expandedElement = index;
+      }
+    }
+    console.log("shshs",element.children)
+    console.log("expanssssas", this.expandedElement);
+    console.log("expanssssas", element);
+   
     // element.children && (element.children as any).length ? (this.expandedElement = this.expandedElement === element ? null : element) : null;
   }
-
-  constructor(private dialog: MatDialog, public intercom : IntercomService) { }
-  ngAfterViewInit(): void {
-   if(localStorage.getItem('selectedPackageVersionId') !== undefined){
-     this.selectedPackageVersion = JSON.parse(localStorage.getItem('selectedPackageVersionId'))['data']['packageVersionId'];
-     this.packageSelected(JSON.parse(localStorage.getItem('selectedPackageVersionId')));
-   }
-  }
-
-  ngOnInit(): void {
-    console.log("datasource&&&&&&&&&&",this.dataSource);
-      this.process(this.dataSource);
-    if (typeof this.openedElement === 'number') {
-      this.expandedElement =  0; // this.openedElement; // parseInt(this.openedElement, 0);
-      this.fontStyleBold = 'font-weight: bold';
+ 
+  toggleSecondChildTable(element: any) {
+    // Toggle the isExpanded property
+    element.isExpanded = !element.isExpanded;
+  
+    // Check if this element is the currentExpandedElement
+    if (element.isExpanded) {
+      this.currentExpandedElement = element;
+    } else {
+      this.currentExpandedElement = null;
     }
-    console.log('Opened Element: ', typeof this.openedElement);
+  
+    // Iterate through the elements and update their expansion states
+    this.dataSource[0].children2.forEach(data => {
+      data.isExpanded = (this.currentExpandedElement !== null) && (data.NAME === this.currentExpandedElement.NAME);
+    });
+  
+    const index = this.dataSource[0].children2.indexOf(element);
+    if (element.isExpanded) {
+      this.batchRowClicked.emit({ element, index });
+      console.log('BatchRowClicked event emitted:', { element, index });
+    }
   }
 
   ngOnChanges(changes: SimpleChanges) {
-    //console.log("datasource changed",this.dataSource)
+   
+    console.log("datasource changed", this.dataSource)
     //if (this.forNewCampaign) {
-      this.process(this.dataSource);
+    this.process(this.dataSource);
     //}
-       if (typeof this.openedElement === 'number') {
-      this.expandedElement =  0; // this.openedElement; // parseInt(this.openedElement, 0);
+    if (typeof this.openedElement === 'number') {
+      this.expandedElement = 0; // this.openedElement; // parseInt(this.openedElement, 0);
     }
   }
-  
 
   process(data) {
-    if (!data || !data.length) { return; }
+    if (!data || !data?.length) {
+      console.error('Data is empty or undefined');
+      return;
+    }
     const labels = Object.keys(data[0]);
-    //console.log("labels>>>>>>>",labels,labels.indexOf('data'))
-      if (labels.indexOf('data') > -1) {
-        labels.splice(labels.indexOf('data'), 1);
-      }
+    if (labels.indexOf('data') > -1) {
+      labels.splice(labels.indexOf('data'), 1);
+    }
     if (labels.indexOf('children') > -1) {
       labels.splice(labels.indexOf('children'), 1);
       if (labels.indexOf('data') > -1) {
         labels.splice(labels.indexOf('data'), 1);
       }
- if (typeof this.openedElement === 'number') {
+      if (labels.indexOf('children2') > -1) {
+        labels.splice(labels.indexOf('children2'), 1);
+        if (labels.indexOf('data') > -1) {
+          labels.splice(labels.indexOf('data'), 1);
+        }
+        console.log("Labels after children2 manipulation:", labels);
+      }
+      if (typeof this.openedElement === 'number') {
         this.displayedColumns = [...labels];
       } else {
         this.displayedColumns = [...labels, '#'];
-      }      if (data[0].children.length > 0) {
-        this.innerDisplayedColumns = Object.keys(data[0].children[0]);
       }
-          //  console.log(this.displayedColumns,this.innerDisplayedColumns);
+     
+      // if (data[0]?.children2?.length > 0) {
+      //   this.innerDisplayedColumns2 = Object.keys(data[0]?.children2[0]);
+      // }
+      if (data[0]?.children2?.length > 0) {
+        this.innerDisplayedColumns2 = Object.keys(data[0]?.children2[0])
+          .map(column => column !== 'isExpanded' ? column : null)
+          .filter(column => column !== null);
+      }
 
+      console.log("checkkk",data[0])
+      if (data[0]?.children?.length > 0) {
+       
+        console.log("testingggg",data[0].children.length >0)
+        this.innerDisplayedColumns = Object.keys(data[0]?.children[0]);
+        console.log("testinggggafter",data[0]?.children);
+       
+        this.changeDetectorRef.detectChanges()
+      }
+     
     } else {
       this.displayedColumns = labels;
+     
     }
-    console.log("checkkkkkkkkk",this.displayedColumns);
-    console.log("checkkkkkkkkk1",this.innerDisplayedColumns);
-    return data;
    
+    console.log("checkkkkkkkkk", this.displayedColumns);
+    console.log("checkkkkkkkkk1", this.innerDisplayedColumns);
+    console.log("checkkkkkkkkk2", this.innerDisplayedColumns2);
+    return data;
   }
 
   mouseEnter(row) {
-    if(this.forNewCampaign){
-    this.selectedRow = row;
-
+    if (this.forNewCampaign) {
+      this.selectedRow = row;
     }
   }
 
   mouseLeave(row) {
-  if(this.forNewCampaign){
-    this.selectedRow = null;
-
-    }  }
-
-    packageSelected(element){
-            console.log("package checked",this.selectedPackage,element)
-
-            this.selectedPackageVersion = element.data.packageVersionId;
-            this.packageSelectedEvent.emit(element);
-
-
-//             if(this.selectedPackage === element){
-//               this.allPackageSelectedCheck = false;
-//                         this.packageSelectedEvent.emit()
-// console.log("1",this.selectedPackage,element);
-// this.selectedPackage = undefined
-//             }
-
-//       else if(!this.selectedPackage && this.selectedPackage != element){
-//       this.selectedPackage = element;
-//       this.packageSelectedEvent.emit(this.selectedPackage)
-//       console.log("single selected>>",this.selectedPackage)
-//       this.allPackageSelectedCheck = true;
-//       }else{
-//         if(this.selectedPackage != element){
-//       console.log("multiple selected>>",this.selectedPackage)
-//  const dialogRef = this.dialog.open(MultipleSelectionPopupComponent);
-//         }else{
-//           this.packageSelectedEvent.emit();
-//           this.allPackageSelectedCheck = false;
-//         }
-
-//       }
+    if (this.forNewCampaign) {
+      this.selectedRow = null;
     }
+  }
 
-    sort(property){
-         this.isDesc = !this.isDesc; //change the direction    
+  packageSelected(element) {
+    console.log("package checked", this.selectedPackage, element)
+    this.selectedPackageVersion = element.data.packageVersionId;
+    this.packageSelectedEvent.emit(element);
+    //             if(this.selectedPackage === element){
+    //               this.allPackageSelectedCheck = false;
+    //                         this.packageSelectedEvent.emit()
+    // console.log("1",this.selectedPackage,element);
+    // this.selectedPackage = undefined
+    //             }
+    //       else if(!this.selectedPackage && this.selectedPackage != element){
+    //       this.selectedPackage = element;
+    //       this.packageSelectedEvent.emit(this.selectedPackage)
+    //       console.log("single selected>>",this.selectedPackage)
+    //       this.allPackageSelectedCheck = true;
+    //       }else{
+    //         if(this.selectedPackage != element){
+    //       console.log("multiple selected>>",this.selectedPackage)
+    //  const dialogRef = this.dialog.open(MultipleSelectionPopupComponent);
+    //         }else{
+    //           this.packageSelectedEvent.emit();
+    //           this.allPackageSelectedCheck = false;
+    //               }
+    //       }
+  }
+
+  sort(property) {
+    this.isDesc = !this.isDesc; //change the direction    
     // this.column = property;
     let direction = this.isDesc ? 1 : -1;
     this.dataSource.sort(function (a, b) {
@@ -180,40 +277,36 @@ allPackageSelectedCheck : boolean=false;
         return 0;
       }
     });
-//          console.log("sort",this.dataSource)
-
+    //          console.log("sort",this.dataSource)    
     this.dataSource = [...this.dataSource]
-    }
+  }
 
-    showCheckbox : boolean = false
-    showCheckboxEvent(show){
-      if(show === false){
-        setTimeout(() => {
-          this.showCheckbox = show;
-
-        }, 100);
-      }else{
+  showCheckbox: boolean = false
+  showCheckboxEvent(show) {
+    if (show === false) {
+      setTimeout(() => {
         this.showCheckbox = show;
-
-      }
-//console.log("show checkbox",this.showCheckbox)
+      }, 100);
+    } else {
+      this.showCheckbox = show;
     }
+    //console.log("show checkbox",this.showCheckbox)
+  }
 
-    selectAllToggle(){
-      if(this.selectedPackage){
+  selectAllToggle() {
+    if (this.selectedPackage) {
       this.allPackageSelectedCheck = !this.allPackageSelectedCheck;
-      if(this.allPackageSelectedCheck === false){
-      this.packageSelectedEvent.emit();
-this.selectedPackage = undefined
+      if (this.allPackageSelectedCheck === false) {
+        this.packageSelectedEvent.emit();
+        this.selectedPackage = undefined
       }
-      }else{
-              console.log("select all toggle error",this.selectedPackage)
-
-     this.intercom.showToaster('Multiple selection not available', `Multiple package selection feature is coming soon..`, TOASTER_TYPES.ERROR);
-
-      }
-
-      console.log("select all toggle",this.selectedPackage)
+    } else {
+      console.log("select all toggle error", this.selectedPackage)
+      this.intercom.showToaster('Multiple selection not available', `Multiple package selection feature is coming soon..`, TOASTER_TYPES.ERROR);
     }
+    console.log("select all toggle", this.selectedPackage)
+  }
 }
+
+
 
