@@ -13,7 +13,11 @@ declare var bigInt;
 })
 export class CampaignDetailsScreenComponent implements OnInit {
 
-  constructor(private manifestVersionResourceService: ManifestVersionResourceService, private router: Router, private activatedRoute: ActivatedRoute, private deviceUpdateResourceService: DeviceUpdateResourceService, private campaignResourceService: CampaignRequestResourceService, private intercom: IntercomService) { }
+  constructor(private manifestVersionResourceService: ManifestVersionResourceService,
+     private router: Router, private activatedRoute: ActivatedRoute, 
+     private deviceUpdateResourceService: DeviceUpdateResourceService, 
+     private campaignResourceService: CampaignRequestResourceService, 
+     private intercom: IntercomService) { }
 
   campaignDetails = [];
 
