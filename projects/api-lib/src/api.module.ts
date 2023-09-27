@@ -53,6 +53,7 @@ import { FaultControllerService } from './api/faultController.service';
 import { ProtocolResourceService } from './api/protocolResource.service';
 import { OtaTypeResourceService } from './api/otaTypeResource.service';
 import { BatchDetailResourceService } from './api/batchDetailResource.service';
+import { PauseCampaignRequestResourceService } from './api/pauseCampaignRequestResource.service';
 
 @NgModule({
   imports:      [],
@@ -104,7 +105,8 @@ import { BatchDetailResourceService } from './api/batchDetailResource.service';
     ReferenceDataFilesControllerService,
     ProtocolResourceService,
     OtaTypeResourceService,
-    BatchDetailResourceService
+    BatchDetailResourceService,
+    PauseCampaignRequestResourceService
  ]
 })
 export class ApiModule {
