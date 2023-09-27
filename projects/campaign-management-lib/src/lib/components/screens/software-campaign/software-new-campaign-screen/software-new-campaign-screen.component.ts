@@ -1,8 +1,8 @@
 import { ThrowStmt } from '@angular/compiler';
-import { AfterViewInit, Component, OnChanges, OnInit, SimpleChange, SimpleChanges, ViewChild, Input } from '@angular/core';
+import { AfterViewInit, Component, OnChanges, OnInit, SimpleChange, SimpleChanges, ViewChild, Input, EventEmitter, Output } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { CampaignRequestResourceService, PackageVersionResourceService, DeviceTypeControllerService, DeviceGroupControllerService, DeviceControllerService } from 'api-lib';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
@@ -10,6 +10,8 @@ import { PaginationComponent } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { TOASTER_TYPES } from 'common-lib';
 import { CreateCampaignPopupComponent } from '../../../shared/create-campaign-popup/create-campaign-popup.component';
+import { CreateSoftwareCampaignComponent } from '../create-software-campaign/create-software-campaign.component';
+import { FormGroup } from '@angular/forms';
 declare let FullscreenControl;
 
 @Component({
@@ -20,20 +22,22 @@ declare let FullscreenControl;
 export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, AfterViewInit {
 
   isDisabled: boolean = true;
-  createDBtn = ''
+  createDBtn = 'Create Campaign'
   contentOptions = {
     createBtn: this.createDBtn,
     cancleBtn: 'Cancel',
     tab: ['New Campaign'],
-    onCreateClicked: this.createCampaign.bind(this),
+    onCreateClicked: this.createCampaign.bind(this), // Bind the method here
     onCancleClicked: this.goBack.bind(this),
     isDisabled: this.isDisabled
   };
+  @Input() newCampaignForm: FormGroup;
   @ViewChild('swcDeviceType') elDeviceType: any;
   @ViewChild('swcConnectionState') elConnectionState: any
   @ViewChild('swcFaultSelection') elFaultSelection: any
   @ViewChild('swcOperationalState') elOperationalState: any
   @ViewChild('ndgFPg') elPagination: any
+  
   showView = 'grid';
   showMtCheckbox = true;
   selectedConState: string;
@@ -43,8 +47,8 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   drawingManager: AtlasDrawingTools.drawing.DrawingManager;
   lng: any = [];
   lat: any = [];
-  activeTab: any;
-  tabs = ['Packages', 'Devices'];
+  activeTab: string = 'Package Repositories';
+  tabs = ['Package Repositories', 'Devices', 'Campaign'];
   packageDetails = [];
   deviceOptions = [
     {
@@ -366,6 +370,9 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   selectedDevicesForFilter: any = [];
   devicesForFilter: any = [];
   @ViewChild('menu') menu;
+  @ViewChild(CreateSoftwareCampaignComponent)
+  private childComponent: CreateSoftwareCampaignComponent;
+
   @Input() public showMenu = false;
   selectedBusIds = [];
   agencies = []
@@ -445,8 +452,11 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   selectedGateArray: any;
   arrayPositions = [];
   selectedArrayPosition: any;
+  selectedPackage: {};
+  selectedDevicesCount: number;
 
-  constructor(private intercom: IntercomService, private router: Router, private dialog: MatDialog
+  constructor(private intercom: IntercomService,
+    private route: ActivatedRoute, private router: Router, private dialog: MatDialog
     , private deviceGroupControllerService: DeviceGroupControllerService, private packageVersionResourceService: PackageVersionResourceService, private deviceTypeControllerService: DeviceTypeControllerService, private deviceController: DeviceControllerService) {
     this.cols = ['operationalStatus', 'activeFaults']
   }
@@ -455,6 +465,8 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
       this.createCampaignData['packageData'] = JSON.parse(localStorage.getItem('selectedPackageVersionId'))['data'];
       this.packageDataCount = 1;
     }
+    console.log('Selected Package ng:', this.selectedPackage);
+    console.log('Selected Devices Count:', this.selectedDevicesCount);
   }
 
   afterColSelect(event) {
@@ -466,7 +478,10 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   }
 
   ngOnInit(): void {
-    this.intercom.setSelectedModule('software-mgmt')
+    
+    console.log('crefilenameateCampaignData11:', this.createCampaignData);
+
+    this.intercom.setSelectedModule('software-mgmt');
 
     this.getAllPackages();
     this.getDeviceTypes();
@@ -539,29 +554,39 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   }
 
   createCampaign() {
-    if (this.activeTab === 'Packages') {
-      // this.packageSelectedEvent(this.packageDataCount);    
-      // this.activeTab = 'Devices';
+    console.log('createCampaign method called'); 
+    if (this.activeTab === 'Package Repositories') {
       if (this.packageDataCount === null || this.packageDataCount === 0) {
-        this.intercom.showToaster('Pacakge Error', `Please select a package to continue`, TOASTER_TYPES.ERROR);
+        this.intercom.showToaster('Package Error', `Please select a package to continue`, TOASTER_TYPES.ERROR);
         return;
       }
-      this.contentOptions.createBtn = 'Create Campaign';
+     
+      
+      this.selectedPackage = this.createCampaignData.packageData;
+      this.selectedDevicesCount = this.createCampaignData.devices.length;
+      console.log('selectedDevicesCount in Parent:', this.selectedDevicesCount);
+      console.log('selectedPackageData in parent', this.selectedPackage);
+      this.activeTab = 'Devices';
+      this.selectedTab('Devices');
+     
+      // this.contentOptions.createBtn = 'Create Campaign';
       this.child.selectTab(1);
       this.forCampBtnValue.changeSftCampBtn();
-      this.checkPageValidation()
+      this.checkPageValidation();
+    
+     
+    } else if (this.activeTab === 'Devices') {
+      this.contentOptions.createBtn = 'Create Campaign';
+      this.child.selectTab(2);
+      this.activeTab = 'Campaign';  
+      this.selectedTab('Campaign');
+   
     }
-    else {
-      const dialogRef = this.dialog.open(CreateCampaignPopupComponent, {
-        data: {
-          ...this.createCampaignData,
-        }
-      });
-      dialogRef.afterClosed().subscribe(d => {
-      });
-    }
+    
+    this.childComponent.onCreateCampaignClicked();
   }
-
+  
+ 
   goBack() {
     this.router.navigateByUrl('/screens/campaign-management/software-list');
   }
@@ -577,10 +602,12 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
       this.getDeviceGroups();
       this.PAGES = this.devices.length;
       this.CURR_PAGE = 1;
-    } else {
+    } else if (tab === 'Campaign') {
       this.CURR_PAGE = 1;
       this.PAGES = this.packageDataSource.data.length;
+      
     }
+    
     
   }
 
@@ -1476,16 +1503,20 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   }
 
   onSelectDevice(device) {
+    
     console.log('Exists: ', this.createCampaignData.devices.some(e => e.deviceId === device.deviceId));
     if (this.createCampaignData.devices.length && this.createCampaignData.devices.some(e => e.deviceId === device.deviceId)) {
       this.createCampaignData.devices = this.createCampaignData.devices.filter(e => e.deviceId !== device.deviceId);
     }
     else if (this.createCampaignData.devices.length && this.createCampaignData.devices.some(e => e.deviceId !== device.deviceId)) {
       this.createCampaignData.devices.push(device);
-      console.log('device selected', this.createCampaignData.devices, '>>>>>>>>>>>>', device)
+      this.selectedDevicesCount = this.createCampaignData.devices.length;
+      
+console.log("count",this.selectedDevicesCount);
+      console.log('device selected', this.createCampaignData.devices, '>>>>>>>>>>>>', device);
     } else if (!this.createCampaignData.devices.length) {
       this.createCampaignData.devices.push(device);
-      console.log('device selected1', this.createCampaignData.devices, '>>>>>>>>>>>>', device)
+      console.log('device selected1', this.createCampaignData.devices, '>>>>>>>>>>>>', device);
 
     }
     this.selectedDevicesForFilter = this.createCampaignData.devices;
@@ -1872,6 +1903,8 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   }
 
   packageSelectedEvent(event) {
+    console.log('packageSelectedEvent triggered with event:', event);
+
     if (event != undefined) {
       this.createCampaignData.packageData = event?.data;
       this.packageDataCount = [event].length;
@@ -1980,7 +2013,9 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     if(this.showView === 'map'){
       this.onMapClicked();
     }
+    
     console.log('tabsss', this.contentOptions);
+    
   }
 
   showBusFilters() {

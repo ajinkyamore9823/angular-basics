@@ -13,3 +13,21 @@
 
   <span *ngIf="showBtn" class="change-btn next" [class.hide]="atEnd" (click)="scrollTab(1)">&rsaquo;</span>
 </section>
+
+<!-- <div class="stepper-container" [class.simple]="!showBtn">
+  <span *ngIf="showBtn" class="change-btn prev" (click)="scrollTab(-1)" [class.hide]="atStart">&lsaquo;</span>
+  <mat-horizontal-stepper>
+  <div class="stepper">
+    <ng-container *ngFor="let tab of tabs; let i=index">
+      <div class="step" [class.active]="selectedIndex === i" (click)="selectTab(i)">
+        
+        <div class="step-content">
+          <div class="step-circle">{{ i + 1 }}</div>
+          <div class="step-label">{{ tab }}</div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</mat-horizontal-stepper>
+  <span *ngIf="showBtn" class="change-btn next" [class.hide]="atEnd" (click)="scrollTab(1)">&rsaquo;</span>
+</div> -->

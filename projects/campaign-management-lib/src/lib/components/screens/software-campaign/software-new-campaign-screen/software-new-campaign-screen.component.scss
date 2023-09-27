@@ -1,0 +1,68 @@
+/* Styles for the main outer box */
+.main-outer-box {
+  width: 100%;
+  height: auto;
+  padding: 8px 10px 24px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Styles for the inner box */
+.inner-box {
+  width: auto;
+  height: 53px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Styles for the package tabs */
+.package {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.package-tab {
+  width: 65px;
+  height: 53px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.package-tab.active {
+  background: linear-gradient(0deg, #2695DF, #2695DF),
+              linear-gradient(0deg, #04304C, #04304C);
+  border: 1px solid #2695DF;
+  border-radius: 12px;
+}
+
+.package-tab-icon {
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  border-radius: 12px;
+  background: linear-gradient(0deg, #2695DF, #2695DF),
+              linear-gradient(0deg, #04304C, #04304C);
+  border: 1px solid #2695DF;
+}
+
+.package-tab-label {
+  color: #ffffff;
+  font-family: 'Helvetica Neue';
+  font-size: 12px;
+  letter-spacing: 0;
+  line-height: 14px;
+}
+
+/* Styles for the middle line distance */
+.middle-line-distance {
+  width: 100px;
+  height: 24px;
+  padding: 12px 0;
+  background-color: transparent; /* You can set the background color as needed */
+  gap: 10px;
+}

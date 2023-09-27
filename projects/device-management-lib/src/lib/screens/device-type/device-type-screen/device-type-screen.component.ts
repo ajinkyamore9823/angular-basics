@@ -21,7 +21,7 @@ export class DeviceTypeScreenComponent implements OnInit {
   selectionCustomer: any;
   selectedFilesView: string;
   selectedDevicesView: any = [];
-  searchDevice: any; a
+  searchDevice: any;
   dataview = ['operationalStatus', 'activeFaults'];
   deviceCount = 0;
   CURR_PAGE: any;

@@ -27,6 +27,7 @@ import { UpdateStatusRespDTO } from '../model/updateStatusRespDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
+import { PageOfDeviceReportResponseDTO } from '../model/pageOfDeviceReportResponseDTO';
 
 
 @Injectable()
@@ -116,7 +117,81 @@ export class DeviceUpdateResourceService {
                 reportProgress: reportProgress
             }
         );
-    }
+    } 
+    
+    /**
+    * To get all the device updates of campaign
+    * This api is used to get all the device updates of campaign.  The api accept the campaign id and batch detail id as request params. If no device updates is found then it returns an empty list.
+    * @param batchDetailId batch_detail_id
+    * @param campaignId campaign_id
+    * @param page Page number of the requested page
+    * @param size Size of a page
+    * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+    * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+    * @param reportProgress flag to report request and response progress.
+    */
+   public getDeviceUpdatesByCampaignIdAndBatchIdUsingGET(batchDetailId: number, campaignId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfDeviceReportResponseDTO>;
+   public getDeviceUpdatesByCampaignIdAndBatchIdUsingGET(batchDetailId: number, campaignId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfDeviceReportResponseDTO>>;
+   public getDeviceUpdatesByCampaignIdAndBatchIdUsingGET(batchDetailId: number, campaignId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfDeviceReportResponseDTO>>;
+   public getDeviceUpdatesByCampaignIdAndBatchIdUsingGET(batchDetailId: number, campaignId: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+       if (batchDetailId === null || batchDetailId === undefined) {
+           throw new Error('Required parameter batchDetailId was null or undefined when calling getDeviceUpdatesByCampaignIdAndBatchIdUsingGET.');
+       }
+
+       if (campaignId === null || campaignId === undefined) {
+           throw new Error('Required parameter campaignId was null or undefined when calling getDeviceUpdatesByCampaignIdAndBatchIdUsingGET.');
+       }
+
+
+
+
+       let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+       if (batchDetailId !== undefined && batchDetailId !== null) {
+           queryParameters = queryParameters.set('batch_detail_id', <any>batchDetailId);
+       }
+       if (campaignId !== undefined && campaignId !== null) {
+           queryParameters = queryParameters.set('campaign_id', <any>campaignId);
+       }
+       if (page !== undefined && page !== null) {
+           queryParameters = queryParameters.set('page', <any>page);
+       }
+       if (size !== undefined && size !== null) {
+           queryParameters = queryParameters.set('size', <any>size);
+       }
+       if (sort) {
+           sort.forEach((element) => {
+               queryParameters = queryParameters.append('sort', <any>element);
+           })
+       }
+
+       let headers = this.defaultHeaders;
+
+       // to determine the Accept header
+       let httpHeaderAccepts: string[] = [
+           '*/*'
+       ];
+       const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+       if (httpHeaderAcceptSelected != undefined) {
+           headers = headers.set('Accept', httpHeaderAcceptSelected);
+       }
+
+       // to determine the Content-Type header
+       const consumes: string[] = [
+       ];
+
+       return this.httpClient.get<PageOfDeviceReportResponseDTO>(`${this.basePath}/api/device-update/batch-campaign/filter`,
+           {
+               params: queryParameters,
+               withCredentials: this.configuration.withCredentials,
+               headers: headers,
+               observe: observe,
+               reportProgress: reportProgress
+           }
+       );
+   }
+
+
 
     /**
      * getDeviceCampaignsByCampaignId

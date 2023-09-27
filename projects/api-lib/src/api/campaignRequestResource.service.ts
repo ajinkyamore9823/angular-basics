@@ -28,6 +28,7 @@ import { RequestStatusDTO } from '../model/requestStatusDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
+import { CampaignCreateReqDTO } from '../model/campaignCreateReqDTO';
 
 
 @Injectable()
@@ -161,6 +162,100 @@ export class CampaignRequestResourceService {
             }
         );
     }
+
+       /**
+     * Create new batch campaign
+     * This api is used to create a new batch campaign. Campaign can have orchestration strategy as NO_SELECTION or BATCH_ORCHESTRATION_STRATEGY, orchestration type as AUTOMATIC ot MANUAL  asset selection strategy as NO_SELECTION or SORTED_BY_ASSET_ID.  Batch count is a number of devices in a single batch and should be greater or equal to selected devices in campaign.  Batch execution percent as threshold to pass the campaign&#39;s batch
+     * @param campaignCreateReqDTO campaignCreateReqDTO
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+       public createCampaignRequestUsingPOST(campaignCreateReqDTO: CampaignCreateReqDTO, observe?: 'body', reportProgress?: boolean): Observable<CampApplyRespDTO>;
+       public createCampaignRequestUsingPOST(campaignCreateReqDTO: CampaignCreateReqDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<CampApplyRespDTO>>;
+       public createCampaignRequestUsingPOST(campaignCreateReqDTO: CampaignCreateReqDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<CampApplyRespDTO>>;
+       public createCampaignRequestUsingPOST(campaignCreateReqDTO: CampaignCreateReqDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+   
+           if (campaignCreateReqDTO === null || campaignCreateReqDTO === undefined) {
+               throw new Error('Required parameter campaignCreateReqDTO was null or undefined when calling createCampaignRequestUsingPOST.');
+           }
+   
+           let headers = this.defaultHeaders;
+   
+           // to determine the Accept header
+           let httpHeaderAccepts: string[] = [
+               '*/*'
+           ];
+           const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+           if (httpHeaderAcceptSelected != undefined) {
+               headers = headers.set('Accept', httpHeaderAcceptSelected);
+           }
+   
+           // to determine the Content-Type header
+           const consumes: string[] = [
+               'application/json'
+           ];
+           const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+           if (httpContentTypeSelected != undefined) {
+               headers = headers.set('Content-Type', httpContentTypeSelected);
+           }
+   
+           return this.httpClient.post<CampApplyRespDTO>(`${this.basePath}/api/campaign-request/devices/manifests/create-campaign`,
+               campaignCreateReqDTO,
+               {
+                   withCredentials: this.configuration.withCredentials,
+                   headers: headers,
+                   observe: observe,
+                   reportProgress: reportProgress
+               }
+           );
+       }
+   
+       /**
+        * createVehiclesCampaignRequest
+        * 
+        * @param request request
+        * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+        * @param reportProgress flag to report request and response progress.
+        */
+       public createVehiclesCampaignRequestUsingPOST(request: CampaignInitReqDTO, observe?: 'body', reportProgress?: boolean): Observable<CampApplyRespDTO>;
+       public createVehiclesCampaignRequestUsingPOST(request: CampaignInitReqDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<CampApplyRespDTO>>;
+       public createVehiclesCampaignRequestUsingPOST(request: CampaignInitReqDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<CampApplyRespDTO>>;
+       public createVehiclesCampaignRequestUsingPOST(request: CampaignInitReqDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+   
+           if (request === null || request === undefined) {
+               throw new Error('Required parameter request was null or undefined when calling createVehiclesCampaignRequestUsingPOST.');
+           }
+   
+           let headers = this.defaultHeaders;
+   
+           // to determine the Accept header
+           let httpHeaderAccepts: string[] = [
+               '*/*'
+           ];
+           const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+           if (httpHeaderAcceptSelected != undefined) {
+               headers = headers.set('Accept', httpHeaderAcceptSelected);
+           }
+   
+           // to determine the Content-Type header
+           const consumes: string[] = [
+               'application/json'
+           ];
+           const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+           if (httpContentTypeSelected != undefined) {
+               headers = headers.set('Content-Type', httpContentTypeSelected);
+           }
+   
+           return this.httpClient.post<CampApplyRespDTO>(`${this.basePath}/api/campaigns/vehicles/manifests/requests/vehicles`,
+               request,
+               {
+                   withCredentials: this.configuration.withCredentials,
+                   headers: headers,
+                   observe: observe,
+                   reportProgress: reportProgress
+               }
+           );
+       }
 
     /**
      * deleteCampaignRequest

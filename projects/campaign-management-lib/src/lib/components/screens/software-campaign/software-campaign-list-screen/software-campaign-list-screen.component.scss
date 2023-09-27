@@ -49,3 +49,29 @@ lib-config-table > #parentTable > mat-footer-row > mat-footer-cell:last-child {
 ::ng-deep #setMrgnRgt .commonStyle{
   margin-right: 15px !important;
 }  
+
+.icon-class-finished {
+  width: 19.99999237060547px;
+  height: 20px;
+  top: 2px;
+  left: 2px;
+  border: 1px solid #000;
+}
+
+.icon-class-in-progress {
+  width: 19.99999237060547px;
+  height: 20px;
+  top: 2px;
+  left: 2px;
+  border: 1px solid #00ff00;
+}
+
+.icon-class-started {
+  width: 19.99999237060547px;
+  height: 20px;
+  top: 2px;
+  left: 2px;
+  border: 1px solid #ff0000;
+}
+
+

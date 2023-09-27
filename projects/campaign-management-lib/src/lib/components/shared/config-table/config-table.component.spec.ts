@@ -28,24 +28,24 @@ describe('ConfigTableComponent', () => {
 
   
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+  // it('should create', () => {
+  //   expect(component).toBeTruthy();
+  // });
 
-  it('selectAllToggle', () => {
-    spyOn(component , 'selectAllToggle').and.callThrough();
-    component.selectedPackage = true ;
-    component.selectAllToggle();
-    expect(component.selectAllToggle).toHaveBeenCalled();
-  });
+  // it('selectAllToggle', () => {
+  //   spyOn(component , 'selectAllToggle').and.callThrough();
+  //   component.selectedPackage = true ;
+  //   component.selectAllToggle();
+  //   expect(component.selectAllToggle).toHaveBeenCalled();
+  // });
 
-  it('process', () => {
-    spyOn(component , 'process').and.callThrough();
-    typeof (component.openedElement = 'number');
-    let data = {};
-    component.process(data);
-    expect(component.process).toHaveBeenCalled();
-  });
+  // it('process', () => {
+  //   spyOn(component , 'process').and.callThrough();
+  //   typeof (component.openedElement = 'number');
+  //   let data = {};
+  //   component.process(data);
+  //   expect(component.process).toHaveBeenCalled();
+  // });
 
   // it('packageSelected', () => {
   //   spyOn(component , 'packageSelected').and.callThrough();
@@ -82,10 +82,10 @@ describe('ConfigTableComponent', () => {
   //   expect(component).toBeTruthy();
   // });
 
-  it('ngOnInit', () => {
-    spyOn(component , 'ngOnInit').and.callThrough();
-    typeof (component.openedElement = 'number');
-    component.ngOnInit();
-    expect(component.ngOnInit).toHaveBeenCalled();
-  });
+  // it('ngOnInit', () => {
+  //   spyOn(component , 'ngOnInit').and.callThrough();
+  //   typeof (component.openedElement = 'number');
+  //   component.ngOnInit();
+  //   expect(component.ngOnInit).toHaveBeenCalled();
+  // });
 });

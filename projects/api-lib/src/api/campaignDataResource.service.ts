@@ -24,6 +24,8 @@ import { CampaignGraphResponseDTO } from '../model/campaignGraphResponseDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
+import { PageOfCampaignResponseDTO } from '../model/pageOfCampaignResponseDTO';
+import { DeviceFilterRequestDTO } from '../model/deviceFilterRequestDTO';
 
 
 @Injectable()
@@ -95,6 +97,73 @@ export class CampaignDataResourceService {
         );
     }
 
+      /**
+     * Get all campaign details by customer id and contentType
+     * This api get all campaign details by a filter criteria (customer id and contentType).  This api takes all the details from campaign_data and batch_detail tables and create a response DTO from it.  Device count is the total devices in a campaign and which are taken from batch details of campaign.
+     * @param filterCriteria filterCriteria
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+      public getAllCampaignDataByFilterCriteriaUsingPOST(filterCriteria: DeviceFilterRequestDTO, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfCampaignResponseDTO>;
+      public getAllCampaignDataByFilterCriteriaUsingPOST(filterCriteria: DeviceFilterRequestDTO, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfCampaignResponseDTO>>;
+      public getAllCampaignDataByFilterCriteriaUsingPOST(filterCriteria: DeviceFilterRequestDTO, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfCampaignResponseDTO>>;
+      public getAllCampaignDataByFilterCriteriaUsingPOST(filterCriteria: DeviceFilterRequestDTO, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+  
+          if (filterCriteria === null || filterCriteria === undefined) {
+              throw new Error('Required parameter filterCriteria was null or undefined when calling getAllCampaignDataByFilterCriteriaUsingPOST.');
+          }
+  
+  
+  
+  
+          let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+          if (page !== undefined && page !== null) {
+              queryParameters = queryParameters.set('page', <any>page);
+          }
+          if (size !== undefined && size !== null) {
+              queryParameters = queryParameters.set('size', <any>size);
+          }
+          if (sort) {
+              sort.forEach((element) => {
+                  queryParameters = queryParameters.append('sort', <any>element);
+              })
+          }
+  
+          let headers = this.defaultHeaders;
+  
+          // to determine the Accept header
+          let httpHeaderAccepts: string[] = [
+              '*/*'
+          ];
+          const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+          if (httpHeaderAcceptSelected != undefined) {
+              headers = headers.set('Accept', httpHeaderAcceptSelected);
+          }
+  
+          // to determine the Content-Type header
+          const consumes: string[] = [
+              'application/json'
+          ];
+          const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+          if (httpContentTypeSelected != undefined) {
+              headers = headers.set('Content-Type', httpContentTypeSelected);
+          }
+  
+          return this.httpClient.post<PageOfCampaignResponseDTO>(`${this.basePath}/api/campaign-data/filter`,
+              filterCriteria,
+              {
+                  params: queryParameters,
+                  withCredentials: this.configuration.withCredentials,
+                  headers: headers,
+                  observe: observe,
+                  reportProgress: reportProgress
+              }
+          );
+      }
+      
     /**
      * getCampaignData
      * 

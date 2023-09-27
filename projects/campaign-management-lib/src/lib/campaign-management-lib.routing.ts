@@ -9,10 +9,14 @@ import { SoftwareCampaignListScreenComponent } from "./components/screens/softwa
 import { SoftwareCampaignDetailsScreenComponent } from "./components/screens/software-campaign/software-campaign-details-screen/software-campaign-details-screen.component";
 import { SoftwareNewCampaignScreenComponent } from "./components/screens/software-campaign/software-new-campaign-screen/software-new-campaign-screen.component";
 import { ConfigTableDetailsComponent } from "./components/screens/config-table/config-table-details/config-table-details.component";
+import { CreateSoftwareCampaignComponent } from "./components/screens/software-campaign/create-software-campaign/create-software-campaign.component";
 
 const routes = [
+   
+//{ path: 'batch-details/:id', component : BatchCampaignDetailsScreenComponent},
     {path : 'list', component : CampaignListScreenComponent},
-    { path: 'details/:id', component: CampaignDetailsScreenComponent },
+    {path : 'create-campaign', component : CreateSoftwareCampaignComponent},
+{ path: 'details/:id', component: CampaignDetailsScreenComponent },
     { path: 'new-campaign', component: NewCampaignScreenComponent },
     { path: 'config-table-view', component: ConfigTableViewComponent },
     { path: 'config-table-details', component: ConfigTableDetailsComponent },
