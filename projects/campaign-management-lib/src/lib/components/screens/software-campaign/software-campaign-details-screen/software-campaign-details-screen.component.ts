@@ -178,7 +178,6 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
             'TARGET DEVICE TYPE': x.targetType,
 
 
-
             'CAMPAIGN STATUS': x.status,
             'CREATED BY': x.createdBy,
             'DATE': new Date(x.createdOn).toLocaleTimeString('en-US', {
@@ -199,7 +198,6 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
             'NAME': x?.title === undefined ? 'NA' : x.title,
             'DESCRIPTION': x?.description === undefined ? 'NA' : x?.description,
             'TARGET DEVICE TYPE': x.targetType,
-
 
 
             'CAMPAIGN STATUS': x.status,
