@@ -1,6 +1,6 @@
 <base-layout pageTitle="Software Package Management" breadcrumb="Software Package Management > Package Approvals">
 
-  <div class="container-fluid py-4 px-5" style="width: 93vw;padding-top: 0px !important;">
+  <div class="container-fluid py-4 px-4" style="padding-top: 0px !important;">
 
     <div style="position: relative;">
 
@@ -24,7 +24,7 @@
 
       <div class="py-3">
 
-        <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;overflow: auto;">
+        <div style="background-color: rgba(41, 61, 74, 0.46); border-radius: 8px; margin: 1em; overflow: auto;">
 
          
           <div class="row-sb p-3  vcenter">
@@ -115,7 +115,7 @@
 
 
 
-              <mat-table [dataSource]="dataSource[CURR_PAGE - 1]">
+              <mat-table [dataSource]="dataSource[CURR_PAGE - 1]" >
 
 
 
@@ -307,7 +307,7 @@
 
                   <div *ngFor="let packageVersion of dataSource[CURR_PAGE - 1]">
 
-                    <mat-cell *matCellDef="let element">
+                    <mat-cell *matCellDef="let element" style="padding-right: 0.5em !important;">
 
                       <button mat-raised-button style="background-color: #00B918; color: white;
 
@@ -369,7 +369,7 @@
            
               <div class="page-size-container">
                 <span class="page-size-title">Row per page</span>
-                <app-dropdown #dgnRowPerPage id ="dgnRowPerPage" style="font-size: 16px; margin-right: 5px; " [options]="pageSizeOptions" [key]="'value'"
+                <app-dropdown #dgnRowPerPage id ="dgnRowPerPage" style="font-size: 16px; margin-right: 5px; min-width: auto !important;" [options]="pageSizeOptions" [key]="'value'"
                 (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
               </app-dropdown>
               </div>
@@ -377,13 +377,9 @@
            
 
             <div class="px-3" *ngIf="PAGES > 1">
-
               <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
-
               </pagination>
-
             </div>
-
           </div>
 
 

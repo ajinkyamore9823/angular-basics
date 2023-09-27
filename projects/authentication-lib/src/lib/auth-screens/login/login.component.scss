@@ -60,7 +60,7 @@
     width: 157px;
     color: #F7A700;
     font-family: 'Helvetica Neue Medium';
-    font-size: 40px;
+    font-size: 30px;
     font-weight: 400;
     letter-spacing: 0.05em;
     line-height: 52px;
@@ -188,6 +188,18 @@ a#forgot {
     outline: none;
 }
 
+.sso-button {
+    width: 100%;
+    font-family: 'Helvetica Neue';
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 1.33px;
+    line-height: 48px;
+    border: 1px solid #DADDE0;
+    border-radius: 8px;
+    outline: none;
+}
+
 .disabled {
     color:gray;
     cursor: not-allowed;
@@ -218,6 +230,37 @@ font-size: 12px;
 letter-spacing: 0;
 line-height: 14px;
 padding-left: 5px;
+}
+
+.logo-label {
+    font-family: 'Helvetica Neue';
+    font-style: normal;
+    font-size: 18px;
+    font-weight: 600;
+    color: #FFFFFF;    
+}
+
+.btn-separator {
+    width: 100%;
+    margin: 20px 0px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 16px;
+
+    .hr-line {
+        width: 40%;
+        border-bottom: 1px solid #DADDE0;
+        display: inline-block;
+    }
+}
+
+.sso-btn-text {
+    font-family: 'Helvetica Neue';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 17px;
 }
 
 @media screen and (min-width: 2880px) {
