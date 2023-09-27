@@ -128,7 +128,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
 
   // Toggle form controls function
   toggleFormControls(selectedOrchestrationType) {
-   
+
     console.log('Toggle form controls called with value:', selectedOrchestrationType);
     this.toggleValue = selectedOrchestrationType
     if (!selectedOrchestrationType) {
@@ -137,11 +137,11 @@ export class CreateSoftwareCampaignComponent implements OnInit {
       this.newCampaignForm.get('batchOrchestrationType').enable();
       this.newCampaignForm.get('deviceCount').enable();
       this.newCampaignForm.get('batchExecutionPercentage').enable();
-       this.orchestrationSelectedType = this.batchOrchestrationType ? 'MANUAL' : 'AUTOMATIC';
+      this.orchestrationSelectedType = this.batchOrchestrationType ? 'MANUAL' : 'AUTOMATIC';
 
       // Close the help box when the checkbox is checked (true)
       this.helpBoxOpen = false;
-    
+
     } else {
       // Enable the form controls when the checkbox is unchecked (false)
       this.newCampaignForm.get('batchOrchestrationType').disable();
@@ -168,7 +168,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
     } else {
       this.isBatchOrchestration = false;
     }
-   
+
   }
 
   onCancleClicked() {
@@ -199,58 +199,59 @@ export class CreateSoftwareCampaignComponent implements OnInit {
           deviceId: device.deviceId
         }));
 
-if(this.selectedOrchestrationType){
-  
-  this.createCampaignPayload = {
+        if (this.selectedOrchestrationType) {
+          const batchCountValue = this.newCampaignForm.get('deviceCount').value;
+        
+          this.createCampaignPayload = {
 
-    activationTime: "2023-09-04T19:31:00Z",
-    assetSelectionStrategy: 'SORTED_BY_ASSET_ID',
-    batchCount: 2,
-    batchExecutionThreshold: 0,
-    campaignPriority: this.selectedPriority,
-    contentType: "SOFTWARE",
-    customerId: this.selectedCustomer.customerId,
-    description: this.newCampaignForm.get('campaignDescription').value,
-    deviceDTOList: deviceDTOList,
-    deviceGroupId: 0,
-    filterCriteria: `{"device_id":{"$in":${JSON.stringify(deviceIds)}}}`,
-    orchestrationStrategy: 'BATCH_ORCHESTRATION_STRATEGY',
-    orchestrationType: this.orchestrationSelectedType,
-    otaCampaignType: "devices",
-    packageId: [this.data.packageVersionId],
-    retryCount: this.numberOfRetries,
-    targetType: this.data.targetType,
-    targetTypeId: this.data.targetTypeId,
-    title: this.newCampaignForm.get('campaignName').value,
-    version: this.data.version
+            activationTime: "2023-09-04T19:31:00Z",
+            assetSelectionStrategy: 'SORTED_BY_ASSET_ID',
+            batchCount:batchCountValue ,
+            batchExecutionThreshold: 0,
+            campaignPriority: this.selectedPriority,
+            contentType: "SOFTWARE",
+            customerId: this.selectedCustomer.customerId,
+            description: this.newCampaignForm.get('campaignDescription').value,
+            deviceDTOList: deviceDTOList,
+            deviceGroupId: 0,
+            filterCriteria: `{"device_id":{"$in":${JSON.stringify(deviceIds)}}}`,
+            orchestrationStrategy: 'BATCH_ORCHESTRATION_STRATEGY',
+            orchestrationType: this.orchestrationSelectedType,
+            otaCampaignType: "devices",
+            packageId: [this.data.packageVersionId],
+            retryCount: this.numberOfRetries,
+            targetType: this.data.targetType,
+            targetTypeId: this.data.targetTypeId,
+            title: this.newCampaignForm.get('campaignName').value,
+            version: this.data.version
 
-  };
-      }else{
-        this.createCampaignPayload = {
+          };
+        } else {
+          this.createCampaignPayload = {
 
-          activationTime: "2023-09-04T19:31:00Z",
-          assetSelectionStrategy: 'NO_SELECTION',
-          batchCount: 2,
-          batchExecutionThreshold: 0,
-          campaignPriority: this.selectedPriority,
-          contentType: "SOFTWARE",
-          customerId: this.selectedCustomer.customerId,
-          description: this.newCampaignForm.get('campaignDescription').value,
-          deviceDTOList: deviceDTOList,
-          deviceGroupId: 0,
-          filterCriteria: `{"device_id":{"$in":${JSON.stringify(deviceIds)}}}`,
-          orchestrationStrategy: 'NO_SELECTION',
-          orchestrationType: 'AUTOMATIC',
-          otaCampaignType: "devices",
-          packageId: [this.data.packageVersionId],
-          retryCount: this.numberOfRetries,
-          targetType: this.data.targetType,
-          targetTypeId: this.data.targetTypeId,
-          title: this.newCampaignForm.get('campaignName').value,
-          version: this.data.version
+            activationTime: "2023-09-04T19:31:00Z",
+            assetSelectionStrategy: 'NO_SELECTION',
+            batchCount: this.selectedDevicesCount,
+            batchExecutionThreshold: 0,
+            campaignPriority: this.selectedPriority,
+            contentType: "SOFTWARE",
+            customerId: this.selectedCustomer.customerId,
+            description: this.newCampaignForm.get('campaignDescription').value,
+            deviceDTOList: deviceDTOList,
+            deviceGroupId: 0,
+            filterCriteria: `{"device_id":{"$in":${JSON.stringify(deviceIds)}}}`,
+            orchestrationStrategy: 'NO_SELECTION',
+            orchestrationType: 'AUTOMATIC',
+            otaCampaignType: "devices",
+            packageId: [this.data.packageVersionId],
+            retryCount: this.numberOfRetries,
+            targetType: this.data.targetType,
+            targetTypeId: this.data.targetTypeId,
+            title: this.newCampaignForm.get('campaignName').value,
+            version: this.data.version
 
-        };
-      }
+          };
+        }
         console.log("createcampaignpayload", this.createCampaignPayload);
       }
       this.createCampaignUsingDevices(this.createCampaignPayload);
@@ -382,7 +383,7 @@ if(this.selectedOrchestrationType){
 
     const value = control.value || '';
     console.log(key, value);
-    
+
     if (value.length === 0) {
       this.missedFields.push(key);
     }

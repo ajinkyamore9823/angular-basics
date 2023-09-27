@@ -1,5 +1,4 @@
-.play-icon {
-    font-size: 18px; /* Adjust as needed */
-    cursor: pointer; /* If you want a pointer cursor when hovering */
-    /* Add any other styling you need */
-  }
+.faded-button {
+  opacity: 0.6; /* Adjust the opacity value as needed */
+  cursor: not-allowed; /* Change the cursor style to indicate it's not clickable */
+}

@@ -7,7 +7,8 @@
                         <div class="py-3">
                             <div
                                 style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;overflow: auto;">
-                                <lib-config-table  (batchRowClicked)="BatchRowClickedd(batchDetailId, campaignId)"  [openedElement]='0' (rowClicked)="campaignDeviceRowClicked($event)"
+                                <lib-config-table (actionButtonClick)="onActionButtonClick($event)" 
+                                (batchRowClicked)="BatchRowClickedd($event)"  [openedElement]='0' (rowClicked)="campaignDeviceRowClicked($event)"
                                     [dataSource]="campaignDataSource.data" [forSoftware]='false'
                                     [downloadPackage]="downloadPackage">
 
@@ -54,7 +55,7 @@
                             <div
                                 style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;overflow: auto;">
 
-                                <lib-config-table (batchRowClicked)="BatchRowClickedd(batchDetailId, campaignId)" [openedElement]='0' [dataSource]="configTableDataSource.data"
+                                <lib-config-table [openedElement]='0' [dataSource]="configTableDataSource.data"
                                     [forSoftware]='false'>
                                     <div class="row" style="padding-bottom: 2em;">
                                         <div class="col-md-6">
@@ -74,7 +75,9 @@
                                     style="align-content: center;">Please wait, currently fetching configuration
                                     campaign details from server.</h3>
 
-                                <lib-config-table [openedElement]='0' [dataSource]="configTableDataSource.data"
+                                <lib-config-table  
+                                 [openedElement]='0' (actionButtonClick)="onActionButtonClick($event)" 
+                                  [dataSource]="configTableDataSource2.data"
                                     [forSoftware]='false'>
                                     <ng-container *ngFor="let column of displayedColumnsSecondTable"
                                         matColumnDef="{{ column }}">
@@ -90,7 +93,7 @@
                                 <!-- Other existing HTML content -->
 
 
-                                <h3 *ngIf="configTableDataSource.data.length === 0" class="p-1 px-5"
+                                <h3 *ngIf="configTableDataSource2.data.length === 0" class="p-1 px-5"
                                     style="align-content: center;">Please wait, currently fetching configuration
                                     campaign details from server.</h3>
                                 <div class="row-sb p-3 vcenter" style="border-top: 1px solid #636465;">

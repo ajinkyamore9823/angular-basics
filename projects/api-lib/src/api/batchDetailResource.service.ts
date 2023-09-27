@@ -21,6 +21,7 @@ import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables'
 import { Configuration }                                     from '../configuration';
 import { BatchDetailDTO } from '../model/batchDetailDTO';
 import { Observable } from 'rxjs';
+import { PageOfDeviceDTO } from '../model/pageOfDeviceDTO';
 
 
 @Injectable()
@@ -112,7 +113,78 @@ export class BatchDetailResourceService {
             }
         );
     }
+    
+ /**
+     * To get all the devices of pending batch of campaign
+     * This api is used to get all the devices of pending batch of campaign.  The api accept the campaign id and batch detail id as request params.  It fetches a devices based on sql condition of batch detail by a inter service call  between campaign management and device management and return a response in paginated format.
+     * @param batchDetailId batch_detail_id
+     * @param campaignId campaign_id
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+ public getPendingBatchDevicesUsingGET(batchDetailId: number, campaignId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfDeviceDTO>;
+ public getPendingBatchDevicesUsingGET(batchDetailId: number, campaignId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfDeviceDTO>>;
+ public getPendingBatchDevicesUsingGET(batchDetailId: number, campaignId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfDeviceDTO>>;
+ public getPendingBatchDevicesUsingGET(batchDetailId: number, campaignId: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
+     if (batchDetailId === null || batchDetailId === undefined) {
+         throw new Error('Required parameter batchDetailId was null or undefined when calling getPendingBatchDevicesUsingGET.');
+     }
+
+     if (campaignId === null || campaignId === undefined) {
+         throw new Error('Required parameter campaignId was null or undefined when calling getPendingBatchDevicesUsingGET.');
+     }
+
+
+
+
+     let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+     if (batchDetailId !== undefined && batchDetailId !== null) {
+         queryParameters = queryParameters.set('batch_detail_id', <any>batchDetailId);
+     }
+     if (campaignId !== undefined && campaignId !== null) {
+         queryParameters = queryParameters.set('campaign_id', <any>campaignId);
+     }
+     if (page !== undefined && page !== null) {
+         queryParameters = queryParameters.set('page', <any>page);
+     }
+     if (size !== undefined && size !== null) {
+         queryParameters = queryParameters.set('size', <any>size);
+     }
+     if (sort) {
+         sort.forEach((element) => {
+             queryParameters = queryParameters.append('sort', <any>element);
+         })
+     }
+
+     let headers = this.defaultHeaders;
+
+     // to determine the Accept header
+     let httpHeaderAccepts: string[] = [
+         '*/*'
+     ];
+     const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+     if (httpHeaderAcceptSelected != undefined) {
+         headers = headers.set('Accept', httpHeaderAcceptSelected);
+     }
+
+     // to determine the Content-Type header
+     const consumes: string[] = [
+     ];
+
+     return this.httpClient.get<PageOfDeviceDTO>(`${this.basePath}/api/batch-detail/devices`,
+         {
+             params: queryParameters,
+             withCredentials: this.configuration.withCredentials,
+             headers: headers,
+             observe: observe,
+             reportProgress: reportProgress
+         }
+     );
+ }
     /**
      * To get all batch details of campaign
      * This api is used to get all the batch details of campaign.  The api accept the campaign id as request param. If no batch detail is found then it returns an empty list.

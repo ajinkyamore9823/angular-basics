@@ -47,8 +47,8 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   drawingManager: AtlasDrawingTools.drawing.DrawingManager;
   lng: any = [];
   lat: any = [];
-  activeTab: string = 'Packages';
-  tabs = ['Packages', 'Devices', 'Campaign'];
+  activeTab: string = 'Package Repositories';
+  tabs = ['Package Repositories', 'Devices', 'Campaign'];
   packageDetails = [];
   deviceOptions = [
     {
@@ -555,7 +555,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
 
   createCampaign() {
     console.log('createCampaign method called'); 
-    if (this.activeTab === 'Packages') {
+    if (this.activeTab === 'Package Repositories') {
       if (this.packageDataCount === null || this.packageDataCount === 0) {
         this.intercom.showToaster('Package Error', `Please select a package to continue`, TOASTER_TYPES.ERROR);
         return;

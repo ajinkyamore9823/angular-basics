@@ -1,9 +1,10 @@
 import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
-import { BatchDetailResourceService, CampaignRequestResourceService, DeviceUpdateResourceService, ManifestVersionResourceService } from 'api-lib';
+import { BatchDetailResourceService, CampaignDataResourceService, CampaignRequestResourceService, DeviceUpdateResourceService, ManifestVersionResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { ConfigTableComponent } from '../../../shared/config-table/config-table.component';
+import { event } from 'jquery';
 declare var bigInt;
 
 @Component({
@@ -12,17 +13,21 @@ declare var bigInt;
   styleUrls: ['../../common5.scss']
 })
 export class SoftwareCampaignDetailsScreenComponent implements OnInit {
-  secondConfigTableDataSource: any;
+
+  @Output() actionButtonClick: EventEmitter<any> = new EventEmitter();
+  orchestrationType: any;
   constructor(private manifestVersionResourceService: ManifestVersionResourceService,
     private router: Router, private activatedRoute: ActivatedRoute,
     private batchDetailsService: BatchDetailResourceService,
+
     private deviceUpdateResourceService: DeviceUpdateResourceService,
-    private campaignResourceService: CampaignRequestResourceService,
+    private campaignResourceService: CampaignDataResourceService,
     private intercom: IntercomService) {
-    this.secondConfigTableDataSource = new MatTableDataSource<any>([]); // Initialize with an empty array
+
   }
   displayedColumnsSecondTable: string[] = ['NAME', 'BATCH NUMBER', 'DEVICE COUNT', 'BATCH STATUS', 'PLAY'];
-
+  isFadedButton: boolean = false; // Initialize to false by default
+  buttonClass: string = '';
   campaignDetails = [];
   secondPackageDetails: any;
   campaignDevices = [];
@@ -33,26 +38,36 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
     // onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
   };
-
+  selectedRowData: { batchDetailId: any, campaignId: any } = { batchDetailId: null, campaignId: null };
+  clickedBatchIndex: number;
   selectedCustomer: any;
   activeSlide: any;
   batchDetailId: any;  // You can adjust the type as needed
   campaignId: any;
+  campaignIds: any[] = [];
+  batchDetailIds: any[] = [];
   id: any;
   PAGES = 1;
   PER_PAGE = 5;
   CURR_PAGE = 1;
+  activeStartButton: any[] = [];
   campaignDataSource = new MatTableDataSource<any>();
   configTableDataSource = new MatTableDataSource<any>();
+  configTableDataSource2 = new MatTableDataSource<any>();
   breadcrumb = "Software Campaign Management > Campaign Details";
   packageDetails: any;
   inprogressDevices: number = 0;
   failedDevices: number = 0;
+  // In your component class
+  batchDetails: any[] = [];
+
 
   ngOnInit(): void {
+    console.log('batchDetails:', this.batchDetails);
     console.log('SoftwareCampaignDetailsScreenComponent - ngOnInit');
+    
     this.intercom.setSelectedModule("software-mgmt")
-
+    //this.getCampaignDevices(this.batchDetailId,this.campaignId)
     this.id = this.activatedRoute.snapshot.paramMap.get('id');
     // this.getCampaignDevices(this.id);
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
@@ -60,7 +75,7 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
     this.activeSlide = this.mainContentOptions.tabs[0];
     this.deviceUpdateResourceService.getDeviceSummaryByCampaignIdUsingGET("" + bigInt(parseInt(this.id)).value as any).subscribe(data => {
       console.log("summarydata: : ", data);
-    
+
       this.getAllCampaigns();
       let manifestDownloaded = data.countByStatus.find(data => data.status === "MANIFEST_DOWNLOADED");
       let updateAvailable = data.countByStatus.find(data => data.status === "UPDATE_AVAILABLE");
@@ -104,15 +119,8 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
 
   }
 
-  BatchRowClickedd(batchDetailId, campaignId) {
-  
-    console.log("BatchDetailId from getSecondChildData:", batchDetailId);
-    console.log("CampaignId from getSecondChildData:", campaignId);
-  
 
-    // Call getCampaignDevices with batchDetailId and campaignId
-    this.getCampaignDevices(this.batchDetailId, this.campaignId);
-  }
+  // In your component class
 
 
   getAllCampaigns() {
@@ -120,12 +128,12 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
     if (this.selectedCustomer.customerId) {
       customerId = this.selectedCustomer.customerId;
     }
-    this.campaignResourceService.getAllCampaignReqWithFilterUsingPOST(
+    this.campaignResourceService.getAllCampaignDataByFilterCriteriaUsingPOST(
       {
         filterCriteria: `{\"customer_id\":${customerId}}`
       } as any, 0, 1000).subscribe((x: any) => {
-        x.sort((a: any, b: any) => b.createdOn.localeCompare(a.createdOn));
-        this.campaignDetails = x.filter((y: any) => {
+        x.content.sort((a: any, b: any) => b.createdOn.localeCompare(a.createdOn));
+        this.campaignDetails = x.content.filter((y: any) => {
           if (y.campaignId === parseInt(this.id)) {
             return x;
           }
@@ -139,137 +147,278 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
             'NAME': x?.title === undefined ? 'NA' : x.title,
             'DESCRIPTION': x?.description === undefined ? 'NA' : x?.description,
             'TARGET DEVICE TYPE': x.targetType,
-            'DEVICE COUNT': x.deviceCount,
-            'IN PROGRESS': 1,
-            'FAILED': this.failedDevices,
+
+
+           
             'CAMPAIGN STATUS': x.status,
             'CREATED BY': x.createdBy,
-            'DATE': new Date(x.activationTime).toLocaleTimeString('en-US', {
+            'DATE': new Date(x.createdOn).toLocaleTimeString('en-US', {
               year: "numeric",
               month: "short",
               day: "numeric"
             }),
-            'ORCHESTRATION TYPE': x.orchestrationType,  // Add the new column here
-            children: []
+            'ORCHESTRATION TYPE': x.orchestrationType,
+            'ACTION' : '',
+            children: [],
+            children2: []
           };
         });
         this.configTableDataSource.data = this.campaignDetails.map(x => {
+          console.log("orche check", x);
           return {
             data: { id: x.campaignId },
             'NAME': x?.title === undefined ? 'NA' : x.title,
             'DESCRIPTION': x?.description === undefined ? 'NA' : x?.description,
             'TARGET DEVICE TYPE': x.targetType,
-            'DEVICE COUNT': x.deviceCount,
-            'IN PROGRESS': 1,
-            'FAILED': this.failedDevices,
+
+
+         
             'CAMPAIGN STATUS': x.status,
             'CREATED BY': x.createdBy,
-            'DATE': new Date(x.activationTime).toLocaleTimeString('en-US', {
+            'DATE': new Date(x.createdOn).toLocaleTimeString('en-US', {
+              year: "numeric",
+              month: "short",
+              day: "numeric"
+            }),
+            'ORCHESTRATION TYPE': x.orchestrationType, 
+            'ACTION' : '', // Add the new column here
+            children: [],
+            children2: []
+          };
+        });
+        this.configTableDataSource2.data = this.campaignDetails.map(x => {
+          console.log("check ", x.orchestrationType)
+          return {
+            data: { id: x.campaignId },
+            'NAME': x?.title === undefined ? 'NA' : x.title,
+            'DESCRIPTION': x?.description === undefined ? 'NA' : x?.description,
+            'TARGET DEVICE TYPE': x.targetType,
+
+
+          
+            'CAMPAIGN STATUS': x.status,
+            'CREATED BY': x.createdBy,
+            'DATE': new Date(x.createdOn).toLocaleTimeString('en-US', {
               year: "numeric",
               month: "short",
               day: "numeric"
             }),
             'ORCHESTRATION TYPE': x.orchestrationType,  // Add the new column here
-            children: []
+            'ACTION' : '',
+            children: [],
+            children2: []
           };
         });
 
 
         this.campaignDataSource.data = [...this.campaignDataSource.data];
-        //this.getCampaignDevices(this.batchDetailId, this.campaignId);
+
         this.getSecondChildData(this.id);
         this.getConfigPackageVersionsByManifest(this.campaignDetails[0]?.manifestVersionId)
         this.getPackageDetailsByManifestId(this.campaignDetails[0]?.manifestVersionId)
       });
+
   }
 
-  getCampaignDevices(batchDetailId, campaignId) {
-    console.log('batchDetailIddd in getcampaign device:', batchDetailId);
-console.log('campaignIdddd in getcampaign device:', campaignId);
-    console.log("oyeeee")
+  onActionButtonClick(event: { element: any, index: number, campaignIds, batchDetailIds, activeStartButton }) {
+    console.log("this.activeStartButton:", this.activeStartButton);
+    console.log("frombatch", this.campaignIds);
+    console.log("frombatch", this.batchDetailIds);
 
-    this.campaignId = "" + bigInt(parseInt(this.campaignId)).value;
-    this.batchDetailId = "" + bigInt(parseInt(this.batchDetailId)).value;
-    // Parse them back to numbers here
-    const batchDetailIdNum = parseInt(this.batchDetailId);
-    const campaignIdNum = parseInt(this.campaignId);
+    const { element, index } = event;
+   
+    const campaignId = this.campaignIds[index];
+    const batchDetailId = this.batchDetailIds[index];
+    const activeStatus = this.activeStartButton[index];
+   
+    console.log("iddddd:", activeStatus);
+   
+    console.log("Clicked Batch Index:", index);
 
-    if (!isNaN(batchDetailIdNum) && !isNaN(campaignIdNum)) {
-      batchDetailId = "" + bigInt(batchDetailIdNum).value;
-      campaignId = "" + bigInt(campaignIdNum).value;
+   
+    const batchDetailIdNum = bigInt(batchDetailId).add(1);
+    const campaignIdNum = bigInt(campaignId);
+    console.log("BatchDetailId from onaction:", batchDetailIdNum);
+    console.log("CampaignId from onaction:", campaignIdNum);
+    
+  
+    if (activeStatus) {
+      console.log("iddddd:", activeStatus);
+      console.log("BatchDetailId from onaction:", batchDetailIdNum);
+      console.log("CampaignId from onaction:", campaignIdNum);
+      
+      this.batchDetailsService.executeCampaignBatchUsingPOST(batchDetailIdNum, campaignIdNum)
+        .subscribe((response: any) => {
+          console.log('Response from API:', response);
+         this.getSecondChildData(this.id);
+        });
 
-     
+    }
+  }
 
-      this.deviceUpdateResourceService.getDeviceUpdatesByCampaignIdAndBatchIdUsingGET(
-        batchDetailIdNum,
-        campaignIdNum
-      ).subscribe((y: any) => {
-        this.campaignDevices = y;
 
-        console.log('campaignDevices:', this.campaignDevices);
+  BatchRowClickedd(event: { element: any, index: number, campaignIds, batchDetailIds }) {
+    console.log("frombatch", this.campaignIds);
+    console.log("frombatch", this.batchDetailIds);
 
-        this.campaignDataSource.data.forEach((x: any) => {
-          x.children = this.campaignDevices.map((device: any) => {
-            console.log("x", x);
-            console.log("device", device);
+    const { element, index } = event;
+    console.log("element", element);
+    console.log("Clicked Batch Index:", index);
+
+    const campaignId = this.campaignIds[index];
+    const batchDetailId = this.batchDetailIds[index];
+    const batchStatus = element['BATCH STATUS'];
+    // Log batchDetailId and campaignId
+    console.log("BatchDetailId:", batchDetailId);
+    console.log("CampaignId:", campaignId);
+    if (batchStatus === 'pending') {
+      // Call a different API for pending batches
+      this.getPendingBatchData(batchDetailId, campaignId);
+    } else {
+      // Call the original API for non-pending batches
+      this.getCampaignDevices(batchDetailId, campaignId);
+
+    }
+
+  }
+  getPendingBatchData(batchDetailId, campaignId) {
+    const batchDetailIdNum = bigInt(parseInt(batchDetailId)).add(1);
+    const campaignIdNum = bigInt(parseInt(campaignId));
+    console.log('batchDetailId in get campaign devices:', batchDetailIdNum);
+    console.log('campaignId in get campaign devices:', campaignIdNum);
+
+    // Initialize campaignDevices as an empty array
+    this.campaignDevices = [];
+
+    this.batchDetailsService.getPendingBatchDevicesUsingGET(
+      batchDetailIdNum,
+      campaignIdNum
+    ).subscribe((response: any) => {
+      console.log('Response from API:', response);
+      this.campaignDataSource.data.forEach((x: any) => {
+
+        if (response.content) {
+          // x.children = new MatTableDataSource();
+          x.children = response.content.map((device: any) => {
+
             const fileUrl = device.fileUrl;
             const securityData = device.securityData;
             const fileNameWithExtension = fileUrl ? fileUrl.split('/').pop().split('?')[0] : null;
             const fileName = fileNameWithExtension ? fileNameWithExtension.split('.').slice(0, -1).join('.') : null;
 
             return {
-              'DEVICE ID': device.srNo,
-              'UPDATE STATUS': device.updateStatus,
-              'TIMESTAMP': new Date(device.statusOn).toLocaleTimeString('en-US', { year: "numeric", month: "short", day: "numeric" }),
+              'DEVICE ID': device.deviceId,
+              'UPDATE STATUS': 'pending',
+              'TIMESTAMP': new Date(device.createdAt).toLocaleTimeString('en-US', { year: "numeric", month: "short", day: "numeric" }),
               'FILE NAME': fileName,
               'DOWNLOAD': fileUrl + '?' + securityData
             };
+
           });
-        });
 
-        this.campaignDataSource.data = [...this.campaignDataSource.data];
+          console.log('Campaign data before mapping:', this.campaignDataSource.data);
+          this.campaignDataSource.data = [...this.campaignDataSource.data];
 
-        console.log("campaign devices", this.campaignDevices);
+          console.log('Campaign data after mapping:', this.campaignDataSource.data);
+
+        } else {
+          console.error('API response does not contain a "content" array');
+        }
+
       });
-    } else {
-      // Handle the case where batchDetailId or campaignId is not a valid number.
-      console.error('Invalid batchDetailId or campaignId');
-    }
+    });
   }
+
+  getCampaignDevices(batchDetailId, campaignId) {
+    const batchDetailIdNum = bigInt(parseInt(batchDetailId)).add(1);
+    const campaignIdNum = bigInt(parseInt(campaignId));
+    console.log('batchDetailId in get campaign devices:', batchDetailIdNum);
+    console.log('campaignId in get campaign devices:', campaignIdNum);
+
+    // Initialize campaignDevices as an empty array
+    this.campaignDevices = [];
+
+    this.deviceUpdateResourceService.getDeviceUpdatesByCampaignIdAndBatchIdUsingGET(
+      batchDetailIdNum,
+      campaignIdNum
+    ).subscribe((response: any) => {
+      console.log('Response from API:', response);
+      this.campaignDataSource.data.forEach((x: any) => {
+
+        if (response.content) {
+          // x.children = new MatTableDataSource();
+          x.children = response.content.map((device: any) => {
+
+            const fileUrl = device.fileUrl;
+            const securityData = device.securityData;
+            const fileNameWithExtension = fileUrl ? fileUrl.split('/').pop().split('?')[0] : null;
+            const fileName = fileNameWithExtension ? fileNameWithExtension.split('.').slice(0, -1).join('.') : null;
+
+            return {
+              'DEVICE ID': device.deviceId,
+              'UPDATE STATUS': device.updateStatus,
+              'TIMESTAMP': new Date(device.startOn).toLocaleTimeString('en-US', { year: "numeric", month: "short", day: "numeric" }),
+              'FILE NAME': fileName,
+              'DOWNLOAD': fileUrl + '?' + securityData
+            };
+
+          });
+
+          console.log('Campaign data before mapping:', this.campaignDataSource.data);
+          this.campaignDataSource.data = [...this.campaignDataSource.data];
+
+          console.log('Campaign data after mapping:', this.campaignDataSource.data);
+
+        } else {
+          console.error('API response does not contain a "content" array');
+        }
+
+      });
+    });
+  }
+
 
 
   getSecondChildData(id) {
 
     id = "" + bigInt(parseInt(id)).value;
 
-    // Use the batchDetailsService to fetch batch details based on the campaignIdNumber
+
     this.batchDetailsService.getBatchDetailsByCampaignIdUsingGET(id).subscribe(
       (batchDetails: any[]) => {
+        console.log('Batch Details1:', JSON.stringify(batchDetails));
+        console.log('Batch Details2:', bigInt(parseInt(batchDetails[0].batchDetailId)));
+        this.campaignIds = batchDetails.map((item) => (item.campaignId));
+        this.batchDetailIds = batchDetails.map((item) => (item.batchDetailId));
+
+        this.activeStartButton = batchDetails.map((item) => (item.activeStartButton))
 
         this.campaignDataSource.data.forEach((x: any) => {
           x.children2 = batchDetails.map((item: any) => {
+
             return {
               'NAME': item.batchName,
               'BATCH NUMBER': item.batchNo,
               'DEVICE COUNT': item.deviceCount,
               'BATCH STATUS': item.status,
-              'ACTION': '\u25B6'
+              'ACTION': item.activeStartButton,
+
             };
-            
+
           });
         });
 
         this.campaignDataSource.data = [...this.campaignDataSource.data];
 
-        console.log("Second child data:", batchDetails);
-        batchDetails.forEach((item: any) => {
-          console.log("campaignIds of all devices:", this.campaignId);
-          console.log("batches id of devices ", this.batchDetailId);
-         
-      });
+
+        console.log("All campaign IDs:", this.campaignIds);
+        console.log("All batch detail IDs:", this.batchDetailIds);
+
       }
-  );
-}
+    );
+
+  }
+
   downloadPackage(element: any) {
 
     const downloadUrl = element['DOWNLOAD'];
@@ -281,12 +430,6 @@ console.log('campaignIdddd in getcampaign device:', campaignId);
     document.body.removeChild(link);
   }
 
-
-  playButtonClick(innerElement: any) {
-    // Handle the logic when the "Play" button is clicked for a specific element
-    console.log('Play button clicked for:', innerElement);
-    // Implement any desired functionality here
-  }
 
   afterPageSelected(page: any) {
     this.CURR_PAGE = page;
@@ -305,7 +448,13 @@ console.log('campaignIdddd in getcampaign device:', campaignId);
           return { 'TABLE FILE NAME': x.fileName, 'VERSION NUMBER': x.version };
         });
       });
+      this.configTableDataSource2.data.forEach(x => {
+        x.children = configData.map((x: any) => {
+          return { 'TABLE FILE NAME': x.fileName, 'VERSION NUMBER': x.version };
+        });
+      });
       this.configTableDataSource.data = [...this.configTableDataSource.data];
+      this.configTableDataSource2.data = [...this.configTableDataSource2.data];
     })
   }
 

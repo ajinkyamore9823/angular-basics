@@ -16,7 +16,7 @@ export interface BatchDetailDTO {
     /**
      * Batch detail id
      */
-    batchDetailId?: number;
+    batchDetailId?: string;
     /**
      * Batch detail name
      */

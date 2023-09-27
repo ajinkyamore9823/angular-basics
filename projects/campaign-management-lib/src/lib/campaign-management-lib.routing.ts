@@ -10,7 +10,6 @@ import { SoftwareCampaignDetailsScreenComponent } from "./components/screens/sof
 import { SoftwareNewCampaignScreenComponent } from "./components/screens/software-campaign/software-new-campaign-screen/software-new-campaign-screen.component";
 import { ConfigTableDetailsComponent } from "./components/screens/config-table/config-table-details/config-table-details.component";
 import { CreateSoftwareCampaignComponent } from "./components/screens/software-campaign/create-software-campaign/create-software-campaign.component";
-import { BatchCampaignDetailsScreenComponent } from "./components/screens/batch-campaign-details-screen/batch-campaign-details-screen.component";
 
 const routes = [
    

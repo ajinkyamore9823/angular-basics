@@ -28,7 +28,13 @@
                     </mat-radio-button>
 
                 </mat-radio-group>
-
+                <ng-container *ngIf="column == 'ACTION'">
+                  <img src="assets/img/Status.svg"/>
+                  <img src="assets/img/Pause.svg"/>
+                  <img src="assets/img/Play1.svg"/>
+                  
+                </ng-container>
+                
                 <ng-container *ngIf="column == 'CAMPAIGN STATUS' else otherColumns">
                     <div class="status-container">
                         <div class="icon-status-container">
@@ -84,68 +90,109 @@
                 [@detailExpand]="expandedElement >= 0 ? 'expanded' : 'collapsed'">
 
                 <div class="inner-table">
-                    <ng-content></ng-content>
-                    <mat-table *ngIf="showSecondChildTable" style="width: 96% !important;" #innerTables
-                        [dataSource]="element.children2">
-                        <!-- Define columns using ngFor -->
-                        <ng-container *ngFor="let innerColumn of innerDisplayedColumns2; let colIndex = index" matColumnDef="{{innerColumn}}">
-                            <mat-header-cell style="flex: 1;font-family: 'Helvetica Neue Medium'; font-size: 12px;"
-                                *matHeaderCellDef mat-sort-header> {{innerColumn}}
-                            </mat-header-cell>
-                        
-                            <mat-cell style="flex: 1;font-family: 'Helvetica Neue';font-size: 16px;"
-                                *matCellDef="let element">
-                                <div *ngIf="innerColumn == 'NAME'">
-                                    <img src="assets/img/Group 11.svg" (click)="toggleSecondChildTable(element)"/>
-                                  </div> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                {{element[innerColumn]}}
-                            </mat-cell>
-                        </ng-container>
-
                     
+                    <ng-content></ng-content>
+                   
+
+                    <table mat-table
+                    [dataSource]="element?.children2" multiTemplateDataRows
+                    class="mat-elevation-z8">
+               <ng-container matColumnDef="{{column}}" *ngFor="let column of innerDisplayedColumns2">
+                 <th mat-header-cell *matHeaderCellDef> {{column}} </th>
+                 <td style="flex: 1;font-family: 'Helvetica Neue';font-size: 16px;" mat-cell *matCellDef="let element">
+                  <div class="name">
+                  
+                  <div *ngIf="column == 'NAME'">
+                    <img class="plus-sign" 
+                         [src]="element.isExpanded ? 'assets/img/Minus.svg' : 'assets/img/Group 11.svg'"
+                         (click)="toggleSecondChildTable(element)" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                  </div>
+                
+                 
+                  <div *ngIf="column == 'BATCH STATUS'">
+                    <div *ngIf="element['BATCH STATUS'] === 'in-progress'" [style.background-color]="'#00B918'" class="circle-element"></div>
+                    <div *ngIf="element['BATCH STATUS'] === 'pending'" [style.background-color]="'#FFBF00'" class="circle-element"></div>
+                    <div *ngIf="element['BATCH STATUS'] === 'failed'" [style.background-color]="'#DF1E16'" class="circle-element"></div>
+                  </div>
+                  <div class="plus-sign" *ngIf="column == 'ACTION'">
+                    <button mat-icon-button (click)="handleButtonClick(element, $event)" id="playButton">
+                      <ng-container *ngIf="dataSource[0]['ORCHESTRATION TYPE'] === 'MANUAL' && element['BATCH STATUS'] === 'pending'">
+                        <ng-container *ngIf="element['ACTION'] !== false">
+                          <img class="playicon" src="assets/img/Play.svg" alt="Play" />
+                        </ng-container>
+                        <ng-container *ngIf="element['ACTION'] === false">
+                          <img class="fadedicon" src="assets/img/Play Disable.svg" alt="Faded" />
+                        </ng-container>
+                      </ng-container>
+                      <ng-container *ngIf="dataSource[0]['ORCHESTRATION TYPE'] !== 'MANUAL' || element['BATCH STATUS'] === 'in-progress' || element['BATCH STATUS'] === 'successful'">
+                        <img class="fadedicon" src="assets/img/Play Disable.svg" alt="Faded" />
+                      </ng-container>
+                    </button>
+                  </div>
+                  
+                  
+                 </div>
+                  
+                  {{column !== 'ACTION' ? element[column] : ''}} 
+                  </td>
+               </ng-container>
+              
+               <!-- Expanded Content Column - The detail row is made up of this one column that spans across all columns -->
+               <ng-container matColumnDef="expandedDetail">
+                 <td mat-cell *matCellDef="let element" [attr.colspan]="innerDisplayedColumns2.length">
+                   <div class="example-element-detail" 
+                        [@detailExpand]="element == expandedElement2 ? 'expanded' : 'collapsed'">
+                    
+                     <div class="example-element-description">
+
+                      <mat-table #innerTables [dataSource]="dataSource[0].children">
+                              
+                        <ng-container *ngFor="let innerColumn of innerDisplayedColumns" matColumnDef="{{innerColumn}}">
+                          <mat-header-cell style="flex: 1;font-family: 'Helvetica Neue Medium'; font-size: 12px;"
+                            *matHeaderCellDef mat-sort-header>
+                            {{innerColumn}}
+                          </mat-header-cell>
+                          <mat-cell style="flex: 1;font-family: 'Helvetica Neue';font-size: 16px;" *matCellDef="let element">
+                           
+                            <span *ngIf="innerColumn != 'DOWNLOAD'">{{element[innerColumn]}}</span>
+                            <div *ngIf="innerColumn == 'DOWNLOAD' && element['FILE NAME']">
+                              <mat-icon style="cursor: pointer;" (click)="downloadPackage(element)">download</mat-icon>
+                            </div>
+                          </mat-cell>
+                        </ng-container>
                         <mat-header-row
-                            style="background-color: rgba(156,211,250,0.3); border: 1px solid #535558; border-radius: 12px;"
-                            *matHeaderRowDef="innerDisplayedColumns2"></mat-header-row>
-                        <!-- Define data rows -->
-                        <mat-row *matRowDef="let innerRow; columns: innerDisplayedColumns2; let i = dataIndex">
-                        </mat-row>
-                    </mat-table>
+                          style=" background-color: #6D6E70; border: 1px solid #535558; border-radius: 12px;"
+                          *matHeaderRowDef="innerDisplayedColumns"></mat-header-row>
+                        <mat-row *matRowDef="let innerRow; columns: innerDisplayedColumns; let i = dataIndex"></mat-row>
+                        <tr class="mat-row text-center" *matNoDataRow>
+                          <td [attr.colspan]="innerDisplayedColumns.length">
+                            <div *ngIf="!dataSource[0].children?.length" style="text-align: center; padding: 10px;">
+                              <span style="margin: auto">
+                                <mat-icon class="mat-icon material-icons-outlined" style="vertical-align: bottom; font-weight: 400">error_outline</mat-icon>
+                                <span style="font-weight: 500">No data found</span>
+                              </span>
+                            </div>
+                          </td>
+                        </tr>
+                      </mat-table>
 
-                    <mat-expansion-panel [expanded]="element.showFirstChildTable">
-                        <mat-table *ngIf="element.showFirstChildTable" style="width: 96% !important;" #innerTables
-                            [dataSource]="element.children">
-                            <ng-container *ngFor="let innerColumn of innerDisplayedColumns"
-                                matColumnDef="{{innerColumn}}">
-                                <mat-header-cell style="flex: 1;font-family: 'Helvetica Neue Medium'; font-size: 12px;"
-                                    *matHeaderCellDef mat-sort-header> {{innerColumn}}
-
-                                </mat-header-cell>
-                                <mat-cell style="flex: 1;font-family: 'Helvetica Neue';font-size: 16px;"
-                                    *matCellDef="let element">
-                                    <span *ngIf="innerColumn != 'DOWNLOAD'">{{element[innerColumn]}}</span>
-                                    <div *ngIf="innerColumn == 'DEVICE ID'">
-                                        <img src="assets/img/Minus.svg" (click)="toggleFirstChildTable(element)" />
-                                      </div> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                    <div *ngIf="innerColumn == 'DOWNLOAD' && element['FILE NAME']">
-
-                                        <mat-icon style="cursor: pointer;"
-                                            (click)="downloadPackage(element)">download</mat-icon>
-
-                                    </div>
-                                </mat-cell>
-                            </ng-container>
-
-                            <mat-header-row
-                                style="background-color: rgba(156,211,250,0.3); border: 1px solid #535558; border-radius: 12px;"
-                                *matHeaderRowDef="innerDisplayedColumns"></mat-header-row>
-
-                            <mat-row *matRowDef="let innerRow; columns: innerDisplayedColumns;">
-
-                            </mat-row>
-
-                        </mat-table>
-                    </mat-expansion-panel>
+                    </div>
+                   </div>
+                 </td>
+               </ng-container>
+             
+               <tr mat-header-row style="background-color: rgba(156,211,250,0.3); border: 1px solid #535558; border-radius: 12px;" *matHeaderRowDef="innerDisplayedColumns2"></tr>
+               <tr mat-row *matRowDef="let element; columns: innerDisplayedColumns2;"
+                   class="example-element-row"
+                   [class.example-expanded-row]="expandedElement2 === element"
+                   (click)="expandedElement2 = expandedElement2 === element ? null : element ;">
+               </tr>
+               <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="example-detail-row"></tr>
+             </table>
+                  
                 </div>
+
+
             </div>
         </mat-cell>
     </ng-container>

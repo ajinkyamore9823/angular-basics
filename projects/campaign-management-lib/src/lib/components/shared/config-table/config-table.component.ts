@@ -1,51 +1,48 @@
-
 import { animate, state, style, transition, trigger } from '@angular/animations';
-import { AfterViewInit, Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChildren } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, OnInit, Output, QueryList, SimpleChanges, ViewChild, ViewChildren } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { IntercomService, TOASTER_TYPES } from 'common-lib';
 import { MultipleSelectionPopupComponent } from '../multiple-selection-popup/multiple-selection-popup.component';
 import { Router } from '@angular/router';
 import { element } from 'protractor';
+import { MatTable, MatTableDataSource } from '@angular/material/table';
+import { MatSort } from '@angular/material/sort';
+import { Address } from 'cluster';
 @Component({
   selector: 'lib-config-table',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './config-table.component.html',
   styleUrls: ['./config-table.component.scss'],
   animations: [
     trigger('detailExpand', [
-      state('collapsed', style({
-        height: '0px',
-        minHeight: '0',
-        visibility: 'hidden'
-      })),
-      state('expanded', style({
-        height: '*',
-        visibility: 'visible'
-      })),
+      state('collapsed', style({ height: '0px', minHeight: '0' })),
+      state('expanded', style({ height: '*' })),
       transition('expanded <=> collapsed', animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
     ]),
   ],
 })
-
 export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
 
   @ViewChildren('innerTables') innerTables: any;
   @Input() downloadPackage: any;
+ 
   @Input() dataSource: any;
   @Input() forSoftware = true;
   @Input() forDetails = true;
   @Input() forNewCampaign = false;
   @Input() openedElement: any = false;
   @Output() rowClicked = new EventEmitter<any>();
- 
-  @Output() batchRowClicked = new EventEmitter<any>(); 
-
+  @Output() actionButtonClick: EventEmitter<any> = new EventEmitter<any>();
+  @Output() batchRowClicked = new EventEmitter<any>();
   @Output() packageSelectedEvent = new EventEmitter<any>();
+  @Input() isButtonDisabled: boolean;
   @Input() showSelection: boolean = false;
   selectedPackageVersion: number;
-  showFirstChildTable: boolean = true;
+  showFirstChildTable: boolean = false ;
   showSecondChildTable: boolean = true;
-  
-  currentExpandedChildIndex: number = -1;
+  currentExpandedElement: any = null;
+  isExpanded: boolean = false;
+
   public displayedColumns = ['Software components file name', 'Version No.', 'Collection Name', 'Device Type', '#'];
   public innerDisplayedColumns = ['Component File Name', 'Version No.', 'Activation Time'];
   public innerDisplayedColumns2 = ['Component File Name', 'Version No.', 'Activation Time'];
@@ -53,15 +50,15 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   public selectedRow: any;
   public selectedPackage: any;
   isDesc: boolean = false;
-  row: any; 
+  //@ViewChild('outerSort', { static: true }) sort: MatSort;
+  @ViewChildren('innerSort') innerSort: QueryList<MatSort>;
+  public expandedElement2: any;
+
   allPackageSelectedCheck: boolean = false;
   fontStyleBold = 'font-weight: normal';
-  rowData: {
-    // Other properties...
-    showSecondChildTable: false, // Initially set to false
-  };
-
-  constructor(private router: Router, private dialog: MatDialog, public intercom: IntercomService) { }
+ 
+  constructor(private router: Router,
+    private changeDetectorRef: ChangeDetectorRef,private dialog: MatDialog, public intercom: IntercomService) { }
    
   ngAfterViewInit(): void {
     if (localStorage.getItem('selectedPackageVersionId') !== undefined) {
@@ -70,11 +67,12 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
         this.selectedPackageVersion = JSON.parse(storedData)['data']['packageVersionId'];
         this.packageSelected(JSON.parse(storedData));
       }
+     
     }
   }
 
   ngOnInit(): void {
-  
+ 
     console.log('dataSource:', this.dataSource);
     this.process(this.dataSource);
     console.log("datasource&&&&&&&&&&", this.dataSource);
@@ -83,9 +81,33 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
       this.fontStyleBold = 'font-weight: bold';
     }
     console.log('Opened Element: ', typeof this.openedElement);
+    this.expandedElement = 0;
   }
 
+  parentRowClick(){
+    console.log("parent row click",this.dataSource[0].children)
+  }
+  handleButtonClick(element: any, event: any) {
+    console.log("inprogresssssss", element);
+    event.stopPropagation();
+    
+    if (this.dataSource[0]['ORCHESTRATION TYPE'] === 'MANUAL' && 
+    element['BATCH STATUS'] !== 'in-progress' && 
+    element['BATCH STATUS'] !== 'successful' && element['ACTION'] !== false) {
+      let index = 0;
+      this.dataSource[0].children2.forEach(data => {
+        if (data.NAME === element.NAME) {
+          this.actionButtonClick.emit({ element, index });
+          console.log('BatchRowClicked event emitted:', { element, index });
+        }
+        index++;
+        console.log("111", data);
+      });
+    }
+  }
+  
   toggleRow(element: any, index: number) {
+   
     if (this.forSoftware) {
       element.submanifest && (element.submanifest as any).length ? (this.expandedElement = this.expandedElement === element ? null : element) : null;
     }
@@ -104,38 +126,38 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
         this.expandedElement = index;
       }
     }
+    console.log("shshs",element.children)
     console.log("expanssssas", this.expandedElement);
     console.log("expanssssas", element);
+   
     // element.children && (element.children as any).length ? (this.expandedElement = this.expandedElement === element ? null : element) : null;
   }
-
-  toggleFirstChildTable(element: any) {
-    element.showFirstChildTable = !element.showFirstChildTable;
-    element.showSecondChildTable = false; // Close the second child table
-  }
-  
+ 
   toggleSecondChildTable(element: any) {
-    console.log('toggleSecondChildTable called');
-    console.log('Element:', element);
-    console.log("+ icon clickable");
-    element.showFirstChildTable = false; // Close the first child table
-    element.showSecondChildTable = !element.showSecondChildTable;
-  //  this.batchRowClicked.emit({ element });
-   
-    console.log('BatchRowClicked event emitted:', { element });
-
-  }
+    // Toggle the isExpanded property
+    element.isExpanded = !element.isExpanded;
   
+    // Check if this element is the currentExpandedElement
+    if (element.isExpanded) {
+      this.currentExpandedElement = element;
+    } else {
+      this.currentExpandedElement = null;
+    }
   
-
-  playButtonClick(innerElement: any) {
-    // Handle the logic when the "Play" button is clicked for a specific element
-    console.log('Play button clicked for:', innerElement);
-    // Implement any desired functionality here
+    // Iterate through the elements and update their expansion states
+    this.dataSource[0].children2.forEach(data => {
+      data.isExpanded = (this.currentExpandedElement !== null) && (data.NAME === this.currentExpandedElement.NAME);
+    });
+  
+    const index = this.dataSource[0].children2.indexOf(element);
+    if (element.isExpanded) {
+      this.batchRowClicked.emit({ element, index });
+      console.log('BatchRowClicked event emitted:', { element, index });
+    }
   }
-
 
   ngOnChanges(changes: SimpleChanges) {
+   
     console.log("datasource changed", this.dataSource)
     //if (this.forNewCampaign) {
     this.process(this.dataSource);
@@ -146,7 +168,7 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   }
 
   process(data) {
-    if (!data || !data.length) {
+    if (!data || !data?.length) {
       console.error('Data is empty or undefined');
       return;
     }
@@ -171,14 +193,29 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
       } else {
         this.displayedColumns = [...labels, '#'];
       }
-      if (data[0].children.length > 0) {
-        this.innerDisplayedColumns = Object.keys(data[0].children[0]);
+     
+      // if (data[0]?.children2?.length > 0) {
+      //   this.innerDisplayedColumns2 = Object.keys(data[0]?.children2[0]);
+      // }
+      if (data[0]?.children2?.length > 0) {
+        this.innerDisplayedColumns2 = Object.keys(data[0]?.children2[0])
+          .map(column => column !== 'isExpanded' ? column : null)
+          .filter(column => column !== null);
       }
-      if (data[0].children2.length > 0) {
-        this.innerDisplayedColumns2 = Object.keys(data[0].children2[0]);
+
+      console.log("checkkk",data[0])
+      if (data[0]?.children?.length > 0) {
+       
+        console.log("testingggg",data[0].children.length >0)
+        this.innerDisplayedColumns = Object.keys(data[0]?.children[0]);
+        console.log("testinggggafter",data[0]?.children);
+       
+        this.changeDetectorRef.detectChanges()
       }
+     
     } else {
       this.displayedColumns = labels;
+     
     }
    
     console.log("checkkkkkkkkk", this.displayedColumns);
@@ -221,7 +258,7 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
     //         }else{
     //           this.packageSelectedEvent.emit();
     //           this.allPackageSelectedCheck = false;
-    //         }
+    //               }
     //       }
   }
 
