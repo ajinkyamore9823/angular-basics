@@ -1,7 +1,7 @@
 import { Component, OnInit, Renderer2,Inject,InjectionToken  } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
-import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService } from 'api-lib';
+import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService, BinaryFileDetailsResourceService } from 'api-lib';
 import { ErrorHandlingService, IntercomService, PaginationComponent } from 'common-lib';
 import * as moment_ from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
@@ -22,7 +22,8 @@ export class PackagesScreenComponent implements OnInit {
     private router: Router,
     private intercom: IntercomService,
     public packageService: PackageVersionResourceService, private renderer: Renderer2,
-    public deviceControllerService: DeviceControllerService, public fileUploadRequestService: FileUploadRequestResourceService
+    public deviceControllerService: DeviceControllerService, public fileUploadRequestService: FileUploadRequestResourceService,
+    private binaryFileDetailsResourceService: BinaryFileDetailsResourceService
   ) { }
   displayedColumns: string[] = ['File Name', 'File Size', 'File Type','Created By', ' '];
   moment: any = moment_;
@@ -112,21 +113,21 @@ export class PackagesScreenComponent implements OnInit {
 
   getPackageData() {
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
-    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, null , 0, 1000).subscribe((data: any) => {
-      this.content = data.content.map(x => {
+    this.binaryFileDetailsResourceService.getAllBinaryFileDetailsUsingGET().subscribe((data: any) => {
+      this.content = data.map(x => {
         return {
-          'File Name': x.title,
-          'File Size': x.title,
-          'File Type':x.title,
+          'File Name': x.binaryFileName,
+          'File Size': x.fileSize,
+          'File Type':x.fileType,
           'Created By': x.createdBy,
-          'Created At': x.createdOn,
-          'Effective Date': x.activationTime,
-          'Upload Information': x.uploadInformation || x.version,
-          Id: x.packageVersionId,
-          data: x
+          // 'Created At': x.createdOn,
+          // 'Effective Date': x.activationTime,
+          // 'Upload Information': x.uploadInformation || x.version,
+          // Id: x.packageVersionId,
+          // data: x
         };
       });
-      this.content.sort((a, b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
+      // this.content.sort((a, b) => b.createdOn.localeCompare(a.createdOn));
       this.dataSource1 = this.content; // Stored for sorting
       this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
       this.PAGES = this.dataSource.length;
@@ -197,17 +198,17 @@ export class PackagesScreenComponent implements OnInit {
   }
 
    downloadPackage(file) {    
-    this.fileUploadRequestService.downloadPackageUsingGET(file.data.packageVersionId).subscribe(resp => {
-      console.log('resp',resp);
-        const link = this.renderer.createElement('a');
-      link.setAttribute('target', '_blank');
-      link.setAttribute('href', resp['downloadUrl']);
-      window.open(resp['downloadUrl'], "_blank");
-      console.log('File download completed');
-    },
-  error => {
-      this.intercom.showToaster('Data Not Found', 'Currently there is no data in package to download! Please try again later.', TOASTER_TYPES.ERROR);
-    });
+  //   this.fileUploadRequestService.downloadPackageUsingGET(file.data.packageVersionId).subscribe(resp => {
+  //     console.log('resp',resp);
+  //       const link = this.renderer.createElement('a');
+  //     link.setAttribute('target', '_blank');
+  //     link.setAttribute('href', resp['downloadUrl']);
+  //     window.open(resp['downloadUrl'], "_blank");
+  //     console.log('File download completed');
+  //   },
+  // error => {
+  //     this.intercom.showToaster('Data Not Found', 'Currently there is no data in package to download! Please try again later.', TOASTER_TYPES.ERROR);
+  //   });
   }
 
 
@@ -218,9 +219,11 @@ export class PackagesScreenComponent implements OnInit {
       this.content = this.dataSource1; // Reset to original data when search query is empty
     } else {
       const searchTerm = this.searchQuery.toLowerCase();
-      this.content = this.dataSource1.filter(item =>
-        (item.Name && item.Name.toLowerCase().includes(searchTerm)) 
-      );
+      this.content = this.dataSource1.filter(row =>
+        Object.values(row).some(value =>
+          String(value).toLowerCase().includes(searchTerm)
+        )
+      )
     }
   
   console.log('Updated content:', this.content);

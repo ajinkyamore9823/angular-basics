@@ -1,16 +1,14 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { Component, Input, OnChanges, OnInit, Output, ViewChildren, EventEmitter, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { DeviceTypeControllerService } from 'api-lib';
-import { emailValidator, ErrorHandlingService,PopupComponent } from 'common-lib';
+import { DeviceTypeControllerService, PackageDataResourceService } from 'api-lib';
+import { emailValidator, ErrorHandlingService, PopupComponent, IntercomService, TOASTER_TYPES } from 'common-lib';
 import * as moment_ from 'moment';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { BinaryPopupComponent } from '../binary-popup/binary-popup.component';
 import { AbstractControl } from '@angular/forms';
-
-
-
+import { BinaryFileDetailsResourceService, SoftwareVersionResourceService } from 'api-lib';
 
 const moment = moment_;
 
@@ -39,7 +37,15 @@ export class BinaryScreenComponent implements OnInit {
   @ViewChild('forBtnValue') forBtnValue: any;
 
 
-  constructor(public deviceTypeController: DeviceTypeControllerService, public errorHandlingService: ErrorHandlingService,private router: Router,    private dialog: MatDialog,
+  constructor(
+    private intercom: IntercomService,
+    public deviceTypeController: DeviceTypeControllerService, 
+    public errorHandlingService: ErrorHandlingService,
+    private router: Router,
+    private dialog: MatDialog,
+    private binaryFileDetailsResourceService: BinaryFileDetailsResourceService,
+    private softwareVersionResourceService: SoftwareVersionResourceService,
+    private packageDataResourceService: PackageDataResourceService
     ) { }
 
 
@@ -59,11 +65,12 @@ export class BinaryScreenComponent implements OnInit {
   @Input() tabs = ['Package Components', 'Upload File'];
   @Input() activeTab = 'Package Components';
   @Input() fileData: any;
+  @ViewChild('fromDateTime') fromDateTimeEl: any;
 
   updateUserForm: FormGroup;
   public newSWPkgForm: FormGroup;
   deciveType: any;
-  isCompValid: boolean = true;
+  isCompValid: boolean = false;
   isDisabled: boolean = true;
   
   // @Input() isDisabled: boolean;
@@ -81,7 +88,7 @@ export class BinaryScreenComponent implements OnInit {
     createBtn: 'Create',
     cancleBtn: 'Cancel',
     tab: ['Binary File'],
-    onCreateClicked: this.startUploadFlow.bind(this),
+    onCreateClicked: this.binaryMappingSubmit.bind(this),
     onCancleClicked: this.goBack.bind(this),
     // isDisabled : this.isDisabled
   };
@@ -91,6 +98,25 @@ export class BinaryScreenComponent implements OnInit {
   showC = false;
   selectedDate = null;
   selectedTime = null;
+  binaryFileFormSubmit: boolean = false;
+  selectedDeviceTypeOption: any;
+  selectedBinaryFileOption: any;
+  selectedDigestData: any;
+  selectedDigestMethod: any;
+  selectedPackageVersion: any;
+  packageVersionOptions = [];
+  binaryFileOptions = [];
+  digestDataOptions = [
+    {
+      key: 'M50'
+    }
+  ];
+  digestMethodOptions = [
+    {
+      key: 'JSiqoU61pSPel+J6WuvDVA=='
+    }
+  ]
+
   toggleRow(element: any) {
     this.expandedElement = this.expandedElement === element ? null : element;
     const filteredData = this.fileData.filter((x: any) => {
@@ -128,9 +154,12 @@ handleDateSelection(selectedDate: Date) {
 
   afterDateSelected(date) {
     this.selectedDate = date;
-    this.formData.activationDate = date;
-    console.log('selected--', this.selectedDate);
-    console.log('newSWPkgForm', this.newSWPkgForm);
+    if(this.selectedDate < new Date()) {
+      this.intercom.showToaster('Invalid Date', 'Past Date/Time Selected!\n Please select a valid date!', TOASTER_TYPES.ERROR);
+      this.selectedDate = null;
+      this.fromDateTimeEl.clearDateTime();
+      return;  
+    }
   }
 
 
@@ -164,20 +193,11 @@ handleDateSelection(selectedDate: Date) {
     this.newSWPkgForm = new FormGroup({
       swName: new FormControl(null, [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
       description: new FormControl(null, [Validators.required, Validators.maxLength(500), Validators.minLength(3)]),
-      esTime: new FormControl(null, [this.estimateTimeValidator]),
-
+      esTime: new FormControl(null, [Validators.required, Validators.maxLength(30)])
     });
-    console.log("datasource>>>>>>>>>>.", this.dataSource)
-    this.deviceTypeController.getDeviceTypesUsingGET(1, 1000).subscribe((resp: any) => {
-      this.deviceTypeOptions = resp.content.map((option: any) => ({
-
-        ...option,
-
-        deviceOptions: option.deviceType + '  -  ' + option.deviceTypeName + '  -  ' + option.protocolSupport.protocolName,
-
-      }));
-
-    });
+    this.getAllSoftwareVersions();
+    this.getAllBinaryFiles();
+    this.getAllDevices();
 
     // console.log("datasource>>>>>>>>>>.", this.dataSource)
 
@@ -190,6 +210,26 @@ handleDateSelection(selectedDate: Date) {
     this.showC = false;
   }
 
+  getAllSoftwareVersions() {
+    this.softwareVersionResourceService.getAllSoftwareVersionUsingGET().subscribe((resp: any) => {
+      this.packageVersionOptions = resp;
+    });
+  }
+
+  getAllBinaryFiles() {
+    this.binaryFileDetailsResourceService.getAllBinaryFileDetailsUsingGET().subscribe((resp: any) => {
+      this.binaryFileOptions = resp;
+    });
+  }
+
+  getAllDevices() {
+    this.deviceTypeController.getDeviceTypesUsingGET(1, 1000).subscribe((resp: any) => {
+      this.deviceTypeOptions = resp.content.map((option: any) => ({
+        ...option,
+        deviceOptions: option.deviceType + '  -  ' + option.deviceTypeName + '  -  ' + option.protocolSupport.protocolName,
+      }));
+    });
+  }
 
   createPackage() {
     console.log('clicked');
@@ -209,15 +249,25 @@ handleDateSelection(selectedDate: Date) {
 
   onUploadClicked() { }
 
-
-  afterSelectingDeviceType(data) {
-    console.log(data);
-    this.formData.hardwareType = data.deviceType;
-    this.formData.deviceType = data.deviceType; // name
-    this.formData.deviceTypeId = data.deviceTypeId;
-    // this.checkPageValidation({ createBtn: 'Upload' });
+  afterSelectingPackageVersion(data) {
+    this.selectedPackageVersion = data.description;
   }
 
+  afterSelectingBinaryFile(data) {
+    this.selectedBinaryFileOption = data.binaryFileName;
+  }
+
+  afterSelectingDigestData(data) {
+    this.selectedDigestData = data.key;
+  }
+
+  afterSelectingDigestMethod(data) {
+    this.selectedDigestMethod = data.key;
+  }
+
+  afterSelectingDeviceType(data) {
+    this.selectedDeviceTypeOption = data.deviceType;
+  }
 
   checkTabAfterValue(createDBtn) {
     // this.checkPageValidation(createDBtn);
@@ -246,34 +296,90 @@ handleDateSelection(selectedDate: Date) {
     this.forBtnValue.changeTab();
   }
 
-  startUploadFlow() {
-    const dialogRef = this.dialog.open(BinaryPopupComponent, {
-      data: {
-        title: 'com.gm.fueltracker...',
-        percent : '60%',
-        description: 'Binary Mapping in progress. Please wait...',
-        progressTitle: '60%',
-        showLoading: true,
+  /**
+   * Method to validate binary form data
+   */
+  binaryMappingFormValidate() {
+    const formValues = this.newSWPkgForm.value;
+    let invalidField = '';
+    if(!this.newSWPkgForm.valid
+      || !this.selectedDeviceTypeOption
+      || !this.selectedBinaryFileOption
+      || !this.selectedPackageVersion
+      || !this.selectedDigestData
+      || !this.selectedDigestMethod) {
+      if(!formValues.swName) {
+        invalidField = 'enter package name';
+      } else if(!formValues.description) {
+        invalidField = 'enter package description';
+      } else if(!this.selectedDeviceTypeOption) {
+        invalidField = 'select device type'
+      } else if(!this.selectedDate) {
+        invalidField = 'select effective Date';
+      }  else if(!this.selectedPackageVersion) {
+        invalidField = 'select package version'
+      } else if(!this.selectedBinaryFileOption) {
+        invalidField = 'select binary file'
+      } else if(!this.selectedDigestData) {
+        invalidField = 'select digest data'
+      } else if(!this.selectedDigestMethod) {
+        invalidField = 'select digest method'
+      } else if(!formValues.esTime) {
+        invalidField = 'enter estimate time';
       }
-    });
-    setTimeout(() => {
-      // this.loading = false;
-      dialogRef.close();
-    }, 1000);
-    dialogRef.disableClose = true;
-    dialogRef.afterClosed().subscribe(() => {
-      const secondDialogRef = this.dialog.open(PopupComponent, {
-        data: {
-          description: 'Your binary file has been uploaded successfully',
-                  }
-      });
-      secondDialogRef.disableClose = true;
-    secondDialogRef.afterClosed().subscribe(() => {
-      this.router.navigateByUrl('/screens/software-management/packages');
-    });
+    }
+    return invalidField;
+  }
 
-  });
-    console.log('form clear no error');
+  /**
+   * Method to save binary mapping details
+   */
+  saveBinaryMappingDetails(requestJSON) {
+    this.intercom.showToaster('Please wait', `Binary file is mapping !`, TOASTER_TYPES.LOADING, 20);
+    this.packageDataResourceService.createFileDownloadReqUsingPOST(requestJSON).subscribe((resp) => {
+      this.intercom.showToaster('Success', 'Binary File mapped successfully !', TOASTER_TYPES.SUCCESS);
+      this.router.navigate(['/screens/software-management/packages']);
+    }, (err) => {
+      let title = 'Binary Mapping Failed';
+      let desc = `Binary mapping failed due to "${err?.error?.detail}"`;
+      if(err.status === 403){
+        title = "Access Denied"
+        desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+      }
+      this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+    })
+  }
+
+  /**
+   * Method to handle binary form submit
+   */
+  binaryMappingSubmit() {
+    console.log("check newSWPkgForm - ", this.newSWPkgForm);
+    this.binaryFileFormSubmit = true;
+    this.newSWPkgForm.markAllAsTouched();
+    const formValues = this.newSWPkgForm.value;
+    const isFormDataMissing = this.binaryMappingFormValidate();
+    if(isFormDataMissing) {
+      this.intercom.showToaster('Please fill missing details', `Please ${isFormDataMissing}`, TOASTER_TYPES.ERROR);
+      return;
+    } else {
+      const effectiveDate = moment(this.selectedDate).format('YYYY-MM-DD HH:mm:ss');
+      const requestJSON = { 
+        binaryFileDetailsName: this.selectedBinaryFileOption,
+        contentType: 'SOFTWARE',
+        deviceTypeName: this.selectedDeviceTypeOption,
+        digestData: this.selectedDigestData,
+        digestMethod: this.selectedDigestMethod,
+        effectiveDate: new Date(),
+        estimatedTime: parseInt(formValues.esTime),
+        packageDescription: formValues.description,
+        packageName: formValues.swName,
+        softwareVersionName: this.selectedPackageVersion,
+        blobPath: 'sw-manifests/', 
+        uploadFileType: 'SW_BUNDLE_FILE'
+      }
+      this.saveBinaryMappingDetails(requestJSON);
+    }
   }
 
   estimateTimeValidator(control: AbstractControl): { [key: string]: any } | null {

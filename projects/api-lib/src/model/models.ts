@@ -375,5 +375,10 @@ export * from './getDeviceWithFilterDTO';
 export * from './pageOfBusPositionDTO';
 export * from './deviceFilterResponseDTO';
 export * from './deviceHirarchyDTO';
-export * from './createCustomerCnMappingDTO'
-export * from './customDesiredDataRespDTO'
+export * from './createCustomerCnMappingDTO';
+export * from './customDesiredDataRespDTO';
+export * from './binaryFileDetails';
+export * from './binaryFileDetailsRespDTO';
+export * from './binaryFileUploadRespDTO';
+export * from './binaryFileDetails';
+export * from './createNewPackageUsingBinaryDTO';
