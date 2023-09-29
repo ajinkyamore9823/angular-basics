@@ -16,22 +16,49 @@ export interface PackageVersionResultDTO {
     contentFormat?: PackageVersionResultDTO.ContentFormatEnum;
     createdBy?: string;
     createdOn?: Date;
+    /**
+     * Url where zip file gets uploaded.
+     */
     cubicFileUrl?: string;
     deprecated?: boolean;
+    description?: string;
     expiryOn?: Date;
+    fileName?: string;
     fileSource?: PackageVersionResultDTO.FileSourceEnum;
     fileType?: PackageVersionResultDTO.FileTypeEnum;
+    fileUploadRequestId?: string;
+    /**
+     * Url where zip file gets uploaded.
+     */
     fileUrl?: string;
     packageAsFile?: boolean;
+    /**
+     * Newly created package data id
+     */
     packageDataId?: number;
+    /**
+     * Newly created package version id
+     */
     packageVersionId?: number;
     packageVersionMetadata?: any;
+    /**
+     * Package Version Status
+     */
     packagingStatus?: PackageVersionResultDTO.PackagingStatusEnum;
+    /**
+     * Generated SAS Token for uploading file
+     */
     securityData?: string;
     securityType?: PackageVersionResultDTO.SecurityTypeEnum;
     signed?: boolean;
     targetCriteria?: string;
+    /**
+     * Package Version Created for this device Type
+     */
     targetType?: string;
+    /**
+     * Software Version Name
+     */
     version?: string;
 }
 export namespace PackageVersionResultDTO {

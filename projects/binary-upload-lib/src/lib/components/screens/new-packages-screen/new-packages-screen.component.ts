@@ -1,13 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit, Output, ViewChild,Inject, InjectionToken  } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 
-import { DeviceTypeControllerService, FileUploadRequestResourceService } from 'api-lib';
 import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES, ErrorHandlingService } from 'common-lib';
-import { PackageVersionResourceService, PackageDataResourceService } from 'api-lib';
+import { PackageVersionResourceService, PackageDataResourceService, BinaryFileDetailsResourceService, FileUploadRequestResourceService } from 'api-lib';
 import { Pipe, PipeTransform } from '@angular/core';
+import { SuccessPopupComponent } from '../../success-popup/success-popup/success-popup.component';
 
 // export const INTERCOM_SERVICE = new InjectionToken<IntercomService>('IntercomService');
 // export const FILE_PARSER_SERVICE = new InjectionToken<FileParserService>('FileParserService');
@@ -27,7 +27,6 @@ export class NewPackagesScreenComponent implements OnInit {
 
   constructor(
     private intercom: IntercomService,
-    private deviceTypeController: DeviceTypeControllerService,
     private router: Router,
     private dialog: MatDialog,
     private fileParser: FileParserService,
@@ -36,6 +35,7 @@ export class NewPackagesScreenComponent implements OnInit {
     private httpClient: HttpClient,
     private packageDataResourceService: PackageDataResourceService,
     public errorHandlingService: ErrorHandlingService,
+    public binaryFileDetailsResourceService: BinaryFileDetailsResourceService,
   ) { }
 
   formData: any;
@@ -70,7 +70,7 @@ export class NewPackagesScreenComponent implements OnInit {
     createBtn: 'Upload',
     cancleBtn: 'Back',
     tab: ['Binary File'],
-    onCreateClicked: this.startUploadFlow.bind(this),
+    onCreateClicked: this.uploadBinaryFile.bind(this),
     onCancleClicked: this.goBack.bind(this),
     isDisabled : this.isDisabled
   };
@@ -96,6 +96,7 @@ export class NewPackagesScreenComponent implements OnInit {
 
   isUploading = false;
   fileName;
+  fileSize: any;
   
   afterTabSelected() { }
 
@@ -112,9 +113,11 @@ export class NewPackagesScreenComponent implements OnInit {
     this.intercom.setSelectedModule('software-mgmt');
     this.child.showC = false;
   }
+
   goBack() {
     this.router.navigateByUrl('/screens/binary-upload/packages');
   }
+
   onUploadClicked() {
 
     if (this.isUploading) {
@@ -131,7 +134,10 @@ export class NewPackagesScreenComponent implements OnInit {
         this.file = null;
         const fileList = inp.files;
         this.file = fileList[0];
-        if (this.file) {
+        console.log("File selected -- ", this.file);
+        if(this.file.type !== 'application/x-rpm') {
+          this.intercom.showToaster('Invalid File Format', 'Please select .rpm extension file only', TOASTER_TYPES.ERROR);
+        } else if (this.file) {
           this.uploadInfo.fileName = this.file.name.replace('.bin', '');
           const dialogRef = this.dialog.open(PopupComponent, {
             data: {
@@ -143,11 +149,17 @@ export class NewPackagesScreenComponent implements OnInit {
           });
           dialogRef.disableClose = true;
           this.fileName = this.file.name;
-          this.loading = true;
-          this.fileParser
-            .parseFileData(fileList, true)
-            .subscribe(arg => {
-              this.fileData = arg;
+          this.fileSize = (this.file.size / (1024*1024)).toFixed(2);
+          this.fileData = true;
+          dialogRef.close();
+          // this.loading = true;
+          // this.fileParser
+          //   .parseFileData(fileList, true)
+          //   .subscribe(arg => {
+          //     this.fileData = arg;
+          //     console.log("See fileData - ", this.fileData);
+          //     console.log("See file upload - ", this.file);
+          //     console.log("See file zie - ", this.file.size);
               // if (!arg) {
               //   this.loading = false;
               //   dialogRef.close();
@@ -184,14 +196,14 @@ export class NewPackagesScreenComponent implements OnInit {
               //   console.log('args', arg, this.dataSource.data);
               // }
 
-              this.isUploading = false;
-              // this.buildFileContentsAsDataSource(arg)
-              setTimeout(() => {
-                this.loading = false;
-                dialogRef.close();
-              }, 1000);
-            });
-          this.loading = true;
+          //     this.isUploading = false;
+          //     // this.buildFileContentsAsDataSource(arg)
+          //     setTimeout(() => {
+          //       this.loading = false;
+          //       dialogRef.close();
+          //     }, 1000);
+          //   });
+          // this.loading = true;
           this.contentOptions.isDisabled = event.isDisabled ;
 
         }
@@ -445,7 +457,10 @@ export class NewPackagesScreenComponent implements OnInit {
     console.log('on file drop', event);
     const fileList = event;
     this.file = fileList[0];
-    if (this.file) {
+    console.log("File selected drop - ", this.file);
+    if(this.file.type !== 'application/x-rpm') {
+      this.intercom.showToaster('Invalid File Format', 'Please select .rpm extension file only', TOASTER_TYPES.ERROR);
+    } else if (this.file) {
       this.uploadInfo.fileName = this.file.name.replace('.bin', '');
       const dialogRef = this.dialog.open(PopupComponent, {
         data: {
@@ -457,44 +472,46 @@ export class NewPackagesScreenComponent implements OnInit {
       });
       dialogRef.disableClose = true;
       this.fileName = this.file.name;
-      this.loading = true;
-      this.fileParser.parseFileData(fileList, true).subscribe(arg => {
-        this.fileData = arg;
-        if (arg) {
-          this.dataSource.data = arg.map(x => {
-            this.uploadInfo.metaData = {
-              'device-type': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['device-type']
-            };
-            this.uploadInfo.version = x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['UpdateId'];
-            let opswm = [];
-            if(Array.isArray(x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor) === false){
-              opswm.push(x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor);
-            }
-            return {
-              'DOWNLOAD DESCRIPTOR': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['device-type'],
-              'UPDATEID': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['UpdateId'],
-              'COMPONENT COUNT': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.length,
-              children: Array.isArray(x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor) === false?
-              opswm.map((y: any) => {
-                return {'DEVICE-TYPE' : y['device-type'], 'UPDATEID' : y['UpdateId'] , 'DDVERSION' : y['DDVersion'] , 'OBJECTURI' : y['ObjectURI'] , 'UPDATETITLE' : y['UpdateTitle'] , 'UPDATEVERSION' : y['UpdateVersion'] , 'RELEASENOTES' : y['ReleaseNotes'] , 'EIT' : y['EstimatedInstallTime'] , 'SIZE' : y['Size'] , 'UDIT' : y['UserDownloadInteractionType'] ,  'UUIT' : y['UserUpdateInteractionType'] ,  'LANGUAGE' : y['Language']};
-              }):                    
-              x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.submanifest?.OpSoftwareSubmanifest.map((y: any) => {
-                return {'DEVICE-TYPE' : y['device-type'], 'UPDATEID' : y['UpdateId'] , 'DDVERSION' : y['DDVersion'] , 'OBJECTURI' : y['ObjectURI'] , 'UPDATETITLE' : y['UpdateTitle'] , 'UPDATEVERSION' : y['UpdateVersion'] , 'RELEASENOTES' : y['ReleaseNotes'] , 'EIT' : y['EstimatedInstallTime'] , 'SIZE' : y['Size'] , 'UDIT' : y['UserDownloadInteractionType'] ,  'UUIT' : y['UserUpdateInteractionType'] ,  'LANGUAGE' : y['Language']};
-              })
+      this.fileSize = (this.file.size / (1024*1024)).toFixed(2);
+      this.fileData = true;
+      dialogRef.close();
+      // this.loading = true;
+      // this.fileParser.parseFileData(fileList, true).subscribe(arg => {
+      //   this.fileData = arg;
+        // if (arg) {
+        //   this.dataSource.data = arg.map(x => {
+        //     this.uploadInfo.metaData = {
+        //       'device-type': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['device-type']
+        //     };
+        //     this.uploadInfo.version = x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['UpdateId'];
+        //     let opswm = [];
+        //     if(Array.isArray(x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor) === false){
+        //       opswm.push(x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor);
+        //     }
+        //     return {
+        //       'DOWNLOAD DESCRIPTOR': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['device-type'],
+        //       'UPDATEID': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['UpdateId'],
+        //       'COMPONENT COUNT': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.length,
+        //       children: Array.isArray(x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor) === false?
+        //       opswm.map((y: any) => {
+        //         return {'DEVICE-TYPE' : y['device-type'], 'UPDATEID' : y['UpdateId'] , 'DDVERSION' : y['DDVersion'] , 'OBJECTURI' : y['ObjectURI'] , 'UPDATETITLE' : y['UpdateTitle'] , 'UPDATEVERSION' : y['UpdateVersion'] , 'RELEASENOTES' : y['ReleaseNotes'] , 'EIT' : y['EstimatedInstallTime'] , 'SIZE' : y['Size'] , 'UDIT' : y['UserDownloadInteractionType'] ,  'UUIT' : y['UserUpdateInteractionType'] ,  'LANGUAGE' : y['Language']};
+        //       }):                    
+        //       x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.submanifest?.OpSoftwareSubmanifest.map((y: any) => {
+        //         return {'DEVICE-TYPE' : y['device-type'], 'UPDATEID' : y['UpdateId'] , 'DDVERSION' : y['DDVersion'] , 'OBJECTURI' : y['ObjectURI'] , 'UPDATETITLE' : y['UpdateTitle'] , 'UPDATEVERSION' : y['UpdateVersion'] , 'RELEASENOTES' : y['ReleaseNotes'] , 'EIT' : y['EstimatedInstallTime'] , 'SIZE' : y['Size'] , 'UDIT' : y['UserDownloadInteractionType'] ,  'UUIT' : y['UserUpdateInteractionType'] ,  'LANGUAGE' : y['Language']};
+        //       })
 
-            };
+        //     };
 
-          });
+        //   });
 
-          console.log('args', arg, this.dataSource.data);
-        }
-        this.isUploading = false;
-        setTimeout(() => {
-          this.loading = false;
-          dialogRef.close();
-        }, 1000);
-      });
-      this.loading = true;
+        //   console.log('args', arg, this.dataSource.data);
+        // }
+      //   this.isUploading = false;
+      //   setTimeout(() => {
+      //     this.loading = false;
+      //     dialogRef.close();
+      //   }, 1000);
+      // });
     }
   }
   
@@ -505,7 +522,79 @@ export class NewPackagesScreenComponent implements OnInit {
     console.log('event from-');
   }
 
+  /**
+   * Method to handle binary file upload
+   */
+  uploadBinaryFile() {
+    if (!this.file) {
+      this.intercom.showToaster('No file selected', 'Please select a file', TOASTER_TYPES.ERROR);
+      return;
+    }
 
+    const uploadReq = {
+      blobPath: 'sw-manifests/',
+      createdOn: new Date(),
+      fileSize: this.file.size,
+      fileType: 'BINARY_FILE',
+      filename: this.file.name,
+      signingAgent: 'CLIENT_SIGNED'
+    };
+    const uploadingPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: this.file.name,
+        description: 'The file is Uploading please wait…',
+        progressTitle: '',
+        showLoading: true,
+      }
+    });
+    console.log("check", this.dataSource);
+    uploadingPopup.disableClose = true;
+    this.binaryFileDetailsResourceService.createFlUpldReqUsingPOST(uploadReq as any).subscribe(
+      (x: any) => {
+        if(x.fileStorageUrl && x.uploadSecurityData) {
+          const url = x.fileStorageUrl + '?' + x.uploadSecurityData;
+          const formData: FormData = new FormData();
+          formData.append('file', this.file);
+    
+          this.httpClient.put(url, this.file, {
+            headers: {
+              'x-ms-blob-type': 'BlockBlob',
+              'x-ms-version': '2021-02-12',
+              'Access-Control-Allow-Origin': '*'
+            }
+          }).subscribe(
+            data => {
+              console.log(data);
+              uploadingPopup.close();
+              // File upload success popup
+              this.dialog.open(SuccessPopupComponent, {
+                data: {
+                  message: `File uploaded successfully`
+                }
+              });
+              this.router.navigate(['/screens/binary-upload/packages']);
+            },
+            (error => {
+              uploadingPopup.close();
+              this.intercom.showToaster('Failed to upload file', 'It was not possible to upload this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+              console.log('Error: ', error);
+            })
+          );
+        } else if (x.status == 208) {
+          uploadingPopup.close();
+          this.intercom.showToaster('Failed to upload file', 'File is already present. Try some another file to upload.', TOASTER_TYPES.ERROR);
+        } else {
+          uploadingPopup.close();
+          this.intercom.showToaster('Failed to upload file', 'It was not possible to upload this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+        }
+      },
+      (error => {
+        uploadingPopup.close();
+        this.intercom.showToaster('Failed to create file upload request', 'There was an error creating a file upload request.', TOASTER_TYPES.ERROR);
+        console.log('Error: ', error);
+      })
+    );
+  }
 }
 
 

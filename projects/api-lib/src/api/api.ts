@@ -87,6 +87,10 @@ export * from './protocolResource.service';
 import { ProtocolResourceService } from './protocolResource.service';
 export * from './otaTypeResource.service';
 import { OtaTypeResourceService } from './otaTypeResource.service';
+export * from './binaryFileDetailsResource.service';
+import { BinaryFileDetailsResourceService } from './binaryFileDetailsResource.service';
+export * from './softwareVersionResource.service';
+import { SoftwareVersionResourceService } from './softwareVersionResource.service';
 export * from './batchDetailResource.service';
 import { BatchDetailResourceService } from './batchDetailResource.service';
 export * from './pauseCampaignRequestResource.service';
@@ -115,4 +119,5 @@ export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeRes
     CampaignDataResourceService, CampaignRequestResourceService,
     FaultControllerService, HubConnStringControllerService,
     ReferenceDataFilesControllerService, PackageVersionRuleResourceService,
+    SoftwareVersionResourceService, BinaryFileDetailsResourceService,
     BatchDetailResourceService, PauseCampaignRequestResourceService];
