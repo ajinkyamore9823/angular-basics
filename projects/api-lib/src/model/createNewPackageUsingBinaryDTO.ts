@@ -60,6 +60,7 @@ export interface CreateNewPackageUsingBinaryDTO {
      * Value provided by frontend which type of file uploading 
      */
     uploadFileType: CreateNewPackageUsingBinaryDTO.UploadFileTypeEnum;
+    deviceTypeId?: number;
 }
 export namespace CreateNewPackageUsingBinaryDTO {
     export type ContentTypeEnum = 'SOFTWARE' | 'CONFIG';

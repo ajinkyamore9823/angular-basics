@@ -39,18 +39,19 @@ export class ApplicationInterceptor implements HttpInterceptor {
           append('Cache-control', 'no-cache').
           append('Cache-control', 'no-store').
           append('Expires', '0').
-          append('Pragma', 'no-cache')
+          append('Pragma', 'no-cache').
+          delete('Authorization')
       });
       // set authorization (id-token) in header only for urls pointing to aws domain.
       // if (req.url.includes(environment.baseUrl) && !req.url.includes(loginUrlPart) && !req.url.includes(forgetUrlPart)) {
       if (!req.url.includes(deviceEventDataAzureUrlPart) &&!req.url.includes(fileUploadToAzureUrlPart) && !req.url.includes(loginUrlPart) && !req.url.includes(verifyOtpUrlPart) && !req.url.includes(forgetUrlPart) && !req.url.includes(updatePasswordUrlPart)) {
-       
+        
         const accessToken = this.authService.authTokens.accessToken;
         return next.handle(request.clone(
           { headers: request.headers.set('Authorization', `Bearer ${accessToken}`) }
         )).pipe(catchError(this.handleError(next, request)));
       } else {
-        /*  allow other api-calls without appending jwt token */
+                /*  allow other api-calls without appending jwt token */
         return next.handle(request);
       }
     }

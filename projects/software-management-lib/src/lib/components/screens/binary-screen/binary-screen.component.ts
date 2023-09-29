@@ -250,7 +250,7 @@ handleDateSelection(selectedDate: Date) {
   onUploadClicked() { }
 
   afterSelectingPackageVersion(data) {
-    this.selectedPackageVersion = data.description;
+    this.selectedPackageVersion = data.name;
   }
 
   afterSelectingBinaryFile(data) {
@@ -266,7 +266,7 @@ handleDateSelection(selectedDate: Date) {
   }
 
   afterSelectingDeviceType(data) {
-    this.selectedDeviceTypeOption = data.deviceType;
+    this.selectedDeviceTypeOption = data;
   }
 
   checkTabAfterValue(createDBtn) {
@@ -367,7 +367,8 @@ handleDateSelection(selectedDate: Date) {
       const requestJSON = { 
         binaryFileDetailsName: this.selectedBinaryFileOption,
         contentType: 'SOFTWARE',
-        deviceTypeName: this.selectedDeviceTypeOption,
+        deviceTypeName: this.selectedDeviceTypeOption.deviceType,
+        deviceTypeId: this.selectedDeviceTypeOption.deviceTypeId,
         digestData: this.selectedDigestData,
         digestMethod: this.selectedDigestMethod,
         effectiveDate: new Date(),
