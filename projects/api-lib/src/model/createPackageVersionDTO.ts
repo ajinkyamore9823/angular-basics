@@ -25,6 +25,7 @@ export interface CreatePackageVersionDTO {
     securityType?: CreatePackageVersionDTO.SecurityTypeEnum;
     targetCriteria?: string;
     version: string;
+    fileUploadRequestId?: string;
 }
 export namespace CreatePackageVersionDTO {
     export type SecurityTypeEnum = 'SAS_TOKEN' | 'AUTHENTICATOR_TOKEN';
