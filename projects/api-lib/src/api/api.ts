@@ -91,6 +91,11 @@ export * from './binaryFileDetailsResource.service';
 import { BinaryFileDetailsResourceService } from './binaryFileDetailsResource.service';
 export * from './softwareVersionResource.service';
 import { SoftwareVersionResourceService } from './softwareVersionResource.service';
+export * from './batchDetailResource.service';
+import { BatchDetailResourceService } from './batchDetailResource.service';
+export * from './pauseCampaignRequestResource.service';
+import { PauseCampaignRequestResourceService } from './pauseCampaignRequestResource.service';
+
 
 export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeResourceService,
     UserAssetPermissionResourceService, UserResourceService, DeviceControllerService,
@@ -114,4 +119,5 @@ export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeRes
     CampaignDataResourceService, CampaignRequestResourceService,
     FaultControllerService, HubConnStringControllerService,
     ReferenceDataFilesControllerService, PackageVersionRuleResourceService,
-    SoftwareVersionResourceService, BinaryFileDetailsResourceService];
+    SoftwareVersionResourceService, BinaryFileDetailsResourceService,
+    BatchDetailResourceService, PauseCampaignRequestResourceService];

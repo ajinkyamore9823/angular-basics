@@ -54,6 +54,8 @@ import { ProtocolResourceService } from './api/protocolResource.service';
 import { OtaTypeResourceService } from './api/otaTypeResource.service';
 import { BinaryFileDetailsResourceService } from './api/binaryFileDetailsResource.service';
 import { SoftwareVersionResourceService } from './api/softwareVersionResource.service';
+import { BatchDetailResourceService } from './api/batchDetailResource.service';
+import { PauseCampaignRequestResourceService } from './api/pauseCampaignRequestResource.service';
 
 @NgModule({
   imports:      [],
@@ -106,7 +108,9 @@ import { SoftwareVersionResourceService } from './api/softwareVersionResource.se
     ProtocolResourceService,
     OtaTypeResourceService,
     BinaryFileDetailsResourceService,
-    SoftwareVersionResourceService
+    SoftwareVersionResourceService,
+    BatchDetailResourceService,
+    PauseCampaignRequestResourceService
  ]
 })
 export class ApiModule {

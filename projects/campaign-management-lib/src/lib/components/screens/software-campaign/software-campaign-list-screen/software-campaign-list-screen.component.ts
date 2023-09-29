@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
-import { CampaignRequestResourceService,PackageVersionResourceService } from 'api-lib';
+import { CampaignDataResourceService,PackageVersionResourceService } from 'api-lib';
 import { ControlStyle } from 'azure-maps-control';
 import { IntercomService } from 'common-lib';
 import { PaginationComponent } from 'common-lib';
@@ -11,14 +11,17 @@ import { PaginationComponent } from 'common-lib';
   templateUrl: './software-campaign-list-screen.component.html',
   styleUrls: ['./software-campaign-list-screen.component.scss']
 })
+
 export class SoftwareCampaignListScreenComponent implements OnInit {
- constructor(private router: Router,private packageVersionResourceService : PackageVersionResourceService,private campaignResourceService : CampaignRequestResourceService,private intercom : IntercomService) { }
+ constructor(private router: Router,private packageVersionResourceService : PackageVersionResourceService,
+  private campaignResourceService : CampaignDataResourceService,
+  private intercom : IntercomService) { }
   packageDataSource = new MatTableDataSource<any>();
   campaignDataSource = new MatTableDataSource<any>();
   filteredPackageDataSource :any;
   filteredCampaignDataSource :any;
-campaignDetails=[];
-packageDetails=[];
+  campaignDetails=[];
+  packageDetails=[];
 
 campaignDevices = [
   {
@@ -103,16 +106,24 @@ getAllCampaigns(){
   if(this.selectedCustomer.customerId){
 customerId = this.selectedCustomer.customerId;
   }
-  this.campaignResourceService.getAllCampaignReqWithFilterUsingPOST(
+  this.campaignResourceService.getAllCampaignDataByFilterCriteriaUsingPOST(
  {
   filterCriteria: `{\"$and\":[{\"customer_id\":${customerId}},{\"\content_type":\"SOFTWARE\"}]}`
 } as any,0,2000).subscribe((x:any)=>{
+  
     console.log("get all campaign data",x);
-   
-    x.sort((a:any,b:any) => b.createdOn.localeCompare(a.createdOn));
+    console.log("get all campaign data---", x.content);
+    x.content.sort((a:any,b:any) => b.createdOn.localeCompare(a.createdOn));
     console.log("get all campaign data---",x);
-    this.campaignDataSource.data = x.map(x=>{
-    return {data : {id : x.campaignId},"NAME" : x.title,"DESCRIPTION" :  (x.description === null || x.description === undefined)?'NA':x.description, "TARGET DEVICE TYPE":x.targetType, "DEVICE COUNT" : x.count, "CAMPAIGN STATUS" : x.status, "CREATED BY" : x.createdBy, "DATE" : new Date(x.createdOn).toLocaleTimeString('en-US', { year:"numeric", month:"short", day:"numeric"})}    
+    
+    this.campaignDataSource.data = x.content.map(x=>{
+    return {data : {id : x.campaignId},"NAME" : x.title,
+     "DESCRIPTION" :  (x.description === null || x.description === undefined)?'NA':x.description, 
+     "TARGET DEVICE TYPE":x.targetType,
+     "DEVICE COUNT" : x.deviceCount, 
+     "CAMPAIGN STATUS" : x.status, 
+     "CREATED BY" : x.createdBy, 
+     "DATE" : new Date(x.createdOn).toLocaleTimeString('en-US', { year:"numeric", month:"short", day:"numeric"})}    
   });  
   this.campaignDetails = this.campaignDataSource.data;
    this.campaignDataSource.data  = PaginationComponent.processPages(this.campaignDataSource.data, this.PAGES, this.PER_PAGE)
@@ -127,7 +138,9 @@ getAllPackages(){
     x.content.sort((a,b) => b.updatedOn.localeCompare(a.updatedOn));
     this.packageDetails = x.content;
     this.packageDataSource.data = this.packageDetails.map((x:any)=>{
-          return {"NAME" : x.filename, "TARGET DEVICE TYPE":x.targetType, "EFFECTIVE DATE" : new Date(x.activationTime), "CREATED BY" : x.createdBy}
+          return {"NAME" : x.filename,
+           "TARGET DEVICE TYPE":x.targetType, 
+           "EFFECTIVE DATE" : new Date(x.activationTime), "CREATED BY" : x.createdBy}
 
     })
           this.packageDataSource.data = [...this.packageDataSource.data]
