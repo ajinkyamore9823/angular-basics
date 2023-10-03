@@ -108,12 +108,12 @@ export class BinaryScreenComponent implements OnInit {
   binaryFileOptions = [];
   digestDataOptions = [
     {
-      key: 'M50'
+      key: 'JSiqoU61pSPel+J6WuvDVA=='
     }
   ];
   digestMethodOptions = [
     {
-      key: 'JSiqoU61pSPel+J6WuvDVA=='
+      key: 'M50'
     }
   ]
 
