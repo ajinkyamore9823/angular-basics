@@ -80,6 +80,14 @@ const routes: Routes = [
         },
       },
       {
+        path: 'package-management',
+        loadChildren: () => import('../package-management/package-management.module').then(m => m.PackageManagementModule),
+        data: {
+          breadcrumb: 'Software Management',
+          subTitle: 'Software Management'
+        },
+      },
+      {
         path: 'device-mgmt',
         loadChildren: () => import('../device-management/device-management.module').then(m => m.DeviceManagementModule),
         data: {
