@@ -134,7 +134,11 @@ export class NavSidebarComponent implements OnInit {
         name: 'My Packages',
         link: '/screens/my-package/packages'
       },
-     
+      {
+        name: 'Package Management',
+        link: '/screens/package-management/packages'
+      },
+      
       ]
     },
     {
