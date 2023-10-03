@@ -91,6 +91,7 @@ export class NewPackagesScreenComponent implements OnInit {
 
   isUploading = false;
   fileName;
+  uuidGet: any;
   
   afterTabSelected() { }
 
@@ -208,6 +209,7 @@ export class NewPackagesScreenComponent implements OnInit {
     };
 
     this.fileUploadResource.createFlUpldReqUsingPOST(uploadReq as any).subscribe((x: any) => {
+      this.uuidGet = x.uuid;
       const url = x.fileStorageUrl + '?' + x.uploadSecurityData;
       const formData: FormData = new FormData();
       formData.append('file', this.file);
@@ -339,6 +341,9 @@ export class NewPackagesScreenComponent implements OnInit {
       description: this.uploadInfo.description,
       activationTime : this.uploadInfo.activationDate
     };
+    if(this.uuidGet) {
+      payload['fileUploadRequestId'] = this.uuidGet;
+    }
 
     this.packageService.createPackageVersionUsingPOST(payload as any).subscribe((data: any) => {
       console.log('package version', data);

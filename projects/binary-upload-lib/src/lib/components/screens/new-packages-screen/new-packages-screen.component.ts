@@ -474,6 +474,7 @@ export class NewPackagesScreenComponent implements OnInit {
       this.fileName = this.file.name;
       this.fileSize = (this.file.size / (1024*1024)).toFixed(2);
       this.fileData = true;
+      this.contentOptions.isDisabled = false ;
       dialogRef.close();
       // this.loading = true;
       // this.fileParser.parseFileData(fileList, true).subscribe(arg => {

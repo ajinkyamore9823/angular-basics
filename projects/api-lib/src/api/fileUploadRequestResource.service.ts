@@ -24,7 +24,7 @@ import { FileUploadRequest } from '../model/fileUploadRequest';
 import { GetJobEntryDTO } from '../model/getJobEntryDTO';
 import { UpdateUploadReq } from '../model/updateUploadReq';
 import { UploadReqDTO } from '../model/uploadReqDTO';
-import { UploadRespDTO } from '../model/uploadRespDTO';
+import { UploadRespDTO } from '../model/uploadPackageRespDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
