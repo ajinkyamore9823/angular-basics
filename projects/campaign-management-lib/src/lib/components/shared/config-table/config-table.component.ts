@@ -45,7 +45,7 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   showSecondChildTable: boolean = true;
   currentExpandedElement: any = null;
   isExpanded: boolean = false;
-
+  isPaused: boolean = true;
   public displayedColumns = ['Software components file name', 'Version No.', 'Collection Name', 'Device Type', '#'];
   public innerDisplayedColumns = ['Component File Name', 'Version No.', 'Activation Time'];
   public innerDisplayedColumns2 = ['Component File Name', 'Version No.', 'Activation Time'];
@@ -76,29 +76,45 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
 
   ngOnInit(): void {
  
-    console.log('dataSource:', this.dataSource);
+    console.log('dataSourceChecklines:', this.dataSource);
     this.process(this.dataSource);
     console.log("datasource&&&&&&&&&&", this.dataSource);
     if (typeof this.openedElement === 'number') {
-      this.expandedElement = 0; // this.openedElement; // parseInt(this.openedElement, 0);
+      this.expandedElement = -1; // this.openedElement; // parseInt(this.openedElement, 0);
       this.fontStyleBold = 'font-weight: bold';
     }
     console.log('Opened Element: ', typeof this.openedElement);
-    this.expandedElement = 0;
+    this.expandedElement = -1;
   }
 
-  onPlayClicked(element){
-console.log("play button clicked",element)
+//   onPlayClicked(element){
+// console.log("play button clicked",element)
 
+//   }
+
+onPauseClicked(element: any): void {
+  if (element['CAMPAIGN STATUS'] === 'IN_PROGRESS') {
+    // Pause logic here
+    element['CAMPAIGN STATUS'] = 'PAUSED';
+  } else if (element['CAMPAIGN STATUS'] === 'PAUSED') {
+    // Resume logic here
+    element['CAMPAIGN STATUS'] = 'IN_PROGRESS';
   }
-  onPauseClicked(element){
-    console.log("pause button clicked",element)
-    this.pauseButtonClicked.emit(element)
+  // Emit your event or perform any other actions here if needed
+  this.pauseButtonClicked.emit(element);
+}
+
+onResumeClicked(element: any): void {
+  if (element['CAMPAIGN STATUS'] === 'IN_PROGRESS') {
+    // Pause logic here
+    element['CAMPAIGN STATUS'] = 'PAUSED';
+  } else if (element['CAMPAIGN STATUS'] === 'PAUSED') {
+    // Resume logic here
+    element['CAMPAIGN STATUS'] = 'IN_PROGRESS';
   }
-  onResumeClicked(element){
-    console.log("resume button clicked",element)
-    this.resumeButtonClicked.emit(element)
-  }
+  // Emit your event or perform any other actions here if needed
+  this.resumeButtonClicked.emit(element);
+}
   onEventClicked(event){
     event.stopPropagation(); 
   }
@@ -125,7 +141,7 @@ console.log("play button clicked",element)
   }
   
   toggleRow(element: any, index: number) {
-   
+    this.expandedElement = this.expandedElement === index ? null : index;
     if (this.forSoftware) {
       element.submanifest && (element.submanifest as any).length ? (this.expandedElement = this.expandedElement === element ? null : element) : null;
     }

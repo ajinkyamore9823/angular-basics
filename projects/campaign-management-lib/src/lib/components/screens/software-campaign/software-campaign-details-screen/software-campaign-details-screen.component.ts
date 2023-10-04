@@ -53,7 +53,7 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
   batchDetailIds: any[] = [];
   id: any;
   PAGES = 1;
-  PER_PAGE = 5;
+  PER_PAGE = 10;
   CURR_PAGE = 1;
   activeStartButton: any[] = [];
   campaignDataSource = new MatTableDataSource<any>();
@@ -236,7 +236,8 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
     this.pauseCampaignRequestResourceService.pauseCampaignUsingPOST(this.iD)
       .subscribe((response: any) => {
         console.log('Response from API:', response);
-        this.getSecondChildData(this.id);
+       
+        this.getAllCampaigns();
       });
   }
 
@@ -250,7 +251,7 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
    this.pauseCampaignRequestResourceService.resumeCampaignUsingPOST(this.iD)
      .subscribe((response: any) => {
        console.log('Response from API:', response);
-       this.getSecondChildData(this.id);
+     this.getAllCampaigns();
      });
  }
 

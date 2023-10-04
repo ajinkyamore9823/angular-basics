@@ -80,7 +80,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    console.log("testing data", this.data);
+    console.log("testing data", this.data.activationTime);
     this.onCreateClicked();
     console.log("selected device ids", this.selectedDeviceIds);
     this.buttonClicked = false;
@@ -201,13 +201,14 @@ export class CreateSoftwareCampaignComponent implements OnInit {
 
         if (this.selectedOrchestrationType) {
           const batchCountValue = this.newCampaignForm.get('deviceCount').value;
-        
+          const percentage = this.newCampaignForm.get('batchExecutionPercentage').value;
+         
           this.createCampaignPayload = {
 
-            activationTime: "2023-09-04T19:31:00Z",
+            activationTime: this.data.activationTime,
             assetSelectionStrategy: 'SORTED_BY_ASSET_ID',
-            batchCount:batchCountValue ,
-            batchExecutionThreshold: 0,
+            batchCount: batchCountValue,
+            batchExecutionThreshold: percentage,
             campaignPriority: this.selectedPriority,
             contentType: "SOFTWARE",
             customerId: this.selectedCustomer.customerId,
@@ -229,7 +230,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
         } else {
           this.createCampaignPayload = {
 
-            activationTime: "2023-09-04T19:31:00Z",
+            activationTime: this.data.activationTime,
             assetSelectionStrategy: 'NO_SELECTION',
             batchCount: this.selectedDevicesCount,
             batchExecutionThreshold: 0,

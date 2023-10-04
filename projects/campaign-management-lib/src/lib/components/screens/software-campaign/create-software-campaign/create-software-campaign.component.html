@@ -17,10 +17,10 @@
             {{ data?.filename }}
           </h3>
           &nbsp;
-          <!-- <small style="font-size: 12px; line-height: 41px; font-family: 'Helvetica Neue';" class="form-text text-danger"
-            *ngIf="!packageData?.filename">
+          <small style="font-size: 12px; line-height: 41px; font-family: 'Helvetica Neue';" class="form-text text-danger"
+            *ngIf="!data?.filename">
             Please select package
-          </small> -->
+          </small>
               </div>
             </div>
           </div>
@@ -34,10 +34,10 @@
           <h3 style="font-family: 'Helvetica Neue Bold'; font-size: 14px;">
             {{ selectedDevicesCount }}
           </h3>
-          <!-- <small style="font-size: 12px; line-height: 41px; font-family: 'Helvetica Neue';" class="form-text text-danger"
-            *ngIf="!deviceCount">
+          <small style="font-size: 12px; line-height: 41px; font-family: 'Helvetica Neue';" class="form-text text-danger"
+            *ngIf="!selectedDevicesCount">
             Please select device
-          </small> -->
+          </small>
               </div>
             </div>
           </div>
@@ -47,7 +47,7 @@
         <!-- Right Part of Top Section -->
         <div style="flex-basis: 400px;">
           <!-- Batch Orchestration Type -->
-          <div style="padding-bottom: 20px;">
+          <div style="padding-bottom: 20px; padding-right: 55px;">
           
             <div style="padding: 20px 0;">
               <div class="form-group form-flat d-flex align-items-center">
@@ -55,7 +55,7 @@
                   <div class="p-2"></div>
                 <div class="w-100 d-flex align-items-center">
                   
-                  <label style="margin-right: 5px;">Batch Orchestration Type</label>
+                  <label style="margin-right: 5px;">Batch Orchestration Strategy</label>
                   <div class="help-container">
                     <button (click)="handleButtonClick()" aria-label="More help for 'Frontend URL'"
                             class="pf-c-form__group-label-help custom-help-button">
@@ -115,9 +115,9 @@
                 <div class="form-group form-flat d-flex align-items-center">
                   <div class="p-2"></div>
                   <div class="w-100">
-                    <label for="deviceCount">Device Count:</label>
+                    <label for="deviceCount">Device Count Per Batch:</label>
                     <input type="number" placeholder="Enter Device Count" formControlName="deviceCount"
-                    [disabled]="newCampaignForm.get('selectedOrchestrationType').value" min="0" class="form-control popup-input">
+                    [disabled]="newCampaignForm.get('selectedOrchestrationType').value" min="0" class="form-control">
                   
                     </div>
     
@@ -131,7 +131,7 @@
                     <label for="batchExecutionPercentage">Batch Execution Percentage:</label>
                     <input type="number" placeholder="Enter Batch Execution Percentage"
                       formControlName="batchExecutionPercentage" [disabled]="!isBatchOrchestration" min="0" max="100"
-                      class="form-control popup-input">
+                      class="form-control">
                     
                   </div>
                 </div>
@@ -164,7 +164,7 @@
          <div class="p-2"></div>
           <div class="w-100">
             <label for="email">Campaign Description:</label>
-            <input formControlName="campaignDescription" id="campaignDesc" name="campaignDesc" placeholder="Enter Campaign Description" class="form-control popup-input" type="text" autocomplete="off" style="width: 840px; height: 84px; padding: 12px 4px 4px 12px; border-radius: 8px; border: 1px solid #6D6E7066; gap: 10px;">
+            <input formControlName="campaignDescription" id="campaignDesc" name="campaignDesc" placeholder="Enter Campaign Description" class="form-control" type="text" autocomplete="off" style="width: 840px; height: 84px; padding: 12px 4px 4px 12px; border-radius: 8px; border: 1px solid #6D6E7066; gap: 10px;">
       &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger" *ngIf="errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignDescription')).hasError">
         {{ errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignDescription')).getErrorMsg }}
       </small>
@@ -201,7 +201,7 @@
               <div class="p-2"></div>
               <div class="w-100">
                 <label for="numberOfRetries">Number Of Re-tries:</label><br>
-                <input type="number" id="numberOfRetries" name="numberOfRetries" min="1" class="form-control popup-input" placeholder="Enter Number of Retries" style="width: 400px; height: 47px; padding: 12px; border-radius: 8px; border: 1px solid #6D6E7066; gap: 10px;">
+                <input type="number" id="numberOfRetries" name="numberOfRetries" min="1" max="10" class="form-control" placeholder="Enter Number of Retries" style="width: 400px; height: 47px; padding: 12px; border-radius: 8px; border: 1px solid #6D6E7066; gap: 10px;">
               </div>
             </div>
           </div>
