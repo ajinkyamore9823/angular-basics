@@ -141,7 +141,7 @@ onResumeClicked(element: any): void {
   }
   
   toggleRow(element: any, index: number) {
-    this.expandedElement = this.expandedElement === index ? null : index;
+   
     if (this.forSoftware) {
       element.submanifest && (element.submanifest as any).length ? (this.expandedElement = this.expandedElement === element ? null : element) : null;
     }
