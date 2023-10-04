@@ -52,6 +52,8 @@ import { CampaignRequestResourceService } from './api/campaignRequestResource.se
 import { FaultControllerService } from './api/faultController.service';
 import { ProtocolResourceService } from './api/protocolResource.service';
 import { OtaTypeResourceService } from './api/otaTypeResource.service';
+import { BinaryFileDetailsResourceService } from './api/binaryFileDetailsResource.service';
+import { SoftwareVersionResourceService } from './api/softwareVersionResource.service';
 import { BatchDetailResourceService } from './api/batchDetailResource.service';
 import { PauseCampaignRequestResourceService } from './api/pauseCampaignRequestResource.service';
 
@@ -105,6 +107,8 @@ import { PauseCampaignRequestResourceService } from './api/pauseCampaignRequestR
     ReferenceDataFilesControllerService,
     ProtocolResourceService,
     OtaTypeResourceService,
+    BinaryFileDetailsResourceService,
+    SoftwareVersionResourceService,
     BatchDetailResourceService,
     PauseCampaignRequestResourceService
  ]

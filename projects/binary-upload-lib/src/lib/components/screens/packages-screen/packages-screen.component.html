@@ -71,13 +71,13 @@
                 <ng-container [matColumnDef]="displayedColumns[0]">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
-                      font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ displayedColumns[0] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[0])"
+                      font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                    {{ displayedColumns[0] | uppercase}} &nbsp; <img style="padding-bottom: 5px;" (click)="sort(displayedColumns[0])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" style="padding-left: 1em !important;">
+                  <mat-cell *matCellDef="let element">
                     <div
-                      style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0; cursor: pointer;"
+                      style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis; cursor: pointer;"
                       (click)="onExternalLinkClicked(element)" title="{{element[displayedColumns[0]]}}"> {{
                       element[displayedColumns[0]] }}</div>
                   </mat-cell>
@@ -86,12 +86,12 @@
                 <ng-container [matColumnDef]="displayedColumns[1]">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
-                        font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;margin-left: 270px;">
-                    {{ displayedColumns[1] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[1])"
+                        font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;">
+                    {{ displayedColumns[1] | uppercase}} &nbsp; <img style="padding-bottom: 5px;" (click)="sort(displayedColumns[1])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" style="padding-left: 2em !important;">
-                    <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 0px 0 0;margin-left: 200px;"
+                  <mat-cell *matCellDef="let element">
+                    <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"
                       title="{{element[displayedColumns[1]]}}"> {{ element[displayedColumns[1]] }}</div>
                   </mat-cell>
                 </ng-container>
@@ -99,12 +99,12 @@
                 <ng-container [matColumnDef]="displayedColumns[2]">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
-                        font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;">
-                    {{ displayedColumns[2] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[2])"
+                        font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;">
+                    {{ displayedColumns[2] | uppercase}} &nbsp; <img style="padding-bottom: 5px;" (click)="sort(displayedColumns[2])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" style="padding-left: 2em !important;">
-                    <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0;margin-left: 140px;"
+                  <mat-cell *matCellDef="let element">
+                    <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"
                       title="{{element[displayedColumns[2]]}}"> {{ element[displayedColumns[2]] }}</div>
                   </mat-cell>
                 </ng-container>
@@ -112,12 +112,12 @@
                 <ng-container [matColumnDef]="displayedColumns[3]">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
-                        font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;">
-                    {{ displayedColumns[3] | uppercase}}&nbsp; <img (click)="sort(displayedColumns[3])"
+                        font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;">
+                    {{ displayedColumns[3] | uppercase}}&nbsp; <img style="padding-bottom: 5px;" (click)="sort(displayedColumns[3])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" style="padding-left: 2em !important;">
-                    <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0;margin-left: 70px;"
+                  <mat-cell *matCellDef="let element">
+                    <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"
                       title="{{element[displayedColumns[3]]}}"> {{ element[displayedColumns[3]] }}</div>
                   </mat-cell>
                 </ng-container>
@@ -126,7 +126,7 @@
                 <ng-container [matColumnDef]="displayedColumns[4]">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
-                        font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                        font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[4] | uppercase}} &nbsp;
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 0.5em !important;opacity: 0.5;">
@@ -161,10 +161,10 @@
              
             
               <div class="page-size-container">
-                <span class="page-size-title">Row per page</span>
+                <!-- <span class="page-size-title">Row per page</span>
                 <app-dropdown #dgnRowPerPage id ="dgnRowPerPage" style="font-size: 16px; margin-right: 5px; min-width: auto !important;" [options]="pageSizeOptions" [key]="'value'"
                 (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
-              </app-dropdown>
+              </app-dropdown> -->
               </div>
             </div>
             <div class="px-3" *ngIf="PAGES > 1">

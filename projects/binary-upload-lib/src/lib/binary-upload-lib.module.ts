@@ -11,13 +11,15 @@ import {MatDividerModule} from '@angular/material/divider';
 import { BinaryUploadLibComponent } from './binary-upload-lib.component';
 import { BinaryUploadRoutingModule } from './binary-upload-routing.module';
 import { MatListModule } from '@angular/material/list';
+import { SuccessPopupComponent } from './components/success-popup/success-popup/success-popup.component';
 
 
 @NgModule({
   declarations: [
     BinaryUploadLibComponent,
     PackagesScreenComponent,
-    NewPackagesScreenComponent
+    NewPackagesScreenComponent,
+    SuccessPopupComponent
   ],
   imports: [
     FormsModule,

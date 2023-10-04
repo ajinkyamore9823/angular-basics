@@ -11,7 +11,7 @@
  */
 
 
-export interface UploadReqDTO { 
+export interface UploadReqDTO {
     createdOn?: Date;
     customerId?: number;
     fileType: UploadReqDTO.FileTypeEnum;

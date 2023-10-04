@@ -29,7 +29,7 @@
         </div>
 
       </div>
-      <input type="file" name="file" id="file_input" hidden accept=".zip">
+      <input type="file" name="file" id="file_input" hidden accept=".rpm">
 
       <div *ngIf="fileData">
         <!-- <app-nested-collapsible-table [dataSource]="dataSource.data" [forSoftware]='true'>
@@ -48,8 +48,8 @@
                                 <img src="assets/img/header.svg" />
                             </div>
                             <div title="{{fileName}}" 
-                                style="color: #FFFFFF;font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0.1px; line-height: 19px;">
-                                {{ fileName | truncate:[20]}}
+                                style="color: #FFFFFF;font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0.1px; line-height: 19px;padding-left: 10px;">
+                                {{ fileName | truncate:[60]}}
                             </div>
                         </div>
 
@@ -59,8 +59,8 @@
                                 <img src="assets/img/upload-doc.svg">
                             </div>
                             <div style="color: #BBBDC0;">
-                                <h3 style="font-family: 'Helvetica Neue';">File Attached :  {{ fileName | truncate:[20]}}</h3>
-                                <h3 style="font-family: 'Helvetica Neue';">File : Binary | Size : 38.6 MB</h3>
+                                <h3 style="font-family: 'Helvetica Neue';" title="{{fileName}}">File Attached :  {{ fileName | truncate:[30]}}</h3>
+                                <h3 style="font-family: 'Helvetica Neue';">File : Binary | Size : {{ fileSize }} MB</h3>
                                 <p style="font-family: 'Helvetica Neue';">
                                     Drag and drop or <a (click)="onUploadClicked()"
                                         style="cursor: pointer;color: #009AFF; font-family: 'Helvetica Neue';">browse</a>

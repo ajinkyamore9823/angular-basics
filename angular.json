@@ -668,6 +668,37 @@
           }
         }
       }
+    },
+    "package-management-lib": {
+      "projectType": "library",
+      "root": "projects/package-management-lib",
+      "sourceRoot": "projects/package-management-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/package-management-lib/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/package-management-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/package-management-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/package-management-lib/src/test.ts",
+            "tsConfig": "projects/package-management-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/package-management-lib/karma.conf.js"
+          }
+        }
+      }
     }
     
   },

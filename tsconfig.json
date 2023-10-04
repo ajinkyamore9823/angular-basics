@@ -75,6 +75,10 @@
       "device-management-lib/*": [
         "dist/device-management-lib/*"
       ],
+      "package-management-lib": [
+        "dist/package-management-lib/package-management-lib",
+        "dist/package-management-lib"
+      ],
       "role-management": [
         "dist/role-management/role-management",
         "dist/role-management"

@@ -57,7 +57,7 @@ export class AuthenticationService  {
   userDTO: UserDTO = null;
   authTokens: AccessTokenResponse = {};
   resetPasswordRequired = false;
-  tenantId = 4;
+  tenantId = 2;
 
   constructor(
     private httpClient: HttpClient,
@@ -87,7 +87,7 @@ export class AuthenticationService  {
     this.accountResourceService.getAllTenantUsingGET().subscribe(response => {
       if (response.content) {
         response.content.forEach(element => {
-          if (element.name === 'jhipster') {
+          if (element.name === 'sso_keycloak') {
             this.tenantId = element.tenantId;
             return;
           }
@@ -193,9 +193,15 @@ export class AuthenticationService  {
 
     return new Promise((resolve, reject) => {
       this.accountResourceService.userLoginUsingPOST(loginUserDTO).subscribe(tokens => {
-        this.authTokens = tokens;
+        const tokenResponse = tokens;
+            const token = {
+        accessToken: tokenResponse.accessToken,
+        refreshToken: tokenResponse.refreshToken,
+        isSSOToken: false
+      }
+        this.authTokens = token;
         this.localStorageService.setItem('authTokens', JSON.stringify(tokens));
-        this.getUser(resolve, reject);
+        this.getAccountDetails(resolve, reject);
       }, (error: HttpErrorResponse) => {
         console.log(error);
         this.authTokens = {};
