@@ -37,7 +37,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   @ViewChild('swcFaultSelection') elFaultSelection: any
   @ViewChild('swcOperationalState') elOperationalState: any
   @ViewChild('ndgFPg') elPagination: any
-  
+
   showView = 'grid';
   showMtCheckbox = true;
   selectedConState: string;
@@ -478,7 +478,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   }
 
   ngOnInit(): void {
-    
+
     console.log('crefilenameateCampaignData11:', this.createCampaignData);
 
     this.intercom.setSelectedModule('software-mgmt');
@@ -554,39 +554,39 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   }
 
   createCampaign() {
-    console.log('createCampaign method called'); 
+    console.log('createCampaign method called');
     if (this.activeTab === 'Package Repositories') {
       if (this.packageDataCount === null || this.packageDataCount === 0) {
         this.intercom.showToaster('Package Error', `Please select a package to continue`, TOASTER_TYPES.ERROR);
         return;
       }
-     
-      
+
+
       this.selectedPackage = this.createCampaignData.packageData;
       this.selectedDevicesCount = this.createCampaignData.devices.length;
       console.log('selectedDevicesCount in Parent:', this.selectedDevicesCount);
       console.log('selectedPackageData in parent', this.selectedPackage);
       this.activeTab = 'Devices';
       this.selectedTab('Devices');
-     
+
       // this.contentOptions.createBtn = 'Create Campaign';
       this.child.selectTab(1);
       this.forCampBtnValue.changeSftCampBtn();
       this.checkPageValidation();
-    
-     
+
+
     } else if (this.activeTab === 'Devices') {
       this.contentOptions.createBtn = 'Create Campaign';
       this.child.selectTab(2);
-      this.activeTab = 'Campaign';  
+      this.activeTab = 'Campaign';
       this.selectedTab('Campaign');
-   
+
     }
-    
+
     this.childComponent.onCreateCampaignClicked();
   }
-  
- 
+
+
   goBack() {
     this.router.navigateByUrl('/screens/campaign-management/software-list');
   }
@@ -605,10 +605,10 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     } else if (tab === 'Campaign') {
       this.CURR_PAGE = 1;
       this.PAGES = this.packageDataSource.data.length;
-      
+
     }
-    
-    
+
+
   }
 
   getAllPackages() {
@@ -619,11 +619,9 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
         return { 'NAME': x.title, 'DESCRIPTION': x.description, 'DEVICE TYPE': x.targetType, 'EFFECTIVE DATE': new Date(x.activationTime).toLocaleTimeString('en-US', { year: "numeric", month: "short", day: "numeric" }), 'UPLOADED BY': x.createdBy, data: x }
 
       });
-      this.packageDataSource.data = PaginationComponent.processPages(this.packageDataSource.data, this.PAGES, this.PER_PAGE)
+      this.packageDataSource.data = PaginationComponent.processPages(this.packageDataSource.data, this.PAGES, this.PER_PAGE);
       this.PAGES = this.packageDataSource.data.length;
       console.log('package data', x, this.packageDataSource.data);
-
-
     })
   }
 
@@ -1503,7 +1501,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   }
 
   onSelectDevice(device) {
-    
+
     console.log('Exists: ', this.createCampaignData.devices.some(e => e.deviceId === device.deviceId));
     if (this.createCampaignData.devices.length && this.createCampaignData.devices.some(e => e.deviceId === device.deviceId)) {
       this.createCampaignData.devices = this.createCampaignData.devices.filter(e => e.deviceId !== device.deviceId);
@@ -1511,8 +1509,8 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     else if (this.createCampaignData.devices.length && this.createCampaignData.devices.some(e => e.deviceId !== device.deviceId)) {
       this.createCampaignData.devices.push(device);
       this.selectedDevicesCount = this.createCampaignData.devices.length;
-      
-console.log("count",this.selectedDevicesCount);
+
+      console.log("count", this.selectedDevicesCount);
       console.log('device selected', this.createCampaignData.devices, '>>>>>>>>>>>>', device);
     } else if (!this.createCampaignData.devices.length) {
       this.createCampaignData.devices.push(device);
@@ -2010,12 +2008,12 @@ console.log("count",this.selectedDevicesCount);
   checkTabAfterValue(createDBtn) {
     this.contentOptions.createBtn = createDBtn.createBtn
     this.contentOptions.isDisabled = createDBtn.isDisabled
-    if(this.showView === 'map'){
+    if (this.showView === 'map') {
       this.onMapClicked();
     }
-    
+
     console.log('tabsss', this.contentOptions);
-    
+
   }
 
   showBusFilters() {

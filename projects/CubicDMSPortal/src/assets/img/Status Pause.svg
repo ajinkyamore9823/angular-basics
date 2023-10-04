@@ -1,0 +1,11 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_4748_37846)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M8 7C7.44772 7 7 7.44772 7 8V16C7 16.5523 7.44772 17 8 17H9C9.55228 17 10 16.5523 10 16V8C10 7.44772 9.55228 7 9 7H8ZM15 7C14.4477 7 14 7.44772 14 8V16C14 16.5523 14.4477 17 15 17H16C16.5523 17 17 16.5523 17 16V8C17 7.44772 16.5523 7 16 7H15Z" fill="#B0C4DE"/>
+<circle cx="12" cy="12" r="11.5" transform="rotate(-180 12 12)" stroke="#B0C4DE"/>
+</g>
+<defs>
+<clipPath id="clip0_4748_37846">
+<rect width="24" height="24" rx="12" fill="white"/>
+</clipPath>
+</defs>
+</svg>
