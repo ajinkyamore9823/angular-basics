@@ -1501,27 +1501,22 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   }
 
   onSelectDevice(device) {
-
-    console.log('Exists: ', this.createCampaignData.devices.some(e => e.deviceId === device.deviceId));
-    if (this.createCampaignData.devices.length && this.createCampaignData.devices.some(e => e.deviceId === device.deviceId)) {
+    console.log("testing", this.createCampaignData.devices);
+  
+    if (this.createCampaignData.devices.some(e => e.deviceId === device.deviceId)) {
       this.createCampaignData.devices = this.createCampaignData.devices.filter(e => e.deviceId !== device.deviceId);
-    }
-    else if (this.createCampaignData.devices.length && this.createCampaignData.devices.some(e => e.deviceId !== device.deviceId)) {
+    } else {
       this.createCampaignData.devices.push(device);
-      this.selectedDevicesCount = this.createCampaignData.devices.length;
-
-      console.log("count", this.selectedDevicesCount);
-      console.log('device selected', this.createCampaignData.devices, '>>>>>>>>>>>>', device);
-    } else if (!this.createCampaignData.devices.length) {
-      this.createCampaignData.devices.push(device);
-      console.log('device selected1', this.createCampaignData.devices, '>>>>>>>>>>>>', device);
-
     }
+  
+    this.selectedDevicesCount = this.createCampaignData.devices.length;
+    console.log("count", this.selectedDevicesCount);
+    console.log('device selected', this.createCampaignData.devices, '>>>>>>>>>>>>', device);
+  
     this.selectedDevicesForFilter = this.createCampaignData.devices;
-    //this.filteredSelectedDevices = this.createCampaignData.devices;
     this.checkPageValidation();
-
   }
+  
 
   onSelectDeviceView(device) {
     console.log("device", device)
