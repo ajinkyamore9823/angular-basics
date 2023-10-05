@@ -87,7 +87,7 @@ export class BinaryScreenComponent implements OnInit {
   contentOptions = {
     createBtn: 'Create',
     cancleBtn: 'Cancel',
-    tab: ['Binary File'],
+    tab: ['Create Bundled Package'],
     onCreateClicked: this.binaryMappingSubmit.bind(this),
     onCancleClicked: this.goBack.bind(this),
     // isDisabled : this.isDisabled

@@ -126,3 +126,33 @@
 .fa-download {
   font-size: 24px; /* Adjust the font-size to reduce the icon width */
 }
+
+.action-btn {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.disable-version-btn {
+  background-color: #546271;
+  color: #FFFF;
+  margin-right: 15px;
+}
+.disable-btn-container {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px;
+  background: #293746;
+  border-radius: 10px;
+
+  .cancle-btn {
+    color: #FFFFFF;
+    font-size: 22px;
+    cursor: pointer;
+  }
+}
+
+
+
+
