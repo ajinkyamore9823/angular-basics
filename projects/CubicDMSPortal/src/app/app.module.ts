@@ -35,6 +35,7 @@ import * as atlas from 'azure-maps-control';
 /* *****************************************************************************/
 
 import { KeycloakAngularModule, KeycloakService } from 'keycloak-angular';
+import { NgxSpinnerModule } from "ngx-spinner";
 
 function initializeKeycloak(keycloak: KeycloakService) {
   return () =>
@@ -83,6 +84,7 @@ export function apiConfigFactory(): Configuration {
     ReactiveFormsModule,
     MatTableModule,
     KeycloakAngularModule,
+    NgxSpinnerModule,
     ApiModule.forRoot(apiConfigFactory),    // TODO: proper api initialisation
     // TranslateModule.forRoot({
     //   loader: {
