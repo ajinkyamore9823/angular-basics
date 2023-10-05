@@ -18,6 +18,7 @@ export interface CreatePackageDTO {
     target?: CreatePackageDTO.TargetEnum;
     targetType: string;
     title: string;
+    deviceTypeId: number;
 }
 export namespace CreatePackageDTO {
     export type ContentTypeEnum = 'SOFTWARE' | 'CONFIG';

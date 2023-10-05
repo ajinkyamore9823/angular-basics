@@ -1,4 +1,4 @@
-import { Component, OnInit, Renderer2,Inject,InjectionToken  } from '@angular/core';
+import { Component, OnInit, Renderer2,Inject,InjectionToken, ViewChild  } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService, BinaryFileDetailsResourceService } from 'api-lib';
@@ -25,6 +25,7 @@ export class PackagesScreenComponent implements OnInit {
     public deviceControllerService: DeviceControllerService, public fileUploadRequestService: FileUploadRequestResourceService,
     private binaryFileDetailsResourceService: BinaryFileDetailsResourceService
   ) { }
+  @ViewChild('dgnPagination') elPagination: any
   displayedColumns: string[] = ['File Name', 'File Size', 'File Type','Created By', ' '];
   moment: any = moment_;
   dataSource = [];
@@ -225,18 +226,21 @@ export class PackagesScreenComponent implements OnInit {
         )
       )
     }
-  
-  console.log('Updated content:', this.content);
-  this.PAGES = this.dataSource.length;
-  this.CURR_PAGE = 1; // Reset to first page when search query changes
-  this.dataSource = PaginationComponent.processPages(this.content, this.CURR_PAGE, this.PER_PAGE);
-}
+    this.resetPagination();
+  }
 
   
   afterSelectingPageSize(event){
     this.selectedPageSize = event.value;
-    this.dataSource = PaginationComponent.processPages(this.content,this.PAGES,this.selectedPageSize)
+    this.resetPagination();
   }
  
-  
+  resetPagination() {
+    this.dataSource = PaginationComponent.processPages(this.content,this.PAGES,this.selectedPageSize)
+    this.CURR_PAGE = 1;
+    this.PAGES = this.dataSource.length;
+    if(this.elPagination) {
+      this.elPagination.resetPage();
+    }
+  }
 }

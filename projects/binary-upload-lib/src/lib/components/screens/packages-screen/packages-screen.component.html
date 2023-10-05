@@ -1,5 +1,5 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-<base-layout pageTitle="Software Management" breadcrumb="Software Management > Binary Files">
+<base-layout pageTitle="Package Repository Management" breadcrumb="Package Repository Management > Binary Files">
   <div class="container-fluid py-4 px-5" style="width: 93vw;padding-top: 0px !important;">
     <div style="position: relative;">
 
@@ -161,14 +161,14 @@
              
             
               <div class="page-size-container">
-                <!-- <span class="page-size-title">Row per page</span>
+                <span class="page-size-title">Row per page</span>
                 <app-dropdown #dgnRowPerPage id ="dgnRowPerPage" style="font-size: 16px; margin-right: 5px; min-width: auto !important;" [options]="pageSizeOptions" [key]="'value'"
-                (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
-              </app-dropdown> -->
+                  (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
+                </app-dropdown>
               </div>
             </div>
             <div class="px-3" *ngIf="PAGES > 1">
-              <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
+              <pagination #dgnPagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
               </pagination>
             </div>
           </div>

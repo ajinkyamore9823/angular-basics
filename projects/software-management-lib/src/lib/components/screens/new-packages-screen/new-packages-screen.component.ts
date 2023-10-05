@@ -58,13 +58,14 @@ export class NewPackagesScreenComponent implements OnInit {
     hardwareType: null,
     fileName: '',
     deviceTypeId: 55, // remove
-    expiryOn: null
+    expiryOn: null,
+    deviceTypeIdSelected: null
   };
 
   contentOptions = {
     createBtn: 'Upload',
     cancleBtn: 'Cancel',
-    tab: ['New Package'],
+    tab: ['Upload Bundled Package'],
     onCreateClicked: this.startUploadFlow.bind(this),
     onCancleClicked: this.goBack.bind(this),
     isDisabled : this.isDisabled
@@ -285,8 +286,8 @@ export class NewPackagesScreenComponent implements OnInit {
       return;
     }
     this.packageService
-      //.getPackageVersionBySearchParamUsingPOST(this.uploadInfo.contentType, this.uploadInfo.deviceType, this.uploadInfo.fileName.trim() +'.zip', this.uploadInfo.metaData['hardwareType'], this.uploadInfo.version, this.uploadInfo.title.trim())
-      .getPackageVersionBySearchParamUsingPOST(this.uploadInfo.contentType, this.uploadInfo.deviceType, this.uploadInfo.fileName.trim() +'.zip', this.uploadInfo.metaData.hardwareType, this.uploadInfo.version, this.uploadInfo.title.trim())
+      //.getPackageVersionBySearchParamUsingPOST(this.uploadInfo.contentType, this.uploadInfo.deviceType, this.uploadInfo.fileName.trim() +'.zip', this.uploadInfo.metaData['hardwareType'], this.uploadInfo.version, this.uploadInfo.title.trim())      
+      .getPackageVersionBySearchParamUsingPOST(this.uploadInfo.contentType, this.uploadInfo.deviceType, this.uploadInfo.fileName.trim() +'.zip', this.uploadInfo.hardwareType, this.uploadInfo.version, this.uploadInfo.title.trim())
       .subscribe((data: any) => {
         console.log('searchPackage data', data);
         this.uploadInfo.packageDataId = data.packageDataId;
@@ -321,9 +322,10 @@ export class NewPackagesScreenComponent implements OnInit {
         metadata: this.uploadInfo.metaData,
         target: 'DEVICE',
         targetType: this.uploadInfo.deviceType,
-        title: this.uploadInfo.title
+        title: this.uploadInfo.title,
+        deviceTypeId: this.uploadInfo.deviceTypeIdSelected
       };
-
+      
     this.packageDataResourceService.createPackageDataNewUsingPOST(createPackagePayload as any).subscribe((data: any) => {
       console.log('create package data', data);
       this.uploadInfo.packageDataId = data.packageDataId;
@@ -400,7 +402,7 @@ export class NewPackagesScreenComponent implements OnInit {
     this.uploadInfo.title = this.formData.title;
     this.uploadInfo.description = this.formData.description;
     this.uploadInfo.activationDate = this.formData.activationDate;
-
+    this.uploadInfo.deviceTypeIdSelected = this.formData.deviceTypeIdSelected;
   }
 
   updatePackage(data) {
