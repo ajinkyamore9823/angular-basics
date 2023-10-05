@@ -74,7 +74,7 @@
           <button id="login-submit" mat-raised-button class="submit-button" type="submit" color="primary"
             [disabled]="isLoading"><span id="signin-span">Sign
               in </span><span id="loader-signin">
-              <mat-spinner *ngIf="isLoading" diameter=20></mat-spinner>
+              <!-- <mat-spinner *ngIf="isLoading" diameter=20></mat-spinner> -->
             </span></button>
         </p>
 
@@ -87,7 +87,7 @@
           <button id="login-submit" mat-stroked-button class="sso-button" type="button" color="primary"
             [disabled]="isLoading" (click)="ssologin()"><span id="signin-span">Continue with Azure AD</span>
             <span id="loader-signin">
-              <mat-spinner *ngIf="isLoading" diameter=20></mat-spinner>
+              <!-- <mat-spinner *ngIf="isLoading" diameter=20></mat-spinner> -->
             </span>
           </button>
         </p>

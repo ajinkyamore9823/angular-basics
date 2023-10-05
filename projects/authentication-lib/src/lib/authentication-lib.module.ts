@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { AuthScreensModule } from './auth-screens/auth-screens.module';
 import { NgOtpInputModule } from 'ng-otp-input';
+import { NgxSpinnerModule } from "ngx-spinner";
 
 @NgModule({
   declarations: [],
@@ -8,6 +9,7 @@ import { NgOtpInputModule } from 'ng-otp-input';
   imports: [
     AuthScreensModule,
     NgOtpInputModule,
+    NgxSpinnerModule
   ],
   exports: []
 })
