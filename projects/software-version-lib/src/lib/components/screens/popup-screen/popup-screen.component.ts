@@ -1,7 +1,7 @@
 import { Component, Inject, Input, OnInit } from '@angular/core';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { IntercomService } from 'common-lib';
-import { CampaignRequestResourceService } from 'api-lib';
+import { IntercomService, TOASTER_TYPES } from 'common-lib';
+import { CampaignRequestResourceService, SoftwareVersionResourceService } from 'api-lib';
 import { PopupComponent } from 'common-lib';
 import { Router } from '@angular/router';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
@@ -31,7 +31,13 @@ export class PopupScreenComponent implements OnInit {
   @Input() activeTab: any;
   selectedCustomer: any;
 
-  constructor(public errorHandlingService: ErrorHandlingService, private router: Router, private dialog: MatDialog, private campaignResourceService: CampaignRequestResourceService, private intercom: IntercomService, public commonPopup: MatDialogRef<PopupComponent>,
+  constructor(
+    public errorHandlingService: ErrorHandlingService, 
+    private router: Router, private dialog: MatDialog, 
+    private campaignResourceService: CampaignRequestResourceService, 
+    private softwareVersionResourceService: SoftwareVersionResourceService,
+    private intercom: IntercomService, 
+    public commonPopup: MatDialogRef<PopupComponent>,
     private dialogRef: MatDialogRef<PopupScreenComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any) { }
 
@@ -193,28 +199,41 @@ export class PopupScreenComponent implements OnInit {
 
   confirmCreateSWVersion() {
     if (this.validate()) {
-      const successPopup = this.dialog.open(PopupComponent, {
-        data: {
-          title: "Confirm Software version Creation",
-          description: 'Do you want to proceed with software version creation ?',
-          progressTitle: '',
-          showLoading: false,
-          showCompleted: false,
-          showConfirm: true
-        },
-        disableClose: true
-      });
-      successPopup.afterClosed().subscribe((d) => {
-        if (d?.data === "success") {
-          this.onCreateCampaignClicked()
+      let data = this.newSWVersionForm.value;
+      let requestJSON = {
+        name: data.versionName,
+        description: data.versionDescription
+      }
+      // this.intercom.showToaster('Please wait', `Package version creation in progress !`, TOASTER_TYPES.LOADING, 20);
+      this.softwareVersionResourceService.createSoftwareVersionUsingPOST(requestJSON).subscribe((resp: any) => {
+        if(resp.status === 208 && resp.title === 'ERROR_SOFTWARE_VERSION_NAME_ALREADY_EXISTS_AND_DISABLED') {
+          const successPopup = this.dialog.open(PopupComponent, {
+            data: {
+              title: "Enable Package Version",
+              description: 'Package version already exist. Do you want to enable it?',
+              progressTitle: '',
+              showLoading: false,
+              showCompleted: false,
+              showConfirm: true
+            },
+            disableClose: true
+          });
+          successPopup.afterClosed().subscribe((d) => {
+            if (d?.data === "success") {
+              this.softwareVersionResourceService.enableSoftwareVersionUsingPUT(requestJSON.name).subscribe((resp: any) => {
+                this.intercom.showToaster('Success', 'Package version enabled successfully !', TOASTER_TYPES.SUCCESS);
+                this.dialogRef.close('SUCCESS');
+              });
+            }
+          });
+        } else if(resp.status === 208 && resp.title === 'ERROR_SOFTWARE_VERSION_NAME_ALREADY_EXISTS_AND_ENABLED') {
+          this.dialogRef.close(null);
+          this.intercom.showToaster('Error', 'Package version already exist !', TOASTER_TYPES.SUCCESS);
         } else {
-          console.log("failure");
+          this.intercom.showToaster('Success', 'Package version created successfully !', TOASTER_TYPES.SUCCESS);
+          this.dialogRef.close('SUCCESS');
         }
       });
     }
   }
-
-
-
-
 }

@@ -13,7 +13,7 @@ import { CommonLibModule } from 'common-lib';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { PopupScreenComponent } from './components/screens/popup-screen/popup-screen.component';
 import { ButtonPopupComponent } from './components/button-popup/button-popup.component';
-
+import { MatButtonModule } from '@angular/material/button';
 
 
 @NgModule({
@@ -34,7 +34,8 @@ import { ButtonPopupComponent } from './components/button-popup/button-popup.com
     MatSidenavModule,
     MatDividerModule,
     MatListModule,
-    MatPaginatorModule
+    MatPaginatorModule,
+    MatButtonModule
   ],
   exports: [
     SoftwareVersionLibComponent

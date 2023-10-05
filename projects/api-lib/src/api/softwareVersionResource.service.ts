@@ -152,17 +152,17 @@ export class SoftwareVersionResourceService {
     /**
      * To update isActive of SoftwareVersion as true
      * This API endpoint will only used when user want to activate existing software version.  A pop up will come when user try to create existing software version which is disabled.
-     * @param id id
+     * @param name name
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public enableSoftwareVersionUsingPUT(id: number, observe?: 'body', reportProgress?: boolean): Observable<SoftwareVersionRespDTO>;
-    public enableSoftwareVersionUsingPUT(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<SoftwareVersionRespDTO>>;
-    public enableSoftwareVersionUsingPUT(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<SoftwareVersionRespDTO>>;
-    public enableSoftwareVersionUsingPUT(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public enableSoftwareVersionUsingPUT(name: string, observe?: 'body', reportProgress?: boolean): Observable<SoftwareVersionRespDTO>;
+    public enableSoftwareVersionUsingPUT(name: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<SoftwareVersionRespDTO>>;
+    public enableSoftwareVersionUsingPUT(name: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<SoftwareVersionRespDTO>>;
+    public enableSoftwareVersionUsingPUT(name: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
-        if (id === null || id === undefined) {
-            throw new Error('Required parameter id was null or undefined when calling enableSoftwareVersionUsingPUT.');
+        if (name === null || name === undefined) {
+            throw new Error('Required parameter name was null or undefined when calling enableSoftwareVersionUsingPUT.');
         }
 
         let headers = this.defaultHeaders;
@@ -181,7 +181,7 @@ export class SoftwareVersionResourceService {
             'application/json'
         ];
 
-        return this.httpClient.put<SoftwareVersionRespDTO>(`${this.basePath}/api/enable-software-version/${encodeURIComponent(String(id))}`,
+        return this.httpClient.put<SoftwareVersionRespDTO>(`${this.basePath}/api/enable-software-version/${encodeURIComponent(String(name))}`,
             null,
             {
                 withCredentials: this.configuration.withCredentials,
@@ -191,6 +191,49 @@ export class SoftwareVersionResourceService {
             }
         );
     }
+
+    // /**
+    //  * To update isActive of SoftwareVersion as true
+    //  * This API endpoint will only used when user want to activate existing software version.  A pop up will come when user try to create existing software version which is disabled.
+    //  * @param id id
+    //  * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+    //  * @param reportProgress flag to report request and response progress.
+    //  */
+    // public enableSoftwareVersionUsingPUT(id: number, observe?: 'body', reportProgress?: boolean): Observable<SoftwareVersionRespDTO>;
+    // public enableSoftwareVersionUsingPUT(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<SoftwareVersionRespDTO>>;
+    // public enableSoftwareVersionUsingPUT(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<SoftwareVersionRespDTO>>;
+    // public enableSoftwareVersionUsingPUT(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+    //     if (id === null || id === undefined) {
+    //         throw new Error('Required parameter id was null or undefined when calling enableSoftwareVersionUsingPUT.');
+    //     }
+
+    //     let headers = this.defaultHeaders;
+
+    //     // to determine the Accept header
+    //     let httpHeaderAccepts: string[] = [
+    //         '*/*'
+    //     ];
+    //     const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+    //     if (httpHeaderAcceptSelected != undefined) {
+    //         headers = headers.set('Accept', httpHeaderAcceptSelected);
+    //     }
+
+    //     // to determine the Content-Type header
+    //     const consumes: string[] = [
+    //         'application/json'
+    //     ];
+
+    //     return this.httpClient.put<SoftwareVersionRespDTO>(`${this.basePath}/api/enable-software-version/${encodeURIComponent(String(id))}`,
+    //         null,
+    //         {
+    //             withCredentials: this.configuration.withCredentials,
+    //             headers: headers,
+    //             observe: observe,
+    //             reportProgress: reportProgress
+    //         }
+    //     );
+    // }
 
     /**
      * To get all SoftwareVersion
