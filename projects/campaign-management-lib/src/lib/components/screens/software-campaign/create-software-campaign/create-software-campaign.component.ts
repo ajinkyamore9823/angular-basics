@@ -80,6 +80,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    console.log('Form initialized:', this.newCampaignForm);
     console.log("testing data", this.data.activationTime);
     this.onCreateClicked();
     console.log("selected device ids", this.selectedDeviceIds);
@@ -87,8 +88,8 @@ export class CreateSoftwareCampaignComponent implements OnInit {
     this.helpBoxOpen = false;
 
     this.newCampaignForm = new FormGroup({
-      campaignName: new FormControl(null, [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
-      campaignDescription: new FormControl(null, [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
+      campaignName: new FormControl('', [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
+      campaignDescription: new FormControl('', [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
       selectedOrchestrationType: new FormControl(false),
       batchOrchestrationType: new FormControl('automatic'),
       deviceCount: new FormControl({ value: null, disabled: true }),
@@ -198,7 +199,10 @@ export class CreateSoftwareCampaignComponent implements OnInit {
           connectionState: device.connectionState,
           deviceId: device.deviceId
         }));
-
+      
+        const typeOfSelectedDevice = this.selectedDeviceIds.map((device: any) => ({
+          typeOfDevice: device.deviceType,
+      }));
         if (this.selectedOrchestrationType) {
           const batchCountValue = this.newCampaignForm.get('deviceCount').value;
           const percentage = this.newCampaignForm.get('batchExecutionPercentage').value;
@@ -221,7 +225,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
             otaCampaignType: "devices",
             packageId: [this.data.packageVersionId],
             retryCount: this.numberOfRetries,
-            targetType: this.data.targetType,
+            targetType: typeOfSelectedDevice[0].typeOfDevice,
             targetTypeId: this.data.targetTypeId,
             title: this.newCampaignForm.get('campaignName').value,
             version: this.data.version
@@ -246,7 +250,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
             otaCampaignType: "devices",
             packageId: [this.data.packageVersionId],
             retryCount: this.numberOfRetries,
-            targetType: this.data.targetType,
+            targetType: typeOfSelectedDevice[0].typeOfDevice,
             targetTypeId: this.data.targetTypeId,
             title: this.newCampaignForm.get('campaignName').value,
             version: this.data.version

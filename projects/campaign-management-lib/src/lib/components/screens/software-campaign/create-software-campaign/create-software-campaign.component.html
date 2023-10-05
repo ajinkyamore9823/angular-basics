@@ -151,7 +151,7 @@
           <div class="w-100">
             <label for="email">Campaign Name:</label>
             <input placeholder="Enter Campaign Name" [formControl]="newCampaignForm.get('campaignName')" id="campaignName" name="campaignName" class="form-control" type="text" autocomplete="off" style="width: 840px; height: 47px; padding: 12px 4px 4px 12px; border-radius: 8px; border: 1px solid #6D6E7066; gap: 10px;">
-            &nbsp;<small style="font-size: 12px;" class="form-text text-danger" *ngIf="errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignName')).hasError">
+            &nbsp;<small style="font-size: 12px;" class="form-text text-danger" *ngIf="newCampaignForm.get('campaignName').hasError('required') && newCampaignForm.get('campaignName').touched">
               {{ errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignName')).getErrorMsg }}
             </small>
           </div>
@@ -164,7 +164,7 @@
          <div class="p-2"></div>
           <div class="w-100">
             <label for="email">Campaign Description:</label>
-            <input formControlName="campaignDescription" id="campaignDesc" name="campaignDesc" placeholder="Enter Campaign Description" class="form-control" type="text" autocomplete="off" style="width: 840px; height: 84px; padding: 12px 4px 4px 12px; border-radius: 8px; border: 1px solid #6D6E7066; gap: 10px;">
+            <textarea formControlName="campaignDescription" id="campaignDesc" name="campaignDesc" placeholder="Enter Campaign Description" class="form-control" type="text" autocomplete="off" style="width: 840px; height: 84px; padding: 12px 4px 4px 12px; border-radius: 8px; border: 1px solid #6D6E7066; gap: 10px;"></textarea>
       &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger" *ngIf="errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignDescription')).hasError">
         {{ errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignDescription')).getErrorMsg }}
       </small>
@@ -201,7 +201,11 @@
               <div class="p-2"></div>
               <div class="w-100">
                 <label for="numberOfRetries">Number Of Re-tries:</label><br>
-                <input type="number" id="numberOfRetries" name="numberOfRetries" min="1" max="10" class="form-control" placeholder="Enter Number of Retries" style="width: 400px; height: 47px; padding: 12px; border-radius: 8px; border: 1px solid #6D6E7066; gap: 10px;">
+                <input type="number" [formControl]="newCampaignForm.get('numberOfRetries')" id="numberOfRetries" name="numberOfRetries" min="1" max="10" class="form-control" placeholder="Enter Number of Retries" style="width: 400px; height: 47px; padding: 12px; border-radius: 8px; border: 1px solid #6D6E7066; gap: 10px;">
+                &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                *ngIf="errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('numberOfRetries')).hasError">
+                {{ errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('numberOfRetries')).getErrorMsg }}
+              </small>
               </div>
             </div>
           </div>

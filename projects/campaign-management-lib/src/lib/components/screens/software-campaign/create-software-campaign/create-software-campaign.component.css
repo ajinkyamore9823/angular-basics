@@ -1,3 +1,4 @@
+
 .custom-help-button {
     border: none;
     background-color: transparent;
@@ -59,7 +60,12 @@
     border: none;
     cursor: pointer;
   }
+  ::ng-deep .input-group-append{
+ 
+       color: #DADDE0;
   
+     }
+    
   ::ng-deep .form-control, input:disabled, .ng-touched .ng-dirty .ng-valid {
     background-color: transparent;
     color: #FFF;
@@ -71,5 +77,6 @@
     font-weight: 400;
     font-size: 16px;
     line-height: 19px;
-  
+
+
   }
