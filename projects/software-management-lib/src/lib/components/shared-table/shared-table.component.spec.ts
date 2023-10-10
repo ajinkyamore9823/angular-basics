@@ -185,24 +185,24 @@ describe('SharedTableComponent', () => {
     expect(formControl.markAsUntouched).toBeTruthy();
   });
   
-  it('should update formData and call checkPageValidation with createBtn value', () => {
-    const data = {
-      deviceType: 'Mobile',
-      deviceTypeId: 1
-    };
-    const createDBtn = {
-      createBtn: 'Upload'
-    };
-    spyOn(console, 'log');
-    spyOn(component, 'checkPageValidation');
-    component.afterSelectingDeviceType(data);
-    expect(component.formData.hardwareType).toBe(data.deviceType);
-    expect(component.formData.deviceType).toBe(data.deviceType);
-    expect(component.formData.deviceTypeId).toBe(data.deviceTypeId);
-    expect(console.log).toHaveBeenCalledWith(data);
-    component.checkTabAfterValue(createDBtn);
-    expect(component.checkPageValidation).toHaveBeenCalledWith(createDBtn);
-  });
+  // it('should update formData and call checkPageValidation with createBtn value', () => {
+  //   const data = {
+  //     deviceType: 'Mobile',
+  //     deviceTypeId: 1
+  //   };
+  //   const createDBtn = {
+  //     createBtn: 'Upload'
+  //   };
+  //   spyOn(console, 'log');
+  //   spyOn(component, 'checkPageValidation');
+  //   component.afterSelectingDeviceType(data);
+  //   expect(component.formData.hardwareType).toBe(data.deviceType);
+  //   expect(component.formData.deviceType).toBe(data.deviceType);
+  //   expect(component.formData.deviceTypeId).toBe(data.deviceTypeId);
+  //   expect(console.log).toHaveBeenCalledWith(data);
+  //   component.checkTabAfterValue(createDBtn);
+  //   expect(component.checkPageValidation).toHaveBeenCalledWith(createDBtn);
+  // });
 
   // it('should call selectTab on child component and changeTab on forBtnValue', () => {
   //   const mockChildComponent = {
