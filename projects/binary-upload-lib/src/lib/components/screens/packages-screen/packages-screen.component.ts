@@ -125,7 +125,7 @@ export class PackagesScreenComponent implements OnInit {
           // 'Effective Date': x.activationTime,
           // 'Upload Information': x.uploadInformation || x.version,
           // Id: x.packageVersionId,
-          // data: x
+          data: x
         };
       });
       // this.content.sort((a, b) => b.createdOn.localeCompare(a.createdOn));
@@ -198,18 +198,15 @@ export class PackagesScreenComponent implements OnInit {
     });
   }
 
-   downloadPackage(file) {    
-  //   this.fileUploadRequestService.downloadPackageUsingGET(file.data.packageVersionId).subscribe(resp => {
-  //     console.log('resp',resp);
-  //       const link = this.renderer.createElement('a');
-  //     link.setAttribute('target', '_blank');
-  //     link.setAttribute('href', resp['downloadUrl']);
-  //     window.open(resp['downloadUrl'], "_blank");
-  //     console.log('File download completed');
-  //   },
-  // error => {
-  //     this.intercom.showToaster('Data Not Found', 'Currently there is no data in package to download! Please try again later.', TOASTER_TYPES.ERROR);
-  //   });
+   downloadPackage(file) {   
+    this.binaryFileDetailsResourceService.downloadBinaryFileUsingGET(file.data.id).subscribe(resp => {
+      const link = this.renderer.createElement('a');
+      link.setAttribute('target', '_blank');
+      link.setAttribute('href', resp['downloadUrl']);
+      window.open(resp['downloadUrl'], "_blank");
+    }, error => {
+      this.intercom.showToaster('Data Not Found', 'Currently there is no data in package to download! Please try again later.', TOASTER_TYPES.ERROR);
+    });
   }
 
 

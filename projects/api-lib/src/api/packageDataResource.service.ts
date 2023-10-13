@@ -25,6 +25,7 @@ import { IPkgDataAll } from '../model/iPkgDataAll';
 import { IPkgDataSmy } from '../model/iPkgDataSmy';
 import { ITagMaster } from '../model/iTagMaster';
 import { PackageCreateDTO } from '../model/packageCreateDTO';
+import { PackageData } from '../model/packageData';
 import { PackageDataDTO } from '../model/packageDataDTO';
 import { PackageDetailDTO } from '../model/packageDetailDTO';
 import { PackageRespDTO } from '../model/packageRespDTO';
@@ -647,6 +648,44 @@ export class PackageDataResourceService {
         ];
 
         return this.httpClient.get<PackageDataDTO>(`${this.basePath}/api/package-data/${encodeURIComponent(String(id))}/contents`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Get All Package Data
+     * This API endpoint will fetch all package data created by logged in user
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getPackageDataByLoggedInUserUsingPOST(observe?: 'body', reportProgress?: boolean): Observable<Array<PackageData>>;
+    public getPackageDataByLoggedInUserUsingPOST(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<PackageData>>>;
+    public getPackageDataByLoggedInUserUsingPOST(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<PackageData>>>;
+    public getPackageDataByLoggedInUserUsingPOST(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+
+        return this.httpClient.post<Array<PackageData>>(`${this.basePath}/api/get-package-data`,
+            null,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,

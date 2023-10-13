@@ -16,6 +16,11 @@ import { TagMaster } from './tagMaster';
  * PackageData entity representing details of Package - Download Descriptor file details, security details, repository details, signing details, etc.
  */
 export interface PackageData { 
+    /**
+     * Action_By indicates Software Package approved/rejected by user.
+     */
+    actionTakenBy: string;
+    actionTakenOn?: Date;
     contentType?: PackageData.ContentTypeEnum;
     /**
      * Recording user identification who creates package entity object.
@@ -43,6 +48,10 @@ export interface PackageData {
      * JSONB
      */
     metadata: any;
+    /**
+     * Package Status indicates pending / approved / rejected 
+     */
+    packageApprovalStatus?: PackageData.PackageApprovalStatusEnum;
     /**
      * A relation for mapping PackageData to TagMaster
      */
@@ -75,6 +84,12 @@ export namespace PackageData {
     export const ContentTypeEnum = {
         SOFTWARE: 'SOFTWARE' as ContentTypeEnum,
         CONFIG: 'CONFIG' as ContentTypeEnum
+    };
+    export type PackageApprovalStatusEnum = 'APPROVED' | 'REJECTED' | 'PENDING';
+    export const PackageApprovalStatusEnum = {
+        APPROVED: 'APPROVED' as PackageApprovalStatusEnum,
+        REJECTED: 'REJECTED' as PackageApprovalStatusEnum,
+        PENDING: 'PENDING' as PackageApprovalStatusEnum
     };
     export type TargetEnum = 'VEHICLE' | 'DEVICE';
     export const TargetEnum = {
