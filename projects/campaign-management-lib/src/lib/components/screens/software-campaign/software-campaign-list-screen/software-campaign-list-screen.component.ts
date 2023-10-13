@@ -22,6 +22,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit {
   filteredCampaignDataSource :any;
   campaignDetails=[];
   packageDetails=[];
+  loadingData: boolean = true;
 
 campaignDevices = [
   {
@@ -102,6 +103,7 @@ this.campaignDataSource.data = [...this.campaignDataSource.data]
   }
 
 getAllCampaigns(){
+  this.loadingData = true; 
   let customerId;
   if(this.selectedCustomer.customerId){
 customerId = this.selectedCustomer.customerId;
@@ -129,7 +131,8 @@ customerId = this.selectedCustomer.customerId;
    this.campaignDataSource.data  = PaginationComponent.processPages(this.campaignDataSource.data, this.PAGES, this.PER_PAGE)
   this.campaignDataSource.data = [...this.campaignDataSource.data]
   this.PAGES = this.campaignDataSource.data.length;
-  })
+  this.loadingData = false; 
+})
 }
 
 getAllPackages(){

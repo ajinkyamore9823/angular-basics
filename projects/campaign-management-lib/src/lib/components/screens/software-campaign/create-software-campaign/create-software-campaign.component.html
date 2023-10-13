@@ -100,10 +100,11 @@
                     <label for="batchOrchestrationType">Batch Orchestration Type:</label>
                     <div class="mt-2"> <!-- Add margin-top to create space -->
                       <label>
-                        <input type="radio" (change)="onOrchestrationTypeChange($event)" formControlName="batchOrchestrationType" value="manual"> Manual
+                        <input type="radio" (change)="onOrchestrationTypeChange($event)" formControlName="batchOrchestrationType" value="manual"> &nbsp; Manual
                       </label>
+                      &nbsp;&nbsp;&nbsp;
                       <label>
-                        <input type="radio" (change)="onOrchestrationTypeChange($event)" formControlName="batchOrchestrationType" value="automatic"> Automatic
+                        <input type="radio" (change)="onOrchestrationTypeChange($event)" formControlName="batchOrchestrationType" value="automatic">&nbsp; Automatic
                       </label>
                     </div>
                   </div>
@@ -149,10 +150,21 @@
         <div class="form-group form-flat d-flex align-items-center">
          <div class="p-2"></div>
           <div class="w-100">
-            <label for="email">Campaign Name:</label>
-            <input placeholder="Enter Campaign Name" [formControl]="newCampaignForm.get('campaignName')" id="campaignName" name="campaignName" class="form-control" type="text" autocomplete="off" style="width: 840px; height: 47px; padding: 12px 4px 4px 12px; border-radius: 8px; border: 1px solid #6D6E7066; gap: 10px;">
-            &nbsp;<small style="font-size: 12px;" class="form-text text-danger" *ngIf="newCampaignForm.get('campaignName').hasError('required') && newCampaignForm.get('campaignName').touched">
-              {{ errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignName')).getErrorMsg }}
+            <label for="campaignName">Campaign Name:</label>
+            <div class="input-group">
+              <input
+                id="campaignName"
+                name="campaignName"
+                class="form-control"
+                type="text"
+                autocomplete="off"
+                style="width: 1240px; height: 47px; padding: 12px 4px 4px 12px; border-radius: 8px; border: 1px solid #6D6E7066; gap: 10px;"
+                [value]="newCampaignForm.get('campaignNamePrefix').value + ' - ' + newCampaignForm.get('campaignName').value"
+                (input)="onCampaignNameChange($event)"
+              />
+            </div>
+            <small style="font-size: 12px;" class="form-text text-danger" *ngIf="newCampaignForm.get('campaignName').hasError('required') && newCampaignForm.get('campaignName').touched">
+                {{ errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignName')).getErrorMsg }}
             </small>
           </div>
         </div>

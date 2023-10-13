@@ -71,6 +71,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   goClicked = false;
   checked: any;
   deviceTypes = [];
+  isLoading: boolean = true;
   packageDataSource = new MatTableDataSource<any>();
   filterCriteria = {
     deviceTypeId: '',
@@ -612,6 +613,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   }
 
   getAllPackages() {
+    this.isLoading = true;
     this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({ filter_criteria: '{"content_type":"SOFTWARE"}' } as any, 'APPROVED', 0, 1000).subscribe((x: any) => {
       x.content.sort((a, b) => b.updatedOn.localeCompare(a.updatedOn));
       this.packageDetails = x.content;
@@ -622,7 +624,8 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
       this.packageDataSource.data = PaginationComponent.processPages(this.packageDataSource.data, this.PAGES, this.PER_PAGE);
       this.PAGES = this.packageDataSource.data.length;
       console.log('package data', x, this.packageDataSource.data);
-    })
+      this.isLoading = false;
+    });
   }
 
   afterSelectingDevice(event) {

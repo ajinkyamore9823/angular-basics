@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, EventEmitter, Inject, Input, OnInit, Output, SimpleChanges } from '@angular/core';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { IntercomService } from 'common-lib';
+import { IntercomService, TOASTER_TYPES } from 'common-lib';
 import { CampaignRequestResourceService } from 'api-lib';
 import { PopupComponent } from 'common-lib';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -51,7 +51,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
   selectedCustomer: any;
   priorityOptions: string[] = ['Regular', 'Silent', 'Critical'];
   selectedPriority: string = "REGULAR"; // Initialize the selected priority
-
+  combinedCampaignName: string = '';
   selectedOrchestrationType: boolean;
   batchOrchestrationType: string;
   orchestrationSelectedType: any;
@@ -62,6 +62,8 @@ export class CreateSoftwareCampaignComponent implements OnInit {
   buttonClicked = false;
   helpBoxOpen = false; // Initialize to false
   userSelectsManual: boolean = false;
+  formFieldsTouched: boolean = false;
+  
   @Input() data: any;
   @Input() packageData: any;
   @Input() deviceCount: number;
@@ -81,15 +83,28 @@ export class CreateSoftwareCampaignComponent implements OnInit {
 
   ngOnInit(): void {
     console.log('Form initialized:', this.newCampaignForm);
-    console.log("testing data", this.data.activationTime);
+    console.log("testing data", this.data);
+    console.log("testing data", this.data.targetType);
     this.onCreateClicked();
     console.log("selected device ids", this.selectedDeviceIds);
     this.buttonClicked = false;
     this.helpBoxOpen = false;
-
+    
+  
     this.newCampaignForm = new FormGroup({
-      campaignName: new FormControl('', [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
-      campaignDescription: new FormControl('', [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
+     
+     
+      campaignNamePrefix: new FormControl(this.data?.title, [
+       
+      Validators.required,
+      ]),
+      campaignName: new FormControl('', [
+       
+        Validators.maxLength(250),
+        Validators.minLength(3)
+      ]),
+      
+     campaignDescription: new FormControl('', [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
       selectedOrchestrationType: new FormControl(false),
       batchOrchestrationType: new FormControl('automatic'),
       deviceCount: new FormControl({ value: null, disabled: true }),
@@ -99,10 +114,11 @@ export class CreateSoftwareCampaignComponent implements OnInit {
     });
 
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
-    if (this.data) {
+    if (this.data && this.formFieldsTouched) {
+      this.buttonClicked = true;
       this.onCreateCampaignClicked();
     }
-
+   
   }
 
 
@@ -112,6 +128,20 @@ export class CreateSoftwareCampaignComponent implements OnInit {
 
     this.helpBoxOpen = !this.helpBoxOpen; // Toggle the help box
   }
+
+  onCampaignNameChange(event: Event) {
+    const inputElement = event.target as HTMLInputElement;
+    const parts = inputElement.value.split(' - ');
+
+    // Ensure the prefix part cannot be removed
+    if (parts.length === 2 && parts[0] === this.newCampaignForm.get('campaignNamePrefix').value) {
+      this.newCampaignForm.get('campaignName').setValue(parts[1]);
+    } else {
+      // Reset the input to prevent changes to the prefix
+      inputElement.value = this.newCampaignForm.get('campaignNamePrefix').value + ' - ' + this.newCampaignForm.get('campaignName').value;
+    }
+  }
+
   ngOnChanges(changes: SimpleChanges): void {
     console.log('ngOnChanges called');
     console.log('changes.data:', changes.data);
@@ -202,7 +232,15 @@ export class CreateSoftwareCampaignComponent implements OnInit {
       
         const typeOfSelectedDevice = this.selectedDeviceIds.map((device: any) => ({
           typeOfDevice: device.deviceType,
+          typeOfDeviceId: device.deviceTypeId
+
       }));
+      const campaignNamePrefix = this.newCampaignForm.get('campaignNamePrefix').value;
+      const campaignName = this.newCampaignForm.get('campaignName').value;
+
+      // Concatenate campaign name prefix and campaign name with a separator
+      const prefixedCampaignName = `${campaignNamePrefix} - ${campaignName}`;
+
         if (this.selectedOrchestrationType) {
           const batchCountValue = this.newCampaignForm.get('deviceCount').value;
           const percentage = this.newCampaignForm.get('batchExecutionPercentage').value;
@@ -226,8 +264,8 @@ export class CreateSoftwareCampaignComponent implements OnInit {
             packageId: [this.data.packageVersionId],
             retryCount: this.numberOfRetries,
             targetType: typeOfSelectedDevice[0].typeOfDevice,
-            targetTypeId: this.data.targetTypeId,
-            title: this.newCampaignForm.get('campaignName').value,
+            targetTypeId: typeOfSelectedDevice[0].typeOfDeviceId,
+            title: prefixedCampaignName,
             version: this.data.version
 
           };
@@ -251,8 +289,8 @@ export class CreateSoftwareCampaignComponent implements OnInit {
             packageId: [this.data.packageVersionId],
             retryCount: this.numberOfRetries,
             targetType: typeOfSelectedDevice[0].typeOfDevice,
-            targetTypeId: this.data.targetTypeId,
-            title: this.newCampaignForm.get('campaignName').value,
+            targetTypeId: typeOfSelectedDevice[0].typeOfDeviceId,
+            title: prefixedCampaignName,
             version: this.data.version
 
           };
@@ -263,12 +301,21 @@ export class CreateSoftwareCampaignComponent implements OnInit {
     }
   }
 
-
+ 
 
   createCampaignUsingDevices(payload) {
+    const loadingPopup = this.dialog.open(PopupComponent, {
+      data: {
+          title: 'Creating Campaign',
+          description: 'Please wait...',
+          showLoading: true,
+      },
+      disableClose: true, // Prevent user from closing the dialog
+  });
 
     this.campaignResourceService.createCampaignRequestUsingPOST(payload).subscribe((x: any) => {
       console.log("campaign created using devices", x)
+      loadingPopup.close();
 
       const successDiaglo = this.dialog.open(PopupComponent, {
         data: {
@@ -289,6 +336,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
         }
       }, 600);
     }, (err: any) => {
+      loadingPopup.close();
       if (err) {
         console.log("err2", err)
         let title = "Failed To Create Campaign";
@@ -367,11 +415,13 @@ export class CreateSoftwareCampaignComponent implements OnInit {
     console.log(this.newCampaignForm.invalid, this.newCampaignForm.valid)
     // this.getVal('campaignName').length === 0 ||
     //     this.getVal('campaignDescription').length === 0
-    if (this.newCampaignForm.invalid) {
+     if (this.newCampaignForm.invalid) {
+      this.intercom.showToaster('Validation Error', 'Please fill in all the required fields.', TOASTER_TYPES.ERROR);
       return false;
     }
     return true;
-  }
+}
+
 
 
   getVal(key) {
