@@ -108,27 +108,8 @@ export class ConfigTableViewComponent implements OnInit {
     });
   }
 
-  // sort(property) {
-  //   this.isDesc = !this.isDesc; //change the direction    
-  //   let direction = this.isDesc ? 1 : -1;
-  //   this.dataSource1.sort(function (a, b) {
-  //     if (a[property] < b[property]) {
-  //       return -1 * direction;
-  //     }
-  //     else if (a[property] > b[property]) {
-  //       return 1 * direction;
-  //     }
-  //     else {
-  //       return 0;
-  //     }
-  //   });
-  //   this.dataSource1 = [...this.dataSource1];
-  //   this.dataSource = PaginationComponent.processPages(this.dataSource1, this.PAGES, this.PER_PAGE)
-  // }
-
   sort(property){
     this.isDesc = !this.isDesc; //change the direction      
-    // this.column = property;      
     let direction = this.isDesc ? 1 : -1;      
     if(property == 'DATE'){      
     this.dataSource1.sort((a,b) => {      
@@ -153,7 +134,6 @@ export class ConfigTableViewComponent implements OnInit {
     }      
     });      
     }      
-    // console.log("sort",this.dataSource)      
     this.dataSource1 = [...this.dataSource1]    
     this.dataSource = PaginationComponent.processPages(this.dataSource1, this.PAGES, this.PER_PAGE)  
     }

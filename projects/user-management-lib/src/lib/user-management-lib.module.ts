@@ -33,7 +33,6 @@ import { CustomerDetailsHierarchyScreenComponent } from './screens/customer-deta
 import { MatDividerModule } from '@angular/material/divider';
 import {NgbModule} from '@ng-bootstrap/ng-bootstrap';
 import { NewCustomerPackagesScreenComponent } from './screens/new-customer-packages-screen/new-customer-packages-screen.component';
-import { DataTableComponent } from './components/data-table/data-table.component';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import {MatSidenavModule} from '@angular/material/sidenav';
 
@@ -55,7 +54,6 @@ import {MatSidenavModule} from '@angular/material/sidenav';
     CustomerAccountComponent,
     CustomerDetailsHierarchyScreenComponent,
     NewCustomerPackagesScreenComponent, 
-    DataTableComponent   
   ],
   imports: [
     CommonModule,

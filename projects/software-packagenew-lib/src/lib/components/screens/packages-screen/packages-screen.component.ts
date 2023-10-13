@@ -352,215 +352,102 @@ export class PackagesScreenComponent implements OnInit {
 
   }
 
-
-
   getPackageData() {
-
-    console.log('Calling getPackageData()...');
-
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
-
     const packageApprovalStatus = 'pending';
-
-
-
     this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, packageApprovalStatus, 0, 1000).subscribe(
-
       (data: any) => {
-
         console.log('Raw API Response:', data); // Log the raw API response
-
         this.content = data.content.map(x => {
-
           return {
-
             Name: x.title,
-
             Description: x.description || x.targetType,
-
             'Device Type': x.targetType,
-
             'Effective Date': x.activationTime,
-
             'Upload Information': x.uploadInformation || x.version,
-
             Id: x.packageDataId,
-
             data: x
-
           };
-
         });
-
         this.content.sort((a, b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
-
         this.dataSource1 = this.content; // Stored for sorting
-
         this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
-
         this.PAGES = this.dataSource.length;
-
         this.totalPackage = this.content.length;
-
-
-        console.log('Updated dataSource:', this.dataSource);
-
       });
-
   }
-
-
-
-
 
   sort(property) {
-
     this.isDesc = !this.isDesc;
-
     let direction = this.isDesc ? 1 : -1;
-
     if (property === 'DATE') {
-
       this.content.sort((a, b) => {
-
         let aDate = new Date(a['Effective Date']).toISOString();
-
         let bDate = new Date(b['Effective Date']).toISOString();
-
         return direction * aDate.localeCompare(bDate);
-
       });
-
     } else {
-
       this.content.sort((a, b) => {
-
         return direction * (a[property].localeCompare(b[property]));
-
       });
-
     }
-
     this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
-
   }
 
-
-
-
-
-
-
   afterDateSelected(event: any) {
-
-    console.log(event);
-
-    console.log(this.selectedRow);
-
     let payload = {
-
       "activationTime": event,//event+"T18:12:05.415Z",
-
       "description": this.selectedRow.Description,
-
       "packageVersionId": this.selectedRow.Id
-
     }
 
     this.packageService.updatePackageVersionUsingPUT(payload).subscribe(data => {
-
-      console.log("Updated date for : " + payload.packageVersionId);
-
       this.intercom
-
         .showToaster(
-
           'Packge Version Updated',
-
           `The package activation date updated successfully`,
-
           TOASTER_TYPES.SUCCESS);
-
       this.show = 0;
-
       this.getPackageData();
-
     }, error => {
-
       this.intercom
-
         .showToaster(
-
           'Packge Version Update',
-
           `The package activation date update failed`,
-
           TOASTER_TYPES.ERROR);
-
     });
-
   }
-
-
 
   closeCalc(event: any) {
-
     this.show = 0;
-
   }
-
-
 
   getDevicesWithPkgVersionId(element) {
-
     this.packageName = element.Name;
-
     const selectedCustomer = this.intercom.getPersist('selectedCustomer');
-
     this.deviceControllerService.getDevicesWithPkgVersionIdUsingGET(selectedCustomer.customerId, element.data.packageVersionId).subscribe((data: any) => {
-
       this.deviceData = data.content;
-
     });
-
   }
-
-
 
   downloadPackage(file) {
-
     this.fileUploadRequestService.downloadPackageUsingGET(file.data.packageVersionId).subscribe(resp => {
-
       console.log('resp', resp);
-
       const link = this.renderer.createElement('a');
-
       link.setAttribute('target', '_blank');
-
       link.setAttribute('href', resp['downloadUrl']);
-
       window.open(resp['downloadUrl'], "_blank");
-
       console.log('File download completed');
-
     },
-
       error => {
-
         this.intercom.showToaster('Data Not Found', 'Currently there is no data in package to download! Please try again later.', TOASTER_TYPES.ERROR);
-
       });
-
   }
-
 
   afterSelectingPageSize(event) {
     this.selectedPageSize = event.value;
     this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.selectedPageSize)
   }
-
-
-
 
   applySearch() {
     if (this.searchQuery.trim() === '') {
@@ -579,10 +466,6 @@ export class PackagesScreenComponent implements OnInit {
     this.CURR_PAGE = 1; // Reset to first page when search query changes
     this.dataSource = PaginationComponent.processPages(this.content, this.CURR_PAGE, this.PER_PAGE);
   }
-
-
-
-
 
 }
 

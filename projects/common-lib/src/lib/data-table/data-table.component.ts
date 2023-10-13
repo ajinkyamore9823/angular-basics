@@ -2,12 +2,12 @@ import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angu
 import { ColumnMode, SelectionType } from '@swimlane/ngx-datatable';
 
 @Component({
-  selector: 'lib-data-table',
+  selector: 'data-table-lib',
   templateUrl: './data-table.component.html',
-  styleUrls: ['../data-device.scss']
+  styleUrls: ['./data-table.component.scss']
 
 })
-export class DataTableComponent implements OnInit {
+export class DataTableLibComponent implements OnInit {
 
   @Input() public rows = [];
   @Input() public selected = [];
@@ -46,23 +46,6 @@ export class DataTableComponent implements OnInit {
     "facilityId": "Facility Id",
     "customerId" : "Customer Id"
   }
-
-  // selectCols = [{
-  //   name: 'Agency Name',
-  //   value: 'agencyName',
-  //   selected: true
-  // },
-  // {
-  //   name: 'Geographical Area',
-  //   value: 'geographicalArea',
-  //   selected: true
-  // },
-  // {
-  //   name: 'Customer Id',
-  //   value: 'customerId',
-  //   selected: true
-  // }
-  // ];
 
   constructor() {
     this.cols = ['agencyId','agencyName', 'geographicalArea', 'customerId']

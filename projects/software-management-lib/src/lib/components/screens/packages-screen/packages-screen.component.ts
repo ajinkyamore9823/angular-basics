@@ -135,27 +135,8 @@ export class PackagesScreenComponent implements OnInit {
     });
   }
 
-  // sort(property) {
-  //   this.isDesc = !this.isDesc; //change the direction    
-  //   let direction = this.isDesc ? 1 : -1;
-  //   this.dataSource1.sort(function (a, b) {
-  //     if (a[property] < b[property]) {
-  //       return -1 * direction;
-  //     }
-  //     else if (a[property] > b[property]) {
-  //       return 1 * direction;
-  //     }
-  //     else {
-  //       return 0;
-  //     }
-  //   });
-  //   this.dataSource1 = [...this.dataSource1];
-  //   this.dataSource = PaginationComponent.processPages(this.dataSource1, this.PAGES, this.PER_PAGE)
-  // }
-
   sort(property) {
     this.isDesc = !this.isDesc; //change the direction      
-    // this.column = property;      
     let direction = this.isDesc ? 1 : -1;
     if (property == 'DATE') {
       this.dataSource1.sort((a, b) => {
@@ -180,11 +161,9 @@ export class PackagesScreenComponent implements OnInit {
         }
       });
     }
-    // console.log("sort",this.dataSource)      
     this.dataSource1 = [...this.dataSource1]
     this.dataSource = PaginationComponent.processPages(this.dataSource1, this.PAGES, this.PER_PAGE)
   }
-
 
   afterDateSelected(event: any) {
     console.log(event);
@@ -257,8 +236,6 @@ export class PackagesScreenComponent implements OnInit {
     }
   }
 
- 
-
   applySearch() {    
     if (this.searchQuery.trim() === '') {
       this.content = this.dataSource1; // Reset to original data when search query is empty
@@ -269,9 +246,7 @@ export class PackagesScreenComponent implements OnInit {
         item.Description.toLowerCase().includes(searchTerm) ||
         item['Target Device'].toLowerCase().includes(searchTerm)
       );
-    }
-    
-    console.log('Updated content:', this.content);
+    } 
     this.PAGES = this.dataSource.length;
     this.CURR_PAGE = 1; // Reset to first page when search query changes
     this.dataSource = PaginationComponent.processPages(this.content, this.CURR_PAGE, this.PER_PAGE);
@@ -281,6 +256,4 @@ export class PackagesScreenComponent implements OnInit {
     this.selectedPageSize = event.value;
     this.dataSource = PaginationComponent.processPages(this.content,this.PAGES,this.selectedPageSize)
   }
- 
-  
 }
