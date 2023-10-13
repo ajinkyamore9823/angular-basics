@@ -1,4 +1,5 @@
 @import "../../../../device-management-lib/src/lib/components/device-monitor2.scss";
+@import "../../../../campaign-management-lib/src/lib/components/screens/common2.scss";
   
   .devices-count {
     display: flex;
@@ -56,86 +57,6 @@
     z-index: 100000000;
     justify-content: space-between;
    
-  }
-  
-  ::ng-deep .cdk-overlay-connected-position-bounding-box {
-    z-index: 10000000000;
-  }
-  
-  ::ng-deep .mat-menu-item {
-    background: #202E38 !important;
-    color: #FFF !important;
-    border-bottom: 1px solid #636465;
-    padding: 0 2em !important;
-    font-size: 14px !important;
-  
-    &:hover {
-      background: rgba(183, 226, 255, 0.11);
-    }
-  
-    &:first-child {
-      border-radius: 8px 8px 0 0;
-    }
-  
-    &:last-child {
-      border-radius: 0 0 8px 8px;
-      border-bottom: none;
-    }
-  }
-  
-  ::ng-deep .filterSelect .menu-option-wrapper,
-  ::ng-deep .filterSelect2 .menu-option-wrapper {
-    width: auto !important;
-    position: absolute !important;
-    top: 3em !important;
-  }
-  
-  ::ng-deep .filterSelect2 .menu-option-wrapper, ::ng-deep .filterSelect .menu-option-wrapper {
-    right: 1px;
-  }
-  
-  ::ng-deep .filterSelect2 .mat-checkbox-layout, ::ng-deep .multiSelect .mat-checkbox-layout {
-    display: inline-flex !important;
-  }
-  
-  .mat-drawer-content {
-    overflow-x: hidden;
-  }
-  
-  #test1 {
-    height: auto;
-  }
-  
-  #test2 {
-    height: auto;
-  }
-  
-  #test3 {
-    height: 12vh;
-  }
-  
-  @media (min-width: 768px) {
-    #test1 {
-      height: auto;
-    }
-  
-    #test2 {
-      height: auto;
-    }
-  
-    #test3 {
-      height: auto;
-    }
-  }
-  
-  ::ng-deep #test1 .menu-container {
-    min-width: auto;
-  }
-  
-  ::ng-deep #test1 .menu-option-wrapper {
-    width: auto !important;
-    position: absolute !important;
-    right: 1px;
   }
   
   .pckg-label {

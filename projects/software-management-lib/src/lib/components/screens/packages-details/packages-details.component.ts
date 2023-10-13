@@ -52,8 +52,6 @@ export class PackagesDetailsComponent implements OnInit {
 
   getPackageData() {
     const selectedPackage = this.intercom.getPersist('selectedPackage');
-    console.log('selectedPackage', selectedPackage);
-    // Reuse the data from listing API
     this.dataSource.data = [{
       Name: selectedPackage.Name,
       Description: selectedPackage.Description,
@@ -82,5 +80,4 @@ export class PackagesDetailsComponent implements OnInit {
           }];
       });
   }
-
 }

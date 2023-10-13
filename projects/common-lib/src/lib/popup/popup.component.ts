@@ -16,10 +16,8 @@ export class PopupComponent implements OnInit, AfterViewInit {
   @Input() showLoading = false;
   @Input() showLExecuteCommand = false;
   @Input() showCompleted: false;
-
   @Input() type: TOASTER_TYPES;
   @Output() OnSelectionDone: EventEmitter < any > = new EventEmitter();
-
   progressPercent = 0;
   infiniteLoading = false;
   executeCommandFormGroup: FormGroup;
@@ -28,9 +26,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     command: '',
     id: null
   };
-
   showConfirm = false;
-
   hardwareComponents = ['HC1', 'HC2', 'HC3'];
   constructor(
     public dialogRef: MatDialogRef < PopupComponent > ,
@@ -48,14 +44,6 @@ export class PopupComponent implements OnInit, AfterViewInit {
       this.showLoading = true;
       this.infiniteLoading = false;
       this.progressPercent = data.progressPercent || -1;
-
-      // if (this.progressPercent >= 100) {
-      //   this.onCancleClicked();
-      // } else {
-      //   setTimeout(() => {
-      //     this.serverCall();
-      //   }, 100);
-      // }
     }
     if (this.type === TOASTER_TYPES.EXECUTE_COMMAND) {
       this.showLExecuteCommand = true;
@@ -73,7 +61,6 @@ export class PopupComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit() {
-
   }
 
   onCancleClicked() {
@@ -118,5 +105,4 @@ export class PopupComponent implements OnInit, AfterViewInit {
       progressBar.attr('value', this.progressPercent);
     }
   }
-
 }

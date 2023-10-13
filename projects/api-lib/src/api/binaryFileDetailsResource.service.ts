@@ -21,6 +21,7 @@ import { Observable }                                        from 'rxjs';
 import { BinaryFileDetails } from '../model/binaryFileDetails';
 import { BinaryFileDetailsRespDTO } from '../model/binaryFileDetailsRespDTO';
 import { BinaryFileUploadRespDTO } from '../model/binaryFileUploadRespDTO';
+import { DownloadUrlDTO } from '../model/downloadUrlDTO';
 import { UploadReqDTO } from '../model/uploadBinaryReqDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
@@ -141,6 +142,47 @@ export class BinaryFileDetailsResourceService {
 
         return this.httpClient.put<BinaryFileDetailsRespDTO>(`${this.basePath}/api/disable-binaryfiledetails/${encodeURIComponent(String(id))}`,
             null,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * downloadBinaryFile
+     * 
+     * @param binaryFileId binaryFileId
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public downloadBinaryFileUsingGET(binaryFileId: number, observe?: 'body', reportProgress?: boolean): Observable<DownloadUrlDTO>;
+    public downloadBinaryFileUsingGET(binaryFileId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<DownloadUrlDTO>>;
+    public downloadBinaryFileUsingGET(binaryFileId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<DownloadUrlDTO>>;
+    public downloadBinaryFileUsingGET(binaryFileId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (binaryFileId === null || binaryFileId === undefined) {
+            throw new Error('Required parameter binaryFileId was null or undefined when calling downloadBinaryFileUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<DownloadUrlDTO>(`${this.basePath}/api/download-binary/${encodeURIComponent(String(binaryFileId))}`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,

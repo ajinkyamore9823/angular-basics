@@ -1,7 +1,7 @@
 import { Component, OnInit, Renderer2 } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
-import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService } from 'api-lib';
+import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService, PackageDataResourceService } from 'api-lib';
 import { ErrorHandlingService, IntercomService, PaginationComponent } from 'common-lib';
 import * as moment_ from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
@@ -17,7 +17,7 @@ export class PackagesScreenComponent implements OnInit {
   constructor(
     private router: Router,
     public errorHandlingService: ErrorHandlingService,
-    private intercom: IntercomService,
+    private intercom: IntercomService, private packageDataResourceService: PackageDataResourceService,
     public packageService: PackageVersionResourceService, private renderer: Renderer2,
     public deviceControllerService: DeviceControllerService, public fileUploadRequestService: FileUploadRequestResourceService
   ) { }
@@ -109,19 +109,19 @@ export class PackagesScreenComponent implements OnInit {
 
   getPackageData() {
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
-    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, null , 0, 1000).subscribe((data: any) => {
-      this.content = data.content.map(x => {
+    this.packageDataResourceService.getPackageDataByLoggedInUserUsingPOST().subscribe((data: any) => {
+      this.content = data.map(x => {
         return {
           Name: x.title,
           'Target Device': x.targetType,   
           Status: x.packageApprovalStatus, 
           'Created By': x.createdBy, 
           'Approved By': x.actionTakenBy, 
-          Id: x.packageVersionId,
+          Id: x.id,
           data: x
         };
       });
-      this.content.sort((a, b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
+      // this.content.sort((a, b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
       this.dataSource1 = this.content; // Stored for sorting
       this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
       this.PAGES = this.dataSource.length;

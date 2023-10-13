@@ -10,7 +10,6 @@ import { TOASTER_TYPES } from 'common-lib';
   styleUrls: ['./binary-popup.component.scss']
 })
 export class BinaryPopupComponent implements OnInit {
-
   @Input() show: boolean;
   @Input() title: string;
   @Input() progressTitle: string;
@@ -19,7 +18,6 @@ export class BinaryPopupComponent implements OnInit {
   @Input() showLoading = false;
   @Input() showLExecuteCommand = false;
   @Input() showCompleted: false;
-
   @Input() type: TOASTER_TYPES;
   @Output() OnSelectionDone: EventEmitter < any > = new EventEmitter();
 
@@ -31,9 +29,7 @@ export class BinaryPopupComponent implements OnInit {
     command: '',
     id: null
   };
-
   showConfirm = false;
-
   hardwareComponents = ['HC1', 'HC2', 'HC3'];
   constructor(
     public dialogRef: MatDialogRef < BinaryPopupComponent > ,
@@ -52,14 +48,6 @@ export class BinaryPopupComponent implements OnInit {
       this.showLoading = true;
       this.infiniteLoading = false;
       this.progressPercent = data.progressPercent || -1;
-
-      // if (this.progressPercent >= 100) {
-      //   this.onCancleClicked();
-      // } else {
-      //   setTimeout(() => {
-      //     this.serverCall();
-      //   }, 100);
-      // }
     }
     if (this.type === TOASTER_TYPES.EXECUTE_COMMAND) {
       this.showLExecuteCommand = true;
@@ -122,7 +110,6 @@ export class BinaryPopupComponent implements OnInit {
       progressBar.attr('value', this.progressPercent);
     }
   }
-
 }
 
 

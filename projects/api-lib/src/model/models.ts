@@ -382,3 +382,4 @@ export * from './binaryFileDetailsRespDTO';
 export * from './binaryFileUploadRespDTO';
 export * from './binaryFileDetails';
 export * from './createNewPackageUsingBinaryDTO';
+export * from './downloadUrlDTO';
