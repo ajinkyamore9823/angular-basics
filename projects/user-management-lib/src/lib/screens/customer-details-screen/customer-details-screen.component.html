@@ -118,9 +118,9 @@
       </div>
     </div>
     <div class="row p-3" *ngIf="showView == 'list'">
-      <lib-data-table [rows]="filteredRefData" [selectCols]="selectableCols" (setSelected)="ss($event)"
+      <data-table-lib [rows]="filteredRefData" [selectCols]="selectableCols" (setSelected)="ss($event)"
         [cols]="cardKeys">
-      </lib-data-table>
+      </data-table-lib>
     </div>
     <div class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
       <div>
@@ -153,12 +153,12 @@
               </div>
             </div>
             <div class="row p-3" *ngIf="showPrevious"> <!-- add som condition for hdie show previous file data only when button clicked-->
-              <lib-data-table id="file-table" [rows]="filteredFileData" [selectCols]="selectColsForFile"
-                (setSelected)="downloadFile($event)" [cols]="cardKeys1"></lib-data-table>
+              <data-table-lib id="file-table" [rows]="filteredFileData" [selectCols]="selectColsForFile"
+                (setSelected)="downloadFile($event)" [cols]="cardKeys1"></data-table-lib>
             </div>
             <div class="row p-3" *ngIf="showHierarchy">
-              <lib-data-table id="file-table" [rows]="hData" [selectColsHierarchy]="selectColsForOperator"
-                 [cols]="colsData"></lib-data-table>
+              <data-table-lib id="file-table" [rows]="hData" [selectColsHierarchy]="selectColsForOperator"
+                 [cols]="colsData"></data-table-lib>
             </div>
 
           </div>

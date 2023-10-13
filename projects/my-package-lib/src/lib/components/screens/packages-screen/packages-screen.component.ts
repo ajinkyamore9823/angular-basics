@@ -129,24 +129,6 @@ export class PackagesScreenComponent implements OnInit {
     });
   }
 
-  // sort(property) {
-  //   this.isDesc = !this.isDesc; //change the direction    
-  //   let direction = this.isDesc ? 1 : -1;
-  //   this.dataSource1.sort(function (a, b) {
-  //     if (a[property] < b[property]) {
-  //       return -1 * direction;
-  //     }
-  //     else if (a[property] > b[property]) {
-  //       return 1 * direction;
-  //     }
-  //     else {
-  //       return 0;
-  //     }
-  //   });
-  //   this.dataSource1 = [...this.dataSource1];
-  //   this.dataSource = PaginationComponent.processPages(this.dataSource1, this.PAGES, this.PER_PAGE)
-  // }
-
   sort(property) {
     this.isDesc = !this.isDesc; //change the direction      
     // this.column = property;      
@@ -174,36 +156,8 @@ export class PackagesScreenComponent implements OnInit {
         }
       });
     }
-    // console.log("sort",this.dataSource)      
     this.dataSource1 = [...this.dataSource1]
     this.dataSource = PaginationComponent.processPages(this.dataSource1, this.PAGES, this.PER_PAGE)
-  }
-
-
-  afterDateSelected(event: any) {
-    console.log(event);
-    console.log(this.selectedRow);
-    let payload = {
-      "activationTime": event,//event+"T18:12:05.415Z",
-      "description": this.selectedRow.Description,
-      "packageVersionId": this.selectedRow.Id
-    }
-    this.packageService.updatePackageVersionUsingPUT(payload).subscribe(data => {
-      console.log("Updated date for : " + payload.packageVersionId);
-      this.intercom
-        .showToaster(
-          'Packge Version Updated',
-          `The package activation date updated successfully`,
-          TOASTER_TYPES.SUCCESS);
-      this.show = 0;
-      this.getPackageData();
-    }, error => {
-      this.intercom
-        .showToaster(
-          'Packge Version Update',
-          `The package activation date update failed`,
-          TOASTER_TYPES.ERROR);
-    });
   }
 
   closeCalc(event: any) {
@@ -218,16 +172,14 @@ export class PackagesScreenComponent implements OnInit {
     });
   }
 
-   downloadPackage(file) {    
+  downloadPackage(file) {    
     this.fileUploadRequestService.downloadPackageUsingGET(file.data.packageVersionId).subscribe(resp => {
-      console.log('resp',resp);
-        const link = this.renderer.createElement('a');
+      const link = this.renderer.createElement('a');
       link.setAttribute('target', '_blank');
       link.setAttribute('href', resp['downloadUrl']);
       window.open(resp['downloadUrl'], "_blank");
       console.log('File download completed');
-    },
-  error => {
+    }, error => {
       this.intercom.showToaster('Data Not Found', 'Currently there is no data in package to download! Please try again later.', TOASTER_TYPES.ERROR);
     });
   }
