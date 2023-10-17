@@ -135,9 +135,7 @@ export class NewPackagesScreenComponent implements OnInit {
         const fileList = inp.files;
         this.file = fileList[0];
         console.log("File selected -- ", this.file);
-        if(this.file.type !== 'application/x-rpm') {
-          this.intercom.showToaster('Invalid File Format', 'Please select .rpm extension file only', TOASTER_TYPES.ERROR);
-        } else if (this.file) {
+        if (this.file) {
           this.uploadInfo.fileName = this.file.name.replace('.bin', '');
           const dialogRef = this.dialog.open(PopupComponent, {
             data: {
@@ -458,9 +456,7 @@ export class NewPackagesScreenComponent implements OnInit {
     const fileList = event;
     this.file = fileList[0];
     console.log("File selected drop - ", this.file);
-    if(this.file.type !== 'application/x-rpm') {
-      this.intercom.showToaster('Invalid File Format', 'Please select .rpm extension file only', TOASTER_TYPES.ERROR);
-    } else if (this.file) {
+    if (this.file) {
       this.uploadInfo.fileName = this.file.name.replace('.bin', '');
       const dialogRef = this.dialog.open(PopupComponent, {
         data: {
