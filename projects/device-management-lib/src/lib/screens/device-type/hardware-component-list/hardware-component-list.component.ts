@@ -45,10 +45,6 @@ export class HardwareComponentListComponent implements OnInit {
   description: string = "";
   referenceDataFileType: string = "device-logical-component"
 
-
-
-
-
   constructor(
     private intercom: IntercomService,
     private dialog: MatDialog,
@@ -65,8 +61,6 @@ export class HardwareComponentListComponent implements OnInit {
 
   }
 
-
-
   ngOnInit(): void {
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
     if (!this.selectedDevice.deviceTypeId) {
@@ -78,38 +72,24 @@ export class HardwareComponentListComponent implements OnInit {
   }
 
   snakeToCamel = str => str.toLowerCase().replace(/([-_][a-z])/g, group =>
-    group
-      .toUpperCase()
-      .replace('-', '')
-      .replace('_', '')
+    group.toUpperCase().replace('-', '').replace('_', '')
   )
 
   snakeToColumn = str => str.toLowerCase().replace(/([-_][a-z])/g, group =>
-    group
-      .toUpperCase()
-      .replace('-', ' ')
-      .replace('_', ' ')
+    group.toUpperCase().replace('-', ' ').replace('_', ' ')
   )
 
   snakeToHypen = str => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
-    group
-      .toUpperCase()
-      .replace(' ', '-')
+    group.toUpperCase().replace(' ', '-')
   )
 
   snakeToVariable = str => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
-    group
-      .toUpperCase()
-      .replace('-', '')
-      .replace('_', '')
-      .replace(' ', '')
+    group.toUpperCase().replace('-', '').replace('_', '').replace(' ', '')
   )
 
   capitalizeFirstLetter(string) {
     return string.charAt(0).toUpperCase() + string.slice(1);
   }
-
-
 
   process(data) {
     this.csvData = []
@@ -153,7 +133,6 @@ export class HardwareComponentListComponent implements OnInit {
   }
 
   onFileDropped(event) {
-    console.log('on file drop', event);
     const fileList = event;
     if (fileList !== undefined && fileList[0].type !== "text/csv") {
       this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  hardware component list details.', TOASTER_TYPES.ERROR);
@@ -195,7 +174,6 @@ export class HardwareComponentListComponent implements OnInit {
       this.loading = true;
     }
   }
-
 
   onUploadClicked() {
     const inp = document.getElementById('file_input') as any;

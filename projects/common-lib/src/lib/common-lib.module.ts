@@ -90,7 +90,7 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { MultiSelectTableComponent } from './multi-select-table/multi-select-table.component';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { ConfigListingSidebarComponent } from './config-listing-sidebar/config-listing-sidebar.component';
-
+import { DataTableLibComponent } from './data-table/data-table.component';
 
 @NgModule({
   declarations: [
@@ -163,7 +163,8 @@ import { ConfigListingSidebarComponent } from './config-listing-sidebar/config-l
     SelectSearchComponent,
     DeviceCardComponent,
     MultiSelectTableComponent,
-    ConfigListingSidebarComponent
+    ConfigListingSidebarComponent,
+    DataTableLibComponent
   ],
   imports: [
     ModalModule.forRoot(),
@@ -251,14 +252,16 @@ import { ConfigListingSidebarComponent } from './config-listing-sidebar/config-l
     DndDirective,
     SelectSearchComponent,
     DeviceCardComponent,
+    ConfigListingSidebarComponent,
+    DataTableLibComponent,
     MultiSelectTableComponent
   ],
   entryComponents: [
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,
     GenericListSidebarComponent, NavSidebarComponent, HeaderComponent,
     CustomerSelectionDropdownComponent, NestedCollapsibleTableComponent,
-    DropdownComponent, PaginationComponent, TabsComponent,
-    BaseLayoutComponent, CreationContentAreaComponent, ButtonComponent,
+    DropdownComponent, PaginationComponent, TabsComponent, ConfigListingSidebarComponent,
+    BaseLayoutComponent, CreationContentAreaComponent, ButtonComponent, DataTableLibComponent,
     ListingSidebarComponent, SearchbarComponent, ListingContentAreaComponent,
     TabsContentAreaComponent, SimplePopupComponent, AlertComponent, DashboardComponent,
     AlertMessageComponent, TruncatePipe, CalenderComponent, SelectSearchComponent, DeviceCardComponent

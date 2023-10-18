@@ -44,10 +44,6 @@ export class EditableParameterComponent implements OnInit {
   description: string = "";
   referenceDataFileType: string = "device-config-property"
 
-
-
-
-
   constructor(
     private intercom: IntercomService,
     private dialog: MatDialog,
@@ -61,11 +57,9 @@ export class EditableParameterComponent implements OnInit {
     this.type = localStorage.getItem('upload title')
     this.activeCustomerId = parseInt(JSON.parse(localStorage.getItem('selectedCustomer'))['customerId'])
     this.contentOptions = { ...this.contentOptions, }
-
   }
 
   ngOnInit(): void {
-
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
     if (!this.selectedDevice.deviceTypeId) {
       this.router.navigate(['/screens/device-mgmt/device-type']);
@@ -76,44 +70,29 @@ export class EditableParameterComponent implements OnInit {
   }
 
   snakeToCamel = str => str.toLowerCase().replace(/([-_][a-z])/g, group =>
-    group
-      .toUpperCase()
-      .replace('-', '')
-      .replace('_', '')
+    group.toUpperCase().replace('-', '').replace('_', '')
   )
 
   snakeToColumn = str => str.toLowerCase().replace(/([-_][a-z])/g, group =>
-    group
-      .toUpperCase()
-      .replace('-', ' ')
-      .replace('_', ' ')
+    group.toUpperCase().replace('-', ' ').replace('_', ' ')
   )
 
   snakeToHypen = str => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
-    group
-      .toUpperCase()
-      .replace(' ', '-')
+    group.toUpperCase().replace(' ', '-')
   )
 
   snakeToVariable = str => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
-    group
-      .toUpperCase()
-      .replace('-', '')
-      .replace('_', '')
-      .replace(' ', '')
+    group.toUpperCase().replace('-', '').replace('_', '').replace(' ', '')
   )
 
   capitalizeFirstLetter(string) {
     return string.charAt(0).toUpperCase() + string.slice(1);
   }
 
-
-
   process(data) {
     this.csvData = []
     const z = [];
     data.forEach(d => {
-
       let x = {};
       let y = {};
       Object.keys(d).forEach(element => {
@@ -153,7 +132,6 @@ export class EditableParameterComponent implements OnInit {
   }
 
   onFileDropped(event) {
-    console.log('on file drop', event);
     const fileList = event;
     if (fileList !== undefined && fileList[0].type !== "text/csv") {
       this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device configuration parameter help details.', TOASTER_TYPES.ERROR);

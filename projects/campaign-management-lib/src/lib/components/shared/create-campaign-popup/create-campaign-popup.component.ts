@@ -49,84 +49,77 @@ this.createCampaignPayload.contentType = this.data.contentType;
   }
 
   onCreateCampaignClicked() {
-    console.log(">>>>>>>>>>>>>>>>>>>>",this.validate())    
-  if (this.validate()){
-    let deviceIds = this.data.devices.map((x:any)=>{
-      return x.deviceId
-    })
-   if(deviceIds.length && this.data.packageData.packageVersionId){
-  if(this.selectedCustomer.customerId){
-this.createCampaignPayload.customerId = this.selectedCustomer.customerId;
-  }
-  this.createCampaignPayload.description = this.newCampaignForm.get('campaignDescription').value;
-    this.createCampaignPayload.packageId = [this.data.packageData.packageVersionId];
-    this.createCampaignPayload.filterCriteria = `{\"device_id\":{\"$in\":[${deviceIds}]}}`;
-        this.createCampaignPayload.targetType = this.data.targetType;
-    this.createCampaignPayload.targetTypeId = this.data.targetTypeId;
-    this.createCampaignPayload.version = this.data.packageData.version;
-    this.createCampaignPayload.activationTime = this.data.packageData.activationTime;
-    if(this.data.deviceGroupId !== null){
-      delete this.createCampaignPayload['filterCriteria']; 
-      this.createCampaignUsingGroup(this.data.deviceGroupId,this.createCampaignPayload)
-    }else{
-this.createCampaignUsingDevices(this.createCampaignPayload);
-
+    if (this.validate()){
+      let deviceIds = this.data.devices.map((x:any)=>{
+        return x.deviceId
+      })
+    if(deviceIds.length && this.data.packageData.packageVersionId){
+    if(this.selectedCustomer.customerId){
+    this.createCampaignPayload.customerId = this.selectedCustomer.customerId;
     }
-    console.log('create campaign clicked', this.createCampaignPayload,this.data);
-    this.dialogRef.close(this.data);
-  }
- }
+    this.createCampaignPayload.description = this.newCampaignForm.get('campaignDescription').value;
+      this.createCampaignPayload.packageId = [this.data.packageData.packageVersionId];
+      this.createCampaignPayload.filterCriteria = `{\"device_id\":{\"$in\":[${deviceIds}]}}`;
+      this.createCampaignPayload.targetType = this.data.targetType;
+      this.createCampaignPayload.targetTypeId = this.data.targetTypeId;
+      this.createCampaignPayload.version = this.data.packageData.version;
+      this.createCampaignPayload.activationTime = this.data.packageData.activationTime;
+      if(this.data.deviceGroupId !== null){
+        delete this.createCampaignPayload['filterCriteria']; 
+        this.createCampaignUsingGroup(this.data.deviceGroupId,this.createCampaignPayload)
+      }else{
+        this.createCampaignUsingDevices(this.createCampaignPayload);
+      }
+      console.log('create campaign clicked', this.createCampaignPayload,this.data);
+      this.dialogRef.close(this.data);
+    }
+    }
   }
 
   createCampaignUsingDevices(payload){
-this.campaignResourceService.createCampaignRequestDevicesUsingPOST(payload).subscribe((x:any)=>{
-  console.log("campaign created using devices",x)
-
-   const successDiaglo = this.dialog.open(PopupComponent,{
-            data: {
-              title: 'New Campaign Created',
-              description: `New campaign has been created`,
-              type : "SUCCESS"
+    this.campaignResourceService.createCampaignRequestDevicesUsingPOST(payload).subscribe((x:any)=>{
+    const successDiaglo = this.dialog.open(PopupComponent,{
+              data: {
+                title: 'New Campaign Created',
+                description: `New campaign has been created`,
+                type : "SUCCESS"
+              }
             }
-          }
-      );
-      setTimeout(() => {
-        localStorage.removeItem('selectedPackageVersionId');
-        successDiaglo.close();
-        if(this.createCampaignPayload.contentType === "CONFIG"){
-            this.router.navigateByUrl("screens/campaign-management/list")
-        }else if(this.createCampaignPayload.contentType === "SOFTWARE"){
-                      this.router.navigateByUrl("screens/campaign-management/software-list")
+        );
+        setTimeout(() => {
+          localStorage.removeItem('selectedPackageVersionId');
+          successDiaglo.close();
+          if(this.createCampaignPayload.contentType === "CONFIG"){
+              this.router.navigateByUrl("screens/campaign-management/list")
+          }else if(this.createCampaignPayload.contentType === "SOFTWARE"){
+                        this.router.navigateByUrl("screens/campaign-management/software-list")
 
-        }
-      }, 600);
-},(err:any)=>{
-if(err){
-    console.log("err2",err)
-let title = "Failed To Create Campaign";
-let desc = "It was not possible to create campaign at moment please try again later.";
-if(err.status === 403){
-  title = "Access Denied"
-  desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
-}
-  // this.dialogRef.close();
-  const errDialog = this.dialog.open(PopupComponent,{
-            data: {
-              title: title,
-              description: desc,
-              type : "ERROR"
-
-            }
           }
-      );
-}
-})
+        }, 600);
+    },(err:any)=>{
+      if(err){
+      let title = "Failed To Create Campaign";
+      let desc = "It was not possible to create campaign at moment please try again later.";
+      if(err.status === 403){
+        title = "Access Denied"
+        desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
+      }
+      const errDialog = this.dialog.open(PopupComponent,{
+                data: {
+                  title: title,
+                  description: desc,
+                  type : "ERROR"
+
+                }
+              }
+            );
+      }
+    })
   }
 
   createCampaignUsingGroup(id,payload){
     this.campaignResourceService.createCampaignRequestGroupUsingPOST(id,payload).subscribe((x:any)=>{
-  console.log("campaign created using group",x)
-   const successDiaglo = this.dialog.open(PopupComponent,{
+    const successDiaglo = this.dialog.open(PopupComponent,{
             data: {
               title: 'New Campaign Created',
               description: `New campaign has been created`,
@@ -145,17 +138,15 @@ if(err.status === 403){
         }
       }, 600);
 
-},(err:any)=>{
-if(err){
-  console.log("err1",err)
-let title = "Failed To Create Campaign";
-let desc = "It was not possible to create campaign at moment please try again later.";
-if(err.status === 403){
-  title = "Access Denied"
-  desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
-}
-  // this.dialogRef.close();
-  const errDialog = this.dialog.open(PopupComponent,{
+    },(err:any)=>{
+    if(err){
+    let title = "Failed To Create Campaign";
+    let desc = "It was not possible to create campaign at moment please try again later.";
+    if(err.status === 403){
+      title = "Access Denied"
+      desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
+    }
+    const errDialog = this.dialog.open(PopupComponent,{
             data: {
               title:title,
               description: desc,
@@ -163,18 +154,13 @@ if(err.status === 403){
             }
           }
       );
-}
-})
+    }
+    })
   }
 
-
-    validate() {
-      console.log("in validate",this.getVal('campaignName'),this.getVal('campaignDescription'))
+  validate() {
     this.missedFields = [];
     this.newCampaignForm.markAllAsTouched();
-    console.log(this.newCampaignForm.invalid, this.newCampaignForm.valid)
-    // this.getVal('campaignName').length === 0 ||
-    //     this.getVal('campaignDescription').length === 0
     if (this.newCampaignForm.invalid) {
       return false;
     }
@@ -210,5 +196,4 @@ if(err.status === 403){
       });
     }
   }
-
 }
