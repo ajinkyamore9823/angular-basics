@@ -47,7 +47,7 @@
         <!-- Right Part of Top Section -->
         <div style="flex-basis: 400px;">
           <!-- Batch Orchestration Type -->
-          <div style="padding-bottom: 20px; padding-right: 55px;">
+          <div style="padding-bottom: 20px; padding-right: 0px;">
           
             <div style="padding: 20px 0;">
               <div class="form-group form-flat d-flex align-items-center">
@@ -81,7 +81,7 @@
                 </div>
                
               </div>
-              <div style="border-top: 1px solid #6D6E7066; width: 400px; margin-top: 1px;"></div>
+              <div style="border-top: 1px solid #6D6E7066; width: 425px; margin-top: 1px;"></div>
               <div class="help-box" [ngClass]="{ 'show': helpBoxOpen }">
                 <p *ngIf="helpBoxOpen">
                   If batch orchestration is enabled, the OTA performed on devices are in batch. Devices per batch are sorted based on connection status and ids in ascending order.
@@ -100,10 +100,11 @@
                     <label for="batchOrchestrationType">Batch Orchestration Type:</label>
                     <div class="mt-2"> <!-- Add margin-top to create space -->
                       <label>
-                        <input type="radio" (change)="onOrchestrationTypeChange($event)" formControlName="batchOrchestrationType" value="manual"> Manual
+                        <input type="radio" (change)="onOrchestrationTypeChange($event)" formControlName="batchOrchestrationType" value="manual"> &nbsp; Manual
                       </label>
+                      &nbsp;&nbsp;&nbsp;
                       <label>
-                        <input type="radio" (change)="onOrchestrationTypeChange($event)" formControlName="batchOrchestrationType" value="automatic"> Automatic
+                        <input type="radio" (change)="onOrchestrationTypeChange($event)" formControlName="batchOrchestrationType" value="automatic">&nbsp; Automatic
                       </label>
                     </div>
                   </div>
@@ -143,16 +144,27 @@
 
       
      <!-- Horizontal Line -->
-<div style="border-top: 1px solid #6D6E7066; width: 880px; height: 1px; margin: 24px 0; top: 199px;"></div>
+<div style="border-top: 1px solid #6D6E7066; height: 1px; width:925px; margin: 24px 0; top: 199px;"></div>
 
       <div style="padding: 20px 0;">
         <div class="form-group form-flat d-flex align-items-center">
          <div class="p-2"></div>
           <div class="w-100">
-            <label for="email">Campaign Name:</label>
-            <input placeholder="Enter Campaign Name" [formControl]="newCampaignForm.get('campaignName')" id="campaignName" name="campaignName" class="form-control" type="text" autocomplete="off" style="width: 840px; height: 47px; padding: 12px 4px 4px 12px; border-radius: 8px; border: 1px solid #6D6E7066; gap: 10px;">
-            &nbsp;<small style="font-size: 12px;" class="form-text text-danger" *ngIf="newCampaignForm.get('campaignName').hasError('required') && newCampaignForm.get('campaignName').touched">
-              {{ errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignName')).getErrorMsg }}
+            <label for="campaignName">Campaign Name:</label>
+            <div class="input-group">
+              <input
+                id="campaignName"
+                name="campaignName"
+                class="form-control"
+                type="text"
+                autocomplete="off"
+                style="height: 47px; border-radius: 8px; border: 1px solid #6D6E7066; gap: 10px;"
+                [value]="newCampaignForm.get('campaignNamePrefix').value + ' - ' + newCampaignForm.get('campaignName').value"
+                (input)="onCampaignNameChange($event)"
+              />
+            </div>
+            <small style="font-size: 12px;" class="form-text text-danger" *ngIf="newCampaignForm.get('campaignName').hasError('required') && newCampaignForm.get('campaignName').touched">
+                {{ errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignName')).getErrorMsg }}
             </small>
           </div>
         </div>
@@ -164,7 +176,7 @@
          <div class="p-2"></div>
           <div class="w-100">
             <label for="email">Campaign Description:</label>
-            <textarea formControlName="campaignDescription" id="campaignDesc" name="campaignDesc" placeholder="Enter Campaign Description" class="form-control" type="text" autocomplete="off" style="width: 840px; height: 84px; padding: 12px 4px 4px 12px; border-radius: 8px; border: 1px solid #6D6E7066; gap: 10px;"></textarea>
+            <textarea formControlName="campaignDescription" id="campaignDesc" name="campaignDesc" placeholder="Enter Campaign Description" class="form-control" type="text" autocomplete="off" style="width: 882px; height: 84px; padding: 12px 4px 4px 12px; border-radius: 8px; border: 1px solid #6D6E7066; gap: 10px;"></textarea>
       &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger" *ngIf="errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignDescription')).hasError">
         {{ errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignDescription')).getErrorMsg }}
       </small>
@@ -173,7 +185,7 @@
       </div>
 
      <!-- Horizontal Line -->
-<div style="border-top: 1px solid #6D6E7066; width: 880px; height: 1px; margin: 24px 0; top: 199px;"></div>
+<div style="border-top: 1px solid #6D6E7066; width:925px; height: 1px; margin: 24px 0; top: 199px;"></div>
 
       <!-- Bottom Section -->
       <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: flex-start;">
@@ -186,8 +198,11 @@
                <div class="p-2"></div>
               <div class="w-100">
                 <label for="email">Priority:</label>
-                <app-dropdown id="priority" [options]="priorityOptions" [(value)]="selectedPriority" style="width: 400px;">
+                <app-dropdown id="priority" [options]="priorityOptions" 
+                [(value)]="selectedPriority" (afterSelected)="afterSelectingPriorityType($event)" style="width: 425px;">
                 </app-dropdown>
+                
+                
               </div>
             </div>
           </div>
@@ -201,7 +216,9 @@
               <div class="p-2"></div>
               <div class="w-100">
                 <label for="numberOfRetries">Number Of Re-tries:</label><br>
-                <input type="number" [formControl]="newCampaignForm.get('numberOfRetries')" id="numberOfRetries" name="numberOfRetries" min="1" max="10" class="form-control" placeholder="Enter Number of Retries" style="width: 400px; height: 47px; padding: 12px; border-radius: 8px; border: 1px solid #6D6E7066; gap: 10px;">
+                <input type="number" formControlName ="numberOfRetries" id="numberOfRetries"
+                 name="numberOfRetries" class="form-control" placeholder="Enter Number of Retries" 
+                style="width: 425px; height: 47px; padding: 12px; border-radius: 8px; border: 1px solid #6D6E7066; gap: 10px;">
                 &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('numberOfRetries')).hasError">
                 {{ errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('numberOfRetries')).getErrorMsg }}

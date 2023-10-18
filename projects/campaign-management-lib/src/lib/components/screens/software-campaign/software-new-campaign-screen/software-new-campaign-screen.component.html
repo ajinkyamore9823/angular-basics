@@ -85,11 +85,15 @@
           <div style="position: relative">
             <div class="py-3">
               <div style="border-radius: 8px; margin: 1em; overflow: auto">
+                <h3 *ngIf="isLoading" class="p-1 px-5" style="align-content: center">
+                  Please wait, currently fetching software packages from the server.
+                </h3>
                 <lib-config-table (packageSelectedEvent)="packageSelectedEvent($event)"
                   [dataSource]="packageDataSource.data[CURR_PAGE - 1]" [forNewCampaign]="true" [forSoftware]="false"
                   [showSelection]="true">
                 </lib-config-table>
-                <h3 *ngIf="packageDataSource.data.length === 0" class="p-1 px-5" style="align-content: center">
+                
+                <h3 *ngIf=" !isLoading && packageDataSource.data.length === 0" class="p-1 px-5" style="align-content: center">
                   No records found
                 </h3>
                 <div class="row-sb p-3 vcenter" style="border-top: 1px solid #636465">
