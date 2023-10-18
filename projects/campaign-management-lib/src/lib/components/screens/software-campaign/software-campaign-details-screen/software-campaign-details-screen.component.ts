@@ -132,11 +132,13 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
             'TARGET DEVICE TYPE': x.targetType,
             'CAMPAIGN STATUS': x.status,
             'CREATED BY': x.createdBy,
+            
             'DATE': new Date(x.createdOn).toLocaleTimeString('en-US', {
               year: "numeric",
               month: "short",
               day: "numeric"
             }),
+            'PRIORITY': x.priority,
             'ORCHESTRATION TYPE': x.orchestrationType,
             'ACTION': '',
             children: [],
@@ -152,11 +154,13 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
             'TARGET DEVICE TYPE': x.targetType,
             'CAMPAIGN STATUS': x.status,
             'CREATED BY': x.createdBy,
+           
             'DATE': new Date(x.createdOn).toLocaleTimeString('en-US', {
               year: "numeric",
               month: "short",
               day: "numeric"
             }),
+            'PRIORITY': x.priority,
             'ORCHESTRATION TYPE': x.orchestrationType,
             'ACTION': '',
             children: [],
@@ -172,11 +176,13 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
             'TARGET DEVICE TYPE': x.targetType,
             'CAMPAIGN STATUS': x.status,
             'CREATED BY': x.createdBy,
+           
             'DATE': new Date(x.createdOn).toLocaleTimeString('en-US', {
               year: "numeric",
               month: "short",
               day: "numeric"
             }),
+            'PRIORITY': x.priority,
             'ORCHESTRATION TYPE': x.orchestrationType,
             'ACTION': '',
             children: [],
@@ -223,7 +229,7 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
     this.iD = "" + bigInt(parseInt(this.iD)).value;
     console.log("id check in devices", this.iD);
 
-    const confirmationMessage = `Are you sure you want to pause this campaign with ID: ${this.iD}?`;
+    const confirmationMessage = `Are you sure you want to pause this campaign`;
 
     this.openConfirmationDialog('Pause Campaign Confirm', confirmationMessage, () => {
 
@@ -242,7 +248,7 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
     this.iD = "" + bigInt(parseInt(this.iD)).value;
     console.log("id check in devices", this.iD);
 
-    const confirmationMessage = `Are you sure you want to resume this campaign with ID: ${this.iD}?`;
+    const confirmationMessage = `Are you sure you want to resume this campaign`;
 
     this.openConfirmationDialog('Resume Campaign Confirm', confirmationMessage, () => {
 
@@ -261,7 +267,7 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
     this.iD = "" + bigInt(parseInt(this.iD)).value;
     console.log("id check in devices", this.iD);
 
-    const confirmationMessage = `Are you sure you want to stop this campaign with ID: ${this.iD}?`;
+    const confirmationMessage = `Are you sure you want to stop this campaign`;
 
     this.openConfirmationDialog('Stop Campaign Confirm', confirmationMessage, () => {
 
