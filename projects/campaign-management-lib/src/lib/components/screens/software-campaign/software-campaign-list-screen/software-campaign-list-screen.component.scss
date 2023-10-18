@@ -5,33 +5,79 @@
 //     margin: 0px 15px;
 // }
 
-// .search-wrapper {
-//   display: flex;
-//   border: 1px solid #7B7B7B;
-//   border-radius: 5px;
-//   padding: 10px 12px;
-//   align-items: center;
-//   // width: 470px;
-//   width: 95%;
-//   height: 48px;
-//   margin-left: 20px;
+.search-wrapper {
+  display: flex;
+  border: 1px solid #7B7B7B;
+  border-radius: 5px;
+  padding: 10px 12px;
+  align-items: center;
+  // width: 470px;
+  width: 95%;
+  height: 48px;
+  margin-left: 50%;
 
-//   .search-icon {
-//     height: 16px;
-//     width: 16px;
-//     margin: 0px 4px 0px 0px;
-//   }
+  .search-icon {
+    height: 16px;
+    width: 16px;
+    margin: 0px 4px 0px 0px;
+  }
 
-//   .search-input {
-//     background: transparent;
-//     outline: none;
-//     border: none;
-//     color: var(--text);
-//     width: 100%;
-//   }
+  .search-input {
+    background: transparent;
+    outline: none;
+    border: none;
+    color: var(--text);
+    width: 100%;
+  }
 
-// }
+}
+.custom-icon.mat-icon {
+  width: 20px; /* Adjust the width as needed */
+  font-size: 1.5em;
+}
 
+.container {
+  display: flex;
+  align-items: center; /* Vertically align the contents */
+}
+.search-wrapper {
+  flex: 1; /* Allow search input to take up remaining space */
+}
+
+.small-icon {
+  width: 1px; /* Adjust the width as needed */
+  height: 16px; /* Adjust the height as needed */
+}
+
+.left-content {
+  flex: 1; /* Make it take up all available space */
+  display: flex;
+  align-items: center; /* Vertically align the contents */
+}
+.custom-icon.mat-icon {
+  width: 20px; /* Adjust the width as needed */
+  font-size: 1.5em;
+}
+
+.page-size-container {
+  margin-right: auto;
+  margin-top: 10px; /* Add some spacing between the two divs */
+}
+.page-size-container {
+  display: inline-flex;
+  align-items: center;
+  .page-size-title {
+    font-size: 14px;
+    font-family: 'Helvetica Neue';
+    color: #DADDE0;;
+    margin-right: 10px;
+  }
+}
+.page-size-title {
+  margin-right: 5px;
+  font-size: 14px;
+  font-family: 'Helvetica Neue';
+}
 // ::ng-deep #parentTable>mat-row>mat-cell:last-child,
 // #parentTable>mat-header-row>mat-header-cell:last-child,
 // #parentTable>mat-footer-row>mat-footer-cell:last-child {
@@ -73,5 +119,14 @@ lib-config-table > #parentTable > mat-footer-row > mat-footer-cell:last-child {
   left: 2px;
   border: 1px solid #ff0000;
 }
-
+.total-packages {
+  border-radius: 8px;
+  margin-right: 5px;
+  font-size: 16px;
+  font-family: 'Helvetica Neue';
+  font-weight: bolder;
+}
+.total-packages {
+  margin-right: 10px; /* Add some spacing between total-packages and search input */
+}
 

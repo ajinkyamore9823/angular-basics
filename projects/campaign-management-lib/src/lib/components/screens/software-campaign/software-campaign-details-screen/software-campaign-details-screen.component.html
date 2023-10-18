@@ -9,6 +9,7 @@
                                 style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;overflow: auto;">
                                 <lib-config-table (actionButtonClick)="onActionButtonClick($event)" 
                                 (batchRowClicked)="BatchRowClickedd($event)" 
+                                (stopButtonClicked)="stopButtonClicked($event)"
                                 (pauseButtonClicked)="pauseButtonClicked($event)"
                                 (resumeButtonClicked)="resumeButtonClicked($event)"
                                 [openedElement]='0' (rowClicked)="campaignDeviceRowClicked($event)"

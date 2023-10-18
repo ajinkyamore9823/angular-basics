@@ -36,6 +36,7 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   @Output() actionButtonClick: EventEmitter<any> = new EventEmitter<any>();
   @Output() pauseButtonClicked: EventEmitter<any> = new EventEmitter<any>();
   @Output() resumeButtonClicked: EventEmitter<any> = new EventEmitter<any>();
+  @Output() stopButtonClicked: EventEmitter<any> = new EventEmitter<any>();
   @Output() batchRowClicked = new EventEmitter<any>();
   @Output() packageSelectedEvent = new EventEmitter<any>();
   @Input() isButtonDisabled: boolean;
@@ -93,27 +94,34 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
 //   }
 
 onPauseClicked(element: any): void {
+  let status = '';
   if (element['CAMPAIGN STATUS'] === 'IN_PROGRESS') {
-    // Pause logic here
-    element['CAMPAIGN STATUS'] = 'PAUSED';
+    
+    status = 'PAUSED';
   } else if (element['CAMPAIGN STATUS'] === 'PAUSED') {
-    // Resume logic here
-    element['CAMPAIGN STATUS'] = 'IN_PROGRESS';
+    
+    status = 'IN_PROGRESS';
   }
-  // Emit your event or perform any other actions here if needed
+  
   this.pauseButtonClicked.emit(element);
+  console.log("status",element)
+}
+onStopClicked(element:any): void{
+  this.stopButtonClicked.emit(element);
 }
 
 onResumeClicked(element: any): void {
+  let status = '';
   if (element['CAMPAIGN STATUS'] === 'IN_PROGRESS') {
-    // Pause logic here
-    element['CAMPAIGN STATUS'] = 'PAUSED';
+   
+    status = 'PAUSED';
   } else if (element['CAMPAIGN STATUS'] === 'PAUSED') {
-    // Resume logic here
-    element['CAMPAIGN STATUS'] = 'IN_PROGRESS';
+    
+    status = 'IN_PROGRESS';
   }
-  // Emit your event or perform any other actions here if needed
+  
   this.resumeButtonClicked.emit(element);
+  console.log("status",element)
 }
   onEventClicked(event){
     event.stopPropagation(); 
@@ -177,7 +185,7 @@ onResumeClicked(element: any): void {
     } else {
       this.currentExpandedElement = null;
     }
-  
+    this.dataSource[0].children = [];
     // Iterate through the elements and update their expansion states
     this.dataSource[0].children2.forEach(data => {
       data.isExpanded = (this.currentExpandedElement !== null) && (data.NAME === this.currentExpandedElement.NAME);
