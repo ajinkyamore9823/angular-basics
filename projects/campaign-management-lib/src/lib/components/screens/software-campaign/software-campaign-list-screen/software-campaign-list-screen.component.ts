@@ -23,6 +23,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit {
   campaignDetails=[];
   packageDetails=[];
   loadingData: boolean = true;
+  totalPackage =0;
 
 campaignDevices = [
   {
@@ -62,6 +63,24 @@ breadcrumb = "Software Campaign Management > Campaign"
   CURR_PAGE = 1;
   packageSearchModel : string;
   campaignSearchModel : string;
+  selectedPageSize: number = 10;
+  pageSizeOptions =[
+    {
+      value :"5"
+    },
+    {
+      value : "10"
+    },
+    {
+      value :"15"
+    },
+    {
+      value :"20"
+    },
+    {
+      value :"25"
+    }
+  ];
 
   ngOnInit(): void {
             this.intercom.setSelectedModule("software-mgmt")
@@ -132,7 +151,13 @@ customerId = this.selectedCustomer.customerId;
   this.campaignDataSource.data = [...this.campaignDataSource.data]
   this.PAGES = this.campaignDataSource.data.length;
   this.loadingData = false; 
+  this.totalPackage = this.campaignDetails.length;
 })
+}
+
+afterSelectingPageSize(event){
+  this.selectedPageSize = event.value;
+  this.campaignDataSource.data = PaginationComponent.processPages(this.campaignDetails,this.PAGES,this.selectedPageSize)
 }
 
 getAllPackages(){

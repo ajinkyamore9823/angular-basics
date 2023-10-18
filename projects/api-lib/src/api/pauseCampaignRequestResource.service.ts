@@ -56,7 +56,54 @@ export class PauseCampaignRequestResourceService {
         return false;
     }
 
+ /**
+     * To stop execution of campaign
+     * This api is used to cancel/stop execution of campaign manually. This api creates a pause campaign request with status to CANCELLED.  After that, python job cancel the device updates which are still in UPDATE_AVAILABLE state and also cancel further pending batches updates. Also, this api update the status of campaign and it&#39;s corresponding batches status to CANCELLED.
+     * @param campaignId campaign_id
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+ public cancelCampaignUsingPOST(campaignId: number, observe?: 'body', reportProgress?: boolean): Observable<PauseCampaignRequestDTO>;
+ public cancelCampaignUsingPOST(campaignId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PauseCampaignRequestDTO>>;
+ public cancelCampaignUsingPOST(campaignId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PauseCampaignRequestDTO>>;
+ public cancelCampaignUsingPOST(campaignId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
+     if (campaignId === null || campaignId === undefined) {
+         throw new Error('Required parameter campaignId was null or undefined when calling cancelCampaignUsingPOST.');
+     }
+
+     let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+     if (campaignId !== undefined && campaignId !== null) {
+         queryParameters = queryParameters.set('campaign_id', <any>campaignId);
+     }
+
+     let headers = this.defaultHeaders;
+
+     // to determine the Accept header
+     let httpHeaderAccepts: string[] = [
+         '*/*'
+     ];
+     const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+     if (httpHeaderAcceptSelected != undefined) {
+         headers = headers.set('Accept', httpHeaderAcceptSelected);
+     }
+
+     // to determine the Content-Type header
+     const consumes: string[] = [
+         'application/json'
+     ];
+
+     return this.httpClient.post<PauseCampaignRequestDTO>(`${this.basePath}/api/pause-campaign/cancel`,
+         null,
+         {
+             params: queryParameters,
+             withCredentials: this.configuration.withCredentials,
+             headers: headers,
+             observe: observe,
+             reportProgress: reportProgress
+         }
+     );
+ }
     /**
      * To pause execution of campaign manually
      * This api is used to pause execution of campaign manually.  This api creates a pause campaign request with status to PAUSED. After that, python job  inform the device team to pause current updates on particular devices. Also, this api update the status of campaign to PAUSED and it&#39;s corresponding  active batch status to PAUSED
