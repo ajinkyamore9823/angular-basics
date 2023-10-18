@@ -29,7 +29,7 @@
         <ng-container *ngIf="column == 'ACTION'">
           <div (click)="onEventClicked($event)">
 
-            <img *ngIf="element['CAMPAIGN STATUS'] === 'IN_PROGRESS'" src="assets/img/Stop.svg"
+            <img *ngIf="element['PRIORITY'] === 'REGULAR' && element['CAMPAIGN STATUS'] !== 'CANCELLED'" src="assets/img/Stop.svg"
               (click)="onStopClicked(element)" id="stop">&nbsp;
 
             <img *ngIf="element['CAMPAIGN STATUS'] === 'IN_PROGRESS'" src="assets/img/Pause.svg"

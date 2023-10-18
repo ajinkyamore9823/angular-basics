@@ -50,7 +50,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
 
   selectedCustomer: any;
 
-  priorityOptions = ['REGULAR', 'SILENT', 'CRITICAL'];
+  priorityOptions = ['REGULAR', 'CRITICAL'];
 
   selectedPriority: string = this.priorityOptions[0];
   combinedCampaignName: string = '';
