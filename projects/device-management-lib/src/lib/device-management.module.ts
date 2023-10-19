@@ -70,7 +70,6 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { NodePopupComponent, AddNodeDialog } from './components/shared-json-editor/node-popup/node-popup.component';
 import { RemoveConfirmPopupComponent } from './components/shared-json-editor/remove-confirm-popup/remove-confirm-popup.component';
 import { AddPopupComponent } from './components/shared-json-editor/add-popup/add-popup.component';
-import { DataTableComponent } from './components/data-table/data-table.component';
 import { Configuration, OtaTypeResourceService, ProtocolResourceService } from 'api-lib';
 import { DeviceManagementLibService } from './device-management-lib.service';
 @NgModule({
@@ -112,7 +111,6 @@ import { DeviceManagementLibService } from './device-management-lib.service';
     NodePopupComponent,
     RemoveConfirmPopupComponent,
     AddPopupComponent,
-    DataTableComponent,
   ],
   imports: [
     NgxDatatableModule.forRoot({

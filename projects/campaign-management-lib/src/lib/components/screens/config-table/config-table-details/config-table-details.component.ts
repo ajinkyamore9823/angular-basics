@@ -34,9 +34,7 @@ export class ConfigTableDetailsComponent implements OnInit {
     private contentDataMappingResourceService: ContentDataMappingResourceService,
     private route: ActivatedRoute
   ) { }
-
   id: any;
-
   breadHeight = 0;
 
   ngOnInit(): void {
@@ -45,8 +43,6 @@ export class ConfigTableDetailsComponent implements OnInit {
       this.id = queryParams.id;
     });
     this.breadHeight = this.intercom.getPersist('breadHeight');
-    // this.id = this.route.snapshot.paramMap.get('id');
-    console.log('ID being passed to details screen is ', this.id);
     this.getContentData();
     this.getPackageData();
     this.intercom.setSelectedModule('campaign-mgmt');
@@ -58,7 +54,6 @@ export class ConfigTableDetailsComponent implements OnInit {
 
   getPackageData() {
     const selectedPackage = this.intercom.getPersist('selectedPackage');
-    console.log('selectedPackage in config table is ', selectedPackage);
     if (selectedPackage) {
       console.log('sw data', selectedPackage);
       this.dataSource.data = [{
@@ -89,5 +84,4 @@ export class ConfigTableDetailsComponent implements OnInit {
           }];
       });
   }
-
 }

@@ -9,7 +9,6 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { LocalStorageService } from 'common-lib';
 
 
-
 @Component({
   selector: 'lib-packages-screen',
   templateUrl: './packages-screen.component.html',
@@ -181,6 +180,7 @@ export class PackagesScreenComponent implements OnInit {
     this.selectedRow = null;
   }
 
+<<<<<<< HEAD
   // getPackageData() {
   //   const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
   //   this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, null , 0, 1000).subscribe((data: any) => {
@@ -206,10 +206,33 @@ export class PackagesScreenComponent implements OnInit {
   //   });
   // }
 
+=======
+  getPackageData() {
+    const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
+    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, null , 0, 1000).subscribe((data: any) => {
+      this.content = data.content.map(x => {
+        return {
+          'Name': x.title,
+          'Description': x.description || x.targetType,
+          'Target Device': x.targetType,
+          'Status': x.packageApprovalStatus,
+          'Effective Date': x.activationTime,
+          'Upload Information': x.uploadInformation || x.version,
+          Id: x.packageVersionId,
+          data: x
+        };
+      });
+      this.content.sort((a, b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
+      this.dataSource1 = this.content; // Stored for sorting
+      this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
+      this.PAGES = this.dataSource.length;
+      this.totalPackage = this.content.length;
+    });
+  }
+>>>>>>> 58f10d1893703ebf9e2f7c6f145107ce20d6b7a1
 
   sort(property) {
     this.isDesc = !this.isDesc; //change the direction      
-    // this.column = property;      
     let direction = this.isDesc ? 1 : -1;
     if (property == 'DATE') {
       this.dataSource1.sort((a, b) => {
@@ -234,7 +257,6 @@ export class PackagesScreenComponent implements OnInit {
         }
       });
     }
-    // console.log("sort",this.dataSource)      
     this.dataSource1 = [...this.dataSource1]
     this.dataSource = PaginationComponent.processPages(this.dataSource1, this.PAGES, this.PER_PAGE)
   }
@@ -250,19 +272,11 @@ export class PackagesScreenComponent implements OnInit {
     }
     this.packageService.updatePackageVersionUsingPUT(payload).subscribe(data => {
       console.log("Updated date for : " + payload.packageVersionId);
-      this.intercom
-        .showToaster(
-          'Packge Version Updated',
-          `The package activation date updated successfully`,
-          TOASTER_TYPES.SUCCESS);
+      this.intercom.showToaster('Packge Version Updated',`The package activation date updated successfully`,TOASTER_TYPES.SUCCESS);
       this.show = 0;
       // this.getPackageData();
     }, error => {
-      this.intercom
-        .showToaster(
-          'Packge Version Update',
-          `The package activation date update failed`,
-          TOASTER_TYPES.ERROR);
+      this.intercom.showToaster('Packge Version Update',`The package activation date update failed`,TOASTER_TYPES.ERROR);
     });
   }
 
@@ -278,16 +292,13 @@ export class PackagesScreenComponent implements OnInit {
     });
   }
 
-   downloadPackage(file) {    
+  downloadPackage(file) {
     this.fileUploadRequestService.downloadPackageUsingGET(file.data.packageVersionId).subscribe(resp => {
-      console.log('resp',resp);
-        const link = this.renderer.createElement('a');
+      const link = this.renderer.createElement('a');
       link.setAttribute('target', '_blank');
       link.setAttribute('href', resp['downloadUrl']);
       window.open(resp['downloadUrl'], "_blank");
-      console.log('File download completed');
-    },
-  error => {
+    },error => {
       this.intercom.showToaster('Data Not Found', 'Currently there is no data in package to download! Please try again later.', TOASTER_TYPES.ERROR);
     });
   }
@@ -311,8 +322,6 @@ export class PackagesScreenComponent implements OnInit {
     }
   }
 
- 
-
   applySearch() {    
     if (this.searchQuery.trim() === '') {
       this.content = this.dataSource1; // Reset to original data when search query is empty
@@ -324,8 +333,6 @@ export class PackagesScreenComponent implements OnInit {
         item['Target Device'].toLowerCase().includes(searchTerm)
       );
     }
-    
-    console.log('Updated content:', this.content);
     this.PAGES = this.dataSource.length;
     this.CURR_PAGE = 1; // Reset to first page when search query changes
     this.dataSource = PaginationComponent.processPages(this.content, this.CURR_PAGE, this.PER_PAGE);
@@ -337,6 +344,7 @@ export class PackagesScreenComponent implements OnInit {
   }
 
   afterSelectingColumns(event) {
+<<<<<<< HEAD
     if(event) {
       this.displayedColumns = [...event.split(',')];
     } else {
@@ -457,4 +465,15 @@ export class PackagesScreenComponent implements OnInit {
 
  
   
+=======
+  }
+
+  onRadioPackageclick(){
+    // this.router.navigateByUrl('/screens/software-management/packages');
+  }
+
+  onMypkgclicked(){
+    // this.router.navigateByUrl('/screens/my-package/packages');
+  }
+>>>>>>> 58f10d1893703ebf9e2f7c6f145107ce20d6b7a1
 }

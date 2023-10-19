@@ -36,6 +36,7 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   @Output() actionButtonClick: EventEmitter<any> = new EventEmitter<any>();
   @Output() pauseButtonClicked: EventEmitter<any> = new EventEmitter<any>();
   @Output() resumeButtonClicked: EventEmitter<any> = new EventEmitter<any>();
+  @Output() stopButtonClicked: EventEmitter<any> = new EventEmitter<any>();
   @Output() batchRowClicked = new EventEmitter<any>();
   @Output() packageSelectedEvent = new EventEmitter<any>();
   @Input() isButtonDisabled: boolean;
@@ -45,7 +46,7 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   showSecondChildTable: boolean = true;
   currentExpandedElement: any = null;
   isExpanded: boolean = false;
-
+  isPaused: boolean = true;
   public displayedColumns = ['Software components file name', 'Version No.', 'Collection Name', 'Device Type', '#'];
   public innerDisplayedColumns = ['Component File Name', 'Version No.', 'Activation Time'];
   public innerDisplayedColumns2 = ['Component File Name', 'Version No.', 'Activation Time'];
@@ -76,29 +77,52 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
 
   ngOnInit(): void {
  
-    console.log('dataSource:', this.dataSource);
+    console.log('dataSourceChecklines:', this.dataSource);
     this.process(this.dataSource);
     console.log("datasource&&&&&&&&&&", this.dataSource);
     if (typeof this.openedElement === 'number') {
-      this.expandedElement = 0; // this.openedElement; // parseInt(this.openedElement, 0);
+      this.expandedElement = -1; // this.openedElement; // parseInt(this.openedElement, 0);
       this.fontStyleBold = 'font-weight: bold';
     }
     console.log('Opened Element: ', typeof this.openedElement);
-    this.expandedElement = 0;
+    this.expandedElement = -1;
   }
 
-  onPlayClicked(element){
-console.log("play button clicked",element)
+//   onPlayClicked(element){
+// console.log("play button clicked",element)
 
+//   }
+
+onPauseClicked(element: any): void {
+  let status = '';
+  if (element['CAMPAIGN STATUS'] === 'IN_PROGRESS') {
+    
+    status = 'PAUSED';
+  } else if (element['CAMPAIGN STATUS'] === 'PAUSED') {
+    
+    status = 'IN_PROGRESS';
   }
-  onPauseClicked(element){
-    console.log("pause button clicked",element)
-    this.pauseButtonClicked.emit(element)
+  
+  this.pauseButtonClicked.emit(element);
+  console.log("status",element)
+}
+onStopClicked(element:any): void{
+  this.stopButtonClicked.emit(element);
+}
+
+onResumeClicked(element: any): void {
+  let status = '';
+  if (element['CAMPAIGN STATUS'] === 'IN_PROGRESS') {
+   
+    status = 'PAUSED';
+  } else if (element['CAMPAIGN STATUS'] === 'PAUSED') {
+    
+    status = 'IN_PROGRESS';
   }
-  onResumeClicked(element){
-    console.log("resume button clicked",element)
-    this.resumeButtonClicked.emit(element)
-  }
+  
+  this.resumeButtonClicked.emit(element);
+  console.log("status",element)
+}
   onEventClicked(event){
     event.stopPropagation(); 
   }
@@ -161,7 +185,7 @@ console.log("play button clicked",element)
     } else {
       this.currentExpandedElement = null;
     }
-  
+    this.dataSource[0].children = [];
     // Iterate through the elements and update their expansion states
     this.dataSource[0].children2.forEach(data => {
       data.isExpanded = (this.currentExpandedElement !== null) && (data.NAME === this.currentExpandedElement.NAME);

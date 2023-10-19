@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, Renderer2 } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService, PackageVersionFilterDTO, PackageDataResourceService } from 'api-lib';
@@ -8,7 +8,7 @@ import { TOASTER_TYPES } from 'common-lib';
 import { HttpErrorResponse } from '@angular/common/http';
 import { PopupScreenComponent } from '../popup-screen/popup-screen.component';
 import { MatDialog } from '@angular/material/dialog';
-import { UserResourceService,AccountResourceService } from 'api-lib';
+import { UserResourceService,AccountResourceService, SoftwareVersionResourceService } from 'api-lib';
 import {  COMPONENT_STATE, PopupComponent } from 'common-lib';
 import { ButtonPopupComponent } from '../../button-popup/button-popup.component';
 
@@ -39,6 +39,8 @@ export class PackagesScreenComponent implements OnInit {
 
     public fileUploadRequestService: FileUploadRequestResourceService,
 
+    private softwareVersionResourceService: SoftwareVersionResourceService,
+
     private cdRef: ChangeDetectorRef,
     private dialog: MatDialog,
     private accountResourceService: AccountResourceService
@@ -46,8 +48,8 @@ export class PackagesScreenComponent implements OnInit {
   ) { }
 
  
-
-  displayedColumns: string[] = ['Name', 'Description','Created By','Action'];
+  @ViewChild('dgnPagination') elPagination: any
+  displayedColumns: string[] = ['Package Versions', 'Description','Created By','Action'];
 
   moment: any = moment_;
 
@@ -104,6 +106,7 @@ export class PackagesScreenComponent implements OnInit {
 
   searchQuery: string = '';
   totalPackage =0;
+  displayDisableBtn: any;
 
  
  
@@ -144,270 +147,99 @@ export class PackagesScreenComponent implements OnInit {
       if (result === null) {
         dialogRef.close(); 
       }
+      if (result === 'SUCCESS') {
+        this.getPackageData();
+      }
     });
 
   }
-
 
   goBack() {
     this.router.navigateByUrl('/screens/campaign-management/software-list');
   }
  
-
   ngOnInit(): void {
-
-    
-
     this.intercom.setSelectedModule('binary-mgmt');
-
     this.getPackageData();
-
     this.breadHeight = this.intercom.getPersist('breadHeight');
-
   }
-
- 
-
- 
-
- 
-
-
- 
-
- 
 
   afterPageSelected(page) {
-
     console.log(page);
-
     this.CURR_PAGE = page;
-
   }
-
- 
 
   onAddToCampaignClicked() {
-
-    this.intercom
-
-      .showToaster(
-
-        ' ',
-
+    this.intercom.showToaster(' ',
         `Thank you for adding the package for campaign creation.
-
          This feature is not available right now,
-
          This will be available super soon! Thanks you !`,
-
         TOASTER_TYPES.ERROR);
-
   }
-
- 
 
   onExternalLinkClicked(element) {
-
     console.log(element);
-
     this.intercom.setPersist('selectedPackage', element);
-
     this.router.navigateByUrl(`/screens/software-packagenew/details/${element.Id}`);
-
   }
-
- 
 
   mouseEnter(row) {
-
     this.selectedRow = row;
-
   }
-
- 
 
   mouseLeave(row) {
-
     this.selectedRow = null;
-
   }
-
- 
 
   getPackageData() {
-
-    console.log('Calling getPackageData()...');
-
-    const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
-
-    const packageApprovalStatus = 'pending';
-
- 
-
-    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, packageApprovalStatus, 0, 1000).subscribe(
-
-      (data: any) => {
-
-        console.log('Raw API Response:', data); // Log the raw API response
-
-        this.content = data.content.map(x => {
-
+    this.softwareVersionResourceService.getAllSoftwareVersionUsingGET().subscribe((data: any) => {
+      this.content = data.map(x => {
         return {
-
-          Name: x.title,
-
-          Description: x.description || x.targetType,
-
-          'Created By': x.createdBy, 
-
-          Id: x.packageDataId,
-
+          'Package Versions': x.name,
+          'Description': x.description,
+          'Created By': x.createdBy,
+          'Action': 'ACTION',
           data: x
-
         };
-
       });
-
-      this.content.sort((a, b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
-
       this.dataSource1 = this.content; // Stored for sorting
-
       this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
-
       this.PAGES = this.dataSource.length;
-
       this.totalPackage = this.content.length;
-
-      console.log('Updated dataSource:', this.dataSource);
-
+      this.displayDisableBtn = '';
     });
-
   }
-
- 
-
- 
 
   sort(property) {
-
     this.isDesc = !this.isDesc;
-
     let direction = this.isDesc ? 1 : -1;
-
     if (property === 'DATE') {
-
       this.content.sort((a, b) => {
-
         let aDate = new Date(a['Effective Date']).toISOString();
-
         let bDate = new Date(b['Effective Date']).toISOString();
-
         return direction * aDate.localeCompare(bDate);
-
       });
-
     } else {
-
       this.content.sort((a, b) => {
-
         return direction * (a[property].localeCompare(b[property]));
-
       });
-
     }
-
     this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
-
   }
-
-  
-
- 
-
- 
-
-  afterDateSelected(event: any) {
-
-    console.log(event);
-
-    console.log(this.selectedRow);
-
-    let payload = {
-
-      "activationTime": event,//event+"T18:12:05.415Z",
-
-      "description": this.selectedRow.Description,
-
-      "packageVersionId": this.selectedRow.Id
-
-    }
-
-    this.packageService.updatePackageVersionUsingPUT(payload).subscribe(data => {
-
-      console.log("Updated date for : " + payload.packageVersionId);
-
-      this.intercom
-
-        .showToaster(
-
-          'Packge Version Updated',
-
-          `The package activation date updated successfully`,
-
-          TOASTER_TYPES.SUCCESS);
-
-      this.show = 0;
-
-      this.getPackageData();
-
-    }, error => {
-
-      this.intercom
-
-        .showToaster(
-
-          'Packge Version Update',
-
-          `The package activation date update failed`,
-
-          TOASTER_TYPES.ERROR);
-
-    });
-
-  }
-
- 
-
-  closeCalc(event: any) {
-
-    this.show = 0;
-
-  }
-
- 
 
   getDevicesWithPkgVersionId(element) {
-
     this.packageName = element.Name;
-
     const selectedCustomer = this.intercom.getPersist('selectedCustomer');
-
     this.deviceControllerService.getDevicesWithPkgVersionIdUsingGET(selectedCustomer.customerId, element.data.packageVersionId).subscribe((data: any) => {
-
       this.deviceData = data.content;
-
     });
-
   }
-
  
   onDisableclicked(){
     console.log("sucess");
 
   }
 
-  
   onRolesClicked() {
     const dialogRef = this.dialog.open(ButtonPopupComponent, {
       data: {
@@ -432,31 +264,62 @@ export class PackagesScreenComponent implements OnInit {
 
   afterSelectingPageSize(event){
     this.selectedPageSize = event.value;
-    this.dataSource = PaginationComponent.processPages(this.content,this.PAGES,this.selectedPageSize)
+    this.resetPagination();
   }
- 
-  
-  
+
+  resetPagination() {
+    this.dataSource = PaginationComponent.processPages(this.content,this.PAGES,this.selectedPageSize)
+    this.CURR_PAGE = 1;
+    this.PAGES = this.dataSource.length;
+    if(this.elPagination) {
+      this.elPagination.resetPage();
+    }
+  }
 
   applySearch() {
     if (this.searchQuery.trim() === '') {
       this.content = this.dataSource1; // Reset to original data when search query is empty
     } else {
       const searchTerm = this.searchQuery.toLowerCase();
-      this.content = this.dataSource1.filter(item =>
-        (item.Name && item.Name.toLowerCase().includes(searchTerm)) ||
-        (item.Description && item.Description.toLowerCase().includes(searchTerm)) ||
-        (item['Target Device'] && item['Target Device'].toLowerCase().includes(searchTerm))
-      );
+      this.content = this.dataSource1.filter(row =>
+        Object.values(row).some(value =>
+          String(value).toLowerCase().includes(searchTerm)
+        )
+      )
     }
-  
-  console.log('Updated content:', this.content);
-  this.PAGES = this.dataSource.length;
-  this.CURR_PAGE = 1; // Reset to first page when search query changes
-  this.dataSource = PaginationComponent.processPages(this.content, this.CURR_PAGE, this.PER_PAGE);
-}
+    this.resetPagination();
+  }
 
+  disableBtnDisplay(rowIndex) {
+    this.displayDisableBtn = rowIndex;
+  }
 
+  disableBtnHide() {
+    this.displayDisableBtn = '';
+  }
+
+  disableVersion(row) {
+    const successPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "Disable Version Confirm",
+        description: `Are you sure you want to disable this package version: ${row.data.name} ?`,
+        progressTitle: '',
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true
+      },
+      disableClose: true
+    });
+    successPopup.afterClosed().subscribe((d) => {
+      if (d?.data === "success") {
+        this.intercom.showToaster('Please wait', `Package version disable in progress !`, TOASTER_TYPES.LOADING, 20);
+        this.softwareVersionResourceService.disableSoftwareVersionUsingPUT(row.data.id).subscribe((resp: any) => {
+          this.intercom.showToaster('Success', 'Package version disabled successfully !', TOASTER_TYPES.SUCCESS);
+          this.getPackageData();
+        });
+      }
+    });
+  }
 }
 
  

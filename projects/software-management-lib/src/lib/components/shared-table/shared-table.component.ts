@@ -265,7 +265,8 @@ export class SharedTableComponent implements OnInit, OnChanges {
 
 
 
-    activationDate: null
+    activationDate: null,
+    deviceTypeIdSelected: ''
 
 
 
@@ -671,7 +672,7 @@ export class SharedTableComponent implements OnInit, OnChanges {
 
 
 
-    this.formData.deviceTypeId = data.deviceTypeId;
+    this.formData.deviceTypeIdSelected = data.deviceTypeId;
 
 
 

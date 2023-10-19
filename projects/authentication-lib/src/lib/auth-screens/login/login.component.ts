@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup , Validators, FormControl } from '@angular/forms';
 import { AuthenticationService } from '../../authentication/authentication.service';
 import { Router } from '@angular/router';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
   selector: 'app-login',
@@ -23,6 +24,7 @@ export class LoginComponent implements OnInit {
     public localStorageService: LocalStorageService,
     public errorHandlingService: ErrorHandlingService,
     private cryptoService: CryptoServiceService,
+    private spinnerService: NgxSpinnerService,
     private loggingService: LoggingService
   ) {
     this.theme = cryptoService.decryptData(localStorage.getItem('config')).theme;
@@ -30,17 +32,20 @@ export class LoginComponent implements OnInit {
   }
 
   ngOnInit() {
-        // Create user and redirect to dashboard for SSO login
+    // Create user and redirect to dashboard for SSO login
     if(this.authService.isSSOLoggedIn()) {
       if(this.authService.authTokens.accessToken) {
         this.isLoading = true;
+        this.spinnerService.show();
         this.authService.fetchUserAfterSSOLogin()
         .then(() => {
+          this.spinnerService.hide();
           this.message = null;
           this.msgType = null;
           this.isLoading = false;
           this.router.navigate(['screens']);
         }).catch(err => {
+          this.spinnerService.hide();
           this.isLoading = false;
           this.message = err;
           this.msgType = 'error';
@@ -88,14 +93,17 @@ export class LoginComponent implements OnInit {
       return;
     }
     this.isLoading = true;
+    this.spinnerService.show();
     this.authService.signIn(this.formControls.username.value.replace(/ /g, ''),
         this.formControls.password.value)
       .then(() => {
+        this.spinnerService.hide();
         this.message = null;
         this.msgType = null;
         this.isLoading = false;
         this.router.navigate(['screens']);
       }).catch(err => {
+        this.spinnerService.hide();
         //Error log added
         this.loggingService.logException(err);
         this.isLoading = false;
