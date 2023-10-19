@@ -68,8 +68,8 @@
         </app-scrollabel-tabs>
       </div>
       
-      <div *ngIf="activeTab === 'Campaign'"
-        style="width: calc(100% - 40px); overflow: auto; margin: 20px;">
+      <div *ngIf="activeTab === 'Campaign'" 
+        style="width: calc(100% - 40px); overflow: auto; margin: 20px; padding-bottom: 2.5rem!important;">
         <div class="container-fluid py-4 px-5">
           <!-- Content for the Campaign tab component -->
           <lib-create-software-campaign [data]="createCampaignData.packageData" 
@@ -155,10 +155,32 @@
                         ">
                         Device Type
                       </div>
-                      <app-dropdown #swcDeviceType style="display: block; width: 100%" [options]="deviceTypes"
+                      <app-select-search [dropdownName]="'devices'" #swcDeviceType style="display: block; width: 100%"
+                       [options]="deviceTypes"
                         [key]="'deviceType'" (afterSelected)="afterSelectingDeviceType($event)"
-                        [value]="selectedDeviceType">
-                      </app-dropdown>
+                        [value]="selectedDeviceType"
+                         [isCheckbox]="false"
+                         [valueKey]="'deviceTypeId'"
+                        [isSearch]="true"
+                        
+                        [isSelectAll]="false">
+                      </app-select-search>
+                      <!-- <app-select-search [disabled]="false" class="multiSelect" [dropdownName]="'Station'" style="display: block; width: 100%;"
+                      [key]="'stationName'" [isSelectAll]="false" [options]="stations"
+                      (afterSelected)="afterSelectingStation($event)" [value]="selectedStation"
+                      [valueKey]="'stationName'" [isSearch]="true" [isCheckbox]="true">
+                    </app-select-search> -->
+                      <!-- <app-select-search  [dropdownName]="'Select Properties'" id="packageDrowpdown"
+
+                      #swcDeviceType style="display: block; width: 100%" [options]="deviceTypes" [isSearch]="true"
+
+                       [isCheckbox]="false" [key]="'key'" [isSelectAll]="false" [valueKey]="'value'" [label]="'key'"
+
+                       [key]="'deviceType'" (afterSelected)="afterSelectingDeviceType($event)"
+
+                       [value]="selectedDeviceType">
+
+                     </app-select-search> -->
                     </div>
                     <div *ngIf="selectedDevice === 'Devices'">
                       <div style="
