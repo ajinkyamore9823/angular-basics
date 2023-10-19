@@ -180,7 +180,6 @@ export class PackagesScreenComponent implements OnInit {
     this.selectedRow = null;
   }
 
-<<<<<<< HEAD
   // getPackageData() {
   //   const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
   //   this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, null , 0, 1000).subscribe((data: any) => {
@@ -206,30 +205,6 @@ export class PackagesScreenComponent implements OnInit {
   //   });
   // }
 
-=======
-  getPackageData() {
-    const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
-    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, null , 0, 1000).subscribe((data: any) => {
-      this.content = data.content.map(x => {
-        return {
-          'Name': x.title,
-          'Description': x.description || x.targetType,
-          'Target Device': x.targetType,
-          'Status': x.packageApprovalStatus,
-          'Effective Date': x.activationTime,
-          'Upload Information': x.uploadInformation || x.version,
-          Id: x.packageVersionId,
-          data: x
-        };
-      });
-      this.content.sort((a, b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
-      this.dataSource1 = this.content; // Stored for sorting
-      this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
-      this.PAGES = this.dataSource.length;
-      this.totalPackage = this.content.length;
-    });
-  }
->>>>>>> 58f10d1893703ebf9e2f7c6f145107ce20d6b7a1
 
   sort(property) {
     this.isDesc = !this.isDesc; //change the direction      
@@ -344,7 +319,6 @@ export class PackagesScreenComponent implements OnInit {
   }
 
   afterSelectingColumns(event) {
-<<<<<<< HEAD
     if(event) {
       this.displayedColumns = [...event.split(',')];
     } else {
@@ -465,15 +439,4 @@ export class PackagesScreenComponent implements OnInit {
 
  
   
-=======
-  }
-
-  onRadioPackageclick(){
-    // this.router.navigateByUrl('/screens/software-management/packages');
-  }
-
-  onMypkgclicked(){
-    // this.router.navigateByUrl('/screens/my-package/packages');
-  }
->>>>>>> 58f10d1893703ebf9e2f7c6f145107ce20d6b7a1
 }
