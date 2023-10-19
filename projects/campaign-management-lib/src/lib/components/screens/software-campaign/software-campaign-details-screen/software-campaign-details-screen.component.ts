@@ -231,7 +231,7 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
 
     const confirmationMessage = `Are you sure you want to pause this campaign`;
 
-    this.openConfirmationDialog('Pause Campaign Confirm', confirmationMessage, () => {
+    this.openConfirmationDialog('Pause Campaign', confirmationMessage, () => {
 
       this.pauseCampaignRequestResourceService.pauseCampaignUsingPOST(this.iD)
         .subscribe((response: any) => {
@@ -250,7 +250,7 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
 
     const confirmationMessage = `Are you sure you want to resume this campaign`;
 
-    this.openConfirmationDialog('Resume Campaign Confirm', confirmationMessage, () => {
+    this.openConfirmationDialog('Resume Campaign', confirmationMessage, () => {
 
       this.pauseCampaignRequestResourceService.resumeCampaignUsingPOST(this.iD)
         .subscribe((response: any) => {
@@ -267,9 +267,9 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
     this.iD = "" + bigInt(parseInt(this.iD)).value;
     console.log("id check in devices", this.iD);
 
-    const confirmationMessage = `Are you sure you want to stop this campaign`;
+    const confirmationMessage = `Are you sure you want to cancel this campaign`;
 
-    this.openConfirmationDialog('Stop Campaign Confirm', confirmationMessage, () => {
+    this.openConfirmationDialog('Cancel Campaign', confirmationMessage, () => {
 
       this.pauseCampaignRequestResourceService.cancelCampaignUsingPOST(this.iD)
         .subscribe((response: any) => {

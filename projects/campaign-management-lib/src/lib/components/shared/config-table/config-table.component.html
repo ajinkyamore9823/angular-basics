@@ -30,7 +30,7 @@
           <div (click)="onEventClicked($event)">
 
             <img *ngIf="element['PRIORITY'] === 'REGULAR' && element['CAMPAIGN STATUS'] !== 'CANCELLED'" src="assets/img/Stop.svg"
-              (click)="onStopClicked(element)" id="stop" matTooltip="Stop" class="action-button stop-button">&nbsp;
+              (click)="onStopClicked(element)" id="stop" matTooltip="Cancel" class="action-button stop-button">&nbsp;
               
             <img *ngIf="element['CAMPAIGN STATUS'] === 'IN_PROGRESS'" src="assets/img/Pause.svg"
               (click)="onPauseClicked(element)" id="pause" matTooltip="Pause" class="action-button pause-button">&nbsp;
@@ -133,7 +133,7 @@
                     <div *ngIf="element['BATCH STATUS'] === 'cancelled'" [style.background-color]="'#DF1E16'"
                       class="circle-element"></div>
                   </div>
-                  <div class="plus-sign" matTooltip="Play" *ngIf="column == 'ACTION'">
+                  <div class="plus-sign" matTooltip="Start" *ngIf="column == 'ACTION'">
                     <button mat-icon-button (click)="handleButtonClick(element, $event)" id="playButton">
                       <ng-container
                         *ngIf="dataSource[0]['ORCHESTRATION TYPE'] === 'MANUAL' && element['BATCH STATUS'] === 'pending'">
