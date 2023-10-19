@@ -1,10 +1,12 @@
 import { Component, OnInit, Renderer2 } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
-import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService } from 'api-lib';
+import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService, PackageDataResourceService } from 'api-lib';
 import { ErrorHandlingService, IntercomService, PaginationComponent } from 'common-lib';
 import * as moment_ from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
+import { HttpErrorResponse } from '@angular/common/http';
+import { LocalStorageService } from 'common-lib';
 
 
 @Component({
@@ -20,9 +22,14 @@ export class PackagesScreenComponent implements OnInit {
     public errorHandlingService: ErrorHandlingService,
     private intercom: IntercomService,
     public packageService: PackageVersionResourceService, private renderer: Renderer2,
-    public deviceControllerService: DeviceControllerService, public fileUploadRequestService: FileUploadRequestResourceService
+    public deviceControllerService: DeviceControllerService, public fileUploadRequestService: FileUploadRequestResourceService,
+    public packageDataService: PackageDataResourceService,
+    private localStorageService: LocalStorageService
+
   ) { }
   displayedColumns: string[] = ['Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
+  defaultDisplayedColumn: string[] = ['Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
+
   moment: any = moment_;
   dataSource = [];
   dataSource1 = [];
@@ -60,24 +67,63 @@ export class PackagesScreenComponent implements OnInit {
     }
   ];
   isHierarchyDisabled = false;
-  deviceTypeOptions = [
-    { key: "Name", value: 1 },
-    { key: "Description", value: 2 },
-    { key: "Target Device", value: 1 },
-    { key: "Approve/Reject", value: 1 },
-    { key: "Created By", value: 1 },
-    { key: "Action Taken By", value: 1 },
-    { key: "Status", value: 1 },
-    { key: "Effective Date", value: 1 },
-    { key: "Uploaded Info ", value: 1 },
-    { key: "Download", value: 1 },
-    
+  packageOptions = [
+    { 
+      key: "Name", 
+      value: 'Name',
+      selected: true
+    },    
+    { 
+      key: "Description", 
+      value: 'Description',
+      selected: true
+    },
+    { 
+      key: "Target Device",
+      value: 'Target Device',
+      selected: true
+    },
+    { 
+      key: "Status", 
+      value: 'Status',
+      selected: true
+    },
+    { 
+      key: "Effective Date", 
+      value: 'Effective Date',
+      selected: true
+    },
+    { 
+      key: "Uploaded Info ", 
+      value: 'Upload Information',
+      selected: true
+    },
+    { 
+      key: "Download", 
+      value: ' ',
+      selected: true
+    },
+    { 
+      key: "Approve/Reject",
+      value: 'Approve/Reject'
+    },
+    { 
+      key: "Created By", 
+      value: 'Created By'
+    },
+    { 
+      key: "Action Taken By", 
+      value: 'Action Taken By'
+    }
   ];
+  selectedtableColumns = [];
+  selectedTableColumn: any = "7 : Values Selected";
   selectedFacility: 1;
   showMtCheckbox = true;
+  selectedPackage = this.displayedColumns;
+  loggedUser;
+
   
-
-
   onPackageClicked() {
     this.router.navigateByUrl('/screens/software-management/new');
   }
@@ -95,8 +141,12 @@ export class PackagesScreenComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
+      this.loggedUser = JSON.parse(this.localStorageService.getItem('userData'));
+    }
     this.intercom.setSelectedModule('software-mgmt');
-    this.getPackageData();
+    // this.getPackageData();
+    this.onRadioPackageclick();
     this.breadHeight = this.intercom.getPersist('breadHeight');
     
   }
@@ -130,28 +180,31 @@ export class PackagesScreenComponent implements OnInit {
     this.selectedRow = null;
   }
 
-  getPackageData() {
-    const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
-    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, null , 0, 1000).subscribe((data: any) => {
-      this.content = data.content.map(x => {
-        return {
-          'Name': x.title,
-          'Description': x.description || x.targetType,
-          'Target Device': x.targetType,
-          'Status': x.packageApprovalStatus,
-          'Effective Date': x.activationTime,
-          'Upload Information': x.uploadInformation || x.version,
-          Id: x.packageVersionId,
-          data: x
-        };
-      });
-      this.content.sort((a, b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
-      this.dataSource1 = this.content; // Stored for sorting
-      this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
-      this.PAGES = this.dataSource.length;
-      this.totalPackage = this.content.length;
-    });
-  }
+  // getPackageData() {
+  //   const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
+  //   this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, null , 0, 1000).subscribe((data: any) => {
+  //     this.content = data.content.map(x => {
+  //       return {
+  //         'Name': x.title,
+  //         'Description': x.description || x.targetType,
+  //         'Target Device': x.targetType,
+  //         'Status': x.packageApprovalStatus,
+  //         'Effective Date': x.activationTime,
+  //         'Upload Information': x.uploadInformation || x.version,
+  //         "Created By": x.createdBy,
+  //         "Action Taken By": x.actionTakenBy,
+  //         Id: x.packageVersionId,
+  //         data: x
+  //       };
+  //     });
+  //     this.content.sort((a, b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
+  //     this.dataSource1 = this.content; // Stored for sorting
+  //     this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
+  //     this.PAGES = this.dataSource.length;
+  //     this.totalPackage = this.content.length;
+  //   });
+  // }
+
 
   sort(property) {
     this.isDesc = !this.isDesc; //change the direction      
@@ -196,7 +249,7 @@ export class PackagesScreenComponent implements OnInit {
       console.log("Updated date for : " + payload.packageVersionId);
       this.intercom.showToaster('Packge Version Updated',`The package activation date updated successfully`,TOASTER_TYPES.SUCCESS);
       this.show = 0;
-      this.getPackageData();
+      // this.getPackageData();
     }, error => {
       this.intercom.showToaster('Packge Version Update',`The package activation date update failed`,TOASTER_TYPES.ERROR);
     });
@@ -266,13 +319,124 @@ export class PackagesScreenComponent implements OnInit {
   }
 
   afterSelectingColumns(event) {
+    if(event) {
+      this.displayedColumns = [...event.split(',')];
+    } else {
+      this.displayedColumns = [...this.defaultDisplayedColumn];
+    }
   }
 
   onRadioPackageclick(){
-    // this.router.navigateByUrl('/screens/software-management/packages');
+    const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
+    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, null , 0, 1000).subscribe((data: any) => {
+      this.content = data.content.map(x => {
+        return {
+          'Name': x.title,
+          'Description': x.description || x.targetType,
+          'Target Device': x.targetType,
+          'Status': x.packageApprovalStatus,
+          'Effective Date': x.activationTime,
+          'Upload Information': x.uploadInformation || x.version,
+          "Created By": x.createdBy,
+          "Action Taken By": x.actionTakenBy,
+          Id: x.packageVersionId,
+          data: x
+        };
+      });
+      this.content.sort((a, b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
+      this.dataSource1 = this.content; // Stored for sorting
+      this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
+      this.PAGES = this.dataSource.length;
+      this.totalPackage = this.content.length;
+    });
   }
 
   onMypkgclicked(){
-    // this.router.navigateByUrl('/screens/my-package/packages');
+      const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
+      this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, null, 0, 1000).subscribe((data: any) => {
+        this.content = data.content
+          .filter(x => x.createdBy === this.loggedUser.login) // Filter by "Created By"
+          .map(x => {
+            return {
+              'Name': x.title,
+              'Description': x.description || x.targetType,
+              'Target Device': x.targetType,
+              'Status': x.packageApprovalStatus,
+              'Effective Date': x.activationTime,
+              'Upload Information': x.uploadInformation || x.version,
+              "Created By": x.createdBy,
+              "Action Taken By": x.actionTakenBy,
+              Id: x.packageVersionId,
+              data: x
+            };
+          });
+    
+        this.content.sort((a, b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
+        this.dataSource1 = this.content; // Stored for sorting
+        this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
+        this.PAGES = this.dataSource.length;
+        this.totalPackage = this.content.length;
+      });
+    }
+  
+
+  onApproveClicked(packageVersion: any) {
+    console.log('Approving package version...');
+    const packageDataId = packageVersion.Id;
+    this.packageDataService.updatePackageDataStatusUsingPUT(packageDataId, 'approved')
+      .subscribe(
+        (response: any) => {
+          console.log('Package version approval response:', response);
+          console.log('Response Type:', typeof response);
+          this.dataSource[0] = this.dataSource[0].filter(x => x.Id != packageVersion.Id);
+        },
+        (error) => {
+          console.error('Error occurred while approving package version:', error);
+          console.log('Inside error callback');
+          if (error instanceof HttpErrorResponse) {
+            console.log('HttpErrorResponse:', error);
+            console.log('Status:', error.status);
+            console.log('Status Text:', error.statusText);
+            console.log('Response Body:', error.error);
+          }
+          // Handle the error or show an error message to the user if necessary.
+        },
+        () => {
+          console.log('Subscription completed.'); // This will be printed if the subscription is completed successfully.
+        }
+      );
+    console.log('After subscription');
   }
+
+  onRejectClicked(packageVersion: any) {
+    console.log('Rejecting package version...');
+    const packageDataId = packageVersion.Id
+    console.log('Before subscription');
+    this.packageDataService.updatePackageDataStatusUsingPUT(packageDataId, 'rejected')
+      .subscribe(
+        (response: any) => {
+          console.log('Package version rejection response:', response);
+          console.log('Response Type:', typeof response);
+          this.dataSource[0] = this.dataSource[0].filter(x => x.Id != packageVersion.Id);
+        },
+        (error) => {
+          console.error('Error occurred while rejecting package version:', error);
+          console.log('Inside error callback');
+          if (error instanceof HttpErrorResponse) {
+            console.log('HttpErrorResponse:', error);
+            console.log('Status:', error.status);
+            console.log('Status Text:', error.statusText);
+            console.log('Response Body:', error.error);
+          }
+          // Handle the error or show an error message to the user if necessary.
+        },
+        () => {
+          console.log('Subscription completed.'); // This will be printed if the subscription is completed successfully.
+        }
+      );
+    console.log('After subscription');
+  }
+
+ 
+  
 }
