@@ -3,6 +3,9 @@
     width: 100%;
     display: flex;
     flex-direction: row;
+    @media screen and (max-height: 680px) {
+        height: auto !important;
+    }
 }
 
 #left-container {
