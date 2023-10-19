@@ -8,16 +8,17 @@
         <div style="position: absolute; right: 0; z-index: 10000; top: 0.5em;">
           <div class="main-container">
             <div class="radio-group">
-                <mat-radio-button (click)="onRadioPackageclick()">All Packages</mat-radio-button>
+                <mat-radio-button (click)="onRadioPackageclick()" checked="true">All Packages</mat-radio-button>
                 <mat-radio-button (click) = "onMypkgclicked()"style="margin-left: 20px;">My Packages</mat-radio-button>
             </div>
           
             <div class="button-container" style=" display: flex;justify-content: flex-end; align-items: center; ">
               <div style="margin-right: 30px; min-width: 200px; max-height: 600px;">
-                <app-select-search [dropdownName]="'Select Properties'" id="packageDrowpdown" 
-                                  [options]="deviceTypeOptions" [key]="'key'" [isSelectAll]="false" [valueKey]="'value'" [label]="'key'"
-                                  (afterSelected)="afterSelectingColumns($event)" [value]="" [isSearch]="true" [isCheckbox]="true"
-                                  [maxSelection]="5">
+                <app-select-search [dropdownName]="'Select Properties'"
+                                  [options]="packageOptions" [key]="'key'" [isSelectAll]="false" [valueKey]="'value'" [label]="'Data View'"
+                                  (afterSelected)="afterSelectingColumns($event)" [value]="selectedtableColumns" [isSearch]="true" [isCheckbox]="true"
+                                  class="filterSelect2 col-md-6" [maxSelection]="7" [showSelectAll]="false"
+                              [searchPlaceholder]="'Select max 7 properties'">Data View>
                 </app-select-search>
               </div>
               <app-button style="margin-right: 10px;" (click)="onBinaryClicked()"> + Create Bundle Package</app-button>
@@ -53,125 +54,163 @@
 
               <mat-table [dataSource]="dataSource[CURR_PAGE - 1]">
 
-                <ng-container [matColumnDef]="displayedColumns[0]">
+                <ng-container [matColumnDef]="'Name'">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
                       font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ displayedColumns[0] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[0])"
+                    {{ 'Name' | uppercase}} &nbsp; <img (click)="sort('Name')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 1em !important;">
                     <div
                       style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0; cursor: pointer;"
-                      (click)="onExternalLinkClicked(element)" title="{{element[displayedColumns[0]]}}"> {{
-                      element[displayedColumns[0]] }}</div>
+                      (click)="onExternalLinkClicked(element)" title="{{element['Name']}}"> {{
+                      element['Name'] }}</div>
                   </mat-cell>
                 </ng-container>
 
-                <ng-container [matColumnDef]="displayedColumns[1]">
+                <ng-container [matColumnDef]="'Description'">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
                         font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ displayedColumns[1] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[1])"
+                    {{ 'Description' | uppercase}} &nbsp; <img (click)="sort('Description')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 2em !important;">
                     <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 0px 0 0;"
-                      title="{{element[displayedColumns[1]]}}"> {{ element[displayedColumns[1]] }}</div>
+                      title="{{element['Description']}}"> {{ element['Description'] }}</div>
                   </mat-cell>
                 </ng-container>
 
-                <ng-container [matColumnDef]="displayedColumns[2]">
+                <ng-container [matColumnDef]="'Target Device'">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
                         font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ displayedColumns[2] | uppercase}}&nbsp; <img (click)="sort(displayedColumns[2])"
+                    {{ 'Target Device' | uppercase}}&nbsp; <img (click)="sort('Target Device')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 2em !important;">
                     <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 0px 0 0;"
-                      title="{{element[displayedColumns[2]]}}"> {{ element[displayedColumns[2]] }}</div>
+                      title="{{element['Target Device']}}"> {{ element['Target Device'] }}</div>
                   </mat-cell>
                 </ng-container>
 
-                <ng-container [matColumnDef]="displayedColumns[3]">
+                <ng-container [matColumnDef]="'Status'">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
                         font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ displayedColumns[3] | uppercase}}&nbsp; <img (click)="sort(displayedColumns[3])"
+                    {{ 'Status' | uppercase}}&nbsp; <img (click)="sort('Status')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 2em !important;">
-                    <div *ngIf="element[displayedColumns[3]]" [style]="getCircleStyles(element[displayedColumns[3]])"></div>
+                    <div *ngIf="element['Status']" [style]="getCircleStyles(element['Status'])"></div>
                     <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0;"
-                      title="{{element[displayedColumns[3]]}}"> {{ element[displayedColumns[3]] }}</div>
+                      title="{{element['Status']}}"> {{ element['Status'] }}</div>
                   </mat-cell>
                 </ng-container>
 
-                <ng-container [matColumnDef]="displayedColumns[4]">
-  <mat-header-cell *matHeaderCellDef
-    style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-    {{ displayedColumns[4] | uppercase }}&nbsp;
-    <img (click)="sort(displayedColumns[4])" src="assets/img/sort.svg" />
-  </mat-header-cell>
-  <mat-cell *matCellDef="let element" style="padding-left: 1em !important; white-space: nowrap;">
-    <div style="display: flex; align-items: center;">
-      <span style="flex: 1; padding-right: 0px; font-family: 'Helvetica Neue';">
-        {{ element[displayedColumns[4]] | date : 'MMM d, y, h:mm:ss a' }}
-      </span>
-  
-      <img *ngIf="selectedRow == element"
-           style="cursor: pointer; padding: 0; height: 20.53px; width: 23.23px;"
-           (click)="showCalender(element)"
-           src="assets/img/calender.svg"
-           alt="Calendar"
-      >
-  
-      <calender [show]="this.show == element.Id"
-                (afterCancleClicked)="closeCalc($event)"
-                [isCompValid]="isCompValid"
-                description="Are you sure, do you want to change the package effective date?"
-                style="display: block; position: absolute; bottom: 0px; z-index: 5; top: 55px; font-family: 'Helvetica Neue';"
-                (afterDateSelected)="afterDateSelected($event)"
-      >
-      </calender>
-    </div>
-  </mat-cell>
-</ng-container>
+                <ng-container [matColumnDef]="'Effective Date'">
+                  <mat-header-cell *matHeaderCellDef
+                    style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                    {{ 'Effective Date' | uppercase }}&nbsp;
+                    <img (click)="sort('Effective Date')" src="assets/img/sort.svg" />
+                  </mat-header-cell>
+                  <mat-cell *matCellDef="let element" style="padding-left: 1em !important; white-space: nowrap;">
+                    <div style="display: flex; align-items: center;">
+                      <span style="flex: 1; padding-right: 0px; font-family: 'Helvetica Neue';">
+                        {{ element['Effective Date'] | date : 'MMM d, y, h:mm:ss a' }}
+                      </span>
+                
+                      <img *ngIf="selectedRow == element" style="cursor: pointer; padding: 0; height: 20.53px; width: 23.23px;"
+                        (click)="showCalender(element)" src="assets/img/calender.svg" alt="Calendar">
+                
+                      <calender [show]="this.show == element.Id" (afterCancleClicked)="closeCalc($event)" [isCompValid]="isCompValid"
+                        description="Are you sure, do you want to change the package effective date?"
+                        style="display: block; position: absolute; bottom: 0px; z-index: 5; top: 55px; font-family: 'Helvetica Neue';"
+                        (afterDateSelected)="afterDateSelected($event)">
+                      </calender>
+                    </div>
+                  </mat-cell>
+                </ng-container>
 
 
-                <ng-container [matColumnDef]="displayedColumns[5]">
+                <ng-container [matColumnDef]="'Upload Information'">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
                         font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ displayedColumns[5] | uppercase}}&nbsp; <img (click)="sort(displayedColumns[5])"
+                    {{ 'Upload Information' | uppercase}}&nbsp; <img (click)="sort('Upload Information')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 3em !important;">
                     <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 70px 0 0;"
-                      title="{{element[displayedColumns[5]]}}">
-                      {{ element[displayedColumns[5]] }}
+                      title="{{element['Upload Information']}}">
+                      {{ element['Upload Information'] }}
                     </div>
-                    <!-- <ng-template #showBtn>
-                  <div class="vcenter w-100" style="display:flex; padding: 10px 20px;flex-wrap: nowrap;">
-                    <button (click)="onAddToCampaignClicked()" style="border: none; padding: 5px 20px; color: #FFF; font-family: 'Helvetica Neue'; font-size: 12px;
-                        background: #455C6C; border-radius: 4px;">ADD TO CAMPAIGN</button>&nbsp;&nbsp;
-                      <img (click)="onExternalLinkClicked(element)" src="assets/img/extend.png" alt="External Link" />
-                  </div>
-                </ng-template> -->
                   </mat-cell>
                 </ng-container>
-                <ng-container [matColumnDef]="displayedColumns[6]">
+
+                <ng-container [matColumnDef]="' '">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
                         font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ displayedColumns[6] | uppercase}} &nbsp;
+                    {{ ' ' | uppercase}} &nbsp;
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 0.5em !important;opacity: 0.5;">
                     <mat-icon style="display:none;cursor: pointer;" (click)="getDevicesWithPkgVersionId(element);">open_in_new</mat-icon>
                     <mat-icon style="cursor: pointer;" (click)="downloadPackage(element);">download</mat-icon>
                 </mat-cell>   
                 </ng-container>
+
+                <ng-container [matColumnDef]="'Approve/Reject'">
+                  <mat-header-cell *matHeaderCellDef
+                    style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                    {{ 'Approve/Reject' | uppercase}} &nbsp;
+                  </mat-header-cell>
+                  <div *ngFor="let packageVersion of dataSource[CURR_PAGE - 1]">
+                    <mat-cell *matCellDef="let element" style="padding-right: 0.5em !important;">
+                      <button mat-raised-button style="background-color: #00B918; color: white;
+                                    margin-left: 50px; z-index: 10000; top: 0.5em; margin: 0 13px; border-radius:
+                                    5px; border: none; border-radius: 4px; padding: 5px 10px;"
+                        (click)="onApproveClicked(element)">APPROVE</button>
+                      <button mat-raised-button style="background-color: #DF1E16; color: white;
+                                    margin-left: 10px; z-index: 10000; top: 0.5em; margin: 0 13px; border-radius:
+                                    5px; border: none; border-radius: 4px; padding: 5px 10px;"
+                        (click)="onRejectClicked(element)">REJECT</button>
+                    </mat-cell>
+                  </div>
+                </ng-container>
+
+                <ng-container [matColumnDef]="'Created By'">
+                  <mat-header-cell *matHeaderCellDef
+                    style="color: #FFFFFF; 
+                        font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                    {{ 'Created By' | uppercase}}&nbsp; <img (click)="sort('Created By')"
+                      src="assets/img/sort.svg" />
+                  </mat-header-cell>
+                  <mat-cell *matCellDef="let element" style="padding-left: 3em !important;">
+                    <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 70px 0 0;"
+                      title="{{element[displayedColumns[5]]}}">
+                      {{ element['Created By'] }}
+                    </div>
+                  </mat-cell>
+                </ng-container>
+
+                <ng-container [matColumnDef]="'Action Taken By'">
+                  <mat-header-cell *matHeaderCellDef
+                    style="color: #FFFFFF; 
+                        font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                    {{ 'Action Taken By' | uppercase}}&nbsp; <img (click)="sort('Action Taken By')"
+                      src="assets/img/sort.svg" />
+                  </mat-header-cell>
+                  <mat-cell *matCellDef="let element" style="padding-left: 3em !important;">
+                    <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 70px 0 0;"
+                      title="{{element[displayedColumns[5]]}}">
+                      {{ element['Action Taken By'] }}
+                    </div>
+                  </mat-cell>
+                </ng-container>
+
+            
 
                 <mat-header-row *matHeaderRowDef="displayedColumns"
                   style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;border-radius: 12px; min-height: 36px ;">
