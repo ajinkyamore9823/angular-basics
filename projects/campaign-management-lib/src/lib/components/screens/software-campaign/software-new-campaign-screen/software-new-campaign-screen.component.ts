@@ -687,14 +687,13 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     this.searchDevices();
   }
   afterSelectingDeviceType(event) {
-    console.log('device type selected', event);
     this.currentSelectedFilter = 'deviceType';
     this.currentDeviceType = event;
     this.selectedDeviceType = event.deviceType;
     this.filterCriteria.location = {}
     this.createCampaignData.targetType = event.deviceType;
     this.createCampaignData.targetTypeId = event.deviceTypeId;
-    this.filterCriteria.deviceTypeId = '' + event.deviceTypeId;
+    this.filterCriteria.deviceTypeId = '' + event;
     this.filterCriteria.selectedAgencies = "";
     this.selectedAgency = undefined;
     this.agencies = [];
@@ -740,6 +739,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     this.elFaultSelection.resetLabel();
     this.searchDevices();
     this.checkPageValidation();
+    console.log("this.filterCriteria.deviceTypeId",this.filterCriteria.deviceTypeId)
 
   }
   updateSearchModel($event: string) {

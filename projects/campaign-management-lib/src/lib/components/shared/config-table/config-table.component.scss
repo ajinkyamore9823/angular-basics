@@ -286,13 +286,45 @@ tr.example-detail-row {
   height: 0;
 }
 
-// tr.example-element-row:not(.example-expanded-row):hover {
-//   background: whitesmoke;
-// }
+/* Define styles for normal and hover states for each button */
 
-// tr.example-element-row:not(.example-expanded-row):active {
-//   background: #efefef;
-// }
+.action-button {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  position: relative;
+}
+
+.stop-button:hover::after,
+.pause-button:hover::after,
+.resume-button:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: -30px; /* Adjust the distance between button and text as needed */
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  display: block;
+  z-index: 1;
+}
+
+.stop-button:hover {
+  transform: scale(1.1);
+  /* Add additional styles for hover state if needed */
+}
+
+.pause-button:hover {
+  transform: scale(1.1);
+  /* Add additional styles for hover state if needed */
+}
+
+.resume-button:hover {
+  transform: scale(1.1);
+  /* Add additional styles for hover state if needed */
+}
 
 .example-element-row td {
   border-bottom-width: 0;
