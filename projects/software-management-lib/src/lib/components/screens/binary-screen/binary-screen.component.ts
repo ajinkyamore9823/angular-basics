@@ -235,6 +235,13 @@ handleDateSelection(selectedDate: Date) {
     console.log('clicked');
   }
 
+  onPackageClicked() {
+    this.router.navigate(['/screens/software-version/packages']);
+  }
+  onBinaryClicked(){
+    this.router.navigate(['/screens/binary-upload/packages']);
+  }
+
   updateUser() { }
 
 

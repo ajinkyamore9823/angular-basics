@@ -126,15 +126,20 @@
                   <div class="w-100">
                     <label for="last_name" style="padding-bottom: 9px;">Package Version:</label>
                     <div style="width: 400px;">
-                    <app-dropdown [key]="'name'" style="width: 240px;"
+                      <app-select-search [key]="'name'" style="width: 240px;"
                       [value]="selectedPackageVersion" [options]="packageVersionOptions"
-                      (afterSelected)="afterSelectingPackageVersion($event)" >
-                    </app-dropdown></div>
+                      (afterSelected)="afterSelectingPackageVersion($event)" 
+                      [isCheckbox]="false"
+                      [isSearch]="true"
+                      [isSelectAll]="false">
+                    </app-select-search>
+                  </div>
                     &nbsp;
                     <small style="font-size: 12px;" class="form-text text-danger"
                       *ngIf="binaryFileFormSubmit && !selectedPackageVersion">
                       Package version is required
                     </small>
+                   <a (click)="onPackageClicked()"style="cursor </app-select-search></a>: pointer; color: white;"> add new package version </a>
                   </div>
                 </div>
               
@@ -143,15 +148,20 @@
                   <div class="w-100" style="margin-left: auto;padding-top: 10px;">
                     <label for="last_name" style="padding-bottom: 9px;">Binary File:</label>
                     <div style="width: 400px;">
-                    <app-dropdown [key]="'binaryFileName'" style="width: 240px;"
+                      <app-select-search [key]="'binaryFileName'" style="width: 240px;"
                       [value]="selectedBinaryFileOption" [options]="binaryFileOptions"
-                      (afterSelected)="afterSelectingBinaryFile($event)">
-                    </app-dropdown></div>
+                      (afterSelected)="afterSelectingBinaryFile($event)"
+                      [isCheckbox]="false"
+                      [isSearch]="true"
+                      [isSelectAll]="false">
+                    </app-select-search>
+                    </div>
                     &nbsp;
                     <small style="font-size: 12px;" class="form-text text-danger"
                       *ngIf="binaryFileFormSubmit && !selectedBinaryFileOption">
                       Binary file is required
                     </small>
+                    <a (click)="onBinaryClicked()"style="cursor: pointer; color: white;"> upload new binary file </a>
                   </div>
                 </div>
              
