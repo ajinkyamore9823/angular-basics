@@ -17,8 +17,8 @@
                 <app-select-search [dropdownName]="'Select Properties'"
                                   [options]="packageOptions" [key]="'key'" [isSelectAll]="false" [valueKey]="'value'" [label]="'Data View'"
                                   (afterSelected)="afterSelectingColumns($event)" [value]="selectedtableColumns" [isSearch]="true" [isCheckbox]="true"
-                                  class="filterSelect2 col-md-6" [maxSelection]="7" [showSelectAll]="false"
-                              [searchPlaceholder]="'Select max 7 properties'">Data View>
+                                  class="filterSelect2 col-md-6" [maxSelection]="8" [showSelectAll]="false"
+                              [searchPlaceholder]="'Select max 8 properties'">Data View>
                 </app-select-search>
               </div>
               <app-button style="margin-right: 10px;" (click)="onBinaryClicked()"> + Create Bundle Package</app-button>
@@ -54,6 +54,27 @@
 
 
               <mat-table [dataSource]="dataSource[CURR_PAGE - 1]">
+
+                <ng-container [matColumnDef]="'Action'">
+                  <mat-header-cell *matHeaderCellDef style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                    {{ 'Action' | uppercase }}&nbsp; <img (click)="sort('Action')" src="assets/img/sort.svg" />
+                  </mat-header-cell>
+                  <mat-cell *matCellDef="let element">
+                    <mat-checkbox [checked]="element.isSelected" (change)="toggleSelection(element)" [disabled]="!isCheckboxEnabled(element.Status)"></mat-checkbox>                   
+                     <div style="font-family: 'Helvetica Neue'; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0 70px 0 0;" title="{{element['Action']}}">
+                      {{ element['Action'] }}
+                    </div>
+                    <!-- <div class="px-3">
+                      <div *ngIf="element.isSelected">
+                        <button mat-raised-button style="background-color: #00B918; color: white; margin-right: 10px; border-radius: 5px; border: none; border-radius: 4px; padding: 5px 10px;" (click)="onApproveClicked(element)">APPROVE</button>
+                        <button mat-raised-button style="background-color: #DF1E16; color: white; margin-right: 10px; border-radius: 5px; border: none; border-radius: 4px; padding: 5px 10px;" (click)="onRejectClicked(element)">REJECT</button>
+                      </div>
+                    </div> -->
+                  </mat-cell>
+                </ng-container>
+                
+                
+                
 
                 <ng-container [matColumnDef]="'Name'">
                   <mat-header-cell *matHeaderCellDef
@@ -162,7 +183,7 @@
                 </mat-cell>   
                 </ng-container>
 
-                <ng-container [matColumnDef]="'Approve/Reject'">
+                <!-- <ng-container [matColumnDef]="'Approve/Reject'">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ 'Approve/Reject' | uppercase}} &nbsp;
@@ -179,7 +200,7 @@
                         (click)="onRejectClicked(element)">REJECT</button>
                     </mat-cell>
                   </div>
-                </ng-container>
+                </ng-container> -->
 
                 <ng-container [matColumnDef]="'Created By'">
                   <mat-header-cell *matHeaderCellDef
@@ -244,6 +265,10 @@
               </app-dropdown>
               </div>
             </div>
+              <div class="row-sb p-3 mt-3 vcenter" *ngIf="selectedItems.length > 0" >
+                <button mat-raised-button style="background-color: #00B918; color: white; margin-right: 10px; border-radius: 5px; border: none; border-radius: 4px;  height: 35px; width: 100px;" (click)="onApproveClicked(selectedItems)">APPROVE</button>
+                <button mat-raised-button style="background-color: #DF1E16; color: white; margin-right: 10px; border-radius: 5px; border: none; border-radius: 4px;  height: 35px; width: 100px;" (click)="onRejectClicked(selectedItems)">REJECT</button>
+              </div>
             <div class="px-3" *ngIf="PAGES > 1">
               <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
               </pagination>

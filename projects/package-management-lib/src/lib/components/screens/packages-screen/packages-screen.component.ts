@@ -27,8 +27,8 @@ export class PackagesScreenComponent implements OnInit {
     private localStorageService: LocalStorageService
 
   ) { }
-  displayedColumns: string[] = ['Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
-  defaultDisplayedColumn: string[] = ['Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
+  displayedColumns: string[] = ['Action', 'Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
+  defaultDisplayedColumn: string[] = ['Action','Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
 
   moment: any = moment_;
   dataSource = [];
@@ -69,6 +69,11 @@ export class PackagesScreenComponent implements OnInit {
   isHierarchyDisabled = false;
   packageOptions = [
     { 
+      key: "Action",
+      value: 'Action',
+      selected: true
+    },
+    { 
       key: "Name", 
       value: 'Name',
       selected: true
@@ -104,10 +109,6 @@ export class PackagesScreenComponent implements OnInit {
       selected: true
     },
     { 
-      key: "Approve/Reject",
-      value: 'Approve/Reject'
-    },
-    { 
       key: "Created By", 
       value: 'Created By'
     },
@@ -122,6 +123,9 @@ export class PackagesScreenComponent implements OnInit {
   showMtCheckbox = true;
   selectedPackage = this.displayedColumns;
   loggedUser;
+  selectedItems: any[] = [];
+  
+
 
   
   onPackageClicked() {
@@ -348,12 +352,17 @@ export class PackagesScreenComponent implements OnInit {
       this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
       this.PAGES = this.dataSource.length;
       this.totalPackage = this.content.length;
+      console.log("data",data);
+      console.log("data",data.content);
+      this.anyCheckboxSelected();
     });
+   
   }
 
   onMypkgclicked(){
       const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
       this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, null, 0, 1000).subscribe((data: any) => {
+        console.log("packagedata",data.content);
         this.content = data.content
           .filter(x => x.createdBy === this.loggedUser.login) // Filter by "Created By"
           .map(x => {
@@ -380,63 +389,174 @@ export class PackagesScreenComponent implements OnInit {
     }
   
 
-  onApproveClicked(packageVersion: any) {
-    console.log('Approving package version...');
-    const packageDataId = packageVersion.Id;
-    this.packageDataService.updatePackageDataStatusUsingPUT(packageDataId, 'approved')
-      .subscribe(
-        (response: any) => {
-          console.log('Package version approval response:', response);
-          console.log('Response Type:', typeof response);
-          this.dataSource[0] = this.dataSource[0].filter(x => x.Id != packageVersion.Id);
-        },
-        (error) => {
-          console.error('Error occurred while approving package version:', error);
-          console.log('Inside error callback');
-          if (error instanceof HttpErrorResponse) {
-            console.log('HttpErrorResponse:', error);
-            console.log('Status:', error.status);
-            console.log('Status Text:', error.statusText);
-            console.log('Response Body:', error.error);
+    onApproveClicked(packageVersion: any) {
+
+      console.log('Approving package version...');
+    
+      console.log ( "PackageDataId",packageVersion.Id)
+  
+      const packageDataId = packageVersion.Id;
+
+  
+  
+  
+      this.packageDataService.updatePackageDataStatusUsingPUT(packageDataId, 'approved')
+  
+        .subscribe(
+  
+          (response: any) => {
+  
+            console.log('Package version approval response:', response);
+  
+            console.log('Response Type:', typeof response);
+  
+            this.dataSource[0] = this.dataSource[0].filter(x => x.Id != packageVersion.Id);
+  
+  
+  
+          },
+  
+          (error) => {
+  
+            console.error('Error occurred while approving package version:', error);
+  
+            console.log('Inside error callback');
+  
+            if (error instanceof HttpErrorResponse) {
+  
+              console.log('HttpErrorResponse:', error);
+  
+              console.log('Status:', error.status);
+  
+              console.log('Status Text:', error.statusText);
+  
+              console.log('Response Body:', error.error);
+  
+            }
+  
+            // Handle the error or show an error message to the user if necessary.
+  
+          },
+  
+          () => {
+  
+            console.log('Subscription completed.'); // This will be printed if the subscription is completed successfully.
+  
           }
-          // Handle the error or show an error message to the user if necessary.
-        },
-        () => {
-          console.log('Subscription completed.'); // This will be printed if the subscription is completed successfully.
-        }
-      );
-    console.log('After subscription');
+  
+        );
+  
+  
+  
+      console.log('After subscription');
+  
+    }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    onRejectClicked(packageVersion: any) {
+  
+      console.log('Rejecting package version...');
+  
+      const packageDataId = packageVersion.Id;
+  
+  
+  
+      console.log('Before subscription');
+  
+      this.packageDataService.updatePackageDataStatusUsingPUT(packageDataId, 'rejected')
+  
+        .subscribe(
+  
+          (response: any) => {
+  
+            console.log('Package version rejection response:', response);
+  
+            console.log('Response Type:', typeof response);
+  
+            this.dataSource[0] = this.dataSource[0].filter(x => x.Id != packageVersion.Id);
+  
+  
+  
+  
+  
+          },
+  
+          (error) => {
+  
+            console.error('Error occurred while rejecting package version:', error);
+  
+            console.log('Inside error callback');
+  
+            if (error instanceof HttpErrorResponse) {
+  
+              console.log('HttpErrorResponse:', error);
+  
+              console.log('Status:', error.status);
+  
+              console.log('Status Text:', error.statusText);
+  
+              console.log('Response Body:', error.error);
+  
+            }
+  
+            // Handle the error or show an error message to the user if necessary.
+  
+          },
+  
+          () => {
+  
+            console.log('Subscription completed.'); // This will be printed if the subscription is completed successfully.
+  
+          }
+  
+        );
+  
+  
+  
+      console.log('After subscription');
+  
+    }
+  
+
+  // toggleSelection(element: any) {
+  //   element.isSelected = !element.isSelected;
+
+  //   if (element.isSelected) {
+  //     this.selectedItems.push(element);
+  //   } else {
+  //     const index = this.selectedItems.indexOf(element);
+  //     if (index !== -1) {
+  //       this.selectedItems.splice(index, 1);
+  //     }
+  //   }
+  // }
+
+  toggleSelection(element: any) {
+    element.isSelected = !element.isSelected;
+    if (element.isSelected) {
+      this.selectedItems.push(element);
+    } else {
+      const index = this.selectedItems.indexOf(element);
+      if (index !== -1) {
+        this.selectedItems.splice(index, 1);
+      }
+    }
   }
 
-  onRejectClicked(packageVersion: any) {
-    console.log('Rejecting package version...');
-    const packageDataId = packageVersion.Id
-    console.log('Before subscription');
-    this.packageDataService.updatePackageDataStatusUsingPUT(packageDataId, 'rejected')
-      .subscribe(
-        (response: any) => {
-          console.log('Package version rejection response:', response);
-          console.log('Response Type:', typeof response);
-          this.dataSource[0] = this.dataSource[0].filter(x => x.Id != packageVersion.Id);
-        },
-        (error) => {
-          console.error('Error occurred while rejecting package version:', error);
-          console.log('Inside error callback');
-          if (error instanceof HttpErrorResponse) {
-            console.log('HttpErrorResponse:', error);
-            console.log('Status:', error.status);
-            console.log('Status Text:', error.statusText);
-            console.log('Response Body:', error.error);
-          }
-          // Handle the error or show an error message to the user if necessary.
-        },
-        () => {
-          console.log('Subscription completed.'); // This will be printed if the subscription is completed successfully.
-        }
-      );
-    console.log('After subscription');
-  }
+  anyCheckboxSelected() {
+    return this.selectedItems.length > 0;
+    console.log("afterbox",this.content);
+}
 
- 
+  isCheckboxEnabled(status: string): boolean {
+    return status.toLowerCase() === 'pending';
+  }
   
 }
