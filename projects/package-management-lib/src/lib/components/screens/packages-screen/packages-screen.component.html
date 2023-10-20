@@ -14,7 +14,7 @@
           
             <div class="button-container" style=" display: flex;justify-content: flex-end; align-items: center; ">
               <div style="margin-right: 30px; min-width: 200px; max-height: 600px;">
-                <app-select-search [dropdownName]="'Select Properties'"
+                <app-select-search [dropdownName]="'Data View'"
                                   [options]="packageOptions" [key]="'key'" [isSelectAll]="false" [valueKey]="'value'" [label]="'Data View'"
                                   (afterSelected)="afterSelectingColumns($event)" [value]="selectedtableColumns" [isSearch]="true" [isCheckbox]="true"
                                   class="filterSelect2 col-md-6" [maxSelection]="8" [showSelectAll]="false"
@@ -56,11 +56,11 @@
               <mat-table [dataSource]="dataSource[CURR_PAGE - 1]">
 
                 <ng-container [matColumnDef]="'Action'">
-                  <mat-header-cell *matHeaderCellDef style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                  <mat-header-cell *matHeaderCellDef style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;margin-left: 60px;">
                     {{ 'Action' | uppercase }}&nbsp; <img (click)="sort('Action')" src="assets/img/sort.svg" />
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element">
-                    <mat-checkbox [checked]="element.isSelected" (change)="toggleSelection(element)" [disabled]="!isCheckboxEnabled(element.Status)"></mat-checkbox>                   
+                  <mat-cell *matCellDef="let element" style="padding-left: 1em !important;">
+                    <mat-checkbox [checked]="element.isSelected" style = "margin-left: 60px;"(change)="toggleSelection(element)" *ngIf="isCheckboxVisible(element.Status)"></mat-checkbox>                   
                      <div style="font-family: 'Helvetica Neue'; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0 70px 0 0;" title="{{element['Action']}}">
                       {{ element['Action'] }}
                     </div>
@@ -79,7 +79,7 @@
                 <ng-container [matColumnDef]="'Name'">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
-                      font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                      font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;">
                     {{ 'Name' | uppercase}} &nbsp; <img (click)="sort('Name')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
