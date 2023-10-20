@@ -12,6 +12,7 @@ import { PackageManagementRoutingModule } from './package-management-lib.routing
 import { MatListModule } from '@angular/material/list';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatRadioModule } from '@angular/material/radio';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 
 
 
@@ -34,7 +35,8 @@ import { MatRadioModule } from '@angular/material/radio';
     MatDividerModule,
     MatListModule,
     MatPaginatorModule,
-    MatRadioModule
+    MatRadioModule,
+    MatCheckboxModule
   ],
   exports: [
     PackageManagementLibComponent
