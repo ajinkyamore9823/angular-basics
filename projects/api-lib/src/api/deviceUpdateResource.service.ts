@@ -33,7 +33,7 @@ import { PageOfDeviceReportResponseDTO } from '../model/pageOfDeviceReportRespon
 @Injectable()
 export class DeviceUpdateResourceService {
 
-    protected basePath = 'https://backend-dev.azurefd.net/services/updatemgmt';
+    protected basePath = 'https://kamp-backend-demo.azurefd.net/services/updatemgmt';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -45,7 +45,7 @@ export class DeviceUpdateResourceService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://backend-dev.azurefd.net/services/updatemgmt';
+        this.basePath = 'https://kamp-backend-demo.azurefd.net/services/updatemgmt';
     }
 
     /**

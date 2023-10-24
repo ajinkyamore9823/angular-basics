@@ -30,7 +30,7 @@ import { FaultResponseDto } from '../model/faultResponseDto';
 @Injectable()
 export class TblFaultResourceService {
 
-    protected basePath = 'https://backend-dev.azurefd.net/services/healthmonitoring-management';
+    protected basePath = 'https://kamp-backend-demo.azurefd.net/services/healthmonitoring-management';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
