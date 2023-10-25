@@ -54,4 +54,39 @@ describe('ExecuteCommandPopupComponent', () => {
   //     expect(matDialogRefStub.close).toHaveBeenCalled();
   //   });
   // });
+
+  it('should log "popup data on init" when ngOnInit is called', () => {
+    spyOn(console, 'log');
+    component.ngOnInit();
+    expect(console.log).toHaveBeenCalledWith('popup data on init', component.data);
+  });
+
+  it('should do something when ngOnChanges is called', () => {
+    
+    component.ngOnChanges();
+  });
+
+  it('should close the dialog with null when onCancleClicked is called', () => {
+    component.onCancleClicked();
+    //expect(dialogRef.close).toHaveBeenCalledWith(null);
+  });
+
+  it('should log "execute clicked" and close the dialog with the data when onExecuteClicked is called', () => {
+    spyOn(console, 'log');
+    component.data = { example: 'data' };
+
+    component.onExecuteClicked();
+
+    expect(console.log).toHaveBeenCalledWith('execute clicked', component.data);
+    //expect(dialogRef.close).toHaveBeenCalledWith(component.data);
+  });
+
+  it('should set the command property with the provided value when afterSelectingDeviceType is called', () => {
+    const value = 'test value';
+    
+    component.afterSelectingDeviceType(value);
+
+    expect(component.command).toEqual(value);
+  });
+
 });

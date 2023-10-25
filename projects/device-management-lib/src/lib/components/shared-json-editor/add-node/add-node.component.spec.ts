@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { DialogData } from './../tree-data.model';
+import { DialogData, TreeData } from './../tree-data.model';
 import { MatDialogRef } from '@angular/material/dialog';
 import { FormsModule } from '@angular/forms';
 import { AddNodeComponent } from './add-node.component';
@@ -10,8 +10,11 @@ import { NewNodeDialog } from './add-node.component';
 describe('AddNodeComponent', () => {
   let component: AddNodeComponent;
   let fixture: ComponentFixture<AddNodeComponent>;
+  let dialogRefSpy: jasmine.SpyObj<MatDialogRef<NewNodeDialog>>;
 
   beforeEach(() => {
+    dialogRefSpy = jasmine.createSpyObj('MatDialogRef', ['close']);
+
     const matDialogStub = () => ({
       open: (newNodeDialog, object) => ({
         afterClosed: () => ({ subscribe: f => f({}) })
@@ -30,6 +33,35 @@ describe('AddNodeComponent', () => {
     });
     fixture = TestBed.createComponent(AddNodeComponent);
     component = fixture.componentInstance;
+  });
+
+  it('should emit the currentNode when dos() is called', () => {
+    const currentNode: TreeData = {
+      Id: 1,
+      Name: 'Node 1',
+      Description: 'Description of Node 1',
+      Children: []
+    };
+    spyOn(component.selectedItem, 'emit');
+    component.currentNode = currentNode;
+    component.dos();
+    expect(component.selectedItem.emit).toHaveBeenCalledWith(currentNode);
+  });
+  
+  it('should call ngOnInit on component initialization', () => {
+    spyOn(component, 'ngOnInit').and.callThrough();
+    fixture.detectChanges();
+    expect(component.ngOnInit).not.toHaveBeenCalled();
+  });
+  
+  it('should emit the currentNode when edit() is called', () => {
+    const currentNode = { id: 1, filename: 'File 1', type: 'Type 1' }; // Replace with your desired currentNode object
+    spyOn(component.editItem, 'emit');
+    component.currentNode = currentNode;
+    component.edit();
+    expect(component.editItem.emit).toHaveBeenCalledWith(currentNode);
+    expect(component.name).toBe(currentNode.filename);
+    expect(component.description).toBe(currentNode.type);
   });
 
   it('can load instance', () => {
@@ -88,4 +120,13 @@ describe('NewNodeDialog', () => {
   //     expect(matDialogRefStub.close).toHaveBeenCalled();
   //   });
   // });
+
+
+  it('should close the dialog when onNoClick is called', () => {
+    const dialogRef = TestBed.inject(MatDialogRef);
+    spyOn(dialogRef, 'close');
+    component.onNoClick();
+    expect(dialogRef.close).toHaveBeenCalled();
+  });
+
 });

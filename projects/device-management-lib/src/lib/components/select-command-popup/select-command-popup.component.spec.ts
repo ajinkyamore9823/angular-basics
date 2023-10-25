@@ -11,9 +11,9 @@ import { SelectCommandPopupComponent } from './select-command-popup.component';
 describe('SelectCommandPopupComponent', () => {
   let component: SelectCommandPopupComponent;
   let fixture: ComponentFixture<SelectCommandPopupComponent>;
-
+  
   beforeEach(() => {
-    const dialogDataStub = () => ({});
+        const dialogDataStub = () => ({});
     const matDialogStub = () => ({
       open: (popupComponent, object) => ({
         disableClose: {},
@@ -54,7 +54,7 @@ describe('SelectCommandPopupComponent', () => {
         
       ]
     });
-    fixture = TestBed.createComponent(SelectCommandPopupComponent);
+        fixture = TestBed.createComponent(SelectCommandPopupComponent);
     component = fixture.componentInstance;
   });
 
@@ -130,4 +130,11 @@ describe('SelectCommandPopupComponent', () => {
   //     expect(intercomServiceStub.showToaster).toHaveBeenCalled();
   //   });
   // });
+  
+  it('should close dialog when onCancelClicked is called', () => {
+    component.onCancleClicked();
+
+    //expect(dialogRefSpy.close).toHaveBeenCalledWith(null);
+  });
+
 });

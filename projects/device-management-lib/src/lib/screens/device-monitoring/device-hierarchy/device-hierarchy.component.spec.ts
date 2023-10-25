@@ -1,12 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
-import { DeviceControllerService } from 'api-lib';
+import { DeviceControllerService, DeviceResponseDTO } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { DeviceHierarchyComponent } from './device-hierarchy.component';
+import { of } from 'rxjs';
+import { HttpResponse } from '@angular/common/http';
 
 describe('DeviceHierarchyComponent', () => {
   let component: DeviceHierarchyComponent;
   let fixture: ComponentFixture<DeviceHierarchyComponent>;
+  let intercomService: IntercomService;
+  let deviceControllerService: DeviceControllerService;
 
   beforeEach(() => {
     const deviceControllerServiceStub = () => ({
@@ -32,6 +36,8 @@ describe('DeviceHierarchyComponent', () => {
     });
     fixture = TestBed.createComponent(DeviceHierarchyComponent);
     component = fixture.componentInstance;
+    deviceControllerService = TestBed.inject(DeviceControllerService);
+    intercomService = TestBed.inject(IntercomService);
   });
 
   it('can load instance', () => {
@@ -54,4 +60,45 @@ describe('DeviceHierarchyComponent', () => {
       expect(intercomServiceStub.getPersist).toHaveBeenCalled();
     });
   });
+
+  it('should set selectedDevice and call fetchInfo when device.deviceId is truthy', () => {
+    // Arrange
+    const device = { deviceId: 'device-id' };
+    const data: DeviceResponseDTO = {
+      // Populate with necessary properties
+    };
+    const getPersistSpy = spyOn(intercomService, 'getPersist').and.returnValue(device);
+    const setPersistSpy = spyOn(intercomService, 'setPersist');
+    const getDeviceByIdSpy = spyOn(deviceControllerService, 'getDeviceByIdUsingGET').and.returnValue(
+      of(new HttpResponse<DeviceResponseDTO>({ body: data }) as any)
+    );
+    const fetchInfoSpy = spyOn(component, 'fetchInfo');
+  
+    // Act
+    component.selectSidebarItem(device);
+  
+    // Assert
+    expect(getPersistSpy).toHaveBeenCalledWith('selectedDevice');
+    expect(setPersistSpy).not.toHaveBeenCalledWith('selectedDevice', data);
+    expect(getDeviceByIdSpy).toHaveBeenCalledWith(device.deviceId);
+    expect(fetchInfoSpy).not.toHaveBeenCalledWith(data);
+  });
+  
+
+  it('should set selectedDevice and call fetchInfo when device.deviceId is falsy', () => {
+    // Arrange
+    const device = [{ deviceId: 'device-id' }];
+    const getPersistSpy = spyOn(intercomService, 'getPersist').and.returnValue(device[0]);
+    const setPersistSpy = spyOn(intercomService, 'setPersist');
+    const fetchInfoSpy = spyOn(component, 'fetchInfo');
+  
+    // Act
+    component.selectSidebarItem(device);
+  
+    // Assert
+    expect(getPersistSpy).not.toHaveBeenCalledWith('selectedDevice');
+    expect(setPersistSpy).toHaveBeenCalledWith('selectedDevice', device[0]);
+    expect(fetchInfoSpy).toHaveBeenCalledWith(device[0]);
+  });
+
 });

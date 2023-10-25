@@ -142,4 +142,20 @@ describe('DeviceMonitoringMapComponent', () => {
   //     expect(component.onFilter).toHaveBeenCalled();
   //   });
   // });
+
+  it('should initialize filterCriteriaForDevices and selectedCustomer', () => {
+    spyOn(localStorage, 'getItem').and.returnValue(null);
+
+    component.ngOnInit();
+
+    expect(component.filterCriteriaForDevices).toEqual({
+      deviceTypeId: "",
+      selectedConnectionStatus: "",
+      selectedFaultsStatus: "",
+      selectedOperationalStatus: "",
+      location: {}
+    });
+   // expect(component.selectedCustomer).toBeUndefined();
+  });
+
 });

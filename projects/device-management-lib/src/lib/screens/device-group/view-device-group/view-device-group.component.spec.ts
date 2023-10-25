@@ -15,9 +15,9 @@ import { ViewDeviceGroupComponent } from './view-device-group.component';
 describe('ViewDeviceGroupComponent', () => {
   let component: ViewDeviceGroupComponent;
   let fixture: ComponentFixture<ViewDeviceGroupComponent>;
-
+  
   beforeEach(() => {
-    const searchServiceStub = () => ({});
+        const searchServiceStub = () => ({});
     const weatherServiceStub = () => ({});
     const commandExecutionResourceServiceStub = () => ({
       executeCommandOnDevicesUsingPOST: (arg, id) => ({ subscribe: f => f({}) })
