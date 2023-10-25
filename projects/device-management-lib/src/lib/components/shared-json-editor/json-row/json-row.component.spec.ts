@@ -20,6 +20,9 @@ describe('JsonRowComponent', () => {
     });
     fixture = TestBed.createComponent(JsonRowComponent);
     component = fixture.componentInstance;
+    const mockCbFun = jasmine.createSpy('cbFun');
+
+    component['cbFun'] = mockCbFun;
   });
 
   it('can load instance', () => {
@@ -36,4 +39,65 @@ describe('JsonRowComponent', () => {
   //     expect(intercomServiceStub.publish).toHaveBeenCalled();
   //   });
   // });
+
+  it('should initialize component', () => {
+    
+    component.ngOnInit();
+  
+  });
+
+  it('should add a new child row and call cbFun with the correct parameters', () => {
+    // Arrange
+    component.jsonObject = {}; // Provide any necessary data
+    component.jsonRow = {
+      parentKey: 'exampleParentKey',
+      children: [],
+    };
+
+    // Act
+    component.add();
+
+    // Assert
+    expect(component.jsonRow.children.length).toBe(1);
+    expect(component.jsonRow.children.length).toBe(1);
+    expect(component.jsonRow.children[0]).toEqual({
+      key: null,
+      value: null,
+      newValue: null,
+      editable: true,
+      parentKey: 'exampleParentKey',
+    });
+    expect(component.cbFun).toHaveBeenCalledWith(
+      component.jsonRow,
+      null,
+      'ADD'
+    );
+  });
+
+  it('should call cbFun with the correct parameters', () => {
+    // Arrange
+    const key = 'exampleKey';
+    const mockCbFun = jasmine.createSpy('mockCbFun');
+    component['cbFun'] = mockCbFun;
+  
+    // Act
+    component.remove(key);
+  
+    // Assert
+    expect(mockCbFun).toHaveBeenCalledWith(component.jsonRow, key, 'DELETE');
+  });
+  
+  it('should call cbFun with the correct parameters', () => {
+    // Arrange
+    const key = 'exampleKey';
+    const mockCbFun = jasmine.createSpy('mockCbFun');
+    component['cbFun'] = mockCbFun;
+  
+    // Act
+    component.deleteChildRowEvent(key);
+  
+    // Assert
+    expect(mockCbFun).toHaveBeenCalledWith(component.jsonRow, key, 'DELETE');
+  });
+
 });

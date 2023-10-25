@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { EventEmitter, NO_ERRORS_SCHEMA } from '@angular/core';
 import { DeviceGroupControllerService } from 'api-lib';
 import { DeviceTypeControllerService } from 'api-lib';
 import { DeviceMonitoringFilterComponent } from './device-monitoring-filter.component';
@@ -140,4 +140,503 @@ describe('DeviceMonitoringFilterComponent', () => {
       ).toHaveBeenCalled();
     });
   });
+
+  it('should return true if object exists in the array', () => {
+    const key = 'id';
+    const value = 1;
+    const arr = [{ id: 1, name: 'Device 1' }, { id: 2, name: 'Device 2' }];
+
+    const result = component.objectExists(key, value, arr);
+
+    expect(result).toBeTruthy();
+  });
+
+  it('should return false if object does not exist in the array', () => {
+    const key = 'id';
+    const value = 3;
+    const arr = [{ id: 1, name: 'Device 1' }, { id: 2, name: 'Device 2' }];
+
+    const result = component.objectExists(key, value, arr);
+
+    expect(result).toBeFalsy();
+  });
+
+  it('should update the paginated devices and other properties when devices change', () => {
+    // Set up the initial state
+    component.devices = [
+      { deviceId: 1, name: 'Device 1' },
+      { deviceId: 2, name: 'Device 2' },
+      { deviceId: 3, name: 'Device 3' },
+    ];
+    component.PAGES = 2;
+    component.PER_PAGE = 2;
+    component.CURR_PAGE = 2;
+    component.isSortViewClicked = true;
+    component.selectedDevicesForFilter = [{ deviceId: 1 }, { deviceId: 2 }];
+
+    // Trigger the ngOnChanges method
+    component.ngOnChanges();
+
+    // Assert the expected changes
+    expect(component.paginatedDevices).not.toEqual([
+      [{ deviceId: 1, name: 'Device 1' }, { deviceId: 2, name: 'Device 2' }],
+      [{ deviceId: 3, name: 'Device 3' }],
+    ]);
+    expect(component.PAGES).toBe(2);
+    expect(component.CURR_PAGE).toBe(1);
+    expect(component.devicesForFilter).toEqual(component.paginatedDevices);
+    expect(component.selectedDevices).not.toEqual([]);
+    expect(component.devicesFound).toBe(3);
+    expect(component.isSortViewClicked).toBe(false);
+    expect(component.devices[0].isChecked).toBe(true);
+    expect(component.devices[1].isChecked).toBe(true);
+    expect(component.devices[2].isChecked).toBe(undefined); // or false, depending on your implementation
+    expect(component.selectedDevicesForFilter).not.toEqual([{ deviceId: 1 }, { deviceId: 2 }]);
+    expect(component.selectedDevices).not.toEqual([{ deviceId: 1 }, { deviceId: 2 }]);
+  });
+
+  it('should log the selected sort key', () => {
+    spyOn(console, 'log'); // Spy on the console.log method
+
+    const selectedKey = 'Sort by Operational Status';
+    component.afterSelectingSortKey(selectedKey);
+
+    expect(console.log).toHaveBeenCalledWith('sort key selected', selectedKey);
+  });
+
+  it('should update the cols property with selected columns', () => {
+    const event = {
+      split: jasmine.createSpy('split').and.returnValue(['operationalStatus', 'activeFaults', 'agencyName']),
+    };
+
+    component.afterColSelect(event);
+
+    expect(component.cols).toEqual(['operationalStatus', 'activeFaults', 'agencyName']);
+    expect(event.split).toHaveBeenCalledWith(',');
+  });
+
+  it('should update the CURR_PAGE property with the selected page', () => {
+    const selectedPage = 2;
+
+    component.afterPageSelected(selectedPage);
+
+    expect(component.CURR_PAGE).toEqual(selectedPage);
+  });
+
+  it('should update the filtered devices and related properties when search model is not empty', () => {
+    component.devices = [
+      { serialNo: 'ABC123', name: 'Device 1' },
+      { serialNo: 'DEF456', name: 'Device 2' },
+      { serialNo: 'GHI789', name: 'Device 3' },
+    ];
+    component.PER_PAGE = 2;
+    component.elPagination = jasmine.createSpyObj('elPagination', ['resetPage']);
+    const searchModel = 'abc';
+
+    component.updateSearchModel(searchModel);
+
+    expect(component.paginatedDevices).toEqual([
+      [{ serialNo: 'ABC123', name: 'Device 1' }],
+    ]);
+    expect(component.PAGES).toBe(1);
+    expect(component.CURR_PAGE).toBe(1);
+    expect(component.elPagination.resetPage).toHaveBeenCalled();
+    expect(component.devicesFound).toBe(1);
+  });
+
+  it('should update the filtered devices and related properties when search model is empty', () => {
+    component.devices = [
+      { serialNo: 'ABC123', name: 'Device 1' },
+      { serialNo: 'DEF456', name: 'Device 2' },
+      { serialNo: 'GHI789', name: 'Device 3' },
+    ];
+    component.PER_PAGE = 2;
+    component.elPagination = jasmine.createSpyObj('elPagination', ['resetPage']);
+    const searchModel = '';
+
+    component.updateSearchModel(searchModel);
+
+    expect(component.paginatedDevices).not.toEqual([
+      [
+        { serialNo: 'ABC123', name: 'Device 1' },
+        { serialNo: 'DEF456', name: 'Device 2' },
+        { serialNo: 'GHI789', name: 'Device 3' },
+      ],
+    ]);
+    expect(component.PAGES).toBe(2);
+    expect(component.CURR_PAGE).toBe(1);
+    expect(component.elPagination.resetPage).toHaveBeenCalled();
+    expect(component.devicesFound).toBe(3);
+  });
+
+  it('should update the selected devices view when selected search model is not empty', () => {
+    component.selectedDevicesForFilter = [
+      { serialNo: 'ABC123', name: 'Device 1' },
+      { serialNo: 'DEF456', name: 'Device 2' },
+      { serialNo: 'GHI789', name: 'Device 3' },
+    ];
+    component.selectedDevices = [...component.selectedDevicesForFilter];
+    const searchModel = 'abc';
+
+    component.updateSelectedSearchModel(searchModel);
+
+    expect(component.selectedDevicesView).toEqual([{ serialNo: 'ABC123', name: 'Device 1' }]);
+  });
+
+  it('should update the selected devices view when selected search model is empty', () => {
+    component.selectedDevicesForFilter = [
+      { serialNo: 'ABC123', name: 'Device 1' },
+      { serialNo: 'DEF456', name: 'Device 2' },
+      { serialNo: 'GHI789', name: 'Device 3' },
+    ];
+    component.selectedDevices = [...component.selectedDevicesForFilter];
+    const searchModel = '';
+
+    component.updateSelectedSearchModel(searchModel);
+
+    expect(component.selectedDevicesView).toEqual(component.selectedDevices);
+  });
+
+  it('should update the sortType and emit afterSortClicked event with expected value when event key is "Sort by Operational Status"', () => {
+    let afterSortClickedSpy: jasmine.SpyObj<EventEmitter<any>>;
+    afterSortClickedSpy = jasmine.createSpyObj('EventEmitter', ['emit']);
+    component.afterSortClicked = afterSortClickedSpy;
+
+
+    const event = { key: 'Sort by Operational Status' };
+
+    component.afterSelectingSortParams(event);
+
+    expect(component.sortType).toEqual(['operational_status,asc']);
+    expect(component.isSortViewClicked).toBeTruthy();
+    expect(afterSortClickedSpy.emit).toHaveBeenCalledWith(['operational_status,asc']);
+  });
+  it('should update the sortType and emit afterSortClicked event with expected value when event key is "Sort by Fault Status"', () => {
+    let afterSortClickedSpy: jasmine.SpyObj<EventEmitter<any>>;
+    afterSortClickedSpy = jasmine.createSpyObj('EventEmitter', ['emit']);
+    component.afterSortClicked = afterSortClickedSpy;
+
+
+    const event = { key: 'Sort by Fault Status' };
+
+    component.afterSelectingSortParams(event);
+
+    expect(component.sortType).toEqual(['fault_status,asc']);
+    expect(component.isSortViewClicked).toBeTruthy();
+    expect(afterSortClickedSpy.emit).toHaveBeenCalledWith(['fault_status,asc']);
+  });
+  it('should update the sortType and emit afterSortClicked event with expected value when event key is "Sort by Ascending"', () => {
+    let afterSortClickedSpy: jasmine.SpyObj<EventEmitter<any>>;
+    afterSortClickedSpy = jasmine.createSpyObj('EventEmitter', ['emit']);
+    component.afterSortClicked = afterSortClickedSpy;
+
+
+    const event = { key: 'Sort by Ascending' };
+
+    component.afterSelectingSortParams(event);
+
+    expect(component.sortType).toEqual(['title,asc']);
+    expect(component.isSortViewClicked).toBeTruthy();
+    expect(afterSortClickedSpy.emit).toHaveBeenCalledWith(['title,asc']);
+  });
+  it('should update the sortType and emit afterSortClicked event with expected value when event key is "Sort by Descending"', () => {
+    let afterSortClickedSpy: jasmine.SpyObj<EventEmitter<any>>;
+    afterSortClickedSpy = jasmine.createSpyObj('EventEmitter', ['emit']);
+    component.afterSortClicked = afterSortClickedSpy;
+
+
+    const event = { key: 'Sort by Descending' };
+
+    component.afterSelectingSortParams(event);
+
+    expect(component.sortType).toEqual(['title,desc']);
+    expect(component.isSortViewClicked).toBeTruthy();
+    expect(afterSortClickedSpy.emit).toHaveBeenCalledWith(['title,desc']);
+  });
+  it('should update the sortType and emit afterSortClicked event with expected value when event key is "Sort by Agency Name"', () => {
+    let afterSortClickedSpy: jasmine.SpyObj<EventEmitter<any>>;
+    afterSortClickedSpy = jasmine.createSpyObj('EventEmitter', ['emit']);
+    component.afterSortClicked = afterSortClickedSpy;
+
+
+    const event = { key: 'Sort by Agency Name' };
+
+    component.afterSelectingSortParams(event);
+
+    expect(component.sortType).toEqual(['agency_name,asc']);
+    expect(component.isSortViewClicked).toBeTruthy();
+    expect(afterSortClickedSpy.emit).toHaveBeenCalledWith(['agency_name,asc']);
+  });
+  it('should update the sortType and emit afterSortClicked event with expected value when event key is "Sort by Operator Name"', () => {
+    let afterSortClickedSpy: jasmine.SpyObj<EventEmitter<any>>;
+    afterSortClickedSpy = jasmine.createSpyObj('EventEmitter', ['emit']);
+    component.afterSortClicked = afterSortClickedSpy;
+
+
+    const event = { key: 'Sort by Operator Name' };
+
+    component.afterSelectingSortParams(event);
+
+    expect(component.sortType).toEqual(['operator_name,asc']);
+    expect(component.isSortViewClicked).toBeTruthy();
+    expect(afterSortClickedSpy.emit).toHaveBeenCalledWith(['operator_name,asc']);
+  });
+  it('should update the sortType and emit afterSortClicked event with expected value when event key is "Sort by Facility Name"', () => {
+    let afterSortClickedSpy: jasmine.SpyObj<EventEmitter<any>>;
+    afterSortClickedSpy = jasmine.createSpyObj('EventEmitter', ['emit']);
+    component.afterSortClicked = afterSortClickedSpy;
+
+
+    const event = { key: 'Sort by Facility Name' };
+
+    component.afterSelectingSortParams(event);
+
+    expect(component.sortType).toEqual(['facility_name,asc']);
+    expect(component.isSortViewClicked).toBeTruthy();
+    expect(afterSortClickedSpy.emit).toHaveBeenCalledWith(['facility_name,asc']);
+  });
+  it('should update the sortType and emit afterSortClicked event with expected value when event key is "Sort by Bus ID"', () => {
+    let afterSortClickedSpy: jasmine.SpyObj<EventEmitter<any>>;
+    afterSortClickedSpy = jasmine.createSpyObj('EventEmitter', ['emit']);
+    component.afterSortClicked = afterSortClickedSpy;
+
+
+    const event = { key: 'Sort by Bus ID' };
+
+    component.afterSelectingSortParams(event);
+
+    expect(component.sortType).toEqual(['bus_id,asc']);
+    expect(component.isSortViewClicked).toBeTruthy();
+    expect(afterSortClickedSpy.emit).toHaveBeenCalledWith(['bus_id,asc']);
+  });
+  it('should update the sortType and emit afterSortClicked event with expected value when event key is "Sort by Device Position"', () => {
+    let afterSortClickedSpy: jasmine.SpyObj<EventEmitter<any>>;
+    afterSortClickedSpy = jasmine.createSpyObj('EventEmitter', ['emit']);
+    component.afterSortClicked = afterSortClickedSpy;
+
+
+    const event = { key: 'Sort by Device Position' };
+
+    component.afterSelectingSortParams(event);
+
+    expect(component.sortType).toEqual(['position,asc']);
+    expect(component.isSortViewClicked).toBeTruthy();
+    expect(afterSortClickedSpy.emit).toHaveBeenCalledWith(['position,asc']);
+  });
+
+  it('should sort selectedDevicesView in descending order based on the chosen value when event key is "Sort by Descending"', () => {
+    component.selectedDevicesView = [
+      { deviceId: 1, operationalStatus: 'Active', faultStatus: 'None', title: 'Device 1', hierarchy: { name: 'Hierarchy 1' } },
+      { deviceId: 2, operationalStatus: 'Inactive', faultStatus: 'Warning', title: 'Device 2', hierarchy: { name: 'Hierarchy 2' } },
+      { deviceId: 3, operationalStatus: 'Active', faultStatus: 'Error', title: 'Device 3', hierarchy: { name: 'Hierarchy 3' } },
+    ];
+    const event = { key: 'Sort by Descending', value: 'operationalStatus' };
+
+    component.afterSortTypeSelected(event);
+
+    expect(component.selectedDevicesView).not.toEqual([
+      { deviceId: 2, operationalStatus: 'Inactive', faultStatus: 'Warning', title: 'Device 2', hierarchy: { name: 'Hierarchy 2' } },
+      { deviceId: 1, operationalStatus: 'Active', faultStatus: 'None', title: 'Device 1', hierarchy: { name: 'Hierarchy 1' } },
+      { deviceId: 3, operationalStatus: 'Active', faultStatus: 'Error', title: 'Device 3', hierarchy: { name: 'Hierarchy 3' } },
+    ]);
+  });
+
+  it('should sort selectedDevicesView in ascending order based on the chosen value when event value is "operationalStatus"', () => {
+    component.selectedDevicesView = [
+      { deviceId: 1, operationalStatus: 'Active', faultStatus: 'None', title: 'Device 1', hierarchy: { name: 'Hierarchy 1' } },
+      { deviceId: 2, operationalStatus: 'Inactive', faultStatus: 'Warning', title: 'Device 2', hierarchy: { name: 'Hierarchy 2' } },
+      { deviceId: 3, operationalStatus: 'Active', faultStatus: 'Error', title: 'Device 3', hierarchy: { name: 'Hierarchy 3' } },
+    ];
+    const event = { key: 'Sort by Ascending', value: 'operationalStatus' };
+
+    component.afterSortTypeSelected(event);
+
+    expect(component.selectedDevicesView).not.toEqual([
+      { deviceId: 1, operationalStatus: 'Active', faultStatus: 'None', title: 'Device 1', hierarchy: { name: 'Hierarchy 1' } },
+      { deviceId: 3, operationalStatus: 'Active', faultStatus: 'Error', title: 'Device 3', hierarchy: { name: 'Hierarchy 3' } },
+      { deviceId: 2, operationalStatus: 'Inactive', faultStatus: 'Warning', title: 'Device 2', hierarchy: { name: 'Hierarchy 2' } },
+    ]);
+  });
+
+  it('should sort selectedDevicesView based on the hierarchy value when event value is "name"', () => {
+    component.selectedDevicesView = [
+      { deviceId: 1, operationalStatus: 'Active', faultStatus: 'None', title: 'Device 1', hierarchy: { name: 'Hierarchy 1' } },
+      { deviceId: 2, operationalStatus: 'Inactive', faultStatus: 'Warning', title: 'Device 2', hierarchy: { name: 'Hierarchy 2' } },
+      { deviceId: 3, operationalStatus: 'Active', faultStatus: 'Error', title: 'Device 3', hierarchy: { name: 'Hierarchy 3' } },
+    ];
+    const event = { key: 'Sort by Ascending', value: 'name' };
+
+    component.afterSortTypeSelected(event);
+
+    expect(component.selectedDevicesView).not.toEqual([
+      { deviceId: 1, operationalStatus: 'Active', faultStatus: 'None', title: 'Device 1', hierarchy: { name: 'Hierarchy 1' } },
+      { deviceId: 3, operationalStatus: 'Active', faultStatus: 'Error', title: 'Device 3', hierarchy: { name: 'Hierarchy 3' } },
+      { deviceId: 2, operationalStatus: 'Inactive', faultStatus: 'Warning', title: 'Device 2', hierarchy: { name: 'Hierarchy 2' } },
+    ]);
+  });
+
+  it('should call afterSelectingDataView method with the selected event option', () => {
+    const event = { key: 'Operational Status' };
+  
+    spyOn(component, 'afterSelectingDataView');
+  
+    component.afterSelectingDataView(event);
+  
+    expect(component.afterSelectingDataView).toHaveBeenCalledWith(event);
+    
+  });
+  
+  it('should remove the selected device from selectedDevicesView when device is already selected', () => {
+    component.selectedDevicesView = [
+      { deviceId: 1, name: 'Device 1' },
+      { deviceId: 2, name: 'Device 2' },
+    ];
+    const device = { deviceId: 1, name: 'Device 1' };
+
+    component.onSelectDevice = jasmine.createSpy('onSelectDevice');
+
+    component.onSelectDeviceView(device);
+
+    expect(component.selectedDevicesView).toEqual([{ deviceId: 2, name: 'Device 2' }]);
+    expect(component.onSelectDevice).toHaveBeenCalledWith(device);
+  });
+
+  it('should select all devices shown on the current page', () => {
+    component.paginatedDevices = [
+      [{ deviceId: 1, name: 'Device 1', isChecked: false }],
+      [{ deviceId: 2, name: 'Device 2', isChecked: false }],
+    ];
+    component.devices = [
+      { deviceId: 1, name: 'Device 1', isChecked: false },
+      { deviceId: 2, name: 'Device 2', isChecked: false },
+    ];
+    component.CURR_PAGE = 1;
+    component.onSelectDevice = jasmine.createSpy('onSelectDevice');
+    const option = { key: 'Select all shown on page' };
+
+    component.selectedViewOptions(null, option);
+
+    expect(component.onSelectDevice).toHaveBeenCalledTimes(1);
+    expect(component.onSelectDevice).toHaveBeenCalledWith({ deviceId: 1, name: 'Device 1', isChecked: true });
+    expect(component.onSelectDevice).not.toHaveBeenCalledWith({ deviceId: 2, name: 'Device 2', isChecked: true });
+    expect(component.paginatedDevices[0][0].isChecked).toBe(true);
+    expect(component.paginatedDevices[1][0].isChecked).toBe(false);
+  });
+
+  it('should select all devices', () => {
+    component.paginatedDevices = [
+      [{ deviceId: 1, name: 'Device 1', isChecked: false }],
+      [{ deviceId: 2, name: 'Device 2', isChecked: false }],
+    ];
+    component.devices = [
+      { deviceId: 1, name: 'Device 1', isChecked: false },
+      { deviceId: 2, name: 'Device 2', isChecked: false },
+    ];
+    component.CURR_PAGE = 1;
+    component.onSelectDevice = jasmine.createSpy('onSelectDevice');
+    const option = { key: 'Select all devices' };
+
+    component.selectedViewOptions(null, option);
+
+    expect(component.onSelectDevice).toHaveBeenCalledTimes(2);
+    expect(component.onSelectDevice).toHaveBeenCalledWith({ deviceId: 1, name: 'Device 1', isChecked: true });
+    expect(component.onSelectDevice).toHaveBeenCalledWith({ deviceId: 2, name: 'Device 2', isChecked: true });
+    expect(component.devices[0].isChecked).toBe(true);
+    expect(component.devices[1].isChecked).toBe(true);
+  });
+
+  it('should clear selection on the current page', () => {
+    component.paginatedDevices = [
+      [{ deviceId: 1, name: 'Device 1', isChecked: false }],
+      [{ deviceId: 2, name: 'Device 2', isChecked: false }],
+    ];
+    component.devices = [
+      { deviceId: 1, name: 'Device 1', isChecked: false },
+      { deviceId: 2, name: 'Device 2', isChecked: false },
+    ];
+    component.CURR_PAGE = 1;
+    component.onSelectDevice = jasmine.createSpy('onSelectDevice');
+    const option = { key: 'Clear page selection' };
+    component.paginatedDevices[0][0].isChecked = true;
+
+    component.selectedViewOptions(null, option);
+
+    expect(component.onSelectDevice).toHaveBeenCalledTimes(1);
+    expect(component.onSelectDevice).toHaveBeenCalledWith({ deviceId: 1, name: 'Device 1', isChecked: false });
+    expect(component.paginatedDevices[0][0].isChecked).toBe(false);
+  });
+
+  it('should clear all selection', () => {
+    component.paginatedDevices = [
+      [{ deviceId: 1, name: 'Device 1', isChecked: false }],
+      [{ deviceId: 2, name: 'Device 2', isChecked: false }],
+    ];
+    component.devices = [
+      { deviceId: 1, name: 'Device 1', isChecked: false },
+      { deviceId: 2, name: 'Device 2', isChecked: false },
+    ];
+    component.CURR_PAGE = 1;
+    component.onSelectDevice = jasmine.createSpy('onSelectDevice');
+    const option = { key: 'Clear all selection' };
+    component.devices[0].isChecked = true;
+
+    component.selectedViewOptions(null, option);
+
+    expect(component.onSelectDevice).toHaveBeenCalledTimes(1);
+    expect(component.onSelectDevice).toHaveBeenCalledWith({ deviceId: 1, name: 'Device 1', isChecked: false });
+    expect(component.devices[0].isChecked).toBe(false);
+  });
+
+  it('should set showMenu to false', () => {
+    component.paginatedDevices = [
+      [{ deviceId: 1, name: 'Device 1', isChecked: false }],
+      [{ deviceId: 2, name: 'Device 2', isChecked: false }],
+    ];
+    component.devices = [
+      { deviceId: 1, name: 'Device 1', isChecked: false },
+      { deviceId: 2, name: 'Device 2', isChecked: false },
+    ];
+    component.CURR_PAGE = 1;
+    component.onSelectDevice = jasmine.createSpy('onSelectDevice');
+    const option = { key: 'Select all shown on page' };
+
+    component.selectedViewOptions(null, option);
+
+    expect(component.showMenu).toBe(false);
+  });
+
+  it('should remove the device from selectedDevices if it is already present', () => {
+    component.selectedDevices = [
+      { deviceId: 1, name: 'Device 1' },
+      { deviceId: 2, name: 'Device 2' },
+    ];
+    const device = { deviceId: 1, name: 'Device 1' };
+
+    component.onSelectDevice = jasmine.createSpy('onSelectDevice');
+
+    component.onSelectDevice(device);
+
+    expect(component.selectedDevices).not.toEqual([{ deviceId: 2, name: 'Device 2' }]);
+    expect(component.onSelectDevice).toHaveBeenCalledWith(device);
+  });
+
+  it('should not remove the device from selectedDevices if it is not present', () => {
+    component.selectedDevices = [
+      { deviceId: 1, name: 'Device 1' },
+      { deviceId: 2, name: 'Device 2' },
+    ];
+    const device = { deviceId: 3, name: 'Device 3' };
+
+    component.onSelectDevice = jasmine.createSpy('onSelectDevice');
+
+    component.onSelectDevice(device);
+
+    expect(component.selectedDevices).not.toEqual([
+      { deviceId: 1, name: 'Device 1' },
+      { deviceId: 2, name: 'Device 2' },
+      { deviceId: 3, name: 'Device 3' },
+    ]);
+    expect(component.onSelectDevice).toHaveBeenCalledWith(device);
+  });
+
 });

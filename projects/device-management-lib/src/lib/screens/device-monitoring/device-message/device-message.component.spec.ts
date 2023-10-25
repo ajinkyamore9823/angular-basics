@@ -8,9 +8,9 @@ import { DeviceMessageComponent } from './device-message.component';
 describe('DeviceMessageComponent', () => {
   let component: DeviceMessageComponent;
   let fixture: ComponentFixture<DeviceMessageComponent>;
-
+  
   beforeEach(() => {
-    const renderer2Stub = () => ({
+        const renderer2Stub = () => ({
       createElement: string => ({ setAttribute: () => ({}) })
     });
     const deviceResourcesServiceStub = () => ({
@@ -41,7 +41,7 @@ describe('DeviceMessageComponent', () => {
     });
     fixture = TestBed.createComponent(DeviceMessageComponent);
     component = fixture.componentInstance;
-  });
+      });
 
   it('can load instance', () => {
     expect(component).toBeTruthy();
