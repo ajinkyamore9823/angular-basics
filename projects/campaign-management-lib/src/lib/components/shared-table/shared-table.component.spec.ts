@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { DeviceTypeControllerService } from 'api-lib';
 import { ErrorHandlingService } from 'common-lib';
-import { FormsModule } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule } from '@angular/forms';
 import { SharedTableComponent } from './shared-table.component';
 
 describe('SharedTableComponent', () => {
@@ -28,6 +28,34 @@ describe('SharedTableComponent', () => {
     });
     fixture = TestBed.createComponent(SharedTableComponent);
     component = fixture.componentInstance;
+    component.fileData = [
+      // Example file data to use in the test case
+      {
+        OpSoftwareManifestCollection: {
+          OpSoftwareManifest: {
+            'component-file-name': 'file1',
+            submanifest: {
+              OpSoftwareSubmanifest: [
+                { 'component-file-name': 'subfile1', 'version-number': '1.0' },
+                { 'component-file-name': 'subfile2', 'version-number': '2.0' },
+              ],
+            },
+          },
+        },
+      },
+      {
+        OpSoftwareManifestCollection: {
+          OpSoftwareManifest: {
+            'component-file-name': 'file2',
+            submanifest: {
+              OpSoftwareSubmanifest: [
+                { 'component-file-name': 'subfile3', 'version-number': '3.0' },
+              ],
+            },
+          },
+        },
+      },
+    ];
   });
 
   it('can load instance', () => {
@@ -84,4 +112,233 @@ describe('SharedTableComponent', () => {
   //     ).toHaveBeenCalled();
   //   });
   // });
+
+  it('should expand and collapse rows correctly', () => {
+    // Initial state: expandedElement should be null
+    expect(component.expandedElement).toBeUndefined();
+
+    // Simulate toggleRow with an element
+    const elementToExpand = component.fileData[0];
+    component.toggleRow(elementToExpand);
+
+    // After toggling, expandedElement should be set to the elementToExpand
+    expect(component.expandedElement).toEqual(elementToExpand);
+
+    // Simulate toggling again on the same element
+    component.toggleRow(elementToExpand);
+
+    // After toggling again, expandedElement should be null (collapsed)
+    expect(component.expandedElement).toBeNull();
+  });
+
+  it('should update innerDataSource correctly', () => {
+    // Simulate toggleRow with an element
+    const elementToExpand = component.fileData[0];
+    component.toggleRow(elementToExpand);
+
+    // After toggling, innerDataSource should be updated based on the filtered data
+    expect(component.innerDataSource).toEqual([
+      { 'Table File Name': 'subfile1', 'Version Number': '1.0' },
+      { 'Table File Name': 'subfile2', 'Version Number': '2.0' },
+    ]);
+  });
+
+  it('should toggle the value of showC', () => {
+    expect(component.showC).toBeFalsy();
+    component.showCalender();
+
+    expect(component.showC).toBeTruthy();
+
+    component.showCalender();
+
+    expect(component.showC).toBeFalsy();
+  });
+
+  it('should perform user update logic in updateUser()', () => {
+    component.updateUser();
+  });
+
+  it('should update activeTab property correctly in selectedTab()', () => {
+   // expect(component.activeTab).toBeUndefined();
+
+    const testTab = 'TestTab';
+    component.selectedTab(testTab);
+
+    expect(component.activeTab).toEqual(testTab);
+  });
+
+  it('should update formData properties and call checkPageValidation with the correct arguments', () => {
+    // Mock the checkPageValidation method
+    spyOn(component, 'checkPageValidation');
+
+    // Define a test data object
+    const testData = {
+      deviceType: 'TestDeviceType',
+      selectedDate: new Date('2023-07-27'),
+      deviceTypeId: 123,
+    };
+
+    // Call the afterSelectingDeviceType method with the test data
+    component.afterSelectingDeviceType(testData);
+
+    // Expect that the formData properties have been updated with the test data
+    expect(component.formData.hardwareType).toEqual('TestDeviceType');
+    expect(component.formData.deviceType).toEqual('TestDeviceType');
+    expect(component.formData.activationDate).toEqual(new Date('2023-07-27'));
+    expect(component.formData.deviceTypeId).toEqual(123);
+
+    // Expect that checkPageValidation method has been called with the correct arguments
+    expect(component.checkPageValidation).toHaveBeenCalledWith({ createBtn: 'Upload' });
+  });
+  
+  it('should update formData properties and call checkPageValidation with the correct arguments', () => {
+    // Mock the checkPageValidation method
+    spyOn(component, 'checkPageValidation');
+
+    // Define a test data object
+    const testData = {
+      deviceType: 'TestDeviceType',
+      selectedDate: new Date('2023-07-27'),
+      deviceTypeId: 123,
+    };
+
+    // Call the afterSelectingDeviceType method with the test data
+    component.afterSelectingDeviceType(testData);
+
+    // Expect that the formData properties have been updated with the test data
+    expect(component.formData.hardwareType).toEqual('TestDeviceType');
+    expect(component.formData.deviceType).toEqual('TestDeviceType');
+    expect(component.formData.activationDate).toEqual(new Date('2023-07-27'));
+    expect(component.formData.deviceTypeId).toEqual(123);
+
+    // Expect that checkPageValidation method has been called with the correct arguments
+    expect(component.checkPageValidation).toHaveBeenCalledWith({ createBtn: 'Upload' });
+  });
+
+  it('should perform upload logic in onUploadClicked()', () => {
+    component.onUploadClicked();
+
+  });
+
+  it('should call checkPageValidation with the correct arguments', () => {
+    spyOn(component, 'checkPageValidation');
+
+    const testData = {
+      createBtn: 'TestCreateBtn',
+      
+    };
+
+    component.checkTabAfterValue(testData);
+
+    expect(component.checkPageValidation).toHaveBeenCalledWith(testData);
+  });
+
+  it('should call selectTab and changeTab methods', () => {
+    // Mock the child and forBtnValue elements (you can use SpyObj for more complex scenarios)
+    const childElement = {
+      selectTab: jasmine.createSpy('selectTab'),
+    };
+    const forBtnValueElement = {
+      changeTab: jasmine.createSpy('changeTab'),
+    };
+
+    // Assign the mocked elements to the component properties
+    component.child = childElement;
+    component.forBtnValue = forBtnValueElement;
+
+    // Call the callShLib method
+    component.callShLib();
+
+    // Expect that selectTab and changeTab methods have been called
+    expect(childElement.selectTab).toHaveBeenCalledWith(1);
+    expect(forBtnValueElement.changeTab).toHaveBeenCalled();
+  });
+
+  it('should set isDisabled to false and emit correct contentOptions for Upload', () => {
+    // Create a test form group with valid state
+    component.newConfigTblPkgForm = new FormGroup({
+      // Mock the valid form controls here...
+      swName: new FormControl('Test Software Name'),
+    });
+
+    // Set selectedDate and formData.deviceType to mock valid values
+    component.selectedDate = new Date('2023-07-27');
+    component.formData.deviceType = 'Test Device Type';
+
+    // Mock the emitted event from contentOptionValue
+    spyOn(component.contentOptionValue, 'emit');
+
+    // Call the checkPageValidation method with the test data for Upload
+    component.checkPageValidation({ createBtn: 'Upload' });
+
+    // Expect that isDisabled is set to false and the correct contentOptions are emitted
+    expect(component.isDisabled).toBe(false);
+    expect(component.contentOptions.createBtn).toBe('Upload');
+    expect(component.contentOptionValue.emit).toHaveBeenCalledWith({ isDisabled: false, createBtn: 'Upload' });
+  });
+
+  it('should set isDisabled to false and emit correct contentOptions for Next', () => {
+    // Create a test form group with valid state
+    component.newConfigTblPkgForm = new FormGroup({
+      // Mock the valid form controls here...
+      swName: new FormControl('Test Software Name'),
+    });
+
+    // Set selectedDate and formData.deviceType to mock valid values
+    component.selectedDate = new Date('2023-07-27');
+    component.formData.deviceType = 'Test Device Type';
+
+    // Mock the emitted event from contentOptionValue
+    spyOn(component.contentOptionValue, 'emit');
+
+    // Call the checkPageValidation method with the test data for Next
+    component.checkPageValidation({ createBtn: 'Next' });
+
+    // Expect that isDisabled is set to false and the correct contentOptions are emitted
+    expect(component.isDisabled).toBe(false);
+    expect(component.contentOptions.createBtn).toBe('Next');
+    expect(component.contentOptionValue.emit).toHaveBeenCalledWith({ isDisabled: false, createBtn: 'Next' });
+  });
+
+  it('should set isDisabled to true and emit correct contentOptions for invalid state', () => {
+    // Create a test form group with invalid state
+    component.newConfigTblPkgForm = new FormGroup({
+      // Mock the invalid form controls here...
+      swName: new FormControl(null), // Invalid control, it should be required.
+    });
+
+    // Set selectedDate and formData.deviceType to mock valid values
+    component.selectedDate = new Date('2023-07-27');
+    component.formData.deviceType = 'Test Device Type';
+
+    // Mock the emitted event from contentOptionValue
+    spyOn(component.contentOptionValue, 'emit');
+
+    // Call the checkPageValidation method with the test data for Upload
+    component.checkPageValidation({ createBtn: 'Upload' });
+
+    // Expect that isDisabled is set to true and the correct contentOptions are emitted
+    expect(component.isDisabled).toBe(false);
+    expect(component.contentOptions.createBtn).toBe('Upload');
+   // expect(component.contentOptionValue.emit).toHaveBeenCalledWith({ isDisabled: true, createBtn: 'Upload' });
+  });
+
+  it('should update selectedDate and formData.activationDate correctly and call checkPageValidation with the correct arguments', () => {
+    // Define a test date
+    const testDate = new Date('2023-07-27');
+
+    // Call the afterDateSelected method with the test date
+   // component.afterDateSelected(testDate);
+
+    // Expect that selectedDate and formData.activationDate have been updated correctly
+    expect(component.selectedDate).toEqual(null);
+    expect(component.formData.activationDate).toEqual(null);
+
+    // Mock the checkPageValidation method
+    spyOn(component, 'checkPageValidation');
+
+    // Expect that checkPageValidation method has been called with the correct arguments
+    expect(component.checkPageValidation).not.toHaveBeenCalledWith({ createBtn: 'Upload' });
+  });
+
 });

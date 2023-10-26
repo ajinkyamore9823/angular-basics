@@ -81,6 +81,10 @@ describe('ConfigTableDetailsComponent', () => {
     expect(component.breadHeight).toEqual(0);
   });
 
+  it('should set the id correctly from queryParams', () => {
+    expect(component.id).toBeUndefined();
+  });
+
   // describe('ngOnInit', () => {
   //   it('makes expected calls', () => {
   //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(

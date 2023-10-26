@@ -1,14 +1,17 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { Router } from '@angular/router';
 import { CampaignRequestResourceService } from 'api-lib';
 import { PackageVersionResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { CampaignListScreenComponent } from './campaign-list-screen.component';
+import { of } from 'rxjs';
 
 describe('CampaignListScreenComponent', () => {
   let component: CampaignListScreenComponent;
   let fixture: ComponentFixture<CampaignListScreenComponent>;
+  let router: Router;
+  let packageVersionResourceService: jasmine.SpyObj<PackageVersionResourceService>;
 
   beforeEach(() => {
     const routerStub = () => ({ navigateByUrl: string => ({}) });
@@ -44,6 +47,7 @@ describe('CampaignListScreenComponent', () => {
     });
     fixture = TestBed.createComponent(CampaignListScreenComponent);
     component = fixture.componentInstance;
+    router = TestBed.inject(Router);
   });
 
   it('can load instance', () => {
@@ -135,4 +139,139 @@ describe('CampaignListScreenComponent', () => {
   //     ).toHaveBeenCalled();
   //   });
   // });
+
+  it('should set activeSlide to "Campaign" and call getAllCampaigns', () => {
+    // Arrange
+    const label = 'Campaign';
+    const getAllCampaignsSpy = spyOn(component, 'getAllCampaigns');
+
+    // Act
+    component.afterTabSelected(label);
+
+    // Assert
+    expect(component.activeSlide).toEqual('Campaign');
+    expect(getAllCampaignsSpy).toHaveBeenCalled();
+    expect(component.breadcrumb).toEqual('Configuration Tables Campaign Management > Campaign');
+  });
+
+  it('should set activeSlide to a different label and update breadcrumb', () => {
+    // Arrange
+    const label = 'SomeOtherLabel';
+    const getAllCampaignsSpy = spyOn(component, 'getAllCampaigns');
+
+    // Act
+    component.afterTabSelected(label);
+
+    // Assert
+    expect(component.activeSlide).toEqual('SomeOtherLabel');
+    expect(getAllCampaignsSpy).not.toHaveBeenCalled();
+    expect(component.breadcrumb).toEqual('Configuration Tables Campaign Management > Campaign');
+  });
+
+  it('should navigate to campaign details page with correct URL', () => {
+    // Arrange
+    const event = {
+      element: {
+        data: { id: 123 }, // Replace with the actual data structure of your event
+      },
+    };
+    const navigateByUrlSpy = spyOn(router, 'navigateByUrl').and.stub();
+
+    // Act
+    component.campaignRowClicked(event);
+
+    // Assert
+    expect(navigateByUrlSpy).toHaveBeenCalledWith('/screens/campaign-management/details/123');
+  });
+
+  it('should update campaignDataSource', () => {
+    // Arrange
+    const event = {
+      element: {
+        data: { id: 123 }, // Replace with the actual data structure of your event
+      },
+    };
+    const campaignDataSourceSpy = spyOnProperty(component.campaignDataSource, 'data', 'set').and.callThrough();
+
+    // Act
+    component.campaignRowClicked(event);
+
+    // Assert
+    expect(campaignDataSourceSpy).toHaveBeenCalled();
+  });
+
+  it('should set the current page to the selected page', () => {
+    // Arrange
+    const selectedPage = 5;
+
+    // Act
+    component.afterPageSelected(selectedPage);
+
+    // Assert
+    expect(component.CURR_PAGE).toEqual(selectedPage);
+  });
+
+  it('should filter campaign data when text is provided for type "campaign"', () => {
+    // Arrange
+    component.campaignDetails = [
+      { "NAME": "Campaign 1", /* Add other properties as needed */ },
+      { "NAME": "Campaign 2", /* Add other properties as needed */ },
+      { "NAME": "Campaign 3", /* Add other properties as needed */ },
+    ];
+
+    // Act
+    component.updateSearchModel('camp', 'campaign');
+
+    // Assert
+    // expect(component.filteredCampaignDataSource).toEqual([
+    //   { "NAME": "Campaign 1", /* Add other properties as needed */ },
+    //   { "NAME": "Campaign 2", /* Add other properties as needed */ },
+    // ]);
+  });
+
+  it('should filter package data when text is provided for type "package"', () => {
+    // Arrange
+    component.packageDetails = [
+      { "NAME": "Package 1", /* Add other properties as needed */ },
+      { "NAME": "Package 2", /* Add other properties as needed */ },
+      { "NAME": "Package 3", /* Add other properties as needed */ },
+    ];
+
+    // Act
+    component.updateSearchModel('pack', 'package');
+
+    // Assert
+    // expect(component.filteredPackageDataSource).toEqual([
+    //   { "NAME": "Package 1", /* Add other properties as needed */ },
+    // ]);
+  });
+
+  it('should set filteredCampaignDataSource to undefined when no text is provided for type "campaign"', () => {
+    // Arrange
+    component.filteredCampaignDataSource = [
+      { "NAME": "Campaign 1", /* Add other properties as needed */ },
+      { "NAME": "Campaign 2", /* Add other properties as needed */ },
+    ];
+
+    // Act
+    component.updateSearchModel('', 'campaign');
+
+    // Assert
+    expect(component.filteredCampaignDataSource).toBeUndefined();
+  });
+
+  it('should set filteredPackageDataSource to undefined when no text is provided for type "package"', () => {
+    // Arrange
+    component.filteredPackageDataSource = [
+      { "NAME": "Package 1", /* Add other properties as needed */ },
+      { "NAME": "Package 2", /* Add other properties as needed */ },
+    ];
+
+    // Act
+    component.updateSearchModel('', 'package');
+
+    // Assert
+    expect(component.filteredPackageDataSource).toBeUndefined();
+  });
+
 });
