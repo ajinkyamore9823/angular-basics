@@ -1,0 +1,262 @@
+<listing-content-area [listOptions]="listOptions" pageTitle="Fleet Management" id="setPgeWdt"
+  breadcrumb="Fleet Management > Fleet Details" [selectedDevice]="selectedDevice">
+
+  <div style="position: sticky;top: 0px;right:0px; background-color: #1f2327;z-index: 10000;">
+    <!-- <tabs-content-area  [mainContentOptions]="mainContentOptions" id="btnRgtMrgn"></tabs-content-area> -->
+    <div style="position: absolute;right: 156px;z-index: 10000;top: 0.5em;margin: 0 13px;">
+      <app-button style="margin-left: 10px;" class="editBtn" [color]="editBtnColor">Edit Fleet</app-button>
+    </div>
+    <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
+      <app-button style="margin-left: 10px;" class="newBtn">+ New Fleet</app-button>
+    </div>
+    <tabs [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions"
+      (afterTabSelected)="afterTabSelected($event)"></tabs>
+  </div>
+  <div class="tab-container" style="overflow-y: scroll;
+    overflow-x: hidden;">
+    <ng-container *ngIf="activeSlide == 'Fleet Details'">
+      <div class="py-3" style="padding: right 50px;">
+        <div class="upper-container" style="width:100% ; background: rgba(41, 61, 74, 0.457425);">
+          <!-- <div class="frame" style="border-right: 1px solid #636465; ">
+        <img class="img-resize" src="assets\img\icon\customerShape.png" alt="">
+      </div> -->
+          <div class="field-container">
+            <div class="content-1 col-md-12" style="border-bottom: 1px solid #636465; width: -webkit-fill-available;">
+              <div class="device-name col-md-4">
+                <h5 class="mb-1 content-heading">Fleet Name:</h5>
+                <h3 class="text-ellipses" title="">{{selectedFleet?.fleetName}}</h3>
+              </div>
+
+              <div class="device-type col-md-8" style="border-left: 1px solid #636465;height: 100%;">
+                <h5 class="mb-1 content-heading" style="width: 100%;">Fleet Descriptions:</h5>
+                <h3 class="" style="width: 100%;" title="">Fleet for cargo transporation</h3>
+              </div>
+            </div>
+            <div class="content-1 col-md-12" style="width: -webkit-fill-available;height: 102px;">
+              <div class="emailDiv col-md-4">
+                <h5 class="mb-1 content-heading">Customer:</h5>
+                <h3 class="text-ellipses" title="">Transport for London</h3>
+              </div>
+              <div class="device-type col-md-4" style="border-left: 1px solid #636465;height: 102px">
+                <h5 class="mb-1 content-heading">Asset Type:</h5>
+                <h3 class="text-ellipses" title="">Vehicles</h3>
+              </div>
+              <div class="device-type col-md-4" style="border-left: 1px solid #636465;height: 102px">
+                <h5 class="mb-1 content-heading" style="width:225px ;">Vehicle Count:</h5>
+                <h3 class="text-ellipses" title="">{{selectedFleet?.deviceCount}}</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="py-3" style="padding: right 50px;">
+        <div class="upper-container row" style="width:100% ; background: rgba(41, 61, 74, 0.457425);height: 705px;">
+          <div
+            style="width: 100%;height: 340px;display: flex;flex-direction: row;align-items: flex-start;border-bottom: 1px solid #636465;padding:0px">
+            <div class="frame" style="border-right: 1px solid #636465; height: 100%;">
+              <!-- <img class="img-resize" src="assets\img\icon\customerShape.png" alt=""> -->
+              total vehicles
+            </div>
+            <div class="field-container" style="height: 100%;">
+              <div class="content-1 col-md-12" style=" width: -webkit-fill-available;height: 100%;gap: 0px;">
+                <div class="emailDiv col-md-4" style="padding: 15px;text-align: center;gap: 0px;padding: 0px;">
+                  <div style="text-align: center;border-bottom: 1px solid #636465;width: 100%;padding: 15px;">
+                    <h5 class="mb-1 content-heading">Vehicle Status</h5>
+                  </div>
+                  <div style="text-align: center;width: 100%;padding: 10px;margin: 0;padding-top: 0px;">
+                    <div class="row" style="border-bottom: 1px solid #636465;padding: 10px;margin: 0px;">
+                      <span class="col-md-8" style="text-align: left;">In Service</span>
+                      <span class="col-md-4">10</span>
+                    </div>
+                    <div class="row" style="border-bottom: 1px solid #636465;padding: 10px;margin: 0px;">
+                      <span class="col-md-8" style="text-align: left;">Out Service</span>
+                      <span class="col-md-4">50</span>
+                    </div>
+                    <div class="row" style="border-bottom: 1px solid #636465;padding: 10px;margin: 0px;">
+                      <span class="col-md-8" style="text-align: left;">On Route</span>
+                      <span class="col-md-4">10</span>
+                    </div>
+                    <div class="row" style="border-bottom: 1px solid #636465;padding: 10px;margin: 0px;">
+                      <span class="col-md-8" style="text-align: left;">Off Duty</span>
+                      <span class="col-md-4">-</span>
+                    </div>
+                    <div class="row" style="border-bottom: 1px solid #636465;padding: 10px;margin: 0px;">
+                      <span class="col-md-8" style="text-align: left;">Idling</span>
+                      <span class="col-md-4">-</span>
+                    </div>
+                    <div class="row" style="border-bottom: 1px solid #636465;padding: 10px;margin: 0px;">
+                      <span class="col-md-8" style="text-align: left;">Accident</span>
+                      <span class="col-md-4">2</span>
+                    </div>
+                    <div class="row" style="padding: 10px;margin: 0px;">
+                      <span class="col-md-8" style="text-align: left;">Disposed</span>
+                      <span class="col-md-4">-</span>
+                    </div>
+                  </div>
+                  <!-- <h3 class="text-ellipses" title="{{selectionCustomer?.name}}">{{selectionCustomer?.name}}</h3> -->
+                </div>
+
+                <div class="device-type col-md-4"
+                  style="border-left: 1px solid #636465; height: 100%;gap: 0px;padding: 0px;">
+                  <div style="text-align: center;border-bottom: 1px solid #636465;width: 100%;padding: 15px;">
+                    <h5 class="mb-1 content-heading" style="width: 100%;">Maintenance Status</h5>
+                  </div>
+                  <div style="text-align: center;width: 100%;padding: 10px;margin: 0;padding-top: 0px;">
+                    <div class="row" style="border-bottom: 1px solid #636465;padding: 10px;margin: 0px;">
+                      <span class="col-md-8" style="text-align: left;">In Service</span>
+                      <span class="col-md-4">10</span>
+                    </div>
+                    <div class="row" style="border-bottom: 1px solid #636465;padding: 10px;margin: 0px;">
+                      <span class="col-md-8" style="text-align: left;">Out Service</span>
+                      <span class="col-md-4">50</span>
+                    </div>
+                    <div class="row" style="border-bottom: 1px solid #636465;padding: 10px;margin: 0px;">
+                      <span class="col-md-8" style="text-align: left;">On Route</span>
+                      <span class="col-md-4">10</span>
+                    </div>
+                    <div class="row" style="border-bottom: 1px solid #636465;padding: 10px;margin: 0px;">
+                      <span class="col-md-8" style="text-align: left;">Off Duty</span>
+                      <span class="col-md-4">-</span>
+                    </div>
+                    <div class="row" style="border-bottom: 1px solid #636465;padding: 10px;margin: 0px;">
+                      <span class="col-md-8" style="text-align: left;">Idling</span>
+                      <span class="col-md-4">-</span>
+                    </div>
+                    <div class="row" style="border-bottom: 1px solid #636465;padding: 10px;margin: 0px;">
+                      <span class="col-md-8" style="text-align: left;">Accident</span>
+                      <span class="col-md-4">2</span>
+                    </div>
+                    <div class="row" style="padding: 10px;margin: 0px;">
+                      <span class="col-md-8" style="text-align: left;">Disposed</span>
+                      <span class="col-md-4">-</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="device-type col-md-4"
+                  style="border-left: 1px solid #636465; height: 100%;text-align: center;gap: 0px;padding: 0px;">
+                  <div style="text-align: center;border-bottom: 1px solid #636465;width: 100%;padding: 15px;">
+                    <h5 class="mb-1 content-heading">Fault Status</h5>
+                  </div>
+                  <div style="text-align: center;width: 100%;padding: 10px;margin: 0;padding-top: 0px;">
+                    <div class="row" style="border-bottom: 1px solid #636465;padding: 10px;margin: 0px;">
+                      <span class="col-md-8" style="text-align: left;">In Service</span>
+                      <span class="col-md-4">10</span>
+                    </div>
+                    <div class="row" style="border-bottom: 1px solid #636465;padding: 10px;margin: 0px;">
+                      <span class="col-md-8" style="text-align: left;">Out Service</span>
+                      <span class="col-md-4">50</span>
+                    </div>
+                    <div class="row" style="border-bottom: 1px solid #636465;padding: 10px;margin: 0px;">
+                      <span class="col-md-8" style="text-align: left;">On Route</span>
+                      <span class="col-md-4">10</span>
+                    </div>
+                    <div class="row" style="border-bottom: 1px solid #636465;padding: 10px;margin: 0px;">
+                      <span class="col-md-8" style="text-align: left;">Off Duty</span>
+                      <span class="col-md-4">-</span>
+                    </div>
+                    <div class="row" style="border-bottom: 1px solid #636465;padding: 10px;margin: 0px;">
+                      <span class="col-md-8" style="text-align: left;">Idling</span>
+                      <span class="col-md-4">-</span>
+                    </div>
+                    <div class="row" style="border-bottom: 1px solid #636465;padding: 10px;margin: 0px;">
+                      <span class="col-md-8" style="text-align: left;">Accident</span>
+                      <span class="col-md-4">2</span>
+                    </div>
+                    <div class="row" style="padding: 10px;margin: 0px;">
+                      <!-- <span class="col-md-8" style="text-align: left;">Disposed</span>
+                  <span class="col-md-4">-</span> -->
+                      <h3
+                        style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 16px;color: #C1D82F;">
+                        View more...</h3>
+                    </div>
+                  </div>
+                </div>
+                <!-- <div class="device-type col-md-3"  >
+              <h5 class="mb-1 content-heading">Device Type</h5>
+              <h3 >Bus Validator </h3>
+          </div> -->
+              </div>
+              <!-- <div class="content-1 col-md-12" style="width: -webkit-fill-available">
+          <div class="device-name col-md-4">
+            <h5 class="mb-1 content-heading">Email:</h5>
+            <h3 class="text-ellipses" title="{{selectionCustomer?.email}}">{{selectionCustomer?.email}} </h3>
+          </div>
+          <div class="device-type col-md-4" style="border-left: 1px solid #636465; ">
+            <h5 class="mb-1 content-heading">Location:</h5>
+            <h3 class="text-ellipses" title="{{selectionCustomer?.location}}">{{selectionCustomer?.location}}</h3>
+          </div>
+          <div class="device-type col-md-4" style="border-left: 1px solid #636465; ">
+            <h5 class="mb-1 content-heading" style="width:225px ;">Contact Number:</h5>
+            <h3 class="text-ellipses" title="{{selectionCustomer?.contactNo}}">{{selectionCustomer?.contactNo}}</h3>
+          </div>
+        </div> -->
+            </div>
+          </div>
+
+          <div style="height: 365px;">
+            <div
+              style="padding:10px;font-family:'Roboto';font-style:normal;font-weight:400;font-size:16px;line-height:22px;align-items:center;text-align:center;letter-spacing:0.861588px;">
+              View Vehicles on Map</div>
+            <!-- <div></div> -->
+            <div class="map-container-ota-group">
+              <div id="geoFenceMap"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+    <ng-container *ngIf="activeSlide == 'No of Vehicles'">
+      <div style="overflow: hidden;">
+        Feature implementation is in progress..
+      </div>
+    </ng-container>
+    <ng-container *ngIf="activeSlide == 'Reports'">
+      <lib-device-message style="overflow: hidden;"></lib-device-message>
+    </ng-container>
+  </div>
+  <div #popupTemp style="visibility: hidden;">
+    <div class="customInfobox" style="padding: 10px;">
+      <div class="name">Device ID: 1234</div>
+      <div>Location: Hamilton</div>
+      <div>Latitude: 43.255722</div>
+      <div style="border-bottom: 1px solid gray; padding-bottom: 2px;">Longitude: -79.871101</div>
+      <div>Last updated on 05 Apr 2022, 12:30:00</div>
+      <div *ngIf="!trackingStarted"
+        style="display: flex; flex-direction: row; align-items: flex-start; padding: 8px 0px 0px; gap: 0px; width: 183px; height: 33px;">
+        <button mat-flat-button
+          style="margin-left: 10px;margin-left: 10px;display: flex;flex-direction: row;align-items: flex-start;padding: 2px 10px;gap: 10px;width: 102px;height: 25px;background: #2695df;border: 1px solid #2695df;border-radius: 4px;flex: none;order: 1;flex-grow: 0;font-family: 'Helvetica Neue';font-style: normal;font-weight: 400;font-size: 14px;line-height: 17px;color: #ffffff;"
+          class="newBtn" id="startTrackingBtn" (click)="startTracking($event, 'start')">
+          Start Tracking
+        </button>
+
+      </div>
+      <div *ngIf="trackingStarted"
+        style="display: flex; flex-direction: row; align-items: flex-start; padding: 8px 0px 0px; gap: 0px; width: 183px; height: 33px;">
+        <button mat-flat-button
+          style="margin-left: 10px;margin-left: 10px;display: flex;flex-direction: row;align-items: flex-start;padding: 2px 10px;gap: 10px;width: 102px;height: 25px;background: #2695df;border: 1px solid #2695df;border-radius: 4px;flex: none;order: 1;flex-grow: 0;font-family: 'Helvetica Neue';font-style: normal;font-weight: 400;font-size: 14px;line-height: 17px;color: #ffffff;"
+          class="newBtn" id="startTrackingBtn" (click)="startTracking($event, 'view')">
+          View Tracking
+        </button>
+        <button mat-flat-button style="display: flex;
+                flex-direction: row;
+                align-items: center;
+                padding: 4px 10px;
+                gap: 10px;
+                
+                width: 50px;
+                height: 25px;
+                
+                background: #E76C6C;
+                /* 2695DF */
+                
+                border: 1px solid #2695DF;
+                border-radius: 4px;" class="newBtn" id="startTrackingBtn" (click)="startTracking($event, 'stop')">
+          Stop
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+</listing-content-area>

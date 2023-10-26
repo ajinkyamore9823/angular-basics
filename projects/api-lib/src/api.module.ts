@@ -56,6 +56,20 @@ import { BinaryFileDetailsResourceService } from './api/binaryFileDetailsResourc
 import { SoftwareVersionResourceService } from './api/softwareVersionResource.service';
 import { BatchDetailResourceService } from './api/batchDetailResource.service';
 import { PauseCampaignRequestResourceService } from './api/pauseCampaignRequestResource.service';
+import { DriverScoreControllerService } from './api/driverScoreController.service';
+import { VehicleResourceService } from './api/vehicleResource.service';
+import { TrackVehicleControllerService } from './api/trackVehicleController.service';
+import { TrackDeviceControllerService } from './api/trackDeviceController.service';
+import { GeofenceConfigControllerService } from './api/geofenceConfigController.service';
+import { TblViolationDetailsResourceService } from './api/tblViolationDetailsResource.service';
+import { TblViolationDetailsControllerService } from './api/tblViolationDetailsController.service';
+import { TblScheduleControllerService } from './api/tblScheduleController.service';
+import { TblViolationReportControllerService } from './api/tblViolationReportController.service';
+import { GeofenceAssetMappingControllerService } from './api/geofenceAssetMappingController.service';
+import { GeofenceUserMappingControllerService } from './api/geofenceUserMappingController.service';
+import { GeofenceReportGeneratorControllerService } from './api/geofenceReportGeneratorController.service';
+import { TripSessionControllerService } from './api/tripSessionController.service';
+
 
 @NgModule({
   imports:      [],
@@ -110,7 +124,20 @@ import { PauseCampaignRequestResourceService } from './api/pauseCampaignRequestR
     BinaryFileDetailsResourceService,
     SoftwareVersionResourceService,
     BatchDetailResourceService,
-    PauseCampaignRequestResourceService
+    PauseCampaignRequestResourceService,
+    DriverScoreControllerService,
+    VehicleResourceService,
+    TrackVehicleControllerService,
+    TrackDeviceControllerService,
+    GeofenceConfigControllerService,
+    TblViolationDetailsResourceService,
+    TblViolationDetailsControllerService,
+    TblScheduleControllerService,
+    TblViolationReportControllerService,
+    GeofenceAssetMappingControllerService,
+    GeofenceUserMappingControllerService,
+    GeofenceReportGeneratorControllerService,
+    TripSessionControllerService
  ]
 })
 export class ApiModule {

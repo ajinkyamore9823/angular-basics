@@ -1,0 +1,315 @@
+<listing-content-area
+  [listOptions]="listOptions"
+  pageTitle="Driver Management"
+  breadcrumb="Driver Management > {{activeSlide}}"
+  [isCardSideBar]="false"
+>
+  <div
+    style="
+      position: sticky;
+      right: 0px;
+      background-color: #1f2327;
+      z-index: 10000;
+    "
+  >
+    <div
+      style="
+        display: flex;
+        position: absolute;
+        right: 16px;
+        top: 8px;
+        z-index: 10;
+      "
+    >
+      <button
+        type="button"
+        class="btn btn-secondary"
+        style="
+          margin-left: 10px;
+          font-size: 14px;
+          letter-spacing: 0;
+          line-height: 36px;
+          padding: 0 16px;
+          background: transparent;
+          width: 10rem;
+          border-radius: 4px;
+          border: 1px solid white;
+          cursor: auto;
+        "
+      >
+        EDIT DRIVER
+      </button>
+      <button
+        type="button"
+        class="btn btn-primary"
+        style="
+          margin-left: 10px;
+          background-color: #127aca;
+          font-size: 14px;
+          letter-spacing: 0;
+          line-height: 36px;
+          width: 10rem;
+          padding: 0 16px;
+          border-radius: 4px;
+          cursor: auto;
+        "
+      >
+        <i class="fa fa-plus" style="opacity: 0.8"></i>&nbsp;&nbsp; NEW DRIVER
+      </button>
+    </div>
+
+    <tabs
+      #tabsComp
+      [tabs]="mainContentOptions.tabs"
+      [mainContentOptions]="mainContentOptions"
+      (afterTabSelected)="afterTabSelected($event)"
+    ></tabs>
+  </div>
+  <!-- <tabs-content-area [mainContentOptions]="mainContentOptions"> -->
+  <div class="data-container">
+    <div class="py-3">
+      <tabs
+        [tabs]="mainContentOptions.tabs"
+        style="
+          display: block;
+          margin: 0 10px;
+          position: absolute;
+          z-index: 99999;
+          width: -webkit-fill-available;
+          top: 0;
+        "
+      ></tabs>
+      <ng-container *ngIf="activeSlide === 'Driver History'">
+        <div class="time-slot-container">
+          <div
+            class="time-slot"
+            [ngClass]="{ 'active-time-slot': timeSlot === 'WEEK' }"
+          >
+            This Week
+          </div>
+          <div
+            class="time-slot"
+            [ngClass]="{ 'active-time-slot': timeSlot === 'MONTH' }"
+          >
+            This Month
+          </div>
+          <div
+            class="time-slot"
+            [ngClass]="{ 'active-time-slot': timeSlot === 'MONTH_6' }"
+          >
+            Past 6 months
+          </div>
+        </div>
+        <br />
+        <lib-driver-details-feature-tabs
+          (optionEmitter)="setSelectedOption($event)"
+          [activeOption]="activeOption"
+          [finalDriverScore]="finalDriverScore"
+        ></lib-driver-details-feature-tabs>
+        <br />
+        <ng-container [ngSwitch]="activeOption">
+          <lib-trips-details-screen
+            [driverId]="selectedDriver.driverId"
+            *ngSwitchCase="'TRIP'"
+          >
+          </lib-trips-details-screen>
+          <lib-vehicles-used-screen
+            [driverId]="selectedDriver.driverId"
+            *ngSwitchCase="'VEHICLES'"
+          >
+          </lib-vehicles-used-screen>
+          <lib-driver-score-breakup
+            (driverScoreEmitter)="setFinalDriverScore($event)"
+            [driverId]="selectedDriver.driverId"
+            *ngSwitchCase="'SCORE'"
+          ></lib-driver-score-breakup>
+          <lib-faults-details
+            [driverId]="selectedDriver.driverId"
+            *ngSwitchCase="'FAULTS'"
+          ></lib-faults-details>
+          <lib-alert-details-screen
+            [driverId]="selectedDriver.driverId"
+            *ngSwitchCase="'ALERTS'"
+          >
+          </lib-alert-details-screen>
+        </ng-container>
+      </ng-container>
+      <ng-container *ngIf="activeSlide == 'Driver Details'">
+        <div class="tab-container">
+          <!-- 1st row -->
+          <div class="flex-row">
+            <div class="cell-dir-col">
+              <div class="cell-wrapper" style="border-right: 1px solid #4e5458">
+                <div class="flex-row align-items-center" style="height: 100%">
+                  <div class="cell-icon">
+                    <div class="user-fab fab-lg" style="flex-shrink: 0">
+                      {{
+                        getProfileLetters(
+                          selectedDriver?.firstName,
+                          selectedDriver?.lastName
+                        )
+                      }}
+                    </div>
+                  </div>
+
+                  <div
+                    class="d-flex flex-column justify-content-center align-items-start"
+                  >
+                    <label class="data-label">Driver Name:</label>
+
+                    <label style="font-size: 12px; color: #dadde0">{{
+                      selectedDriver?.login
+                    }}</label>
+                    <h3
+                      title="{{ selectedDriver?.driverName }}"
+                      class="data-value"
+                    >
+                      {{ selectedDriver?.driverName }}
+                    </h3>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- 2nd cell -->
+            <div class="cell-dir-col">
+              <div class="cell-wrapper">
+                <div class="flex-row align-items-center">
+                  <div class="cell-icon">
+                    <img
+                      class="details-icon"
+                      src="../../../assets/img/icon/user-icon-new.svg"
+                      alt=""
+                    />
+                  </div>
+
+                  <div
+                    class="d-flex flex-column justify-content-center align-items-start"
+                  >
+                    <label class="data-label">Customer:</label>
+                    <h3 class="data-value">
+                      {{ selectedDriver?.customerName }}
+                    </h3>
+                  </div>
+                </div>
+              </div>
+              <div class="cell-wrapper">
+                <div class="flex-row align-items-center">
+                  <div class="cell-icon">
+                    <img
+                      class="details-icon"
+                      src="../../../assets/img/icon/driver-role.svg"
+                      alt=""
+                    />
+                  </div>
+                  <div
+                    class="d-flex flex-column justify-content-center align-items-start"
+                  >
+                    <label class="data-label">Role:</label>
+                    <h3 title="{{ selectedDriver?.role }}" class="data-value">
+                      {{ selectedDriver?.role }}
+                    </h3>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2nd row -->
+          <div class="flex-row">
+            <div class="cell-wrapper" style="border-right: 1px solid #4e5458">
+              <div class="flex-row align-items-center">
+                <div class="cell-icon">
+                  <img
+                    class="details-icon"
+                    src="../../../assets/img/icon/email-icon.svg"
+                    alt=""
+                  />
+                </div>
+                <div
+                  class="d-flex flex-column justify-content-center align-items-start"
+                >
+                  <label class="data-label">Email:</label>
+                  <h3 class="data-value">
+                    {{ selectedDriver?.emailId || "NA" }}
+                  </h3>
+                </div>
+              </div>
+            </div>
+            <div class="cell-wrapper">
+              <div class="flex-row align-items-center">
+                <div class="cell-icon">
+                  <img
+                    class="details-icon"
+                    src="../../../assets/img/icon/phone-icon.svg"
+                    alt=""
+                  />
+                </div>
+                <div
+                  class="d-flex flex-column justify-content-center align-items-start"
+                >
+                  <label class="data-label">Phone:</label>
+                  <h3 class="data-value">
+                    {{ selectedDriver?.phoneNumber || "NA" }}
+                  </h3>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3rd row -->
+          <div class="flex-row">
+            <div
+              class="cell-wrapper"
+              style="
+                border-bottom: none !important;
+                border-right: 1px solid #4e5458;
+              "
+            >
+              <div class="flex-row align-items-center">
+                <div class="cell-icon">
+                  <img
+                    class="details-icon"
+                    src="../../../assets/img/icon/account-status-icon.svg"
+                    alt=""
+                  />
+                </div>
+                <div
+                  class="d-flex flex-column justify-content-center align-items-start"
+                >
+                  <label class="data-label">Account Status:</label>
+                  <h3 class="data-value">
+                    {{ selectedDriver?.status }}
+                  </h3>
+                </div>
+              </div>
+            </div>
+
+            <div class="cell-wrapper" style="border-bottom: none !important">
+              <div class="flex-row align-items-center">
+                <div class="cell-icon">
+                  <img
+                    class="details-icon"
+                    src="../../../assets/img/icon/date-icon.svg"
+                    alt=""
+                  />
+                </div>
+                <div
+                  class="d-flex flex-column justify-content-center align-items-start"
+                >
+                  <label class="data-label">Date of Creation:</label>
+                  <h3 class="data-value">
+                    {{
+                      selectedDriver?.createdDate
+                        | date : "MMM d, y, h:mm:ss a" || "NA"
+                    }}
+                  </h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+  <!-- </tabs-content-area> -->
+</listing-content-area>

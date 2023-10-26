@@ -1,0 +1,37 @@
+<!-- <app-select-search [dropdownName]="'Column View'"
+  style="display: block; width: 35%; float: right; padding-bottom: 10px;" [options]="selectCols" [key]="'name'"
+  [isSelectAll]="false" [valueKey]="'value'" (afterSelected)="afterColSelect($event)" [value]="selectedTableColumn"
+  [isSearch]="true" [isCheckbox]="true" class="multiSelect"></app-select-search> -->
+<div style="float:left;width:100%">
+  <ngx-datatable style="width: 100%;" class="bootstrap" [rows]="rows" [columnMode]="ColumnMode.force"
+    [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [selected]="selected"
+    [selectionType]="SelectionType.checkbox" (activate)="onActivate($event)" [rowClass]="getRowClass">
+    <ngx-datatable-column *ngFor="let col of cols" [name]="keyCol[col]" [prop]="col" [sortable]="false">
+      <ng-template let-c="prop" let-row="row" let-value="value" let-i="index" ngx-datatable-cell-template>
+         <!-- Action Column -->
+        <span *ngIf="col === 'actions'">
+          <button mat-icon-button color="warn" (click)="onEditSchedule(row.scheduleId)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="accent" (click)="onDelete(row)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </span>
+         <!-- Status Column -->
+        <span *ngIf="col === 'Status'">
+          <label style="margin-top: 7px;" class="switch" (click)="scheduleStatus(row, $event)">
+            <input type="checkbox" [checked]="row.status === 'ACTIVE'" (click)="onToggleClick($event)"/>
+            <span class="slider round">{{row.status === 'ACTIVE' ? 'Active' : 'Inactive'}}</span>
+        </label> 
+        </span>
+        <span style="white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;" title="{{row[col]}}"> {{ row[col] || '' }}</span>
+        <mat-icon *ngIf="col == 'download'" (click)="sendRowDetails(row)" style="color:rgb(123, 123, 123); cursor: pointer;"
+          class="white-icon">download</mat-icon>
+          <img src="assets/img/icon/Delete.svg" alt="Cancel Icon"
+          *ngIf="col == ' '" (click)="deleteUser(row)" style="color:#ffff; cursor: pointer;margin-left: 13em;" />
+      </ng-template>
+    </ngx-datatable-column>
+  </ngx-datatable>
+</div>

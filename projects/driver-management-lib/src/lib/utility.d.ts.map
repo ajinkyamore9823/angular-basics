@@ -1,0 +1,1 @@
+{"version":3,"file":"utility.d.ts","sourceRoot":"ng://driver-management-lib/","sources":["lib/utility.ts"],"names":[],"mappings":"AAAA,qBAAa,OAAO;IAChB,MAAM,CAAC,iBAAiB,CAAC,SAAS,SAAM,EAAE,QAAQ,SAAM;IAIxD,qBAAqB,CAAC,GAAG,KAAA;IAIzB,MAAM,CAAC,yBAAyB,CAAC,IAAI,SAAM;IAQ3C,MAAM,CAAC,oBAAoB,IAAI,GAAG;IAOlC,MAAM,CAAC,MAAM,CAAC,GAAG,KAAA,EAAE,IAAI,KAAA,EAAE,YAAY,KAAA;CAOxC"}

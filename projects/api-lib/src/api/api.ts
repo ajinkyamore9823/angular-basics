@@ -95,6 +95,32 @@ export * from './batchDetailResource.service';
 import { BatchDetailResourceService } from './batchDetailResource.service';
 export * from './pauseCampaignRequestResource.service';
 import { PauseCampaignRequestResourceService } from './pauseCampaignRequestResource.service';
+export * from './driverScoreController.service';
+import { DriverScoreControllerService } from './driverScoreController.service';
+export * from './trackVehicleController.service';
+import { TrackVehicleControllerService } from './trackVehicleController.service';
+export * from './trackDeviceController.service';
+import { TrackDeviceControllerService } from './trackDeviceController.service';
+export * from './geofenceConfigController.service';
+import { GeofenceConfigControllerService } from './geofenceConfigController.service';
+export * from './tblViolationDetailsResource.service';
+import { TblViolationDetailsResourceService } from './tblViolationDetailsResource.service';
+export * from './tblViolationDetailsController.service';
+import { TblViolationDetailsControllerService } from './tblViolationDetailsController.service';
+export * from './tblScheduleController.service';
+import { TblScheduleControllerService } from './tblScheduleController.service';
+export * from './tblViolationReportController.service';
+import { TblViolationReportControllerService } from './tblViolationReportController.service';
+export * from './geofenceAssetMappingController.service';
+import { GeofenceAssetMappingControllerService } from './geofenceAssetMappingController.service';
+export * from './geofenceUserMappingController.service';
+import { GeofenceUserMappingControllerService } from './geofenceUserMappingController.service';
+export * from './geofenceReportGeneratorController.service';
+import { GeofenceReportGeneratorControllerService } from './geofenceReportGeneratorController.service';
+export * from './tripSessionController.service';
+import { TripSessionControllerService } from './tripSessionController.service';
+export * from './vehicleResource.service';
+import { VehicleResourceService } from './vehicleResource.service';
 
 
 export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeResourceService,
@@ -120,4 +146,9 @@ export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeRes
     FaultControllerService, HubConnStringControllerService,
     ReferenceDataFilesControllerService, PackageVersionRuleResourceService,
     SoftwareVersionResourceService, BinaryFileDetailsResourceService,
-    BatchDetailResourceService, PauseCampaignRequestResourceService];
+    BatchDetailResourceService, PauseCampaignRequestResourceService,DriverScoreControllerService,
+    TrackVehicleControllerService,TrackDeviceControllerService,GeofenceConfigControllerService,
+    TblViolationDetailsResourceService,TblViolationDetailsControllerService,TblScheduleControllerService,
+    TblViolationReportControllerService,GeofenceAssetMappingControllerService,GeofenceUserMappingControllerService,
+    GeofenceReportGeneratorControllerService,TripSessionControllerService,VehicleResourceService
+];

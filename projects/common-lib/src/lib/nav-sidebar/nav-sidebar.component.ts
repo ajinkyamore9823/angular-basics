@@ -31,6 +31,9 @@ export class NavSidebarComponent implements OnInit {
     'binary-mgmt': 'assets/img/software-component.svg',
     'campaign-mgmt': 'assets/img/Configuration.svg',
     'customer-mgmt': 'assets/img/Customer.svg',
+    'fleet-mgmt': 'assets/img/Fleet.svg',
+    'driver-mgmt': 'assets/img/Fleet.svg',
+    'trip-mgmt': 'assets/img/vehiclemonitoring.svg',
   };
 
   public activeIcons = {
@@ -42,6 +45,9 @@ export class NavSidebarComponent implements OnInit {
     'binary-mgmt': 'assets/img/software-component.svg',
     'campaign-mgmt': 'assets/img/Configuration.svg',
     'customer-mgmt': 'assets/img/Customer.svg',
+    'fleet-mgmt': 'assets/img/Fleet.svg',
+    'driver-mgmt': 'assets/img/Fleet.svg',
+    'trip-mgmt': 'assets/img/vehiclemonitoring.svg',
   };
 
   public navItems = [
@@ -192,7 +198,55 @@ export class NavSidebarComponent implements OnInit {
           link: '/screens/user-mgmt/customer-details'
         }
         ]
-    }
+    },
+    {
+      mode: 'fleet-mgmt',
+      tooltip: 'Fleet Management',
+      link: '',
+      img: 'assets/img/Fleet.svg',
+      showMenu: false,
+      onClick: () => { },
+      children: [
+        {
+          name: 'Fleet Management',
+          link: '/screens/fleet-mgmt/fleet-overview'
+        },
+        {
+          name: 'Driver Management',
+          link: '/screens/driver-mgmt/driver-details'
+        },
+        // {
+        //   name: 'Vechicle Details',
+        //   link: '/screens/fleet-mgmt/fleet-details'
+        // }
+      ]
+    },
+    {
+      mode: 'trip-mgmt',
+      tooltip: 'Trip Management',
+      link: '',
+      img: 'assets/img/vehiclemonitoring.svg',
+      showMenu: false,
+      onClick: () => { },
+      children: [
+        // {
+        //   name: 'Trip Management',
+        //   link: '/screens/trip-mgmt/trip-overview'
+        // },
+        // {
+        //   name: 'Track - TBD',
+        //   link: '/screens/trip-mgmt/trip-mgmt'
+        // },
+        {
+          name: 'Vehicle Monitoring',
+          link: '/screens/trip-mgmt/vehicle-monitoring'
+        },
+        {
+          name: 'Vehicle Geofence',
+          link: '/screens/trip-mgmt/vehicle-geofence'
+        }
+      ]
+    },
   ];
 
   constructor(
@@ -278,6 +332,16 @@ export class NavSidebarComponent implements OnInit {
             this.navItems[4].showMenu = false;
             this.navItems[3].showMenu = false;
             this.navItems[6].showMenu = !this.navItems[4].showMenu;
+          }
+          if (document.querySelector('#fleet-mgmt').contains(e.target as any)) {
+            this.navItems[0].showMenu = false;
+            this.navItems[1].showMenu = false;
+            this.navItems[2].showMenu = false;
+            this.navItems[3].showMenu = false;
+            this.navItems[4].showMenu = false;
+            this.navItems[5].showMenu = false;
+            this.navItems[6].showMenu = false;
+            this.navItems[7].showMenu = !this.navItems[7].showMenu;;
           }
           this.navItems.forEach(e => e.showMenu = false);
         }

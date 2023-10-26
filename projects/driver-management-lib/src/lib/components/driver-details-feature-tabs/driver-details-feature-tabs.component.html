@@ -1,0 +1,112 @@
+<div class="tabs-container">
+  <div class="row gap-2 m-0">
+    <div
+      class="col py-2 rounded"
+      [ngClass]="activeOption === 'TRIP' ? 'active-feature' : 'feature-slot'"
+      (click)="selectOption('TRIP')"
+    >
+      <div class="d-flex flex align-items-center justify-content-around">
+        <div>
+          <label>7</label>
+          <p>Trips</p>
+        </div>
+      </div>
+      <div>
+        <img class="img-resize" src="assets\img\icon\trips.svg" alt="" />
+      </div>
+    </div>
+    <div
+      class="col py-2 rounded"
+      [ngClass]="
+        activeOption === 'VEHICLES' ? 'active-feature' : 'feature-slot'
+      "
+      (click)="selectOption('VEHICLES')"
+    >
+      <div class="d-flex flex align-items-center justify-content-around">
+        <div>
+          <label>4</label>
+          <p>Vehicles</p>
+        </div>
+      </div>
+      <div>
+        <img class="img-resize" src="assets\img\icon\vehicles.svg" alt="" />
+      </div>
+    </div>
+    <div
+      class="col py-2 rounded"
+      [ngClass]="activeOption === 'ALERTS' ? 'active-feature' : 'feature-slot'"
+      (click)="selectOption('ALERTS')"
+    >
+      <div class="d-flex flex align-items-center justify-content-around">
+        <div>
+          <label>10</label>
+          <p>Alerts</p>
+        </div>
+      </div>
+      <div>
+        <img
+          class="img-resize"
+          src="assets\img\icon\vehicle_score.svg"
+          alt=""
+        />
+      </div>
+    </div>
+    <div
+      class="col py-2 rounded"
+      [ngClass]="activeOption === 'SCORE' ? 'active-feature' : 'feature-slot'"
+      (click)="selectOption('SCORE')"
+    >
+      <div class="d-flex flex align-items-center justify-content-around">
+        <div>
+          <label>{{finalDriverScore || 6.3}}</label>
+          <p>/10 Score</p>
+        </div>
+      </div>
+      <div>
+        <img
+          class="img-resize"
+          src="assets\img\icon\vehicle_score.svg"
+          alt=""
+        />
+      </div>
+    </div>
+    <div
+      class="col py-2 rounded"
+      [ngClass]="activeOption === 'KM' ? 'active-feature' : 'feature-slot'"
+      style="cursor:default;"
+    >
+      <div class="d-flex flex align-items-center justify-content-around">
+        <div>
+          <label>3896</label>
+          <p>km</p>
+        </div>
+      </div>
+      <div>
+        <img
+          class="img-resize"
+          src="assets\img\icon\vehicle_score.svg"
+          alt=""
+        />
+      </div>
+    </div>
+    <div
+      class="col py-2 rounded"
+      [ngClass]="activeOption === 'FAULTS' ? 'active-feature' : 'feature-slot'"
+      (click)="selectOption('FAULTS')"
+    >
+      <div class="d-flex flex align-items-center justify-content-around">
+        <div>
+          <label>14</label>
+          <p>Faults</p>
+        </div>
+      </div>
+      <div>
+        <img
+          class="img-resize"
+          src="assets\img\icon\vehicle_score.svg"
+          alt=""
+        />
+      </div>
+    </div>
+  </div>
+</div>
