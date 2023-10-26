@@ -68,7 +68,7 @@ export class UserDetailsScreenComponent implements OnInit {
       return;
     }
     this.userService.usersWithCustomerIdUsingGET(customer.customerId, 0, 1000).subscribe((c: any) => {
-      if (c.content.length > 0) {
+      if (c.size > 0) {
         //Remove duplicate user Id objects
         const filteredUsers = c.content.filter((obj, pos, arr) => arr.map(mapObj => mapObj['userId']).indexOf(obj['userId']) === pos);
         const usersList = [];
