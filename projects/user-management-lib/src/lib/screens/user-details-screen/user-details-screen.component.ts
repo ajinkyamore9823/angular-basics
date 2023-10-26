@@ -68,13 +68,21 @@ export class UserDetailsScreenComponent implements OnInit {
       return;
     }
     this.userService.usersWithCustomerIdUsingGET(customer.customerId, 0, 1000).subscribe((c: any) => {
-      if (c.size > 0) {
+      if (c.content.length > 0) {
+        //Remove duplicate user Id objects
+        const filteredUsers = c.content.filter((obj, pos, arr) => arr.map(mapObj => mapObj['userId']).indexOf(obj['userId']) === pos);
         const usersList = [];
-        c.content.forEach((z: any) => {
+        filteredUsers.forEach((z: any) => {
+          //Create list If multiple roles is assigned to user
+          let duplicateUsersObj = c.content.filter(user => user.userId == z.userId);
+          let userRolesList;
+          if(duplicateUsersObj.length > 1) {
+            userRolesList = duplicateUsersObj.map(user => user.roleName).join(', ');
+          }
           usersList.push({
             ...z,
             displayText: `${z.firstName} ${z.lastName}`,
-            userRoles: z.roleName,
+            userRoles: userRolesList || z.roleName,
             imageUrl: !z.imageUrl ? Utility.getProfileLetters(z.firstName, z.lastName) : z.imageUrl,
             userId: z.userId,
           });
