@@ -110,7 +110,7 @@ export class NewPackagesScreenComponent implements OnInit {
     this.child.showC = false;
   }
   goBack() {
-    this.router.navigateByUrl('/screens/software-management/packages');
+    this.router.navigateByUrl('/screens/package-management/packages');
   }
   onUploadClicked() {
 
@@ -259,7 +259,7 @@ export class NewPackagesScreenComponent implements OnInit {
             }
           });
           successPopup.afterClosed().subscribe(() => {
-            this.router.navigate(['/screens/software-management/packages']);
+            this.router.navigate(['/screens/package-management/packages']);
           });
         }));
       },
@@ -437,7 +437,7 @@ export class NewPackagesScreenComponent implements OnInit {
         }
       });
       successPopup.afterClosed().subscribe(() => {
-        this.router.navigate(['/screens/software-management/packages']);
+        this.router.navigate(['/screens/package-management/packages']);
       });
     }, error => {
       const failPopup = this.dialog.open(PopupComponent, {

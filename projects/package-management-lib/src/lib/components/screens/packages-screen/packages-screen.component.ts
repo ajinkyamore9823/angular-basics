@@ -1,7 +1,7 @@
 import { Component, OnInit, Renderer2 } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
-import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService, PackageDataResourceService } from 'api-lib';
+import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService, PackageDataResourceService, AccountResourceService } from 'api-lib';
 import { ErrorHandlingService, IntercomService, PaginationComponent } from 'common-lib';
 import * as moment_ from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
@@ -26,8 +26,8 @@ export class PackagesScreenComponent implements OnInit {
     public packageService: PackageVersionResourceService, private renderer: Renderer2,
     public deviceControllerService: DeviceControllerService, public fileUploadRequestService: FileUploadRequestResourceService,
     public packageDataService: PackageDataResourceService,
-    private localStorageService: LocalStorageService
-
+    private localStorageService: LocalStorageService,
+    private queueService:AccountResourceService
   ) { }
   displayedColumns: string[] = ['Action', 'Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
   defaultDisplayedColumn: string[] = ['Action', 'Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
@@ -132,7 +132,8 @@ export class PackagesScreenComponent implements OnInit {
     { Status: 'Approved', isSelected: false },
     { Status: 'Rejected', isSelected: false }
   ];
-  
+  isActionColumnVisible: boolean = false; // Flag to determine the visibility of the 'Action' column
+  userAuthorities: any;
 
 
 
@@ -160,7 +161,18 @@ export class PackagesScreenComponent implements OnInit {
     // this.getPackageData();
     this.onRadioPackageclick();
     this.breadHeight = this.intercom.getPersist('breadHeight');
-
+    this.queueService.getAccountDetailsUsingGET().subscribe((userDetails: any) => {
+      console.log("User Authority",userDetails)
+      // Extract the queue name from the API response
+      //  this.queueName = userDetails.queueName;
+      // console.log('Queue Name:', this.queueName);
+ 
+      // // Set the queue name in the QueueService for global access
+      // this.queueService.queueName = this.queueName;
+      // console.log('Queue Name1:', this.queueName);
+ 
+      // Subscribe to the WebSocket channel using the obtained queue name
+    });
   }
 
   afterPageSelected(page) {
@@ -469,4 +481,29 @@ isCheckboxVisible(status: string): boolean {
   return status.toLowerCase() === 'pending';
 }
   
+getUserAuthorities(){
+  // this.accountResourceService.getAccountDetailsUsingGET().subscribe((userDetails: any) => {
+  //   // Extract the queue name from the API response
+  //    this.queueName = userDetails.queueName;
+  //   console.log('Queue Name:', this.queueName);
+
+  //   // Set the queue name in the QueueService for global access
+  //   this.queueService.queueName = this.queueName;
+  //   console.log('Queue Name1:', this.queueName);
+
+  //   // Subscribe to the WebSocket channel using the obtained queue name
+  //   this.subscribeToUpdateStatusChannel();
+  // });
+}
+
+checkUserAuthorities() {
+  // Get user authorities from your authentication service
+  // const userAuthorities = this.accountResourceService.getUserAuthorities();
+
+  // Check if the user has 'packages:approve-package' authority
+  this.isActionColumnVisible = this.userAuthorities.includes('packages:approve-package');
+
+  
+}
+
 }

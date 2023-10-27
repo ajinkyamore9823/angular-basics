@@ -1,10 +1,10 @@
-<base-layout pageTitle="Software Management" breadcrumb="Software Management > Package Management">
+<base-layout pageTitle="Software Package Management" breadcrumb="Software Package Management > Package ">
   <div class="container-fluid py-4 px-5" style="width: 93vw;padding-top: 0px !important;">
     <div style="position: relative;">
 
       <div style="position: sticky;top: 0vh;background-color: #1f2327;z-index: 10000;" [ngStyle]="{'top': breadHeight}">
         
-        <tabs [tabs]='["Package Management"]' style="display: block;margin: 0 10px;"></tabs>
+        <tabs [tabs]='["Package "]' style="display: block;margin: 0 10px;"></tabs>
         <div style="position: absolute; right: 0; z-index: 10000; top: 0.5em;">
           <div class="main-container">
             <div class="radio-group">
@@ -55,35 +55,23 @@
 
               <mat-table [dataSource]="dataSource[CURR_PAGE - 1]">
 
-                <!-- <ng-container [matColumnDef]="'Action'">
-                  <mat-header-cell *matHeaderCellDef style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;">
-                    {{ 'Action' | uppercase }}&nbsp; <img (click)="sort('Action')" src="assets/img/sort.svg" />
+                <ng-container [matColumnDef]="'Action'">
+                  <mat-header-cell *matHeaderCellDef style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;max-width: 70px;">
+                    {{ 'Action' | uppercase }}&nbsp; 
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" style="padding-left: 2em !important;" class="mat-column-firstColumn">
+                  <mat-cell *matCellDef="let element" style="padding-left: 2em !important;max-width:70px;" class="mat-column-firstColumn">
                     <mat-checkbox [checked]="element.isSelected" (change)="toggleSelection(element)" *ngIf="isCheckboxVisible(element.Status)"></mat-checkbox>                   
                      <div style="font-family: 'Helvetica Neue'; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0 0px 0 0;" title="{{element['Action']}}">
                       {{ element['Action'] }}
                     </div>
                   </mat-cell>
-                </ng-container> -->
-
-                <ng-container matColumnDef="Action">
-                  <th mat-header-cell *matHeaderCellDef>Action
-                   
-                  </th>
-                  <td mat-cell *matCellDef="let element; let i = index" >
-                   
-                                        <mat-checkbox [checked]="element.isSelected"(change)="toggleSelection(element)" *ngIf="isCheckboxVisible(element.Status)"></mat-checkbox>                   
-
-                  </td>
                 </ng-container>
-                
                 
 
                 <ng-container [matColumnDef]="'Name'">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
-                      font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;">
+                      font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;margin-left: 30px;">
                     {{ 'Name' | uppercase}} &nbsp; <img (click)="sort('Name')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>

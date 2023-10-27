@@ -135,7 +135,7 @@ export class BinaryScreenComponent implements OnInit {
   }
 
   goBack() {
-    this.router.navigateByUrl('/screens/software-management/packages');
+    this.router.navigateByUrl('/screens/package-management/packages');
   }
 
   showCalender() {
@@ -345,7 +345,7 @@ handleDateSelection(selectedDate: Date) {
     this.intercom.showToaster('Please wait', `Binary file is mapping !`, TOASTER_TYPES.LOADING, 20);
     this.packageDataResourceService.createFileDownloadReqUsingPOST(requestJSON).subscribe((resp) => {
       this.intercom.showToaster('Success', 'Binary File mapped successfully !', TOASTER_TYPES.SUCCESS);
-      this.router.navigate(['/screens/software-management/packages']);
+      this.router.navigate(['/screens/package-management/packages']);
     }, (err) => {
       let title = 'Binary Mapping Failed';
       let desc = `Binary mapping failed due to "${err?.error?.detail}"`;
