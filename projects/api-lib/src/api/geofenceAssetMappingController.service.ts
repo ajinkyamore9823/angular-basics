@@ -35,7 +35,7 @@ import { Configuration } from '../configuration';
 @Injectable()
 export class GeofenceAssetMappingControllerService {
 
-    protected basePath = 'https://backend-dev.azurefd.net/services/geofencing';
+    protected basePath = 'https://kamp-backend-demo.azurefd.net/services/geofencing';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -47,7 +47,7 @@ export class GeofenceAssetMappingControllerService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://backend-dev.azurefd.net/services/geofencing';
+        this.basePath = 'https://kamp-backend-demo.azurefd.net/services/geofencing';
     }
 
     /**

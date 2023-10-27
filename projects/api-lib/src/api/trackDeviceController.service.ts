@@ -41,7 +41,7 @@ import { Configuration } from '../configuration';
 @Injectable()
 export class TrackDeviceControllerService {
 
-    protected basePath = 'https://backend-dev.azurefd.net/services/tracking';
+    protected basePath = 'https://kamp-backend-demo.azurefd.net/services/tracking';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -53,7 +53,7 @@ export class TrackDeviceControllerService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://backend-dev.azurefd.net/services/tracking';
+        this.basePath = 'https://kamp-backend-demo.azurefd.net/services/tracking';
     }
 
     /**

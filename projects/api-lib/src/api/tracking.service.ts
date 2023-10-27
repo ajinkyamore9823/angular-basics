@@ -31,7 +31,7 @@ import { LocalStorageService, CryptoServiceService } from 'common-lib';
 @Injectable({ providedIn: 'root' })
 export class TrackingService {
 
-    protected basePath = 'http://52.140.99.42:5001';
+    protected basePath = 'https://kamp-backend-demo.azurefd.net';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 

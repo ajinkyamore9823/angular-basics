@@ -33,7 +33,7 @@ import { Configuration } from '../configuration';
 @Injectable()
 export class GeofenceMasterControllerService {
 
-    protected basePath = 'https://backend-dev.azurefd.net/services/geofencing';
+    protected basePath = 'https://kamp-backend-demo.azurefd.net/services/geofencing';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
