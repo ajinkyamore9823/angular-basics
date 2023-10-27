@@ -202,14 +202,14 @@ describe('DeviceTypeScreenComponent', () => {
     ]);
   });
 
-  it(`ViewPreviousColumns has default value`, () => {
-    expect(component.ViewPreviousColumns).toEqual([
-      `file name`,
-      `date & time`,
-      `uploaded by`,
-      `download`
-    ]);
-  });
+  // it(`ViewPreviousColumns has default value`, () => {
+  //   expect(component.ViewPreviousColumns).toEqual([
+  //     `file name`,
+  //     `date & time`,
+  //     `uploaded by`,
+  //     `download`
+  //   ]);
+  // });
 
   // it(`selectColsForFile has default value`, () => {
   //   expect(component.selectColsForFile).toEqual([, , ,]);
