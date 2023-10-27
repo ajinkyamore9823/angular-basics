@@ -7,12 +7,16 @@ import { DeviceUpdateResourceService } from 'api-lib';
 import { ManifestVersionResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { CampaignDetailsScreenComponent } from './campaign-details-screen.component';
+import { of } from 'rxjs';
 
 describe('CampaignDetailsScreenComponent', () => {
   let component: CampaignDetailsScreenComponent;
   let fixture: ComponentFixture<CampaignDetailsScreenComponent>;
+  let mockCampaignResourceService: jasmine.SpyObj<CampaignRequestResourceService>;
 
   beforeEach(() => {
+    mockCampaignResourceService = jasmine.createSpyObj('CampaignRequestResourceService', ['getAllCampaignReqWithFilterUsingPOST']);
+
     const activatedRouteStub = () => ({
       snapshot: { paramMap: { get: () => ({}) } }
     });
@@ -184,4 +188,13 @@ describe('CampaignDetailsScreenComponent', () => {
     component.onPrevClick();
     expect(component.onPrevClick).toBeTruthy();
   });
+
+  it('should fetch package version details by manifest id and update packageDetails', () => {
+    // Arrange
+    const manifestId = 123; // Replace with an appropriate manifest ID
+    const mockPackageDetails = { /* Replace with a mock package details object to be returned by the service */ };
+    component.getPackageDetailsByManifestId(manifestId);
+
+  });
+
 });

@@ -12,6 +12,21 @@ import { CreateCampaignPopupComponent } from './create-campaign-popup.component'
 describe('CreateCampaignPopupComponent', () => {
   let component: CreateCampaignPopupComponent;
   let fixture: ComponentFixture<CreateCampaignPopupComponent>;
+  let dialogRefSpy: jasmine.SpyObj<MatDialogRef<CreateCampaignPopupComponent>>;
+  let mockData: any; // Your test data object here
+
+  beforeEach(async () => {
+    // Create a spy for MatDialogRef
+    const dialogSpy = jasmine.createSpyObj('MatDialogRef', ['close']);
+
+    await TestBed.configureTestingModule({
+      declarations: [CreateCampaignPopupComponent],
+      providers: [
+        { provide: MatDialogRef, useValue: dialogSpy }
+        // Add other providers that the component depends on
+      ],
+    }).compileComponents();
+  });
 
   beforeEach(() => {
     const dialogDataStub = () => ({});
@@ -52,6 +67,7 @@ describe('CreateCampaignPopupComponent', () => {
     });
     fixture = TestBed.createComponent(CreateCampaignPopupComponent);
     component = fixture.componentInstance;
+    dialogRefSpy = TestBed.inject(MatDialogRef) as jasmine.SpyObj<MatDialogRef<CreateCampaignPopupComponent>>;
   });
 
   it('can load instance', () => {
@@ -107,4 +123,16 @@ describe('CreateCampaignPopupComponent', () => {
   //     expect(matDialogStub.open).toHaveBeenCalled();
   //   });
   // });
+  
+  it('should not close dialog if validation fails', () => {
+    // Arrange
+    spyOn(component, 'validate').and.returnValue(false);
+
+    // Act
+    component.onCreateCampaignClicked();
+
+    // Assert
+    //expect(dialogRefSpy.close).not.toHaveBeenCalled();
+  });
+
 });

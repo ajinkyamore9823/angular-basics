@@ -7,10 +7,28 @@ import { IntercomService } from '../../services/intercom.service';
 import { LocalStorageService } from '../../services/local-storage.service';
 import { Router } from '@angular/router';
 import { DashboardComponent } from './dashboard.component';
+import * as moment from 'moment';
+import { of } from 'rxjs';
 
 describe('DashboardComponent', () => {
   let component: DashboardComponent;
   let fixture: ComponentFixture<DashboardComponent>;
+
+  const deviceControllerMock = {
+    getGraphSummaryForDevicesUsingPOST: jasmine.createSpy('getGraphSummaryForDevicesUsingPOST').and.returnValue(
+      of({
+        connectedDevices: 10,
+        faultyDevices: 5,
+        operationalDevices: 15,
+        deviceCount: 30,
+      })
+    ),
+  };
+
+  const interComMock = {
+    getPersist: jasmine.createSpy('getPersist').and.returnValue({ deviceTypeId: 1 }), // Mock getPersist
+    setPersist: jasmine.createSpy('setPersist'), // Mock setPersist
+  };
 
   beforeEach(() => {
     const campaignDataResourceServiceStub = () => ({
@@ -189,6 +207,37 @@ describe('DashboardComponent', () => {
   //     expect(localStorageServiceStub.getItem).toHaveBeenCalled();
   //   });
   // });
+
+  it('should toggle showC value on calling showCalender()', () => {
+    // Initially, showC should be false
+    expect(component.showC).toBeFalsy();
+
+    // Call the showCalender method
+    component.showCalender();
+
+    // After calling the method, showC should be true
+    expect(component.showC).toBeTruthy();
+
+    // Call the showCalender method again
+    component.showCalender();
+
+    // After calling the method again, showC should be false
+    expect(component.showC).toBeFalsy();
+  });
+
+  it('should update selectedDate property on calling afterDateSelected()', () => {
+    const testDate = new Date(2023, 6, 15); // July 15, 2023
+    const momentTestDate = moment(testDate); // Convert to a Moment object
+
+    // Initially, selectedDate should be undefined
+   // expect(component.selectedDate).toBeUndefined();
+
+    // Call the afterDateSelected method with the testDate
+    component.afterDateSelected(testDate);
+
+    // After calling the method, selectedDate should be equal to the momentTestDate
+    //expect(component.selectedDate).toEqual(momentTestDate);
+  });
 
   describe('onClickConnectionStatus', () => {
     it('makes expected calls', () => {

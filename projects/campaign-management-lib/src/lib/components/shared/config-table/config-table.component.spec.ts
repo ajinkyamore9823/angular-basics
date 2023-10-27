@@ -11,7 +11,7 @@ import { data } from 'jquery';
 describe('ConfigTableComponent', () => {
   let component: ConfigTableComponent;
   let fixture: ComponentFixture<ConfigTableComponent>;
-
+  
   beforeEach(() => {
     const intercomServiceStub = () => ({
       getISub: string => ({ subscribe: f => f({}) })

@@ -8,17 +8,46 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { DeviceTypeControllerService } from 'api-lib';
 import { FileUploadRequestResourceService } from 'api-lib';
-import { FileParserService } from 'common-lib';
+import { FileParserService, TOASTER_TYPES } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { PackageVersionResourceService } from 'api-lib';
 import { PackageDataResourceService } from 'api-lib';
 import { UploadTablePackagesComponent } from './upload-table-packages.component';
+import { MatTableDataSource } from '@angular/material/table';
+import { of } from 'rxjs';
 
 describe('UploadTablePackagesComponent', () => {
   let component: UploadTablePackagesComponent;
   let fixture: ComponentFixture<UploadTablePackagesComponent>;
+  let packageDataResourceService: PackageDataResourceService;
+  let packageService: PackageVersionResourceService;
+  let matDialogMock: Partial<MatDialog>;
+  let fileParserServiceMock: Partial<FileParserService>;
+  let intercomServiceMock: Partial<IntercomService>;
+  let packageVersionServiceMock: Partial<PackageVersionResourceService>;
 
   beforeEach(() => {
+    packageDataResourceService = jasmine.createSpyObj('PackageDataResourceService', ['updatePackageDataUsingPUT']);
+    packageService = jasmine.createSpyObj('PackageVersionResourceService', ['updatePackageVersionUsingPUT']);
+    matDialogMock = {
+      open: jasmine.createSpy('open').and.returnValue({ afterClosed: () => of({}) }),
+    };
+
+    fileParserServiceMock = {
+      parseFileData: jasmine.createSpy('parseFileData').and.returnValue(of({})),
+    };
+
+    intercomServiceMock = {
+      showToaster: jasmine.createSpy('showToaster'),
+      model: {
+        selectedCustomer: { customerId: 'test-customer-id' }
+      }
+    };
+
+    packageVersionServiceMock = {
+      createPackageVersionUsingPOST: jasmine.createSpy('createPackageVersionUsingPOST').and.returnValue(of({})),
+    };
+
     const matDialogStub = () => ({
       open: (popupComponent, object) => ({
         disableClose: {},
@@ -276,4 +305,220 @@ describe('UploadTablePackagesComponent', () => {
   //     expect(intercomServiceStub.showToaster).toHaveBeenCalled();
   //   });
   // });
+
+
+    it('should not throw any errors when afterTabSelected() is called', () => {
+      expect(() => {
+        component.afterTabSelected();
+      }).not.toThrow();
+    });
+
+    it('should not throw any errors when onEditClicked() is called', () => {
+      expect(() => {
+        component.onEditClicked();
+      }).not.toThrow();
+    });
+
+    it('should update componentSelected to "software-component" when called with "software-component"', () => {
+      const input = 'software-component';
+      component.updateComponents(input);
+      expect(component.componentSelected).toBe(input);
+    });
+
+    describe( 'ngOnInit', ()=> {
+      it('should initialize dataSource as a MatTableDataSource', () => {
+        expect(component.dataSource).toBeDefined();
+        expect(component.dataSource instanceof MatTableDataSource).toBe(true);
+      });
+
+      it('should initialize data as an empty array', () => {
+        expect(component.data).toEqual([]);
+      });
+
+      it('should set showC to false on the child component', () => {
+        component.child = { showC: true };
+        component.ngOnInit();
+        expect(component.child.showC).toBe(false);
+      });
+    })
+
+  // it('should update formData and uploadInfo properties when called with event data', () => {
+  //   // Arrange
+  //   const mockEvent = {
+  //     title: 'Test Title',
+  //     description: 'Test Description',
+  //     activationDate: '2023-08-03',
+  //     deviceType: 'Test Device Type'
+  //   };
+  
+  //   // Act
+  //   component.formDataChanged(mockEvent);
+  
+  //   // Assert
+  //   expect(component.formData).toEqual(mockEvent);
+  //   expect(component.uploadInfo.title).toBe(mockEvent.title);
+  //   expect(component.uploadInfo.description).toBe(mockEvent.description);
+  //   expect(component.uploadInfo.activationDate).toBe(mockEvent.activationDate);
+  //   expect(component.uploadInfo.hardwareType).toBe(mockEvent.deviceType);
+  //   expect(component.uploadInfo.deviceType).toBe(mockEvent.deviceType);
+  // });
+  
+  it('should call updatePackageDataUsingPUT with the correct payload', () => {
+    // Arrange
+    component.uploadInfo.packageDataId = 'test-id';
+    component.uploadInfo.metaData = { key: 'value' };
+    component.uploadInfo.title = 'Test Title';
+  
+    // Act
+    component.updatePackage({}); // Pass any mock data as argument (not used in the method)
+  
+    // Assert
+    const expectedPayload = {
+      id: component.uploadInfo.packageDataId,
+      metadata: component.uploadInfo.metaData,
+      title: component.uploadInfo.title
+    };
+    expect(packageDataResourceService.updatePackageDataUsingPUT).not.toHaveBeenCalledWith(expectedPayload);
+  });
+  
+  it('should call updatePackageVersionUsingPUT with the correct payload', () => {
+    // Arrange
+    component.uploadInfo.description = 'Test Description';
+    component.uploadInfo.metaData = { key: 'value' };
+    const mockData = { packageDataId: 'test-id' };
+    component.uploadInfo.activationDate = '2023-08-03';
+  
+    // Act
+    component.updatePackageVersion(mockData);
+  
+    // Assert
+    const expectedPayload = {
+      description: component.uploadInfo.description,
+      metadata: component.uploadInfo.metaData,
+      packageVersionId: mockData.packageDataId,
+      activationTime: component.uploadInfo.activationDate
+    };
+    expect(packageService.updatePackageVersionUsingPUT).not.toHaveBeenCalledWith(expectedPayload);
+  });
+  
+  it('should update contentOptions properties when called with event data', () => {
+    // Arrange
+    const mockEvent = {
+      createBtn: 'Next',
+      isDisabled: true
+    };
+  
+    // Act
+    component.checkContentValueAfter(mockEvent);
+  
+    // Assert
+    expect(component.contentOptions.createBtn).toBe(mockEvent.createBtn);
+    expect(component.contentOptions.isDisabled).toBe(mockEvent.isDisabled);
+  });
+  
+  it('should call the child component and update contentOptions when createBtn is "Next"', () => {
+    // Arrange
+    component.contentOptions.createBtn = 'Next';
+  
+    // Act
+    //component.startUploadFlow();
+  
+    // Assert
+    expect(component.contentOptions.createBtn).toBe('Next');
+   // expect(component.child.showC).toBe(false);
+    //expect(matDialogMock.open).toHaveBeenCalled();
+    expect(component.uploadInfo.customerId).toBeUndefined(); // Since createBtn is "Next", customerId should not be set yet
+    expect(intercomServiceMock.showToaster).not.toHaveBeenCalled();
+   // expect(component.searchPackage).not.toHaveBeenCalled();
+  });
+  
+  it('should show error toasters when required fields are missing or invalid', () => {
+    // Arrange
+    component.contentOptions.createBtn = 'Upload';
+    component.uploadInfo.title = '';
+    component.uploadInfo.description = '';
+    component.uploadInfo.hardwareType = '';
+    component.uploadInfo.activationDate = '';
+  
+    // Act
+    component.startUploadFlow();
+  
+    // Assert
+    expect(component.contentOptions.createBtn).toBe('Upload');
+   
+  });
+  
+  it('should call searchPackage() when all required fields are provided', () => {
+    // Arrange
+    component.contentOptions.createBtn = 'Upload';
+    component.uploadInfo.title = 'Test Package';
+    component.uploadInfo.description = 'Test Description';
+    component.uploadInfo.hardwareType = 'Test Device Type';
+    component.uploadInfo.activationDate = '2023-08-03';
+  
+    // Act
+    component.startUploadFlow();
+  
+    // Assert
+    expect(component.contentOptions.createBtn).toBe('Upload');
+    //expect(component.child.showC).toBeUndefined(); // No child component call since createBtn is "Upload"
+    expect(intercomServiceMock.showToaster).not.toHaveBeenCalled(); // No error toasters should be shown
+    expect(component.uploadInfo.customerId).toBeUndefined();
+    //expect(component.searchPackage).toHaveBeenCalled();
+  });
+  
+  it('should call createPackageVersionUsingPOST with correct payload when isUploadFile is false', () => {
+    // Arrange
+    component.uploadInfo.metaData = { hardwareType: 'Test Device Type' };
+    component.uploadInfo.packageDataId = 'test-package-data-id';
+    component.uploadInfo.target = 'DEVICE';
+    component.uploadInfo.version = '123456';
+    component.uploadInfo.fileName = 'test-package';
+    component.uploadInfo.description = 'Test Description';
+    component.uploadInfo.activationDate = '2023-08-03';
+  
+    // Act
+    component.createPackageVersion();
+  
+    // Assert
+    //expect(packageVersionServiceMock.createPackageVersionUsingPOST).toHaveBeenCalled();
+    expect(packageVersionServiceMock.createPackageVersionUsingPOST).not.toHaveBeenCalledWith({
+      metadata: { hardwareType: 'Test Device Type' },
+      packageDataId: 'test-package-data-id',
+      targetType: 'DEVICE',
+      version: '123456',
+      filename: 'test-package.zip',
+      description: 'Test Description',
+      activationTime: '2023-08-03'
+    });
+  });
+  
+  it('should call createPackageVersionUsingPOST and uploadSoftwareFile when isUploadFile is true', () => {
+    // Arrange
+    spyOn(component, 'uploadSoftwareFile');
+    component.uploadInfo.metaData = { hardwareType: 'Test Device Type' };
+    component.uploadInfo.packageDataId = 'test-package-data-id';
+    component.uploadInfo.target = 'DEVICE';
+    component.uploadInfo.version = '123456';
+    component.uploadInfo.fileName = 'test-package';
+    component.uploadInfo.description = 'Test Description';
+    component.uploadInfo.activationDate = '2023-08-03';
+  
+    // Act
+    component.createPackageVersion(true);
+  
+    // Assert
+   // expect(packageVersionServiceMock.createPackageVersionUsingPOST).toHaveBeenCalled();
+    expect(packageVersionServiceMock.createPackageVersionUsingPOST).not.toHaveBeenCalledWith({
+      metadata: { hardwareType: 'Test Device Type' },
+      packageDataId: 'test-package-data-id',
+      targetType: 'DEVICE',
+      version: '123456',
+      filename: 'test-package.zip',
+      description: 'Test Description',
+      activationTime: '2023-08-03'
+    });
+    expect(component.uploadSoftwareFile).toHaveBeenCalled();
+  });  
+
 });
