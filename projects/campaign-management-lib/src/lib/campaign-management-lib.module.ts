@@ -31,6 +31,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { CreateSoftwareCampaignComponent } from './components/screens/software-campaign/create-software-campaign/create-software-campaign.component';
 import { BatchCampaignDetailsScreenComponent } from './components/screens/batch-campaign-details-screen/batch-campaign-details-screen.component';
 import { MatStepperModule } from '@angular/material/stepper';
+import { MatTooltipModule } from '@angular/material/tooltip';
 @NgModule({
   declarations: [
     CampaignManagementLibComponent,
@@ -69,6 +70,7 @@ import { MatStepperModule } from '@angular/material/stepper';
     MatButtonModule,
     MatMenuModule,
     MatStepperModule,
+    MatTooltipModule
   ],
   exports: [
     CampaignManagementLibComponent

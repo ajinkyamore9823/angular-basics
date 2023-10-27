@@ -110,7 +110,8 @@ import { PauseCampaignRequestResourceService } from './api/pauseCampaignRequestR
     BinaryFileDetailsResourceService,
     SoftwareVersionResourceService,
     BatchDetailResourceService,
-    PauseCampaignRequestResourceService
+    PauseCampaignRequestResourceService,
+    PackageDataResourceService
  ]
 })
 export class ApiModule {

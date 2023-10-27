@@ -8,7 +8,7 @@
         <!-- Left Part of Top Section -->
         <div style="flex-basis: 400px; margin-right: 40px;">
           <!-- Target Type -->
-          <div style="padding: 20px 0;">
+          <div style="padding: 28px 0;">
             <div class="form-group form-flat d-flex align-items-center">
              <div class="p-2"></div>
               <div class="w-100">
@@ -157,6 +157,7 @@
                 name="campaignName"
                 class="form-control"
                 type="text"
+                maxlength=50
                 autocomplete="off"
                 style="height: 47px; border-radius: 8px; border: 1px solid #6D6E7066; gap: 10px;"
                 [value]="newCampaignForm.get('campaignNamePrefix').value + ' - ' + newCampaignForm.get('campaignName').value"
@@ -166,6 +167,9 @@
             <small style="font-size: 12px;" class="form-text text-danger" *ngIf="newCampaignForm.get('campaignName').hasError('required') && newCampaignForm.get('campaignName').touched">
                 {{ errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignName')).getErrorMsg }}
             </small>
+            <small style="font-size: 12px;" class="form-text text-danger" *ngIf="newCampaignForm.get('campaignName').hasError('maxlength') && newCampaignForm.get('campaignName').touched">
+              Campaign name cannot exceed 50 characters.
+          </small>
           </div>
         </div>
       </div>
@@ -176,10 +180,17 @@
          <div class="p-2"></div>
           <div class="w-100">
             <label for="email">Campaign Description:</label>
-            <textarea formControlName="campaignDescription" id="campaignDesc" name="campaignDesc" placeholder="Enter Campaign Description" class="form-control" type="text" autocomplete="off" style="width: 882px; height: 84px; padding: 12px 4px 4px 12px; border-radius: 8px; border: 1px solid #6D6E7066; gap: 10px;"></textarea>
+            <textarea formControlName="campaignDescription" maxlength=100 id="campaignDesc" name="campaignDesc" placeholder="Enter Campaign Description" class="form-control" type="text" autocomplete="off" style="width: 882px; height: 84px; padding: 12px 4px 4px 12px; border-radius: 8px; border: 1px solid #6D6E7066; gap: 10px;"></textarea>
       &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger" *ngIf="errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignDescription')).hasError">
         {{ errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignDescription')).getErrorMsg }}
+        
       </small>
+
+      <small style="font-size: 12px; line-height: 41px;" class="form-text text-danger" *ngIf="newCampaignForm.get('campaignDescription').hasError('pattern')">
+        Special characters are not allowed.
+      </small>
+      
+     
           </div>
         </div>
       </div>
@@ -193,7 +204,7 @@
         <!-- Left Part of Bottom Section -->
         <div style="flex: 1;">
           <!-- Priority -->
-          <div style="padding: 20px 0;">
+          <div style="padding: 20px 0;" class="dropDown">
             <div class="form-group form-flat d-flex align-items-center">
                <div class="p-2"></div>
               <div class="w-100">

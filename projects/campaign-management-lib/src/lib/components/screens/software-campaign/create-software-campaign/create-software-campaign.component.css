@@ -80,3 +80,7 @@
 
 
   }
+  .dropDown{
+box-sizing: border-box !important;
+  }
+

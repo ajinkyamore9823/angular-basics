@@ -299,8 +299,8 @@ export class NavSidebarComponent implements OnInit {
   }
 
   hasAuthority(authorityName: string): boolean {
-    console.log('Checking authority:', authorityName);
-    console.log('User Authorities:', this.user.authorities);
+    // console.log('Checking authority:', authorityName);
+    // console.log('User Authorities:', this.user.authorities);
 
     const hasAuth = this.user.authorities.includes(authorityName);
     console.log('Has Authority:', hasAuth);
