@@ -1,4 +1,4 @@
-import { TestBed, ComponentFixture, async } from '@angular/core/testing';
+import { TestBed, ComponentFixture, async, fakeAsync, tick } from '@angular/core/testing';
 import { DataTableComponent } from './data-table.component';
 import { DataTablesModule } from 'angular-datatables';
 import { ActivatedRoute } from '@angular/router';
@@ -40,7 +40,19 @@ const columnsData = [
 describe('DataTableComponent', () => {
     let component: DataTableComponent;
     let fixture: ComponentFixture<DataTableComponent>;
+    let dataTableServiceMock: any;
+    let dtInstanceMock: any;  
 
+    dataTableServiceMock = {
+      callback: jasmine.createSpy('callback')
+    };
+  
+    dtInstanceMock = {
+      ajax: {
+        reload: jasmine.createSpy('reload')
+      }
+    };
+  
     const setup = async (isFirstAjaxCall = true) => {
         TestBed.configureTestingModule({
         imports: [DataTablesModule, RouterTestingModule],

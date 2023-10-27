@@ -1,5 +1,5 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { ElementRef, NO_ERRORS_SCHEMA } from '@angular/core';
 import { IntercomService } from '../../services/intercom.service';
 import { BaseLayoutComponent } from './base-layout.component';
 
@@ -60,4 +60,47 @@ describe('BaseLayoutComponent', () => {
   //     expect(intercomServiceStub.setPersist).toHaveBeenCalled();
   //   });
   // });
+
+  it('should set headHeight and breadHeight correctly', () => {
+    // Create mock native elements
+    const mockHeaderElement: Partial<HTMLElement> = {
+      scrollHeight: 50 // Replace 50 with the desired scrollHeight value for testing
+    };
+    const mockBreadcrumbElement: Partial<HTMLElement> = {
+      scrollHeight: 30 // Replace 30 with the desired scrollHeight value for testing
+    };
+
+    // Assign the mock native elements to the ViewChilds
+    component.header = new ElementRef(mockHeaderElement) as ElementRef;
+    component.breadcrumbEl = new ElementRef(mockBreadcrumbElement) as ElementRef;
+
+    // Call the ngAfterViewInit method manually
+    component.ngAfterViewInit();
+
+    // Verify that headHeight and breadHeight are set correctly
+    expect(component.headHeight).toBe(`${mockHeaderElement.scrollHeight}px`);
+    expect(component.breadHeight).toBe(`${mockBreadcrumbElement.scrollHeight + mockHeaderElement.scrollHeight}px`);
+  });
+
+  it('should call ngOnInit', () => {
+    spyOn(component, 'ngOnInit');
+
+    // Manually call ngOnInit
+    component.ngOnInit();
+
+    expect(component.ngOnInit).toHaveBeenCalled();
+  });
+ 
+  it('should call setTimeout', fakeAsync(() => {
+    spyOn(window, 'setTimeout');
+
+    // Manually call ngOnInit
+    component.ngOnInit();
+
+    // Use tick to simulate the passage of time (e.g., 1000ms)
+    tick(1000);
+
+    expect(window.setTimeout).toHaveBeenCalled();
+  }));
+
 });

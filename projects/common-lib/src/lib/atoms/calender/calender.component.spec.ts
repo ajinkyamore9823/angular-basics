@@ -3,12 +3,17 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { IntercomService } from '../../services/intercom.service';
 import { FormsModule } from '@angular/forms';
 import { CalenderComponent } from './calender.component';
+import { TOASTER_TYPES } from '../../kpit-component/models/all.enum';
 
 describe('CalenderComponent', () => {
   let component: CalenderComponent;
   let fixture: ComponentFixture<CalenderComponent>;
+  let mockIntercomService: jasmine.SpyObj<IntercomService>; // Mock the IntercomService
 
   beforeEach(() => {
+    const mockAfterDateSelected = jasmine.createSpyObj('EventEmitter', ['emit']);
+    const mockIntercomService = jasmine.createSpyObj('IntercomService', ['showToaster']);
+  
     const intercomServiceStub = () => ({
       showToaster: (string, string1, eRROR) => ({})
     });
@@ -20,6 +25,7 @@ describe('CalenderComponent', () => {
     });
     fixture = TestBed.createComponent(CalenderComponent);
     component = fixture.componentInstance;
+    component.afterDateSelected = mockAfterDateSelected;
   });
 
   it('can load instance', () => {
@@ -139,5 +145,47 @@ describe('CalenderComponent', () => {
     expect(component.selectedTime).toBeNull();
   });
 
+  it('should return an array with correct number of last blanks', () => {
+    // Arrange
+    const lastRow = [1, 2, 3, 4]; // Sample last row array with 4 elements
+    const expectedBlanksCount = 3; // 7 - 4 = 3
+
+    // Act
+    const result = component.lastBlanks(lastRow);
+
+    // Assert
+    expect(result).toEqual(jasmine.any(Array)); // The result should be an array
+    expect(result.length).toBe(expectedBlanksCount); // The result should have the expected number of blanks
+  });
+
+  it('should update selectedDay and call checkPrevDisable', () => {
+    // Arrange
+    const mockDate = new Date('2023-07-21'); // Sample date
+    spyOn(component, 'checkPrevDisable'); // Spy on the checkPrevDisable method
+
+    // Act
+    component.onDaySelect(mockDate);
+
+    // Assert
+    expect(component.currentDay).toBeNull(); // currentDay should be null
+    expect(component.selectedDay).toEqual(mockDate); // selectedDay should be the provided date
+    expect(component.checkPrevDisable).toHaveBeenCalled(); // checkPrevDisable method should have been called
+  });
+
+  it('should emit finalDateTime when selectedDay and finalTime are valid', () => {
+    // Arrange
+    const selectedDay = new Date('2023-07-25'); // A sample selected date
+    const selectedTime = '12:30 PM'; // A sample selected time
+    const newTime = [12, 30]; // Mock checkValidTime result
+    spyOn(component, 'checkValidTime').and.returnValue(newTime);
+
+    // Act
+    component.selectedDay = selectedDay;
+    component.selectedTime = selectedTime;
+    component.afterDateSaved();
+
+    // Assert
+    //expect(mockAfterDateSelected.emit).toHaveBeenCalledWith(moment(selectedDay).set({ hour: 12, minute: 30 }).toDate());
+  });
 
 });

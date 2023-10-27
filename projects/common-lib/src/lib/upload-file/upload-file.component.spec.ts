@@ -5,12 +5,15 @@ import { SnackBarService } from "../services/snack-bar.service";
 import { UploadFileComponent } from "./upload-file.component";
 import { FileHandle } from "../kpit-component/custom-directives/drag-drop.directive";
 import { MatSnackBar } from "@angular/material/snack-bar";
+import { FileType } from "../../public-api";
+import { Subscription } from "rxjs";
 
 describe("UploadFileComponent", () => {
   let component: UploadFileComponent;
   let fixture: ComponentFixture<UploadFileComponent>;
   let uploadElement: HTMLElement;
-
+  let snackBarService: SnackBarService;
+  let uploadFileService: UploadFileService;
 
   beforeEach(() => {
     const uploadFileServiceStub = () => ({
@@ -31,6 +34,8 @@ describe("UploadFileComponent", () => {
     component = fixture.componentInstance;
     uploadElement = fixture.nativeElement.querySelector('#upload');
     fixture.detectChanges();
+    snackBarService = TestBed.inject(SnackBarService); // Inject the SnackBarService
+    uploadFileService = TestBed.inject(UploadFileService);
   });
 
   it("can load instance", () => {
@@ -141,4 +146,42 @@ describe("UploadFileComponent", () => {
     component.save();
     expect(component.savePressed.emit).toBeTruthy({ request: 'save', file: files, fileType: fileType });
   });
+
+  it('should call refresh method when fileType changes', () => {
+    // Arrange
+    spyOn(component, 'refresh');
+
+    // Act
+    component.ngOnChanges({
+      fileType: {
+        currentValue: 'newFileType', // Change this value to simulate a new fileType
+        previousValue: 'oldFileType', // Change this value to simulate the old fileType
+        firstChange: false,
+        isFirstChange: () => false,
+      },
+    });
+
+    // Assert
+    expect(component.refresh).toHaveBeenCalled();
+  });
+
+  it('should unsubscribe and emit submitErrorEvent when subscribeObject is not null and closed is false', () => {
+    // Arrange
+    spyOn(component.submitErrorEvent, 'emit');
+    const mockSubscription = new Subscription(); // Create a mock Subscription object
+    spyOn(mockSubscription, 'unsubscribe');
+    component.subscribeObject = mockSubscription;
+    component.fileType = FileType.MD; // Set fileType to trigger the emission of submitErrorEvent
+
+    // Act
+    component.ngOnDestroy();
+
+    // Assert
+    expect(mockSubscription.unsubscribe).toHaveBeenCalled();
+    expect(component.submitErrorEvent.emit).toHaveBeenCalledWith({
+      error: 'cancelled by user',
+      fileType: FileType.MD,
+    });
+  });
+
 });
