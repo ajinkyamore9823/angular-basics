@@ -28,7 +28,7 @@ import { Configuration } from '../configuration';
 import { LocalStorageService, CryptoServiceService } from 'common-lib';
 import { VehicleResponseDTO } from '../model/vehicleResponseDTO';
 
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class VehicleResourceService {
 
     protected basePath = 'http://52.140.99.42:8088';
