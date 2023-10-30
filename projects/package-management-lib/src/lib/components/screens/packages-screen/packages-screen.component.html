@@ -1,10 +1,10 @@
-<base-layout pageTitle="Software Management" breadcrumb="Software Management > Package Management">
+<base-layout pageTitle="Software Package Management" breadcrumb="Software Package Management > Package ">
   <div class="container-fluid py-4 px-5" style="width: 93vw;padding-top: 0px !important;">
     <div style="position: relative;">
 
       <div style="position: sticky;top: 0vh;background-color: #1f2327;z-index: 10000;" [ngStyle]="{'top': breadHeight}">
         
-        <tabs [tabs]='["Package Management"]' style="display: block;margin: 0 10px;"></tabs>
+        <tabs [tabs]='["Package "]' style="display: block;margin: 0 10px;"></tabs>
         <div style="position: absolute; right: 0; z-index: 10000; top: 0.5em;">
           <div class="main-container">
             <div class="radio-group">
@@ -14,15 +14,15 @@
           
             <div class="button-container" style=" display: flex;justify-content: flex-end; align-items: center; ">
               <div style="margin-right: 30px; min-width: 200px; max-height: 600px;">
-                <app-select-search [dropdownName]="'Select Properties'"
+                <app-select-search [dropdownName]="'Data View'"
                                   [options]="packageOptions" [key]="'key'" [isSelectAll]="false" [valueKey]="'value'" [label]="'Data View'"
-                                  (afterSelected)="afterSelectingColumns($event)" [value]="selectedtableColumns" [isSearch]="true" [isCheckbox]="true"
-                                  class="filterSelect2 col-md-6" [maxSelection]="7" [showSelectAll]="false"
-                              [searchPlaceholder]="'Select max 7 properties'">Data View>
+                                  (afterSelected)="afterSelectingDropdown($event)" [value]="selectedtableColumns" [isSearch]="true" [isCheckbox]="true"
+                                  class="filterSelect2 col-md-6" [maxSelection]="8" [showSelectAll]="false"
+                              [searchPlaceholder]="'Select max 8 properties'">Data View>
                 </app-select-search>
               </div>
-              <app-button style="margin-right: 10px;" (click)="onBinaryClicked()"> + Create Bundle Package</app-button>
-              <app-button style="margin-right: 10px;" (click)="onPackageClicked()">+ Upload Bundle Package</app-button>
+              <app-button style="margin-right: 10px;" (click)="onCreateBundleClicked()"> + Create Bundle Package</app-button>
+              <app-button style="margin-right: 10px;" (click)="onUploadFileClicked()">+ Upload Bundle Package</app-button>
             </div>
           </div>
           
@@ -55,16 +55,29 @@
 
               <mat-table [dataSource]="dataSource[CURR_PAGE - 1]">
 
+                <ng-container [matColumnDef]="'Action'">
+                  <mat-header-cell *matHeaderCellDef style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;max-width: 70px;">
+                    {{ 'Action' | uppercase }}&nbsp; 
+                  </mat-header-cell>
+                  <mat-cell *matCellDef="let element" style="padding-left: 2em !important; max-width: 70px;" class="mat-column-firstColumn">
+                    <mat-checkbox [checked]="element.isSelected" (change)="toggleSelection(element)" *ngIf="isCheckboxVisible(element.Status)"></mat-checkbox>
+                    <div style="font-family: 'Helvetica Neue'; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0 0px 0 0;" title="{{element['Action']}}">
+                      {{ element['Action'] }}
+                    </div>
+                  </mat-cell>
+                </ng-container>
+                
+
                 <ng-container [matColumnDef]="'Name'">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
-                      font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                      font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;margin-left: 30px;">
                     {{ 'Name' | uppercase}} &nbsp; <img (click)="sort('Name')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" style="padding-left: 1em !important;">
+                  <mat-cell *matCellDef="let element" style="padding-left: 2em !important;">
                     <div
-                      style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0; cursor: pointer;"
+                      style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 0px 0 0; cursor: pointer;"
                       (click)="onExternalLinkClicked(element)" title="{{element['Name']}}"> {{
                       element['Name'] }}</div>
                   </mat-cell>
@@ -162,24 +175,6 @@
                 </mat-cell>   
                 </ng-container>
 
-                <ng-container [matColumnDef]="'Approve/Reject'">
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ 'Approve/Reject' | uppercase}} &nbsp;
-                  </mat-header-cell>
-                  <div *ngFor="let packageVersion of dataSource[CURR_PAGE - 1]">
-                    <mat-cell *matCellDef="let element" style="padding-right: 0.5em !important;">
-                      <button mat-raised-button style="background-color: #00B918; color: white;
-                                    margin-left: 50px; z-index: 10000; top: 0.5em; margin: 0 13px; border-radius:
-                                    5px; border: none; border-radius: 4px; padding: 5px 10px;"
-                        (click)="onApproveClicked(element)">APPROVE</button>
-                      <button mat-raised-button style="background-color: #DF1E16; color: white;
-                                    margin-left: 10px; z-index: 10000; top: 0.5em; margin: 0 13px; border-radius:
-                                    5px; border: none; border-radius: 4px; padding: 5px 10px;"
-                        (click)="onRejectClicked(element)">REJECT</button>
-                    </mat-cell>
-                  </div>
-                </ng-container>
 
                 <ng-container [matColumnDef]="'Created By'">
                   <mat-header-cell *matHeaderCellDef
@@ -244,6 +239,10 @@
               </app-dropdown>
               </div>
             </div>
+              <div class="row-sb p-3 mt-3 vcenter" *ngIf="selectedItems.length > 0" >
+                <button mat-raised-button style="background-color: #00B918; color: white; margin-right: 10px; border-radius: 5px; border: none; border-radius: 4px;  height: 35px; width: 100px;" (click)="onApproveClicked(selectedItems)">APPROVE</button>
+                <button mat-raised-button style="background-color: #DF1E16; color: white; margin-right: 10px; border-radius: 5px; border: none; border-radius: 4px;  height: 35px; width: 100px;" (click)="onRejectClicked(selectedItems)">REJECT</button>
+              </div>
             <div class="px-3" *ngIf="PAGES > 1">
               <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
               </pagination>

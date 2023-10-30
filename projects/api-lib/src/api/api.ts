@@ -97,6 +97,7 @@ export * from './pauseCampaignRequestResource.service';
 import { PauseCampaignRequestResourceService } from './pauseCampaignRequestResource.service';
 
 
+
 export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeResourceService,
     UserAssetPermissionResourceService, UserResourceService, DeviceControllerService,
     DeviceGroupControllerService, DeviceTypeControllerService,
@@ -120,4 +121,4 @@ export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeRes
     FaultControllerService, HubConnStringControllerService,
     ReferenceDataFilesControllerService, PackageVersionRuleResourceService,
     SoftwareVersionResourceService, BinaryFileDetailsResourceService,
-    BatchDetailResourceService, PauseCampaignRequestResourceService];
+    BatchDetailResourceService, PauseCampaignRequestResourceService,PackageDataResourceService];
