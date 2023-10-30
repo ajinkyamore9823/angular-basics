@@ -66,4 +66,5 @@ deploy-frontend:
   when: manual
   only:
     - dev
+    - rsm-kamp-demo-merge
     - kamp-demo-rsm
