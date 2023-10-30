@@ -15,7 +15,6 @@ import { PackageDataUpdateReqDTO } from 'api-lib/model/packageDataUpdateReqDTO';
   selector: 'lib-packages-screen',
   templateUrl: './packages-screen.component.html',
   styleUrls: ['./packages-screen.component.scss'],
-
 })
 export class PackagesScreenComponent implements OnInit {
 
@@ -137,11 +136,11 @@ export class PackagesScreenComponent implements OnInit {
 
 
 
-  onPackageClicked() {
+  onUploadFileClicked() {
     this.router.navigateByUrl('/screens/software-management/new');
   }
 
-  onBinaryClicked() {
+  onCreateBundleClicked() {
     this.router.navigateByUrl('/screens/software-management/binary');
   }
 
@@ -154,26 +153,27 @@ export class PackagesScreenComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    console.log("ngoninit called")
+    this.queueService.getAccountDetailsUsingGET().subscribe((userDetails: any) => {
+      // Extract the queue name from the API response
+       this.userAuthorities = userDetails.authorities;
+      console.log('Authorities:', this.userAuthorities);
+ 
+      // Set the queue name in the QueueService for global access
+    
+      // Subscribe to the WebSocket channel using the obtained queue name
+      
+    });
     if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
       this.loggedUser = JSON.parse(this.localStorageService.getItem('userData'));
     }
     this.intercom.setSelectedModule('software-mgmt');
-    // this.getPackageData();
+    // this.getPackagesData();
     this.onRadioPackageclick();
     this.breadHeight = this.intercom.getPersist('breadHeight');
-    this.queueService.getAccountDetailsUsingGET().subscribe((userDetails: any) => {
-      console.log("User Authority",userDetails)
-      // Extract the queue name from the API response
-      //  this.queueName = userDetails.queueName;
-      // console.log('Queue Name:', this.queueName);
- 
-      // // Set the queue name in the QueueService for global access
-      // this.queueService.queueName = this.queueName;
-      // console.log('Queue Name1:', this.queueName);
- 
-      // Subscribe to the WebSocket channel using the obtained queue name
-    });
+  
   }
+
 
   afterPageSelected(page) {
     console.log(page);
@@ -204,7 +204,7 @@ export class PackagesScreenComponent implements OnInit {
     this.selectedRow = null;
   }
 
-  getPackageData() {
+  getPackagesData() {
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
     this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, null , 0, 1000).subscribe((data: any) => {
       this.content = data.content.map(x => {
@@ -273,7 +273,7 @@ export class PackagesScreenComponent implements OnInit {
       console.log("Updated date for : " + payload.packageVersionId);
       this.intercom.showToaster('Packge Version Updated', `The package activation date updated successfully`, TOASTER_TYPES.SUCCESS);
       this.show = 0;
-      this.getPackageData();
+      this.getPackagesData();
     }, error => {
       this.intercom.showToaster('Packge Version Update', `The package activation date update failed`, TOASTER_TYPES.ERROR);
     });
@@ -342,7 +342,7 @@ export class PackagesScreenComponent implements OnInit {
     this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.selectedPageSize)
   }
 
-  afterSelectingColumns(event) {
+  afterSelectingDropdown(event) {
     if (event) {
       this.displayedColumns = [...event.split(',')];
     } else {
@@ -471,6 +471,7 @@ onRejectClicked(selectedItems: any[]) {
         this.selectedItems.splice(index, 1);
       }
     }
+    
   }
 
   anyCheckboxSelected() {
@@ -478,32 +479,16 @@ onRejectClicked(selectedItems: any[]) {
 }
 
 isCheckboxVisible(status: string): boolean {
-  return status.toLowerCase() === 'pending';
-}
-  
-getUserAuthorities(){
-  // this.accountResourceService.getAccountDetailsUsingGET().subscribe((userDetails: any) => {
-  //   // Extract the queue name from the API response
-  //    this.queueName = userDetails.queueName;
-  //   console.log('Queue Name:', this.queueName);
+  const isPending = status.toLowerCase() === 'pending';
+  const hasApprovePackageAuthority = this.hasPackageApproveAuthority(); // Call your function to check authority
 
-  //   // Set the queue name in the QueueService for global access
-  //   this.queueService.queueName = this.queueName;
-  //   console.log('Queue Name1:', this.queueName);
-
-  //   // Subscribe to the WebSocket channel using the obtained queue name
-  //   this.subscribeToUpdateStatusChannel();
-  // });
+  return isPending && hasApprovePackageAuthority;
 }
 
-checkUserAuthorities() {
-  // Get user authorities from your authentication service
-  // const userAuthorities = this.accountResourceService.getUserAuthorities();
 
-  // Check if the user has 'packages:approve-package' authority
-  this.isActionColumnVisible = this.userAuthorities.includes('packages:approve-package');
-
-  
+hasPackageApproveAuthority(): boolean {
+  // Check if 'package-approve-pkg' authority is present in the user's authorities
+  return this.userAuthorities && this.userAuthorities.includes('packages:approve-package');
 }
 
 }
