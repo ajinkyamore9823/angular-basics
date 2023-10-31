@@ -3,6 +3,7 @@ import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTableModule } from '@angular/material/table';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { CommonLibModule } from 'common-lib';
 import { CampaignManagementLibComponent } from './campaign-management-lib.component';
 import { PackageManagementRoutingModule } from './campaign-management-lib.routing';
@@ -55,10 +56,11 @@ import { MatTooltipModule } from '@angular/material/tooltip';
   imports: [
     CommonModule,
     PackageManagementRoutingModule,
-     FormsModule,
+    FormsModule,
     ReactiveFormsModule,
     CommonModule,
     CommonLibModule,
+    BrowserAnimationsModule,
     MatTableModule,
     MatIconModule,
     MatRadioModule,
