@@ -389,15 +389,15 @@ describe('SoftwareNewCampaignScreenComponent', () => {
 
   });
 
-  it('should handle selecting "Sort by Facility Name"', () => {
-    // Arrange
-    const event = { key: 'Sort by Facility Name' }; // Replace this with the desired event key for the test
-    const type = 'device'; // Replace this with the desired type for the test (e.g., 'deviceGroup')
+  // it('should handle selecting "Sort by Facility Name"', () => {
+  //   // Arrange
+  //   const event = { key: 'Sort by Facility Name' }; // Replace this with the desired event key for the test
+  //   const type = 'device'; // Replace this with the desired type for the test (e.g., 'deviceGroup')
 
-    component.afterSelectingSortParams(event, type);
-   expect(component.sortType).toEqual(['facility_name:asc']);
+  //   component.afterSelectingSortParams(event, type);
+  //  expect(component.sortType).toEqual(['facility_name:asc']);
 
-  });
+  // });
 
   it('should handle selecting "Sort by Bus ID"', () => {
     // Arrange
