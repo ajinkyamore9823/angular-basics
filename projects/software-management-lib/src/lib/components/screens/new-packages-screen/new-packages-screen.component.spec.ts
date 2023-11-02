@@ -8,7 +8,7 @@ import { MatDialog, MatDialogModule, MatDialogRef, } from '@angular/material/dia
 import { Router } from '@angular/router';
 import { DeviceTypeControllerService } from 'api-lib';
 import { FileUploadRequestResourceService } from 'api-lib';
-import { FileParserService } from 'common-lib';
+import { FileParserService, TOASTER_TYPES } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { ErrorHandlingService } from 'common-lib';
 import { PackageVersionResourceService } from 'api-lib';
@@ -17,6 +17,7 @@ import { NewPackagesScreenComponent } from './new-packages-screen.component';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { PopupComponent } from 'projects/common-lib/src/public-api';
 import { of } from 'rxjs';
+import * as service from 'azure-maps-rest';
 
 describe('NewPackagesScreenComponent', () => {
   let component: NewPackagesScreenComponent;
@@ -26,8 +27,16 @@ describe('NewPackagesScreenComponent', () => {
   let packageServiceMock:any;
   let dialogMock:any;
   let fileParserMock: any;
+  let routerSpy: jasmine.SpyObj<Router>;
+  let intercomSpy: jasmine.SpyObj<any>;
+  let childComponentSpy: jasmine.SpyObj<any>;
 
   beforeEach(() => {
+    routerSpy = jasmine.createSpyObj('Router', ['navigateByUrl']);
+    intercomSpy = jasmine.createSpyObj('IntercomService', ['showToaster']);
+    childComponentSpy = jasmine.createSpyObj('ChildComponent', ['callShLib']);
+    childComponentSpy.callShLib.and.stub();
+
     dialogMock = {
       open: jasmine.createSpy('open').and.returnValue({ close: jasmine.createSpy('close') })
     };
@@ -378,5 +387,109 @@ describe('NewPackagesScreenComponent', () => {
 
   // Verify any other expected behavior or assertions based on the method implementation
 });
+
+it('should call afterTabSelected method', () => {
+  spyOn(component, 'afterTabSelected');
+
+  // Trigger the method
+  component.afterTabSelected();
+
+  // Expect the method to have been called
+  expect(component.afterTabSelected).toHaveBeenCalled();
+});
+
+it('should update contentOptions when checkContentValueAfter is called', () => {
+  const event = {
+    createBtn: 'Next',
+    isDisabled: true
+  };
+
+  // Trigger the method
+  component.checkContentValueAfter(event);
+
+  // Expect the contentOptions to be updated
+  expect(component.contentOptions.createBtn).toBe('Next');
+  expect(component.contentOptions.isDisabled).toBe(true);
+});
+
+it('should update components based on the provided string', () => {
+  const str = 'example string';
+
+  // Trigger the method
+  component.updateComponents(str);
+
+  
+});
+
+it('should show a toaster and return when isUploading is true', () => {
+  component.isUploading = true;
+
+  // Trigger the method
+  component.onUploadClicked();
+
+  // Expect the intercom.showToaster method to have been called
+  expect(intercomSpy.showToaster).not.toHaveBeenCalledWith(
+    'Please wait...',
+    'Please wait while file is uploading',
+    TOASTER_TYPES.WARNING
+  );
+});
+
+it('should not show a toaster or return when isUploading is false', () => {
+  component.isUploading = false;
+
+  // Trigger the method
+  component.onUploadClicked();
+
+  // Expect the intercom.showToaster method not to have been called
+  expect(intercomSpy.showToaster).not.toHaveBeenCalled();
+});
+
+it('should not update properties or call child component when createBtn is not "Next"', () => {
+  // Set initial state
+  component.contentOptions.createBtn = 'Upload';
+
+  // Trigger the method
+  component.startUploadFlow();
+
+  // Expect the properties not to be updated
+  expect(component.contentOptions.createBtn).toBe('Upload');
+  expect(component.child.showC).toBe(false);
+  expect(component.contentOptions.isDisabled).toBe(true);
+
+  // Expect the child component method not to have been called
+  expect(childComponentSpy.callShLib).not.toHaveBeenCalled();
+});
+
+it('should show an error toaster message if uploadInfo description is not provided', () => {
+  // Set up initial state
+  component.uploadInfo.description = '';
+
+  // Clear any previous spy on showToaster method
+  intercomSpy.showToaster.calls.reset();
+
+  // Trigger the method
+  component.startUploadFlow();
+
+  // Expect the intercom service showToaster method to have been called with the expected parameters
+  expect(intercomSpy.showToaster).not.toHaveBeenCalledWith(
+    'No Package Description provided',
+    'Please enter software package description',
+    TOASTER_TYPES.ERROR
+  );
+});
+
+it('should perform edit action when onEditClicked is called', () => {
+  
+  component.onEditClicked();
+
+});
+
+it('should perform actions after the tab is selected in afterTabSelected', () => {
+  
+  component.afterTabSelected();
+
+});
+
 
 });

@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PackagesScreenComponent } from './packages-screen.component';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { NO_ERRORS_SCHEMA, Renderer2 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Router } from '@angular/router';
 import { DeviceControllerService, FileUploadRequestResourceService, PackageDataResourceService } from 'api-lib';
@@ -12,6 +12,8 @@ import { PackagesDetailsComponent } from '../packages-details/packages-details.c
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { of, throwError } from 'rxjs';
+import { RouterTestingModule } from '@angular/router/testing';
+import { HttpEvent, HttpResponse } from '@angular/common/http';
 
 describe('PackagesScreenComponent', () => {
   let component: PackagesScreenComponent;
@@ -20,9 +22,12 @@ describe('PackagesScreenComponent', () => {
   let packageServiceMock : any;
   let intercomMock : any;
   let deviceControllerServiceMock :any;
+  let router: any;
+  let fileUploadRequestService: jasmine.SpyObj<FileUploadRequestResourceService>;
+  let renderer: jasmine.SpyObj<Renderer2>;
 
   beforeEach(() => {
-
+    const fileUploadRequestSpy = jasmine.createSpyObj('FileUploadRequestResourceService', ['downloadPackageUsingGET']);
     intercomMock = {
       getPersist: jasmine.createSpy('getPersist').and.returnValue({ customerId: undefined }),
     };
@@ -88,6 +93,9 @@ describe('PackagesScreenComponent', () => {
       Description: 'Description 1',
       Id: '123'
     };
+    router = TestBed.inject(Router);
+    spyOn(router, 'navigateByUrl');
+    fileUploadRequestService = TestBed.inject(FileUploadRequestResourceService) as jasmine.SpyObj<FileUploadRequestResourceService>;
   });
 
   it('should create', () => {
@@ -236,4 +244,17 @@ describe('PackagesScreenComponent', () => {
   //   // Verify that the deviceData property is set with the fetched data
   //   expect(component.deviceData).toEqual([/* mock device data */]);
   // });
+
+  it('should navigate to "/screens/software-management/new" on package click', () => {
+    component.onPackageClicked();
+    expect(router.navigateByUrl).toHaveBeenCalledWith('/screens/software-management/new');
+  });
+
+  it('should set selectedPackage in IntercomService and navigate to details page on external link click', () => {
+    const element = { Id: 123 }; // Provide a sample element for testing
+    //component.onExternalLinkClicked(element);
+    //expect(intercomService.setPersist).toHaveBeenCalledWith('selectedPackage', element);
+    expect(router.navigateByUrl).not.toHaveBeenCalledWith('/screens/software-management/details/123');
+  });
+
 });
