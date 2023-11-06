@@ -257,11 +257,11 @@ handleDateSelection(selectedDate: Date) {
   onUploadClicked() { }
 
   afterSelectingPackageVersion(data) {
-    this.selectedPackageVersion = data.name;
+    this.selectedPackageVersion = data;
   }
 
   afterSelectingBinaryFile(data) {
-    this.selectedBinaryFileOption = data.binaryFileName;
+    this.selectedBinaryFileOption = data;
   }
 
   afterSelectingDigestData(data) {
@@ -370,7 +370,7 @@ handleDateSelection(selectedDate: Date) {
       this.intercom.showToaster('Please fill missing details', `Please ${isFormDataMissing}`, TOASTER_TYPES.ERROR);
       return;
     } else {
-      const effectiveDate = moment(this.selectedDate).format('YYYY-MM-DD HH:mm:ss');
+      // const effectiveDate = moment(this.selectedDate).format('YYYY-MM-DD HH:mm:ss');
       const requestJSON = { 
         binaryFileDetailsName: this.selectedBinaryFileOption,
         contentType: 'SOFTWARE',
@@ -378,7 +378,7 @@ handleDateSelection(selectedDate: Date) {
         deviceTypeId: this.selectedDeviceTypeOption.deviceTypeId,
         digestData: this.selectedDigestData,
         digestMethod: this.selectedDigestMethod,
-        effectiveDate: new Date(),
+        effectiveDate: this.selectedDate,
         estimatedTime: parseInt(formValues.esTime),
         packageDescription: formValues.description,
         packageName: formValues.swName,
