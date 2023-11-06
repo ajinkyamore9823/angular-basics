@@ -130,7 +130,7 @@
                     <img (click)="sort('Effective Date')" src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 1em !important; white-space: nowrap;">
-                    <div style="display: flex; align-items: center;">
+                    <div style="display: flex; align-items: center;" title="{{element['Effective Date'] | date : 'MMM d, y, h:mm:ss a'}}">
                       <span style="flex: 1; padding-right: 0px; font-family: 'Helvetica Neue';">
                         {{ element['Effective Date'] | date : 'MMM d, y, h:mm:ss a' }}
                       </span>
