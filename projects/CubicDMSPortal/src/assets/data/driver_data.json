@@ -1,0 +1,35 @@
+[
+    {
+      "driverId": 1,
+      "email": "driver1@kpit.com",
+      "firstName": "Driver1",
+      "lastName": "One",
+      "activated": true,
+      "roleName": "Driver",
+      "phoneNo":"999223456",
+      "createdOn":"05-Aug-2023",
+      "customers":["Customer Name"]
+    },
+    {
+      "driverId": 2,
+      "email": "driver2@kpit.com",
+      "firstName": "Driver2",
+      "lastName": "Two",
+      "activated": true,
+      "roleName": "Driver",
+      "phoneNo":"999603456",
+      "createdOn":"05-Aug-2023",
+      "customers":["Customer Name"]
+    },
+    {
+      "driverId": 3,
+      "email": "driver3@kpit.com",
+      "firstName": "Driver3",
+      "lastName": "Three",
+      "activated": true,
+      "roleName": "Driver",
+      "phoneNo":"778223456",
+      "createdOn":"05-Aug-2023",
+      "customers":["Customer Name"]
+    }
+  ]

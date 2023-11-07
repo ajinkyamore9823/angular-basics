@@ -1,0 +1,203 @@
+{
+	"_id" : "64d09520964ac25af7d4f734",
+	"activeFaults" : {
+		"faultList" : [
+			{
+				"conversionMethod" : 0,
+				"failureModeIdentifier" : 2,
+				"occurrenceCount" : 1,
+				"sourceAddress" : 0,
+				"suspectParameterNumber" : 3610
+			},
+			{
+				"conversionMethod" : 0,
+				"failureModeIdentifier" : 4,
+				"occurrenceCount" : 4,
+				"sourceAddress" : 0,
+				"suspectParameterNumber" : 3510
+			},
+			{
+				"conversionMethod" : 0,
+				"failureModeIdentifier" : 15,
+				"occurrenceCount" : 3,
+				"sourceAddress" : 0,
+				"suspectParameterNumber" : 3610
+			},
+			{
+				"conversionMethod" : 0,
+				"failureModeIdentifier" : 3,
+				"occurrenceCount" : 2,
+				"sourceAddress" : 0,
+				"suspectParameterNumber" : 3610
+			}
+		]
+	},
+	"dsn" : 7154675,
+	"eventHeader" : { 
+		"eventType" : "tripperiodic"
+	},
+	"eventId" : "fdb2efa15fc755272cc34e3cef5b5ae2", 
+	"miscHeader" : { 
+		"altitude" : 268.8336,
+		"gpsHorizontalAccuracy" : 0,
+		"heading" : 18,
+		"latitude" : 35.1665817,
+		"longitude" : -81.449168,
+		"modemRSSI" : -51,
+		"peakBusUtilization" : 0,
+		"pmgStatus" : {
+			"gpsStatus" : "unknown",
+			"overallStatus" : "failed",
+			"radioMode" : "GSM",
+			"radioStatus" : "passed"
+		},
+		"totalVehicleDistance" : 518317.103210236,
+		"triggerTime" : "2023-08-07T06:53:49",
+		"tripId" : 2433,
+		"vin" : "1XKYDP9X6NJ484388",
+		"make" : "PCAR"
+	},
+	"snapshots" : {
+		"samples" : [ 
+			{
+				"acHighPressFanSw" : "pressure normal",
+				"accPedalPosition" : 0,
+				"accRateLimitStat" : "not active",
+				"acceleratorEnaSw" : "not available",
+				"acceleratorPdlPos" : "NaN",
+				
+				"aftrtrtmnt1EFQlty" : "NaN",
+				"aftrtrtmnt1InNOx" : 123.90000000000003,
+				"aftrtrtmnt1OutNOx" : "NaN",
+				"aftrtrtmnt1SCREff" : "NaN",
+				
+				"ambientAirTemp" : 25.875,
+				"at1PurgeAirActSta" : "not available",
+				"barometricPress" : 98.5,
+				"batteryPotInput1" : 13.450000000000001,
+				"brakeSwitch" : 0,
+				"busUtilization" : 0,
+				"catIntakeGasTemp" : "NaN",
+				"catOutletGasTemp" : "NaN",
+				"clutchSwitch" : 0,
+				"cmdEngFuelPress" : 77.8671875,
+				
+				"cruiseStatus" : 3,
+				"cruzCntrlEnableSw" : "off",
+				"cruzCntrlSetSpeed" : 0,
+				
+				"dpfActRegenStatus" : "not active",
+				"dpfIntakeGasTemp" : "NaN",
+				"dpfOutletPressure" : "NaN",
+				"dpfRegenInhibitSw" : 0,
+				"dpfThermalMngmnt" : 0,
+				
+				"drvrDemandTorque" : 0,
+				"drvrPercentTorque" : 0,
+				
+				"egr1DiffPressure" : "NaN",
+				"egr1MassFlowRate" : 132.20000000000002,
+				"egr1Temperature" : 82.28125,
+				
+				"engAirFlowRate" : 134.25,
+				"engAmberLampCmd" : "off",
+				"engAvgFuelEcon" : 2.98046875,
+				"engCoolantLevel" : 100,
+				"engCoolantTemp" : 83,
+				"engCrankcasePress" : "NaN",
+				"engDPFIntakePress" : 1,
+				"engDemandTorque" : 7,
+				"engEgrValvePos" : 40.800000000000004,
+				"engExhGasPressure" : 119,
+				"engExhaustGasTemp" : 141.59375,
+				"engFuelDelPress" : 712,
+				"engFuelTemp1" : 55,
+				"engInjRail1Press" : 78.09765625,
+				"engIntakeMan1Temp" : 64,
+				"engLoadCrntSpeed" : 11,
+				"engMILLampCmd" : "on",
+				"engManAbsPressure" : 102,
+				"engOilPressure" : 244,
+				"engOilTemp1" : 94.875,
+				"engPTOGovEnaSw" : "not available",
+				"engPTOSpdCntrlSw" : "not available",
+				"engPercentTorque" : 7,
+				"engProtLampCmd" : "not available",
+				"engRedLampCmd" : "off",
+				"engRefTorque" : 2386,
+				"engTurbo1Boost" : 4,
+				"engTurbo1InPress" : 98,
+				"engTurbo1InTemp" : 35,
+				"engTurbo1Pos" : 14.4,
+				"engTurbo1Speed" : 19712,
+				"engineFuelRate" : 2.85,
+				"engineSpeed" : 701.75,
+				
+				"exhaustTankLevel" : 70.8,
+				"exhaustTankTemp" : 37,
+				
+				"fanSpeed" : 912,
+				"gaseousFuelPress" : "NaN",
+				"keyswitchBatPot" : 13.450000000000001,
+				"nomPrcntTorque" : 4,
+				"parkingBrakeSw" : "set",
+				"partTrapDiffPress" : "NaN",
+				"partTrapOutTemp" : "NaN",
+				"ptoGovState" : 31,
+				"retarderPrcntTrq" : 0,
+				"sampleTime" : "2023-08-07T06:53:49",
+				"scrIntakeGasTemp" : "NaN",
+				"scrOutletGasTemp" : "NaN",
+				"timeDerateL1" : 65535,
+				"timeDerateL2" : 65535,
+				"trqDerateL1" : "NaN",
+				"trqDerateL2" : "NaN",
+				"vehicleSpeed" : 0,
+				"waterInFuel" : "no"
+			}
+		],
+		"totalSamples" : 1
+	},
+	"state" : "released",
+	"syntheticData" : {
+		"allLampsOnTime" : 6507269,
+		"amberLampCount" : 131,
+		"amberLampTime" : 1265960,
+		"engineStartAmbient" : 23.888888847999997,
+		"engineStartCoolant" : 82.77777767799999,
+		"milLampCount" : 319,
+		"milLampTime" : 6506819,
+		"redLampCount" : 23,
+		"redLampTime" : 1197,
+		"tripDistance" : 3.8624159999999996,
+		"tripIdleTime" : 67822,
+		"tripRunTime" : 68401
+	},
+	"tripType" : "trip_periodic",
+	"unitFormat" : "metric",
+	"vehicleData" : {
+		"aftrtrtmnt1Fuel" : 329,
+		"aftrtrtmnt2Fuel" : 0,
+		"dpfSootLoadPrcnt" : 68,
+		"dpfSootLoadRegen" : 90.5825,
+		"ecuRunTime" : 0,
+		"egr1ValveControl" : 40.9,
+		"engVGT1ActPos" : 14.4,
+		"engVGT1CntrlMode" : "open loop",
+		"fuelLevel" : 15.600000000000001,
+		"sinceEngStart" : 64255,
+		"totalDistance" : 518314.822978,
+		"totalEngineHours" : 11650.1,
+		"totalEnginePtoHours" : 0,
+		"totalFuel" : 173517.99091825,
+		"totalFuelGaseous" : 0,
+		"totalIdleFuel" : 15532.103534156,
+		"totalIdleHours" : 6265.5,
+		"totalPtoFuel" : 0,
+		"totalRevolutions" : 666481,
+		"totalTransPtoHours" : 0,
+		"tripFuelGaseous" : 0,
+		"vehicleSpeed" : 0
+	},
+	"oemKey" : "paccar"
+}
