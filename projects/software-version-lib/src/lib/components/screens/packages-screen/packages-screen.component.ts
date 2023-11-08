@@ -148,7 +148,7 @@ export class PackagesScreenComponent implements OnInit {
         dialogRef.close(); 
       }
       if (result === 'SUCCESS') {
-        this.getPackageData();
+        this.getVersionData();
       }
     });
 
@@ -160,7 +160,7 @@ export class PackagesScreenComponent implements OnInit {
  
   ngOnInit(): void {
     this.intercom.setSelectedModule('binary-mgmt');
-    this.getPackageData();
+    this.getVersionData();
     this.breadHeight = this.intercom.getPersist('breadHeight');
   }
 
@@ -191,7 +191,7 @@ export class PackagesScreenComponent implements OnInit {
     this.selectedRow = null;
   }
 
-  getPackageData() {
+  getVersionData() {
     this.softwareVersionResourceService.getAllSoftwareVersionUsingGET().subscribe((data: any) => {
       this.content = data.map(x => {
         return {
@@ -315,7 +315,7 @@ export class PackagesScreenComponent implements OnInit {
         this.intercom.showToaster('Please wait', `Package version disable in progress !`, TOASTER_TYPES.LOADING, 20);
         this.softwareVersionResourceService.disableSoftwareVersionUsingPUT(row.data.id).subscribe((resp: any) => {
           this.intercom.showToaster('Success', 'Package version disabled successfully !', TOASTER_TYPES.SUCCESS);
-          this.getPackageData();
+          this.getVersionData();
         });
       }
     });

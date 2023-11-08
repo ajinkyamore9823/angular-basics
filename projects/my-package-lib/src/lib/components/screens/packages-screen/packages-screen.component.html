@@ -1,11 +1,9 @@
-<base-layout pageTitle="Software Management" breadcrumb="Software Management > Packages">
+<!-- <base-layout pageTitle="Software Management" breadcrumb="Software Management > Packages">
   <div class="container-fluid py-4 px-5" style="width: 93vw;padding-top: 0px !important;">
     <div style="position: relative;">
 
       <div style="position: sticky;top: 0vh;background-color: #1f2327;z-index: 10000;" [ngStyle]="{'top': breadHeight}">
-        <!-- <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
-          <app-button style="margin-left: 10px;" (click)="onPackageClicked()">New Package</app-button>
-        </div> -->
+      
 
         <tabs [tabs]='["Packages"]' style="display: block;margin: 0 10px;"></tabs>
       </div>
@@ -42,7 +40,6 @@
                   </div>
                   <mat-divider></mat-divider>
                   <div class="row" style="display: inline-flex;width: 100%;">
-                    <!-- <span>TITLE OF SIDENAV</span> -->
                     <div class="col-md-12" style="padding-top: 1em;">
                       <label class="pckg-label">Packages Name</label>
                       <span class="pckg-span">{{packageName}}</span>
@@ -96,18 +93,7 @@
                   </mat-cell>
                 </ng-container>
 
-                <!-- <ng-container [matColumnDef]="displayedColumns[2]">
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; 
-                        font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ displayedColumns[2] | uppercase}}&nbsp; <img (click)="sort(displayedColumns[2])"
-                      src="assets/img/sort.svg" />
-                  </mat-header-cell>
-                  <mat-cell *matCellDef="let element" style="padding-left: 2em !important;">
-                    <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0;"
-                      title="{{element[displayedColumns[2]]}}"> {{ element[displayedColumns[2]] }}</div>
-                  </mat-cell>
-                </ng-container> -->
+               
                 <ng-container [matColumnDef]="displayedColumns[2]">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
@@ -207,4 +193,4 @@
       </div>
     </div>
   </div>
-</base-layout>
+</base-layout> -->
