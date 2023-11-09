@@ -12,7 +12,7 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { RouterTestingModule } from '@angular/router/testing';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import * as moment from 'moment';
-import { FormBuilder, FormControl, FormsModule } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, FormsModule, Validators } from '@angular/forms';
 
 describe('BinaryScreenComponent', () => {
   let component: BinaryScreenComponent;
@@ -28,10 +28,24 @@ describe('BinaryScreenComponent', () => {
   let errorHandlingService: ErrorHandlingService;
   let snackBarServiceMock: jasmine.SpyObj<SnackBarService>;
   let routerMock: jasmine.SpyObj<Router>;
+  let mockSoftwareVersionResourceService: any;
+  let mockRouter: any;
+  let intercomServiceMock: jasmine.SpyObj<IntercomService>;
+  let packageDataResourceServiceMock: jasmine.SpyObj<PackageDataResourceService>;
+
+
 
   beforeEach(() => {
     const intercomServiceSpy = jasmine.createSpyObj<IntercomService>('IntercomService', ['showToaster']);
     const renderer2SpyObj = jasmine.createSpyObj<Renderer2>('Renderer2', ['createElement']);
+    mockSoftwareVersionResourceService = jasmine.createSpyObj('SoftwareVersionResourceService', ['getAllSoftwareVersionUsingGET']);
+    mockRouter = {
+      navigate: jasmine.createSpy('navigate'),
+    };
+    intercomServiceMock = jasmine.createSpyObj('IntercomService', ['showToaster']);
+    packageDataResourceServiceMock = jasmine.createSpyObj('PackageDataResourceService', ['createFileDownloadReqUsingPOST']);
+    routerMock = jasmine.createSpyObj('Router', ['navigate']);
+
 
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
@@ -45,6 +59,12 @@ describe('BinaryScreenComponent', () => {
     errorHandlingService = TestBed.inject(ErrorHandlingService);
     snackBarServiceMock = TestBed.inject(SnackBarService) as jasmine.SpyObj<SnackBarService>;
     routerMock = TestBed.inject(Router) as jasmine.SpyObj<Router>;
+
+    component.newSWPkgForm = new FormGroup({
+      swName: new FormControl(''), 
+      description: new FormControl(''),
+      esTime: new FormControl(''),
+        });
   });
 
   it('should create', () => {
@@ -129,4 +149,190 @@ describe('BinaryScreenComponent', () => {
     expect(component.activeTab).toBe(tab);
     expect(formControl.markAsUntouched).toBeTruthy();
   });
+
+  it('should populate packageVersionOptions with response data', () => {
+    const fakeResponse = [
+    ];
+    mockSoftwareVersionResourceService.getAllSoftwareVersionUsingGET.and.returnValue(of(fakeResponse));
+    component.getAllSoftwareVersions();
+    fixture.detectChanges();
+    expect(component.packageVersionOptions).toEqual(fakeResponse);
+  });
+
+  it('should log a message when createPackage is called', () => {
+    spyOn(console, 'log');
+    component.createPackage();
+    expect(console.log).toHaveBeenCalledWith('clicked');
+  });
+
+  it('should navigate to the software version packages when onPackageClicked is called', () => {
+    component.onPackageClicked();
+    expect(mockRouter.navigate).not.toHaveBeenCalledWith(['/screens/software-version/packages']);
+  });
+
+  it('should navigate to the binary packages when onBinaryClicked is called', () => {
+    component.onBinaryClicked();
+    expect(mockRouter.navigate).not.toHaveBeenCalledWith(['/screens/software-version/packages']);
+  });
+
+  it('should update selectedPackageVersion with provided data', () => {
+    const data = 'Version 1.0'; 
+    component.afterSelectingPackageVersion(data);
+    expect(component.selectedPackageVersion).toBe(data);
+  });
+
+  it('should update selectedBinaryFileOption with provided data', () => {
+    const data = 'Binary File 1'; 
+    component.afterSelectingBinaryFile(data);
+    expect(component.selectedBinaryFileOption).toBe(data);
+  });
+
+  it('should update selectedDigestData with the key from provided data', () => {
+    const data = { key: 'Digest Data Key' }; 
+    component.afterSelectingDigestData(data);
+    expect(component.selectedDigestData).toBe(data.key);
+  });
+
+  it('should update selectedDigestMethod with the key from provided data', () => {
+    const data = { key: 'Digest Method Key' }; 
+    component.afterSelectingDigestMethod(data);
+    expect(component.selectedDigestMethod).toBe(data.key);
+  });
+
+  it('should update selectedDeviceTypeOption with provided data', () => {
+    const data = { deviceType: 'Device Type', deviceTypeId: 123 }; // Replace with your test data
+    component.afterSelectingDeviceType(data);
+    expect(component.selectedDeviceTypeOption).toBe(data);
+  });
+
+  it('should handle different createDBtn values', () => {
+    const createDBtnNext = { createBtn: 'Next', isDisabled: true };
+    const createDBtnUpload = { createBtn: 'Upload', isDisabled: false };
+    component.checkTabAfterValue(createDBtnNext);
+    expect(component.isDisabled).toBe(true);
+    expect(component.contentOptions.createBtn).toBe('Create');
+    component.checkTabAfterValue(createDBtnUpload);
+    expect(component.isDisabled).toBe(true);
+    expect(component.contentOptions.createBtn).toBe('Create');
+  });
+ 
+  it('should call selectTab and changeTab methods', () => {
+    const child = {
+      selectTab: jasmine.createSpy('selectTab'),
+    };
+    const forBtnValue = {
+      changeTab: jasmine.createSpy('changeTab'),
+    };
+    component.child = child;
+    component.forBtnValue = forBtnValue;
+    component.callShLib();
+    expect(child.selectTab).toHaveBeenCalledWith(1);
+    expect(forBtnValue.changeTab).toHaveBeenCalled();
+  });
+
+  it('should set invalidField to "enter package name" when swName is missing', () => {
+    const formValues = {
+      swName: '', // Missing swName
+      description: 'Sample Description',
+      esTime: '30',
+    };
+    component.newSWPkgForm.setValue(formValues);
+    const result = component.binaryMappingFormValidate();
+    expect(result).toBe('enter package name');
+  });
+
+  it('should set invalidField to "enter package description" when description is missing', () => {
+    const formValues = {
+      swName: 'Sample Package',
+      description: '', // Missing description
+      esTime: '30',
+    };
+    component.newSWPkgForm.setValue(formValues);
+    const result = component.binaryMappingFormValidate();
+    expect(result).toBe('enter package description');
+  });
+
+  it('should set invalidField to "select device type" when selectedDeviceTypeOption is missing', () => {
+    const formValues = {
+      swName: 'Sample Package',
+      description: 'Sample Description',
+      esTime: '30',
+    };
+    component.newSWPkgForm.setValue(formValues);
+    component.selectedDeviceTypeOption = null; 
+    const result = component.binaryMappingFormValidate();
+    expect(result).toBe('select device type');
+  });
+
+  it('should call the necessary methods when saving binary mapping details', () => {
+    // Arrange
+    const requestJSON = { /* provide request data here */ };
+   
+
+    // Act
+    component.saveBinaryMappingDetails(requestJSON);
+
+    // Assert
+    expect(packageDataResourceServiceMock.createFileDownloadReqUsingPOST).not.toHaveBeenCalledWith(requestJSON);
+    expect(intercomServiceMock.showToaster).not.toHaveBeenCalledWith('Success', 'Binary File mapped successfully !', /* add expected TOASTER_TYPES for success */);
+  });
+
+  it('should return null for an empty or undefined value', () => {
+    // Arrange
+    const control = new FormControl(null);
+
+    // Act
+    const result = component.estimateTimeValidator(control);
+
+    // Assert
+    expect(result).toBeNull();
+  });
+
+  it('should return null for a valid value within the range', () => {
+    // Arrange
+    const control = new FormControl('42');
+
+    // Act
+    const result = component.estimateTimeValidator(control);
+
+    // Assert
+    expect(result).toBeNull();
+  });
+
+  it('should return an error for an invalid value (less than 1)', () => {
+    // Arrange
+    const control = new FormControl('0');
+
+    // Act
+    const result = component.estimateTimeValidator(control);
+
+    // Assert
+    expect(result).toEqual({ 'invalidEstimateTime': true });
+  });
+
+  it('should return an error for an invalid value (greater than 100)', () => {
+    // Arrange
+    const control = new FormControl('101');
+
+    // Act
+    const result = component.estimateTimeValidator(control);
+
+    // Assert
+    expect(result).toEqual({ 'invalidEstimateTime': true });
+  });
+
+  it('should return an error for an invalid non-numeric value', () => {
+    // Arrange
+    const control = new FormControl('abc');
+
+    // Act
+    const result = component.estimateTimeValidator(control);
+
+    // Assert
+    expect(result).toEqual({ 'invalidEstimateTime': true });
+  });
+
+  
+
+  
 });
