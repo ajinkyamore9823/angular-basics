@@ -94,9 +94,9 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
     this.queueService.getAccountDetailsUsingGET().subscribe((userDetails: any) => {
       this.queueName = userDetails.queueName;
       this.emailId = userDetails.email;
-      console.log('Queue Name:', this.queueName);
+      console.log('Queue Namertr:', this.queueName);
       console.log('email Name:', this.emailId);
-      this.queueService.queueName = this.queueName;
+     
 
     });
 
