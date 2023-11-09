@@ -169,10 +169,10 @@ export class NewPackagesScreenComponent implements OnInit {
                     'COMPONENT COUNT': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.length,
                     children : Array.isArray(x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor) === false?
                     opswm.map((y: any) => {
-                      return {'DEVICE-TYPE' : y['device-type'], 'UPDATEID' : y['UpdateId'] , 'DDVERSION' : y['DDVersion'] , 'OBJECTURI' : y['ObjectURI'] , 'UPDATETITLE' : y['UpdateTitle'] , 'UPDATEVERSION' : y['UpdateVersion'] , 'RELEASENOTES' : y['ReleaseNotes'] , 'EIT' : y['EstimatedInstallTime'] , 'SIZE' : y['Size'] , 'UDIT' : y['UserDownloadInteractionType'] ,  'UUIT' : y['UserUpdateInteractionType'] ,  'LANGUAGE' : y['Language']};
+                      return {'UPDATEID' : y['UpdateId'] , 'DDVERSION' : y['DDVersion'] , 'OBJECTURI' : y['ObjectURI'] , 'UPDATETITLE' : y['UpdateTitle'] , 'UPDATEVERSION' : y['UpdateVersion'] , 'RELEASENOTES' : y['ReleaseNotes'] , 'EIT' : y['EstimatedInstallTime'] , 'SIZE' : y['Size'] , 'UDIT' : y['UserDownloadInteractionType'] ,  'UUIT' : y['UserUpdateInteractionType'] ,  'LANGUAGE' : y['Language']};
                     }):                    
                     x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.map((y: any) => {
-                      return {'DEVICE-TYPE' : y['device-type'], 'UPDATEID' : y['UpdateId'] , 'DDVERSION' : y['DDVersion'] , 'OBJECTURI' : y['ObjectURI'] , 'UPDATETITLE' : y['UpdateTitle'] , 'UPDATEVERSION' : y['UpdateVersion'] , 'RELEASENOTES' : y['ReleaseNotes'] , 'EIT' : y['EstimatedInstallTime'] , 'SIZE' : y['Size'] , 'UDIT' : y['UserDownloadInteractionType'] ,  'UUIT' : y['UserUpdateInteractionType'] ,  'LANGUAGE' : y['Language']};
+                      return {'UPDATEID' : y['UpdateId'] , 'DDVERSION' : y['DDVersion'] , 'OBJECTURI' : y['ObjectURI'] , 'UPDATETITLE' : y['UpdateTitle'] , 'UPDATEVERSION' : y['UpdateVersion'] , 'RELEASENOTES' : y['ReleaseNotes'] , 'EIT' : y['EstimatedInstallTime'] , 'SIZE' : y['Size'] , 'UDIT' : y['UserDownloadInteractionType'] ,  'UUIT' : y['UserUpdateInteractionType'] ,  'LANGUAGE' : y['Language']};
                     })
                   };
 

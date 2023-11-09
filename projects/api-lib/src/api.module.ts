@@ -56,6 +56,7 @@ import { BinaryFileDetailsResourceService } from './api/binaryFileDetailsResourc
 import { SoftwareVersionResourceService } from './api/softwareVersionResource.service';
 import { BatchDetailResourceService } from './api/batchDetailResource.service';
 import { PauseCampaignRequestResourceService } from './api/pauseCampaignRequestResource.service';
+import { KdmServerResourceService } from './api/kdmServerResource.service';
 
 @NgModule({
   imports:      [],
@@ -111,7 +112,8 @@ import { PauseCampaignRequestResourceService } from './api/pauseCampaignRequestR
     SoftwareVersionResourceService,
     BatchDetailResourceService,
     PauseCampaignRequestResourceService,
-    PackageDataResourceService
+    PackageDataResourceService,
+    KdmServerResourceService
  ]
 })
 export class ApiModule {

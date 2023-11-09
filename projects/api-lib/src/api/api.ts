@@ -95,7 +95,8 @@ export * from './batchDetailResource.service';
 import { BatchDetailResourceService } from './batchDetailResource.service';
 export * from './pauseCampaignRequestResource.service';
 import { PauseCampaignRequestResourceService } from './pauseCampaignRequestResource.service';
-
+export * from './kdmServerResource.service';
+import { KdmServerResourceService } from './kdmServerResource.service';
 
 
 export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeResourceService,
@@ -121,4 +122,5 @@ export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeRes
     FaultControllerService, HubConnStringControllerService,
     ReferenceDataFilesControllerService, PackageVersionRuleResourceService,
     SoftwareVersionResourceService, BinaryFileDetailsResourceService,
-    BatchDetailResourceService, PauseCampaignRequestResourceService,PackageDataResourceService];
+    BatchDetailResourceService, PauseCampaignRequestResourceService,
+    KdmServerResourceService, PackageDataResourceService];
