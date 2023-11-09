@@ -1,9 +1,9 @@
 import { TestBed, inject } from '@angular/core/testing';
-
+import { Router } from '@angular/router';
 import { AuthenticationGuard } from './authentication.guard';
 import { RouterTestingModule } from '@angular/router/testing';
 import Auth from '@aws-amplify/auth';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { CognitoUserSession, CognitoIdToken, CognitoAccessToken } from 'amazon-cognito-identity-js';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
@@ -13,12 +13,27 @@ import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 //import { SharedMaterialLibModule } from 'shared-material-lib/shared-material-lib';
 import { TooltipModule } from 'ngx-bootstrap/tooltip';
-import { AuthenticationService } from './authentication.service';
+import { AuthState, AuthenticationService } from './authentication.service';
+import { ActivatedRouteSnapshot, RouterStateSnapshot, UrlTree } from '@angular/router';
+import { map } from 'rxjs/operators';
+import { take } from 'rxjs/operators';
+import * as service from 'azure-maps-rest';
 
 describe('AuthenticationGuard', () => {
   let guard: AuthenticationGuard;
+  let authenticationGuard: AuthenticationGuard;
+  let next: ActivatedRouteSnapshot;
+  let state: RouterStateSnapshot;
+  let authService: AuthenticationService;
+  let router: Router;
+  let routeSnapshot: ActivatedRouteSnapshot;
+  let stateSnapshot: RouterStateSnapshot;
 
   beforeEach(async () => {
+    authService = jasmine.createSpyObj('AuthenticationService', ['get currentAuthState']);
+    authService.currentAuthState = {} as AuthState; // Initialize currentAuthState
+    router = jasmine.createSpyObj('Router', ['navigate']);
+    authenticationGuard = new AuthenticationGuard(router, authService);
     TestBed.configureTestingModule({
       declarations:[AuthenticationGuard],
       imports: [
@@ -118,5 +133,18 @@ describe('AuthenticationGuard', () => {
     //     expect(activated).toBeTruthy();
         //done();
     });
+
+    it('should create the AuthenticationGuard', () => {
+      expect(authenticationGuard).toBeTruthy();
+    });
+  
+    it('should initialize the router property', () => {
+      expect(authenticationGuard.router).toBe(router);
+    });
+  
+    it('should initialize the authService property', () => {
+      expect((authenticationGuard as any)['authService']).toBe(authService);
+    });
+
   });
 
