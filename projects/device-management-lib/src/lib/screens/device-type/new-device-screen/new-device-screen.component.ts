@@ -36,7 +36,7 @@ export class NewDeviceScreenComponent implements OnInit {
   newDeviceForm: FormGroup;
   missedFields: string[] = [];
   selectedProtocolId: number ;
-  selectedOTAId: number;
+  selectedOTAId = 2;
   protolOption = [
 
   ];
@@ -69,11 +69,11 @@ export class NewDeviceScreenComponent implements OnInit {
 
     if (this.getformControls()) {
       const newDeviceType = {
-        deviceType: this.getformControls().deviceType.value,
-        deviceTypeName: this.getformControls().deviceTypeName.value,
-        acronym: this.getformControls().acronym.value,
-        protocolId: this.selectedProtocolId,
-        otaTypeId: this.selectedOTAId
+        'acronym': this.getformControls().acronym.value,
+        'deviceType': this.getformControls().deviceType.value,
+        'deviceTypeName': this.getformControls().deviceTypeName.value,
+        'otaTypeId': this.selectedOTAId,
+        'protocolId': this.selectedProtocolId 
       };
       this.deviceTypeController.createDeviceTypeUsingPOST(newDeviceType).subscribe((resp) => {
         this.intercom.showToaster('Please wait', `Creating new device type !`, TOASTER_TYPES.LOADING, 30);

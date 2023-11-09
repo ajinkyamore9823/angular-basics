@@ -185,25 +185,34 @@ export class BatchDetailResourceService {
          }
      );
  }
+ 
     /**
      * To get all batch details of campaign
-     * This api is used to get all the batch details of campaign.  The api accept the campaign id as request param. If no batch detail is found then it returns an empty list.
+     * This api is used to get all the batch details of campaign.  The api accept the campaign id and user email as request params. If no batch detail is found then it returns an empty list.
      * @param campaignId campaign_id
+     * @param emailId email_id
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getBatchDetailsByCampaignIdUsingGET(campaignId: number, observe?: 'body', reportProgress?: boolean): Observable<Array<BatchDetailDTO>>;
-    public getBatchDetailsByCampaignIdUsingGET(campaignId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<BatchDetailDTO>>>;
-    public getBatchDetailsByCampaignIdUsingGET(campaignId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<BatchDetailDTO>>>;
-    public getBatchDetailsByCampaignIdUsingGET(campaignId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getBatchDetailsByCampaignIdUsingGET(campaignId: number, emailId: string, observe?: 'body', reportProgress?: boolean): Observable<Array<BatchDetailDTO>>;
+    public getBatchDetailsByCampaignIdUsingGET(campaignId: number, emailId: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<BatchDetailDTO>>>;
+    public getBatchDetailsByCampaignIdUsingGET(campaignId: number, emailId: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<BatchDetailDTO>>>;
+    public getBatchDetailsByCampaignIdUsingGET(campaignId: number, emailId: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (campaignId === null || campaignId === undefined) {
             throw new Error('Required parameter campaignId was null or undefined when calling getBatchDetailsByCampaignIdUsingGET.');
         }
 
+        if (emailId === null || emailId === undefined) {
+            throw new Error('Required parameter emailId was null or undefined when calling getBatchDetailsByCampaignIdUsingGET.');
+        }
+
         let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
         if (campaignId !== undefined && campaignId !== null) {
             queryParameters = queryParameters.set('campaign_id', <any>campaignId);
+        }
+        if (emailId !== undefined && emailId !== null) {
+            queryParameters = queryParameters.set('email_id', <any>emailId);
         }
 
         let headers = this.defaultHeaders;
