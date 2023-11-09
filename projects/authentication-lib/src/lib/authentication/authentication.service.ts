@@ -87,7 +87,7 @@ export class AuthenticationService  {
     this.accountResourceService.getAllTenantUsingGET().subscribe(response => {
       if (response.content) {
         response.content.forEach(element => {
-          if (element.name === 'sso_keycloak') {
+          if (element.name === 'kamp_demo_keycloak') {
             this.tenantId = element.tenantId;
             return;
           }
