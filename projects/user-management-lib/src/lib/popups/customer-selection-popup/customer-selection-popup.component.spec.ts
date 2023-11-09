@@ -10,7 +10,8 @@ import { of } from 'rxjs';
 describe('CustomerSelectionPopupComponent', () => {
   let component: CustomerSelectionPopupComponent;
   let fixture: ComponentFixture<CustomerSelectionPopupComponent>;
-  
+  let userResourceService: UserResourceService;
+  let intercomService: IntercomService;
 
   beforeEach(() => {
     const dialogDataStub = () => ({});
@@ -32,6 +33,9 @@ describe('CustomerSelectionPopupComponent', () => {
     });
     fixture = TestBed.createComponent(CustomerSelectionPopupComponent);
     component = fixture.componentInstance;
+    userResourceService = TestBed.inject(UserResourceService);
+    intercomService = TestBed.inject(IntercomService);
+    spyOn(console, 'log'); 
   });
 
   it('can load instance', () => {

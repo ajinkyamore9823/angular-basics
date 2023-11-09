@@ -22,6 +22,11 @@
   max-height: none !important;
 }
 
+mat-column-firstColumn {   
+  min-width: 50px; /* set your desired minimum width */  
+  max-width: 50px; /* set your desired maximum width */  
+  width: 50px; /* set your desired fixed width */
+}
 
 
 

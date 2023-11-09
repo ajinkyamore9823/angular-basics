@@ -135,7 +135,7 @@ export class BinaryScreenComponent implements OnInit {
   }
 
   goBack() {
-    this.router.navigateByUrl('/screens/software-management/packages');
+    this.router.navigateByUrl('/screens/package-management/packages');
   }
 
   showCalender() {
@@ -257,11 +257,11 @@ handleDateSelection(selectedDate: Date) {
   onUploadClicked() { }
 
   afterSelectingPackageVersion(data) {
-    this.selectedPackageVersion = data.name;
+    this.selectedPackageVersion = data;
   }
 
   afterSelectingBinaryFile(data) {
-    this.selectedBinaryFileOption = data.binaryFileName;
+    this.selectedBinaryFileOption = data;
   }
 
   afterSelectingDigestData(data) {
@@ -345,7 +345,7 @@ handleDateSelection(selectedDate: Date) {
     this.intercom.showToaster('Please wait', `Binary file is mapping !`, TOASTER_TYPES.LOADING, 20);
     this.packageDataResourceService.createFileDownloadReqUsingPOST(requestJSON).subscribe((resp) => {
       this.intercom.showToaster('Success', 'Binary File mapped successfully !', TOASTER_TYPES.SUCCESS);
-      this.router.navigate(['/screens/software-management/packages']);
+      this.router.navigate(['/screens/package-management/packages']);
     }, (err) => {
       let title = 'Binary Mapping Failed';
       let desc = `Binary mapping failed due to "${err?.error?.detail}"`;
@@ -370,7 +370,7 @@ handleDateSelection(selectedDate: Date) {
       this.intercom.showToaster('Please fill missing details', `Please ${isFormDataMissing}`, TOASTER_TYPES.ERROR);
       return;
     } else {
-      const effectiveDate = moment(this.selectedDate).format('YYYY-MM-DD HH:mm:ss');
+      // const effectiveDate = moment(this.selectedDate).format('YYYY-MM-DD HH:mm:ss');
       const requestJSON = { 
         binaryFileDetailsName: this.selectedBinaryFileOption,
         contentType: 'SOFTWARE',
@@ -378,7 +378,7 @@ handleDateSelection(selectedDate: Date) {
         deviceTypeId: this.selectedDeviceTypeOption.deviceTypeId,
         digestData: this.selectedDigestData,
         digestMethod: this.selectedDigestMethod,
-        effectiveDate: new Date(),
+        effectiveDate: this.selectedDate,
         estimatedTime: parseInt(formValues.esTime),
         packageDescription: formValues.description,
         packageName: formValues.swName,

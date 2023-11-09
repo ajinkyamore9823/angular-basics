@@ -110,7 +110,7 @@ export class NewPackagesScreenComponent implements OnInit {
     this.child.showC = false;
   }
   goBack() {
-    this.router.navigateByUrl('/screens/software-management/packages');
+    this.router.navigateByUrl('/screens/package-management/packages');
   }
   onUploadClicked() {
 
@@ -169,10 +169,10 @@ export class NewPackagesScreenComponent implements OnInit {
                     'COMPONENT COUNT': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.length,
                     children : Array.isArray(x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor) === false?
                     opswm.map((y: any) => {
-                      return {'DEVICE-TYPE' : y['device-type'], 'UPDATEID' : y['UpdateId'] , 'DDVERSION' : y['DDVersion'] , 'OBJECTURI' : y['ObjectURI'] , 'UPDATETITLE' : y['UpdateTitle'] , 'UPDATEVERSION' : y['UpdateVersion'] , 'RELEASENOTES' : y['ReleaseNotes'] , 'EIT' : y['EstimatedInstallTime'] , 'SIZE' : y['Size'] , 'UDIT' : y['UserDownloadInteractionType'] ,  'UUIT' : y['UserUpdateInteractionType'] ,  'LANGUAGE' : y['Language']};
+                      return {'UPDATEID' : y['UpdateId'] , 'DDVERSION' : y['DDVersion'] , 'OBJECTURI' : y['ObjectURI'] , 'UPDATETITLE' : y['UpdateTitle'] , 'UPDATEVERSION' : y['UpdateVersion'] , 'RELEASENOTES' : y['ReleaseNotes'] , 'EIT' : y['EstimatedInstallTime'] , 'SIZE' : y['Size'] , 'UDIT' : y['UserDownloadInteractionType'] ,  'UUIT' : y['UserUpdateInteractionType'] ,  'LANGUAGE' : y['Language']};
                     }):                    
                     x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.map((y: any) => {
-                      return {'DEVICE-TYPE' : y['device-type'], 'UPDATEID' : y['UpdateId'] , 'DDVERSION' : y['DDVersion'] , 'OBJECTURI' : y['ObjectURI'] , 'UPDATETITLE' : y['UpdateTitle'] , 'UPDATEVERSION' : y['UpdateVersion'] , 'RELEASENOTES' : y['ReleaseNotes'] , 'EIT' : y['EstimatedInstallTime'] , 'SIZE' : y['Size'] , 'UDIT' : y['UserDownloadInteractionType'] ,  'UUIT' : y['UserUpdateInteractionType'] ,  'LANGUAGE' : y['Language']};
+                      return {'UPDATEID' : y['UpdateId'] , 'DDVERSION' : y['DDVersion'] , 'OBJECTURI' : y['ObjectURI'] , 'UPDATETITLE' : y['UpdateTitle'] , 'UPDATEVERSION' : y['UpdateVersion'] , 'RELEASENOTES' : y['ReleaseNotes'] , 'EIT' : y['EstimatedInstallTime'] , 'SIZE' : y['Size'] , 'UDIT' : y['UserDownloadInteractionType'] ,  'UUIT' : y['UserUpdateInteractionType'] ,  'LANGUAGE' : y['Language']};
                     })
                   };
 
@@ -259,7 +259,7 @@ export class NewPackagesScreenComponent implements OnInit {
             }
           });
           successPopup.afterClosed().subscribe(() => {
-            this.router.navigate(['/screens/software-management/packages']);
+            this.router.navigate(['/screens/package-management/packages']);
           });
         }));
       },
@@ -437,7 +437,7 @@ export class NewPackagesScreenComponent implements OnInit {
         }
       });
       successPopup.afterClosed().subscribe(() => {
-        this.router.navigate(['/screens/software-management/packages']);
+        this.router.navigate(['/screens/package-management/packages']);
       });
     }, error => {
       const failPopup = this.dialog.open(PopupComponent, {

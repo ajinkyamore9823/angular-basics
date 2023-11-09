@@ -124,22 +124,22 @@ export class NavSidebarComponent implements OnInit {
       showMenu: false,
       onClick: () => { },
       children :[
-        {
-        name: 'Software Management',
-        link: '/screens/software-management/packages'
-      },
+      //   {
+      //   name: 'Software Management',
+      //   link: '/screens/software-management/packages'
+      // },
       {
         name: 'Software Campaign Management',
         link: '/screens/campaign-management/software-list'
       },
-      {
-        name: 'Software Package Management',
-        link: '/screens/software-packagenew/packages'
-      },
-      {
-        name: 'My Packages',
-        link: '/screens/my-package/packages'
-      },
+      // {
+      //   name: 'Software Package Management',
+      //   link: '/screens/software-packagenew/packages'
+      // },
+      // {
+      //   name: 'My Packages',
+      //   link: '/screens/my-package/packages'
+      // },
       {
         name: 'Package Management',
         link: '/screens/package-management/packages'
@@ -363,8 +363,8 @@ export class NavSidebarComponent implements OnInit {
   }
 
   hasAuthority(authorityName: string): boolean {
-    console.log('Checking authority:', authorityName);
-    console.log('User Authorities:', this.user.authorities);
+    // console.log('Checking authority:', authorityName);
+    // console.log('User Authorities:', this.user.authorities);
 
     const hasAuth = this.user.authorities.includes(authorityName);
     console.log('Has Authority:', hasAuth);

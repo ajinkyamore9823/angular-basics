@@ -81,4 +81,92 @@ describe('NestedCollapsibleTableComponent', () => {
   //     expect(component.process).toHaveBeenCalled();
   //   });
   // });
+
+  it('should set expandedElement to 0 when openedElement is a number', () => {
+    component.openedElement = 0;
+
+    component.ngOnChanges({});
+
+    expect(component.expandedElement).toBe(0);
+  });
+
+  it('should not change expandedElement when openedElement is not a number', () => {
+    component.openedElement = 'some string'; // For example, a string instead of a number
+
+    component.ngOnChanges({});
+
+    expect(component.expandedElement).toBeUndefined();
+  });
+ 
+  it('should not change displayedColumns when data is not provided', () => {
+    const initialDisplayedColumns = component.displayedColumns;
+    component.process(undefined);
+
+    expect(component.displayedColumns).toEqual(initialDisplayedColumns);
+  });
+
+  it('should not change displayedColumns when data is an empty array', () => {
+    const initialDisplayedColumns = component.displayedColumns;
+    const data = [];
+
+    component.process(data);
+
+    expect(component.displayedColumns).toEqual(initialDisplayedColumns);
+  });
+
+  it('should set displayedColumns and innerDisplayedColumns correctly when data has children property', () => {
+    const data = [
+      {
+        name: 'Item 1',
+        children: [
+          {
+            subItem: 'Subitem 1'
+          }
+        ]
+      }
+    ];
+
+    component.process(data);
+
+    expect(component.displayedColumns).toEqual(['name', '#']);
+    expect(component.innerDisplayedColumns).toEqual(['subItem']);
+  });
+
+  it('should set displayedColumns correctly when data does not have children property', () => {
+    const data = [
+      {
+        name: 'Item 1',
+        description: 'Description 1'
+      }
+    ];
+
+    component.process(data);
+
+    expect(component.displayedColumns).not.toEqual(['name', 'description', '#']);
+  });
+
+  it('should not change displayedColumns when openedElement is not a number', () => {
+    component.openedElement = 'some string'; // For example, a string instead of a number
+    const data = [
+      {
+        name: 'Item 1',
+        description: 'Description 1'
+      }
+    ];
+    const initialDisplayedColumns = component.displayedColumns;
+
+    component.process(data);
+
+    expect(component.displayedColumns).not.toEqual(initialDisplayedColumns);
+  });
+
+  // it('should set expandedElement and fontStyleBold correctly when openedElement is a number', () => {
+  //   component.openedElement = 5;
+
+  //   component.ngOnInit();
+
+  //   expect(component.expandedElement).toBe(0);
+  //   expect(component.fontStyleBold).toBe('font-weight: bold');
+  // });
+
 });

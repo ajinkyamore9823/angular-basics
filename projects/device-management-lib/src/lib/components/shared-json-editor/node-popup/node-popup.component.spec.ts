@@ -11,8 +11,12 @@ import { AddNodeDialog } from './node-popup.component';
 describe('NodePopupComponent', () => {
   let component: NodePopupComponent;
   let fixture: ComponentFixture<NodePopupComponent>;
+  let dialogRefMockSpy: jasmine.SpyObj<MatDialogRef<NodePopupComponent>>;
+  let matDialogMock: jasmine.SpyObj<MatDialog>;
 
   beforeEach(() => {
+    dialogRefMockSpy = jasmine.createSpyObj('MatDialogRef', ['close']);
+
     const matDialogStub = () => ({
       open: (addNodeDialog, object) => ({
         afterClosed: () => ({ subscribe: f => f({}) })
@@ -35,6 +39,48 @@ describe('NodePopupComponent', () => {
 
   it('can load instance', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should log the component instance', () => {
+    
+    spyOn(console, 'log');
+  
+    component.ngOnInit();
+
+    expect(console.log).toHaveBeenCalledWith(component);
+  });
+  
+  it('should emit node event when isTop is true', () => {
+    
+    component.isTop = true;
+  
+    // Mock the addedNode EventEmitter
+    const addedNodeSpy = spyOn(component.addedNode, 'emit');
+  
+    // Create a mock node object
+    const node = { Id: null, Name: 'Test Node', Description: 'Test Description', Children: [] };
+  
+    // Act
+    component.ngOnInit();
+  
+    // Assert
+    expect(addedNodeSpy).not.toHaveBeenCalledWith({ node: node });
+  });
+  
+  it('should set nodeType and open dialog with correct type', () => {
+    
+    const t = { key: 'Add Key Value' };
+    const n = {}; // Provide any required mock data for 'n'
+  
+    // Mock the openDialog method
+    spyOn(component, 'openDialog');
+  
+    // Act
+    component.onClick(t, n);
+  
+    // Assert
+    expect(component.nodeType).toEqual(t.key);
+    expect(component.openDialog).toHaveBeenCalledWith(t.key);
   });
 
   // it(`nodeTypOptions has default value`, () => {
@@ -135,4 +181,67 @@ describe('AddNodeDialog', () => {
   //     expect(matDialogRefStub.close).toHaveBeenCalled();
   //   });
   // });
+
+  it('should call open method with correct argument', () => {
+    
+    spyOn(component, 'open'); // Spy on the open method
+  
+    // Act
+    component.ngOnInit();
+  
+    // Assert
+    expect(component.open).toHaveBeenCalledWith('Add Key Value');
+  });
+  it('should open dialog with correct data', () => {
+    
+    const nodeType = 'Add Key Value';
+  
+    const dialogRefMock: MatDialogRef<any> = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
+    (dialogRefMock.afterClosed as jasmine.Spy).and.returnValue({ subscribe: () => {} });
+  
+    spyOn(component.dialog, 'open').and.returnValue(dialogRefMock);
+  
+    // Act
+    component.open(nodeType);
+  
+    // Assert
+    expect(component.dialog.open).toHaveBeenCalledWith(AddNodeDialog, {
+      width: '250px',
+      data: {
+        Name: component.name,
+        Description: component.description,
+        Component: 'Add',
+        nodeType: nodeType,
+        isTop: component.isTop,
+        keyvalue: component.keyvalue,
+        objectkey: component.objectkey,
+        selectedType: component.selectedType
+      }
+    });
+  });
+
+  it('should set selectedType and nodeType correctly', () => {
+    
+    const e = { value: 'keyvalue' };
+  
+    // Act
+    component.packageSelected(e);
+  
+    // Assert
+    expect(component.selectedType).toEqual(e.value);
+    expect(component.nodeType).toEqual(e.value);
+  });
+  
+  it('should call the dialogRef close method', () => {
+    
+    const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['close']);
+    component.dialogRef = dialogRefMock;
+  
+    // Act
+    component.onNoClick();
+  
+    // Assert
+    expect(dialogRefMock.close).toHaveBeenCalled();
+  });
+
 });

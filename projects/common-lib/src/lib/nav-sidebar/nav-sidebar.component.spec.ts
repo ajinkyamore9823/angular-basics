@@ -8,6 +8,8 @@ import { NavSidebarComponent } from './nav-sidebar.component';
 describe('NavSidebarComponent', () => {
   let component: NavSidebarComponent;
   let fixture: ComponentFixture<NavSidebarComponent>;
+  let intercomServiceSpy: jasmine.SpyObj<IntercomService>;
+  let router: Router;
 
   beforeEach(() => {
     const localStorageServiceStub = () => ({ getItem: string => ({}) });
@@ -56,4 +58,17 @@ describe('NavSidebarComponent', () => {
   //     expect(intercomServiceStub.getISub).toHaveBeenCalled();
   //   });
   // });
+
+  it('should set the corresponding showMenu to true and others to false', () => {
+    // Create a sample navItems array for testing
+    
+    // Call the method with a specific node ('user-mgmt')
+    component.showMenu('user-mgmt');
+
+    // Assert that the corresponding item.showMenu is set to true
+    expect(component.navItems[0].showMenu).toBeFalsy();
+    expect(component.navItems[1].showMenu).toBeTruthy();
+    expect(component.navItems[2].showMenu).toBeFalsy();
+  });
+
 });

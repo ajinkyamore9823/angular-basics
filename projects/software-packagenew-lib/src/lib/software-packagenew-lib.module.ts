@@ -1,7 +1,7 @@
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { SoftwarePackagenewLibComponent } from './software-packagenew-lib.component';
-import { PackagesDetailsComponent } from './components/screens/packages-details/packages-details.component';
-import { PackagesScreenComponent } from './components/screens/packages-screen/packages-screen.component';
+// import { PackagesDetailsComponent } from './components/screens/packages-details/packages-details.component';
+// import { PackagesScreenComponent } from './components/screens/packages-screen/packages-screen.component';
 import { SoftwarePackagenewRoutingModule } from './software-packagenew-routing.module';
 import { MatTableModule } from '@angular/material/table';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -17,8 +17,8 @@ import { MatPaginatorModule } from '@angular/material/paginator';
 @NgModule({
   declarations: [
     SoftwarePackagenewLibComponent,
-    PackagesDetailsComponent,
-    PackagesScreenComponent
+    // PackagesDetailsComponent,
+    // PackagesScreenComponent
   ],
   imports: [
     SoftwarePackagenewRoutingModule,

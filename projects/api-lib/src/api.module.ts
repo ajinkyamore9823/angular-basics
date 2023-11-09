@@ -69,7 +69,7 @@ import { GeofenceAssetMappingControllerService } from './api/geofenceAssetMappin
 import { GeofenceUserMappingControllerService } from './api/geofenceUserMappingController.service';
 import { GeofenceReportGeneratorControllerService } from './api/geofenceReportGeneratorController.service';
 import { TripSessionControllerService } from './api/tripSessionController.service';
-
+import { KdmServerResourceService } from './api/kdmServerResource.service';
 
 @NgModule({
   imports:      [],
@@ -117,7 +117,6 @@ import { TripSessionControllerService } from './api/tripSessionController.servic
     CampaignDataResourceService,
     CampaignRequestResourceService,
     FaultControllerService,
-    HubConnStringControllerService,
     ReferenceDataFilesControllerService,
     ProtocolResourceService,
     OtaTypeResourceService,
@@ -137,7 +136,8 @@ import { TripSessionControllerService } from './api/tripSessionController.servic
     GeofenceAssetMappingControllerService,
     GeofenceUserMappingControllerService,
     GeofenceReportGeneratorControllerService,
-    TripSessionControllerService
+    TripSessionControllerService,
+    KdmServerResourceService
  ]
 })
 export class ApiModule {

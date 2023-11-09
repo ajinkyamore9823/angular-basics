@@ -59,4 +59,38 @@ describe('AddPopupComponent', () => {
   //     expect(matDialogRefStub.close).toHaveBeenCalled();
   //   });
   // });
+
+  describe('ngOnInit', () => {
+    it('should initialize the component', () => {
+      component.ngOnInit();
+    });
+  });
+
+  describe('packageSelected', () => {
+    it('should set the selectedType and nodeType properties correctly', () => {
+      // Arrange
+      const event = { value: 'Add Key Value' };
+
+      // Act
+      component.packageSelected(event);
+
+      // Assert
+      expect(component.selectedType).toBe('Add Key Value');
+      expect(component.nodeType).toBe('Add Key Value');
+    });
+  });
+
+  describe('onNoClick', () => {
+    it('should close the dialog', () => {
+      // Arrange
+      spyOn(component.dialogRef, 'close');
+
+      // Act
+      component.onNoClick();
+
+      // Assert
+      expect(component.dialogRef.close).toHaveBeenCalled();
+    });
+  });
+
 });

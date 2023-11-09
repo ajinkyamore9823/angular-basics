@@ -40,4 +40,50 @@ describe('TabsContentAreaComponent', () => {
       expect(intercomServiceStub.getPersist).toHaveBeenCalled();
     });
   });
+
+  it('should call afterTabSelected method from mainContentOptions with correct label', () => {
+    // Arrange
+    const label = 'Test Label';
+    const spy = spyOn(component.mainContentOptions, 'afterTabSelected');
+  
+    // Act
+    component.afterTabSelected(label);
+  
+    // Assert
+    expect(spy).toHaveBeenCalledWith(label);
+  });
+
+  it('should call onEditClicked method from mainContentOptions', () => {
+    // Arrange
+    const spy = spyOn(component.mainContentOptions, 'onEditClicked');
+  
+    // Act
+    component.onEditClicked();
+  
+    // Assert
+    expect(spy).toHaveBeenCalled();
+  });
+  
+  it('should call onCreateClicked method from mainContentOptions', () => {
+    // Arrange
+    const spy = spyOn(component.mainContentOptions, 'onCreateClicked');
+  
+    // Act
+    component.onCreateClicked();
+  
+    // Assert
+    expect(spy).toHaveBeenCalled();
+  });
+
+  it('should call onRefreshBtn method from mainContentOptions', () => {
+    // Arrange
+    const spy = spyOn(component.mainContentOptions, 'onRefreshBtn');
+  
+    // Act
+    component.onRefreshBtn();
+  
+    // Assert
+    expect(spy).toHaveBeenCalled();
+  });
+
 });

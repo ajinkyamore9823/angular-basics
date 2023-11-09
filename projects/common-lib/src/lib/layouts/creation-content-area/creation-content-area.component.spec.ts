@@ -39,5 +39,62 @@ describe('CreationContentAreaComponent', () => {
       component.ngOnInit();
       expect(intercomServiceStub.getPersist).toHaveBeenCalled();
     });
+
+    it('should set isDisabled to true and breadHeight from intercom service when createBtn is "Create New Group"', () => {
+      // Arrange
+      component.contentOptions.createBtn = 'Create New Group';
+      spyOn(component.intercom, 'getPersist').and.returnValue(42);
+  
+      // Act
+      component.ngOnInit();
+  
+      // Assert
+      expect(component.isDisabled).toBe(true);
+      expect(component.breadHeight).toBe(42);
+    });
+  
+    it('should set isDisabled to true and breadHeight from intercom service when createBtn is "Upload"', () => {
+      // Arrange
+      component.contentOptions.createBtn = 'Upload';
+      spyOn(component.intercom, 'getPersist').and.returnValue(42);
+  
+      // Act
+      component.ngOnInit();
+  
+      // Assert
+      expect(component.isDisabled).toBe(true);
+      expect(component.breadHeight).toBe(42);
+    });
   });
+
+  it('should call the onCancelClicked method from contentOptions and remove item from localStorage', () => {
+    // Arrange
+    const contentOptions = {
+      onCancleClicked: jasmine.createSpy('onCancleClicked'),
+    };
+    spyOn(localStorage, 'removeItem');
+
+    // Act
+    component.contentOptions = contentOptions;
+    component.onCancleClicked();
+
+    // Assert
+    expect(contentOptions.onCancleClicked).toHaveBeenCalled();
+    expect(localStorage.removeItem).toHaveBeenCalledWith('selectedPackageVersionId');
+  });
+
+  it('should call the onCreateClicked method from contentOptions', () => {
+    // Arrange
+    const contentOptions = {
+      onCreateClicked: jasmine.createSpy('onCreateClicked'),
+    };
+
+    // Act
+    component.contentOptions = contentOptions;
+    component.onCreateClicked();
+
+    // Assert
+    expect(contentOptions.onCreateClicked).toHaveBeenCalled();
+  });
+
 });

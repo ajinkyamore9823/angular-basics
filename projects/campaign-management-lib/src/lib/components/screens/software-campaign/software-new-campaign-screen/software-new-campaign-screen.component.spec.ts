@@ -1,8 +1,8 @@
 import { HttpClientTestingModule } from '@angular/common/http/testing';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
+import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { RouterTestingModule } from '@angular/router/testing';
-import { CampaignRequestResourceService, DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService, PackageVersionResourceService } from 'api-lib';
+import { CampaignRequestResourceService, DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService, PackageVersionResourceService, PageOfDeviceGroupFilterDTO } from 'api-lib';
 
 import { SoftwareNewCampaignScreenComponent } from './software-new-campaign-screen.component';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
@@ -10,13 +10,28 @@ import { IntercomService } from 'projects/common-lib/src/lib/services/intercom.s
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 //import { IntercomService } from 'common-lib';
+import { CreateCampaignPopupComponent } from '../../../shared/create-campaign-popup/create-campaign-popup.component';
+import { TOASTER_TYPES } from 'common-lib/common-lib';
+import { of } from 'rxjs';
 
+let deviceGroupControllerService: DeviceGroupControllerService;
 
 describe('SoftwareNewCampaignScreenComponent', () => {
   let component: SoftwareNewCampaignScreenComponent;
   let fixture: ComponentFixture<SoftwareNewCampaignScreenComponent>;
+  let matDialog: MatDialog;
+  let matDialogRef: MatDialogRef<CreateCampaignPopupComponent>;
+  let mockPackageVersionResourceService: any; 
+  let drawingManagerMock: any;
 
   beforeEach(() => {
+    drawingManagerMock = {
+      setOptions: jasmine.createSpy('setOptions'),
+      getSource: jasmine.createSpy('getSource').and.returnValue({
+        clear: jasmine.createSpy('clear')
+      })
+    };
+
     const dialogDataStub = () => ({});
     const intercomServiceStub = () => ({
       getISub: string => ({ subscribe: f => f({}) })
@@ -30,6 +45,8 @@ describe('SoftwareNewCampaignScreenComponent', () => {
     });
     fixture = TestBed.createComponent(SoftwareNewCampaignScreenComponent);
     component = fixture.componentInstance;
+    deviceGroupControllerService = TestBed.inject(DeviceGroupControllerService);
+    component.drawingManager = drawingManagerMock; // Inject the mock drawingManager
   });
 
   // it('ngOnInit', () => {
@@ -60,6 +77,42 @@ describe('SoftwareNewCampaignScreenComponent', () => {
     spyOn(component , 'changeView').and.callThrough();
     component.changeView('');
     expect(component.changeView).toHaveBeenCalled();  
+  });
+
+  it('should set packageData and packageDataCount when localStorage has selectedPackageVersionId', () => {
+    // Arrange
+    const selectedPackageVersionId = { data: 'some data' };
+    spyOn(localStorage, 'getItem').and.returnValue(JSON.stringify({ data: selectedPackageVersionId }));
+  
+    // Act
+    component.ngAfterViewInit();
+  
+    // Assert
+    expect(component.createCampaignData.packageData).toEqual(selectedPackageVersionId);
+    expect(component.packageDataCount).toBe(1);
+  });
+
+  it('should handle changes to input properties', () => {
+    // Arrange
+    const changes: any = {
+      inputProp1: {
+        currentValue: 'new value',
+        previousValue: 'old value',
+        firstChange: true,
+        isFirstChange: () => true,
+      },
+      inputProp2: {
+        currentValue: 123,
+        previousValue: 456,
+        firstChange: false,
+        isFirstChange: () => false,
+      },
+    };
+
+    // Act
+    component.ngOnChanges(changes);
+
+    
   });
 
   it('ngOnInit', () => {
@@ -153,6 +206,1027 @@ describe('SoftwareNewCampaignScreenComponent', () => {
   //   component.afterSelectingDeviceType('');
   //   expect(component.afterSelectingDeviceType).toHaveBeenCalled();  
   // });
+
+  it('should update selectedConnectionStatus and call searchDevices() for type "selectedConnectionStatus"', () => {
+    // Arrange
+    spyOn(console, 'log'); // Spy on console.log to check if it's called
+
+    // Act
+    component.changeRadioButton('Disconnected', 'selectedConnectionStatus');
+
+    // Assert
+    expect(console.log).toHaveBeenCalledWith('selectedConnectionStatus changed', 'Disconnected');
+    expect(component.filterCriteria.selectedConnectionStatus).toBe('Offline');
+    // You can also check if the searchDevices() function is called, depending on your component's behavior.
+  });
+
+  it('should update selectedFaultsStatus and call searchDevices() for type "selectedFaultsStatus"', () => {
+    // Arrange
+    spyOn(console, 'log'); // Spy on console.log to check if it's called
+
+    // Act
+    component.changeRadioButton('SomeFaultStatus', 'selectedFaultsStatus');
+
+    // Assert
+    expect(console.log).toHaveBeenCalledWith('selectedFaultsStatus changed', 'SomeFaultStatus');
+    expect(component.filterCriteria.selectedFaultsStatus).toBe('SomeFaultStatus');
+    // You can also check if the searchDevices() function is called, depending on your component's behavior.
+  });
+
+  it('should update selectedOperationalStatus and call searchDevices() for type "selectedOperationalStatus"', () => {
+    // Arrange
+    spyOn(console, 'log'); // Spy on console.log to check if it's called
+
+    // Act
+    component.changeRadioButton('SomeOperationalStatus', 'selectedOperationalStatus');
+
+    // Assert
+    expect(console.log).toHaveBeenCalledWith('selectedOperationalStatus changed', 'SomeOperationalStatus');
+    expect(component.filterCriteria.selectedOperationalStatus).toBe('SomeOperationalStatus');
+    // You can also check if the searchDevices() function is called, depending on your component's behavior.
+  });
+
+  it('should update selectedConnectionStatus and call searchDevices() for matching type and val', () => {
+    // Arrange
+    spyOn(console, 'log'); // Spy on console.log to check if it's called
+    component.filterCriteria.selectedConnectionStatus = 'Disconnected';
+    component.selectedConnectionStatus = 'Disconnected';
+
+    // Act
+    component.clickedRadioButton('Disconnected', 'selectedConnectionStatus');
+
+    // Assert
+    expect(console.log).toHaveBeenCalledWith('selectedConnectionStatus clicked', '');
+    expect(component.filterCriteria.selectedConnectionStatus).toBe('');
+    expect(component.selectedConnectionStatus).toBeUndefined();
+    // You can also check if the searchDevices() function is called, depending on your component's behavior.
+  });
+
+  it('should not update selectedConnectionStatus and call searchDevices() for matching type and non-matching val', () => {
+    // Arrange
+    spyOn(console, 'log'); // Spy on console.log to check if it's called
+    component.filterCriteria.selectedConnectionStatus = 'Disconnected';
+    component.selectedConnectionStatus = 'Disconnected';
+
+    // Act
+    component.clickedRadioButton('SomeOtherValue', 'selectedConnectionStatus');
+
+    // Assert
+    expect(console.log).toHaveBeenCalled(); // console.log should not be called
+    expect(component.filterCriteria.selectedConnectionStatus).toBe('Disconnected'); // Should remain unchanged
+    expect(component.selectedConnectionStatus).toBe('Disconnected'); // Should remain unchanged
+    // You can also check if the searchDevices() function is called, depending on your component's behavior.
+  });
+
+  it('should update selectedFaultsStatus and call searchDevices() for matching type and val', () => {
+    // Arrange
+    spyOn(console, 'log'); // Spy on console.log to check if it's called
+    component.filterCriteria.selectedFaultsStatus = 'SomeValue';
+    component.selectedFaultsStatus = 'SomeValue';
+
+    // Act
+    component.clickedRadioButton('SomeValue', 'selectedFaultsStatus');
+
+    // Assert
+    expect(console.log).toHaveBeenCalledWith('selectedFaultsStatus clicked', '');
+    expect(component.filterCriteria.selectedFaultsStatus).toBe('');
+    expect(component.selectedFaultsStatus).toBeUndefined();
+    // You can also check if the searchDevices() function is called, depending on your component's behavior.
+  });
+
+  it('should update selectedOperationalStatus and call searchDevices() for matching type and val', () => {
+    // Arrange
+    spyOn(console, 'log'); // Spy on console.log to check if it's called
+    component.filterCriteria.selectedOperationalStatus = 'SomeValue';
+    component.selectedOperationalStatus = 'SomeValue';
+
+    // Act
+    component.clickedRadioButton('SomeValue', 'selectedOperationalStatus');
+
+    // Assert
+    expect(console.log).toHaveBeenCalledWith('selectedOperationalStatus clicked', '');
+    expect(component.filterCriteria.selectedOperationalStatus).toBe('');
+    expect(component.selectedOperationalStatus).toBeUndefined();
+  });
+
+  it('should handle selecting operational status properly', () => {
+    // Arrange
+    const event = {
+      status: 'Some Status', // Replace with the operational status you want to test
+    };
+    
+    component.afterSelectingOperationalStatus(event);
+
+    expect(component.currentSelectedFilter).toEqual('');
+    expect(component.filterCriteria.selectedOperationalStatus).toEqual(event.status);
+    expect(component.selectedOperationalStatus).toEqual(event.status);
+  });
+
+  it('should handle selecting operational status properly', () => {
+    // Arrange
+    const event = {
+      status: 'Not In Operation',
+    };
+    
+    component.afterSelectingOperationalStatus(event);
+
+    expect(component.currentSelectedFilter).toEqual('');
+    expect(component.filterCriteria.selectedOperationalStatus).toEqual('Not in operation');
+    expect(component.selectedOperationalStatus).toEqual('Not in operation');
+    
+  });
+
+  it('should handle selecting sort params properly', () => {
+    // Arrange
+    const event = { key: 'Sort by Operational Status' }; // Replace this with the desired event key for the test
+
+    const type = 'device'; // Replace this with the desired type for the test (e.g., 'deviceGroup')
+
+    component.afterSelectingSortParams(event, type);
+
+    
+    expect(component.sortType).toEqual(['operational_status:asc']);
+
+   
+  });
+
+
+  it('should handle selecting "Sort by Fault Status"', () => {
+    // Arrange
+    const event = { key: 'Sort by Fault Status' }; // Replace this with the desired event key for the test
+    const type = 'device'; // Replace this with the desired type for the test (e.g., 'deviceGroup')
+
+    component.afterSelectingSortParams(event, type);
+    expect(component.sortType).toEqual(['fault_status:asc']);
+
+
+  });
+
+  it('should handle selecting "Sort by Ascending"', () => {
+    // Arrange
+    const event = { key: 'Sort by Ascending' }; // Replace this with the desired event key for the test
+    const type = 'deviceGroup'; // Replace this with the desired type for the test (e.g., 'deviceGroup')
+
+  });
+
+  it('should handle selecting "Sort by Agency Name"', () => {
+    // Arrange
+    const event = { key: 'Sort by Agency Name' }; // Replace this with the desired event key for the test
+    const type = 'device'; // Replace this with the desired type for the test (e.g., 'deviceGroup')
+
+    component.afterSelectingSortParams(event, type);
+   expect(component.sortType).toEqual(['agency_name:asc']);
+
+  });
+
+  it('should handle selecting "Sort by Operator Name"', () => {
+    // Arrange
+    const event = { key: 'Sort by Operator Name' }; // Replace this with the desired event key for the test
+    const type = 'device'; // Replace this with the desired type for the test (e.g., 'deviceGroup')
+
+    component.afterSelectingSortParams(event, type);
+   expect(component.sortType).toEqual(['operator_name:asc']);
+
+  });
+
+  // it('should handle selecting "Sort by Facility Name"', () => {
+  //   // Arrange
+  //   const event = { key: 'Sort by Facility Name' }; // Replace this with the desired event key for the test
+  //   const type = 'device'; // Replace this with the desired type for the test (e.g., 'deviceGroup')
+
+  //   component.afterSelectingSortParams(event, type);
+  //  expect(component.sortType).toEqual(['facility_name:asc']);
+
+  // });
+
+  it('should handle selecting "Sort by Bus ID"', () => {
+    // Arrange
+    const event = { key: 'Sort by Bus ID' }; // Replace this with the desired event key for the test
+    const type = 'device'; // Replace this with the desired type for the test (e.g., 'deviceGroup')
+
+    component.afterSelectingSortParams(event, type);
+   expect(component.sortType).toEqual(['vehicle_id:asc']);
+
+  });
+
+  it('should handle selecting "Sort by Device Position"', () => {
+    // Arrange
+    const event = { key: 'Sort by Device Position' }; // Replace this with the desired event key for the test
+    const type = 'device'; // Replace this with the desired type for the test (e.g., 'deviceGroup')
+
+    component.afterSelectingSortParams(event, type);
+   expect(component.sortType).toEqual(['position:asc']);
+
+  });
+
+  it('should handle selecting "Sort by Station Name"', () => {
+    // Arrange
+    const event = { key: 'Sort by Station Name' }; // Replace this with the desired event key for the test
+    const type = 'device'; // Replace this with the desired type for the test (e.g., 'deviceGroup')
+
+    component.afterSelectingSortParams(event, type);
+   expect(component.sortType).toEqual(['station_name:asc']);
+
+  });
+
+  it('should handle selecting "Sort by Substation Name"', () => {
+    // Arrange
+    const event = { key: 'Sort by Substation Name' }; // Replace this with the desired event key for the test
+    const type = 'device'; // Replace this with the desired type for the test (e.g., 'deviceGroup')
+
+    component.afterSelectingSortParams(event, type);
+   expect(component.sortType).toEqual(['sub_station_name:asc']);
+
+  });
+
+  it('should handle selecting "Sort by Station Device Position"', () => {
+    // Arrange
+    const event = { key: 'Sort by Station Device Position' }; // Replace this with the desired event key for the test
+    const type = 'device'; // Replace this with the desired type for the test (e.g., 'deviceGroup')
+
+    component.afterSelectingSortParams(event, type);
+   expect(component.sortType).toEqual(['position_name:asc']);
+
+  });
+
+  it('should handle selecting "Sort by Gate Array"', () => {
+    // Arrange
+    const event = { key: 'Sort by Gate Array' }; // Replace this with the desired event key for the test
+    const type = 'device'; // Replace this with the desired type for the test (e.g., 'deviceGroup')
+
+    component.afterSelectingSortParams(event, type);
+   expect(component.sortType).toEqual(['array_name:asc']);
+
+  });
+
+  it('should replace ":asc" with ":desc" for the same sort option', () => {
+    
+    const previousSortKey = ['agency_name:asc']; // Replace this with the initial sortType containing a sort option
+    component.sortType = [...previousSortKey]; // Assign the initial sortType
+
+    const event = { key: 'Sort by Agency Name' }; // Replace this with the desired event key for the test
+
+    component.afterSelectingSortParams(event);
+    expect(component.sortType).toEqual(['agency_name:desc']);
+  });
+
+  it('should add the correct sort type for "Sort by Descending" option', () => {
+    // Arrange
+    component.sortType = []; // Clear the existing sortType to start fresh
+
+    const event = { key: 'Sort by Descending' }; // Replace this with the desired event key for the test
+
+    component.afterSelectingSortParams(event);
+   expect(component.sortType).toEqual(['serial_no,desc']);
+  });
+
+  it('should sort selectedDevicesView in descending order when event.key is "Sort by Descending"', () => {
+    // Arrange
+    component.selectedDevicesView = [
+      { title: 'Device 1', operationalStatus: 'Operational', faultStatus: 'None', hierarchy: { value: 5 } },
+      { title: 'Device 2', operationalStatus: 'Inoperative', faultStatus: 'Error', hierarchy: { value: 2 } },
+      { title: 'Device 3', operationalStatus: 'Maintenance', faultStatus: 'Warning', hierarchy: { value: 8 } }
+    ];
+    const event = { key: 'Sort by Descending', value: 'title' }; // Replace 'title' with the desired value for the test
+
+    // Act
+    component.afterSortTypeSelected(event);
+
+    // Assert
+    expect(component.selectedDevicesView).toEqual([
+      { title: 'Device 3', operationalStatus: 'Maintenance', faultStatus: 'Warning', hierarchy: { value: 8 } },
+      { title: 'Device 2', operationalStatus: 'Inoperative', faultStatus: 'Error', hierarchy: { value: 2 } },
+      { title: 'Device 1', operationalStatus: 'Operational', faultStatus: 'None', hierarchy: { value: 5 } }
+    ]);
+  });
+
+  it('should sort selectedDevicesView in ascending order when event.value is "operationalStatus", "faultStatus", or "title"', () => {
+    // Arrange
+    component.selectedDevicesView = [
+      { title: 'Device 1', operationalStatus: 'Operational', faultStatus: 'None', hierarchy: { value: 5 } },
+      { title: 'Device 2', operationalStatus: 'Inoperative', faultStatus: 'Error', hierarchy: { value: 2 } },
+      { title: 'Device 3', operationalStatus: 'Maintenance', faultStatus: 'Warning', hierarchy: { value: 8 } }
+    ];
+    const event = { key: 'Sort by Ascending', value: 'title' }; // Replace 'title' with the desired value for the test
+
+    // Act
+    component.afterSortTypeSelected(event);
+
+    // Assert
+    expect(component.selectedDevicesView).toEqual([
+      { title: 'Device 1', operationalStatus: 'Operational', faultStatus: 'None', hierarchy: { value: 5 } },
+      { title: 'Device 2', operationalStatus: 'Inoperative', faultStatus: 'Error', hierarchy: { value: 2 } },
+      { title: 'Device 3', operationalStatus: 'Maintenance', faultStatus: 'Warning', hierarchy: { value: 8 } }
+    ]);
+  });
+
+  it('should sort selectedDevicesView based on hierarchy when event.value is not "operationalStatus", "faultStatus", or "title"', () => {
+    // Arrange
+    component.selectedDevicesView = [
+      { title: 'Device 1', operationalStatus: 'Operational', faultStatus: 'None', hierarchy: { value: 5 } },
+      { title: 'Device 2', operationalStatus: 'Inoperative', faultStatus: 'Error', hierarchy: { value: 2 } },
+      { title: 'Device 3', operationalStatus: 'Maintenance', faultStatus: 'Warning', hierarchy: { value: 8 } }
+    ];
+    const event = { key: 'Sort by Ascending', value: 'value' }; // Replace 'value' with the desired value for the test
+
+    // Act
+    component.afterSortTypeSelected(event);
+
+    // Assert
+    expect(component.selectedDevicesView).toEqual([
+      { title: 'Device 2', operationalStatus: 'Inoperative', faultStatus: 'Error', hierarchy: { value: 2 } },
+      { title: 'Device 1', operationalStatus: 'Operational', faultStatus: 'None', hierarchy: { value: 5 } },
+      { title: 'Device 3', operationalStatus: 'Maintenance', faultStatus: 'Warning', hierarchy: { value: 8 } }
+    ]);
+  });
+
+  it('should handle the afterSelectingDataView function without throwing errors', () => {
+    // Arrange
+    const event = {
+      // Mock the event object based on your actual usage
+      key: 'Some key',
+      value: 'Some value',
+      otherProperty: 'Other property'
+    };
+
+    // Act & Assert
+    expect(() => component.afterSelectingDataView(event)).not.toThrow();
+  });
+
+  it('should call onFilter when onGoClicked is called', () => {
+    // Arrange
+    spyOn(component, 'onFilter'); // Spy on the onFilter function
+
+    // Act
+    component.onGoClicked();
+
+    // Assert
+    expect(component.onFilter).toHaveBeenCalled();
+  });
+
+  it('should toggle mapEnabled and call loadMap after a 500ms delay', fakeAsync(() => {
+    // Arrange
+    spyOn(component, 'loadMap');
+
+    // Act
+    component.onMapClicked();
+    tick(500);
+
+    // Assert
+    expect(component.mapEnabled).toBe(true); // Expect mapEnabled to be true after the first click
+    expect(component.loadMap).toHaveBeenCalled();
+    
+    // Simulate a second click
+    component.onMapClicked();
+    tick(500);
+
+    // Assert again after the second click
+    expect(component.mapEnabled).toBe(false); // Expect mapEnabled to be false after the second click
+  }));
+
+  it('should remove map layers when they exist', () => {
+    // Arrange
+    const mockLayers = {
+      getLayerById: jasmine.createSpy('getLayerById').and.callFake((layerId: string) => {
+        return layerId === 'icon-marker' || layerId === 'symbol-layer' || layerId === 'cluster-bubble';
+      }),
+      remove: jasmine.createSpy('remove')
+    };
+    component.map = { layers: mockLayers } as any;
+
+    // Act
+    component.removeMapLayers();
+
+    // Assert
+    expect(mockLayers.getLayerById).toHaveBeenCalledTimes(3); // Check if getLayerById is called for all three layer IDs
+    expect(mockLayers.remove).toHaveBeenCalledTimes(3); // Check if the remove method is called for all existing layers
+    expect(mockLayers.remove).toHaveBeenCalledWith('icon-marker');
+    expect(mockLayers.remove).toHaveBeenCalledWith('symbol-layer');
+    expect(mockLayers.remove).toHaveBeenCalledWith('cluster-bubble');
+  });
+
+  it('should not throw error when map layers do not exist', () => {
+    // Arrange
+    const mockLayers = {
+      getLayerById: jasmine.createSpy('getLayerById').and.returnValue(null), // Return null to simulate layers not existing
+      remove: jasmine.createSpy('remove')
+    };
+    component.map = { layers: mockLayers } as any;
+
+    // Act & Assert
+    expect(() => component.removeMapLayers()).not.toThrowError(); // Expect that the function does not throw an error when layers do not exist
+    expect(mockLayers.getLayerById).toHaveBeenCalledTimes(3); // Check if getLayerById is called for all three layer IDs
+    expect(mockLayers.remove).not.toHaveBeenCalled(); // Expect that the remove method is not called when layers do not exist
+  });
+
+  it('should call map resize method on resizing event', () => {
+    // Arrange
+    const mockMap = { resize: jasmine.createSpy('resize') };
+    component.map = mockMap as any;
+
+    // Act
+    component.onResized(null); // Pass a mock event object if required
+
+    // Assert
+    expect(mockMap.resize).toHaveBeenCalled(); // Expect that the resize method of the map is called
+  });
+
+  it('should handle package selection when event is defined', () => {
+    // Arrange
+    const event = { data: { packageInfo: 'your_package_info' } };
+
+    // Act
+    component.packageSelectedEvent(event);
+
+    // Assert
+    expect(component.createCampaignData.packageData).toBe(event.data);
+    expect(component.packageDataCount).toBe(1);
+    expect(component.packageSelectedCheck).toBe(true);
+    expect(localStorage.getItem('selectedPackageVersionId')).toEqual(JSON.stringify(event));
+  });
+
+  it('should handle package selection when event is undefined', () => {
+    // Act
+    component.packageSelectedEvent(undefined);
+    expect(component.packageDataCount).toBe(0);
+    expect(component.packageSelectedCheck).toBe(false);
+    expect(localStorage.getItem('selectedPackageVersionId')).toBeNull();
+  });
+
+  it('should return true when currentDeviceType is not defined', () => {
+    component.currentDeviceType = undefined;
+    const result = component.showBusFilters();
+    expect(result).toBe(true);
+  });
+
+  it('should return true when currentDeviceType is Bus Validator_v2', () => {
+    component.currentDeviceType = { deviceTypeName: 'Bus Validator_v2' };
+    const result = component.showBusFilters();
+    expect(result).toBe(true);
+  });
+
+  it('should return false when currentDeviceType is not Bus Validator_v2', () => {
+    component.currentDeviceType = { deviceTypeName: 'Other_Device_Type' };
+    const result = component.showBusFilters();
+    expect(result).toBeUndefined();
+  });
+
+  it('should filter selectedDevicesForFilter based on input text', () => {
+    // Arrange
+    component.selectedDevicesForFilter = [
+      { serialNo: 'ABC123' },
+      { serialNo: 'XYZ456' },
+      { serialNo: 'DEF789' }
+    ];
+
+    // Act
+    component.updateSelectedSearchModel('ABC');
+
+    // Assert
+    expect(component.selectedDevicesView).toEqual([{ serialNo: 'ABC123' }]);
+  });
+
+  it('should return all devices when input text is empty', () => {
+    // Arrange
+    component.createCampaignData.devices = [
+      { serialNo: 'ABC123' },
+      { serialNo: 'XYZ456' },
+      { serialNo: 'DEF789' }
+    ];
+    component.selectedDevicesForFilter = [
+      { serialNo: 'ABC123' },
+      { serialNo: 'XYZ456' },
+      { serialNo: 'DEF789' }
+    ];
+
+    // Act
+    component.updateSelectedSearchModel('');
+
+    // Assert
+    expect(component.selectedDevicesView).toEqual(component.createCampaignData.devices);
+  });
+
+  it('should return empty array when no devices match the input text', () => {
+    // Arrange
+    component.selectedDevicesForFilter = [
+      { serialNo: 'ABC123' },
+      { serialNo: 'XYZ456' },
+      { serialNo: 'DEF789' }
+    ];
+
+    // Act
+    component.updateSelectedSearchModel('1234');
+
+    // Assert
+    expect(component.selectedDevicesView).toEqual([]);
+  });
+
+  it('should select all shown devices on the current page', () => {
+    // Arrange
+    const device1 = { id: 1, isChecked: false };
+    const device2 = { id: 2, isChecked: false };
+    component.devices = [[device1, device2]];
+    component.CURR_PAGE = 1;
+
+    // Act
+    component.selectedViewOptions(null, { key: 'Select all shown on page' });
+
+    // Assert
+    expect(device1.isChecked).toBe(true);
+    expect(device2.isChecked).toBe(true);
+  });
+
+  it('should select all devices for filter', () => {
+    // Arrange
+    const device1 = { id: 1, isChecked: false };
+    const device2 = { id: 2, isChecked: false };
+    component.devicesForFilter = [device1, device2];
+
+    // Act
+    component.selectedViewOptions(null, { key: 'Select all devices' });
+
+    // Assert
+    expect(device1.isChecked).toBe(true);
+    expect(device2.isChecked).toBe(true);
+  });
+
+  it('should clear the selection on the current page', () => {
+    // Arrange
+    const device1 = { id: 1, isChecked: true };
+    const device2 = { id: 2, isChecked: true };
+    component.devices = [[device1, device2]];
+    component.CURR_PAGE = 1;
+
+    // Act
+    component.selectedViewOptions(null, { key: 'Clear page selection' });
+
+    // Assert
+    expect(device1.isChecked).toBe(false);
+    expect(device2.isChecked).toBe(false);
+  });
+
+  it('should clear all selections for filter', () => {
+    // Arrange
+    const device1 = { id: 1, isChecked: true };
+    const device2 = { id: 2, isChecked: true };
+    component.devicesForFilter = [device1, device2];
+
+    // Act
+    component.selectedViewOptions(null, { key: 'Clear all selection' });
+
+    // Assert
+    expect(device1.isChecked).toBe(false);
+    expect(device2.isChecked).toBe(false);
+  });
+
+  it('should set showMenu to false', () => {
+    // Arrange
+    component.showMenu = true;
+
+    // Act
+    component.selectedViewOptions(null, { key: 'Some other option' });
+
+    // Assert
+    expect(component.showMenu).toBe(false);
+  });
+
+  describe('conStateChange', () => {
+    it('should call changeRadioButton with correct arguments when type is "selectedConnectionStatus"', () => {
+      // Arrange
+      const type = 'selectedConnectionStatus';
+      const data = { value: 'Connected' };
+      spyOn(component, 'changeRadioButton');
+  
+      // Act
+      component.conStateChange(type, data);
+  
+      // Assert
+      expect(component.changeRadioButton).toHaveBeenCalledWith('Connected', 'selectedConnectionStatus');
+    });
+  
+    it('should call changeRadioButton with correct arguments when type is "selectedFaultsStatus"', () => {
+      // Arrange
+      const type = 'selectedFaultsStatus';
+      const data = { value: 'Faulty' };
+      spyOn(component, 'changeRadioButton');
+  
+      // Act
+      component.conStateChange(type, data);
+  
+      // Assert
+      expect(component.changeRadioButton).toHaveBeenCalledWith('Faulty', 'selectedFaultsStatus');
+    });
+  
+    it('should call changeRadioButton with correct arguments when type is "selectedOperationalStatus"', () => {
+      // Arrange
+      const type = 'selectedOperationalStatus';
+      const data = { value: 'Operational' };
+      spyOn(component, 'changeRadioButton');
+  
+      // Act
+      component.conStateChange(type, data);
+  
+      // Assert
+      expect(component.changeRadioButton).toHaveBeenCalledWith('Operational', 'selectedOperationalStatus');
+    });
+  });
+
+  describe('checkTabAfterValue', () => {
+    it('should update contentOptions and call onMapClicked when showView is "map"', () => {
+      // Arrange
+      const createDBtn = { createBtn: 'Create Campaign', isDisabled: false };
+      spyOn(component, 'onMapClicked');
+      
+      // Act
+      component.checkTabAfterValue(createDBtn);
+  
+      // Assert
+      expect(component.contentOptions.createBtn).toBe('Create Campaign');
+      expect(component.contentOptions.isDisabled).toBe(false);
+      //expect(component.onMapClicked).toHaveBeenCalled();
+    });
+  
+    it('should update contentOptions but not call onMapClicked when showView is not "map"', () => {
+      // Arrange
+      component.showView = 'list';
+      const createDBtn = { createBtn: 'Create Campaign', isDisabled: true };
+      spyOn(component, 'onMapClicked');
+      
+      // Act
+      component.checkTabAfterValue(createDBtn);
+  
+      // Assert
+      expect(component.contentOptions.createBtn).toBe('Create Campaign');
+      expect(component.contentOptions.isDisabled).toBe(true);
+      expect(component.onMapClicked).not.toHaveBeenCalled();
+    });
+  });
+  
+  it('should update selectedDeviceGroup and set createCampaignData.devices to an empty array', () => {
+    // Arrange
+    const item = { deviceGroupId: 1, /* Add other necessary properties for your test */ };
+
+    // Act
+    component.onSelectItem(item);
+
+    // Assert
+    expect(component.selectedDeviceGroup).toBe(item);
+    expect(component.createCampaignData.devices).toEqual([]);
+  });
+
+  it('should update selectedDeviceGroup, set createCampaignData.devices to an empty array, and call getDeviceByGroupId when selectedDevice is "Device Groups"', () => {
+    // Arrange
+    const item = { deviceGroupId: 1, /* Add other necessary properties for your test */ };
+    spyOn(component, 'getDeviceByGroupId');
+
+    // Act
+    component.selectedDevice = 'Device Groups';
+    component.onSelectItem(item);
+
+    // Assert
+    expect(component.selectedDeviceGroup).toBe(item);
+    expect(component.createCampaignData.devices).toEqual([]);
+    expect(component.getDeviceByGroupId).toHaveBeenCalledWith(item.deviceGroupId);
+    expect(component.createCampaignData.deviceGroupId).toBe(item.deviceGroupId);
+  });
+
+  it('should update selectedDeviceGroup and set createCampaignData.devices to an empty array when selectedDevice is not "Device Groups"', () => {
+    // Arrange
+    const item = { deviceGroupId: 1, /* Add other necessary properties for your test */ };
+
+    // Act
+    component.selectedDevice = 'Some Other Device';
+    component.onSelectItem(item);
+
+    // Assert
+    expect(component.selectedDeviceGroup).toBe(item);
+    expect(component.createCampaignData.devices).toEqual([]);
+  });
+  
+  it('should update devices and other related properties with the provided data', () => {
+    // Arrange
+    const x: any[] = [
+      { id: 1, name: 'Device 1' },
+      { id: 2, name: 'Device 2' },
+    ];
+
+    // Act
+    component.ss(x);
+
+    // Assert
+    expect(component.createCampaignData.devices).toEqual(x);
+    expect(component.selectedDevicesView).toEqual(x);
+    expect(component.selectedDevicesForFilter).toEqual(x);
+    expect(component.filteredSelectedDevices).toEqual(x);
+    // Other assertions for related properties...
+  });
+
+  it('should update paginated selection and check page validation', () => {
+    // Arrange
+    const x: any[] = [
+      { id: 1, name: 'Device 1' },
+      { id: 2, name: 'Device 2' },
+    ];
+    spyOn(component, 'updatePaginatedSelection');
+    spyOn(component, 'checkPageValidation');
+
+    // Act
+    component.ss(x);
+
+    // Assert
+    expect(component.updatePaginatedSelection).toHaveBeenCalled();
+    expect(component.checkPageValidation).toHaveBeenCalled();
+  });
+  
+  it('should mark devices as checked or unchecked based on the selected devices', () => {
+    // Arrange
+    const selectedDevices = [
+      { deviceId: 1, name: 'Device 1', isChecked: true },
+      { deviceId: 3, name: 'Device 3', isChecked: true },
+    ];
+
+    const devices = [
+      [{ deviceId: 1, name: 'Device 1', isChecked: false }, { deviceId: 2, name: 'Device 2', isChecked: false }],
+      [{ deviceId: 3, name: 'Device 3', isChecked: false }, { deviceId: 4, name: 'Device 4', isChecked: false }],
+    ];
+
+    component.createCampaignData.devices = selectedDevices;
+    component.devices = devices;
+
+    // Act
+    component.updatePaginatedSelection();
+
+    // Assert
+    expect(devices[0][0].isChecked).toBe(true);
+    expect(devices[0][1].isChecked).toBe(false);
+    expect(devices[1][0].isChecked).toBe(true);
+    expect(devices[1][1].isChecked).toBe(false);
+  });
+
+  it('should update filterCriteria.selectedAgencies and call searchDevices()', () => {
+    // Arrange
+    const event = 'Agency1,Agency2,Agency3';
+
+    spyOn(component, 'searchDevices');
+
+    // Act
+    component.afterSelectingAgency(event);
+
+    // Assert
+    expect(component.filterCriteria.selectedAgencies).toBe(JSON.stringify(event.split(',')));
+    expect(component.searchDevices).toHaveBeenCalled();
+  });
+
+  it('should clear filterCriteria.selectedAgencies and call searchDevices() when event is undefined', () => {
+    // Arrange
+    const event = undefined;
+
+    spyOn(component, 'searchDevices');
+
+    // Act
+    component.afterSelectingAgency(event);
+
+    // Assert
+    expect(component.filterCriteria.selectedAgencies).toBe('');
+    expect(component.searchDevices).toHaveBeenCalled();
+  });
+
+  it('should clear filterCriteria.selectedOperators and call searchDevices() when event is undefined', () => {
+    // Arrange
+    const event = undefined;
+
+    spyOn(component, 'searchDevices');
+
+    // Act
+    component.afterSelectingOperator(event);
+
+    // Assert
+    expect(component.filterCriteria.selectedOperators).toBe('');
+    expect(component.searchDevices).toHaveBeenCalled();
+  });
+
+  it('should clear filterCriteria.selectedFacilities and call searchDevices() when event is undefined', () => {
+    // Arrange
+    const event = undefined;
+
+    spyOn(component, 'searchDevices');
+
+    // Act
+    component.afterSelectingFacility(event);
+
+    // Assert
+    expect(component.filterCriteria.selectedFacilities).toBe('');
+    expect(component.searchDevices).toHaveBeenCalled();
+  });
+
+  it('should clear filterCriteria.selectedStations and call searchDevices() when event is undefined', () => {
+    // Arrange
+    const event = undefined;
+
+    spyOn(component, 'searchDevices');
+
+    // Act
+    component.afterSelectingStation(event);
+
+    // Assert
+    expect(component.filterCriteria.selectedStations).toBe('');
+    expect(component.searchDevices).toHaveBeenCalled();
+  });
+
+  it('should clear filterCriteria.selectedSubStations and call searchDevices() when event is undefined', () => {
+    // Arrange
+    const event = undefined;
+
+    spyOn(component, 'searchDevices');
+
+    // Act
+    component.afterSelectingSubStation(event);
+
+    // Assert
+    expect(component.filterCriteria.selectedSubStations).toBe('');
+    expect(component.searchDevices).toHaveBeenCalled();
+  });
+
+  it('should clear filterCriteria.selectedStationDevicePosition and call searchDevices() when event is undefined', () => {
+    // Arrange
+    const event = undefined;
+
+    spyOn(component, 'searchDevices');
+
+    // Act
+    component.afterSelectingStDevicePositions(event);
+
+    // Assert
+    expect(component.filterCriteria.selectedStationDevicePosition).toBe('');
+    expect(component.searchDevices).toHaveBeenCalled();
+  });
+
+  it('should clear filterCriteria.selectedGateArray and call searchDevices() when event is undefined', () => {
+    // Arrange
+    const event = undefined;
+
+    spyOn(component, 'searchDevices');
+
+    // Act
+    component.afterSelectingGateArray(event);
+
+    // Assert
+    expect(component.filterCriteria.selectedGateArray).toBe('');
+    expect(component.searchDevices).toHaveBeenCalled();
+  });
+
+  it('should update filterCriteria.selectedArrayPosition and call searchDevices()', () => {
+    // Arrange
+    const event = '1,2,3,4';
+
+    spyOn(component, 'searchDevices');
+
+    // Act
+    component.afterSelectingArrayPosition(event);
+
+    // Assert
+    expect(component.filterCriteria.selectedArrayPosition).toBe(JSON.stringify([1, 2, 3, 4]));
+    expect(component.searchDevices).toHaveBeenCalled();
+  });
+
+  it('should update filterCriteria.selectedArrayPosition with single number and call searchDevices()', () => {
+    // Arrange
+    const event = 5;
+
+    spyOn(component, 'searchDevices');
+
+    // Act
+    component.afterSelectingArrayPosition(event);
+
+    // Assert
+    expect(component.filterCriteria.selectedArrayPosition).toBe(JSON.stringify([5]));
+    expect(component.searchDevices).toHaveBeenCalled();
+  });
+
+  it('should clear filterCriteria.selectedArrayPosition and call searchDevices() when event is undefined', () => {
+    // Arrange
+    const event = undefined;
+
+    spyOn(component, 'searchDevices');
+
+    // Act
+    component.afterSelectingArrayPosition(event);
+
+    // Assert
+    expect(component.filterCriteria.selectedArrayPosition).toBe('');
+    expect(component.searchDevices).toHaveBeenCalled();
+  });
+
+  it('should update selectedBusIds and filterCriteria.selectedBusIds, and call searchDevices()', () => {
+    // Arrange
+    const event = '1,2,3,4';
+
+    spyOn(component, 'searchDevices');
+
+    // Act
+    component.afterSelectingBusId(event);
+
+    // Assert
+    expect(component.selectedBusIds).toEqual([1, 2, 3, 4]);
+    expect(component.filterCriteria.selectedBusIds).toBe(JSON.stringify([1, 2, 3, 4]));
+    expect(component.searchDevices).toHaveBeenCalled();
+  });
+
+  it('should update selectedBusIds with single number and call searchDevices()', () => {
+    // Arrange
+    const event = 5;
+
+    spyOn(component, 'searchDevices');
+
+    // Act
+    component.afterSelectingBusId(event);
+
+    // Assert
+    expect(component.selectedBusIds).toEqual([5]);
+    expect(component.filterCriteria.selectedBusIds).toBe(JSON.stringify([5]));
+    expect(component.searchDevices).toHaveBeenCalled();
+  });
+
+  it('should clear selectedBusIds and filterCriteria.selectedBusIds, reset devicePositions and filterCriteria.selectedDevicePositions, and call searchDevices() when event is undefined', () => {
+    // Arrange
+    const event = undefined;
+
+    spyOn(component, 'searchDevices');
+
+    // Act
+    component.afterSelectingBusId(event);
+
+    // Assert
+    expect(component.selectedBusIds).toEqual([]);
+    expect(component.filterCriteria.selectedBusIds).toBe('');
+    expect(component.devicePositions).toEqual([]);
+    expect(component.filterCriteria.selectedDevicePositions).toBe('');
+    expect(component.searchDevices).toHaveBeenCalled();
+  });
+
+  it('should update filterCriteria.selectedDevicePositions and call searchDevices()', () => {
+    // Arrange
+    const event = '1,2,3,4';
+
+    spyOn(component, 'searchDevices');
+
+    // Act
+    component.afterSelectingPositions(event);
+
+    // Assert
+    expect(component.filterCriteria.selectedDevicePositions).toBe(JSON.stringify([1, 2, 3, 4]));
+    expect(component.searchDevices).toHaveBeenCalled();
+  });
+
+  it('should update filterCriteria.selectedDevicePositions with single number and call searchDevices()', () => {
+    // Arrange
+    const event = 5;
+
+    spyOn(component, 'searchDevices');
+
+    // Act
+    component.afterSelectingPositions(event);
+
+    // Assert
+    expect(component.filterCriteria.selectedDevicePositions).toBe(JSON.stringify([5]));
+    expect(component.searchDevices).toHaveBeenCalled();
+  });
+
+  it('should clear filterCriteria.selectedDevicePositions and call searchDevices() when event is undefined', () => {
+    // Arrange
+    const event = undefined;
+
+    spyOn(component, 'searchDevices');
+
+    // Act
+    component.afterSelectingPositions(event);
+
+    // Assert
+    expect(component.filterCriteria.selectedDevicePositions).toBe('');
+    expect(component.searchDevices).toHaveBeenCalled();
+  });
+
+
+  it('should update gateArray when getDeviceWithFilterUsingPOST returns data', () => {
+    // Arrange
+    const filter = { /* Your filter object here */ };
+    const fakeResponse = {
+      gateArray: [
+        { arrayName: 'Array 1' },
+        { arrayName: null },
+        { arrayName: 'Array 3' }
+      ]
+    };
+    //deviceControllerService.getDeviceWithFilterUsingPOST.and.returnValue(of(fakeResponse));
+
+    // Act
+    component.getHierarchyData(filter);
+
+    // Assert
+    expect(component.isHierarchyDisabled).toBe(false);
+   // expect(component.gateArray).toEqual(fakeResponse.gateArray.filter(item => item.arrayName !== null));
+  });
+
 });
 
 

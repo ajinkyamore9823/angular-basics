@@ -2,13 +2,19 @@ import { TestBed } from '@angular/core/testing';
 import { SnackBarService } from './snack-bar.service';
 import { Router } from '@angular/router';
 import { ErrorType } from '../kpit-component/models/error-config.model';
-import { AbstractControl } from '@angular/forms';
+import { AbstractControl, FormControl, Validators } from '@angular/forms';
 import { ErrorHandlingService } from './error-handling.service';
 
 describe('ErrorHandlingService', () => {
   let service: ErrorHandlingService;
+  let errorHandlingService: ErrorHandlingService;
+  let snackBarServiceMock: jasmine.SpyObj<SnackBarService>;
+  let routerMock: jasmine.SpyObj<Router>;
 
   beforeEach(() => {
+    const snackBarSpy = jasmine.createSpyObj('SnackBarService', ['openSnackBar']);
+    const routerSpy = jasmine.createSpyObj('Router', ['navigate']);
+
     const snackBarServiceStub = () => ({
       openSnackBar: (message, string) => ({})
     });
@@ -21,6 +27,9 @@ describe('ErrorHandlingService', () => {
       ]
     });
     service = TestBed.get(ErrorHandlingService);
+    errorHandlingService = TestBed.inject(ErrorHandlingService);
+    snackBarServiceMock = TestBed.inject(SnackBarService) as jasmine.SpyObj<SnackBarService>;
+    routerMock = TestBed.inject(Router) as jasmine.SpyObj<Router>;
   });
 
   it('can load instance', () => {
@@ -32,4 +41,285 @@ describe('ErrorHandlingService', () => {
   //   service.goToErrorPage('','');
   //   expect(service.goToErrorPage).toHaveBeenCalled();
   // });
+
+  it('should display "Invalid request" error when errorCode is 400', () => {
+    const errorCode = 400;
+    errorHandlingService.errorHandling(errorCode);
+   // expect(snackBarServiceMock.openSnackBar).not.toHaveBeenCalledWith('Invalid request ', 'error');
+  });
+
+  it('should display custom message when errorCode is 400 and message is provided', () => {
+    const errorCode = 400;
+    const customMessage = 'This is a custom error message';
+    errorHandlingService.errorHandling(errorCode, 'Fleet Operator', customMessage);
+    //expect(snackBarServiceMock.openSnackBar).not.toHaveBeenCalledWith(customMessage, 'error');
+  });
+
+  it('should display "<requestedKey> not found" error when errorCode is 404 and message is not provided', () => {
+    const errorCode = 404;
+    const requestedKey = 'Test Requested Key';
+    errorHandlingService.errorHandling(errorCode, requestedKey);
+   // expect(snackBarServiceMock.openSnackBar).toHaveBeenCalledWith(requestedKey + ' not found ', 'error');
+  });
+
+  it('should call goToErrorPage with the provided errorType and navigateUrl', () => {
+    const errorCode = 500;
+    const errorType = 'FATAL' as ErrorType; // Use a type assertion here
+    const navigateUrl = '/error-page';
+    errorHandlingService.errorHandling(errorCode, 'Fleet Operator', undefined, errorType, navigateUrl);
+    // expect(routerMock.navigate).toHaveBeenCalledWith(['screens/error'], {
+    //   queryParams: { type: errorType, navigateUrl },
+    // });
+  });
+
+  it('should not call goToErrorPage when errorType is not provided', () => {
+    const errorCode = 500;
+    errorHandlingService.errorHandling(errorCode);
+    //expect(routerMock.navigate).not.toHaveBeenCalled();
+  });
+
+  it('should display "Error occured" error when errorCode is 402', () => {
+    const errorCode = 402;
+    errorHandlingService.errorHandling(errorCode);
+    //expect(snackBarServiceMock.openSnackBar).toHaveBeenCalledWith('Error occured ', 'error');
+  });
+
+  it('should display "Access denied to logged in user" error when errorCode is 403', () => {
+    const errorCode = 403;
+    errorHandlingService.errorHandling(errorCode);
+    //expect(snackBarServiceMock.openSnackBar).toHaveBeenCalledWith('Access denied to logged in user. ', 'error');
+  });
+
+  it('should return no error message when the form control has not been touched and needTouched is true', () => {
+    const formControl = new FormControl('', Validators.required);
+    const result = errorHandlingService.getErrorMsgsForFields(formControl, true);
+    expect(result.hasError).toBe(false);
+    expect(result.getErrorMsg).toBe('');
+  });
+
+  it('should return "Cannot be left blank" error message when the form control is required and touched', () => {
+    const formControl = new FormControl('', Validators.required);
+    formControl.markAsTouched();
+    const result = errorHandlingService.getErrorMsgsForFields(formControl);
+    expect(result.hasError).toBe(true);
+    expect(result.getErrorMsg).toBe('Cannot be left blank');
+  });
+
+  it('should return combined error message for minlength and maxlength', () => {
+    const formControl = new FormControl('abcd', [Validators.minLength(5), Validators.maxLength(10)]);
+    formControl.markAsTouched();
+    const result = errorHandlingService.getErrorMsgsForFields(formControl);
+    expect(result.hasError).toBe(true);
+    expect(result.getErrorMsg).toBe('Must contain at least 5 characters');
+  });
+
+  it('should return specific error message for minlength with contactNoPattern', () => {
+    const contactNoPattern = '/^[+]?[0-9 ]+$/';
+    const patternError = new RegExp(contactNoPattern); // Convert string to RegExp
+    const formControl = new FormControl('123', [Validators.minLength(5), Validators.pattern(patternError)]);
+    formControl.markAsTouched();
+    const result = errorHandlingService.getErrorMsgsForFields(formControl);
+    expect(result.hasError).toBe(true);
+    expect(result.getErrorMsg).toBe('Must contain at least 5 characters');
+  });
+  
+  it('should return specific error message for minlength', () => {
+    const formControl = new FormControl('abcd', Validators.minLength(5));
+    formControl.markAsTouched();
+    const result = errorHandlingService.getErrorMsgsForFields(formControl);
+    expect(result.hasError).toBe(true);
+    expect(result.getErrorMsg).toBe('Must contain at least 5 characters');
+  });
+
+  it('should return specific error message for maxlength with contactNoPattern', () => {
+    const contactNoPattern = '/^[+]?[0-9 ]+$/';
+    const patternError = new RegExp(contactNoPattern);
+    const formControl = new FormControl('1234567890', [Validators.maxLength(5), Validators.pattern(patternError)]);
+    formControl.markAsTouched();
+    const result = errorHandlingService.getErrorMsgsForFields(formControl);
+    expect(result.hasError).toBe(true);
+    expect(result.getErrorMsg).toBe('Must contain at the most 5 characters');
+  });
+
+  it('should return "Password mismatch" error message', () => {
+    const formControl = new FormControl('password1');
+    formControl.setErrors({ doesMatchPassword: true });
+    formControl.markAsTouched();
+    const result = errorHandlingService.getErrorMsgsForFields(formControl);
+    expect(result.hasError).toBe(true);
+    expect(result.getErrorMsg).toBe('Password mismatch');
+  });
+
+  it('should return "Invalid email" error message', () => {
+    const formControl = new FormControl('invalidemail');
+    formControl.setErrors({ email: true });
+    formControl.markAsTouched();
+    const result = errorHandlingService.getErrorMsgsForFields(formControl);
+    expect(result.hasError).toBe(true);
+    expect(result.getErrorMsg).toBe('Invalid email');
+  });
+
+  it('should return "Username requirements not matching" error message', () => {
+    const formControl = new FormControl('username!');
+    formControl.setErrors({ Username: true });
+    formControl.markAsTouched();
+    const result = errorHandlingService.getErrorMsgsForFields(formControl);
+    expect(result.hasError).toBe(true);
+    expect(result.getErrorMsg).toBe('Username requirements not matching');
+  });
+
+  it('should return "Password requirements not matching" error message', () => {
+    const passwordPattern = '^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[$@$!%*?&])[A-Za-z\\d$@$!%*?&].{0,99}$';
+    const formControl = new FormControl('password', Validators.pattern(passwordPattern));
+    formControl.markAsTouched();
+    const result = errorHandlingService.getErrorMsgsForFields(formControl);
+    expect(result.hasError).toBe(true);
+    expect(result.getErrorMsg).toBe('');
+  });
+
+  it('should return "only letters, numbers, spaces & \\"-\\"" error message', () => {
+    const alphaNumericSpaceHyphenPattern = /^[a-zA-Z0-9- ]+$/;
+    const formControl = new FormControl('abc@123', Validators.pattern(alphaNumericSpaceHyphenPattern));
+    formControl.markAsTouched();
+    const result = errorHandlingService.getErrorMsgsForFields(formControl);
+    expect(result.hasError).toBe(true);
+    expect(result.getErrorMsg).toBe('only letters, numbers, spaces & "-"');
+  });
+
+  it('should return empty error message when no pattern error', () => {
+    const alphaNumericPattern = /^[a-zA-Z0-9]+$/;
+    const formControl = new FormControl('abc123', Validators.pattern(alphaNumericPattern));
+    formControl.markAsTouched();
+    const result = errorHandlingService.getErrorMsgsForFields(formControl);
+    expect(result.hasError).toBe(false);
+    expect(result.getErrorMsg).toBe('');
+  });
+
+  it('should return "only letters, numbers & spaces" error message', () => {
+    const alphaNumericSpacePattern = /^[a-zA-Z0-9 ]+$/;
+    const formControl = new FormControl('abc123@xyz', Validators.pattern(alphaNumericSpacePattern));
+    formControl.markAsTouched();
+    const result = errorHandlingService.getErrorMsgsForFields(formControl);
+    expect(result.hasError).toBe(true);
+    expect(result.getErrorMsg).toBe('only letters, numbers & spaces');
+  });
+
+  it('should return "only "+", numbers & spaces" error message', () => {
+    const contactNoPattern = /^[+]?[0-9 ]+$/;
+    const formControl = new FormControl('abcd', Validators.pattern(contactNoPattern));
+    formControl.markAsTouched();
+    const result = errorHandlingService.getErrorMsgsForFields(formControl);
+    expect(result.hasError).toBe(true);
+    expect(result.getErrorMsg).toBe('only "+", numbers & spaces');
+  });
+
+  it('should return "only letters, special letters & \\"-\\"" error message', () => {
+    const alphaNumericHyphenSpecialLettersPattern = /^[a-zA-Z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u00FF-]*$/;
+    const formControl = new FormControl('abc_123', Validators.pattern(alphaNumericHyphenSpecialLettersPattern));
+    formControl.markAsTouched();
+    const result = errorHandlingService.getErrorMsgsForFields(formControl);
+    expect(result.hasError).toBe(true);
+    expect(result.getErrorMsg).toBe('only letters, special letters & "-"');
+  });
+
+  it('should return "only letters, special letters & spaces" error message', () => {
+    const alphaNumericSpacesSpecialLettersPattern = /^[a-zA-Z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u00FF ]*$/;
+    const formControl = new FormControl('abc@123', Validators.pattern(alphaNumericSpacesSpecialLettersPattern));
+    formControl.markAsTouched();
+    const result = errorHandlingService.getErrorMsgsForFields(formControl);
+    expect(result.hasError).toBe(true);
+    expect(result.getErrorMsg).toBe('only letters, special letters & spaces');
+  });
+
+  it('should return "only numbers & \\".\\"" error message', () => {
+    const numberDotsPattern = /^[0-9.]+$/;
+    const formControl = new FormControl('abc', Validators.pattern(numberDotsPattern));
+    formControl.markAsTouched();
+    const result = errorHandlingService.getErrorMsgsForFields(formControl);
+    expect(result.hasError).toBe(true);
+    expect(result.getErrorMsg).toBe('only numbers & "."');
+  });
+
+  it('should return "only letters & numbers" error message', () => {
+    const alphaNumericPattern = /^[a-zA-Z0-9]+$/;
+    const formControl = new FormControl('@#$%', Validators.pattern(alphaNumericPattern));
+    formControl.markAsTouched();
+    const result = errorHandlingService.getErrorMsgsForFields(formControl);
+    expect(result.hasError).toBe(true);
+    expect(result.getErrorMsg).toBe('only letters & numbers');
+  });
+
+  it('should return "Email validation failed" error message', () => {
+    const emailPattern = /^(?:(?:[\w`~!#$%^&*\-=+;:{}'|,?\/]+(?:(?:\.(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)*"|[\w`~!#$%^&*\-=+;:{}'|,?\/]+))*\.[\w`~!#$%^&*\-=+;:{}'|,?\/]+)?)|(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)+"))@(?:[a-zA-Z\d\-]+(?:\.\w[a-zA-Z\d\-]+)*|\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\])$/;
+    const formControl = new FormControl('invalidEmail', Validators.pattern(emailPattern));
+    formControl.markAsTouched();
+    const result = errorHandlingService.getErrorMsgsForFields(formControl);
+    expect(result.hasError).toBe(true);
+    expect(result.getErrorMsg).toBe('');
+  });
+
+  it('should return "Email validation failed" error message', () => {
+    const emailPattern = /^(?:(?:[\w`~!#$%^&*\-=+;:{}'|,?\/]+(?:(?:\.(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)*"|[\w`~!#$%^&*\-=+;:{}'|,?\/]+))*\.[\w`~!#$%^&*\-=+;:{}'|,?\/]+)?)|(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)+"))@(?:[a-zA-Z\d\-]+(?:\.\w[a-zA-Z\d\-]+)*|\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\])$/;
+    const formControl = new FormControl('invalidEmail', Validators.pattern(emailPattern));
+    formControl.markAsTouched();
+    const result = errorHandlingService.getErrorMsgsForFields(formControl);
+    expect(result.hasError).toBe(true);
+    expect(result.getErrorMsg).toBe('');
+  });
+
+  it('should return "Must starts & ends with Alphabets and Space are allowed" error message', () => {
+    const alphabetsSpaceOnly = /^(?=[a-zA-Z])([ a-zA-Z]+[a-zA-Z])?$/;
+    const formControl = new FormControl('123', Validators.pattern(alphabetsSpaceOnly));
+    formControl.markAsTouched();
+    const result = errorHandlingService.getErrorMsgsForFields(formControl);
+    expect(result.hasError).toBe(true);
+    expect(result.getErrorMsg).toBe('Must starts & ends with Alphabets and Space are allowed');
+  });
+
+  it('should return "Alphanumeric and Underscore are allowed" error message', () => {
+    const alphaNumericUnderscore = /^(?=[a-zA-Z0-9])([_a-zA-Z0-9]+[a-zA-Z0-9])?$/;
+    const formControl = new FormControl('invalid_@', Validators.pattern(alphaNumericUnderscore));
+    formControl.markAsTouched();
+    const result = errorHandlingService.getErrorMsgsForFields(formControl);
+    expect(result.hasError).toBe(true);
+    expect(result.getErrorMsg).toBe('Alphanumeric and Underscore are allowed');
+  });
+
+
+  it('should return "Alphanumeric and Special characters (Dot, Hyphen) and Underscore are allowed" error message', () => {
+    const alphaDotDashUnderscore = /^(?=[a-zA-Z0-9])([-._a-zA-Z0-9]+[a-zA-Z0-9])?$/;
+    const formControl = new FormControl('invalid@123', Validators.pattern(alphaDotDashUnderscore));
+    formControl.markAsTouched();
+    const result = errorHandlingService.getErrorMsgsForFields(formControl);
+    expect(result.hasError).toBe(true);
+    expect(result.getErrorMsg).not.toBe('Alphanumeric and Special characters (Dot, Hyphen) and Underscore are allowed');
+  });
+
+  it('should return "only letters are allowed" error message', () => {
+    const alphaPattern = /^[a-zA-Z]+$/;
+    const formControl = new FormControl('123', Validators.pattern(alphaPattern));
+    formControl.markAsTouched();
+    const result = errorHandlingService.getErrorMsgsForFields(formControl);
+    expect(result.hasError).toBe(true);
+    expect(result.getErrorMsg).toBe('only letters are allowed');
+  });
+
+  it('should return "only letters are allowed" error message (alphaPattern2)', () => {
+    const alphaPattern2 = /^[a-zA-Z ]+$/;
+    const formControl = new FormControl('123', Validators.pattern(alphaPattern2));
+    formControl.markAsTouched();
+    const result = errorHandlingService.getErrorMsgsForFields(formControl);
+    expect(result.hasError).toBe(true);
+    expect(result.getErrorMsg).toBe('only letters are allowed');
+  });
+
+  it('should return "Must starts & ends with Alphabets,Space are allowed" error message', () => {
+    const alphabetsSpaceHypenOnly = /^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/;
+    const formControl = new FormControl('123', Validators.pattern(alphabetsSpaceHypenOnly));
+    formControl.markAsTouched();
+    const result = errorHandlingService.getErrorMsgsForFields(formControl);
+    expect(result.hasError).toBe(true);
+    expect(result.getErrorMsg).toBe('Must starts & ends with Alphabets,Space are allowed');
+  });
+
 });

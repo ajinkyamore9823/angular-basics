@@ -64,7 +64,7 @@ export class PackagesScreenComponent implements OnInit {
     }
   ];
 
-  onPackageClicked() {
+  onNewFileClicked() {
     this.router.navigateByUrl('/screens/binary-upload/new');
   }
 

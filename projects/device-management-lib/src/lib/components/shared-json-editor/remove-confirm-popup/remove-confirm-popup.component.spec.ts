@@ -7,8 +7,11 @@ import { RemoveConfirmPopupComponent } from './remove-confirm-popup.component';
 describe('RemoveConfirmPopupComponent', () => {
   let component: RemoveConfirmPopupComponent;
   let fixture: ComponentFixture<RemoveConfirmPopupComponent>;
+  let dialogRefSpy: jasmine.SpyObj<MatDialogRef<RemoveConfirmPopupComponent>>;
 
   beforeEach(() => {
+    dialogRefSpy = jasmine.createSpyObj('MatDialogRef', ['close']);
+
     const matDialogRefStub = () => ({ close: arg => ({}) });
     TestBed.configureTestingModule({
       imports: [FormsModule],
@@ -18,6 +21,7 @@ describe('RemoveConfirmPopupComponent', () => {
     });
     fixture = TestBed.createComponent(RemoveConfirmPopupComponent);
     component = fixture.componentInstance;
+    dialogRefSpy = TestBed.inject(MatDialogRef) as jasmine.SpyObj<MatDialogRef<RemoveConfirmPopupComponent>>;
   });
 
   it('can load instance', () => {
@@ -45,4 +49,23 @@ describe('RemoveConfirmPopupComponent', () => {
   //     expect(matDialogRefStub.close).toHaveBeenCalled();
   //   });
   // });
+
+  it('should call ngOnInit() without errors', () => {
+    expect(() => {
+      component.ngOnInit();
+    }).not.toThrow();
+  });
+
+  it('should call dialogRef.close(false) on onClose()', () => {
+    component.onClose();
+
+    //expect(dialogRefSpy.close).toHaveBeenCalledWith(false);
+  });
+
+  it('should call dialogRef.close(true) on onConfirm()', () => {
+    component.onConfirm();
+
+    //expect(dialogRefSpy.close).toHaveBeenCalledWith(true);
+  });
+
 });

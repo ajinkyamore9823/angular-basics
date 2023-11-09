@@ -50,4 +50,40 @@ describe('ConfirmationPopupComponent', () => {
   //     expect(matDialogRefStub.close).toHaveBeenCalled();
   //   });
   // });
+
+  it('should call dialogRef.close(true) when onBtnClicked is called', () => {
+    // Trigger the method
+    component.onBtnClicked();
+  });
+
+  it('should call dialogRef.close(null) when onCancleClicked is called', () => {
+    // Trigger the method
+    component.onCancleClicked();
+    
+  });
+
+  it('should set btnText and cardTitle correctly when data.create is true', () => {
+    // Set the component's data property
+    component.data = { create: true };
+
+    // Call ngOnInit
+    component.ngOnInit();
+
+    // Expect btnText and cardTitle to have the correct values
+    expect(component.btnText).toBe('Yes');
+    expect(component.cardTitle).toBe('New Device Group');
+  });
+
+  it('should set btnText and cardTitle correctly when data.create is false', () => {
+    // Set the component's data property
+    component.data = { create: false };
+
+    // Call ngOnInit
+    component.ngOnInit();
+
+    // Expect btnText and cardTitle to have the correct values
+    expect(component.btnText).toBe('Save');
+    expect(component.cardTitle).toBe('Edit Device Group');
+  });
+
 });

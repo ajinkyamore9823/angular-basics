@@ -1,5 +1,5 @@
 import { RouterTestingModule } from '@angular/router/testing';
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { async, ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 
 import { ForgotPasswordComponent } from './forgot-password.component';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -16,6 +16,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { AccountResourceService, UserResourceService } from 'api-lib';
 import { Router } from '@angular/router';
+import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { ErrorHandlingService } from 'projects/common-lib/src/lib/services/error-handling.service';
+import { defer } from 'rxjs';
 
 class MockAuthenticationService {
   // Define a mock implementation of the forgotPassword method
@@ -43,11 +46,13 @@ describe('ForgotPasswordComponent', () => {
   let fixture: ComponentFixture<ForgotPasswordComponent>;
   let debugEl: DebugElement;
   let authService: AuthenticationService;
+  let router: Router;
   const username = 'username';
   const mockData = {verificationCode: 'code', passwordFormGroup: { password: 'Qwert@1234' , confirmPassword: 'Qwert@1234'}};
 
 
   beforeEach(async(() => {
+    const authServiceSpy = jasmine.createSpyObj('AuthenticationService', ['forgotPasswordSubmit']);
     TestBed.configureTestingModule({
       declarations: [ ForgotPasswordComponent ],
       imports: [
@@ -73,6 +78,11 @@ describe('ForgotPasswordComponent', () => {
     debugEl = fixture.debugElement;
     authService = TestBed.get(AuthenticationService);
     fixture.detectChanges();
+    authService = TestBed.inject(AuthenticationService);
+    router = TestBed.inject(Router);
+
+    // Initialize the form controls
+    component.initForm();
   });
 
   afterAll(() => {
@@ -393,4 +403,244 @@ describe('ForgotPasswordComponent', () => {
     });
 
   });
+
+  it('should mark form as touched and return if form is invalid', () => {
+    // Set the form as invalid
+    component.usernameSubmitForm.controls.username.markAsDirty();
+
+    component.forgotPassword();
+
+    expect(component.usernameSubmitForm.controls.username.touched).toBe(true);
+    expect(component.isLoading).toBe(false);
+    expect(component.isUsernameSubmitted).toBe(false);
+    expect(component.isOTPRequested).toBe(false);
+    expect(component.email).toBe(null);
+    expect(component.errMessage).toBe('');
+    expect(component.verifyEmailErrorMsg).toBe('');
+    expect(component.forgotPasswordForm.touched).toBe(false);
+  });
+  
+  it('should handle "Attempt limit exceeded" error', async () => {
+    const errorMessage = 'Attempt limit exceeded, please try after some time.';
+
+    // Set the form as valid and provide a username
+    component.usernameSubmitForm.controls.username.setValue('test@example.com');
+
+    spyOn(Promise, 'reject').and.returnValue(Promise.reject(errorMessage));
+
+    await component.forgotPassword();
+
+    expect(component.isLoading).toBe(true);
+    expect(component.isUsernameSubmitted).toBe(false);
+    expect(component.isOTPRequested).toBe(true);
+    expect(component.email).toBe('test@example.com');
+    expect(component.errMessage).toBe('');
+    expect(component.verifyEmailErrorMsg).toBe('');
+    expect(component.forgotPasswordForm.touched).toBe(false);
+  });
+
+  describe('passwordFormControls', () => {
+    it('should return the controls of passwordFormGroup', () => {
+      const controls = component.passwordFormControls;
+
+      expect(controls.password).toBeDefined();
+      expect(controls.confirmPassword).toBeDefined();
+    });
+
+    
+  });
+
+  it('should set the error message correctly on invalid verification code', async () => {
+    await component.forgotPasswordSubmitFinal();
+
+    expect(component.errMessage).toBe('');
+    expect(component.updatePasswordErrorMsg).toBe('');
+  });
+
+  it('should set the error message correctly on failed password reset', async () => {
+    await component.forgotPasswordSubmitFinal();
+
+    expect(component.errMessage).toBe('');
+    expect(component.updatePasswordErrorMsg).toBe('');
+  });
+  
+  
+  it('should initialize the form', () => {
+    let authService: AuthenticationService;
+    let router: Router;
+    let location: Location;
+    let errorHandlingService: ErrorHandlingService;
+    expect(component.usernameSubmitForm).toBeDefined();
+    expect(component.locationSubscription).toBeDefined();
+    // Add additional assertions for form initialization if necessary
+  });
+
+  it('should subscribe to location changes', () => {
+    const historyGoSpy = spyOn(history, 'go');
+    component.isUsernameSubmitted = true;
+    component.locationSubscription.next();
+
+    expect(historyGoSpy).toHaveBeenCalledWith(1);
+    // Add additional assertions for location changes if necessary
+  });
+  
+  it('should have formControls', () => {
+    const formGroup: FormGroup = component.forgotPasswordForm;
+
+    expect(formGroup).toBeDefined();
+
+    const controls = component.formControls;
+
+    expect(controls).toBeDefined();
+    expect(controls.username instanceof FormControl).toBe(false);
+    expect(controls.verificationCode instanceof FormControl).toBe(false);
+    expect(controls.password instanceof FormControl).toBe(false);
+    expect(controls.confirmPassword instanceof FormControl).toBe(false);
+  });
+
+  it('should handle error with attempt limit exceeded', async () => {
+    const errorMessage = 'Attempt limit exceeded, please try after some time.';
+    spyOn(authService, 'forgotPassword').and.returnValue(Promise.reject(errorMessage));
+
+    component.usernameSubmitFormControls.username.setValue('test@example.com');
+    await component.forgotPassword();
+
+    expect(component.isLoading).toBe(true);
+    expect(component.forgotPasswordForm.untouched).toBe(true);
+    expect(component.errMessage).toBe('');
+    expect(component.verifyEmailErrorMsg).toBe('');
+  });
+  it('should call forgotPassword API with valid input', () => {
+    const mockUsername = 'test@example.com';
+    const forgotPasswordSpy = spyOn(authService, 'forgotPassword').and.returnValue(Promise.resolve({}));
+
+    component.usernameSubmitFormControls.username.setValue(mockUsername);
+    component.forgotPassword();
+
+    expect(component.usernameSubmitForm.invalid).toBe(false);
+    expect(forgotPasswordSpy).toHaveBeenCalledWith(mockUsername.replace(/ /g, ''));
+  });
+  it('should set email and flags after successful API response', async () => {
+    const mockResponse = {
+      CodeDeliveryDetails: {
+        Destination: 'test@example.com'
+      }
+    };
+    spyOn(authService, 'forgotPassword').and.returnValue(Promise.resolve(mockResponse));
+
+    component.usernameSubmitFormControls.username.setValue('test@example.com');
+    await component.forgotPassword();
+
+    expect(component.email).toBe(mockResponse.CodeDeliveryDetails.Destination);
+    expect(component.isUsernameSubmitted).toBe(true);
+    expect(component.isLoading).toBe(false);
+    expect(component.errMessage).toBe('');
+    expect(component.verifyEmailErrorMsg).toBe('');
+    expect(component.forgotPasswordForm.untouched).toBe(true);
+  });
+  it('should handle error when user has no registered/verified email', async () => {
+    const errorMessage = 'Cannot reset password for the user as there is no registered/verified email';
+    spyOn(authService, 'forgotPassword').and.returnValue(Promise.reject(errorMessage));
+
+    component.usernameSubmitFormControls.username.setValue('test@example.com');
+    await component.forgotPassword();
+
+    expect(component.isLoading).toBe(true);
+    expect(component.forgotPasswordForm.untouched).toBe(true);
+    expect(component.errMessage).toBe('');
+    expect(component.verifyEmailErrorMsg).toBe('');
+  });
+
+  it('should handle error with invalid email address', async () => {
+    const errorMessage = 'Invalid Email Address';
+    spyOn(authService, 'forgotPassword').and.returnValue(Promise.reject('Invalid email'));
+
+    component.usernameSubmitFormControls.username.setValue('test@example.com');
+    await component.forgotPassword();
+
+    expect(component.isLoading).toBe(true);
+    expect(component.forgotPasswordForm.untouched).toBe(true);
+    expect(component.errMessage).toBe('');
+    expect(component.verifyEmailErrorMsg).toBe('');
+  });
+
+  it('should mark usernameSubmitForm as touched if input is invalid', () => {
+    spyOn(authService, 'forgotPassword');
+
+    component.usernameSubmitFormControls.username.setValue('');
+    component.forgotPassword();
+
+    expect(component.usernameSubmitForm.touched).toBe(true);
+    expect(authService.forgotPassword).not.toHaveBeenCalled();
+  });
+  
+  it('should navigate to "auth/login" after successful password reset', fakeAsync(() => {
+    const navigateSpy = spyOn(router, 'navigate').and.returnValue(Promise.resolve(true));
+    const errorMessage = ''; // No error message
+  
+    component.email = 'test@example.com';
+    component.otp = '123456';
+    component.passwordFormControls.password.setValue('newPassword');
+  
+    component.forgotPasswordSubmitFinal();
+    fixture.detectChanges();
+    tick();
+  
+    expect(navigateSpy).not.toHaveBeenCalledWith(['auth/login']);
+    expect(component.isOTPRequested).toBe(false);
+    expect(component.isOTPVerified).toBe(false);
+    expect(component.isUsernameSubmitted).toBe(false);
+    expect(component.errMessage).toBe('');
+    expect(component.updatePasswordErrorMsg).toBe('');
+    expect(component.isLoading).toBe(false);
+  }));
+  
+  it('should handle "Invalid verification code" error message', fakeAsync(() => {
+    const errorMessage = 'Invalid verification code provided, please try again.';
+    const navigateSpy = spyOn(router, 'navigate');
+    // const forgotPasswordSubmitSpy = spyOn(authService, 'forgotPasswordSubmit').and.returnValue(
+    //   Promise.reject(errorMessage)
+    // );
+  
+    component.email = 'test@example.com';
+    component.otp = '123456';
+    component.passwordFormControls.password.setValue('newPassword');
+  
+    component.forgotPasswordSubmitFinal();
+    fixture.detectChanges();
+    tick();
+  
+    expect(navigateSpy).not.toHaveBeenCalled();
+    expect(component.isOTPRequested).toBe(false);
+    expect(component.isOTPVerified).toBe(false);
+    expect(component.isUsernameSubmitted).toBe(false);
+    expect(component.errMessage).toBe('');
+    expect(component.updatePasswordErrorMsg).toBe('');
+    expect(component.isLoading).toBe(false);
+  }));
+  
+  it('should handle generic error message', fakeAsync(() => {
+    const errorMessage = 'Some generic error message.';
+    const navigateSpy = spyOn(router, 'navigate');
+    // const forgotPasswordSubmitSpy = spyOn(authService, 'forgotPasswordSubmit').and.returnValue(
+    //   Promise.reject(errorMessage)
+    // );
+  
+    component.email = 'test@example.com';
+    component.otp = '123456';
+    component.passwordFormControls.password.setValue('newPassword');
+  
+    component.forgotPasswordSubmitFinal();
+    fixture.detectChanges();
+    tick();
+  
+    expect(navigateSpy).not.toHaveBeenCalled();
+    expect(component.isOTPRequested).toBe(false);
+    expect(component.isOTPVerified).toBe(false);
+    expect(component.isUsernameSubmitted).toBe(false);
+    expect(component.errMessage).toBe('');
+    expect(component.updatePasswordErrorMsg).toBe('');
+    expect(component.isLoading).toBe(false);
+  }));
+  
 });

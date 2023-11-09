@@ -32,6 +32,10 @@ import { CreateSoftwareCampaignComponent } from './components/screens/software-c
 import { BatchCampaignDetailsScreenComponent } from './components/screens/batch-campaign-details-screen/batch-campaign-details-screen.component';
 import { MatStepperModule } from '@angular/material/stepper';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { RxStompService } from './components/services/rx-stomp.service';
+import { rxStompServiceFactory } from './components/services/rx-stomp-service-factory';
+import { WebSocketServiceService } from './components/services/web-socket-service.service';
+
 @NgModule({
   declarations: [
     CampaignManagementLibComponent,
@@ -55,7 +59,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
   imports: [
     CommonModule,
     PackageManagementRoutingModule,
-     FormsModule,
+    FormsModule,
     ReactiveFormsModule,
     CommonModule,
     CommonLibModule,
@@ -76,6 +80,10 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     CampaignManagementLibComponent
   ],
      schemas: [CUSTOM_ELEMENTS_SCHEMA],
-     providers: [MatSelect]
+     providers: [MatSelect, WebSocketServiceService,
+      {
+        provide: RxStompService,
+        useFactory: rxStompServiceFactory,
+      } ]
 })
 export class CampaignManagementLibModule { }

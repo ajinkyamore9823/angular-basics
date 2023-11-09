@@ -128,6 +128,7 @@
                     <div style="width: 400px;">
                       <app-select-search [key]="'name'" style="width: 240px;"
                       [value]="selectedPackageVersion" [options]="packageVersionOptions"
+                      [valueKey]="'name'" 
                       (afterSelected)="afterSelectingPackageVersion($event)" 
                       [isCheckbox]="false"
                       [isSearch]="true"
@@ -139,7 +140,7 @@
                       *ngIf="binaryFileFormSubmit && !selectedPackageVersion">
                       Package version is required
                     </small>
-                   <a (click)="onPackageClicked()"style="cursor </app-select-search></a>: pointer; color: white;"> add new package version </a>
+                   <a (click)="onPackageClicked()"style="cursor: pointer; color: white;"> add new package version </a>
                   </div>
                 </div>
               
@@ -150,6 +151,7 @@
                     <div style="width: 400px;">
                       <app-select-search [key]="'binaryFileName'" style="width: 240px;"
                       [value]="selectedBinaryFileOption" [options]="binaryFileOptions"
+                      [valueKey]="'binaryFileName'" 
                       (afterSelected)="afterSelectingBinaryFile($event)"
                       [isCheckbox]="false"
                       [isSearch]="true"

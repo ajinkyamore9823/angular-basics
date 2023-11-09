@@ -32,4 +32,57 @@ describe('ListingContentAreaComponent', () => {
       expect(intercomServiceStub.getPersist).toHaveBeenCalled();
     });
   });
+
+  it('should emit the event when mapClickedEvent is called', () => {
+    // Arrange
+    const mockEvent = { /* your mock event data here */ };
+    spyOn(component.mapClicked, 'emit');
+
+    // Act
+    component.mapClickedEvent(mockEvent);
+
+    // Assert
+    expect(component.mapClicked.emit).toHaveBeenCalledWith(mockEvent);
+    // You can also check if the console.log was called if needed
+  });
+
+  it('should emit the event when filterClickedEvent is called', () => {
+    // Arrange
+    const mockEvent = { /* your mock event data here */ };
+    spyOn(component.filterClicked, 'emit');
+
+    // Act
+    component.filterClickedEvent(mockEvent);
+
+    // Assert
+    expect(component.filterClicked.emit).toHaveBeenCalledWith(mockEvent);
+    // You can also check if the console.log was called if needed
+  });
+
+  it('should emit the event and log to the console when updatedDevicesEvent is called', () => {
+    // Arrange
+    const mockEvent = { /* your mock event data here */ };
+    spyOn(component.updatedDevices, 'emit');
+    spyOn(console, 'log');
+
+    // Act
+    component.updatedDevicesEvent(mockEvent);
+
+    // Assert
+    expect(component.updatedDevices.emit).toHaveBeenCalledWith(mockEvent);
+    expect(console.log).toHaveBeenCalledWith('devices event in content', mockEvent);
+  });
+
+  it('should emit the event when afterSelectingViewDevices is called', () => {
+    // Arrange
+    const mockEvent = { /* your mock event data here */ };
+    spyOn(component.viewDevicesClicked, 'emit');
+
+    // Act
+    component.afterSelectingViewDevices(mockEvent);
+
+    // Assert
+    expect(component.viewDevicesClicked.emit).toHaveBeenCalledWith(mockEvent);
+  });
+
 });
