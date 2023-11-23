@@ -1,0 +1,44 @@
+<base-layout pageTitle="Configuration Tables Campaign Management" [breadcrumb]="breadcrumb">
+    <div class="container-fluid py-4 px-4" style="padding-top: 0px !important;">
+        <tabs-content-area [mainContentOptions]="mainContentOptions" id="setMrgnForBtn">
+            <div *ngIf="activeSlide == 'Campaign'">
+                <div class="">
+                    <div style="position: relative;">
+                        <div class="py-3" style="width: 100%;">
+                            <div
+                                style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;overflow: auto;">
+                                <div class="search-wrapper mt-3">
+                                    <input class="search-input" placeholder="Search" type="search"
+                                        [ngModel]="campaignSearchModel"
+                                        (ngModelChange)="updateSearchModel($event,'campaign')">
+                                    <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+                                </div>
+                                <lib-config-table (rowClicked)="campaignRowClicked($event)"
+                                    [dataSource]="filteredCampaignDataSource || campaignDataSource.data[CURR_PAGE - 1]"
+                                    [forSoftware]='false'>
+                                </lib-config-table>
+                                <h3 *ngIf="campaignDataSource.data.length === 0" class="p-1 px-5"
+                                    style="align-content: center;">No
+                                    records
+                                    found</h3>
+                                <div class="row-sb p-3 vcenter" >
+                                    <div>
+                                        <div class="page-item act-btn">
+                                            <!-- <mat-icon style="color: #7B7B7B;">chevron_left</mat-icon> -->
+                                        </div>
+                                    </div>
+                                    <div class="px-3" *ngIf="PAGES > 1">
+                                        <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE"
+                                            (afterPageSelected)="afterPageSelected($event)">
+                                        </pagination>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </tabs-content-area>
+    </div>
+
+</base-layout>

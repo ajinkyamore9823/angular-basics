@@ -1,0 +1,44 @@
+@import "../../../../../../software-management-lib/src/lib/components/screens/packages-screen/packages-screen.component.scss";
+@import "../select-common.scss"; 
+
+.mat-mdc-radio-button ~ .mat-mdc-radio-button {
+  margin-left: 50px;
+}
+
+.main-container {
+  display: flex;
+  align-items: center; /* Vertically center the content */
+}
+
+.radio-group {
+  margin-right: 50px; /* Adjust the spacing between radio group and button container */
+}
+
+::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-inner-circle {
+  background-color: var(--yellow) !important;
+}
+
+.menu-option-wrapper {
+  max-height: none !important;
+}
+
+mat-column-firstColumn {   
+  min-width: 50px; /* set your desired minimum width */  
+  max-width: 50px; /* set your desired maximum width */  
+  width: 50px; /* set your desired fixed width */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

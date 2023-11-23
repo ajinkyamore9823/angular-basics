@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="25px" height="26px" viewBox="0 0 25 26" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>E0732760-0627-4A74-AD21-5E0C86DEF297</title>
+    <g id="Device-Type-Management" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="1.0-|-Device-Type-Management-|-DTI-|-Configuration-|-Software-Component" transform="translate(-29.000000, -119.000000)" stroke="#BBBDC0">
+            <g id="Menu-Bar---Device-Module" transform="translate(-0.000000, 72.000000)">
+                <g id="User-management-Icon" transform="translate(30.000000, 47.000000)">
+                    <circle id="Oval" stroke-width="1.5" cx="11.5" cy="3.5" r="2.75"></circle>
+                    <circle id="Oval" cx="5" cy="7" r="1.5"></circle>
+                    <path d="M7,24 L2.61187245,24 L2.61187245,17.9745375 L0.056451976,17.9745375 C-0.340978059,14.3613454 1.36006539,12.3698329 5.15958232,12" id="Path-6" stroke-width="1.5" stroke-linecap="round"></path>
+                    <circle id="Oval" transform="translate(19.000000, 7.000000) scale(-1, 1) translate(-19.000000, -7.000000) " cx="19" cy="7" r="1.5"></circle>
+                    <path d="M23,24 L18.6118724,24 L18.6118724,17.9745375 L16.056452,17.9745375 C15.6590219,14.3613454 17.3600654,12.3698329 21.1595823,12" id="Path-6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(19.500000, 18.000000) scale(-1, 1) translate(-19.500000, -18.000000) "></path>
+                    <path d="M9.18070507,25 L13.8206308,25 L14.5043982,17.1753769 L16.9364317,17.1753769 C17.3601637,11.6887754 15.6655192,8.96377098 11.8524983,9.00036365 C8.03947736,9.03695633 6.08864459,11.7708015 6,17.2018991 L8.30517769,17.2018991 L9.18070507,25 Z" id="Path-8" stroke-width="1.5" stroke-linejoin="round"></path>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

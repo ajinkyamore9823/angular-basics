@@ -1,0 +1,349 @@
+@import '../mat-input.scss';
+
+@import '../password.scss' ;
+
+:host{
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login {
+    display: flex;
+    flex-direction: column;
+    color: #DADDE0;
+    border-radius: 5px;
+    background-color: var(--bg-dark);
+    padding: 20px;
+}
+
+.cubic-logo{
+    margin-bottom: 1em;
+    display: flex;
+    flex-direction: column;
+ 
+    div{
+        display: flex;
+        flex-direction: column;
+
+        img {
+            width: 100%;
+            font-family: 'Helvetica Neue Medium';
+        }
+        hr {
+            margin-left: 4.3em;
+            height: 2px;
+            border: 0.5px solid #979797;
+            width:269px;  
+            text-align: right;
+            margin-bottom: 0em;
+            margin-top: 0.5em;    
+        }
+        h6 {
+            width:329px;
+            height: 30px;
+            color: var(--primary-dark);
+            font-size: 20px;
+            line-height: 30px;
+            font-family: 'Helvetica Neue Bold';
+            text-align: right;
+            margin-top: 0.5em;
+        }
+    }
+}
+.login-form {
+    width: 120% !important;
+}
+.login-header {
+    height: 51px;
+    width: 157px;
+    color: #F7A700;
+    font-family: 'Helvetica Neue Medium';
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    line-height: 52px;
+}
+
+#login-header-subtitle {
+
+    height: 16px;
+    width: 206px;
+    color: #FFFFFF;
+    font-family:'Helvetica Neue';
+    font-size: 14px;
+    letter-spacing: 0;
+    line-height: 16px;
+}
+label{
+    font-family: 'Helvetica Neue';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 17px;
+}
+
+::ng-deep alert > div{
+    align-items: center !important;
+    font-size: 12px !important;
+    color: orangered !important;
+    border: none !important;
+    padding: 0 !important;
+    height: auto !important;
+}
+
+::ng-deep .form-control{
+    background-color: transparent;
+    color: #FFF;
+    border: 1px solid #7B7B7B;
+    height: 41px;
+    // width: 120%;
+    border-radius: 8px;
+    font-family: 'Helvetica Neue';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 19px;
+
+    &:focus{
+        background-color: transparent;
+        color: #FFF;
+        border: 1px solid #7B7B7B;
+        box-shadow: none !important;
+    }
+    &:invalid{
+        border: 1px solid red;
+    }
+}
+
+::ng-deep .input-group-append{
+    border: 1px solid #7B7B7B;
+    border-left: none;
+    border-radius: 0 8px 8px 0;
+    &:focus{
+        background-color: transparent;
+        color: #FFF;
+        border: 1px solid #7B7B7B;
+    }
+}
+
+::ng-deep .mat-icon-button {
+    height: 39px !important;
+}
+::ng-deep .mat-form-field-appearance-outline .mat-form-field-infix{
+    padding: 0.5em 0 !important;
+}
+
+::ng-deep mat-error {
+    font-size: 12px !important;
+    color: orangered !important;
+}
+
+::ng-deep .mat-form-field-wrapper{
+    padding: 10px 0;
+}
+
+::ng-deep mat-form-field {
+    width: 100%;
+    line-height: 20px;
+    color: #7B7B7B;
+}
+
+:host::ng-deep #login-submit .mat-button-wrapper {
+    width: 100%;
+    flex-basis: 100%;
+    display: inline-flex;
+    justify-content: space-between;
+}
+
+:host::ng-deep .mat-form-field-empty.mat-form-field-label {
+    font-size: 14px;
+    letter-spacing: 1px;
+    line-height: 16px;
+    opacity: 0.75;
+    font-family: 'Helvetica Neue ';
+}
+
+a#forgot {
+    float: right;
+    text-align: right;
+    cursor: pointer;
+
+    font-family: 'Helvetica Neue';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 17px;
+}
+
+.submit-button {
+    width: 100%;
+    font-family: 'Helvetica Neue';
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 1.33px;
+    line-height: 48px;
+    border-radius: 8px;
+    outline: none;
+}
+
+.sso-button {
+    width: 100%;
+    font-family: 'Helvetica Neue';
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 1.33px;
+    line-height: 48px;
+    border: 1px solid #DADDE0;
+    border-radius: 8px;
+    outline: none;
+}
+
+.disabled {
+    color:gray;
+    cursor: not-allowed;
+    opacity: 0.5;
+    text-decoration: none;
+    pointer-events: none;
+}
+
+span#signin-span {
+    display: inline-flex;
+    justify-content: center;
+    flex-basis: 100%;
+    font-family: 'Helvetica Neue Medium';
+    font-size: 16px;
+}
+
+span#loader-signin {
+    display: inline-flex;
+    justify-content: flex-end;
+    flex-basis: 5%;
+}
+
+.login-error-msg {
+height: 14px;
+color: #DE350B;
+font-family: 'Helvetica Neue ';
+font-size: 12px;
+letter-spacing: 0;
+line-height: 14px;
+padding-left: 5px;
+}
+
+.logo-label {
+    font-family: 'Helvetica Neue';
+    font-style: normal;
+    font-size: 18px;
+    font-weight: 600;
+    color: #FFFFFF;    
+}
+
+.btn-separator {
+    width: 100%;
+    margin: 20px 0px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 16px;
+
+    .hr-line {
+        width: 40%;
+        border-bottom: 1px solid #DADDE0;
+        display: inline-block;
+    }
+}
+
+.sso-btn-text {
+    font-family: 'Helvetica Neue';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 17px;
+}
+
+@media screen and (min-width: 2880px) {
+    .login {
+        display: flex;
+        flex-direction: column;
+        color: #DADDE0;
+        border-radius: 5px;
+        background-color: var(--bg-dark);
+        padding: 20px;
+
+    }
+    .login-header {
+
+        height: 51px;
+        width: 157px;
+        color: #F7A700;
+        font-family: 'Helvetica Neue Medium';
+        font-size: 39px;
+        font-weight: 500;
+        letter-spacing: 0;
+        line-height: 52px;
+    }
+
+    #cubic-logo{
+        margin-bottom: 2em;
+        display: flex;
+     
+        div{
+            // margin-left: 1em;
+            display: flex;
+            flex-direction: column;
+    
+            img {
+                width: 100%;
+            }
+    
+            h6 {
+                margin: 0.5em 0 0 0;
+                height: 25px;
+                width: 329px;
+                color: var(--primary-dark);
+                font-size: 20px;
+                font-weight: bold;
+                line-height: 26px;
+                font-family: 'Helvetica Neue Bold';
+            }
+        }
+    }
+
+    #login-header-subtitle {
+        height: 16px;
+        width: 206px;
+        color: #FFFFFF;
+        font-family: 'Helvetica Neue ';
+        font-size: 14px;
+        letter-spacing: 0;
+        line-height: 16px;        
+    }
+
+    #form-control{
+        background-color: transparent;
+        color: #FFF;
+        border: 1px solid #7B7B7B;
+        height: 41px;
+        // width: 100%;
+        border-radius: 8px;
+    
+        &:focus{
+            background-color: transparent;
+            color: #FFF;
+            border: 1px solid #7B7B7B;
+            box-shadow: none !important;
+        }
+        &:invalid{
+            border: 1px solid red;
+        }
+    } 
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active{
+    -webkit-box-shadow: 0 0 0 30px #1f2327 inset !important;
+}

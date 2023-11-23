@@ -1,0 +1,441 @@
+table.dataTable {
+    border-spacing: 0px 2px;
+    //box-shadow: 0 1px 2px 0 rgba(89,87,87,0.32);
+    margin-bottom: 19px;
+
+    thead th {
+        background-color: #FFFFFF;
+        color: #808080;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 17px;
+        letter-spacing: 1px;
+        border-bottom: none !important;
+        padding: 10px 10px;
+    }
+
+    thead th:first-child {
+        padding-left: 24px;
+    }
+
+    thead {
+        .sorting {
+            background-image: none !important;
+            background-size: 0px 0px;
+
+            #sort-neutral {
+                display: inline-block;
+            }
+        }
+        .sorting_asc {
+            background-image: none !important;
+            background-size: 0px 0px;
+            #sort-up {
+                display: inline-block;
+            }
+        }
+        .sorting_desc {
+            background-image: none !important;
+            background-size: 0px 0px;
+            #sort-down {
+                display: inline-block;
+            }
+        }
+    }
+
+    tbody {
+        tr:hover {
+            box-shadow: 0 0 10px 0 rgba(0,0,0,0.20);
+            background-color: #FFFFFF;
+        }
+        td {
+        color: #000000;
+        font-size: 16px;
+        line-height: 22px;
+        }
+
+        td:first-child {
+            padding-left: 24px;
+        }
+
+        td.health-body {
+            display: flex;
+            justify-content: center;
+        }
+    }
+
+    &.no-footer {
+        border-bottom: none;
+    }
+}
+
+.dataTables_wrapper {
+    display: flex;
+    flex-direction: row-reverse;
+    flex-wrap: wrap;
+
+    .dataTables_info {
+        order: 3;
+        color: #2E2E2E;
+        font-size: 14px;
+        line-height: 19px;
+        margin-right: 5px;
+    }
+    .dataTables_paginate {
+        .paginate_button {
+            box-sizing: border-box !important;
+            height: 32px;
+            border: none !important;
+            border-radius: 2px !important;
+            background: none !important;
+            color: #808080 !important;
+            // font-family: "Open Sans" !important;
+            font-size: 14px !important;
+            font-weight: 400 !important;
+            line-height: 19px !important;
+            text-align: center !important;
+            margin: 0px 0px 0px 0px !important;
+            margin-right: 2pt !important;
+
+            &:hover {
+                color: #000000 !important;
+                border: none !important;
+            }
+
+            &.first {
+              background-color: #FFFFFF !important;
+            }
+
+            &.previous {
+              background-color: #FFFFFF !important;
+            }
+
+            &.next {
+              background-color: #FFFFFF !important;
+            }
+
+            &.last {
+              background-color: #FFFFFF !important;
+            }
+
+            &.current,
+            &.current:hover {
+                font-size: 16px !important;
+                color: #B91440 !important;
+                font-weight: bold !important;
+            }
+            &.disabled {
+                color: #D8DDE0 !important;
+            }
+
+        }
+    }
+}
+
+@media (max-width: 575.98px) {
+    .dataTables_wrapper {
+        .dataTables_info {
+            order: 0;
+            margin-right: 0;
+        }
+    }
+}
+
+
+// #firmwareManagementTable_first,
+// #deviceListTable_first,
+// #fleetManagerListTable_first,
+// #fleetAdminListTable_first,
+// #driverListTable_first {
+//     margin-right: 5pt !important;
+// }
+
+
+// #firmwareManagementTable_last,
+// #deviceListTable_last,
+// #fleetManagerListTable_last,
+// #fleetAdminListTable_last,
+// #driverListTable_last {
+//     margin-left: 5pt !important;
+// }
+
+#sort-up {
+    margin-left: 2px;
+    margin-bottom: 2.5px;
+    width: 10px;
+    height: 12px;
+    display: none;
+}
+
+#sort-down {
+    margin-left: 2px;
+    margin-bottom: 2.5px;
+    width: 10px;
+    height: 12px;
+    display: none;;
+}
+#sort-neutral {
+    margin-left: 2px;
+    margin-bottom: 2.5px;
+    width: 15px;
+    height: 18px;
+    display: none;;
+}
+
+// Loader CSS
+.dataTables_wrapper .dataTables_processing {
+    background: rgba(0,0,0,0);
+    top: 0;
+}
+
+.loader-body {
+    width: 100%;
+    height: 550px;
+    z-index: 100;
+    background: rgba(0,0,0,0.4);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+.loader {
+    border: 6px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 6px solid #42474b;
+    width: 50px;
+    height: 50px;
+    -webkit-animation: spin 2s linear infinite; /* Safari */
+    animation: spin 2s linear infinite;
+  }
+
+  /* Safari */
+  @-webkit-keyframes spin {
+    0% { -webkit-transform: rotate(0deg); }
+    100% { -webkit-transform: rotate(360deg); }
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+.word-wrap {
+    word-wrap: break-word; 
+    word-break: break-all; 
+    white-space: normal;
+}
+
+.dot-active {
+    height: 10px;
+    width: 10px;
+    background-color: #64A973;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.dot-orange {
+    height: 10px;
+    width: 10px;
+    background-color: #F5A623;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.dot-inactive {
+    height: 10px;
+    width: 10px;
+    background-color: #FDBC26;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+
+.depot-assigned {	
+    color: #2E2E2E;	
+    text-decoration: underline;
+}
+
+.depot-unassigned {	
+    color: #2999FC;
+    text-decoration: underline;
+}
+
+.button-on-table {
+    font-size: 16px;
+    cursor: pointer;
+    /*color: #C0C0C0 !important;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 19px;
+    text-align: center;
+    text-transform: uppercase;
+    margin-right: 16px;
+    
+    height: 28px;
+    width: 28px;
+    line-height: 25px;
+    display: inline-block;*/
+}
+
+.button-on-table:hover {
+    background-color: #F0F1F3;
+    border-radius: 50%;
+}
+
+.button-on-table-disabled {
+    text-align: center;
+    height: 28px; 
+    width: 28px;
+    line-height: 25px;
+    display: inline-block;
+}
+
+.hide {
+    display: none;
+}
+
+.disabled {
+    cursor: not-allowed;
+}
+.disabled-row, .disabled-row + .child  {
+    background-color: #FFFFFF;
+    box-shadow: 0 0 10px 0 rgba(0,0,0,0.15);
+    // cursor: url('assets/img/icon/cursorNotAllowed.svg'), not-allowed;
+    cursor: not-allowed;
+}
+
+.disabled-row td, .disabled-row + .child {
+    opacity: 0.5;
+    color: #000000;
+}
+
+.dot-disabled {
+    height: 10px;
+    width: 10px;
+    background-color: #000000;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+
+
+
+// ngx datatable css starts here
+
+.ngx-datatable.material {
+    box-shadow: none !important;
+}
+
+.datatable-body-row, .datatable-row-center, .datatable-header-inner {
+    width: 100% !important;
+}
+
+.datatable-row-wrapper {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+}
+#dtc-table .datatable-row-wrapper {
+    padding-left: inherit !important;
+    padding-right: inherit !important;
+}
+
+.datatable-header {
+    border-bottom: none !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+}
+#dtc-table .datatable-header {
+    padding-left: inherit !important;
+    padding-right: inherit !important;
+}
+
+#dtc-table .datatable-header-cell {
+    background-color: inherit !important;
+}
+
+.datatable-header-cell {
+    font-size: 12px !important;
+    font-weight: bold !important;
+}
+
+.datatable-row-even {
+    background-color: #F2F4F5;
+}
+#dtc-table .datatable-row-even {
+    background-color: inherit;
+}
+
+.datatable-body-cell {
+    border-right: 2px solid #FFFFFF;
+}
+
+#dtc-table .datatable-body-cell {
+    border-right: none;
+}
+
+.datatable-body-cell:first-child, .datatable-header-cell:first-child {
+    padding-right: 25px !important;
+    padding-left: 12px !important;
+}
+
+#dtc-table .datatable-body-cell:first-child, #dtc-table .datatable-header-cell:first-child {
+    padding-right: 19px !important;
+    padding-left: 5px !important;
+}
+
+.datatable-body-row.active .datatable-row-group {
+    background-color: #CFE6FF !important;
+}
+
+.datatable-body-cell {
+    font-size: 16px !important;
+}
+
+.table-expand {
+    padding-left: 11px !important;
+}
+// css for overriding row hover color
+// .datatable-body-row:hover .datatable-row-group
+// { 
+//    background: #cccccc !important;
+// }
+datatable-scroller {
+    width: 100% !important;
+}
+
+@media screen and (max-width: 800px) {
+    .desktop-hidden {
+        display: initial !important;
+    }
+    .mobile-hidden {
+        display: none !important;
+    }
+    .responsive-column-width {
+        width: auto !important;
+        border-right: none !important;
+    }
+}
+@media screen and (min-width: 800px) {
+    .desktop-hidden {
+      display: none !important;
+    }
+    .mobile-hidden {
+      display: initial !important;
+    }
+}
+
+.responsive-btn {
+    padding-left: 5px !important;
+}
+.ngx-datatable.bootstrap .datatable-header .datatable-header-cell .datatable-header-cell-label {
+      line-height: 24px;
+      font-family: 'Helvetica Neue Medium';
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+    .ngx-datatable.bootstrap .datatable-header{
+        max-height: 36px;
+        // width: 892px !important;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }

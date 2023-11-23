@@ -1,0 +1,72 @@
+@import "../new-screen.scss" ;
+
+@import "../new-screen2.scss" ;
+
+// .form-flat {
+//   display: flex;
+//   align-items: center;
+//   justify-content: space-around;
+//   padding: 5px 0;
+// }
+
+// .form-group{
+//   label{
+//       font-size: 14px;
+//       font-family: 'Helvetica Neue';
+//       color: #DADDE0;;
+//   }
+// }
+
+// .eye-grey{
+//   color: #4C555C;
+// }
+
+// .x-icon-wrapper{
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   height: 40px;
+//   width: 40px;
+//   border-radius: 1000px;
+//   background-color: #3F6179;
+//   text-align: center;
+// }
+
+// .user-icon-wrapper{
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   height: 40px;
+//   width: 40px;
+//   border-radius: 1000px;
+//   background-color: var(--yellow);
+//   // display: inline-block;
+//   text-align: center;
+// }
+
+ ::ng-deep .input-group-append{
+//   border: 1px solid #7B7B7B;
+//   border-left: none;
+//   border-radius: 0 8px 8px 0;
+   color: #DADDE0;
+//   height: 45px;
+ }
+
+::ng-deep .form-control, input:disabled, .ng-touched .ng-dirty .ng-valid {
+  background-color: transparent;
+  color: #FFF;
+  border: 1px solid #7B7B7B;
+  border-radius: 8px;
+  height: 45px;
+  font-family: 'Helvetica Neue';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 19px;
+
+  &:focus {
+    background-color: transparent;
+    color: #FFF;
+    border: 1px solid #7B7B7B;
+  }
+}

@@ -1,0 +1,71 @@
+.org-container {
+  margin: 1em 0;
+  width: 800px;
+
+  @media screen and (min-width: 1300px) {
+    width: 920px;
+  }
+
+  @media screen and (min-width: 1500px) {
+    width: 1040px;
+  }
+
+  @media screen and (min-width: 1700px) {
+    width: 1120px;
+  }
+
+  @media screen and (min-width: 1900px) {
+    width: 1270px;
+  }
+}
+
+.circle {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #BEBEBE;
+  color: #293746;
+  border-radius: 50%;
+  margin: -10px;
+}
+
+.seperator {
+  border-right: dashed 2px grey;
+  height: 65px;
+}
+
+.first-seperator {
+  border-right: dashed 2px grey;
+  height: 59px;
+
+}
+
+.circle-inner {
+  color: white;
+  vertical-align: middle;
+  text-align: center;
+  text-decoration: none;
+  margin: 0;
+  font-size: 20px;
+}
+
+.tenant-card {
+  margin-right: 8px;
+}
+
+.connector {
+  position: absolute;
+  top: 10px;
+  left: 54%;
+  border-bottom: 2px dashed grey;
+  width: 95%;
+}
+
+
+.scrolling-wrapper {
+  background-color: rgba(41, 61, 74, 0.46);
+  border-radius: 8px;
+  overflow-x: auto;
+}

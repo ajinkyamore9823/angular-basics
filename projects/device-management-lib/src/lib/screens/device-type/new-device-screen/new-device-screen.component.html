@@ -1,0 +1,95 @@
+<base-layout pageTitle="Device Type Management" breadcrumb="Device Type Management > New Device Type">
+  <div class="container-fluid py-4 px-5" style="padding-right: 24px !important;">
+    <creation-content-area [contentOptions]="contentOptions">
+
+      <form [formGroup]="newDeviceForm" (ngSubmit)="saveDevice()" style="max-width: 60%;flex: 1;margin: 0 auto;">
+        <div style="padding: 20px 0;">
+          <div class="form-group form-flat">
+            <img src="assets/img/device-management-logo.svg" alt="device-management-logo"
+              style="margin-top: 0.25em; height: 44px; width: 22px;">
+            <div class="p-2"></div>
+            <div class="w-100">
+              <label for="email" class="devLabel">Device Type Name:</label>
+              <input placeholder="Enter Device Type Name, eg : Bus Validator" formControlName="deviceTypeName"
+                id="deviceTypeName" class="form-control" type="text" autocomplete="off">
+                &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+                *ngIf="errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceTypeName')).hasError">
+                {{ errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceTypeName')).getErrorMsg }}
+              </small>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding: 10px 0;">
+          <div class="form-group form-flat">
+            <img src="assets/img/device-management-logo.svg" alt="user-icon"
+              style="margin-top: 0.25em;  height: 44px; width: 22px;">
+            <div class="p-2"></div>
+            <div class="w-100">
+              <label for="phone" class="devLabel">Device Type:</label>
+              <input placeholder="Enter Device Type" formControlName="deviceType" id="deviceType" class="form-control"
+                type="text" autocomplete="off">
+                &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+                *ngIf="errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceType')).hasError">
+                {{ errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceType')).getErrorMsg }}
+              </small>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding: 10px 0;">
+          <div class="form-group form-flat">
+            <img src="assets/img/device-management-logo.svg" alt="user-icon"
+              style="margin-top: 0.25em;  height: 44px; width: 22px;">
+            <div class="p-2"></div>
+            <div class="w-100">
+              <label for="phone" class="devLabel">Acronym:</label>
+              <input placeholder="Enter Acronym" formControlName="acronym" id="acronym" class="form-control"
+                type="text" autocomplete="off">
+                &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+                *ngIf="errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('acronym')).hasError">
+                {{ errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('acronym')).getErrorMsg }}
+              </small>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding: 20px 0;">
+          <div class="form-group form-flat">
+            <img src="assets/img/device-management-logo.svg" alt="device-management-logo"
+                 style="margin-top: -2em; height: 33px; width: 22px;">
+            <div class="p-2"></div>
+            <div class="w-100">
+              <label for="email">Protocol:</label>
+              <app-dropdown id="protocolId"
+              style="display: block;line-height: 1.5;background-color: transparent;"
+              [options]="protolOption" [key]="'protocolName'"
+              (afterSelected)="afterSelectingProtocol($event)"
+              [value]="selectedProtocolId">
+</app-dropdown>
+            </div>
+          </div>
+        </div>
+        
+      <!-- <div style="padding: 20px 0;">
+          <div class="form-group form-flat">
+          <img src="assets/img/device-management-logo.svg" alt="device-management-logo"
+              style="margin-top: -2em; height: 33px; width: 22px;">
+          <div class="p-2"></div>
+          <div class="w-100">
+              <label for="email">OTA Type:</label>
+              <app-dropdown id="otaTypeId"
+              style="display: block;line-height: 1.5;background-color: transparent;"
+              [options]="otaOption" [key]="'otaTypeName'"
+              (afterSelected)="afterSelectingOTA($event)"
+              [value]="selectedOTAId">
+</app-dropdown>
+          </div>
+          </div>
+      </div> -->
+
+      </form>
+    </creation-content-area>
+  </div>
+  <div style="margin: 80px;padding: 80px;"></div>
+</base-layout>

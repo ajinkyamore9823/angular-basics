@@ -1,0 +1,7 @@
+@import "../data-table/data-table.component.scss" ;
+
+.tooltip {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}

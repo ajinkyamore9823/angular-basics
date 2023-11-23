@@ -1,0 +1,31 @@
+<a mat-list-item [ngStyle]="{'padding-left': (depth * 12) + 'px'}" (click)="onItemSelected(item)"
+  [ngClass]="{'active': item.route ? router.isActive(item.route, false): false, 'expanded': expanded, 'disabled': item.disabled, 'menu-list-item-new' : theme === 'new', 'menu-list-item-old' : theme === 'old'}"
+  class="menu-list-item" [ngClass]='{}' *ngxPermissionsOnly="item.permission">
+
+  <ng-container *ngIf="item.route !== 'screens/ota-groups'">
+    <img src="assets/img/icon/left-menu-icons/{{item.iconName}}_gray.svg" alt="icon" *ngIf="isMobileView && !router.isActive(item.route, false)" style="width: 28px">
+    <img src="assets/img/icon/left-menu-icons/{{item.iconName}}.svg" alt="icon" *ngIf="isMobileView && router.isActive(item.route, false)" style="width: 28px">
+  
+    <img src="assets/img/icon/left-menu-icons/{{item.iconName}}.svg" alt="icon" *ngIf="!isMobileView && !router.isActive(item.route, false)" style="width: 28px">
+    <img src="assets/img/icon/left-menu-icons/{{item.iconName}}_selected.svg" alt="icon" *ngIf="!isMobileView && router.isActive(item.route, false)" style="width: 28px">
+  </ng-container>
+
+  <ng-container *ngIf="item.route === 'screens/ota-groups'">
+    <span *ngIf="!isMobileView" class="{{item.iconName}}" style="color: white;font-size: 26px;"></span>
+    <span *ngIf="isMobileView" class="{{item.iconName}}" style="color: slategrey;font-size: 26px;"></span>
+  </ng-container>
+
+  <span *ngIf="isExpanded" class="navlist-item">
+    {{item.displayName}}
+    <span fxFlex *ngIf="item.children && item.children.length">
+      <span fxFlex></span>
+      <mat-icon [@indicatorRotate]="expanded ? 'expanded': 'collapsed'">
+        expand_more
+      </mat-icon>
+    </span>
+  </span>
+</a>
+<div *ngIf="expanded">
+  <kpit-app-menu-list-item *ngFor="let child of item.children" [item]="child" [depth]="depth+1">
+  </kpit-app-menu-list-item>
+</div>

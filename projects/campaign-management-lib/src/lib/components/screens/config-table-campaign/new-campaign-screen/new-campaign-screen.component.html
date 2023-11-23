@@ -1,0 +1,650 @@
+<base-layout pageTitle="Configuration Tables Campaign Management"
+  breadcrumb="Configuration Tables Campaign Management > New Campaign">
+  <div class="container-fluid py-4 px-4">
+    <creation-content-area [contentOptions]="contentOptions" id="setWdht">
+      <div class="row-vc pt-4 px-4">
+        <div *ngIf="activeTab === 'Packages'">
+          <div style="position: absolute;" class="mt-3" *ngIf="packageDataCount > 0">
+            <!-- <mat-checkbox [checked]="packageSelectedCheck" style="justify-content: left;    background-color: #344754;
+                        padding-left: 10px;
+                        padding-right: 10px;
+                        border-radius: 8px;
+                        border: solid 1px #636465;"></mat-checkbox> -->
+            <span (change)="checkPageValidation()"
+              style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 14px; letter-spacing: 0; line-height: 30px;">{{packageDataCount}}
+              Package is selected out of {{packageDetails.length}}</span>
+          </div>
+
+          <br><br><br>
+          <div style="justify-content: left;position:absolute;"><span
+              style="color: #BBBDC0; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">Please
+              select the package and devices to create a campaign</span>
+          </div>
+        </div>
+
+        <div *ngIf="activeTab === 'Devices'">
+          <!-- <div style="position: absolute; border-radius: 8px;
+                    border: solid 1px #636465;
+                    padding: 0px 5px;
+                    background-color: #344754;" class="mt-3" *ngIf="createCampaignData.devices.length"> -->
+          <!-- <mat-checkbox [checked]="true" style="justify-content: left;    background-color: #344754;
+                                        padding-left: 10px;
+                                        padding-right: 10px;
+                                        border-radius: 8px;
+                                        border: solid 1px #636465;">
+                        </mat-checkbox> -->
+          <!-- <span (change)="checkPageValidation()"
+                                style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 14px; letter-spacing: 0; line-height: 30px;">{{createCampaignData.devices.length}}
+                                Devices are selected out of {{ devicesForFilter ? devicesForFilter.length : 0}}</span> -->
+          <!-- </div> -->
+        </div>
+
+        <app-scrollabel-tabs #child #forCampBtnValue style="margin: 0px auto;" [showBtn]="false" [scrollable]='false'
+          [tabs]="tabs" (emitSelectedTab)="selectedTab($event)" (tabsftCampValue)="checkTabAfterValue($event)">
+        </app-scrollabel-tabs>
+      </div>
+
+      <div *ngIf="activeTab === 'Packages'">
+        <div class="">
+          <div style="position: relative;">
+            <div class="py-3">
+              <div style="border-radius: 8px; margin: 1em;overflow: auto;">
+                <lib-config-table (packageSelectedEvent)="packageSelectedEvent($event)"
+                  [dataSource]="packageDataSource.data[CURR_PAGE - 1]" [forNewCampaign]="true" [forSoftware]='false'
+                  [showSelection]="true">
+                </lib-config-table>
+                <h3 *ngIf="packageDataSource.data.length === 0" class="p-1 px-5" style="align-content: center;font-family: 'Helvetica Neue';">No
+                  records
+                  found</h3>
+                <div class="row-sb p-3 vcenter" style="border-top: 1px solid #636465;">
+                  <div>
+                    <div class="page-item act-btn">
+                      <!-- <mat-icon style="color: #7B7B7B;">chevron_left</mat-icon> -->
+                    </div>
+                  </div>
+                  <div class="px-3" *ngIf="PAGES > 1">
+                    <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE"
+                      (afterPageSelected)="afterPageSelected($event)">
+                    </pagination>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div *ngIf="activeTab === 'Devices'">
+        <div class="">
+          <div style="position: relative;">
+            <div class="py-3">
+              <!-- <div
+                style="font-family: 'Helvetica Neue Bold' !important;border-radius: 12px;background-color: #004373;margin: 3vh;"
+                class="row">
+                <div style="padding: 2vh;" class="col-md-4">{{selectedDeviceOption !== 'Device
+                  Groups'?'FILTERS':'DEVICE GROUP LIST'}}</div>
+                <div style="border-left: solid 0.5px rgba(0,154,255,0.15);padding: 2vh;" class="col-md-8">DEVICES FILTER
+                  LIST</div>
+              </div> -->
+              <div class="row" style="padding-left: 1.5%;padding-right: 1.5%;">
+                <div style="background-color: #24354A;height: 810px;margin-top: 0.5em" class="px-0 col-md-4">
+                  <div style="background-color: #24354A;max-height: 92%;overflow-y: scroll;">
+                    <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                      <div
+                        style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                        View Devices</div>
+                      <app-dropdown style="display: block; width: 100%;" [options]="deviceOptions" [key]="'device'"
+                        (afterSelected)="afterSelectingDevice($event)" [value]="selectedDeviceOption">
+                      </app-dropdown>
+                    </div>
+                    <div *ngIf="selectedDevice === 'Devices'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);"
+                      class="p-3">
+                      <div
+                        style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                        Device Type</div>
+                      <app-dropdown #cfDeviceType style="display: block; width: 100%;" [options]="deviceTypes"
+                        [key]="'deviceType'" (afterSelected)="afterSelectingDeviceType($event)"
+                        [value]="selectedDeviceType">
+                      </app-dropdown>
+                    </div>
+                    <div *ngIf="selectedDevice === 'Devices'">
+                      <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                        <div
+                          style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                          Connection Status</div>
+                        <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+                          Filter the Device List based on the Connection Status
+                        </p>
+                        <app-dropdown #cfConnectionState style="display: block; width: 100%;"
+                          [options]="conectionStatuses" [key]="'status'"
+                          (afterSelected)="afterSelectingConnection($event)" [value]="selectedConnectionStatus">
+                        </app-dropdown>
+                        <!-- <div *ngFor="let one of ['Connected', 'Offline']" class="radio">
+                                                    <div>
+                                                        <input [(ngModel)]="selectedConnectionStatus"
+                                                            (click)="clickedRadioButton(selectedConnectionStatus,'selectedConnectionStatus')"
+                                                            (change)="changeRadioButton(selectedConnectionStatus,'selectedConnectionStatus')"
+                                                            [value]="one" type="radio" name="flexRadioDefault"
+                                                            [id]="one" class="radio__input">
+                                                        <label [for]="one" class="radio__label">{{one}}</label>
+                                                    </div>
+                                                    <br>
+                                                </div> -->
+                        <!-- <mat-radio-group
+  aria-labelledby="example-radio-group-label"
+  class="example-radio-group"
+  [(ngModel)]="selectedConnectionStatus">
+  <mat-radio-button class="example-radio-button" *ngFor="let ConnectionStatus of ['Connected', 'Disconnected']" [value]="ConnectionStatus" (change)="conStateChange('selectedConnectionStatus', $event)">
+    <label [for]="ConnectionStatus"> {{ConnectionStatus}} </label>
+  </mat-radio-button>
+  </mat-radio-group> -->
+                        <!-- <div *ngFor="let one of ['Connected', 'Offline']" class="form-check">
+                                                    <input class="form-check-input"
+                                                        [(ngModel)]="selectedConnectionStatus"
+                                                        (click)="clickedRadioButton(selectedConnectionStatus,'selectedConnectionStatus')"
+                                                        (change)="changeRadioButton(selectedConnectionStatus,'selectedConnectionStatus')"
+                                                        [value]="one" type="radio" name="flexRadioDefault"
+                                                        id="flexRadioDefault1">
+                                                    <label class="form-check-label" for="flexRadioDefault1">
+                                                        {{one}}
+                                                    </label>
+                                                </div> -->
+
+
+                        <!-- <mat-radio-group [(ngModel)]="selectedConnectionStatus"
+                                                    aria-label="Select an option">
+                                                    <mat-radio-button *ngFor="let one of ['Connected', 'Offline']"
+                                                        style="padding: 1em 0.5em;" [value]="one">
+                                                        {{one}}
+                                                    </mat-radio-button>
+
+                                                </mat-radio-group> -->
+
+
+                      </div>
+                      <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                        <div
+                          style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                          Fault Code</div>
+                        <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+                          Filter the Device List based on the Fault Status
+                        </p>
+                        <app-dropdown #cfFaultSelection style="display: block; width: 100%;"
+                          [options]="faultSelectionArr" [key]="'type'" (afterSelected)="afterFaultSelection($event)"
+                          [value]="faultSelectionType">
+                        </app-dropdown>
+                      </div>
+                      <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3"
+                        *ngIf="faultSelectionType === 'Select Fault Code'">
+                        <div
+                          style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                          {{faultSelectionType}}</div>
+                        <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+                          Filter the Device List based on the Fault Status
+                        </p>
+
+                        <app-select-search [dropdownName]="'fault status'"
+                          *ngIf="faultSelectionType === 'Select Fault Code'" [dropdownName]="'Fault code'"
+                          style="display: block; width: 100%;" [options]="faultsList" [key]="'description'"
+                          [isSelectAll]="false" [valueKey]="'reasonCode'" (afterSelected)="afterSelectingFaults($event)"
+                          [value]="selectedFaultsStatus" [isSearch]="true" [isCheckbox]="true" class="multiSelect">
+                        </app-select-search>
+                      </div>
+                      <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                        <div
+                          style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                          Operational Status</div>
+                        <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+                          Filter the Device List based on the Operational Status
+                        </p>
+                        <app-dropdown #cfOperationalState style="display: block; width: 100%;"
+                          [options]="operationalStatuses" [key]="'status'"
+                          (afterSelected)="afterSelectingOperationalStatus($event)" [value]="selectedOperationalStatus">
+                        </app-dropdown>
+                      </div>
+
+                      <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                        <div
+                          style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                          Agency Name</div>
+                        <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+                          Filter the Device List based on the Agencies
+                        </p>
+                        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect"
+                          [dropdownName]="'Agency Name'" style="display: block; width: 100%;" [key]="'agencyName'"
+                          [isSelectAll]="false" [options]="agencies" (afterSelected)="afterSelectingAgency($event)"
+                          [value]="selectedAgency" [valueKey]="'agencyName'" [isSearch]="true" [isCheckbox]="true">
+                        </app-select-search>
+                      </div>
+                      <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                        <div
+                          style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                          Operator Name</div>
+                        <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+                          Filter the Device List based on the Operators
+                        </p>
+                        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect"
+                          [dropdownName]="'Operator Name'" style="display: block; width: 100%;" [key]="'operatorName'"
+                          [isSelectAll]="false" [options]="operators" (afterSelected)="afterSelectingOperator($event)"
+                          [value]="selectedOperator" [valueKey]="'operatorName'" [isSearch]="true" [isCheckbox]="true">
+                        </app-select-search>
+                      </div>
+                      <div *ngIf="showBusFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                        <div
+                          style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                          Facility Name</div>
+                        <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+                          Filter the Device List based on the Facilities
+                        </p>
+                        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect"
+                          [dropdownName]="'Facility Name'" style="display: block; width: 100%;" [key]="'facilityName'"
+                          [isSelectAll]="false" [options]="facilities" (afterSelected)="afterSelectingFacility($event)"
+                          [value]="selectedFacility" [valueKey]="'facilityName'" [isSearch]="true" [isCheckbox]="true">
+                        </app-select-search>
+                      </div>
+
+                      <div *ngIf="showBusFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                        <div
+                          style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                          Bus ID</div>
+                        <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+                          Filter the Device List based on the Bus IDs
+                        </p>
+                        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect"
+                          [dropdownName]="'Bus ID'" style="display: block; width: 100%;" [key]="'busId'"
+                          [isSelectAll]="false" [options]="busIds" (afterSelected)="afterSelectingBusId($event)"
+                          [value]="selectedBusId" [valueKey]="'busId'" [isSearch]="true" [isCheckbox]="true">
+                        </app-select-search>
+                      </div>
+
+                      <div *ngIf="showBusFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                        <div
+                          style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                          Device Position</div>
+                        <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+                          Filter the Device List based on the Device Positions
+                        </p>
+                        <app-select-search [disabled]="false" class="multiSelect"
+                          [dropdownName]="'Device Position'" style="display: block; width: 100%;" [key]="'key'"
+                          [isSelectAll]="false" [options]="devicePositions"
+                          (afterSelected)="afterSelectingPositions($event)" [value]="selectedBusId" [valueKey]="'key'"
+                          [isSearch]="true" [isCheckbox]="true">
+                        </app-select-search>
+                      </div>
+
+                      <div *ngIf="showTvmGateFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                        <div
+                          style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                          Station</div>
+                        <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+                          Filter the Device List based on the Stations
+                        </p>
+                        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Station'" style="display: block; width: 100%;"
+                          [key]="'stationName'" [isSelectAll]="false" [options]="stations"
+                          (afterSelected)="afterSelectingStation($event)" [value]="selectedStation"
+                          [valueKey]="'stationName'" [isSearch]="true" [isCheckbox]="true">
+                        </app-select-search>
+                      </div>
+
+                      <div *ngIf="showTvmGateFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                        <div
+                          style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                          Sub Station</div>
+                        <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+                          Filter the Device List based on the Sub Stations
+                        </p>
+                        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Sub Station'" style="display: block; width: 100%;"
+                          [key]="'subStationName'" [isSelectAll]="false" [options]="subStation"
+                          (afterSelected)="afterSelectingSubStation($event)" [value]="selectedSubStation"
+                          [valueKey]="'subStationName'" [isSearch]="true" [isCheckbox]="true">
+                        </app-select-search>
+                      </div>
+
+                      <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Ticket Vending Machine'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                        <div
+                          style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                          Station Device Position</div>
+                        <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+                          Filter the Device List based on the Station Device Positions
+                        </p>
+                        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Station Device Position'" style="display: block; width: 100%;"
+                          [key]="'key'" [isSelectAll]="false" [options]="stationDevicePositions"
+                          (afterSelected)="afterSelectingStDevicePositions($event)" [value]="selectedStationDevicePosition"
+                          [valueKey]="'key'" [isSearch]="true" [isCheckbox]="true">
+                        </app-select-search>
+                      </div>
+
+                      <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Reversible Gate Barrier'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                        <div
+                          style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                          Gate Array</div>
+                        <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+                          Filter the Device List based on the Gate Array
+                        </p>
+                        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Gate Array'" style="display: block; width: 100%;"
+                          [key]="'arrayName'" [isSelectAll]="false" [options]="gateArray"
+                          (afterSelected)="afterSelectingGateArray($event)" [value]="selectedGateArray"
+                          [valueKey]="'arrayName'" [isSearch]="true" [isCheckbox]="true">
+                        </app-select-search>
+                      </div>
+
+                      <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Reversible Gate Barrier'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+                        <div
+                          style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                          Array Position Name</div>
+                        <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+                          Filter the Device List based on the Array Position Name
+                        </p>
+                        <app-select-search [disabled]="false" class="multiSelect" [dropdownName]="'Array Position'" style="display: block; width: 100%;"
+                          [key]="'key'" [isSelectAll]="false" [options]="arrayPositions"
+                          (afterSelected)="afterSelectingArrayPosition($event)" [value]="selectedArrayPosition"
+                          [valueKey]="'key'" [isSearch]="true" [isCheckbox]="true">
+                        </app-select-search>
+                      </div>
+
+                      <!-- <div style="background-color: #24354A;float: right;" class="p-3">
+                                                <app-button (click)="resetFilter()">RESET</app-button>
+                                            </div> -->
+                    </div>
+
+                  </div>
+                  <div style="float: right;" class="p-3" *ngIf="selectedDevice !== 'Device Groups'">
+                    <app-button (click)="resetFilter()">RESET</app-button>
+                  </div>
+                  <div *ngIf="selectedDevice === 'Device Groups'" style="background-color: #24354A;">
+                    <div>
+                      <lib-config-listing-sidebar [listOptions]="listOptions">
+                      </lib-config-listing-sidebar>
+                    </div>
+                  </div>
+
+
+                </div>
+                <div class="col-md-8" style="overflow: hidden;height: 800px;">
+                  <div class="py-2"
+                    style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;">
+
+                    <!-- Search Bar -->
+                    <div class="search-wrapper" style="margin-right: 1em;">
+                      <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel"
+                        (ngModelChange)="updateSearchModel($event)">
+                      <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+                    </div>
+                    <div style="display: inline-flex;">
+                    <div style="padding: 0;" class="" mat-button (click)="changeView('grid')" [ngStyle]="">
+                      <img *ngIf="showView != 'grid'" src="assets/img/grid-deselected.png" alt="Globe Icon">
+                      <img *ngIf="showView == 'grid'" src="assets/img/grid-selected.png" alt="Globe Icon">
+                    </div>
+                    <div style="padding: 0;" class="" mat-button (click)="changeView('list')" [ngStyle]="">
+                      <img *ngIf="showView != 'list'" src="assets/img/list-deselected.png" alt="Globe Icon">
+                      <img *ngIf="showView == 'list'" src="assets/img/list-selected.png" alt="Globe Icon">
+                    </div>
+                    <div style="padding-right: 12px;" class="" mat-button (click)="changeView('map');onMapClicked()"
+                      [ngStyle]="">
+                      <img *ngIf="showView != 'map'" src="assets/img/map-deselected.png" alt="Globe Icon">
+                      <img *ngIf="showView == 'map'" src="assets/img/map-selected.png" alt="Globe Icon">
+                    </div>
+                  </div>
+
+                    <!-- <button style="box-shadow: none;" [ngClass]="showView != 'map' ?'btn-disabled':'btn-primary'"
+                      [disabled]="showView != 'map'" mat-button (click)="onGoClicked()">Filter</button> -->
+                  </div>
+                  <div class="example-container" [class.example-is-mobile]="true">
+                    <div *ngIf="selectedDevice === 'Device Groups'" class="col-md-12" style="display: inline-flex;">
+                      <div
+                        style="float:left; border-radius: 8px;margin-right: 5px;padding-top: 29px;font-size: 16px;font-family: 'Helvetica Neue'; display: inline-flex;"
+                        class="col-md-6 mr-3">{{devicesFound}} devices found</div>
+                      <!-- <div class="col-md-6">
+                        <app-dropdown
+                          style="display: block; float: right; margin-right: 5px;padding-top: 29px; padding-bottom: 24px; font-size: 16px;"
+                          [options]="sortOptions" [key]="'key'"
+                          (afterSelected)="afterSelectingSortParams($event, 'deviceGroup')" [value]="'Sort by'"
+                          class="filterSelect">Sort by
+                        </app-dropdown>
+                      </div> -->
+                    </div>
+                    <div *ngIf="selectedDevice !== 'Device Groups'" class="col-md-12" style="display: inline-flex;">
+
+                      <div
+                        style="float:left; border-radius: 8px;margin-right: 5px;padding-top: 29px;font-size: 16px;font-family: 'Helvetica Neue'; white-space: nowrap; "
+                        class="col-md-4 mr-3"
+                        [ngStyle]="{'display': devicesForFilter.length>0 ? (createCampaignData.devices.length === 0 ? 'inline-flex': 'none'): 'none' }">
+                        {{devicesFound}} devices found</div>
+
+                      <div style="float:left; border-radius: 8px;margin-right: 5px; padding-top: 29px;"
+                        class="col-md-4 mr-3"
+                        [ngStyle]="{'display': createCampaignData.devices.length>0?'inline-flex': 'none'}">
+
+                        <div #menu style="position: relative;white-space: nowrap;">
+                          <div class="menu-container" (click)="showMenu = !showMenu"
+                            style="opacity: 1; width: auto; background: #0C7FCC;">
+                            <div  style="font:300 16px / 20px  'Helvetica Neue';">{{createCampaignData.devices.length}} &nbsp;
+                              <span *ngIf="createCampaignData.devices.length==1">Device Selected</span> 
+                              <span *ngIf="createCampaignData.devices.length>1">Devices Selected</span>
+                            </div>
+                            <mat-icon>expand_more</mat-icon>
+                          </div>
+
+                          <div class="menu-option-wrapper" *ngIf="showMenu "
+                            style="width:auto;position: absolute;top: 37px;">
+                            <div *ngIf="selectOptions[0] && selectOptions[0]['key'];else showSimpleOptions">
+                              <button mat-menu-item *ngFor="let option of selectOptions"
+                                (click)="selectedViewOptions($event, option)">{{
+                                option['key'] }}</button>
+                            </div>
+                            <ng-template #showSimpleOptions>
+                              <button mat-menu-item *ngFor="let option of selectOptions"
+                                (click)="selectedViewOptions($event, option)">{{
+                                option }}</button>
+                            </ng-template>
+                          </div>
+                          <span
+                            style="margin-top: 7px;margin-left: 4px;word-spacing: -0.5px;font: 300 16px / 20px 'Helvetica Neue';opacity: 0.5;">
+                            out of {{devicesForFilter.length}} </span>
+                        </div>
+                      </div>
+                      <button class="col-md-2"
+                        style="height:32px; position: relative; top: 29px;left: 54px; font-size: 16px;font-family: 'Helvetica Neue'; border: 1px solid #2695DF;
+                        border-radius: 8px;"
+                        mat-stroked-button color="primary" *ngIf="showView !== 'map'"
+                        [ngStyle]="{'visibility': createCampaignData.devices.length>0 ? 'visible' : 'hidden'}"
+                        (click)="snav.toggle(); selectedDevicesView = createCampaignData.devices">View
+                        Selected</button>
+                      <div class="col-md-6" *ngIf="devicesForFilter.length>0">
+                        <!-- <app-select-search [dropdownName]="'properties'" style="display: block; visibility: hidden; margin-right: 5px;"
+                                              [options]="dataViewOptions" [key]="'key'" [isSelectAll]="false" [valueKey]="'key'"
+                                              (afterSelected)="afterSelectingDataView($event)" [value]="'Data View'" [isSearch]="true" [isCheckbox]="true"
+                                              [hideSelectAll]="true" [searchPlaceholder]="'Select max 2 properties'" class="filterSelect2">Data View
+                                            </app-select-search> -->
+                                            <div style="display: block;
+                                            float: right;
+                                            margin-right: 5px;
+                                            padding-top: 29px;
+                                            padding-bottom: 24px;
+                                            font-size: 16px; " *ngIf="showView == 'map'">
+                                            <button style="box-shadow: none;height: 10px !important;" [ngClass]="showView != 'map' ?'btn-disabled':'btn-primary'"
+                                          [disabled]="showView != 'map'" mat-button (click)="onGoClicked()">Filter</button>
+                                          </div>
+                        <app-dropdown
+                          style="display: block; float: right; margin-right: 10px; padding-top: 29px; padding-bottom: 24px; font-size: 16px;font-family: 'Helvetica Neue';"
+                          [options]="sortOptions" [key]="'key'" (afterSelected)="afterSelectingSortParams($event)"
+                          [value]="'Sort by'" class="filterSelect  col-md-4" *ngIf="showView != 'map'">Sort by
+                        </app-dropdown>
+                        <app-select-search *ngIf="showView !== 'list' && showView !== 'map'" [dropdownName]="'Data View'" style="display: block; float: left; margin-left: 51px; padding-top: 29px; padding-bottom: 24px; font-size: 16px;font-family: 'Helvetica Neue';" [options]="selectCols" [key]="'name'" [isSelectAll]="false" [valueKey]="'value'"
+                          (afterSelected)="afterColSelect($event)" [selectedLabel]="'Data View'" [isSearch]="true" [isCheckbox]="true"
+                          class="filterSelect2 col-md-6" [maxSelection]="2" [showSelectAll]="false"
+                          [searchPlaceholder]="'Select max 2 properties'">Data View</app-select-search>
+                      </div>
+                    </div>
+                    <div class="col-md-12">
+                      <mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="true ? 56 : 0">
+                        <mat-sidenav #snav [mode]="'over'" [fixedInViewport]="true" [fixedTopGap]="0"
+                          [fixedBottomGap]="0" position="end" class="row">
+                          <mat-nav-list>
+                            <div id="test1">
+                              <div class="devices-count">
+                                {{createCampaignData.devices.length}} selected devices
+                                <span class="toolbar-filler" style="flex: 1 1 auto;"></span>
+                                <button mat-icon-button (click)="snav.toggle()"
+                                  class="mat-icon-button sidenav-toggle-button" [hidden]="!snav.opened"
+                                  style="float: right; top: 0;margin-bottom: 6px;">
+                                  <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
+                                </button>
+                              </div>
+                              <mat-divider></mat-divider>
+                              <div style="display: inline-flex;width: 100%;padding: 20px 22px;">
+                                <div class="search-wrapper" style="height: 39px;width: 394px;margin-top: 10px;">
+                                  <input class="search-input" placeholder="Search" type="search"
+                                    [ngModel]="searchSelectedModel" (ngModelChange)="updateSelectedSearchModel($event)">
+                                  <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+                                </div>
+                                <app-dropdown
+                                  style="display: block; float: right; margin-right: 5px;  margin-left: 47%;height: 32px;width: 120px;margin-top:10px;font-family: 'Helvetica Neue';font-size: 16px;"
+                                  [options]="sortOptions" [key]="'key'" (afterSelected)="afterSortTypeSelected($event)"
+                                  [value]="'Sort by'" class="">Sort by
+                                </app-dropdown>
+                              </div>
+                            </div>
+                            <div *ngIf="showView == 'grid' || showView == 'list'" class="row" id="test2"
+                              style="overflow-x: hidden;overflow-y: auto; width: 100%; height: 500px;padding: 22px 20px;">
+                              <div *ngFor="let one of selectedDevicesView" style="height: fit-content;"
+                                class="col-md-3 mt-2 mb-2">
+                                <device-card [one]="one" (onSelectDevice)="onSelectDeviceView(one)"
+                                  [allowSelection]="selectedDevice !== 'Device Groups'" [dataViewOptions]="cols" [isDrawerOpen]="true"></device-card>
+                              </div>
+
+                            </div>
+                            <!-- <div class="footer" #footer id="test3" style="">
+                                                  <mat-divider></mat-divider>
+                                                  <div style="margin-top: 10px;">
+                                                    <div style="position: absolute;right: 20px;z-index: 1000;">
+                                                      <app-button color="secondary" (click)="snav.toggle()">CANCEL</app-button>
+                                                      <app-button style="margin-left: 10px;" (click)="snav.toggle()">SAVE</app-button>
+                                      
+                                                    </div>
+                                                  </div>
+                                                </div> -->
+                          </mat-nav-list>
+                        </mat-sidenav>
+
+                        <mat-sidenav-content style="width: 100%;">
+                          <div *ngIf="showView == 'grid'" class="row">
+                            <div *ngFor="let one of filteredDevices || devices[CURR_PAGE - 1]" style=""
+                              class="col-md-4 mt-2 mb-2">
+                              <device-card [one]="one" (onSelectDevice)="onSelectDevice(one)"
+                                [allowSelection]="selectedDevice !== 'Device Groups'" [dataViewOptions]="cols"></device-card>
+                            </div>
+                            <div *ngIf="!devices.length">
+                              <div style="height: 100vh;">
+                                <div style="text-align: center;
+                                                  margin-top: 10em;">
+                                  <img src="assets/img/no_devices.svg">
+                                  <br>
+                                  <div
+                                    style="font-family: 'Helvetica Neue Medium';font-size: 18px;width: 35%;margin: 0px auto;font-weight: bold;">
+                                    Please select
+                                    View
+                                    Devices & Device Type filters to view the device
+                                    list.</div>
+                                </div>
+
+                              </div>
+                            </div>
+                          </div>
+                          <div *ngIf="showView == 'list'" class="row">
+                            <lib-multi-select-table [showCheckbox]="showMtCheckbox" [rows]="filteredDevices || devices[CURR_PAGE - 1]" [selected]="createCampaignData.devices" (setSelected)="ss($event)"></lib-multi-select-table>
+                          </div>
+                        </mat-sidenav-content>
+                      </mat-sidenav-container>
+                    </div>
+                  </div>
+                  <!-- <div *ngIf="!mapEnabled" class="row">
+                                        <div *ngFor="let one of filteredDevices || devices[CURR_PAGE - 1]"
+                                            style="padding: 1.5em;" class="col-md-4 mt-2 mb-2">
+                                            <mat-card
+                                                [ngClass]="one.connectionState === 'Connected' ? 'connected-card' : 'offline-card'"
+                                                style="padding: 0px;border-radius: 8px;">
+                                                <div
+                                                    style="padding: 16px; font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0; line-height: 30px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">
+                                                    <mat-checkbox style="display: inline;" title="{{one.serialNo}}"
+                                                        (click)="onSelectDevice(one)"
+                                                        *ngIf="selectedDevice === 'Devices'" class="example-margin"
+                                                        [(ngModel)]="one.isChecked">
+                                                        <span>{{one.serialNo ||
+                                                            "NA"}}</span>
+                                                    </mat-checkbox>
+                                                    <span *ngIf="selectedDevice === 'Device Groups'">{{one.serialNo ||
+                                                        "NA"}}</span>
+
+                                                </div>
+
+                                                <mat-divider></mat-divider>
+                                                <div [ngClass]="one.operationalStatus === 'In Operation' && (one.faultStatus === 'No Fault' || one.faultStatus === 'None') ? 'status1' : one.operationalStatus === 'Not in Operation' && (one.faultStatus === 'No Fault' || one.faultStatus === 'None') ? 'status2-lower' : (one.operationalStatus === 'In Operation' || one.operationalStatus === 'Not in Operation') && one.faultStatus === 'Degraded' ? 'status3-lower' :   (one.operationalStatus === 'Not in Operation' || one.operationalStatus === 'In Operation') && one.faultStatus === 'Out of Service' ? 'status4' : ''"
+                                                    style="padding-left: 10px;display: flex;align-items: center;text-align: start;border-bottom-left-radius: 8px;">
+                                                    <div style="flex: 1;margin-left: 1em;">
+                                                        <div
+                                                            style="font-family: 'Helvetica Neue'; font-size: 10px; letter-spacing: 0; line-height: 30px;">
+                                                            Operational Status</div>
+                                                        <div
+                                                            style=" font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                                                            {{one.operationalStatus || "NA"}}</div>
+                                                    </div>
+                                                    <div style="flex: 1;">
+                                                        <div
+                                                            style=" font-family: 'Helvetica Neue'; font-size: 10px; letter-spacing: 0; line-height: 30px;">
+                                                            Faults
+                                                            Status</div>
+                                                        <div
+                                                            style=" font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                                                            {{one.faultStatus || "NA"}}</div>
+                                                    </div>
+                                                </div>
+
+                                            </mat-card>
+                                        </div>
+                                        <div *ngIf="!devices.length">
+                                            <div style="height: 100vh;">
+                                                <div style="text-align: center;
+    margin-top: 10em;">
+                                                    <img src="assets/img/no_devices.svg">
+                                                    <br>
+                                                    <div
+                                                        style="font-family: 'Roboto Regular';font-size: 18px;width: 35%;margin: 0px auto;font-weight: bold;">
+                                                        Please select
+                                                        View
+                                                        Devices & Device Type filtres to view the device
+                                                        list.</div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div> -->
+
+                  <div *ngIf="showView == 'map'">
+                    <div style="height: 725px;width: 90%;border-radius: 8px;margin: 1em auto;">
+                      <div class="map-container-ota-group" (resized)="onResized($event)">
+                        <div id="geoFenceMap"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+                <div class="row-sb p-3 vcenter" style="border-top: 1px solid #636465;">
+                  <div>
+                    <div class="page-item act-btn">
+                      <!-- <mat-icon style="color: #7B7B7B;">chevron_left</mat-icon> -->
+                    </div>
+                  </div>
+                  <div class="px-3" *ngIf="PAGES > 1">
+                    <pagination #ndgFPg [pageCount]="PAGES" [visiblePages]="PER_PAGE"
+                      (afterPageSelected)="afterPageSelected($event)">
+                    </pagination>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+    </creation-content-area>

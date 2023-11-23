@@ -1,0 +1,173 @@
+@import "../selection-popup.scss" ;
+
+@import "../../../../../role-management/src/lib/components/roles-selection-popup/roles-selection.scss" ;
+
+@import "../../../../../role-management/src/lib/screens/role.scss" ;
+
+// .x-icon-wrapper {
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   height: 35px;
+//   width: 35px;
+//   border-radius: 1000px;
+//   background-color: #3F6179;
+//   text-align: center;
+
+//   mat-icon {
+//     font-size: 20px;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//   }
+// }
+
+
+// .y-icon-wrapper {
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   height: 35px;
+//   width: 35px;
+//   border-radius: 1000px;
+//   background-color: var(--yellow);
+//   // display: inline-block;
+//   text-align: center;
+
+//   mat-icon {
+//     font-size: 20px;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//   }
+// }
+
+.customer-select-wrapper {
+  display: block;
+  border: 1px solid var(--yellow);
+  border-radius: 4px;
+  width: 500px;
+  position: absolute;
+  top: 30%;
+  left: 35%;
+  background-color: #202E38;
+  z-index: 1000;
+
+  .customer-select-header {
+    display: flex;
+    align-items: center;
+    padding: 1em;
+    justify-content: space-between;
+    border-bottom: 1px solid #7B7B7B;
+  }
+
+//   .select-body {
+//     padding: 1em;
+//     display: flex;
+//     // flex-direction: column;
+//     overflow: auto;
+//     height: 50vh;
+
+
+//     div {
+//       display: block;
+
+//       div {
+//         flex: 1;
+//         flex-direction: column;
+//         overflow: auto;
+//         height: 100%;
+
+//         mat-checkbox {
+//           width: 100%;
+//         }
+
+//         &::-webkit-scrollbar {
+//           width: 8px;
+//         }
+
+//         &::-webkit-scrollbar-track {
+//           background-color: #293645;
+//         }
+
+//         &::-webkit-scrollbar-thumb {
+//           background-color: #3F6179;
+//           border: 0.2px solid #293645;
+//           border-radius: 4px;
+//         }
+//       }
+//     }
+
+//     &::-webkit-scrollbar {
+//       width: 8px;
+//     }
+
+//     &::-webkit-scrollbar-track {
+//       background-color: #293645;
+//     }
+
+//     &::-webkit-scrollbar-thumb {
+//       background-color: #3F6179;
+//       border: 0.2px solid #293645;
+//       border-radius: 4px;
+//     }
+
+//     mat-radio-button {
+//       display: block;
+//       width: 100%;
+//       padding: 0.5em;
+//     }
+//   }
+ }
+
+// ::ng-deep .mat-checkbox-frame {
+//   border-color: var(--border) !important;
+// }
+
+// ::ng-deep .mat-radio-outer-circle {
+//   border: 1px solid var(--border) !important;
+// }
+
+// ::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
+//   border: 1px solid var(--yellow) !important;
+// }
+
+// ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
+// .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
+// .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
+// .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
+//   background-color: var(--yellow) !important;
+// }
+
+// ::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background,
+// .mat-checkbox-checked.mat-accent .mat-checkbox-background {
+//   background-color: var(--yellow) !important;
+// }
+
+// ::ng-deep mat-checkbox.mat-checkbox-checked {
+//   .mat-checkbox-background {
+//     background-color: var(--yellow) !important;
+//   }
+// }
+
+
+// ::ng-deep .mat-checkbox-inner-container{
+//   margin-right: 1em !important;
+// }
+
+// ::ng-deep .customer-select-body .mat-checkbox{
+//   margin: 5px 10px;
+// }
+::ng-deep .customer-select-body .mat-checkbox-layout {
+  width: 100%;
+}
+
+::ng-deep .customer-select-body .mat-checkbox-label {
+  width: 88%;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+::ng-deep .customer-select-body mat-checkbox>label {
+  display: inline-flex !important;
+}

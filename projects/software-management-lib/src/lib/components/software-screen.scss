@@ -1,0 +1,80 @@
+@import "../../../../device-management-lib/src/lib/components/device-monitor2.scss";
+@import "../../../../campaign-management-lib/src/lib/components/screens/common2.scss";
+  
+  .devices-count {
+    display: flex;
+    border: 0px;
+    border-radius: 0px;
+    text-align: center;
+    box-sizing: border-box;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    gap: 14px;
+    width: 100%;
+    height: 70px;
+    background: #1F2327;
+    border-bottom: 1px solid #6A7987;
+    flex: none;
+    order: 0;
+    align-self: stretch;
+    flex-grow: 0;
+    padding-top: 22px;
+  }
+  
+  .menu-option-wrapper {
+    background: #202E38 !important;
+    outline: 1px solid #FFAD09 !important;
+    border-radius: 8px !important;
+    padding: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    position: absolute;
+    top: 4em;
+    width: 100%;
+    height: auto !important;
+    max-height: 200px !important;
+    z-index: 999;
+  }
+  
+  
+  .menu-option-wrapper::-webkit-scrollbar-track {
+    background: #f5c43a4d;
+  }
+  
+  .menu-container {
+    display: inline-flex;
+    padding: 0.3em 1em;
+    border: 1px solid #7B7B7B;
+    border-radius: 8px;
+    flex-direction: row;
+    align-items: center;
+    background: #344754;
+    min-width: 200px;
+    width: 100%;
+    overflow: hidden;
+    z-index: 100000000;
+    justify-content: space-between;
+   
+  }
+  
+  .pckg-label {
+    margin-right: 10px;
+    font-family: 'Helvetica Neue';
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+    color: #FFFFFF;
+    opacity: 0.5;
+  }
+  
+  .pckg-span {
+    font-family: 'Helvetica Neue';
+    font-style: normal;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 20px;
+    letter-spacing: 0.342857px;
+    color: #FFFFFF;
+  }

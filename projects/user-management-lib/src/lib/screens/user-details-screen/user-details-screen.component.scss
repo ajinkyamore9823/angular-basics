@@ -1,0 +1,83 @@
+
+.edit-btn-container{
+  position: absolute;
+  left: 90%;
+  top: 115px;
+  z-index: 1000;
+  .edit-btn{
+    background-color: #1EA5FF;
+    
+  }
+  span{
+    padding-left: 1rem;
+    font-size: 1rem;
+    font-family: 'Helvetica Neue Medium';
+  }
+}
+
+::ng-deep .list-wrapper{
+  height: 100vh !important;
+}
+
+.user-fab {
+  border-radius: 50%;
+  font-size: 12px;
+  margin-right: 8px;
+  display: inline-block;
+  height: 25px;
+  width: 25px;
+  background-color: #BEBEBE;
+  color: #293746;
+  // border-radius: 500;
+  text-align: center;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  text-align: center;
+}
+
+.fab-lg {
+  height: 120px;
+  width: 120px;
+  font-size: 50px;
+  font-weight: 400;
+  font-family: 'Helvetica Neue';
+  margin-right: 0.8em;
+  border-radius: 50%;
+}
+label{
+  font-family: 'Helvetica Neue';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 17px;
+  color:#DADDE0;
+}
+.bindWord{
+  font-family: 'Helvetica Neue Bold';
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 37px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+::ng-deep .tabs-content-area div div div {
+  margin-right: 11px;
+}
+
+.textBind{
+  text-overflow: ellipsis;
+  font-family: 'Helvetica Neue';
+  font-size: 12px;
+  line-height: 19px;
+  width: 150px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+::ng-deep .main-content-wrapper{
+  width: 90% !important;
+ }  

@@ -1,0 +1,799 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "cli": {
+    "analytics": false
+  },
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "AuthenticationLib": {
+      "projectType": "library",
+      "root": "projects/authentication-lib",
+      "sourceRoot": "projects/authentication-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/authentication-lib/tsconfig.lib.json",
+            "project": "projects/authentication-lib/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/authentication-lib/src/test.ts",
+            "tsConfig": "projects/authentication-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/authentication-lib/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/authentication-lib/tsconfig.lib.json",
+              "projects/authentication-lib/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "CommonLib": {
+      "projectType": "library",
+      "root": "projects/common-lib",
+      "sourceRoot": "projects/common-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/common-lib/tsconfig.lib.json",
+            "project": "projects/common-lib/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/common-lib/src/test.ts",
+            "tsConfig": "projects/common-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/common-lib/karma.conf.js",
+            "scripts": [
+              "node_modules/jquery/dist/jquery.js",
+              "node_modules/datatables.net/js/jquery.dataTables.js"
+            ]
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/common-lib/tsconfig.lib.json",
+              "projects/common-lib/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "ApiLib": {
+      "projectType": "library",
+      "root": "projects/api-lib",
+      "sourceRoot": "projects/api-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/api-lib/tsconfig.lib.json",
+            "project": "projects/api-lib/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/api-lib/src/test.ts",
+            "tsConfig": "projects/api-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/api-lib/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/api-lib/tsconfig.lib.json",
+              "projects/api-lib/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "SharedMaterialLib": {
+      "projectType": "library",
+      "root": "projects/shared-material-lib",
+      "sourceRoot": "projects/shared-material-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/shared-material-lib/tsconfig.lib.json",
+            "project": "projects/shared-material-lib/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/shared-material-lib/src/test.ts",
+            "tsConfig": "projects/shared-material-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/shared-material-lib/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/shared-material-lib/tsconfig.lib.json",
+              "projects/shared-material-lib/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "AccessControlLib": {
+      "projectType": "library",
+      "root": "projects/access-control-lib",
+      "sourceRoot": "projects/access-control-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/access-control-lib/tsconfig.lib.json",
+            "project": "projects/access-control-lib/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/access-control-lib/src/test.ts",
+            "tsConfig": "projects/access-control-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/access-control-lib/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/access-control-lib/tsconfig.lib.json",
+              "projects/access-control-lib/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "CubicDMSPortal": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "projects/CubicDMSPortal",
+      "sourceRoot": "projects/CubicDMSPortal/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "dist/CubicDMSPortal",
+            "index": "projects/CubicDMSPortal/src/index.html",
+            "main": "projects/CubicDMSPortal/src/main.ts",
+            "polyfills": "projects/CubicDMSPortal/src/polyfills.ts",
+            "tsConfig": "projects/CubicDMSPortal/tsconfig.app.json",
+            "aot": true,
+            "assets": [
+              "projects/CubicDMSPortal/src/favicon.ico",
+              "projects/CubicDMSPortal/src/assets"
+            ],
+            "styles": [
+              "projects/CubicDMSPortal/src/styles.scss",
+              "projects/CubicDMSPortal/src/theme.scss",
+              "node_modules/@swimlane/ngx-datatable/index.css",
+              "node_modules/@swimlane/ngx-datatable/themes/material.scss",
+              "node_modules/@swimlane/ngx-datatable/themes/dark.scss",
+              "node_modules/@swimlane/ngx-datatable/themes/bootstrap.scss",
+              "node_modules/@swimlane/ngx-datatable/assets/icons.css",
+              "node_modules/font-awesome/css/font-awesome.css",
+              "node_modules/bootstrap/dist/css/bootstrap.min.css",
+              "projects/CubicDMSPortal/src/assets/dist/tavo-calendar.css",
+              "node_modules/jsoneditor/dist/jsoneditor.css",
+              "node_modules/azure-maps-control/dist/atlas.min.css",
+              "node_modules/azure-maps-drawing-tools/dist/atlas-drawing.min.css"
+              
+              
+            ],
+            "scripts": [
+              "node_modules/jquery/dist/jquery.js",
+              "projects/CubicDMSPortal/src/assets/js/json-viewer.js",
+              "node_modules/datatables.net/js/jquery.dataTables.js",
+              "node_modules/datatables.net-responsive/js/dataTables.responsive.js",
+              "projects/CubicDMSPortal/src/assets/js/highstocks.js",
+              "node_modules/moment/moment.js",
+              "projects/CubicDMSPortal/src/assets/dist/tavo-calendar.js",
+              "projects/CubicDMSPortal/src/assets/js/BigInteger.min.js"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "fileReplacements": [
+                {
+                  "replace": "projects/CubicDMSPortal/src/environments/environment.ts",
+                  "with": "projects/CubicDMSPortal/src/environments/environment.prod.ts"
+                }
+              ],
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": false,
+              "extractLicenses": true,
+              "vendorChunk": false,
+              "buildOptimizer": true,
+              "aot": true,
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "4mb",
+                  "maximumError": "6mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "6kb",
+                  "maximumError": "10kb"
+                }
+              ]
+            },
+            "development": {
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "browserTarget": "CubicDMSPortal:build:production"
+            },
+            "development": {
+              "browserTarget": "CubicDMSPortal:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "browserTarget": "CubicDMSPortal:build"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/CubicDMSPortal/src/test.ts",
+            "polyfills": "projects/CubicDMSPortal/src/polyfills.ts",
+            "tsConfig": "projects/CubicDMSPortal/tsconfig.spec.json",
+            "karmaConfig": "projects/CubicDMSPortal/karma.conf.js",
+            "assets": [
+              "projects/CubicDMSPortal/src/favicon.ico",
+              "projects/CubicDMSPortal/src/assets"
+            ],
+            "styles": [
+              "projects/CubicDMSPortal/src/styles.scss",
+              "projects/CubicDMSPortal/src/theme.scss",
+              "node_modules/font-awesome/css/font-awesome.css",
+              "node_modules/bootstrap/dist/css/bootstrap.min.css",
+              "node_modules/datatables.net-dt/css/jquery.dataTables.min.css",
+              "node_modules/datatables.net-responsive-dt/css/responsive.dataTables.css"
+            ],
+            "scripts": [
+              "node_modules/jquery/dist/jquery.js",
+              "node_modules/datatables.net/js/jquery.dataTables.js",
+              "node_modules/datatables.net-responsive/js/dataTables.responsive.js",
+              "projects/CubicDMSPortal/src/assets/js/highstocks.js"
+            ]
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/CubicDMSPortal/tsconfig.app.json",
+              "projects/CubicDMSPortal/tsconfig.spec.json",
+              "projects/CubicDMSPortal/e2e/tsconfig.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        },
+        "e2e": {
+          "builder": "@angular-devkit/build-angular:protractor",
+          "options": {
+            "protractorConfig": "projects/CubicDMSPortal/e2e/protractor.conf.js",
+            "devServerTarget": "CubicDMSPortal:serve"
+          },
+          "configurations": {
+            "production": {
+              "devServerTarget": "CubicDMSPortal:serve:production"
+            }
+          }
+        }
+      }
+    },
+    "DeviceManagementLib": {
+      "projectType": "library",
+      "root": "projects/device-management-lib",
+      "sourceRoot": "projects/device-management-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/device-management-lib/tsconfig.lib.json",
+            "project": "projects/device-management-lib/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/device-management-lib/src/test.ts",
+            "tsConfig": "projects/device-management-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/device-management-lib/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/device-management-lib/tsconfig.lib.json",
+              "projects/device-management-lib/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "OverTheAirUpdatesLib": {
+      "projectType": "library",
+      "root": "projects/over-the-air-updates-lib",
+      "sourceRoot": "projects/over-the-air-updates-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/over-the-air-updates-lib/tsconfig.lib.json",
+            "project": "projects/over-the-air-updates-lib/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/over-the-air-updates-lib/src/test.ts",
+            "tsConfig": "projects/over-the-air-updates-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/over-the-air-updates-lib/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/over-the-air-updates-lib/tsconfig.lib.json",
+              "projects/over-the-air-updates-lib/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "UserManagementLib": {
+      "projectType": "library",
+      "root": "projects/user-management-lib",
+      "sourceRoot": "projects/user-management-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/user-management-lib/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/user-management-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/user-management-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/user-management-lib/src/test.ts",
+            "tsConfig": "projects/user-management-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/user-management-lib/karma.conf.js"
+          }
+        }
+      }
+    },
+    "RoleManagementLib": {
+      "projectType": "library",
+      "root": "projects/role-management",
+      "sourceRoot": "projects/role-management/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/role-management/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/role-management/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/role-management/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/role-management/src/test.ts",
+            "tsConfig": "projects/role-management/tsconfig.spec.json",
+            "karmaConfig": "projects/role-management/karma.conf.js"
+          }
+        }
+      }
+    },
+    "SoftwareManagementLib": {
+      "projectType": "library",
+      "root": "projects/software-management-lib",
+      "sourceRoot": "projects/software-management-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/software-management-lib/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/software-management-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/software-management-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/software-management-lib/src/test.ts",
+            "tsConfig": "projects/software-management-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/software-management-lib/karma.conf.js"
+          }
+        }
+      }
+    },
+    
+    "CampaignManagementLib": {
+      "projectType": "library",
+      "root": "projects/campaign-management-lib",
+      "sourceRoot": "projects/campaign-management-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/campaign-management-lib/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/campaign-management-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/campaign-management-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/campaign-management-lib/src/test.ts",
+            "tsConfig": "projects/campaign-management-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/campaign-management-lib/karma.conf.js"
+          }
+        }
+      }
+    },
+    
+    "software-packagenew-lib": {
+      "projectType": "library",
+      "root": "projects/software-packagenew-lib",
+      "sourceRoot": "projects/software-packagenew-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/software-packagenew-lib/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/software-packagenew-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/software-packagenew-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/software-packagenew-lib/src/test.ts",
+            "tsConfig": "projects/software-packagenew-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/software-packagenew-lib/karma.conf.js"
+          }
+        }
+      }
+    },
+    "my-package-lib": {
+      "projectType": "library",
+      "root": "projects/my-package-lib",
+      "sourceRoot": "projects/my-package-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/my-package-lib/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/my-package-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/my-package-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/my-package-lib/src/test.ts",
+            "tsConfig": "projects/my-package-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/my-package-lib/karma.conf.js"
+          }
+        }
+      }
+    },
+    "software-version-lib": {
+      "projectType": "library",
+      "root": "projects/software-version-lib",
+      "sourceRoot": "projects/software-version-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/software-version-lib/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/software-version-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/software-version-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/software-version-lib/src/test.ts",
+            "tsConfig": "projects/software-version-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/software-version-lib/karma.conf.js"
+          }
+        }
+      }
+    },
+    "binary-upload-lib": {
+      "projectType": "library",
+      "root": "projects/binary-upload-lib",
+      "sourceRoot": "projects/binary-upload-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/binary-upload-lib/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/binary-upload-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/binary-upload-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/binary-upload-lib/src/test.ts",
+            "tsConfig": "projects/binary-upload-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/binary-upload-lib/karma.conf.js"
+          }
+        }
+      }
+    },
+    "package-management-lib": {
+      "projectType": "library",
+      "root": "projects/package-management-lib",
+      "sourceRoot": "projects/package-management-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/package-management-lib/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/package-management-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/package-management-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/package-management-lib/src/test.ts",
+            "tsConfig": "projects/package-management-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/package-management-lib/karma.conf.js"
+          }
+        }
+      }
+    },
+    "DriverManagementLib": {
+      "projectType": "library",
+      "root": "projects/driver-management-lib",
+      "sourceRoot": "projects/driver-management-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/driver-management-lib/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/driver-management-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/driver-management-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/driver-management-lib/src/test.ts",
+            "tsConfig": "projects/driver-management-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/driver-management-lib/karma.conf.js"
+          }
+        }
+      }
+    },
+    "FleetManagementLib": {
+      "projectType": "library",
+      "root": "projects/fleet-management-lib",
+      "sourceRoot": "projects/fleet-management-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/fleet-management-lib/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/fleet-management-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/fleet-management-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/fleet-management-lib/src/test.ts",
+            "tsConfig": "projects/fleet-management-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/fleet-management-lib/karma.conf.js"
+          }
+        }
+      }
+    },
+    "TripManagementLib": {
+      "projectType": "library",
+      "root": "projects/trip-management-lib",
+      "sourceRoot": "projects/trip-management-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/trip-management-lib/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/trip-management-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/trip-management-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/trip-management-lib/src/test.ts",
+            "tsConfig": "projects/trip-management-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/trip-management-lib/karma.conf.js"
+          }
+        }
+      }
+    }
+    
+  },
+  "defaultProject": "CubicDMSPortal"
+}

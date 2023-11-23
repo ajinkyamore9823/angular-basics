@@ -1,0 +1,32 @@
+<div style="color: white;" class="roles-select-wrapper">
+  <div class="roles-select-header">
+    <div>
+      <img src="assets/img/role-icon.svg" alt="">
+      <label style="margin-left: 8px;font-weight: bolder;">ROLES</label>
+    </div>
+    <div style="display: flex;">
+      <div class="x-icon-wrapper" (click)="onClose()">
+        <mat-icon>close</mat-icon>
+      </div>
+      <div class="p-1"></div>
+      <div class="y-icon-wrapper" (click)="onDone()">
+        <mat-icon>done</mat-icon>
+      </div>
+    </div>
+  </div>
+   <div class="select-body">
+    <div style="display: contents;">
+      <div style="flex: 1;overflow-x: hidden;">
+        <!-- Selection Part -->
+        <mat-checkbox [(ngModel)]="item.selected" *ngFor="let item of selectionList" title="{{item.name}}"
+        (click)="onSelectionRight(item,false);" >
+         {{item.name }}</mat-checkbox>
+      </div>
+      <div style="overflow-x: hidden;">
+        <!-- Selected Part -->
+        <mat-checkbox [(ngModel)]="item.selected"  (click)="onSelectionLeft(item, false)" *ngFor="let item of selectedRoles" title="{{item.name}}"
+          >{{ item.name }}</mat-checkbox>
+      </div>
+    </div>
+  </div>
+</div>

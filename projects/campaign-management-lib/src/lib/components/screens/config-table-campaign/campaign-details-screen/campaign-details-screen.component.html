@@ -1,0 +1,102 @@
+<base-layout pageTitle="Configuration Tables Campaign Management" [breadcrumb]="breadcrumb">
+    <div class="container-fluid py-4 px-4">
+        <tabs-content-area [mainContentOptions]="mainContentOptions">
+            <div *ngIf="activeSlide == 'Campaign Devices'">
+                <div class="">
+                    <div style="position: relative;">
+                        <div class="py-3">
+                            <div
+                                style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;overflow: auto;">
+                                <lib-config-table [openedElement]='0' (rowClicked)="campaignDeviceRowClicked($event)"
+                                    [dataSource]="campaignDataSource.data" [forSoftware]='false'>
+
+                                    <div class="row" style="padding-bottom: 2em;">
+                                        <div class="col-md-6">
+                                            <div style="   font-family: 'Helvetica Neue';
+    font-size: 14px;
+    color: #DADDE0;">Configuration Tables Package Component Details:</div>
+                                            <div style="font-family: 'Helvetica Neue';
+    font-size: 16px;
+    font-weight: bold;">{{packageDetails&&packageDetails.title? packageDetails.title: ''}}</div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <!-- <div style="    font-family: 'Roboto Regular';
+    font-size: 14px;
+    color: #DADDE0;">Group Campaign</div>
+                                            <div style="font-family: 'Roboto Regular';
+    font-size: 16px;
+    font-weight: bold;">group name</div> -->
+                                        </div>
+                                    </div>
+                                </lib-config-table>
+                                <h3 *ngIf="campaignDataSource.data.length === 0" class="p-1 px-5"
+                                    style="align-content: center;font-family: 'Helvetica Neue';">No
+                                    records
+                                    found</h3>
+                                <div class="row-sb p-3 vcenter" style="border-top: 1px solid #636465;">
+                                    <div>
+                                        <div class="page-item act-btn" (click)="onPrevClick()">
+                                            <mat-icon style="color: #7B7B7B;">chevron_left</mat-icon>
+                                        </div>
+                                    </div>
+                                    <div class="px-3" *ngIf="PAGES > 1">
+                                        <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE"
+                                            (afterPageSelected)="afterPageSelected($event)">
+                                        </pagination>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div *ngIf="activeSlide == 'Configuration Tables'">
+                <div class="">
+                    <div style="position: relative;">
+                        <div class="py-3">
+                            <div
+                                style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;overflow: auto;">
+                                <lib-config-table [openedElement]='0' [dataSource]="configTableDataSource.data"
+                                    [forSoftware]='false'>
+                                    <div class="row" style="padding-bottom: 2em;">
+                                        <div class="col-md-6">
+                                            <div style="   font-family: 'Helvetica Neue';
+                                        font-size: 14px;
+                                        color: #DADDE0;">Configuration Tables Package Component Details:</div>
+                                            <div style="font-family: 'Helvetica Neue';
+                                        font-size: 16px;
+                                        font-weight: bold;">{{packageDetails&&packageDetails.title? packageDetails.title: ''}}</div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <!-- <div style="    font-family: 'Roboto Regular';
+                                        font-size: 14px;
+                                        color: #DADDE0;">Group Campaign</div>
+                                            <div style="font-family: 'Roboto Regular';
+                                        font-size: 16px;
+                                        font-weight: bold;">group name</div> -->
+                                        </div>
+                                    </div>
+                                </lib-config-table>
+                                <h3 *ngIf="configTableDataSource.data.length === 0" class="p-1 px-5"
+                                    style="align-content: center;font-family: 'Helvetica Neue';"> Please wait, currently fetching configuration campaign details from server.</h3>
+                                <div class="row-sb p-3 vcenter" style="border-top: 1px solid #636465;">
+                                    <div>
+                                        <div class="page-item act-btn" (click)="onPrevClick()">
+                                            <mat-icon style="color: #7B7B7B;">chevron_left</mat-icon>
+                                        </div>
+                                    </div>
+                                    <div class="px-3" *ngIf="PAGES > 1">
+                                        <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE"
+                                            (afterPageSelected)="afterPageSelected($event)">
+                                        </pagination>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </tabs-content-area>
+    </div>
+
+</base-layout>

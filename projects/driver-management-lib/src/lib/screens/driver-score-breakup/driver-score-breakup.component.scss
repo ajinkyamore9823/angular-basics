@@ -1,0 +1,84 @@
+.score-container {
+  display: grid;
+  grid-auto-flow: column;
+  grid-gap: 20px;
+  grid-template-columns:1.3fr 1fr;
+}
+
+.pr-12{
+  padding-right:12px;
+}
+
+.card {
+  display: grid;
+  background-color: rgba(41, 61, 74, 0.46);
+  border-radius: 5px;
+  min-width: 300px;
+  color: #fff;
+  grid-template-rows: 50px auto;
+}
+
+.card-label {
+  display: grid;
+  align-content: center;
+  height: 50px;
+  padding-left: 30px;
+  font-family: Roboto;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 22px;
+  align-self: center;
+  background-color: #293746;
+  text-align: center;
+}
+
+#chart-radar {
+  display: flex;
+  justify-content: center;
+  width: 410px;
+  height: 400px;
+}
+.yaxis-label {
+  width: 20px;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  height: 15px;
+  border-radius: 4px;
+  background-color: black;
+}
+.spanned {
+  grid-row: 1 / span 2;
+}
+.datalabel {
+  font-size: 12px;
+  color:#fff;
+  opacity: 1 !important;
+}
+.img-resize {
+  width: 45px !important;
+  height: 45px !important;
+}
+
+div,p,label,h3,button,span{
+  font-family: 'Work Sans' !important;
+}
+label {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 12px;
+  opacity:0.6;
+}
+::ng-deep .highcharts-tooltip > span {
+  background: rgb(255 255 255 / 85%);
+  border: 1px solid silver;
+  border-radius: 3px;
+  box-shadow: 1px 1px 2px #888;
+  padding: 8px;
+}
+
+.chart-container{
+  min-width:30rem;
+}
+

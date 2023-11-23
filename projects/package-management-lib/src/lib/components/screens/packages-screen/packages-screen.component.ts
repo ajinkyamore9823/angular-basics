@@ -1,0 +1,494 @@
+import { Component, OnInit, Renderer2 } from '@angular/core';
+import { MatTableDataSource } from '@angular/material/table';
+import { Router } from '@angular/router';
+import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService, PackageDataResourceService, AccountResourceService } from 'api-lib';
+import { ErrorHandlingService, IntercomService, PaginationComponent } from 'common-lib';
+import * as moment_ from 'moment';
+import { TOASTER_TYPES } from 'common-lib';
+import { HttpErrorResponse } from '@angular/common/http';
+import { LocalStorageService } from 'common-lib';
+import { forkJoin } from 'rxjs';
+import { PackageDataUpdateReqDTO } from 'api-lib/model/packageDataUpdateReqDTO';
+
+
+@Component({
+  selector: 'lib-packages-screen',
+  templateUrl: './packages-screen.component.html',
+  styleUrls: ['./packages-screen.component.scss'],
+})
+export class PackagesScreenComponent implements OnInit {
+
+  constructor(
+    private router: Router,
+    public errorHandlingService: ErrorHandlingService,
+    private intercom: IntercomService,
+    public packageService: PackageVersionResourceService, private renderer: Renderer2,
+    public deviceControllerService: DeviceControllerService, public fileUploadRequestService: FileUploadRequestResourceService,
+    public packageDataService: PackageDataResourceService,
+    private localStorageService: LocalStorageService,
+    private queueService:AccountResourceService
+  ) { }
+  displayedColumns: string[] = ['Action', 'Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
+  defaultDisplayedColumn: string[] = ['Action', 'Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
+  packageVersion : any; 
+  moment: any = moment_;
+  dataSource = [];
+  dataSource1 = [];
+  selectedDevice;
+  content;
+  selectedPackageVersionId: number;
+  CURR_PAGE = 1;
+  PAGES = 1;
+  PER_PAGE = 10;
+  selectedRow = null;
+  show: number = 0;
+  isCompValid: boolean = true;
+  showC = false;
+  isDesc: boolean = false;
+  breadHeight = 0;
+  deviceData: any = [];
+  packageName = '';
+  searchQuery: string = '';
+  totalPackage = 0;
+  selectedPageSize: number = 10;
+  pageSizeOptions = [
+    {
+      value: "5"
+    },
+    {
+      value: "10"
+    },
+    {
+      value: "15"
+    },
+    {
+      value: "20"
+    },
+    {
+      value: "25"
+    }
+  ];
+  isHierarchyDisabled = false;
+  packageOptions = [
+    {
+      key: "Action",
+      value: 'Action',
+      selected: true
+    },
+    {
+      key: "Name",
+      value: 'Name',
+      selected: true
+    },
+    {
+      key: "Description",
+      value: 'Description',
+      selected: true
+    },
+    {
+      key: "Target Device",
+      value: 'Target Device',
+      selected: true
+    },
+    {
+      key: "Status",
+      value: 'Status',
+      selected: true
+    },
+    {
+      key: "Effective Date",
+      value: 'Effective Date',
+      selected: true
+    },
+    {
+      key: "Uploaded Info ",
+      value: 'Upload Information',
+      selected: true
+    },
+    {
+      key: "Download",
+      value: ' ',
+      selected: true
+    },
+    {
+      key: "Created By",
+      value: 'Created By'
+    },
+    {
+      key: "Action Taken By",
+      value: 'Action Taken By'
+    }
+  ];
+  selectedtableColumns = [];
+  selectedTableColumn: any = "7 : Values Selected";
+  selectedFacility: 1;
+  showMtCheckbox = true;
+  selectedPackage = this.displayedColumns;
+  loggedUser;
+  selectedItems: any[] = [];
+  packageData = [
+    { Status: 'Pending', isSelected: false },
+    { Status: 'Approved', isSelected: false },
+    { Status: 'Rejected', isSelected: false }
+  ];
+  isActionColumnVisible: boolean = false; // Flag to determine the visibility of the 'Action' column
+  userAuthorities: any;
+
+
+
+  onUploadFileClicked() {
+    this.router.navigateByUrl('/screens/software-management/new');
+  }
+
+  onCreateBundleClicked() {
+    this.router.navigateByUrl('/screens/software-management/binary');
+  }
+
+  showCalender(element) {
+    if (this.selectedRow === element) {
+      this.show = element.Id;
+    } else {
+      this.show = 0;
+    }
+  }
+
+  ngOnInit(): void {
+    console.log("ngoninit called")
+    this.queueService.getAccountDetailsUsingGET().subscribe((userDetails: any) => {
+      // Extract the queue name from the API response
+       this.userAuthorities = userDetails.authorities;
+      console.log('Authorities:', this.userAuthorities);
+ 
+      // Set the queue name in the QueueService for global access
+    
+      // Subscribe to the WebSocket channel using the obtained queue name
+      
+    });
+    if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
+      this.loggedUser = JSON.parse(this.localStorageService.getItem('userData'));
+    }
+    this.intercom.setSelectedModule('software-mgmt');
+    // this.getPackagesData();
+    this.onRadioPackageclick();
+    this.breadHeight = this.intercom.getPersist('breadHeight');
+  
+  }
+
+
+  afterPageSelected(page) {
+    console.log(page);
+    this.CURR_PAGE = page;
+  }
+
+  onAddToCampaignClicked() {
+    this.intercom
+      .showToaster(
+        ' ',
+        `Thank you for adding the package for campaign creation.
+         This feature is not available right now,
+         This will be available super soon! Thanks you !`,
+        TOASTER_TYPES.ERROR);
+  }
+
+  onExternalLinkClicked(element) {
+    console.log(element);
+    this.intercom.setPersist('selectedPackage', element);
+    this.router.navigateByUrl(`/screens/software-management/details/${element.Id}`);
+  }
+
+  mouseEnter(row) {
+    this.selectedRow = row;
+  }
+
+  mouseLeave(row) {
+    this.selectedRow = null;
+  }
+
+  getPackagesData() {
+    const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
+    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, null , 0, 1000).subscribe((data: any) => {
+      this.content = data.content.map(x => {
+        return {
+          'Name': x.title,
+          'Description': x.description || x.targetType,
+          'Target Device': x.targetType,
+          'Status': x.packageApprovalStatus,
+          'Effective Date': x.activationTime,
+          'Upload Information': x.uploadInformation || x.version,
+          "Created By": x.createdBy,
+          "Action Taken By": x.actionTakenBy,
+          Id: x.packageVersionId,
+          data: x,
+          packageDataId : x.packageDataId
+        };
+      });
+      this.content.sort((a, b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
+      this.dataSource1 = this.content; // Stored for sorting
+      this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
+      this.PAGES = this.dataSource.length;
+      this.totalPackage = this.content.length;
+    });
+  }
+  
+  sort(property) {
+    this.isDesc = !this.isDesc; //change the direction      
+    let direction = this.isDesc ? 1 : -1;
+    if (property == 'DATE') {
+      this.dataSource1.sort((a, b) => {
+        let aDate = new Date(a['DATE']).toISOString();
+        let bDate = new Date(b['DATE']).toISOString();
+        if (direction === -1) {
+          return bDate.localeCompare(aDate);
+        } else {
+          return aDate.localeCompare(bDate);
+        }
+      });
+    } else {
+      this.dataSource1.sort(function (a, b) {
+        if (a[property] < b[property]) {
+          return -1 * direction;
+        }
+        else if (a[property] > b[property]) {
+          return 1 * direction;
+        }
+        else {
+          return 0;
+        }
+      });
+    }
+    this.dataSource1 = [...this.dataSource1]
+    this.dataSource = PaginationComponent.processPages(this.dataSource1, this.PAGES, this.PER_PAGE)
+  }
+
+
+  afterDateSelected(event: any) {
+    console.log(event);
+    console.log(this.selectedRow);
+    let payload = {
+      "activationTime": event,//event+"T18:12:05.415Z",
+      "description": this.selectedRow.Description,
+      "packageVersionId": this.selectedRow.Id
+    }
+    this.packageService.updatePackageVersionUsingPUT(payload).subscribe(data => {
+      console.log("Updated date for : " + payload.packageVersionId);
+      this.intercom.showToaster('Packge Version Updated', `The package activation date updated successfully`, TOASTER_TYPES.SUCCESS);
+      this.show = 0;
+      this.getPackagesData();
+    }, error => {
+      this.intercom.showToaster('Packge Version Update', `The package activation date update failed`, TOASTER_TYPES.ERROR);
+    });
+  }
+
+  closeCalc(event: any) {
+    this.show = 0;
+  }
+
+  getDevicesWithPkgVersionId(element) {
+    this.packageName = element.Name;
+    const selectedCustomer = this.intercom.getPersist('selectedCustomer');
+    this.deviceControllerService.getDevicesWithPkgVersionIdUsingGET(selectedCustomer.customerId, element.data.packageVersionId).subscribe((data: any) => {
+      this.deviceData = data.content;
+    });
+  }
+
+  downloadPackage(file) {
+    this.fileUploadRequestService.downloadPackageUsingGET(file.data.packageVersionId).subscribe(resp => {
+      const link = this.renderer.createElement('a');
+      link.setAttribute('target', '_blank');
+      link.setAttribute('href', resp['downloadUrl']);
+      window.open(resp['downloadUrl'], "_blank");
+    }, error => {
+      this.intercom.showToaster('Data Not Found', 'Currently there is no data in package to download! Please try again later.', TOASTER_TYPES.ERROR);
+    });
+  }
+
+  getStatusColor(status: string): string {
+    const statusColorMap = {
+      'pending': '#FFBF00',
+      'approved': '#00B918',
+      'rejected': '#DF1E16'
+    };
+    const defaultColor = 'gray'; // Default color if status doesn't match any mapping
+    return statusColorMap[status.toLowerCase()] || defaultColor;
+  }
+
+  getCircleStyles(status: string): string {
+    const circleColor = this.getStatusColor(status);
+    if (circleColor) {
+      return `width: 12px; height: 12px; border-radius: 50%; background-color: ${circleColor}; margin-right: 10px;`;
+    } else {
+      return '';
+    }
+  }
+
+  applySearch() {
+    if (this.searchQuery.trim() === '') {
+      this.content = this.dataSource1; // Reset to original data when search query is empty
+    } else {
+      const searchTerm = this.searchQuery.toLowerCase();
+      this.content = this.dataSource1.filter(item =>
+        item.Name.toLowerCase().includes(searchTerm) ||
+        item.Description.toLowerCase().includes(searchTerm) ||
+        item['Target Device'].toLowerCase().includes(searchTerm)
+      );
+    }
+    this.PAGES = this.dataSource.length;
+    this.CURR_PAGE = 1; // Reset to first page when search query changes
+    this.dataSource = PaginationComponent.processPages(this.content, this.CURR_PAGE, this.PER_PAGE);
+  }
+
+  afterSelectingPageSize(event) {
+    this.selectedPageSize = event.value;
+    this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.selectedPageSize)
+  }
+
+  afterSelectingDropdown(event) {
+    if (event) {
+      this.displayedColumns = [...event.split(',')];
+    } else {
+      this.displayedColumns = [...this.defaultDisplayedColumn];
+    }
+  }
+
+  onRadioPackageclick() {
+    const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
+    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any,null, 0, 1000).subscribe((data: any) => {
+      this.content = data.content.map(x => {
+        return {
+          'Name': x.title,
+          'Description': x.description || x.targetType,
+          'Target Device': x.targetType,
+          'Status': x.packageApprovalStatus,
+          'Effective Date': x.activationTime,
+          'Upload Information': x.uploadInformation || x.version,
+          "Created By": x.createdBy,
+          "Action Taken By": x.actionTakenBy,
+          Id: x.packageVersionId,
+          data: x,
+          packageDataId : x.packageDataId
+        };
+      });
+      this.content.sort((a, b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
+      this.dataSource1 = this.content; // Stored for sorting
+      this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
+      this.PAGES = this.dataSource.length;
+      this.totalPackage = this.content.length;
+      console.log("data", data);
+      console.log("Transformed content array:", this.content);
+    console.log('Package Version Object:',this.content[0].packageVersionId);
+    this.anyCheckboxSelected();
+    });
+    this.selectedPackageVersionId = this.content[0].Id; // Assuming you want to select the first package version by default
+    this.anyCheckboxSelected();
+  }
+
+  onMypkgclicked() {
+    const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
+    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, null, 0, 1000).subscribe((data: any) => {
+      console.log("packagedata", data.content);
+      this.content = data.content
+        .filter(x => x.createdBy === this.loggedUser.login) // Filter by "Created By"
+        .map(x => {
+          return {
+            'Name': x.title,
+            'Description': x.description || x.targetType,
+            'Target Device': x.targetType,
+            'Status': x.packageApprovalStatus,
+            'Effective Date': x.activationTime,
+            'Upload Information': x.uploadInformation || x.version,
+            "Created By": x.createdBy,
+            "Action Taken By": x.actionTakenBy,
+            Id: x.packageVersionId,
+            data: x,
+            packageDataId : x.packageDataId
+          };
+        });
+
+      this.content.sort((a, b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
+      this.dataSource1 = this.content; // Stored for sorting
+      this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
+      this.PAGES = this.dataSource.length;
+      this.totalPackage = this.content.length;
+    });
+  }
+  approveButtonClick() {
+    this.onApproveClicked(this.selectedItems);
+}
+
+rejectButtonClick() {
+    this.onRejectClicked(this.selectedItems);
+}
+
+onApproveClicked(selectedItems: any[]) {
+  const requests = selectedItems.map(item => {
+    console.log("mapping",item.packageDataId);
+    const packageIds = [item.packageDataId]; 
+    const pkgDataUpdateReqDTO: PackageDataUpdateReqDTO = {
+      packageDataIds: packageIds,
+      packageStatus: 'approved'
+    };
+    return this.packageDataService.updateStatusForMultiplePackageDataUsingPUT(pkgDataUpdateReqDTO, 'body');
+  });
+
+  forkJoin(requests).subscribe(
+    (responses: any[]) => {
+      console.log('Package versions approved:', responses);
+      this.onRadioPackageclick();
+    },(error) => {
+      console.error('Error occurred while approving package versions:', error);
+    }
+  );
+}
+
+onRejectClicked(selectedItems: any[]) {
+  const requests = selectedItems.map(item => {
+    const packageIds = [item.packageDataId];
+    const pkgDataUpdateReqDTO: PackageDataUpdateReqDTO = {
+      packageDataIds: packageIds,
+      packageStatus: 'rejected'
+    };
+    return this.packageDataService.updateStatusForMultiplePackageDataUsingPUT(pkgDataUpdateReqDTO, 'body');
+  });
+
+  forkJoin(requests).subscribe(
+    (responses: any[]) => {
+      console.log('Package versions rejected:', responses);
+      this.onRadioPackageclick();
+    }, (error) => {
+      console.error('Error occurred while rejecting package versions:', error);
+    }
+  );
+}
+
+
+  toggleSelection(element: any) {
+    element.isSelected = !element.isSelected;
+    if (element.isSelected) {
+      this.selectedItems.push(element);
+    } else {
+      const index = this.selectedItems.indexOf(element);
+      if (index !== -1) {
+        this.selectedItems.splice(index, 1);
+      }
+    }
+    
+  }
+
+  anyCheckboxSelected() {
+    return this.selectedItems.length > 0;
+}
+
+isCheckboxVisible(status: string): boolean {
+  const isPending = status.toLowerCase() === 'pending';
+  const hasApprovePackageAuthority = this.hasPackageApproveAuthority(); // Call your function to check authority
+
+  return isPending && hasApprovePackageAuthority;
+}
+
+
+hasPackageApproveAuthority(): boolean {
+  // Check if 'package-approve-pkg' authority is present in the user's authorities
+  return this.userAuthorities && this.userAuthorities.includes('packages:approve-package');
+}
+
+}

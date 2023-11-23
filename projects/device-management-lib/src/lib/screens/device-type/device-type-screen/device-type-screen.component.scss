@@ -1,0 +1,302 @@
+@import "../../device-monitoring.scss";
+
+.snake-bar {
+  background-color: #F7A700;
+  border-radius: 8px 8px 0 0;
+  height: 6px;
+  margin-top: 7%;
+}
+.hide{
+  display: none;
+}
+::ng-deep .list-wrapper{
+  height: fit-content !important;
+}
+
+.snakebar-lable {
+  color: #F7A700;
+  font-size: 16px;
+  text-align: center;
+  padding: 0;
+}
+
+
+.display-device-type-name {
+  display: flex;
+  background-color: rgba(97, 151, 187, 0.5);
+  padding-left: 5%;
+  padding: 1.5%;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  margin-top: 20px;
+  border-bottom: 1px solid #7B7B7B;
+}
+
+.oval-wrapper{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1em;
+  border-radius: 8px;
+  transition: 0.5s;
+  cursor: pointer;
+
+  &.oval-active {
+    background: rgba(97,151,187,.5);
+  }
+}
+
+.oval {
+  height: 30px;
+  width: 30px;
+  background-color: #3E5C70;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+
+.icons-8-software-80 {
+  height: 19px;
+  width: 19px;
+  margin-top: 5px;
+  margin-left: 5px;
+  margin-right: 5px;
+  float: none;
+}
+
+.rectangle-7 {
+  border-radius: 8px;
+  background-color: rgba(216, 216, 216, 0.29);
+}
+
+.group-5 {
+  margin-left: 130px;
+}
+
+.image-upload>input {
+  display: none;
+}
+
+.components {
+  color: #FFFFFF;
+  font-family: "Helvetica Neue Medium";
+  font-size: 16px;
+  letter-spacing: 0;
+  line-height: 21px;
+}
+
+.bg-12 {
+  height: 100%;
+  width: 100%;
+  border-radius: 8px;
+  background-color: #252F38;
+  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.2);
+  margin-top: 20px;
+}
+
+.bg-11 {
+  height: 100%;
+  width: 100%;
+  border-radius: 8px;
+  background-color: rgba(41, 61, 74, 0.46);
+  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.2);
+}
+
+.animation-graphics {
+  color: #FFFFFF;
+  font-family: 'Helvetica Neue';
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 0.35px;
+  line-height: 19px;
+}
+
+.upload-components-files {
+  color: #FFFFFF;
+  font-family: 'Helvetica Neue Medium';
+  font-size: 16px;
+  letter-spacing: 0;
+  line-height: 21px;
+  text-align: center;
+}
+
+.upload-components-message {
+  color: #FFFFFF;
+  font-family: "Open Sans";
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 0.35px;
+  line-height: 19px;
+  margin-top: 30px;
+}
+
+.bg-1 {
+  border-radius: 8px;
+  background-color: #252F38;
+  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.2);
+}
+
+::ng-deep thead{
+  border-bottom: 2px solid #15191C !important;
+}
+
+::ng-deep tr{
+  border-bottom: 1px solid #636465 !important;
+}
+
+.toggleText{
+  font-family: 'Helvetica Neue Bold';
+  font-weight: bold;
+  font-size: 14px;  
+  letter-spacing: 0.35px;
+  line-height: 19px;
+}
+.uploadContent{
+  font-family: 'Helvetica Neue' !important;
+  letter-spacing: 0.1px;
+  color: #BBBDC0;
+}
+::ng-deep #btnRgtMrgn .commonStyle{
+  margin-right: 4px !important;
+}  
+::ng-deep #setPgeWdt .main-content-wrapper{
+ width: 90% !important;
+}  
+
+
+::ng-deep #forTableStyle>#parentTable > mat-row > mat-cell:first-of-type{
+  // background-color: yellow;
+  margin-left: -25px;
+}
+
+::ng-deep #forTableStyle>#innerTables > mat-row > mat-cell:first-of-type{
+  // background-color: yellow;
+  margin-left: -9px;
+}
+::ng-deep  .my-comp  mat-cell:nth-of-type(3) {
+  margin-left: -2px;
+  // background: #3E5C70;
+}
+::ng-deep  .my-component  mat-cell:nth-of-type(3) {
+  margin-left: 20px;
+  // background: #F7A700;
+}
+::ng-deep  #forTableStyle mat-cell:nth-of-type(2) {
+  margin-left: 10px;
+}
+// ::ng-deep  #forTableStyle mat-cell:nth-of-type(5)>div{
+//   margin-left: 40%;
+// }
+::ng-deep #forTableStyle>#parentTable > mat-row > mat-cell:nth-of-type(5) > div{
+  margin-left: 40%;
+}
+::ng-deep #btnRgtMrgn .tabs-container{
+  width: 63.5vw;
+}
+::ng-deep #testTabStyle .tab{
+  width: 270px !important;
+}  
+::ng-deep #btnRgtMrgn .mrgnRyt{
+  margin-top: -45px;
+}
+::ng-deep #btnRgtMrgn  .forOverRideStyle{ 
+  margin-top: -45px;
+}
+// ::ng-deep  .forSoftComp mat-cell:nth-of-type(2) {
+//   margin-left: 3px;
+// }
+// ::ng-deep .forWriteComp mat-cell:nth-of-type(2) {
+//   margin-left: 8px;
+// }
+// ::ng-deep #parentTable > mat-footer-row > mat-footer-cell:last-child{
+//   display: flex !important;
+//   flex: 0.5 !important;
+// } 
+// ::ng-deep #parentTable > mat-header-row > mat-header-cell:last-child{
+//   display: flex !important;
+//   flex: 0.5 !important;
+// }
+// ::ng-deep #parentTable> mat-row > mat-cell:last-child{
+//   display: flex !important;
+//   flex: 0.5 !important;
+// }
+.container{
+display: flex;
+justify-content: center;
+align-items: center;
+justify-content: space-between;
+}
+.button{
+  background: transparent;
+ color: #ffff;
+width: 210.75px !important;
+height: 50px;
+// margin-right: 16px;
+
+/* Theme/Text color - FFFFFF */
+
+border: 1px solid #FFFFFF;
+border-radius: 4px;
+}
+.search-wrapper {
+    display: flex;
+    border: 1px solid #7B7B7B;
+    border-radius: 5px;
+    // margin-right: 16px;
+    padding: 10px 12px;
+    align-items: center;
+    // width: 470px;
+    width: 415px !important;
+    height: 50px;
+  
+    .search-icon {
+      height: 16px;
+      width: 16px;
+      margin: 0px 4px 0px 0px;
+    }
+  
+    .search-input {
+      background: transparent;
+      outline: none;
+      border: none;
+      color: var(--text);
+      width: 100%;
+      font-family: 'Helvetica Neue';
+      font-size: 16px;
+    }
+  
+  }
+  .upper-card-labels{
+    font-family: 'Helvetica Neue';
+    font-size: 14px;
+  }
+  .upper-card-text2{
+  width: 146px;
+  height: 19px;
+
+  font-family: 'Helvetica Neue';
+  font-style: normal;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 19px;
+  /* identical to box height */
+  color: #FFFFFF;
+
+  }
+  
+  .bindWord{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;    
+    width: 100%;
+  }
+  .bindWordForAsgnDvce{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;    
+    width: 53%;
+  }
+  .mainTagContainer{
+    flex-direction: row;
+    padding: 0px;
+  }

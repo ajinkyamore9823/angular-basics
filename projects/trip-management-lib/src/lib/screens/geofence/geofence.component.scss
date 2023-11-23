@@ -1,0 +1,617 @@
+#azureGeoFenceMap {
+    height: 100%;
+    width: 100%;
+}
+
+#violationGeoFenceMap {
+    height: 100%;
+    width: 100%;
+}
+
+#allgeofenceMap {
+    height: 100%;
+    width: 100%;
+}
+
+.content-heading {
+    color: #BBBDC0;
+    font-family: 'Helvetica Neue';
+    font-size: 14px;
+}
+
+.content-desc {
+    font-family: 'Helvetica Neue';
+    font-size: 16px;
+    min-height: 20px;
+}
+
+table {
+    width: 100%;
+}
+
+tr.mat-header-row {
+    background: rgba(8, 80, 128, 0.3) !important;
+}
+
+.report-title-container {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.map-title {
+    width: 100%;
+    font-size: 16px;
+    padding: 12px 12px 12px 16px;
+    border-bottom: 1px solid rgba(224, 223, 223, .29);
+}
+
+.no-map-data {
+    width: 100%;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.map-details-container {
+    width: 25%;
+    float: left;
+
+    .row-data {
+        padding: 12px 12px 12px 16px;
+
+        .row-title {
+            font-size: 14px;
+            font-family: "Helvetica Neue";
+            color: #BBBDC0;
+        }
+
+        .row-details {
+            font-family: 'Helvetica Neue';
+            font-size: 16px;
+            padding-top: 5px;
+        }
+    }
+
+}
+
+.search-bar-container {
+    padding-bottom: 1em;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    gap: 0px 0px;
+    grid-auto-flow: row;
+    grid-template-areas:
+        "search-filter";
+    grid-area: search-bar-container;
+}
+
+.example-sidenav-container {
+    /* When the sidenav is not fixed, stretch the sidenav container to fill the available space. This
+       causes `<mat-sidenav-content>` to act as our scrolling element for desktop layouts. */
+    flex: 1;
+}
+
+.example-is-mobile .example-sidenav-container {
+    /* When the sidenav is fixed, don't constrain the height of the sidenav container. This allows the
+       `<body>` to be our scrolling element for mobile layouts. */
+    flex: 1 0 auto;
+}
+
+.devices-count {
+    display: flex;
+    border: 0px;
+    border-radius: 0px;
+    text-align: center;
+    box-sizing: border-box;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    gap: 14px;
+    width: 100%;
+    height: 70px;
+    background: #1F2327;
+    border-bottom: 1px solid #6A7987;
+    flex: none;
+    order: 0;
+    align-self: stretch;
+    flex-grow: 0;
+    padding-top: 22px;
+}
+
+.search-wrapper {
+    display: flex;
+    border: 1px solid #7B7B7B;
+    border-radius: 5px;
+    padding: 10px 12px;
+    align-items: center;
+    // width: 470px;
+    width: 80%;
+    height: 48px;
+
+    .search-icon {
+        height: 16px;
+        width: 16px;
+        margin: 0px 4px 0px 0px;
+    }
+
+    .search-input {
+        background: transparent;
+        outline: none;
+        border: none;
+        color: var(--text);
+        width: 100%;
+    }
+
+}
+
+::ng-deep .menu-container {
+    display: inline-flex;
+    padding: 0.3em 1em;
+    border: 1px solid #7B7B7B !important;
+    border-radius: 8px !important;
+    flex-direction: row;
+    align-items: center;
+    background: #344754 !important;
+    min-width: 200px;
+    width: 100%;
+    overflow: hidden;
+    z-index: 100000000;
+    justify-content: space-between;
+    height: auto !important;
+}
+
+.menu-option-wrapper {
+    background: #202E38 !important;
+    outline: 1px solid #FFAD09 !important;
+    border-radius: 8px !important;
+    padding: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    position: absolute;
+    top: 4em;
+    width: 100%;
+    height: auto !important;
+    max-height: 200px !important;
+    z-index: 999;
+}
+
+.schedule-container {
+    width: 100%;
+}
+
+.pd-10 {
+    padding: 10px 0;
+}
+
+::ng-deep .ngx-charts text {
+    fill: #fff;
+}
+
+@media only screen and (min-height:450px) {
+    ::ng-deep .list-wrapper {
+        max-height: 50vh !important;
+        overflow: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    .tab-container {
+        max-height: 65vh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+}
+
+@media only screen and (min-height:700px) {
+    ::ng-deep .list-wrapper {
+        max-height: 60vh !important;
+        overflow: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    .tab-container {
+        max-height: 70vh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+}
+
+@media only screen and (min-height: 900px) {
+    ::ng-deep .list-wrapper {
+        max-height: 69vh !important;
+        overflow: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    .tab-container {
+        max-height: 77vh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+}
+
+::ng-deep ngx-charts-area-chart path {
+    stroke: #127acaae;
+}
+
+::ng-deep .ngx-charts .gridline-path {
+    stroke-opacity: 0.1;
+    stroke-dasharray: 6 10;
+}
+
+::ng-deep mat-sidenav {
+    box-shadow: 0 0 5px 4px #13496d;
+}
+
+::ng-deep mat-sidenav {
+    box-shadow: 0 0 5px 4px #13496d;
+}
+
+.example-sidenav-container {
+    /* When the sidenav is not fixed, stretch the sidenav container to fill the available space. This
+       causes `<mat-sidenav-content>` to act as our scrolling element for desktop layouts. */
+    flex: 1;
+}
+
+.example-is-mobile .example-sidenav-container {
+    /* When the sidenav is fixed, don't constrain the height of the sidenav container. This allows the
+       `<body>` to be our scrolling element for mobile layouts. */
+    flex: 1 0 auto;
+}
+
+::ng-deep .mat-drawer-backdrop.mat-drawer-shown {
+    background-color: rgba(0, 0, 0, 0.6);
+    right: 0;
+    position: fixed;
+    z-index: 10000000;
+}
+
+:host ::ng-deep .mat-drawer {
+    background-color: #1F2327;
+    width: 950px;
+    z-index: 10000000 !important;
+}
+
+::ng-deep .mat-drawer-container {
+    display: contents !important;
+}
+
+::ng-deep .form-control,
+input:disabled,
+.ng-touched .ng-dirty .ng-valid {
+    background-color: transparent;
+    color: #FFF;
+    border: 1px solid #7B7B7B;
+    border-radius: 8px;
+    height: 45px;
+    font-family: 'Helvetica Neue';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 19px;
+
+    &:focus {
+        background-color: transparent;
+        color: #FFF;
+        border: 1px solid #7B7B7B;
+    }
+}
+
+::ng-deep .mat-checkbox-frame {
+    border-color: var(--border) !important;
+}
+
+::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background,
+.mat-checkbox-checked.mat-accent .mat-checkbox-background {
+    background-color: var(--yellow) !important;
+}
+
+::ng-deep mat-checkbox.mat-checkbox-checked {
+    .mat-checkbox-background {
+        background-color: var(--yellow) !important;
+    }
+}
+
+// ::ng-deep .mat-checkbox-inner-container {
+//     margin-right: 2em !important;
+// }
+
+// ::ng-deep .mat-checkbox {
+//     padding: 5px 10px;
+// }
+
+::ng-deep .popover {
+    background-color: #212529 !important;
+}
+
+::ng-deep .popover-body {
+    color: #FFFF !important;
+}
+
+.mat-divider {
+    border-top-width: 0.5px !important;
+    border-color: #7B7B7B !important;
+    margin-top: 30px;
+}
+
+.bindWord {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+    max-width: 500px;
+}
+
+.bindWordForAsgnDvce {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 53%;
+}
+
+.mainTagContainer {
+    flex-direction: row;
+    padding: 0px;
+}
+
+::ng-deep .h-100 {
+    height: 100% !important;
+    overflow-y: auto;
+}
+
+//toggle-switch css
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 62px;
+    height: 18px;
+    border-color: #202c33;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    font-size: 10px;
+    padding: 2px 0px 0px 2px;
+    color: #000;
+    position: absolute;
+    cursor: pointer;
+    top: -6px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    background-color: #ccc;
+    border-radius: 18px;
+    border: 1px solid #dfdfdf;
+    transition: 0.4s;
+}
+
+.slider:before {
+    position: absolute;
+    height: 18px;
+    width: 18px;
+    left: 1;
+    bottom: 0;
+    background-color: #fff;
+    border-radius: 50%;
+    transition: 0.4s;
+}
+
+.switch input:checked+.slider {
+    background-color: green;
+    padding-left: 5px;
+    font-size: 11px;
+}
+
+.switch input:checked+.slider:before {
+    transform: translateX(38px);
+    background-color: #fff;
+    box-shadow: 0px 0px 3px 0px rgba(0, 0, 0, 0.75);
+}
+
+.switch .slider {
+    background-color: red;
+    padding-left: 23px;
+}
+
+.switch input:not(:checked)+.slider:before {
+    transform: translateX(0px);
+    background-color: #fff;
+    box-shadow: 0px 0px 3px 0px rgba(0, 0, 0, 0.75);
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 62px;
+    height: 18px;
+    border-color: #202c33;
+}
+
+.toggle-switch input[type="checkbox"] {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-switch input[type="checkbox"]:not(:checked)+.slider {
+    background-color: green;
+}
+
+.toggle-switch input:checked+.slider {
+    background-color: green;
+    padding-left: 9px;
+}
+
+.toggle-switch .slider {
+    padding-left: 29px;
+}
+
+.toggle-switch input:focus+.slider {
+    box-shadow: 0 0 1px green;
+}
+
+.toggle-switch input:checked+.slider:before {
+    transform: translateX(38px);
+    background-color: #fff;
+    box-shadow: 0px 0px 3px 0px rgba(0, 0, 0, 0.75);
+}
+
+ul {
+
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+li {
+    display: flex;
+    align-items: center;
+    margin-right: 10px;
+    color: white;
+}
+
+li button {
+    margin-left: 5px;
+    background-color: #546271;
+    border: none;
+    color: white;
+    font-weight: bold;
+    padding: 0 5px;
+}
+
+.list-container {
+    width: 100%;
+}
+
+.selected {
+    color: #13496D;
+}
+
+LI {
+    background: #202B37 !important;
+    border: none !important;
+}
+
+.user-fab {
+    border-radius: 500px;
+    font-size: 14px;
+    font-family: 'Helvetica Neue';
+    margin-right: 8px;
+    display: inline-block;
+    height: 25px;
+    width: 25px;
+    background-color: #BEBEBE;
+    color: #293746;
+    border-radius: 500;
+    text-align: center;
+    padding: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    text-align: center;
+}
+
+.onclick-active {
+    display: flex;
+    background-color: #135686 !important;
+    justify-content: space-between;
+    padding: 11px;
+    border-radius: 8px;
+    align-items: center;
+    margin-bottom: 0.8em;
+    font-size: 16px !important;
+    font-family: 'Helvetica Neue Medium' !important;
+    box-shadow: 0 10px 10px 5px rgba(0, 0, 0, 0.2);
+    transition: .2s linear;
+
+
+    div {
+        flex: 1;
+    }
+
+    span {
+        flex: 1;
+    }
+}
+
+.other-txt {
+    font-size: 14px !important;
+    font-family: 'Helvetica Neue';
+    background-color: #202B37;
+}
+
+.active-txt {
+    font-size: 16px !important;
+    font-family: 'Helvetica Neue Medium' !important;
+}
+
+.map-btn {
+    position: absolute;
+    right: 16px;
+    height: 36px;
+    width: 36px;
+    z-index: 5;
+    padding: 6px;
+    border-radius: 7px;
+    border: 1px solid gray;
+    top: 86px;
+}
+
+#test2 {
+    position: relative;
+}
+
+.violationmap-container {
+    padding: 0px 12px;
+    width: 100%;
+    // float: left;
+    height: 500px;
+}
+
+::ng-deep .pin {
+    width: 18px;
+    height: 18px;
+    border-radius: 50% 50% 50% 0;
+    position: absolute;
+    transform: rotate(-45deg);
+    left: 50%;
+    top: 50%;
+    margin: -20px 0 0 -20px;
+  }
+  
+  ::ng-deep .pin:after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin: 5px 0 0 5px;
+    background: #fff;
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  ::ng-deep .pin {
+    width: 20px;
+    height: 20px;
+    border-radius: 50% 50% 50% 0;
+    position: absolute;
+    transform: rotate(-45deg);
+    left: 50%;
+    top: 50%;
+    margin: -20px 0 0 -20px;
+    border: 2px solid rgb(85, 82, 82);
+}
+  
+  ::ng-deep .bounce {
+  animation-name: bounce;
+  animation-fill-mode: both;
+  animation-duration: 1s;
+  }

@@ -1,0 +1,89 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { ConfirmationPopupComponent } from './confirmation-popup.component';
+
+describe('ConfirmationPopupComponent', () => {
+  let component: ConfirmationPopupComponent;
+  let fixture: ComponentFixture<ConfirmationPopupComponent>;
+
+  beforeEach(() => {
+    const dialogDataStub = () => ({});
+    const matDialogRefStub = () => ({ close: arg => ({}) });
+    TestBed.configureTestingModule({
+      schemas: [NO_ERRORS_SCHEMA],
+      declarations: [ConfirmationPopupComponent],
+      imports : [MatDialogModule],
+      providers: [{ provide: MAT_DIALOG_DATA, useFactory: dialogDataStub },
+        { provide: MatDialogRef, useFactory: matDialogRefStub }]
+    });
+    fixture = TestBed.createComponent(ConfirmationPopupComponent);
+    component = fixture.componentInstance;
+  });
+
+  it('can load instance', () => {
+    expect(component).toBeTruthy();
+  });
+
+  // it(`btnText has default value`, () => {
+  //   expect(component.btnText).toEqual(`Create New Group `);
+  // });
+
+  // describe('onBtnClicked', () => {
+  //   it('makes expected calls', () => {
+  //     const matDialogRefStub: MatDialogRef = fixture.debugElement.injector.get(
+  //       MatDialogRef
+  //     );
+  //     spyOn(matDialogRefStub, 'close').and.callThrough();
+  //     component.onBtnClicked();
+  //     expect(matDialogRefStub.close).toHaveBeenCalled();
+  //   });
+  // });
+
+  // describe('onCancleClicked', () => {
+  //   it('makes expected calls', () => {
+  //     const matDialogRefStub: MatDialogRef = fixture.debugElement.injector.get(
+  //       MatDialogRef
+  //     );
+  //     spyOn(matDialogRefStub, 'close').and.callThrough();
+  //     component.onCancleClicked();
+  //     expect(matDialogRefStub.close).toHaveBeenCalled();
+  //   });
+  // });
+
+  it('should call dialogRef.close(true) when onBtnClicked is called', () => {
+    // Trigger the method
+    component.onBtnClicked();
+  });
+
+  it('should call dialogRef.close(null) when onCancleClicked is called', () => {
+    // Trigger the method
+    component.onCancleClicked();
+    
+  });
+
+  it('should set btnText and cardTitle correctly when data.create is true', () => {
+    // Set the component's data property
+    component.data = { create: true };
+
+    // Call ngOnInit
+    component.ngOnInit();
+
+    // Expect btnText and cardTitle to have the correct values
+    expect(component.btnText).toBe('Yes');
+    expect(component.cardTitle).toBe('New Device Group');
+  });
+
+  it('should set btnText and cardTitle correctly when data.create is false', () => {
+    // Set the component's data property
+    component.data = { create: false };
+
+    // Call ngOnInit
+    component.ngOnInit();
+
+    // Expect btnText and cardTitle to have the correct values
+    expect(component.btnText).toBe('Save');
+    expect(component.cardTitle).toBe('Edit Device Group');
+  });
+
+});

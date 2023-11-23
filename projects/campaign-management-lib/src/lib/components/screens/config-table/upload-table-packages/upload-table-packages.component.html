@@ -1,0 +1,81 @@
+<base-layout pageTitle="Configuration Tables Management" breadcrumb="Configuration Tables Management > New Configuration Package">
+    <div class="container-fluid py-4 px-5">
+        <creation-content-area [contentOptions]="contentOptions">
+            <div *ngIf="!fileData">
+                <div class="p-4 px-5">
+                    <div class="row-vc mb-3">
+                        <div class="mx-2">
+                            <img src="assets/img/header.svg" />
+                        </div>
+                        <div style="color: #FFFFFF;font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0.1px; line-height: 19px;">
+                            Upload an attachment
+                        </div>
+                    </div>
+
+                    <div libDnd (fileDropped)="onFileDropped($event)" class="text-center drag-area"
+                        style="background: rgba(0,84,143,0.16); padding: 10%; border: dotted #57627B 2px;">
+                        <div class="mb-4">
+                            <img src="assets/img/upload-doc.svg">
+                        </div>
+                        <div style="color: #BBBDC0;">
+                            <h3 class="mb-1" style="font-family: 'Helvetica Neue';">Select New Configuration Tables Package file</h3>
+                            <p style="font-family: 'Helvetica Neue';">Drag and drop or <a (click)="onUploadClicked()"
+                                    style="cursor: pointer;color: #009AFF;font-family: 'Helvetica Neue';">browse</a> your
+                                package
+                                here</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+            <input type="file" name="file" id="file_input" hidden accept=".zip">
+
+            <div *ngIf="fileData">
+                <!-- <app-nested-collapsible-table [dataSource]="dataSource.data" [forSoftware]='true'>
+        </app-nested-collapsible-table> -->
+
+                <div class="row">
+                    <div class="col-md-9 py-5 px-4"> 
+                        <lib-shared-table #shlib [fileData]="fileName" [versionNumber]="uploadInfo.version "  (contentOptionValue)="checkContentValueAfter($event)"
+                            [innerDisplayedColumns]="innerDisplayedColumns" [displayedColumns]="displayedColumns"
+                            [formData]="uploadInfo" [dataSource]="dataSource">
+                        </lib-shared-table>
+                    </div>
+                    <div class="col-md-3 py-3 px-3" style="display: flex;flex-direction: column;">
+                        <div class="row-vc mb-3">
+                            <div class="mx-2">
+                                <img src="assets/img/header.svg" />
+                            </div>
+                            <div title="{{fileName}}"
+                                style="color: #FFFFFF;font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0.1px; line-height: 19px;">
+                                {{ fileName | truncate:[20]}}
+                            </div>
+                        </div>
+
+                        <div libDnd (fileDropped)="onFileDropped($event)" class="mt-3 mx-2 text-center drag-area"
+                            style="padding: 10%; height: 100%; background: rgba(0,84,143,0.16); border: dotted #57627B 2px; min-height: 500px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                            <div>
+                                <img src="assets/img/upload-doc.svg">
+                            </div>
+                            <div style="color: #BBBDC0;">
+                                <h3 style="font-family: 'Helvetica Neue';">Select New Configuration Tables Package file</h3>
+                                <p style="font-family: 'Helvetica Neue';">
+                                    Drag and drop or <a (click)="onUploadClicked()"
+                                        style="cursor: pointer;color: #009AFF;font-family: 'Helvetica Neue';" >browse</a>
+                                    your
+                                    package here
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+            </div>
+
+        </creation-content-area>
+    </div>
+</base-layout>

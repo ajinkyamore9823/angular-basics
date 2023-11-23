@@ -1,0 +1,77 @@
+@import "../../../../common-lib/src/lib/select-common.scss" ;
+
+::ng-deep mat-tree .menu-container {
+    padding: 0 15px !important;
+    line-height: 30px;
+    min-width: 120px !important;
+    background: rgba(41, 61, 74, .457425) !important;
+    border: 1px solid #4c555c !important;
+  }
+  
+  
+  ol {
+    padding-left: 0px;
+    margin-bottom: 0px;
+  }
+  
+  LI {
+    margin-left: 0px;
+    padding-bottom: 0px !important;
+  }
+  
+  .dropdownLabel {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  ::ng-deep .cdk-overlay-pane {
+      width: 280px !important;
+      max-width: 100%;
+      max-height: 100%;
+    }
+    
+    .x-icon-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 35px;
+      width: 35px;
+      border-radius: 1000px;
+      background-color: #3F6179;
+      text-align: center;
+    
+      mat-icon {
+        font-size: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+    
+    .done-icon {
+      color: #000;
+    }
+    
+    /* Note: If you're using an SVG icon, you should make the class target the `<svg>` element */
+    .done-icon svg {
+      fill: #000;
+    }
+    
+    
+    .y-icon-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 35px;
+      width: 35px;
+      border-radius: 1000px;
+      background-color: var(--yellow);
+      text-align: center;
+    
+      mat-icon {
+        font-size: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }

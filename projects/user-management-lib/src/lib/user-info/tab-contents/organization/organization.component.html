@@ -1,0 +1,34 @@
+<div class="org-container mx-auto">
+
+  <div class="scrolling-wrapper row-sb p-4">
+
+    <div *ngFor="let one of nodes[0].childs; let isLast =last;let isFirst=first;" class="tenant-card p-2"
+      style="position: relative;min-width: 200px;">
+      <div *ngIf="!isLast" class="connector"></div>
+      <div class="text-center" style="background-color: transparent;">
+        <div *ngIf="isFirst" style="position: relative; left: 42%;">
+          <div class="circle">
+            <p class="circle-inner p-2" style="color: #293746;" >{{nodes[0].image}}</p>
+          </div>
+        </div>
+        <img *ngIf="!isFirst" src="assets/img/user-operator.svg">
+      </div>
+      <div class="row-vc">
+        <div style="flex: 5;" [ngClass]="isFirst ? 'first-seperator' : 'seperator'">
+        </div>
+        <div style="flex: 5;"></div>
+      </div>
+      <div class="row-vc" style="box-sizing: border-box; border: dashed 2px gray;border-radius: 8px;min-height: 100px;">
+        <div
+          style="flex: 8; display: flex; flex-direction: column; background-color: transparent; border-right: dashed 2px gray;"
+          class="p-2">
+          <div class="mb-2" style="font-size: 14px;color: #DADDE0;">Tenant</div>
+          <h3 style="margin: 0; font-family: 'Roboto Bold';line-height: 1.1em;word-break: break-all;">{{one.name}}</h3>
+        </div>
+        <div style="flex: 4; display: flex; align-items: center; justify-content: center; background-color: transparent;" class="p-2">
+          <h2 style="margin: 0;line-height: 1.1em;">{{one.title ? one.title.split(' ')[0] : one.title}}</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

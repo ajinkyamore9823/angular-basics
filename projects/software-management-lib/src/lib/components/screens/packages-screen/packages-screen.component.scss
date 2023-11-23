@@ -1,0 +1,127 @@
+@import "../../software-screen.scss" ;
+
+::ng-deep .mat-row {
+  border-bottom:1px solid rgba(109, 110, 112, 0.4) !important;
+}
+
+.row-details {
+
+  &:hover {
+    background: rgba(183,226,255,0.1);
+  }
+}
+
+
+::ng-deep .mat-cell, .mat-footer-cell{
+  font-size: 16px !important;
+}
+
+.mat-column--{
+  flex: 0 0 7%;
+}
+::ng-deep .mat-header-cell{
+  font-size: 12px;
+  font-family: 'Helvetica Neue Medium'!important;
+}
+::ng-deep .mat-row,mat-footer-row{
+  min-height: 47px !important;
+}
+
+.page-size-container {
+  display: inline-flex;
+  align-items: center;
+  .page-size-title {
+    font-size: 14px;
+    font-family: 'Helvetica Neue';
+    color: #DADDE0;;
+    margin-right: 10px;
+  }
+}
+
+.search-wrapper {
+  display: flex;
+  border: 1px solid #7B7B7B;
+  border-radius: 5px;
+  padding: 10px 12px;
+  align-items: center;
+  // width: 470px;
+  width: 95%;
+  height: 48px;
+  margin-left: 50%;
+
+  .search-icon {
+    height: 16px;
+    width: 16px;
+    margin: 0px 4px 0px 0px;
+  }
+
+  .search-input {
+    background: transparent;
+    outline: none;
+    border: none;
+    color: var(--text);
+    width: 100%;
+  }
+
+}
+.container {
+  display: flex;
+  flex-direction: column;
+}
+
+.total-packages {
+  border-radius: 8px;
+  margin-right: 5px;
+  font-size: 16px;
+  font-family: 'Helvetica Neue';
+  font-weight: bolder;
+}
+
+.page-size-container {
+  margin-right: auto;
+  margin-top: 10px; /* Add some spacing between the two divs */
+}
+
+.page-size-title {
+  margin-right: 5px;
+  font-size: 14px;
+  font-family: 'Helvetica Neue';
+}
+.custom-icon.mat-icon {
+  width: 20px; /* Adjust the width as needed */
+  font-size: 1.5em;
+}
+
+.container {
+  display: flex;
+  align-items: center; /* Vertically align the contents */
+}
+
+.left-content {
+  flex: 1; /* Make it take up all available space */
+  display: flex;
+  align-items: center; /* Vertically align the contents */
+}
+
+.total-packages {
+  margin-right: 10px; /* Add some spacing between total-packages and search input */
+}
+
+.search-wrapper {
+  flex: 1; /* Allow search input to take up remaining space */
+}
+
+.small-icon {
+  width: 1px; /* Adjust the width as needed */
+  height: 16px; /* Adjust the height as needed */
+}
+
+.custom-download-icon {
+  cursor: pointer;
+  margin-right: 500px; /* Add spacing between icons if desired */
+  width: 200px;
+}
+
+.fa-download {
+  font-size: 24px; /* Adjust the font-size to reduce the icon width */
+}

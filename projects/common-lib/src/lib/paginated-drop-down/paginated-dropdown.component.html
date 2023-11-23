@@ -1,0 +1,8 @@
+<mat-form-field #matFormField [floatLabel]="isFormField ? 'auto': 'never'" style="width: 100%;" class="mat-form-label"
+  hideRequiredMarker>
+  <mat-label *ngIf="isFormField">{{placeHolder + ' *' | uppercase}}</mat-label>
+
+  <mat-error *ngIf="error" color="warn">
+    Can not be left blank
+  </mat-error>
+</mat-form-field>

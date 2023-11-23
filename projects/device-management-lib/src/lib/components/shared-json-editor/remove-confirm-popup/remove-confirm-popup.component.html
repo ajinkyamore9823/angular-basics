@@ -1,0 +1,36 @@
+<div style="color: white;" class="roles-select-wrapper">
+    <div class="roles-select-header">
+      <div>
+        <label style="margin-left: 8px;font-weight: bolder;">Remove Property</label>
+      </div>
+      <!-- <div style="display: flex;">
+        <div class="x-icon-wrapper" (click)="onClose()">
+          <mat-icon>close</mat-icon>
+        </div>
+        <div class="p-1"></div>
+        <div class="y-icon-wrapper" (click)="onDone()">
+          <mat-icon class="done-icon">done</mat-icon>
+        </div>
+      </div> -->
+    </div>
+    <div style="color: white;" class="roles-select-body">
+      <!-- <mat-radio-group [(ngModel)]="radioOptions" aria-label="Select an option">
+        <mat-radio-button *ngFor="let r of roles" style="padding: 1em 0.5em;" [value]="r">{{r.name}}</mat-radio-button>
+      </mat-radio-group> -->
+      <div style="    font-family: 'Roboto';
+      font-style: normal;
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 19px;
+      color: #FFFFFF;">Are you sure you want to remove this property?</div>
+    </div>
+      <div class="roles-select-footer">
+        <button mat-flat-button (click)="onClose()"  color="secondary">
+          NO
+        </button>
+        <span class="p-2"></span>
+        <button  mat-flat-button (click)="onConfirm()" style="background-color: #2695DF;">
+          REMOVE
+        </button>
+      </div>
+  </div>

@@ -1,0 +1,379 @@
+@import "../../../../../../common-lib/src/lib/nested-screen.scss" ;
+
+// .example-container {
+//   display: flex;
+//   flex-direction: column;
+//   max-height: 500px;
+//   min-width: 300px;
+// }
+
+.mat-table {
+  // overflow: auto;
+}
+
+.mat-header-cell-wrapper {
+  //color: #FFFFFF;
+  font-family: 'Helvetica Neue Medium'!important;
+  //font-size: 12px;
+  //letter-spacing: 0.42px;
+  //line-height: 15px;
+  // border-right: 1px solid rgba(0, 154, 255, 0.15);
+  //justify-content: flex-start;
+ // margin: 0 10px;
+  padding: 0;
+}
+
+// ::ng-deep #parentTable>mat-row>mat-cell:last-child,
+// #parentTable>mat-header-row>mat-header-cell:last-child,
+// #parentTable>mat-footer-row>mat-footer-cell:last-child {
+//   display: flex;
+//   flex: 1 !important;
+//   border: none !important;
+// }
+
+// .mat-header-cell-wrapper:last-child {
+//   border: none !important;
+// }
+
+// .element-row {
+//   position: relative;
+// }
+
+// .element-row:not(.expanded) {
+//   cursor: pointer;
+// }
+
+// .element-row:not(.expanded):hover {
+//   background: transparent;
+// }
+
+// .element-row.expanded {
+//   border-bottom-color: transparent;
+// }
+
+::ng-deep #parentTable mat-header-row {
+  //background-color: rgba(121, 135, 148, 1);
+  //position: sticky;
+  //left: 0;
+  //top: 0;
+  z-index: 100;
+}
+
+// ::ng-deep #parentTable mat-row,
+// #parentTable mat-header-row,
+// #parentTable mat-footer-row {
+//   border-bottom: 1px solid #636465;
+// }
+
+// .expand_btn {
+//   background-color: rgba(101, 125, 142, 1);
+//   color: #9D9D9D;
+//   font-size: 14px;
+//   height: 24px;
+//   width: 24px;
+//   border-radius: 22px;
+//   display: flex;
+//   justify-content: center;
+//   text-align: center;
+//   vertical-align: middle;
+// }
+
+// ::ng-deep #parentTable>mat-row>mat-cell:last-child,
+// #parentTable>mat-header-row>mat-header-cell:last-child,
+// #parentTable>mat-footer-row>mat-footer-cell:last-child {
+//   display: flex;
+//   //flex: 0 0 10%;
+//   border: none !important;
+// }
+
+// .inner-row {
+//   flex: 1;
+// }
+
+// ::ng-deep .inner-row>mat-cell {
+//   flex: 1 !important;
+// }
+
+
+.mat-row {
+  border-bottom:1px solid rgba(109, 110, 112, 0.4) !important;
+  margin: 0 1em;
+}
+
+// mat-cell:not(:last-child),
+// mat-header-cell:not(:last-child),
+// mat-footer-cell:not(:last-child) {
+//   flex: 5;
+// }
+
+// mat-cell:last-child,
+// mat-header-cell:last-child,
+// mat-footer-cell:last-child {
+//   flex: 1;
+//   border: none !important;
+//   overflow: visible;
+// }
+
+// .page-item {
+//   height: 32px;
+//   width: 32px;
+//   text-align: center;
+//   height: 100%;
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   cursor: pointer;
+//   margin: 0 4px;
+//   padding: 2px;
+//   border-radius: 80px;
+//   border: 1.5px solid #6A7987;
+// }
+
+.not-selected-row{
+padding-left: 46px !important;}
+
+
+.row-details {
+
+  &:hover {
+    background: rgba(183,226,255,0.1);
+  }
+}
+
+#parentTable > mat-row > mat-cell:first-child > div{
+position: relative;left: 2em;
+}
+
+.notForCampaign{
+mat-row > mat-cell:first-child > div{
+position: relative;left: 1em !important;
+}
+}
+
+.first-header{
+
+padding: 5px 10px 5px 10px !important;
+}
+
+.example-radio-group {
+  display: flex;
+  flex-direction: column;
+  margin: 15px 0;
+  align-items: flex-start;
+}
+
+.example-radio-button {
+  margin: 5px;
+}
+
+::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
+  border: 1px solid var(--yellow) !important;
+}
+
+::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
+.mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
+.mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
+.mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
+  background-color: var(--yellow) !important;
+}
+
+::ng-deep .mat-header-cell{
+  font-family: 'Helvetica Neue Medium'!important;
+  
+}
+::ng-deep .mat-row,mat-footer-row{
+  min-height: 47px !important;
+}
+
+
+$border-color: #fff;
+
+body {
+  background-color: #1d1f20;
+}
+
+.circle {
+  
+}
+
+a.icon-play {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border: solid 2px $border-color;
+  border-radius: 100px;
+  top: 50px;
+  left: 50px;
+  
+  &:before {
+    content: "";
+    width: 34px;
+    height: 53px;
+    border-left: 2px solid $border-color;
+    border-radius: 5px;
+    position: absolute;
+    top: 23px;
+    left: 37px;
+  }
+  
+  &:after {
+    content: "";
+    position: absolute;
+    top: 27px;
+    left: 19px;
+    width: 42px;
+    height: 42px;
+    transform: rotate(45deg) skew(-5deg, -5deg);
+    border-top: 2px solid $border-color;
+    border-right: 2px solid $border-color;
+    border-radius: 5px;
+  }
+  
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+}
+
+.status-container {
+  display: flex; /* Make the container a flex container */
+  align-items: center; /* Align items vertically in the center */
+  gap: 8px; /* Adjust the gap between icon and status text */
+  width: max-content; /* Set the container width to content width */
+  height: 24px; /* Set the container height to match the icon height */
+  border-radius: 20px;
+}
+
+.status-icon {
+  /* Add any specific styles for the icons here */
+  width: 24px; /* Adjust icon width as needed */
+  height: 24px; /* Adjust icon height as needed */
+}
+
+.finished {
+  // Add styles for the finished status icon if needed
+}
+
+.started {
+  // Add styles for the started status icon if needed
+}
+
+.in-progress {
+  // Add styles for the in-progress status icon if needed
+}
+
+.status-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0 25px 0 0;
+  flex-grow: 1; /* Allow the status text to grow and take available space */
+}
+.circle-element {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 10px;
+  /* Add any other styles you need for the circle element here */
+}
+
+/* your-component.component.css */
+
+table {
+  width: 100%;
+}
+
+tr.example-detail-row {
+  height: 0;
+}
+
+/* Define styles for normal and hover states for each button */
+
+.action-button {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  position: relative;
+}
+
+.stop-button:hover::after,
+.pause-button:hover::after,
+.resume-button:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: -30px; /* Adjust the distance between button and text as needed */
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  display: block;
+  z-index: 1;
+}
+
+.stop-button:hover {
+  transform: scale(1.1);
+  /* Add additional styles for hover state if needed */
+}
+
+.pause-button:hover {
+  transform: scale(1.1);
+  /* Add additional styles for hover state if needed */
+}
+
+.resume-button:hover {
+  transform: scale(1.1);
+  /* Add additional styles for hover state if needed */
+}
+
+.example-element-row td {
+  border-bottom-width: 0;
+}
+
+.example-element-detail {
+  overflow: hidden;
+  display: flex;
+}
+
+.example-element-diagram {
+  min-width: 80px;
+  border: 2px solid black;
+  padding: 8px;
+  font-weight: lighter;
+  margin: 8px 0;
+  height: 104px;
+}
+
+.example-element-symbol {
+  font-weight: bold;
+  font-size: 40px;
+  line-height: normal;
+}
+
+.example-element-description {
+  padding: 16px;
+}
+
+.example-element-description-attribution {
+  opacity: 0.5;
+}
+.inner-table{
+  width: 100%;
+}
+.example-element-description{
+  width: 100%;
+}
+.example-element-detail{
+  width: 100%;
+  pointer-events: none;
+}
+.example-element-detail .plus-sign {
+  pointer-events: auto;
+}
+
+.name{
+display: flex;
+    float: left;
+    align-items: center;
+    justify-content: center;
+}

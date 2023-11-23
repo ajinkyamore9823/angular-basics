@@ -1,0 +1,144 @@
+.container-align {
+    padding-left: 40px;
+    padding-right: 34px;
+    padding-bottom: 34px;
+}
+
+
+.no-padding {
+  padding-left: 0px !important;
+  padding-right: 0px !important;
+}
+.dot-active {
+    height: 10px;
+    width: 10px;
+    background-color: #64A973;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.dot-inactive {
+    height: 10px;
+    width: 10px;
+    background-color: #F04949;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.status-col {
+    color: #000000;
+    font-size: 16px;
+    line-height: 18px;
+}
+
+.legend-icon {
+    height: 4px;
+    width: 30px;
+    margin-right: 0px;
+    margin-left: 0px;
+    transform: rotate(90deg);
+}
+
+.legend-icon-total {
+    background-color: #2999FC;
+}
+
+.legend-icon-active {
+    background-color: #64A973;
+}
+
+.legend-icon-inactive {
+    background-color: #F04949;
+}
+
+.legend-text {
+	font-size: 12px;
+    line-height: 22px;
+    //margin-right: 14px;
+    color: #A3A3A3;
+    padding-left: 12px;
+}
+
+.legend-text-total {
+    color: #2999FC;
+    font-size: 20px;
+    padding-left: 2px;
+}
+
+.legend-text-active {
+    color: #64A973;
+    font-size: 20px;
+    padding-left: 2px;
+}
+
+.legend-text-inactive {
+    color: #F04949;
+    font-size: 20px;
+    padding-left: 2px;
+}
+
+.header {
+    min-height: 52px;
+    background-color: #FFFFFF;
+    box-shadow: 0 2px 4px 0 rgba(187,187,187,0.5);
+    margin-bottom: 3px;
+}
+
+.search {
+    box-sizing: border-box;
+    max-height: 36px;
+    max-width: 259px;
+    border: 1px solid #D8DDE0;
+    background-color: #FFFFFF;
+    color: #595959;
+    font-size: 14px;
+    letter-spacing: 0.58px;
+    line-height: 17px;
+}
+
+.search-icon {
+    position: absolute;
+    right: 30px;
+    //top: 50%;
+  }
+
+.device-list-row {
+    min-height: 62px;
+    padding-top: 21px;
+    padding-bottom: 17px;
+
+    color: #000000;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 24px;
+}
+
+.device-list-text {
+    color: #000000;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 24px;
+}
+
+.table-col {
+    padding-left: 0px;
+    padding-right: 0px;
+}
+
+.left-border-total {
+    border-left: 4px solid #2999FC;
+}
+
+.left-border-active {
+    border-left: 4px solid #64A973;
+}
+
+.left-border-inactive {
+    border-left: 4px solid #F04949;
+}
+
+@media only screen and (max-width: 991.98px ) {
+    #search-col {
+        padding-left: 24px;
+    }
+}

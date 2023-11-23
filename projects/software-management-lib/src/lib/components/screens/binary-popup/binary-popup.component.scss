@@ -1,0 +1,17 @@
+//@import "../../../../role-management/src/lib/components/roles-selection-popup/roles-selection.scss" ;
+@import "../../../../../../common-lib/src/lib/popup/popup.component.scss";
+
+.popup-description{
+  text-align: center !important;
+  padding-top: 20px !important;
+}
+
+progress {
+  color: #15CB35 !important;
+}
+progress::-webkit-progress-value {
+  background: #15CB35 !important;
+}
+progress::-moz-progress-bar {
+  background: #15CB35 !important;
+}

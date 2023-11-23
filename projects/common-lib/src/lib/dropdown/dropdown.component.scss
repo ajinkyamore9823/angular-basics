@@ -1,0 +1,11 @@
+@import "../select-common.scss" ;
+
+.dropdownLabel{
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.mainDropdwnDiv{
+    position: relative;
+    font-size: 16px !important;
+}

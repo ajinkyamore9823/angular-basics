@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>failed</title>
+    <g id="failed" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Group-4">
+            <rect id="Rectangle" fill="#DE350B" x="0" y="0" width="48" height="48" rx="5"></rect>
+            <g id="Organization-/-Status-/-warning--alt--filled-/-16" transform="translate(9.000000, 9.000000)" fill="#FFFFFF">
+                <path d="M27.9375,24.9375 L15.75,2.4375 C15.5625,1.875 15,1.6875 14.625,2.0625 C14.4375,2.0625 14.25,2.25 14.25,2.4375 L2.0625,24.9375 C1.875,25.3125 1.875,25.5 2.0625,25.875 C2.25,26.0625 2.4375,26.25 2.8125,26.25 L27.1875,26.25 C27.5625,26.25 27.75,26.0625 27.9375,25.875 C28.125,25.5 28.125,25.125 27.9375,24.9375 Z M13.875,10.3125 L15.9375,10.3125 L15.9375,17.8125 L13.875,17.8125 L13.875,10.3125 Z M15,22.875 C14.25,22.875 13.5,22.3125 13.5,21.375 C13.5,20.4375 14.0625,19.875 15,19.875 C15.75,19.875 16.5,20.4375 16.5,21.375 C16.5,22.3125 15.75,22.875 15,22.875 Z" id="Fill"></path>
+            </g>
+        </g>
+    </g>
+</svg>

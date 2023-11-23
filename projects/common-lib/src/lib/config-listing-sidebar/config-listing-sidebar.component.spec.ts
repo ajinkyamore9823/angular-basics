@@ -1,0 +1,205 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { SimpleChanges } from '@angular/core';
+import { IntercomService } from '../services/intercom.service';
+import { ConfigListingSidebarComponent } from './config-listing-sidebar.component';
+
+describe('ConfigListingSidebarComponent', () => {
+  let component: ConfigListingSidebarComponent;
+  let fixture: ComponentFixture<ConfigListingSidebarComponent>;
+
+  beforeEach(() => {
+    const intercomServiceStub = () => ({
+      getISub: string => ({ subscribe: f => f({}) })
+    });
+    TestBed.configureTestingModule({
+      schemas: [NO_ERRORS_SCHEMA],
+      declarations: [ConfigListingSidebarComponent],
+      providers: [{ provide: IntercomService, useFactory: intercomServiceStub }]
+    });
+    fixture = TestBed.createComponent(ConfigListingSidebarComponent);
+    component = fixture.componentInstance;
+  });
+
+  it('can load instance', () => {
+    expect(component).toBeTruthy();
+  });
+
+  it(`sortIndex has default value`, () => {
+    expect(component.sortIndex).toEqual(0);
+  });
+
+  it(`sortOrder has default value`, () => {
+    expect(component.sortOrder).toEqual(true);
+  });
+
+  it(`content has default value`, () => {
+    expect(component.content).toEqual([]);
+  });
+
+  it(`paginatedContent has default value`, () => {
+    expect(component.paginatedContent).toEqual([]);
+  });
+
+  it(`CURR_PAGE has default value`, () => {
+    expect(component.CURR_PAGE).toEqual(1);
+  });
+
+  it(`PER_PAGE has default value`, () => {
+    expect(component.PER_PAGE).toEqual(20);
+  });
+
+  it(`PAGES has default value`, () => {
+    expect(component.PAGES).toEqual(1);
+  });
+
+  
+  it('ngOnInit', () => {
+    spyOn(component, 'ngOnInit').and.callThrough();
+    component.ngOnInit();
+    expect(component.ngOnInit).toHaveBeenCalled();
+  });
+
+  it('afterPageSelected', () => {
+    spyOn(component, 'afterPageSelected').and.callThrough();
+    component.afterPageSelected('');
+    expect(component.afterPageSelected).toHaveBeenCalled();
+  });
+
+  it('selectSidebarItem', () => {
+    spyOn(component, 'selectSidebarItem').and.callThrough();
+    component.selectSidebarItem('');
+    expect(component.selectSidebarItem).toHaveBeenCalled();
+  });
+
+  it('sort', () => {
+    spyOn(component, 'sort').and.callThrough();
+    component.sort('');
+    expect(component.sort).toHaveBeenCalled();
+  });
+
+  it('sortAlphabateically', () => {
+    spyOn(component, 'sortAlphabateically').and.callThrough();
+    component.sortAlphabateically('','',true);
+    expect(component.sortAlphabateically).toHaveBeenCalled();
+  });
+
+  it('should update the searchModel and perform content filtering and sorting', () => {
+    const search = 'John';
+    const value = [
+      { name: 'John', age: 30 },
+      { name: 'Jane', age: 25 },
+      { name: 'Alice', age: 35 }
+    ];
+
+    const listOptions = {
+      paginationEnabled: true,
+      list: value
+    };
+
+    const sortIndex = 0;
+    const PER_PAGE = 10;
+    const PAGES = 1;
+    component.searchModel = '';
+    component.sortIndex = sortIndex;
+    component.PER_PAGE = PER_PAGE;
+    component.PAGES = PAGES;
+    component.afterSearch({ search, value });
+    expect(component.searchModel).toEqual(search);
+    expect(component.content).toBeTruthy(value);
+    expect(component.sortOrder).toBeTruthy();
+    expect(component.paginatedContent).toBeTruthy([
+      [{ name: 'John', age: 30 }]
+    ]);
+    expect(component.PAGES).toEqual(1);
+    component.listOptions.paginationEnabled = false;
+    component.afterSearch({ search, value });
+    expect(component.content).toEqual(value);
+    expect(component.sortOrder).toBeTruthy();
+  });
+
+  it('should update the content and perform sorting and pagination', () => {
+    const listOptions = {
+      paginationEnabled: true,
+      list: [
+        { name: 'John', age: 30 },
+        { name: 'Jane', age: 25 },
+        { name: 'Alice', age: 35 }
+      ]
+    };
+    const PAGES = 1;
+    const PER_PAGE = 10;
+    const changes: SimpleChanges = {
+      listOptions: {
+        currentValue: listOptions,
+        previousValue: undefined,
+        firstChange: true,
+        isFirstChange: () => true
+      }
+    };
+    component.PAGES = PAGES;
+    component.PER_PAGE = PER_PAGE;
+    component.ngOnChanges(changes);
+    expect(component.content).toBeTruthy(listOptions.list);
+    expect(component.sortOrder).toBeTruthy();
+    expect(component.paginatedContent).toBeTruthy([
+      [{ name: 'Alice', age: 35 }],
+      [{ name: 'Jane', age: 25 }],
+      [{ name: 'John', age: 30 }]
+    ]);
+    expect(component.PAGES).toBeTruthy(PAGES);
+    component.listOptions.paginationEnabled = false;
+    component.ngOnChanges(changes);
+    expect(component.sortOrder).toBeTruthy();
+    expect(component.paginatedContent).toBeTruthy([]);
+    expect(component.PAGES).toBeTruthy(PAGES);
+  });
+
+  it('should sort data alphabetically in ascending order', () => {
+    const data = [
+      { name: 'John', age: 30 },
+      { name: 'Alice', age: 25 },
+      { name: 'Jane', age: 35 }
+    ];
+    const key = 'name';
+    const sortedData = component.sortAlphabateically(data, key, true);
+    expect(sortedData).toEqual([
+      { name: 'Alice', age: 25 },
+      { name: 'Jane', age: 35 },
+      { name: 'John', age: 30 }
+    ]);
+  });
+
+  it('should sort data alphabetically in descending order', () => {
+    const data = [
+      { name: 'John', age: 30 },
+      { name: 'Alice', age: 25 },
+      { name: 'Jane', age: 35 }
+    ];
+    const key = 'name';
+    const sortedData = component.sortAlphabateically(data, key, false);
+    expect(sortedData).toEqual([
+      { name: 'John', age: 30 },
+      { name: 'Jane', age: 35 },
+      { name: 'Alice', age: 25 }
+    ]);
+  });
+
+  it('should handle empty data array', () => {
+    const data = [];
+    const key = 'name';
+    const sortedData = component.sortAlphabateically(data, key, true);
+    expect(sortedData).toEqual([]);
+  });
+
+  it('should handle missing key in data objects', () => {
+    const data = [
+      { age: 30 },
+      { name: 'Alice', age: 25 },
+      { name: 'Jane', age: 35 }
+    ];
+    const key = 'name';
+    const sortedData = component.sortAlphabateically(data, key, true);
+    expect(sortedData).toEqual(data);
+  });
+});

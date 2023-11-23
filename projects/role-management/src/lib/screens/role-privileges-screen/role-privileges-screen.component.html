@@ -1,0 +1,37 @@
+<listing-content-area [listOptions]="listOptions" pageTitle="Role Management" breadcrumb="Role Management > Role Privileges">
+  <tabs-content-area [mainContentOptions]="mainContentOptions" id="btnMrgnStyle">
+    <div class="py-3">
+      <div *ngIf="activeTab == mainContentOptions.tabs[0] ">
+        <div
+          style="display: flex;background-color: rgba(41,61,74,0.46); border-radius: 8px; margin: 1em 0;flex-direction: column;">
+
+          <div>
+            <!-- 1st row -->
+            <div class="dispalye-role-name">
+              {{selectedRole.name}}
+            </div>
+
+            <!-- 2nd row -->
+            <div id="testTabStyle" *ngIf="showPermissions" style="display: flex;padding: 3%;justify-content: center;border-bottom: 1px solid #7B7B7B;">
+              <app-scrollabel-tabs [tabs]="tabs" (emitSelectedTab)="selectedTab($event)"></app-scrollabel-tabs>
+            </div>
+
+            <!-- 3rd row -->
+            <div class="privilages-options" *ngIf="showPermissions" style="max-height: 50vh;overflow-y: auto;overflow-x: hidden; width: 95%;">
+              <div class="row" *ngFor="let one of privileges" style="display: flex; margin-top: 2%; margin-bottom: 2%;">
+                <div class="col-md-2">
+                  <img style="float: right;" src="assets/img/Permission Icon.png">
+                </div>
+                <div class="col-md-10"
+                  style="font-family: 'Helvetica Neue Bold'; font-size: 16px; font-weight: 700;line-height: 20px; margin-bottom: 0.5%;">
+                  {{one.authorityName }}
+                  <div style="font-family: 'Helvetica Neue';; font-size: 14px;font-weight: 400;line-height: 17px; margin-top: 1%;">{{ one.description }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </tabs-content-area>
+</listing-content-area>

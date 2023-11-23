@@ -1,0 +1,18 @@
+<div class="pagination-wrapper">
+  <div class="page-item act-btn" (click)="onPrevClick()">
+    <mat-icon style="color: #7B7B7B;">chevron_left</mat-icon>
+  </div>
+  <div class="page-item" *ngIf="renderVisiblePages()[0] !== 1">
+    ...
+  </div>
+  <div class="page-item" *ngFor="let page of renderVisiblePages(); let i = index" (click)="onClick(page)"
+    [ngClass]="{'active': page == currentPage}">
+    {{ page }}
+  </div>
+  <div class="page-item" *ngIf="renderVisiblePages()[renderVisiblePages().length - 1] !== pageCount">
+    ...
+  </div>
+  <div class="page-item act-btn" (click)="onNextClick()">
+    <mat-icon style="color: #7B7B7B;">chevron_right</mat-icon>
+  </div>
+</div>

@@ -1,0 +1,79 @@
+<div style="color: white;" [ngClass]="showLExecuteCommand == true ? 'extra-height' : ''" class="roles-select-wrapper">
+  <div class="roles-select-header">
+    <div style="display: flex;">
+      <div (click)="onClose()" *ngIf="!showLoading">
+        <!-- <mat-icon>close</mat-icon> -->
+        <img src="assets/img/delete.svg" alt="Cancel Icon"
+          style="height: 25px; width: 25px; position: absolute; top: 20px; right: 20px;" />
+      </div>
+    </div>
+  </div>
+  <div style="color: white;" class="roles-select-body">
+    <div style="overflow: hidden;
+    align-items: center;
+    padding-bottom: 22px;
+    white-space: nowrap;
+    text-overflow: ellipsis;color: #fbf9f4;text-align: center;" >
+      <img *ngIf="type !== 'ERROR' && type !== 'SUCCESS'" src="assets/img/upload-cloud.svg" />
+      <span style="font-family: 'Helvetica Neue';color: #fbf9f4;" [ngClass]="type === 'ERROR' ? 'error-title' : type === 'SUCCESS' ? 'success-title' : 'regular-title'"
+      title="{{ title }}">{{
+        title
+        }}</span>
+    </div>
+    <div *ngIf="showLoading">
+      <div id="disabledBackgroundContainer">
+        <progress id="progressBar" max="100" value="60" style="width: 100%;"></progress>
+      </div>
+    </div>
+    <div *ngIf="showCompleted">
+      <small style="color: #2695DF; font-size: 9px;font-family: 'Helvetica Neue';">{{ progressTitle }}</small>
+      <div id="disabledBackgroundContainer">
+        <progress id="progressBar" max="100" value="100" style="width: 100%;"></progress>
+      </div>
+    </div>
+
+    <div *ngIf="showLExecuteCommand">
+      <small style="color: #2695DF; font-size: 9px;font-family: 'Helvetica Neue';">{{ progressTitle }}</small>
+      <div>
+        <form class="login-form">
+          <mat-form-field>
+            <label for="selectCommand" class="form-label">Select Command</label>
+            <input matInput style="cursor: none;" id="selectCommand" type="text" class="form-control"
+              name="select command" placeholder="Select Command" disabled [(ngModel)]="executeCommandData.command"
+              id="command" autocomplete="off">
+          </mat-form-field>
+          <br>
+          <mat-form-field>
+
+            <!-- <mat-select [(ngModel)]="executeCommandData.hardwareComponent" name="selectHardwareComponent">
+              <mat-option *ngFor="let one of hardwareComponents" [value]="one">
+                {{one}}
+              </mat-option>
+            </mat-select> -->
+            <label for="hc" class="form-label">Hardware Component</label>
+            <select style="background-color: transparent;
+    color: white;" id="hc" name="hc" class="form-control" [(ngModel)]="executeCommandData.hardwareComponent">
+              <option *ngFor="let one of hardwareComponents" [value]="one">{{one}}</option>
+            </select>
+          </mat-form-field>
+          <br>
+          <mat-form-field>
+            <label for="id" class="form-label">Command ID</label>
+
+            <input matInput disabled id="id" type="text" name="id" class="from-control" placeholder="Command ID"
+              [(ngModel)]="executeCommandData.id" id="commandId">
+          </mat-form-field>
+        </form>
+      </div>
+    </div>
+   <div class="popup-percent" style="font-size: 30px;font-family: 'Helvetica Neue';padding-top: 20px;text-align: center;">{{percent}}
+   </div>
+    <p class="popup-description">{{ description }}</p>
+    <div style="text-align: right;" *ngIf="showConfirm">
+      <div style="display: inline-block;">
+          <app-button color="secondary" (click)="onCancleClicked()">Cancel</app-button>
+          <app-button style="margin-left: 10px;" (click)="onconfirmClicked()">Confirm</app-button>
+      </div>
+  </div>
+  </div>
+</div>

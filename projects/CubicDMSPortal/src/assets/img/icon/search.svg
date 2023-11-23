@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="32px" height="32px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>more icon copy</title>
+    <defs>
+        <filter id="filter-1">
+            <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0.051715 0 0 0 0 0.051068 0 0 0 0 0.051068 0 0 0 1.000000 0"></feColorMatrix>
+        </filter>
+    </defs>
+    <g id="more-icon-copy" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Group-5-Copy-3" transform="translate(2.000000, 2.000000)">
+            <path d="M14,0 C21.7319865,-1.42034288e-15 28,6.2680135 28,14 C28,21.7319865 21.7319865,28 14,28 C6.2680135,28 -6.15853211e-15,21.7319865 0,14 C-9.46895252e-16,6.2680135 6.2680135,1.42034288e-15 14,0 Z" id="Rectangle" stroke="#000000" stroke-width="1.5"></path>
+            <g id="Group" transform="translate(6.222222, 6.222222)" stroke-linecap="round" stroke-linejoin="round">
+                <g filter="url(#filter-1)" id="search">
+                    <g id="Group-5" transform="translate(0.777778, 0.777778)" stroke="#172A3F" stroke-width="1.5">
+                        <g id="search" transform="translate(0.525070, 0.556327)">
+                            <path d="M10.4125,5.2059 C10.4125,8.0815 8.0815,10.4118 5.2066,10.4118 C2.331,10.4118 1.79609414e-14,8.0815 1.79609414e-14,5.2059 C1.79609414e-14,2.331 2.331,-7.11529601e-14 5.2066,-7.11529601e-14 C8.0815,-7.11529601e-14 10.4125,2.331 10.4125,5.2059 Z" id="Stroke-1"></path>
+                            <line x1="8.88769" y1="8.88734" x2="13.14999" y2="13.09364" id="Stroke-3"></line>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

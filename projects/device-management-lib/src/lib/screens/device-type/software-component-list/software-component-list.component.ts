@@ -1,0 +1,414 @@
+import { Component, OnInit } from '@angular/core';
+
+import { MatDialog } from '@angular/material/dialog';
+
+import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES } from 'common-lib';
+
+import { FileUploadRequestResourceService } from 'api-lib';
+
+import { Router } from '@angular/router';
+
+import { HttpClient } from '@angular/common/http';
+
+import { MatTableDataSource } from '@angular/material/table';
+
+import { event } from 'jquery';
+
+
+
+
+@Component({
+  selector: 'lib-software-component-list',
+  templateUrl: './software-component-list.component.html',
+  styleUrls: ['../../device-type.scss'],
+})
+export class SoftwareComponentListComponent implements OnInit {
+  public file: any;
+  public loading = false;
+  public dataSource: any = [];
+  device: any;
+  isUploading = false;
+  public selectedDevice;
+  public swVersion;
+  isFileValid: boolean = false;
+
+  disableSaveBtn = false;
+
+  fileName;
+
+  contentOptions = {
+
+    createBtn: 'Upload',
+
+    cancleBtn: 'Cancel',
+
+    tab: ['Software Components'],
+
+    onCreateClicked: this.createNewGroup.bind(this),
+
+    onCancleClicked: this.cancleClicked.bind(this)
+  };
+
+  data: any[];
+
+  fileData: any;
+
+  // displayedColumns: string[] = ['COLLECTION NAME', 'DEVICE TYPE', 'VERSION NUMBER', 'SOFTWARE MANIFEST FILE'];
+
+
+
+
+  cancleClicked() {
+    this.router.navigateByUrl('/screens/device-mgmt/device-type');
+  }
+
+  createNewGroup() {
+
+    // document.getElementsByClassName('app-btn').item(1).disabled = true;
+
+    this.uploadSoftwareFile();
+
+  }
+
+
+
+
+  constructor(
+
+    private intercom: IntercomService,
+
+    private router: Router,
+
+    private dialog: MatDialog,
+
+    private fileParser: FileParserService,
+
+    private fileUploadResource: FileUploadRequestResourceService,
+
+    private httpClient: HttpClient
+
+  ) { }
+
+
+  ngOnInit(): void {
+    // this.dataSource = new MatTableDataSource<any>([]);
+    this.data = [];
+    this.selectedDevice = this.intercom.getPersist('selectedDevice');
+    if (!this.selectedDevice.deviceTypeId) {
+      this.router.navigate(['/screens/device-mgmt/device-type']);
+    } else {
+      this.device = this.selectedDevice;
+    }
+    this.intercom.setSelectedModule('device-mgmt');
+
+    if (this.file) {
+      const fileList = [this.file];
+      this.processFileData(fileList, null);
+    }
+
+  }
+
+
+
+
+
+  public uploadSoftwareFile() {
+    if (!this.file) {
+      this.intercom.showToaster('No file selected', 'Please select a file', TOASTER_TYPES.ERROR);
+      return;
+    }
+
+    const uploadReq = {
+      blobPath: this.device.deviceTypeName + '/',
+      createdOn: new Date(),
+      fileSize: this.file.size,
+      fileType: 'SW_BUNDLE_FILE',
+      filename: this.file.name,
+      signingAgent: 'CLIENT_SIGNED'
+    };
+
+    this.fileUploadResource.createFlUpldReqUsingPOST(uploadReq as any).subscribe(
+      (x: any) => {
+        const url = x.fileStorageUrl + '?' + x.uploadSecurityData;
+        const formData: FormData = new FormData();
+        formData.append('file', this.file);
+        const uploadingPopup = this.dialog.open(PopupComponent, {
+          data: {
+            title: this.file.name,
+            description: 'The file is Uploading please wait…',
+            progressTitle: '',
+            showLoading: true,
+          }
+        });
+        console.log("check", this.dataSource);
+        uploadingPopup.disableClose = true;
+        this.httpClient.put(url, this.file, {
+          headers: {
+            'x-ms-blob-type': 'BlockBlob',
+            'x-ms-version': '2021-02-12',
+            'Access-Control-Allow-Origin': '*'
+          }
+        }).subscribe(
+          data => {
+            const payload = {
+              applyCampaign: false,
+              fileUploadRequestUuid: x.uuid,
+              title: this.file.name.slice(0, this.file.name.indexOf(".zip")),
+              filename: this.file.name,
+              jobType: 'SW_BUNDLE_PARSER',
+              version: this.swVersion,
+              deviceType: this.selectedDevice.deviceType,
+              initialConfig: true,
+              description: "Initial Device Type Configuration"
+            };
+            console.log(data);
+            this.fileUploadResource.createBackendJobEntryUsingPOST(payload as any, this.device.deviceTypeId).subscribe(
+              (d => {
+                uploadingPopup.close();
+                const successPopup = this.dialog.open(PopupComponent, {
+                  data: {
+                    title: this.file.name,
+                    description: 'The file is Uploaded Successfully…',
+                    progressTitle: '',
+                    showLoading: false,
+                    showCompleted: true
+                  }
+                });
+                successPopup.afterClosed().subscribe(() => {
+                  this.router.navigate(['/screens/device-mgmt/device-type']);
+                });
+              }),
+              (error => {
+                uploadingPopup.close();
+                this.intercom.showToaster('Failed to create backend job', 'There was an error creating a backend job entry.', TOASTER_TYPES.ERROR);
+                console.log('Error: ', error);
+              })
+            );
+          },
+          (error => {
+            uploadingPopup.close();
+            this.intercom.showToaster('Failed to upload file', 'It was not possible to upload this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+            console.log('Error: ', error);
+          })
+        );
+      },
+      (error => {
+        this.intercom.showToaster('Failed to create file upload request', 'There was an error creating a file upload request.', TOASTER_TYPES.ERROR);
+        console.log('Error: ', error);
+      })
+    );
+  }
+
+
+  public onFileDropped(event: any) {
+    const fileList = event;
+    if (!fileList) {
+      this.intercom.showToaster('Invalid File', 'Please select a valid software bundle ZIP file that contains valid software manifest details.', TOASTER_TYPES.ERROR);
+      return;
+    }
+
+    this.file = fileList[0];
+
+    if (this.file) {
+      const dialogRef = this.dialog.open(PopupComponent, {
+        data: {
+          title: 'Processing…',
+          description: `The file is extracting, please wait. Do not cancel the action.`,
+          progressTitle: this.file.name,
+          showLoading: true,
+        },
+      });
+
+      dialogRef.disableClose = true;
+      this.loading = true;
+
+      this.processFileData(fileList, dialogRef);
+    }
+  }
+
+
+  public processFileData(fileList: any[], dialogRef: any): void {
+    console.log("check3");
+    console.log("File List*:", fileList);
+    this.fileParser.parseFileData(fileList, true).subscribe(
+      (arg: any) => {
+        console.log('Arg:', arg);
+        this.fileData = arg;
+
+        // if (!arg) {
+        //   this.intercom.showToaster('Invalid File', 'Please select a valid software bundle ZIP file that contains valid software manifest details.', TOASTER_TYPES.ERROR);
+        //   dialogRef.close();
+        //   return;
+        // }
+
+        if (Array.isArray(arg) && arg.length > 0) {
+          // Handle parsed array data (e.g., ZIP with multiple XML files or CSV)
+          this.dataSource.data = arg.map(x => {
+            this.swVersion = x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['version-num'];
+            let submanifest;
+
+            if (Array.isArray(x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.submanifest?.OpSoftwareSubmanifest)) {
+              submanifest = x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.submanifest?.OpSoftwareSubmanifest;
+            } else if (typeof x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.submanifest?.OpSoftwareSubmanifest === 'object') {
+              submanifest = [x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.submanifest?.OpSoftwareSubmanifest];
+            }
+
+            return {
+              'DDVERSION': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['DDVersion'],
+              'DEVICE TYPE': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['device-type'],
+              'VERSION NUMBER': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['UpdateVersion'],
+              'FILE NAME': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['File-name'],
+              children: submanifest?.map((y: any) => {
+                return {
+                  'COMPONENT FILE NAME': y['File-name'],
+                  'VERSION NUMBER': y['UpdateVersion']
+                };
+              })
+            };
+
+          });
+
+
+        }
+
+        console.log('DataSource1:', this.dataSource.data);
+        this.isUploading = false;
+        setTimeout(() => {
+          this.loading = false;
+          // dialogRef.close();
+        }, 0);
+      },
+      (error) => {
+        // this.loading = false;
+        this.intercom.showToaster('Error', 'An error occurred while processing the file data.', TOASTER_TYPES.ERROR);
+        console.log('Error: ', error);
+        this.isUploading = false;
+        this.loading = false;
+        //dialogRef.close();
+      }
+    );
+    this.loading = true;
+  }
+
+
+  checkDeviceType(data) {
+
+    let arr = data.filter(x => {
+
+      return x.OpSoftwareManifestCollection?.OpSoftwareManifest['device-type'] === this.selectedDevice.deviceType
+
+    })
+
+    if (arr.length) {
+
+      return true;
+
+    } else {
+
+      return false;
+
+    }
+
+  }
+
+  checkProps(obj) {
+
+    return obj.VehicleDownloadDescriptor.ModuleDownloadDescriptor &&
+      obj.VehicleDownloadDescriptor.ModuleDownloadDescriptor['device-type'] &&
+      obj.VehicleDownloadDescriptor.ModuleDownloadDescriptor['version-num'];
+
+  }
+
+
+
+  public onUploadClicked() {
+    if (this.isUploading) {
+      this.intercom.showToaster('Please wait...', 'Please wait while the file is uploading', TOASTER_TYPES.WARNING);
+      return;
+    }
+
+    const inp = document.getElementById('file_input') as any;
+    inp.value = '';
+    inp.click();
+
+    console.log('on file upload click', inp);
+    inp.onchange = (event) => {
+      if (inp.files && event.target.value !== '') {
+        this.file = null;
+        const fileList = inp.files;
+        this.file = fileList[0];
+        console.log('File: ', this.file);
+        if (this.file) {
+          this.validateFile(fileList);
+          console.log('DataSource:', this.dataSource.data);
+        }
+      }
+    };
+  }
+
+  validateFile(fileList: any[]) {
+
+    this.fileParser.parseFileData(fileList, true).subscribe(
+      (arg: any) => {
+        console.log('Arg:', arg);
+        this.fileData = arg;
+
+        if (Array.isArray(arg) && arg.length > 0) {
+          this.dataSource.data = arg.map(x => {
+            this.swVersion = x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['version-num'];
+            let submanifest;
+
+            if (Array.isArray(x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.submanifest?.OpSoftwareSubmanifest)) {
+              submanifest = x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.submanifest?.OpSoftwareSubmanifest;
+            } else if (typeof x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.submanifest?.OpSoftwareSubmanifest === 'object') {
+              submanifest = [x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.submanifest?.OpSoftwareSubmanifest];
+            }
+
+            return {
+              'DDVERSION': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['DDVersion'],
+              'DEVICE TYPE': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['device-type'],
+              'VERSION NUMBER': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['UpdateVersion'],
+              'FILE NAME': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['File-name'],
+              children: submanifest?.map((y: any) => {
+                return {
+                  'COMPONENT FILE NAME': y['File-name'],
+                  'VERSION NUMBER': y['UpdateVersion']
+                };
+              })
+            };
+
+          });
+
+          console.log('args', arg, this.dataSource.data);
+
+          this.isUploading = false;
+          setTimeout(() => {
+            this.loading = false;
+          }, 0);
+
+        }
+        //  else {
+        //     this.intercom.showToaster('Invalid File', 'Please select a valid software bundle ZIP file that contains valid software manifest details.', TOASTER_TYPES.ERROR);
+        //     this.isFileValid = false;
+        //     console.log('Invalid file.');
+        //   } 
+
+        this.isUploading = false;
+        setTimeout(() => {
+          this.loading = false;
+        }, 0);
+        this.loading = true;
+      },
+      (error) => {
+        this.intercom.showToaster('Error', 'An error occurred while processing the file data.', TOASTER_TYPES.ERROR);
+        console.log('Error: ', error);
+        this.isFileValid = false;
+        this.isUploading = false;
+        this.loading = false;
+        this.file = null;
+      }
+    );
+  }
+
+
+}

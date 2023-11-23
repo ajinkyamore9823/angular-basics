@@ -1,0 +1,198 @@
+@import "../../../../role-management/src/lib/components/roles-selection-popup/roles-selection.scss" ;
+
+.popup-title{
+  color: var(--yellow);
+  margin-bottom: 10px;
+  font-size: 20px;
+  font-family: "Helvetica Neue Medium";
+}
+
+.popup-description{
+  font-size: 14px;
+  color: #FFFFFF;
+  font-family: "Helvetica Neue";
+}
+
+// .x-icon-wrapper {
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   height: 35px;
+//   width: 35px;
+//   border-radius: 1000px;
+//   background-color: #3F6179;
+//   text-align: center;
+
+//   mat-icon {
+//     font-size: 20px;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//   }
+// }
+
+// .y-icon-wrapper {
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   height: 35px;
+//   width: 35px;
+//   border-radius: 1000px;
+//   background-color: var(--yellow);
+//   // display: inline-block;
+//   text-align: center;
+
+//   mat-icon {
+//     font-size: 20px;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//   }
+// }
+
+.roles-select-wrapper {
+  display: block;
+  // border: 1px solid var(--yellow);
+  box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);
+  border-radius: 20px;
+  max-width: 550px;
+  position: absolute;
+  top: 30%;
+  left: 0;
+  background-color: #202e38;
+  z-index: 1000;
+  right: 0;
+  margin: 0 auto;
+  max-height: 300px;
+
+  .roles-select-header {
+    display: flex;
+    align-items: center;
+    padding: 0.8em;
+    justify-content: right;
+  }
+
+  .roles-select-body {
+    padding: 0 3em 2em !important;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+    padding-top: 0;
+    
+
+    &::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background-color: #293645;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: #3F6179;
+      border: 0.2px solid #293645;
+      border-radius: 4px;
+    }
+
+    mat-radio-button {
+      display: block;
+      width: 100%;
+      padding: 0.5em;
+    }
+  }
+}
+
+
+::ng-deep .mat-radio-outer-circle{
+    border: 1px solid var(--border) !important;
+}
+
+::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle{
+    border: 1px solid var(--yellow) !important;
+}
+
+::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle, .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple), .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple, .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple{
+    background-color: var(--yellow) !important;
+}
+
+::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle, .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple), .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple, .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple{
+    background-color: var(--yellow) !important;
+}
+
+::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle, .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple), .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple, .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple{
+    background-color: var(--yellow) !important;
+}
+
+progress {
+  border: 1px solid #979797;
+  width: 100%;
+  border-radius: 8px;
+  padding: 2px;
+}
+progress {
+  color: #2695DF;
+}
+
+progress::-webkit-progress-value {
+  background: #2695DF;
+  border-radius: 8px;
+}
+
+progress::-webkit-progress-bar {
+  background: transparent;
+  border-radius: 8px;
+}
+
+progress::-moz-progress-bar {
+  background: #2695DF;
+}
+// #progressBar {
+//   height: 3px; 
+//   opacity: 0.5;
+//   z-index:2;
+ 
+//   overflow: hidden;
+//   animation: progressBar 1.5s ease-in-out;
+//   animation-iteration-count: infinite;
+//   animation-fill-mode:both;
+//   bottom:0;
+//   content:"";
+//   display:block;
+//   left:0;
+// }
+
+// @keyframes progressBar {
+//     0% { left:0;width: 0; }
+//     50% { left:0;width: 100%; }
+//     100% {left:100%;width: 0}
+// }
+
+.extra-height{
+max-height: 500px !important;
+}
+
+select>option{
+  background-color: transparent;
+  color: white;
+  border: solid 1px grey;
+}
+
+
+.error-title{
+  font-family: 'Helvetica Neue Bold';
+    font-size: 16px;
+    color: #DF1E16;
+}
+
+.success-title{
+  font-family: 'Helvetica Neue Bold';
+    font-size: 16px;
+    color: #F7A700;
+}
+
+.regular-title{
+    font-family: 'Helvetica Neue Bold';
+    font-size: 16px;
+    color: white
+}
+

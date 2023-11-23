@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="80px" height="192px" viewBox="0 0 80 192" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>EF30D482-D2FD-4EAB-8368-99328DAF11FE</title>
+    <defs>
+        <linearGradient x1="44.6544163%" y1="48.5196679%" x2="56.1032254%" y2="51.6900109%" id="linearGradient-1">
+            <stop stop-color="#FFFFFF" offset="34%"></stop>
+            <stop stop-color="#CCCCCC" offset="43%"></stop>
+            <stop stop-color="#858585" offset="56%"></stop>
+            <stop stop-color="#4C4C4C" offset="69%"></stop>
+            <stop stop-color="#222222" offset="79%"></stop>
+            <stop stop-color="#090909" offset="88%"></stop>
+            <stop stop-color="#000000" offset="93%"></stop>
+        </linearGradient>
+        <linearGradient x1="49.9403582%" y1="48.5196679%" x2="50.068095%" y2="51.6900109%" id="linearGradient-2">
+            <stop stop-color="#FFFFFF" offset="34%"></stop>
+            <stop stop-color="#CCCCCC" offset="43%"></stop>
+            <stop stop-color="#858585" offset="56%"></stop>
+            <stop stop-color="#4C4C4C" offset="69%"></stop>
+            <stop stop-color="#222222" offset="79%"></stop>
+            <stop stop-color="#090909" offset="88%"></stop>
+            <stop stop-color="#000000" offset="93%"></stop>
+        </linearGradient>
+        <linearGradient x1="37.8552348%" y1="29.1993247%" x2="61.9659853%" y2="70.493187%" id="linearGradient-3">
+            <stop stop-color="#FFFFFF" offset="45%"></stop>
+            <stop stop-color="#CCCCCC" offset="54%"></stop>
+            <stop stop-color="#858585" offset="66%"></stop>
+            <stop stop-color="#4C4C4C" offset="78%"></stop>
+            <stop stop-color="#222222" offset="88%"></stop>
+            <stop stop-color="#090909" offset="95%"></stop>
+            <stop stop-color="#000000" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="46.214105%" y1="20.4068818%" x2="55.8604606%" y2="95.813973%" id="linearGradient-4">
+            <stop stop-color="#FFFFFF" offset="45%"></stop>
+            <stop stop-color="#CCCCCC" offset="54%"></stop>
+            <stop stop-color="#858585" offset="66%"></stop>
+            <stop stop-color="#4C4C4C" offset="78%"></stop>
+            <stop stop-color="#222222" offset="88%"></stop>
+            <stop stop-color="#090909" offset="95%"></stop>
+            <stop stop-color="#000000" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="CONFG-CAMPAIGN" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="2.15-|-Configuration-Tables-Campaign-Management-&gt;-New-Campaign" transform="translate(-914.000000, -626.000000)">
+            <g id="Bus-Validator" transform="translate(914.000000, 626.000000)">
+                <rect id="Rectangle" fill="#034768" fill-rule="nonzero" x="61" y="28" width="19" height="74" rx="4.45"></rect>
+                <rect id="Rectangle" fill="#67C8F9" fill-rule="nonzero" x="74" y="28" width="3" height="74"></rect>
+                <rect id="Rectangle" fill="#034768" fill-rule="nonzero" x="0" y="28" width="19" height="74" rx="4.45"></rect>
+                <rect id="Rectangle" fill="#67C8F9" fill-rule="nonzero" x="3" y="28" width="3" height="74"></rect>
+                <rect id="Rectangle-2" fill="#034768" fill-rule="nonzero" x="13" y="115" width="55" height="14" rx="4.45"></rect>
+                <rect id="Rectangle" fill="#67C8F9" fill-rule="nonzero" x="16" y="113" width="48" height="14"></rect>
+                <path d="M15.2952235,4 L64.6996897,4 C67.7006469,3.99864816 70.5787856,5.18863485 72.6988773,7.30732159 C74.818969,9.42600834 76.0067155,12.2992123 76,15.2927942 L76,113.732527 C76,119.955381 70.9429358,125 64.7047662,125 L15.2952235,125 C9.0582146,124.997206 4.00281953,119.954223 4,113.732527 L4,15.2927942 C3.99462774,12.3005007 5.18211266,9.42884848 7.30081293,7.31060067 C9.41951321,5.19235285 12.2955606,4.00134057 15.2952235,4 Z" id="Path" fill="#00578E" fill-rule="nonzero"></path>
+                <path d="M60,1.506 C59.9917352,2.33401663 59.4266079,3.00005868 58.732362,3 L22.2626177,3 C21.92688,3 21.6049661,2.84051241 21.3680361,2.55678361 C21.1311061,2.27305481 20.9986724,1.8884546 21,1.488 L21,1.488 C21.0082746,0.663297107 21.5711499,-5.89127014e-05 22.2626177,0 L58.732362,0 C59.4304994,0 59.9972296,0.67328956 60,1.506 Z" id="Path" fill="#67C8F9" fill-rule="nonzero"></path>
+                <rect id="Rectangle" fill="#7C7874" fill-rule="nonzero" x="34" y="129" width="15" height="61"></rect>
+                <rect id="Rectangle" fill="url(#linearGradient-1)" fill-rule="nonzero" opacity="0.36" style="mix-blend-mode: screen;" x="34" y="129" width="15" height="61"></rect>
+                <rect id="Rectangle" fill="url(#linearGradient-2)" fill-rule="nonzero" opacity="0.36" style="mix-blend-mode: screen;" transform="translate(41.500000, 191.000000) rotate(-90.000000) translate(-41.500000, -191.000000) " x="40.5" y="152.5" width="2" height="77"></rect>
+                <g id="Group-5" transform="translate(16.000000, 15.000000)" fill-rule="nonzero">
+                    <path d="M49,80.8751959 C49,82.6021946 47.9904193,84 46.748635,84 L2.24631709,84 C1.00453281,84 0,82.6021946 0,80.8751959 L0,3.11973954 C0,1.39780538 1.00958071,0 2.24631709,0 L46.748635,0 C47.9904193,0 49,1.39780538 49,3.11973954 L49,80.8751959 Z" id="Path" fill="#81A6BD"></path>
+                    <rect id="Rectangle" fill="url(#linearGradient-3)" opacity="0.283038301" style="mix-blend-mode: screen;" x="0" y="0" width="49" height="84" rx="3"></rect>
+                </g>
+                <rect id="Rectangle" fill="url(#linearGradient-4)" fill-rule="nonzero" opacity="0.36" style="mix-blend-mode: screen;" x="4" y="4" width="72" height="121" rx="12"></rect>
+                <path d="M43,108 C43,108 47.5,112.83611 43,117" id="Path" stroke="#FFFFFF" stroke-linecap="round"></path>
+                <path d="M40,109 C40,109 44.5,112.750373 40,116" id="Path" stroke="#FFFFFF" stroke-linecap="round"></path>
+                <path d="M38,111 C38,111 40.25,113.144231 38,115" id="Path" stroke="#FFFFFF" stroke-linecap="round"></path>
+            </g>
+        </g>
+    </g>
+</svg>

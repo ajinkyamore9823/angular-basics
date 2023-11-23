@@ -1,0 +1,152 @@
+@import "../../device-group.scss" ;
+
+@import "../../../../../../role-management/src/lib/screens/edit-role2.scss" ;
+
+@import "../../../../../../campaign-management-lib/src/lib/components/screens/common2.scss" ;
+
+@import "../../../../../../user-management-lib/src/lib/screens/new-screen.scss" ;
+
+@import "../../../../../../user-management-lib/src/lib/screens/new-screen2.scss" ;
+
+@import "../../../../../../common-lib/src/lib/listing.scss" ;
+
+@import "../../../components/device-monitor.scss";
+
+@import "../../../components/device-monitor2.scss";
+
+.textarea-wrapper {
+  position: relative;
+}
+
+.remaning {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  height: 9px;
+  width: 26px;
+  color: #4C555C;
+  font-family: 'Helvetica Neue ';
+  font-size: 8px;
+  letter-spacing: 0;
+  line-height: 9px;
+}
+
+::ng-deep .form-control,
+input:disabled,
+.ng-touched .ng-dirty .ng-valid {
+  background-color: transparent;
+  color: #FFF;
+  border: 1px solid #7B7B7B;
+  font-size: 16px;
+  font-family: 'Helvetica Neue';
+
+  &:focus {
+    background-color: transparent;
+    color: #FFF;
+    border: 1px solid #7B7B7B;
+  }
+}
+
+::ng-deep .blue-btn {
+  background: #2695DF;
+  border-radius: 8px;
+  font-size: 16px;
+  min-width: auto;
+  width: auto;
+  height: 45px;
+  margin-top: 1em;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1em 1.5em;
+  text-transform: uppercase;
+}
+
+table {
+  width: 100%;
+}
+
+.map-container-ota-group {
+  padding: 0px 24px;
+  width: 100%;
+  height: calc(100vh - 40px);
+  padding-top: 20px;
+
+}
+
+:host::ng-deep .mapboxgl-canvas {
+  outline: none;
+}
+
+#geoFenceMap {
+  height: 100% !important;
+  width: 100% !important;
+}
+
+// @media screen and (max-width: 2560px) 
+//               and (max-height: 1600px) {
+// .map-container-ota-group {
+//     height: calc(100vh - 40em) !important;
+// }
+// }
+@media screen and (min-width: 2880px) and (min-height: 1800px) {
+  .map-container-ota-group {
+    height: calc(100vh - 70em) !important;
+  }
+}
+
+::ng-deep {
+  canvas {
+    height: 100%;
+    width: 100%;
+  }
+}
+
+.connected-card {
+  background-color: #13496D;
+  color: #FFFFFF !important;
+}
+
+.offline-card {
+  background-color: rgba(88, 85, 88, 0.6);
+  color: #a9a9a9 !important;
+}
+
+
+::ng-deep mat-checkbox>label {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block !important;
+}
+
+::ng-deep .mat-checkbox-inner-container {
+  margin: 0 auto;
+}
+
+.example-radio-group {
+  display: flex;
+  flex-direction: column;
+  margin: 15px 0;
+  align-items: flex-start;
+}
+
+.example-radio-button {
+  margin: 5px;
+  font-size: 16px;
+}
+
+::ng-deep #viewSelectDropdwn .menu-container{
+  height: 32px !important;
+}
+
+.forSearchBar{
+height: 39px;
+width: 394px;
+left: 30px;
+top: 0px;
+border-radius: 4px;
+padding: 15px 16px 16px 16px;
+justify-content: space-between;
+}

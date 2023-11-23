@@ -1,0 +1,76 @@
+@import "../device-monitor.scss" ;
+
+@import "../device-monitor2.scss" ;
+
+@import "../../../../../campaign-management-lib/src/lib/components/screens/common3.scss" ;
+
+@import "../../../../../common-lib/src/lib/select-common.scss" ;
+
+.devices-count {
+  display: flex;
+  border: 0px;
+  border-radius: 0px;
+  padding: 10px 12px;
+  align-items: center;
+  width: 100%;
+  height: 48px;
+}
+
+::ng-deep .filterSelect .menu-option-wrapper,
+::ng-deep .filterSelect2 .menu-option-wrapper {
+  width: auto !important;
+  position: absolute !important;
+  top: 3em !important;
+}
+
+::ng-deep .filterSelect2 .menu-option-wrapper, ::ng-deep .filterSelect .menu-option-wrapper {
+  right: 1px;
+}
+
+::ng-deep .filterSelect2 .mat-checkbox-layout, ::ng-deep .multiSelect .mat-checkbox-layout {
+  display: inline-flex !important;
+}
+
+.mat-drawer-content {
+  overflow-x: hidden;
+}
+
+#test1 {
+  height: auto;
+}
+
+#test2 {
+  height: auto;
+}
+
+#test3 {
+  height: 12vh;
+}
+
+@media (min-width: 768px) {
+  #test1 {
+    height: auto;
+  }
+
+  #test2 {
+    height: auto;
+  }
+
+  #test3 {
+    height: auto;
+  }
+}
+
+::ng-deep #test1 .menu-container {
+  min-width: auto;
+}
+
+::ng-deep #test1 .menu-option-wrapper {
+  width: auto !important;
+  position: absolute !important;
+  right: 1px;
+}
+
+::ng-deep mat-sidenav{
+  box-shadow: 0 0 5px 4px #13496d;
+}

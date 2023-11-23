@@ -1,0 +1,148 @@
+import { NgModule } from '@angular/core';
+import { Routes, RouterModule } from '@angular/router';
+import { LayoutComponent } from '../layout/layout/layout.component';
+import { AuthenticationGuard } from 'authentication-lib';
+import { NgxPermissionsGuard } from 'ngx-permissions';
+import { AccessControlService } from 'access-control-lib';
+
+const routes: Routes = [
+  {
+    path: 'screens',
+    component: LayoutComponent,
+    canActivate: [AuthenticationGuard],
+    data: {
+      breadcrumb: ''
+    },
+    children: [
+      {
+        path: 'dashboard',
+        loadChildren: () => import('./dashboard/dashboard.module').then(m => m.DashboardModule),
+        data: {
+          breadcrumb: 'Dashboard',
+          subTitle: 'Dashboard'
+        },
+      },
+      {
+        path: 'user-mgmt',
+        loadChildren: () => import('../user-management/user-management.module').then(m => m.UserManagementModule),
+        data: {
+          breadcrumb: 'Dashboard',
+          subTitle: 'Dashboard'
+        },
+      },
+
+      {
+        path: 'software-management',
+        loadChildren: () => import('../software-management/software-management.module').then(m => m.SoftwareManagementModule),
+        data: {
+          breadcrumb: 'Software Management',
+          subTitle: 'Software Management'
+        },
+      },
+            {
+        path: 'campaign-management',
+        loadChildren: () => import('../campaign-management/campaign-management.module').then(m => m.CampaignManagementModule),
+        data: {
+          breadcrumb: 'Campaign Management',
+          subTitle: 'Campaign Management'
+        },
+      },
+      {
+        path: 'software-packagenew',
+        loadChildren: () => import('../software-packagenew/software-packagenew.module').then(m => m.SoftwarePackagenewModule),
+        data: {
+          breadcrumb: 'Software Management',
+          subTitle: 'Software Management'
+        },
+      },
+      {
+        path: 'my-package',
+        loadChildren: () => import('../my-package/my-package.module').then(m => m.MyPackageModule),
+        data: {
+          breadcrumb: 'Software Management',
+          subTitle: 'Software Management'
+        },
+      },
+      {
+        path: 'software-version',
+        loadChildren: () => import('../software-version/software-version.module').then(m => m.SoftwareVersionModule),
+        data: {
+          breadcrumb: 'Software Management',
+          subTitle: 'Software Management'
+        },
+      },
+      {
+        path: 'binary-upload',
+        loadChildren: () => import('../binary-upload/binary-upload.module').then(m => m.BinaryUploadModule),
+        data: {
+          breadcrumb: 'Software Management',
+          subTitle: 'Software Management'
+        },
+      },
+      {
+        path: 'package-management',
+        loadChildren: () => import('../package-management/package-management.module').then(m => m.PackageManagementModule),
+        data: {
+          breadcrumb: 'Software Management',
+          subTitle: 'Software Management'
+        },
+      },
+      {
+        path: 'device-mgmt',
+        loadChildren: () => import('../device-management/device-management.module').then(m => m.DeviceManagementModule),
+        data: {
+          breadcrumb: 'Dashboard',
+          subTitle: 'Dashboard'
+        },
+      },
+      {
+        path: 'role-mgmt',
+        loadChildren: () => import('../role-management/role-management.module').then(m => m.RoleManagementModule),
+        data: {
+          breadcrumb: 'Dashboard',
+          subTitle: 'Dashboard'
+        },
+      },
+      {
+        path: 'fleet-mgmt',
+        loadChildren: () => import('../fleet-management/fleet-management.module').then(m => m.FleetManagementModule),
+        data: {
+          breadcrumb: 'Fleet Management',
+          subTitle: 'Fleet Management'
+        },
+      },
+      {
+        path: 'driver-mgmt',
+        loadChildren: () => import('../driver-management/driver-management.module').then(m => m.DriverManagementModule),
+      data: {
+          breadcrumb: 'Driver Management',
+          subTitle: 'Driver Management'
+        },
+      },
+      {
+        path: 'trip-mgmt',
+        loadChildren: () => import('../trip-management/trip-management.module').then(m => m.TripManagementModule),
+        data: {
+          breadcrumb: 'Trip Management',
+          subTitle: 'Trip Management'
+        },
+      },
+      {
+        path: '',
+        redirectTo: 'dashboard',
+        pathMatch: 'full'
+      },
+    ]
+  },
+  {
+    path: '',
+    redirectTo: 'screens',
+    pathMatch: 'full'
+  }
+];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule]
+})
+export class ScreensRoutingModule { }

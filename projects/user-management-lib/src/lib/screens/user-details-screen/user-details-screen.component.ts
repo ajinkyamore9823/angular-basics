@@ -1,0 +1,150 @@
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { COMPONENT_STATE, IntercomService } from 'common-lib';
+import { Utility } from '../../utility';
+import { UserResourceService } from 'api-lib';
+
+
+@Component({
+  selector: 'lib-user-details-screen',
+  templateUrl: './user-details-screen.component.html',
+  styleUrls: ['./user-details-screen.component.scss']
+})
+export class UserDetailsScreenComponent implements OnInit {
+  searchModel = '';
+  selectedUser: any;
+  activeSlide;
+
+  constructor(
+    private intercom: IntercomService,
+    private activatedRoute: ActivatedRoute,
+    private userService: UserResourceService,
+    private router: Router
+  ) { }
+
+  selectedCustomer;
+  // @ViewChild('userSet') userSet : any;
+  listOptions = {
+    sortKeys: ['firstName', 'userRoles'],
+    sortLabels: ['Name', 'Role'],
+    list: [{}],
+    onSelectItem: this.onSelectedItem.bind(this),
+    paginationEnabled: true
+  };
+
+  mainContentOptions = {
+    createBtn: 'New User',
+    cancleBtn: 'Edit User',
+    tabs: ['User Details', 'Customer Account'],
+    onCreateClicked: this.onNewUserClicked.bind(this),
+    onEditClicked: this.onEditClicked.bind(this),
+    afterTabSelected: this.afterTabSelected.bind(this),
+  };
+
+  onNewUserClicked() {
+    this.router.navigateByUrl('/screens/user-mgmt/new-user');
+  }
+
+  onEditClicked() {
+    if (this.selectedUser) {
+      this.router.navigateByUrl(`/screens/user-mgmt/edit-user`);
+    }
+  }
+
+  afterTabSelected(label) {
+    this.activeSlide = label;
+  }
+
+  onSelectedItem(customer) {
+    this.selectSidebarItem(customer);
+  }
+  // setcheck(){
+  //   console.log('called',);
+  //   this.userSet.onSelectItem(this.selectedUser);
+  // }
+
+  updateList(customer: any) {
+    if (!customer || !customer.customerId) {
+      return;
+    }
+    this.userService.usersWithCustomerIdUsingGET(customer.customerId, 0, 1000).subscribe((c: any) => {
+      if (c.size > 0) {
+        //Remove duplicate user Id objects
+        const filteredUsers = c.content.filter((obj, pos, arr) => arr.map(mapObj => mapObj['userId']).indexOf(obj['userId']) === pos);
+        const usersList = [];
+        filteredUsers.forEach((z: any) => {
+          //Create list If multiple roles is assigned to user
+          let duplicateUsersObj = c.content.filter(user => user.userId == z.userId);
+          let userRolesList;
+          if(duplicateUsersObj.length > 1) {
+            userRolesList = duplicateUsersObj.map(user => user.roleName).join(', ');
+          }
+          usersList.push({
+            ...z,
+            displayText: `${z.firstName} ${z.lastName}`,
+            userRoles: userRolesList || z.roleName,
+            imageUrl: !z.imageUrl ? Utility.getProfileLetters(z.firstName, z.lastName) : z.imageUrl,
+            userId: z.userId,
+          });
+        });
+        this.listOptions = { ...this.listOptions, list: usersList };
+        if (!this.selectedUser) {
+          this.selectedUser = usersList[0];
+          this.intercom.setPersist('selectedUser', usersList[0]);
+        }
+        this.selectSidebarItem(this.selectedUser);
+      } else {
+        this.selectSidebarItem({});
+      }
+    });
+  }
+
+  getCustomerProfileLetters(name = ' ') {
+    const result = name.split(' ');
+    if (result.length === 1) {
+      return this.getProfileLetters(name, name);
+    }
+    return this.getProfileLetters(result[0], result[result.length - 1]);
+  }
+
+  getProfileLetters(firstName = ' ', lastName = ' ') {
+    return (firstName[0] + lastName[0]).trim().toUpperCase();
+  }
+  selectSidebarItem(user) {
+    if (user.userId) {
+      this.userService.getUserDetailsByIdUsingGET(user.userId).subscribe((userDetails: any) => {
+        this.selectedUser = userDetails;
+        this.intercom.setPersist('selectedUser', userDetails);
+        console.log('selectedUser from -->',this.selectedUser);
+        //this.router.navigateByUrl(`/screens/user-mgmt/user-details`);
+      });
+    } else {
+      this.intercom.setPersist('selectedUser', user);
+    }
+  }
+
+  ngOnInit(): void {
+    this.activeSlide = this.mainContentOptions.tabs[0];
+    this.selectedUser = this.intercom.getPersist('selectedUser');
+    this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
+    if (this.selectedCustomer && Object.keys(this.selectedCustomer).length > 0) {
+      this.updateList(this.selectedCustomer);
+    }
+    this.intercom.setSelectedModule('user-mgmt');
+    this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
+    this.intercom.getISub('selectedCustomer').subscribe(customer => {
+      this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
+      if (this.selectedCustomer && Object.keys(this.selectedCustomer).length > 0) {
+        this.updateUserContent(this.selectedCustomer);
+      }
+    });
+  }
+ 
+
+  updateUserContent(customer) {
+    this.userService.getCustomersByIdUsingGET(customer.customerId).subscribe(d => {
+      this.updateList(d);
+    });
+  }
+
+}

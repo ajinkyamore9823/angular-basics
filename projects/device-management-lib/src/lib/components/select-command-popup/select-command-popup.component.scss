@@ -1,0 +1,34 @@
+::ng-deep .cdk-overlay-container {
+  background-color: rgba(3, 38, 62, 0.6);
+}
+::ng-deep .form-control,
+input:disabled,
+.ng-touched .ng-dirty .ng-valid {
+  background-color: transparent;
+  color: #FFF;
+  border: 1px solid #7B7B7B;
+
+  &:focus {
+    background-color: transparent;
+    color: #FFF;
+    border: 1px solid #7B7B7B;
+  }
+}
+
+::ng-deep .mat-menu-panel{
+  width: 21rem !important;
+  max-width: 400px !important;
+}
+
+::ng-deep .mat-dialog-container{
+  overflow: hidden !important;
+  padding: 100px;
+}
+
+::ng-deep .menu-option-wrapper{
+  max-height: 100px !important;
+}
+.form-control{
+  background: #202E38;
+  color: #FFFF;
+}

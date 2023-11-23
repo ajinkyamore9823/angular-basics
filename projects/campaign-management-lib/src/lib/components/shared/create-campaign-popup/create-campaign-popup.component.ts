@@ -1,0 +1,199 @@
+import { Component, Inject, Input, OnInit } from '@angular/core';
+import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { IntercomService } from 'common-lib';
+import { CampaignRequestResourceService } from 'api-lib';
+import { PopupComponent } from 'common-lib';
+import { Router } from '@angular/router';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { ErrorHandlingService } from 'common-lib';
+
+@Component({
+  selector: 'lib-create-campaign-popup',
+  templateUrl: './create-campaign-popup.component.html',
+  styleUrls: ['./create-campaign-popup.component.scss']
+})
+export class CreateCampaignPopupComponent implements OnInit {
+createCampaignPayload ={
+activationTime: "2022-03-28T05:22:56.506Z",
+contentType: "",
+customerId: null,
+filterCriteria: "",
+packageId: [],
+targetType: "",
+targetTypeId: null,
+title: "",
+version: "",
+description:""
+}
+missedFields = [];
+newCampaignForm: FormGroup;
+@Input() activeTab : any;
+selectedCustomer : any;
+  constructor(public errorHandlingService: ErrorHandlingService,private router : Router,private dialog: MatDialog,private campaignResourceService : CampaignRequestResourceService,private intercom : IntercomService,public dialogRef: MatDialogRef<CreateCampaignPopupComponent>,public commonPopup : MatDialogRef<PopupComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any) { }
+
+  ngOnInit(): void {
+            this.newCampaignForm = new FormGroup({
+      campaignName: new FormControl(null, [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
+      campaignDescription: new FormControl(null, [Validators.required,Validators.maxLength(250), Validators.minLength(3)]),
+      
+    });
+            this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
+this.createCampaignPayload.contentType = this.data.contentType;
+          console.log('popup data on init', this.data,this.createCampaignPayload);
+
+  }
+
+ onCancleClicked() {
+    this.dialogRef.close(null);
+  }
+
+  onCreateCampaignClicked() {
+    if (this.validate()){
+      let deviceIds = this.data.devices.map((x:any)=>{
+        return x.deviceId
+      })
+    if(deviceIds.length && this.data.packageData.packageVersionId){
+    if(this.selectedCustomer.customerId){
+    this.createCampaignPayload.customerId = this.selectedCustomer.customerId;
+    }
+    this.createCampaignPayload.description = this.newCampaignForm.get('campaignDescription').value;
+      this.createCampaignPayload.packageId = [this.data.packageData.packageVersionId];
+      this.createCampaignPayload.filterCriteria = `{\"device_id\":{\"$in\":[${deviceIds}]}}`;
+      this.createCampaignPayload.targetType = this.data.targetType;
+      this.createCampaignPayload.targetTypeId = this.data.targetTypeId;
+      this.createCampaignPayload.version = this.data.packageData.version;
+      this.createCampaignPayload.activationTime = this.data.packageData.activationTime;
+      if(this.data.deviceGroupId !== null){
+        delete this.createCampaignPayload['filterCriteria']; 
+        this.createCampaignUsingGroup(this.data.deviceGroupId,this.createCampaignPayload)
+      }else{
+        this.createCampaignUsingDevices(this.createCampaignPayload);
+      }
+      console.log('create campaign clicked', this.createCampaignPayload,this.data);
+      this.dialogRef.close(this.data);
+    }
+    }
+  }
+
+  createCampaignUsingDevices(payload){
+    this.campaignResourceService.createCampaignRequestDevicesUsingPOST(payload).subscribe((x:any)=>{
+    const successDiaglo = this.dialog.open(PopupComponent,{
+              data: {
+                title: 'New Campaign Created',
+                description: `New campaign has been created`,
+                type : "SUCCESS"
+              }
+            }
+        );
+        setTimeout(() => {
+          localStorage.removeItem('selectedPackageVersionId');
+          successDiaglo.close();
+          if(this.createCampaignPayload.contentType === "CONFIG"){
+              this.router.navigateByUrl("screens/campaign-management/list")
+          }else if(this.createCampaignPayload.contentType === "SOFTWARE"){
+                        this.router.navigateByUrl("screens/campaign-management/software-list")
+
+          }
+        }, 600);
+    },(err:any)=>{
+      if(err){
+      let title = "Failed To Create Campaign";
+      let desc = "It was not possible to create campaign at moment please try again later.";
+      if(err.status === 403){
+        title = "Access Denied"
+        desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
+      }
+      const errDialog = this.dialog.open(PopupComponent,{
+                data: {
+                  title: title,
+                  description: desc,
+                  type : "ERROR"
+
+                }
+              }
+            );
+      }
+    })
+  }
+
+  createCampaignUsingGroup(id,payload){
+    this.campaignResourceService.createCampaignRequestGroupUsingPOST(id,payload).subscribe((x:any)=>{
+    const successDiaglo = this.dialog.open(PopupComponent,{
+            data: {
+              title: 'New Campaign Created',
+              description: `New campaign has been created`,
+              type : "SUCCESS"
+            }
+          }
+      );
+      setTimeout(() => {
+        localStorage.removeItem('selectedPackageVersionId');
+        successDiaglo.close();
+    if(this.createCampaignPayload.contentType === "CONFIG"){
+            this.router.navigateByUrl("screens/campaign-management/list")
+        }else if(this.createCampaignPayload.contentType === "SOFTWARE"){
+                      this.router.navigateByUrl("screens/campaign-management/software-list")
+
+        }
+      }, 600);
+
+    },(err:any)=>{
+    if(err){
+    let title = "Failed To Create Campaign";
+    let desc = "It was not possible to create campaign at moment please try again later.";
+    if(err.status === 403){
+      title = "Access Denied"
+      desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
+    }
+    const errDialog = this.dialog.open(PopupComponent,{
+            data: {
+              title:title,
+              description: desc,
+              type : "ERROR"
+            }
+          }
+      );
+    }
+    })
+  }
+
+  validate() {
+    this.missedFields = [];
+    this.newCampaignForm.markAllAsTouched();
+    if (this.newCampaignForm.invalid) {
+      return false;
+    }
+    return true;
+  }
+
+  getVal(key) {
+    const v = this.newCampaignForm.get(key).value || '';
+    console.log(key, v);
+    if (v.length === 0) { this.missedFields.push(key); }
+    return v;
+  }
+
+  confirmCreateCampaign(){
+    if(this.validate()){
+      const successPopup = this.dialog.open(PopupComponent, {
+        data: {
+          title: "Confirm Campaign Creation",
+          description: 'Do you want to proceed with campaign creation ?',
+          progressTitle: '',
+          showLoading: false,
+          showCompleted: false,
+          showConfirm: true
+        },
+        disableClose: true
+      });
+      successPopup.afterClosed().subscribe((d) => {
+        if(d?.data === "success"){
+          this.onCreateCampaignClicked()         
+        }else{
+          console.log("failure");
+        }
+      });
+    }
+  }
+}

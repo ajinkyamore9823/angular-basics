@@ -1,0 +1,1693 @@
+import { ChangeDetectionStrategy, Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { emailValidator, IntercomService, TOASTER_TYPES } from 'common-lib';
+import { timeout } from 'rxjs/operators';
+import * as Atlas from 'azure-maps-control';
+import { MatSidenav } from '@angular/material/sidenav';
+import { MatDialog } from '@angular/material/dialog';
+import { FormBuilder, FormGroup, FormControl, Validators } from '@angular/forms';
+import { ErrorHandlingService, PopupComponent } from 'common-lib';
+import { DeviceControllerService, VehicleResourceService, GeofenceConfigControllerService, TblViolationDetailsResourceService, TblViolationDetailsControllerService, TblScheduleControllerService, TblViolationReportControllerService, GeofenceAssetMappingControllerService, GeofenceAssetMapppingReqDTO, UserResourceService, GeofenceUserMappingControllerService, GeofenceReportGeneratorControllerService } from 'api-lib';
+import * as moment_ from 'moment';
+
+import { param } from 'jquery';
+import { NumberCardComponent } from '@swimlane/ngx-charts';
+import { Utility } from '../../utility';
+import { GeofenceUserMappingReqDTO } from 'api-lib/model/geofenceUserMappingReqDTO';
+import { DeleteAssetMappingsReqDTO } from 'api-lib/model/deleteAssetMappingsReqDTO';
+declare var require: any
+const moment = require('moment-timezone');
+
+export interface PeriodicElement {
+  reportName: string;
+  generatedOn: string;
+  sms: string;
+  email: string;
+  notification: string;
+  download: string
+}
+
+const VIOLATION_DATA: PeriodicElement[] = [
+  { reportName: 'Report Name 1', generatedOn: 'Apr 20, 2022, 12:30:00', sms: '', email: '', notification: '', download: '' },
+  { reportName: 'Report Name 2', generatedOn: 'Apr 20, 2022, 12:30:00', sms: '', email: '', notification: '', download: '' },
+  { reportName: 'Report Name 3', generatedOn: 'Apr 20, 2022, 12:30:00', sms: '', email: '', notification: '', download: '' },
+  { reportName: 'Report Name 4', generatedOn: 'Apr 20, 2022, 12:30:00', sms: '', email: '', notification: '', download: '' },
+  { reportName: 'Report Name 5', generatedOn: 'Apr 20, 2022, 12:30:00', sms: '', email: '', notification: '', download: '' },
+];
+
+export interface ScheduleElement {
+  name: string;
+  frequency: string;
+  sendTo: string;
+  scheduleOn: string;
+}
+
+const SCHEDULE_DATA: ScheduleElement[] = [
+  { name: 'Report Name 1', frequency: 'Daily', sendTo: 'ganesh.borse@kpit.com', scheduleOn: 'Apr 20, 2022, 12:30:00' },
+  { name: 'Report Name 2', frequency: 'Weekly', sendTo: 'ganesh.borse@kpit.com', scheduleOn: 'Apr 20, 2022, 12:30:00' },
+  { name: 'Report Name 3', frequency: 'Monthly', sendTo: 'ganesh.borse@kpit.com', scheduleOn: 'Apr 20, 2022, 12:30:00' },
+  { name: 'Report Name 4', frequency: 'Custom', sendTo: 'ganesh.borse@kpit.com', scheduleOn: 'Apr 20, 2022, 12:30:00' },
+];
+
+declare let FullscreenControl;
+@Component({
+  selector: 'lib-geofence',
+  templateUrl: './geofence.component.html',
+  styleUrls: ['./geofence.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Default
+})
+export class GeofenceComponent implements OnInit {
+  geofence_Name: any;
+  scheduleFormGroup: FormGroup;
+  dataSource = VIOLATION_DATA;
+  // scheduleDataSource = SCHEDULE_DATA;
+
+  displayedColumns: string[] = ['reportName', 'generatedOn', 'sms', 'email', 'notification', 'download'];
+  scheduleDesplayedColumns: string[] = ['name', 'frequency', 'sendTo', 'scheduleOn'];
+  searchCommand: any;
+  showPrevious = false;
+  searchFile: string;
+  searchResult: string;
+  defaultMapZoom = 2;
+  //calendar parameters
+  @Input('show') showCal = false;
+  @ViewChild('toDateTime') toDateTimeEl: any;
+  @ViewChild('fromDateTime') fromDateTimeEl: any;
+  @ViewChild('dgnDays') elDays: any;
+  //Add New Schedule form
+  @ViewChild('dgnFrequency') elFrequency: any;
+  isCompValid: boolean = false;
+  fromDate: any;
+  toDate: any;
+  showCal2 = false;
+  frequencyOptions = [
+    {
+      type: 'Daily'
+    },
+    {
+      type: 'Weekly'
+    },
+    {
+      type: 'Monthly'
+    },
+    {
+      type: 'Custom'
+    }
+  ];
+  selectedFrequencyOption: string;
+  smsAlertSelected: boolean = false;
+  timezoneOptions = [];
+  selectedTimezoneOption: string;
+  listOptions = {
+    sortKeys: ['geofenceName', 'violationCount'],
+    sortLabels: ['Geofence Name', 'Violation Count'],
+    list: [],
+    onSelectItem: this.onSelectItem.bind(this),
+    onDeleteItem: this.onGeofenceDelete.bind(this),
+    showDelete: true,
+    paginationEnabled: true
+  };
+  daysOptions = [
+    {
+      days: 'Last 5 days',
+      count: 5
+    },
+    {
+      days: 'Last 10 days',
+      count: 10
+    },
+    {
+      days: 'Last 15 days',
+      count: 15
+    },
+  ];
+  selectedDaysOption = 'Last 15 days'
+
+  filteredFileData = [
+    { 'vehicleId': '1', 'geofenceName': '1', 'reportedOn': '1', 'alertType': '1' }
+  ]
+
+  ViewPreviousColumns = ['assetId', 'assetType', 'geofenceId', 'geofenceName', 'violatedAt', 'violationType']
+  selectColsForFile = [{
+    name: "Asset Id",
+    value: "assetId",
+    selected: false
+  },
+  {
+    name: "Asset Type",
+    value: "assetType",
+    selected: true
+  },
+  {
+    name: "Geofence Id",
+    value: "geofenceId",
+    selected: true
+  },
+  {
+    name: "Geofence Name",
+    value: "geofenceName",
+    selected: true
+  },
+  {
+    name: "Reported On",
+    value: "violatedAt",
+    selected: true
+  },
+  {
+    name: "Alert Type",
+    value: "violationType",
+    selected: true
+  }
+  ]
+  geoFenceList = [];
+  allgeofenceList = [];
+
+  voilationGraphData = [[
+    {
+      "name": "May 5, 2023",
+      "value": "2"
+    },
+    {
+      "name": "May 6, 2023",
+      "value": "4"
+    },
+    {
+      "name": "May 7, 2023",
+      "value": "5"
+    },
+    {
+      "name": "May 8, 2023",
+      "value": "1"
+    }],
+  [
+    {
+      "name": "Apr 30, 2023",
+      "value": "5"
+    },
+    {
+      "name": "May 1, 2023",
+      "value": "6"
+    },
+    {
+      "name": "May 6, 2023",
+      "value": "8"
+    },
+    {
+      "name": "May 7, 2023",
+      "value": "2"
+    }],
+  [
+    {
+      "name": "May 5, 2023",
+      "value": "2"
+    },
+    {
+      "name": "May 6, 2023",
+      "value": "11"
+    },
+    {
+      "name": "May 7, 2023",
+      "value": "6"
+    },
+    {
+      "name": "May 8, 2023",
+      "value": "8"
+    }]
+  ];
+
+  activeSlide: string = 'Geofence Details';
+  activeScheduleSlide: string = 'Schedule Reports';
+
+  tabs: string[] = ['Geofence Details', 'Violation Report'];
+  scheduleTabs: string[] = ['Schedule Reports', 'Add New Schedule'];
+  selectedGeofence: any = {};
+
+  mainContentOptions = {
+    createBtn: 'New Geofence',
+    tabs: ['Geofence Details', 'Violation Report'],
+  };
+  scheduleContentOptions = {
+    tabs: ['Schedule Reports', 'Add New Schedule'],
+  };
+  geoFenceMap: Atlas.Map;
+  violationMap: Atlas.Map;
+  allgeofenceMap: Atlas.Map;
+  rows: { latitude: number; longitude: number; }[];
+
+  single: any[] = [
+    {
+      "name": "VIN00122341",
+      "series": [
+        {
+          "name": "5",
+          "value": "2"
+        },
+        {
+          "name": "6",
+          "value": "4"
+        },
+        {
+          "name": "7",
+          "value": "5"
+        },
+        {
+          "name": "8",
+          "value": "1"
+        }
+      ],
+    }
+  ];
+  violationGraphData = [];
+  violationBarGraphData = [];
+  showBarChart = true;
+  public view: any[] = [700, 400];
+  public showXAxis = true;
+  public showYAxis = true;
+  public gradient = false;
+  public showLegend = true;
+  public showXAxisLabel = true;
+  public xAxisLabel = "Days";
+  public showYAxisLabel = true;
+  public yAxisLabel = "Voilations";
+  public graphDataChart: any[];
+  public colorScheme = {
+    domain: ['rgb(18,122, 202, 0.4)']
+  };
+  geoFenceDataSource: Atlas.source.DataSource;
+  geoFenceLayer: Atlas.layer.PolygonLayer;
+  geofenceDataSource: Atlas.source.DataSource;
+  geofenceLayer: Atlas.layer.PolygonLayer;
+  map: any;
+  selectedCustomer: any;
+  sortType = [];
+  devices: any[];
+  vehicles: any[];
+  violations = [];
+  isActive: boolean = true;
+  selectedDevicesView: any[];
+  selectedDeviceList: any[];
+  selectedVehicleList: any[];
+  dataCols = ['operationalStatus', 'activeFaults'];
+  sortOptions = [
+    {
+      key: 'Sort by Operational Status',
+      value: 'operationalStatus'
+    },
+    {
+      key: 'Sort by Fault Status',
+      value: 'faultStatus'
+    },
+    {
+      key: 'Sort by Agency Name',
+      value: 'agencyName'
+    },
+    {
+      key: 'Sort by Operator Name',
+      value: 'operatorName'
+    },
+    {
+      key: 'Sort by Facility Name',
+      value: 'facilityName'
+    },
+    {
+      key: 'Sort by Bus ID',
+      value: 'vehicleId'
+    },
+    {
+      key: 'Sort by Device Position',
+      value: 'position'
+    },
+    {
+      key: 'Sort by Ascending',
+      value: 'title'
+    },
+    {
+      key: 'Sort by Descending',
+      value: 'title'
+    }
+  ];
+  searchDevice: any;
+  selectedVehicleView: any[];
+  vehicleCols = ['vin'];
+  searchVehicle: any;
+  vehicleSortOptions = [
+    {
+      key: 'Sort by Ascending',
+      value: 'chassisNo'
+    },
+    {
+      key: 'Sort by Descending',
+      value: 'chassisNo'
+    }
+  ];
+  geofence_Id: any;
+  mapCenterLat: any;
+  mapCenterLng: any;
+  shapeType: string;
+  geofenceUsers = [];
+  noDataFound: boolean = false;
+  scheduleReports = [];
+  filteredScheduleReports: any[];
+  violationReportSummary: any[];
+  violationReports: any[];
+  currentActiveTabIndex: number = 0;
+  activeTab: any;
+  vehicleTabs = ['Mapped Vehicles', 'Map More Vehicles']
+  DeviceTabs = ['Mapped Devices', 'Map More Devices']
+  CURR_PAGE = 1;
+  selectedVehicles: any = [];
+  selectedAssetTypeOption: string;
+  selectedDevices: any = [];
+  selectedFilterTypeOption: string;
+  filteredDevices = [];
+  filteredVehicles = [];
+  filteredUnmappedVehicles = [];
+  assetIds: any;
+  usersList: any[] = [];
+  selectedUser: any;
+  userId: number[];
+  filteredUsers = [];
+  showDropdown = false;
+  searchQuery: string = '';
+  filteredUsersList: any[] = [];
+  displayViolationMap = false;
+  constructor(
+    private router: Router,
+    private intercom: IntercomService,
+    private _formBuilder: FormBuilder,
+    private dialog: MatDialog,
+    private deviceController: DeviceControllerService,
+    public vehicleResourceService: VehicleResourceService,
+    private geofenceConfigControllerService: GeofenceConfigControllerService,
+    private violationTypeDetailsService: TblViolationDetailsResourceService,
+    private violationDetailsControllerService: TblViolationDetailsControllerService,
+    private scheduleControllerService: TblScheduleControllerService,
+    public errorHandlingService: ErrorHandlingService,
+    public violationReportControllerService: TblViolationReportControllerService,
+    private geofenceAssetMappingControllerService: GeofenceAssetMappingControllerService,
+    private userService: UserResourceService,
+    private geofenceUserMappingController: GeofenceUserMappingControllerService,
+    public geofenceReportGeneratorControllerService: GeofenceReportGeneratorControllerService) {
+    this.activeSlide = this.tabs[0];
+    this.activeScheduleSlide = this.scheduleTabs[0];
+  }
+
+  ngOnInit(): void {
+    // this.intercom.getPersist('selectedId');
+    setTimeout(() => {
+      this.loadAllGeofenceMap();
+    }, 500);
+    this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
+    this.intercom.setSelectedModule('geofence');
+    this.intercom.setPersist('selectedGeofence', {});
+
+    // this.selectedGeofence = this.intercom.getPersist('selectedGeofence');
+    this.getVehicleList();
+    this.getAllGeofences();
+    this.getAllTimezones();
+    this.setAllGeofences();
+
+    this.scheduleFormGroup = new FormGroup({
+      scheduleName: new FormControl(null, [Validators.required]),
+      recipient: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(\s?[^\s,]+@[^\s,]+\.[^\s,]+\s?,)*(\s?[^\s,]+@[^\s,]+\.[^\s,]+)$/)), Validators.minLength(3)]),
+      mobile: new FormControl(null, [Validators.pattern(new RegExp(/^[+]?\d+(,[+]?\d+)*$/)), Validators.minLength(10)]),
+      durationHours: new FormControl(null, [Validators.required])
+    });
+    this.vehicleCols = ['vin'];
+    this.getAllUsers();
+    this.getAllGeofenceUsers(this.selectedGeofence.geofenceId)
+  }
+  
+  getAllTimezones() {
+    moment.tz.names().forEach(data => this.timezoneOptions.push({ name: data }));
+  }
+
+  getDeviceList(event) {
+    if (event.assets && event.assets.mappedAssetsCount > 0) {
+      let filter = {
+        "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomer.customerId}},{\"device_type_id\":${parseInt(event.assets.mappedAssets[0].deviceTypeId)}}]}`
+      }
+      this.selectedDevicesView = []
+      this.deviceController.getDeviceDetailsBySearchUsingPOST(filter, 0, 2000, this.sortType).subscribe((resp: any) => {
+        this.devices = resp ? resp.content : [];
+        // this.extractGeoFenceAssets(event);
+      })
+    }
+  }
+
+  getVehicleList() {
+    this.selectedVehicleView = [];
+    this.vehicleResourceService.getVehicleUsingGET().subscribe((resp: any) => {
+      this.vehicles = resp ? resp : [];
+
+    });
+  }
+
+  setDefaultGeofenceDetails() {
+    this.listOptions = {
+      ...this.listOptions,
+      list: []
+    }
+    const emptyRespJSON = {
+      geofenceBaseConfig: {
+        geofenceName: 'NA',
+        geofenceDesc: 'NA',
+        status: 'NA',
+        startDate: 'NA',
+        endDate: 'NA',
+      },
+      assetsCount: 'NA',
+      violationTypeFormattedStr: 'NA',
+      violationCount: 'NA'
+    }
+    this.selectedGeofence = emptyRespJSON;
+  }
+
+  setGeofenceDetails(resp) {
+    const geoFenceList = resp;
+    geoFenceList.forEach(data => {
+      const geoFenceConfig = data.geofenceBaseConfig;
+      let violationTypeFormattedStr = '';
+      data['routerLink'] = '/screens/trip-mgmt/vehicle-monitoring';
+      if (geoFenceConfig.violation.violationTypeName == 'INBOUND') {
+        violationTypeFormattedStr = 'Incoming Vehicle '
+      } else if (geoFenceConfig.violation.violationTypeName == 'OUTBOUND') {
+        violationTypeFormattedStr = 'Outgoing Vehicle '
+      } else if (geoFenceConfig.violation.violationTypeName == 'INBOUND_OUTBOUND') {
+        violationTypeFormattedStr = 'Both'
+      }
+      if (data.assets && data.assets.mappedAssets[0].assetTypeName == 'DEVICE') {
+        data['routerLink'] = '/screens/device-mgmt/view-device-monitoring';
+      }
+      data['assetsCount'] = data.assets ? data.assets.mappedAssetsCount : 0;
+      data['assetType'] = data.assets ? data.assets.mappedAssets[0].assetTypeName : '';
+      data['violationTypeFormattedStr'] = violationTypeFormattedStr;
+      data['geofenceName'] = geoFenceConfig.geofenceName;
+      data['geofenceShapeJson'] = JSON.parse(geoFenceConfig.geofenceShapeJson);
+      data['violationCount'] = data.violations ? `${data.violations.violationsCount}` : '0';
+    })
+    this.geoFenceList = geoFenceList;
+    this.listOptions = {
+      ...this.listOptions,
+      list: geoFenceList
+    }
+    this.selectedGeofence = geoFenceList[0];
+    this.intercom.setPersist('selectedGeofence', geoFenceList[0]);
+    this.selectedGeofence = this.intercom.getPersist('selectedGeofence');
+    console.log("chcc", this.listOptions.list)
+  }
+  // All data of geofence map
+  setAllGeofences() {
+    this.geofenceConfigControllerService.getAllNonDeletedGeofenceConfigurationUsingGET().subscribe((resp: any) => {
+      const allgeofenceList = resp;
+      allgeofenceList.forEach(dataa => {
+        let geoId = dataa.geofenceId;
+        let geocoordinates = JSON.parse(dataa.geofenceShapeJson)
+        let shape = geocoordinates.properties.subType;
+        let mapCenter1 = geocoordinates.geometry.coordinates;
+        if (shape === 'Circle') {
+          mapCenter1 = this.getcircleCenter(mapCenter1)
+        } else if (shape === 'Rectangle') {
+          mapCenter1 = this.getRectangleCenter(mapCenter1);
+        } else if (shape === 'Polygon') {
+          mapCenter1 = this.getpolygoncenter(mapCenter1)
+        } 
+        const markerColor = dataa.status === 'ACTIVE' ? 'Blue' : dataa.status === 'INACTIVE' ? 'Yellow' : 'default_color';
+        console.log(`Marker color is ${markerColor}`)
+        let markerss = new Atlas.HtmlMarker({
+          position:[this.mapCenterLng, this.mapCenterLat],
+          htmlContent: `<div><div class='pin' style="background:${markerColor}"></div><div class='pulse'></div></div>`,
+          pixelOffset: [5, -18],
+          draggable: false,
+          popup: new Atlas.Popup({
+            content: `<div style="padding:10px;background:black;color:white;border-radius:5px">Geofence Name: ${dataa.geofenceName}<br/>Latitude: ${this.mapCenterLat}<br />Longitude: ${this.mapCenterLng}</br/>Status: ${dataa.status}</div>`,
+            pixelOffset: [0, -30]
+          }),
+        });
+        this.allgeofenceMap.events.add('click', markerss, () => {
+          let geofence_Namee = dataa.geofenceId
+          this.onClickMarkerss(geofence_Namee);
+        });
+        this.allgeofenceMap.events.add('mouseover', markerss, () => {
+          markerss.togglePopup();
+        });
+        this.allgeofenceMap.markers.add(markerss);
+      })
+    });
+  }
+
+  onClickMarkerss(geofence_Namee){
+    // this.geofence_Id = geofence_Namee;
+    // console.log("clickedd1", this.listOptions.list)
+    // // let driverId = this.intercom.getPersist('selectedTripDetails')
+    //        let tripsDriver = this.listOptions.list.filter(items => {
+    //         // console.log("cc", items.geofenceId, this.geofence_Id)
+    //         return items.geofenceId === this.geofence_Id;
+    //         // items.driverId === driverId
+    //        })
+    //        this.selectedGeofence = tripsDriver[0];
+    //        console.log("kkk1", this.selectedGeofence)
+    //        this.intercom.setPersist('selectedGeofence', this.selectedGeofence);
+         this.myNav1.close();
+
+  }
+
+  getAllGeofences() {
+    this.geofenceConfigControllerService.viewAllNonDeletedGeofenceConfigurationUsingGET().subscribe((resp: any) => {
+      if (resp && resp.length) {
+        this.setGeofenceDetails(resp);
+      } else {
+        this.setDefaultGeofenceDetails();
+      }
+    }, (err) => {
+      let title = 'GeoFence Fetch Failed';
+      let desc = `GeoFence details fetch failed due to "${err?.error?.detail}"`;
+      if (err.status === 403) {
+        title = "Access Denied"
+        desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+      }
+      this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+    });
+  }
+
+
+
+  extractGeoFenceAssets(value) {
+    // Filter assigned devices or vehicles to geofence
+    if (value.length > 0) {
+      const assetsIds = value.map(data => data.assetId);
+      if (value.assetType == 'DEVICE') {
+        this.selectedDevicesView = this.devices.filter(data => assetsIds.includes(data.deviceId.toString()));
+        this.selectedDeviceList = this.selectedDevicesView;
+      } else {
+        this.selectedVehicleView = this.vehicles.filter(data => assetsIds.includes(data.vin));
+        this.selectedVehicleList = this.selectedVehicleView;
+      }
+      this.filteredUnmappedVehicles = this.vehicles.filter(vehicle => {
+        return !this.selectedVehicleView.some(selectedVehicle => selectedVehicle.vin === vehicle.vin);
+      });
+    }
+  }
+
+  onSelectItem(event) {
+    if (event) {
+      this.selectedGeofence = event;
+      if (event.assetType == "DEVICE") {
+        this.getDeviceList(event);
+      } else {
+        // this.extractGeoFenceAssets(event);
+      }
+      this.intercom.setPersist('selectedGeofence', event);
+      if (this.selectedGeofence && this.selectedGeofence.geofenceShapeJson) {
+        this.shapeType = this.selectedGeofence.geofenceShapeJson.properties.subType;
+      }
+      this.getViolations(event.geofenceId);
+      // Violation graph display
+      this.selectedDaysOption = 'Last 15 days';
+      if (this.elDays) {
+        this.elDays.setValue(this.selectedDaysOption);
+      }
+      this.getAllAssetmappings();
+      this.getViolationsForGraph(event.geofenceId, this.selectedDaysOption);
+      this.showBarChart = true;
+      // Geofence Active/Inactive status set 
+      if (this.selectedGeofence.geofenceBaseConfig) {
+        this.isActive = this.selectedGeofence.geofenceBaseConfig.status === "ACTIVE";
+      }
+      this.isActive = this.selectedGeofence.geofenceBaseConfig.status === "ACTIVE";
+      this.geofenceUsers = this.selectedGeofence.users ? this.selectedGeofence.users.mappedUsers : [];
+      setTimeout(() => {
+        this.loadVehicleLocationMap();
+      }, 500);
+    }
+  }
+
+  getViolations(geofenceId) {
+    if (geofenceId) {
+      this.violations = [];
+      this.violationTypeDetailsService.getViolationDetailsByGeofenceIDUsingGET(geofenceId, 0, 1000).subscribe((resp: any) => {
+        if (resp instanceof Array) {
+          this.violations = resp;
+          if (this.violations.length > 0) {
+            this.violations.forEach(data => {
+              data.violationType = data.violationType === "INBOUND" ? "ENTRY" : "EXIT";
+            });
+          }
+        }
+      });
+    }
+  }
+
+  /**Method to display violation graph */
+  getViolationsForGraph(geofenceId, daysCount) {
+    if (geofenceId) {
+      this.violationGraphData = [];
+      this.violationBarGraphData = [];
+      let selectedDaysOption = this.daysOptions.find(data => data.days === daysCount);
+      this.violationDetailsControllerService.getViolationCountForGeofenceIdUsingGET(geofenceId, selectedDaysOption.count).subscribe((resp: any) => {
+        if (resp instanceof Array) {
+          if (resp.length) {
+            let violationsData = resp.reverse();
+            let series = [];
+            violationsData.forEach((data) => {
+              series.push({
+                name: data.dayNo.toString(),
+                value: data.count,
+                extra: {
+                  date: data.date,
+                  mostViolatedAsset: data?.assetDetails[0]?.assetId,
+                  count: data?.assetDetails[0]?.violated_count,
+                  asset: data?.assetDetails[0]?.assetType,
+                },
+              });
+            });
+            this.violationBarGraphData = series;
+            this.violationGraphData = [
+              {
+                name: 'Violations',
+                series
+              }
+            ];
+          }
+        }
+      });
+    }
+  }
+  toggleChart() {
+    this.showBarChart = !this.showBarChart;
+  }
+  openConfirmPopup() {
+
+  }
+
+  redirectToCreateGeofence() {
+    this.router.navigate(['screens/trip-mgmt/geofence-create']);
+  }
+
+  redirectToEditGeofence() {
+    this.router.navigate(['screens/trip-mgmt/geofence-edit']);
+  }
+
+  afterTabSelected(tab: string) {
+    this.activeSlide = tab;
+    if (tab === 'Geofence Details') {
+      setTimeout(() => {
+        this.loadVehicleLocationMap();
+      }, 500);
+    }
+    else {
+      this.getAllViolationReportsSummary();
+    }
+  }
+
+  afterScheduleTabSelected(tab: string) {
+    this.activeScheduleSlide = tab;
+    if (tab !== 'Add New Schedule') {
+      this.hideCalender();
+    }
+  }
+
+  getRectangleCenter(coordinates) {
+    //Calculate rectangle center point co-ordinates
+    const x1 = coordinates[0][0][0];
+    const y1 = coordinates[0][0][1];
+    const x2 = coordinates[0][2][0];
+    const y2 = coordinates[0][2][1];
+    const x3 = (x1 + x2) / 2;
+    const y3 = (y1 + y2) / 2;
+    this.mapCenterLat = Number(y3);
+    this.mapCenterLng = Number(x3);
+    return ([this.mapCenterLng, this.mapCenterLat]);
+  }
+  getcircleCenter(coordinates) {
+    this.mapCenterLat = coordinates[1];
+    this.mapCenterLng = coordinates[0];
+    return ([this.mapCenterLng, this.mapCenterLat]);
+  }
+
+  getpolygoncenter(coordinates) {
+    this.mapCenterLat = coordinates[0][0][1];
+    this.mapCenterLng = coordinates[0][0][0];
+    return ([this.mapCenterLng, this.mapCenterLat]);
+  }
+
+  getMapCenter() {
+    let mapCenter = this.selectedGeofence.geofenceShapeJson.geometry.coordinates;
+    if (this.shapeType === 'Circle') {
+      this.mapCenterLat = mapCenter[1];
+      this.mapCenterLng = mapCenter[0];
+    } else if (this.shapeType === 'Rectangle') {
+      mapCenter = this.getRectangleCenter(mapCenter);
+    } else if (this.shapeType === 'Polygon') {
+      //First point coordinate of the Polygon shape
+      this.mapCenterLat = mapCenter[0][0][1];
+      this.mapCenterLng = mapCenter[0][0][0];
+      mapCenter = [this.mapCenterLng, this.mapCenterLat]
+    }
+    return mapCenter;
+  }
+
+  loadVehicleLocationMap() {
+    if (this.selectedGeofence.geofenceShapeJson) {
+      // console.log("tttt", this.selectedGeofence.geofenceShapeJson)
+      this.geoFenceMap = new Atlas.Map('azureGeoFenceMap', {
+        center: this.getMapCenter(),
+        zoom: this.selectedGeofence.geofenceBaseConfig.zoomLevel || this.defaultMapZoom,
+        language: 'en-US',
+        view: 'Auto',
+        keyboardInteraction: true,
+        showFeedbackLink: false,
+        autoResize: true,
+        authOptions: {
+          authType: Atlas.AuthenticationType.subscriptionKey,
+          subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+        }
+      });
+      this.geoFenceMap.events.add('load', () => {
+        //Construct a zoom control and add it to the map.
+        this.geoFenceMap.controls.add(new Atlas.control.ZoomControl(), {
+          position: Atlas.ControlPosition.BottomRight
+        });
+        this.geoFenceMap.controls.add(new FullscreenControl({
+          style: 'auto'
+        }), {
+          position: Atlas.ControlPosition.BottomRight
+        });
+      });
+      //Wait until the map resources are ready.
+      this.geoFenceMap.events.add('ready', () => {
+        /*Create a data source and add it to the map*/
+        let dataSource = new Atlas.source.DataSource();
+        this.geoFenceMap.sources.add(dataSource);
+        // Add shape on the Azure map
+        this.createShape(dataSource);
+        // Create a polygon layer to render the filled in area
+        // of the circle polygon, and add it to the map.
+        this.geoFenceMap.layers.add(new Atlas.layer.PolygonLayer(dataSource, null, {
+          fillColor: 'rgba(0, 0, 255, 0.7)'
+        }));
+
+        //Create a marker that has the default htmlContent.
+        let markers = new Atlas.HtmlMarker({
+          position: this.getMapCenter(),
+          color: 'DarkBlue',
+          draggable: true,
+          popup: new Atlas.Popup({
+            content: `<div style="padding:10px;background:black;color:white;border-radius:5px">Geofence Name: ${this.selectedGeofence?.geofenceBaseConfig?.geofenceName}<br/>Latitude: ${this.mapCenterLat}<br />Longitude: ${this.mapCenterLng}</div>`,
+            pixelOffset: [0, -30]
+          })
+        });
+        // Add a click event listener 
+        this.geoFenceMap.events.add('click', markers, () => {
+          this.geoFenceMap.setCamera({
+            zoom: this.selectedGeofence.geofenceBaseConfig.zoomLevel || this.defaultMapZoom,
+            center: markers.getOptions().position
+          });
+          markers.togglePopup();
+        });
+        //Add the marker to the map.
+        this.geoFenceMap.markers.add(markers);
+      });
+    }
+  }
+  // Map for all geofence
+  loadAllGeofenceMap() {
+    this.allgeofenceMap = new Atlas.Map('allgeofenceMap', {
+      center: [-16.147870, 42.469661],
+      language: 'en-US',
+      view: 'Auto',
+      keyboardInteraction: true,
+      showFeedbackLink: false,
+      autoResize: true,
+      zoom: 1.75,
+      authOptions: {
+        authType: Atlas.AuthenticationType.subscriptionKey,
+        subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+      }
+    });
+    this.allgeofenceMap.events.add('load', () => {
+      this.allgeofenceMap.controls.add(new Atlas.control.ZoomControl(), {
+        position: Atlas.ControlPosition.BottomRight
+      });
+      this.allgeofenceMap.controls.add(new FullscreenControl({
+        style: 'auto'
+      }), {
+        position: Atlas.ControlPosition.BottomRight
+      });
+    });
+    this.allgeofenceMap.events.add('ready', () => {
+      this.setAllGeofences();
+    });
+  }
+
+  createShape(dataSource) {
+    switch (this.shapeType) {
+      case 'Circle':
+        dataSource.add(new Atlas.data.Feature(new Atlas.data.Point(this.selectedGeofence.geofenceShapeJson.geometry.coordinates),
+          {
+            subType: this.selectedGeofence.geofenceShapeJson.properties.subType,
+            radius: this.selectedGeofence.geofenceShapeJson.properties.radius
+          }));
+        break;
+      case 'Rectangle':
+      case 'Polygon':
+        dataSource.add(new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Polygon(this.selectedGeofence.geofenceShapeJson.geometry.coordinates)
+        )));
+        break;
+    }
+  }
+
+  // private displayGeofence(geoFenceCoordinates, type?) {
+  //   console.log("Inside displayGeofence - ", geoFenceCoordinates, type);
+  //   let polygonPoints = []
+  //   let geofencePolygon: any;
+  //   if (type === 'circle') {
+  //     console.log("Circle Map Show=========")
+  //     polygonPoints = this.createCircularPolygon(geoFenceCoordinates?.center, geoFenceCoordinates?.radius, 100)
+  //     geofencePolygon = new Atlas.Shape(new Atlas.data.Polygon([polygonPoints]));
+  //   } else {
+  //     console.log("Polygon Map Show=========")
+  //     geofencePolygon = new Atlas.Shape(new Atlas.data.Polygon([geoFenceCoordinates]));
+  //   }
+  //   const dataSource = new Atlas.source.DataSource();
+  //   dataSource.add(geofencePolygon);
+
+  //   this.geoFenceMap.sources.add(dataSource);
+
+  //   const polygonLayer = new Atlas.layer.PolygonLayer(dataSource, null, {
+  //     fillColor: 'rgba(0, 0, 255, 0.5)',
+  //     strokeColor: 'rgba(0, 0, 255, 1)',
+  //     strokeWidth: 2
+  //   });
+
+  //   this.geoFenceMap.layers.add(polygonLayer);
+  //   this.geofenceDataSource = dataSource;
+  //   this.geofenceLayer = polygonLayer
+  // }
+
+  // private createCircularPolygon(center: Atlas.data.Position, radius: number, numPoints: number): Atlas.data.Position[] {
+  //   const points: Atlas.data.Position[] = [];
+  //   const angle = (360 / numPoints) * (Math.PI / 180);
+
+  //   for (let i = 0; i < numPoints; i++) {
+  //     const dx = radius * Math.cos(i * angle);
+  //     const dy = radius * Math.sin(i * angle);
+
+  //     // Convert the delta x and delta y to longitude and latitude.
+  //     const lat = center[1] + (dy / 111000);
+  //     const lon = center[0] + (dx / (111000 * Math.cos(center[1] * (Math.PI / 180))));
+
+  //     points.push(new Atlas.data.Position(lon, lat));
+  //   }
+
+  //   points.push(points[0]); // Close the polygon by adding the first point as the last point.
+
+  //   return points;
+  // }
+
+  private clearGeofence() {
+    if (this.geofenceLayer && this.geofenceDataSource) {
+      this.geoFenceMap.layers.remove(this.geofenceLayer);
+      this.geoFenceMap.sources.remove(this.geofenceDataSource);
+      this.geofenceLayer = null;
+      this.geofenceDataSource = null;
+    }
+  }
+
+  //Violation Report Search Bar
+  updateCommandList(event: any) {
+    this.violationReportSummary = this.searchResult
+      ? this.violationReports.filter(row =>
+        Object.values(row).some(value =>
+          String(value).toLowerCase().includes(this.searchResult.toLowerCase())
+        )
+      )
+      : [...this.violationReports]; // No search query, display all violationReports
+  }
+
+  @ViewChild('snav') public myNav: MatSidenav;
+  @ViewChild('snav4') public myNav1: MatSidenav;
+
+  clearSearchText() {
+    this.searchFile = '';
+    this.searchResult = '';
+    this.showPrevious = false;
+    this.searchQuery = '';
+
+  }
+
+  updateSelectedSearchModel(event: any) {
+    this.filteredScheduleReports = this.searchFile
+      ? this.scheduleReports.filter(row =>
+        Object.values(row).some(value =>
+          String(value).toLowerCase().includes(this.searchFile.toLowerCase())
+        )
+      )
+      : [...this.scheduleReports]; // No search query, display all scheduleReports
+  }
+
+  openHierarchyNav() {
+    this.showPrevious = false;
+    this.myNav.toggle();
+    this.getAllScheduleReports(this.selectedGeofence.geofenceId);
+  }
+
+  checkMultipleSpace(ele) {
+    ele.value = ele.value.replace(/ {2,}/g, ' ').trim();
+  }
+
+  afterSelectingFrequency(event) {
+    this.selectedFrequencyOption = event.type;
+  }
+
+  afterSelectingTimezone(event) {
+    this.selectedTimezoneOption = event;
+  }
+
+  afterSelectingDays(event) {
+    this.selectedDaysOption = event.days;
+    this.getViolationsForGraph(this.selectedGeofence.geofenceId, this.selectedDaysOption);
+  }
+
+  afterSortTypeSelected(event) {
+    if (event.key === 'Sort by Descending') {
+      this.selectedDevicesView = this.selectedDevicesView.sort((a, b) => (a[event.value] < b[event.value]) ? 1 : -1);
+    } else if (['operationalStatus', 'faultStatus', 'title'].includes(event.value)) {
+      this.selectedDevicesView = this.selectedDevicesView.sort((a, b) => (a[event.value] > b[event.value]) ? 1 : -1);
+    } else {
+      this.selectedDevicesView = this.selectedDevicesView.sort((a, b) => (a.hierarchy[event.value] > b.hierarchy[event.value]) ? 1 : -1);
+    }
+  }
+
+  updateSelectedSearchModelForDevice(searchText: any) {
+    if (searchText == "") {
+      this.selectedDevicesView = [...this.selectedDeviceList];
+    } else[
+      this.selectedDevicesView = this.selectedDeviceList.filter(device => device["serialNo"].toLowerCase().indexOf(searchText.toLowerCase()) >= 0)
+    ]
+  }
+
+  afterVehicleSortTypeSelected(event) {
+    if (event.key === 'Sort by Descending') {
+      this.selectedVehicleView = this.selectedVehicleView.sort((a, b) => (a[event.value] < b[event.value]) ? 1 : -1);
+    } else if (['chassisNo'].includes(event.value)) {
+      this.selectedVehicleView = this.selectedVehicleView.sort((a, b) => (a[event.value] > b[event.value]) ? 1 : -1);
+    } else {
+      this.selectedVehicleView = this.selectedVehicleView.sort((a, b) => (a.hierarchy[event.value] > b.hierarchy[event.value]) ? 1 : -1);
+    }
+  }
+
+  updateSelectedSearchModelForVehicle(searchText: any) {
+    if (searchText == "") {
+      this.selectedVehicleView = [...this.selectedVehicleList];
+    } else[
+      this.selectedVehicleView = this.selectedVehicleList.filter(vehicle => vehicle["chassisNo"].toLowerCase().indexOf(searchText.toLowerCase()) >= 0)
+    ]
+  }
+
+  checkDateRange() {
+    if (Date.parse(this.fromDate) >= Date.parse(this.toDate)) {
+      this.intercom.showToaster('Invalid Date', 'Invalid Date Range!\n Please select a valid end date!', TOASTER_TYPES.ERROR);
+      this.toDate = null;
+      this.toDateTimeEl.clearDateTime();
+      return;
+    }
+  }
+
+  showCalender() {
+    this.showCal2 = false;
+    this.showCal = !this.showCal;
+  }
+
+  afterDateSelected(date) {
+    this.fromDate = date;
+    if (this.fromDate < new Date()) {
+      this.intercom.showToaster('Invalid Date', 'Past Date Selected!\n Please select a valid start date!', TOASTER_TYPES.ERROR);
+      this.fromDate = null;
+      this.fromDateTimeEl.clearDateTime();
+      return;
+    }
+
+  }
+
+  showCalender2() {
+    this.showCal = false;
+    this.showCal2 = !this.showCal2;
+  }
+
+  hideCalender() {
+    this.showCal = false;
+    this.showCal2 = false;
+  }
+
+  afterDateSelected2(date) {
+    this.toDate = date;
+    if (this.toDate < new Date()) {
+      this.intercom.showToaster('Invalid Date', 'Past Date Selected!\n Please select a valid end date!', TOASTER_TYPES.ERROR);
+      this.toDate = null;
+      this.toDateTimeEl.clearDateTime();
+      return;
+    }
+    this.checkDateRange();
+  }
+
+  onGeofenceDelete(item: any) {
+    const successPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "Confirm Geofence Deletion",
+        description: 'Do you want to proceed with deletion of Geofence: ' + item.geofenceBaseConfig.geofenceName + ' ?',
+        progressTitle: '',
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true
+      },
+      disableClose: true
+    });
+    successPopup.afterClosed().subscribe((d) => {
+      if (d?.data === "success") {
+        this.intercom.showToaster('Please wait', `Geofence deletion in progress !`, TOASTER_TYPES.LOADING, 20);
+        this.geofenceConfigControllerService.deleteGeofenceConfigurationUsingDELETE(item.geofenceId).subscribe((resp: any) => {
+          if (resp) {
+            let successMessage = resp.message ? resp.message : 'GeoFence deleted successfully !';
+            this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+            this.getAllGeofences();
+          }
+        }, (err) => {
+          let title = 'GeoFence Deletion Failed';
+          let desc = `GeoFence deletion failed due to "${err?.error?.detail}"`;
+          if (err.status === 403) {
+            title = "Access Denied"
+            desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+          }
+          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+        });
+      } else {
+        console.log("failure");
+      }
+    });
+  }
+
+  onToggleClick(event: MouseEvent): void {
+    event.preventDefault();
+  }
+
+  onSelectGeofenceStatus(item: any, event: MouseEvent) {
+    event.preventDefault();
+    const successPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "Confirm Geofence Updation",
+        description: `Do you want to ${this.isActive ? "Deactivate" : "Activate"} Geofence: ${item.geofenceBaseConfig.geofenceName} ?`,
+        progressTitle: '',
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true
+      },
+      disableClose: true
+    });
+    successPopup.afterClosed().subscribe((t) => {
+      if (t?.data === 'success') {
+        this.intercom.showToaster('Please wait', `Geofence updation is in progress !`, TOASTER_TYPES.LOADING, 20);
+        if (this.isActive) {
+          this.geofenceConfigControllerService.deactivateGeofenceConfigurationUsingPUT(item.geofenceId).subscribe((resp: any) => {
+            if (resp) {
+              let successMessage = resp.message ? resp.message : 'GeoFence updated successfully !';
+              this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+              this.isActive = false;
+              this.updateToggleStatus(item.geofenceId, this.isActive);
+            }
+          });
+        }
+        else {
+          this.geofenceConfigControllerService.activateGeofenceConfigurationUsingPUT(item.geofenceId).subscribe((resp: any) => {
+            if (resp) {
+              let successMessage = resp.message ? resp.message : 'GeoFence updated successfully !';
+              this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+              this.isActive = true;
+              this.updateToggleStatus(item.geofenceId, this.isActive);
+            }
+          });
+        }
+      }
+    });
+  }
+
+  updateToggleStatus(geofenceId, status) {
+    this.listOptions.list.forEach(data => {
+      if (data.geofenceId == geofenceId) {
+        data.geofenceBaseConfig.status = status ? 'ACTIVE' : 'INACTIVE';
+      }
+    });
+  }
+
+  afterSelectingSMSAlert(event) {
+    this.smsAlertSelected = event.checked;
+    if (!this.smsAlertSelected) {
+      this.scheduleFormGroup.controls['mobile'].setValue('');
+    }
+  }
+
+  resetScheduleDetails() {
+    this.scheduleFormGroup.reset();
+    this.smsAlertSelected = false;
+    this.selectedFrequencyOption = '';
+    this.elFrequency.resetLabel();
+    this.fromDate = null;
+    this.toDate = null;
+    this.selectedTimezoneOption = '';
+    this.hideCalender();
+  }
+
+  saveScheduleDetails(requestBody) {
+    this.intercom.showToaster('Please wait', `Adding new schedule details !`, TOASTER_TYPES.LOADING, 20);
+    this.scheduleControllerService.createScheduleUsingPOST(requestBody).subscribe((resp) => {
+      let successMessage = resp.message ? resp.message : 'Schedule added successfully !';
+      this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+      this.myNav.close();
+      this.resetScheduleDetails();
+    }, (err) => {
+      let title = 'Schedule creation failed';
+      let desc = `Schedule creation failed due to "${err?.error?.detail}"`;
+      if (err.status === 403) {
+        title = "Access Denied"
+        desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+      }
+      this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+    })
+  }
+
+  createSchedule() {
+    const scheduleName = this.scheduleFormGroup.get('scheduleName').value;
+    const email = this.scheduleFormGroup.get('recipient').value;
+    const mobile = this.scheduleFormGroup.get('mobile').value;
+    const durationHours = this.scheduleFormGroup.get('durationHours').value;
+    if (!scheduleName ||
+      !email ||
+      !this.selectedFrequencyOption ||
+      !this.selectedTimezoneOption ||
+      !this.fromDate ||
+      !this.toDate ||
+      !durationHours) {
+      this.scheduleFormGroup.markAllAsTouched();
+      let invalidField = '';
+
+      if (!this.selectedGeofence.geofenceId) {
+        this.intercom.showToaster('Geofence error', `GeoFence Id missing ! Please select geofence.`, TOASTER_TYPES.ERROR);
+        return;
+      }
+      if (!scheduleName) {
+        invalidField = 'Please fill information for schedule name';
+      } else if (!this.selectedFrequencyOption) {
+        invalidField = 'Please select frequency';
+      } else if (!this.fromDate || !this.toDate) {
+        invalidField = this.fromDate ? 'Please select End Date' : 'Please select Start Date';
+      } else if (!durationHours) {
+        invalidField = 'Please fill duration hours';
+      } else if (!this.selectedTimezoneOption) {
+        invalidField = 'Please select timezone';
+      } else if (!email) {
+        invalidField = 'Please fill information for recipients';
+      }
+      this.intercom.showToaster('Please fill missing details', invalidField, TOASTER_TYPES.ERROR);
+      return;
+    }
+    if (this.scheduleFormGroup.invalid) {
+      this.intercom.showToaster('Form validation failed', 'Please enter valid data for input fields', TOASTER_TYPES.ERROR);
+      return;
+    }
+    const startDate = moment(this.fromDate).format('YYYY-MM-DD HH:mm:ss');
+    const endDate = moment(this.toDate).format('YYYY-MM-DD HH:mm:ss');
+    let recipients = [];
+    let mobileNumbers = [];
+    if (email) {
+      let emailList = email.replace(/\s*,\s*/g, ",");
+      emailList.split(',').forEach(data => recipients.push({ recepient: data }));
+    }
+    if (mobile) {
+      let mobileList = mobile.replace(/\s*,\s*/g, ",");
+      mobileList.split(',').forEach(data => mobileNumbers.push({ mobileNumber: data }));
+    }
+
+    let requestJSON = {
+      scheduleName: scheduleName,
+      geofenceId: this.selectedGeofence.geofenceId,
+      frequency: this.selectedFrequencyOption.toUpperCase(),
+      timezone: this.selectedTimezoneOption,
+      startDate: startDate,
+      endDate: endDate,
+      durationHours: durationHours,
+      isSetupSMS: this.smsAlertSelected,
+      recepients: recipients.length ? recipients : [{ recepient: '' }],
+      mobileNumbers: mobileNumbers.length ? mobileNumbers : [{ mobileNumber: '' }]
+    }
+    this.saveScheduleDetails(requestJSON);
+  }
+
+  getAllScheduleReports(geofenceId) {
+    this.scheduleReports = [];
+    this.scheduleControllerService.getAllSchedulesUsingGET(geofenceId).subscribe((resp: any) => {
+      if (resp && resp.length) {
+        resp.forEach(data => {
+          const emailList = data.recepients.map(data => data.recepient);
+          data['recepientEmail'] = emailList.join(',');
+        })
+        this.scheduleReports = resp;
+        this.filteredScheduleReports = [...this.scheduleReports]; // Assign all data to filteredScheduleReports
+      }
+    })
+  }
+  getAllViolationReportsSummary() {
+    this.violationReportSummary = [];
+    this.violationReportControllerService.getAllViolationReportsUsingGET().subscribe((resp: any) => {
+      console.log('violation reports ', resp)
+      this.violationReportSummary = resp;
+      this.violationReports = resp;
+      this.violationReportSummary = [...this.violationReports]; // Assign all data to violationReportSummary
+    }
+    )
+  }
+
+  selectedTab(tab) {
+    console.log('tab>>>', tab)
+    this.activeTab = tab;
+    this.getAllAssetmappings()
+    console.log('all vehicles', this.vehicles);
+    console.log('selectedvehicels', this.selectedVehicleView);
+    console.log('filteredUnmappedVehicles', this.filteredUnmappedVehicles)
+    this.filteredVehicles = [];
+    this.clearAllSelectedVehicles();
+    this.clearAllSelectedDevices();
+  }
+  clearAllSelectedDevices() {
+    this.devices.forEach((x: any) => {
+      if (x.isChecked) {
+        this.onSelectDevice(x);
+      }
+      x.isChecked = false;
+    });
+    this.filteredDevices.forEach((x: any) => {
+      if (x.isChecked) {
+        this.onSelectDevice(x);
+      }
+      x.isChecked = false;
+    });
+  }
+
+  clearAllSelectedVehicles() {
+    this.vehicles.forEach((x: any) => {
+      if (x.isChecked) {
+        this.onSelectVehicle(x);
+      }
+      x.isChecked = false;
+    });
+    this.filteredVehicles.forEach((x: any) => {
+      if (x.isChecked) {
+        this.onSelectVehicle(x);
+      }
+      x.isChecked = false;
+    });
+  }
+
+  onSelectDevice(device) {
+    if (this.selectedDevices.length && this.selectedDevices.some(e => e.deviceId === device.deviceId)) {
+      this.selectedDevices = this.selectedDevices.filter(e => e.deviceId !== device.deviceId);
+      // this.isDisabled = false;
+    }
+    else if (this.selectedDevices.filter((x: any) => { if (x.deviceId === device.deviceId) { return x } }).length) {
+      this.selectedDevices = this.selectedDevices.filter((x: any) => { if (x.deviceId !== device.deviceId) { return x } });
+      console.log("device removed", this.selectedDevices)
+      // this.selectedDevicesView = this.selectedDevicesView.filter((x: any) => { if (x.deviceId !== device.deviceId) { return x } })
+    } else {
+      this.selectedDevices.push(device)
+      console.log("device added", this.selectedDevices)
+    }
+  }
+
+  onSelectVehicle(vehicle) {
+    if (this.selectedVehicles.length && this.selectedVehicles.some(e => e.vin === vehicle.vin)) {
+      this.selectedVehicles = this.selectedVehicles.filter(e => e.vin !== vehicle.vin);
+    }
+    else if (this.selectedVehicles.filter((x: any) => { if (x.vin === vehicle.vin) { return x } }).length) {
+      this.selectedVehicles = this.selectedVehicles.filter((x: any) => { if (x.vin !== vehicle.vin) { return x } });
+      console.log("vehicle removed", this.selectedVehicles)
+    } else {
+      this.selectedVehicles.push(vehicle)
+      console.log("vehicle added", this.selectedVehicles)
+    }
+  }
+  onSelectDeviceView(device) {
+    console.log("device", device)
+    if (this.selectedDevicesView.length && this.selectedDevicesView.some(e => e.deviceId === device.deviceId)) {
+      this.selectedDevicesView = this.selectedDevicesView.filter(e => e.deviceId !== device.deviceId);
+    }
+    this.onSelectDevice(device)
+  }
+  onSelectVehicleView(vehicle) {
+    console.log("Vehicle", vehicle);
+    if (this.selectedVehicleView.length && this.selectedVehicleView.some(e => e.vin === vehicle.vin)) {
+      this.selectedVehicleView = this.selectedVehicleView.filter(e => e.vin !== vehicle.vin);
+    }
+    else {
+      this.filteredUnmappedVehicles = this.vehicles.filter(vehicle => {
+        return !this.selectedVehicleView.some(selectedVehicle => selectedVehicle.vin === vehicle.vin);
+      });
+    }
+    this.onSelectVehicle(vehicle)
+  }
+  performVehicleAssetMapping() {
+    if (this.selectedVehicles.length === 0) {
+      this.intercom.showToaster('Please fill missing details', `Please select assets for mapping to respective geofence`, TOASTER_TYPES.ERROR);
+      return;
+    } else {
+      this.vehicleAssetMapping();
+    }
+  }
+  performVehicleAssetUnMapping() {
+    if (this.selectedVehicles.length === 0) {
+      this.intercom.showToaster('Please fill missing details', `Please select assets for mapping to respective geoFence`, TOASTER_TYPES.ERROR);
+      return;
+    } else {
+      this.vehicleAssetUnMapping();
+    }
+  }
+  vehicleAssetUnMapping() {
+    const successPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "Confirm Geofence asset UnMapping",
+        description: 'Do you want to proceed with Geofence asset UnMapping ?',
+        progressTitle: '',
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true
+      },
+      disableClose: true
+    });
+    successPopup.afterClosed().subscribe((d) => {
+      if (d?.data === "success") {
+        this.intercom.showToaster('Please wait', `Geofence asset UnMapping progress !`, TOASTER_TYPES.LOADING, 20);
+
+        const deleteAssetMappingsReqDTO: DeleteAssetMappingsReqDTO = {
+          assetIds: [],
+        };
+
+
+        let vehicleIds = this.selectedVehicles.map(vehicle => vehicle.vin);
+        let deviceIds = this.selectedDevices.map(device => device.deviceId);
+
+        // if (deleteAssetMappingsReqDTO.assetType == 'DEVICE') {
+        //   deleteAssetMappingsReqDTO.assetIds = deviceIds;
+        // } else {
+        //   deleteAssetMappingsReqDTO.assetIds = vehicleIds;
+        // }
+        deleteAssetMappingsReqDTO['assetIds'] = vehicleIds;
+
+
+
+
+        this.geofenceAssetMappingControllerService.deleteGeofenceAssetMappingsByGeoIdAndAssetIdListUsingPUT(deleteAssetMappingsReqDTO, this.selectedGeofence.geofenceId).subscribe((resp: any) => {
+          if (resp) {
+            this.clearAllSelectedVehicles();
+            this.getAllAssetmappings();
+            let successMessage = resp.message ? resp.message : 'GeoFence asset UnMapping successfully !';
+            this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+          }
+        }, (err) => {
+          let title = 'GeoFence asset UnMapping Failed';
+          let desc = `GeoFence asset UnMapping failed due to "${err?.error?.detail}"`;
+          if (err.status === 403) {
+            title = "Access Denied"
+            desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+          }
+          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+        });
+      } else {
+        console.log("failure");
+      }
+    });
+  }
+  afterResetAssetMapping() {
+    this.clearAllSelectedDevices();
+    this.clearAllSelectedVehicles();
+    this.vehicles = [];
+    this.filteredVehicles = [];
+  }
+  vehicleAssetMapping() {
+    const successPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "Confirm Geofence asset Mapping",
+        description: 'Do you want to proceed with Geofence asset Mapping ?',
+        progressTitle: '',
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true
+      },
+      disableClose: true
+    });
+    successPopup.afterClosed().subscribe((d) => {
+      if (d?.data === "success") {
+        this.intercom.showToaster('Please wait', `Mapping asset to geofence !`, TOASTER_TYPES.LOADING, 20);
+        const geofenceAssetMapppingReqDTO: GeofenceAssetMapppingReqDTO = {
+          assetIds: [],
+          assetTypeName: 'VEHICLE',
+          deviceTypeId: this.selectedGeofence.deviceTypeId,
+          geofenceId: this.selectedGeofence.geofenceId
+        };
+
+        let vehicleIds = this.selectedVehicles.map(vehicle => vehicle.vin);
+        let deviceIds = this.selectedDevices.map(device => device.deviceId);
+        if (geofenceAssetMapppingReqDTO.assetTypeName == 'DEVICE') {
+          geofenceAssetMapppingReqDTO.assetIds = deviceIds;
+        } else {
+          geofenceAssetMapppingReqDTO.assetIds = vehicleIds;
+        }
+        this.geofenceAssetMappingControllerService.createGeofenceAssetMappingUsingPOST(geofenceAssetMapppingReqDTO).subscribe((resp) => {
+          if (resp) {
+            this.clearAllSelectedVehicles();
+            this.getAllAssetmappings()
+            let successMessage = resp.msg ? resp.msg : 'Assets are mapped to respective geofence. !';
+            this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+          }
+        }, (err) => {
+          let title = 'GeoFence asset mapping failed';
+          let desc = `GeoFence asset mapping failed due to "${err?.error?.detail}"`;
+          if (err.status === 403) {
+            title = "Access Denied"
+            desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+          }
+          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+        })
+      } else {
+        console.log("failure");
+      }
+    });
+  }
+  getAllUsers() {
+    this.userService.usersWithCustomerIdUsingGET(this.selectedCustomer.customerId, 0, 1000).subscribe((response: any) => {
+      this.usersList = response.content.map((z: any) => ({
+        ...z,
+        displayText: `${z.firstName} ${z.lastName}`,
+        userRoles: z.roleName,
+        imageUrl: !z.imageUrl ? Utility.getProfileLetters(z.firstName, z.lastName) : z.imageUrl,
+        userId: z.userId,
+      }));
+    });
+  }
+  showDropdownList(): void {
+    this.showDropdown = true;
+  }
+  getProfileLetters(firstName = ' ', lastName = ' ') {
+    return (firstName[0] + lastName[0]).trim().toUpperCase();
+  }
+  onSearch(query: string) {
+    if (query.trim() === '') {
+      this.showDropdown = true;
+      this.filteredUsersList = [];
+      return;
+    }
+
+    this.filteredUsersList = this.usersList.filter((user) =>
+      Object.values(user).some((value) =>
+        String(value).toLowerCase().includes(query.toLowerCase())
+      )
+    );
+    this.showDropdown = true;
+  }
+
+  getAllGeofenceUsers(geofenceId) {
+    this.geofenceUsers = this.selectedGeofence.users ? this.selectedGeofence.users.mappedUsers : [];
+    this.geofenceUserMappingController.getListGeofenceUsersMappingByGeofenceIdUsingGET(geofenceId).subscribe((resp) => {
+      this.geofenceUsers = resp.map((user: any) => ({
+        ...user,
+        email: user.username, // Replace email with username
+        displayText: `${user.firstName} ${user.lastName}`, // Set displayText using firstName and lastName
+      }));
+      console.log('geofenceAllUsers', resp)
+    })
+  }
+  addUser(user) {
+    console.log('Add user:', user);
+    const successPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "Confirm Geofence User Mapping",
+        description: 'Do you want to proceed with Geofence User Mapping ?',
+        progressTitle: '',
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true
+      },
+      disableClose: true
+    });
+    successPopup.afterClosed().subscribe((d) => {
+      if (d?.data === "success") {
+        this.intercom.showToaster('Please wait', `Mapping User to geofence !`, TOASTER_TYPES.LOADING, 20);
+        const geofenceUserMappingReqDTO: GeofenceUserMappingReqDTO = {
+          usersIds: [this.selectedUser.userId],
+          geofenceId: this.selectedGeofence.geofenceId
+        };
+
+        this.geofenceUserMappingController.createGeofenceUserMappingUsingPOST(geofenceUserMappingReqDTO).subscribe((resp) => {
+          if (resp) {
+            this.onRowsChange();
+            let successMessage = resp.msg ? resp.msg : 'User are mapped to respective geofence';
+            this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+
+          }
+        }, (err) => {
+          let title = 'GeoFence User mapping failed';
+          let desc = `GeoFence User mapping failed due to "${err?.error?.detail}"`;
+          if (err.status === 403) {
+            title = "Access Denied"
+            desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+          }
+          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+        })
+      } else {
+        console.log("failure");
+      }
+    });
+  }
+
+
+  onRowsChange() {
+    this.getAllScheduleReports(this.selectedGeofence.geofenceId);
+    this.getAllGeofenceUsers(this.selectedGeofence.geofenceId);
+  }
+  getAllAssetmappings() {
+    this.geofenceAssetMappingControllerService.getAllGeofenceAssetMappingUsingGET(this.selectedGeofence.geofenceId).subscribe((resp) => {
+      this.extractGeoFenceAssets(resp.content);
+      console.log('allAssetmappings', resp);
+    })
+  }
+
+  downloadReport(event: any) {
+    this.geofenceReportGeneratorControllerService.downloadPdfReportUsingGET(event.violationReportId).subscribe((response: any) => {
+      // Create a download link and trigger the download
+      const downloadLink = document.createElement('a');
+      downloadLink.href = URL.createObjectURL(response);
+      downloadLink.download = `${event.reportName}.pdf`; // Specify a filename for the downloaded file
+      downloadLink.click();
+    }, error => {
+      this.intercom.showToaster('Report Not Found', ' Please try again later.', TOASTER_TYPES.ERROR);
+    });
+  }
+
+  toggleViolationMap() {
+    this.displayViolationMap = !this.displayViolationMap;
+    console.log(this.selectedGeofence.geofenceShapeJson, this.violations)
+    if (this.displayViolationMap && this.selectedGeofence.geofenceShapeJson) {
+      setTimeout(() => {
+        this.violationMap = new Atlas.Map('violationGeoFenceMap', {
+          center: this.getMapCenter(),
+          zoom: this.selectedGeofence.geofenceBaseConfig.zoomLevel || this.defaultMapZoom,
+          language: 'en-US',
+          view: 'Auto',
+          keyboardInteraction: true,
+          showFeedbackLink: false,
+          autoResize: true,
+          authOptions: {
+            authType: Atlas.AuthenticationType.subscriptionKey,
+            subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+          }
+        });
+        this.violationMap.events.add('load', () => {
+          //Construct a zoom control and add it to the map.
+          this.violationMap.controls.add(new Atlas.control.ZoomControl(), {
+            position: Atlas.ControlPosition.BottomRight
+          });
+          this.violationMap.controls.add(new FullscreenControl({
+            style: 'auto'
+          }), {
+            position: Atlas.ControlPosition.BottomRight
+          });
+        });
+        //Wait until the map resources are ready.
+        this.violationMap.events.add('ready', () => {
+          /*Create a data source and add it to the map*/
+          let dataSource = new Atlas.source.DataSource();
+          this.violationMap.sources.add(dataSource);
+          // Add shape on the Azure map
+          this.createShape(dataSource);
+          // Create a polygon layer to render the filled in area
+          // of the circle polygon, and add it to the map.
+          this.violationMap.layers.add(new Atlas.layer.PolygonLayer(dataSource, null, {
+            fillColor: 'rgba(0, 0, 255, 0.7)'
+          }));
+
+          this.setAllViolationMarkers();
+        });
+      }, 1200)
+
+    }
+  }
+
+  
+
+  setValidationColor(violation: string) {
+    if (violation === 'ENTRY' || violation === 'INBOUND')
+      return '#7fff00'
+    else if (violation === 'EXIT' || violation === 'OUTBOUND')
+      return 'red';
+    return 'red'
+  }
+
+  setAllViolationMarkers(){
+    let mapCenter = this.getMapCenter();
+    for(let i=-1;i<this.violations.length;i++){
+      let markers;
+      if(i < 0){//
+        markers = new Atlas.HtmlMarker({
+          position: this.getMapCenter(),
+          color: 'DarkBlue',
+          draggable: true,
+          popup: new Atlas.Popup({
+            content: `<div style="padding:10px;background:black;color:white;border-radius:5px">Geofence Name: ${this.selectedGeofence?.geofenceBaseConfig?.geofenceName}<br/>Latitude: ${mapCenter[0]}<br />Longitude: ${mapCenter[1]}</div>`,
+            pixelOffset: [0, -30]
+          })
+        });
+      }
+      else{
+        console.log("LAt Long", [this.violations[i]?.latitude, this.violations[i]?.longitude])
+        markers = new Atlas.HtmlMarker({
+          // htmlContent: `<div><div class='pin' style="background:red"></div><div class='pulse'></div></div>`,
+          color: this.setValidationColor(this.violations[i]?.violationType),
+          position: [this.violations[i]?.longitude, this.violations[i]?.latitude],
+          popup: new Atlas.Popup({
+            content: `<div style="padding:10px;background:black;color:white;border-radius:5px">VIN: ${this.violations[i]?.assetId}<br/>Datetime: ${this.violations[i]?.violatedAt}<br />Type: ${this.violations[i]?.violationType}</div>`,
+            pixelOffset: [0, -30]
+          })
+        })
+      }
+
+      // Add a click event listener 
+      this.violationMap.events.add('click', markers, () => {
+        this.violationMap.setCamera({
+          zoom: this.selectedGeofence.geofenceBaseConfig.zoomLevel || this.defaultMapZoom,
+          center: markers.getOptions().position
+        });
+        markers.togglePopup();
+      });
+      //Add the marker to the map.
+      this.violationMap.markers.add(markers);
+    }
+    
+  }
+}

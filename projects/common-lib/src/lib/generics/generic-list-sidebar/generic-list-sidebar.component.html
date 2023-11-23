@@ -1,0 +1,50 @@
+<div class="sidebar">
+
+  <!-- New User Button -->
+  <div class="new-user-wrapper" *ngIf="createNewBtnText !== ''; else showPadding">
+    <button [routerLink]="createNewBtnRouterLink" mat-raised-button color="primary"><span
+        style="font-family: 'Helvetica Neue Medium';">{{createNewBtnText | uppercase}}</span></button>
+  </div>
+
+  <ng-template #showPadding>
+    <div class="p-2"></div>
+  </ng-template>
+
+  <!-- Search Bar -->
+  <div class="search-wrapper mt-4">
+    <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel"
+      (ngModelChange)="updateSearchModel($event)">
+    <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+  </div>
+
+  <div style="padding: 0 2em; font-size: 12px; margin-top: 0.5em; padding-bottom: 5px;
+              display: flex; border-bottom: 1px solid rgba(224,223,223,0.29);">
+    <div *ngFor="let h of genListHeaders;let i=index;" (click)='sort(i)'
+      style="flex: 1;display: flex;align-items: center;justify-content: left;cursor: pointer;">
+      <div>{{ h }} </div>
+      <div *ngIf="sortIndex == i"
+        style="display: flex; align-items: center; justify-content: center; margin-left: 5px;">
+        <mat-icon *ngIf="!sortOrder" style="font-size: 14px;height: auto;width: auto;">south</mat-icon>
+        <mat-icon *ngIf="sortOrder" style="font-size: 14px;height: auto;width: auto;">north</mat-icon>
+      </div>
+    </div>
+  </div>
+
+  <div class="user-list-wrapper">
+    <div style="cursor: pointer;" (click)="selectSidebarItem(user)" *ngFor="let user of filteredContents || allContents"
+      [ngClass]="selectedSessionIndex === user ? 'onclick-active' : 'user-item'">
+      <span>
+        <ng-container *ngIf="user[imageUrlKey]">
+          <div *ngIf="user[imageUrlKey].length===2" class="user-fab fab-sm">{{user[imageUrlKey]}}</div>
+          <img *ngIf="user[imageUrlKey].length > 2" [src]="user[imageUrlKey]" class="user-fab fab-sm">
+        </ng-container>
+        <span [ngClass]="selectedSessionIndex === user ? 'active-txt' : 'other-txt'">{{user[dataDisplayKeys[0]]}}</span>
+      </span>
+      <span style="font-size: 14px;" *ngIf="dataDisplayKeys[1]">{{user[dataDisplayKeys[1]] }}</span>
+    </div>
+    <div *ngIf="filteredContents?.length === 0">
+      No matches found, please change your search query
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,102 @@
+<!-- <div class="nav-header-row" fxHide fxShow.lt-md [ngClass]='{"nav-header-new" : theme === "new", "nav-header-old" : theme === "old"}'>
+
+    <div fxLayout="row" fxLayoutAlign="space-between center" style="margin: 0 15px;">
+      <div>
+        <img src="assets/img/icon/hamburger.svg" alt="hamburger" (click)="toggleSidebar()" style="width: 26px;">
+      </div>
+      <div>
+        <img class="app-title-name" src="assets/img/icon/KAMP-KPIT-logo.png" alt="{{pageTitle}}">
+      </div>
+      <div fxLayout="row" fxLayoutAlign="end center">
+        <mat-menu xPosition="before" #appMenu="matMenu">
+          <ng-template *ngFor="let item of topMenuItems" [ngxPermissionsOnly]="item.permission">
+            <button mat-menu-item  (click)="clickEvent(item.id)"
+              [disabled]="item.disabled">{{item.name}}</button>
+          </ng-template>
+        </mat-menu>
+
+        <span class="icon-notification" style="font-size: 24px; color: #ffffff; margin-right: 10px;"></span>
+
+        <button mat-button #menuTrigger="matMenuTrigger" [matMenuTriggerFor]="appMenu" class="profile-button" style="min-width: 42px;">
+          <div fxLayout="row" fxLayoutAlign="end center" class="profile-button-div">
+              <span class="icon-user" style="font-size: 24px; margin-right: 4px;"></span>
+              <span *ngIf="!menuTrigger.menuOpen" class="icon-triangledown"></span>
+              <span *ngIf="menuTrigger.menuOpen" class="icon-triangleup"></span>
+          </div>
+        </button>
+      </div>
+    </div>
+</div>
+
+<mat-drawer-container class="application-container" [hasBackdrop]="mobileQuery.matches ? 'true' : 'false'" (backdropClick)="expand()" autosize
+  [ngStyle.lt-md]="{'margin-top': '48px'}">
+
+  <mat-drawer id="drawer" class="side-nav-drawer" [ngClass]='{"side-nav-new" : theme === "new", "side-nav-old" : theme === "old"}'
+    [ngStyle.gt-sm]="{'background-color': '#5600E8', 'border-right': 'none'}"
+    #drawer [mode]="mobileQuery.matches ? 'over' : 'side'" disableClose="true" [opened]="sideNavEnable" (resized)="onResized($event)">
+    
+    <div class="dark-theme">
+      <div *ngIf="!isExpanded" class="sidebar-cross">
+        <!-- <button *ngIf="!isExpanded" mat-icon-button (click)="expand()" style="margin: 10px; outline: none;">
+          <span class="icon-longarrow-right" style="font-size: 20px;"></span>
+        </button> --
+        <button *ngIf="!isExpanded" mat-icon-button style="margin: 10px; outline: none; cursor: not-allowed;">
+          <img src="assets/img/icon/menuleftbar.svg" alt="left-menu" style="width: 24px;">
+        </button>
+      </div>
+
+      <div *ngIf="isExpanded" class="sidebar-top" (click)="expand()" fxHide fxShow.gt-xs>
+        <span class="icon-longarrow-left" style="font-size: 20px;"></span>
+        <span style="margin-left: 16px; color: #6D7986; cursor: pointer; font-size: 14px;">Hide Menu</span>
+      </div>
+
+      <mat-nav-list>
+        <kpit-app-menu-list-item *ngFor="let item of navItems" [item]="item" [isExpanded]="isExpanded" [theme]="theme" (clickEvent)="toggleSidebar()">
+        </kpit-app-menu-list-item>
+      </mat-nav-list>
+    </div>
+
+  </mat-drawer>
+
+  <mat-drawer-content [ngStyle.lt-md]="{'background-color': '#ffffff'}" style="background-color: #eaedef" [class.drawer-content-is-mobile]="mobileQuery.matches">
+  
+    <div class="header-div" fxLayout="row" fxLayoutAlign="end center" fxHide fxShow.gt-sm>
+      
+      <div style="margin-right: 20px;">
+        <img src="assets/img/icon/search.svg" alt="left-arrow" style="width: 36px; cursor: not-allowed;">
+      </div>
+
+      <img src="assets/img/icon/notification.svg" alt="left-arrow" style="margin-right: 20px;cursor: not-allowed;">
+
+      <div style="margin-right: 30px; z-index: 2;">
+        <mat-menu xPosition="before" #appMenu="matMenu">
+          <ng-template *ngFor="let item of topMenuItems" [ngxPermissionsOnly]="item.permission">
+            <button mat-menu-item  (click)="clickEvent(item.id)"
+              [disabled]="item.disabled">{{item.name}}</button>
+          </ng-template>
+        </mat-menu>
+
+        <button mat-button #menuTrigger="matMenuTrigger" [matMenuTriggerFor]="appMenu" class="profile-button" style="border-radius:12px;">
+          <div fxLayout="row" class="profile-button-div">
+
+            <div class="profile-pic">
+              <img src="assets/img/icon/user.svg" alt="left-arrow">
+            </div>
+            <div fxLayout="column" fxLayoutAlign="center start"  fxHide fxShow.gt-xs class="profile-user-info">
+              <div class="loggedin-user-name">{{loggedInUsername}}</div>
+              <div style="font-size: 10px; margin-top: -15px; line-height: 30px;">{{userRole}}</div>
+            </div>
+
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="breadcrumbEnable" class="kpit-breadcrumb" id="breadcrumbElement" (resized)="onResized($event)">
+      <app-breadcrumb [breadcrumbPathEnable]="breadcrumbPathEnable" style="width:100%;"></app-breadcrumb>
+    </div> -->
+
+<router-outlet></router-outlet>
+
+<!-- </mat-drawer-content>
+</mat-drawer-container> -->

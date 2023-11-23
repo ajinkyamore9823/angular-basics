@@ -1,0 +1,118 @@
+import { LocalStorageService, ErrorHandlingService, CryptoServiceService, LoggingService } from 'common-lib';
+import { Component, OnInit } from '@angular/core';
+import { FormGroup , Validators, FormControl } from '@angular/forms';
+import { AuthenticationService } from '../../authentication/authentication.service';
+import { Router } from '@angular/router';
+import { NgxSpinnerService } from 'ngx-spinner';
+
+@Component({
+  selector: 'app-login',
+  templateUrl: './login.component.html',
+  styleUrls: ['./login.component.scss']
+})
+export class LoginComponent implements OnInit {
+  loginForm: FormGroup;
+  isLoading = false;
+  hide = true;
+  message: string = '';
+  msgType: string = null;
+  theme: any;
+
+  constructor(
+    private authService: AuthenticationService,
+    public router: Router,
+    public localStorageService: LocalStorageService,
+    public errorHandlingService: ErrorHandlingService,
+    private cryptoService: CryptoServiceService,
+    private spinnerService: NgxSpinnerService,
+    private loggingService: LoggingService
+  ) {
+    this.theme = cryptoService.decryptData(localStorage.getItem('config')).theme;
+    this.initForm();
+  }
+
+  ngOnInit() {
+    // Create user and redirect to dashboard for SSO login
+    if(this.authService.isSSOLoggedIn()) {
+      if(this.authService.authTokens.accessToken) {
+        this.isLoading = true;
+        this.spinnerService.show();
+        this.authService.fetchUserAfterSSOLogin()
+        .then(() => {
+          this.spinnerService.hide();
+          this.message = null;
+          this.msgType = null;
+          this.isLoading = false;
+          this.router.navigate(['screens']);
+        }).catch(err => {
+          this.spinnerService.hide();
+          this.isLoading = false;
+          this.message = err;
+          this.msgType = 'error';
+        });
+      }
+    } else {
+      this.authService.getAllTenant();
+      if (history.state.errorMessage === 'Session Expired') {
+        this.msgType = 'error';
+        this.message = 'Session expired. Please sign in again.';
+      }
+  
+      if (history.state.errorMessage === 'Password reset') {
+        this.msgType = 'success';
+        this.message = 'Password reset successful!';
+      }
+    }
+  }
+
+  eraseErrorMsg() {
+    this.msgType = '';
+    this.message = '';
+  }
+
+  initForm() {
+    this.loginForm = new FormGroup({
+      username: new FormControl(null, [Validators.required, Validators.maxLength(50)]),
+      password: new FormControl(null, [Validators.required, Validators.maxLength(18)])
+    });
+  }
+
+  get formControls() {
+    return this.loginForm.controls;
+  }
+
+  // Method for SSO login
+  ssologin() {
+    this.isLoading = true;
+    this.authService.ssoSignIn();
+  }
+
+  login() { // calling login on Form Submit Button
+    if (this.loginForm.invalid) {
+      this.loginForm.markAllAsTouched();
+      return;
+    }
+    this.isLoading = true;
+    this.spinnerService.show();
+    this.authService.signIn(this.formControls.username.value.replace(/ /g, ''),
+        this.formControls.password.value)
+      .then(() => {
+        this.spinnerService.hide();
+        this.message = null;
+        this.msgType = null;
+        this.isLoading = false;
+        this.router.navigate(['screens']);
+      }).catch(err => {
+        this.spinnerService.hide();
+        //Error log added
+        this.loggingService.logException(err);
+        this.isLoading = false;
+        this.message = err;
+        this.msgType = 'error';
+      });
+  }
+
+  forgotPassword() { // navigating to forgot-password page
+    this.router.navigate(['auth/forgot-password']);
+  }
+}

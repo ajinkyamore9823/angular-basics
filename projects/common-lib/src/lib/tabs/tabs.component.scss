@@ -1,0 +1,46 @@
+.snakebar-wrapper {
+  display: flex;
+  flex-direction: row;
+  border-bottom: 1px solid #7B7B7B !important;
+  margin: 0;
+  position: relative;
+  z-index: 5;
+}
+
+
+.snake-bar {
+  display: none;
+  position: absolute;
+  left: 0;
+  background-color: #F7A700;
+  border-radius: 8px 8px 0 0;
+  height: 6px;
+  width: 100%;
+  bottom: 0;
+  transition: 0.5s;
+}
+
+.snakebar-lable {
+  color: #BBBDC0;
+  position: relative;
+  cursor: pointer;
+  text-align: center;
+  padding: 0;
+  width: auto;
+  padding: 1em 1em;
+  font-family: "Helvetica Neue  Medium ";
+  font-size: 16px;
+  line-height: 19px;
+
+  &.active {
+     font-size: 18px;
+    color: #F7A700;
+    font-family: "Helvetica Neue Bold";
+    //  font-style: normal;
+    // font-weight: 700;
+    line-height: 21px;
+    .snake-bar {
+      display: block;
+    }
+  }
+}

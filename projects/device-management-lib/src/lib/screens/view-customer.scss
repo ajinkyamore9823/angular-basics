@@ -1,0 +1,32 @@
+@media screen and (min-width: 1920px)
+              and (min-height: 836px) {
+   .list-container{
+     max-height: 820px !important;
+   }
+   ::ng-deep .tab{
+    width: 281px !important;
+  }
+}
+.row-set {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+}
+.viewBtn{
+display: flex;
+flex-direction: row;
+justify-content: flex-end;
+}
+
+.btnClr {
+  color: #BBBDC0;
+  font-family: "Helvetica Neue Medium" !important;
+  font-size: 14px;
+  letter-spacing: 0;
+  line-height: 19px;
+  border: 2px solid #2695DF;
+  border-radius: 3px;
+  width: 60%;
+  background-color: #252F38;
+  height: 30px;
+}

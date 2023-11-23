@@ -1,0 +1,160 @@
+:root {
+  // Brand colors
+  --brand-lightest: #3F6179;
+  --brand-light: #344754;
+  --brand-regular: #1F2327;
+  --brand-dark: #16191C;
+
+  --bg-dark: #1F2327;
+
+  --primary: #2695DF;
+  --primary-dark: #FFFFFF;
+
+  --white: #FFFFFF;
+  --yellow: #FFAD09;
+
+  --text: #F8F9FA;
+  --border: #6D6E70;
+
+  // Resolutions
+  --mobile: 360px;
+  --tablet: 920px;
+  --laptop: 1260px;
+  --monitor: 1580px;
+  --tv: 1960px;
+
+
+  // /* Colors */
+  // --foreground-default: #3A3B3F;
+  // --primary-default-contrast: #ffffff;
+  // // --foreground-tertiary: 
+  // // --foreground-quaternary:
+  // // --foreground-light:
+
+  // --background-default: #EEE;
+  // --background-error: #FDDBDA;
+  // --background-success: #DCF6ED;
+  // // --background-secondary:
+  // // --background-tertiary:
+  // // --background-light:
+
+  // --primary-default: #3F51B5;
+  // --primary-dark: #1A237E;
+  // //--primary-light:  ;
+  // --neutral-default: #081422;
+
+  // --error-default: #DE350B;
+  // // --error-dark:
+  // // --error-light:
+  // --success-default: #4EAF86;
+
+  // /* Shadows */
+  // //--background-tertiary-shadow:
+
+  // /* font */
+  // --font-family-default: 'Roboto', sans-serif;
+  // --font-weight-regular: 400;
+  // --font-weight-medium: 500;
+  // --font-weight-light: 300;
+  // --font-size-14: 14px;
+  // --font-size-16: 16px;
+}
+
+@font-face {
+  font-family: 'Helvetica Neue Bold';
+  src: url('assets/fonts/Helvetica-Neue-Bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Helvetica Neue Medium';
+  src: url('assets/fonts/Helvetica-Neue.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Helvetica Neue';
+  src: url('assets/fonts/Helvetica-Neue.ttf') format('truetype');
+}
+
+body {
+  background: var(--background-default);
+  color: var(--foreground-default);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-14);
+}
+
+h1, h2, h3, h4, h5, h6{
+  font-family: 'Helvetica Neue Bold';
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family-default);
+}
+
+@font-face {
+  font-family: 'Helvetica Neue Bold';
+  src: url('assets/fonts/Helvetica-Neue-Bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Helvetica Neue Medium';
+  src: url('assets/fonts/Helvetica-Neue.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('assets/fonts/Roboto-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Roboto Regular';
+  src: url('assets/fonts/Roboto-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Roboto Bold';
+  src: url('assets/fonts/Roboto-Bold.ttf') format('truetype');
+}
+
+body {
+  background: var(--background-default);
+  color: var(--foreground-default);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-14);
+}
+
+h1, h2, h3, h4, h5, h6{
+  font-family: 'Helvetica Neue Bold';
+}
+
+p,  small, input, select, option {
+  font-family: 'Helvetica Neue';
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family-default);
+}
+
+::ng-deep .mat-checkbox-frame{
+  border-radius: 2px !important;
+}
+
+
+*::-webkit-scrollbar {
+  width: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background-color: #293645;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #3F6179;
+  border: 0.2px solid #293645;
+  border-radius: 4px;
+}

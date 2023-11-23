@@ -1,0 +1,168 @@
+<listing-content-area [listOptions]="listOptions" pageTitle="Trip Management" id="setPgeWdt"
+    breadcrumb="Trip Management >> Trip Details >> Route" [isCardSideBar]="true">
+    <div style="position: sticky; right: 0px; background-color: #1f2327; z-index: 10000;">
+        <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+            (afterTabSelected)="afterTabSelected($event)"></tabs>
+    </div>
+    <tabs [tabs]="mainContentOptions.tabs" style=" display: block; margin: 0 10px; position: absolute; z-index: 99999;
+          width: -webkit-fill-available; top: 0;">
+    </tabs>
+    <div class="data-container" style="background-color: #1e232700;">
+        <ng-container *ngIf="activeSlide === 'Overview'">
+            <div id="geofencedetails"
+                style="background: #212C38; border-radius: 8px; padding: 0px 12px; margin-top: 13px;">
+                <div class="row" style="border-bottom: .2px solid #4e5458;height: 94px;">
+                    <div class="col-md-4" style="border-right: 1px solid #4E5458;padding: 20px;">
+                        <p class="m-0 pt-2"><label for="inputPassword5" style="padding-left:20px;margin-bottom: 5px;"
+                                class="form-label content-heading">Model</label></p>
+                        <p class="content-desc" style="padding-left:20px;margin-bottom: 5px;">
+                            {{selectedTrip.tblVehicleModel?.model }}</p>
+                    </div>
+                    <div class="col-md-4" style="border-right: 1px solid #4E5458;padding: 20px;">
+                        <p class="m-0 pt-2">
+                            <label for="inputPassword5" style="margin-bottom: 5px;"
+                                class="form-label content-heading">Registration No</label>
+                        </p>
+                        <p class="content-desc bindWord" style="margin-bottom: 5px;">{{selectedTrip.chassisNo}}</p>
+                    </div>
+                    <div class="col-xs-12 col-md-4" style="padding: 20px;">
+                        <p class="m-0 pt-2">
+                            <label for="inputPassword5" class="form-label content-heading"
+                                style="margin-bottom: 5px;">VIN</label>
+                        </p>
+                        <p class="content-desc" style="margin-bottom: 5px;">{{selectedTrip.vin}}</p>
+                    </div>
+                </div>
+                <div class="row" style="border-bottom: 1px solid #4E5458;height: 94px;">
+                    <div class="col-md-4" style="border-right: 1px solid #4E5458;padding: 20px;">
+                        <p class="m-0 pt-2"><label for="inputPassword5" style="padding-left:20px; margin-bottom: 5px;"
+                                class="form-label content-heading">Driver</label></p>
+                        <p style="padding-left:18px;margin-bottom: 5px;">
+                            <label class="switch">
+
+                                <span>{{selectedTripDetails['Driver Name'] }}</span>
+                                &nbsp;<span style="color: #c1d82f;cursor: pointer;"
+                                    (click)="redirectToDriverscoreScreen();"> View Driver Score</span>
+
+                            </label>
+                        </p>
+                    </div>
+                    <div class="col-md-4" style="border-right: 1px solid #4E5458;padding: 20px;">
+                        <p class="m-0 pt-2"><label for="inputPassword5" class="form-label content-heading"
+                                style="margin-bottom: 5px;">Distance</label></p>
+                        <p class="content-desc" style="margin-bottom: 5px;">
+                            {{uptoTwoDecimalData(selectedTripDetails['Distance in Km']) || '-' }}</p>
+                    </div>
+                    <div class="col-xs-12 col-md-4" style="padding: 20px;">
+                        <p class="m-0 pt-2"><label for="inputPassword5" class="form-label content-heading"
+                                style="margin-bottom: 5px;">Duration</label></p>
+                        <p class="content-desc" style="margin-bottom: 5px;">
+                            {{(selectedTripDetails['Duration in Hrs']) }} {{"hrs"}}</p>
+                    </div>
+                </div>
+                <div class="row" style="height: 94px;">
+                    <div class="col-md-4" style="border-right: 1px solid #4E5458;padding: 20px;">
+                        <p class="m-0 pt-2"><label for="inputPassword5" style="padding-left:20px;margin-bottom: 5px;"
+                                class="form-label content-heading">Tripped on</label></p>
+                        <p class="content-desc" style="padding-left:20px;margin-bottom: 5px;">
+                            {{ selectedTripDetails['Start Time'] || '-' }}
+                        </p>
+                    </div>
+                    <div class="col-md-4" style="border-right: 1px solid #4E5458;padding: 20px;">
+                        <p class="m-0 pt-2">
+                            <label for="inputPassword5" class="form-label content-heading"
+                                style="margin-bottom: 5px;">Status</label>
+                        </p>
+                        <p class="content-desc" style="margin-bottom: 5px;">{{selectedTripDetails.Status || '-' }}</p>
+                    </div>
+                    <div class="col-xs-12 col-md-4" style="padding: 20px;">
+                        <p class="m-0 pt-2"><label for="inputPassword5" class="form-label content-heading"
+                                style="margin-bottom: 5px;">Overall Trip Score</label></p>
+
+                        <p class="content-desc" style="margin-bottom: 5px;">{{ selectedTripDetails['Overall trip score']
+                            || '-' }} /10</p>
+                    </div>
+                </div>
+            </div>
+            <div class="second-container" style="height: 97px; margin-top: 18px;border-radius: 8px;">
+                <div class="icon-container" style="width: 20%;height: 90px;background: #212C38; border-radius: 8px;">
+                    <div class="icon-content" style="padding-left:20px;padding-top:6px;">
+                        <span style="color: white; font-size: 24px;">10</span>
+                        <span style="color: #BBBDC0;font-size: 19px;margin-top: 6px;">Stops</span>
+
+                    </div>
+                    <div style="padding-right: 20px;">
+                        <img src="assets\img\icon\Trip.svg" alt="">
+                    </div>
+                </div>
+                <div class="icon-container" style="width: 20%;height: 90px;background: #212C38;; border-radius: 8px;">
+                    <div class="icon-content" style="padding-left:20px;padding-top:6px;">
+                        <span style="color: white; font-size: 24px;">{{selectedTripDetails['Alerts'] || '-' }}</span>
+                        <span style="color: #BBBDC0;font-size: 19px;margin-top: 6px;">Alerts</span>
+
+                    </div>
+                    <div style="padding-right: 20px;">
+                        <img src="assets\img\icon\Alert.svg" alt="">
+                    </div>
+                </div>
+                <div class="icon-container" style="width: 20%;height: 90px;background: #212C38; border-radius: 8px;">
+                    <div class="icon-content" style="padding-left:20px;padding-top:6px;">
+                        <span style="color: white; font-size: 24px;">{{selectedTripDetails['Avg Speed kph'] ||
+                            '-'}}</span>
+                        <span style="color: #BBBDC0;font-size: 19px;margin-top: 6px;">Avg Speed</span>
+
+                    </div>
+                    <div style="padding-right: 20px;">
+                        <img src="assets\img\icon\Fleet_Management_location.svg" alt="">
+                    </div>
+                </div>
+                <div class="icon-container" style="width: 20%;height: 90px;background: #212C38; border-radius: 8px;">
+                    <div class="icon-content" style="padding-left:20px;padding-top:6px;">
+                        <span style="color: white; font-size: 24px;">{{selectedTripDetails['MaxSpeed'] || '-'}}</span>
+                        <span style="color: #BBBDC0;font-size: 19px;margin-top: 6px;">Max speed</span>
+
+                    </div>
+                    <div style="padding-right: 20px;">
+                        <img src="assets\img\icon\Fleet_Management_location.svg" alt="">
+                    </div>
+                </div>
+                <div class="icon-container" style="width: 20%;height: 90px;background: #212C38; border-radius: 8px;">
+                    <div class="icon-content" style="padding-left:20px;padding-top:6px;">
+                        <span style="color: white; font-size: 24px;">
+                            {{uptoTwoDecimalData(selectedTripDetails['FuelConsumption']) || '-' }}
+                        </span>
+                        <span style="color: #BBBDC0;font-size: 19px;margin-top: 6px;">Litter fuel</span>
+
+                    </div>
+                    <div style="padding-right: 20px;">
+                        <img src="assets\img\icon\Vehicle_fault.svg" alt="">
+                    </div>
+                </div>
+            </div>
+            <div *ngIf="routeArr.length === 0" class="upper-container"
+                style="width:100%;height: 323px;border-radius: 8px;margin-top:20px">
+                <div
+                    style="width: 100%;height: 24px;text-align: center;padding: 30px;background: #212C38;font-family: 'Work Sans';font-style: normal;font-weight: 500;font-size: 16px;line-height: 24px;padding-bottom: 50px;padding-top: 25px;">
+                    No location data found for this trip.</div>
+            </div>
+            <div *ngIf="routeArr.length > 0" class="second-container" style="height: 500px; margin-top: 18px;">
+                    <div id="geoFenceMap"></div>
+            </div>
+
+            <div *ngIf="routeArr.length > 0" class="upper-container row"
+                style="width:100%;height: 100%;border-radius: 8px; background: #202e38;margin-top: 18px;">
+                <div
+                    style="border-bottom: 1px solid rgba(109, 110, 112, 0.4);padding: 24px;font-family: 'Work Sans';font-style: normal;font-weight: 500;font-size: 16px;line-height: 24px;">
+                    Speed Graph and Events </div>
+                <div>
+                    <ngx-charts-area-chart #chart [view]="view" [scheme]="colorScheme" [results]="fSpeedArr"
+                        [gradient]="gradient" [xAxis]="showXAxis" [yAxis]="showYAxis" [legend]="showLegend"
+                        [showXAxisLabel]="showXAxisLabel" [showYAxisLabel]="showYAxisLabel" [xAxisLabel]="xAxisLabel"
+                        [yAxisLabel]="yAxisLabel">
+                    </ngx-charts-area-chart>
+                </div>
+            </div>
+        </ng-container>
+    </div>
+
+</listing-content-area>

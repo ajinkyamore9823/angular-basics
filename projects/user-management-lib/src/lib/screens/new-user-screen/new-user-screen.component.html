@@ -1,0 +1,123 @@
+<base-layout pageTitle="User Management" breadcrumb="User Management > New User">
+  <div class="container-fluid py-4 px-5" style="padding-right: 24px !important;">
+    <creation-content-area [contentOptions]="contentOptions">
+      <form [formGroup]="newUserForm" (ngSubmit)="saveUser()" style="max-width: 60%;flex: 1;margin: 20px auto;">
+
+        <div class="form-group form-flat">
+          <img src="assets/img/user-icon.svg" alt="user-icon" style="margin-top: 0.5em; height: 44px; width: 22px;">
+          <div class="p-2"></div>
+          <div class="w-100">
+            <label for="first_name">First Name:</label>
+            <input placeholder="John" id="first_name" formControlName="firstName" class="form-control" type="text"
+              autocomplete="off" (change)="checkMultipleSpace($event.target)">
+            &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+              *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('firstName')).hasError">
+              {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('firstName')).getErrorMsg }}
+            </small>
+
+          </div>
+          <div class="p-2"></div>
+          <div class="w-100">
+            <label for="last_name">Last Name:</label>
+            <input placeholder="Doe" formControlName="lastName" id="last_name" class="form-control" type="text"
+              autocomplete="off" (change)="checkMultipleSpace($event.target)">
+            &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+              *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('lastName')).hasError">
+              {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('lastName')).getErrorMsg }}
+            </small>
+          </div>
+        </div>
+
+        <div class="form-group form-flat">
+          <img src="assets/img/email-icon.svg" alt="user-icon" style=" margin-top: 1em; height: 44px; width: 22px;">
+          <div class="p-2"></div>
+          <div class="w-100">
+            <label for="email">Email ID:</label>
+            <input placeholder="xyz@abcd.com" formControlName="email" id="email" class="form-control" type="email"
+              autocomplete="off">
+            &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+              *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('email')).hasError">
+              {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('email')).getErrorMsg }}
+            </small>
+
+          </div>
+        </div>
+
+        <div class="form-group form-flat">
+          <img src="assets/img/phone-icon.svg" alt="user-icon" style=" margin-top: 1em; height: 44px; width: 22px;">
+          <div class="p-2"></div>
+          <div class="w-100">
+            <label for="phone">Phone:</label>
+            <input placeholder="+1 7877229900" formControlName="phoneNumber" id="phone" class="form-control" 
+              autocomplete="off">
+            &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+              *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('phoneNumber')).hasError">
+              {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('phoneNumber')).getErrorMsg }}
+            </small>
+          </div>
+        </div>
+
+        <div *ngIf="false" class="form-group form-flat">
+          <img src="assets/img/phone-icon.svg" alt="user-icon" style=" height: 44px; width: 22px;">
+          <div class="p-2"></div>
+          <div class="w-100">
+            <label for="userDetails">User Details:</label>
+            <input placeholder="+1 7877229900" formControlName="userDetails" id="userDetails" class="form-control"
+              type="text" autocomplete="off">
+            &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+              *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('userDetails')).hasError">
+              {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('userDetails')).getErrorMsg }}
+            </small>
+          </div>
+        </div>
+
+
+        <div class="form-group form-flat">
+          <img src="assets/img/role-icon.svg" alt="user-icon" style=" margin-top: 0.5em; height: 44px; width: 22px;">
+          <div class="p-2"></div>
+          <div class="w-100">
+            <label for="first_name">Role:</label>
+            <div class="input-group mb-2" (click)="onRolesClicked()">
+              <input disabled="true" id="password_input" style="border-right: none;" formControlName="userRoles"
+                class="form-control" type="text" placeholder="Select User Role" autocomplete="off">
+              <div class="input-group-append" >
+                <button class="mr-2" type="button" mat-icon-button matSuffix>
+                  <mat-icon class="eye-grey">menu</mat-icon>
+                </button>
+              </div>
+            </div>
+            &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+              *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('userRoles')).hasError">
+              {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('userRoles')).getErrorMsg }}
+            </small>
+          </div>
+        </div>
+        <div class="form-group form-flat">
+          <img src="assets/img/customer-icon.svg" alt="user-icon" style=" height: 44px; width: 22px;">
+          <div class="p-2"></div>
+          <div class="w-100">
+            <label for="selectedCustomers">Customers:</label>
+            <div class="input-group mb-2" (click)="onCustomerClicked()">
+              <input disabled="true" id="selectedCustomers" style="border-right: none;"
+                formControlName="selectedCustomers" class="form-control" type="text" autocomplete="off"
+                placeholder="Select Customers">
+              <div class="input-group-append" >
+                <button class="mr-2" type="button" mat-icon-button matSuffix>
+                  <mat-icon class="eye-grey">menu</mat-icon>
+                </button>
+              </div>
+            </div>
+            &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+              *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('selectedCustomers')).hasError">
+              {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('selectedCustomers')).getErrorMsg }}
+            </small>
+          </div>
+        </div>
+
+
+
+      </form>
+
+    </creation-content-area>
+  </div>
+</base-layout>

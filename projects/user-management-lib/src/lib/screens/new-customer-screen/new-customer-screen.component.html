@@ -1,0 +1,81 @@
+<base-layout pageTitle="Customer Management" breadcrumb="Customer Management > Create Customer">
+  <div class="container-fluid py-4 px-5" style="padding-right: 24px !important;">
+    <creation-content-area [contentOptions]="contentOptions">
+      <form [formGroup]="newCustomerForm" (ngSubmit)="saveCustomer()" style="max-width: 60%;flex: 1;margin: 0 auto;">
+
+        <div class="row">
+          <div class="col-md-12">
+            <div class="form-group" style="display: flex; margin: 20px 0;">
+              <img src="assets/img/Customer .svg" alt="user-icon" style="margin-top: 1em;height: 44px;width: 22px;">
+              <div class="p-2"></div>
+              <div class="w-100">
+                <label for="customer_name">Customer Name:</label>
+                <input autocomplete='off'  placeholder="Enter Customer Name" id="customer_name" formControlName="customerName"
+                  class="form-control" type="text" autocomplete="off" (change)="checkMultipleSpace($event.target)">
+                  &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+                  *ngIf="errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('customerName')).hasError">
+                  {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('customerName')).getErrorMsg }}
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-12">
+            <div class="form-group" style="display: flex; margin: 20px 0;">
+              <img src="assets/img/email-icon.svg" alt="user-icon" style="margin-top: 1em;height: 44px;width: 22px;">
+              <div class="p-2"></div>
+              <div class="w-100">
+                <label for="email">Email ID:</label>
+                <input autocomplete='off' placeholder="xyz@abcd.com" formControlName="email" id="email" class="form-control" type="email">
+                &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+                  *ngIf="errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('email')).hasError">
+                  {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('email')).getErrorMsg }}
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-12">
+            <div class="form-group" style="display: flex; margin: 20px 0;">
+              <img src="assets/img/phone-icon.svg" alt="user-icon" style="margin-top: 1em;height: 44px;width: 22px;">
+              <div class="p-2"></div>
+              <div class="w-100">
+                <label for="phone">Phone:</label>
+                <input autocomplete='off' placeholder="+1 7877229900" formControlName="phoneNumber" id="phone" class="form-control"
+                  type="text" autocomplete="off">
+                  &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+                  *ngIf="errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('phoneNumber')).hasError">
+                  {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('phoneNumber')).getErrorMsg }}
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-12">
+            <div class="form-group" style="display: flex; margin: 20px 0;">
+              <img src="assets/img/location-icon.svg" alt="location-icon"
+                style="margin-top: 1em;height: 44px;width: 22px;">
+              <div class="p-2"></div>
+              <div class="w-100">
+                <label for="location">Location:</label>
+                <input autocomplete='off' placeholder="Select Location" formControlName="location" id="location" class="form-control"
+                  type="text" autocomplete="off">
+                  &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+                  *ngIf="errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('location')).hasError">
+                  {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('location')).getErrorMsg }}
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </form>
+    </creation-content-area>
+  </div>
+</base-layout>

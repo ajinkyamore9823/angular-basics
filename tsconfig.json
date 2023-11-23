@@ -1,0 +1,126 @@
+{
+  "compileOnSave": true,
+  "compilerOptions": {
+    "baseUrl": "./",
+    "outDir": "./dist/out-tsc",
+    "sourceMap": true,
+    "declaration": false,
+    "downlevelIteration": true,
+    "experimentalDecorators": true,
+    "module": "esnext",
+    "moduleResolution": "node",
+    "importHelpers": true,
+    "target": "es2015",
+    "skipLibCheck": true,
+    "emitDecoratorMetadata": false,
+    "typeRoots": [
+      "node_modules/@types"
+    ],
+    "lib": [
+      "es2018",
+      "dom",
+      "esnext.bigint"
+    ],
+    "paths": {
+      "@angular/*": [
+        "../node_modules/@angular/*"
+      ],
+      "shared-material-lib": [
+        "dist/shared-material-lib"
+      ],
+      "shared-material-lib/*": [
+        "dist/shared-material-lib/*"
+      ],
+      "authentication-lib": [
+        "dist/authentication-lib"
+      ],
+      "authentication-lib/*": [
+        "dist/authentication-lib/*"
+      ],
+      "common-lib": [
+        "dist/common-lib"
+      ],
+      "common-lib/*": [
+        "dist/common-lib/*"
+      ],
+      "binary-upload-lib": [
+        "dist/binary-upload-lib/binary-upload-lib",
+        "dist/binary-upload-lib"
+      ],
+      "campaign-management-lib": [
+        "dist/campaign-management-lib/campaign-management-lib",
+        "dist/campaign-management-lib"
+      ],
+      "api-lib": [
+        "dist/api-lib"
+      ],
+      "api-lib/*": [
+        "dist/api-lib/*"
+      ],
+      
+      "access-control-lib": [
+        "dist/access-control-lib"
+      ],
+      "access-control-lib/*": [
+        "dist/access-control-lib/*"
+      ],
+      "driver-management-lib": [
+        "dist/driver-management-lib/driver-management-lib",
+        "dist/driver-management-lib"
+      ],
+      "fleet-management-lib": [
+        "dist/fleet-management-lib/fleet-management-lib",
+        "dist/fleet-management-lib"
+      ],
+      "trip-management-lib": [
+        "dist/trip-management-lib/trip-management-lib",
+        "dist/trip-management-lib"
+      ],
+      "my-package-lib": [
+        
+        "dist/my-package-lib/my-package-lib",
+        "dist/my-package-lib/*"
+      ],
+      "device-management-lib": [
+        "dist/device-management-lib"
+      ],
+      "device-management-lib/*": [
+        "dist/device-management-lib/*"
+      ],
+      "package-management-lib": [
+        "dist/package-management-lib/package-management-lib",
+        "dist/package-management-lib"
+      ],
+      "role-management": [
+        "dist/role-management/role-management",
+        "dist/role-management"
+      ],
+      "over-the-air-updates-lib": [
+        "dist/over-the-air-updates-lib"
+      ],
+      "over-the-air-updates-lib/*": [
+        "dist/over-the-air-updates-lib/*"
+      ],
+      "software-management-lib": [
+        "dist/software-management-lib/software-management-lib",
+        "dist/software-management-lib"
+      ],
+      
+      "software-packagenew-lib": [
+        "dist/software-packagenew-lib/software-packagenew-lib/*",
+        "dist/software-packagenew-lib"
+      ],
+      "software-version-lib": [
+        "dist/software-version-lib/software-version-lib",
+        "dist/software-version-lib"
+      ],
+      "user-management-lib": [
+         "dist/user-management-lib"
+      ]
+    }
+  },
+  "angularCompilerOptions": {
+    "fullTemplateTypeCheck": true,
+    "strictInjectionParameters": true
+  }
+}

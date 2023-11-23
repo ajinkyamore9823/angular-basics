@@ -1,0 +1,97 @@
+@import "./roles-selection.scss" ;
+
+@import "../../../../../user-management-lib/src/lib/popups/selection-popup2.scss" ;
+
+// .x-icon-wrapper {
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   height: 35px;
+//   width: 35px;
+//   border-radius: 1000px;
+//   background-color: #3F6179;
+//   text-align: center;
+
+//   mat-icon {
+//     font-size: 20px;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//   }
+// }
+
+// .done-icon {
+//   color: #000;
+// }
+// /* Note: If you're using an SVG icon, you should make the class target the `<svg>` element */
+// .done-icon svg {
+//   fill: #000;
+// }
+
+
+// .y-icon-wrapper {
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   height: 35px;
+//   width: 35px;
+//   border-radius: 1000px;
+//   background-color: var(--yellow);
+//   // display: inline-block;
+//   text-align: center;
+
+//   mat-icon {
+//     font-size: 20px;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//   }
+// }
+
+.roles-select-wrapper {
+  display: block;
+  border: 1px solid var(--yellow);
+  border-radius: 8px;
+  width: 300px;
+  position: absolute;
+  top: 30%;
+  left: 40%;
+  background-color: #202E38;
+  z-index: 1000;
+
+  .roles-select-header {
+    display: flex;
+    align-items: center;
+    padding: 1em;
+    justify-content: space-between;
+    border-bottom: 1px solid #7B7B7B;
+  }
+
+  .roles-select-body {
+    padding: 1em;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+    height: 50vh;
+
+    &::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background-color: #293645;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: #3F6179;
+      border: 0.2px solid #293645;
+      border-radius: 4px;
+    }
+
+    mat-radio-button {
+      display: block;
+      width: 100%;
+      padding: 0.5em;
+    }
+  }
+}

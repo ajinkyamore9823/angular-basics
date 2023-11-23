@@ -1,0 +1,11 @@
+@import "../../select-common.scss" ;
+
+::ng-deep .mat-select-panel{
+    width: 100%;
+}
+
+.dropdownLabel{
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

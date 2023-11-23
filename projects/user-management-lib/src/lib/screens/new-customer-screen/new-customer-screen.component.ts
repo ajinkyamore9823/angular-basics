@@ -1,0 +1,133 @@
+import { Component, OnInit } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
+import { CustomerDTO } from 'api-lib';
+import { IntercomService, emailValidator, ErrorHandlingService, TOASTER_TYPES } from 'common-lib';
+import { UserResourceService } from 'api-lib';
+import { Router } from '@angular/router';
+
+
+@Component({
+  selector: 'lib-new-customer-screen',
+  templateUrl: './new-customer-screen.component.html',
+  styleUrls: ['./new-customer-screen.component.scss']
+})
+export class NewCustomerScreenComponent implements OnInit {
+
+  showCustomers = false;
+  newCustomerForm: FormGroup;
+
+  contentOptions = {
+    createBtn: 'Create Customer',
+    cancleBtn: 'Cancel',
+    tab: ['New Customer'],
+    onCreateClicked: this.saveCustomer.bind(this),
+    onCancleClicked: this.goBack.bind(this)
+  };
+  missedFields = [];
+
+  constructor(
+    private intercom: IntercomService,
+    private userResourceService: UserResourceService,
+    private dialog: MatDialog,
+    public errorHandlingService: ErrorHandlingService, private router: Router) { }
+
+  ngOnInit(): void {
+    this.newCustomerForm = new FormGroup({
+      customerName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z0-9])([-. &a-zA-Z0-9]+[a-zA-Z0-9])?$/)), Validators.maxLength(255), Validators.minLength(3)]),
+      email: new FormControl(null, [Validators.email, Validators.required, emailValidator]),
+      phoneNumber: new FormControl(null, [Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
+      location: new FormControl(null, [Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(100)])
+    });
+  }
+
+  get formControls() {
+    return this.newCustomerForm.controls;
+  }
+
+  validate() {
+    this.missedFields = [];
+    this.newCustomerForm.markAllAsTouched();
+    if (this.getVal('customerName').length === 0 || this.getVal('email').length === 0 ) {
+      return false;
+    }
+    // this.formControls.customerName.value = this.formControls.customerName.value.replace(/ {2,}/g, ' ').trim();
+    return true;
+  }
+
+  checkMultipleSpace(ele) {
+    ele.value = ele.value.replace(/ {2,}/g, ' ').trim();
+  }
+
+  getVal(key) {
+    const v = this.newCustomerForm.get(key).value || '';
+    console.log(key, v);
+    if (v.length === 0) { this.missedFields.push(key); }
+    return v;
+  }
+
+
+  saveCustomer() {
+    if (!this.validate()) {
+      console.log(this.newCustomerForm.hasError);
+      this.intercom.showToaster('Please fill missing details', `Please fill information for ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
+      return;
+    }
+    if (this.newCustomerForm.invalid) {
+      this.intercom.showToaster('Form validation failed', 'Please enter valid data for input fields', TOASTER_TYPES.ERROR);
+      return;
+    }
+
+
+    this.intercom.showToaster('Please wait', `Creating new Customer !`, TOASTER_TYPES.LOADING, 20);
+    this.newCustomerForm.markAllAsTouched();
+    if (this.newCustomerForm.invalid) {
+      return;
+    }
+    let requestObj: CustomerDTO | any;
+    requestObj = {
+      name: this.formControls.customerName.value,
+      contactNo: this.formControls.phoneNumber.value,
+      email: this.formControls.email.value,
+      isActive: true,
+      location: this.formControls.location.value
+    };
+    this.userResourceService.createCustomerUsingPOST(requestObj).subscribe((resp) => {
+      console.log('Customer Created Successfully.', resp);
+      let newCustomer;
+      newCustomer = {
+        contactNo: resp.contactNo,
+        customerId: resp.id,
+        email: resp.email,
+        isActive: resp.isActive,
+        location: resp.location,
+        name: resp.name
+      };
+      this.intercom.setPersist('selectionCustomer', newCustomer)
+      // this.intercom.selectionCustomer = newCustomer;
+      this.intercom.showToaster('Success', `Customer created successfully !`, TOASTER_TYPES.SUCCESS);
+      this.router.navigate(['screens/user-mgmt/customer-details']);
+    }
+    , (err) => {
+            let title = 'Customer Creation Failed';
+let desc = `Customer creation failed due to "${err?.error?.detail}"`;
+if(err.status === 403){
+  title = "Access Denied"
+  desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+}
+      this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+      // console.log("err in creating customer",err)
+    });
+    console.log('Final object to be sent to backend.', requestObj);
+  }
+
+
+  onCustomersSelection($event) {
+    console.log($event);
+  }
+
+  goBack(){
+    window.history.back();
+  }
+
+}

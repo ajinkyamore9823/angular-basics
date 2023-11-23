@@ -1,0 +1,245 @@
+<div class="container-fluid py-4 px-5" style="padding-right: 24px !important; background-color:#232f37; margin-top: 20px; display: flex;">
+  <form [formGroup]="newCampaignForm" style="max-width: 60%; flex: 1; margin: 0 auto;">
+    <div style="display: flex; flex-direction: column;">
+   
+      <!-- Top Section -->
+      <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: flex-start;">
+
+        <!-- Left Part of Top Section -->
+        <div style="flex-basis: 400px; margin-right: 40px;">
+          <!-- Target Type -->
+          <div style="padding: 28px 0;">
+            <div class="form-group form-flat d-flex align-items-center">
+             <div class="p-2"></div>
+              <div class="w-100">
+                <label for="email">Target Package Details:</label>
+          <h3 style="word-break: break-all; font-family: 'Helvetica Neue Bold'; font-size: 14px;">
+            {{ data?.filename }}
+          </h3>
+          &nbsp;
+          <small style="font-size: 12px; line-height: 41px; font-family: 'Helvetica Neue';" class="form-text text-danger"
+            *ngIf="!data?.filename">
+            Please select package
+          </small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Device Count -->
+          <div style="padding: 20px 0;">
+            <div class="form-group form-flat d-flex align-items-center">
+             <div class="p-2"></div>
+              <div class="w-100">
+                <label for="email">Device Count:</label>
+          <h3 style="font-family: 'Helvetica Neue Bold'; font-size: 14px;">
+            {{ selectedDevicesCount }}
+          </h3>
+          <small style="font-size: 12px; line-height: 41px; font-family: 'Helvetica Neue';" class="form-text text-danger"
+            *ngIf="!selectedDevicesCount">
+            Please select device
+          </small>
+              </div>
+            </div>
+          </div>
+         
+        </div>
+        <div style="width: 40px;"></div>
+        <!-- Right Part of Top Section -->
+        <div style="flex-basis: 400px;">
+          <!-- Batch Orchestration Type -->
+          <div style="padding-bottom: 20px; padding-right: 0px;">
+          
+            <div style="padding: 20px 0;">
+              <div class="form-group form-flat d-flex align-items-center">
+                
+                  <div class="p-2"></div>
+                <div class="w-100 d-flex align-items-center">
+                  
+                  <label style="margin-right: 5px;">Batch Orchestration Strategy</label>
+                  <div class="help-container">
+                    <button (click)="handleButtonClick()" aria-label="More help for 'Frontend URL'"
+                            class="pf-c-form__group-label-help custom-help-button">
+                    <svg fill="none" height="1.5em" width="1.5em" viewBox="0 0 1024 1024" aria-hidden="true" role="img">
+                      <circle cx="512" cy="512" r="400" fill="none" stroke="#9e9e9e" stroke-width="100" />
+                      <text x="50%" y="50%" text-anchor="middle" dy=".4em" fill="#9e9e9e" font-size="800">?</text>
+                    </svg>
+                  </button>
+                  
+                 
+                </div>
+                  &nbsp;
+    
+                  <div class="mt-2" style="margin-left: 105px;">
+                    <label class="switch">
+                      <input type="checkbox" [(ngModel)]="selectedOrchestrationType" formControlName="selectedOrchestrationType" (click)="toggleFormControls(newCampaignForm.get('selectedOrchestrationType').value)">
+
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+                  
+                  
+                </div>
+               
+              </div>
+              <div style="border-top: 1px solid #6D6E7066; width: 425px; margin-top: 1px;"></div>
+              <div class="help-box" [ngClass]="{ 'show': helpBoxOpen }">
+                <p *ngIf="helpBoxOpen">
+                  If batch orchestration is enabled, the OTA performed on devices are in batch. Devices per batch are sorted based on connection status and ids in ascending order.
+                </p>
+              </div>
+              
+            </div>
+           
+            <div *ngIf="newCampaignForm.get('selectedOrchestrationType').value === true">
+    
+    
+              <div style="padding: 20px 0;">
+                <div class="form-group form-flat d-flex align-items-center">
+                  <div class="p-2"></div>
+                  <div class="w-100">
+                    <label for="batchOrchestrationType">Batch Orchestration Type:</label>
+                    <div class="mt-2"> <!-- Add margin-top to create space -->
+                      <label>
+                        <input type="radio" (change)="onOrchestrationTypeChange($event)" formControlName="batchOrchestrationType" value="manual"> &nbsp; Manual
+                      </label>
+                      &nbsp;&nbsp;&nbsp;
+                      <label>
+                        <input type="radio" (change)="onOrchestrationTypeChange($event)" formControlName="batchOrchestrationType" value="automatic">&nbsp; Automatic
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+    
+              <div style="padding: 20px 0;">
+                <div class="form-group form-flat d-flex align-items-center">
+                  <div class="p-2"></div>
+                  <div class="w-100">
+                    <label for="deviceCount">Device Count Per Batch:</label>
+                    <input type="number" placeholder="Enter Device Count" formControlName="deviceCount"
+                    [disabled]="newCampaignForm.get('selectedOrchestrationType').value" min="0" class="form-control">
+                  
+                    </div>
+    
+                </div>
+              </div>
+              
+              <div style="padding: 20px 0;">
+                <div class="form-group form-flat d-flex align-items-center">
+                 <div class="p-2"></div>
+                  <div class="w-100">
+                    <label for="batchExecutionPercentage">Batch Execution Percentage:</label>
+                    <input type="number" placeholder="Enter Batch Execution Percentage"
+                      formControlName="batchExecutionPercentage" [disabled]="!isBatchOrchestration" min="0" max="100"
+                      class="form-control">
+                    
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+     <!-- Horizontal Line -->
+<div style="border-top: 1px solid #6D6E7066; height: 1px; width:925px; margin: 24px 0; top: 199px;"></div>
+
+      <div style="padding: 20px 0;">
+        <div class="form-group form-flat d-flex align-items-center">
+         <div class="p-2"></div>
+          <div class="w-100">
+            <label for="campaignName">Campaign Name:</label>
+            <div class="input-group">
+              <input
+                id="campaignName"
+                name="campaignName"
+                class="form-control"
+                type="text"
+                maxlength=50
+                autocomplete="off"
+                style="height: 47px; border-radius: 8px; border: 1px solid #6D6E7066; gap: 10px;"
+                [value]="newCampaignForm.get('campaignNamePrefix').value + ' - ' + newCampaignForm.get('campaignName').value"
+                (input)="onCampaignNameChange($event)"
+              />
+            </div>
+            <small style="font-size: 12px;" class="form-text text-danger" *ngIf="newCampaignForm.get('campaignName').hasError('required') && newCampaignForm.get('campaignName').touched">
+                {{ errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignName')).getErrorMsg }}
+            </small>
+            <small style="font-size: 12px;" class="form-text text-danger" *ngIf="newCampaignForm.get('campaignName').hasError('maxlength') && newCampaignForm.get('campaignName').touched">
+              Campaign name cannot exceed 50 characters.
+          </small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Campaign Description -->
+      <div style="padding: 20px 0;">
+        <div class="form-group form-flat d-flex align-items-center">
+         <div class="p-2"></div>
+          <div class="w-100">
+            <label for="email">Campaign Description:</label>
+            <textarea formControlName="campaignDescription" maxlength=100 id="campaignDesc" name="campaignDesc" placeholder="Enter Campaign Description" class="form-control" type="text" autocomplete="off" style="width: 882px; height: 84px; padding: 12px 4px 4px 12px; border-radius: 8px; border: 1px solid #6D6E7066; gap: 10px;"></textarea>
+      &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger" *ngIf="errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignDescription')).hasError">
+        {{ errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignDescription')).getErrorMsg }}
+        
+      </small>
+
+      <small style="font-size: 12px; line-height: 41px;" class="form-text text-danger" *ngIf="newCampaignForm.get('campaignDescription').hasError('pattern')">
+        Special characters are not allowed.
+      </small>
+      
+     
+          </div>
+        </div>
+      </div>
+
+     <!-- Horizontal Line -->
+<div style="border-top: 1px solid #6D6E7066; width:925px; height: 1px; margin: 24px 0; top: 199px;"></div>
+
+      <!-- Bottom Section -->
+      <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: flex-start;">
+
+        <!-- Left Part of Bottom Section -->
+        <div style="flex: 1;">
+          <!-- Priority -->
+          <div style="padding: 20px 0;" class="dropDown">
+            <div class="form-group form-flat d-flex align-items-center">
+               <div class="p-2"></div>
+              <div class="w-100">
+                <label for="email">Priority:</label>
+                <app-dropdown id="priority" [options]="priorityOptions" 
+                [(value)]="selectedPriority" (afterSelected)="afterSelectingPriorityType($event)" style="width: 425px;">
+                </app-dropdown>
+                
+                
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Part of Bottom Section -->
+        <div style="flex: 1;">
+          <!-- Number of Retries -->
+          <div style="padding: 20px 0;">
+            <div class="form-group form-flat d-flex align-items-center">
+              <div class="p-2"></div>
+              <div class="w-100">
+                <label for="numberOfRetries">Number Of Re-tries:</label><br>
+                <input type="number" formControlName ="numberOfRetries" id="numberOfRetries"
+                 name="numberOfRetries" class="form-control" placeholder="Enter Number of Retries" 
+                style="width: 425px; height: 47px; padding: 12px; border-radius: 8px; border: 1px solid #6D6E7066; gap: 10px;">
+                &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                *ngIf="errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('numberOfRetries')).hasError">
+                {{ errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('numberOfRetries')).getErrorMsg }}
+              </small>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,12 @@
+:ng-deep .mat-menu-panel{
+  width: 21rem !important;
+  max-width: 400px !important;
+}
+
+:ng-deep mat-dialog-container{
+  overflow: hidden !important;
+}
+.form-control{
+  background: #202E38;
+  color: #FFFF;
+}

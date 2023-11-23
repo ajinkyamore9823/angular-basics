@@ -1,0 +1,33 @@
+<section class="tabs-container" [class.simple]="!showBtn">
+  <span *ngIf="showBtn" class="change-btn prev" (click)="scrollTab(-1)" [class.hide]="atStart">&lsaquo;</span>
+
+  <ul class="tabs" [ngStyle]="{'transform': abc }">
+    <li class="tab" *ngFor="let tab of tabs; let i=index" [class.active]="selectedIndex===i" (click)="selectTab(i)"
+      style="font-family: 'Helvetica Neue Medium' !important;"  (click)="changeTab();changeSftCampBtn();changeSaveTab()">
+      <div style="font-size: 16px;
+      padding: 0.5em 2em;font-family: 'Helvetica Neue Medium' !important;color: #BBBDC0">
+        {{ tab }}
+      </div>
+    </li>
+  </ul>
+
+  <span *ngIf="showBtn" class="change-btn next" [class.hide]="atEnd" (click)="scrollTab(1)">&rsaquo;</span>
+</section>
+
+<!-- <div class="stepper-container" [class.simple]="!showBtn">
+  <span *ngIf="showBtn" class="change-btn prev" (click)="scrollTab(-1)" [class.hide]="atStart">&lsaquo;</span>
+  <mat-horizontal-stepper>
+  <div class="stepper">
+    <ng-container *ngFor="let tab of tabs; let i=index">
+      <div class="step" [class.active]="selectedIndex === i" (click)="selectTab(i)">
+        
+        <div class="step-content">
+          <div class="step-circle">{{ i + 1 }}</div>
+          <div class="step-label">{{ tab }}</div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</mat-horizontal-stepper>
+  <span *ngIf="showBtn" class="change-btn next" [class.hide]="atEnd" (click)="scrollTab(1)">&rsaquo;</span>
+</div> -->

@@ -1,0 +1,66 @@
+<div style="display: flex; border-radius: 8px;flex-direction: column;" class="py-3">
+
+  <div>
+    <h3 *ngIf="customers?.content.length === 0">There are no customers for this user.</h3>
+    <div class="row-vc" *ngFor="let c of customers?.content" style="margin-bottom: 1em; background-color: rgba(41,61,74,0.46); border-radius: 4px; position: relative;">
+
+      <div class="p-4" style="flex: 8;">
+        <div class="row" style="align-items: center;">
+          <div class="col-sm-2">
+            <div class="user-fab fab-md" style="font-size: 25px !important;">{{c.imageUrl}}</div>
+          </div>
+          <div class="col-sm-8 " style="margin-top: 2%;">
+            <div style="color:#DADDE0;font-size: 18px;" class="mb-2">
+              {{c.name | titlecase}}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="seperator p-4" style="flex: 2;">
+        <p class="mb-3" >Users : {{c.userCount}}</p>
+        <p class="mb-0">Device : {{c.deviceCount}}</p>
+      </div>
+
+      <div class="p-4" style="flex: 2;">
+        <span><img style="padding-bottom:3px;" src="assets/img/city.svg">
+          &nbsp;<span>{{c.location || "NA"}}</span>
+        </span>
+      </div>
+
+    </div>
+  </div>
+</div>
+<div *ngIf="false" class="tab-container">
+  <div *ngFor="let c of customers?.content" class="flex-row">
+    <div class="cell-wrapper">
+      <div class="flex-row">
+        <div class="cell-wrapper">
+          <div class="user-fab fab-md" style="font-size: 25px !important;">{{c.imageUrl}}</div>
+
+          <div style="color:#DADDE0;font-size: 18px;" class="mb-2">
+            {{c.name | titlecase}}
+          </div>
+        </div>
+
+
+        <div class="v1">
+          <p>Users : {{c.userCount}}</p>
+          <br>
+          <p>Device : {{c.deviceCount}}</p>
+        </div>
+        <div class="v1">
+          <div class="icon">
+            <span>
+              <img style="padding-bottom:3px;" src="assets/img/city.svg">
+              <span>{{c.location || "NA"}}</span>
+            </span>
+          </div>
+        </div>
+
+
+      </div>
+
+    </div>
+  </div>
+</div>

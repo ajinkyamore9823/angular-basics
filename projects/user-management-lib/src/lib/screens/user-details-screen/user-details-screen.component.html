@@ -1,0 +1,133 @@
+<listing-content-area [listOptions]="listOptions" pageTitle="User Management"
+  breadcrumb="User Management > User Details">
+  <tabs-content-area [mainContentOptions]="mainContentOptions">
+    <div class="py-3">
+      <div *ngIf="activeSlide == 'User Details'">
+        <div class="tab-container">
+
+          <!-- 1st row -->
+          <div class="flex-row">
+
+            <!-- 1st cell -->
+            <div class="cell-lg" style="display: flex;align-items: center;">
+              <div class="d-flex vcenter" style="position:relative;margin-left: 2em;width:353px;height: 137px;">
+                <div class="user-fab fab-lg" style="flex-shrink: 0;">{{ getProfileLetters(selectedUser?.firstName,
+                  selectedUser?.lastName) }}
+                </div>
+                <div style="width: 50%;">
+                  <label>User Name:</label>
+
+                  <label style="font-size: 12px;color: #DADDE0;">{{selectedUser?.login}}</label>
+                  <h1  title="{{selectedUser?.firstName}} {{selectedUser?.lastName}}" class="mb-0 bindWord">{{selectedUser?.firstName}}
+                    {{selectedUser?.lastName}}</h1>
+
+                </div>
+              </div>
+            </div>
+
+            <!-- 2nd cell -->
+            <div class="cell-dir-col">
+              <div class="cell-wrapper">
+                <div class="flex-row">
+                  <div class="cell-icon">
+                    <img src="../../../assets/img/tenant-icon.svg" alt="">
+                  </div>
+
+                  <div>
+                    <label>Customer:</label>
+                    <h4 style="font-family: 'Helvetica Neue';font-size: 16px;line-height: 19px;">{{ selectedUser?.customers?.join(', ') }}</h4>
+                  </div>
+
+                </div>
+
+              </div>
+              <div class="cell-wrapper">
+                <div class="flex-row">
+                  <div class="cell-icon">
+                    <img src="../../../assets/img/role-icon.svg" alt="">
+                  </div>
+                  <div>
+                    <label>Role:</label>
+                    <h4 style="font-family: 'Helvetica Neue';font-size: 16px;line-height: 19px;">{{selectedUser?.roles?.join(', ')}}</h4>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- 2nd row -->
+          <div class="flex-row">
+
+            <div class="cell-wrapper">
+              <div class="flex-row">
+                <div class="cell-icon">
+                  <img src="../../../assets/img/email-icon.svg" alt="">
+                </div>
+                <div>
+                  <label>Email:</label>
+                  <h4 class="textBind">{{selectedUser?.email || "NA"}}</h4>
+                </div>
+
+              </div>
+
+            </div>
+            <div class="cell-wrapper">
+              <div class="flex-row">
+                <div class=" cell-icon">
+                  <img src="../../../assets/img/phone-icon.svg" alt="">
+                </div>
+                <div class="div">
+                  <label>Phone:</label>
+                  <h4 class="textBind">{{selectedUser?.phoneNo || "NA"}}</h4>
+                </div>
+              </div>
+
+            </div>
+
+
+          </div>
+
+          <!-- 3rd row -->
+          <div class="flex-row">
+
+            <div class="cell-wrapper" style="border-bottom: none !important;">
+              <div class="flex-row">
+                <div class="cell-icon">
+                  <img src="../../../assets/img/setting-icon.svg" alt="">
+                </div>
+                <div>
+                  <label>Account Status:</label>
+                  <h4 style="font-family: 'Helvetica Neue'; font-size: 16px;line-height: 19px;">{{selectedUser?.active ? 'Activated' : 'Not Active'}}</h4>
+                </div>
+              </div>
+            </div>
+
+            <div class="cell-wrapper" style="border-bottom: none !important;">
+              <div class="flex-row">
+                <div class=" cell-icon">
+                  <img src="../../../assets/img/date-of-creation-icon.svg" alt="">
+                </div>
+                <div class="div">
+                  <label>Date of Creation:</label>
+                  <h4 style="font-family: 'Helvetica Neue'; font-size: 16px;line-height: 19px;">{{selectedUser?.createdOn | date : 'MMM d, y, h:mm:ss a' || "NA"}}</h4>
+                </div>
+              </div>
+
+            </div>
+
+
+          </div>
+        </div>
+      </div>
+      <!-- <div *ngIf="activeSlide == 'Organization'">
+        <lib-organization></lib-organization>
+      </div> -->
+      <div *ngIf="activeSlide == 'Customer Account'">
+        <lib-customer-account style="overflow: none;"></lib-customer-account>
+      </div>
+    </div>
+  </tabs-content-area>
+</listing-content-area>

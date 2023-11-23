@@ -1,0 +1,42 @@
+.app-wrapper {
+  height: auto !important;
+
+  @media screen and (min-height: 800px) {
+    height: 100% !important;
+  }
+}
+
+.content-wrapper {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+  background-color: #1e2327 !important;
+
+  @media screen and (min-height: 800px) {
+    height: auto !important;
+  }
+}
+
+.notification-bar {
+  background-color: #344754;
+  padding: 10px 20px;
+  color: #FFF;
+  font-size: 14px;
+  width: 100%;
+}
+
+.main-content-wrapper {
+  background-color: var(--brand-regular);
+  height: 100%;
+  width: 100%;
+  color: var(--white);
+}
+
+.breadcrumbs {
+  margin-top: 5px;
+  color: #BBBDC0;
+  font-family: "Helvetica Neue Medium";
+  font-size: 14px;
+  letter-spacing: 0;
+  line-height: 19px;
+}
