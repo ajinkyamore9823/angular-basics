@@ -31,6 +31,7 @@ import { EditVehicleMonitoringComponent } from './components/edit-vehicle-monito
 import { EditScheduleComponent } from './components/edit-schedule/edit-schedule.component';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { TripDetailsComponent } from './screens/trip-details/trip-details.component';
+import { BatteryRangePredicitionComponent } from './screens/battery-range-predicition/battery-range-predicition.component';
 
 @NgModule({
   declarations: [
@@ -43,7 +44,8 @@ import { TripDetailsComponent } from './screens/trip-details/trip-details.compon
     GeofenceCreateComponent,
     EditVehicleMonitoringComponent,
     EditScheduleComponent,
-    TripDetailsComponent
+    TripDetailsComponent,
+    BatteryRangePredicitionComponent
   ],
   imports: [
     CommonModule,

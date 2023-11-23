@@ -244,6 +244,11 @@ export class NavSidebarComponent implements OnInit {
         {
           name: 'Vehicle Geofence',
           link: '/screens/trip-mgmt/vehicle-geofence'
+        },
+        {
+          name: 'EV Battery Range Prediction',
+          link: '/screens/trip-mgmt/battery-range-prediction'
+          
         }
       ]
     },
@@ -277,6 +282,7 @@ export class NavSidebarComponent implements OnInit {
             this.navItems[4].showMenu = false;
             this.navItems[5].showMenu = false;
             this.navItems[6].showMenu = false;
+            this.navItems[7].showMenu = false;
           }
           if (document.querySelector('#user-mgmt').contains(e.target as any)) {
             this.navItems[0].showMenu = false;
@@ -286,6 +292,7 @@ export class NavSidebarComponent implements OnInit {
             this.navItems[4].showMenu = false;
             this.navItems[5].showMenu = false;
             this.navItems[6].showMenu = false;
+            this.navItems[7].showMenu = false;
           }
           if (document.querySelector('#role-mgmt').contains(e.target as any)) {
             this.navItems[0].showMenu = false;
@@ -295,6 +302,7 @@ export class NavSidebarComponent implements OnInit {
             this.navItems[4].showMenu = false;
             this.navItems[5].showMenu = false;
             this.navItems[6].showMenu = false;
+            this.navItems[7].showMenu = false;
           }
           //  console.log('nav element but target matched', e.target);
           if (document.querySelector('#campaign-mgmt').contains(e.target as any)) {
@@ -305,6 +313,7 @@ export class NavSidebarComponent implements OnInit {
             this.navItems[4].showMenu = false;
             this.navItems[5].showMenu = !this.navItems[5].showMenu;
             this.navItems[6].showMenu = false;
+            this.navItems[7].showMenu = false;
           }
           if (document.querySelector('#device-mgmt').contains(e.target as any)) {
             this.navItems[0].showMenu = false;
@@ -314,6 +323,7 @@ export class NavSidebarComponent implements OnInit {
             this.navItems[4].showMenu = false;
             this.navItems[3].showMenu = !this.navItems[3].showMenu;
             this.navItems[6].showMenu = false;
+            this.navItems[7].showMenu = false;
           }
           if (document.querySelector('#software-mgmt').contains(e.target as any)) {
             this.navItems[0].showMenu = false;
@@ -323,6 +333,7 @@ export class NavSidebarComponent implements OnInit {
             this.navItems[4].showMenu = !this.navItems[4].showMenu;
             this.navItems[3].showMenu = false;
             this.navItems[6].showMenu = false;
+            this.navItems[7].showMenu = false;
           }
           if (document.querySelector('#customer-mgmt').contains(e.target as any)) {
             this.navItems[0].showMenu = false;
@@ -332,6 +343,7 @@ export class NavSidebarComponent implements OnInit {
             this.navItems[4].showMenu = false;
             this.navItems[3].showMenu = false;
             this.navItems[6].showMenu = !this.navItems[4].showMenu;
+            this.navItems[7].showMenu = false;
           }
           if (document.querySelector('#fleet-mgmt').contains(e.target as any)) {
             this.navItems[0].showMenu = false;

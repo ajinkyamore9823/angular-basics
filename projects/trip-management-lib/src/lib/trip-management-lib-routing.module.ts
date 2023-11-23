@@ -6,6 +6,7 @@ import { GeofenceCreateComponent } from './screens/geofence-create/geofence-crea
 import { EditVehicleMonitoringComponent } from './components/edit-vehicle-monitoring/edit-vehicle-monitoring.component';
 import { EditScheduleComponent } from './components/edit-schedule/edit-schedule.component';
 import { TripDetailsComponent } from './screens/trip-details/trip-details.component';
+import { BatteryRangePredicitionComponent } from './screens/battery-range-predicition/battery-range-predicition.component';
 
 const routes: Routes = [
   { path: 'vehicle-monitoring/:vin', component: VehicleMonitoringComponent },
@@ -16,6 +17,7 @@ const routes: Routes = [
   { path: 'geofence-edit', component: GeofenceCreateComponent },
   { path: 'edit-vehicle-monitoring', component: EditVehicleMonitoringComponent },
   { path: 'trip-details', component: TripDetailsComponent },
+  { path: 'battery-range-prediction', component: BatteryRangePredicitionComponent },
 
 ];
 
