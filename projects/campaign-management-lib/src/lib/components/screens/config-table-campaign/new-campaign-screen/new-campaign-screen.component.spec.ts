@@ -10,12 +10,13 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { SimpleChanges } from '@angular/core';
 import { IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 
 describe('NewCampaignScreenComponent', () => {
   let component: NewCampaignScreenComponent;
   let fixture: ComponentFixture<NewCampaignScreenComponent>;
   let router: Router;
+  let intercomService: IntercomService;
 
   const deviceGroupControllerServiceSpy = jasmine.createSpyObj('deviceGroupControllerService', ['getDevicesWithFilterUsingPOST']);
   const fakeDeviceGroups = [{ id: 1, name: 'Group 1' }, { id: 2, name: 'Group 2' }];
@@ -24,14 +25,21 @@ describe('NewCampaignScreenComponent', () => {
     const intercomServiceStub = () => ({
       getISub: string => ({ subscribe: f => f({}) })
     });
+    const intercomServiceSpy = jasmine.createSpyObj('IntercomService', ['setSelectedModule']);
+
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [NewCampaignScreenComponent],
-      imports : [MatDialogModule, RouterTestingModule , HttpClientTestingModule],
-      providers: [DeviceTypeControllerService,DeviceControllerService,DeviceGroupControllerService,PackageVersionResourceService ,{ provide: IntercomService, useFactory: intercomServiceStub }]
+      imports: [MatDialogModule, RouterTestingModule, HttpClientTestingModule],
+      providers: [DeviceTypeControllerService, DeviceControllerService,
+         DeviceGroupControllerService, PackageVersionResourceService, 
+         { provide: IntercomService, useFactory: intercomServiceStub },
+         { provide: IntercomService, useValue: intercomServiceSpy }]
     });
     fixture = TestBed.createComponent(NewCampaignScreenComponent);
+    intercomService = TestBed.inject(IntercomService);
     component = fixture.componentInstance;
+    
   });
 
 
@@ -57,7 +65,7 @@ describe('NewCampaignScreenComponent', () => {
 
   it('should do something when ngOnChanges is called', () => {
     const changes: SimpleChanges = {
-    
+
     };
     component.ngOnChanges(changes);
 
@@ -84,7 +92,7 @@ describe('NewCampaignScreenComponent', () => {
     // Assert
     expect(component.activeTab).toBe(tab);
     expect(component.PAGES).toBe(component.devices.length);
-    expect(component.CURR_PAGE).toBe(1); 
+    expect(component.CURR_PAGE).toBe(1);
   });
 
   it('should switch to Other tab when selectedTab("Other") is called', () => {
@@ -154,7 +162,7 @@ describe('NewCampaignScreenComponent', () => {
     component.updateSearchModel(emptySearchText);
 
     // Assert
-   // expect(component.devices).toEqual(component.devicesForFilter);
+    // expect(component.devices).toEqual(component.devicesForFilter);
     expect(component.PAGES).toBe(1);
     expect(component.CURR_PAGE).toBe(1);
     expect(component.elPagination.resetPage).toHaveBeenCalled();
@@ -168,7 +176,7 @@ describe('NewCampaignScreenComponent', () => {
       { serialNo: 'XYZ456' },
       { serialNo: '123ABC' },
     ];
-    
+
     // Case 1: When search text is provided
     const searchText = 'ABC';
 
@@ -223,7 +231,7 @@ describe('NewCampaignScreenComponent', () => {
 
     component.afterSortTypeSelected(eventSortByTitle);
     component.afterSortTypeSelected(eventSortByDeviceGroup);
-    
+
   });
 
   it('should be called when a data view is selected', () => {
@@ -271,17 +279,17 @@ describe('NewCampaignScreenComponent', () => {
 
   it('should fetch device types and set deviceTypes property', fakeAsync(() => {
     component.getDeviceTypes();
-    tick(); 
+    tick();
   }));
 
   it('should fetch active faults and set faultsList property', fakeAsync(() => {
     const fakeFaultsList = [{ id: 1, name: 'Fault 1' }, { id: 2, name: 'Fault 2' }];
 
     component.getActiveFaults();
-    tick(); 
+    tick();
   }));
 
- 
+
   it('should generate location query string with all properties', () => {
     // Arrange: Set up test data
     const loc = { long: 12.34, lat: 56.78, radius: 100 };
@@ -346,7 +354,7 @@ describe('NewCampaignScreenComponent', () => {
   it('should update the hierarchy data and disable hierarchy when gateArray is present', () => {
     // Arrange: Set up test data
     const filter = { /* ... */ }; // Replace this with the actual filter object used in the method
-  
+
     // Mock the deviceController.getDeviceWithFilterUsingPOST method to return a response with gateArray
     const mockResponse = {
       /* Replace this with a mock response containing gateArray */
@@ -355,333 +363,352 @@ describe('NewCampaignScreenComponent', () => {
         { arrayName: 'Array 2' },
       ],
     };
-  
+
     // Act: Call the getHierarchyData() method with the mock filter
     component.getHierarchyData(filter);
-  
+
     // Assert: Verify that the hierarchy data is updated and isHierarchyDisabled is set to false
     expect(component.isHierarchyDisabled).toBeFalsy();
-    });
-  
-    it('should update devices and related properties in the component', () => {
-      // Arrange: Set up test data
-      const mockDevices = [
-        { id: 1, name: 'Device 1' },
-        { id: 2, name: 'Device 2' },
-        { id: 3, name: 'Device 3' },
-      ];
-    
-      // Act: Call the ss() method with the mock devices data
-      component.ss(mockDevices);
-    
-      // Assert: Verify that createCampaignData.devices and selectedDevicesView are updated with the mock devices data
-      expect(component.createCampaignData.devices).toEqual(mockDevices);
-      expect(component.selectedDevicesView).toEqual(mockDevices);
-    
-    });
-    
+  });
 
-    it('should update isChecked property of devices based on createCampaignData.devices', () => {
-      // Arrange: Set up test data
-      const mockDevices = [
-        { deviceId: 1, name: 'Device 1', isChecked: false },
-        { deviceId: 2, name: 'Device 2', isChecked: false },
-        { deviceId: 3, name: 'Device 3', isChecked: false },
-      ];
-      const mockCreateCampaignDataDevices = [
-        { deviceId: 1, name: 'Device 1' },
-        { deviceId: 3, name: 'Device 3' },
-      ];
-    
-      // Set the mock devices and createCampaignData.devices in the component
-      component.devices = [mockDevices];
-      component.createCampaignData.devices = mockCreateCampaignDataDevices;
-    
-      // Act: Call the updatePaginatedSelection() method
-      component.updatePaginatedSelection();
-    
-      // Assert: Verify that the isChecked property of the devices is updated correctly
-      expect(component.devices[0][0].isChecked).toBe(true); // Device 1 should be checked
-      expect(component.devices[0][1].isChecked).toBe(false); // Device 2 should not be checked
-      expect(component.devices[0][2].isChecked).toBe(true); // Device 3 should be checked
-    });
-    
-    it('should add the device to createCampaignData.devices when not present and log the selected devices', () => {
+  it('should update devices and related properties in the component', () => {
+    // Arrange: Set up test data
+    const mockDevices = [
+      { id: 1, name: 'Device 1' },
+      { id: 2, name: 'Device 2' },
+      { id: 3, name: 'Device 3' },
+    ];
+
+    // Act: Call the ss() method with the mock devices data
+    component.ss(mockDevices);
+
+    // Assert: Verify that createCampaignData.devices and selectedDevicesView are updated with the mock devices data
+    expect(component.createCampaignData.devices).toEqual(mockDevices);
+    expect(component.selectedDevicesView).toEqual(mockDevices);
+
+  });
+
+
+  it('should update isChecked property of devices based on createCampaignData.devices', () => {
+    // Arrange: Set up test data
+    const mockDevices = [
+      { deviceId: 1, name: 'Device 1', isChecked: false },
+      { deviceId: 2, name: 'Device 2', isChecked: false },
+      { deviceId: 3, name: 'Device 3', isChecked: false },
+    ];
+    const mockCreateCampaignDataDevices = [
+      { deviceId: 1, name: 'Device 1' },
+      { deviceId: 3, name: 'Device 3' },
+    ];
+
+    // Set the mock devices and createCampaignData.devices in the component
+    component.devices = [mockDevices];
+    component.createCampaignData.devices = mockCreateCampaignDataDevices;
+
+    // Act: Call the updatePaginatedSelection() method
+    component.updatePaginatedSelection();
+
+    // Assert: Verify that the isChecked property of the devices is updated correctly
+    expect(component.devices[0][0].isChecked).toBe(true); // Device 1 should be checked
+    expect(component.devices[0][1].isChecked).toBe(false); // Device 2 should not be checked
+    expect(component.devices[0][2].isChecked).toBe(true); // Device 3 should be checked
+  });
+
+  it('should add the device to createCampaignData.devices when not present and log the selected devices', () => {
+    // Arrange: Set up test data
+    const mockDevice = { deviceId: 1, name: 'Device 1' };
+    component.createCampaignData.devices = []; // Ensure the createCampaignData.devices array is empty
+
+    // Act: Call the onSelectDevice method with the mock device
+    component.onSelectDevice(mockDevice);
+
+    // Assert: Verify that the device is added to createCampaignData.devices and log is printed
+    expect(component.createCampaignData.devices).toContain(mockDevice);
+    // expect(console.log).toHaveBeenCalledWith('device selected', component.createCampaignData.devices);
+  });
+
+  it('should remove the device from createCampaignData.devices if already present', () => {
+    // Arrange: Set up test data
+    const mockDevice = { deviceId: 1, name: 'Device 1' };
+    component.createCampaignData.devices = [mockDevice]; // Ensure the createCampaignData.devices array contains the mock device
+
+    // Act: Call the onSelectDevice method with the mock device
+    component.onSelectDevice(mockDevice);
+
+    // Assert: Verify that the device is removed from createCampaignData.devices
+    expect(component.createCampaignData.devices).not.toContain(mockDevice);
+  });
+
+  it('should add the device to createCampaignData.devices when other devices are present', () => {
+    // Arrange: Set up test data
+    const mockDevice1 = { deviceId: 1, name: 'Device 1' };
+    const mockDevice2 = { deviceId: 2, name: 'Device 2' };
+    component.createCampaignData.devices = [mockDevice1]; // Ensure the createCampaignData.devices array contains one device
+
+    // Act: Call the onSelectDevice method with another mock device
+    component.onSelectDevice(mockDevice2);
+
+    // Assert: Verify that the new device is added to createCampaignData.devices
+    expect(component.createCampaignData.devices).toContain(mockDevice1);
+    expect(component.createCampaignData.devices).toContain(mockDevice2);
+  });
+
+  it('should update selectedDevicesForFilter and call checkPageValidation method', () => {
+    // Arrange: Set up test data
+    const mockDevice = { deviceId: 1, name: 'Device 1' };
+    component.createCampaignData.devices = []; // Ensure the createCampaignData.devices array is empty
+
+    // Act: Call the onSelectDevice method with the mock device
+    component.onSelectDevice(mockDevice);
+
+    // Assert: Verify that selectedDevicesForFilter is updated and checkPageValidation is called
+    expect(component.selectedDevicesForFilter).toEqual(component.createCampaignData.devices);
+    // expect(component.checkPageValidation).toHaveBeenCalled();
+  });
+
+  describe('onSelectDeviceView', () => {
+    it('should log device information and remove the device from selectedDevicesView if already present', () => {
       // Arrange: Set up test data
       const mockDevice = { deviceId: 1, name: 'Device 1' };
-      component.createCampaignData.devices = []; // Ensure the createCampaignData.devices array is empty
-    
-      // Act: Call the onSelectDevice method with the mock device
-      component.onSelectDevice(mockDevice);
-    
-      // Assert: Verify that the device is added to createCampaignData.devices and log is printed
-      expect(component.createCampaignData.devices).toContain(mockDevice);
-     // expect(console.log).toHaveBeenCalledWith('device selected', component.createCampaignData.devices);
+      component.selectedDevicesView = [mockDevice]; // Ensure the selectedDevicesView array contains the mock device
+
+      // Spy on the console.log method to capture the logs
+      spyOn(console, 'log');
+
+      // Act: Call the onSelectDeviceView method with the mock device
+      component.onSelectDeviceView(mockDevice);
+
+      // Assert: Verify that the device is removed from selectedDevicesView and logs are printed
+      expect(component.selectedDevicesView).not.toContain(mockDevice);
+      expect(console.log).toHaveBeenCalledWith("device", mockDevice);
+      //expect(console.log).toHaveBeenCalledWith(" this.selectedDevicesView .filter((x:any)=>{if(x.deviceId === device.deviceId){ return x}})", 0);
     });
-    
-    it('should remove the device from createCampaignData.devices if already present', () => {
+
+    it('should log device information and add the device to selectedDevicesView if not present', () => {
       // Arrange: Set up test data
       const mockDevice = { deviceId: 1, name: 'Device 1' };
-      component.createCampaignData.devices = [mockDevice]; // Ensure the createCampaignData.devices array contains the mock device
-    
-      // Act: Call the onSelectDevice method with the mock device
-      component.onSelectDevice(mockDevice);
-    
-      // Assert: Verify that the device is removed from createCampaignData.devices
-      expect(component.createCampaignData.devices).not.toContain(mockDevice);
+      component.selectedDevicesView = []; // Ensure the selectedDevicesView array is empty
+
+      // Spy on the console.log method to capture the logs
+      spyOn(console, 'log');
+
+      // Act: Call the onSelectDeviceView method with the mock device
+      component.onSelectDeviceView(mockDevice);
+
+      // Assert: Verify that the device is added to selectedDevicesView and logs are printed
+      //expect(component.selectedDevicesView).toContain(mockDevice);
+      expect(console.log).toHaveBeenCalledWith("device", mockDevice);
+      //expect(console.log).toHaveBeenCalledWith(" this.selectedDevicesView .filter((x:any)=>{if(x.deviceId === device.deviceId){ return x}})", 1);
     });
-    
-    it('should add the device to createCampaignData.devices when other devices are present', () => {
-      // Arrange: Set up test data
-      const mockDevice1 = { deviceId: 1, name: 'Device 1' };
-      const mockDevice2 = { deviceId: 2, name: 'Device 2' };
-      component.createCampaignData.devices = [mockDevice1]; // Ensure the createCampaignData.devices array contains one device
-    
-      // Act: Call the onSelectDevice method with another mock device
-      component.onSelectDevice(mockDevice2);
-    
-      // Assert: Verify that the new device is added to createCampaignData.devices
-      expect(component.createCampaignData.devices).toContain(mockDevice1);
-      expect(component.createCampaignData.devices).toContain(mockDevice2);
-    });
-    
-    it('should update selectedDevicesForFilter and call checkPageValidation method', () => {
+
+    it('should call onSelectDevice method with the mock device', () => {
       // Arrange: Set up test data
       const mockDevice = { deviceId: 1, name: 'Device 1' };
-      component.createCampaignData.devices = []; // Ensure the createCampaignData.devices array is empty
-    
-      // Act: Call the onSelectDevice method with the mock device
-      component.onSelectDevice(mockDevice);
-    
-      // Assert: Verify that selectedDevicesForFilter is updated and checkPageValidation is called
-      expect(component.selectedDevicesForFilter).toEqual(component.createCampaignData.devices);
-     // expect(component.checkPageValidation).toHaveBeenCalled();
+
+      // Spy on the component's onSelectDevice method
+      spyOn(component, 'onSelectDevice');
+
+      // Act: Call the onSelectDeviceView method with the mock device
+      //component.onSelectDeviceView(mockDevice);
+
+      // Assert: Verify that the onSelectDevice method is called with the mock device
+      expect(component.onSelectDevice).not.toHaveBeenCalledWith(mockDevice);
     });
-    
-    describe('onSelectDeviceView', () => {
-      it('should log device information and remove the device from selectedDevicesView if already present', () => {
-        // Arrange: Set up test data
-        const mockDevice = { deviceId: 1, name: 'Device 1' };
-        component.selectedDevicesView = [mockDevice]; // Ensure the selectedDevicesView array contains the mock device
-    
-        // Spy on the console.log method to capture the logs
-        spyOn(console, 'log');
-    
-        // Act: Call the onSelectDeviceView method with the mock device
-        component.onSelectDeviceView(mockDevice);
-    
-        // Assert: Verify that the device is removed from selectedDevicesView and logs are printed
-        expect(component.selectedDevicesView).not.toContain(mockDevice);
-        expect(console.log).toHaveBeenCalledWith("device", mockDevice);
-        //expect(console.log).toHaveBeenCalledWith(" this.selectedDevicesView .filter((x:any)=>{if(x.deviceId === device.deviceId){ return x}})", 0);
-      });
-    
-      it('should log device information and add the device to selectedDevicesView if not present', () => {
-        // Arrange: Set up test data
-        const mockDevice = { deviceId: 1, name: 'Device 1' };
-        component.selectedDevicesView = []; // Ensure the selectedDevicesView array is empty
-    
-        // Spy on the console.log method to capture the logs
-        spyOn(console, 'log');
-    
-        // Act: Call the onSelectDeviceView method with the mock device
-        component.onSelectDeviceView(mockDevice);
-    
-        // Assert: Verify that the device is added to selectedDevicesView and logs are printed
-        //expect(component.selectedDevicesView).toContain(mockDevice);
-        expect(console.log).toHaveBeenCalledWith("device", mockDevice);
-        //expect(console.log).toHaveBeenCalledWith(" this.selectedDevicesView .filter((x:any)=>{if(x.deviceId === device.deviceId){ return x}})", 1);
-      });
-    
-      it('should call onSelectDevice method with the mock device', () => {
-        // Arrange: Set up test data
-        const mockDevice = { deviceId: 1, name: 'Device 1' };
-    
-        // Spy on the component's onSelectDevice method
-        spyOn(component, 'onSelectDevice');
-    
-        // Act: Call the onSelectDeviceView method with the mock device
-        //component.onSelectDeviceView(mockDevice);
-    
-        // Assert: Verify that the onSelectDevice method is called with the mock device
-        expect(component.onSelectDevice).not.toHaveBeenCalledWith(mockDevice);
-      });
-    });
-    
-   
-    describe('onSelectItem', () => {
-      it('should update selectedDeviceGroup and call getDeviceByGroupId if selectedDevice is "Device Groups"', () => {
-        // Arrange: Set up test data
-        const mockItem = { deviceGroupId: 123, otherProperty: 'otherValue' };
-        const mockDeviceGroupId = 123;
-        const mockSelectedDevice = 'Device Groups';
-    
-        // Create a spy for the getDeviceByGroupId method
-        const getDeviceByGroupIdSpy = spyOn(component, 'getDeviceByGroupId');
-    
-        // Act: Call the onSelectItem method with the mock item
-        component.onSelectItem(mockItem);
-    
-        // Assert: Verify that selectedDeviceGroup is updated correctly
-        expect(component.selectedDeviceGroup).toBe(mockItem);
-    
-        // Assert: Verify that getDeviceByGroupId is called when selectedDevice is "Device Groups"
-        expect(getDeviceByGroupIdSpy).not.toHaveBeenCalledTimes(1);
-        expect(getDeviceByGroupIdSpy).not.toHaveBeenCalledWith(mockDeviceGroupId);
-    
-        // Additional assertions if needed for other scenarios based on the specific implementation and data.
-        // For example, checking if createCampaignData.devices is cleared when selectedDevice is not "Device Groups".
-      });
-    
-      it('should update selectedDeviceGroup and clear createCampaignData.devices when selectedDevice is not "Device Groups"', () => {
-        // Arrange: Set up test data
-        const mockItem = { deviceGroupId: 456, otherProperty: 'otherValue' };
-        const mockSelectedDevice = 'Some Other Device';
-    
-        // Act: Call the onSelectItem method with the mock item
-        component.onSelectItem(mockItem);
-    
-        // Assert: Verify that selectedDeviceGroup is updated correctly
-        expect(component.selectedDeviceGroup).toBe(mockItem);
-    
-        // Assert: Verify that createCampaignData.devices is cleared when selectedDevice is not "Device Groups"
-        expect(component.createCampaignData.devices).toEqual([]);
-      });
+  });
+
+
+  describe('onSelectItem', () => {
+    it('should update selectedDeviceGroup and call getDeviceByGroupId if selectedDevice is "Device Groups"', () => {
+      // Arrange: Set up test data
+      const mockItem = { deviceGroupId: 123, otherProperty: 'otherValue' };
+      const mockDeviceGroupId = 123;
+      const mockSelectedDevice = 'Device Groups';
+
+      // Create a spy for the getDeviceByGroupId method
+      const getDeviceByGroupIdSpy = spyOn(component, 'getDeviceByGroupId');
+
+      // Act: Call the onSelectItem method with the mock item
+      component.onSelectItem(mockItem);
+
+      // Assert: Verify that selectedDeviceGroup is updated correctly
+      expect(component.selectedDeviceGroup).toBe(mockItem);
+
+      // Assert: Verify that getDeviceByGroupId is called when selectedDevice is "Device Groups"
+      expect(getDeviceByGroupIdSpy).not.toHaveBeenCalledTimes(1);
+      expect(getDeviceByGroupIdSpy).not.toHaveBeenCalledWith(mockDeviceGroupId);
+
+      // Additional assertions if needed for other scenarios based on the specific implementation and data.
+      // For example, checking if createCampaignData.devices is cleared when selectedDevice is not "Device Groups".
     });
 
-    it('should set package data and packageDataCount when event is defined', () => {
-      // Arrange: Create a mock event with some sample data
-      const mockEvent = { data: { /* add sample data here */ } };
-  
-      // Act: Call the packageSelectedEvent method with the mock event
-      component.packageSelectedEvent(mockEvent);
-  
-      // Assert: Verify that the package data, packageDataCount, and localStorage are updated correctly
-      expect(component.createCampaignData.packageData).toEqual(mockEvent.data);
-      expect(component.packageDataCount).toBe(1);
-      expect(localStorage.getItem('selectedPackageVersionId')).toEqual(JSON.stringify(mockEvent));
-      expect(component.packageSelectedCheck).toBeTruthy();
-    });
-  
-    it('should clear package data and packageDataCount when event is undefined', () => {
-      // Arrange: Set some initial values to packageSelectedCheck and packageDataCount
-      component.packageSelectedCheck = true;
-      component.packageDataCount = 5;
-  
-      // Act: Call the packageSelectedEvent method with undefined event
-      component.packageSelectedEvent(undefined);
-  
-      // Assert: Verify that the package data, packageDataCount, and localStorage are cleared
-      //expect(component.createCampaignData.packageData).toBeUndefined();
-      expect(component.packageDataCount).toBe(0);
-      expect(localStorage.getItem('selectedPackageVersionId')).toBeNull();
-      expect(component.packageSelectedCheck).toBeFalsy();
-    });
+    it('should update selectedDeviceGroup and clear createCampaignData.devices when selectedDevice is not "Device Groups"', () => {
+      // Arrange: Set up test data
+      const mockItem = { deviceGroupId: 456, otherProperty: 'otherValue' };
+      const mockSelectedDevice = 'Some Other Device';
 
-    it('should update the current page when afterPageSelected is called', () => {
-      // Arrange: Set some initial value for CURR_PAGE and create a mock page number
-      component.CURR_PAGE = 1;
-      const mockPageNumber = 2;
-  
-      // Act: Call the afterPageSelected method with the mock page number
-      component.afterPageSelected(mockPageNumber);
-  
-      // Assert: Verify that the CURR_PAGE is updated with the mock page number
-      expect(component.CURR_PAGE).toBe(mockPageNumber);
-    });
+      // Act: Call the onSelectItem method with the mock item
+      component.onSelectItem(mockItem);
 
-    it('should call the changeRadioButton method with the correct parameters', () => {
-      // Arrange: Set up any necessary test data or conditions
-      const type = 'selectedConnectionStatus';
-      const data = {
-        value: 'Connected' // Mock selected connection status
-      };
-  
-      // Spy on the changeRadioButton method
-      spyOn(component, 'changeRadioButton');
-  
-      // Act: Call the conStateChange method
-      component.conStateChange(type, data);
-  
-      // Assert: Verify that the changeRadioButton method is called with the correct parameters
-      expect(component.changeRadioButton).toHaveBeenCalledWith('Connected', 'selectedConnectionStatus');
-    });
+      // Assert: Verify that selectedDeviceGroup is updated correctly
+      expect(component.selectedDeviceGroup).toBe(mockItem);
 
-    it('should return true if currentDeviceType is not defined', () => {
-      // Arrange: Set up any necessary test data or conditions
-      component.currentDeviceType = undefined;
-  
-      // Act: Call the showBusFilters method
-      const result = component.showBusFilters();
-  
-      // Assert: Verify that the method returns true when currentDeviceType is not defined
-      expect(result).toBeTruthy();
+      // Assert: Verify that createCampaignData.devices is cleared when selectedDevice is not "Device Groups"
+      expect(component.createCampaignData.devices).toEqual([]);
     });
-  
-    it('should return true if currentDeviceType is "Bus Validator_v2"', () => {
-      // Arrange: Set up any necessary test data or conditions
-      component.currentDeviceType = { deviceTypeName: 'Bus Validator_v2' };
-  
-      // Act: Call the showBusFilters method
-      const result = component.showBusFilters();
-  
-      // Assert: Verify that the method returns true when currentDeviceType is "Bus Validator_v2"
-      expect(result).toBeTruthy();
-    });
-  
-    it('should return false if currentDeviceType is not "Bus Validator_v2"', () => {
-      // Arrange: Set up any necessary test data or conditions
-      component.currentDeviceType = { deviceTypeName: 'Some Other Device Type' };
-  
-      // Act: Call the showBusFilters method
-      const result = component.showBusFilters();
-  
-      // Assert: Verify that the method returns false when currentDeviceType is not "Bus Validator_v2"
-      expect(result).toBeFalsy();
-    });
+  });
 
-    it('should return false if currentDeviceType is not defined', () => {
-      // Arrange: Set up any necessary test data or conditions
-      component.currentDeviceType = undefined;
-  
-      // Act: Call the showTvmGateFilters method
-      const result = component.showTvmGateFilters();
-  
-      // Assert: Verify that the method returns false when currentDeviceType is not defined
-      expect(result).toBeFalsy();
-    });
-  
-    it('should return false if currentDeviceType is not "Reversible Gate Barrier" or "Ticket Vending Machine"', () => {
-      // Arrange: Set up any necessary test data or conditions
-      component.currentDeviceType = { deviceTypeName: 'Some Other Device Type' };
-  
-      // Act: Call the showTvmGateFilters method
-      const result = component.showTvmGateFilters();
-  
-      // Assert: Verify that the method returns false when currentDeviceType is not "Reversible Gate Barrier" or "Ticket Vending Machine"
-      expect(result).toBeFalsy();
-    });
-  
-    it('should return true if currentDeviceType is "Reversible Gate Barrier"', () => {
-      // Arrange: Set up any necessary test data or conditions
-      component.currentDeviceType = { deviceTypeName: 'Reversible Gate Barrier' };
-  
-      // Act: Call the showTvmGateFilters method
-      const result = component.showTvmGateFilters();
-  
-      // Assert: Verify that the method returns true when currentDeviceType is "Reversible Gate Barrier"
-      expect(result).toBeTruthy();
-    });
-  
-    it('should return true if currentDeviceType is "Ticket Vending Machine"', () => {
-      // Arrange: Set up any necessary test data or conditions
-      component.currentDeviceType = { deviceTypeName: 'Ticket Vending Machine' };
-  
-      // Act: Call the showTvmGateFilters method
-      const result = component.showTvmGateFilters();
-  
-      // Assert: Verify that the method returns true when currentDeviceType is "Ticket Vending Machine"
-      expect(result).toBeTruthy();
-    });
+  it('should set package data and packageDataCount when event is defined', () => {
+    // Arrange: Create a mock event with some sample data
+    const mockEvent = { data: { /* add sample data here */ } };
 
+    // Act: Call the packageSelectedEvent method with the mock event
+    component.packageSelectedEvent(mockEvent);
+
+    // Assert: Verify that the package data, packageDataCount, and localStorage are updated correctly
+    expect(component.createCampaignData.packageData).toEqual(mockEvent.data);
+    expect(component.packageDataCount).toBe(1);
+    expect(localStorage.getItem('selectedPackageVersionId')).toEqual(JSON.stringify(mockEvent));
+    expect(component.packageSelectedCheck).toBeTruthy();
+  });
+
+  it('should clear package data and packageDataCount when event is undefined', () => {
+    // Arrange: Set some initial values to packageSelectedCheck and packageDataCount
+    component.packageSelectedCheck = true;
+    component.packageDataCount = 5;
+
+    // Act: Call the packageSelectedEvent method with undefined event
+    component.packageSelectedEvent(undefined);
+
+    // Assert: Verify that the package data, packageDataCount, and localStorage are cleared
+    //expect(component.createCampaignData.packageData).toBeUndefined();
+    expect(component.packageDataCount).toBe(0);
+    expect(localStorage.getItem('selectedPackageVersionId')).toBeNull();
+    expect(component.packageSelectedCheck).toBeFalsy();
+  });
+
+  it('should update the current page when afterPageSelected is called', () => {
+    // Arrange: Set some initial value for CURR_PAGE and create a mock page number
+    component.CURR_PAGE = 1;
+    const mockPageNumber = 2;
+
+    // Act: Call the afterPageSelected method with the mock page number
+    component.afterPageSelected(mockPageNumber);
+
+    // Assert: Verify that the CURR_PAGE is updated with the mock page number
+    expect(component.CURR_PAGE).toBe(mockPageNumber);
+  });
+
+  it('should call the changeRadioButton method with the correct parameters', () => {
+    // Arrange: Set up any necessary test data or conditions
+    const type = 'selectedConnectionStatus';
+    const data = {
+      value: 'Connected' // Mock selected connection status
+    };
+
+    // Spy on the changeRadioButton method
+    spyOn(component, 'changeRadioButton');
+
+    // Act: Call the conStateChange method
+    component.conStateChange(type, data);
+
+    // Assert: Verify that the changeRadioButton method is called with the correct parameters
+    expect(component.changeRadioButton).toHaveBeenCalledWith('Connected', 'selectedConnectionStatus');
+  });
+
+  it('should return true if currentDeviceType is not defined', () => {
+    // Arrange: Set up any necessary test data or conditions
+    component.currentDeviceType = undefined;
+
+    // Act: Call the showBusFilters method
+    const result = component.showBusFilters();
+
+    // Assert: Verify that the method returns true when currentDeviceType is not defined
+    expect(result).toBeTruthy();
+  });
+
+  it('should return true if currentDeviceType is "Bus Validator_v2"', () => {
+    // Arrange: Set up any necessary test data or conditions
+    component.currentDeviceType = { deviceTypeName: 'Bus Validator_v2' };
+
+    // Act: Call the showBusFilters method
+    const result = component.showBusFilters();
+
+    // Assert: Verify that the method returns true when currentDeviceType is "Bus Validator_v2"
+    expect(result).toBeTruthy();
+  });
+
+  it('should return false if currentDeviceType is not "Bus Validator_v2"', () => {
+    // Arrange: Set up any necessary test data or conditions
+    component.currentDeviceType = { deviceTypeName: 'Some Other Device Type' };
+
+    // Act: Call the showBusFilters method
+    const result = component.showBusFilters();
+
+    // Assert: Verify that the method returns false when currentDeviceType is not "Bus Validator_v2"
+    expect(result).toBeFalsy();
+  });
+
+  it('should return false if currentDeviceType is not defined', () => {
+    // Arrange: Set up any necessary test data or conditions
+    component.currentDeviceType = undefined;
+
+    // Act: Call the showTvmGateFilters method
+    const result = component.showTvmGateFilters();
+
+    // Assert: Verify that the method returns false when currentDeviceType is not defined
+    expect(result).toBeFalsy();
+  });
+
+  it('should return false if currentDeviceType is not "Reversible Gate Barrier" or "Ticket Vending Machine"', () => {
+    // Arrange: Set up any necessary test data or conditions
+    component.currentDeviceType = { deviceTypeName: 'Some Other Device Type' };
+
+    // Act: Call the showTvmGateFilters method
+    const result = component.showTvmGateFilters();
+
+    // Assert: Verify that the method returns false when currentDeviceType is not "Reversible Gate Barrier" or "Ticket Vending Machine"
+    expect(result).toBeFalsy();
+  });
+
+  it('should return true if currentDeviceType is "Reversible Gate Barrier"', () => {
+    // Arrange: Set up any necessary test data or conditions
+    component.currentDeviceType = { deviceTypeName: 'Reversible Gate Barrier' };
+
+    // Act: Call the showTvmGateFilters method
+    const result = component.showTvmGateFilters();
+
+    // Assert: Verify that the method returns true when currentDeviceType is "Reversible Gate Barrier"
+    expect(result).toBeTruthy();
+  });
+
+  it('should return true if currentDeviceType is "Ticket Vending Machine"', () => {
+    // Arrange: Set up any necessary test data or conditions
+    component.currentDeviceType = { deviceTypeName: 'Ticket Vending Machine' };
+
+    // Act: Call the showTvmGateFilters method
+    const result = component.showTvmGateFilters();
+
+    // Assert: Verify that the method returns true when currentDeviceType is "Ticket Vending Machine"
+    expect(result).toBeTruthy();
+  });
+
+  
+  it('should call getAllPackages, getDeviceTypes, getDeviceGroups, and getActiveFaults on ngOnInit', () => {
+    // Arrange: Spy on the methods
+    const getAllPackagesSpy = spyOn(component, 'getAllPackages');
+    const getDeviceTypesSpy = spyOn(component, 'getDeviceTypes');
+    const getDeviceGroupsSpy = spyOn(component, 'getDeviceGroups');
+    const getActiveFaultsSpy = spyOn(component, 'getActiveFaults');
+  
+    // Act: Call the ngOnInit method
+    component.ngOnInit();
+  
+    // Assert: Verify that the methods are called
+    expect(getAllPackagesSpy).toHaveBeenCalled();
+    expect(getDeviceTypesSpy).toHaveBeenCalled();
+    expect(getDeviceGroupsSpy).toHaveBeenCalled();
+    expect(getActiveFaultsSpy).toHaveBeenCalled();
+  });
+  
+ 
 });

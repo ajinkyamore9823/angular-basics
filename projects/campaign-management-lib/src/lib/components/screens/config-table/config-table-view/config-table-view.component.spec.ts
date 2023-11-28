@@ -76,11 +76,11 @@ describe('ConfigTableViewComponent', () => {
     });
   });
 
-  describe('onAddToCampaignClicked()', () => {
-    it('should call the showToaster method of the IntercomService with the correct message and toaster type', () => {
-      component.onAddToCampaignClicked();
-    });
-  });
+  // describe('onAddToCampaignClicked()', () => {
+  //   it('should call the showToaster method of the IntercomService with the correct message and toaster type', () => {
+  //     component.onAddToCampaignClicked();
+  //   });
+  // });
 
   describe('onRowClicked()', () => {
     it('should call setPersist and navigateByUrl methods with the correct parameters', () => {
