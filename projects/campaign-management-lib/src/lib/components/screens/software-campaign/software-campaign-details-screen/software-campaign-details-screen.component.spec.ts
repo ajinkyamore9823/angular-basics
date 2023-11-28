@@ -1,166 +1,122 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, tick, fakeAsync, waitForAsync } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { Router } from '@angular/router';
-import { CampaignRequestResourceService } from 'api-lib';
-import { DeviceUpdateResourceService } from 'api-lib';
-import { ManifestVersionResourceService } from 'api-lib';
-import { IntercomService } from 'common-lib';
+import { ActivatedRoute, Router } from '@angular/router';
+import { of, throwError } from 'rxjs';
+import { MatDialog } from '@angular/material/dialog';
 import { SoftwareCampaignDetailsScreenComponent } from './software-campaign-details-screen.component';
+import { HttpEvent, HttpResponse } from '@angular/common/http';
+import { PauseCampaignRequestDTO } from 'api-lib/model/pauseCampaignRequestDTO';
+import { AccountResourceService, BatchDetailResourceService, CampaignDataResourceService, DeviceUpdateResourceService, KdmServerResourceService, ManifestVersionResourceService, PauseCampaignRequestResourceService } from 'api-lib';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('SoftwareCampaignDetailsScreenComponent', () => {
   let component: SoftwareCampaignDetailsScreenComponent;
   let fixture: ComponentFixture<SoftwareCampaignDetailsScreenComponent>;
+  let router: Router;
+  let activatedRoute: ActivatedRoute;
+  let dialog: MatDialog;
 
   beforeEach(() => {
-    const activatedRouteStub = () => ({
-      snapshot: { paramMap: { get: () => ({}) } }
-    });
-    const routerStub = () => ({ navigateByUrl: string => ({}) });
-    const campaignRequestResourceServiceStub = () => ({
-      getAllCampaignReqWithFilterUsingPOST: (arg, number, number1) => ({
-        subscribe: f => f({})
-      })
-    });
-    const deviceUpdateResourceServiceStub = () => ({
-      getDeviceSummaryByCampaignIdUsingGET: arg => ({ subscribe: f => f({}) }),
-      getDeviceCampaignsByCampaignIdUsingGET: id => ({ subscribe: f => f({}) })
-    });
-    const manifestVersionResourceServiceStub = () => ({
-      getAllContentVersionByManifestVersionIdUsingGET: manifestVersionId => ({
-        subscribe: f => f({})
-      }),
-      getAllPackagesInManifestUsingGET: id => ({ subscribe: f => f({}) })
-    });
-    const intercomServiceStub = () => ({
-      setSelectedModule: string => ({}),
-      getPersist: string => ({})
-    });
+
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [SoftwareCampaignDetailsScreenComponent],
+      imports: [HttpClientTestingModule],  // Add HttpClientTestingModule to the imports
       providers: [
-        { provide: ActivatedRoute, useFactory: activatedRouteStub },
-        { provide: Router, useFactory: routerStub },
+        BatchDetailResourceService,
+        PauseCampaignRequestResourceService,
+        AccountResourceService,
+        DeviceUpdateResourceService,
+        CampaignDataResourceService,
+        KdmServerResourceService,
         {
-          provide: CampaignRequestResourceService,
-          useFactory: campaignRequestResourceServiceStub
+          provide: ActivatedRoute,
+          useValue: { snapshot: { paramMap: { get: () => '1' } } },
         },
         {
-          provide: DeviceUpdateResourceService,
-          useFactory: deviceUpdateResourceServiceStub
+          provide: Router,
+          useClass: class {
+            navigate = jasmine.createSpy('navigate');
+          },
         },
-        {
-          provide: ManifestVersionResourceService,
-          useFactory: manifestVersionResourceServiceStub
-        },
-        { provide: IntercomService, useFactory: intercomServiceStub }
-      ]
+        { provide: MatDialog, useValue: {} },
+        // Add the mocked service provider
+        { provide: ManifestVersionResourceService, useValue: {} },
+
+      ],
     });
+
     fixture = TestBed.createComponent(SoftwareCampaignDetailsScreenComponent);
     component = fixture.componentInstance;
+    router = TestBed.inject(Router);
+    activatedRoute = TestBed.inject(ActivatedRoute);
+    dialog = TestBed.inject(MatDialog);
   });
 
-  // it('can load instance', () => {
-  //   expect(component).toBeTruthy();
-  // });
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
 
-  // it(`campaignDetails has default value`, () => {
-  //   expect(component.campaignDetails).toEqual([]);
-  // });
+  it('should call getAllCampaigns on ngOnInit', () => {
+    spyOn(component, 'getAllCampaigns');
+    component.ngOnInit();
+    expect(component.getAllCampaigns).toHaveBeenCalled();
+  });
 
-  // it(`campaignDevices has default value`, () => {
-  //   expect(component.campaignDevices).toEqual([]);
-  // });
-
-  // it(`PAGES has default value`, () => {
-  //   expect(component.PAGES).toEqual(1);
-  // });
-
-  // it(`PER_PAGE has default value`, () => {
-  //   expect(component.PER_PAGE).toEqual(5);
-  // });
-
-  // it(`CURR_PAGE has default value`, () => {
-  //   expect(component.CURR_PAGE).toEqual(1);
-  // });
-
-  // it(`breadcrumb has default value`, () => {
-  //   expect(component.breadcrumb).toEqual(
-  //     `Software Campaign Management > Campaign Details`
-  //   );
-  // });
-
-  // it(`inprogressDevices has default value`, () => {
-  //   expect(component.inprogressDevices).toEqual(0);
-  // });
-
-  // it(`failedDevices has default value`, () => {
-  //   expect(component.failedDevices).toEqual(0);
-  // });
-
-  // describe('ngOnInit', () => {
-  //   it('makes expected calls', () => {
-  //     const deviceUpdateResourceServiceStub: DeviceUpdateResourceService = fixture.debugElement.injector.get(
-  //       DeviceUpdateResourceService
-  //     );
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(component, 'getAllCampaigns').and.callThrough();
-  //     spyOn(
-  //       deviceUpdateResourceServiceStub,
-  //       'getDeviceSummaryByCampaignIdUsingGET'
-  //     ).and.callThrough();
-  //     spyOn(intercomServiceStub, 'setSelectedModule').and.callThrough();
-  //     spyOn(intercomServiceStub, 'getPersist').and.callThrough();
-  //     component.ngOnInit();
-  //     expect(component.getAllCampaigns).toHaveBeenCalled();
-  //     expect(
-  //       deviceUpdateResourceServiceStub.getDeviceSummaryByCampaignIdUsingGET
-  //     ).toHaveBeenCalled();
-  //     expect(intercomServiceStub.setSelectedModule).toHaveBeenCalled();
-  //     expect(intercomServiceStub.getPersist).toHaveBeenCalled();
+  // it('should call pauseCampaignRequestResourceService.pauseCampaignUsingPOST on pauseButtonClicked', fakeAsync(() => {
+  //   const responseMock: PauseCampaignRequestDTO = { /* your mock data here */ };
+  //   const httpEventMock: HttpEvent<PauseCampaignRequestDTO> = new HttpResponse({
+  //     body: responseMock,
+  //     status: 200,
+  //     statusText: 'OK',
   //   });
+  //   spyOn(component.pauseCampaignRequestResourceService, 'pauseCampaignUsingPOST').and.returnValue(of(httpEventMock));
+  //   component.pauseButtonClicked({ data: { id: '1' } });
+  //   tick();
+  //   expect(component.pauseCampaignRequestResourceService.pauseCampaignUsingPOST).toHaveBeenCalled();
+  // }));
+
+  // it('should call unbindQueue and unsubscribeFromTopic on ngOnDestroy', () => {
+  //   spyOn(component, 'unbindQueue');
+  //   spyOn(component.webSocketService, 'unsubscribeFromTopic');
+
+  //   component.ngOnDestroy();
+
+  //   expect(component.unbindQueue).toHaveBeenCalled();
+  //   expect(component.webSocketService.unsubscribeFromTopic).toHaveBeenCalled();
   // });
 
-  // describe('onNewCampaignClicked', () => {
-  //   it('makes expected calls', () => {
-  //     const routerStub: Router = fixture.debugElement.injector.get(Router);
-  //     spyOn(routerStub, 'navigateByUrl').and.callThrough();
-  //     component.onNewCampaignClicked();
-  //     expect(routerStub.navigateByUrl).toHaveBeenCalled();
-  //   });
+  // it('should call downloadPackage method and trigger link click', () => {
+  //   const element = {
+  //     DOWNLOAD: 'your-download-url'
+  //   };
+  //   const linkSpy = spyOn(document, 'createElement').and.callThrough();
+  //   const bodySpy = spyOn(document.body, 'appendChild').and.callThrough();
+  //   const clickSpy = spyOn(document.body, 'removeChild').and.callThrough();
+
+  //   component.downloadPackage(element);
+
+  //   expect(linkSpy).toHaveBeenCalled();
+  //   expect(bodySpy).toHaveBeenCalledWith(jasmine.any(HTMLAnchorElement));
+  //   expect(clickSpy).toHaveBeenCalledWith(jasmine.any(HTMLAnchorElement));
   // });
 
-  // describe('getAllCampaigns', () => {
-  //   it('makes expected calls', () => {
-  //     const campaignRequestResourceServiceStub: CampaignRequestResourceService = fixture.debugElement.injector.get(
-  //       CampaignRequestResourceService
-  //     );
-  //     spyOn(component, 'getCampaignDevices').and.callThrough();
-  //     spyOn(component, 'getConfigPackageVersionsByManifest').and.callThrough();
-  //     spyOn(component, 'getPackageDetailsByManifestId').and.callThrough();
-  //     spyOn(
-  //       campaignRequestResourceServiceStub,
-  //       'getAllCampaignReqWithFilterUsingPOST'
-  //     ).and.callThrough();
-  //     component.getAllCampaigns();
-  //     expect(component.getCampaignDevices).toHaveBeenCalled();
-  //     expect(component.getConfigPackageVersionsByManifest).toHaveBeenCalled();
-  //     expect(component.getPackageDetailsByManifestId).toHaveBeenCalled();
-  //     expect(
-  //       campaignRequestResourceServiceStub.getAllCampaignReqWithFilterUsingPOST
-  //     ).toHaveBeenCalled();
-  //   });
+  // it('should set CURR_PAGE on afterPageSelected', () => {
+  //   const page = 'your-test-page';
+  
+  //   component.afterPageSelected(page);
+  
+  //   expect(component.CURR_PAGE).toEqual(Number(page));
+  // });
+  
+  // it('should navigate to "/screens/campaign-management/software-list" on onPrevClick', () => {
+  //   const routerNavigateSpy = spyOn(component.router, 'navigateByUrl');
+
+  //   component.onPrevClick();
+
+  //   expect(routerNavigateSpy).toHaveBeenCalledWith('/screens/campaign-management/software-list');
   // });
 
-  // describe('onPrevClick', () => {
-  //   it('makes expected calls', () => {
-  //     const routerStub: Router = fixture.debugElement.injector.get(Router);
-  //     spyOn(routerStub, 'navigateByUrl').and.callThrough();
-  //     component.onPrevClick();
-  //     expect(routerStub.navigateByUrl).toHaveBeenCalled();
-  //   });
-  // });
+ 
 });
+

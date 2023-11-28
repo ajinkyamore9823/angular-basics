@@ -109,7 +109,9 @@ export class CreateSoftwareCampaignComponent implements OnInit {
 
       ]),
 
-      campaignDescription: new FormControl('', [Validators.required, Validators.pattern(/^[a-zA-Z0-9_]+$/), Validators.maxLength(100), Validators.minLength(3)]),
+      campaignDescription: new FormControl('', [Validators.required, Validators.pattern(/^[a-zA-Z0-9_ ]+$/), 
+      Validators.maxLength(100), Validators.minLength(3)]),
+
       selectedOrchestrationType: new FormControl(false),
       batchOrchestrationType: new FormControl('automatic'),
       deviceCount: new FormControl({ value: null, disabled: true }),
