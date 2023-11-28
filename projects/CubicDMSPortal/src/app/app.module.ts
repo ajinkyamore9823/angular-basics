@@ -36,20 +36,33 @@ import * as atlas from 'azure-maps-control';
 
 import { KeycloakAngularModule, KeycloakService } from 'keycloak-angular';
 import { NgxSpinnerModule } from "ngx-spinner";
+import { LoginSsoServiceService } from '../../../authentication-lib/src/lib/login-sso-service.service';
 
-function initializeKeycloak(keycloak: KeycloakService) {
-  return () =>
-    keycloak.init({
-      config: {
-        url: environment.keycloak.issuer,
-        realm: environment.keycloak.realm,
-        clientId: environment.keycloak.clientId,
-      },
-      initOptions: {
-        onLoad: 'check-sso',
-        silentCheckSsoRedirectUri: window.location.origin + '/auth/login',
-      }
-    });
+// function initializeKeycloak(keycloak: KeycloakService) {
+//   return () =>
+//     keycloak.init({
+//       config: {
+//         url: environment.keycloak.issuer,
+//         realm: environment.keycloak.realm,
+//         clientId: environment.keycloak.clientId,
+//       },
+//       initOptions: {
+//         onLoad: 'check-sso',
+//         silentCheckSsoRedirectUri: window.location.origin + '/auth/login',
+//       }
+//     });
+// }
+
+export function initializeKeycloak(
+  keycloak: KeycloakService,
+  keycloakConfigService: LoginSsoServiceService
+) {
+  return () => {
+    const realm = 'realm1'; // Set the default realm or get it dynamically
+    const keycloakConfig = keycloakConfigService.getKeycloakConfig(realm);
+
+    return keycloak.init(keycloakConfig);
+  };
 }
 
 /* ***************************************************** */
@@ -115,7 +128,7 @@ export function apiConfigFactory(): Configuration {
     provide: APP_INITIALIZER,
     useFactory: initializeKeycloak,
     multi: true,
-    deps: [KeycloakService],
+    deps: [KeycloakService, LoginSsoServiceService],
   },
 
   /* **************************************** */
