@@ -1,0 +1,26 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { MatDialogRef } from '@angular/material/dialog';
+
+@Component({
+  selector: 'lib-login-check-popup',
+  templateUrl: './login-check-popup.component.html',
+  styleUrls: ['./login-check-popup.component.scss']
+})
+export class LoginCheckPopupComponent implements OnInit {
+  @Input() title: string;
+  @Input() description: string;
+  userName: string = '';
+
+  constructor(public dialogRef: MatDialogRef < LoginCheckPopupComponent>) { }
+
+  ngOnInit(): void {
+  }
+  onSignIn() {
+      
+  }
+
+  onClose() {
+    this.dialogRef.close({});
+  }
+
+}

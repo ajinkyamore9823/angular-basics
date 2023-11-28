@@ -91,6 +91,7 @@ import { MultiSelectTableComponent } from './multi-select-table/multi-select-tab
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { ConfigListingSidebarComponent } from './config-listing-sidebar/config-listing-sidebar.component';
 import { DataTableLibComponent } from './data-table/data-table.component';
+import { LoginCheckPopupComponent } from './login-check-popup/login-check-popup.component';
 
 @NgModule({
   declarations: [
@@ -164,7 +165,8 @@ import { DataTableLibComponent } from './data-table/data-table.component';
     DeviceCardComponent,
     MultiSelectTableComponent,
     ConfigListingSidebarComponent,
-    DataTableLibComponent
+    DataTableLibComponent,
+    LoginCheckPopupComponent
   ],
   imports: [
     ModalModule.forRoot(),
@@ -254,7 +256,8 @@ import { DataTableLibComponent } from './data-table/data-table.component';
     DeviceCardComponent,
     ConfigListingSidebarComponent,
     DataTableLibComponent,
-    MultiSelectTableComponent
+    MultiSelectTableComponent,
+    LoginCheckPopupComponent
   ],
   entryComponents: [
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,
@@ -264,7 +267,8 @@ import { DataTableLibComponent } from './data-table/data-table.component';
     BaseLayoutComponent, CreationContentAreaComponent, ButtonComponent, DataTableLibComponent,
     ListingSidebarComponent, SearchbarComponent, ListingContentAreaComponent,
     TabsContentAreaComponent, SimplePopupComponent, AlertComponent, DashboardComponent,
-    AlertMessageComponent, TruncatePipe, CalenderComponent, SelectSearchComponent, DeviceCardComponent
+    AlertMessageComponent, TruncatePipe, CalenderComponent, SelectSearchComponent, DeviceCardComponent,
+    LoginCheckPopupComponent
   ],
   providers: [
     BsModalRef,

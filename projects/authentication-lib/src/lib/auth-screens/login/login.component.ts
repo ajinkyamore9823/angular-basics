@@ -4,6 +4,8 @@ import { FormGroup , Validators, FormControl } from '@angular/forms';
 import { AuthenticationService } from '../../authentication/authentication.service';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { MatDialog } from '@angular/material/dialog';
+import { LoginCheckPopupComponent } from 'common-lib';
 
 @Component({
   selector: 'app-login',
@@ -20,7 +22,7 @@ export class LoginComponent implements OnInit {
 
   constructor(
     private authService: AuthenticationService,
-    public router: Router,
+    public router: Router,  private dialog: MatDialog,
     public localStorageService: LocalStorageService,
     public errorHandlingService: ErrorHandlingService,
     private cryptoService: CryptoServiceService,
@@ -85,6 +87,22 @@ export class LoginComponent implements OnInit {
   ssologin() {
     this.isLoading = true;
     this.authService.ssoSignIn();
+  }
+
+  checkLogin() {
+    const dialogRef = this.dialog.open(LoginCheckPopupComponent, {
+      data: {
+        title: 'Id Required',
+        description: `Enter your Email Id`
+      }
+    })
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+       
+      } else {
+
+      }
+    });
   }
 
   login() { // calling login on Form Submit Button

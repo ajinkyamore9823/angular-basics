@@ -7,18 +7,18 @@ export const environment = {
   /* ************************************************** */
   envName: 'local',
   keycloak: {
-      issuer: 'https://kampdemokeycloak.azurewebsites.net/auth/',
-      realm: 'kamp_demo_keycloak',
-      clientId: 'kamp_demo',
-      responseType: 'code',
-      scope:'openid profile email',
-      requireHttps: false,
-      showDebugInformation: true,
-      disableAtHashCheck: true
-  } ,
+    issuer: 'https://rsmkeycloakapp.azurewebsites.net/auth/',
+    realm: 'sso_keycloak',
+    clientId: 'sso-client',
+    responseType: 'code',
+    scope:'openid profile email',
+    requireHttps: false,
+    showDebugInformation: true,
+    disableAtHashCheck: true
+} ,
   /* ********************** */
   // TODO: proper base path and other variable below and in all environment files
-  baseUrl: 'https://kamp-backend-demo.azurefd.net/services/profileservice'// 'https://api.dev.pioneertelematics.com',
+  baseUrl: 'https://backend-dev.azurefd.net/services/profileservice'// 'https://api.dev.pioneertelematics.com',
   // aws_project_region: 'eu-west-1',
   // aws_cognito_region: 'eu-west-1',
   // aws_user_pools_id: 'eu-west-1_BohVY32wg',
