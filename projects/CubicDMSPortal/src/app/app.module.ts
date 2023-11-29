@@ -38,31 +38,31 @@ import { KeycloakAngularModule, KeycloakService } from 'keycloak-angular';
 import { NgxSpinnerModule } from "ngx-spinner";
 import { LoginSsoServiceService } from '../../../authentication-lib/src/lib/login-sso-service.service';
 
-function initializeKeycloak( keycloakConfigService: LoginSsoServiceService) {
-  return () =>
-  keycloakConfigService.init({
-      config: {
-        url: keycloakConfigService.keycloaks.issuer,
-        realm: keycloakConfigService.keycloaks.realm,
-        clientId: keycloakConfigService.keycloaks.clientId
-      },
-      initOptions: {
-        onLoad: 'check-sso',
-        silentCheckSsoRedirectUri: window.location.origin + '/auth/login',
-      }
-    });
-}
-
-// export function initializeKeycloak( 
-//   keycloakConfigService: LoginSsoServiceService
-// ) {
-//   return () => {
-//     const realm = 'sso_keycloak'; // Set the default realm or get it dynamically
-//     const keycloakConfig = keycloakConfigService.getKeycloakConfig(realm);
-
-//     return keycloakConfigService.init(keycloakConfig);
-//   };
+// function initializeKeycloak( keycloakConfigService: LoginSsoServiceService) {
+//   return () =>
+//   keycloakConfigService.init({
+//       config: {
+//         url: keycloakConfigService.keycloaks.issuer,
+//         realm: keycloakConfigService.keycloaks.realm,
+//         clientId: keycloakConfigService.keycloaks.clientId
+//       },
+//       initOptions: {
+//         onLoad: 'check-sso',
+//         silentCheckSsoRedirectUri: window.location.origin + '/auth/login',
+//       }
+//     });
 // }
+
+export function initializeKeycloak( 
+  keycloakConfigService: LoginSsoServiceService
+) {
+  return () => {
+    const realm = 'sso_keycloak'; // Set the default realm or get it dynamically
+    const keycloakConfig = keycloakConfigService.getKeycloakConfig(realm);
+
+    return keycloakConfigService.init(keycloakConfig);
+  };
+}
 
 /* ***************************************************** */
 

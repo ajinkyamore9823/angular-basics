@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
+import { LoginSsoServiceService } from '../../login-sso-service.service';
 
 @Component({
   selector: 'lib-login-check-popup',
@@ -11,12 +12,12 @@ export class LoginCheckPopupComponent implements OnInit {
   @Input() description: string;
   userName: string = '';
 
-  constructor(public dialogRef: MatDialogRef < LoginCheckPopupComponent>) { }
+  constructor(public dialogRef: MatDialogRef < LoginCheckPopupComponent>,private loginssoservice : LoginSsoServiceService) { }
 
   ngOnInit(): void {
   }
   onSignIn() {
-      
+    this.loginssoservice.switchRealm('cummins_poc');
   }
 
   onClose() {

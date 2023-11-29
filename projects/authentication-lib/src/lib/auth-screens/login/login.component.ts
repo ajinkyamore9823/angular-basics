@@ -5,7 +5,7 @@ import { AuthenticationService } from '../../authentication/authentication.servi
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { MatDialog } from '@angular/material/dialog';
-import { LoginCheckPopupComponent } from 'common-lib';
+import { LoginCheckPopupComponent } from '../../auth-screens/login-check-popup/login-check-popup.component';
 
 @Component({
   selector: 'app-login',

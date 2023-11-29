@@ -6,28 +6,7 @@ export const environment = {
   production: false,
   /* ************************************************** */
   envName: 'local',
-  keycloak: [
-    {
-    issuer: 'https://rsmkeycloakapp.azurewebsites.net/auth/',
-    realm: 'sso_keycloak',
-    clientId: 'sso-client',
-    responseType: 'code',
-    scope:'openid profile email',
-    requireHttps: false,
-    showDebugInformation: true,
-    disableAtHashCheck: true
-    },
-    {
-      issuer: 'https://rsmkeycloakapp.azurewebsites.net/auth/',
-      realm: 'cummins_poc',
-      clientId: 'cummins-client',
-      responseType: 'code',
-      scope:'openid profile email',
-      requireHttps: false,
-      showDebugInformation: true,
-      disableAtHashCheck: true
-      },
-  ],
+ 
   
   /* ********************** */
   // TODO: proper base path and other variable below and in all environment files
