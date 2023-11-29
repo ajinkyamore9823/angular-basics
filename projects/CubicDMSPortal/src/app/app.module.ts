@@ -54,13 +54,13 @@ import { LoginSsoServiceService } from '../../../authentication-lib/src/lib/logi
 // }
 
 export function initializeKeycloak( 
-  keycloakConfigService: LoginSsoServiceService
+  keycloakConfigService: LoginSsoServiceService , keycloakService : KeycloakService
 ) {
   return () => {
     const realm = 'sso_keycloak'; // Set the default realm or get it dynamically
     const keycloakConfig = keycloakConfigService.getKeycloakConfig(realm);
 
-    return keycloakConfigService.init(keycloakConfig);
+    return keycloakConfigService.init(keycloakConfig,keycloakService);
   };
 }
 
@@ -127,7 +127,7 @@ export function apiConfigFactory(): Configuration {
     provide: APP_INITIALIZER,
     useFactory: initializeKeycloak,
     multi: true,
-    deps: [LoginSsoServiceService],
+    deps: [LoginSsoServiceService,KeycloakService],
   },
 
   /* **************************************** */

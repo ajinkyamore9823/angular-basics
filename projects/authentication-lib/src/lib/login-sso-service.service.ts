@@ -35,7 +35,7 @@ export class LoginSsoServiceService {
     },
   ]
   
-  constructor(){
+  constructor(private keycloakService : KeycloakService){
   
   }
 
@@ -43,30 +43,47 @@ export class LoginSsoServiceService {
     return this.keycloaks.find((config) => config.realm === realm);
   }
 
-  init(config: any): Promise<any> {
-    const keycloakConfig = {
-      ...config,
-      // initOptions: {
-      //           onLoad: 'check-sso',
-      //           silentCheckSsoRedirectUri: window.location.origin + '/auth/login',
-      //         }
-    };
+  // init(config: any): Promise<any> {
+  //   const keycloakConfig = {
+  //     ...config,
+  //     // initOptions: {
+  //     //           onLoad: 'check-sso',
+  //     //           silentCheckSsoRedirectUri: window.location.origin + '/auth/login',
+  //     //         }
+  //   };
 
-    this.keycloak = Keycloak(keycloakConfig);
+  //   this.keycloak = Keycloak(keycloakConfig);
 
-    return new Promise((resolve, reject) => {
-      this.keycloak.init({  onLoad: 'check-sso' })
-        .success(() => {
-          resolve('true');
-        })
-        .error((error: any) => {
-          reject(error);
-        });
+  //   return new Promise((resolve, reject) => {
+  //     this.keycloak.init({  onLoad: 'check-sso' })
+  //       .success(() => {
+  //         resolve('true');
+  //       })
+  //       .error((error: any) => {
+  //         reject(error);
+  //         console.log('err',err);
+          
+  //       });
+  //   });
+  // }
+    
+
+  init(config: any,keycloakService : KeycloakService) {
+    return () =>
+    keycloakService.init({
+      config: {
+        url: config.issuer,
+        realm: config.realm,
+        clientId: config.clientId,
+      },
+      initOptions: {
+        onLoad: 'check-sso',
+        silentCheckSsoRedirectUri: window.location.origin + '/auth/login',
+      }
     });
   }
-    
   switchRealm(realm: string) {
     const config = this.getKeycloakConfig(realm);
-    this.init(config);
+    // this.init(config,keycloakService);
   }
 }
