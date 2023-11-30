@@ -1,16 +1,12 @@
 import { Injectable } from '@angular/core';
 import { KeycloakService } from 'keycloak-angular';
 import { KeycloakInstance } from 'keycloak-js';
-// import * as Keycloak from 'keycloak-js';
-// declare var Keycloak: any;
-const Keycloak = require('keycloak-js');
 @Injectable({
   providedIn: 'root',
 })
 
 export class LoginSsoServiceService {
-  private keycloak: KeycloakInstance;
-  _Keycloak = new Keycloak();
+  constructor(private keycloakService : KeycloakService){ }
   public keycloaks =
    [ {
       issuer: 'https://rsmkeycloakapp.azurewebsites.net/auth/',
@@ -35,10 +31,6 @@ export class LoginSsoServiceService {
     },
   ]
   
-  constructor(private keycloakService : KeycloakService){
-  
-  }
-
   getKeycloakConfig(realm: string) {
     return this.keycloaks.find((config) => config.realm === realm);
   }
@@ -68,9 +60,9 @@ export class LoginSsoServiceService {
   // }
     
 
-  init(config: any,keycloakService : KeycloakService) {
+  init(config: any) {
     return () =>
-    keycloakService.init({
+    this.keycloakService.init({
       config: {
         url: config.issuer,
         realm: config.realm,
@@ -84,6 +76,6 @@ export class LoginSsoServiceService {
   }
   switchRealm(realm: string) {
     const config = this.getKeycloakConfig(realm);
-    // this.init(config,keycloakService);
+    this.init(config);
   }
 }

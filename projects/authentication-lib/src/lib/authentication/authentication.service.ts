@@ -222,7 +222,7 @@ export class AuthenticationService  {
   }
 
   isSSOLoggedIn(): boolean {
-    return this.keyclockService.getKeycloakInstance().authenticated ? true : false
+    return this.keyclockService?.getKeycloakInstance()?.authenticated ? true : false
   }
 
   setSSOTokens() {

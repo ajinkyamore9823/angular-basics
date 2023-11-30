@@ -85,20 +85,23 @@ export class LoginComponent implements OnInit {
 
   // Method for SSO login
   ssologin() {
+    // popup -> get domain 
+    // on signin -> keycloak.login
+    this.checkLogin();
     this.isLoading = true;
-    this.authService.ssoSignIn();
   }
 
   checkLogin() {
     const dialogRef = this.dialog.open(LoginCheckPopupComponent, {
       data: {
         title: 'Id Required',
-        description: `Enter your Email Id`
+        description: `Enter your Email Id`,
+        submitClicked: false
       }
     })
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-       
+        if(result.submitClicked) this.authService.ssoSignIn();
       } else {
 
       }

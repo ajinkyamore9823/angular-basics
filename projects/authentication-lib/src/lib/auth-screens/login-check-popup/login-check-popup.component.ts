@@ -1,5 +1,5 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { MatDialogRef } from '@angular/material/dialog';
+import { Component, Inject, Input, OnInit } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { LoginSsoServiceService } from '../../login-sso-service.service';
 
 @Component({
@@ -12,12 +12,17 @@ export class LoginCheckPopupComponent implements OnInit {
   @Input() description: string;
   userName: string = '';
 
-  constructor(public dialogRef: MatDialogRef < LoginCheckPopupComponent>,private loginssoservice : LoginSsoServiceService) { }
+  constructor(public dialogRef: MatDialogRef < LoginCheckPopupComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private loginssoservice : LoginSsoServiceService) { }
 
   ngOnInit(): void {
   }
   onSignIn() {
-    this.loginssoservice.switchRealm('cummins_poc');
+    // domain check
+    this.loginssoservice.switchRealm('sso_keycloak');
+    this.data.submitClicked = true;
+    this.dialogRef.close(this.data);
   }
 
   onClose() {

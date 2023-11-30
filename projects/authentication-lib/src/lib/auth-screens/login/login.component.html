@@ -85,7 +85,7 @@
         <!--***************************** SSO SIGN IN *************************************-->
         <p [class.old-theme]="theme === 'old'">
           <button id="login-submit" mat-stroked-button class="sso-button" type="button" color="primary"
-            [disabled]="isLoading" (click)="checkLogin()"><span id="signin-span">Continue with Azure AD</span>
+            [disabled]="isLoading" (click)="ssologin()"><span id="signin-span">Continue with Azure AD</span>
             <span id="loader-signin">
               <!-- <mat-spinner *ngIf="isLoading" diameter=20></mat-spinner> -->
             </span>
