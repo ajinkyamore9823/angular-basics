@@ -374,26 +374,26 @@ export class CreateSoftwareCampaignComponent implements OnInit {
       deviceTypeId: selectedDevice[0].deviceTypeId,
     };
 
-    const loadingPopup = this.dialog.open(PopupComponent, {
-      data: {
-        title: 'Loading Campaigns',
-        description: 'Please wait...',
-        showLoading: true,
-      },
-      disableClose: true,
-    });
+    // const loadingPopup = this.dialog.open(PopupComponent, {
+    //   data: {
+    //     title: 'Loading Campaigns',
+    //     description: 'Please wait...',
+    //     showLoading: true,
+    //   },
+    //   disableClose: true,
+    // });
 
     this.campaignDataResourceService
       .checkCampaignSummaryByDeviceTypeUsingPOST(campaignSummaryReqDTO)
       .subscribe(
         (campaignList: any) => {
           console.log("campaignlist", campaignList);
-          loadingPopup.close();
+          //loadingPopup.close();
           this.showExistingCampaignsPopup(campaignList);
         },
         (error: any) => {
           console.error("Error fetching campaign list:", error);
-          loadingPopup.close();
+          //loadingPopup.close();
         }
       );
   }
