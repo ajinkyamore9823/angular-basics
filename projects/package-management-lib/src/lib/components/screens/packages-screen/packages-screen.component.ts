@@ -2,13 +2,14 @@ import { Component, OnInit, Renderer2 } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService, PackageDataResourceService, AccountResourceService } from 'api-lib';
-import { ErrorHandlingService, IntercomService, PaginationComponent } from 'common-lib';
+import { ErrorHandlingService, IntercomService, PaginationComponent, PopupComponent } from 'common-lib';
 import * as moment_ from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
 import { HttpErrorResponse } from '@angular/common/http';
 import { LocalStorageService } from 'common-lib';
 import { forkJoin } from 'rxjs';
 import { PackageDataUpdateReqDTO } from 'api-lib/model/packageDataUpdateReqDTO';
+import { MatDialog } from '@angular/material/dialog';
 
 
 @Component({
@@ -26,7 +27,9 @@ export class PackagesScreenComponent implements OnInit {
     public deviceControllerService: DeviceControllerService, public fileUploadRequestService: FileUploadRequestResourceService,
     public packageDataService: PackageDataResourceService,
     private localStorageService: LocalStorageService,
-    private queueService:AccountResourceService
+    private queueService:AccountResourceService,
+    private dialog: MatDialog,
+
   ) { }
   displayedColumns: string[] = ['Action', 'Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
   defaultDisplayedColumn: string[] = ['Action', 'Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
@@ -133,6 +136,8 @@ export class PackagesScreenComponent implements OnInit {
   ];
   isActionColumnVisible: boolean = false; // Flag to determine the visibility of the 'Action' column
   userAuthorities: any;
+  public loading = false;
+
 
 
 
@@ -420,27 +425,71 @@ rejectButtonClick() {
 }
 
 onApproveClicked(selectedItems: any[]) {
+  const dialogRefProcessing = this.dialog.open(PopupComponent, {
+    data: {
+      title: 'Please wait while package is approving',
+      description: 'Processing…',
+      progressTitle: '',
+      showLoading: true,
+    },
+  });
+
   const requests = selectedItems.map(item => {
-    console.log("mapping",item.packageDataId);
-    const packageIds = [item.packageDataId]; 
+    console.log("mapping", item.packageDataId);
+    const packageIds = [item.packageDataId];
     const pkgDataUpdateReqDTO: PackageDataUpdateReqDTO = {
       packageDataIds: packageIds,
-      packageStatus: 'approved'
+      packageStatus: 'approved',
     };
     return this.packageDataService.updateStatusForMultiplePackageDataUsingPUT(pkgDataUpdateReqDTO, 'body');
   });
 
   forkJoin(requests).subscribe(
     (responses: any[]) => {
-      console.log('Package versions approved:', responses);
+      console.log('Package approved:', responses);
+      dialogRefProcessing.close();
+      const dialogRefSuccess = this.dialog.open(PopupComponent, {
+        data: {
+          title: 'Success',
+          description: 'Package approved successfully!',
+          progressTitle: '',
+          showLoading: false,
+        },
+      });
+      setTimeout(() => {
+        dialogRefSuccess.close();
+      }, 3000); 
+
       this.onRadioPackageclick();
-    },(error) => {
+    },
+    (error) => {
       console.error('Error occurred while approving package versions:', error);
+      dialogRefProcessing.close();
+      const dialogRefError = this.dialog.open(PopupComponent, {
+        data: {
+          title: 'Error',
+          description: 'Error occurred while approving package versions.',
+          progressTitle: '',
+          showLoading: false,
+        },
+      });
+      setTimeout(() => {
+        dialogRefError.close();
+      }, 2000); 
     }
   );
 }
 
 onRejectClicked(selectedItems: any[]) {
+  const dialogRefProcessing = this.dialog.open(PopupComponent, {
+    data: {
+      title: 'Please wait while package is rejecting',
+      description: 'Processing…',
+      progressTitle: '',
+      showLoading: true,
+    },
+  });
+
   const requests = selectedItems.map(item => {
     const packageIds = [item.packageDataId];
     const pkgDataUpdateReqDTO: PackageDataUpdateReqDTO = {
@@ -452,10 +501,36 @@ onRejectClicked(selectedItems: any[]) {
 
   forkJoin(requests).subscribe(
     (responses: any[]) => {
-      console.log('Package versions rejected:', responses);
+      console.log('Package rejected:', responses);
+      dialogRefProcessing.close();
+      const dialogRefSuccess = this.dialog.open(PopupComponent, {
+        data: {
+          title: 'Success',
+          description: 'Package rejected successfully!',
+          progressTitle: '',
+          showLoading: false,
+        },
+      });
+      setTimeout(() => {
+        dialogRefSuccess.close();
+      }, 4000); 
+
       this.onRadioPackageclick();
-    }, (error) => {
+    },
+    (error) => {
       console.error('Error occurred while rejecting package versions:', error);
+      dialogRefProcessing.close();
+      const dialogRefError = this.dialog.open(PopupComponent, {
+        data: {
+          title: 'Error',
+          description: 'Error occurred while rejecting package versions.',
+          progressTitle: '',
+          showLoading: false,
+        },
+      });
+      setTimeout(() => {
+        dialogRefError.close();
+      }, 2000); 
     }
   );
 }
