@@ -1,6 +1,6 @@
 import { Component, Inject, Input, OnInit } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { LoginSsoServiceService } from '../../login-sso-service.service';
+import { LoginSsoServiceService } from '../../authentication/login-sso-service.service';
 
 @Component({
   selector: 'lib-login-check-popup',
@@ -20,7 +20,10 @@ export class LoginCheckPopupComponent implements OnInit {
   }
   onSignIn() {
     // domain check
-    this.loginssoservice.switchRealm('sso_keycloak');
+    const domain = this.userName.split('.')[0].split('@')[1];
+    if (domain.toLocaleLowerCase() === "kpit") this.loginssoservice.switchRealm("sso_keycloak");
+    else this.loginssoservice.switchRealm("cummins_poc");
+
     this.data.submitClicked = true;
     this.dialogRef.close(this.data);
   }

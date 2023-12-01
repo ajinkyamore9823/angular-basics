@@ -2,14 +2,18 @@ import { NgModule } from '@angular/core';
 import { AuthScreensModule } from './auth-screens/auth-screens.module';
 import { NgOtpInputModule } from 'ng-otp-input';
 import { NgxSpinnerModule } from "ngx-spinner";
+import { FormsModule } from '@angular/forms';
+import { LoginCheckPopupComponent } from './auth-screens/login-check-popup/login-check-popup.component';
+import { LoginSsoServiceService } from './authentication/login-sso-service.service';
 
 @NgModule({
-  declarations: [],
-  providers: [],
+  declarations: [LoginCheckPopupComponent],
+  providers: [LoginSsoServiceService], // check if required
   imports: [
     AuthScreensModule,
     NgOtpInputModule,
-    NgxSpinnerModule
+    NgxSpinnerModule,
+    FormsModule,
   ],
   exports: []
 })

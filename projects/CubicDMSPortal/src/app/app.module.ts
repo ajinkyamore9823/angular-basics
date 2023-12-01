@@ -36,21 +36,7 @@ import * as atlas from 'azure-maps-control';
 
 import { KeycloakAngularModule, KeycloakService } from 'keycloak-angular';
 import { NgxSpinnerModule } from "ngx-spinner";
-import { LoginSsoServiceService } from 'authentication-lib/lib/login-sso-service.service';
-function initializeKeycloak(keycloak: KeycloakService,loginssoservice:LoginSsoServiceService) {
-  return () =>
-    keycloak.init({
-      config: {
-        url: environment.keycloak.issuer,
-        realm: environment.keycloak.realm,
-        clientId: environment.keycloak.clientId,
-      },
-      initOptions: {
-        onLoad: 'check-sso',
-        silentCheckSsoRedirectUri: window.location.origin + '/auth/login',
-      }
-    });
-}
+import { LoginSsoServiceService } from 'authentication-lib';
 
 /* ***************************************************** */
 
@@ -65,7 +51,28 @@ export function apiConfigFactory(): Configuration {
   return new Configuration(params);
 }
 
+const initialSsoConfig = {
+  issuer: 'https://rsmkeycloakapp.azurewebsites.net/auth/',
+  realm: 'cummins_poc',
+  clientId: 'cummins-client',
+  responseType: 'code',
+  scope:'openid profile email',
+  requireHttps: false,
+  showDebugInformation: true,
+  disableAtHashCheck: true   
+};
 
+const config = {
+  config: {
+    url: initialSsoConfig.issuer,
+    realm: initialSsoConfig.realm,
+    clientId: initialSsoConfig.clientId,
+  },
+  initOptions: {
+    onLoad: "check-sso",
+    silentCheckSsoRedirectUri: window.location.origin + "/auth/login",
+  },
+};
 @NgModule({
   declarations: [
     AppComponent
@@ -111,11 +118,13 @@ export function apiConfigFactory(): Configuration {
   }, 
 
   /* **************************************** */
+  LoginSsoServiceService, // check if required
+  KeycloakService,
   {
     provide: APP_INITIALIZER,
     useFactory: initializeKeycloak,
     multi: true,
-    deps: [KeycloakService],
+    deps: [KeycloakService, LoginSsoServiceService], // check if login required
   },
 
   /* **************************************** */
@@ -127,3 +136,7 @@ export function apiConfigFactory(): Configuration {
   bootstrap: [AppComponent]
 })
 export class AppModule { }
+
+function initializeKeycloak(loginsso: LoginSsoServiceService){
+  return () => loginsso.init(config);
+};

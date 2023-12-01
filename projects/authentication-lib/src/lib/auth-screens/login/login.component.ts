@@ -27,7 +27,7 @@ export class LoginComponent implements OnInit {
     public errorHandlingService: ErrorHandlingService,
     private cryptoService: CryptoServiceService,
     private spinnerService: NgxSpinnerService,
-    private loggingService: LoggingService
+    private loggingService: LoggingService,
   ) {
     this.theme = cryptoService.decryptData(localStorage.getItem('config')).theme;
     this.initForm();
@@ -101,7 +101,11 @@ export class LoginComponent implements OnInit {
     })
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        if(result.submitClicked) this.authService.ssoSignIn();
+        if(result.submitClicked) 
+        setTimeout(() => {  // check if required
+          this.authService.ssoSignIn();
+        })
+        
       } else {
 
       }
