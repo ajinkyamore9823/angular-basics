@@ -99,4 +99,6 @@ describe('BinaryPopupComponent', () => {
     // Expect the OnSelectionDone EventEmitter to have been emitted
     expect(component.OnSelectionDone.emit).toHaveBeenCalled();
   });
+
+  
 });

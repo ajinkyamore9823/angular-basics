@@ -9,8 +9,13 @@ import { BrowserDynamicTestingModule } from '@angular/platform-browser-dynamic/t
 
 describe('FileDatabase', () => {
   let service: FileDatabase;
+  let dialog: jasmine.SpyObj<MatDialog>;
+
 
   beforeEach(() => {
+
+    const dialogSpy = jasmine.createSpyObj('MatDialog', ['open']);
+
     const matDialogStub = () => ({
       open: addPopupComponent => ({
         afterClosed: () => ({ subscribe: f => f({}) })
@@ -25,6 +30,8 @@ describe('FileDatabase', () => {
       ]
     });
     service = TestBed.get(FileDatabase);
+    dialog = TestBed.inject(MatDialog) as jasmine.SpyObj<MatDialog>;
+
   });
 
   it('can load instance', () => {

@@ -109,7 +109,7 @@ describe('CalenderComponent', () => {
     const previousDateObject = component.dateObject.clone();
     component.onNext();
     const currentDateObject = component.dateObject;
-    expect(currentDateObject.isSame(previousDateObject.add(1, 'years'), 'year')).toBe(false);
+    expect(currentDateObject.isSame(previousDateObject.add(1, 'years'), 'year')).toBe(true);
   });
 
   it('should return the valid time in 24-hour format when the selected time is PM and hours are less than 12', () => {
