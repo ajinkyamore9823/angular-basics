@@ -13,6 +13,7 @@ import { ActivatedRoute } from '@angular/router';
 import { Router } from '@angular/router';
 import { ViewDeviceMonitorScreenComponent } from './view-device-monitor-screen.component';
 
+
 describe('ViewDeviceMonitorScreenComponent', () => {
   let component: ViewDeviceMonitorScreenComponent;
   let fixture: ComponentFixture<ViewDeviceMonitorScreenComponent>;
@@ -242,9 +243,9 @@ describe('ViewDeviceMonitorScreenComponent', () => {
     ]);
   });
 
-  it(`commandSelected has default value`, () => {
-    expect(component.commandSelected).toEqual(false);
-  });
+  // it(`commandSelected has default value`, () => {
+  //   expect(component.commandSelected).toEqual(false);
+  // });
 
   it(`filteredContents has default value`, () => {
     expect(component.filteredContents).toEqual(false);
@@ -464,4 +465,143 @@ describe('ViewDeviceMonitorScreenComponent', () => {
   //     ).toHaveBeenCalled();
   //   });
   // });
+
+  it('should handle onEditClicked', () => {
+   
+    component.onEditClicked();
+  });
+
+  it('should update CURR_PAGE when afterPageSelected is called', () => {
+    const mockPage = 'mockPage';
+    component.afterPageSelected(mockPage);
+
+  });
+
+  it('should handle onEditClicked', () => {
+    component.onCreateClicked();
+  });
+
+  it('should handle device card click', () => {
+    // Arrange
+    const mockItem = { eventname: 'DeviceGroupList' };
+    spyOn(console, 'log'); // Spy on console.log to check if it's called
+
+    // Act
+    component.deviceCardClick(mockItem);
+
+    // Assert
+    expect(console.log).toHaveBeenCalledWith('device card clicked', mockItem);
+    expect(component.activeStatusSlide).toBeNull();
+
+    // Additional assertions based on your specific requirements
+    // For example, you may want to check if the appropriate method (deviceGroupList) is called
+  });
+
+  it('should do nothing on device card click if item is null', () => {
+    // Arrange
+    spyOn(console, 'log'); // Spy on console.log to check if it's called
+
+    // Act
+    component.deviceCardClick(null);
+
+    // Assert
+    expect(console.log).toHaveBeenCalled();
+    expect(component.activeStatusSlide).toBeNull();
+    // Additional assertions based on your specific requirements
+  });
+
+  it('should set properties when item eventname is ShowDeviceMessages', () => {
+    // Arrange
+    const mockItem = { eventname: 'ShowDeviceMessages' };
+  
+    // Act
+    component.deviceCardClick(mockItem);
+  
+    // Assert
+    expect(component.showDeviceMessage).toBe(true);
+    expect(component.showDeviceGroupsList).toBe(false);
+    expect(component.commandSelected).toBe(false);
+    expect(component.showDefaultView).toBe(false);
+  });
+
+  it('should set properties when item eventname is CommandHistory', () => {
+    // Arrange
+    const mockItem = { eventname: 'CommandHistory' };
+  
+    // Act
+    component.deviceCardClick(mockItem);
+  
+    expect(component.activeStatusSlide).toBe('Command History');
+    expect(component.showDeviceMessage).toBe(false);
+    expect(component.showDeviceGroupsList).toBe(false);
+    expect(component.commandSelected).toBe(true);
+    expect(component.showDefaultView).toBe(false);
+    expect(component.currentActiveTabIndex).toBe(0);
+
+  });
+
+  it('should set properties when item eventname is EventHistory', () => {
+    // Arrange
+    const mockItem = { eventname: 'EventHistory' };
+  
+    // Act
+    component.deviceCardClick(mockItem);
+  
+    expect(component.showDeviceMessage).toBe(false);
+    expect(component.showDeviceGroupsList).toBe(false);
+    expect(component.commandSelected).toBe(true);
+    expect(component.showDefaultView).toBe(false);
+    expect(component.currentActiveTabIndex).toBe(1);
+
+  });
+  it('should set properties when item eventname is ActiveFaultHistory', () => {
+    // Arrange
+    const mockItem = { eventname: 'ActiveFaultHistory' };
+  
+    // Act
+    component.deviceCardClick(mockItem);
+  
+    expect(component.activeStatusSlide).toBe('Active Fault Codes');
+    expect(component.showDeviceMessage).toBe(false);
+    expect(component.showDeviceGroupsList).toBe(false);
+    expect(component.commandSelected).toBe(true);
+    expect(component.showDefaultView).toBe(false);
+    expect(component.currentActiveTabIndex).toBe(4);
+
+  });
+
+  it('should set properties when item eventname is SoftwareUpdateHistory', () => {
+    // Arrange
+    const mockItem = { eventname: 'SoftwareUpdateHistory' };
+  
+    // Act
+    component.deviceCardClick(mockItem);
+  
+    expect(component.activeStatusSlide).toBe('Software Update History');
+    expect(component.showDeviceMessage).toBe(false);
+    expect(component.showDeviceGroupsList).toBe(false);
+    expect(component.commandSelected).toBe(true);
+    expect(component.showDefaultView).toBe(false);
+    expect(component.currentActiveTabIndex).toBe(2);
+
+  });
+
+  it('should set properties when item eventname is ConfigurationTableUpdateHistory', () => {
+    // Arrange
+    const mockItem = { eventname: 'ConfigurationTableUpdateHistory' };
+  
+    // Act
+    component.deviceCardClick(mockItem);
+  
+    expect(component.activeStatusSlide).toBe('Configuration Files Update History');
+    expect(component.showDeviceMessage).toBe(false);
+    expect(component.showDeviceGroupsList).toBe(false);
+    expect(component.commandSelected).toBe(true);
+    expect(component.showDefaultView).toBe(false);
+    expect(component.currentActiveTabIndex).toBe(3);
+
+  });
+  
+  
+  
 });

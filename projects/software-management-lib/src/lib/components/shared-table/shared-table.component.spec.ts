@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { DeviceTypeControllerService } from 'api-lib';
 import { ErrorHandlingService } from 'common-lib';
-import { FormBuilder, FormControl, FormsModule } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, FormsModule, Validators } from '@angular/forms';
 import { SharedTableComponent } from './shared-table.component';
 
 describe('SharedTableComponent', () => {
@@ -31,6 +31,17 @@ describe('SharedTableComponent', () => {
     });
     fixture = TestBed.createComponent(SharedTableComponent);
     component = fixture.componentInstance;
+    component.updateUserForm = new FormGroup({
+      swName: new FormControl(null, [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
+      description: new FormControl(null, [Validators.required, Validators.maxLength(500), Validators.minLength(3)]),
+    });
+    component.child = {
+      selectTab: jasmine.createSpy('selectTab'),
+    };
+
+    component.forBtnValue = {
+      changeTab: jasmine.createSpy('changeTab'),
+    };
   });
 
   it('can load instance', () => {
@@ -226,5 +237,18 @@ describe('SharedTableComponent', () => {
   it('should handle upload click event', () => {
     component.updateUser();
     expect(component.updateUser).toBeTruthy();
+  });
+
+  it('should call checkPageValidation with the provided createDBtn', () => {
+    const createDBtn = { createBtn: 'Next', isDisabled: true };
+    spyOn(component, 'checkPageValidation');
+    component.checkTabAfterValue(createDBtn);
+    expect(component.checkPageValidation).toHaveBeenCalledWith(createDBtn);
+  });
+
+  it('should call child components\' methods', () => {
+    component.callShLib();
+    expect(component.child.selectTab).toHaveBeenCalledWith(1);
+    expect(component.forBtnValue.changeTab).toHaveBeenCalled();
   });
 });

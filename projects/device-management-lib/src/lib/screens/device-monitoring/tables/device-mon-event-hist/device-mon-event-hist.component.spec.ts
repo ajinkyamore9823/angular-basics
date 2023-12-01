@@ -71,4 +71,16 @@ describe('DeviceMonEventHistComponent', () => {
       ).toHaveBeenCalled();
     });
   });
+
+  it('should log the page to the console', () => {
+    // Arrange
+    const page = 'testPage';
+
+    // Act
+    spyOn(console, 'log'); // Spy on console.log
+    component.afterPageSelected(page);
+
+    // Assert
+    expect(console.log).toHaveBeenCalledWith(page);
+  });
 });
