@@ -26,7 +26,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class BatteryRangeControllerService {
 
-    protected basePath = 'https://backend-dev.azurefd.net/services/batteryrangeprediction';
+    protected basePath = 'https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -81,7 +81,7 @@ export class BatteryRangeControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<any>(`https://backend-dev.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/vin/all`,
+        return this.httpClient.get<any>(`https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/vin/all`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -122,7 +122,7 @@ export class BatteryRangeControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<any>(`https://backend-dev.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/${encodeURIComponent(String(vin))}/details`,
+        return this.httpClient.get<any>(`https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/${encodeURIComponent(String(vin))}/details`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
