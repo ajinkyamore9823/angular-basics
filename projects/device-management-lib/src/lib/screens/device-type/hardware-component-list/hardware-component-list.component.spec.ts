@@ -155,4 +155,20 @@ xdescribe('HardwareComponentListComponent', () => {
   //     expect(intercomServiceStub.showToaster).toHaveBeenCalled();
   //   });
   // });
+
+  it('should initialize properties with correct values', () => {
+    expect(component.isUploading).toBeFalsy(); // or expect(component.isUploading).toBeFalsy();
+    expect(component.type).toBe('');
+    expect(component.csvData).toBeUndefined(); // or expect(component.csvData).toBe(null);
+    expect(component.deviceType).toBe('');
+    expect(component.logicalComponent).toBeUndefined(); // or expect(component.logicalComponent).toBe(null);
+    expect(component.description).toBe('');
+    expect(component.referenceDataFileType).toBe('device-logical-component');
+  });
+
+  it('should convert snake_case to camelCase', () => {
+    const result = component.snakeToCamel('my_snake_case_string');
+    expect(result).toBe('mySnakeCaseString');
+  });
+
 });

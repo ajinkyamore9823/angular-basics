@@ -394,6 +394,18 @@ export class NewPackagesScreenComponent implements OnInit {
     }
     console.log('form clear no error');
     this.searchPackage();
+    const dialogRef = this.dialog.open(PopupComponent, {
+      data: {
+        title: this.uploadInfo.title,
+        description: 'Processing….',
+        progressTitle: '',
+        showLoading: true,
+      }
+    });
+    setTimeout(() => {
+      this.loading = false;
+      dialogRef.close();
+    }, 4000);
   }
 
   formDataChanged(event) {
@@ -406,6 +418,7 @@ export class NewPackagesScreenComponent implements OnInit {
   }
 
   updatePackage(data) {
+   
     const payload = {
       id: this.uploadInfo.packageDataId,
       metadata: this.uploadInfo.metaData,
