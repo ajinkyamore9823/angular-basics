@@ -63,4 +63,13 @@ describe('DeviceMonCmdHistComponent', () => {
   //     ).toHaveBeenCalled();
   //   });
   // });
+
+  it('should log the provided page value', () => {
+    const spyConsoleLog = spyOn(console, 'log');
+
+    const testPage = 'TestPage';
+    component.afterPageSelected(testPage);
+
+    expect(spyConsoleLog).toHaveBeenCalledWith(testPage);
+  });
 });

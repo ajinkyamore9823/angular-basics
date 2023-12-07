@@ -4,10 +4,12 @@ import { Renderer2 } from '@angular/core';
 import { DeviceResourcesService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { DeviceMessageComponent } from './device-message.component';
+import * as moment from 'moment';
 
 describe('DeviceMessageComponent', () => {
   let component: DeviceMessageComponent;
   let fixture: ComponentFixture<DeviceMessageComponent>;
+  
   
   beforeEach(() => {
         const renderer2Stub = () => ({
@@ -290,5 +292,48 @@ describe('DeviceMessageComponent', () => {
       expect(component.selectedMessageType).toEqual(event.value);
     });
   });
+
+  it('should get the first day of the month', () => {
+    // Set a specific date for testing
+    const testDate = moment('2023-01-15');
+
+    // Set the dateObject in the component to the test date
+    component.dateObject = testDate;
+
+    // Call the firstDayOfMonth method
+    const firstDayOfMonth = component.firstDayOfMonth();
+
+    // Assert that the result is the correct day of the week (0 for Sunday, 1 for Monday, etc.)
+    expect(firstDayOfMonth).toBe(testDate.startOf('month').day());
+  });
+
+  it('should get the current year', () => {
+    // Set a specific year for testing
+    const testYear = 2023;
+
+    // Set the dateObject in the component to a date in the test year
+    component.dateObject = moment(`${testYear}-01-15`);
+
+    // Call the year method
+    const year = component.year();
+
+    // Assert that the result is the correct year
+    expect(year).toBe(testYear.toString());
+  });
+
+  it('should get the current month', () => {
+    // Set a specific month for testing
+    const testMonth = 'January';
+
+    // Set the dateObject in the component to a date in the test month
+    component.dateObject = moment('2023-01-15');
+
+    // Call the month method
+    const month = component.month();
+
+    // Assert that the result is the correct month
+    expect(month).toBe(testMonth);
+  });
+
     
 });

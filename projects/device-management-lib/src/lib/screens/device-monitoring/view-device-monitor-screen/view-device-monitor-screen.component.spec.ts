@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { DeviceControllerService } from 'api-lib';
@@ -602,6 +602,217 @@ describe('ViewDeviceMonitorScreenComponent', () => {
 
   });
   
-  
-  
+  it('should update sortOptionChanged when afterSortClickedFun is called', () => {
+    // Arrange
+    const mockEvent = { key: 'someKey', value: 'someValue' };
+
+    // Act
+    component.afterSortClickedFun(mockEvent);
+
+    // Assert
+    expect(component.sortOptionChanged).toEqual(mockEvent);
+  });
+
+  it('should update devices and listOptions from map', () => {
+    // Arrange
+    const mockEvent = [{ device: 'device1' }, { device: 'device2' }];
+
+    // Act
+    component.updatedDevicesFromMap(mockEvent);
+
+    // Assert
+    expect(component.devices).toEqual(mockEvent);
+    expect(component.listOptions.list).toEqual(mockEvent);
+  });
+
+  it('should update selectedViewDevicesOption on viewDevicesSelected', () => {
+    // Arrange
+    const mockEvent = 'someSelectedOption';
+
+    // Act
+    component.viewDevicesSelected(mockEvent);
+
+    // Assert
+    expect(component.selectedViewDevicesOption).toEqual(mockEvent);
+  });
+
+  it('should update devices and listOptions on updatedDevicesEvent', () => {
+    // Arrange
+    const mockEvent = [
+      { serialNo: '123', /* other properties */ },
+      { serialNo: '456', /* other properties */ },
+      // Add more mock devices as needed
+    ];
+
+    // Act
+    component.updatedDevicesEvent(mockEvent);
+
+    // Assert
+    expect(component.devices).toEqual(mockEvent.map(d => ({ ...d, title: d.serialNo })));
+    expect(component.listOptions.list).toEqual(component.devices);
+  });
+
+  it('should refresh content based on active slide', () => {
+    // Set initial state
+    component.activeSlide = 'Status';
+    component.activeStatusSlide = 'Initial Status';
+    component.tabs = ['Status', 'Device Properties', 'Device Manifest', 'Configuration Files', 'Device Hirerachy'];
+
+    // Mock dependencies as needed (e.g., spy on methods)
+    spyOn(component, 'selectSidebarItem');
+    spyOn(component, 'initJSONEditor');
+    spyOn(component, 'selectDeviceConfigurationTab');
+    spyOn(component, 'afterTabSelected');
+
+    // Call the method to be tested
+    component.refreshContent();
+
+    // Check if the method behaved as expected based on the current active slide
+    expect(component.selectSidebarItem).toHaveBeenCalledWith(component.selectedDevice);
+    expect(component.selectSidebarItem).toHaveBeenCalledTimes(1);
+
+    expect(component.initJSONEditor).not.toHaveBeenCalled(); // Not called for 'Status'
+
+    expect(component.selectDeviceConfigurationTab).not.toHaveBeenCalled(); // Not called for 'Status'
+
+    expect(component.afterTabSelected).not.toHaveBeenCalled(); // Not called for 'Status'
+
+    // Reset the state for the next set of expectations
+    component.activeSlide = 'Device Properties';
+
+    // Call the method again
+    component.refreshContent();
+
+    // Check if the method behaved as expected based on the updated active slide
+    expect(component.selectSidebarItem).toHaveBeenCalledWith(component.selectedDevice);
+
+    // Reset the state for the next set of expectations
+    component.activeSlide = 'Device Manifest';
+    component.activeDeviceConfSlide = 'Software Manifest';
+
+    // Call the method again
+    component.refreshContent();
+
+    // Check if the method behaved as expected based on the updated active slide
+    expect(component.selectDeviceConfigurationTab).toHaveBeenCalledWith('Software Manifest');
+    expect(component.selectDeviceConfigurationTab).toHaveBeenCalledTimes(1);
+
+    // Reset the state for the next set of expectations
+    component.activeSlide = 'Configuration Files';
+
+    // Call the method again
+    component.refreshContent();
+
+    // Check if the method behaved as expected based on the updated active slide
+    expect(component.afterTabSelected).toHaveBeenCalledWith('Configuration Files');
+    expect(component.afterTabSelected).toHaveBeenCalledTimes(1);
+
+    // Reset the state for the next set of expectations
+    component.activeSlide = 'Device Hirerachy';
+
+    // Call the method again
+    component.refreshContent();
+
+    // Check if the method behaved as expected based on the updated active slide
+    expect(component.selectSidebarItem).toHaveBeenCalledWith(component.selectedDevice);
+    expect(component.selectSidebarItem).toHaveBeenCalledTimes(2);
+  });
+
+  it('should handle device messages click', () => {
+    // Set initial state
+    component.showDeviceMessage = false;
+    component.commandSelected = true;
+    component.showDeviceGroupsList = true;
+    component.showDefaultView = true;
+
+    // Call the method
+    component.deviceMessages();
+
+    // Check if the method behaved as expected
+    expect(component.showDeviceMessage).toBe(true);
+    expect(component.commandSelected).toBe(false);
+    expect(component.showDeviceGroupsList).toBe(false);
+    expect(component.showDefaultView).toBe(false);
+  });
+
+  it('should update desired properties on JSON saved', () => {
+    // Mock new JSON data
+    const newJson = {
+      key1: 'value1',
+      key2: 'value2',
+      // Add other properties as needed
+    };
+    // Mock the updateDesiredProperties method
+    spyOn(component, 'updateDesiredProperties');
+
+    // Call the method
+    component.onJSONSaved(newJson);
+
+    // Check if the updateDesiredProperties method was called with the expected argument
+    expect(component.updateDesiredProperties).toHaveBeenCalledWith(newJson);
+  });
+
+  it('should create correct breadcrumb with activeStatusSlide', () => {
+    // Arrange
+    const Breadcrumb = 'YourBreadcrumb';
+    const activeStatusSlide = 'YourActiveStatusSlide';
+
+    // Act
+    const result = component.createBreadcrumb(Breadcrumb, activeStatusSlide);
+
+    // Assert
+    expect(result).toBe(`Device Monitoring > ${Breadcrumb} > ${activeStatusSlide}`);
+  });
+
+  it('should create correct breadcrumb without activeStatusSlide', () => {
+    // Arrange
+    const Breadcrumb = 'YourBreadcrumb';
+    const activeStatusSlide = null;
+
+    // Act
+    const result = component.createBreadcrumb(Breadcrumb, activeStatusSlide);
+
+    // Assert
+    expect(result).toBe(`Device Monitoring > ${Breadcrumb}`);
+  });
+
+  it('should handle tab selection "Status"', () => {
+    // Arrange
+    const tab = 'Status';
+
+    // Act
+    component.afterTabSelected(tab);
+
+    // Assert
+    expect(component.activeStatusSlide).toBeNull();
+    expect(component.activeSlide).toBe(tab);
+    expect(component.Breadcrumb).toBe(tab);
+    expect(component.showDeviceGroupsList).toBeFalsy();
+    expect(component.showDeviceMessage).toBeFalsy();
+    expect(component.commandSelected).toBeFalsy();
+    expect(component.showDefaultView).toBeTruthy();
+
+    setTimeout(() => {
+      expect(component.loadMap).toHaveBeenCalled(); // You need to spy on the loadMap method
+    }, 200);
+  });
+
+  it('should handle tab selection "Device Properties"', () => {
+    // Arrange
+    const tab = 'Device Properties';
+
+    // Act
+    component.afterTabSelected(tab);
+
+    // Assert
+    expect(component.activeStatusSlide).toBeNull();
+    expect(component.activeSlide).toBe(tab);
+
+    setTimeout(() => {
+      expect(component.initJSONEditor).toHaveBeenCalled(); // You need to spy on the initJSONEditor method
+    }, 1000);
+  });
+
+ 
+   
 });
