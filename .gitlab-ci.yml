@@ -7,11 +7,7 @@ stages:
   - deploy
 
 #Including Katapult Jobs
-<<<<<<< HEAD
 #include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740.yml
-=======
-# include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740.yml
->>>>>>> rsm-dev
 
 # Build stage
 build:
