@@ -1,71 +1,71 @@
 import { Injectable } from '@angular/core';
 import { KeycloakService } from 'keycloak-angular';
 // import { KeycloakInstance } from 'keycloak-js';
+
+export interface Realm {
+  issuer: string | null,
+  clientId: string,
+  name: string
+}
+
 @Injectable({
   providedIn: 'root',
 })
 
 export class LoginSsoServiceService {
-  public _keycloakInstance: KeycloakService
-  public keycloaks =
+  public _keycloakInstance: KeycloakService;
+  private _currentRealm;
+  public keycloaksList =
    [ {
       issuer: 'https://rsmkeycloakapp.azurewebsites.net/auth/',
       realm: 'sso_keycloak',     
       clientId: 'sso-client',
-      responseType: 'code',
-      scope: 'openid profile email',
-      requireHttps: false,
-      showDebugInformation: true,
-      disableAtHashCheck: true
+      // responseType: 'code',
+      // scope: 'openid profile email',
+      // requireHttps: false,
+      // showDebugInformation: true,
+      // disableAtHashCheck: true
      
     },
     {
       issuer: 'https://rsmkeycloakapp.azurewebsites.net/auth/',
       realm: 'cummins_poc',
       clientId: 'cummins-client',
-      responseType: 'code',
-      scope:'openid profile email',
-      requireHttps: false,
-      showDebugInformation: true,
-      disableAtHashCheck: true     
+      // responseType: 'code',
+      // scope:'openid profile email',
+      // requireHttps: false,
+      // showDebugInformation: true,
+      // disableAtHashCheck: true     
     },
   ]
 
   constructor(public keycloakService : KeycloakService){ 
-    this._keycloakInstance = new KeycloakService()
+    this._keycloakInstance = new KeycloakService();
+    this._currentRealm = {
+      issuer: "https://rsmkeycloakapp.azurewebsites.net/auth/",
+      realm: "sso_keycloak",
+      clientId: "sso-client",
+    };
   }
+
+    get currentRealm(): any {
+        return this._currentRealm;
+    }
+
+    set currentRealm(value: any) {
+        this._currentRealm = value;
+    }
   
-  getKeycloakConfig(realm: string) {
-    return this.keycloaks.find((config) => config.realm === realm);
+  getKeycloakConfig(realm: any) {
+    return this.keycloaksList.find((config) => config.realm === realm);
   }
 
-
-  // init(config: any): Promise<any> {
-  //   const keycloakConfig = {
-  //     ...config,
-  //     // initOptions: {
-  //     //           onLoad: 'check-sso',
-  //     //           silentCheckSsoRedirectUri: window.location.origin + '/auth/login',
-  //     //         }
-  //   };
-
-  //   this.keycloak = Keycloak(keycloakConfig);
-
-  //   return new Promise((resolve, reject) => {
-  //     this.keycloak.init({  onLoad: 'check-sso' })
-  //       .success(() => {
-  //         resolve('true');
-  //       })
-  //       .error((error: any) => {
-  //         reject(error);
-  //         console.log('err',err);
-          
-  //       });
-  //   });
-  // }
+  public getCurrentInstance() {
+    return this.currentRealm;
+  }
     
-
   init(config: any): Promise<boolean> {
+    localStorage.setItem('currentRealm', config.realm);
     return this.keycloakService.init({
       config: {
         url: config.issuer,
@@ -78,8 +78,8 @@ export class LoginSsoServiceService {
       }
     });
   }
-  switchRealm(realm: string) {
+  async switchRealm(realm: string) {
     const config = this.getKeycloakConfig(realm);
-    this.init(config);
+    await this.init(config);
   }
 }

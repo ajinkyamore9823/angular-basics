@@ -37,6 +37,7 @@ import * as atlas from 'azure-maps-control';
 import { KeycloakAngularModule, KeycloakService } from 'keycloak-angular';
 import { NgxSpinnerModule } from "ngx-spinner";
 import { LoginSsoServiceService } from 'authentication-lib';
+import { config } from 'process';
 
 /* ***************************************************** */
 
@@ -51,28 +52,6 @@ export function apiConfigFactory(): Configuration {
   return new Configuration(params);
 }
 
-const initialSsoConfig = {
-  issuer: 'https://rsmkeycloakapp.azurewebsites.net/auth/',
-  realm: 'cummins_poc',
-  clientId: 'cummins-client',
-  responseType: 'code',
-  scope:'openid profile email',
-  requireHttps: false,
-  showDebugInformation: true,
-  disableAtHashCheck: true   
-};
-
-const config = {
-  config: {
-    url: initialSsoConfig.issuer,
-    realm: initialSsoConfig.realm,
-    clientId: initialSsoConfig.clientId,
-  },
-  initOptions: {
-    onLoad: "check-sso",
-    silentCheckSsoRedirectUri: window.location.origin + "/auth/login",
-  },
-};
 @NgModule({
   declarations: [
     AppComponent
@@ -124,7 +103,7 @@ const config = {
     provide: APP_INITIALIZER,
     useFactory: initializeKeycloak,
     multi: true,
-    deps: [KeycloakService, LoginSsoServiceService], // check if login required
+    deps: [LoginSsoServiceService,KeycloakService], // check if login required
   },
 
   /* **************************************** */
@@ -137,6 +116,9 @@ const config = {
 })
 export class AppModule { }
 
-function initializeKeycloak(loginsso: LoginSsoServiceService){
-  return () => loginsso.init(config);
+function initializeKeycloak(loginsso: LoginSsoServiceService, _keycloakInstance: KeycloakService){
+  return async() => {
+    const currentConfig = localStorage.getItem('currentRealm') ? loginsso.getKeycloakConfig(localStorage.getItem('currentRealm')) : loginsso.currentRealm;
+    await loginsso.init(currentConfig);
+  };
 };
