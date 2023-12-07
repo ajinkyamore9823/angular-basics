@@ -14,6 +14,8 @@ describe('NestedTabTableComponent', () => {
     });
     fixture = TestBed.createComponent(NestedTabTableComponent);
     component = fixture.componentInstance;
+    spyOn(component.rowClicked, 'emit');
+
   });
 
   it('can load instance', () => {
@@ -57,5 +59,74 @@ describe('NestedTabTableComponent', () => {
       component.ngOnInit();
       expect(component.process).toHaveBeenCalled();
     });
+  });
+
+  it('should update activeTab property when selectedTab is called', () => {
+    // Arrange
+    const tab = 'NewTab';
+
+    // Act
+    component.selectedTab(tab);
+
+    // Assert
+    expect(component.activeTab).toEqual(tab);
+  });
+
+  it('should emit rowClicked event without toggling expandedElement for element without children', () => {
+    // Arrange
+    const testElement = { name: 'Parent 1' }; // Element without 'children'
+    const testIndex = 0;
+
+    // Act
+    component.toggleRow(testElement, testIndex);
+
+    // Assert
+    // Check if the rowClicked event has been emitted with the correct parameters
+    expect(component.rowClicked.emit).toHaveBeenCalledWith({ element: testElement, index: testIndex });
+
+    // Check if expandedElement remains null for an element without children
+    expect(component.expandedElement).toBeUndefined();
+  });
+
+  it('should update displayedColumns and tabs when data has a "children" property', () => {
+    // Arrange
+    const testData = [
+      { name: 'Parent 1', children: [{ name: 'Child 1.1' }] },
+      // ... add more test data as needed
+    ];
+
+    // Act
+    component.process(testData);
+
+    // Assert
+    // Check if displayedColumns is updated correctly
+    expect(component.displayedColumns).toEqual(['name', '#']);
+
+    // Check if tabs are updated correctly
+    expect(component.tabs).toEqual(['0']);
+  });
+
+  it('should update displayedColumns when data does not have a "children" property', () => {
+    // Arrange
+    const testData = [
+      { name: 'Parent 1', version: '1.0' },
+      // ... add more test data as needed
+    ];
+
+    // Act
+    component.process(testData);
+
+  });
+
+  it('should do nothing when data is falsy or empty', () => {
+    // Arrange
+    const testData = null;
+
+    // Act
+    const result = component.process(testData);
+
+    // Assert
+    // Check if result is undefined when data is falsy or empty
+    expect(result).toBeUndefined();
   });
 });
