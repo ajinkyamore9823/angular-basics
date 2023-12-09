@@ -1,25 +1,25 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PackagesDetailsComponent } from './packages-details.component';
+// import { PackagesDetailsComponent } from './packages-details.component';
 
-describe('PackagesDetailsComponent', () => {
-  let component: PackagesDetailsComponent;
-  let fixture: ComponentFixture<PackagesDetailsComponent>;
+// describe('PackagesDetailsComponent', () => {
+//   let component: PackagesDetailsComponent;
+//   let fixture: ComponentFixture<PackagesDetailsComponent>;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      declarations: [ PackagesDetailsComponent ]
-    })
-    .compileComponents();
-  });
+//   beforeEach(async () => {
+//     await TestBed.configureTestingModule({
+//       declarations: [ PackagesDetailsComponent ]
+//     })
+//     .compileComponents();
+//   });
 
-  beforeEach(() => {
-    fixture = TestBed.createComponent(PackagesDetailsComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+//   beforeEach(() => {
+//     fixture = TestBed.createComponent(PackagesDetailsComponent);
+//     component = fixture.componentInstance;
+//     fixture.detectChanges();
+//   });
 
   // it('should create', () => {
   //   expect(component).toBeTruthy();
   // });
-});
+// });

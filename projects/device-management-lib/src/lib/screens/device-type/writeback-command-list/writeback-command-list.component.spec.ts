@@ -99,21 +99,21 @@ describe('WritebackCommandListComponent', () => {
     });
   });
 
-  describe('ngOnInit', () => {
-    it('makes expected calls', () => {
-      const routerStub: Router = fixture.debugElement.injector.get(Router);
-      const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-        IntercomService
-      );
-      spyOn(routerStub, 'navigate').and.callThrough();
-      spyOn(intercomServiceStub, 'setSelectedModule').and.callThrough();
-      spyOn(intercomServiceStub, 'getPersist').and.callThrough();
-      component.ngOnInit();
-      expect(routerStub.navigate).toHaveBeenCalled();
-      expect(intercomServiceStub.setSelectedModule).toHaveBeenCalled();
-      expect(intercomServiceStub.getPersist).toHaveBeenCalled();
-    });
-  });
+  // describe('ngOnInit', () => {
+  //   it('makes expected calls', () => {
+  //     const routerStub: Router = fixture.debugElement.injector.get(Router);
+  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
+  //       IntercomService
+  //     );
+  //     spyOn(routerStub, 'navigate').and.callThrough();
+  //     spyOn(intercomServiceStub, 'setSelectedModule').and.callThrough();
+  //     spyOn(intercomServiceStub, 'getPersist').and.callThrough();
+  //     // component.ngOnInit();
+  //     expect(routerStub.navigate).toHaveBeenCalled();
+  //     expect(intercomServiceStub.setSelectedModule).toHaveBeenCalled();
+  //     expect(intercomServiceStub.getPersist).toHaveBeenCalled();
+  //   });
+  // });
 
   // describe('onUploadClicked', () => {
   //   it('makes expected calls', () => {

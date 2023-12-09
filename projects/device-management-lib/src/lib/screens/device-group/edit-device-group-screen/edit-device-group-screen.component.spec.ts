@@ -1595,4 +1595,45 @@ describe('EditDeviceGroupScreenComponent', () => {
     expect(component.showTvmGateFilters()).toBeUndefined();
   });
 
+  it('should remove map layers if they exist', () => {
+    // Mock map object with layers
+    const mockMap = {
+      layers: {
+        getLayerById: (layerId: string) => ({ id: layerId }), // Mock getLayerById function
+        remove: jasmine.createSpy('remove'), // Spy on the remove function
+      },
+    };
+
+    // Assign the mock map to the component's map property
+    component.map = mockMap as any;
+
+    // Trigger the method
+    component.removeMapLayers();
+
+    // Expectations
+    expect(mockMap.layers.remove).toHaveBeenCalledWith('icon-marker');
+    expect(mockMap.layers.remove).toHaveBeenCalledWith('symbol-layer');
+    expect(mockMap.layers.remove).toHaveBeenCalledWith('cluster-bubble');
+  });
+
+  it('should calculate the correct bounds', () => {
+    // Mock rows with tracking info
+    const mockRows = [
+      { latitude: 10, longitude: -10 },
+      { latitude: 20, longitude: -5 },
+      { latitude: 15, longitude: 0 },
+    ];
+
+    // Assign the mock rows to the component's rows property
+    component.rows = mockRows;
+
+    // Trigger the method
+    const result = component.calculateBounds();
+
+    // Expectations
+    expect(result).toEqual([-10, 10, 0, 20]);
+  });
+
+
+
 });
