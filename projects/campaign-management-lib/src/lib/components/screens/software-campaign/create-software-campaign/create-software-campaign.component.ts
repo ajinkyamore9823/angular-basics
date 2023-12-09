@@ -15,7 +15,7 @@ import { CampaignSummaryReqDTO } from 'api-lib/model/campaignSummaryReqDTO';
   styleUrls: ['./create-software-campaign.component.css']
 })
 export class CreateSoftwareCampaignComponent implements OnInit {
-
+  campaignsList: any;
   createCampaignPayload: any = {
     activationTime: "",
     assetSelectionStrategy: "",
@@ -76,6 +76,8 @@ export class CreateSoftwareCampaignComponent implements OnInit {
   @Input() selectedPackage: any;
   @Input() selectedDevicesCount: number;
   @Output() createCampaignClicked: EventEmitter<void> = new EventEmitter<void>();
+  id: any;
+  campaignIds: any;
 
   constructor(public errorHandlingService: ErrorHandlingService, private router: Router,
     private dialog: MatDialog, private route: ActivatedRoute, private campaignResourceService: CampaignRequestResourceService,
@@ -373,66 +375,73 @@ export class CreateSoftwareCampaignComponent implements OnInit {
       deviceType: selectedDevice[0].deviceType,
       deviceTypeId: selectedDevice[0].deviceTypeId,
     };
-
-    // const loadingPopup = this.dialog.open(PopupComponent, {
-    //   data: {
-    //     title: 'Loading Campaigns',
-    //     description: 'Please wait...',
-    //     showLoading: true,
-    //   },
-    //   disableClose: true,
-    // });
+    const loadingDialog = this.dialog.open(PopupComponent, {
+      data: {
+        title: 'Please wait',
+        description: 'Loading existing created campaigns...',
+        type: 'LOADING',
+      },
+      disableClose: true,
+    });
 
     this.campaignDataResourceService
       .checkCampaignSummaryByDeviceTypeUsingPOST(campaignSummaryReqDTO)
       .subscribe(
         (campaignList: any) => {
+
           console.log("campaignlist", campaignList);
-          //loadingPopup.close();
+          loadingDialog.close();
           this.showExistingCampaignsPopup(campaignList);
         },
         (error: any) => {
           console.error("Error fetching campaign list:", error);
-          //loadingPopup.close();
+
         }
       );
   }
 
   showExistingCampaignsPopup(campaignList: { campaignResponseDTOList: any[] } | null | undefined) {
     if (campaignList && campaignList.campaignResponseDTOList instanceof Array && campaignList.campaignResponseDTOList.length > 0) {
-      const campaignsList = campaignList.campaignResponseDTOList.map((campaign) =>  `- Campaign title: ${campaign.title} Priority: ${campaign.priority} Device count: ${campaign.deviceCount}`).join('\n');
-  
- 
-      const confirmationMessage = `Existing campaigns found for the selected device type:\n${campaignsList}\n\nDo you still want to create a new campaign?`;
- 
-      this.openConfirmationDialog('Existing Campaigns Found', confirmationMessage, () => {
-        this.createCampaignUsingDevices(this.createCampaignPayload);
-      });
+      this.campaignsList = campaignList.campaignResponseDTOList.map((campaign, index) => ({
+        title: campaign.title,
+        index: index,
+        priority: campaign.priority, // Make sure to include priority in the DTO
+        deviceCount: campaign.deviceCount,
+      }));
+      this.campaignIds = campaignList.campaignResponseDTOList.map(campaign => campaign.campaignId);
+      const deviceTypeName = campaignList.campaignResponseDTOList[0].targetType; // Assuming all campaigns have the same device type
+      const confirmationMessage = `Existing campaigns found for the selected device type: ${deviceTypeName} \n\n`;
+
+      const confirmation = `Do you still want to create a new campaign?`;
+
+      // Pass the entire DTO to the popup component
+      this.openConfirmationDialog('Existing Campaigns Found', confirmationMessage, campaignList, this.campaignsList, confirmation);
     } else {
       this.createCampaignUsingDevices(this.createCampaignPayload);
     }
+    console.log("campaignidss", this.campaignIds)
   }
 
-
-  openConfirmationDialog(title: string, message: string, callback: () => void) {
-    const dialogRef = this.dialog.open(PopupComponent, {
+  openConfirmationDialog(title: string, message: string, campaignList: any, campaignsList: string[], confirmation: string) {
+    const dialogRef = this.dialog.open(CreateCampaignPopupComponent, {
       data: {
         title: title,
         description: message,
-        progressTitle: '',
-        showLoading: false,
-        showCompleted: false,
-        showConfirm: true
+        campaignList: campaignList, // Pass the entire DTO
+        campaignsList: campaignsList,
+        descriptionA: confirmation,
+        campaignIds: this.campaignIds,
       },
-      disableClose: true
+      disableClose: true,
     });
 
     dialogRef.afterClosed().subscribe((result) => {
-      if (result?.data === 'success') {
-        callback();
+      if (result === 'success') {
+        this.createCampaignUsingDevices(this.createCampaignPayload);
       }
     });
   }
+
 
   goBack() {
     this.router.navigateByUrl('/screens/campaign-management/software-list');

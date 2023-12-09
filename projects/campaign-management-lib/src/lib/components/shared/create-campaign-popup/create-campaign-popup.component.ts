@@ -1,199 +1,242 @@
-import { Component, Inject, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Inject, Input, OnInit, Output } from '@angular/core';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { IntercomService } from 'common-lib';
-import { CampaignRequestResourceService } from 'api-lib';
+import { IntercomService, TOASTER_TYPES } from 'common-lib';
+import { AccountResourceService, BatchDetailResourceService, CampaignDataResourceService, CampaignRequestResourceService, DeviceUpdateResourceService, KdmServerResourceService, ManifestVersionResourceService, PauseCampaignRequestResourceService, SoftwareVersionResourceService } from 'api-lib';
 import { PopupComponent } from 'common-lib';
-import { Router } from '@angular/router';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ErrorHandlingService } from 'common-lib';
+import { ActivatedRoute, Router } from '@angular/router';
+import { RxStompService } from '../../services/rx-stomp.service';
+import { WebSocketServiceService } from '../../services/web-socket-service.service';
+import { MatTableDataSource } from '@angular/material/table';
+import { animate, state, style, transition, trigger } from '@angular/animations';
+declare var bigInt;
 
 @Component({
   selector: 'lib-create-campaign-popup',
   templateUrl: './create-campaign-popup.component.html',
-  styleUrls: ['./create-campaign-popup.component.scss']
+  styleUrls: ['./create-campaign-popup.component.scss'],
+  animations: [
+    trigger('detailExpand', [
+      state('collapsed', style({ height: '0px', minHeight: '0' })),
+      state('expanded', style({ height: '*' })),
+      transition('expanded <=> collapsed', animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
+    ]),
+  ],
 })
 export class CreateCampaignPopupComponent implements OnInit {
-createCampaignPayload ={
-activationTime: "2022-03-28T05:22:56.506Z",
-contentType: "",
-customerId: null,
-filterCriteria: "",
-packageId: [],
-targetType: "",
-targetTypeId: null,
-title: "",
-version: "",
-description:""
-}
-missedFields = [];
-newCampaignForm: FormGroup;
-@Input() activeTab : any;
-selectedCustomer : any;
-  constructor(public errorHandlingService: ErrorHandlingService,private router : Router,private dialog: MatDialog,private campaignResourceService : CampaignRequestResourceService,private intercom : IntercomService,public dialogRef: MatDialogRef<CreateCampaignPopupComponent>,public commonPopup : MatDialogRef<PopupComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any) { }
-
+  currentExpandedElement: any;
+  expandedElement: any;
+  innerElement:any;
+  loadingDataa: boolean = true;
+  public expandedElement2: any;
+  displayedColumns: string[] = ['DEVICE ID', 'UPDATE STATUS', 'TIMESTAMP', 'FILE NAME'];
+  innerDisplayedColumns: string[] = ['NAME', 'BATCH NUMBER', 'DEVICE COUNT', 'BATCH STATUS']
+  @Input() campaignIds: any[] = [];
+  @Input() dataa: any;
+  @Output() actionButtonClick: EventEmitter<any> = new EventEmitter();
+  orchestrationType: any;
+  iD: any;
+  loadingData: boolean = true;
+  exchangeSubscription: any;
+  batchId: any;
+  deviceId: any;
+  searchDevice: any;
+  deviceCount = 0;
+  campaignList: any;
+  constructor(
+    public dialogRef: MatDialogRef<CreateCampaignPopupComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private router: Router, private activatedRoute: ActivatedRoute,
+    private batchDetailsService: BatchDetailResourceService,
+    private dialog: MatDialog, private deviceUpdateResourceService: DeviceUpdateResourceService,
+    private intercom: IntercomService
+  ) {
+  }
+  campaignDetails = [];
+  secondPackageDetails: any;
+  campaignDevices = [];
+  otaStatus: string;
+  campaignID: any
+  isConfirmationDialogConfirmed: boolean = false;
+  clickedBatchIndex: number;
+  selectedCustomer: any;
+  activeSlide: any;
+  batchDetailId: any;
+  campaignId: any;
+  batchDetailIds: any[] = [];
+  id: any;
+  PAGES = 1;
+  PER_PAGE = 10;
+  CURR_PAGE = 1;
+  activeStartButton: any[] = [];
+  outerTableDataSource = new MatTableDataSource<any>();
+  innerTableDataSource = new MatTableDataSource<any>();
+   queueName: any;
+  batchDetails: any[] = [];
+  emailId: any;
+  
   ngOnInit(): void {
-            this.newCampaignForm = new FormGroup({
-      campaignName: new FormControl(null, [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
-      campaignDescription: new FormControl(null, [Validators.required,Validators.maxLength(250), Validators.minLength(3)]),
-      
+    console.log("campaignIdss", this.data.campaignIds);
+    this.intercom.setSelectedModule("software-mgmt");
+    this.id = this.activatedRoute.snapshot.paramMap.get('id');
+    console.log("id test", this.id)
+    this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
+  }
+  onNewCampaignClicked() {
+    this.router.navigateByUrl("/screens/campaign-management/software-new-campaign");
+  }
+  ngAfterViewInit() {
+    console.log('Campaign Data Source:', this.outerTableDataSource.data);
+  }
+  toggleSecondChildTable(element: any) {
+    element.isExpanded = !element.isExpanded;
+    if (element.isExpanded) {
+      this.currentExpandedElement = element;
+    } else {
+      this.currentExpandedElement = null;
+    }
+    this.outerTableDataSource.data.forEach(data => {
+      data.isExpanded = (this.currentExpandedElement !== null) && (data.NAME === this.currentExpandedElement.NAME);
     });
-            this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
-this.createCampaignPayload.contentType = this.data.contentType;
-          console.log('popup data on init', this.data,this.createCampaignPayload);
-
-  }
-
- onCancleClicked() {
-    this.dialogRef.close(null);
-  }
-
-  onCreateCampaignClicked() {
-    if (this.validate()){
-      let deviceIds = this.data.devices.map((x:any)=>{
-        return x.deviceId
-      })
-    if(deviceIds.length && this.data.packageData.packageVersionId){
-    if(this.selectedCustomer.customerId){
-    this.createCampaignPayload.customerId = this.selectedCustomer.customerId;
+    const index = this.outerTableDataSource.data.indexOf(element);
+    if (element.isExpanded) {
+      this.BatchRowClickedd({ element, index, campaignIds: this.campaignIds, batchDetailIds: this.batchDetailIds });
+      console.log('BatchRowClickedd event emitted:', { element, index });
     }
-    this.createCampaignPayload.description = this.newCampaignForm.get('campaignDescription').value;
-      this.createCampaignPayload.packageId = [this.data.packageData.packageVersionId];
-      this.createCampaignPayload.filterCriteria = `{\"device_id\":{\"$in\":[${deviceIds}]}}`;
-      this.createCampaignPayload.targetType = this.data.targetType;
-      this.createCampaignPayload.targetTypeId = this.data.targetTypeId;
-      this.createCampaignPayload.version = this.data.packageData.version;
-      this.createCampaignPayload.activationTime = this.data.packageData.activationTime;
-      if(this.data.deviceGroupId !== null){
-        delete this.createCampaignPayload['filterCriteria']; 
-        this.createCampaignUsingGroup(this.data.deviceGroupId,this.createCampaignPayload)
-      }else{
-        this.createCampaignUsingDevices(this.createCampaignPayload);
+  }
+
+  openConfirmationDialog(title: string, message: string, callback: () => void) {
+    const dialogRef = this.dialog.open(PopupComponent, {
+      data: {
+        title: title,
+        description: message,
+        progressTitle: '',
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true
+      },
+      disableClose: true
+    });
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result?.data === 'success') {
+        callback();
       }
-      console.log('create campaign clicked', this.createCampaignPayload,this.data);
-      this.dialogRef.close(this.data);
-    }
-    }
+    });
   }
 
-  createCampaignUsingDevices(payload){
-    this.campaignResourceService.createCampaignRequestDevicesUsingPOST(payload).subscribe((x:any)=>{
-    const successDiaglo = this.dialog.open(PopupComponent,{
-              data: {
-                title: 'New Campaign Created',
-                description: `New campaign has been created`,
-                type : "SUCCESS"
-              }
-            }
-        );
-        setTimeout(() => {
-          localStorage.removeItem('selectedPackageVersionId');
-          successDiaglo.close();
-          if(this.createCampaignPayload.contentType === "CONFIG"){
-              this.router.navigateByUrl("screens/campaign-management/list")
-          }else if(this.createCampaignPayload.contentType === "SOFTWARE"){
-                        this.router.navigateByUrl("screens/campaign-management/software-list")
-
-          }
-        }, 600);
-    },(err:any)=>{
-      if(err){
-      let title = "Failed To Create Campaign";
-      let desc = "It was not possible to create campaign at moment please try again later.";
-      if(err.status === 403){
-        title = "Access Denied"
-        desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
+  onConfirm(): void {
+    this.dialogRef.close('success');
+  }
+  clearSearchText() {
+  }
+  onCancel(): void {
+    this.dialogRef.close();
+  }
+  onCampaignClick(index: number): void {
+    console.log('Clicked index:', index);
+    console.log('CampaignIds:', this.data.campaignIds);
+    if (this.data.campaignList && this.data.campaignList.campaignResponseDTOList) {
+      const clickedCampaignId = this.data.campaignList.campaignResponseDTOList[index]?.campaignId;
+      if (clickedCampaignId) {
+        console.log('Clicked campaign ID:', clickedCampaignId);
+        this.getSecondChildData(clickedCampaignId);
+      } else {
+        console.error('Unable to retrieve campaign ID for the clicked index:', index);
       }
-      const errDialog = this.dialog.open(PopupComponent,{
-                data: {
-                  title: title,
-                  description: desc,
-                  type : "ERROR"
-
-                }
-              }
-            );
-      }
-    })
-  }
-
-  createCampaignUsingGroup(id,payload){
-    this.campaignResourceService.createCampaignRequestGroupUsingPOST(id,payload).subscribe((x:any)=>{
-    const successDiaglo = this.dialog.open(PopupComponent,{
-            data: {
-              title: 'New Campaign Created',
-              description: `New campaign has been created`,
-              type : "SUCCESS"
-            }
-          }
-      );
-      setTimeout(() => {
-        localStorage.removeItem('selectedPackageVersionId');
-        successDiaglo.close();
-    if(this.createCampaignPayload.contentType === "CONFIG"){
-            this.router.navigateByUrl("screens/campaign-management/list")
-        }else if(this.createCampaignPayload.contentType === "SOFTWARE"){
-                      this.router.navigateByUrl("screens/campaign-management/software-list")
-
-        }
-      }, 600);
-
-    },(err:any)=>{
-    if(err){
-    let title = "Failed To Create Campaign";
-    let desc = "It was not possible to create campaign at moment please try again later.";
-    if(err.status === 403){
-      title = "Access Denied"
-      desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
+    } else {
+      console.error('Campaign list or campaignResponseDTOList is undefined.');
     }
-    const errDialog = this.dialog.open(PopupComponent,{
-            data: {
-              title:title,
-              description: desc,
-              type : "ERROR"
-            }
-          }
-      );
+  }
+
+  IslatestView(componentSelected) {
+  }
+  BatchRowClickedd(event: { element: any, index: number, campaignIds, batchDetailIds }) {
+    const { element, index } = event;
+    const campaignId = this.campaignIds[index];
+    this.campaignID = campaignId
+    const batchDetailId = this.batchDetailIds[index];
+    console.log("campaignid", campaignId)
+    const batchStatus = element['BATCH STATUS'];
+    if (batchStatus === 'pending') {
+      this.getPendingBatchData(batchDetailId, campaignId);
+    } else {
+      this.getCampaignDevices(batchDetailId, campaignId);
     }
-    })
   }
 
-  validate() {
-    this.missedFields = [];
-    this.newCampaignForm.markAllAsTouched();
-    if (this.newCampaignForm.invalid) {
-      return false;
-    }
-    return true;
-  }
-
-  getVal(key) {
-    const v = this.newCampaignForm.get(key).value || '';
-    console.log(key, v);
-    if (v.length === 0) { this.missedFields.push(key); }
-    return v;
-  }
-
-  confirmCreateCampaign(){
-    if(this.validate()){
-      const successPopup = this.dialog.open(PopupComponent, {
-        data: {
-          title: "Confirm Campaign Creation",
-          description: 'Do you want to proceed with campaign creation ?',
-          progressTitle: '',
-          showLoading: false,
-          showCompleted: false,
-          showConfirm: true
-        },
-        disableClose: true
+  getPendingBatchData(batchDetailId, campaignId) {
+    this.loadingData = true;
+    const batchDetailIdNum = batchDetailId;
+    const campaignIdNum = bigInt(parseInt(campaignId));
+    this.innerTableDataSource.data = [];
+    this.batchDetailsService.getPendingBatchDevicesUsingGET(batchDetailIdNum, campaignIdNum).subscribe((response: any) => {
+      const newRows = response.content?.map((device: any) => {
+        const fileUrl = device.fileUrl;
+        const fileNameWithExtension = fileUrl ? fileUrl.split('/').pop().split('?')[0] : null;
+        const fileName = fileNameWithExtension ? fileNameWithExtension.split('.').slice(0, -1).join('.') : null;
+        return {
+          'DEVICE ID': device.deviceId,
+          'UPDATE STATUS': 'pending',
+          'TIMESTAMP': new Date(device.createdAt).toLocaleTimeString('en-US', { year: "numeric", month: "short", day: "numeric" }),
+          'FILE NAME': fileName,
+        };
       });
-      successPopup.afterClosed().subscribe((d) => {
-        if(d?.data === "success"){
-          this.onCreateCampaignClicked()         
-        }else{
-          console.log("failure");
-        }
+      this.innerTableDataSource.data = newRows;
+      this.loadingData = false;
+    });
+  }
+
+  getCampaignDevices(batchDetailId, campaignId) {
+    this.loadingData = true;
+    const batchDetailIdNum = batchDetailId;
+    const campaignIdNum = bigInt(parseInt(campaignId));
+    this.innerTableDataSource.data = [];
+    this.deviceUpdateResourceService.getDeviceUpdatesByCampaignIdAndBatchIdUsingGET(batchDetailIdNum, campaignIdNum).subscribe((response: any) => {
+      const newRows = response.content?.map((device: any) => {
+        const fileUrl = device.fileUrl;
+        const fileNameWithExtension = fileUrl ? fileUrl.split('/').pop().split('?')[0] : null;
+        const fileName = fileNameWithExtension ? fileNameWithExtension.split('.').slice(0, -1).join('.') : null;
+        return {
+          'DEVICE ID': device.deviceId,
+          'UPDATE STATUS': device.updateStatus,
+          'TIMESTAMP': new Date(device.startOn).toLocaleTimeString('en-US', { year: "numeric", month: "short", day: "numeric" }),
+          'FILE NAME': fileName,
+        };
       });
-    }
+      this.innerTableDataSource.data = newRows;
+      this.loadingData = false;
+    });
+  }
+
+  getSecondChildData(id) {
+    this.loadingDataa = true;
+    console.log('id before API call:', id);
+    id = "" + bigInt(parseInt(id)).value;
+    let userEmail = "DO_NOT_BIND_QUEUE@KPIT.COM";
+    this.innerTableDataSource.data = [];
+    this.outerTableDataSource.data = [];
+    this.batchDetailsService.getBatchDetailsByCampaignIdUsingGET(id, userEmail).subscribe(
+      (batchDetails: any[]) => {
+        console.log('email Name:', userEmail);
+        this.campaignIds = batchDetails.map((item) => (item.campaignId));
+        this.batchDetailIds = batchDetails.map((item) => (item.batchId));
+        this.activeStartButton = batchDetails.map((item) => (item.activeStartButton));
+        console.log("All campaign IDs:", this.campaignIds);
+        console.log("All batch detail IDs:", this.batchDetailIds);
+
+        const newRows = batchDetails.map((item) => ({
+          'NAME': item.batchName,
+          'BATCH NUMBER': item.batchNo,
+          'DEVICE COUNT': item.deviceCount,
+          'BATCH STATUS': item.status,
+        }));
+        console.log('All campaign IDs:', this.campaignIds);
+        console.log('All batch detail IDs:', this.batchDetailIds);
+        console.log('newRows:', newRows);
+        this.outerTableDataSource.data = newRows;
+        console.log('Campaign Data Sourceee:', this.outerTableDataSource.data);
+        this.loadingDataa = false;
+      },
+    );
+    
   }
 }
