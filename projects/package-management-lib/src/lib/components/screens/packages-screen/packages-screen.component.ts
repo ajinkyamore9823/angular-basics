@@ -33,7 +33,7 @@ export class PackagesScreenComponent implements OnInit {
   ) { }
   displayedColumns: string[] = ['Action', 'Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
   defaultDisplayedColumn: string[] = ['Action', 'Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
-  packageVersion : any; 
+  packageVersion : any;
   moment: any = moment_;
   dataSource = [];
   dataSource1 = [];
@@ -137,6 +137,8 @@ export class PackagesScreenComponent implements OnInit {
   isActionColumnVisible: boolean = false; // Flag to determine the visibility of the 'Action' column
   userAuthorities: any;
   public loading = false;
+  loadingData: boolean = true;
+
 
 
 
@@ -165,9 +167,9 @@ export class PackagesScreenComponent implements OnInit {
       console.log('Authorities:', this.userAuthorities);
  
       // Set the queue name in the QueueService for global access
-    
+   
       // Subscribe to the WebSocket channel using the obtained queue name
-      
+     
     });
     if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
       this.loggedUser = JSON.parse(this.localStorageService.getItem('userData'));
@@ -176,7 +178,7 @@ export class PackagesScreenComponent implements OnInit {
     // this.getPackagesData();
     this.onRadioPackageclick();
     this.breadHeight = this.intercom.getPersist('breadHeight');
-  
+ 
   }
 
 
@@ -234,7 +236,7 @@ export class PackagesScreenComponent implements OnInit {
       this.totalPackage = this.content.length;
     });
   }
-  
+ 
   sort(property) {
     this.isDesc = !this.isDesc; //change the direction      
     let direction = this.isDesc ? 1 : -1;
@@ -356,6 +358,7 @@ export class PackagesScreenComponent implements OnInit {
   }
 
   onRadioPackageclick() {
+    this.loadingData = true;
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
     this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any,null, 0, 1000).subscribe((data: any) => {
       this.content = data.content.map(x => {
@@ -378,6 +381,7 @@ export class PackagesScreenComponent implements OnInit {
       this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
       this.PAGES = this.dataSource.length;
       this.totalPackage = this.content.length;
+      this.loadingData = false;
       console.log("data", data);
       console.log("Transformed content array:", this.content);
     console.log('Package Version Object:',this.content[0].packageVersionId);
@@ -388,6 +392,18 @@ export class PackagesScreenComponent implements OnInit {
   }
 
   onMypkgclicked() {
+    const dialogRefProcessing = this.dialog.open(PopupComponent, {
+      data: {
+        title: 'Please wait while packages are fetching from server',
+        description: 'Processing…',
+        progressTitle: '',
+        showLoading: true,
+      },
+    });
+    setTimeout(() => {
+      dialogRefProcessing.close();
+    }, 5000);
+  
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
     this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, null, 0, 1000).subscribe((data: any) => {
       console.log("packagedata", data.content);
@@ -408,7 +424,7 @@ export class PackagesScreenComponent implements OnInit {
             packageDataId : x.packageDataId
           };
         });
-
+ 
       this.content.sort((a, b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
       this.dataSource1 = this.content; // Stored for sorting
       this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
@@ -458,7 +474,7 @@ onApproveClicked(selectedItems: any[]) {
       });
       setTimeout(() => {
         dialogRefSuccess.close();
-      }, 3000); 
+      }, 3000);
 
       this.onRadioPackageclick();
     },
@@ -475,7 +491,7 @@ onApproveClicked(selectedItems: any[]) {
       });
       setTimeout(() => {
         dialogRefError.close();
-      }, 2000); 
+      }, 2000);
     }
   );
 }
@@ -513,7 +529,7 @@ onRejectClicked(selectedItems: any[]) {
       });
       setTimeout(() => {
         dialogRefSuccess.close();
-      }, 4000); 
+      }, 4000);
 
       this.onRadioPackageclick();
     },
@@ -530,7 +546,7 @@ onRejectClicked(selectedItems: any[]) {
       });
       setTimeout(() => {
         dialogRefError.close();
-      }, 2000); 
+      }, 2000);
     }
   );
 }
@@ -546,7 +562,7 @@ onRejectClicked(selectedItems: any[]) {
         this.selectedItems.splice(index, 1);
       }
     }
-    
+   
   }
 
   anyCheckboxSelected() {
