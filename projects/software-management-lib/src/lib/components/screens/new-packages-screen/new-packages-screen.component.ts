@@ -165,15 +165,15 @@ export class NewPackagesScreenComponent implements OnInit {
                   }
                   return {
                     'UPDATEID': Array.isArray(x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor) ?
-  x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor.map(y => y['UpdateId']) :
-  [x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.['UpdateId']]?.map(id => {
-    if (typeof id === 'object') {
-      // If 'UpdateId' is an object, display its properties (customize as needed)
-      return JSON.stringify(id);
-    } else {
-      return id;
-    }
-  }) || [],
+                      x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor.map(y => y['UpdateId']) :
+                      [x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.['UpdateId']]?.map(id => {
+                        if (typeof id === 'object') {
+                          // If 'UpdateId' is an object, display its properties (customize as needed)
+                          return JSON.stringify(id);
+                        } else {
+                          return id;
+                        }
+                      }) || [],
                     'COMPONENT COUNT': Array.isArray(x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor) ?
                     x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.length || 1 :
                     1,
