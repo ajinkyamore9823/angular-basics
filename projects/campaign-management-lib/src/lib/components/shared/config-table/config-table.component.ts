@@ -129,6 +129,7 @@ onResumeClicked(element: any): void {
   parentRowClick(){
     console.log("parent row click",this.dataSource[0].children)
   }
+  
   handleButtonClick(element: any, event: any) {
     console.log("inprogresssssss", element);
     event.stopPropagation();

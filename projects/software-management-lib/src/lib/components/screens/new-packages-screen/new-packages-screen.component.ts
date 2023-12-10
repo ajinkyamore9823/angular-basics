@@ -164,9 +164,20 @@ export class NewPackagesScreenComponent implements OnInit {
                     opswm.push(x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor);
                   }
                   return {
-                    'DOWNLOAD DESCRIPTOR': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['device-type'],
-                    'UPDATEID': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['UpdateId'],
-                    'COMPONENT COUNT': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.length,
+                    'UPDATEID': Array.isArray(x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor) ?
+                      x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor.map(y => y['UpdateId']) :
+                      [x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.['UpdateId']]?.map(id => {
+                        if (typeof id === 'object') {
+                          // If 'UpdateId' is an object, display its properties (customize as needed)
+                          return JSON.stringify(id);
+                        } else {
+                          return id;
+                        }
+                      }) || [],
+                    'COMPONENT COUNT': Array.isArray(x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor) ?
+                    x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.length || 1 :
+                    1,
+                  
                     children : Array.isArray(x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor) === false?
                     opswm.map((y: any) => {
                       return {'UPDATEID' : y['UpdateId'] , 'DDVERSION' : y['DDVersion'] , 'OBJECTURI' : y['ObjectURI'] , 'UPDATETITLE' : y['UpdateTitle'] , 'UPDATEVERSION' : y['UpdateVersion'] , 'RELEASENOTES' : y['ReleaseNotes'] , 'EIT' : y['EstimatedInstallTime'] , 'SIZE' : y['Size'] , 'UDIT' : y['UserDownloadInteractionType'] ,  'UUIT' : y['UserUpdateInteractionType'] ,  'LANGUAGE' : y['Language']};
