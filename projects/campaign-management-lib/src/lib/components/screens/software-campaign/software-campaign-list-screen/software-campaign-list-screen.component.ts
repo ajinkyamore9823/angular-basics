@@ -1,10 +1,13 @@
 import { Component, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { CampaignDataResourceService,PackageVersionResourceService } from 'api-lib';
+import { CampaignApprovalReqDTO } from 'api-lib/model/campaignApprovalReqDTO';
 import { ControlStyle } from 'azure-maps-control';
-import { IntercomService } from 'common-lib';
+import { IntercomService, PopupComponent } from 'common-lib';
 import { PaginationComponent } from 'common-lib';
+import { forkJoin } from 'rxjs';
 
 @Component({
   selector: 'lib-soft-campaign-list-screen',
@@ -15,7 +18,7 @@ import { PaginationComponent } from 'common-lib';
 export class SoftwareCampaignListScreenComponent implements OnInit {
  constructor(private router: Router,private packageVersionResourceService : PackageVersionResourceService,
   private campaignResourceService : CampaignDataResourceService,
-  private intercom : IntercomService) { }
+  private intercom : IntercomService,private dialog: MatDialog,) { }
   packageDataSource = new MatTableDataSource<any>();
   campaignDataSource = new MatTableDataSource<any>();
   filteredPackageDataSource :any;
@@ -24,6 +27,9 @@ export class SoftwareCampaignListScreenComponent implements OnInit {
   packageDetails=[];
   loadingData: boolean = true;
   totalPackage =0;
+  selectedItems: any[] = [];
+  isSelected: boolean = false;
+  campaignId : any;
 
 campaignDevices = [
   {
@@ -136,9 +142,11 @@ customerId = this.selectedCustomer.customerId;
     console.log("get all campaign data---", x.content);
     x.content.sort((a:any,b:any) => b.createdOn.localeCompare(a.createdOn));
     console.log("get all campaign data---",x);
-    
+    console.log("Campaign Id",x.content[0].campaignId);
     this.campaignDataSource.data = x.content.map(x=>{
-    return {data : {id : x.campaignId},"NAME" : x.title,
+    return {data : {id : x.campaignId},
+    "ACTION1":'',
+    "NAME" : x.title,
      "DESCRIPTION" :  (x.description === null || x.description === undefined)?'NA':x.description, 
      "TARGET DEVICE TYPE":x.targetType,
      "DEVICE COUNT" : x.deviceCount, 
@@ -152,6 +160,8 @@ customerId = this.selectedCustomer.customerId;
   this.PAGES = this.campaignDataSource.data.length;
   this.loadingData = false; 
   this.totalPackage = this.campaignDetails.length;
+  this.anyCheckboxSelected();
+  this.onApproveClick(this.selectedItems);
 })
 }
 
@@ -201,4 +211,87 @@ this.filteredCampaignDataSource = this.campaignDetails.filter((x:any)=>{
       this.filteredCampaignDataSource = undefined
     }
   }
+
+  onCheckClicked(event) {
+    this.isSelected = this.selectedItems.length > 0;
+  }
+
+anyCheckboxSelected() {
+  return this.selectedItems.length > 0;
+}
+
+approveButtonClick() {
+  this.onApproveClick(this.selectedItems);
+}
+
+rejectButtonClick() {
+  this.onRejectClick(this.selectedItems);
+}
+
+onApproveClick(selectedItems: any[]){
+  console.log("onApproveClick called",this.campaignId);
+  // const dialogRefProcessing = this.dialog.open(PopupComponent, {
+  //   data: {
+  //     title: 'Please wait while campaign is approving',
+  //     description: 'Processing…',
+  //     progressTitle: '',
+  //     showLoading: true,
+  //   },
+  // });
+
+  const requests = selectedItems.map(item => {
+    console.log("mapping", item.campaignId);
+    const campaignDataIds = [item.campaignId];
+    const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
+      campaignIds: campaignDataIds,
+    };
+    return this.campaignResourceService.approvePendingCampaignsUsingPOST(campaignApprovalReqDTO, 'body');
+  });
+  // forkJoin(requests).subscribe(
+  //   (responses: any[]) => {
+  //     console.log('Campaign approved:', responses);
+  //     dialogRefProcessing.close();
+  //     const dialogRefSuccess = this.dialog.open(PopupComponent, {
+  //       data: {
+  //         title: 'Success',
+  //         description: 'Campaign approved successfully!',
+  //         progressTitle: '',
+  //         showLoading: false,
+  //       },
+  //     });
+  //     setTimeout(() => {
+  //       dialogRefSuccess.close();
+  //     }, 3000); 
+
+  //     this.getAllCampaigns();
+  //   },
+  //   (error) => {
+  //     console.error('Error occurred while approving campaigns:', error);
+  //     dialogRefProcessing.close();
+  //     const dialogRefError = this.dialog.open(PopupComponent, {
+  //       data: {
+  //         title: 'Error',
+  //         description: 'Error occurred while approving campaigns.',
+  //         progressTitle: '',
+  //         showLoading: false,
+  //       },
+  //     });
+  //     setTimeout(() => {
+  //       dialogRefError.close();
+  //     }, 2000); 
+  //   }
+  // );
+}
+
+onRejectClick(selectedItems: any[]){
+
+}
+
+// Inside SoftwareCampaignListScreenComponent class
+
+onSelectionChanged(isSelected: boolean) {
+  this.isSelected = isSelected;
+}
+
+
 }
