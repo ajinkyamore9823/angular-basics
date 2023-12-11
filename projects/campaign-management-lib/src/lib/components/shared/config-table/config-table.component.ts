@@ -37,8 +37,10 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   @Output() pauseButtonClicked: EventEmitter<any> = new EventEmitter<any>();
   @Output() resumeButtonClicked: EventEmitter<any> = new EventEmitter<any>();
   @Output() stopButtonClicked: EventEmitter<any> = new EventEmitter<any>();
+  @Output() onCheckClicked: EventEmitter<any> = new EventEmitter<any>();
   @Output() batchRowClicked = new EventEmitter<any>();
   @Output() packageSelectedEvent = new EventEmitter<any>();
+  @Output() selectionChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
   @Input() isButtonDisabled: boolean;
   @Input() showSelection: boolean = false;
   selectedPackageVersion: number;
@@ -60,6 +62,12 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
 
   allPackageSelectedCheck: boolean = false;
   fontStyleBold = 'font-weight: normal';
+  yourCheckboxModel: boolean = false; // or true, depending on your initial state
+  selectedItems: any[] = [];
+  isSelected: boolean = false;
+
+
+
  
   constructor(private router: Router,
     private changeDetectorRef: ChangeDetectorRef,private dialog: MatDialog, public intercom: IntercomService) { }
@@ -109,6 +117,11 @@ onPauseClicked(element: any): void {
 onStopClicked(element:any): void{
   this.stopButtonClicked.emit(element);
 }
+
+onCheckboxClicked(element:any): void {
+  this.onCheckClicked.emit(element);
+}
+
 
 onResumeClicked(element: any): void {
   let status = '';
@@ -339,16 +352,36 @@ onResumeClicked(element: any): void {
   selectAllToggle() {
     if (this.selectedPackage) {
       this.allPackageSelectedCheck = !this.allPackageSelectedCheck;
-      if (this.allPackageSelectedCheck === false) {
+      if (!this.allPackageSelectedCheck) {
         this.packageSelectedEvent.emit();
-        this.selectedPackage = undefined
+        this.selectedPackage = undefined;
       }
     } else {
-      console.log("select all toggle error", this.selectedPackage)
-      this.intercom.showToaster('Multiple selection not available', `Multiple package selection feature is coming soon..`, TOASTER_TYPES.ERROR);
+      console.log("select all toggle error", this.selectedPackage);
+      this.intercom.showToaster(
+        'Multiple selection not available',
+        `Multiple package selection feature is coming soon..`,
+        TOASTER_TYPES.ERROR
+      );
     }
-    console.log("select all toggle", this.selectedPackage)
+    this.isSelected = this.selectedItems.length > 0;
+    this.selectionChanged.emit(this.isSelected); // Emit the selection state
   }
+  
+  toggleSelection(element: any) {
+    element.isSelected = !element.isSelected;
+    if (element.isSelected) {
+      this.selectedItems.push(element);
+    } else {
+      const index = this.selectedItems.indexOf(element);
+      if (index !== -1) {
+        this.selectedItems.splice(index, 1);
+      }
+    }
+    this.isSelected = this.selectedItems.length > 0;
+    this.selectionChanged.emit(this.isSelected); // Emit the selection state
+  }
+  
 }
 
 

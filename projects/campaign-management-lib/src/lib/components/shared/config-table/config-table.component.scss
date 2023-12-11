@@ -377,3 +377,18 @@ display: flex;
     align-items: center;
     justify-content: center;
 }
+
+// ::ng-deep .mat-header-cell.cdk-column-ACTION1 {
+//   max-width: 70px;
+// }
+// ::ng-deep .mat-header-cell-wrapper,
+// ::ng-deep .mat-row .mat-cell {
+//   max-width:170px;
+// }
+
+:host ::ng-deep .mat-header-row .mat-header-cell.cdk-column-ACTION1,
+:host ::ng-deep .mat-row .mat-cell.cdk-column-ACTION1 {
+  max-width:80px;
+}
+
+
