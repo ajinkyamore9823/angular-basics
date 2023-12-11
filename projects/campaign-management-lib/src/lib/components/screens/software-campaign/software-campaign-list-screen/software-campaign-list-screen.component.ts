@@ -21,6 +21,8 @@ export class SoftwareCampaignListScreenComponent implements OnInit {
   private intercom : IntercomService,private dialog: MatDialog,) { }
   packageDataSource = new MatTableDataSource<any>();
   campaignDataSource = new MatTableDataSource<any>();
+  clickedCampaignId:any;
+
   filteredPackageDataSource :any;
   filteredCampaignDataSource :any;
   campaignDetails=[];
@@ -143,6 +145,8 @@ customerId = this.selectedCustomer.customerId;
     x.content.sort((a:any,b:any) => b.createdOn.localeCompare(a.createdOn));
     console.log("get all campaign data---",x);
     console.log("Campaign Id",x.content[0].campaignId);
+     this.clickedCampaignId = x.content[0].campaignId;
+
     this.campaignDataSource.data = x.content.map(x=>{
     return {data : {id : x.campaignId},
     "ACTION1":'',
@@ -161,7 +165,7 @@ customerId = this.selectedCustomer.customerId;
   this.loadingData = false; 
   this.totalPackage = this.campaignDetails.length;
   this.anyCheckboxSelected();
-  this.onApproveClick(this.selectedItems);
+  this.onCheckClicked(this.clickedCampaignId);
 })
 }
 
@@ -213,8 +217,18 @@ this.filteredCampaignDataSource = this.campaignDetails.filter((x:any)=>{
   }
 
   onCheckClicked(event) {
-    this.isSelected = this.selectedItems.length > 0;
+    console.log("this.onCheckClicked(clickedCampaignId)", event);
+    const clickedCampaignId = event.data.id;
+    const isSelected = this.selectedItems.some(item => item.data.id === clickedCampaignId);
+  
+    if (!isSelected) {
+      this.selectedItems.push({ data: { id: clickedCampaignId } });
+    } else {
+      this.selectedItems = this.selectedItems.filter(item => item.data.id !== clickedCampaignId);
+    }
+    console.log("Selected items:", this.selectedItems);
   }
+  
 
 anyCheckboxSelected() {
   return this.selectedItems.length > 0;
@@ -228,66 +242,28 @@ rejectButtonClick() {
   this.onRejectClick(this.selectedItems);
 }
 
-onApproveClick(selectedItems: any[]){
-  console.log("onApproveClick called",this.campaignId);
-  // const dialogRefProcessing = this.dialog.open(PopupComponent, {
-  //   data: {
-  //     title: 'Please wait while campaign is approving',
-  //     description: 'Processing…',
-  //     progressTitle: '',
-  //     showLoading: true,
-  //   },
-  // });
+onApproveClick(selectedItems: any[]) {
+  console.log('onApproveClick called', selectedItems);
+  const campaignIds = selectedItems.map(item => item.data.id); 
+  const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
+    campaignIds: campaignIds instanceof Array ? campaignIds : [campaignIds],
+  };
+  this.campaignResourceService.approvePendingCampaignsUsingPOST(campaignApprovalReqDTO, 'body').subscribe(
+    (response) => {
+      console.log('Campaigns approved:', response);
 
-  const requests = selectedItems.map(item => {
-    console.log("mapping", item.campaignId);
-    const campaignDataIds = [item.campaignId];
-    const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
-      campaignIds: campaignDataIds,
-    };
-    return this.campaignResourceService.approvePendingCampaignsUsingPOST(campaignApprovalReqDTO, 'body');
-  });
-  // forkJoin(requests).subscribe(
-  //   (responses: any[]) => {
-  //     console.log('Campaign approved:', responses);
-  //     dialogRefProcessing.close();
-  //     const dialogRefSuccess = this.dialog.open(PopupComponent, {
-  //       data: {
-  //         title: 'Success',
-  //         description: 'Campaign approved successfully!',
-  //         progressTitle: '',
-  //         showLoading: false,
-  //       },
-  //     });
-  //     setTimeout(() => {
-  //       dialogRefSuccess.close();
-  //     }, 3000); 
-
-  //     this.getAllCampaigns();
-  //   },
-  //   (error) => {
-  //     console.error('Error occurred while approving campaigns:', error);
-  //     dialogRefProcessing.close();
-  //     const dialogRefError = this.dialog.open(PopupComponent, {
-  //       data: {
-  //         title: 'Error',
-  //         description: 'Error occurred while approving campaigns.',
-  //         progressTitle: '',
-  //         showLoading: false,
-  //       },
-  //     });
-  //     setTimeout(() => {
-  //       dialogRefError.close();
-  //     }, 2000); 
-  //   }
-  // );
+      this.getAllCampaigns();
+    },
+    (error) => {
+      console.error('Error occurred while approving campaigns:', error);
+    
+    }
+  );
 }
 
 onRejectClick(selectedItems: any[]){
 
 }
-
-// Inside SoftwareCampaignListScreenComponent class
 
 onSelectionChanged(isSelected: boolean) {
   this.isSelected = isSelected;
