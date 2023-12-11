@@ -244,6 +244,14 @@ rejectButtonClick() {
 
 onApproveClick(selectedItems: any[]) {
   console.log('onApproveClick called', selectedItems);
+  const dialogRefProcessing = this.dialog.open(PopupComponent, {
+    data: {
+      title: 'Please wait while campaign is approving',
+      description: 'Processing…',
+      progressTitle: '',
+      showLoading: true,
+    },
+  });
   const campaignIds = selectedItems.map(item => item.data.id); 
   const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
     campaignIds: campaignIds instanceof Array ? campaignIds : [campaignIds],
@@ -251,18 +259,50 @@ onApproveClick(selectedItems: any[]) {
   this.campaignResourceService.approvePendingCampaignsUsingPOST(campaignApprovalReqDTO, 'body').subscribe(
     (response) => {
       console.log('Campaigns approved:', response);
-
+      dialogRefProcessing.close();
+      const dialogRefSuccess = this.dialog.open(PopupComponent, {
+        data: {
+          title: 'Success',
+          description: 'Campaign approved successfully!',
+          progressTitle: '',
+          showLoading: false,
+        },
+      });
+      setTimeout(() => {
+        dialogRefSuccess.close();
+      }, 3000);
       this.getAllCampaigns();
     },
     (error) => {
       console.error('Error occurred while approving campaigns:', error);
-    
+      dialogRefProcessing.close();
+      const dialogRefError = this.dialog.open(PopupComponent, {
+        data: {
+          title: 'Error',
+          description: 'Error occurred while approving campaigns.',
+          progressTitle: '',
+          showLoading: false,
+        },
+      });
+      setTimeout(() => {
+        dialogRefError.close();
+      }, 2000);
     }
   );
 }
 
 onRejectClick(selectedItems: any[]){
-
+  const dialogRefError = this.dialog.open(PopupComponent, {
+    data: {
+      title: 'Error',
+      description: 'Cannot reject campaign at this momemnt.',
+      progressTitle: '',
+      showLoading: false,
+    },
+  });
+  setTimeout(() => {
+    dialogRefError.close();
+  }, 3000);
 }
 
 onSelectionChanged(isSelected: boolean) {
