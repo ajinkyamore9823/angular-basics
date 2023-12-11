@@ -1615,9 +1615,9 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit {
   showLegend = true;
   animations = true;
   showXAxisLabel: boolean = true;
-  xAxisLabel: string = 'Month';
+  xAxisLabel: string = 'Trip Count & Distance';
   showYAxisLabel: boolean = true;
-  yAxisLabel: string = 'Trip Count & Distance';
+  yAxisLabel: string = 'Month';
   xAxisLabel1: string = 'Month';
   yAxisLabel1: string = 'Cost in Dollars';
   colorScheme1 = {
