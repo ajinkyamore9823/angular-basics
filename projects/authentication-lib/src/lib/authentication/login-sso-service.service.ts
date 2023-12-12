@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
 import { KeycloakService } from 'keycloak-angular';
+import { IntercomService } from 'common-lib';
+
 // import { KeycloakInstance } from 'keycloak-js';
 
 export interface Realm {
@@ -20,26 +22,27 @@ export class LoginSsoServiceService {
       issuer: 'https://rsmkeycloakapp.azurewebsites.net/auth/',
       realm: 'sso_keycloak',     
       clientId: 'sso-client',
-      // responseType: 'code',
-      // scope: 'openid profile email',
-      // requireHttps: false,
-      // showDebugInformation: true,
-      // disableAtHashCheck: true
+      responseType: 'code',
+      scope: 'openid profile email',
+      requireHttps: false,
+      showDebugInformation: true,
+      disableAtHashCheck: true
      
     },
     {
       issuer: 'https://rsmkeycloakapp.azurewebsites.net/auth/',
       realm: 'cummins_poc',
       clientId: 'cummins-client',
-      // responseType: 'code',
-      // scope:'openid profile email',
-      // requireHttps: false,
-      // showDebugInformation: true,
-      // disableAtHashCheck: true     
+      responseType: 'code',
+      scope:'openid profile email',
+      requireHttps: false,
+      showDebugInformation: true,
+      disableAtHashCheck: true     
     },
   ]
 
-  constructor(public keycloakService : KeycloakService){ 
+  private isPageReloaded = false;
+  constructor(public keycloakService : KeycloakService,private intercom:IntercomService){ 
     this._keycloakInstance = new KeycloakService();
     this._currentRealm = {
       issuer: "https://rsmkeycloakapp.azurewebsites.net/auth/",
@@ -63,9 +66,10 @@ export class LoginSsoServiceService {
   public getCurrentInstance() {
     return this.currentRealm;
   }
+
     
   init(config: any): Promise<boolean> {
-    localStorage.setItem('currentRealm', config.realm);
+    this.intercom.setPersist('currentRealm', config.realm);
     return this.keycloakService.init({
       config: {
         url: config.issuer,
@@ -73,8 +77,8 @@ export class LoginSsoServiceService {
         clientId: config.clientId,
       },
       initOptions: {
-        onLoad: 'check-sso',
-        silentCheckSsoRedirectUri: window.location.origin + '/auth/login',
+        // onLoad: 'check-sso',
+        // silentCheckSsoRedirectUri: window.location.origin + '/auth/login',
       }
     });
   }

@@ -19,6 +19,7 @@ import { environment } from '../environments/environment';
 import { ApplicationInterceptor } from './interceptors/application-interceptor.service';
 import { NgxPermissionsModule } from 'ngx-permissions';
 import { AccessControlModule } from 'access-control-lib';
+import { IntercomService } from 'common-lib';
 
 import 'hammerjs';
 
@@ -95,15 +96,13 @@ export function apiConfigFactory(): Configuration {
     deps: [AppConfig],
     multi: true
   }, 
-
   /* **************************************** */
-  LoginSsoServiceService, // check if required
-  KeycloakService,
+   // check if require
   {
     provide: APP_INITIALIZER,
     useFactory: initializeKeycloak,
     multi: true,
-    deps: [LoginSsoServiceService,KeycloakService], // check if login required
+    deps: [LoginSsoServiceService,KeycloakService,IntercomService], // check if login required
   },
 
   /* **************************************** */
@@ -116,9 +115,9 @@ export function apiConfigFactory(): Configuration {
 })
 export class AppModule { }
 
-function initializeKeycloak(loginsso: LoginSsoServiceService, _keycloakInstance: KeycloakService){
+function initializeKeycloak(loginsso: LoginSsoServiceService, _keycloakInstance: KeycloakService, intercom:IntercomService){
   return async() => {
-    const currentConfig = localStorage.getItem('currentRealm') ? loginsso.getKeycloakConfig(localStorage.getItem('currentRealm')) : loginsso.currentRealm;
+    const currentConfig = intercom?.getPersist('currentRealm') ? loginsso.getKeycloakConfig(intercom?.getPersist('currentRealm')) : loginsso.currentRealm;
     await loginsso.init(currentConfig);
   };
 };

@@ -8,7 +8,7 @@ import { LoginSsoServiceService } from './authentication/login-sso-service.servi
 
 @NgModule({
   declarations: [LoginCheckPopupComponent],
-  providers: [LoginSsoServiceService], // check if required
+  providers: [], // check if required
   imports: [
     AuthScreensModule,
     NgOtpInputModule,

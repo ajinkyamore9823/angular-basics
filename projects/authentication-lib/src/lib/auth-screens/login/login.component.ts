@@ -102,10 +102,7 @@ export class LoginComponent implements OnInit {
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
         if(result.submitClicked) 
-        setTimeout(() => {  // check if required
           this.authService.ssoSignIn();
-        })
-        
       } else {
 
       }
