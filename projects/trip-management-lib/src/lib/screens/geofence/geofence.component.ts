@@ -60,6 +60,7 @@ export class GeofenceComponent implements OnInit {
   geofence_Name: any;
   scheduleFormGroup: FormGroup;
   dataSource = VIOLATION_DATA;
+  createdBy = ''
   // scheduleDataSource = SCHEDULE_DATA;
 
   displayedColumns: string[] = ['reportName', 'generatedOn', 'sms', 'email', 'notification', 'download'];
@@ -616,7 +617,8 @@ export class GeofenceComponent implements OnInit {
       }
       this.isActive = this.selectedGeofence.geofenceBaseConfig.status === "ACTIVE";
       this.geofenceUsers = this.selectedGeofence.users ? this.selectedGeofence.users.mappedUsers : [];
-      setTimeout(() => {
+      this.createdBy = this.selectedGeofence?.users?.mappedUsers.length > 0 ? this.selectedGeofence?.users?.mappedUsers[0].username : ''
+      setTimeout(() => { 
         this.loadVehicleLocationMap();
       }, 500);
     }
@@ -1520,6 +1522,7 @@ export class GeofenceComponent implements OnInit {
         email: user.username, // Replace email with username
         displayText: `${user.firstName} ${user.lastName}`, // Set displayText using firstName and lastName
       }));
+      this.createdBy = this.geofenceUsers.length > 0 ? this.geofenceUsers[0]?.username : ''
       console.log('geofenceAllUsers', resp)
     })
   }

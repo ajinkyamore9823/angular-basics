@@ -10,7 +10,7 @@
                 style="margin-left: 10px; background-color: #2695DF;font-size: 14px;letter-spacing: 0;line-height: 36px;padding: 0 16px;cursor: pointer;"
                 (click)="snav4.toggle();">
                 VIEW ALL GEOFENCE</button>
-            <button type="button" class="btn btn-secondary" style="margin-left: 10px;font-size: 14px;letter-spacing: 0;line-height: 36px;padding: 0 16px;" (click)="redirectToEditGeofence();" [disabled]="!selectedGeofence?.geofenceBaseConfig">
+            <button type="button" class="btn btn-primary" style="margin-left: 10px;font-size: 14px;letter-spacing: 0;line-height: 36px;padding: 0 16px;" (click)="redirectToEditGeofence();" [disabled]="!selectedGeofence?.geofenceBaseConfig">
                 EDIT GEOFENCE</button>
             <button type="button" class="btn btn-primary" style="margin-left: 10px; background-color: #2695DF;font-size: 14px;letter-spacing: 0;line-height: 36px;padding: 0 16px;cursor: pointer;" (click)="redirectToCreateGeofence();">
                 NEW GEOFENCE</button>
@@ -111,10 +111,9 @@
                     </div>
                     <div class="col-md-4" style="border-right: 1px solid #4E5458;">
                         <p class="m-0 pt-2">
-                            <label for="inputPassword5" class="form-label content-heading" style="margin-bottom: 5px;">Assigned Users</label>
+                            <label for="inputPassword5" class="form-label content-heading" style="margin-bottom: 5px;">Created By</label>
                         </p>
-                        <p *ngIf="selectedGeofence?.geofenceBaseConfig" class="content-desc" style="margin-bottom: 5px;" (click)="snav2.toggle();">{{geofenceUsers.length}}
-                            &nbsp;<span style="color: #c1d82f;cursor: pointer;">View Details</span>
+                        <p *ngIf="selectedGeofence?.geofenceBaseConfig" class="content-desc" style="margin-bottom: 5px;">{{createdBy}}
                         </p>
                     </div>
                     <div class="col-xs-12 col-md-4">
