@@ -699,6 +699,7 @@ showFaults=false;
     // this.selectedCols =
     this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
       const vin = params.get('vin');
+      this.intercom.setPersist('selectedVIN', vin)
       console.log(moment(), moment().format('YYYY-MM-DD HH:mm:ss'), this.selectedCols)
       this.activeSlide = 'Status';
       this.getToFromDates('month');

@@ -71,7 +71,7 @@ export class CardListSidebarComponent implements OnInit, OnChanges {
         this.selectSidebarItem(this.intercom.getPersist('selectedVehicle'));
         console.log("check", this.intercom.getPersist('selectedVehicle') )
       } else {
-        this.selectSidebarItem(this.content[0]);
+        this.selectSidebarItem(this.intercom.getPersist('selectedVehicle'))
       }
     }
   }
@@ -147,9 +147,9 @@ export class CardListSidebarComponent implements OnInit, OnChanges {
     if (this.listOptions.paginationEnabled) {
       this.sortOrder = true;
       if (this.searchModel === '') {
-        // this.content = this.listOptions.list;
+         this.content = this.listOptions.list;
         if (this.listOptions.sortKeys.length > 0) {
-          this.sortAlphabateically(this.content, this.listOptions.sortKeys[0]);
+          this.content = this.content.filter(vehicle => vehicle["vin"].toLowerCase().indexOf(this.searchModel.toLowerCase()) >= 0)
         } else {
           this.sortAlphabateically(this.content, Object.keys(this.content[0])[this.sortIndex]);
         }
