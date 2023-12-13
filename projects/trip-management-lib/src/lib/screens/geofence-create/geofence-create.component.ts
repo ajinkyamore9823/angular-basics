@@ -63,7 +63,7 @@ export class GeofenceCreateComponent implements OnInit {
   @ViewChild('fromDateTime') fromDateTimeEl: any;
   @ViewChild('ndgFPg') elPagination: any
   isCompValid : boolean = false;
-  fromDate:any;
+  fromDate:any = new Date(new Date().getTime() + 5 * 60000).toLocaleString('en-US', { hour12: true });
   toDate:any;
   showCal2 = false;  
   geoFenceId: any;
@@ -123,7 +123,7 @@ export class GeofenceCreateComponent implements OnInit {
       value: 'INBOUND_OUTBOUND'
     }
   ];
-  selectedViolationTypeOption: string;
+  selectedViolationTypeOption = this.violationTypeOptions[2].key;
   alertTypeOptions = [
     // {
     //   alertType: 'SMS'
@@ -132,7 +132,7 @@ export class GeofenceCreateComponent implements OnInit {
       alertType: 'EMAIL'
     }
   ];
-  selectedAlertTypeOption: string;
+  selectedAlertTypeOption = this.alertTypeOptions[0].alertType;
   assetTypeOptions = [
     {
       assetType: 'Vehicle'
@@ -1263,13 +1263,13 @@ export class GeofenceCreateComponent implements OnInit {
     this.resetShapeDetails();
     this.toDate = null;
     this.toDateTimeEl.clearDateTime();
-    this.selectedAlertTypeOption = '';
-    this.elAlert.resetLabel();
+    this.selectedAlertTypeOption = this.alertTypeOptions[0].alertType;
+    //this.elAlert.resetLabel();
     if(!this.editPageOpen) {
-      this.fromDate = null;
-      this.fromDateTimeEl.clearDateTime();
-      this.selectedViolationTypeOption = '';
-      this.elViolation.resetLabel();
+      this.fromDate = new Date(new Date().getTime() + 5 * 60000).toLocaleString('en-US', { hour12: true });
+      //this.fromDateTimeEl.clearDateTime();
+      this.selectedViolationTypeOption = this.violationTypeOptions[2].key;
+      //this.elViolation.resetLabel();
     }
   }
 
