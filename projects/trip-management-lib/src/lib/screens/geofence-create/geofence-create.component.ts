@@ -77,6 +77,7 @@ export class GeofenceCreateComponent implements OnInit {
   shapeCircleRadius: any;
   shapeCenterLat: any;
   shapeCenterLng: any;
+  searchName: any;
   mapShapeJSON: any;
   location = '';
   firstFormGroup: FormGroup;
@@ -1001,7 +1002,7 @@ export class GeofenceCreateComponent implements OnInit {
 
   mapViewPolygon(geomId) {
     this.mapPopup.close();
-
+    this.searchName = this.mapSearchResults.find(item => item.id === geomId).name;
     //Filter the polygon layer to only display the boundary with the specified geometry id.
     this.mapLayer.setOptions({ filter: ['==', ['get', 'providerID'], geomId] });
 
@@ -1144,6 +1145,10 @@ export class GeofenceCreateComponent implements OnInit {
           let getAddress = res.addresses[0].address.freeformAddress;
           return getAddress;
         }).then((res) => this.setLocationDetails(res))
+        .catch(error => {
+          console.error('Error during fetch:', error);
+          this.setLocationDetails(this.searchName);
+        });
     }
   }
 
