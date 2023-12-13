@@ -8,6 +8,7 @@ import { ControlStyle } from 'azure-maps-control';
 import { IntercomService, PopupComponent } from 'common-lib';
 import { PaginationComponent } from 'common-lib';
 import { forkJoin } from 'rxjs';
+declare var bigInt;
 
 @Component({
   selector: 'lib-soft-campaign-list-screen',
@@ -252,10 +253,10 @@ onApproveClick(selectedItems: any[]) {
       showLoading: true,
     },
   });
-  const campaignIds = selectedItems.map(item => item.data.id); 
+  const campaignIds = selectedItems.map(item => bigInt(item.data.id));
   const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
-    campaignIds: campaignIds instanceof Array ? campaignIds : [campaignIds],
-  };
+  campaignIds: campaignIds instanceof Array ? campaignIds : [campaignIds],
+};
   this.campaignResourceService.approvePendingCampaignsUsingPOST(campaignApprovalReqDTO, 'body').subscribe(
     (response) => {
       console.log('Campaigns approved:', response);
