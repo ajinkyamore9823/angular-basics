@@ -111,8 +111,8 @@ export class EditScheduleComponent implements OnInit {
   }
   setEditScheduleDetails(schedule) {
     const scheduleName = schedule?.scheduleName;
-    const recipient = schedule?.recepients[0].recepient;
-    const mobile = schedule?.mobileNumbers[0].mobileNumber
+    const recipient = schedule?.recepients?.[0]?.recepient;
+    const mobile = schedule?.mobileNumbers?.[0]?.mobileNumber;
     const frequency = schedule?.frequency;
     
 
