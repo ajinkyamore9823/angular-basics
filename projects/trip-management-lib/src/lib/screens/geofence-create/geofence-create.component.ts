@@ -812,6 +812,7 @@ export class GeofenceCreateComponent implements OnInit {
     }
     return mapCenter;
   }
+  selectedMapStyle: any;
 
   loadMap() {
     console.log("Map start loaded!!!!");
@@ -823,12 +824,22 @@ export class GeofenceCreateComponent implements OnInit {
       keyboardInteraction: true,
       showFeedbackLink: false,
       autoResize: true,
-      // style: 'grayscale_light',
+      // style: this.mapStyles,
       authOptions: {
         authType: Atlas.AuthenticationType.subscriptionKey,
         subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
       }
     });
+    this.map.controls.add(new Atlas.control.StyleControl({
+      mapStyles: ['road', 'grayscale_dark', 'night', 'road_shaded_relief', 'satellite_road_labels'],
+    }), {
+      position: Atlas.ControlPosition.BottomRight
+    });
+    this.map.events.add('styledata', (e: any) => {
+      this.selectedMapStyle = this.map.getStyle().style;
+      console.log('Current Map Style:', this.selectedMapStyle);
+    });
+  
 
     //Create a pipeline using the Azure Maps subscription key.
     var pipeline = AtlasRest.MapsURL.newPipeline(new AtlasRest.SubscriptionKeyCredential(Atlas.getSubscriptionKey()));
@@ -895,7 +906,6 @@ export class GeofenceCreateComponent implements OnInit {
     });
 
     this.map.events.add('load', () => {
-      // Construct a zoom control and add it to the map.
       this.map.controls.add(new Atlas.control.ZoomControl(), {
         position: Atlas.ControlPosition.BottomRight
       });
@@ -921,6 +931,7 @@ export class GeofenceCreateComponent implements OnInit {
 
       this.map.events.add('zoomend', (e: any) => {
         this.mapZoom = this.map.getCamera().zoom;
+        // this.mapZoom = this.map.getStyle();
       });
       this.map.events.add('drawingcomplete', this.drawingManager, (e: any) => {
         let source = this.drawingManager.getSource().toJson();
@@ -1311,6 +1322,7 @@ export class GeofenceCreateComponent implements OnInit {
   }
 
   saveGeoFenceConfigDetails(requestBody) {
+    console.log('Selected Map Style:', requestBody);
     this.intercom.showToaster('Please wait', `Creating new geofence !`, TOASTER_TYPES.LOADING, 20);
     this.geofenceConfigControllerService.createGeofenceConfigurationUsingPOST(requestBody).subscribe((resp) => {
       this.geoFenceId = resp.id;
@@ -1329,6 +1341,7 @@ export class GeofenceCreateComponent implements OnInit {
   }
 
   updateGeoFenceConfigDetails(requestBody) {
+    console.log('Selected Map Style:1', requestBody);
     this.intercom.showToaster('Please wait', `Updating geofence details !`, TOASTER_TYPES.LOADING, 20);
     this.geofenceConfigControllerService.updateGeofenceConfigurationUsingPOST(requestBody).subscribe((resp) => {
       this.geoFenceId = resp.id;
@@ -1382,7 +1395,9 @@ export class GeofenceCreateComponent implements OnInit {
           geofenceShape: this.getFormattedDropdownValue('shape', this.selectedShapeOption),
           geofenceShapeJson: this.mapShapeJSON,
           location: location,
-          zoomLevel: this.mapZoom ? Math.round(this.mapZoom) : this.defaultMapZoom
+          zoomLevel: this.mapZoom ? Math.round(this.mapZoom) : this.defaultMapZoom,
+          mapThemeStyle: this.selectedMapStyle // added theme style
+
         }
         this.updateGeoFenceConfigDetails(requestJSON);
       } else {
@@ -1400,7 +1415,8 @@ export class GeofenceCreateComponent implements OnInit {
           location: location,
           startDate: startDate,
           violationType: this.getFormattedDropdownValue('violation', this.selectedViolationTypeOption),
-          zoomLevel: this.mapZoom ? Math.round(this.mapZoom) : this.defaultMapZoom
+          zoomLevel: this.mapZoom ? Math.round(this.mapZoom) : this.defaultMapZoom,
+          mapThemeStyle: this.selectedMapStyle // added theme style
         }
         this.saveGeoFenceConfigDetails(requestJSON);
       }
