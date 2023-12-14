@@ -224,6 +224,7 @@ onResumeClicked(element: any): void {
   }
 
   process(data) {
+    console.log("Data Process",data);
     if (!data || !data?.length) {
       console.error('Data is empty or undefined');
       return;

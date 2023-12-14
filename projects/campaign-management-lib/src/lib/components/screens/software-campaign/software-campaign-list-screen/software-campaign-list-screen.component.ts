@@ -131,7 +131,7 @@ this.campaignDataSource.data = [...this.campaignDataSource.data]
   }
 
 getAllCampaigns(){
-  this.loadingData = true; 
+  // this.loadingData = true; 
   let customerId;
   if(this.selectedCustomer.customerId){
 customerId = this.selectedCustomer.customerId;
@@ -163,7 +163,7 @@ customerId = this.selectedCustomer.customerId;
    this.campaignDataSource.data  = PaginationComponent.processPages(this.campaignDataSource.data, this.PAGES, this.PER_PAGE)
   this.campaignDataSource.data = [...this.campaignDataSource.data]
   this.PAGES = this.campaignDataSource.data.length;
-  this.loadingData = false; 
+  // this.loadingData = false; 
   this.totalPackage = this.campaignDetails.length;
   this.anyCheckboxSelected();
   this.onCheckClicked(this.clickedCampaignId);
@@ -253,7 +253,7 @@ onApproveClick(selectedItems: any[]) {
       showLoading: true,
     },
   });
-  const campaignIds = selectedItems.map(item => bigInt(item.data.id));
+  const campaignIds = selectedItems.map(item => (item.data.id));
   const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
   campaignIds: campaignIds instanceof Array ? campaignIds : [campaignIds],
 };
@@ -293,17 +293,52 @@ onApproveClick(selectedItems: any[]) {
 }
 
 onRejectClick(selectedItems: any[]){
-  const dialogRefError = this.dialog.open(PopupComponent, {
+  console.log('onRejectClick called', selectedItems);
+  const dialogRefProcessing = this.dialog.open(PopupComponent, {
     data: {
-      title: 'Error',
-      description: 'Cannot reject campaign at this momemnt.',
+      title: 'Please wait while campaign is rejecting',
+      description: 'Processing…',
       progressTitle: '',
-      showLoading: false,
+      showLoading: true,
     },
   });
-  setTimeout(() => {
-    dialogRefError.close();
-  }, 3000);
+  const campaignIds = selectedItems.map(item => (item.data.id));
+  const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
+  campaignIds: campaignIds instanceof Array ? campaignIds : [campaignIds],
+};
+  this.campaignResourceService.rejectPendingCampaignsUsingPOST(campaignApprovalReqDTO, 'body').subscribe(
+    (response) => {
+      console.log('Campaigns rejected:', response);
+      dialogRefProcessing.close();
+      const dialogRefSuccess = this.dialog.open(PopupComponent, {
+        data: {
+          title: 'Success',
+          description: 'Campaign rejected successfully!',
+          progressTitle: '',
+          showLoading: false,
+        },
+      });
+      setTimeout(() => {
+        dialogRefSuccess.close();
+      }, 3000);
+      this.getAllCampaigns();
+    },
+    (error) => {
+      console.error('Error occurred while rejecting campaigns:', error);
+      dialogRefProcessing.close();
+      const dialogRefError = this.dialog.open(PopupComponent, {
+        data: {
+          title: 'Error',
+          description: 'Error occurred while rejecting campaigns.',
+          progressTitle: '',
+          showLoading: false,
+        },
+      });
+      setTimeout(() => {
+        dialogRefError.close();
+      }, 2000);
+    }
+  );
 }
 
 onSelectionChanged(isSelected: boolean) {
