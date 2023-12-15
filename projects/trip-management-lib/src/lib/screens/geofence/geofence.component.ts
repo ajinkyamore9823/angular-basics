@@ -598,8 +598,15 @@ export class GeofenceComponent implements OnInit {
         // this.extractGeoFenceAssets(event);
       }
       this.intercom.setPersist('selectedGeofence', event);
+      // if (this.selectedGeofence && this.selectedGeofence.geofenceShapeJson) {
+      //   this.shapeType = this.selectedGeofence.geofenceShapeJson.properties.subType;
+      // }
       if (this.selectedGeofence && this.selectedGeofence.geofenceShapeJson) {
-        this.shapeType = this.selectedGeofence.geofenceShapeJson.properties.subType;
+        if(this.selectedGeofence.geofenceShapeJson.geometry.type === 'MultiPolygon'){
+          this.shapeType = this.selectedGeofence.geofenceShapeJson.geometry.type;
+        } else {
+          this.shapeType = this.selectedGeofence.geofenceShapeJson.properties.subType;
+        }
       }
       this.getViolations(event.geofenceId);
       // Violation graph display
@@ -743,7 +750,12 @@ export class GeofenceComponent implements OnInit {
       this.mapCenterLat = mapCenter[0][0][1];
       this.mapCenterLng = mapCenter[0][0][0];
       mapCenter = [this.mapCenterLng, this.mapCenterLat]
-    }
+    } else if (this.shapeType === 'MultiPolygon'){
+      //First point coordinate of the MultiPolygon shape
+      this.mapCenterLat = mapCenter[0][0][0][1];
+      this.mapCenterLng = mapCenter[0][0][0][0];
+      mapCenter = [this.mapCenterLng, this.mapCenterLat]
+   }
     return mapCenter;
   }
 
@@ -852,6 +864,10 @@ export class GeofenceComponent implements OnInit {
       case 'Rectangle':
       case 'Polygon':
         dataSource.add(new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Polygon(this.selectedGeofence.geofenceShapeJson.geometry.coordinates)
+        )));
+        break;
+      case 'MultiPolygon':
+        dataSource.add(new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.MultiPolygon(this.selectedGeofence.geofenceShapeJson.geometry.coordinates)
         )));
         break;
     }
