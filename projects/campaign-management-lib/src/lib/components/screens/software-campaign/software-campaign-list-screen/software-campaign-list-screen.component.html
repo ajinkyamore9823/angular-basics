@@ -64,16 +64,15 @@
 
                                       
                                 </lib-config-table>
-                                <h3 *ngIf="loadingData" class="p-1 px-5"
-                                style="align-content: center;">
+                                
+                                <h3 *ngIf="isFetchingData" class="p-1 px-5" style="align-content: center;">
                                     Please wait, currently fetching software campaign list from the server.
                                 </h3>
-                                  
-                                <h3 *ngIf="!loadingData && campaignDataSource.data.length === 0" class="p-1 px-5"
-                                    style="align-content: center;">No
-                                    records
-                                    found</h3>
-                               
+                                <h3 *ngIf="!isFetchingData && (!campaignDataSource.data || campaignDataSource.data.length === 0)" class="p-1 px-5" style="align-content: center;">
+                                    No records found
+                                </h3>
+                                
+                                                        
           <div class="row-sb p-3 mt-3 vcenter">
             <div class="container">
              

@@ -66,6 +66,8 @@
                 class="status-icon paused" />
               <img *ngIf="element['CAMPAIGN STATUS'] === 'CANCELLED'" src="assets/img/Close.svg" alt="cancel Icon"
                 class="status-icon cancelled" />
+                <img *ngIf="element['CAMPAIGN STATUS'] === 'REJECTED'" src="assets/img/Close.svg" alt="failed Icon"
+                class="status-icon failed" />
             </div>
             <div class="status-text">
               {{ element[column] }}

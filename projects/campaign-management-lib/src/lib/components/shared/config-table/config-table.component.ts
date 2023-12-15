@@ -190,17 +190,13 @@ onResumeClicked(element: any): void {
   }
  
   toggleSecondChildTable(element: any) {
-    // Toggle the isExpanded property
     element.isExpanded = !element.isExpanded;
-  
-    // Check if this element is the currentExpandedElement
     if (element.isExpanded) {
       this.currentExpandedElement = element;
     } else {
       this.currentExpandedElement = null;
     }
     this.dataSource[0].children = [];
-    // Iterate through the elements and update their expansion states
     this.dataSource[0].children2.forEach(data => {
       data.isExpanded = (this.currentExpandedElement !== null) && (data.NAME === this.currentExpandedElement.NAME);
     });
@@ -224,6 +220,7 @@ onResumeClicked(element: any): void {
   }
 
   process(data) {
+    console.log("Data Process",data);
     if (!data || !data?.length) {
       console.error('Data is empty or undefined');
       return;
@@ -319,7 +316,7 @@ onResumeClicked(element: any): void {
   }
 
   sort(property) {
-    this.isDesc = !this.isDesc; //change the direction    
+    this.isDesc = !this.isDesc; 
     // this.column = property;
     let direction = this.isDesc ? 1 : -1;
     this.dataSource.sort(function (a, b) {

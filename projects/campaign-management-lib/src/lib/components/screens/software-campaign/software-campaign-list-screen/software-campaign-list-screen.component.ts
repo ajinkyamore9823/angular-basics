@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
-import { CampaignDataResourceService,PackageVersionResourceService } from 'api-lib';
+import { CampaignDataResourceService, PackageVersionResourceService } from 'api-lib';
 import { CampaignApprovalReqDTO } from 'api-lib/model/campaignApprovalReqDTO';
 import { ControlStyle } from 'azure-maps-control';
 import { IntercomService, PopupComponent } from 'common-lib';
@@ -17,46 +17,46 @@ declare var bigInt;
 })
 
 export class SoftwareCampaignListScreenComponent implements OnInit {
- constructor(private router: Router,private packageVersionResourceService : PackageVersionResourceService,
-  private campaignResourceService : CampaignDataResourceService,
-  private intercom : IntercomService,private dialog: MatDialog,) { }
+  constructor(private router: Router, private packageVersionResourceService: PackageVersionResourceService,
+    private campaignResourceService: CampaignDataResourceService,
+    private intercom: IntercomService, private dialog: MatDialog,) { }
   packageDataSource = new MatTableDataSource<any>();
   campaignDataSource = new MatTableDataSource<any>();
-  clickedCampaignId:any;
+  clickedCampaignId: any;
 
-  filteredPackageDataSource :any;
-  filteredCampaignDataSource :any;
-  campaignDetails=[];
-  packageDetails=[];
+  filteredPackageDataSource: any;
+  filteredCampaignDataSource: any;
+  campaignDetails = [];
+  packageDetails = [];
   loadingData: boolean = true;
-  totalPackage =0;
+  totalPackage = 0;
   selectedItems: any[] = [];
   isSelected: boolean = false;
-  campaignId : any;
+  campaignId: any;
+  isFetchingData: boolean = true;
+  campaignDevices = [
+    {
+      "activationTime": "2022-03-29T07:31:40.352Z",
+      "activeUpdate": true,
+      "campaignId": 0,
+      "deviceId": 0,
+      "deviceUpdateId": "string",
+      "expiryOn": "2022-03-29T07:31:40.352Z",
+      "iotDeviceId": "string",
+      "logicalDeviceId": "string",
+      "manifestId": 0,
+      "manifestTemplateId": 0,
+      "scheduled": true,
+      "srNo": "string",
+      "startOn": "2022-03-29T07:31:40.352Z",
+      "statusOn": "2022-03-29T07:31:40.352Z",
+      "updateProcessed": true,
+      "updateStatus": "UPDATE_AVAILABLE",
+      "version": "string"
+    }
+  ]
 
-campaignDevices = [
-  {
-    "activationTime": "2022-03-29T07:31:40.352Z",
-    "activeUpdate": true,
-    "campaignId": 0,
-    "deviceId": 0,
-    "deviceUpdateId": "string",
-    "expiryOn": "2022-03-29T07:31:40.352Z",
-    "iotDeviceId": "string",
-    "logicalDeviceId": "string",
-    "manifestId": 0,
-    "manifestTemplateId": 0,
-    "scheduled": true,
-    "srNo": "string",
-    "startOn": "2022-03-29T07:31:40.352Z",
-    "statusOn": "2022-03-29T07:31:40.352Z",
-    "updateProcessed": true,
-    "updateStatus": "UPDATE_AVAILABLE",
-    "version": "string"
-  }
-]
-
-breadcrumb = "Software Campaign Management > Campaign"
+  breadcrumb = "Software Campaign Management > Campaign"
 
   mainContentOptions = {
     createBtn: 'New Campaign',
@@ -65,154 +65,167 @@ breadcrumb = "Software Campaign Management > Campaign"
     //onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
   };
-  selectedCustomer : any;
-  activeSlide : any;
+  selectedCustomer: any;
+  activeSlide: any;
   PAGES = 1;
   PER_PAGE = 10;
   CURR_PAGE = 1;
-  packageSearchModel : string;
-  campaignSearchModel : string;
+  packageSearchModel: string;
+  campaignSearchModel: string;
   selectedPageSize: number = 10;
-  pageSizeOptions =[
+  pageSizeOptions = [
     {
-      value :"5"
+      value: "5"
     },
     {
-      value : "10"
+      value: "10"
     },
     {
-      value :"15"
+      value: "15"
     },
     {
-      value :"20"
+      value: "20"
     },
     {
-      value :"25"
+      value: "25"
     }
   ];
 
   ngOnInit(): void {
-            this.intercom.setSelectedModule("software-mgmt")
+    this.intercom.setSelectedModule("software-mgmt")
 
-        this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
-   // this.getAllPackages();
-   this.getAllCampaigns();
-  this.activeSlide = this.mainContentOptions.tabs[0];
+    this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
+    // this.getAllPackages();
+    this.getAllCampaigns();
+    this.activeSlide = this.mainContentOptions.tabs[0];
+    console.log("loadingData:", this.loadingData);
+    console.log("Data Source Length:", this.campaignDataSource.data?.length);
 
   }
 
-  onNewCampaignClicked(){
-this.router.navigateByUrl("/screens/campaign-management/software-new-campaign");
+  onNewCampaignClicked() {
+    this.router.navigateByUrl("/screens/campaign-management/software-new-campaign");
   }
 
-    afterTabSelected(label) {
+  afterTabSelected(label) {
     this.activeSlide = label;
-    if(this.activeSlide === "Campaign"){
+    if (this.activeSlide === "Campaign") {
       this.getAllCampaigns();
-     // this.breadcrumb = "Configuration Tables Campaign Management > Campaign"
-    }else{
+      // this.breadcrumb = "Configuration Tables Campaign Management > Campaign"
+    } else {
       //this.breadcrumb = "Configuration Tables Campaign Management > Packages"
 
     }
-      this.campaignDataSource.data = [...this.campaignDataSource.data];
+    this.campaignDataSource.data = [...this.campaignDataSource.data];
+    this.packageDataSource.data = [...this.packageDataSource.data]
+
+  }
+
+  campaignRowClicked(event) {
+    console.log("campaignRowClicked", event)
+
+
+    this.campaignDataSource.data = [...this.campaignDataSource.data]
+
+    console.log("datasource", this.campaignDataSource.data);
+    this.router.navigateByUrl(`/screens/campaign-management/software-details/${event.element.data.id}`);
+
+  }
+
+  getAllCampaigns() {
+    this.isFetchingData = true;
+
+    let customerId;
+    if (this.selectedCustomer.customerId) {
+      customerId = this.selectedCustomer.customerId;
+    }
+    this.campaignResourceService.getAllCampaignDataByFilterCriteriaUsingPOST(
+      {
+        filterCriteria: `{\"$and\":[{\"customer_id\":${customerId}},{\"\content_type":\"SOFTWARE\"}]}`
+      } as any, 0, 2000).subscribe((x: any) => {
+
+        console.log("get all campaign data", x);
+        console.log("get all campaign data---", x.content);
+        x.content.sort((a: any, b: any) => b.createdOn.localeCompare(a.createdOn));
+        console.log("get all campaign data---", x);
+        console.log("Campaign Id", x.content[0].campaignId);
+        this.clickedCampaignId = x.content[0].campaignId;
+
+        this.campaignDataSource.data = x.content.map(x => {
+          return {
+            data: { id: x.campaignId },
+            "ACTION1": '',
+            "NAME": x.title,
+            "DESCRIPTION": (x.description === null || x.description === undefined) ? 'NA' : x.description,
+            "TARGET DEVICE TYPE": x.targetType,
+            "DEVICE COUNT": x.deviceCount,
+            "CAMPAIGN STATUS": x.status,
+            "CREATED BY": x.createdBy,
+            "DATE": new Date(x.createdOn).toLocaleTimeString('en-US', { year: "numeric", month: "short", day: "numeric" })
+          }
+        });
+        this.campaignDetails = this.campaignDataSource.data;
+        this.campaignDataSource.data = PaginationComponent.processPages(this.campaignDataSource.data, this.PAGES, this.PER_PAGE)
+        this.campaignDataSource.data = [...this.campaignDataSource.data]
+        this.PAGES = this.campaignDataSource.data.length;
+        this.totalPackage = this.campaignDetails.length;
+        this.anyCheckboxSelected();
+        this.onCheckClicked(this.clickedCampaignId);
+      },
+        (error) => {
+          console.error("Error fetching campaign data:", error);
+        },
+        () => {
+          this.isFetchingData = false;
+        }
+      );
+  }
+
+  afterSelectingPageSize(event) {
+    this.selectedPageSize = event.value;
+    this.campaignDataSource.data = PaginationComponent.processPages(this.campaignDetails, this.PAGES, this.selectedPageSize)
+  }
+
+  getAllPackages() {
+    this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({ filter_criteria: "{\"content_type\":\"SOFTWARE\"}" } as any, 'APPROVED', 0, 1000).subscribe((x: any) => {
+      console.log("package data", x);
+      x.content.sort((a, b) => b.updatedOn.localeCompare(a.updatedOn));
+      this.packageDetails = x.content;
+      this.packageDataSource.data = this.packageDetails.map((x: any) => {
+        return {
+          "NAME": x.filename,
+          "TARGET DEVICE TYPE": x.targetType,
+          "EFFECTIVE DATE": new Date(x.activationTime), "CREATED BY": x.createdBy
+        }
+
+      })
       this.packageDataSource.data = [...this.packageDataSource.data]
 
-  }
-
-  campaignRowClicked(event){
-    console.log("campaignRowClicked",event)
-
-   
-this.campaignDataSource.data = [...this.campaignDataSource.data]
-
-    console.log("datasource",this.campaignDataSource.data);
-    this.router.navigateByUrl(`/screens/campaign-management/software-details/${event.element.data.id}`);
-    
-  }
-
-getAllCampaigns(){
-  this.loadingData = true; 
-  let customerId;
-  if(this.selectedCustomer.customerId){
-customerId = this.selectedCustomer.customerId;
-  }
-  this.campaignResourceService.getAllCampaignDataByFilterCriteriaUsingPOST(
- {
-  filterCriteria: `{\"$and\":[{\"customer_id\":${customerId}},{\"\content_type":\"SOFTWARE\"}]}`
-} as any,0,2000).subscribe((x:any)=>{
-  
-    console.log("get all campaign data",x);
-    console.log("get all campaign data---", x.content);
-    x.content.sort((a:any,b:any) => b.createdOn.localeCompare(a.createdOn));
-    console.log("get all campaign data---",x);
-    console.log("Campaign Id",x.content[0].campaignId);
-     this.clickedCampaignId = x.content[0].campaignId;
-
-    this.campaignDataSource.data = x.content.map(x=>{
-    return {data : {id : x.campaignId},
-    "ACTION1":'',
-    "NAME" : x.title,
-     "DESCRIPTION" :  (x.description === null || x.description === undefined)?'NA':x.description, 
-     "TARGET DEVICE TYPE":x.targetType,
-     "DEVICE COUNT" : x.deviceCount, 
-     "CAMPAIGN STATUS" : x.status, 
-     "CREATED BY" : x.createdBy, 
-     "DATE" : new Date(x.createdOn).toLocaleTimeString('en-US', { year:"numeric", month:"short", day:"numeric"})}    
-  });  
-  this.campaignDetails = this.campaignDataSource.data;
-   this.campaignDataSource.data  = PaginationComponent.processPages(this.campaignDataSource.data, this.PAGES, this.PER_PAGE)
-  this.campaignDataSource.data = [...this.campaignDataSource.data]
-  this.PAGES = this.campaignDataSource.data.length;
-  this.loadingData = false; 
-  this.totalPackage = this.campaignDetails.length;
-  this.anyCheckboxSelected();
-  this.onCheckClicked(this.clickedCampaignId);
-})
-}
-
-afterSelectingPageSize(event){
-  this.selectedPageSize = event.value;
-  this.campaignDataSource.data = PaginationComponent.processPages(this.campaignDetails,this.PAGES,this.selectedPageSize)
-}
-
-getAllPackages(){
-  this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({filter_criteria:"{\"content_type\":\"SOFTWARE\"}"} as any, 'APPROVED' ,0, 1000).subscribe((x:any)=>{
-    console.log("package data",x);
-    x.content.sort((a,b) => b.updatedOn.localeCompare(a.updatedOn));
-    this.packageDetails = x.content;
-    this.packageDataSource.data = this.packageDetails.map((x:any)=>{
-          return {"NAME" : x.filename,
-           "TARGET DEVICE TYPE":x.targetType, 
-           "EFFECTIVE DATE" : new Date(x.activationTime), "CREATED BY" : x.createdBy}
-
     })
-          this.packageDataSource.data = [...this.packageDataSource.data]
-
-  })
-}
+  }
 
   afterPageSelected(page: any) {
     this.CURR_PAGE = page;
   }
 
-    updateSearchModel($event: string, type) {
-        const text = $event.toLowerCase();
-        if (text) {
-        if(type === 'campaign'){
-this.filteredCampaignDataSource = this.campaignDetails.filter((x:any)=>{
-  if(x["NAME"].toLowerCase().includes(text)){
-    return x;
-  }
-})
-        }
-//         else if(type === 'package'){
-// this.filteredPackageDataSource = this.packageDataSource.data.filter((x:any)=>{
-//   if(x["NAME"].toLowerCase().includes(text)){
-//     return x;
-//   }
-// })
-//         }
-    }else{
+  updateSearchModel($event: string, type) {
+    const text = $event.toLowerCase();
+    if (text) {
+      if (type === 'campaign') {
+        this.filteredCampaignDataSource = this.campaignDetails.filter((x: any) => {
+          if (x["NAME"].toLowerCase().includes(text)) {
+            return x;
+          }
+        })
+      }
+      //         else if(type === 'package'){
+      // this.filteredPackageDataSource = this.packageDataSource.data.filter((x:any)=>{
+      //   if(x["NAME"].toLowerCase().includes(text)){
+      //     return x;
+      //   }
+      // })
+      //         }
+    } else {
       this.filteredCampaignDataSource = undefined
     }
   }
@@ -221,7 +234,7 @@ this.filteredCampaignDataSource = this.campaignDetails.filter((x:any)=>{
     console.log("this.onCheckClicked(clickedCampaignId)", event);
     const clickedCampaignId = event.data.id;
     const isSelected = this.selectedItems.some(item => item.data.id === clickedCampaignId);
-  
+
     if (!isSelected) {
       this.selectedItems.push({ data: { id: clickedCampaignId } });
     } else {
@@ -229,86 +242,123 @@ this.filteredCampaignDataSource = this.campaignDetails.filter((x:any)=>{
     }
     console.log("Selected items:", this.selectedItems);
   }
-  
 
-anyCheckboxSelected() {
-  return this.selectedItems.length > 0;
-}
 
-approveButtonClick() {
-  this.onApproveClick(this.selectedItems);
-}
+  anyCheckboxSelected() {
+    return this.selectedItems.length > 0;
+  }
 
-rejectButtonClick() {
-  this.onRejectClick(this.selectedItems);
-}
+  approveButtonClick() {
+    this.onApproveClick(this.selectedItems);
+  }
 
-onApproveClick(selectedItems: any[]) {
-  console.log('onApproveClick called', selectedItems);
-  const dialogRefProcessing = this.dialog.open(PopupComponent, {
-    data: {
-      title: 'Please wait while campaign is approving',
-      description: 'Processing…',
-      progressTitle: '',
-      showLoading: true,
-    },
-  });
-  const campaignIds = selectedItems.map(item => bigInt(item.data.id));
-  const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
-  campaignIds: campaignIds instanceof Array ? campaignIds : [campaignIds],
-};
-  this.campaignResourceService.approvePendingCampaignsUsingPOST(campaignApprovalReqDTO, 'body').subscribe(
-    (response) => {
-      console.log('Campaigns approved:', response);
-      dialogRefProcessing.close();
-      const dialogRefSuccess = this.dialog.open(PopupComponent, {
-        data: {
-          title: 'Success',
-          description: 'Campaign approved successfully!',
-          progressTitle: '',
-          showLoading: false,
-        },
-      });
-      setTimeout(() => {
-        dialogRefSuccess.close();
-      }, 3000);
-      this.getAllCampaigns();
-    },
-    (error) => {
-      console.error('Error occurred while approving campaigns:', error);
-      dialogRefProcessing.close();
-      const dialogRefError = this.dialog.open(PopupComponent, {
-        data: {
-          title: 'Error',
-          description: 'Error occurred while approving campaigns.',
-          progressTitle: '',
-          showLoading: false,
-        },
-      });
-      setTimeout(() => {
-        dialogRefError.close();
-      }, 2000);
-    }
-  );
-}
+  rejectButtonClick() {
+    this.onRejectClick(this.selectedItems);
+  }
 
-onRejectClick(selectedItems: any[]){
-  const dialogRefError = this.dialog.open(PopupComponent, {
-    data: {
-      title: 'Error',
-      description: 'Cannot reject campaign at this momemnt.',
-      progressTitle: '',
-      showLoading: false,
-    },
-  });
-  setTimeout(() => {
-    dialogRefError.close();
-  }, 3000);
-}
+  onApproveClick(selectedItems: any[]) {
+    this.selectedItems = [];
+    console.log('onApproveClick called', selectedItems);
+    const dialogRefProcessing = this.dialog.open(PopupComponent, {
+      data: {
+        title: 'Please wait while campaign is approving',
+        description: 'Processing…',
+        progressTitle: '',
+        showLoading: true,
+      },
+    });
+    const campaignIds = selectedItems.map(item => (item.data.id));
+    const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
+      campaignIds: campaignIds,
+    };
+    this.campaignResourceService.approvePendingCampaignsUsingPOST(campaignApprovalReqDTO, 'body').subscribe(
+      (response) => {
+        console.log('Campaigns approved:', response);
+        dialogRefProcessing.close();
+        const dialogRefSuccess = this.dialog.open(PopupComponent, {
+          data: {
+            title: 'Success',
+            description: 'Campaign approved successfully!',
+            progressTitle: '',
+            showLoading: false,
+          },
+        });
+        setTimeout(() => {
+          dialogRefSuccess.close();
+        }, 3000);
+        this.getAllCampaigns();
+      },
+      (error) => {
+        console.error('Error occurred while approving campaigns:', error);
+        dialogRefProcessing.close();
+        const dialogRefError = this.dialog.open(PopupComponent, {
+          data: {
+            title: 'Error',
+            description: 'Error occurred while approving campaigns.',
+            progressTitle: '',
+            showLoading: false,
+          },
+        });
+        setTimeout(() => {
+          dialogRefError.close();
+        }, 2000);
+      }
+    );
+  }
 
-onSelectionChanged(isSelected: boolean) {
-  this.isSelected = isSelected;
-}
+  onRejectClick(selectedItems: any[]) {
+    this.selectedItems = [];
+    console.log('onRejectClick called', selectedItems);
+    const dialogRefProcessing = this.dialog.open(PopupComponent, {
+      data: {
+        title: 'Please wait while campaign is rejecting',
+        description: 'Processing…',
+        progressTitle: '',
+        showLoading: true,
+      },
+    });
+    const campaignIds = selectedItems.map(item => (item.data.id));
+    const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
+      campaignIds: campaignIds,
+    };
+    this.campaignResourceService.rejectPendingCampaignsUsingPOST(campaignApprovalReqDTO, 'body').subscribe(
+      (response) => {
+        console.log('Campaigns rejected:', response);
+        dialogRefProcessing.close();
+        const dialogRefSuccess = this.dialog.open(PopupComponent, {
+          data: {
+            title: 'Success',
+            description: 'Campaign rejected successfully!',
+            progressTitle: '',
+            showLoading: false,
+          },
+        });
+        setTimeout(() => {
+          dialogRefSuccess.close();
+        }, 3000);
+        this.getAllCampaigns();
+      },
+      (error) => {
+        console.error('Error occurred while rejecting campaigns:', error);
+        dialogRefProcessing.close();
+        const dialogRefError = this.dialog.open(PopupComponent, {
+          data: {
+            title: 'Error',
+            description: 'Error occurred while rejecting campaigns.',
+            progressTitle: '',
+            showLoading: false,
+          },
+        });
+        setTimeout(() => {
+          dialogRefError.close();
+        }, 2000);
+      }
+    );
+  }
+
+  onSelectionChanged(isSelected: boolean) {
+    this.isSelected = isSelected;
+  }
 
 
 }
