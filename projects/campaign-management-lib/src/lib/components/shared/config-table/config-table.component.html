@@ -22,25 +22,44 @@
 
     padding-right: 10px;" [value]="element.data.packageVersionId" *ngIf="column === 'NAME'">
 
-           
+
           </mat-radio-button>
 
         </mat-radio-group>
         <ng-container *ngIf="column == 'ACTION'">
           <div (click)="onEventClicked($event)">
 
-            <img *ngIf="element['CAMPAIGN STATUS'] !== 'CANCELLED'" src="assets/img/Stop.svg"
-              (click)="onStopClicked(element)" id="stop" matTooltip="Cancel" class="action-button stop-button">&nbsp;
-              
-            <img *ngIf="element['CAMPAIGN STATUS'] === 'IN_PROGRESS'" src="assets/img/Pause.svg"
-              (click)="onPauseClicked(element)" id="pause" matTooltip="Pause" class="action-button pause-button">&nbsp;
-            <img *ngIf="element['CAMPAIGN STATUS'] === 'PAUSED'" src="assets/img/Play1.svg"
-              (click)="onResumeClicked(element)" id="resume"  matTooltip="Resume" class="action-button resume-button">&nbsp;
+            <button (click)="onStopClicked(element)"
+              [disabled]="element['CAMPAIGN STATUS'] === 'REJECTED' || element['CAMPAIGN STATUS'] === 'CREATED'"
+              matTooltip="Cancel" class="action-button stop-button" style="background: none; border: none; padding: 0;">
+              <img *ngIf="element['CAMPAIGN STATUS'] !== 'CANCELLED'" src="assets/img/Stop.svg" id="stop" />
+            </button>&nbsp;
+
+            <button (click)="onPauseClicked(element)"
+              [disabled]="element['CAMPAIGN STATUS'] === 'REJECTED' || element['CAMPAIGN STATUS'] === 'CREATED'"
+              matTooltip="Pause" class="action-button pause-button" style="background: none; border: none; padding: 0;">
+              <img *ngIf="element['CAMPAIGN STATUS'] === 'IN_PROGRESS'" src="assets/img/Pause.svg" id="pause" />
+            </button>&nbsp;
+
+            <button (click)="onResumeClicked(element)"
+              [disabled]="element['CAMPAIGN STATUS'] === 'REJECTED' || element['CAMPAIGN STATUS'] === 'CREATED'"
+              matTooltip="Resume" class="action-button resume-button"
+              style="background: none; border: none; padding: 0;">
+              <img *ngIf="element['CAMPAIGN STATUS'] === 'PAUSED'" src="assets/img/Play1.svg" id="resume" />
+            </button>&nbsp;
 
 
           </div>
 
         </ng-container>
+
+        <ng-container *ngIf="column == 'ACTION1'">
+          <div (click)="onEventClicked($event)">
+            <mat-checkbox [checked]="element.isSelected" (click)="onCheckboxClicked(element)"
+              (change)="toggleSelection(element)" *ngIf="element['CAMPAIGN STATUS'] === 'CREATED'"></mat-checkbox>
+          </div>
+        </ng-container>
+
 
         <ng-container *ngIf="column == 'CAMPAIGN STATUS' else otherColumns">
           <div class="status-container">
@@ -51,12 +70,16 @@
                 alt="In Progress Icon" class="status-icon in-progress" />
               <img *ngIf="element['CAMPAIGN STATUS'] === 'STARTED'" src="assets/img/start.svg" alt="Started Icon"
                 class="status-icon started" />
+              <img *ngIf="element['CAMPAIGN STATUS'] === 'CREATED'" src="assets/img/start.svg" alt="Started Icon"
+                class="status-icon started" />
               <img *ngIf="element['CAMPAIGN STATUS'] === 'FAILED'" src="assets/img/Close.svg" alt="failed Icon"
                 class="status-icon failed" />
               <img *ngIf="element['CAMPAIGN STATUS'] === 'PAUSED'" src="assets/img/Status Pause.svg" alt="failed Icon"
                 class="status-icon paused" />
               <img *ngIf="element['CAMPAIGN STATUS'] === 'CANCELLED'" src="assets/img/Close.svg" alt="cancel Icon"
                 class="status-icon cancelled" />
+              <img *ngIf="element['CAMPAIGN STATUS'] === 'REJECTED'" src="assets/img/Close.svg" alt="failed Icon"
+                class="status-icon failed" />
             </div>
             <div class="status-text">
               {{ element[column] }}
@@ -66,7 +89,7 @@
 
         <ng-template #otherColumns>
 
-        
+
           <div>{{ element[column] }}</div>
         </ng-template>
       </mat-cell>
@@ -86,7 +109,7 @@
       </mat-cell>
     </ng-template>
   </ng-container>
- 
+
   <ng-container *ngIf="forDetails">
     <div class="row">
       <h1>Configuration Tables Package Component Details:</h1>

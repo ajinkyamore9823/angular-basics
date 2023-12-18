@@ -37,8 +37,10 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   @Output() pauseButtonClicked: EventEmitter<any> = new EventEmitter<any>();
   @Output() resumeButtonClicked: EventEmitter<any> = new EventEmitter<any>();
   @Output() stopButtonClicked: EventEmitter<any> = new EventEmitter<any>();
+  @Output() onCheckClicked: EventEmitter<any> = new EventEmitter<any>();
   @Output() batchRowClicked = new EventEmitter<any>();
   @Output() packageSelectedEvent = new EventEmitter<any>();
+  @Output() selectionChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
   @Input() isButtonDisabled: boolean;
   @Input() showSelection: boolean = false;
   selectedPackageVersion: number;
@@ -60,6 +62,12 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
 
   allPackageSelectedCheck: boolean = false;
   fontStyleBold = 'font-weight: normal';
+  yourCheckboxModel: boolean = false; // or true, depending on your initial state
+  selectedItems: any[] = [];
+  isSelected: boolean = false;
+
+
+
  
   constructor(private router: Router,
     private changeDetectorRef: ChangeDetectorRef,private dialog: MatDialog, public intercom: IntercomService) { }
@@ -109,6 +117,11 @@ onPauseClicked(element: any): void {
 onStopClicked(element:any): void{
   this.stopButtonClicked.emit(element);
 }
+
+onCheckboxClicked(element:any): void {
+  this.onCheckClicked.emit(element);
+}
+
 
 onResumeClicked(element: any): void {
   let status = '';
@@ -177,17 +190,13 @@ onResumeClicked(element: any): void {
   }
  
   toggleSecondChildTable(element: any) {
-    // Toggle the isExpanded property
     element.isExpanded = !element.isExpanded;
-  
-    // Check if this element is the currentExpandedElement
     if (element.isExpanded) {
       this.currentExpandedElement = element;
     } else {
       this.currentExpandedElement = null;
     }
     this.dataSource[0].children = [];
-    // Iterate through the elements and update their expansion states
     this.dataSource[0].children2.forEach(data => {
       data.isExpanded = (this.currentExpandedElement !== null) && (data.NAME === this.currentExpandedElement.NAME);
     });
@@ -211,6 +220,7 @@ onResumeClicked(element: any): void {
   }
 
   process(data) {
+    console.log("Data Process",data);
     if (!data || !data?.length) {
       console.error('Data is empty or undefined');
       return;
@@ -306,7 +316,7 @@ onResumeClicked(element: any): void {
   }
 
   sort(property) {
-    this.isDesc = !this.isDesc; //change the direction    
+    this.isDesc = !this.isDesc; 
     // this.column = property;
     let direction = this.isDesc ? 1 : -1;
     this.dataSource.sort(function (a, b) {
@@ -339,16 +349,36 @@ onResumeClicked(element: any): void {
   selectAllToggle() {
     if (this.selectedPackage) {
       this.allPackageSelectedCheck = !this.allPackageSelectedCheck;
-      if (this.allPackageSelectedCheck === false) {
+      if (!this.allPackageSelectedCheck) {
         this.packageSelectedEvent.emit();
-        this.selectedPackage = undefined
+        this.selectedPackage = undefined;
       }
     } else {
-      console.log("select all toggle error", this.selectedPackage)
-      this.intercom.showToaster('Multiple selection not available', `Multiple package selection feature is coming soon..`, TOASTER_TYPES.ERROR);
+      console.log("select all toggle error", this.selectedPackage);
+      this.intercom.showToaster(
+        'Multiple selection not available',
+        `Multiple package selection feature is coming soon..`,
+        TOASTER_TYPES.ERROR
+      );
     }
-    console.log("select all toggle", this.selectedPackage)
+    this.isSelected = this.selectedItems.length > 0;
+    this.selectionChanged.emit(this.isSelected); // Emit the selection state
   }
+  
+  toggleSelection(element: any) {
+    element.isSelected = !element.isSelected;
+    if (element.isSelected) {
+      this.selectedItems.push(element);
+    } else {
+      const index = this.selectedItems.indexOf(element);
+      if (index !== -1) {
+        this.selectedItems.splice(index, 1);
+      }
+    }
+    this.isSelected = this.selectedItems.length > 0;
+    this.selectionChanged.emit(this.isSelected); // Emit the selection state
+  }
+  
 }
 
 

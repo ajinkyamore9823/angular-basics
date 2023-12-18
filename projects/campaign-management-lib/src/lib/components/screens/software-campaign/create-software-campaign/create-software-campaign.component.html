@@ -7,37 +7,36 @@
 
         <!-- Left Part of Top Section -->
         <div style="flex-basis: 400px; margin-right: 40px;">
-          <!-- Target Type -->
           <div style="padding: 28px 0;">
             <div class="form-group form-flat d-flex align-items-center">
              <div class="p-2"></div>
               <div class="w-100">
                 <label for="email">Target Package Details:</label>
-          <h3 style="word-break: break-all; font-family: 'Helvetica Neue Bold'; font-size: 14px;">
-            {{ data?.filename }}
-          </h3>
-          &nbsp;
-          <small style="font-size: 12px; line-height: 41px; font-family: 'Helvetica Neue';" class="form-text text-danger"
-            *ngIf="!data?.filename">
-            Please select package
-          </small>
+                  <h3 style="word-break: break-all; font-family: 'Helvetica Neue Bold'; font-size: 14px;">
+                    {{ data?.filename }}
+                  </h3>
+                   &nbsp;
+                  <small style="font-size: 12px; line-height: 41px; font-family: 'Helvetica Neue';" class="form-text text-danger"
+                    *ngIf="!data?.filename">
+                    Please select package
+                  </small>
               </div>
             </div>
           </div>
 
-          <!-- Device Count -->
+          
           <div style="padding: 20px 0;">
             <div class="form-group form-flat d-flex align-items-center">
              <div class="p-2"></div>
               <div class="w-100">
                 <label for="email">Device Count:</label>
-          <h3 style="font-family: 'Helvetica Neue Bold'; font-size: 14px;">
-            {{ selectedDevicesCount }}
-          </h3>
-          <small style="font-size: 12px; line-height: 41px; font-family: 'Helvetica Neue';" class="form-text text-danger"
-            *ngIf="!selectedDevicesCount">
-            Please select device
-          </small>
+                  <h3 style="font-family: 'Helvetica Neue Bold'; font-size: 14px;">
+                    {{ selectedDevicesCount }}
+                  </h3>
+                  <small style="font-size: 12px; line-height: 41px; font-family: 'Helvetica Neue';" class="form-text text-danger"
+                    *ngIf="!selectedDevicesCount">
+                    Please select device
+                  </small>
               </div>
             </div>
           </div>
@@ -98,7 +97,7 @@
                   <div class="p-2"></div>
                   <div class="w-100">
                     <label for="batchOrchestrationType">Batch Orchestration Type:</label>
-                    <div class="mt-2"> <!-- Add margin-top to create space -->
+                    <div class="mt-2"> 
                       <label>
                         <input type="radio" (change)="onOrchestrationTypeChange($event)" formControlName="batchOrchestrationType" value="manual"> &nbsp; Manual
                       </label>
@@ -119,7 +118,14 @@
                     <label for="deviceCount">Device Count Per Batch:</label>
                     <input type="number" placeholder="Enter Device Count" formControlName="deviceCount"
                     [disabled]="newCampaignForm.get('selectedOrchestrationType').value" min="0" class="form-control">
-                  
+                    <small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                    *ngIf="newCampaignForm.get('deviceCount').hasError('required') && newCampaignForm.get('deviceCount').touched && !newCampaignForm.get('deviceCount').value">
+                    Please enter Device Count Per Batch.
+                  </small>
+                  <small style="font-size: 12px; line-height: 41px;" class="form-text text-danger"
+                  *ngIf="newCampaignForm.get('deviceCount').hasError('deviceCountInvalid')">
+              Device count per batch must be less than or equal to selected device count.
+           </small>
                     </div>
     
                 </div>
@@ -133,7 +139,19 @@
                     <input type="number" placeholder="Enter Batch Execution Percentage"
                       formControlName="batchExecutionPercentage" [disabled]="!isBatchOrchestration" min="0" max="100"
                       class="form-control">
-                    
+                      <small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                      *ngIf="newCampaignForm.get('batchExecutionPercentage').hasError('required') && newCampaignForm.get('batchExecutionPercentage').touched && !newCampaignForm.get('batchExecutionPercentage').value">
+                      Please enter Batch Execution Percentage.
+                    </small>
+                     <small style="font-size: 12px; line-height: 41px;" class="form-text text-danger"
+                        *ngIf="newCampaignForm.get('batchExecutionPercentage').hasError('min')">
+                     Batch Execution Percentage should be between 1 - 100.
+                    </small>
+
+                    <small style="font-size: 12px; line-height: 41px;" class="form-text text-danger"
+                          *ngIf="newCampaignForm.get('batchExecutionPercentage').hasError('max')">
+                          Batch Execution Percentage should be between 1 - 100.
+                    </small>
                   </div>
                 </div>
               </div>

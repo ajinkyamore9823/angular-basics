@@ -1,12 +1,12 @@
 <div
-  style="border: solid 1px#009AFF;border-radius: 20px; background-color: #202E38; box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);padding: 1em 1em;color: #FFF; position: relative;">
+  style="border: solid 1px#009AFF;border-radius: 20px; background-color: #202E38; box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);padding: 1em 1em;color: #FFF; position: relative;overflow-y: auto; max-height: 700px;">
   <h2 mat-dialog-title style="color: #f7a700;">{{ data.title }}</h2>
   <div mat-dialog-content>
     <h3>{{ data.description }}</h3>
     &nbsp;
     <div *ngIf="data.campaignsList && data.campaignsList.length > 0">
       <div class="campaign-item-heading">
-      <b><h3> Campaign Title | Priority | Device Count</h3></b>
+      <b><h3> CAMPAIGN TITLE | PRIORITY | DEVICE COUNT</h3></b>
       </div>
       <hr>
       <div *ngFor="let campaign of data.campaignsList; let index = index" class="campaign-item"
