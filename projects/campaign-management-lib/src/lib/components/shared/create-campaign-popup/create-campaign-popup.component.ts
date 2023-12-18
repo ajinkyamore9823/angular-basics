@@ -28,7 +28,7 @@ export class CreateCampaignPopupComponent implements OnInit {
   innerElement:any;
   loadingDataa: boolean = true;
   public expandedElement2: any;
-  displayedColumns: string[] = ['DEVICE ID', 'UPDATE STATUS', 'TIMESTAMP', 'FILE NAME'];
+  displayedColumns: string[] = ['DEVICE ID', 'UPDATE STATUS'];
   innerDisplayedColumns: string[] = ['NAME', 'BATCH NUMBER', 'DEVICE COUNT', 'BATCH STATUS']
   @Input() campaignIds: any[] = [];
   @Input() dataa: any;
@@ -176,8 +176,6 @@ export class CreateCampaignPopupComponent implements OnInit {
         return {
           'DEVICE ID': device.deviceId,
           'UPDATE STATUS': 'pending',
-          'TIMESTAMP': new Date(device.createdAt).toLocaleTimeString('en-US', { year: "numeric", month: "short", day: "numeric" }),
-          'FILE NAME': fileName,
         };
       });
       this.innerTableDataSource.data = newRows;
@@ -198,8 +196,6 @@ export class CreateCampaignPopupComponent implements OnInit {
         return {
           'DEVICE ID': device.deviceId,
           'UPDATE STATUS': device.updateStatus,
-          'TIMESTAMP': new Date(device.startOn).toLocaleTimeString('en-US', { year: "numeric", month: "short", day: "numeric" }),
-          'FILE NAME': fileName,
         };
       });
       this.innerTableDataSource.data = newRows;
