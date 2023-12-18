@@ -18,14 +18,23 @@ export class LoginCheckPopupComponent implements OnInit {
 
   ngOnInit(): void {
   }
+
+  setRealmAndIdp(idp,realm){
+    this.loginssoservice.switchRealm(realm);
+      this.data.submitClicked = true;
+      this.dialogRef.close({...this.data,'userName':this.userName,'idp':idp});
+  }
   onSignIn() {
     // domain check
-    const domain = this.userName.split('.')[0].split('@')[1];
-    if (domain.toLocaleLowerCase() === "kpit") this.loginssoservice.switchRealm("sso_keycloak");
-    else this.loginssoservice.switchRealm("cummins_poc");
-
-    this.data.submitClicked = true;
-    this.dialogRef.close(this.data);
+    const domain = this.userName.split('@')[1].split('.')[0];
+    if (domain?.toLowerCase() === "kpit") 
+    {
+      this.setRealmAndIdp('azure-ad','sso_keycloak')
+    }
+    else 
+    {
+      this.setRealmAndIdp('google-ad','cummins_poc')
+    }
   }
 
   onClose() {

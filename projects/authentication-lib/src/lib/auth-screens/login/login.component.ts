@@ -102,7 +102,7 @@ export class LoginComponent implements OnInit {
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
         if(result.submitClicked) 
-          this.authService.ssoSignIn();
+          this.authService.ssoSignIn(result.idp,result.userName);
       } else {
 
       }

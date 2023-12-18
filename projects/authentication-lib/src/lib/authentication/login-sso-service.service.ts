@@ -26,8 +26,7 @@ export class LoginSsoServiceService {
       scope: 'openid profile email',
       requireHttps: false,
       showDebugInformation: true,
-      disableAtHashCheck: true
-     
+      disableAtHashCheck: true,
     },
     {
       issuer: 'https://rsmkeycloakapp.azurewebsites.net/auth/',
