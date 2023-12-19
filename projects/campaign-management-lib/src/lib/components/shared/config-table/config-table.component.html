@@ -28,30 +28,27 @@
         </mat-radio-group>
         <ng-container *ngIf="column == 'ACTION'">
           <div (click)="onEventClicked($event)">
-
-            <button (click)="onStopClicked(element)"
-              [disabled]="element['CAMPAIGN STATUS'] === 'REJECTED' || element['CAMPAIGN STATUS'] === 'CREATED'"
+            <button *ngIf="element['CAMPAIGN STATUS'] !== 'REJECTED' && element['CAMPAIGN STATUS'] !== 'CREATED'"
+              (click)="onStopClicked(element)"
               matTooltip="Cancel" class="action-button stop-button" style="background: none; border: none; padding: 0;">
               <img *ngIf="element['CAMPAIGN STATUS'] !== 'CANCELLED'" src="assets/img/Stop.svg" id="stop" />
             </button>&nbsp;
-
-            <button (click)="onPauseClicked(element)"
-              [disabled]="element['CAMPAIGN STATUS'] === 'REJECTED' || element['CAMPAIGN STATUS'] === 'CREATED'"
+        
+            <button *ngIf="element['CAMPAIGN STATUS'] !== 'REJECTED' && element['CAMPAIGN STATUS'] !== 'CREATED'"
+              (click)="onPauseClicked(element)"
               matTooltip="Pause" class="action-button pause-button" style="background: none; border: none; padding: 0;">
               <img *ngIf="element['CAMPAIGN STATUS'] === 'IN_PROGRESS'" src="assets/img/Pause.svg" id="pause" />
             </button>&nbsp;
-
-            <button (click)="onResumeClicked(element)"
-              [disabled]="element['CAMPAIGN STATUS'] === 'REJECTED' || element['CAMPAIGN STATUS'] === 'CREATED'"
+        
+            <button *ngIf="element['CAMPAIGN STATUS'] !== 'REJECTED' && element['CAMPAIGN STATUS'] !== 'CREATED'"
+              (click)="onResumeClicked(element)"
               matTooltip="Resume" class="action-button resume-button"
               style="background: none; border: none; padding: 0;">
               <img *ngIf="element['CAMPAIGN STATUS'] === 'PAUSED'" src="assets/img/Play1.svg" id="resume" />
             </button>&nbsp;
-
-
           </div>
-
         </ng-container>
+        
 
         <ng-container *ngIf="column == 'ACTION1'">
           <div (click)="onEventClicked($event)">
