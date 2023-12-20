@@ -32,6 +32,296 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   // socket: WebSocketSubject<any>;
   // private readonly WS_EP = 'ws://localhost:8000';
   private topicSubscription: Subscription;
+  vehicles = [
+    {
+      "deviceId": 110001,
+      "vin": "ZDMGAHRWXKB000301",
+      "createdAt": "2022-01-19T11:48:16.000+0000",
+      "dateAdded": "2021-12-10T10:40:24.000+0000",
+      "serialNo": "Device110001",
+      "title": "Device110001",
+      "logicalDeviceId": "assanqnycncs110001",
+      "customerId": 1,
+      "operationalStatus": "active",
+      "operationalStatusAt": "2022-04-17T09:33:45.598+0000",
+      "faultStatus": "Degraded",
+      "faultStatusAt": "2022-04-17T09:33:45.598+0000",
+      "deviceTypeId": null,
+      "deviceType": null,
+      "deviceTypeName": null,
+      "connectionState": "Connected",
+      "connectionStateAt": "2022-04-17T09:33:45.598+0000",
+      "locationAt": "2022-04-17T09:33:45.598+0000",
+      "latitude": 18.54227,
+      "longitude": 73.82848,
+      "id": 110001,
+      "deleted": false
+    },
+    {
+      "deviceId": 110002,
+      "vin": "ZDMGAHRWXKB000309",
+      "createdAt": "2022-01-23T18:21:42.000+0000",
+      "dateAdded": "2021-10-25T05:25:28.000+0000",
+      "serialNo": "Device110002",
+      "title": "Device110002",
+      "logicalDeviceId": "assanqnycncs110002",
+      "customerId": 1,
+      "operationalStatus": "active",
+      "operationalStatusAt": "2022-04-17T09:33:45.598+0000",
+      "faultStatus": "Out of Service",
+      "faultStatusAt": "2022-04-17T09:33:45.598+0000",
+      "deviceTypeId": null,
+      "deviceType": null,
+      "deviceTypeName": null,
+      "connectionState": "Connected",
+      "connectionStateAt": "2022-04-17T09:33:45.598+0000",
+      "locationAt": "2022-04-17T09:33:45.598+0000",
+      "latitude": 18.56216,
+      "longitude": 73.81364,
+      "id": 110002,
+      "deleted": false
+    },
+    {
+      "deviceId": 110003,
+      "vin": "MAT907086JNL00219",
+      "createdAt": "2022-02-07T05:37:14.000+0000",
+      "dateAdded": "2021-10-29T06:19:04.000+0000",
+      "serialNo": "Device110003",
+      "title": "Device110003",
+      "logicalDeviceId": "assanqnycncs110003",
+      "customerId": 1,
+      "operationalStatus": "active",
+      "operationalStatusAt": "2022-04-17T09:33:45.598+0000",
+      "faultStatus": "Degraded",
+      "faultStatusAt": "2022-04-17T09:33:45.598+0000",
+      "deviceTypeId": null,
+      "deviceType": null,
+      "deviceTypeName": null,
+      "connectionState": "Offline",
+      "connectionStateAt": "2022-04-17T09:33:45.598+0000",
+      "locationAt": "2022-04-17T09:33:45.598+0000",
+      "latitude": 18.57066,
+      "longitude": 73.80848,
+      "id": 110003,
+      "deleted": false
+    },
+    {
+      "deviceId": 110004,
+      "vin": "ZDMGAHRWXKB000123",
+      "createdAt": "2022-03-19T21:17:18.000+0000",
+      "dateAdded": "2022-01-02T05:21:13.000+0000",
+      "serialNo": "Device110004",
+      "title": "Device110004",
+      "logicalDeviceId": "assanqnycncs110004",
+      "customerId": 1,
+      "operationalStatus": "active",
+      "operationalStatusAt": "2022-04-17T09:33:45.598+0000",
+      "faultStatus": "Out of Service",
+      "faultStatusAt": "2022-04-17T09:33:45.598+0000",
+      "deviceTypeId": null,
+      "deviceType": null,
+      "deviceTypeName": null,
+      "connectionState": "Connected",
+      "connectionStateAt": "2022-04-17T09:33:45.598+0000",
+      "locationAt": "2022-04-17T09:33:45.598+0000",
+      "latitude": 18.58592,
+      "longitude": 73.7918,
+      "id": 110004,
+      "deleted": false
+    },
+    {
+      "deviceId": 110005,
+      "vin": "ZDMGAHRWXKB000310",
+      "createdAt": "2022-03-04T23:34:08.000+0000",
+      "dateAdded": "2021-12-13T21:59:51.000+0000",
+      "serialNo": "Device110005",
+      "title": "Device110005",
+      "logicalDeviceId": "assanqnycncs110005",
+      "customerId": 1,
+      "operationalStatus": "active",
+      "operationalStatusAt": "2022-04-17T09:33:45.598+0000",
+      "faultStatus": "None",
+      "faultStatusAt": "2022-04-17T09:33:45.598+0000",
+      "deviceTypeId": null,
+      "deviceType": null,
+      "deviceTypeName": null,
+      "connectionState": "Connected",
+      "connectionStateAt": "2022-04-17T09:33:45.598+0000",
+      "locationAt": "2022-04-17T09:33:45.598+0000",
+      "latitude": 18.59761,
+      "longitude": 73.78166,
+      "id": 110005,
+      "deleted": false
+    },
+    {
+      "deviceId": 110006,
+      "vin": "MAT904086JNL10301",
+      "createdAt": "2022-02-20T04:53:35.000+0000",
+      "dateAdded": "2021-11-18T16:13:24.000+0000",
+      "serialNo": "Device110006",
+      "title": "Device110006",
+      "logicalDeviceId": "assanqnycncs110006",
+      "customerId": 1,
+      "operationalStatus": "available",
+      "operationalStatusAt": "2022-04-17T09:33:45.598+0000",
+      "faultStatus": "Degraded",
+      "faultStatusAt": "2022-04-17T09:33:45.598+0000",
+      "deviceTypeId": null,
+      "deviceType": null,
+      "deviceTypeName": null,
+      "connectionState": "Connected",
+      "connectionStateAt": "2022-04-17T09:33:45.598+0000",
+      "locationAt": "2022-04-17T09:33:45.598+0000",
+      "latitude": 18.6084,
+      "longitude": 73.77112,
+      "id": 110006,
+      "deleted": false
+    },
+    {
+      "deviceId": 110007,
+      "vin": "4AAVZ23S9A5903460",
+      "createdAt": "2022-03-23T22:55:17.000+0000",
+      "dateAdded": "2022-01-08T03:45:12.000+0000",
+      "serialNo": "Device110007",
+      "title": "Device110007",
+      "logicalDeviceId": "assanqnycncs110007",
+      "customerId": 1,
+      "operationalStatus": "available",
+      "operationalStatusAt": "2022-04-17T09:33:45.598+0000",
+      "faultStatus": "Out of Service",
+      "faultStatusAt": "2022-04-17T09:33:45.598+0000",
+      "deviceTypeId": null,
+      "deviceType": null,
+      "deviceTypeName": null,
+      "connectionState": "Offline",
+      "connectionStateAt": "2022-04-17T09:33:45.598+0000",
+      "locationAt": "2022-04-17T09:33:45.598+0000",
+      "latitude": 18.61976,
+      "longitude": 73.76157,
+      "id": 110007,
+      "deleted": false
+    },
+    {
+      "deviceId": 110008,
+      "vin": "ZDMGAHRWXKB000311",
+      "createdAt": "2022-03-16T15:15:33.000+0000",
+      "dateAdded": "2021-10-02T19:41:52.000+0000",
+      "serialNo": "Device110008",
+      "title": "Device110008",
+      "logicalDeviceId": "assanqnycncs110008",
+      "customerId": 1,
+      "operationalStatus": "available",
+      "operationalStatusAt": "2022-04-17T09:33:45.598+0000",
+      "faultStatus": "Degraded",
+      "faultStatusAt": "2022-04-17T09:33:45.598+0000",
+      "deviceTypeId": null,
+      "deviceType": null,
+      "deviceTypeName": null,
+      "connectionState": "Offline",
+      "connectionStateAt": "2022-04-17T09:33:45.598+0000",
+      "locationAt": "2022-04-17T09:33:45.598+0000",
+      "latitude": 18.63473,
+      "longitude": 73.75068,
+      "id": 110008,
+      "deleted": false
+    },
+    {
+      "deviceId": 110009,
+      "vin": "ZDMGAHRWXKB000312",
+      "createdAt": "2022-01-29T01:06:30.000+0000",
+      "dateAdded": "2021-10-19T08:04:07.000+0000",
+      "serialNo": "Device110009",
+      "title": "Device110009",
+      "logicalDeviceId": "assanqnycncs110009",
+      "customerId": 1,
+      "operationalStatus": "available",
+      "operationalStatusAt": "2022-04-17T09:33:45.598+0000",
+      "faultStatus": "Out of Service",
+      "faultStatusAt": "2022-04-17T09:33:45.598+0000",
+      "deviceTypeId": null,
+      "deviceType": null,
+      "deviceTypeName": null,
+      "connectionState": "Offline",
+      "connectionStateAt": "2022-04-17T09:33:45.598+0000",
+      "locationAt": "2022-04-17T09:33:45.598+0000",
+      "latitude": 18.64428,
+      "longitude": 73.74453,
+      "id": 110009,
+      "deleted": false
+    },
+    {
+      "deviceId": 110010,
+      "vin": "ZDMGAHRWXKB000313",
+      "createdAt": "2022-03-02T06:35:47.000+0000",
+      "dateAdded": "2021-10-31T06:45:40.000+0000",
+      "serialNo": "Device110010",
+      "title": "Device110010",
+      "logicalDeviceId": "assanqnycncs110010",
+      "customerId": 1,
+      "operationalStatus": "available",
+      "operationalStatusAt": "2022-04-17T09:33:45.598+0000",
+      "faultStatus": "Degraded",
+      "faultStatusAt": "2022-04-17T09:33:45.598+0000",
+      "deviceTypeId": null,
+      "deviceType": null,
+      "deviceTypeName": null,
+      "connectionState": "Offline",
+      "connectionStateAt": "2022-04-17T09:33:45.598+0000",
+      "locationAt": "2022-04-17T09:33:45.598+0000",
+      "latitude": 18.66184,
+      "longitude": 73.72861,
+      "id": 110010,
+      "deleted": false
+    },
+    {
+      "deviceId": 110011,
+      "vin": "ZDMGAHRWXKB000122",
+      "createdAt": "2022-04-07T12:31:07.000+0000",
+      "dateAdded": "2021-10-24T21:12:53.000+0000",
+      "serialNo": "Device110011",
+      "title": "Device110011",
+      "logicalDeviceId": "assanqnycncs110011",
+      "customerId": 1,
+      "operationalStatus": "available",
+      "operationalStatusAt": "2022-04-17T09:33:45.598+0000",
+      "faultStatus": "Out of Service",
+      "faultStatusAt": "2022-04-17T09:33:45.598+0000",
+      "deviceTypeId": null,
+      "deviceType": null,
+      "deviceTypeName": null,
+      "connectionState": "Offline",
+      "connectionStateAt": "2022-04-17T09:33:45.598+0000",
+      "locationAt": "2022-04-17T09:33:45.598+0000",
+      "latitude": 18.68277,
+      "longitude": 73.69322,
+      "id": 110011,
+      "deleted": false
+    },
+    {
+      "deviceId": 110012,
+      "vin": "SB1AAVZ23S9A5903",
+      "createdAt": "2022-02-22T11:01:08.000+0000",
+      "dateAdded": "2021-11-13T19:52:38.000+0000",
+      "serialNo": "Device110012",
+      "title": "Device110012",
+      "logicalDeviceId": "assanqnycncs110012",
+      "customerId": 1,
+      "operationalStatus": "not available",
+      "operationalStatusAt": "2022-04-17T09:33:45.598+0000",
+      "faultStatus": "None",
+      "faultStatusAt": "2022-04-17T09:33:45.598+0000",
+      "deviceTypeId": null,
+      "deviceType": null,
+      "deviceTypeName": null,
+      "connectionState": "Connected",
+      "connectionStateAt": "2022-04-17T09:33:45.598+0000",
+      "locationAt": "2022-04-17T09:33:45.598+0000",
+      "latitude": 18.71094,
+      "longitude": 73.65234,
+      "id": 110012,
+      "deleted": false
+    }]
+
   vehicleFaultData = [
     {
       "fault_name": "Wheel Speed Signal Left Front Rationality",
@@ -409,6 +699,7 @@ showFaults=false;
     // this.selectedCols =
     this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
       const vin = params.get('vin');
+      this.intercom.setPersist('selectedVIN', vin)
       console.log(moment(), moment().format('YYYY-MM-DD HH:mm:ss'), this.selectedCols)
       this.activeSlide = 'Status';
       this.getToFromDates('month');
@@ -476,7 +767,7 @@ showFaults=false;
   faluts(){
 
   }
-  loadVehicleLocationMap(fromPaccarCard = false) {
+  loadVehicleLocationMap(fromPaccarCard = false) {    
     let mapCenter = this.isPaccarCard ? [-81.449168, 35.1665817] : [73.52747, 18.74951];
     let mapId = fromPaccarCard ? 'geoFenceMap' : 'vehicleLocationMap';  
     this.vehicleMap = new Atlas.Map(mapId, {
@@ -497,7 +788,7 @@ showFaults=false;
       this.vehicleMap.imageSprite.add('red-vehicle-icon', 'assets/img/icon/notinoperationvehicle.svg');
       this.vehicleMap.imageSprite.add('orange-vehicle-icon', 'assets/img/icon/faultyvehicle.svg');
       this.vehicleMap.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/disconnectedvehicle.svg');
-
+      this.vehicleMap.imageSprite.add('blue-vehicle-icon', 'assets/img/icon/activeVehicle.svg');
 
 
       setTimeout(() => {
@@ -517,7 +808,11 @@ showFaults=false;
       this.rows = [{
         ...this.selectedVehicle
       }];
-
+      let filteredVeh  = this.vehicles.filter(veh => veh.vin == this.selectedVehicle.vin)
+    if(filteredVeh.length > 0){
+      this.addMarker(filteredVeh[0].vin, filteredVeh[0].longitude, filteredVeh[0].latitude)
+      this.vehicleMap.setCamera({ zoom: 15, center: [filteredVeh[0].longitude, filteredVeh[0].latitude] });
+    }
       //this.addMarker(this.selectedVehicle.vin,this.recentLat, this.recentLong);
     });
     
@@ -1352,8 +1647,7 @@ showFaults=false;
 
     const point = new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Point([lat, long]), {
       id: vim,
-      icon: 'green-vehicle-icon',
-      description: 'Healthy'
+      icon: 'blue-vehicle-icon',
     }));
 
     // Add the symbol to the dataSource

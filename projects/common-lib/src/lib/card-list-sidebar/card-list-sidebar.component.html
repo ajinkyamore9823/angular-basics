@@ -1,0 +1,194 @@
+<div class="listing-sidebar-wrapper" *ngIf="showvehicles">
+
+  <div>
+
+    <searchbar [content]="listOptions.list" [searchLabels]="listOptions.sortKeys" [(searchModel)]="searchModel"
+      (afterSearch)="afterSearch($event)"
+      style="padding:0.6em !important;display: inline-block;padding: 5%;padding-bottom: 30px;width: 100%;font-family: 'Helvetica Neue';font-size: 16px;">
+    </searchbar>
+
+  </div>
+
+
+  <div class="listing" *ngIf="!showFilter">
+    <div class="sort-wrapper" style="padding-left: 15px;">
+      <div class="sort-key">
+        <div
+          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 13px;line-height: 16px;color: #FFFFFF;opacity: 0.5;">
+          Vehicles </div>
+      </div>
+      <div class="sort-key">
+        <div
+          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 13px;line-height: 16px;color: #FFFFFF;opacity: 0.5;">
+          Total: {{content.length}} </div>
+
+      </div>
+    </div>
+
+    <div class="list-wrapper">
+
+      <div>
+        <div style="cursor: pointer;" (click)="selectSidebarItem(item)"
+          *ngFor="let item of paginatedContent[CURR_PAGE - 1] || content">
+
+          <mat-card style="padding: 0px;border-radius: 8px;margin-bottom: 5%;" class="connected-card"
+            [ngClass]="[getConnectionColor(item)]" [ngStyle]="{'border-left':getBorderColor(item.vin)}">
+            <div class="card-header"
+              style="padding: 0px 10px; font-family: 'Helvetica Neue'; font-size: 14px; letter-spacing: 0; line-height: 30px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">
+              <span style="    font-family: 'Work Sans';
+                font-style: normal;
+                font-weight: 500;
+                font-size: 16px;
+                line-height: 24px;" title="{{item[listOptions.sortKeys[0]] || 'NA' }}">{{item.chassisNo || "NA"
+                }}</span>
+            </div>
+            <mat-divider style="border-color: #7b7b7b !important;"></mat-divider>
+            <div
+              style="padding-left: 10px;display: flex;align-items: center;text-align: start;border-bottom-left-radius: 8px;">
+              <div style="flex: 2;">
+                <div style="    font-family: 'Work Sans';
+                  font-style: normal;
+                  font-weight: 400;
+                  font-size: 10px;
+                  line-height: 12px;
+                  color: #FFFFFF;
+                  opacity: 0.5;
+                  padding-top: 8px;">
+                  VIN </div>
+                <div style=" font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 24px;">
+                  {{item.vin || "NA"}}</div>
+              </div>
+              <div style="flex: 1;margin-left: 10px;text-align: end;">
+                <button type="button" class="btn btn-outline-secondary" style="padding:0;color: #BBBDC0;"
+                  [ngbPopover]="infoicon" popoverClass="my-info-class" container="body">
+                  <mat-icon style="margin-right: 5px;margin-top: 5px;" class="white-icon">info_outlined</mat-icon>
+                </button>
+              </div>
+            </div>
+          </mat-card>
+          <ng-template #infoicon>
+            <div>
+              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Model:</label><br />
+              <span style="white-space: nowrap;
+                text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';">{{item.tblVehicleModel ?
+                item.tblVehicleModel.model : 'No data available'}}
+                <br /></span>
+              <mat-divider style="padding-top: 7px;"></mat-divider>
+              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Chassis No:</label><br />
+              <span style="white-space: nowrap;
+                text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';">{{item.chassisNo || "NA"}}
+                <br /></span>
+              <mat-divider style="padding-top: 7px;"></mat-divider>
+              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Vin No:</label><br />
+              <span style="white-space: nowrap;
+                text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';">{{item.vin || "NA"}}
+                <br /></span>
+              <mat-divider style="padding-top: 7px;"></mat-divider>
+
+            </div>
+          </ng-template>
+        </div>
+      </div>
+
+      <div *ngIf="content?.length === 0" style="font-family: 'Helvetica Neue';">
+        No Devices Found with Selected Filter <br /> <b>{{ searchModel }}</b>
+      </div>
+    </div>
+    <div class="px-4 py-2" style="background: #293746;" *ngIf="content.length>PER_PAGE && PAGES>1">
+      <pagination [pageCount]="PAGES" [visiblePages]="5" (afterPageSelected)="afterPageSelected($event)">
+      </pagination>
+    </div>
+  </div>
+</div>
+
+<div class="listing-sidebar-wrapper" *ngIf="showtrips">
+
+  <div>
+
+    <searchbar [content]="listOptions.list" [searchLabels]="listOptions.sortKeys" [(searchModel)]="searchModel"
+      (afterSearch)="afterSearch($event)"
+      style="padding:0.6em !important;display: inline-block;padding: 5%;padding-bottom: 30px;width: 100%;font-family: 'Helvetica Neue';font-size: 16px;">
+    </searchbar>
+
+  </div>
+
+
+  <div class="listing" *ngIf="!showFilter">
+    <div class="sort-wrapper" style="padding-left: 15px;">
+      <div class="sort-key">
+        <div
+          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 13px;line-height: 16px;color: #FFFFFF;opacity: 0.5;">
+          Trips </div>
+      </div>
+      <div class="sort-key">
+        <div
+          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 13px;line-height: 16px;color: #FFFFFF;opacity: 0.5;">
+          Total: {{content.length}} </div>
+
+      </div>
+    </div>
+
+    <div class="list-wrapper">
+
+      <div>
+        <div style="cursor: pointer;" (click)="selectSidebarItem(item)"
+          *ngFor="let item of paginatedContent[CURR_PAGE - 1] || content">
+
+          <mat-card style="padding: 0px;border-radius: 8px;margin-bottom: 5%;" class="connected-card"
+            [ngClass]="[getConnectionColor(item)]" [ngStyle]="{'border-left':getBorderColor(item.vin)}">
+            <div class="card-header"
+              style="padding: 0px 10px; font-family: 'Helvetica Neue'; font-size: 14px; letter-spacing: 0; line-height: 30px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">
+              <span style="    font-family: 'Work Sans';
+                font-style: normal;
+                font-weight: 500;
+                font-size: 16px;
+                line-height: 24px;" title="{{item[listOptions.sortKeys[0]] || 'NA' }}">{{item.tripName || "NA"
+                }}</span>
+            </div>
+            <mat-divider style="border-color: #7b7b7b !important;"></mat-divider>
+            <div
+              style="padding-left: 10px;display: flex;align-items: center;text-align: start;border-bottom-left-radius: 8px;">
+              <div style="flex: 2;">
+                <div style="    font-family: 'Work Sans';
+                  font-style: normal;
+                  font-weight: 400;
+                  font-size: 10px;
+                  line-height: 12px;
+                  color: #FFFFFF;
+                  opacity: 0.5;
+                  padding-top: 8px;">
+                  Vehicle Name: </div>
+                <div style=" font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 24px;">
+                  {{item.vehicleFriendlyName || item.vin || "NA"}}</div>
+              </div>
+              <div style="flex: 1;margin-left: 10px;text-align: end;">
+                <button type="button" class="btn btn-outline-secondary" style="padding:0;color: #BBBDC0;"
+                  [ngbPopover]="infoicon1" popoverClass="my-info-class" container="body">
+                  <mat-icon style="margin-right: 5px;margin-top: 5px;" class="white-icon">info_outlined</mat-icon>
+                </button>
+              </div>
+            </div>
+          </mat-card>
+          <ng-template #infoicon1>
+            <div>
+              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Vin No:</label><br />
+              <span style="white-space: nowrap;
+                text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';">{{item.vin || "NA"}}
+                <br /></span>
+              <mat-divider style="padding-top: 7px;"></mat-divider>
+
+            </div>
+          </ng-template>
+        </div>
+      </div>
+
+      <div *ngIf="content?.length === 0" style="font-family: 'Helvetica Neue';">
+        No Trips Found with Selected Filter <br /> <b>{{ searchModel }}</b>
+      </div>
+    </div>
+    <div class="px-4 py-2" style="background: #293746;" *ngIf="content.length>PER_PAGE && PAGES>1">
+      <pagination [pageCount]="PAGES" [visiblePages]="5" (afterPageSelected)="afterPageSelected($event)">
+      </pagination>
+    </div>
+  </div>
+</div>
