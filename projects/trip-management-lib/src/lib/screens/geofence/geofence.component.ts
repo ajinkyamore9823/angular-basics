@@ -764,6 +764,7 @@ export class GeofenceComponent implements OnInit {
   loadVehicleLocationMap() {
     if (this.selectedGeofence.geofenceShapeJson) {
       // console.log("tttt", this.selectedGeofence.geofenceShapeJson)
+      const mapStyle = this.selectedGeofence.geofenceBaseConfig.mapThemeStyle || 'road';
       this.geoFenceMap = new Atlas.Map('azureGeoFenceMap', {
         center: this.getMapCenter(),
         zoom: this.selectedGeofence.geofenceBaseConfig.zoomLevel || this.defaultMapZoom,
@@ -772,6 +773,8 @@ export class GeofenceComponent implements OnInit {
         keyboardInteraction: true,
         showFeedbackLink: false,
         autoResize: true,
+        style: mapStyle,
+        // style: this.selectedGeofence.geofenceBaseConfig.mapThemeStyle,
         authOptions: {
           authType: Atlas.AuthenticationType.subscriptionKey,
           subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
