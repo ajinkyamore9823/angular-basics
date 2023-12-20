@@ -114,11 +114,11 @@ export class EditScheduleComponent implements OnInit {
     const recipient = schedule?.recepients?.[0]?.recepient;
     const mobile = schedule?.mobileNumbers?.[0]?.mobileNumber;
     const frequency = schedule?.frequency;
-    
-
+    const durationHours = schedule?.durationHours;
     this.updateScheduleFormGroup.controls['scheduleName'].setValue(scheduleName);
     this.updateScheduleFormGroup.controls['recipient'].setValue(recipient);
     this.updateScheduleFormGroup.controls['mobile'].setValue(mobile);
+    this.updateScheduleFormGroup.controls['durationHours'].setValue(durationHours);
     this.fromDate = moment(schedule.startDate, 'YYYY-MM-DD HH:mm:ss');
     this.toDate = schedule.endDate ? moment(schedule.endDate, 'YYYY-MM-DD HH:mm:ss') : schedule.endDate;
     this.selectedFrequencyOption = this.frequencyOptions.find(frequencyOptions => frequencyOptions.type === frequency);
