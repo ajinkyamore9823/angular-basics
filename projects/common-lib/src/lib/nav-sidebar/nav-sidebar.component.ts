@@ -3,345 +3,157 @@ import { LocalStorageService } from '../services/local-storage.service';
 import { IntercomService } from '../services/intercom.service';
 import { UserDTO } from 'api-lib';
 import { Router } from '@angular/router';
+import { MenuService } from '../services/menu.service';
 
 @Component({
   selector: 'app-nav-sidebar',
   templateUrl: './nav-sidebar.component.html',
-  styleUrls: ['./nav-sidebar.component.scss']
+  styleUrls: ['./nav-sidebar.component.scss'],
 })
 export class NavSidebarComponent implements OnInit {
   @ViewChild('menu') menuElement: ElementRef;
   @ViewChild('nav') navElement: ElementRef;
   changeDetectorRef: ChangeDetectorRef;
-
-  // public showMenu = false;
   public mode;
   private user: UserDTO | any;
   public isAdmin: boolean;
 
-  public children: any =  [];
+  public children: any = [];
   public selectedItem: any = {};
 
-  public inActiveIcons = {
-    dashboard: 'assets/img/Dashboard.svg',
-    'user-mgmt': 'assets/img/User.svg',
-    'role-mgmt': 'assets/img/Role.svg',
-    'device-mgmt': 'assets/img/Device.svg',
-    'software-mgmt': 'assets/img/Software.svg',
-    'binary-mgmt': 'assets/img/software-component.svg',
-    'campaign-mgmt': 'assets/img/Configuration.svg',
-    'customer-mgmt': 'assets/img/Customer.svg',
-  };
+  public inActiveIcons = {};
+  public activeIcons = {};
 
-  public activeIcons = {
-    dashboard: 'assets/img/Dashboard.svg',
-    'user-mgmt': 'assets/img/User.svg',
-    'role-mgmt': 'assets/img/Role.svg',
-    'device-mgmt': 'assets/img/Device.svg',
-    'software-mgmt': 'assets/img/Software.svg',
-    'binary-mgmt': 'assets/img/software-component.svg',
-    'campaign-mgmt': 'assets/img/Configuration.svg',
-    'customer-mgmt': 'assets/img/Customer.svg',
-  };
-
-  public navItems = [
-    {
-      mode: 'dashboard',
-      tooltip: 'Dashboard',
-      link: '',
-      img: 'assets/img/Dashboard.svg',
-      showMenu: false,
-      onClick: () => {},
-      children: [
-        {
-          name: 'Dashboard',
-          link: '/screens/dashboard'
-        }
-        ]
-    },
-    {
-      mode: 'user-mgmt',
-      tooltip: 'User Management',
-      link: '',
-      img: 'assets/img/User.svg',
-      showMenu: false,
-      onClick: () => { },
-      children: [
-        {
-          name: 'User Management',
-          link: '/screens/user-mgmt/user-details'
-        }
-        ]
-    },
-    {
-      mode: 'role-mgmt',
-      tooltip: 'Role Management',
-      link: '',
-      img: 'assets/img/Role.svg',
-      showMenu: false,
-      onClick: () => { },
-      children: [
-        {
-          name: 'Role Management',
-          link: '/screens/role-mgmt/role-privileges'
-        }
-        ]
-    },
-    {
-      mode: 'device-mgmt',
-      tooltip: 'Device Management',
-      link: '',
-      img: 'assets/img/Device.svg',
-      showMenu: false,
-      onClick: () => {
-        // showMenu = !showMenu;
-      },
-      children: [{
-        name: 'Device Type Management',
-        link: '/screens/device-mgmt/device-type'
-      },
-      {
-        name: 'Device Group Management',
-        link: '/screens/device-mgmt/view-device-group'
-      },
-      {
-        name: 'Device Monitoring',
-        link: '/screens/device-mgmt/view-device-monitoring'
-      },
-      ]
-    },
-    {
-      mode: 'software-mgmt',
-      tooltip: 'Software Management',
-      link: '',
-      img: 'assets/img/Software.svg',
-      showMenu: false,
-      onClick: () => { },
-      children :[
-      //   {
-      //   name: 'Software Management',
-      //   link: '/screens/software-management/packages'
-      // },
-      {
-        name: 'Software Campaign Management',
-        link: '/screens/campaign-management/software-list'
-      },
-      // {
-      //   name: 'Software Package Management',
-      //   link: '/screens/software-packagenew/packages'
-      // },
-      // {
-      //   name: 'My Packages',
-      //   link: '/screens/my-package/packages'
-      // },
-      {
-        name: 'Package Management',
-        link: '/screens/package-management/packages'
-      },
-      
-      ]
-    },
-    {
-      mode: 'binary-mgmt',
-      tooltip: 'Binary Management',
-      link: '',
-      img: 'assets/img/software-component.svg',
-      showMenu: false,
-      onClick: () => { },
-      children :[
-       
-      {
-        name : 'Binary File Upload',
-        link: '/screens/binary-upload/packages'
-      },
-      {
-        name : 'Package Version Management',
-        link: '/screens/software-version/packages'
-      },
-      ]
-    },
-   
-    {
-      mode: 'campaign-mgmt',
-      tooltip: 'Configuration Tables Management',
-      link: '',
-      img: 'assets/img/Configuration.svg',
-      showMenu: false,
-      onClick: () => {  },
-      children: [
-      {
-        name: 'Configuration Tables Management',
-        link: '/screens/campaign-management/config-table-view'
-      },
-      {
-        name: 'Configuration Tables Campaign Management',
-        link: '/screens/campaign-management/list'
-      },
-      ]
-    },
-    {
-      mode: 'customer-mgmt',
-      tooltip: 'Customer Management',
-      link: '',
-      img: 'assets/img/Customer.svg',
-      showMenu: false,
-      onClick: () => { },
-      children: [
-        {
-          name: 'Customer Management',
-          link: '/screens/user-mgmt/customer-details'
-        }
-        ]
-    }
-  ];
+  public navItems: any = [];
+  showMenuForDashboard: boolean = false;
 
   constructor(
     private intercom: IntercomService,
     private localStorageService: LocalStorageService,
     public router: Router,
+    private menuService: MenuService
   ) { }
 
   ngOnInit(): void {
-    document.addEventListener('click', (e) => {
-      // e.stopPropagation();
-      // console.log('event menu,nav ', e, this.menuElement, this.navElement);
-      if (this.menuElement && this.menuElement.nativeElement.contains(e.target)) {
-        this.navItems.forEach(e => e.showMenu = false);
-        //console.log('event target matched', e);
+    this.menuService.getMenuData().subscribe((dynamicMenuData) => {
+      console.log('Received Dynamic Menu Data:', dynamicMenuData);
+      if (dynamicMenuData && dynamicMenuData.user && dynamicMenuData.user.menuGroups) {
+        console.log('Dynamic Menu Data:', dynamicMenuData.user.menuGroups);
+        this.populateNavItems(dynamicMenuData.user.menuGroups);
       } else {
-        //console.log('event target not matched');
-        if (this.navElement && !this.navElement.nativeElement.contains(e.target)) {
-          // this.showMenu = false;
-          //console.log('nav element but target not matched true');
-          this.navItems.forEach(e => e.showMenu = false);
-        } else {
-          if (document.querySelector('#dashboard').contains(e.target as any)) {
-            this.navItems[0].showMenu = !this.navItems[0].showMenu;
-            this.navItems[1].showMenu = false;
-            this.navItems[2].showMenu = false;
-            this.navItems[3].showMenu = false;
-            this.navItems[4].showMenu = false;
-            this.navItems[5].showMenu = false;
-            this.navItems[6].showMenu = false;
-          }
-          if (document.querySelector('#user-mgmt').contains(e.target as any)) {
-            this.navItems[0].showMenu = false;
-            this.navItems[1].showMenu = !this.navItems[1].showMenu;;
-            this.navItems[2].showMenu = false;
-            this.navItems[3].showMenu = false;
-            this.navItems[4].showMenu = false;
-            this.navItems[5].showMenu = false;
-            this.navItems[6].showMenu = false;
-          }
-          if (document.querySelector('#role-mgmt').contains(e.target as any)) {
-            this.navItems[0].showMenu = false;
-            this.navItems[1].showMenu = false;
-            this.navItems[2].showMenu = !this.navItems[2].showMenu;;
-            this.navItems[3].showMenu = false;
-            this.navItems[4].showMenu = false;
-            this.navItems[5].showMenu = false;
-            this.navItems[6].showMenu = false;
-          }
-          //  console.log('nav element but target matched', e.target);
-          if (document.querySelector('#campaign-mgmt').contains(e.target as any)) {
-            this.navItems[0].showMenu = false;
-            this.navItems[1].showMenu = false;
-            this.navItems[2].showMenu = false;
-            this.navItems[3].showMenu = false;
-            this.navItems[4].showMenu = false;
-            this.navItems[5].showMenu = !this.navItems[5].showMenu;
-            this.navItems[6].showMenu = false;
-          }
-          if (document.querySelector('#device-mgmt').contains(e.target as any)) {
-            this.navItems[0].showMenu = false;
-            this.navItems[1].showMenu = false;
-            this.navItems[2].showMenu = false;
-            this.navItems[5].showMenu = false;
-            this.navItems[4].showMenu = false;
-            this.navItems[3].showMenu = !this.navItems[3].showMenu;
-            this.navItems[6].showMenu = false;
-          }
-          if (document.querySelector('#software-mgmt').contains(e.target as any)) {
-            this.navItems[0].showMenu = false;
-            this.navItems[1].showMenu = false;
-            this.navItems[2].showMenu = false;
-            this.navItems[5].showMenu = false;
-            this.navItems[4].showMenu = !this.navItems[4].showMenu;
-            this.navItems[3].showMenu = false;
-            this.navItems[6].showMenu = false;
-          }
-          if (document.querySelector('#customer-mgmt').contains(e.target as any)) {
-            this.navItems[0].showMenu = false;
-            this.navItems[1].showMenu = false;
-            this.navItems[2].showMenu = false;
-            this.navItems[5].showMenu = false;
-            this.navItems[4].showMenu = false;
-            this.navItems[3].showMenu = false;
-            this.navItems[6].showMenu = !this.navItems[4].showMenu;
-          }
-          this.navItems.forEach(e => e.showMenu = false);
-        }
+        console.error('Empty or invalid menu data.');
       }
     });
-    if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
-      this.user = JSON.parse(this.localStorageService.getItem('userData'));
-      if (this.user) {
-        if (this.user.userRoles && this.user.userRoles.length > 0) {
-          this.isAdmin = this.user.userRoles.includes('ROLE_ADMIN');
-        }
-      }
+  }
+
+  populateNavItems(menuGroups: any[]): void {
+    console.log('Menu Groups:', menuGroups);
+    this.navItems = [];
+
+    if (!menuGroups || !Array.isArray(menuGroups)) {
+      console.error('Invalid or empty menu groups.');
+      return;
     }
-    this.intercom.getISub('selectedModule').subscribe(module => {
-      this.mode = module;
-      this.navItems.forEach(d => d.img = this.inActiveIcons[d.mode]);
-      this.navItems[this.navItems.findIndex(d => d.mode === module)].img = this.activeIcons[module];
+
+    this.navItems = menuGroups.map((group) => {
+
+      console.log('Processing group:', group);
+
+      if (!group.menuItems || !Array.isArray(group.menuItems)) {
+        console.error('Invalid or empty menu items for group:', group);
+        return null;
+      }
+
+      if (!group.hasOwnProperty('imageUrl')) {
+        console.error('Missing imageUrl property in group:', group);
+        return null;
+      }
+
+      console.log('Image URL:', group.imageUrl);
+
+      return {
+        mode: group.menuGroupId,
+        tooltip: group.toolTip,
+        img: group.imageUrl,
+        showMenu: false,
+        onClick: () => { },
+        children: group.menuItems.map((menuItem) => {
+          if (!menuItem) {
+            console.error('Invalid or undefined menuItem in group:', group);
+            return null;
+          }
+
+          return {
+            mode: menuItem.menuId,
+            tooltip: menuItem.menuName,
+            link: menuItem.pathUrl,
+            hasAuthorities: this.hasAuthorities(menuItem.menuName, menuItem.authorities),
+          };
+        }).filter(item => item !== null),
+      };
     });
+
+    this.navItems = this.navItems.filter(item => item !== null);
+
+    console.log('Populated Nav Items:', this.navItems);
   }
 
-  hasAuthority(authorityName: string): boolean {
-    // console.log('Checking authority:', authorityName);
-    // console.log('User Authorities:', this.user.authorities);
+  hasAuthorities(menuItemName: string, authorities: string[]): boolean {
+    if (!authorities || authorities.length === 0) {
 
-    const hasAuth = this.user.authorities.includes(authorityName);
-    console.log('Has Authority:', hasAuth);
-    return hasAuth;
-  }
-  public setChildern(item: any) {
-    this.children = [...item.children];
-    this.selectedItem = item;
+      console.warn(`Authorities for ${menuItemName} are not defined or empty.`);
+      return false;
+    }
+
+
+    const hasAuthority = authorities.some((authority) => {
+      if (this.user && this.user.authorities && this.user.authorities.includes(authority)) {
+        return true;
+      } else {
+        console.warn(`User does not have authority ${authority} for ${menuItemName}`);
+        return false;
+      }
+    });
+
+    console.log(`Authorities for ${menuItemName}: ${authorities}, Has Authority: ${hasAuthority}`);
+    return hasAuthority;
   }
 
-  routeToURL(path: string) {
-    this.router.navigate([path]);
+
+
+  handleImageError(group: any): void {
+    console.error('Image failed to load for group:', group);
   }
+
+  handleMenuItemClick(group: any): void {
+    console.log('Clicked on menu item:', group);
+    this.router.navigate([group.link]);
+  }
+  checkLocalStorage(item) {
+    console.log('Checking local storage for item:', item);
+    this.intercom.setPersist('selectedDevice', undefined);
+    this.intercom.setPersist('selectionCustomer', undefined);
+  }
+
   showMenu(node: string) {
-    this.navItems.forEach(item => {
+    this.navItems.forEach((item) => {
       if (item.mode === node) {
-        if (item.mode === 'software-mgmt') {
-          item.children.forEach(child => {
-            if (child.name === 'Software Package Management') {
-              if (!this.hasAuthority('packages:approve-package')) {
-                // Remove the entire child from the children array
-                item.children = item.children.filter(c => c !== child);
-              } else {
-                // Enable the link
-                child.link = '/screens/software-packagenew/packages';
-              }
-            }
-          });
-        }
-        // For the selected menu item, show the menu
         item.showMenu = true;
       } else {
-        // For other menu items, hide the menu
         item.showMenu = false;
       }
     });
   }
 
+  showMenuu(groupMode: string): void {
+    if (groupMode === 'dashboard') {
+      this.showMenuForDashboard = true;
+    }
+  }
 
-  checkLocalStorage(item) {
-    this.intercom.setPersist('selectedDevice', undefined);
-    this.intercom.setPersist('selectionCustomer', undefined)
+  hideMenu(groupMode: string): void {
+    if (groupMode === 'dashboard') {
+      this.showMenuForDashboard = false;
+    }
   }
 }

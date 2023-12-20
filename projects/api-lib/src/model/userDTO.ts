@@ -9,6 +9,7 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
+import { MenuGroupDTO } from './menuGroupDTO';
 import { Timestamp } from './timestamp';
 
 
@@ -26,7 +27,9 @@ export interface UserDTO {
     lastModifiedDate?: Timestamp;
     lastName?: string;
     login: string;
+    menuGroups?: Array<MenuGroupDTO>;
     phoneNumber?: string;
+    queueName?: string;
     tenantId?: number;
     userDetails?: string;
     userRoles?: Array<string>;

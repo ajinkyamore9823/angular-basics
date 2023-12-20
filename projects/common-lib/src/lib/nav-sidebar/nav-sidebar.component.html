@@ -1,49 +1,35 @@
 <div class="nav-sidebar" #nav>
+  <div class="nav-sidebar-icon-wrapper" [class.active]="mode === 'dashboard'"
+       (mouseenter)="showMenuu('dashboard')" (mouseleave)="hideMenu('dashboard')"
+       >
+    <div #menu
+         style="position: absolute; width: max-content; left: 82px; background-color: #16191C; border: 0.5px solid #FFAD09; border-radius: 8px; z-index: 1000000; text-align: left;"
+         [ngStyle]="{'visibility': showMenuForDashboard ? 'visible' : 'hidden', 'z-index': showMenuForDashboard ? 1000000 : 0, 'top': showMenuForDashboard ? '8px' : '0px'}">
+      <div class="f-18-F p-2 px-4" style="border-bottom: 0.5px solid #7B7B7B;" [routerLink]="['/screens/dashboard']">Dashboard</div>
+    </div>
 
-  <div *ngFor="let item of navItems" class="nav-sidebar-icon-wrapper" [class.active]="mode == item.mode"
-    [routerLink]="item.children ? [] : [item.link]" >
-    <!-- #tooltip="matTooltip" matTooltip="{{ item.tooltip }}"
-    matTooltipPosition="right" matTooltipHideDelay="100" -->
+    <div class="nav-sidebar-icon" style="padding: 16px" [class.active]="mode === 'dashboard'">
+      <img src="assets/img/Dashboard.svg" />
+    </div>
+  </div>
 
+  <div *ngFor="let group of navItems" class="nav-sidebar-icon-wrapper" [class.active]="mode == group.mode" [routerLink]="group.children ? [] : [group.link]">
     <div #menu
       style="position: absolute;width: max-content; left: 82px; background-color: #16191C;border: 0.5px solid #FFAD09;border-radius: 8px;z-index: 1000000;text-align: left;"
-      [ngStyle]="{'visibility': item.children && item.showMenu ? 'visible' : 'hidden', 'z-index': item.children && item.showMenu ? 1000000: 0, 'top': item.children.length == 1 ? '8px':'0px'}">
-      <!-- <div *ngFor="let item of item.children"  (click)="routeToURL(item.link)">
-        <div class="f-18-F p-2 px-4" style="border-bottom: 0.5px solid #7B7B7B;" >{{ item.name }}</div>
-      </div> -->
-      <a *ngFor="let item of item.children" href="/#{{item.link}}" style="color: #f8f9fa;text-decoration: none;" (click)="checkLocalStorage(item)">
-        <div class="f-18-F p-2 px-4" style="border-bottom: 0.5px solid #7B7B7B;" >{{ item.name }}</div>
+      [ngStyle]="{'visibility': group.children && group.showMenu ? 'visible' : 'hidden', 'z-index': group.children && group.showMenu ? 1000000 : 0, 'top': group.children && group.children.length == 1 ? '8px' : '0px'}">
+     <a *ngFor="let childItem of group.children" [routerLink]="childItem.link" style="color: #f8f9fa;text-decoration: none;" (click)="checkLocalStorage(childItem)">
+        <div class="f-18-F p-2 px-4" style="border-bottom: 0.5px solid #7B7B7B;">{{ childItem.tooltip }}</div>
       </a>
     </div>
 
+    <div id="{{group.mode}}" (mouseenter)="showMenu(group.mode)">
+      <div *ngIf="mode == group.mode" class="active-snack-bar"></div>
+      <div class="nav-sidebar-icon" style="padding: 16px" [class.active]="mode == group.mode">
+     
+        <img [src]="group.img" [attr.alt]="group.tooltip" />
 
-    <div id="{{item.mode}}" (mouseenter)="showMenu(item.mode)">
-      <div *ngIf="mode == item.mode" class="active-snack-bar"></div>
-      <div class="nav-sidebar-icon" style="padding: 16px" [class.active]="mode == item.mode">
-        <img src="{{ item.img }}" />
       </div>
     </div>
-
   </div>
-
-  <!-- <div #menu
-      style="position: absolute;width: max-content; left: 100px; background-color: #16191C;border: 0.5px solid #FFAD09;border-radius: 8px;z-index: 1000000;text-align: left;"
-      [ngStyle]="{'visibility': children.length > 0 && selectedItem.showMenu ? 'visible' : 'hidden', 'z-index': children.length>0 && selectedItem.showMenu ? 1000000: 0}">
-      <div *ngFor="let item of children" >
-        <div class="f-18-F p-2 px-4" style="border-bottom: 0.5px solid #7B7B7B;" [routerLink]="[item.link]">{{ item.name }}</div>
-      </div>
-    </div> -->
-
-  <!-- Customer mgmt -->
-  <!-- <div class="nav-sidebar-icon-wrapper" [class.active]="mode == 'customer-mgmt'"
-    [routerLink]="['/screens/user-mgmt/customer-details']">
-    <div style="padding:16px">
-      <div *ngIf="mode == 'customer-mgmt'" class="active-snack-bar"></div>
-      <div class="nav-sidebar-icon" [class.active]="mode == 'customer-mgmt'" title="Customer Management">
-        <img
-          [src]="mode == 'customer-mgmt' ? 'assets/img/Customer-Management.svg' : 'assets/img/customer-mgmt-icon-inactive.svg'" />
-      </div>
-    </div>
-  </div> -->
-
 </div>
+
