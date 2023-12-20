@@ -54,8 +54,6 @@ export class PackagesScreenComponent implements OnInit {
   searchQuery: string = '';
   totalPackage = 0;
   selectedPageSize: number = 10;
-  userAuthorities: string[] = [];
-
   pageSizeOptions = [
     {
       value: "5"
@@ -137,7 +135,7 @@ export class PackagesScreenComponent implements OnInit {
     { Status: 'Rejected', isSelected: false }
   ];
   isActionColumnVisible: boolean = false; // Flag to determine the visibility of the 'Action' column
-  
+  userAuthorities: any;
   public loading = false;
   loadingData: boolean = true;
 
@@ -163,8 +161,6 @@ export class PackagesScreenComponent implements OnInit {
 
   ngOnInit(): void {
     console.log("ngoninit called")
-    
-
     this.queueService.getAccountDetailsUsingGET().subscribe((userDetails: any) => {
       // Extract the queue name from the API response
        this.userAuthorities = userDetails.authorities;
@@ -182,27 +178,10 @@ export class PackagesScreenComponent implements OnInit {
     // this.getPackagesData();
     this.onRadioPackageclick();
     this.breadHeight = this.intercom.getPersist('breadHeight');
-    
+ 
   }
 
-  hasAuthorities(authority: string): boolean {
-    const authoritiesString = this.localStorageService.getItem("userData");
-    if (authoritiesString) {
-      const userData = JSON.parse(authoritiesString);
-      
-      if (userData && userData.menuGroups) {
-        for (const group of userData.menuGroups) {
-          for (const menuItem of group.menuItems) {
-            if (menuItem.authorities && menuItem.authorities.includes(authority)) {
-              return true; 
-            }
-          }
-        }
-      }
-    }
-  
-    return false; // User does not have the required authority
-  }
+
   afterPageSelected(page) {
     console.log(page);
     this.CURR_PAGE = page;
@@ -402,7 +381,7 @@ export class PackagesScreenComponent implements OnInit {
       this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
       this.PAGES = this.dataSource.length;
       this.totalPackage = this.content.length;
-      this.loadingData = false; 
+      this.loadingData = false;
       console.log("data", data);
       console.log("Transformed content array:", this.content);
     console.log('Package Version Object:',this.content[0].packageVersionId);
@@ -423,8 +402,8 @@ export class PackagesScreenComponent implements OnInit {
     });
     setTimeout(() => {
       dialogRefProcessing.close();
-    }, 5000); 
-  
+    }, 5000);
+ 
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
     this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, null, 0, 1000).subscribe((data: any) => {
       console.log("packagedata", data.content);
@@ -604,3 +583,4 @@ hasPackageApproveAuthority(): boolean {
 }
 
 }
+

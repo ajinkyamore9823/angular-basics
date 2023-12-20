@@ -9,6 +9,8 @@ import { Observable, forkJoin, mergeMap, of } from 'rxjs';
   providedIn: 'root',
 })
 export class MenuService {
+  localStorage: Storage = window.localStorage;
+
   private userAuthorities: string[] = [];
 
   constructor(
@@ -17,11 +19,14 @@ export class MenuService {
   ) {}
 
   getMenuData(): Observable<any> {
+   
+
     return this.accountResourceService.getAccountDetailsUsingGET().pipe(
       mergeMap((userData: UserDTO) => {
+        this.localStorage.setItem('authorityData', JSON.stringify(userData));
         console.log('User Data:', userData);
         this.userAuthorities = this.extractAuthoritiesFromMenu(userData.menuGroups);
-  
+       
         const menuGroups: MenuGroupDTO[] = userData.menuGroups || [];
         const menuData: MenuItemsDTO[] = menuGroups.reduce(
           (acc: MenuItemsDTO[], menuGroup: MenuGroupDTO) =>
@@ -37,7 +42,7 @@ export class MenuService {
     );
   }
 
-  private extractAuthoritiesFromMenu(menuGroups: MenuGroupDTO[]): string[] {
+   extractAuthoritiesFromMenu(menuGroups: MenuGroupDTO[]): string[] {
     const authorities: string[] = [];
     
     menuGroups.forEach((group) => {
