@@ -45,12 +45,14 @@ export class VehicleInsightsComponent implements OnInit {
   }
 
   getAllVin() {
-    this.batteryRangeControllerService.getAllVinUsingGET()
+    this.batteryRangeControllerService.getAllFleetInsightsUsingGET()
       .subscribe((response) => {
         this.queryApiResponse = response
       }
       );
   }
+
+  
 
   getChartData() {
 
@@ -58,6 +60,7 @@ export class VehicleInsightsComponent implements OnInit {
       .subscribe((response) => {
         this.chartDataSOH = response;
         this.createChartForSOH()
+        
       }
       );
 
@@ -164,7 +167,7 @@ export class VehicleInsightsComponent implements OnInit {
 
       series: [{
         name: 'Population Avg',
-        data: this.chartDataSOH.map(ele => ele.soh_mean),
+        data: this.getSohMean(),
         zIndex: 1,
         dashStyle: 'dash',
         color: 'rgb(193, 216, 47)',
@@ -187,7 +190,7 @@ export class VehicleInsightsComponent implements OnInit {
       {
         type: 'line',
         name: 'SOH (%)',
-        data: this.chartDataSOH.map(ele => ele.soh_pred_smooth),
+        data: this.getSohPredMean(),
         marker: {
           symbol: 'circle',
           radius: 3, // Increase the marker size
@@ -283,7 +286,7 @@ export class VehicleInsightsComponent implements OnInit {
 
       series: [{
         name: 'Population Avg',
-        data: this.chartDataTemperature.map(ele => parseFloat(ele.temperature_mean)),
+        data: this.getTempMean(),
         zIndex: 1,
         dashStyle: 'dash',
         color: 'rgb(193, 216, 47)',
@@ -306,7 +309,7 @@ export class VehicleInsightsComponent implements OnInit {
       {
         type: 'line',
         name: 'Temperature (C)',
-        data: this.chartDataTemperature.map(ele => ele.temperature),
+        data:  this.getTempPredMean(),
         marker: {
           symbol: 'circle',
           radius: 3, // Increase the marker size
@@ -403,7 +406,7 @@ export class VehicleInsightsComponent implements OnInit {
 
       series: [{
         name: 'Population Avg',
-        data: this.chartDataCCTime.map(ele => parseFloat(ele.cc_mean)),
+        data: this.getCCMean(),
         zIndex: 1,
         dashStyle: 'dash',
         color: 'rgb(193, 216, 47)',
@@ -426,7 +429,7 @@ export class VehicleInsightsComponent implements OnInit {
       {
         type: 'line',
         name: 'Temperature (C)',
-        data: this.chartDataCCTime.map(ele => ele.cc_smooth),
+        data: this.getCCPredMean(),
         marker: {
           symbol: 'circle',
           radius: 3, // Increase the marker size
@@ -447,27 +450,127 @@ export class VehicleInsightsComponent implements OnInit {
   getRange(chartData) {
     const arr = []
     chartData.forEach(element => {
-      arr.push([element.soh_minstd, element.soh_maxstd])
+      arr[element.cycle_index] = [element.soh_minstd, element.soh_maxstd]
     });
+
+    for(let i=0;i<arr.length;i++){
+      if(!(i in arr)){
+        arr[i] = null
+      }
+    }
+
     return arr;
   }
 
   getRangeForTemperature(chartData) {
     const arr = []
     chartData.forEach(element => {
-      arr.push([element.temperature_minstd, element.temperature_maxstd])
+      arr[element.cycle_index] = [element.temperature_minstd, element.temperature_maxstd]
     });
+
+    for(let i=0;i<arr.length;i++){
+      if(!(i in arr)){
+        arr[i] = null
+      }
+    }
+
     return arr;
   }
 
   getRangeForCCTime(chartData) {
     const arr = []
     chartData.forEach(element => {
-      arr.push([element.cc_minstd, element.cc_maxstd])
+      arr[element.cycle_index] = [element.cc_minstd, element.cc_maxstd]
     });
+
+    for(let i=0;i<arr.length;i++){
+      if(!(i in arr)){
+        arr[i] = null
+      }
+    }
+
     return arr;
   }
 
+  getSohMean(){
+    const arr = []
+    this.chartDataSOH.forEach(element => {
+      arr[element.cycle_index] = element.soh_mean
+    });
+    for(let i=0;i<arr.length;i++){
+      if(!(i in arr)){
+        arr[i] = null
+      }
+    }
+    return arr;
+  }
 
+  getSohPredMean(){
+    const arr = []
+    this.chartDataSOH.forEach(element => {
+      arr[element.cycle_index] = element.soh_pred_smooth
+    });
+
+    for(let i=0;i<arr.length;i++){
+      if(!(i in arr)){
+        arr[i] = null
+      }
+    }
+    return arr;
+  }
+
+  getTempMean(){
+    const arr = []
+    this.chartDataTemperature.forEach(element => {
+      arr[element.cycle_index] = parseFloat(element.temperature_mean)
+    });
+    for(let i=0;i<arr.length;i++){
+      if(!(i in arr)){
+        arr[i] = null
+      }
+    }
+    return arr;
+  }
+
+  getTempPredMean(){
+    const arr = []
+    this.chartDataTemperature.forEach(element => {
+      arr[element.cycle_index] = element.temperature
+    });
+
+    for(let i=0;i<arr.length;i++){
+      if(!(i in arr)){
+        arr[i] = null
+      }
+    }
+    return arr;
+  }
+
+  getCCMean(){
+    const arr = []
+    this.chartDataCCTime.forEach(element => {
+      arr[element.cycle_index] = parseFloat(element.cc_mean)
+    });
+    for(let i=0;i<arr.length;i++){
+      if(!(i in arr)){
+        arr[i] = null
+      }
+    }
+    return arr;
+  }
+
+  getCCPredMean(){
+    const arr = []
+    this.chartDataCCTime.forEach(element => {
+      arr[element.cycle_index] = element.cc_smooth
+    });
+
+    for(let i=0;i<arr.length;i++){
+      if(!(i in arr)){
+        arr[i] = null
+      }
+    }
+    return arr;
+  }
 
 }
