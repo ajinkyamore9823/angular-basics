@@ -112,9 +112,23 @@ export class VehicleInsightsComponent implements OnInit {
           color: 'white'
         }
       },
+      legend: {
+        itemStyle: {
+          color: 'white',
+          lineHeight: "20px"
+        },
+        itemHoverStyle: {
+          color: 'white'
+        },
+      },
       xAxis: {
         title: {
-          text: 'Cycle'
+          text: 'Cycle',
+          margin: 15,
+          style: {
+            color: 'white',
+            fontSize: '1.3em',
+          }
         },
         text: '',
         lineColor: 'a9adb2',
@@ -129,7 +143,12 @@ export class VehicleInsightsComponent implements OnInit {
 
       yAxis: {
         title: {
-          text: 'SOH (%)'
+          text: 'SOH (%)',
+          margin: 15,
+          style: {
+            color: 'white',
+            fontSize: '1.3em',
+          }
         },
         lineColor: 'a9adb2',
         labels: {
@@ -212,9 +231,23 @@ export class VehicleInsightsComponent implements OnInit {
           color: 'white'
         }
       },
+      legend: {
+        itemStyle: {
+          color: 'white',
+          lineHeight: "20px"
+        },
+        itemHoverStyle: {
+          color: 'white'
+        },
+      },
       xAxis: {
         title: {
-          text: 'Cycle'
+          text: 'Cycle',
+          margin: 15,
+          style: {
+            color: 'white',
+            fontSize: '1.3em',
+          }
         },
         text: '',
         lineColor: 'a9adb2',
@@ -229,7 +262,12 @@ export class VehicleInsightsComponent implements OnInit {
 
       yAxis: {
         title: {
-          text: 'Temperature (C)'
+          text: 'Temperature (C)',
+          margin: 15,
+          style: {
+            color: 'white',
+            fontSize: '1.3em',
+          }
         },
         lineColor: 'a9adb2',
         labels: {
@@ -313,9 +351,23 @@ export class VehicleInsightsComponent implements OnInit {
           color: 'white'
         }
       },
+      legend: {
+        itemStyle: {
+          color: 'white',
+          lineHeight: "20px"
+        },
+        itemHoverStyle: {
+          color: 'white'
+        },
+      },
       xAxis: {
         title: {
-          text: 'Cycle'
+          text: 'Cycle',
+          margin: 15,
+          style: {
+            color: 'white',
+            fontSize: '1.3em',
+          }
         },
         text: '',
         lineColor: 'a9adb2',
@@ -330,7 +382,12 @@ export class VehicleInsightsComponent implements OnInit {
 
       yAxis: {
         title: {
-          text: 'CC-Time (sec)'
+          text: 'CC-Time (sec)',
+          margin: 15,
+          style: {
+            color: 'white',
+            fontSize: '1.3em',
+          }
         },
         lineColor: 'a9adb2',
         labels: {
