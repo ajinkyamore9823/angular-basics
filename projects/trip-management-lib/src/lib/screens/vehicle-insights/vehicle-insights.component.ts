@@ -65,18 +65,14 @@ export class VehicleInsightsComponent implements OnInit {
       .subscribe((response) => {
         this.chartDataTemperature = response;
         this.createChartForTemperature()
-        console.log('Temperature res -> ', response);
 
-      },
-        (error) => {
-        }
+      }
       );
 
     this.batteryRangeControllerService.getAllTimeDegradationUsingGET(this.vehicleId)
       .subscribe((response) => {
         this.chartDataCCTime = response;
         this.createChartForCCTime()
-        console.log('TimeDegradation res -> ', response);
       }
       );
 
@@ -84,7 +80,6 @@ export class VehicleInsightsComponent implements OnInit {
 
   onVehicleChange(event) {
     this.vehicleId = event.vin
-    console.log(event, this.vehicleId);
     this.getChartData();
   }
 
@@ -92,7 +87,7 @@ export class VehicleInsightsComponent implements OnInit {
 
   createChartForSOH() {
     const margin = { top: 20, right: 30, bottom: 40, left: 90 };
-    const width = 1200 - margin.left - margin.right;
+    const width = 1350 - margin.left - margin.right;
     const height = 400 - margin.top - margin.bottom;
 
     this.options = {
@@ -211,7 +206,7 @@ export class VehicleInsightsComponent implements OnInit {
 
   createChartForTemperature() {
     const margin = { top: 20, right: 30, bottom: 40, left: 90 };
-    const width = 1200 - margin.left - margin.right;
+    const width = 1350 - margin.left - margin.right;
     const height = 400 - margin.top - margin.bottom;
 
     this.options = {
@@ -331,7 +326,7 @@ export class VehicleInsightsComponent implements OnInit {
 
   createChartForCCTime() {
     const margin = { top: 20, right: 30, bottom: 40, left: 90 };
-    const width = 1200 - margin.left - margin.right;
+    const width = 1350 - margin.left - margin.right;
     const height = 400 - margin.top - margin.bottom;
 
     this.options = {
