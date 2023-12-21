@@ -120,6 +120,8 @@ export class VehicleInsightsComponent implements OnInit {
         },
       },
       xAxis: {
+        max:this.chartDataSOH.length + 20,
+
         title: {
           text: 'Cycle',
           margin: 15,
@@ -239,6 +241,7 @@ export class VehicleInsightsComponent implements OnInit {
         },
       },
       xAxis: {
+        max:this.chartDataTemperature.length + 20,
         title: {
           text: 'Cycle',
           margin: 15,
@@ -359,6 +362,7 @@ export class VehicleInsightsComponent implements OnInit {
         },
       },
       xAxis: {
+        max:this.chartDataCCTime.length + 20,
         title: {
           text: 'Cycle',
           margin: 15,
