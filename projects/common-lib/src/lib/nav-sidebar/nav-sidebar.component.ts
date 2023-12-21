@@ -249,6 +249,14 @@ export class NavSidebarComponent implements OnInit {
           name: 'EV Battery Range Prediction',
           link: '/screens/trip-mgmt/battery-range-prediction'
           
+        },
+        {
+          name: 'Battery Visualization - Fleet insights',
+          link: '/screens/trip-mgmt/fleet-insights',
+        },
+        {
+          name: 'Battery Visualization - Vehicle insights',
+          link: '/screens/trip-mgmt/vehicle-insights',
         }
       ]
     },

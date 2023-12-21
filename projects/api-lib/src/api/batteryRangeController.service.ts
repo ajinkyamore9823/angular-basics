@@ -56,6 +56,83 @@ export class BatteryRangeControllerService {
 
 
     /**
+     * Get All fleet insights from the dap side
+     * 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllFleetInsightsUsingGET(observe?: 'body', reportProgress?: boolean): Observable<any>;
+    public getAllFleetInsightsUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
+    public getAllFleetInsightsUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
+    public getAllFleetInsightsUsingGET(observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<any>(`https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/fleet/insights/details`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Get All TimeDegradation deatils of Vehicle from dap side
+     * 
+     * @param vin vin
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllTimeDegradationUsingGET(vin: string, observe?: 'body', reportProgress?: boolean): Observable<any>;
+    public getAllTimeDegradationUsingGET(vin: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
+    public getAllTimeDegradationUsingGET(vin: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
+    public getAllTimeDegradationUsingGET(vin: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+
+        if (vin === null || vin === undefined) {
+            throw new Error('Required parameter vin was null or undefined when calling getAllTimeDegradationUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<any>(`https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/${encodeURIComponent(String(vin))}/time/degradation/details`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * Get All vin in the dap side
      * 
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
@@ -82,6 +159,88 @@ export class BatteryRangeControllerService {
         ];
 
         return this.httpClient.get<any>(`https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/vin/all`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Get All battery range details for SOH from dap side
+     * 
+     * @param vin vin
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getDetailsOfSohUsingGET(vin: string, observe?: 'body', reportProgress?: boolean): Observable<any>;
+    public getDetailsOfSohUsingGET(vin: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
+    public getDetailsOfSohUsingGET(vin: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
+    public getDetailsOfSohUsingGET(vin: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+
+        if (vin === null || vin === undefined) {
+            throw new Error('Required parameter vin was null or undefined when calling getDetailsOfSohUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<any>(`https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/${encodeURIComponent(String(vin))}/sohdetails`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Get All temperature deatils of Vehicle from dap side
+     * 
+     * @param vin vin
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getDetailsOfTemperatureUsingGET(vin: string, observe?: 'body', reportProgress?: boolean): Observable<any>;
+    public getDetailsOfTemperatureUsingGET(vin: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
+    public getDetailsOfTemperatureUsingGET(vin: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
+    public getDetailsOfTemperatureUsingGET(vin: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+
+        if (vin === null || vin === undefined) {
+            throw new Error('Required parameter vin was null or undefined when calling getDetailsOfTemperatureUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<any>(`https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/${encodeURIComponent(String(vin))}/temperaturedetails`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,

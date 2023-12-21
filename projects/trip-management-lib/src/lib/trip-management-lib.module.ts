@@ -32,6 +32,8 @@ import { EditScheduleComponent } from './components/edit-schedule/edit-schedule.
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { TripDetailsComponent } from './screens/trip-details/trip-details.component';
 import { BatteryRangePredicitionComponent } from './screens/battery-range-predicition/battery-range-predicition.component';
+import { FleetInsightsComponent } from './screens/fleet-insights/fleet-insights.component';
+import { VehicleInsightsComponent } from './screens/vehicle-insights/vehicle-insights.component';
 
 @NgModule({
   declarations: [
@@ -45,7 +47,9 @@ import { BatteryRangePredicitionComponent } from './screens/battery-range-predic
     EditVehicleMonitoringComponent,
     EditScheduleComponent,
     TripDetailsComponent,
-    BatteryRangePredicitionComponent
+    BatteryRangePredicitionComponent,
+    FleetInsightsComponent,
+    VehicleInsightsComponent
   ],
   imports: [
     CommonModule,
