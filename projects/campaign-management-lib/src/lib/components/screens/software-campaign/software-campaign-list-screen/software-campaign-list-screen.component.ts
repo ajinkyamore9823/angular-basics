@@ -360,5 +360,10 @@ export class SoftwareCampaignListScreenComponent implements OnInit {
     this.isSelected = isSelected;
   }
 
-
+  areCampaignsApprovedOrRejected(): boolean {
+    return this.selectedItems.every(item => {
+      return item.data.status === 'APPROVED' || item.data.status === 'REJECTED';
+    });
+  }
+  
 }
