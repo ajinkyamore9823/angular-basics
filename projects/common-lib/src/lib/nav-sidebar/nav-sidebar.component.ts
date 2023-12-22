@@ -251,11 +251,11 @@ export class NavSidebarComponent implements OnInit {
           
         },
         {
-          name: 'Battery Visualization - Fleet insights',
+          name: 'Fleet Insights - Battery',
           link: '/screens/trip-mgmt/fleet-insights',
         },
         {
-          name: 'Battery Visualization - Vehicle insights',
+          name: 'Vehicle Insights - Battery',
           link: '/screens/trip-mgmt/vehicle-insights',
         }
       ]
