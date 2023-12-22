@@ -125,6 +125,8 @@ export * from './kdmServerResource.service';
 import { KdmServerResourceService } from './kdmServerResource.service';
 export * from './batteryRangeController.service';
 import { BatteryRangeControllerService } from './batteryRangeController.service';
+export * from './blobFileResource.service';
+import { BlobFileResourceService } from './blobFileResource.service';
 
 
 export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeResourceService,
@@ -155,5 +157,5 @@ export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeRes
     TblViolationDetailsResourceService,TblViolationDetailsControllerService,TblScheduleControllerService,
     TblViolationReportControllerService,GeofenceAssetMappingControllerService,GeofenceUserMappingControllerService,
     GeofenceReportGeneratorControllerService,TripSessionControllerService,VehicleResourceService,KdmServerResourceService,
-    BatteryRangeControllerService
+    BatteryRangeControllerService, BlobFileResourceService
 ];

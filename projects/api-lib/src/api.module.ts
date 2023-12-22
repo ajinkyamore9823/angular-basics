@@ -71,6 +71,7 @@ import { GeofenceReportGeneratorControllerService } from './api/geofenceReportGe
 import { TripSessionControllerService } from './api/tripSessionController.service';
 import { KdmServerResourceService } from './api/kdmServerResource.service';
 import { BatteryRangeControllerService } from './api/batteryRangeController.service';
+import { BlobFileResourceService } from './api/blobFileResource.service';
 
 @NgModule({
   imports:      [],
@@ -139,7 +140,8 @@ import { BatteryRangeControllerService } from './api/batteryRangeController.serv
     GeofenceReportGeneratorControllerService,
     TripSessionControllerService,
     KdmServerResourceService,
-    BatteryRangeControllerService
+    BatteryRangeControllerService,
+    BlobFileResourceService
  ]
 })
 export class ApiModule {

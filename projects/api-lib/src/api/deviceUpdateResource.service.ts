@@ -28,6 +28,8 @@ import { UpdateStatusRespDTO } from '../model/updateStatusRespDTO';
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
 import { PageOfDeviceReportResponseDTO } from '../model/pageOfDeviceReportResponseDTO';
+import { BlobDetailsReqDTO } from '../model/blobDetailsReqDTO';
+import { BlobDetails } from '../model/blobDetails';
 
 
 @Injectable()
@@ -409,4 +411,50 @@ export class DeviceUpdateResourceService {
         );
     }
 
+    /**
+     * To fetch Azure Blob file details &amp;generate download URL
+     * This API generate an SAS token, a download URL, and fetch existing blob&#39;s metadata, also this API extends the expiration date of an existing blob by one month and saves it in a database.
+     * @param blobDetailsReqDTO blobDetailsReqDTO
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public generateDownloadURLForBlobUsingPUT(blobDetailsReqDTO: BlobDetailsReqDTO, observe?: 'body', reportProgress?: boolean): Observable<BlobDetails>;
+    public generateDownloadURLForBlobUsingPUT(blobDetailsReqDTO: BlobDetailsReqDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<BlobDetails>>;
+    public generateDownloadURLForBlobUsingPUT(blobDetailsReqDTO: BlobDetailsReqDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<BlobDetails>>;
+    public generateDownloadURLForBlobUsingPUT(blobDetailsReqDTO: BlobDetailsReqDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (blobDetailsReqDTO === null || blobDetailsReqDTO === undefined) {
+            throw new Error('Required parameter blobDetailsReqDTO was null or undefined when calling generateDownloadURLForBlobUsingPUT.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.put<BlobDetails>(`${this.basePath}/api/device-updates/file`,
+            blobDetailsReqDTO,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
 }
