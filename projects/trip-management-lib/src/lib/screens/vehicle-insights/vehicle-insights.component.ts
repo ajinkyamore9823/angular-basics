@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { BatteryRangeControllerService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import * as Highcharts from 'highcharts';
+import { Subscription } from 'rxjs';
 
 
 declare var require: any;
@@ -17,22 +18,27 @@ More(Highcharts);
 })
 
 
-export class VehicleInsightsComponent implements OnInit {
+export class VehicleInsightsComponent implements OnInit, OnDestroy {
   queryApiResponse = [];
   vehicleId: any;
   options: any;
   chartDataSOH: any
   chartDataTemperature: any
   chartDataCCTime: any
+  routeSubscribe: Subscription;
 
-  constructor(private activatedRoute: ActivatedRoute, private batteryRangeControllerService: BatteryRangeControllerService, private intercom: IntercomService) { }
+  constructor(private activatedRoute: ActivatedRoute, private batteryRangeControllerService: BatteryRangeControllerService, private intercom: IntercomService, private route: Router) { }
+
+  ngOnDestroy(): void {
+    this.routeSubscribe.unsubscribe();
+  }
 
   ngOnInit(): void {
-    this.intercom.setSelectedModule("trip-mgmt")
+    this.intercom.setSelectedModule("trip-mgmt");
     this.getAllVin();
 
 
-    this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
+    this.routeSubscribe = this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
       const vin = params.get('vin');
       if (vin) {
         this.vehicleId = vin
@@ -52,7 +58,7 @@ export class VehicleInsightsComponent implements OnInit {
       );
   }
 
-  
+
 
   getChartData() {
 
@@ -60,7 +66,6 @@ export class VehicleInsightsComponent implements OnInit {
       .subscribe((response) => {
         this.chartDataSOH = response;
         this.createChartForSOH()
-        
       }
       );
 
@@ -68,7 +73,6 @@ export class VehicleInsightsComponent implements OnInit {
       .subscribe((response) => {
         this.chartDataTemperature = response;
         this.createChartForTemperature()
-
       }
       );
 
@@ -83,7 +87,7 @@ export class VehicleInsightsComponent implements OnInit {
 
   onVehicleChange(event) {
     this.vehicleId = event.vin
-    this.getChartData();
+    this.route.navigateByUrl(`/screens/trip-mgmt/vehicle-insights/${this.vehicleId}`);
   }
 
 
@@ -120,7 +124,7 @@ export class VehicleInsightsComponent implements OnInit {
         },
       },
       xAxis: {
-        max:this.chartDataSOH.length + 20,
+        max: this.chartDataSOH.length + 20,
 
         title: {
           text: 'Cycle',
@@ -241,7 +245,7 @@ export class VehicleInsightsComponent implements OnInit {
         },
       },
       xAxis: {
-        max:this.chartDataTemperature.length + 20,
+        max: this.chartDataTemperature.length + 20,
         title: {
           text: 'Cycle',
           margin: 15,
@@ -312,7 +316,7 @@ export class VehicleInsightsComponent implements OnInit {
       {
         type: 'line',
         name: 'Temperature (C)',
-        data:  this.getTempPredMean(),
+        data: this.getTempPredMean(),
         marker: {
           symbol: 'circle',
           radius: 3, // Increase the marker size
@@ -362,7 +366,7 @@ export class VehicleInsightsComponent implements OnInit {
         },
       },
       xAxis: {
-        max:this.chartDataCCTime.length + 20,
+        max: this.chartDataCCTime.length + 20,
         title: {
           text: 'Cycle',
           margin: 15,
@@ -436,14 +440,14 @@ export class VehicleInsightsComponent implements OnInit {
         data: this.getCCPredMean(),
         marker: {
           symbol: 'circle',
-          radius: 3, // Increase the marker size
-          fillColor: 'black', // Set the inner color to black
-          lineColor: 'white', // Set the marker border (line) color to white
-          lineWidth: 1 // Set the marker border (line) width
+          radius: 3,
+          fillColor: 'black',
+          lineColor: 'white',
+          lineWidth: 1
 
         },
         lineColor: 'white',
-        lineWidth: 1 	//set line width
+        lineWidth: 1
       }]
     }
 
@@ -451,14 +455,15 @@ export class VehicleInsightsComponent implements OnInit {
   }
 
 
+  // range data for soh chart
   getRange(chartData) {
     const arr = []
     chartData.forEach(element => {
       arr[element.cycle_index] = [element.soh_minstd, element.soh_maxstd]
     });
 
-    for(let i=0;i<arr.length;i++){
-      if(!(i in arr)){
+    for (let i = 0; i < arr.length; i++) {
+      if (!(i in arr)) {
         arr[i] = null
       }
     }
@@ -466,14 +471,15 @@ export class VehicleInsightsComponent implements OnInit {
     return arr;
   }
 
+  // range data for Temperature chart
   getRangeForTemperature(chartData) {
     const arr = []
     chartData.forEach(element => {
       arr[element.cycle_index] = [element.temperature_minstd, element.temperature_maxstd]
     });
 
-    for(let i=0;i<arr.length;i++){
-      if(!(i in arr)){
+    for (let i = 0; i < arr.length; i++) {
+      if (!(i in arr)) {
         arr[i] = null
       }
     }
@@ -481,14 +487,15 @@ export class VehicleInsightsComponent implements OnInit {
     return arr;
   }
 
+  // range data for CC chart
   getRangeForCCTime(chartData) {
     const arr = []
     chartData.forEach(element => {
       arr[element.cycle_index] = [element.cc_minstd, element.cc_maxstd]
     });
 
-    for(let i=0;i<arr.length;i++){
-      if(!(i in arr)){
+    for (let i = 0; i < arr.length; i++) {
+      if (!(i in arr)) {
         arr[i] = null
       }
     }
@@ -496,81 +503,87 @@ export class VehicleInsightsComponent implements OnInit {
     return arr;
   }
 
-  getSohMean(){
+  // dash line data for SOH  
+  getSohMean() {
     const arr = []
     this.chartDataSOH.forEach(element => {
       arr[element.cycle_index] = element.soh_mean
     });
-    for(let i=0;i<arr.length;i++){
-      if(!(i in arr)){
+    for (let i = 0; i < arr.length; i++) {
+      if (!(i in arr)) {
         arr[i] = null
       }
     }
     return arr;
   }
 
-  getSohPredMean(){
+  // line data for SOH 
+  getSohPredMean() {
     const arr = []
     this.chartDataSOH.forEach(element => {
       arr[element.cycle_index] = element.soh_pred_smooth
     });
 
-    for(let i=0;i<arr.length;i++){
-      if(!(i in arr)){
+    for (let i = 0; i < arr.length; i++) {
+      if (!(i in arr)) {
         arr[i] = null
       }
     }
     return arr;
   }
 
-  getTempMean(){
+  // dash line data for Temp 
+  getTempMean() {
     const arr = []
     this.chartDataTemperature.forEach(element => {
       arr[element.cycle_index] = parseFloat(element.temperature_mean)
     });
-    for(let i=0;i<arr.length;i++){
-      if(!(i in arr)){
+    for (let i = 0; i < arr.length; i++) {
+      if (!(i in arr)) {
         arr[i] = null
       }
     }
     return arr;
   }
 
-  getTempPredMean(){
+  // line data for temp 
+  getTempPredMean() {
     const arr = []
     this.chartDataTemperature.forEach(element => {
       arr[element.cycle_index] = element.temperature
     });
 
-    for(let i=0;i<arr.length;i++){
-      if(!(i in arr)){
+    for (let i = 0; i < arr.length; i++) {
+      if (!(i in arr)) {
         arr[i] = null
       }
     }
     return arr;
   }
 
-  getCCMean(){
+  // dash line data for CC 
+  getCCMean() {
     const arr = []
     this.chartDataCCTime.forEach(element => {
       arr[element.cycle_index] = parseFloat(element.cc_mean)
     });
-    for(let i=0;i<arr.length;i++){
-      if(!(i in arr)){
+    for (let i = 0; i < arr.length; i++) {
+      if (!(i in arr)) {
         arr[i] = null
       }
     }
     return arr;
   }
 
-  getCCPredMean(){
+  // line data for CC 
+  getCCPredMean() {
     const arr = []
     this.chartDataCCTime.forEach(element => {
       arr[element.cycle_index] = element.cc_smooth
     });
 
-    for(let i=0;i<arr.length;i++){
-      if(!(i in arr)){
+    for (let i = 0; i < arr.length; i++) {
+      if (!(i in arr)) {
         arr[i] = null
       }
     }
