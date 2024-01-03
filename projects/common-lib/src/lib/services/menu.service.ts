@@ -3,25 +3,27 @@ import { Injectable } from '@angular/core';
 import { AccountResourceService, UserDTO } from 'api-lib';
 import { MenuGroupDTO } from 'api-lib/model/menuGroupDTO';
 import { MenuItemsDTO } from 'api-lib/model/menuItemsDTO';
-import { Observable, forkJoin, mergeMap, of } from 'rxjs';
+import { Observable, mergeMap, of } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class MenuService {
-  private userAuthorities: string[] = [];
+  clickedMenuItemAuthorities: string[] = [];
+  localStorage: Storage = window.localStorage;
 
   constructor(
     private http: HttpClient,
     private accountResourceService: AccountResourceService,
-  ) {}
+  ) { this.clickedMenuItemAuthorities = JSON.parse(this.localStorage.getItem('clickedMenuItemAuthorities')) || [];
+    }
 
   getMenuData(): Observable<any> {
     return this.accountResourceService.getAccountDetailsUsingGET().pipe(
       mergeMap((userData: UserDTO) => {
+        this.localStorage.setItem('authorityData', JSON.stringify(userData));
         console.log('User Data:', userData);
-        this.userAuthorities = this.extractAuthoritiesFromMenu(userData.menuGroups);
-  
+       
         const menuGroups: MenuGroupDTO[] = userData.menuGroups || [];
         const menuData: MenuItemsDTO[] = menuGroups.reduce(
           (acc: MenuItemsDTO[], menuGroup: MenuGroupDTO) =>
@@ -36,24 +38,14 @@ export class MenuService {
       })
     );
   }
-
-  private extractAuthoritiesFromMenu(menuGroups: MenuGroupDTO[]): string[] {
-    const authorities: string[] = [];
-    
-    menuGroups.forEach((group) => {
-      if (group.menuItems && Array.isArray(group.menuItems)) {
-        group.menuItems.forEach((menuItem) => {
-          if (menuItem.authorities && Array.isArray(menuItem.authorities)) {
-            authorities.push(...menuItem.authorities);
-          }
-        });
-      }
-    });
-
-    return authorities;
+  setClickedMenuItemAuthorities(authorities: string[]) {
+    this.clickedMenuItemAuthorities = authorities;
+    this.localStorage.setItem('clickedMenuItemAuthorities', JSON.stringify(authorities));
+    console.log('Clicked menu item authorities set:', this.clickedMenuItemAuthorities);
   }
 
-  hasAuthority(authority: string): boolean {
-    return this.userAuthorities.includes(authority);
+  getClickedMenuItemAuthorities(): string[] {
+    console.log('Getting clicked menu item authorities:', this.clickedMenuItemAuthorities);
+    return this.clickedMenuItemAuthorities;
   }
 }

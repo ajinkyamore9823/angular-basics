@@ -2,7 +2,7 @@ import { Component, OnInit, Renderer2,Inject,InjectionToken, ViewChild  } from '
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService, BinaryFileDetailsResourceService } from 'api-lib';
-import { ErrorHandlingService, IntercomService, PaginationComponent } from 'common-lib';
+import { ErrorHandlingService, IntercomService, MenuService, PaginationComponent } from 'common-lib';
 import * as moment_ from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
 
@@ -23,7 +23,9 @@ export class PackagesScreenComponent implements OnInit {
     private intercom: IntercomService,
     public packageService: PackageVersionResourceService, private renderer: Renderer2,
     public deviceControllerService: DeviceControllerService, public fileUploadRequestService: FileUploadRequestResourceService,
-    private binaryFileDetailsResourceService: BinaryFileDetailsResourceService
+    private binaryFileDetailsResourceService: BinaryFileDetailsResourceService,
+    public menuService: MenuService
+
   ) { }
   @ViewChild('dgnPagination') elPagination: any
   displayedColumns: string[] = ['File Name', 'File Size', 'File Type','Created By', ' '];
@@ -63,6 +65,9 @@ export class PackagesScreenComponent implements OnInit {
       value :"25"
     }
   ];
+  createNewFile = false;
+  authorities: any;
+
 
   onNewFileClicked() {
     this.router.navigateByUrl('/screens/binary-upload/new');
@@ -239,5 +244,14 @@ export class PackagesScreenComponent implements OnInit {
     if(this.elPagination) {
       this.elPagination.resetPage();
     }
+  }
+
+  ngAfterViewInit(): void {
+    this.checkAuthorities();
+  }
+  
+  checkAuthorities() {
+    this.authorities = this.menuService.getClickedMenuItemAuthorities();
+    this.createNewFile = this.authorities.includes('file-mgmt:upload-binary-file');
   }
 }

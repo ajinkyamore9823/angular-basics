@@ -2,7 +2,7 @@ import { ChangeDetectorRef, Component, OnInit, Renderer2, ViewChild } from '@ang
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService, PackageVersionFilterDTO, PackageDataResourceService } from 'api-lib';
-import { ErrorHandlingService, IntercomService, PaginationComponent } from 'common-lib';
+import { ErrorHandlingService, IntercomService, MenuService, PaginationComponent } from 'common-lib';
 import * as moment_ from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -43,7 +43,9 @@ export class PackagesScreenComponent implements OnInit {
 
     private cdRef: ChangeDetectorRef,
     private dialog: MatDialog,
-    private accountResourceService: AccountResourceService
+    private accountResourceService: AccountResourceService,
+    public menuService: MenuService
+
 
   ) { }
 
@@ -107,8 +109,8 @@ export class PackagesScreenComponent implements OnInit {
   searchQuery: string = '';
   totalPackage =0;
   displayDisableBtn: any;
-
- 
+  showNewVersion = false;
+  authorities: any;
  
 
   // createCampaign() {
@@ -319,6 +321,15 @@ export class PackagesScreenComponent implements OnInit {
         });
       }
     });
+  }
+
+  ngAfterViewInit(): void {
+    this.checkAuthorities();
+  }
+  
+  checkAuthorities() {
+    this.authorities = this.menuService.getClickedMenuItemAuthorities();
+    this.showNewVersion = this.authorities.includes('file-mgmt:create-package-version');
   }
 }
 

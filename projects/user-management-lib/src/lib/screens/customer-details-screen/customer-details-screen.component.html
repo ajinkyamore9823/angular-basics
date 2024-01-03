@@ -2,7 +2,7 @@
   breadcrumb="Customer Management > Customer Details">
   <div style="position: sticky;top: 0vh;background-color: #1f2327; z-index: 10000;"[ngStyle]="{'top': breadHeight}">
     <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
-      <app-button style="margin-left: 10px;" (click)="onCreateClicked()">New Customer</app-button>
+      <app-button *ngIf = "showNewCustomer" style="margin-left: 10px;" (click)="onCreateClicked()">New Customer</app-button>
     </div>
     <tabs [tabs]='["Customer Details"]' style="display: block;margin: 0 10px;"></tabs>
   </div>

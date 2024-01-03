@@ -154,7 +154,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit {
         this.campaignDataSource.data = x.content.map(x => {
           return {
             data: { id: x.campaignId },
-            "ACTION1": '',
+            "ACTION": '',
             "NAME": x.title,
             "DESCRIPTION": (x.description === null || x.description === undefined) ? 'NA' : x.description,
             "TARGET DEVICE TYPE": x.targetType,
