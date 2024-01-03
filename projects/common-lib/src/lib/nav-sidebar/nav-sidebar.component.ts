@@ -64,6 +64,7 @@ export class NavSidebarComponent implements OnInit {
             mode: menuItem.menuId,
             tooltip: menuItem.menuName,
             link: menuItem.pathUrl,
+            authorities: menuItem.authorities
           };
         }).filter(item => item !== null),
       };
@@ -72,16 +73,14 @@ export class NavSidebarComponent implements OnInit {
     console.log('Populated Nav Items:', this.navItems);
   }
 
-  handleMenuItemClick(group: any): void {
-    console.log('Clicked on menu item:', group);
-    this.router.navigate([group.link]);
-  }
-
   checkLocalStorage(item) {
     console.log('Checking local storage for item:', item);
     this.intercom.setPersist('selectedDevice', undefined);
     this.intercom.setPersist('selectionCustomer', undefined);
-  }
+    this.menuService.setClickedMenuItemAuthorities(item.authorities);
+    const clickedMenuItemAuthorities = this.menuService.getClickedMenuItemAuthorities();
+    console.log('Clicked menu item authorities in component:', clickedMenuItemAuthorities);
+   }
 
   showMenu(node: string) {
     this.navItems.forEach((item) => {
