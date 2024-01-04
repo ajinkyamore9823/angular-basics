@@ -381,7 +381,7 @@ export class PackagesScreenComponent implements OnInit {
       this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
       this.PAGES = this.dataSource.length;
       this.totalPackage = this.content.length;
-      this.loadingData = false; 
+      this.loadingData = false;
       console.log("data", data);
       console.log("Transformed content array:", this.content);
     console.log('Package Version Object:',this.content[0].packageVersionId);
@@ -402,8 +402,8 @@ export class PackagesScreenComponent implements OnInit {
     });
     setTimeout(() => {
       dialogRefProcessing.close();
-    }, 5000); 
-  
+    }, 5000);
+ 
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
     this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, null, 0, 1000).subscribe((data: any) => {
       console.log("packagedata", data.content);
@@ -583,3 +583,4 @@ hasPackageApproveAuthority(): boolean {
 }
 
 }
+
