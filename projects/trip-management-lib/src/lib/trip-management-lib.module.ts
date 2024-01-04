@@ -1,0 +1,94 @@
+import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { TripManagementLibComponent } from './trip-management-lib.component';
+import { VehicleMonitoringComponent } from './screens/vehicle-monitoring/vehicle-monitoring.component';
+import { CommonModule } from '@angular/common';
+import { TripManagementLibRoutingModule } from './trip-management-lib-routing.module';
+import { CommonLibModule } from 'common-lib';
+import { MatIconModule } from '@angular/material/icon';
+import { MatTableModule } from '@angular/material/table';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatListModule } from '@angular/material/list';
+import { NgxChartsModule } from '@swimlane/ngx-charts';
+import { ConfirmationPopupComponent } from './components/confirmation-popup/confirmation-popup.component';
+import { SuccessPopupComponent } from './components/success-popup/success-popup.component';
+import { MatButtonModule } from '@angular/material/button';
+import { RxStompService } from './service/rx-stomp.service';
+import { rxStompServiceFactory } from './service/rx-stomp-service-factory';
+import { GeofenceComponent } from './screens/geofence/geofence.component';
+import { DataTableComponent } from './components/data-table/data-table.component';
+import { NgxDatatableModule } from '@swimlane/ngx-datatable';
+import { UiSwitchModule } from 'ngx-ui-switch';
+import { GeofenceCreateComponent } from './screens/geofence-create/geofence-create.component';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {MatStepperModule} from '@angular/material/stepper';
+import {MatSelectModule} from '@angular/material/select';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import {MatInputModule} from '@angular/material/input';
+import {MatSliderModule} from '@angular/material/slider';
+import {MatCheckboxModule} from '@angular/material/checkbox';
+import { MatDialogModule } from '@angular/material/dialog';
+import { EditVehicleMonitoringComponent } from './components/edit-vehicle-monitoring/edit-vehicle-monitoring.component';
+import { EditScheduleComponent } from './components/edit-schedule/edit-schedule.component';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { TripDetailsComponent } from './screens/trip-details/trip-details.component';
+import { BatteryRangePredicitionComponent } from './screens/battery-range-predicition/battery-range-predicition.component';
+import { FleetInsightsComponent } from './screens/fleet-insights/fleet-insights.component';
+import { VehicleInsightsComponent } from './screens/vehicle-insights/vehicle-insights.component';
+
+@NgModule({
+  declarations: [
+    TripManagementLibComponent,
+    VehicleMonitoringComponent,
+    ConfirmationPopupComponent,
+    SuccessPopupComponent,
+    GeofenceComponent,
+    DataTableComponent,
+    GeofenceCreateComponent,
+    EditVehicleMonitoringComponent,
+    EditScheduleComponent,
+    TripDetailsComponent,
+    BatteryRangePredicitionComponent,
+    FleetInsightsComponent,
+    VehicleInsightsComponent
+  ],
+  imports: [
+    CommonModule,
+    TripManagementLibRoutingModule,
+    CommonLibModule,
+    MatIconModule,
+    MatTableModule,
+    MatSidenavModule,
+    MatListModule,
+    NgxChartsModule,
+    MatButtonModule,
+    UiSwitchModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatStepperModule,
+    MatSelectModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSliderModule,
+    MatCheckboxModule,
+    MatDialogModule,
+    MatSlideToggleModule,
+    NgxDatatableModule.forRoot({
+      messages: {
+        emptyMessage: 'No data to display', // Message to show when array is presented, but contains no values
+        totalMessage: 'total', // Footer total message
+        selectedMessage: 'selected' // Footer selected message
+      }
+    }),
+  ],
+  exports: [
+    TripManagementLibComponent
+  ],
+  providers: [
+    {
+      provide: RxStompService,
+      useFactory: rxStompServiceFactory,
+    }
+  ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
+})
+export class TripManagementLibModule { }

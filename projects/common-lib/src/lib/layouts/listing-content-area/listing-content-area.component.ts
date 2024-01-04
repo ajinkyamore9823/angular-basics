@@ -17,6 +17,7 @@ export class ListingContentAreaComponent implements OnInit {
   @Input() sortOptionChanged;
   @Input() selectedDevice;
   @Output() viewDevicesClicked = new EventEmitter<any>();
+  @Input() isCardSideBar; 
   constructor(private intercom: IntercomService) { }
 
   ngOnInit(): void {

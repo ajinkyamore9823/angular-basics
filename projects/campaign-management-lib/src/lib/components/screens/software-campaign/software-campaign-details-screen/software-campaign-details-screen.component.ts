@@ -92,9 +92,8 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
   ngOnInit(): void {
 
     this.queueService.getAccountDetailsUsingGET().subscribe((userDetails: any) => {
-     
       this.queueName = "DO_NOT_BIND_QUEUE@KPIT.COM";
-            this.emailId = "DO_NOT_BIND_QUEUE@KPIT.COM";
+      this.emailId = "DO_NOT_BIND_QUEUE@KPIT.COM";
       console.log('Queue Namertr:', this.queueName);
       console.log('email Name:', this.emailId);
      

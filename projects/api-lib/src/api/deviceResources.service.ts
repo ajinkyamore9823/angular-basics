@@ -31,7 +31,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class DeviceResourcesService {
 
-    protected basePath = 'https://backend-dev.azurefd.net/services/writebackcommands';
+    protected basePath = 'https://kamp-backend-demo.azurefd.net/services/writebackcommands';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -43,7 +43,7 @@ export class DeviceResourcesService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://backend-dev.azurefd.net/services/writebackcommands';
+        this.basePath = 'https://kamp-backend-demo.azurefd.net/services/writebackcommands';
     }
 
     /**

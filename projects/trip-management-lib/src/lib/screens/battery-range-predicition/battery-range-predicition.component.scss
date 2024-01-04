@@ -1,0 +1,223 @@
+.container {
+    display: grid;
+    grid-template-columns: 2.5fr 0.25fr 0.25fr;
+    grid-template-rows: 1fr 2.3fr 0.1fr;
+    gap: 0px 0px;
+    grid-auto-flow: row;
+}
+
+::ng-deep .mat-form-field-appearance-outline .mat-form-field-flex {
+    color: rgb(237, 185, 185);
+    width: 250px;
+    padding: 0 0.75em 0 0.75em;
+    margin-top: -0.25em;
+    position: relative;
+}
+
+#myMap {
+    height: 100%;
+    width: 100%;
+}
+
+.dropdowncontainer {
+    border-radius: 10px;
+    background: #202B37;
+    display: flex;
+    width: 100%;
+    padding: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    height: 110px;
+    margin-top: 22px;
+    left: 114px;
+}
+
+.mid-upper-container {
+    border-radius: 10px;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 0px;
+    width: 100%;
+    height: 100px;
+    background: #202B37;
+}
+
+.inner-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+    gap: 4px;
+    width: 50%;
+    height: 100px;
+    flex: none;
+    order: 0;
+    align-self: stretch;
+    flex-grow: 1;
+}
+
+.set-bordr {
+    border-right: 1px solid rgba(109, 110, 112, 0.4);
+}
+
+.inner-content {
+    width: 198px;
+    height: 18px;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 18px;
+    color: #FFFFFF;
+    opacity: 0.5;
+}
+
+.inner-text-val {
+    width: 102px;
+    height: 24px;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: #FFFFFF;
+}
+
+.graphcontainer {
+    border-radius: 10px;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 0px;
+    width: 100%;
+    height: 434px;
+    background: #202B37;
+}
+
+.graphcontainer1 {
+    border-radius: 10px;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 0px;
+    width: 100%;
+    height: 134px;
+    // background: #202B37;
+}
+
+.setMap {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    padding: 0px;
+    width: 100%;
+    height: 331px;
+    background: #202B37;
+    margin-bottom: 30px;
+    border-radius: 8px;
+}
+
+
+.left-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 16px 24px;
+    gap: 16px;
+    // width: 469px;
+    width: 50%;
+    height: 331px;
+}
+
+
+.left-map-content {
+    // display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 10px;
+    width: 421px;
+    margin-bottom: 20px;
+    // height: 46px;
+}
+
+
+.left-map-value {
+    display: inline-block;
+    margin-right: 5px;
+    width: 100%;
+    height: 18px;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 18px;
+    color: #FFFFFF;
+    opacity: 0.5;
+    font-weight: bold;
+
+}
+
+
+
+.left-map-text {
+    display: inline-block;
+    margin-right: 10px;
+    width: 200%;
+    height: 24px;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: #FFFFFF;
+    white-space: nowrap;
+    overflow: hidden;
+    word-wrap: break-word;
+}
+
+
+
+.map-container-dashboard {
+    position: relative;
+    border-radius: 0 0 10px 10px;
+    width: 100%;
+    height: 440px;
+    flex: 0 0 50%;
+    max-width: 50%;
+    padding-right: 15px;
+    padding-left: 15px;
+    // margin-top: 8px;    
+}
+
+
+
+.ryt-container {
+    width: 809px;
+    height: 331px;
+    // background: #FFFFFF;
+}
+
+::ng-deep .mat-option-text {
+    color: white;
+}
+
+::ng-deep .h-100 {
+    height: 100vh !important;
+    overflow-y: auto;
+}
+
+::ng-deep .menu-container {
+    display: inline-flex;
+    padding: 0.3em 1em;
+    border: 1px solid #7B7B7B !important;
+    border-radius: 8px !important;
+    flex-direction: row;
+    align-items: center;
+    background: #344754 !important;
+    min-width: 200px;
+    width: 100%;
+    overflow: hidden;
+    z-index: 100000000;
+    justify-content: space-between;
+    height: auto !important;
+}
+

@@ -104,6 +104,30 @@ const routes: Routes = [
         },
       },
       {
+        path: 'fleet-mgmt',
+        loadChildren: () => import('../fleet-management/fleet-management.module').then(m => m.FleetManagementModule),
+        data: {
+          breadcrumb: 'Fleet Management',
+          subTitle: 'Fleet Management'
+        },
+      },
+      {
+        path: 'driver-mgmt',
+        loadChildren: () => import('../driver-management/driver-management.module').then(m => m.DriverManagementModule),
+      data: {
+          breadcrumb: 'Driver Management',
+          subTitle: 'Driver Management'
+        },
+      },
+      {
+        path: 'trip-mgmt',
+        loadChildren: () => import('../trip-management/trip-management.module').then(m => m.TripManagementModule),
+        data: {
+          breadcrumb: 'Trip Management',
+          subTitle: 'Trip Management'
+        },
+      },
+      {
         path: '',
         redirectTo: 'dashboard',
         pathMatch: 'full'

@@ -1,0 +1,21 @@
+.label{
+    font-size: 12px; font-family: 'Helvetica Neue';color: #BBBDC0;
+}
+
+.label-text{
+    font-size: 14px; font-family: 'Helvetica Neue';
+}
+
+.divider{
+    position: absolute;
+    width: 90%;
+    left: 25px;
+    color: rgba(109,110,112,.33);
+    border: 1px solid rgba(109, 110, 112, 0.4);
+}
+
+::ng-deep .cancelBtn button{
+    background-color:#202e3800!important;
+    border: 1px solid #d9dbcc;
+    border-radius: 10px;
+}

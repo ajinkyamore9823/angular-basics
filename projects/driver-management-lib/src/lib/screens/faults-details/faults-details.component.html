@@ -1,0 +1,31 @@
+<div class="upper-container row" 
+            style="width:100%;height: auto;border-radius: 8px;background: #212C38;display: block;">
+              <mat-table [dataSource]="faultDataSource" class="mat-elevation-z8" style="padding-top: 10px;">
+                <ng-container *ngFor="let col of faultdisplayedColumns" [matColumnDef]="col">
+                  <mat-header-cell *matHeaderCellDef
+                    style="color: #FFFFFF;font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                    <div>{{ col | uppercase}} &nbsp;</div>
+                    <!-- <img *ngIf="col !== ' '" (click)="sort(col)" src="assets/img/sort.svg"
+                      style="width: auto;height: auto;" /> -->
+                      <button *ngIf="col === 'information'" mat-icon-button style="position: relative;left:5em; color: #FFFFFF;"  aria-label="Example icon-button with a menu">
+                        <mat-icon>more_vert</mat-icon>
+                      </button>
+                  </mat-header-cell>
+                  <mat-cell *matCellDef="let element" style="padding-left: 1em !important;">
+                    <div *ngIf="col !== ' '" 
+                      style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;text-overflow: ellipsis;overflow: hidden; margin: 0 25px 0 0; cursor: pointer;"
+                      title="{{element[col]}}"> {{element[col] || '-' }}</div>
+                  </mat-cell>
+                </ng-container>
+                <mat-header-row *matHeaderRowDef="faultdisplayedColumns"
+                      style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;border-radius: 12px; min-height: 36px ;">
+                    </mat-header-row>
+                    <mat-row class="row-details" *matRowDef="let row; columns: faultdisplayedColumns;"
+                      (mouseenter)="mouseEnter(row)" (mouseleave)="mouseLeave(row)" style="margin: 0px 23px;
+                border-bottom: 1px solid rgba(109, 110, 112, 0.4);">
+                    </mat-row>
+              </mat-table>
+              
+            </div>
+
+

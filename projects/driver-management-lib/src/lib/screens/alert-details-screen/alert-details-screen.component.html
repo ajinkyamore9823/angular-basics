@@ -1,0 +1,93 @@
+<div class="upper-container row">
+  <mat-table
+    *ngIf="isListView"
+    [dataSource]="alertstDataSource"
+    class="mat-elevation-z8"
+    style="padding-top: 10px"
+  >
+    <ng-container
+      *ngFor="let col of alertsDisplayedColumns"
+      [matColumnDef]="col"
+    >
+      <mat-header-cell
+        *matHeaderCellDef
+        class="table-headers"
+        [ngClass]="col === ' ' ? 'switch-option-header' : ''"
+      >
+        <div>{{ col | uppercase }}</div>
+        <!-- <img
+          *ngIf="col !== ' '"
+          (click)="sort(col)"
+          src="assets/img/sort.svg"
+          style="width: auto; height: auto"
+        /> -->
+        <img
+          *ngIf="col === ' '"
+          [ngClass]="!isListView ? 'inactive-btn' : ''"
+          class="toggle-btn toggle-btn-list"
+          width="48px"
+          src="{{
+            isListView
+              ? 'assets/img/list-selected.png'
+              : 'assets/img/list-deselected.png'
+          }}"
+          (click)="!isListView ? toggleView() : ''"
+        />
+        <img
+          *ngIf="col === ' '"
+          [ngClass]="isListView ? 'inactive-btn' : ''"
+          class="toggle-btn toggle-btn-map"
+          width="48px"
+          src="{{
+            isListView
+              ? 'assets/img/map-deselected.png'
+              : 'assets/img/map-selected.png'
+          }}"
+          (click)="isListView ? toggleView() : ''"
+        />
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element" style="padding-left: 1em !important">
+        <div *ngIf="col !== ' '" class="table-cell" title="{{ element[col] }}">
+          {{ element[col] || "-" }}
+        </div>
+      </mat-cell>
+    </ng-container>
+    <mat-header-row *matHeaderRowDef="alertsDisplayedColumns" class="table-row">
+    </mat-header-row>
+    <mat-row
+      class="row-details"
+      *matRowDef="let row; columns: alertsDisplayedColumns.slice(0, -1)"
+      (mouseenter)="mouseEnter(row)"
+      (mouseleave)="mouseLeave(row)"
+    >
+    </mat-row>
+  </mat-table>
+</div>
+<div class="map-container" [ngClass]="isListView ? 'd-none':''">
+  <div class="option-container">
+    <img
+      [ngClass]="!isListView ? 'inactive-btn' : ''"
+      class="toggle-btn toggle-btn-list"
+      width="48px"
+      src="{{
+        isListView
+          ? 'assets/img/list-selected.png'
+          : 'assets/img/list-deselected.png'
+      }}"
+      (click)="!isListView ? toggleView() : ''"
+    />
+    <img
+      [ngClass]="isListView ? 'inactive-btn' : ''"
+      class="toggle-btn toggle-btn-map"
+      width="48px"
+      src="{{
+        isListView
+          ? 'assets/img/map-deselected.png'
+          : 'assets/img/map-selected.png'
+      }}"
+      (click)="isListView ? toggleView() : ''"
+    />
+  </div>
+  <div id="alertsMap"></div>
+</div>
+

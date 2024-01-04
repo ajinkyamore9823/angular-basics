@@ -4,7 +4,7 @@
 
 export const environment = {
     production: false,
-    baseUrl: 'https://backend-dev.azurefd.net/services/profileservice'// 'https://api.dev.pioneertelematics.com',
+    baseUrl: 'https://kamp-backend-demo.azurefd.net/services/profileservice'// 'https://api.dev.pioneertelematics.com',
     // aws_project_region: 'eu-west-1',
     // aws_cognito_region: 'eu-west-1',
     // aws_user_pools_id: 'eu-west-1_BohVY32wg',
