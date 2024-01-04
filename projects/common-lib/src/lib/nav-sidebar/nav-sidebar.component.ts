@@ -74,7 +74,6 @@ export class NavSidebarComponent implements OnInit {
   }
 
   checkLocalStorage(item) {
-    console.log('Checking local storage for item:', item);
     this.intercom.setPersist('selectedDevice', undefined);
     this.intercom.setPersist('selectionCustomer', undefined);
     this.menuService.setClickedMenuItemAuthorities(item.authorities);
