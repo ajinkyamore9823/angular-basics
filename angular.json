@@ -699,6 +699,99 @@
           }
         }
       }
+    },
+    "DriverManagementLib": {
+      "projectType": "library",
+      "root": "projects/driver-management-lib",
+      "sourceRoot": "projects/driver-management-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/driver-management-lib/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/driver-management-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/driver-management-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/driver-management-lib/src/test.ts",
+            "tsConfig": "projects/driver-management-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/driver-management-lib/karma.conf.js"
+          }
+        }
+      }
+    },
+    "FleetManagementLib": {
+      "projectType": "library",
+      "root": "projects/fleet-management-lib",
+      "sourceRoot": "projects/fleet-management-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/fleet-management-lib/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/fleet-management-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/fleet-management-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/fleet-management-lib/src/test.ts",
+            "tsConfig": "projects/fleet-management-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/fleet-management-lib/karma.conf.js"
+          }
+        }
+      }
+    },
+    "TripManagementLib": {
+      "projectType": "library",
+      "root": "projects/trip-management-lib",
+      "sourceRoot": "projects/trip-management-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/trip-management-lib/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/trip-management-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/trip-management-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/trip-management-lib/src/test.ts",
+            "tsConfig": "projects/trip-management-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/trip-management-lib/karma.conf.js"
+          }
+        }
+      }
     }
     
   },

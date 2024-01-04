@@ -1,0 +1,34 @@
+::ng-deep .form-control, input:disabled, .ng-touched .ng-dirty .ng-valid {
+    background-color: transparent;
+    color: #FFF;
+    border: 1px solid #7B7B7B;
+    border-radius: 8px;
+    height: 45px;
+    font-family: 'Helvetica Neue';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 19px;
+    
+    &:focus {
+      background-color: transparent;
+      color: #FFF;
+      border: 1px solid #7B7B7B;
+    }
+}
+
+::ng-deep .mat-checkbox-frame {
+    border-color: var(--border) !important;
+}
+  
+::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background,
+  .mat-checkbox-checked.mat-accent .mat-checkbox-background {
+    background-color: var(--yellow) !important;
+}
+  
+::ng-deep mat-checkbox.mat-checkbox-checked {
+    .mat-checkbox-background {
+      background-color: var(--yellow) !important;
+    }
+}
+  

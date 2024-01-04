@@ -1,4 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { IntercomService } from '../../services/intercom.service';
+import { LocalStorageService } from '../../services/local-storage.service';
+
 
 @Component({
   selector: 'searchbar',
@@ -12,8 +15,9 @@ export class SearchbarComponent implements OnInit {
   @Input() filterDataKeys: Array<string>;
   @Output() afterSearch = new EventEmitter();
   filteredContents = null;
+  selectedModule;
 
-  constructor() {}
+  constructor( private intercom: IntercomService, private localStorage: LocalStorageService,) {}
 
   ngOnInit(): void {
     if (this.searchLabels.length === 0){
@@ -21,6 +25,18 @@ export class SearchbarComponent implements OnInit {
     } else {
       this.filterDataKeys = this.searchLabels;
     }
+
+    this.selectedModule = JSON.parse(this.localStorage.getItem('selectedModule'));
+    const vin = this.intercom.getPersist('selectedVIN')
+
+    setTimeout(() => {
+    if (this.selectedModule === 'trip-mgmt'){
+    if(vin){
+      this.updateSearchModel(vin)
+    }
+    }
+  },2000)
+
   }
 
   updateSearchModel(text: string) {

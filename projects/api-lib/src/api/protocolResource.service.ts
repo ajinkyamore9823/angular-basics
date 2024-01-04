@@ -43,7 +43,7 @@ export class ProtocolResourceService {
             this.basePath = basePath || configuration.basePath || this.basePath;
         
         }
-        this.basePath = 'https://backend-dev.azurefd.net/services/device-management';
+        this.basePath = 'https://kamp-backend-demo.azurefd.net/services/device-management';
     }
 
     /**

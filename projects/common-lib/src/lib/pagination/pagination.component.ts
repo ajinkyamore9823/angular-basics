@@ -37,9 +37,12 @@ export class PaginationComponent implements OnInit {
     const arr = Array.from(Array(this.pageCount).keys()).map(d => d + 1);
     // const startCount = this.currentPage - this.visiblePages <= this.visiblePages ? 0 : this.currentPage - this.visiblePages;
     // const endCount = this.currentPage + 1 >= this.pageCount ? this.pageCount : this.currentPage + 1;
-    const startCount = (this.currentPage - 2) <= 0 ? 0:this.currentPage - 2
-    const endCount = (this.currentPage + 1) < this.pageCount ? this.currentPage + 1:arr.length
+    const startCount = (this.currentPage - 3) <= 0 ? 0:this.currentPage - 3
+    let endCount = (this.currentPage + 2) < this.pageCount ? this.currentPage + 2:arr.length
     // console.log(arr.slice(startCount, endCount))
+    if (endCount - startCount < 5) {
+      endCount = Math.min(startCount + 5, arr.length);
+    }
     return arr.slice(startCount, endCount);
   }
 

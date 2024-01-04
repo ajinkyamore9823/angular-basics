@@ -91,6 +91,8 @@ import { MultiSelectTableComponent } from './multi-select-table/multi-select-tab
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { ConfigListingSidebarComponent } from './config-listing-sidebar/config-listing-sidebar.component';
 import { DataTableLibComponent } from './data-table/data-table.component';
+import { MultiSelectTableVehicleComponent } from './multi-select-table-vehicle/multi-select-table-vehicle.component';
+import { CardListSidebarComponent } from './card-list-sidebar/card-list-sidebar.component';
 
 @NgModule({
   declarations: [
@@ -164,7 +166,9 @@ import { DataTableLibComponent } from './data-table/data-table.component';
     DeviceCardComponent,
     MultiSelectTableComponent,
     ConfigListingSidebarComponent,
-    DataTableLibComponent
+    DataTableLibComponent,
+    MultiSelectTableVehicleComponent,
+    CardListSidebarComponent
   ],
   imports: [
     ModalModule.forRoot(),
@@ -254,7 +258,8 @@ import { DataTableLibComponent } from './data-table/data-table.component';
     DeviceCardComponent,
     ConfigListingSidebarComponent,
     DataTableLibComponent,
-    MultiSelectTableComponent
+    MultiSelectTableComponent,
+    MultiSelectTableVehicleComponent
   ],
   entryComponents: [
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,

@@ -34,7 +34,7 @@ import { CampaignApprovalReqDTO } from '../model/campaignApprovalReqDTO';
 @Injectable()
 export class CampaignDataResourceService {
 
-    protected basePath = 'https://backend-dev.azurefd.net/services/campaignmgmt';
+    protected basePath = 'https://kamp-backend-demo.azurefd.net/services/campaignmgmt';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -46,7 +46,7 @@ export class CampaignDataResourceService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://backend-dev.azurefd.net/services/campaignmgmt';
+        this.basePath = 'https://kamp-backend-demo.azurefd.net/services/campaignmgmt';
     }
 
     /**

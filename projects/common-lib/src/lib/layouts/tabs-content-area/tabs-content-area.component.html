@@ -1,6 +1,6 @@
 <div class="setPostnWdt">
 
-   <div style="position: sticky;top: 0vh;background-color: #1f2327;z-index: 10000;" [ngStyle]="{'top': breadHeight}">
+   <div style="position: sticky;top: 0px;background-color: #1f2327;z-index: 10000;" [ngStyle]="">
     <div *ngIf="!mainContentOptions.refreshBtn; else showRefresh;" class="commonStyle"  >
       <!-- style="position: absolute;top: 8px;right: 0;z-index: 10000;"> -->
       <app-button *ngIf="mainContentOptions.createBtn" class="mrgnRyt" style="margin-top: 10px; margin-bottom: 10px;"
@@ -10,7 +10,7 @@
       <app-button *ngIf="mainContentOptions.cancleBtn" class="forOverRideStyle" (click)="onEditClicked()" style="margin-top: 10px; margin-bottom: 10px;">{{ mainContentOptions.cancleBtn }}
       </app-button>
     </div>
-    
+
     <ng-template #showRefresh>
       <!-- <div style="position: absolute;right: 0;z-index: 10000; top: 1em;">
         <img style="height: 24px;width: 24px;margin: 0 1em;cursor: pointer;" (click)="mainContentOptions.onRefreshBtn()"

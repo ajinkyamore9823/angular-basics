@@ -27,7 +27,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class TblActionMasterResourceService {
 
-    protected basePath = 'https://backend-dev.azurefd.net/services/healthmonitoring-management';
+    protected basePath = 'https://kamp-backend-demo.azurefd.net/services/healthmonitoring-management';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 

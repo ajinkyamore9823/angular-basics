@@ -108,3 +108,4 @@ export * from './lib//multi-select-table/multi-select-table.component'
 export * from './lib/services/logging.service';
 export * from './lib/config-listing-sidebar/config-listing-sidebar.component';
 export * from './lib/data-table/data-table.component';
+export * from './lib//multi-select-table-vehicle/multi-select-table-vehicle.component';

@@ -1,0 +1,64 @@
+div,
+p,
+label,
+h3,
+button,
+span {
+  font-family: "Work Sans" !important;
+}
+
+.tabs-container {
+  padding-right: 12px;
+}
+
+.active-feature {
+  background-color: #c1d82f !important;
+
+  max-width: 25%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  label,
+  p {
+    color: black;
+    opacity: 1;
+    margin: 0 !important;
+  }
+
+  label {
+    font-size: 20px;
+    font-weight: 400;
+  }
+
+  img {
+    opacity: 1;
+  }
+}
+
+.feature-slot {
+  background-color: #232f37;
+  cursor: pointer;
+  max-width: 25%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  label {
+    font-size: 20px;
+    font-weight: 400;
+  }
+
+  p {
+    opacity: 0.6;
+    margin: 0 !important;
+  }
+
+  img {
+    filter: invert(0.5);
+  }
+}
+.img-resize {
+  width: 45px !important;
+  height: 45px !important;
+}

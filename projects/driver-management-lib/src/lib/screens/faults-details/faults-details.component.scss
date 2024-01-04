@@ -1,0 +1,15 @@
+.upper-container {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    // background: rgba(41, 61, 74, 0.457425);
+    width: 883px;
+    height: 282px;
+    border: #202e38;
+  
+    border-radius: 8px;
+  }
+   .mat-column-information {
+    flex: 0 0 28% !important;
+   
+  }

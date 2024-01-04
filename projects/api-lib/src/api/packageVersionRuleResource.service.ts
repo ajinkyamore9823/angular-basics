@@ -39,7 +39,7 @@ export class PackageVersionRuleResourceService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://backend-dev.azurefd.net/services/packaging';
+        this.basePath = 'https://kamp-backend-demo.azurefd.net/services/packaging';
     }
 
     /**
