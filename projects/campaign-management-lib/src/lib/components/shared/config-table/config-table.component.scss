@@ -386,8 +386,8 @@ display: flex;
 //   max-width:170px;
 // }
 
-:host ::ng-deep .mat-header-row .mat-header-cell.cdk-column-ACTION1,
-:host ::ng-deep .mat-row .mat-cell.cdk-column-ACTION1 {
+:host ::ng-deep .mat-header-row .mat-header-cell.cdk-column-SELECT,
+:host ::ng-deep .mat-row .mat-cell.cdk-column-SELECT {
   max-width:80px;
 }
 
