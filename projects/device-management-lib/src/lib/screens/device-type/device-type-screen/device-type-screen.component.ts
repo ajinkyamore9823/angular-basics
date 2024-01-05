@@ -1,6 +1,6 @@
 import { Component, OnInit, Renderer2 } from '@angular/core';
 import { DeviceTypeControllerService, ContentDataMappingResourceService, PackageVersionResourceService, DeviceControllerService, ReferenceDataFilesControllerService, } from 'api-lib';
-import { IntercomService } from 'common-lib';
+import { IntercomService, MenuService } from 'common-lib';
 import { Router } from '@angular/router';
 import { COMPONENT_STATE } from 'common-lib';
 import { Subject } from 'rxjs';
@@ -42,7 +42,9 @@ export class DeviceTypeScreenComponent implements OnInit {
     private packageVersionResourceService: PackageVersionResourceService,
     private deviceControllerService: DeviceControllerService,
     private referencedatatypecontrollerservice: ReferenceDataFilesControllerService,
-    private renderer: Renderer2
+    private renderer: Renderer2,
+    public menuService: MenuService
+
 
   ) { }
 
@@ -115,8 +117,9 @@ export class DeviceTypeScreenComponent implements OnInit {
   filename: string;
   additionalinforamation: string;
   isdownload: any;
-
-
+  showNewDeviceButton=false;
+  showEditDeviceButton= false;
+  authorities: any;
 
 
   selectedTab(tab) {
@@ -605,6 +608,17 @@ export class DeviceTypeScreenComponent implements OnInit {
   }
   clearSearchText() {
     this.searchDevice = '';
+  
+  }
+
+  ngAfterViewInit(): void {
+    this.checkAuthorities();
+  }
+  
+  checkAuthorities() {
+    this.authorities = this.menuService.getClickedMenuItemAuthorities();
+    this.showNewDeviceButton = this.authorities.includes('device-types:create-device-type');
+    this.showEditDeviceButton = this.authorities.includes('device-types:update-device-type');
   
   }
 

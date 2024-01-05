@@ -9,8 +9,8 @@
   <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
 
 
-    <app-button [ngStyle]="" style="margin-right: 10px;"(click)="onCreateClicked()">NEW GROUP</app-button>
-    <app-button *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null " (click)="onEditClicked()" [isDisabled]="!isEdit">EDIT GROUP
+    <app-button *ngIf = "showNewGroup" [ngStyle]="" style="margin-right: 10px;"(click)="onCreateClicked()">NEW GROUP</app-button>
+    <app-button *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null && showEditGroup" (click)="onEditClicked()" [isDisabled]="!isEdit">EDIT GROUP
     </app-button>
   </div>
     </div>

@@ -28,7 +28,7 @@
         </mat-radio-group>
         <ng-container *ngIf="column == 'ACTION'">
           <div (click)="onEventClicked($event)">
-            <button *ngIf="element['CAMPAIGN STATUS'] !== 'REJECTED' && element['CAMPAIGN STATUS'] !== 'CREATED'"
+            <button *ngIf="element['CAMPAIGN STATUS'] !== 'REJECTED' && element['CAMPAIGN STATUS'] !== 'CREATED'&& showCancelBtn"
               (click)="onStopClicked(element)"
               matTooltip="Cancel" class="action-button stop-button" style="background: none; border: none; padding: 0;">
               <img *ngIf="element['CAMPAIGN STATUS'] !== 'CANCELLED'" src="assets/img/Stop.svg" id="stop" />
@@ -154,10 +154,10 @@
                       class="circle-element"></div>
                   </div>
                   <div class="plus-sign" matTooltip="Start" *ngIf="column == 'ACTION'">
-                    <button mat-icon-button (click)="handleButtonClick(element, $event)" id="playButton">
+                    <button mat-icon-button (click)="handleButtonClick(element, $event)" id="playButton" *ngIf = "showPlayBtn">
                       <ng-container
                         *ngIf="dataSource[0]['ORCHESTRATION TYPE'] === 'MANUAL' && element['BATCH STATUS'] === 'pending'">
-                        <ng-container *ngIf="element['ACTION'] !== false">
+                        <ng-container *ngIf="element['ACTION'] !== false ">
                           <img class="playicon" src="assets/img/Play.svg" alt="Play" />
                         </ng-container>
                         <ng-container *ngIf="element['ACTION'] === false">
