@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { CustomerDTO } from 'api-lib';
-import { IntercomService, emailValidator, ErrorHandlingService, TOASTER_TYPES } from 'common-lib';
+import { IntercomService, emailValidator, ErrorHandlingService, TOASTER_TYPES, MenuService } from 'common-lib';
 import { UserResourceService } from 'api-lib';
 import { Router } from '@angular/router';
 
@@ -30,15 +30,25 @@ export class NewCustomerScreenComponent implements OnInit {
     private intercom: IntercomService,
     private userResourceService: UserResourceService,
     private dialog: MatDialog,
-    public errorHandlingService: ErrorHandlingService, private router: Router) { }
+    public errorHandlingService: ErrorHandlingService, private router: Router,
+    public menuService: MenuService
+    ) { }
 
   ngOnInit(): void {
+    const createAuthority = 'customers:update-customer';
+    this.contentOptions.createBtn = this.hasAuthority(createAuthority) ? 'Create Customer' : null;
     this.newCustomerForm = new FormGroup({
       customerName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z0-9])([-. &a-zA-Z0-9]+[a-zA-Z0-9])?$/)), Validators.maxLength(255), Validators.minLength(3)]),
       email: new FormControl(null, [Validators.email, Validators.required, emailValidator]),
       phoneNumber: new FormControl(null, [Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
       location: new FormControl(null, [Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(100)])
     });
+  }
+
+  hasAuthority(authority: string): boolean {
+    const authorities = this.menuService.getClickedMenuItemAuthorities();
+    console.log('Checking Authority:', authority, 'User Authorities:', authorities);
+    return authorities.includes(authority);
   }
 
   get formControls() {

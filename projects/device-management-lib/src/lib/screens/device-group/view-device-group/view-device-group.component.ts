@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
-import { Page, PaginationComponent, TOASTER_TYPES } from 'common-lib';
+import { MenuService, Page, PaginationComponent, TOASTER_TYPES } from 'common-lib';
 import { IMapEvent, SearchService, WeatherService } from 'ng-azure-maps';
 import { CommandExecutionResourceService, DeviceGroupControllerService, DeviceGroupResponseDTO, DeviceTypeControllerService, CommandResourceService} from 'api-lib';
 import { SelectionModel } from '@angular/cdk/collections';
@@ -32,7 +32,9 @@ export class ViewDeviceGroupComponent implements OnInit {
     private commandExceService: CommandExecutionResourceService,
     private deviceGroupControllerService: DeviceGroupControllerService,
     private router: Router,
-    private cmdResourceService: CommandResourceService
+    private cmdResourceService: CommandResourceService,
+    public menuService: MenuService
+
   ) {
     Object.assign(this, {
       ...this.single
@@ -168,6 +170,9 @@ export class ViewDeviceGroupComponent implements OnInit {
 
   allComplete = false;
   isEdit = true;
+  showNewGroup = false;
+  showEditGroup = false;
+  authorities: any;
 
   onSelectItem(deviceGroup) {
     this.selectedDeviceGroup = deviceGroup;
@@ -1101,6 +1106,17 @@ getStyle(one) {
 
 getConenctionColor(one) {
   return one.connectionState === 'Connected' ? 'connected-card' : 'offline-card';
+}
+
+ngAfterViewInit(): void {
+  this.checkAuthorities();
+}
+
+checkAuthorities() {
+  this.authorities = this.menuService.getClickedMenuItemAuthorities();
+  this.showNewGroup = this.authorities.includes('device-groups:create-device-group');
+  this.showEditGroup = this.authorities.includes('device-groups:update-device-group');
+
 }
 
 }

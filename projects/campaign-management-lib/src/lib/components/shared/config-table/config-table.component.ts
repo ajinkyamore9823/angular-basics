@@ -1,7 +1,7 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, OnInit, Output, QueryList, SimpleChanges, ViewChild, ViewChildren } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { IntercomService, TOASTER_TYPES } from 'common-lib';
+import { IntercomService, MenuService, TOASTER_TYPES } from 'common-lib';
 import { MultipleSelectionPopupComponent } from '../multiple-selection-popup/multiple-selection-popup.component';
 import { Router } from '@angular/router';
 import { element } from 'protractor';
@@ -65,14 +65,17 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   yourCheckboxModel: boolean = false; // or true, depending on your initial state
   selectedItems: any[] = [];
   isSelected: boolean = false;
-
-
-
+  authorities: any;
+  showCancelBtn=false;
+  showPlayBtn = false;
  
   constructor(private router: Router,
-    private changeDetectorRef: ChangeDetectorRef,private dialog: MatDialog, public intercom: IntercomService) { }
+    private changeDetectorRef: ChangeDetectorRef,private dialog: MatDialog, public intercom: IntercomService,
+    public menuService: MenuService
+    ) { }
    
   ngAfterViewInit(): void {
+    this.checkAuthorities();
     if (localStorage.getItem('selectedPackageVersionId') !== undefined) {
       const storedData = localStorage.getItem('selectedPackageVersionId');
       if (storedData) {
@@ -81,6 +84,12 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
       }
      
     }
+  }
+
+  checkAuthorities() {
+    this.authorities = this.menuService.getClickedMenuItemAuthorities();
+    this.showCancelBtn = this.authorities.includes('campaigns:cancel-campaign');
+    this.showPlayBtn = this.authorities.includes('campaigns:start-campaign');
   }
 
   ngOnInit(): void {

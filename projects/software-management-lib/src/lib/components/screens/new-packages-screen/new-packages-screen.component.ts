@@ -5,7 +5,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 
 import { DeviceTypeControllerService, FileUploadRequestResourceService } from 'api-lib';
-import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES, ErrorHandlingService } from 'common-lib';
+import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES, ErrorHandlingService, MenuService } from 'common-lib';
 import { PackageVersionResourceService, PackageDataResourceService } from 'api-lib';
 import { Pipe, PipeTransform } from '@angular/core';
 
@@ -31,6 +31,8 @@ export class NewPackagesScreenComponent implements OnInit {
     private httpClient: HttpClient,
     private packageDataResourceService: PackageDataResourceService,
     public errorHandlingService: ErrorHandlingService,
+    public menuService: MenuService
+
   ) { }
 
   formData: any;
@@ -104,10 +106,18 @@ export class NewPackagesScreenComponent implements OnInit {
   updateComponents(str: string) { }
 
   ngOnInit(): void {
+    const createAuthority = 'packages:update-content';
+    this.contentOptions.createBtn = this.hasAuthority(createAuthority) ? 'Upload' : null;
     console.log('datasource', this.dataSource);
     this.data = [];
     this.intercom.setSelectedModule('software-mgmt');
     this.child.showC = false;
+  }
+
+  hasAuthority(authority: string): boolean {
+    const authorities = this.menuService.getClickedMenuItemAuthorities();
+    console.log('Checking Authority:', authority, 'User Authorities:', authorities);
+    return authorities.includes(authority);
   }
   goBack() {
     this.router.navigateByUrl('/screens/package-management/packages');
