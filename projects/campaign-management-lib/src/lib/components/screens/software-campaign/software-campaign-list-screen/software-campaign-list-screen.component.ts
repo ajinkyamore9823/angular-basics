@@ -384,7 +384,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit {
   
   checkAuthorities() {
     this.authorities = this.menuService.getClickedMenuItemAuthorities();
-    this.showApproveButton = this.authorities.includes('campaigns:cancel-campaign');
+    this.showApproveButton = this.authorities.includes('campaigns:approve-campaign');
   }
   
 }

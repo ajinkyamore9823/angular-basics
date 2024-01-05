@@ -2,7 +2,7 @@ import { Component, OnInit, Renderer2 } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService, PackageDataResourceService, AccountResourceService } from 'api-lib';
-import { ErrorHandlingService, IntercomService, PaginationComponent, PopupComponent } from 'common-lib';
+import { ErrorHandlingService, IntercomService, MenuService, PaginationComponent, PopupComponent } from 'common-lib';
 import * as moment_ from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -10,7 +10,7 @@ import { LocalStorageService } from 'common-lib';
 import { forkJoin } from 'rxjs';
 import { PackageDataUpdateReqDTO } from 'api-lib/model/packageDataUpdateReqDTO';
 import { MatDialog } from '@angular/material/dialog';
-import { MenuService } from 'common-lib';
+
 
 @Component({
   selector: 'lib-packages-screen',
@@ -18,7 +18,7 @@ import { MenuService } from 'common-lib';
   styleUrls: ['./packages-screen.component.scss'],
 })
 export class PackagesScreenComponent implements OnInit {
- 
+
   constructor(
     private router: Router,
     public errorHandlingService: ErrorHandlingService,
@@ -27,14 +27,13 @@ export class PackagesScreenComponent implements OnInit {
     public deviceControllerService: DeviceControllerService, public fileUploadRequestService: FileUploadRequestResourceService,
     public packageDataService: PackageDataResourceService,
     private localStorageService: LocalStorageService,
-    private queueService: AccountResourceService,
+    private queueService:AccountResourceService,
     private dialog: MatDialog,
     public menuService: MenuService
-
   ) { }
   displayedColumns: string[] = ['Action', 'Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
   defaultDisplayedColumn: string[] = ['Action', 'Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
-  packageVersion: any;
+  packageVersion : any; 
   moment: any = moment_;
   dataSource = [];
   dataSource1 = [];
@@ -55,8 +54,6 @@ export class PackagesScreenComponent implements OnInit {
   searchQuery: string = '';
   totalPackage = 0;
   selectedPageSize: number = 10;
-  userAuthorities: string[] = [];
-  showMenuButtons = false;
   pageSizeOptions = [
     {
       value: "5"
@@ -132,36 +129,18 @@ export class PackagesScreenComponent implements OnInit {
   selectedPackage = this.displayedColumns;
   loggedUser;
   selectedItems: any[] = [];
-  isActionColumnVisible: boolean = false;
-  public loading = false;
-  loadingData: boolean = true;
   packageData = [
     { Status: 'Pending', isSelected: false },
     { Status: 'Approved', isSelected: false },
     { Status: 'Rejected', isSelected: false }
   ];
+  isActionColumnVisible: boolean = false; // Flag to determine the visibility of the 'Action' column
+  userAuthorities: any;
+  public loading = false;
+  showMenuButtons = false;
   authorities: any;
- 
 
-  ngOnInit(): void {
-    console.log("ngoninit called")
-   
-    if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
-      this.loggedUser = JSON.parse(this.localStorageService.getItem('userData'));
-    }
-    this.intercom.setSelectedModule('software-mgmt');
-    this.onRadioPackageclick();
-    this.breadHeight = this.intercom.getPersist('breadHeight');
-  }
 
-  ngAfterViewInit(): void {
-    this.checkAuthorities();
-  }
-  
-  checkAuthorities() {
-    this.authorities = this.menuService.getClickedMenuItemAuthorities();
-    this.showMenuButtons = this.authorities.includes('packages:create-package' && 'packages:upload-content' && 'packages:view-all-packages' && 'packages:view-packages');
-  }
 
   onUploadFileClicked() {
     this.router.navigateByUrl('/screens/software-management/new');
@@ -178,7 +157,30 @@ export class PackagesScreenComponent implements OnInit {
       this.show = 0;
     }
   }
+
+  ngOnInit(): void {
+    console.log("ngoninit called")
+    this.queueService.getAccountDetailsUsingGET().subscribe((userDetails: any) => {
+      // Extract the queue name from the API response
+       this.userAuthorities = userDetails.authorities;
+      console.log('Authorities:', this.userAuthorities);
+ 
+      // Set the queue name in the QueueService for global access
+    
+      // Subscribe to the WebSocket channel using the obtained queue name
+      
+    });
+    if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
+      this.loggedUser = JSON.parse(this.localStorageService.getItem('userData'));
+    }
+    this.intercom.setSelectedModule('software-mgmt');
+    // this.getPackagesData();
+    this.onRadioPackageclick();
+    this.breadHeight = this.intercom.getPersist('breadHeight');
   
+  }
+
+
   afterPageSelected(page) {
     console.log(page);
     this.CURR_PAGE = page;
@@ -210,7 +212,7 @@ export class PackagesScreenComponent implements OnInit {
 
   getPackagesData() {
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
-    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, null, 0, 1000).subscribe((data: any) => {
+    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, null , 0, 1000).subscribe((data: any) => {
       this.content = data.content.map(x => {
         return {
           'Name': x.title,
@@ -223,7 +225,7 @@ export class PackagesScreenComponent implements OnInit {
           "Action Taken By": x.actionTakenBy,
           Id: x.packageVersionId,
           data: x,
-          packageDataId: x.packageDataId
+          packageDataId : x.packageDataId
         };
       });
       this.content.sort((a, b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
@@ -233,7 +235,7 @@ export class PackagesScreenComponent implements OnInit {
       this.totalPackage = this.content.length;
     });
   }
-
+  
   sort(property) {
     this.isDesc = !this.isDesc; //change the direction      
     let direction = this.isDesc ? 1 : -1;
@@ -355,9 +357,8 @@ export class PackagesScreenComponent implements OnInit {
   }
 
   onRadioPackageclick() {
-    this.loadingData = true;
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
-    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, null, 0, 1000).subscribe((data: any) => {
+    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any,null, 0, 1000).subscribe((data: any) => {
       this.content = data.content.map(x => {
         return {
           'Name': x.title,
@@ -370,7 +371,7 @@ export class PackagesScreenComponent implements OnInit {
           "Action Taken By": x.actionTakenBy,
           Id: x.packageVersionId,
           data: x,
-          packageDataId: x.packageDataId
+          packageDataId : x.packageDataId
         };
       });
       this.content.sort((a, b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
@@ -378,29 +379,16 @@ export class PackagesScreenComponent implements OnInit {
       this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
       this.PAGES = this.dataSource.length;
       this.totalPackage = this.content.length;
-      this.loadingData = false;
       console.log("data", data);
       console.log("Transformed content array:", this.content);
-      console.log('Package Version Object:', this.content[0].packageVersionId);
-      this.anyCheckboxSelected();
+    console.log('Package Version Object:',this.content[0].packageVersionId);
+    this.anyCheckboxSelected();
     });
     this.selectedPackageVersionId = this.content[0].Id; // Assuming you want to select the first package version by default
     this.anyCheckboxSelected();
   }
 
   onMypkgclicked() {
-    const dialogRefProcessing = this.dialog.open(PopupComponent, {
-      data: {
-        title: 'Please wait while packages are fetching from server',
-        description: 'Processing…',
-        progressTitle: '',
-        showLoading: true,
-      },
-    });
-    setTimeout(() => {
-      dialogRefProcessing.close();
-    }, 5000);
-
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
     this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, null, 0, 1000).subscribe((data: any) => {
       console.log("packagedata", data.content);
@@ -418,7 +406,7 @@ export class PackagesScreenComponent implements OnInit {
             "Action Taken By": x.actionTakenBy,
             Id: x.packageVersionId,
             data: x,
-            packageDataId: x.packageDataId
+            packageDataId : x.packageDataId
           };
         });
 
@@ -431,122 +419,122 @@ export class PackagesScreenComponent implements OnInit {
   }
   approveButtonClick() {
     this.onApproveClicked(this.selectedItems);
-  }
+}
 
-  rejectButtonClick() {
+rejectButtonClick() {
     this.onRejectClicked(this.selectedItems);
-  }
+}
 
-  onApproveClicked(selectedItems: any[]) {
-    const dialogRefProcessing = this.dialog.open(PopupComponent, {
-      data: {
-        title: 'Please wait while package is approving',
-        description: 'Processing…',
-        progressTitle: '',
-        showLoading: true,
-      },
-    });
+onApproveClicked(selectedItems: any[]) {
+  const dialogRefProcessing = this.dialog.open(PopupComponent, {
+    data: {
+      title: 'Please wait while package is approving',
+      description: 'Processing…',
+      progressTitle: '',
+      showLoading: true,
+    },
+  });
 
-    const requests = selectedItems.map(item => {
-      console.log("mapping", item.packageDataId);
-      const packageIds = [item.packageDataId];
-      const pkgDataUpdateReqDTO: PackageDataUpdateReqDTO = {
-        packageDataIds: packageIds,
-        packageStatus: 'approved',
-      };
-      return this.packageDataService.updateStatusForMultiplePackageDataUsingPUT(pkgDataUpdateReqDTO, 'body');
-    });
+  const requests = selectedItems.map(item => {
+    console.log("mapping", item.packageDataId);
+    const packageIds = [item.packageDataId];
+    const pkgDataUpdateReqDTO: PackageDataUpdateReqDTO = {
+      packageDataIds: packageIds,
+      packageStatus: 'approved',
+    };
+    return this.packageDataService.updateStatusForMultiplePackageDataUsingPUT(pkgDataUpdateReqDTO, 'body');
+  });
 
-    forkJoin(requests).subscribe(
-      (responses: any[]) => {
-        console.log('Package approved:', responses);
-        dialogRefProcessing.close();
-        const dialogRefSuccess = this.dialog.open(PopupComponent, {
-          data: {
-            title: 'Success',
-            description: 'Package approved successfully!',
-            progressTitle: '',
-            showLoading: false,
-          },
-        });
-        setTimeout(() => {
-          dialogRefSuccess.close();
-        }, 3000);
+  forkJoin(requests).subscribe(
+    (responses: any[]) => {
+      console.log('Package approved:', responses);
+      dialogRefProcessing.close();
+      const dialogRefSuccess = this.dialog.open(PopupComponent, {
+        data: {
+          title: 'Success',
+          description: 'Package approved successfully!',
+          progressTitle: '',
+          showLoading: false,
+        },
+      });
+      setTimeout(() => {
+        dialogRefSuccess.close();
+      }, 3000); 
 
-        this.onRadioPackageclick();
-      },
-      (error) => {
-        console.error('Error occurred while approving package versions:', error);
-        dialogRefProcessing.close();
-        const dialogRefError = this.dialog.open(PopupComponent, {
-          data: {
-            title: 'Error',
-            description: 'Error occurred while approving package versions.',
-            progressTitle: '',
-            showLoading: false,
-          },
-        });
-        setTimeout(() => {
-          dialogRefError.close();
-        }, 2000);
-      }
-    );
-  }
+      this.onRadioPackageclick();
+    },
+    (error) => {
+      console.error('Error occurred while approving package versions:', error);
+      dialogRefProcessing.close();
+      const dialogRefError = this.dialog.open(PopupComponent, {
+        data: {
+          title: 'Error',
+          description: 'Error occurred while approving package versions.',
+          progressTitle: '',
+          showLoading: false,
+        },
+      });
+      setTimeout(() => {
+        dialogRefError.close();
+      }, 2000); 
+    }
+  );
+}
 
-  onRejectClicked(selectedItems: any[]) {
-    const dialogRefProcessing = this.dialog.open(PopupComponent, {
-      data: {
-        title: 'Please wait while package is rejecting',
-        description: 'Processing…',
-        progressTitle: '',
-        showLoading: true,
-      },
-    });
+onRejectClicked(selectedItems: any[]) {
+  const dialogRefProcessing = this.dialog.open(PopupComponent, {
+    data: {
+      title: 'Please wait while package is rejecting',
+      description: 'Processing…',
+      progressTitle: '',
+      showLoading: true,
+    },
+  });
 
-    const requests = selectedItems.map(item => {
-      const packageIds = [item.packageDataId];
-      const pkgDataUpdateReqDTO: PackageDataUpdateReqDTO = {
-        packageDataIds: packageIds,
-        packageStatus: 'rejected'
-      };
-      return this.packageDataService.updateStatusForMultiplePackageDataUsingPUT(pkgDataUpdateReqDTO, 'body');
-    });
+  const requests = selectedItems.map(item => {
+    const packageIds = [item.packageDataId];
+    const pkgDataUpdateReqDTO: PackageDataUpdateReqDTO = {
+      packageDataIds: packageIds,
+      packageStatus: 'rejected'
+    };
+    return this.packageDataService.updateStatusForMultiplePackageDataUsingPUT(pkgDataUpdateReqDTO, 'body');
+  });
 
-    forkJoin(requests).subscribe(
-      (responses: any[]) => {
-        console.log('Package rejected:', responses);
-        dialogRefProcessing.close();
-        const dialogRefSuccess = this.dialog.open(PopupComponent, {
-          data: {
-            title: 'Success',
-            description: 'Package rejected successfully!',
-            progressTitle: '',
-            showLoading: false,
-          },
-        });
-        setTimeout(() => {
-          dialogRefSuccess.close();
-        }, 4000);
+  forkJoin(requests).subscribe(
+    (responses: any[]) => {
+      console.log('Package rejected:', responses);
+      dialogRefProcessing.close();
+      const dialogRefSuccess = this.dialog.open(PopupComponent, {
+        data: {
+          title: 'Success',
+          description: 'Package rejected successfully!',
+          progressTitle: '',
+          showLoading: false,
+        },
+      });
+      setTimeout(() => {
+        dialogRefSuccess.close();
+      }, 4000); 
 
-        this.onRadioPackageclick();
-      },
-      (error) => {
-        console.error('Error occurred while rejecting package versions:', error);
-        dialogRefProcessing.close();
-        const dialogRefError = this.dialog.open(PopupComponent, {
-          data: {
-            title: 'Error',
-            description: 'Error occurred while rejecting package versions.',
-            progressTitle: '',
-            showLoading: false,
-          },
-        });
-        setTimeout(() => {
-          dialogRefError.close();
-        }, 2000);
-      }
-    );
-  }
+      this.onRadioPackageclick();
+    },
+    (error) => {
+      console.error('Error occurred while rejecting package versions:', error);
+      dialogRefProcessing.close();
+      const dialogRefError = this.dialog.open(PopupComponent, {
+        data: {
+          title: 'Error',
+          description: 'Error occurred while rejecting package versions.',
+          progressTitle: '',
+          showLoading: false,
+        },
+      });
+      setTimeout(() => {
+        dialogRefError.close();
+      }, 2000); 
+    }
+  );
+}
 
 
   toggleSelection(element: any) {
@@ -559,18 +547,33 @@ export class PackagesScreenComponent implements OnInit {
         this.selectedItems.splice(index, 1);
       }
     }
-
+    
   }
 
   anyCheckboxSelected() {
     return this.selectedItems.length > 0;
-  }
-
-  isCheckboxVisible(status: string): boolean {
-    const isPending = status.toLowerCase() === 'pending';
-    const hasApprovePackageAuthority = this.authorities.includes('packages:approve-package'); // Call your function to check authority
-    return isPending && hasApprovePackageAuthority; 
-  }
-
 }
 
+isCheckboxVisible(status: string): boolean {
+  const isPending = status.toLowerCase() === 'pending';
+  // const hasApprovePackageAuthority = this.hasPackageApproveAuthority(); // Call your function to check authority
+
+  return isPending ;
+}
+
+
+// hasPackageApproveAuthority(): boolean {
+//   // Check if 'package-approve-pkg' authority is present in the user's authorities
+//   return this.userAuthorities && this.userAuthorities.includes('packages:approve-package');
+// }
+
+ngAfterViewInit(): void {
+  this.checkAuthorities();
+}
+
+checkAuthorities() {
+  this.authorities = this.menuService.getClickedMenuItemAuthorities();
+  this.showMenuButtons = this.authorities.includes('packages:create-package' && 'packages:upload-content' && 'packages:view-all-packages' && 'packages:view-packages' && 'packages:approve-package');
+}
+
+}
