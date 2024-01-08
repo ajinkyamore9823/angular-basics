@@ -1208,5 +1208,118 @@
         </div>
       </div>
     </ng-container>
+
+    <ng-container *ngIf="activeSlide == 'Data'">
+      
+      <div style="padding-left: 10px;">
+        <div class="row">
+          <div class="col-md-4">
+            <app-dropdown [options]="filesTypes" value="ALL"></app-dropdown>
+          </div>
+          <div class="col-md-3">
+            <div>
+              <div class="input-group mb-2" (click)="showFromCalendar()"
+                style="
+                  display: flex;
+                  flex-direction: row;
+                  align-items: center;
+                  justify-content: space-between;
+                  border: 1px solid #6d6e70;
+                  padding: 0.5em 1em;
+                  border-radius: 8px;
+                ">
+                <div>
+                  <span *ngIf="filesFromDate">{{ filesFromDate | date : "MMM d, y, h:mm:ss a" }}</span>
+                  <span *ngIf="!filesFromDate">Start Date</span>
+                </div>
+                <img src="assets/img/calender.svg" style="width: auto;height: auto;" alt="" />
+              </div>
+
+              <calender
+                #fromDateTime
+                [(show)]="showCal"
+                (afterDateSelected)="afterFromDateSelected($event)"
+                style="
+                  display: block;
+                  position: absolute;
+                  z-index: 10000;
+                "
+              >
+              </calender>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div>
+              <div class="input-group mb-2" (click)="showToCalendar()"
+                style="
+                  display: flex;
+                  flex-direction: row;
+                  align-items: center;
+                  justify-content: space-between;
+                  border: 1px solid #6d6e70;
+                  padding: 0.5em 1em;
+                  border-radius: 8px;
+                ">
+                <div>
+                  <span *ngIf="filesToDate">{{ filesToDate | date : "MMM d, y, h:mm:ss a" }}</span>
+                  <span *ngIf="!filesToDate">End Date</span>
+                </div>
+                <img src="assets/img/calender.svg" style="width: auto;height: auto;" alt="" />
+              </div>
+
+              <calender
+                #toDateTime
+                [(show)]="showCal2"
+                (afterDateSelected)="afterToDateSelected($event)"
+                style="
+                  display: block;
+                  position: absolute;
+                  z-index: 10000;
+                "
+              >
+              </calender>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4">
+            <listing-sidebar [listOptions]="listOptionsForFiles">
+            </listing-sidebar>
+          </div>
+          <div class="col-md-8">
+              <div class="tab-container" style="background-color: rgba(41, 61, 74, 0.46);height: 70%;margin-top: 0px; position: relative;">
+                <div *ngIf="showContents">
+                  <div *ngIf="loading" class="loader"></div>
+
+                  <pre *ngIf="isOtherFile(selectedBlobFileType)" style="padding: 10px;">{{ otherFileContents }}</pre>
+
+                  <img *ngIf="isImage(selectedBlobFileType)" [src]="selectedBlobFileUrl" alt="Image" class="fit-content" (load)="onImageOrVideoLoad()">
+                  
+                  <video controls autoplay *ngIf="isVideo(selectedBlobFileType)" class="fit-content" (loadedmetadata)="onImageOrVideoLoad()">
+                    <source [src]="selectedBlobFileUrl" type="video/mp4">
+                    <source [src]="selectedBlobFileUrl" type="video/mkv">
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              </div>
+              <div class="download-btn-container">
+                <button class="btn btn-primary" type="button" [disabled]="isDownloading" (click)="downloadFile(selectedBlobFileUrl,selectedBlobFileName)" style="background-color: var(--primary);">
+                  <span *ngIf="!isDownloading">
+                    Download
+                  </span>
+                  <span *ngIf="isDownloading">
+                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                    Downloading...
+                  </span>
+                </button>
+              </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
   </div>
 </listing-content-area>

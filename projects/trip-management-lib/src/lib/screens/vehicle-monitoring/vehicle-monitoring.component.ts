@@ -3,13 +3,14 @@ import { IntercomService, PaginationComponent, ErrorHandlingService, TOASTER_TYP
 import * as Atlas from 'azure-maps-control';
 // import { DeviceControllerService } from 'api-lib';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-import { DeviceControllerService, PackageVersionResourceService, VehicleResourceService, TrackVehicleControllerService, TrackDeviceControllerService } from 'api-lib';
+import { DeviceControllerService, PackageVersionResourceService, VehicleResourceService, TrackVehicleControllerService, TrackDeviceControllerService, BlobFileResourceService, DeviceUpdateResourceService } from 'api-lib';
 import { ConfirmationPopupComponent } from '../../components/confirmation-popup/confirmation-popup.component';
 import { SuccessPopupComponent } from '../../components/success-popup/success-popup.component';
 import { webSocket, WebSocketSubject } from 'rxjs/webSocket'
 import * as _moment from 'moment';
 import { ColumnMode, SelectionType } from '@swimlane/ngx-datatable';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { saveAs } from 'file-saver';
 
 const moment = _moment;
 
@@ -20,7 +21,6 @@ declare let FullscreenControl;
 import { RxStompService } from '../../service/rx-stomp.service';
 import { Message } from '@stomp/stompjs';
 import { MatTableDataSource } from '@angular/material/table';
-
 import { HttpClient } from '@angular/common/http';
 
 @Component({
@@ -29,6 +29,27 @@ import { HttpClient } from '@angular/common/http';
   styleUrls: ['./vehicle-monitoring.component.scss']
 })
 export class VehicleMonitoringComponent implements OnInit, OnDestroy {
+  showCal = false;
+  showCal2 = false;
+  filesFromDate: any;
+  filesToDate: any;
+  otherFileContents: string;
+  selectedBlobFileName: any;
+  blobFilesOfVehicle: any;
+  selectedBlobFile: any;
+  selectedBlobFileUrl = null;
+  selectedBlobFileType = null;
+  showContents = false;
+  loading: boolean = false;
+  isDownloading: boolean = false;
+  filesTypes = ['ALL','Images', 'Videos', 'Others'];
+  listOptionsForFiles = {
+    sortKeys: ['extractedFileName'],
+    sortLabels: ['Files'],
+    list: [{}],
+    onSelectItem: this.onSelectFileItem.bind(this),
+    paginationEnabled: true
+  };
   // socket: WebSocketSubject<any>;
   // private readonly WS_EP = 'ws://localhost:8000';
   private topicSubscription: Subscription;
@@ -454,7 +475,7 @@ showFaults=false;
   // selectedDevice: any;
   mainContentOptions = {
     createBtn: 'Enable Tracking',
-    tabs: ['Status', 'Trips'],
+    tabs: ['Status', 'Trips','Data'],
     onEditClicked: this.onEditClicked.bind(this),
 
   };
@@ -587,6 +608,8 @@ showFaults=false;
     public trackVehicleControllerService: TrackVehicleControllerService,
     private errorHandlingService: ErrorHandlingService,
     private trackDeviceControllerService: TrackDeviceControllerService,
+    private blobFileResourceService: BlobFileResourceService,
+    private deviceUpdateResourceService: DeviceUpdateResourceService,
     private dialog: MatDialog,
     private rxStompService: RxStompService,
     private activatedRoute: ActivatedRoute,
@@ -1153,6 +1176,157 @@ showFaults=false;
 
       }, 2000);
     }
+    else if (tab === 'Data') {
+      this.getBlobFilesOfVehicle();
+    }
+  }
+
+  getSasTokenForBlobFile(blob: any) {
+    const blobDetailsReqDTO = {
+      blobName: blob.fileName,
+      blobUrl: blob.fileUrl
+    }
+    this.deviceUpdateResourceService.generateDownloadURLForBlobUsingPUT(blobDetailsReqDTO).subscribe((resp: any) => {
+      console.log('getSasTokenForBlobFile response', resp);
+      this.selectedBlobFileUrl = resp.blobUrl+'?'+resp.sastoken;
+      this.selectedBlobFileType = this.getFileType(blob.fileName);
+      this.selectedBlobFileName = blob.extractedFileName;
+      if(this.isVideo(this.selectedBlobFileType)) {
+        const videoElement = document.querySelector('video') as HTMLVideoElement;
+        if (videoElement) {
+          videoElement.load();
+          videoElement.play();
+        }
+      }
+      if (this.isOtherFile(this.selectedBlobFileType)) {
+        this.fetchOtherFileContents();
+      }
+      this.showContents = true;
+    },(error: any) => {
+      console.log('getSasTokenForBlobFile API error', error);
+    });
+  }
+
+  getBlobFilesOfVehicle() {
+    this.blobFileResourceService.getBlobFilesOfVehicleUsingGET().subscribe((resp: any) => {
+      console.log('getBlobFilesOfVehicle response', resp);
+      this.blobFilesOfVehicle = resp.blobDetailDTOList;
+      this.blobFilesOfVehicle = this.blobFilesOfVehicle.map(item => {
+        const extractedFileName = item.fileName.split('/').pop(); // Get the last part of the string after the last "/"
+        
+        const fileType = this.getFileType(extractedFileName);
+        let imageUrl;
+        if (this.isImage(fileType)) {
+          imageUrl = 'assets/img/image.svg';
+        } else if (this.isVideo(fileType)) {
+          imageUrl = 'assets/img/play-circle.svg';
+        } else {
+          imageUrl = 'assets/img/file-earmark-text.svg';
+        }
+        return { ...item, extractedFileName, imageUrl };
+      });
+
+      this.listOptionsForFiles = {
+        ...this.listOptionsForFiles,
+        list: this.blobFilesOfVehicle
+      };
+    },(error: any) => {
+      console.log('getBlobFilesOfVehicle API error', error);
+    });
+  }
+
+  onSelectFileItem(event) {
+    if (event && event.fileName && event.fileUrl) {
+      this.loading = true; // Show loader
+      this.selectedBlobFile = event;
+      // Pause the currently playing video
+      const videoElement = document.querySelector('video') as HTMLVideoElement;
+      if (videoElement) {
+        videoElement.pause();
+      }
+      this.getSasTokenForBlobFile(event);
+    }
+  }
+
+  getFileType(fileName: string): string {
+    const lastDotIndex = fileName.lastIndexOf('.');
+    if (lastDotIndex !== -1) {
+      // Extract the file type (extension) from the file name
+      return fileName.substring(lastDotIndex + 1).toLowerCase();
+    }
+    return ''; // Return an empty string if no file type is found
+  }
+
+  isImage(fileType: string): boolean {
+    const imageFileTypes = ['png', 'svg', 'jpeg', 'jpg', 'gif', 'bmp'];
+    const lowerCaseFileType = fileType.toLowerCase();
+    return imageFileTypes.some(type => lowerCaseFileType.includes(type));
+  }
+  
+  isVideo(fileType: string): boolean {
+    const videoFileTypes = ['mp4', 'webm', 'ogg', 'avi', 'mkv'];
+    const lowerCaseFileType = fileType.toLowerCase();
+    return videoFileTypes.some(type => lowerCaseFileType.includes(type));
+  }
+
+  isOtherFile(fileType: string): boolean {
+    const otherFileTypes = ['json', 'log', 'xml', 'cfg', 'conf', 'config'];
+    const lowerCaseFileType = fileType.toLowerCase();
+    return otherFileTypes.some(type => lowerCaseFileType.includes(type));
+  }
+
+  onImageOrVideoLoad() {
+    this.loading = false;
+  }
+
+  fetchOtherFileContents() {
+    this.http.get(this.selectedBlobFileUrl, { responseType: 'text' })
+      .subscribe(
+        data => {
+          this.otherFileContents = data;
+          this.loading = false;
+        },
+        error => {
+          console.error('Error fetching text file content:', error);
+          this.loading = false; // Hide loader even in case of an error
+        }
+      );
+  }
+
+  downloadFile(fileUrl: string, fileName: string): void {
+    if (fileUrl) {
+      this.isDownloading = true;
+      // Use Angular HttpClient to fetch the file as a Blob
+      this.http.get(fileUrl, { responseType: 'blob' }).subscribe(
+        (blob: Blob) => {
+          // Use file-saver library to initiate the download
+          saveAs(blob, fileName);
+          this.isDownloading = false;
+        },
+        (error) => {
+          console.error('Error downloading file:', error);
+          this.isDownloading = false;
+        }
+      );
+    }
+  }
+
+  showFromCalendar(){
+    this.showCal2 = false;
+    this.showCal = !this.showCal;
+  }
+
+  showToCalendar(){
+    this.showCal = false;
+    this.showCal2 = !this.showCal2;
+  }
+
+  afterFromDateSelected(date) {
+    this.filesFromDate = date;
+  }
+
+  afterToDateSelected(date) {
+    this.filesToDate = date;
   }
 
   subscribeToVehicleLocation() {
