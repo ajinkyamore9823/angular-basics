@@ -139,6 +139,10 @@ export class PackagesScreenComponent implements OnInit {
   public loading = false;
   showMenuButtons = false;
   authorities: any;
+  showRadioButton=false;
+  showPackageButton=false;
+  showCreateButton=false;
+  showUploadButton=false;
 
 
 
@@ -573,7 +577,12 @@ ngAfterViewInit(): void {
 
 checkAuthorities() {
   this.authorities = this.menuService.getClickedMenuItemAuthorities();
-  this.showMenuButtons = this.authorities.includes('packages:create-package' && 'packages:upload-content' && 'packages:view-all-packages' && 'packages:view-packages' && 'packages:approve-package');
+  console.log("Authorities",this.authorities);
+  this.showRadioButton = this.authorities.includes('packages:view-all-packages');
+  this.showPackageButton = this.authorities.includes('packages:view-packages');
+  this.showCreateButton = this.authorities.includes('packages:create-package');
+  this.showUploadButton = this.authorities.includes('packages:upload-content');
+  this.showMenuButtons = this.authorities.includes('packages:approve-package');
 }
 
 }
