@@ -35,8 +35,6 @@ export class NewCustomerScreenComponent implements OnInit {
     ) { }
 
   ngOnInit(): void {
-    const createAuthority = 'customers:update-customer';
-    this.contentOptions.createBtn = this.hasAuthority(createAuthority) ? 'Create Customer' : null;
     this.newCustomerForm = new FormGroup({
       customerName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z0-9])([-. &a-zA-Z0-9]+[a-zA-Z0-9])?$/)), Validators.maxLength(255), Validators.minLength(3)]),
       email: new FormControl(null, [Validators.email, Validators.required, emailValidator]),

@@ -30,7 +30,6 @@ export class PopupScreenComponent implements OnInit {
   newSWVersionForm: FormGroup;
   @Input() activeTab: any;
   selectedCustomer: any;
-  showSaveButton = false;
   authorities: any;
 
   constructor(
@@ -240,12 +239,4 @@ export class PopupScreenComponent implements OnInit {
     }
   }
 
-  ngAfterViewInit(): void {
-    this.checkAuthorities();
-  }
-  
-  checkAuthorities() {
-    this.authorities = this.menuService.getClickedMenuItemAuthorities();
-    this.showSaveButton = this.authorities.includes('file-mgmt:update-package-version');
-  }
 }

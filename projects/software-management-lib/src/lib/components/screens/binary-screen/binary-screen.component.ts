@@ -192,8 +192,6 @@ handleDateSelection(selectedDate: Date) {
   }
 
   ngOnInit(): void {
-    const createAuthority = 'packages:update-package';
-    this.contentOptions.createBtn = this.hasAuthority(createAuthority) ? 'Upload' : null;
     this.newSWPkgForm = new FormGroup({
       swName: new FormControl(null, [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
       description: new FormControl(null, [Validators.required, Validators.maxLength(500), Validators.minLength(3)]),

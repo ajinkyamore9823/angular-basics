@@ -106,8 +106,6 @@ export class NewPackagesScreenComponent implements OnInit {
   updateComponents(str: string) { }
 
   ngOnInit(): void {
-    const createAuthority = 'packages:update-content';
-    this.contentOptions.createBtn = this.hasAuthority(createAuthority) ? 'Upload' : null;
     console.log('datasource', this.dataSource);
     this.data = [];
     this.intercom.setSelectedModule('software-mgmt');
