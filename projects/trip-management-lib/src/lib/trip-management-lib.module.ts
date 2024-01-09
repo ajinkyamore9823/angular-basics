@@ -34,6 +34,8 @@ import { TripDetailsComponent } from './screens/trip-details/trip-details.compon
 import { BatteryRangePredicitionComponent } from './screens/battery-range-predicition/battery-range-predicition.component';
 import { FleetInsightsComponent } from './screens/fleet-insights/fleet-insights.component';
 import { VehicleInsightsComponent } from './screens/vehicle-insights/vehicle-insights.component';
+import { TripPlanningComponent } from './screens/trip-planning/trip-planning.component';
+import { MatButtonToggleModule } from '@angular/material/button-toggle';
 
 @NgModule({
   declarations: [
@@ -49,7 +51,8 @@ import { VehicleInsightsComponent } from './screens/vehicle-insights/vehicle-ins
     TripDetailsComponent,
     BatteryRangePredicitionComponent,
     FleetInsightsComponent,
-    VehicleInsightsComponent
+    VehicleInsightsComponent,
+    TripPlanningComponent
   ],
   imports: [
     CommonModule,
@@ -72,6 +75,7 @@ import { VehicleInsightsComponent } from './screens/vehicle-insights/vehicle-ins
     MatCheckboxModule,
     MatDialogModule,
     MatSlideToggleModule,
+    MatButtonToggleModule,
     NgxDatatableModule.forRoot({
       messages: {
         emptyMessage: 'No data to display', // Message to show when array is presented, but contains no values

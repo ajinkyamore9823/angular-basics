@@ -1,0 +1,424 @@
+<base-layout [pageTitle]="'Trip Planning'" [breadcrumb]="'Trip Management > Trip Planning'">
+
+    <div style="margin-left: 20px;margin-right: 20px; ">
+        <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+            (afterTabSelected)="afterTabSelected($event)"></tabs>
+        <div class="border-div">
+            <form [formGroup]="vehicleForm">
+                <div class="form-wrapper">
+                    <div class="button-div">
+                        <div class="col-3">
+                            <mat-button-toggle-group formControlName="vehicleType" appearance="default"
+                                name="vehicleType" class="mat-buttons-group" aria-label="Font Style">
+                                <mat-button-toggle class="mat-buttons" value="car">
+                                    <span class="height-100">
+                                    </span>
+                                    <span class="height-100 button-text-class">
+                                        Car
+                                    </span>
+                                </mat-button-toggle>
+                                <mat-button-toggle class="mat-buttons" value="truck">
+                                    <span class="height-100">
+                                    </span>
+                                    <span class="height-100 button-text-class">
+                                        Truck/Van
+                                    </span>
+                                </mat-button-toggle>
+                            </mat-button-toggle-group>
+                        </div>
+
+                        <div class="col-3">
+                            <mat-button-toggle-group appearance="default" formControlName="journeyType"
+                                name="journeyType" class="mat-buttons-group" aria-label="Font Style">
+                                <mat-button-toggle class="mat-buttons" value="oneWay">
+                                    <span class="height-100">
+                                    </span>
+                                    <span class="height-100 button-text-class">
+                                        One way
+                                    </span>
+                                </mat-button-toggle>
+                                <mat-button-toggle class="mat-buttons" value="return">
+                                    <span class="height-100">
+                                    </span>
+                                    <span class="height-100 button-text-class">
+                                        Return
+                                    </span>
+                                </mat-button-toggle>
+                            </mat-button-toggle-group>
+                        </div>
+                    </div>
+
+                    <div class="trip-inp-div">
+
+                        <div class="col-3">
+                            <label for="trip_name">Pick up</label>
+                            <input placeholder="John" id="pickUp_name" formControlName="pickUpName" class="form-control"
+                                type="text" autocomplete="off">
+                            &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                                *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('pickUpName')).hasError">
+                                {{
+                                errorHandlingService.getErrorMsgsForFields(vehicleForm.get('pickUpName')).getErrorMsg}}
+                            </small>
+
+                        </div>
+
+                        <div class="col-3">
+                            <label for="trip_name">Drop Name</label>
+                            <input placeholder="John" id="drop_name" formControlName="dropName" class="form-control"
+                                type="text" autocomplete="off">
+                            &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                                *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('dropName')).hasError">
+                                {{
+                                errorHandlingService.getErrorMsgsForFields(vehicleForm.get('dropName')).getErrorMsg }}
+                            </small>
+
+                        </div>
+
+
+                        <div class="col-3" style="align-self: flex-start;">
+                            <div class="flex-row">
+                                <label class="row-title">Pick up date & time</label>
+
+                                <div class="input-group " (click)="showFromCalendar()" style="
+                                    display: flex;
+                                    flex-direction: row;
+                                    align-items: center;
+                                    justify-content: space-between;
+                                    border: 1px solid #6d6e70;
+                                    padding: 0.5em 1em;
+                                    border-radius: 8px;
+                                    height: 45px;
+                                  ">
+                                    <div>
+
+                                        <span *ngIf="fromDate" style="
+                                        color: #fff;
+                                        font-size: 14px;
+                                        font-family: 'Helvetica Neue ';
+                                        line-height: 19px;">
+                                            {{ fromDate | date : "MMM d, y, h:mm:ss a" }}
+                                        </span>
+
+                                        <span *ngIf="!fromDate" style="
+                                        color: #6d6e70;
+                                        font-size: 14px;
+                                        font-family: 'Helvetica Neue ';
+                                        line-height: 19px;">
+                                            Add pick up date & time
+                                        </span>
+
+                                    </div>
+                                    <img src="assets/img/calender.svg" alt="" />
+                                </div>
+
+                                <calender #fromDateTime [(show)]="showCal"
+                                    (afterDateSelected)="afterDateSelected($event)" [isCompValid]="isCompValid"
+                                    description="Are you sure for selecting the pick up date & time for trip?" style="
+                                    display: block;
+                                    position: absolute;
+                                    left: 43vw;
+                                    top: 32vh;
+                                    z-index: 10000;
+                                  ">
+                                </calender>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="button-div">
+                        <div class="col-3">
+                            <label for="trip_name">Trip Name</label>
+                            <input placeholder="John" id="trip_name" formControlName="tripName" class="form-control"
+                                type="text" autocomplete="off">
+                            &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                                *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('firstName')).hasError">
+                                {{
+                                errorHandlingService.getErrorMsgsForFields(vehicleForm.get('firstName')).getErrorMsg}}
+                            </small>
+
+                        </div>
+
+                        <div class="col-3">
+                            <button mat-flat-button class="btn-find-car" color="primary" (click)="onFindCarBtnClick()">
+                                Find Car
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="body-wrap">
+
+            <div class="filter-div">
+                <div class="filter-heading">
+                    <span>
+                        Select Filter
+                    </span>
+                </div>
+
+                <div class="filter-car-type">
+                    <div class="filter-car-type-heading">
+                        <span> Car type </span>
+                    </div>
+
+                    <div class="filter-car-type-content">
+
+                        <div class="checkbox-line">
+                            <div class="checkbox-div">
+                                <mat-checkbox style="width: 100%;" [checked]="true"
+                                    (click)="onCheckboxClicked(filterCarType)"
+                                    (change)="toggleSelection(filterCarType)">
+                                    All car type
+                                </mat-checkbox>
+                            </div>
+                            <div>
+                                <span> (16) </span>
+                            </div>
+                        </div>
+
+                        <div class="checkbox-line">
+                            <div class="checkbox-div">
+                                <mat-checkbox style="width: 100%;" [checked]="false"
+                                    (click)="onCheckboxClicked(filterCarType)"
+                                    (change)="toggleSelection(filterCarType)">
+                                    Hatchback
+                                </mat-checkbox>
+                            </div>
+                            <div>
+                                <span> (38) </span>
+                            </div>
+                        </div>
+
+                        <div class="checkbox-line">
+                            <div class="checkbox-div">
+                                <mat-checkbox style="width: 100%;" [checked]="false"
+                                    (click)="onCheckboxClicked(filterCarType)"
+                                    (change)="toggleSelection(filterCarType)">
+                                    SUV
+                                </mat-checkbox>
+                            </div>
+                            <div>
+                                <span> (2) </span>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+
+                <div class="filter-car-type">
+                    <div class="filter-car-type-heading">
+                        <span> Fuel type </span>
+                    </div>
+
+                    <div class="filter-car-type-content">
+
+                        <div class="checkbox-line">
+                            <div class="checkbox-div">
+                                <mat-checkbox style="width: 100%;" [checked]="false"
+                                    (click)="onCheckboxClicked(filterCarType)"
+                                    (change)="toggleSelection(filterCarType)">
+                                    All Fuel type
+                                </mat-checkbox>
+                            </div>
+                            <div>
+                                <span> (30) </span>
+                            </div>
+                        </div>
+
+                        <div class="checkbox-line">
+                            <div class="checkbox-div">
+                                <mat-checkbox style="width: 100%;" [checked]="true"
+                                    (click)="onCheckboxClicked(filterCarType)"
+                                    (change)="toggleSelection(filterCarType)">
+                                    Electric
+                                </mat-checkbox>
+                            </div>
+                            <div>
+                                <span> (10) </span>
+                            </div>
+                        </div>
+
+                        <div class="checkbox-line">
+                            <div class="checkbox-div">
+                                <mat-checkbox style="width: 100%;" [checked]="false"
+                                    (click)="onCheckboxClicked(filterCarType)"
+                                    (change)="toggleSelection(filterCarType)">
+                                    Petrol
+                                </mat-checkbox>
+                            </div>
+                            <div>
+                                <span> (20) </span>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+
+                <div class="filter-car-type">
+                    <div class="filter-car-type-heading">
+                        <span> Transmission type </span>
+                    </div>
+
+                    <div class="filter-car-type-content">
+
+                        <div class="checkbox-line">
+                            <div class="checkbox-div">
+                                <mat-checkbox style="width: 100%;" [checked]="false"
+                                    (click)="onCheckboxClicked(filterCarType)"
+                                    (change)="toggleSelection(filterCarType)">
+                                    All Transmission
+                                </mat-checkbox>
+                            </div>
+                            <div>
+                                <span> (16) </span>
+                            </div>
+                        </div>
+
+                        <div class="checkbox-line">
+                            <div class="checkbox-div">
+                                <mat-checkbox style="width: 100%;" [checked]="true"
+                                    (click)="onCheckboxClicked(filterCarType)"
+                                    (change)="toggleSelection(filterCarType)">
+                                    Manual
+                                </mat-checkbox>
+                            </div>
+                            <div>
+                                <span> (9) </span>
+                            </div>
+                        </div>
+
+                        <div class="checkbox-line">
+                            <div class="checkbox-div">
+                                <mat-checkbox style="width: 100%;" [checked]="true"
+                                    (click)="onCheckboxClicked(filterCarType)"
+                                    (change)="toggleSelection(filterCarType)">
+                                    Automatic
+                                </mat-checkbox>
+                            </div>
+                            <div>
+                                <span> (2) </span>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="table-div">
+                <div class="option-container">
+                    <span class="toggle-btn">
+                        <img [ngClass]="!isListView ? 'inactive-btn' : ''" class="toggle-btn-list" width="48px" src="{{
+                          isListView
+                            ? 'assets/img/list-selected.png'
+                            : 'assets/img/list-deselected.png'
+                        }}" (click)="!isListView ? toggleView() : ''" />
+                    </span>
+                    <span class="toggle-btn">
+                        <img [ngClass]="isListView ? 'inactive-btn' : ''" class="toggle-btn-map" width="48px" src="{{
+                          isListView
+                            ? 'assets/img/map-deselected.png'
+                            : 'assets/img/map-selected.png'
+                        }}" (click)="isListView ? toggleView() : ''" />
+                    </span>
+                </div>
+
+                <div>
+                    <div style="position: relative;">
+                        <div class="py-3">
+                            <div
+                                style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;overflow: auto;">
+
+                                <!-- <mat-table #table id="parentTable" [dataSource]="dataSource"
+                                    style="overflow-x: hidden;margin: 0;max-height: 500px;width: 100%;"
+                                    multiTemplateDataRows> -->
+
+                                <table mat-table [dataSource]="dataSource" class="example-table" matSort
+                                    matSortActive="created" matSortDisableClear matSortDirection="desc">
+
+
+
+                                    <ng-container matColumnDef="MODEL">
+                                        <th mat-header-cell *matHeaderCellDef>MODEL</th>
+                                        <td mat-cell style="align-items:initial;font-size: 16px; color: #DADDE0; font-family: 'Helvetica Neue';" *matCellDef="let row">{{row.MODEL}}</td>
+                                    </ng-container>
+
+                                    <ng-container matColumnDef="REGISTRATION ID">
+                                        <th mat-header-cell *matHeaderCellDef>REGISTRATION ID</th>
+                                        <td mat-cell style="align-items:initial;font-size: 16px; color: #DADDE0; font-family: 'Helvetica Neue';" *matCellDef="let row">{{row['REGISTRATION ID']}}</td>
+                                    </ng-container>
+
+                                    <ng-container matColumnDef="VIN">
+                                        <th mat-header-cell *matHeaderCellDef>VIN</th>
+                                        <td mat-cell style="align-items:initial;font-size: 16px; color: #DADDE0; font-family: 'Helvetica Neue';" *matCellDef="let row">{{row.VIN}}</td>
+                                    </ng-container>
+
+                                    <ng-container matColumnDef="PICKUP">
+                                        <th mat-header-cell *matHeaderCellDef>PICKUP</th>
+                                        <td mat-cell style="align-items:initial;font-size: 16px; color: #DADDE0; font-family: 'Helvetica Neue';" *matCellDef="let row">{{row.PICKUP}}</td>
+                                    </ng-container>
+
+                                    <ng-container matColumnDef="DRIVER">
+                                        <th mat-header-cell *matHeaderCellDef>DRIVER</th>
+                                        <td mat-cell style="align-items:initial;font-size: 16px; color: #DADDE0; font-family: 'Helvetica Neue';" *matCellDef="let row">{{row.DRIVER}}</td>
+                                    </ng-container>
+
+                                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                                </table>
+                                <!-- </mat-table> -->
+
+
+                                <div class="row-sb p-3 vcenter" style="border-top: 1px solid #636465;">
+                                    <div class="px-3" *ngIf="PAGES > 1">
+                                        <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE"
+                                            (afterPageSelected)="afterPageSelected($event)">
+                                        </pagination>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-div-inner">
+                    <div style="float:left;width:100%">
+                        <ngx-datatable style="width: 100%;" class="bootstrap" [rows]="rows"
+                            [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                            [selected]="selected" [selectionType]="SelectionType.checkbox">
+                            <ngx-datatable-column *ngFor="let col of cols" [name]="keyCol[col]" [prop]="col"
+                                [sortable]="false">
+                                <ng-template let-c="prop" let-row="row" let-value="value" let-i="index"
+                                    ngx-datatable-cell-template>
+                                    <!-- Action Column -->
+                                    <span *ngIf="col === 'actions'">
+
+                                    </span>
+
+                                    <span style="white-space: nowrap;
+                              overflow: hidden;
+                              text-overflow: ellipsis;" title="{{row[col]}}"> {{ row[col] || '' }}</span>
+
+
+                                </ng-template>
+                            </ngx-datatable-column>
+                        </ngx-datatable>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+
+
+</base-layout>

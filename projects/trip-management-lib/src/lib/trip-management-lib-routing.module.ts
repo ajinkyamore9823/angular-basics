@@ -9,6 +9,7 @@ import { TripDetailsComponent } from './screens/trip-details/trip-details.compon
 import { BatteryRangePredicitionComponent } from './screens/battery-range-predicition/battery-range-predicition.component';
 import { FleetInsightsComponent } from './screens/fleet-insights/fleet-insights.component';
 import { VehicleInsightsComponent } from './screens/vehicle-insights/vehicle-insights.component';
+import { TripPlanningComponent } from './screens/trip-planning/trip-planning.component';
 
 const routes: Routes = [
   { path: 'vehicle-monitoring/:vin', component: VehicleMonitoringComponent },
@@ -23,7 +24,7 @@ const routes: Routes = [
   { path: 'fleet-insights', component: FleetInsightsComponent },
   { path: 'vehicle-insights', component: VehicleInsightsComponent },
   { path: 'vehicle-insights/:vin', component: VehicleInsightsComponent },
-
+  { path: 'trip-planning', component: TripPlanningComponent },
 ];
 
 @NgModule({
