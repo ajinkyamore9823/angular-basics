@@ -11,11 +11,12 @@ import { MenuService } from '../services/menu.service';
 })
 
 export class NavSidebarComponent implements OnInit {
+  activeGroupIndex: number | null = null;
 
-  public mode;
-  private user: UserDTO | any;
-  public children: any = [];
-  public navItems: any = [];
+  mode: any;
+  user: UserDTO | any;
+  children: any = [];
+  navItems: any = [];
   showMenuForDashboard: boolean = false;
 
   constructor(
@@ -30,11 +31,10 @@ export class NavSidebarComponent implements OnInit {
       if (dynamicMenuData && dynamicMenuData.user && dynamicMenuData.user.menuGroups) {
         console.log('Dynamic Menu Data:', dynamicMenuData.user.menuGroups);
         this.populateNavItems(dynamicMenuData.user.menuGroups);
-      } else {
-        console.error('Empty or invalid menu data.');
       }
     });
   }
+
 
   populateNavItems(menuGroups: any[]): void {
     console.log('Menu Groups:', menuGroups);
@@ -64,6 +64,7 @@ export class NavSidebarComponent implements OnInit {
             mode: menuItem.menuId,
             tooltip: menuItem.menuName,
             link: menuItem.pathUrl,
+            authorities: menuItem.authorities
           };
         }).filter(item => item !== null),
       };
@@ -72,22 +73,31 @@ export class NavSidebarComponent implements OnInit {
     console.log('Populated Nav Items:', this.navItems);
   }
 
-  handleMenuItemClick(group: any): void {
-    console.log('Clicked on menu item:', group);
-    this.router.navigate([group.link]);
-  }
-
   checkLocalStorage(item) {
-    console.log('Checking local storage for item:', item);
     this.intercom.setPersist('selectedDevice', undefined);
     this.intercom.setPersist('selectionCustomer', undefined);
+    this.menuService.setClickedMenuItemAuthorities(item.authorities);
+    const clickedMenuItemAuthorities = this.menuService.getClickedMenuItemAuthorities();
+    console.log('Clicked menu item authorities in component:', clickedMenuItemAuthorities);
+  }
+
+  isActiveGroup(group: any): boolean {
+    return group.children.some(child => this.router.isActive(child.link, false));
   }
 
   showMenu(node: string) {
     this.navItems.forEach((item) => {
       if (item.mode === node) {
-        item.showMenu = true;
+        item.showMenu = !item.showMenu;
       } else {
+        item.showMenu = false;
+      }
+    });
+  }
+
+  hideMenu(node: string) {
+    this.navItems.forEach((item) => {
+      if (item.mode === node) {
         item.showMenu = false;
       }
     });

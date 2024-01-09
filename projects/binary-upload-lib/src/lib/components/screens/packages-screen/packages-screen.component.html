@@ -5,7 +5,7 @@
 
       <div style="position: sticky;top: 0vh;background-color: #1f2327;z-index: 10000;" [ngStyle]="">
         <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
-          <app-button style="margin-left: 10px;" (click)="onNewFileClicked()">+&nbsp;&nbsp;New File</app-button>
+          <app-button *ngIf = "createNewFile" style="margin-left: 10px;" (click)="onNewFileClicked()">+&nbsp;&nbsp;New File</app-button>
         </div>
 
         <tabs [tabs]='["Binary Files"]' style="display: block;margin: 0 10px;"></tabs>

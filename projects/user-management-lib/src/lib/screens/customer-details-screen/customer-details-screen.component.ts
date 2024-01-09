@@ -1,7 +1,7 @@
 import { Component, EventEmitter, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { CustomerDetailsDTO, CustomerDTO, CustomerInfoDTO, CustomerSummaryDTO, UserResourceService, DeviceControllerService, ReferenceDataFilesControllerService } from 'api-lib';
-import { COMPONENT_STATE, IntercomService, PaginationComponent } from 'common-lib';
+import { COMPONENT_STATE, IntercomService, MenuService, PaginationComponent } from 'common-lib';
 import { isString } from 'util';
 import { Utility } from '../../utility';
 import { CustomerDetailsHierarchyScreenComponent } from '../customer-details-hierarchy-screen/customer-details-hierarchy-screen.component';
@@ -45,7 +45,9 @@ export class CustomerDetailsScreenComponent implements OnInit {
   totalHierarchy = 0;
 
   constructor(private profileService: UserResourceService, private intercom: IntercomService, private router: Router, private deviceControllerService: DeviceControllerService,
-    private referenceDataFilesControllerService: ReferenceDataFilesControllerService, private renderer: Renderer2) {
+    private referenceDataFilesControllerService: ReferenceDataFilesControllerService, private renderer: Renderer2,
+    public menuService: MenuService,
+    ) {
     // this.activeSlide = this.tabs[0];
     console.log('active tabs--->', this.activeSlide);
     this.cols = ['operationalStatus', 'activeFaults'];
@@ -646,6 +648,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
 
   activeSlide: string = 'Agency';
   selectedCustomerView: any;
+  showNewCustomer = false;
+  authorities: any;
 
 
   // agencyData = [
@@ -1972,5 +1976,14 @@ export class CustomerDetailsScreenComponent implements OnInit {
         case 'Station Device Position': return 'Station Device Positions'
       }
     }
+  }
+
+  ngAfterViewInit(): void {
+    this.checkAuthorities();
+  }
+  
+  checkAuthorities() {
+    this.authorities = this.menuService.getClickedMenuItemAuthorities();
+    this.showNewCustomer = this.authorities.includes('customers:create-customer');
   }
 }

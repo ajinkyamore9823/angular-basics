@@ -24,6 +24,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     PackagesScreenComponent,
   ],
   imports: [
+    CommonLibModule,
     PackageManagementRoutingModule,
     FormsModule,
     ReactiveFormsModule,
