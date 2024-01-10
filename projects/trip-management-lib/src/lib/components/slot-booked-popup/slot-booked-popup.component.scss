@@ -1,0 +1,59 @@
+.container1 {
+  position: relative;
+  padding: 1em 2em;
+  width: 931px;
+  height: 276px;
+  gap: 19px;
+  border-radius: 10px;
+  border: 1px solid var(--Theme-Secondary---FFAD09, #c1d82f);
+  background: var(--Card-202E38, #202e38);
+  box-shadow: 0px 0px 32px 8px rgba(0, 151, 255, 0.32);
+}
+
+.header-text {
+  color: var(--Theme-Text-color---FFFFFF, #fff);
+  font-family: Work Sans;
+  font-size: 30px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 40px;
+}
+
+.divider {
+  position: absolute;
+  width: 90%;
+  left: 25px;
+  color: rgba(109, 110, 112, 0.4);
+  border: 1px solid rgba(109, 110, 112, 0.4);
+  margin-top: 18px;
+  margin-bottom: 18px;
+}
+
+.text {
+  color: var(--Theme-Text-color---FFFFFF, #fff);
+  font-family: Work Sans;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 24px;
+  margin-top: 30px;
+  margin-bottom: 17px;
+  // margin-left: 22px;
+}
+
+.txt {
+  color: var(--Theme-Text-color---FFFFFF, #fff);
+  font-family: Work Sans;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 24px;
+  margin-top: 35px;
+  //margin-left: 22px;
+}
+
+::ng-deep .cancelBtn button {
+  background-color: #202e3800 !important;
+  border: 1px solid #d9dbcc;
+  border-radius: 10px;
+}

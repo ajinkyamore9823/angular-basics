@@ -108,7 +108,7 @@ let desc = "It was not possible to upload this file at moment please try again l
          });
 
          failPopup.afterClosed().subscribe(data =>{
-          this.router.navigate(['/screens/dashboard']);
+          this.router.navigate(['/fleet-mgmt/fleet-overview']);
          });
      }
     });
