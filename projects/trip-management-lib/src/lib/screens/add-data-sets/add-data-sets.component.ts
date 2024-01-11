@@ -6,6 +6,7 @@ import { BatteryRangeControllerService } from 'api-lib';
 import { IntercomService, FileType, SnackBarService, PopupComponent } from 'common-lib';
 import { Observable } from 'rxjs';
 import { DataMappingJson } from './dataMappingJson';
+import { title } from 'process';
 
 @Component({
   selector: 'lib-add-data-sets',
@@ -51,20 +52,24 @@ export class AddDataSetsComponent implements OnInit {
 
   ngOnInit() {
     this.intercom.setSelectedModule("trip-mgmt")
-    this.initForm();
     this.route.queryParams.subscribe((params) => {
       console.log('params', params);
-      this.algorithmsList = JSON.parse(params.algorithms);
+      // this.algorithmsList = JSON.parse(params.algorithms);
       this.selectedAlgorithm = params.selectedAlgorithm;
       if (params.dataSet) {
         this.dataSet = JSON.parse(params.dataSet);
         this.editMode = true;
         this.selectedDataSetId = this.dataSet.id;
         this.vin = params.vin;
+
+        this.mainContentOptions = {
+          tabs: ['Edit Data']
+        };
       }
-
-
     });
+
+    this.initForm();
+
   }
 
   afterTabSelected(label) {
@@ -84,7 +89,8 @@ export class AddDataSetsComponent implements OnInit {
       const dataSetRequest = { title: formValues.dataSetTitle, vin: formValues.vin };
       this.selectedAlgorithm = formValues.algorithm;
       if (this.editMode) {
-        this.getUrl(formValues.algorithm, this.dataSet.id, formValues.vin);
+        // this.getUrl(formValues.algorithm, this.dataSet.id, formValues.vin);
+        this.updateForm();
       } else {
         this.batteryRangeControllerService.createDataSetEntryUsingPOST(dataSetRequest, formValues.algorithm).subscribe((response: any) => {
           console.log('response', response);
@@ -100,6 +106,19 @@ export class AddDataSetsComponent implements OnInit {
           });
       }
     }
+  }
+
+  updateForm(){
+    const formValues = this.dataUploadForm.value;
+    let data = {
+      id:this.dataSet.id,
+      title:formValues.dataSetTitle,
+      vin:formValues.vin
+    }
+      this.batteryRangeControllerService.updateDataSetUsingPATCH(this.dataSet.id,data).subscribe((res:any) => {
+        console.log(res);
+        this.router.navigate(['/screens/trip-mgmt/data-sets-list']);
+      })
   }
 
   callUploadApi() {
@@ -123,7 +142,7 @@ export class AddDataSetsComponent implements OnInit {
 
 
   getUrl(algorithmId, dataSetId, vinPm) {
-    
+
     const vin = {
       vin: vinPm
     };

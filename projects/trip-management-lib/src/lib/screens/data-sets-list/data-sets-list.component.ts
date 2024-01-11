@@ -78,6 +78,18 @@ export class DataSetsListComponent implements OnInit {
    * @param row comment for tslint
    */
   navigateToEdit(row) {
+    console.log('row', row);
+    const dataSet = {
+      title: row.title,
+      id: row.dataSetId
+    };
+    this.router.navigate(['screens/trip-mgmt/add-data-sets'],
+      {
+        queryParams: {
+          selectedAlgorithm: this.selectedAlgorithm, algorithms: JSON.stringify
+            (this.algorithmsList), dataSet: JSON.stringify(dataSet), vin: row.vin
+        }
+      });
   }
 
 
