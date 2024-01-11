@@ -3,7 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BatteryRangeControllerService } from 'api-lib';
-import { IntercomService, FileType, SnackBarService } from 'common-lib';
+import { IntercomService, FileType, SnackBarService, PopupComponent } from 'common-lib';
 import { Observable } from 'rxjs';
 import { DataMappingJson } from './dataMappingJson';
 
@@ -123,11 +123,8 @@ export class AddDataSetsComponent implements OnInit {
 
 
   getUrl(algorithmId, dataSetId, vinPm) {
-    console.log('vin', dataSetId);
-    const val = Math.floor(1000 + Math.random() * 9000);
-    console.log(val);
+    
     const vin = {
-      // vin: 'VIN_' + val
       vin: vinPm
     };
     const urlList = [];
@@ -155,7 +152,7 @@ export class AddDataSetsComponent implements OnInit {
           isAdded: true,
         };
       }
-      // this.dRef = this.dialog.open(ConfirmModalComponent, dConfig);
+      // this.dRef = this.dialog.open(PopupComponent, dConfig);
       setTimeout(() => {
         this.router.navigate(['/screens/trip-mgmt/data-sets-list']);
       }, 500);
