@@ -1,0 +1,136 @@
+import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { ColumnMode } from '@swimlane/ngx-datatable';
+import { Router } from '@angular/router';
+import { BatteryRangeControllerService } from 'api-lib';
+import { ErrorHandlingService, IntercomService,PaginationComponent, TOASTER_TYPES, PopupComponent } from 'common-lib';
+import { MatDialog } from '@angular/material/dialog';
+
+@Component({
+  selector: 'lib-data-sets-list',
+  templateUrl: './data-sets-list.component.html',
+  styleUrls: ['./data-sets-list.component.scss']
+})
+export class DataSetsListComponent implements OnInit {
+  activeSlide = 'Data Sets';
+  mainContentOptions = {
+    tabs: ['Data Sets']
+  };
+  show = false;
+  searchSelectedModel: any;
+  rows = [];
+  rows1 = [];
+  ColumnMode = ColumnMode;
+  @ViewChild('wrapper', { static: true }) wrapper: ElementRef;
+  algorithmsList: any;
+  selectedDataSetId: any;
+  dRef: any = null;
+  //pagination variables
+  CURR_PAGE: 1;
+  PAGES = 0;
+  pageSizeOptions = [];
+  selectedPageSize = 100;
+  selectedAlgorithm: any;
+  // paginatedRows: any[];
+  
+  constructor(
+    private router: Router,
+    private dialog: MatDialog,
+    private intercom: IntercomService,
+    private batteryRangeControllerService: BatteryRangeControllerService,
+    ) { }
+
+  ngOnInit() {
+    this.getEVDataSets();
+  }
+
+  afterTabSelected(label) {
+    this.activeSlide = label;
+  }
+
+  /**
+   * Gets data sets
+   * @param [algorithmId] comment for tslint
+   */
+  getEVDataSets() {
+    this.selectedAlgorithm = 'EV_RANGE_PREDICTION';
+    this.batteryRangeControllerService.getAllDataSetsUsingGET(this.selectedAlgorithm).subscribe((response: any) => {
+      console.log('data sets for EV Range', response);
+      this.rows = response.content;
+      this.rows = [...this.rows];
+      this.rows1 = this.rows;
+  });
+  }
+
+  /**
+   * Navigates to add
+   */
+  navigateToAdd() {
+    this.router.navigateByUrl('screens/trip-mgmt/add-data-sets')
+  }
+
+  /**
+   * Navigates to edit
+   * @param row comment for tslint
+   */
+  navigateToEdit(row) {
+  }
+
+
+  /**
+   * Delete's an entry
+   * @param row comment for tslint
+   */
+  deleteDataSetRow(row:any) {
+    this.selectedDataSetId = row.dataSetId;
+    const successPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "Confirm Dataset Deletion",
+        description: 'Are you sure to delete this data set?',
+        progressTitle: '',
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true
+      },
+      disableClose:true
+    });
+      successPopup.afterClosed().subscribe((d) => {
+        if (d?.data === "success") {
+          this.intercom.showToaster('Please wait', `Dataset deletion in progress !`, TOASTER_TYPES.LOADING,20);
+          this.batteryRangeControllerService.deleteDataSetUsingDELETE(this.selectedDataSetId,'EV_RANGE_PREDICTION').subscribe((resp: any) => {
+              let successMessage = 'Dataset deleted successfully !';
+              this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+              this.getEVDataSets();
+          }, (err) => {
+            let title = 'Dataset Deletion Failed';
+            let desc = `Dataset deletion failed due to "${err?.error?.detail}"`;
+            if (err.status === 403) {
+              title = "Access Denied"
+              desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+            }
+            this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+          });
+        }  else {
+          console.log("failure");
+        }
+      });
+  }
+
+  updateSelectedSearchModel($event: string) {
+    const text = $event.toLowerCase();
+    if (text) {
+      this.rows = this.rows1.filter((x: any) => {
+        if (x.title.toLowerCase().includes(text)) {
+          return x;
+        }
+      });
+    } else {
+      this.rows = this.rows1;
+    }
+  }
+
+  afterPageSelected(page) {
+    console.log(page);
+    this.CURR_PAGE = page;
+  }
+
+}

@@ -257,6 +257,10 @@ export class NavSidebarComponent implements OnInit {
         {
           name: 'Vehicle Insights - Battery',
           link: '/screens/trip-mgmt/vehicle-insights',
+        },
+        {
+          name: 'Data Management - EV Range',
+          link: '/screens/trip-mgmt/data-sets-list',
         }
       ]
     },

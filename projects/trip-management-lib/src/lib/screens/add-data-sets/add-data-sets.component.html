@@ -1,0 +1,73 @@
+<base-layout [pageTitle]="'Data Management - EV Range'"
+    [breadcrumb]="'Vehicle Management > Data Management - EV Range'">
+    <div
+        style="position: sticky;right: 0px;background-color: #1f2327;z-index: 10000;margin-left: 20px;max-height: 80vh;overflow-y: auto;">
+        <div style="display: flex;position: absolute;right: 16px;top: 8px;z-index: 10;">
+            <button
+                style="color: #ffffff;background-color: #464545;border: 1px solid #111111;letter-spacing: 1px;width: 140px;height: 40px;"
+                (click)="onCancelClick()"> CANCEL </button>
+            <button style="color: #ffffff; background-color: #42A5F5;border: 1px solid #42A5F5;letter-spacing: 1px ;width: 140px; height: 38px; 
+                    margin-left: 5px;" (click)="call()">SAVE</button>
+        </div>
+        <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+            (afterTabSelected)="afterTabSelected($event)">
+        </tabs>
+    </div>
+
+    <div style="margin-top: 24px;margin-left: 24px; margin-right: 24px; font-size: 16px;" >
+        <div class="header-row-last">
+            <form [formGroup]="dataUploadForm" id="dataUploadForm" class="upload-form" (ngSubmit)="dataUpload()">
+                <label class="forLabel">Title</label>
+                <mat-form-field appearance="outline">
+                    <input matInput type="text" formControlName="dataSetTitle" placeholder="Enter the Title"
+                        autocomplete="off" name="dataSetTitle">
+                    <!-- <mat-icon [inline]="true"
+                    *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('dataSetTitle')).hasError"
+                    matSuffix color="warn">error_outline</mat-icon> -->
+                    <!-- <mat-error
+                    *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('dataSetTitle')).hasError"
+                    color="warn">
+                    {{ errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('dataSetTitle')).getErrorMsg }}
+                </mat-error> -->
+                </mat-form-field>
+                <label class="forLabel">Vehicle ID</label>
+                <mat-form-field appearance="outline">
+                    <input matInput type="text" placeholder="Enter the Vehicle ID" formControlName="vin"
+                        autocomplete="off" name="vin" [readonly]="editMode">
+                    <!-- <mat-icon [inline]="true"
+           *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('vin')).hasError" matSuffix
+           color="warn">error_outline</mat-icon> -->
+                    <!-- <mat-error *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('vin')).hasError"
+           color="warn">
+           {{dataUploadForm.get('vin').errors?.pattern ? 'Must contain alphanumeric characters, - or _' : errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('vin')).getErrorMsg}}
+       </mat-error>               -->
+                </mat-form-field>
+                <div *ngIf="!editMode">
+                            <div class="forLabel">
+                                Upload File (Maximum size : 5MB)                            
+                            </div>
+                        <input type="file" name="files" id="file_input" hidden accept=".zip" (change)="onFileInputChange($event)" multiple/>
+                        <div libDnd (fileDropped)="onFileDropped($event)"
+                            style="background: rgba(0,84,143,0.16); padding: 5%; border: dotted #57627B 2px; margin-bottom: 20px;">
+                            <div style="text-align: center; margin-bottom: 10px;">
+                                <img src="assets/img/upload-doc.svg">
+                            </div>
+                            <div style="color: #BBBDC0; text-align: center;">
+                                <p style="font-family: 'Helvetica Neue';">Drag and drop your zip file or <a
+                                        (click)="onLinkClick()"
+                                        style="cursor: pointer;color: #009AFF; font-family: 'Helvetica Neue';">browse</a> here</p>
+                            </div>
+                            <div *ngIf="selectedFiles.length > 0" style="margin-top: 10px;">
+                                <p style="font-family: 'Helvetica Neue';">Selected Files:</p>
+                                <ul>
+                                    <mat-chip-list aria-label="Fish selection">
+                                        <mat-chip style="font-size: 12px;" *ngFor="let file of selectedFiles">{{file.name}}</mat-chip>
+                                </mat-chip-list>
+                                </ul>
+                            </div>
+                        </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</base-layout>

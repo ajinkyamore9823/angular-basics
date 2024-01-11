@@ -18,6 +18,9 @@ import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
 import { Observable }                                        from 'rxjs';
 
+import { DatasetDTO } from '../model/datasetDTO';
+import { UpdateDataSetDTO } from '../model/updateDataSetDTO';
+import { VinDTO } from '../model/vinDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
@@ -56,6 +59,163 @@ export class BatteryRangeControllerService {
 
 
     /**
+     * Create a dataset in PMP side
+     * 
+     * @param dto dto
+     * @param metaAlgorithms meta-algorithms
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public createDataSetEntryUsingPOST(dto: DatasetDTO, metaAlgorithms: 'EV_RANGE_PREDICTION' | 'LI_ION_BATTERY', observe?: 'body', reportProgress?: boolean): Observable<any>;
+    public createDataSetEntryUsingPOST(dto: DatasetDTO, metaAlgorithms: 'EV_RANGE_PREDICTION' | 'LI_ION_BATTERY', observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
+    public createDataSetEntryUsingPOST(dto: DatasetDTO, metaAlgorithms: 'EV_RANGE_PREDICTION' | 'LI_ION_BATTERY', observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
+    public createDataSetEntryUsingPOST(dto: DatasetDTO, metaAlgorithms: 'EV_RANGE_PREDICTION' | 'LI_ION_BATTERY', observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (dto === null || dto === undefined) {
+            throw new Error('Required parameter dto was null or undefined when calling createDataSetEntryUsingPOST.');
+        }
+
+        if (metaAlgorithms === null || metaAlgorithms === undefined) {
+            throw new Error('Required parameter metaAlgorithms was null or undefined when calling createDataSetEntryUsingPOST.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (metaAlgorithms !== undefined && metaAlgorithms !== null) {
+            queryParameters = queryParameters.set('meta-algorithms', <any>metaAlgorithms);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<any>(`${this.basePath}/api/v1/battery-range/dataset`,
+            dto,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Delete dataset
+     * 
+     * @param dataSetId data-set-id
+     * @param metaAlgorithms meta-algorithms
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public deleteDataSetUsingDELETE(dataSetId: string, metaAlgorithms: 'EV_RANGE_PREDICTION' | 'LI_ION_BATTERY', observe?: 'body', reportProgress?: boolean): Observable<any>;
+    public deleteDataSetUsingDELETE(dataSetId: string, metaAlgorithms: 'EV_RANGE_PREDICTION' | 'LI_ION_BATTERY', observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
+    public deleteDataSetUsingDELETE(dataSetId: string, metaAlgorithms: 'EV_RANGE_PREDICTION' | 'LI_ION_BATTERY', observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
+    public deleteDataSetUsingDELETE(dataSetId: string, metaAlgorithms: 'EV_RANGE_PREDICTION' | 'LI_ION_BATTERY', observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (dataSetId === null || dataSetId === undefined) {
+            throw new Error('Required parameter dataSetId was null or undefined when calling deleteDataSetUsingDELETE.');
+        }
+
+        if (metaAlgorithms === null || metaAlgorithms === undefined) {
+            throw new Error('Required parameter metaAlgorithms was null or undefined when calling deleteDataSetUsingDELETE.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (metaAlgorithms !== undefined && metaAlgorithms !== null) {
+            queryParameters = queryParameters.set('meta-algorithms', <any>metaAlgorithms);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.delete<any>(`https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/dataset/${encodeURIComponent(String(dataSetId))}`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Get a datasets from PMP side
+     * 
+     * @param metaAlgorithms meta-algorithms
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllDataSetsUsingGET(metaAlgorithms: 'EV_RANGE_PREDICTION' | 'LI_ION_BATTERY', observe?: 'body', reportProgress?: boolean): Observable<any>;
+    public getAllDataSetsUsingGET(metaAlgorithms: 'EV_RANGE_PREDICTION' | 'LI_ION_BATTERY', observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
+    public getAllDataSetsUsingGET(metaAlgorithms: 'EV_RANGE_PREDICTION' | 'LI_ION_BATTERY', observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
+    public getAllDataSetsUsingGET(metaAlgorithms: 'EV_RANGE_PREDICTION' | 'LI_ION_BATTERY', observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (metaAlgorithms === null || metaAlgorithms === undefined) {
+            throw new Error('Required parameter metaAlgorithms was null or undefined when calling getAllDataSetsUsingGET.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (metaAlgorithms !== undefined && metaAlgorithms !== null) {
+            queryParameters = queryParameters.set('meta-algorithms', <any>metaAlgorithms);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<any>(`https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/datasets`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * Get All fleet insights from the dap side
      * 
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
@@ -81,7 +241,7 @@ export class BatteryRangeControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<any>(`https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/fleet/insights/details`,
+        return this.httpClient.get<any>(`${this.basePath}/api/v1/battery-range/fleet/insights/details`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -122,7 +282,7 @@ export class BatteryRangeControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<any>(`https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/${encodeURIComponent(String(vin))}/time/degradation/details`,
+        return this.httpClient.get<any>(`${this.basePath}/api/v1/battery-range/${encodeURIComponent(String(vin))}/time/degradation/details`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -158,7 +318,7 @@ export class BatteryRangeControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<any>(`https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/vin/all`,
+        return this.httpClient.get<any>(`${this.basePath}/api/v1/battery-range/vin/all`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -199,7 +359,7 @@ export class BatteryRangeControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<any>(`https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/${encodeURIComponent(String(vin))}/sohdetails`,
+        return this.httpClient.get<any>(`${this.basePath}/api/v1/battery-range/${encodeURIComponent(String(vin))}/sohdetails`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -240,7 +400,7 @@ export class BatteryRangeControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<any>(`https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/${encodeURIComponent(String(vin))}/temperaturedetails`,
+        return this.httpClient.get<any>(`${this.basePath}/api/v1/battery-range/${encodeURIComponent(String(vin))}/temperaturedetails`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -281,7 +441,231 @@ export class BatteryRangeControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<any>(`https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/${encodeURIComponent(String(vin))}/details`,
+        return this.httpClient.get<any>(`${this.basePath}/api/v1/battery-range/${encodeURIComponent(String(vin))}/details`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Create upload url fro s3 for the created data set
+     * 
+     * @param dataSetId data-set-id
+     * @param metaAlgorithms meta-algorithms
+     * @param vinDTO vinDTO
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getUploadURLUsingPOST(dataSetId: string, metaAlgorithms: 'EV_RANGE_PREDICTION' | 'LI_ION_BATTERY', vinDTO: VinDTO, observe?: 'body', reportProgress?: boolean): Observable<any>;
+    public getUploadURLUsingPOST(dataSetId: string, metaAlgorithms: 'EV_RANGE_PREDICTION' | 'LI_ION_BATTERY', vinDTO: VinDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
+    public getUploadURLUsingPOST(dataSetId: string, metaAlgorithms: 'EV_RANGE_PREDICTION' | 'LI_ION_BATTERY', vinDTO: VinDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
+    public getUploadURLUsingPOST(dataSetId: string, metaAlgorithms: 'EV_RANGE_PREDICTION' | 'LI_ION_BATTERY', vinDTO: VinDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (dataSetId === null || dataSetId === undefined) {
+            throw new Error('Required parameter dataSetId was null or undefined when calling getUploadURLUsingPOST.');
+        }
+
+        if (metaAlgorithms === null || metaAlgorithms === undefined) {
+            throw new Error('Required parameter metaAlgorithms was null or undefined when calling getUploadURLUsingPOST.');
+        }
+
+        if (vinDTO === null || vinDTO === undefined) {
+            throw new Error('Required parameter vinDTO was null or undefined when calling getUploadURLUsingPOST.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (dataSetId !== undefined && dataSetId !== null) {
+            queryParameters = queryParameters.set('data-set-id', <any>dataSetId);
+        }
+        if (metaAlgorithms !== undefined && metaAlgorithms !== null) {
+            queryParameters = queryParameters.set('meta-algorithms', <any>metaAlgorithms);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<any>(`${this.basePath}/api/v1/battery-range/uplaod-url`,
+            vinDTO,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Create mappings for the created dataset entry
+     * 
+     * @param dataSetId data-set-id
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public mapDatasetUsingPOST(dataSetId: string, observe?: 'body', reportProgress?: boolean): Observable<any>;
+    public mapDatasetUsingPOST(dataSetId: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
+    public mapDatasetUsingPOST(dataSetId: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
+    public mapDatasetUsingPOST(dataSetId: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (dataSetId === null || dataSetId === undefined) {
+            throw new Error('Required parameter dataSetId was null or undefined when calling mapDatasetUsingPOST.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (dataSetId !== undefined && dataSetId !== null) {
+            queryParameters = queryParameters.set('data-set-id', <any>dataSetId);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+
+        return this.httpClient.post<any>(`${this.basePath}/api/v1/battery-range/data-mappings`,
+            null,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Create upload url fro s3 for the created data set
+     * 
+     * @param dataSetId data-set-id
+     * @param metaAlgorithms meta-algorithms
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public processFileUsingPOST(dataSetId: string, metaAlgorithms: 'EV_RANGE_PREDICTION' | 'LI_ION_BATTERY', observe?: 'body', reportProgress?: boolean): Observable<any>;
+    public processFileUsingPOST(dataSetId: string, metaAlgorithms: 'EV_RANGE_PREDICTION' | 'LI_ION_BATTERY', observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
+    public processFileUsingPOST(dataSetId: string, metaAlgorithms: 'EV_RANGE_PREDICTION' | 'LI_ION_BATTERY', observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
+    public processFileUsingPOST(dataSetId: string, metaAlgorithms: 'EV_RANGE_PREDICTION' | 'LI_ION_BATTERY', observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (dataSetId === null || dataSetId === undefined) {
+            throw new Error('Required parameter dataSetId was null or undefined when calling processFileUsingPOST.');
+        }
+
+        if (metaAlgorithms === null || metaAlgorithms === undefined) {
+            throw new Error('Required parameter metaAlgorithms was null or undefined when calling processFileUsingPOST.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (dataSetId !== undefined && dataSetId !== null) {
+            queryParameters = queryParameters.set('data-set-id', <any>dataSetId);
+        }
+        if (metaAlgorithms !== undefined && metaAlgorithms !== null) {
+            queryParameters = queryParameters.set('meta-algorithms', <any>metaAlgorithms);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+
+        return this.httpClient.post<any>(`${this.basePath}/api/v1/battery-range/process`,
+            null,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * update dataset
+     * 
+     * @param dataSetId data-set-id
+     * @param dto dto
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public updateDataSetUsingPATCH(dataSetId: string, dto: UpdateDataSetDTO, observe?: 'body', reportProgress?: boolean): Observable<any>;
+    public updateDataSetUsingPATCH(dataSetId: string, dto: UpdateDataSetDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
+    public updateDataSetUsingPATCH(dataSetId: string, dto: UpdateDataSetDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
+    public updateDataSetUsingPATCH(dataSetId: string, dto: UpdateDataSetDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (dataSetId === null || dataSetId === undefined) {
+            throw new Error('Required parameter dataSetId was null or undefined when calling updateDataSetUsingPATCH.');
+        }
+
+        if (dto === null || dto === undefined) {
+            throw new Error('Required parameter dto was null or undefined when calling updateDataSetUsingPATCH.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.patch<any>(`${this.basePath}/api/v1/battery-range/dataset/${encodeURIComponent(String(dataSetId))}`,
+            dto,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,

@@ -34,6 +34,8 @@ import { TripDetailsComponent } from './screens/trip-details/trip-details.compon
 import { BatteryRangePredicitionComponent } from './screens/battery-range-predicition/battery-range-predicition.component';
 import { FleetInsightsComponent } from './screens/fleet-insights/fleet-insights.component';
 import { VehicleInsightsComponent } from './screens/vehicle-insights/vehicle-insights.component';
+import { DataSetsListComponent } from './screens/data-sets-list/data-sets-list.component';
+import { AddDataSetsComponent } from './screens/add-data-sets/add-data-sets.component';
 
 @NgModule({
   declarations: [
@@ -49,7 +51,9 @@ import { VehicleInsightsComponent } from './screens/vehicle-insights/vehicle-ins
     TripDetailsComponent,
     BatteryRangePredicitionComponent,
     FleetInsightsComponent,
-    VehicleInsightsComponent
+    VehicleInsightsComponent,
+    DataSetsListComponent,
+    AddDataSetsComponent
   ],
   imports: [
     CommonModule,
