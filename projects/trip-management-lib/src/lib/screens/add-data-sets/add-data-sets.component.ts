@@ -54,7 +54,6 @@ export class AddDataSetsComponent implements OnInit {
     this.intercom.setSelectedModule("trip-mgmt")
     this.route.queryParams.subscribe((params) => {
       console.log('params', params);
-      // this.algorithmsList = JSON.parse(params.algorithms);
       this.selectedAlgorithm = params.selectedAlgorithm;
       if (params.dataSet) {
         this.dataSet = JSON.parse(params.dataSet);
@@ -89,7 +88,6 @@ export class AddDataSetsComponent implements OnInit {
       const dataSetRequest = { title: formValues.dataSetTitle, vin: formValues.vin };
       this.selectedAlgorithm = formValues.algorithm;
       if (this.editMode) {
-        // this.getUrl(formValues.algorithm, this.dataSet.id, formValues.vin);
         this.updateForm();
         // this.getUrl(formValues.algorithm, this.dataSet.id, formValues.vin);
         let successMessage = 'The changes updated successfully for ' + formValues.dataSetTitle + '!';
@@ -100,13 +98,9 @@ export class AddDataSetsComponent implements OnInit {
           this.selectedDataSetId = response.id;
           this.setDataMapping(response.id).subscribe((mappingResponse) => {
             console.log('mapping response', mappingResponse);
-            // this.getUrl(formValues.algorithm, this.selectedDataSetId, formValues.vin);
             this.callUploadApi()
           });
-        },
-          (error) => {
-            // console.log('error', error);
-          });
+        })
         this.intercom.showToaster('Please wait', `Uploading new dataset !`, TOASTER_TYPES.LOADING, 20);
         let successMessage = 'Dataset uploaded successfully !';
         this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
@@ -132,7 +126,6 @@ export class AddDataSetsComponent implements OnInit {
       vin: this.dataUploadForm.value.vin
     }
     let urlList = [];
-    // this.apiUrlList = []
     for (let i = 0; i < this.totalFiles; i++) {
       this.batteryRangeControllerService.getUploadURLUsingPOST(this.selectedDataSetId, this.dataUploadForm.value.algorithm, dataBody).subscribe((res: any) => {
         console.log(res);
@@ -147,47 +140,7 @@ export class AddDataSetsComponent implements OnInit {
   }
 
 
-  getUrl(algorithmId, dataSetId, vinPm) {
-
-    const vin = {
-      vin: vinPm
-    };
-    const urlList = [];
-    if (this.totalFiles === 0) {
-      // const dConfig = new MatDialogConfig();
-      // if (this.editMode) {
-        const formValues = this.dataUploadForm.value;
-        const dataSetRequest = { id: dataSetId, title: formValues.dataSetTitle, vin: formValues.vin };
-        // console.log('tested', dataSetRequest );
-        this.batteryRangeControllerService.updateDataSetUsingPATCH(dataSetId, dataSetRequest).subscribe((response: any) => {
-        },
-          (error) => {
-            // console.log('error', error);
-          });
-      // } else {
-        // dConfig.data = {
-        //   isDeleted: true,
-        //   successMessage: 'New data added successfully',
-        //   isAdded: true,
-        // };
-      // }
-      setTimeout(() => {
-        this.router.navigate(['/screens/trip-mgmt/data-sets-list']);
-      }, 500);
-
-    }
-    for (let i = 0; i < this.totalFiles; i++) {
-      this.batteryRangeControllerService.getUploadURLUsingPOST(dataSetId, algorithmId, vin, this.extensions[i]).subscribe((response: any) => {
-        console.log('get url', response);
-        this.apiUrl = response.uploadUrl;
-        urlList.push(this.apiUrl);
-        if (i === this.totalFiles - 1) {
-          this.uploadInProgress = true;
-          this.apiUrlList = urlList;
-        }
-      });
-    }
-  }
+  
 
   setDataMapping(dataSetId) {
     console.log('in set data mapping');
