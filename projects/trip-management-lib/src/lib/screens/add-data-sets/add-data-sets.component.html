@@ -7,7 +7,7 @@
                 style="color: #ffffff;background-color: #464545;border: 1px solid #111111;letter-spacing: 1px;width: 140px;height: 40px;"
                 (click)="onCancelClick()"> CANCEL </button>
             <button style="color: #ffffff; background-color: #42A5F5;border: 1px solid #42A5F5;letter-spacing: 1px ;width: 140px; height: 38px; 
-                    margin-left: 5px;" (click)="call()">SAVE</button>
+                    margin-left: 5px;" (click)="submitCall()">SAVE</button>
         </div>
         <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
             (afterTabSelected)="afterTabSelected($event)">
@@ -49,7 +49,9 @@
 
                 <div *ngIf="!editMode" class="upload-box">
                     <label class="for-label-upload">Upload file (Maximum size : 5MB)</label>
-                    <lib-upload-file></lib-upload-file>
+                    <lib-upload-file [apiUrl]="apiUrlList" [fileType]="docType" (submitSuccessEvent)="fileSubmittedSuccessfully($event)"
+                    (submitErrorEvent)="fileSubmittedFailed($event)"
+                    (filesAdded)="filesChanged($event)">></lib-upload-file>
                 </div>
 
             </form>

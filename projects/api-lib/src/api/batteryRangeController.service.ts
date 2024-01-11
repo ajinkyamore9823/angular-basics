@@ -104,7 +104,7 @@ export class BatteryRangeControllerService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.post<any>(`${this.basePath}/api/v1/battery-range/dataset`,
+        return this.httpClient.post<any>(`https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/dataset`,
             dto,
             {
                 params: queryParameters,
@@ -241,7 +241,7 @@ export class BatteryRangeControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<any>(`${this.basePath}/api/v1/battery-range/fleet/insights/details`,
+        return this.httpClient.get<any>(`https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/fleet/insights/details`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -282,7 +282,7 @@ export class BatteryRangeControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<any>(`${this.basePath}/api/v1/battery-range/${encodeURIComponent(String(vin))}/time/degradation/details`,
+        return this.httpClient.get<any>(`https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/${encodeURIComponent(String(vin))}/time/degradation/details`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -318,7 +318,7 @@ export class BatteryRangeControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<any>(`${this.basePath}/api/v1/battery-range/vin/all`,
+        return this.httpClient.get<any>(`https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/vin/all`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -359,7 +359,7 @@ export class BatteryRangeControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<any>(`${this.basePath}/api/v1/battery-range/${encodeURIComponent(String(vin))}/sohdetails`,
+        return this.httpClient.get<any>(`https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/${encodeURIComponent(String(vin))}/sohdetails`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -400,7 +400,7 @@ export class BatteryRangeControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<any>(`${this.basePath}/api/v1/battery-range/${encodeURIComponent(String(vin))}/temperaturedetails`,
+        return this.httpClient.get<any>(`https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/${encodeURIComponent(String(vin))}/temperaturedetails`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -441,7 +441,7 @@ export class BatteryRangeControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<any>(`${this.basePath}/api/v1/battery-range/${encodeURIComponent(String(vin))}/details`,
+        return this.httpClient.get<any>(`https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/${encodeURIComponent(String(vin))}/details`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -505,7 +505,7 @@ export class BatteryRangeControllerService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.post<any>(`${this.basePath}/api/v1/battery-range/uplaod-url`,
+        return this.httpClient.post<any>(`https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/uplaod-url`,
             vinDTO,
             {
                 params: queryParameters,
@@ -554,7 +554,7 @@ export class BatteryRangeControllerService {
             'application/json'
         ];
 
-        return this.httpClient.post<any>(`${this.basePath}/api/v1/battery-range/data-mappings`,
+        return this.httpClient.post<any>(`https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/data-mappings`,
             null,
             {
                 params: queryParameters,
@@ -611,7 +611,7 @@ export class BatteryRangeControllerService {
             'application/json'
         ];
 
-        return this.httpClient.post<any>(`${this.basePath}/api/v1/battery-range/process`,
+        return this.httpClient.post<any>(`https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/process`,
             null,
             {
                 params: queryParameters,
@@ -664,7 +664,7 @@ export class BatteryRangeControllerService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.patch<any>(`${this.basePath}/api/v1/battery-range/dataset/${encodeURIComponent(String(dataSetId))}`,
+        return this.httpClient.patch<any>(`https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/dataset/${encodeURIComponent(String(dataSetId))}`,
             dto,
             {
                 withCredentials: this.configuration.withCredentials,
