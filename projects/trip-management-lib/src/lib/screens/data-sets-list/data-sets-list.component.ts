@@ -28,9 +28,9 @@ export class DataSetsListComponent implements OnInit {
   CURR_PAGE: 1;
   PAGES = 0;
   pageSizeOptions = [];
-  selectedPageSize = 100;
+  selectedPageSize = 10;
   selectedAlgorithm: any;
-  // paginatedRows: any[];
+  paginatedRows: any[];
   
   constructor(
     private router: Router,
@@ -58,6 +58,9 @@ export class DataSetsListComponent implements OnInit {
       this.rows = response.content;
       this.rows = [...this.rows];
       this.rows1 = this.rows;
+      this.paginatedRows = PaginationComponent.processPages(this.rows, this.PAGES, this.selectedPageSize)
+      this.PAGES = this.paginatedRows.length;
+      this.CURR_PAGE = 1;
   });
   }
 

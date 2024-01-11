@@ -1,11 +1,12 @@
-<base-layout [pageTitle]="'Data Management - EV Range'" [breadcrumb]="'Vehicle Management > Data Management - EV Range'">
+<base-layout [pageTitle]="'Data Management - EV Range'"
+    [breadcrumb]="'Vehicle Management > Data Management - EV Range'">
 
     <div style="position: sticky;right: 0px;background-color: #1f2327;z-index: 10000;margin-left: 20px;">
         <div style="display: flex;position: absolute;right: 16px;top: 8px;z-index: 10;">
-        <button (click)="navigateToAdd()" type="button" class="btn btn-primary"
-            style="margin-left: 10px;background-color: #127aca;font-size: 14px;letter-spacing: 0;line-height: 36px;width: 10rem;padding: 0 16px;border-radius: 4px;cursor: pointer;">
-            <i class="fa fa-plus" style="opacity: 0.8"></i>&nbsp;&nbsp; NEW DATA
-        </button>
+            <button (click)="navigateToAdd()" type="button" class="btn btn-primary"
+                style="margin-left: 10px;background-color: #127aca;font-size: 14px;letter-spacing: 0;line-height: 36px;width: 10rem;padding: 0 16px;border-radius: 4px;cursor: pointer;">
+                <i class="fa fa-plus" style="opacity: 0.8"></i>&nbsp;&nbsp; NEW DATA
+            </button>
         </div>
         <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
             (afterTabSelected)="afterTabSelected($event)">
@@ -16,18 +17,17 @@
                 border-radius: 8px; padding: 15px; height: auto;">
         <div class="row">
             <div class="col"><b>Total {{rows.length}} Samples</b></div>
-    
+
             <div class="col search-wrapper">
                 <input class="search-input" placeholder="Search" type="search" [ngModel]="searchSelectedModel"
                     (ngModelChange)="updateSelectedSearchModel($event)">
                 <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
             </div>
         </div>
-    
+
         <div class="table-wrapper" #wrapper style="max-width: 1700px;">
-            <ngx-datatable class="bootstrap" [rows]="rows"
-                [sorts]="[{prop: 'dateCreated', dir: 'desc'}]" [columnMode]="ColumnMode.force" [headerHeight]="50"
-                [footerHeight]="50" rowHeight="39px">
+            <ngx-datatable class="bootstrap" [rows]="paginatedRows[CURR_PAGE - 1]" [limit]="selectedPageSize" [sorts]="[{prop: 'dateCreated', dir: 'desc'}]"
+                [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="39px">
                 <ngx-datatable-column prop="title" name="NAME" [draggable]="false" [resizeable]="false">
                 </ngx-datatable-column>
                 <ngx-datatable-column prop="dateCreated" name="DATE CREATED" [draggable]="false" [resizeable]="false"
@@ -40,26 +40,27 @@
                 <ngx-datatable-column [draggable]="false" [resizeable]="false" [sortable]="false">
                     <ng-template let-row="row" ngx-datatable-cell-template>
                         <span>
-                        <button mat-icon-button color="warn" (click)="navigateToEdit(row)">
-                            <mat-icon>edit</mat-icon>
-                        </button>
-                        <button mat-icon-button color="accent" (click)="deleteDataSetRow(row)">
-                            <mat-icon style="color: rgb(191, 92, 92);">delete</mat-icon>
-                        </button>
-                    </span>
+                            <button mat-icon-button color="warn" (click)="navigateToEdit(row)">
+                                <mat-icon>edit</mat-icon>
+                            </button>
+                            <button mat-icon-button color="accent" (click)="deleteDataSetRow(row)">
+                                <mat-icon style="color: rgb(191, 92, 92);">delete</mat-icon>
+                            </button>
+                        </span>
                     </ng-template>
 
                 </ngx-datatable-column>
-                
+
             </ngx-datatable>
             <div class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
                 <div>
                 </div>
                 <div class="px-3" *ngIf="PAGES > 1">
-                  <pagination [pageCount]="PAGES" [visiblePages]="selectedPageSize" (afterPageSelected)="afterPageSelected($event)">
-                  </pagination>
+                    <pagination [pageCount]="PAGES" [visiblePages]="selectedPageSize"
+                        (afterPageSelected)="afterPageSelected($event)">
+                    </pagination>
                 </div>
-              </div>
-        </div> 
+            </div>
+        </div>
     </div>
 </base-layout>
