@@ -3,7 +3,6 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IntercomService, PopupComponent, TOASTER_TYPES, ErrorHandlingService, FileType } from 'common-lib';
-import { Observable } from 'rxjs';
 
 @Component({
   selector: 'lib-add-data-sets',
@@ -45,6 +44,19 @@ export class AddDataSetsComponent implements OnInit {
     private route: ActivatedRoute) { }
 
   ngOnInit() {
+    this.route.queryParams.subscribe((params) => {
+      console.log('params', params);
+      this.algorithmsList = JSON.parse(params.algorithms);
+      this.selectedAlgorithm = params.selectedAlgorithm;
+      if (params.dataSet) {
+        this.dataSet = JSON.parse(params.dataSet);
+        this.editMode = true;
+        this.selectedDataSetId = this.dataSet.id;
+        this.vin = params.vin;
+      }
+      this.initForm();
+
+    });
   }
 
   afterTabSelected(label) {
