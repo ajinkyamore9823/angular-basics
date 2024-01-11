@@ -30,7 +30,7 @@ export class DataSetsListComponent implements OnInit {
   pageSizeOptions = [];
   selectedPageSize = 10;
   selectedAlgorithm: any;
-  paginatedRows: any[];
+  paginatedRows: any[] = [];
   @ViewChild('ndgFPg') elPagination: any
 
   constructor(
