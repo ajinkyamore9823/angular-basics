@@ -3,11 +3,11 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BatteryRangeControllerService } from 'api-lib';
-import { IntercomService, FileType, SnackBarService, TOASTER_TYPES } from 'common-lib';
+import { IntercomService, FileType, TOASTER_TYPES, CustomErrorStateMatcher, ErrorHandlingService } from 'common-lib';
 import { Observable } from 'rxjs';
 import { DataMappingJson } from './dataMappingJson';
-import { title } from 'process';
-
+import { SnackBarService } from 'common-lib';
+import { MatSnackBar } from '@angular/material/snack-bar';
 @Component({
   selector: 'lib-add-data-sets',
   templateUrl: './add-data-sets.component.html',
@@ -39,6 +39,7 @@ export class AddDataSetsComponent implements OnInit {
   uploadingInProgress = false;
   files = [];
   file: any;
+  matcher = new CustomErrorStateMatcher();
 
   selectedFiles = [];
 
@@ -47,8 +48,9 @@ export class AddDataSetsComponent implements OnInit {
     private batteryRangeControllerService: BatteryRangeControllerService,
     private router: Router,
     public dialog: MatDialog,
-    private snackBarService: SnackBarService,
-    private route: ActivatedRoute) { }
+    public errorHandlingService: ErrorHandlingService,
+    private route: ActivatedRoute,
+    private snackBar: MatSnackBar) { }
 
   ngOnInit() {
     this.intercom.setSelectedModule("trip-mgmt")
@@ -82,7 +84,13 @@ export class AddDataSetsComponent implements OnInit {
   submitCall() {
     console.log('form submitted', this.dataUploadForm.value);
     if (this.dataUploadForm.invalid) {
-      this.snackBarService.openSnackBar('Form fields are not valid', 'error');
+      this.snackBar.open('Form fields are not valid', '', {
+        duration: 3000,
+        verticalPosition: 'bottom',
+        horizontalPosition: 'right',
+        panelClass: 'snackbar-error'
+      });
+
     } else {
       const formValues = this.dataUploadForm.value;
 
@@ -94,16 +102,26 @@ export class AddDataSetsComponent implements OnInit {
         let successMessage = 'The changes updated successfully for ' + formValues.dataSetTitle + '!';
         this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
       } else {
-        this.intercom.showToaster('Please wait', `Uploading new dataset !`, TOASTER_TYPES.LOADING, 20);
-        this.batteryRangeControllerService.createDataSetEntryUsingPOST(dataSetRequest, formValues.algorithm).subscribe((response: any) => {
-          console.log('response', response);
-          this.selectedDataSetId = response.id;
-          this.setDataMapping(response.id).subscribe((mappingResponse) => {
-            console.log('mapping response', mappingResponse);
-            this.callUploadApi()
+        if (this.totalFiles) {
+          this.intercom.showToaster('Please wait', `Uploading new dataset !`, TOASTER_TYPES.LOADING, 20);
+          this.batteryRangeControllerService.createDataSetEntryUsingPOST(dataSetRequest, formValues.algorithm).subscribe((response: any) => {
+            console.log('response', response);
+            this.selectedDataSetId = response.id;
+            this.setDataMapping(response.id).subscribe((mappingResponse) => {
+              console.log('mapping response', mappingResponse);
+              this.callUploadApi()
+            });
+          })
+        } else {
+          this.snackBar.open('Please select files to upload', '', {
+            duration: 3000,
+            verticalPosition: 'bottom',
+            horizontalPosition: 'right',
+            panelClass: 'snackbar-error'
           });
-        })
-       
+        }
+
+
       }
     }
   }

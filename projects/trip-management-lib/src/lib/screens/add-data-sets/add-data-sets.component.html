@@ -22,29 +22,29 @@
                 <label class="forLabel">Title</label>
                 <mat-form-field appearance="outline">
                     <input matInput type="text" formControlName="dataSetTitle" placeholder="Enter the Title"
-                        autocomplete="off" name="dataSetTitle">
-                    <!-- <mat-icon [inline]="true"
+                        autocomplete="off" name="dataSetTitle" [errorStateMatcher]="matcher">
+                    <mat-icon [inline]="true"
                     *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('dataSetTitle')).hasError"
-                    matSuffix color="warn">error_outline</mat-icon> -->
-                    <!-- <mat-error
+                    matSuffix color="warn">error_outline</mat-icon>
+                     <mat-error
                     *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('dataSetTitle')).hasError"
                     color="warn">
                     {{ errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('dataSetTitle')).getErrorMsg }}
-                </mat-error> -->
+                </mat-error>
                 </mat-form-field>
 
 
                 <label class="forLabel">Vehicle ID</label>
                 <mat-form-field appearance="outline">
                     <input matInput type="text" placeholder="Enter the Vehicle ID" formControlName="vin"
-                        autocomplete="off" name="vin" [readonly]="editMode">
-                    <!-- <mat-icon [inline]="true"
+                        autocomplete="off" name="vin" [readonly]="editMode" [errorStateMatcher]="matcher">
+                    <mat-icon [inline]="true"
            *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('vin')).hasError" matSuffix
-           color="warn">error_outline</mat-icon> -->
-                    <!-- <mat-error *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('vin')).hasError"
+           color="warn">error_outline</mat-icon> 
+                    <mat-error *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('vin')).hasError"
            color="warn">
            {{dataUploadForm.get('vin').errors?.pattern ? 'Must contain alphanumeric characters, - or _' : errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('vin')).getErrorMsg}}
-       </mat-error>               -->
+       </mat-error>              
                 </mat-form-field>
 
                 <div *ngIf="!editMode" class="upload-box">

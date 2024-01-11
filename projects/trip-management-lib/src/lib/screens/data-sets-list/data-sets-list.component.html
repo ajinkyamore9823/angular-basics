@@ -33,7 +33,7 @@
                 <ngx-datatable-column prop="dateCreated" name="DATE CREATED" [draggable]="false" [resizeable]="false"
                     [sortable]="true">
                     <ng-template let-value="value" ngx-datatable-cell-template>
-                        <div *ngIf="value">{{ value | timeZonePipe}}</div>
+                        <div *ngIf="value">{{ value | date : "medium"}}</div>
                         <div *ngIf="!value">-</div>
                     </ng-template>
                 </ngx-datatable-column>

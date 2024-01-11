@@ -91,3 +91,14 @@ span#loader-signin {
 .upload-box{
     margin-bottom: 20px;
 }
+::ng-deep .mat-form-field-appearance-outline .mat-form-field-flex {
+    // color: rgb(237, 185, 185);
+    width: 100%;
+    padding: 0 0.75em 0 0.75em;
+    margin-top: -0.25em;
+    position: relative;
+}
+
+::ng-deep .mat-error {
+    color: red;
+  }
