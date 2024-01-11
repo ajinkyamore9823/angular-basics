@@ -54,8 +54,9 @@ export class AddDataSetsComponent implements OnInit {
     this.intercom.setSelectedModule("trip-mgmt")
     this.route.queryParams.subscribe((params) => {
       console.log('params', params);
-      this.selectedAlgorithm = params.selectedAlgorithm;
+      
       if (params.dataSet) {
+        this.selectedAlgorithm = params.selectedAlgorithm;
         this.dataSet = JSON.parse(params.dataSet);
         this.editMode = true;
         this.selectedDataSetId = this.dataSet.id;
