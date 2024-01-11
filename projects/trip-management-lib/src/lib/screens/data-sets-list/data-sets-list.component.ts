@@ -31,7 +31,8 @@ export class DataSetsListComponent implements OnInit {
   selectedPageSize = 10;
   selectedAlgorithm: any;
   paginatedRows: any[];
-  
+  @ViewChild('ndgFPg') elPagination: any
+
   constructor(
     private router: Router,
     private dialog: MatDialog,
@@ -119,17 +120,21 @@ export class DataSetsListComponent implements OnInit {
       });
   }
 
-  updateSelectedSearchModel($event: string) {
+  updateSearchModel($event: string) {
     const text = $event.toLowerCase();
-    if (text) {
-      this.rows = this.rows1.filter((x: any) => {
-        if (x.title.toLowerCase().includes(text)) {
-          return x;
-        }
-      });
-    } else {
-      this.rows = this.rows1;
-    }
+    
+      if (text) {
+        this.paginatedRows = this.rows.filter((x: any) => x.title.toLowerCase().includes(text));
+        this.paginatedRows = PaginationComponent.processPages(this.paginatedRows, 0, this.selectedPageSize)
+      } else {
+        this.paginatedRows = PaginationComponent.processPages(this.rows, 0, this.selectedPageSize)
+      }
+      this.PAGES = this.paginatedRows.length;
+      this.CURR_PAGE = 1;
+      if(this.elPagination) {
+        this.elPagination.resetPage();
+      }
+    
   }
 
   afterPageSelected(page) {
