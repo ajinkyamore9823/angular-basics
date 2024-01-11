@@ -3,7 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BatteryRangeControllerService } from 'api-lib';
-import { IntercomService, FileType, SnackBarService, PopupComponent } from 'common-lib';
+import { IntercomService, FileType, SnackBarService, TOASTER_TYPES } from 'common-lib';
 import { Observable } from 'rxjs';
 import { DataMappingJson } from './dataMappingJson';
 import { title } from 'process';
@@ -91,6 +91,9 @@ export class AddDataSetsComponent implements OnInit {
       if (this.editMode) {
         // this.getUrl(formValues.algorithm, this.dataSet.id, formValues.vin);
         this.updateForm();
+        // this.getUrl(formValues.algorithm, this.dataSet.id, formValues.vin);
+        let successMessage = 'The changes updated successfully for ' + formValues.dataSetTitle + '!';
+        this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
       } else {
         this.batteryRangeControllerService.createDataSetEntryUsingPOST(dataSetRequest, formValues.algorithm).subscribe((response: any) => {
           console.log('response', response);
@@ -104,6 +107,9 @@ export class AddDataSetsComponent implements OnInit {
           (error) => {
             // console.log('error', error);
           });
+        this.intercom.showToaster('Please wait', `Uploading new dataset !`, TOASTER_TYPES.LOADING, 20);
+        let successMessage = 'Dataset uploaded successfully !';
+        this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
       }
     }
   }
@@ -148,8 +154,8 @@ export class AddDataSetsComponent implements OnInit {
     };
     const urlList = [];
     if (this.totalFiles === 0) {
-      const dConfig = new MatDialogConfig();
-      if (this.editMode) {
+      // const dConfig = new MatDialogConfig();
+      // if (this.editMode) {
         const formValues = this.dataUploadForm.value;
         const dataSetRequest = { id: dataSetId, title: formValues.dataSetTitle, vin: formValues.vin };
         // console.log('tested', dataSetRequest );
@@ -158,20 +164,13 @@ export class AddDataSetsComponent implements OnInit {
           (error) => {
             // console.log('error', error);
           });
-        dConfig.data = {
-          isDeleted: true,
-          successMessage: 'The changes are saved for' + ' ' + formValues.dataSetTitle,
-          isAdded: true,
-        };
-
-      } else {
-        dConfig.data = {
-          isDeleted: true,
-          successMessage: 'New data added successfully',
-          isAdded: true,
-        };
-      }
-      // this.dRef = this.dialog.open(PopupComponent, dConfig);
+      // } else {
+        // dConfig.data = {
+        //   isDeleted: true,
+        //   successMessage: 'New data added successfully',
+        //   isAdded: true,
+        // };
+      // }
       setTimeout(() => {
         this.router.navigate(['/screens/trip-mgmt/data-sets-list']);
       }, 500);
