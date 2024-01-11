@@ -51,6 +51,11 @@
     margin-bottom: 0px;
 }
 
+.for-label-upload {
+    color: #FFFFFF;
+    margin-bottom: 0.25em;
+}
+
 .notification-bar {
     position: fixed;
     bottom: 30px;
@@ -81,4 +86,8 @@ span#loader-signin {
     display: inline-flex;
     justify-content: flex-end;
     flex-basis: 5%;
+}
+
+.upload-box{
+    margin-bottom: 20px;
 }

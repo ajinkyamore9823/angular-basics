@@ -40,6 +40,7 @@ export class DataSetsListComponent implements OnInit {
     ) { }
 
   ngOnInit() {
+    this.intercom.setSelectedModule("trip-mgmt")
     this.getEVDataSets();
   }
 

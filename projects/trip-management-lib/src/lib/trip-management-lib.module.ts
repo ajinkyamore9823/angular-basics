@@ -36,6 +36,8 @@ import { FleetInsightsComponent } from './screens/fleet-insights/fleet-insights.
 import { VehicleInsightsComponent } from './screens/vehicle-insights/vehicle-insights.component';
 import { DataSetsListComponent } from './screens/data-sets-list/data-sets-list.component';
 import { AddDataSetsComponent } from './screens/add-data-sets/add-data-sets.component';
+import { UploadFilesComponent } from './components/upload-files/upload-files.component';
+import { MatChipsModule } from '@angular/material/chips';
 
 @NgModule({
   declarations: [
@@ -53,7 +55,8 @@ import { AddDataSetsComponent } from './screens/add-data-sets/add-data-sets.comp
     FleetInsightsComponent,
     VehicleInsightsComponent,
     DataSetsListComponent,
-    AddDataSetsComponent
+    AddDataSetsComponent,
+    UploadFilesComponent
   ],
   imports: [
     CommonModule,
@@ -75,6 +78,7 @@ import { AddDataSetsComponent } from './screens/add-data-sets/add-data-sets.comp
     MatSliderModule,
     MatCheckboxModule,
     MatDialogModule,
+    MatChipsModule,
     MatSlideToggleModule,
     NgxDatatableModule.forRoot({
       messages: {

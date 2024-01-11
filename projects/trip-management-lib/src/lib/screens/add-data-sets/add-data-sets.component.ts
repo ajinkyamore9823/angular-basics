@@ -44,6 +44,7 @@ export class AddDataSetsComponent implements OnInit {
     private route: ActivatedRoute) { }
 
   ngOnInit() {
+    this.intercom.setSelectedModule("trip-mgmt")
     this.route.queryParams.subscribe((params) => {
       console.log('params', params);
       this.algorithmsList = JSON.parse(params.algorithms);
