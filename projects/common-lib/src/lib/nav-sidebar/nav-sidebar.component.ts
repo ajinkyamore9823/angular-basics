@@ -260,7 +260,11 @@ export class NavSidebarComponent implements OnInit {
         },
         {
           name: 'Data Management - EV Range',
-          link: '/screens/trip-mgmt/data-sets-list',
+          link: '/screens/trip-mgmt/data-sets-list/EV_RANGE_PREDICTION',
+        },
+        {
+          name: 'Data Management - Li-ion',
+          link: '/screens/trip-mgmt/data-sets-list/LI_ION_BATTERY',
         }
       ]
     },

@@ -4,7 +4,7 @@ import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BatteryRangeControllerService } from 'api-lib';
 import { IntercomService, FileType, TOASTER_TYPES, CustomErrorStateMatcher, ErrorHandlingService } from 'common-lib';
-import { Observable } from 'rxjs';
+import { Observable, Subscription } from 'rxjs';
 import { DataMappingJson } from './dataMappingJson';
 import { SnackBarService } from 'common-lib';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -19,6 +19,8 @@ export class AddDataSetsComponent implements OnInit {
   mainContentOptions = {
     tabs: ['Add Data']
   };
+  pageTitle = '';
+  breadCrumb = '';
   dataUploadForm: FormGroup;
   algorithmsList: [];
   selectedAlgorithm: any = 'EV_RANGE_PREDICTION';
@@ -40,7 +42,7 @@ export class AddDataSetsComponent implements OnInit {
   files = [];
   file: any;
   matcher = new CustomErrorStateMatcher();
-
+  routeSubscribe : Subscription;
   selectedFiles = [];
 
   constructor(
@@ -54,11 +56,27 @@ export class AddDataSetsComponent implements OnInit {
 
   ngOnInit() {
     this.intercom.setSelectedModule("trip-mgmt")
+
+    this.routeSubscribe = this.route.paramMap.subscribe((params: any) => {
+      const algorithm = params.get('algorithm');
+      console.log(params);
+      if(algorithm == 'EV_RANGE_PREDICTION'){
+        this.selectedAlgorithm = 'EV_RANGE_PREDICTION'
+        this.pageTitle = 'Data Management - EV Range';
+        this.breadCrumb = 'Vehicle Management > Data Management - EV Range';
+      }else{
+        this.selectedAlgorithm = 'LI_ION_BATTERY'
+        this.pageTitle = 'Data Management - Li-Ion';
+        this.breadCrumb = 'Vehicle Management > Data Management - Li-Ion';
+      }
+      
+    })
+  
     this.route.queryParams.subscribe((params) => {
       console.log('params', params);
 
       if (params.dataSet) {
-        this.selectedAlgorithm = params.selectedAlgorithm;
+        // this.selectedAlgorithm = params.selectedAlgorithm;
         this.dataSet = JSON.parse(params.dataSet);
         this.editMode = true;
         this.selectedDataSetId = this.dataSet.id;
@@ -79,7 +97,7 @@ export class AddDataSetsComponent implements OnInit {
   }
 
   onCancelClick() {
-    this.router.navigateByUrl('/screens/trip-mgmt/data-sets-list');
+    this.router.navigateByUrl(`/screens/trip-mgmt/data-sets-list/${this.selectedAlgorithm}`);
   }
   submitCall() {
     console.log('form submitted', this.dataUploadForm.value);
@@ -135,7 +153,7 @@ export class AddDataSetsComponent implements OnInit {
     }
     this.batteryRangeControllerService.updateDataSetUsingPATCH(this.dataSet.id, data).subscribe((res: any) => {
       console.log(res);
-      this.router.navigate(['/screens/trip-mgmt/data-sets-list']);
+      this.router.navigate([`/screens/trip-mgmt/data-sets-list/${this.selectedAlgorithm}`]);
     })
   }
 
@@ -203,7 +221,7 @@ export class AddDataSetsComponent implements OnInit {
     if (this.fileUploadCount === this.totalFiles) {
       this.processFiles();
       this.uploadInProgress = false;
-      this.router.navigate(['/screens/trip-mgmt/data-sets-list']);
+      this.router.navigate([`/screens/trip-mgmt/data-sets-list/${this.selectedAlgorithm}`]);
     }
 
   }
@@ -213,7 +231,7 @@ export class AddDataSetsComponent implements OnInit {
 
     this.fileUploadCount++;
     if (this.fileUploadCount === this.totalFiles) {
-      this.router.navigate(['/screens/trip-mgmt/data-sets-list']);
+      this.router.navigate([`/screens/trip-mgmt/data-sets-list/${this.selectedAlgorithm}`]);
     }
     this.uploadInProgress = false;
     // this.errorHandlingService.errorHandling(event.error.status);

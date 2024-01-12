@@ -1,5 +1,5 @@
-<base-layout [pageTitle]="'Data Management - EV Range'"
-    [breadcrumb]="'Vehicle Management > Data Management - EV Range'">
+<base-layout [pageTitle]="pageTitle"
+    [breadcrumb]="breadCrumb">
 
     <div style="position: sticky;right: 0px;background-color: #1f2327;z-index: 10000;margin-left: 20px;">
         <div style="display: flex;position: absolute;right: 16px;top: 8px;z-index: 10;">
@@ -16,7 +16,7 @@
     <div style=" background-color: #202C33;font-size: 16px;font-family: 'Helvetica Neue';margin: 20px;
                 border-radius: 8px; padding: 15px; height: auto;">
         <div class="row row-class" >
-            <div class="col"><b>Total {{rows.length}} Samples</b></div>
+            <div class="col"><b>Total {{rows1.length}} Samples</b></div>
 
             <div class="col search-wrapper">
                 <input class="search-input" placeholder="Search" type="search" [ngModel]="searchSelectedModel"
@@ -25,7 +25,7 @@
             </div>
         </div>
 
-        <div class="table-wrapper" #wrapper style="max-width: 1700px;">
+        <div class="table-wrapper" #wrapper style="width: 92vw;">
             <ngx-datatable class="bootstrap" [rows]="paginatedRows[CURR_PAGE - 1]" [limit]="selectedPageSize" [sorts]="[{prop: 'dateCreated', dir: 'desc'}]"
                 [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="39px">
                 <ngx-datatable-column prop="title" name="NAME" [draggable]="false" [resizeable]="false">

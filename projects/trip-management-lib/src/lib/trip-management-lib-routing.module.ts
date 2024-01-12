@@ -25,8 +25,8 @@ const routes: Routes = [
   { path: 'fleet-insights', component: FleetInsightsComponent },
   { path: 'vehicle-insights', component: VehicleInsightsComponent },
   { path: 'vehicle-insights/:vin', component: VehicleInsightsComponent },
-  { path: 'data-sets-list', component: DataSetsListComponent},
-  { path: 'add-data-sets', component:AddDataSetsComponent},
+  { path: 'data-sets-list/:algorithm', component: DataSetsListComponent},
+  { path: 'add-data-sets/:algorithm', component:AddDataSetsComponent},
 
 
 ];

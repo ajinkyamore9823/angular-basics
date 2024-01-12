@@ -1,9 +1,10 @@
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { ColumnMode } from '@swimlane/ngx-datatable';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { BatteryRangeControllerService } from 'api-lib';
 import { ErrorHandlingService, IntercomService,PaginationComponent, TOASTER_TYPES, PopupComponent } from 'common-lib';
 import { MatDialog } from '@angular/material/dialog';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'lib-data-sets-list',
@@ -15,6 +16,8 @@ export class DataSetsListComponent implements OnInit {
   mainContentOptions = {
     tabs: ['Data Sets']
   };
+  pageTitle = '';
+  breadCrumb = '';
   show = false;
   searchSelectedModel: any;
   rows = [];
@@ -32,9 +35,11 @@ export class DataSetsListComponent implements OnInit {
   selectedAlgorithm: any;
   paginatedRows: any[] = [];
   @ViewChild('ndgFPg') elPagination: any
+  routeSubscribe:Subscription;
 
   constructor(
     private router: Router,
+    private route:ActivatedRoute,
     private dialog: MatDialog,
     private intercom: IntercomService,
     private batteryRangeControllerService: BatteryRangeControllerService,
@@ -42,7 +47,21 @@ export class DataSetsListComponent implements OnInit {
 
   ngOnInit() {
     this.intercom.setSelectedModule("trip-mgmt")
-    this.getEVDataSets();
+
+    this.routeSubscribe = this.route.paramMap.subscribe((params: any) => {
+      const algorithm = params.get('algorithm');
+      console.log(params);
+      if(algorithm == 'EV_RANGE_PREDICTION'){
+        this.selectedAlgorithm = 'EV_RANGE_PREDICTION';
+        this.pageTitle = 'Data Management - EV Range';
+        this.breadCrumb = 'Vehicle Management > Data Management - EV Range';
+      }else{
+        this.selectedAlgorithm = 'LI_ION_BATTERY';
+        this.pageTitle = 'Data Management - Li-Ion';
+        this.breadCrumb = 'Vehicle Management > Data Management - Li-Ion';
+      }
+      this.getEVDataSets();
+    })
   }
 
   afterTabSelected(label) {
@@ -54,12 +73,14 @@ export class DataSetsListComponent implements OnInit {
    * @param [algorithmId] comment for tslint
    */
   getEVDataSets() {
-    this.selectedAlgorithm = 'EV_RANGE_PREDICTION';
+    this.rows = [];
+    this.paginatedRows = [];
+    this.rows1 = [];
     this.batteryRangeControllerService.getAllDataSetsUsingGET(this.selectedAlgorithm).subscribe((response: any) => {
       console.log('data sets for EV Range', response);
       this.rows = response.content;
       this.rows = [...this.rows];
-      this.rows1 = this.rows;
+      this.rows1 = [...this.rows];
       this.paginatedRows = PaginationComponent.processPages(this.rows, this.PAGES, this.selectedPageSize)
       this.PAGES = this.paginatedRows.length;
       this.CURR_PAGE = 1;
@@ -70,7 +91,7 @@ export class DataSetsListComponent implements OnInit {
    * Navigates to add
    */
   navigateToAdd() {
-    this.router.navigateByUrl('screens/trip-mgmt/add-data-sets')
+    this.router.navigateByUrl(`screens/trip-mgmt/add-data-sets/${this.selectedAlgorithm}`)
   }
 
   /**
@@ -83,7 +104,7 @@ export class DataSetsListComponent implements OnInit {
       title: row.title,
       id: row.dataSetId
     };
-    this.router.navigate(['screens/trip-mgmt/add-data-sets'],
+    this.router.navigate([`screens/trip-mgmt/add-data-sets/${this.selectedAlgorithm}`],
       {
         queryParams: {
           selectedAlgorithm: this.selectedAlgorithm, algorithms: JSON.stringify
@@ -136,9 +157,10 @@ export class DataSetsListComponent implements OnInit {
     const text = $event.toLowerCase();
     
       if (text) {
-        this.paginatedRows = this.rows.filter((x: any) => x.title.toLowerCase().includes(text));
-        this.paginatedRows = PaginationComponent.processPages(this.paginatedRows, 0, this.selectedPageSize)
+        this.rows1 = this.rows.filter((x: any) => x.title.toLowerCase().includes(text));
+        this.paginatedRows = PaginationComponent.processPages(this.rows1, 0, this.selectedPageSize)
       } else {
+        this.rows1 = this.rows
         this.paginatedRows = PaginationComponent.processPages(this.rows, 0, this.selectedPageSize)
       }
       this.PAGES = this.paginatedRows.length;
