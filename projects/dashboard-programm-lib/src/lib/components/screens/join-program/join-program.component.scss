@@ -1,0 +1,94 @@
+@import "../../../../../../software-management-lib/src/lib/components/screens/packages-screen/packages-screen.component.scss";
+
+body {
+    overflow-y: auto;
+  }
+
+  .dashbord-rows{
+    background-color:rgba(41,61,74,0.46) ; margin-top: 2%; border-radius: 12px;
+}
+.dashbord-inside-row{
+    padding: 2%;
+    padding-left: 3%;
+}
+
+::ng-deep .mat-step-icon-content {
+  display: flex;
+}
+
+::ng-deep .mat-step-header .mat-step-label{
+  color: white;
+}
+::ng-deep .mat-step-header .mat-step-icon {
+  color: rgba(202, 197, 197, 0.54);
+  background-color: grey;
+}
+
+::ng-deep .mat-step-header .mat-step-icon-state-done, .mat-step-header .mat-step-icon-state-edit {
+  background-color:  #C1D82F;
+  color: white;
+  // +.mat-step-label{
+  //   color: #C1D82F !important;
+  //}
+}
+
+::ng-deep .mat-step-header .mat-step-icon-selected{
+  background-color:  grey;
+  color: white;
+  // +.mat-step-label{
+  //   color: #C1D82F !important;
+  // }
+}
+
+// ::ng-deep  .mat-step-text-label {
+//   color: #FFF !important;
+// }
+
+::ng-deep .pie-grid .percent-label {
+  // fill: white;
+  color: #FFFFFF;
+  font-family: 'Helvetica NeueBold';
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 24px;
+  text-align: center;
+}
+::ng-deep .ngx-charts .label{
+    fill:#BBBDC0 !important;
+    font-size: 16px !important;
+    font-family: 'Helvetica Neue';
+    font-size: 16px;
+    letter-spacing: 0.86px;
+    line-height: 22px;
+  }
+
+::ng-deep .tick text {
+  fill: #A4A4A4;
+}
+
+::ng-deep .ngx-charts-outer .ngx-charts {
+  float: left;
+  overflow: visible;
+  margin-bottom: 5.5%;
+}
+
+.graph-text {
+  color: #BBBDC0;
+  font-size: 16px;
+}
+
+.circle-position {
+  padding-left: 21%;
+  margin-top: 2%;
+}
+
+.lable-text {
+  padding-left: 6%;
+}
+
+
+
+
+
+
