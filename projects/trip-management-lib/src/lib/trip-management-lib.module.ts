@@ -38,6 +38,8 @@ import { DataSetsListComponent } from './screens/data-sets-list/data-sets-list.c
 import { AddDataSetsComponent } from './screens/add-data-sets/add-data-sets.component';
 import { UploadFilesComponent } from './components/upload-files/upload-files.component';
 import { MatChipsModule } from '@angular/material/chips';
+import { TrainModelBatteryComponent } from './screens/train-model-battery/train-model-battery.component';
+
 
 @NgModule({
   declarations: [
@@ -56,7 +58,8 @@ import { MatChipsModule } from '@angular/material/chips';
     VehicleInsightsComponent,
     DataSetsListComponent,
     AddDataSetsComponent,
-    UploadFilesComponent
+    UploadFilesComponent,
+    TrainModelBatteryComponent
   ],
   imports: [
     CommonModule,

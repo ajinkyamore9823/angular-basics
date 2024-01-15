@@ -265,6 +265,10 @@ export class NavSidebarComponent implements OnInit {
         {
           name: 'Data Management - Li-ion',
           link: '/screens/trip-mgmt/data-sets-list/LI_ION_BATTERY',
+        },
+        {
+          name: 'Model Training - Li-ion',
+          link: '/screens/trip-mgmt/train-model-battery',
         }
       ]
     },
