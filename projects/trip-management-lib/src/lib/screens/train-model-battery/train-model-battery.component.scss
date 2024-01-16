@@ -1,19 +1,4 @@
-// #left-column {
-//   margin-left: 10px !important;
-//   margin-right: 0px !important;
-// }
-// #right-column {
-//   margin-left: 0px !important;
-//   margin-right: 10px !important;
-// }
-// #center-column {
-//   margin-right: 0px !important;
-// }
 
-
-// .custom-row:nth-child(odd) {
-//   background-color: rgba(128, 128, 128, 0.1);
-// }
 
 .container-footer {
   padding: 25px;
@@ -21,10 +6,7 @@
   height: 50px;
 }
 
-// use :host::ng-deep to apply css styles in this file
-// :host::ng-deep .cell-background-color {
-//     background-color: blue;
-// }
+
 
 .margin-lr-24px {
   margin-left: 24px;
@@ -32,14 +14,6 @@
   height: 464px;
 }
 
-// .header {
-//     min-height: 52px;
-//     background-color: #202B37;
-//     // box-shadow: 0 2px 4px 0 rgba(187,187,187,0.5);
-//     // border-bottom: 1px solid #CCC;
-//     padding-top: 20px;
-//     padding-bottom: 15px;
-// }
 
 .header-row-1 {
   height: 40px;
@@ -121,21 +95,6 @@
   display: block;
 }
 
-/* Style the checkmark/indicator */
-/* .checkbox-container .checkmark:after {
-    left: 9px;
-    top: 5px;
-    width: 5px;
-    height: 10px;
-    border: solid white;
-    border-width: 0 3px 3px 0;
-    -webkit-transform: rotate(45deg);
-    -ms-transform: rotate(45deg);
-    transform: rotate(45deg);
-  } */
-
-
-
 
 .model-list {
   background-color: #546271;
@@ -174,10 +133,7 @@
 }
 
 .table-container {
-  height: calc(100vh - 202px);
   background-color: #202B37;
-  // box-shadow: 0 2px 4px 0 rgba(187,187,187,0.5);
-  // border-bottom: 1px solid #CCC;
   padding-top: 20px;
   padding-bottom: 15px;
   overflow-y: auto;
@@ -221,6 +177,14 @@
   background-color: #293746;
   border-radius: 8px;
   // border: 1px solid rgba(32, 32, 32, 0.5);
+}
+
+.training-button {
+  border: none;
+  background-color: transparent;
+  margin: 10px 0px;
+  padding: 0px;
+
 }
 
 ::ng-deep .battery-dropdown .menu-option-wrapper {
