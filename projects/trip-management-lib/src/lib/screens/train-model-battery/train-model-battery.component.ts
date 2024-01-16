@@ -3,6 +3,8 @@ import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { PopupComponent, SnackBarService } from 'common-lib';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { ColumnMode } from '@swimlane/ngx-datatable';
+
 
 @Component({
   selector: 'lib-train-model-battery',
@@ -33,8 +35,16 @@ export class TrainModelBatteryComponent implements OnInit {
   };
   batteryOptions = [];
   selectedBattery: string;
+  modelList = false;
+  ColumnMode = ColumnMode;
+  // rows: any;
+  rows = [
+    { modelId: 1, dateCreated: new Date('2023-01-01') },
+    { modelId: 2, dateCreated: new Date('2023-02-15') },
+    { modelId: 3, dateCreated: new Date('2023-03-30') },
+  ];
+  totalRowCount: number;
 
- 
   afterTabSelected(label) {
     this.activeSlide = label;
   }
@@ -42,6 +52,7 @@ export class TrainModelBatteryComponent implements OnInit {
     private router: Router, private snackBarService: SnackBarService, public dialog: MatDialog) { }
 
   ngOnInit() {
+    this.modelList = false;
     this.getAlgorithms();
     const cachedSelectedAlgorithm = localStorage.getItem('selectedAlgorithm');
     const cachedSelectedDataset = localStorage.getItem('selectedDataset_training');
@@ -229,8 +240,17 @@ export class TrainModelBatteryComponent implements OnInit {
     this.trainingData = [];
     console.log(this.testData.length);
   }
+  
   navigateToModelList() {
-    this.router.navigate(['screens/model-training/list']);
+    this.modelList = true ;
+    // this.router.navigate(['screens/model-training/list']);
   }
 
+  navigateToModelTrainTab(){
+    this.modelList = false;
+  }
+
+  navigateToTrainingResults(row){
+
+  }
 }
