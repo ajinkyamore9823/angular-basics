@@ -8,21 +8,23 @@
             <button style="color: #ffffff; background-color: #42A5F5;border: 1px solid #42A5F5;letter-spacing: 1px ;width: 140px; height: 38px; 
             margin-left: 5px;">SAVE</button>
         </div>
-        <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
-            (afterTabSelected)="afterTabSelected($event)">
+        <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions">
         </tabs>
     </div>
 
     <div style=" background-color: #202C33;font-size: 16px;font-family: 'Helvetica Neue';margin: 20px;
                   border-radius: 8px; padding: 15px; height: auto;">
 
-        <div style="margin-right: 1px;">Battery</div>
-        <div style="display: flex;">
-            <app-dropdown class="battery-dropdown" style="width: 369px; font-size: 16px;" [options]="batteryOptions"
-                [key]="'key'" [value]="selectedBattery" (afterSelected)="onDatasetChange($event)">
-            </app-dropdown>
-            <button class="model-list" (click)="navigateToModelList()">MODEL LIST</button>
+        <div style="padding-left: 15px;">
+            <div style="margin-right: 1px;">Battery</div>
+            <div style="display: flex;">
+                <app-dropdown class="battery-dropdown" style="width: 369px; font-size: 16px;" [options]="dataSetList"
+                    [key]="'title'" [value]="datasetId" (afterSelected)="onDatasetChange($event)">
+                </app-dropdown>
+                <button class="model-list" (click)="navigateToModelList()">MODEL LIST</button>
+            </div>
         </div>
+
 
         <div class="table-container">
             <div class="header-row-last" style="display: flex; justify-content: center; align-items: normal;">
