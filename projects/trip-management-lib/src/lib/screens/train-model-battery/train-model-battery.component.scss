@@ -169,10 +169,7 @@
   }
   
   .table-container {
-    height: calc(100vh - 202px);
     background-color: #202B37;
-    // box-shadow: 0 2px 4px 0 rgba(187,187,187,0.5);
-    // border-bottom: 1px solid #CCC;
     padding-top: 20px;
     padding-bottom: 15px;
     overflow-y: auto;
@@ -215,3 +212,11 @@
     border-radius: 8px;
     // border: 1px solid rgba(32, 32, 32, 0.5);
   }
+
+  .training-button{
+    border:none;
+    background-color: transparent;
+    margin:10px 0px;
+    padding:0px;
+    
+    }
