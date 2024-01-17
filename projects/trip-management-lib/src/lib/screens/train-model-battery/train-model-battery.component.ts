@@ -246,7 +246,7 @@ export class TrainModelBatteryComponent implements OnInit {
   }
 
   navigateToTrainingResults(row) {
-
+    this.router.navigateByUrl('/screens/trip-mgmt/model-training-results')
   }
 
   getModelsList() {

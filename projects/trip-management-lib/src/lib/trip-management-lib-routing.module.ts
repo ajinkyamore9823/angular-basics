@@ -12,6 +12,7 @@ import { VehicleInsightsComponent } from './screens/vehicle-insights/vehicle-ins
 import { DataSetsListComponent } from './screens/data-sets-list/data-sets-list.component';
 import { AddDataSetsComponent } from './screens/add-data-sets/add-data-sets.component';
 import { TrainModelBatteryComponent } from './screens/train-model-battery/train-model-battery.component';
+import { ModelTrainingResultsComponent } from './screens/model-training-results/model-training-results.component';
 
 const routes: Routes = [
   { path: 'vehicle-monitoring/:vin', component: VehicleMonitoringComponent },
@@ -29,7 +30,7 @@ const routes: Routes = [
   { path: 'data-sets-list/:algorithm', component: DataSetsListComponent},
   { path: 'add-data-sets/:algorithm', component:AddDataSetsComponent},
   { path: 'train-model-battery', component:TrainModelBatteryComponent},
-
+  { path: 'model-training-results', component:ModelTrainingResultsComponent},
 
 ];
 

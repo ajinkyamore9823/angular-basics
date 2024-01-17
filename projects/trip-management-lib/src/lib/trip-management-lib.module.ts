@@ -39,6 +39,7 @@ import { AddDataSetsComponent } from './screens/add-data-sets/add-data-sets.comp
 import { UploadFilesComponent } from './components/upload-files/upload-files.component';
 import { MatChipsModule } from '@angular/material/chips';
 import { TrainModelBatteryComponent } from './screens/train-model-battery/train-model-battery.component';
+import { ModelTrainingResultsComponent } from './screens/model-training-results/model-training-results.component';
 
 
 @NgModule({
@@ -59,7 +60,8 @@ import { TrainModelBatteryComponent } from './screens/train-model-battery/train-
     DataSetsListComponent,
     AddDataSetsComponent,
     UploadFilesComponent,
-    TrainModelBatteryComponent
+    TrainModelBatteryComponent,
+    ModelTrainingResultsComponent
   ],
   imports: [
     CommonModule,
