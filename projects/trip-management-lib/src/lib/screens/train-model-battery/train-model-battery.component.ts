@@ -1,10 +1,11 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { PaginationComponent, PopupComponent, SnackBarService } from 'common-lib';
+import { IntercomService, PaginationComponent, TOASTER_TYPES } from 'common-lib';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { BatteryRangeControllerService } from 'api-lib';
 import { ColumnMode } from '@swimlane/ngx-datatable';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 
 @Component({
@@ -32,6 +33,7 @@ export class TrainModelBatteryComponent implements OnInit {
     tabs: ['Train Model']
   };
   selectedAlgorithm: any = 'LI_ION_BATTERY';
+  @ViewChild('selectedBattery') selectedBattery: any;
 
 
   modelList = false;
@@ -39,7 +41,7 @@ export class TrainModelBatteryComponent implements OnInit {
 
   rows = [];
   totalRowCount: number;
-  modelaccuracy: any;
+  modelAccuracy: any;
 
   CURR_PAGE: 1;
   PAGES = 0;
@@ -51,27 +53,22 @@ export class TrainModelBatteryComponent implements OnInit {
 
   constructor(private http: HttpClient,
     private router: Router,
-    private snackBarService: SnackBarService,
+    private intercom: IntercomService,
     public dialog: MatDialog,
-    private batteryRangeControllerService: BatteryRangeControllerService) { }
+    private batteryRangeControllerService: BatteryRangeControllerService,
+    private snackBar: MatSnackBar) { }
 
   ngOnInit() {
     this.modelList = false;
-    // const cachedSelectedAlgorithm = localStorage.getItem('selectedAlgorithm');
-    const cachedSelectedDataset = localStorage.getItem('selectedDataset_training');
     this.getDataSets();
     this.disableDataset = false;
 
-    if (cachedSelectedDataset) {
-      this.datasetId = cachedSelectedDataset;
-      this.fetchAnalysisIds();
-    }
+
   }
 
   getDataSets(algorithmId?) {
 
     this.batteryRangeControllerService.getAllDataSetsUsingGET(this.selectedAlgorithm).subscribe((response: any) => {
-      console.log('data sets for EV Range', response);
       if (response.content.length > 0) {
         response.content.sort((a, b) => {
           return b.dateCreated > a.dateCreated ? 1 : -1;
@@ -79,24 +76,28 @@ export class TrainModelBatteryComponent implements OnInit {
       }
       this.dataSetList = response.content;
 
+      const cachedSelectedDataset = localStorage.getItem('selectedDataset_training');
+      if (cachedSelectedDataset) {
+        this.datasetId = cachedSelectedDataset;
+        const obj = this.dataSetList.find((ele: any) => ele.dataSetId === this.datasetId)
+        this.selectedBattery.setValue(obj.title);
+        this.fetchAnalysisIds();
+      }
+
     });
 
   }
-  // onAlgorithmChange(event) {
-  //   this.disableDataset = false;
-  //   this.algorithmId = event.value;
-  //   this.resetColumns();
-  //   this.getDataSets();
-  //   localStorage.setItem('selectedAlgorithm', this.algorithmId);
 
-  // }
 
   onDatasetChange(event) {
     console.log(event);
     this.datasetId = event.dataSetId;
-    this.resetColumns();
     localStorage.setItem('selectedDataset_training', this.datasetId);
-    this.fetchAnalysisIds();
+    if (!this.modelList) {
+      this.fetchAnalysisIds();
+    } else {
+      this.getModelsList();
+    }
   }
 
   resetColumns() {
@@ -106,6 +107,7 @@ export class TrainModelBatteryComponent implements OnInit {
   }
 
   fetchAnalysisIds() {
+    this.resetColumns();
     this.batteryRangeControllerService.getMetaExploratoryAnalysisForAlgorithmIdUsingGET(this.selectedAlgorithm).subscribe(response => {
       const resp: any = response;
       const analysisIdOne = resp.content[0].id;
@@ -188,43 +190,55 @@ export class TrainModelBatteryComponent implements OnInit {
   }
 
   submit() {
-    // if (!this.algorithmId) {
-    //   this.snackBarService.openSnackBar('Select Algorithm', 'error');
-    //   return;
-    // } else
+
     if (!this.datasetId) {
-      this.snackBarService.openSnackBar('Select DataSet', 'error');
+
+      this.snackBar.open('Please select DataSet', '', {
+        duration: 3000,
+        verticalPosition: 'bottom',
+        horizontalPosition: 'right',
+        panelClass: 'snackbar-error'
+      });
       return;
+
     } else if (!this.trainingData || (this.trainingData && this.trainingData.length === 0)) {
-      this.snackBarService.openSnackBar('Push atleast one data cycle to Training Data Set', 'error');
+      this.snackBar.open('Push atleast one data cycle to Training Data Set', '', {
+        duration: 3000,
+        verticalPosition: 'bottom',
+        horizontalPosition: 'right',
+        panelClass: 'snackbar-error'
+      });
       return;
+
     } else if (!this.testData || (this.testData && this.testData.length === 0)) {
-      this.snackBarService.openSnackBar('Push atleast one data cycle to Test Data Set', 'error');
+      this.snackBar.open('Push atleast one data cycle to Test Data Set', '', {
+        duration: 3000,
+        verticalPosition: 'bottom',
+        horizontalPosition: 'right',
+        panelClass: 'snackbar-error'
+      });
       return;
+
     }
 
     const trainingDataRequest = {
       trainingData: this.trainingData,
       testData: this.testData
     };
-    // this.dataSetService.createTrainingDataSetUsingPOST(this.algorithmId, this.datasetId, trainingDataRequest)
-    //   .subscribe((response) => {
-    //     console.log('response', response);
-    //     const dConfig = new MatDialogConfig();
-    //     dConfig.data = {
-    //       isDeleted: true,
-    //       successMessage: 'Model is successfully submitted. It may take some time to process.',
-    //       isAdded: true,
-    //     };
-    //     this.dRef = this.dialog.open(PopupComponent, dConfig);
+    this.batteryRangeControllerService.createTrainingDataSetUsingPOST(this.datasetId, this.selectedAlgorithm, trainingDataRequest)
+      .subscribe((response) => {
 
-    //     // this.snackBarService.openSnackBar('Model Training Initiated. It may take a while..', 'success');
-    //     this.navigateToModelList();
-    //   }, error => {
-    //     if (error.error && error.error.message) {
-    //       this.snackBarService.openSnackBar(error.error.message, 'error');
-    //     }
-    //   });
+        let successMessage = 'Success';
+        let desc = 'Model is successfully submitted and model training initiated. It may take a while..'
+        this.intercom.showToaster(successMessage, desc, TOASTER_TYPES.SUCCESS);
+        this.navigateToModelList();
+
+      }, error => {
+        if (error.error && error.error.message) {
+          this.intercom.showToaster('Error', error.error.message, TOASTER_TYPES.ERROR);
+        }
+
+      });
   }
 
   reset() {
@@ -238,10 +252,10 @@ export class TrainModelBatteryComponent implements OnInit {
   navigateToModelList() {
     this.modelList = true;
     this.getModelsList()
-    // this.router.navigate(['screens/model-training/list']);
   }
 
   navigateToModelTrainTab() {
+    this.fetchAnalysisIds();
     this.modelList = false;
   }
 
@@ -253,12 +267,12 @@ export class TrainModelBatteryComponent implements OnInit {
 
     this.rows = [];
     this.paginatedRows = [];
-    // this.rows1 = [];
+    this.totalRowCount = this.rows.length;
 
 
     this.batteryRangeControllerService.getModelsByAlgorithmIdAndDatSetIdUsingGET(this.datasetId, this.selectedAlgorithm).subscribe((response) => {
       let modelsList = response.content[0].modelAccuracy
-      this.modelaccuracy = JSON.parse(modelsList)
+      this.modelAccuracy = JSON.parse(modelsList)
       this.rows = response.content;
       this.rows = [...this.rows];
       this.totalRowCount = this.rows.length;
