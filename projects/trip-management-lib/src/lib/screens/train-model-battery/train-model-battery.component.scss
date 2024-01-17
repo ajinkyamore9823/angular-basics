@@ -153,10 +153,10 @@
   height: 100%;
   position: relative;
   color: #FFFFFF;
-  
+
   // padding-left: 35px;
   // margin-bottom: 12px;
-  
+
   cursor: pointer;
   font-size: 14px;
   -webkit-user-select: none;
@@ -168,16 +168,17 @@
   text-overflow: ellipsis;
 }
 
-.checkbox-container input:checked ~ .checkmark {
+.checkbox-container input:checked~.checkmark {
   background-color: #0A436F;
-  color:#FFFFFF !important;
+  color: #FFFFFF !important;
   border-radius: 8px;
 }
+
 /* On mouse-over, add a grey background color */
-.checkbox-container:hover input ~ .checkmark {
+.checkbox-container:hover input~.checkmark {
   background-color: #ccc;
   border-radius: 8px;
- }
+}
 
 /* Hide the browser's default checkbox */
 .checkbox-container input {
@@ -269,4 +270,8 @@
 
 :host::ng-deep .ngx-datatable.bootstrap .datatable-footer {
   display: none;
+}
+
+.table-wrapper {
+  padding: 20px 15px 15px 15px;
 }
