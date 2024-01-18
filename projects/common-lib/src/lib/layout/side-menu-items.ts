@@ -20,7 +20,7 @@ export const navItems: NavItem[] = [
   {
     displayName: 'Dashboard',
     iconName: 'dashboard',
-    route: 'screens/dashboard',
+    route: 'screens/fleet-mgmt/fleet-overview',
     disabled: false
     // permission: 'dashboardDrawer',
   },

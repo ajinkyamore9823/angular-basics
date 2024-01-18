@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { CampaignDataResourceService, PackageVersionResourceService } from 'api-lib';
 import { CampaignApprovalReqDTO } from 'api-lib/model/campaignApprovalReqDTO';
 import { ControlStyle } from 'azure-maps-control';
-import { IntercomService, PopupComponent } from 'common-lib';
+import { IntercomService, MenuService, PopupComponent } from 'common-lib';
 import { PaginationComponent } from 'common-lib';
 import { forkJoin } from 'rxjs';
 declare var bigInt;
@@ -19,7 +19,9 @@ declare var bigInt;
 export class SoftwareCampaignListScreenComponent implements OnInit {
   constructor(private router: Router, private packageVersionResourceService: PackageVersionResourceService,
     private campaignResourceService: CampaignDataResourceService,
-    private intercom: IntercomService, private dialog: MatDialog,) { }
+    private intercom: IntercomService, private dialog: MatDialog,
+    public menuService: MenuService
+    ) { }
   packageDataSource = new MatTableDataSource<any>();
   campaignDataSource = new MatTableDataSource<any>();
   clickedCampaignId: any;
@@ -90,8 +92,12 @@ export class SoftwareCampaignListScreenComponent implements OnInit {
       value: "25"
     }
   ];
+  showApproveButton = false;
+  authorities: any;
 
   ngOnInit(): void {
+    const createAuthority = 'campaigns:create-campaign';
+    this.mainContentOptions.createBtn = this.hasAuthority(createAuthority) ? 'New Campaign' : null;
     this.intercom.setSelectedModule("software-mgmt")
 
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
@@ -101,6 +107,12 @@ export class SoftwareCampaignListScreenComponent implements OnInit {
     console.log("loadingData:", this.loadingData);
     console.log("Data Source Length:", this.campaignDataSource.data?.length);
 
+  }
+
+  hasAuthority(authority: string): boolean {
+    const authorities = this.menuService.getClickedMenuItemAuthorities();
+    console.log('Checking Authority:', authority, 'User Authorities:', authorities);
+    return authorities.includes(authority);
   }
 
   onNewCampaignClicked() {
@@ -154,7 +166,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit {
         this.campaignDataSource.data = x.content.map(x => {
           return {
             data: { id: x.campaignId },
-            "ACTION1": '',
+            "SELECT": '',
             "NAME": x.title,
             "DESCRIPTION": (x.description === null || x.description === undefined) ? 'NA' : x.description,
             "TARGET DEVICE TYPE": x.targetType,
@@ -364,6 +376,15 @@ export class SoftwareCampaignListScreenComponent implements OnInit {
     return this.selectedItems.every(item => {
       return item.data.status === 'APPROVED' || item.data.status === 'REJECTED';
     });
+  }
+
+  ngAfterViewInit(): void {
+    this.checkAuthorities();
+  }
+  
+  checkAuthorities() {
+    this.authorities = this.menuService.getClickedMenuItemAuthorities();
+    this.showApproveButton = this.authorities.includes('campaigns:approve-campaign');
   }
   
 }

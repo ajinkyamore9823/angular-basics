@@ -30,7 +30,8 @@ import { FleetDashboardComponent } from './screens/fleet-dashboard/fleet-dashboa
     NgxChartsModule,
   ],
   exports: [
-    FleetManagementLibComponent
+    FleetManagementLibComponent,
+    FleetOverviewComponent
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

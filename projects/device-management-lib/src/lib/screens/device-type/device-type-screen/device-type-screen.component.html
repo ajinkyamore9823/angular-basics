@@ -4,10 +4,10 @@
   <div style="position: sticky;top: 0px;right:0px; background-color: #1f2327;z-index: 10000;" [ngStyle]="">
     <!-- <tabs-content-area  [mainContentOptions]="mainContentOptions" id="btnRgtMrgn"></tabs-content-area> -->
     <div style="position: absolute;right: 156px;z-index: 10000;top: 0.5em;margin: 0 13px;">
-      <app-button style="margin-left: 10px;" (click)="onCreateClicked()">New Device Type</app-button>
+      <app-button *ngIf="showNewDeviceButton" style="margin-left: 10px;" (click)="onCreateClicked()">New Device Type</app-button>
     </div>
     <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
-      <app-button style="margin-left: 10px;" (click)="onEditClicked()">Edit Device Type</app-button>
+      <app-button *ngIf="showEditDeviceButton" style="margin-left: 10px;" (click)="onEditClicked()">Edit Device Type</app-button>
     </div>
     <tabs [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions" (afterTabSelected)="afterTabSelected($event)"></tabs>
   </div>

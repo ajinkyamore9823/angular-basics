@@ -2,7 +2,7 @@ import { animate, state, style, transition, trigger } from '@angular/animations'
 import { Component, Input, OnChanges, OnInit, Output, ViewChildren, EventEmitter, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { DeviceTypeControllerService, PackageDataResourceService } from 'api-lib';
-import { emailValidator, ErrorHandlingService, PopupComponent, IntercomService, TOASTER_TYPES } from 'common-lib';
+import { emailValidator, ErrorHandlingService, PopupComponent, IntercomService, TOASTER_TYPES, MenuService } from 'common-lib';
 import * as moment_ from 'moment';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
@@ -45,7 +45,9 @@ export class BinaryScreenComponent implements OnInit {
     private dialog: MatDialog,
     private binaryFileDetailsResourceService: BinaryFileDetailsResourceService,
     private softwareVersionResourceService: SoftwareVersionResourceService,
-    private packageDataResourceService: PackageDataResourceService
+    private packageDataResourceService: PackageDataResourceService,
+    public menuService: MenuService
+
     ) { }
 
 
@@ -208,6 +210,12 @@ handleDateSelection(selectedDate: Date) {
     // })
 
     this.showC = false;
+  }
+
+  hasAuthority(authority: string): boolean {
+    const authorities = this.menuService.getClickedMenuItemAuthorities();
+    console.log('Checking Authority:', authority, 'User Authorities:', authorities);
+    return authorities.includes(authority);
   }
 
   getAllSoftwareVersions() {

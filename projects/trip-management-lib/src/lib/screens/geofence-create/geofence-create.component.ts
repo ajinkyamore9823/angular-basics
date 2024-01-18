@@ -72,6 +72,7 @@ export class GeofenceCreateComponent implements OnInit {
   mapCenter: any;
   defaultMapZoom = 2;
   defaultMapCenter = [-100.000000, 41.500000];
+  defaultMapStyle = 'road'
   mapZoom: any;
   drawingManager: AtlasDrawingTools.drawing.DrawingManager;
   shapeCircleRadius: any;
@@ -427,6 +428,7 @@ export class GeofenceCreateComponent implements OnInit {
   mapLayer: any;
   mapPopup: any;
   mapSearchResults = [];
+  shapeType: any;
 
   constructor(
     private router: Router,
@@ -797,25 +799,38 @@ export class GeofenceCreateComponent implements OnInit {
 
   getMapCenter() {
     let mapCenter = this.selectedGeofence.geofenceShapeJson.geometry.coordinates;
-    let shapeType = this.selectedGeofence.geofenceBaseConfig.shape.geofenceShapeName;
+    if (this.selectedGeofence && this.selectedGeofence.geofenceShapeJson) {
+      if(this.selectedGeofence.geofenceShapeJson.geometry.type === 'MultiPolygon'){
+        this.shapeType = this.selectedGeofence.geofenceShapeJson.geometry.type;
+      } else {
+        this.shapeType = this.selectedGeofence.geofenceBaseConfig.shape.geofenceShapeName;
+      }
+    }
     let mapCenterLat, mapCenterLng;
-    if(shapeType === 'CIRCLE') {
+    if(this.shapeType === 'CIRCLE') {
       mapCenterLat = mapCenter[1];
       mapCenterLng = mapCenter[0];  
-    } else if (shapeType === 'RECTANGLE') {
+    } else if (this.shapeType === 'RECTANGLE') {
       mapCenter = this.getRectangleCenter(mapCenter);
-    } else if (shapeType === 'POLYGON') {
+    } else if (this.shapeType === 'POLYGON') {
       //First point coordinate of the Polygon shape
       mapCenterLat = mapCenter[0][0][1];
       mapCenterLng = mapCenter[0][0][0];
       mapCenter = [mapCenterLng,mapCenterLat]
     }
+    else if (this.shapeType === 'MultiPolygon'){
+      //First point coordinate of the MultiPolygon shape
+      mapCenterLat = mapCenter[0][0][0][1];
+      mapCenterLng = mapCenter[0][0][0][0];
+      mapCenter = [mapCenterLng, mapCenterLat]
+   }
     return mapCenter;
   }
   selectedMapStyle: any;
 
   loadMap() {
     console.log("Map start loaded!!!!");
+    const mapStyles = this.selectedGeofence.geofenceBaseConfig.mapThemeStyle
     this.map = new Atlas.Map('geoFenceMap', {
       center: this.editPageOpen ? this.getMapCenter() : this.defaultMapCenter,
       zoom: this.getZoomLevel(),
@@ -824,7 +839,7 @@ export class GeofenceCreateComponent implements OnInit {
       keyboardInteraction: true,
       showFeedbackLink: false,
       autoResize: true,
-      // style: this.mapStyles,
+      style: this.editPageOpen ? mapStyles : this.defaultMapStyle ,
       authOptions: {
         authType: Atlas.AuthenticationType.subscriptionKey,
         subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
@@ -873,8 +888,13 @@ export class GeofenceCreateComponent implements OnInit {
         } else {
           let source = new Atlas.source.DataSource();
           this.map.sources.add(source);
-          source.add(new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Polygon(this.selectedGeofence.geofenceShapeJson.geometry.coordinates)
+          if(this.selectedGeofence.geofenceShapeJson.geometry.type === 'MultiPolygon'){
+            source.add(new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.MultiPolygon(this.selectedGeofence.geofenceShapeJson.geometry.coordinates)
           )));
+          } else {
+            source.add(new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Polygon(this.selectedGeofence.geofenceShapeJson.geometry.coordinates)
+          )));
+        }
           //Add a layers for rendering the boundaries as polygons.
           this.mapLayer = new Atlas.layer.PolygonLayer(source, null, {
             fillColor: 'rgba(0, 0, 255, 0.7)'

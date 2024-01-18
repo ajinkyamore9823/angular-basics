@@ -3,7 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { AccountResourceService, AuthorityGroupDTO, CreateRoleDTO, RoleDTO, UserResourceService } from 'api-lib';
-import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib';
+import { ErrorHandlingService, IntercomService, MenuService, TOASTER_TYPES } from 'common-lib';
 import * as _ from 'lodash';
 import { RolesSelectionPopupComponent } from '../../components/roles-selection-popup/roles-selection-popup.component';
 
@@ -39,7 +39,9 @@ export class NewRoleScreenComponent implements OnInit {
     public errorHandlingService: ErrorHandlingService,
     private userService: UserResourceService,
     private accountService: AccountResourceService,
-    private router: Router) { }
+    private router: Router,
+    public menuService: MenuService
+    ) { }
 
   selectedTab(e) {
     this.tab = e;
@@ -124,6 +126,8 @@ if(err.status === 403){
   }
 
   ngOnInit(): void {
+    const createAuthority = 'roles:create-role';
+    this.contentOptions.createBtn = this.hasAuthority(createAuthority) ? 'Create Role' : null;
     this.userService.getAllRolesUsingGET().subscribe((userRoles) => {
       this.roles = userRoles;
     });
@@ -142,6 +146,12 @@ if(err.status === 403){
       this.processOnData(this.allRolesPrivilages.authorityGroups);
     });
 
+  }
+
+  hasAuthority(authority: string): boolean {
+    const authorities = this.menuService.getClickedMenuItemAuthorities();
+    console.log('Checking Authority:', authority, 'User Authorities:', authorities);
+    return authorities.includes(authority);
   }
 
   processOnData(authoritiesList: any) {

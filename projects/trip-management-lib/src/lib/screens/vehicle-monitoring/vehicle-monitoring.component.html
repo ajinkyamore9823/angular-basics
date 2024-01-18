@@ -4,10 +4,10 @@
 
   <div style="position: sticky;right:0px; background-color: #1f2327;z-index: 10000;">
     <div  style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
-      
-      <app-button *ngIf="selectedTripDetails.Status === 'TERMINATED'else isDisable;" 
+
+      <app-button *ngIf="selectedTripDetails.Status === 'TERMINATED'else isDisable;"
       style="margin-left: 10px;" class="newBtn" (click)="openConfirmPopup();">Enable Tracking</app-button>
-      
+
     </div>
     <ng-container #isDisable >
       <div  style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
@@ -22,7 +22,7 @@
 
 
   </div>
-  
+
   <div class="tab-container">
     <ng-container *ngIf="activeSlide == 'Status'">
       <div style="/*overflow-y: auto;height: 80vh; min-height: 80vh;*/">
@@ -56,11 +56,11 @@
                         <span
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Licence
                           number</span>
-                        <div 
+                        <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
                           {{selectedVehicle.licenceNo ? selectedVehicle.licenceNo:selectedVehicle.chassisNo}}</div>
                           <div style="text-align: end;margin-right: 20px;margin-top: -22px;">
-                            <span *ngIf="!isPaccarCard" (click)="onEditClicked()" 
+                            <span *ngIf="!isPaccarCard" (click)="onEditClicked()"
                               style="width: 70px;height: 20px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 16px;color: #C1D82F;">Edit</span>
                           </div>
                       </div>
@@ -124,7 +124,7 @@
                       style="width: 100%;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;border-bottom: 1px solid #636465;">
                       <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
                         <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Total 
+                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Total
                           {{ isPaccarCard ? 'Miles' : 'Km' }}
                         </span>
                         <div
@@ -219,12 +219,12 @@
                               style="height:14px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 12px;margin-bottom: 5px;color: #FFFFFF;text-transform:uppercase;flex:none;order:0;flex-grow:0;">
                               Suspect Parameter No. - {{item.suspectParameterNumber}}
                             </div>
-     
+
                           </div>
                           <mat-icon class="mx-1" style="color: #fff;padding: 0;width: 0;margin-top: 2px;">
                             chevron_right</mat-icon>
                         </div>
-                      </div>         
+                      </div>
                     </div> -->
                   </div>
 
@@ -238,7 +238,7 @@
                           [ngStyle]="{'padding-left.px' : isPaccarCard ? 10 : 0 }">
                           Good</div>
                         <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;" 
+                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;"
                           [ngStyle]="{'padding-left.px' : isPaccarCard ? 10 : 0 }">
                           Vehicle Health</span>
                         <img style="width: 54px;height: 54px;margin-top: -35px;margin-left: 50px;" class="img-resize"
@@ -350,7 +350,7 @@
                               style="height:14px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;text-transform:uppercase;flex:none;order:0;flex-grow:0; margin-top: 5px;">
                               Lamps Data
                             </div>
-                            <div 
+                            <div
                               style="margin-top:15px;width:244px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 13px;line-height: 20px;color: #FFFFFF;opacity: 0.5;flex:none;order:2;align-self:stretch;flex-grow:0;">
                               <span style="margin-bottom: 5px;">All Lamps On Time: {{(fetchPaccarJSON.syntheticData.allLampsOnTime)}}</span><br />
                               <span style="margin-bottom: 5px;">Amber Lamp Count: {{(fetchPaccarJSON.syntheticData.amberLampCount)}}</span><br />
@@ -365,7 +365,7 @@
                       </div>
                     </div>
                   </div>
-        
+
                   <div class="emailDiv col-md-4"
                     style="padding: 15px;text-align: center;gap: 0px;padding: 0px;width:32%; margin: 15px;height: 100%;margin-top: 0px;margin-left:0px;background: rgba(41, 61, 74, 0.457425);border-radius: 8px;">
                     <div style="text-align: center;width: 100%;height: 86px;padding: 10px;"
@@ -394,6 +394,9 @@
                               style="margin-top:15px;width:244px;height:46px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 13px;line-height: 15px;color: #FFFFFF;opacity: 0.5;flex:none;order:2;align-self:stretch;flex-grow:0;">
                               {{item.prescription}}
                             </div>
+                            <span (click)="openDialog()"
+                            style="color: #C1D82F;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;padding-left: 0px;margin-top: 10px;cursor: pointer;">Schedule
+                            Now</span>
                           </div>
                           <mat-icon class="mx-1" style="color: #fff;padding: 0;width: 0;margin-top: 2px;">
                             chevron_right</mat-icon>
@@ -411,10 +414,10 @@
                               Due in: 4500 {{isPaccarCard ? 'miles' : 'km' }}</div>
                             <div
                               style="margin-top:5px;width:244px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 13px;line-height: 15px;color: #FFFFFF;opacity: 0.5;flex:none;order:2;align-self:stretch;flex-grow:0;">
-                              Due on: Oct 31, 2023</div>
+                              Due on: Jan 31, 2024</div>
                           </div>
-                          <span
-                            style="color: #C1D82F;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;padding-left: 0px;margin-top: 10px;">Schedule
+                          <span (click)="openDialog()"
+                            style="color: #C1D82F;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;padding-left: 0px;margin-top: 10px;cursor: pointer;">Schedule
                             Now</span>
                         </div>
                       </div>
@@ -594,7 +597,7 @@
               src="assets\img\icon\Trip.svg" alt="">
           </div>
         </div> -->
-          <div class="col-md-4"
+          <!-- <div class="col-md-4"
             style="height: 87px;padding: 15px;border-radius: 8px; margin-right: 0px;padding-left: 0px;"
             >
             <div style="text-align: left;padding: 10px;background: #212C38;"(click)="toggleShowFaults()">
@@ -606,9 +609,9 @@
               <img style="width: 54px;height: 54px;margin-top: -26px;margin-left: 100px;" class="img-resize"
                 src="assets\img\icon\Vehicle_fault.svg" alt="">
             </div>
-          </div>
-         
-       
+          </div> -->
+
+
         </div>
       </div>
 
@@ -907,7 +910,7 @@
                       src="assets\img\icon\Trip.svg" alt="">
                   </div>
                 </div> -->
-                  <div style="width: 30%;height: 87px;margin: 10px;padding: 15px;
+                  <!-- <div style="width: 30%;height: 87px;margin: 10px;padding: 15px;
                 background: #212C38;border-radius: 8px;">
                     <div style="text-align: left;padding-left: 10px;">
                       <div
@@ -919,7 +922,7 @@
                       <img style="width: 54px;height: 54px;margin-top: -60px;margin-left: 100px;" class="img-resize"
                         src="assets\img\icon\Vehicle_fault.svg" alt="">
                     </div>
-                  </div>
+                  </div> -->
                 </div>
 
                 <div *ngIf="routeArr.length === 0" class="upper-container"
@@ -971,7 +974,7 @@
                       </button>
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 1em !important;">
-                    <div *ngIf="col !== ' '" 
+                    <div *ngIf="col !== ' '"
                       style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;text-overflow: ellipsis;margin: 0 25px 0 0; cursor: pointer;"
                       title="{{element[col]}}"> {{element[col] || '-' }}</div>
                   </mat-cell>
@@ -984,7 +987,7 @@
                 border-bottom: 1px solid rgba(109, 110, 112, 0.4);">
                     </mat-row>
               </mat-table>
-              
+
             </div>
 
 
@@ -1012,7 +1015,7 @@
                 <button class="button"  style="background: #202b37!important;
                 border: 1px solid #6d6e70!important;cursor: pointer;text-align:-webkit-left ;padding-left: 1.2em;
                 border-radius: 4px!important;margin-top: 0.6em;font-size: 16px;font-family: Helvetica Neue"
-                (click)="downloadTripDetails();">Download 
+                (click)="downloadTripDetails();">Download
                 <mat-icon  style=" width: 72px; color: rgb(123, 123, 123);
                 padding-left: 40px;padding-top:7px;position: absolute;right: 2em;"  >download</mat-icon>
                 </button>
@@ -1040,14 +1043,14 @@
                         <!-- <mat-icon *ngIf="col === ' '" style="display:none;cursor: pointer;">open_in_new</mat-icon> -->
                         <img *ngIf="col === ' '" (click)="snav.toggle();loadMap($event, element);"
                           style="width: 24px;height: 24px;" class="img-resize" src="assets\img\icon\Slide-out.svg"
-                          alt="" />              
-                         
+                          alt="" />
+
                       </mat-cell>
                     </ng-container>
 
                     <!-- <ng-container [matColumnDef]="'open '">
                     <mat-header-cell *matHeaderCellDef
-                      style="color: #FFFFFF; 
+                      style="color: #FFFFFF;
                     font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                       {{ ' ' }} &nbsp;
                     </mat-header-cell>
@@ -1061,7 +1064,7 @@
 
                     <!-- <ng-container [matColumnDef]="displayedColumns[1]">
                   <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; 
+                    style="color: #FFFFFF;
                     font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[1] | uppercase}} &nbsp;
                     <img (click)="sort(displayedColumns[1])" src="assets/img/sort.svg" style="width: auto;height: auto;"/>
@@ -1075,7 +1078,7 @@
 
                 <ng-container [matColumnDef]="displayedColumns[2]">
                   <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; 
+                    style="color: #FFFFFF;
                     font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[2] | uppercase}}&nbsp;
                     <img (click)="sort(displayedColumns[2])"
@@ -1091,7 +1094,7 @@
 
                 <ng-container [matColumnDef]="displayedColumns[3]">
                   <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; 
+                    style="color: #FFFFFF;
                     font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[3] | uppercase}}&nbsp;
                     <img (click)="sort(displayedColumns[3])"
@@ -1109,7 +1112,7 @@
 
                 <ng-container [matColumnDef]="displayedColumns[4]">
                   <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; 
+                    style="color: #FFFFFF;
                     font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[4] | uppercase}}&nbsp;
                     <img (click)="sort(displayedColumns[4])"
@@ -1126,7 +1129,7 @@
                 </ng-container>
                 <ng-container [matColumnDef]="displayedColumns[5]">
                   <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; 
+                    style="color: #FFFFFF;
                     font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[5] | uppercase}}&nbsp;
                     <img (click)="sort(displayedColumns[5])"
@@ -1143,7 +1146,7 @@
                 </ng-container>
                 <ng-container [matColumnDef]="displayedColumns[6]">
                   <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; 
+                    style="color: #FFFFFF;
                     font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[6] | uppercase}}&nbsp;
                     <img (click)="sort(displayedColumns[6])"
@@ -1159,10 +1162,10 @@
                   </mat-cell>
                 </ng-container>
 
-              
+
                 <ng-container [matColumnDef]="displayedColumns[7]">
                   <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; 
+                    style="color: #FFFFFF;
                     font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
                     {{ displayedColumns[7] | uppercase}} &nbsp;
                   </mat-header-cell>
@@ -1205,6 +1208,119 @@
         <div class="px-3" *ngIf="PAGES > 1">
           <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
           </pagination>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="activeSlide == 'Data'">
+      
+      <div style="padding-left: 10px;">
+        <div class="row">
+          <div class="col-md-4">
+            <app-dropdown [options]="filesTypes" value="ALL"></app-dropdown>
+          </div>
+          <div class="col-md-3">
+            <div>
+              <div class="input-group mb-2" (click)="showFromCalendar()"
+                style="
+                  display: flex;
+                  flex-direction: row;
+                  align-items: center;
+                  justify-content: space-between;
+                  border: 1px solid #6d6e70;
+                  padding: 0.5em 1em;
+                  border-radius: 8px;
+                ">
+                <div>
+                  <span *ngIf="filesFromDate">{{ filesFromDate | date : "MMM d, y, h:mm:ss a" }}</span>
+                  <span *ngIf="!filesFromDate">Start Date</span>
+                </div>
+                <img src="assets/img/calender.svg" style="width: auto;height: auto;" alt="" />
+              </div>
+
+              <calender
+                #fromDateTime
+                [(show)]="showCal"
+                (afterDateSelected)="afterFromDateSelected($event)"
+                style="
+                  display: block;
+                  position: absolute;
+                  z-index: 10000;
+                "
+              >
+              </calender>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div>
+              <div class="input-group mb-2" (click)="showToCalendar()"
+                style="
+                  display: flex;
+                  flex-direction: row;
+                  align-items: center;
+                  justify-content: space-between;
+                  border: 1px solid #6d6e70;
+                  padding: 0.5em 1em;
+                  border-radius: 8px;
+                ">
+                <div>
+                  <span *ngIf="filesToDate">{{ filesToDate | date : "MMM d, y, h:mm:ss a" }}</span>
+                  <span *ngIf="!filesToDate">End Date</span>
+                </div>
+                <img src="assets/img/calender.svg" style="width: auto;height: auto;" alt="" />
+              </div>
+
+              <calender
+                #toDateTime
+                [(show)]="showCal2"
+                (afterDateSelected)="afterToDateSelected($event)"
+                style="
+                  display: block;
+                  position: absolute;
+                  z-index: 10000;
+                "
+              >
+              </calender>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4">
+            <listing-sidebar [listOptions]="listOptionsForFiles">
+            </listing-sidebar>
+          </div>
+          <div class="col-md-8">
+              <div class="tab-container" style="background-color: rgba(41, 61, 74, 0.46);height: 70%;margin-top: 0px; position: relative;">
+                <div *ngIf="showContents">
+                  <div *ngIf="loading" class="loader"></div>
+
+                  <pre *ngIf="isOtherFile(selectedBlobFileType)" style="padding: 10px;">{{ otherFileContents }}</pre>
+
+                  <img *ngIf="isImage(selectedBlobFileType)" [src]="selectedBlobFileUrl" alt="Image" class="fit-content" (load)="onImageOrVideoLoad()">
+                  
+                  <video controls autoplay *ngIf="isVideo(selectedBlobFileType)" class="fit-content" (loadedmetadata)="onImageOrVideoLoad()">
+                    <source [src]="selectedBlobFileUrl" type="video/mp4">
+                    <source [src]="selectedBlobFileUrl" type="video/mkv">
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              </div>
+              <div class="download-btn-container">
+                <button class="btn btn-primary" type="button" [disabled]="isDownloading" (click)="downloadFile(selectedBlobFileUrl,selectedBlobFileName)" style="background-color: var(--primary);">
+                  <span *ngIf="!isDownloading">
+                    Download
+                  </span>
+                  <span *ngIf="isDownloading">
+                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                    Downloading...
+                  </span>
+                </button>
+              </div>
+          </div>
         </div>
       </div>
     </ng-container>
