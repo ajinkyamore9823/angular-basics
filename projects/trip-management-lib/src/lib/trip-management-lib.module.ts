@@ -37,6 +37,13 @@ import { MatRadioModule } from '@angular/material/radio';
 import { SlotBookedPopupComponent } from './components/slot-booked-popup/slot-booked-popup.component';
 import { FleetInsightsComponent } from './screens/fleet-insights/fleet-insights.component';
 import { VehicleInsightsComponent } from './screens/vehicle-insights/vehicle-insights.component';
+import { DataSetsListComponent } from './screens/data-sets-list/data-sets-list.component';
+import { AddDataSetsComponent } from './screens/add-data-sets/add-data-sets.component';
+import { UploadFilesComponent } from './components/upload-files/upload-files.component';
+import { MatChipsModule } from '@angular/material/chips';
+import { TrainModelBatteryComponent } from './screens/train-model-battery/train-model-battery.component';
+import { ModelTrainingResultsComponent } from './screens/model-training-results/model-training-results.component';
+
 
 @NgModule({
   declarations: [
@@ -53,6 +60,11 @@ import { VehicleInsightsComponent } from './screens/vehicle-insights/vehicle-ins
     BatteryRangePredicitionComponent,
     FleetInsightsComponent,
     VehicleInsightsComponent,
+    DataSetsListComponent,
+    AddDataSetsComponent,
+    UploadFilesComponent,
+    TrainModelBatteryComponent,
+    ModelTrainingResultsComponent,
     SlotBookingPopupComponent,
     SlotBookedPopupComponent
   ],
@@ -76,6 +88,7 @@ import { VehicleInsightsComponent } from './screens/vehicle-insights/vehicle-ins
     MatSliderModule,
     MatCheckboxModule,
     MatDialogModule,
+    MatChipsModule,
     MatSlideToggleModule,
     MatRadioModule,
     NgxDatatableModule.forRoot({

@@ -12,7 +12,6 @@ import { MenuService } from '../services/menu.service';
 
 export class NavSidebarComponent implements OnInit {
   activeGroupIndex: number | null = null;
-
   mode: any;
   user: UserDTO | any;
   children: any = [];
