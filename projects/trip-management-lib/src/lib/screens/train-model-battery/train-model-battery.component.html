@@ -1,4 +1,4 @@
-<base-layout [pageTitle]="'Model Training'" [breadcrumb]="'Vehicle Management > Model Training > Li-ion Battery'">
+<base-layout [pageTitle]="'Model Training'" [breadcrumb]="modelList ? 'Vehicle Management > Model Training > Li-ion Battery > Model List' : 'Vehicle Management > Model Training > Li-ion Battery'">
     <div
         style="position: sticky;right: 0px;background-color: #1f2327;z-index: 10000;margin-left: 20px;max-height: 80vh;overflow-y: auto;">
         <div *ngIf="!modelList" style="display: flex;position: absolute;right: 16px;top: 8px;z-index: 10;">
