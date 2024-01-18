@@ -162,8 +162,8 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit {
           "connectionState": "Connected",
           "connectionStateAt": "2022-04-17T09:33:45.598+0000",
           "locationAt": "2022-04-17T09:33:45.598+0000",
-          "latitude": 35.81938611,
-          "longitude": 138.98319065,
+          "latitude": 18.54227,
+          "longitude": 73.82848,
           "id": 110001,
           "deleted": false
         },
@@ -186,8 +186,8 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit {
           "connectionState": "Connected",
           "connectionStateAt": "2022-04-17T09:33:45.598+0000",
           "locationAt": "2022-04-17T09:33:45.598+0000",
-          "latitude": 36.05317236,
-          "longitude": 139.09678877,
+          "latitude": 18.56216,
+          "longitude": 73.81364,
           "id": 110002,
           "deleted": false
         },
@@ -210,8 +210,8 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit {
           "connectionState": "Offline",
           "connectionStateAt": "2022-04-17T09:33:45.598+0000",
           "locationAt": "2022-04-17T09:33:45.598+0000",
-          "latitude": 36.41450289,
-          "longitude": 139.78143049,
+          "latitude": 18.57066,
+          "longitude": 73.80848,
           "id": 110003,
           "deleted": false
         },
@@ -234,8 +234,8 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit {
           "connectionState": "Connected",
           "connectionStateAt": "2022-04-17T09:33:45.598+0000",
           "locationAt": "2022-04-17T09:33:45.598+0000",
-          "latitude": 36.76145502,
-          "longitude": 139.16479122,
+          "latitude": 18.58592,
+          "longitude": 73.7918,
           "id": 110004,
           "deleted": false
         },
@@ -258,8 +258,8 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit {
           "connectionState": "Connected",
           "connectionStateAt": "2022-04-17T09:33:45.598+0000",
           "locationAt": "2022-04-17T09:33:45.598+0000",
-          "latitude": 36.30000727,
-          "longitude": 138.54478754,
+          "latitude": 18.59761,
+          "longitude": 73.78166,
           "id": 110005,
           "deleted": false
         },
@@ -282,8 +282,8 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit {
           "connectionState": "Connected",
           "connectionStateAt": "2022-04-17T09:33:45.598+0000",
           "locationAt": "2022-04-17T09:33:45.598+0000",
-          "latitude": 36.00188014,
-          "longitude": 139.363246,
+          "latitude": 18.6084,
+          "longitude": 73.77112,
           "id": 110006,
           "deleted": false
         },
@@ -306,8 +306,8 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit {
           "connectionState": "Offline",
           "connectionStateAt": "2022-04-17T09:33:45.598+0000",
           "locationAt": "2022-04-17T09:33:45.598+0000",
-          "latitude": 36.28045869,
-          "longitude": 139.14947898,
+          "latitude": 18.61976,
+          "longitude": 73.76157,
           "id": 110007,
           "deleted": false
         },
@@ -330,8 +330,8 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit {
           "connectionState": "Offline",
           "connectionStateAt": "2022-04-17T09:33:45.598+0000",
           "locationAt": "2022-04-17T09:33:45.598+0000",
-          "latitude": 36.01039864,
-          "longitude": 139.00549646,
+          "latitude": 18.63473,
+          "longitude": 73.75068,
           "id": 110008,
           "deleted": false
         },
@@ -354,8 +354,8 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit {
           "connectionState": "Offline",
           "connectionStateAt": "2022-04-17T09:33:45.598+0000",
           "locationAt": "2022-04-17T09:33:45.598+0000",
-          "latitude": 36.0770956,
-          "longitude": 139.71579374,
+          "latitude": 18.64428,
+          "longitude": 73.74453,
           "id": 110009,
           "deleted": false
         },
@@ -378,8 +378,8 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit {
           "connectionState": "Offline",
           "connectionStateAt": "2022-04-17T09:33:45.598+0000",
           "locationAt": "2022-04-17T09:33:45.598+0000",
-          "latitude": 36.07955397,
-          "longitude": 139.36636221,
+          "latitude": 18.66184,
+          "longitude": 73.72861,
           "id": 110010,
           "deleted": false
         },
@@ -402,8 +402,8 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit {
           "connectionState": "Offline",
           "connectionStateAt": "2022-04-17T09:33:45.598+0000",
           "locationAt": "2022-04-17T09:33:45.598+0000",
-          "latitude": 35.88235112,
-          "longitude": 139.05567323,
+          "latitude": 18.68277,
+          "longitude": 73.69322,
           "id": 110011,
           "deleted": false
         },
@@ -426,8 +426,8 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit {
           "connectionState": "Connected",
           "connectionStateAt": "2022-04-17T09:33:45.598+0000",
           "locationAt": "2022-04-17T09:33:45.598+0000",
-          "latitude": 36.59837456,
-          "longitude": 139.48876695,
+          "latitude": 18.71094,
+          "longitude": 73.65234,
           "id": 110012,
           "deleted": false
         }]
@@ -1615,9 +1615,9 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit {
   showLegend = true;
   animations = true;
   showXAxisLabel: boolean = true;
-  xAxisLabel: string = 'Month';
+  xAxisLabel: string = 'Trip Count & Distance';
   showYAxisLabel: boolean = true;
-  yAxisLabel: string = 'Trip Count & Distance';
+  yAxisLabel: string = 'Month';
   xAxisLabel1: string = 'Month';
   yAxisLabel1: string = 'Cost in Dollars';
   colorScheme1 = {
@@ -1707,7 +1707,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit {
   }
   onClickYes: Subject<any> = new Subject();
   ngOnInit(): void {
-    this.intercom.setSelectedModule('fleet-mgmt');
+    this.intercom.setSelectedModule('dashboard');
     this.currentDistance = this.deviceTypeOptions[0].currentDistance;
     this.currentTrips = this.deviceTypeOptions[0].currentTrips;
     this.onClickYes.subscribe(data => {

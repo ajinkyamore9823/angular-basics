@@ -1,0 +1,65 @@
+<div class="container1">
+  <div class="header-text">
+    Triage System
+    <mat-divider class="divider"></mat-divider>
+  </div>
+  <div class="text">
+    Based on fault information most probable cause is Purge valve 90%
+    <mat-divider class="divider"></mat-divider>
+  </div>
+  <div class="txt">
+    Additional - Service Action SA456 to be carried out on window lift system
+    <mat-divider class="divider"></mat-divider>
+  </div>
+  <div class="text-style">
+    Below is workshop availability, please select to create repair order
+  </div>
+
+
+
+  <div class="second-container">
+    <div style="width: 123px;
+        height: 100%;
+        color: #b0c4de;
+        margin-top: 15px;">
+      <span style="margin-left: 15px;">Workshop</span><br><span style="margin-left: 41px;">1</span>
+    </div>
+    <div style="width: 497px; height: 100%; margin-top: 21px">
+      <span style="color: white">LA Fleet Service (Preferred Shop) 1233 Main Blvd Los Angeles CA
+        97665</span>
+    </div>
+    <div style="width: 165px; height: 54px; margin-top: 15px">
+      <span style="color: white">Monday 8th Jan <br />
+        Parts to be delivered</span>
+    </div>
+    <div style="width: 65px; height: 100%; margin-top: 15px">
+      <mat-radio-button value="1" value="1" (change)="onRadioChange($event, 1)"></mat-radio-button>
+    </div>
+  </div>
+  <div class="second-container">
+    <div style="width: 123px;
+      height: 54px;
+      color: #b0c4de;
+      margin-top: 15px;">
+      <span style="margin-left: 15px;">Workshop</span><br><span style="margin-left: 41px;">2</span>
+
+    </div>
+    <div style="width: 497px; height: 38px; margin-top: 21px">
+      <span style="color: white">Joe’s Garage 3222 Maple Ind Area Los Angeles CA 92337
+      </span>
+    </div>
+    <div style="width: 165px; height: 54px; margin-top: 15px">
+      <span style="color: white">Friday 5th Jan <br />Parts available </span>
+    </div>
+    <div style="width: 65px; height: 54px; margin-top: 15px">
+      <mat-radio-button value="2" (change)="onRadioChange($event, 2)"></mat-radio-button>
+    </div>
+  </div>
+
+  <div style="text-align: right; margin-top: 20px">
+    <div style="display: inline-block">
+      <app-button color="secondary" class="cancelBtn" (click)="onCancleClicked()">Cancel</app-button>
+      <app-button style="margin-left: 10px" (click)="onBtnClicked()">Submit</app-button>
+    </div>
+  </div>
+</div>

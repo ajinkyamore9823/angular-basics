@@ -31,6 +31,12 @@ import { EditVehicleMonitoringComponent } from './components/edit-vehicle-monito
 import { EditScheduleComponent } from './components/edit-schedule/edit-schedule.component';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { TripDetailsComponent } from './screens/trip-details/trip-details.component';
+import { BatteryRangePredicitionComponent } from './screens/battery-range-predicition/battery-range-predicition.component';
+import { SlotBookingPopupComponent } from './components/slot-booking-popup/slot-booking-popup.component';
+import { MatRadioModule } from '@angular/material/radio';
+import { SlotBookedPopupComponent } from './components/slot-booked-popup/slot-booked-popup.component';
+import { FleetInsightsComponent } from './screens/fleet-insights/fleet-insights.component';
+import { VehicleInsightsComponent } from './screens/vehicle-insights/vehicle-insights.component';
 
 @NgModule({
   declarations: [
@@ -43,7 +49,12 @@ import { TripDetailsComponent } from './screens/trip-details/trip-details.compon
     GeofenceCreateComponent,
     EditVehicleMonitoringComponent,
     EditScheduleComponent,
-    TripDetailsComponent
+    TripDetailsComponent,
+    BatteryRangePredicitionComponent,
+    FleetInsightsComponent,
+    VehicleInsightsComponent,
+    SlotBookingPopupComponent,
+    SlotBookedPopupComponent
   ],
   imports: [
     CommonModule,
@@ -66,6 +77,7 @@ import { TripDetailsComponent } from './screens/trip-details/trip-details.compon
     MatCheckboxModule,
     MatDialogModule,
     MatSlideToggleModule,
+    MatRadioModule,
     NgxDatatableModule.forRoot({
       messages: {
         emptyMessage: 'No data to display', // Message to show when array is presented, but contains no values

@@ -1,6 +1,6 @@
 <listing-content-area [listOptions]="listOptions" pageTitle="Device Groups" breadcrumb="Device Groups > Group Details" [selectedDevice]="selectedDeviceGroup">
- 
-  <div style="position: sticky;top: 0vh;background-color: #1f2327; z-index: 10000;"[ngStyle]="{'top': breadHeight}">
+
+  <div style="position: sticky;top: 0vh;background-color: #1f2327; z-index: 10000;"[ngStyle]="">
   <div style="
   display: flex;
   justify-content: flex-end;
@@ -8,9 +8,9 @@
   ">
   <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
 
-  
-    <app-button [ngStyle]="" style="margin-right: 10px;"(click)="onCreateClicked()">NEW GROUP</app-button>
-    <app-button *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null " (click)="onEditClicked()" [isDisabled]="!isEdit">EDIT GROUP
+
+    <app-button *ngIf = "showNewGroup" [ngStyle]="" style="margin-right: 10px;"(click)="onCreateClicked()">NEW GROUP</app-button>
+    <app-button *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null && showEditGroup" (click)="onEditClicked()" [isDisabled]="!isEdit">EDIT GROUP
     </app-button>
   </div>
     </div>
@@ -70,7 +70,7 @@
   </div>
   </div>
   </div>
-  <!-- <div class=""> 
+  <!-- <div class="">
   <div style="display: flex;">
   <div class="graph-canvas " style="width: 100px;">
   <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme1" [results]="connectedDeviceData"
@@ -293,7 +293,7 @@
   </div>
   </div>
   </div>
-  </div> 
+  </div>
   </div>
   </div>
   <div class="">
@@ -445,7 +445,7 @@
   </div>
   </div>
   </div>
-  </div> 
+  </div>
   </div>
   <nav class="mx-auto d-flex" *ngIf="PAGES > 1">
   <pagination [currentPage]="CURR_PAGE" [pageCount]="PAGES" [visiblePages]="PER_PAGE"
@@ -670,5 +670,4 @@
   </div>
   </tabs-content-area>
   </listing-content-area>
-  
-  
+

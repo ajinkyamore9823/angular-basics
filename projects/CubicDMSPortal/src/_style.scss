@@ -519,3 +519,14 @@ input:checked + .slider .off
   padding: 0.8em 1em;
   min-width: 90px !important;
 }
+
+//CSS for row per page pagination dropdown
+#dgnPagePer .menu-container {
+  padding: 5px 10px !important;
+  min-width: 100px !important;
+}
+
+#dgnPagePer .menu-option-wrapper {
+  top: 2.5em !important;
+  max-height: 150px !important;
+}

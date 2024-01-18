@@ -63,7 +63,7 @@ export class GeofenceCreateComponent implements OnInit {
   @ViewChild('fromDateTime') fromDateTimeEl: any;
   @ViewChild('ndgFPg') elPagination: any
   isCompValid : boolean = false;
-  fromDate:any;
+  fromDate:any = new Date(new Date().getTime() + 5 * 60000).toLocaleString('en-US', { hour12: true });
   toDate:any;
   showCal2 = false;  
   geoFenceId: any;
@@ -72,11 +72,13 @@ export class GeofenceCreateComponent implements OnInit {
   mapCenter: any;
   defaultMapZoom = 2;
   defaultMapCenter = [-100.000000, 41.500000];
+  defaultMapStyle = 'road'
   mapZoom: any;
   drawingManager: AtlasDrawingTools.drawing.DrawingManager;
   shapeCircleRadius: any;
   shapeCenterLat: any;
   shapeCenterLng: any;
+  searchName: any;
   mapShapeJSON: any;
   location = '';
   firstFormGroup: FormGroup;
@@ -122,7 +124,7 @@ export class GeofenceCreateComponent implements OnInit {
       value: 'INBOUND_OUTBOUND'
     }
   ];
-  selectedViolationTypeOption: string;
+  selectedViolationTypeOption = this.violationTypeOptions[2].key;
   alertTypeOptions = [
     // {
     //   alertType: 'SMS'
@@ -131,7 +133,7 @@ export class GeofenceCreateComponent implements OnInit {
       alertType: 'EMAIL'
     }
   ];
-  selectedAlertTypeOption: string;
+  selectedAlertTypeOption = this.alertTypeOptions[0].alertType;
   assetTypeOptions = [
     {
       assetType: 'Vehicle'
@@ -426,6 +428,7 @@ export class GeofenceCreateComponent implements OnInit {
   mapLayer: any;
   mapPopup: any;
   mapSearchResults = [];
+  shapeType: any;
 
   constructor(
     private router: Router,
@@ -796,24 +799,38 @@ export class GeofenceCreateComponent implements OnInit {
 
   getMapCenter() {
     let mapCenter = this.selectedGeofence.geofenceShapeJson.geometry.coordinates;
-    let shapeType = this.selectedGeofence.geofenceBaseConfig.shape.geofenceShapeName;
+    if (this.selectedGeofence && this.selectedGeofence.geofenceShapeJson) {
+      if(this.selectedGeofence.geofenceShapeJson.geometry.type === 'MultiPolygon'){
+        this.shapeType = this.selectedGeofence.geofenceShapeJson.geometry.type;
+      } else {
+        this.shapeType = this.selectedGeofence.geofenceBaseConfig.shape.geofenceShapeName;
+      }
+    }
     let mapCenterLat, mapCenterLng;
-    if(shapeType === 'CIRCLE') {
+    if(this.shapeType === 'CIRCLE') {
       mapCenterLat = mapCenter[1];
       mapCenterLng = mapCenter[0];  
-    } else if (shapeType === 'RECTANGLE') {
+    } else if (this.shapeType === 'RECTANGLE') {
       mapCenter = this.getRectangleCenter(mapCenter);
-    } else if (shapeType === 'POLYGON') {
+    } else if (this.shapeType === 'POLYGON') {
       //First point coordinate of the Polygon shape
       mapCenterLat = mapCenter[0][0][1];
       mapCenterLng = mapCenter[0][0][0];
       mapCenter = [mapCenterLng,mapCenterLat]
     }
+    else if (this.shapeType === 'MultiPolygon'){
+      //First point coordinate of the MultiPolygon shape
+      mapCenterLat = mapCenter[0][0][0][1];
+      mapCenterLng = mapCenter[0][0][0][0];
+      mapCenter = [mapCenterLng, mapCenterLat]
+   }
     return mapCenter;
   }
+  selectedMapStyle: any;
 
   loadMap() {
     console.log("Map start loaded!!!!");
+    const mapStyles = this.selectedGeofence.geofenceBaseConfig.mapThemeStyle
     this.map = new Atlas.Map('geoFenceMap', {
       center: this.editPageOpen ? this.getMapCenter() : this.defaultMapCenter,
       zoom: this.getZoomLevel(),
@@ -822,12 +839,22 @@ export class GeofenceCreateComponent implements OnInit {
       keyboardInteraction: true,
       showFeedbackLink: false,
       autoResize: true,
-      // style: 'grayscale_light',
+      style: this.editPageOpen ? mapStyles : this.defaultMapStyle ,
       authOptions: {
         authType: Atlas.AuthenticationType.subscriptionKey,
         subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
       }
     });
+    this.map.controls.add(new Atlas.control.StyleControl({
+      mapStyles: ['road', 'grayscale_dark', 'night', 'road_shaded_relief', 'satellite_road_labels'],
+    }), {
+      position: Atlas.ControlPosition.BottomRight
+    });
+    this.map.events.add('styledata', (e: any) => {
+      this.selectedMapStyle = this.map.getStyle().style;
+      console.log('Current Map Style:', this.selectedMapStyle);
+    });
+  
 
     //Create a pipeline using the Azure Maps subscription key.
     var pipeline = AtlasRest.MapsURL.newPipeline(new AtlasRest.SubscriptionKeyCredential(Atlas.getSubscriptionKey()));
@@ -861,8 +888,13 @@ export class GeofenceCreateComponent implements OnInit {
         } else {
           let source = new Atlas.source.DataSource();
           this.map.sources.add(source);
-          source.add(new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Polygon(this.selectedGeofence.geofenceShapeJson.geometry.coordinates)
+          if(this.selectedGeofence.geofenceShapeJson.geometry.type === 'MultiPolygon'){
+            source.add(new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.MultiPolygon(this.selectedGeofence.geofenceShapeJson.geometry.coordinates)
           )));
+          } else {
+            source.add(new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Polygon(this.selectedGeofence.geofenceShapeJson.geometry.coordinates)
+          )));
+        }
           //Add a layers for rendering the boundaries as polygons.
           this.mapLayer = new Atlas.layer.PolygonLayer(source, null, {
             fillColor: 'rgba(0, 0, 255, 0.7)'
@@ -894,7 +926,6 @@ export class GeofenceCreateComponent implements OnInit {
     });
 
     this.map.events.add('load', () => {
-      // Construct a zoom control and add it to the map.
       this.map.controls.add(new Atlas.control.ZoomControl(), {
         position: Atlas.ControlPosition.BottomRight
       });
@@ -920,6 +951,7 @@ export class GeofenceCreateComponent implements OnInit {
 
       this.map.events.add('zoomend', (e: any) => {
         this.mapZoom = this.map.getCamera().zoom;
+        // this.mapZoom = this.map.getStyle();
       });
       this.map.events.add('drawingcomplete', this.drawingManager, (e: any) => {
         let source = this.drawingManager.getSource().toJson();
@@ -1001,7 +1033,7 @@ export class GeofenceCreateComponent implements OnInit {
 
   mapViewPolygon(geomId) {
     this.mapPopup.close();
-
+    this.searchName = this.mapSearchResults.find(item => item.id === geomId).name;
     //Filter the polygon layer to only display the boundary with the specified geometry id.
     this.mapLayer.setOptions({ filter: ['==', ['get', 'providerID'], geomId] });
 
@@ -1144,6 +1176,10 @@ export class GeofenceCreateComponent implements OnInit {
           let getAddress = res.addresses[0].address.freeformAddress;
           return getAddress;
         }).then((res) => this.setLocationDetails(res))
+        .catch(error => {
+          console.error('Error during fetch:', error);
+          this.setLocationDetails(this.searchName);
+        });
     }
   }
 
@@ -1258,13 +1294,13 @@ export class GeofenceCreateComponent implements OnInit {
     this.resetShapeDetails();
     this.toDate = null;
     this.toDateTimeEl.clearDateTime();
-    this.selectedAlertTypeOption = '';
-    this.elAlert.resetLabel();
+    this.selectedAlertTypeOption = this.alertTypeOptions[0].alertType;
+    //this.elAlert.resetLabel();
     if(!this.editPageOpen) {
-      this.fromDate = null;
-      this.fromDateTimeEl.clearDateTime();
-      this.selectedViolationTypeOption = '';
-      this.elViolation.resetLabel();
+      this.fromDate = new Date(new Date().getTime() + 5 * 60000).toLocaleString('en-US', { hour12: true });
+      //this.fromDateTimeEl.clearDateTime();
+      this.selectedViolationTypeOption = this.violationTypeOptions[2].key;
+      //this.elViolation.resetLabel();
     }
   }
 
@@ -1306,6 +1342,7 @@ export class GeofenceCreateComponent implements OnInit {
   }
 
   saveGeoFenceConfigDetails(requestBody) {
+    console.log('Selected Map Style:', requestBody);
     this.intercom.showToaster('Please wait', `Creating new geofence !`, TOASTER_TYPES.LOADING, 20);
     this.geofenceConfigControllerService.createGeofenceConfigurationUsingPOST(requestBody).subscribe((resp) => {
       this.geoFenceId = resp.id;
@@ -1324,6 +1361,7 @@ export class GeofenceCreateComponent implements OnInit {
   }
 
   updateGeoFenceConfigDetails(requestBody) {
+    console.log('Selected Map Style:1', requestBody);
     this.intercom.showToaster('Please wait', `Updating geofence details !`, TOASTER_TYPES.LOADING, 20);
     this.geofenceConfigControllerService.updateGeofenceConfigurationUsingPOST(requestBody).subscribe((resp) => {
       this.geoFenceId = resp.id;
@@ -1377,7 +1415,9 @@ export class GeofenceCreateComponent implements OnInit {
           geofenceShape: this.getFormattedDropdownValue('shape', this.selectedShapeOption),
           geofenceShapeJson: this.mapShapeJSON,
           location: location,
-          zoomLevel: this.mapZoom ? Math.round(this.mapZoom) : this.defaultMapZoom
+          zoomLevel: this.mapZoom ? Math.round(this.mapZoom) : this.defaultMapZoom,
+          mapThemeStyle: this.selectedMapStyle // added theme style
+
         }
         this.updateGeoFenceConfigDetails(requestJSON);
       } else {
@@ -1395,7 +1435,8 @@ export class GeofenceCreateComponent implements OnInit {
           location: location,
           startDate: startDate,
           violationType: this.getFormattedDropdownValue('violation', this.selectedViolationTypeOption),
-          zoomLevel: this.mapZoom ? Math.round(this.mapZoom) : this.defaultMapZoom
+          zoomLevel: this.mapZoom ? Math.round(this.mapZoom) : this.defaultMapZoom,
+          mapThemeStyle: this.selectedMapStyle // added theme style
         }
         this.saveGeoFenceConfigDetails(requestJSON);
       }

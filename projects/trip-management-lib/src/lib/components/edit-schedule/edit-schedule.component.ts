@@ -51,6 +51,7 @@ export class EditScheduleComponent implements OnInit {
   @ViewChild('snav') public myNav: MatSidenav;
   isCompValid: boolean = false;
   selectedFrequencyOption: any;
+  selectedFrequency: any;
   smsAlertSelected: boolean = false;
   timezoneOptions = [];
   selectedTimezoneOption: string;
@@ -59,16 +60,16 @@ export class EditScheduleComponent implements OnInit {
   showCal2 = false;
   frequencyOptions = [
     {
-      type: 'Daily'
+      type: 'DAILY'
     },
     {
-      type: 'Weekly'
+      type: 'WEEKLY'
     },
     {
-      type: 'Monthly'
+      type: 'MONTHLY'
     },
     {
-      type: 'Custom'
+      type: 'CUSTOM'
     }
   ];
   selectedGeofence: any = {};
@@ -111,18 +112,27 @@ export class EditScheduleComponent implements OnInit {
   }
   setEditScheduleDetails(schedule) {
     const scheduleName = schedule?.scheduleName;
-    const recipient = schedule?.recepients[0].recepient;
-    const mobile = schedule?.mobileNumbers[0].mobileNumber
+    const recipient = schedule?.recepients?.[0]?.recepient;
+    const mobile = schedule?.mobileNumbers?.[0]?.mobileNumber;
     const frequency = schedule?.frequency;
-    
-
+    const durationHours = schedule?.durationHours;
     this.updateScheduleFormGroup.controls['scheduleName'].setValue(scheduleName);
     this.updateScheduleFormGroup.controls['recipient'].setValue(recipient);
     this.updateScheduleFormGroup.controls['mobile'].setValue(mobile);
+    this.updateScheduleFormGroup.controls['durationHours'].setValue(durationHours);
     this.fromDate = moment(schedule.startDate, 'YYYY-MM-DD HH:mm:ss');
     this.toDate = schedule.endDate ? moment(schedule.endDate, 'YYYY-MM-DD HH:mm:ss') : schedule.endDate;
-    this.selectedFrequencyOption = this.frequencyOptions.find(frequencyOptions => frequencyOptions.type === frequency);
-    
+    // this.selectedFrequencyOption = this.frequencyOptions.find(frequencyOptions => frequencyOptions.type === frequency);
+    this.selectedFrequency = this.frequencyOptions.find(frequencyOptions => frequencyOptions.type === frequency);
+    this.selectedFrequencyOption = this.selectedFrequency.type
+    if (this.elFrequency) {
+      this.elFrequency.setValue(this.selectedFrequencyOption);
+    }
+    if(schedule.mobileNumbers === null){
+      this.smsAlertSelected = false;
+    }else{
+      this.smsAlertSelected = true;
+    }
   }
 
   cancleClicked() {

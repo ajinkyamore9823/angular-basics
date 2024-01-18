@@ -16,6 +16,8 @@ export * from './lib/kpit-component/models/page';
 export * from './lib/kpit-component/error/error.component';
 export * from './lib/kpit-component/breadcrumb/breadcrumb.component';
 export * from './lib/services/local-storage.service';
+export * from './lib/services/menu.service';
+
 export * from './lib/layout/layout.component';
 export * from './lib/generics/generic-list-sidebar/generic-list-sidebar.component';
 export * from './lib/generics/generic-collapsible-table/generic-collapsible-table.component';
@@ -106,4 +108,4 @@ export * from './lib//multi-select-table/multi-select-table.component'
 export * from './lib/services/logging.service';
 export * from './lib/config-listing-sidebar/config-listing-sidebar.component';
 export * from './lib/data-table/data-table.component';
-
+export * from './lib//multi-select-table-vehicle/multi-select-table-vehicle.component';

@@ -1,6 +1,6 @@
 import { Component, Inject, Input, OnInit } from '@angular/core';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { IntercomService, TOASTER_TYPES } from 'common-lib';
+import { IntercomService, MenuService, TOASTER_TYPES } from 'common-lib';
 import { CampaignRequestResourceService, SoftwareVersionResourceService } from 'api-lib';
 import { PopupComponent } from 'common-lib';
 import { Router } from '@angular/router';
@@ -30,6 +30,7 @@ export class PopupScreenComponent implements OnInit {
   newSWVersionForm: FormGroup;
   @Input() activeTab: any;
   selectedCustomer: any;
+  authorities: any;
 
   constructor(
     public errorHandlingService: ErrorHandlingService, 
@@ -39,6 +40,7 @@ export class PopupScreenComponent implements OnInit {
     private intercom: IntercomService, 
     public commonPopup: MatDialogRef<PopupComponent>,
     private dialogRef: MatDialogRef<PopupScreenComponent>,
+    public menuService: MenuService,
     @Inject(MAT_DIALOG_DATA) public data: any) { }
 
   ngOnInit(): void {
@@ -236,4 +238,5 @@ export class PopupScreenComponent implements OnInit {
       });
     }
   }
+
 }

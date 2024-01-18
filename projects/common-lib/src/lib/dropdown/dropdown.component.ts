@@ -58,4 +58,10 @@ export class DropdownComponent implements OnInit {
     this.label = 'Select';
   }
 
+  setValue(option) {
+    if(option) {
+      this.label = option;
+      this.value = option;
+    }
+  } 
 }

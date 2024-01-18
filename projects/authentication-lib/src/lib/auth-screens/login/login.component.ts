@@ -45,7 +45,7 @@ export class LoginComponent implements OnInit {
           this.message = null;
           this.msgType = null;
           this.isLoading = false;
-          this.router.navigate(['screens']);
+          this.router.navigate(['screens/fleet-mgmt/fleet-overview']);
         }).catch(err => {
           this.spinnerService.hide();
           this.isLoading = false;
@@ -123,7 +123,7 @@ export class LoginComponent implements OnInit {
         this.message = null;
         this.msgType = null;
         this.isLoading = false;
-        this.router.navigate(['screens']);
+        this.router.navigate(['screens/fleet-mgmt/fleet-overview']);
       }).catch(err => {
         this.spinnerService.hide();
         //Error log added

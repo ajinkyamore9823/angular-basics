@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
-import { COMPONENT_STATE, IntercomService } from 'common-lib';
+import { COMPONENT_STATE, IntercomService, MenuService } from 'common-lib';
 import { Utility } from '../../utility';
 import { UserResourceService } from 'api-lib';
 
@@ -19,7 +19,8 @@ export class UserDetailsScreenComponent implements OnInit {
     private intercom: IntercomService,
     private activatedRoute: ActivatedRoute,
     private userService: UserResourceService,
-    private router: Router
+    private router: Router,
+    public menuService: MenuService
   ) { }
 
   selectedCustomer;
@@ -41,6 +42,31 @@ export class UserDetailsScreenComponent implements OnInit {
     afterTabSelected: this.afterTabSelected.bind(this),
   };
 
+  ngOnInit(): void {
+    const createAuthority = 'users:create-user';
+    const updateAuthority = 'users:update-user';
+    this.mainContentOptions.createBtn = this.hasAuthority(createAuthority) ? 'New User' : null;
+    this.mainContentOptions.cancleBtn = this.hasAuthority(updateAuthority) ? 'Edit User' : null;
+    console.log('Create Button:', this.mainContentOptions.createBtn);
+    console.log('Edit Button:', this.mainContentOptions.cancleBtn);
+
+    this.activeSlide = this.mainContentOptions.tabs[0];
+    this.selectedUser = this.intercom.getPersist('selectedUser');
+    this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
+    if (this.selectedCustomer && Object.keys(this.selectedCustomer).length > 0) {
+      this.updateList(this.selectedCustomer);
+    }
+    this.intercom.setSelectedModule('user-mgmt');
+    this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
+    this.intercom.getISub('selectedCustomer').subscribe(customer => {
+      this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
+      if (this.selectedCustomer && Object.keys(this.selectedCustomer).length > 0) {
+        this.updateUserContent(this.selectedCustomer);
+      }
+    });
+    
+  }
+ 
   onNewUserClicked() {
     this.router.navigateByUrl('/screens/user-mgmt/new-user');
   }
@@ -50,6 +76,13 @@ export class UserDetailsScreenComponent implements OnInit {
       this.router.navigateByUrl(`/screens/user-mgmt/edit-user`);
     }
   }
+ 
+  hasAuthority(authority: string): boolean {
+    const authorities = this.menuService.getClickedMenuItemAuthorities();
+    console.log('Checking Authority:', authority, 'User Authorities:', authorities);
+    return authorities.includes(authority);
+  }
+  
 
   afterTabSelected(label) {
     this.activeSlide = label;
@@ -123,23 +156,7 @@ export class UserDetailsScreenComponent implements OnInit {
     }
   }
 
-  ngOnInit(): void {
-    this.activeSlide = this.mainContentOptions.tabs[0];
-    this.selectedUser = this.intercom.getPersist('selectedUser');
-    this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
-    if (this.selectedCustomer && Object.keys(this.selectedCustomer).length > 0) {
-      this.updateList(this.selectedCustomer);
-    }
-    this.intercom.setSelectedModule('user-mgmt');
-    this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
-    this.intercom.getISub('selectedCustomer').subscribe(customer => {
-      this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
-      if (this.selectedCustomer && Object.keys(this.selectedCustomer).length > 0) {
-        this.updateUserContent(this.selectedCustomer);
-      }
-    });
-  }
- 
+
 
   updateUserContent(customer) {
     this.userService.getCustomersByIdUsingGET(customer.customerId).subscribe(d => {

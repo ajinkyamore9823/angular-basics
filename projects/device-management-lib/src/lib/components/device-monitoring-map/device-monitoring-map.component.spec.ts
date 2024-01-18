@@ -158,4 +158,14 @@ describe('DeviceMonitoringMapComponent', () => {
    // expect(component.selectedCustomer).toBeUndefined();
   });
 
+  it('should call onFilter when onGoClicked is called', () => {
+    // Spy on the onFilter method
+    spyOn(component, 'onFilter');
+
+    // Call the method to be tested
+    component.onGoClicked();
+
+    // Verify that onFilter has been called
+    expect(component.onFilter).toHaveBeenCalled();
+  });
 });

@@ -60,6 +60,7 @@ export class GeofenceComponent implements OnInit {
   geofence_Name: any;
   scheduleFormGroup: FormGroup;
   dataSource = VIOLATION_DATA;
+  createdBy = ''
   // scheduleDataSource = SCHEDULE_DATA;
 
   displayedColumns: string[] = ['reportName', 'generatedOn', 'sms', 'email', 'notification', 'download'];
@@ -598,8 +599,15 @@ export class GeofenceComponent implements OnInit {
         // this.extractGeoFenceAssets(event);
       }
       this.intercom.setPersist('selectedGeofence', event);
+      // if (this.selectedGeofence && this.selectedGeofence.geofenceShapeJson) {
+      //   this.shapeType = this.selectedGeofence.geofenceShapeJson.properties.subType;
+      // }
       if (this.selectedGeofence && this.selectedGeofence.geofenceShapeJson) {
-        this.shapeType = this.selectedGeofence.geofenceShapeJson.properties.subType;
+        if(this.selectedGeofence.geofenceShapeJson.geometry.type === 'MultiPolygon'){
+          this.shapeType = this.selectedGeofence.geofenceShapeJson.geometry.type;
+        } else {
+          this.shapeType = this.selectedGeofence.geofenceShapeJson.properties.subType;
+        }
       }
       this.getViolations(event.geofenceId);
       // Violation graph display
@@ -616,7 +624,8 @@ export class GeofenceComponent implements OnInit {
       }
       this.isActive = this.selectedGeofence.geofenceBaseConfig.status === "ACTIVE";
       this.geofenceUsers = this.selectedGeofence.users ? this.selectedGeofence.users.mappedUsers : [];
-      setTimeout(() => {
+      this.createdBy = this.selectedGeofence?.users?.mappedUsers.length > 0 ? this.selectedGeofence?.users?.mappedUsers[0].username : ''
+      setTimeout(() => { 
         this.loadVehicleLocationMap();
       }, 500);
     }
@@ -743,13 +752,19 @@ export class GeofenceComponent implements OnInit {
       this.mapCenterLat = mapCenter[0][0][1];
       this.mapCenterLng = mapCenter[0][0][0];
       mapCenter = [this.mapCenterLng, this.mapCenterLat]
-    }
+    } else if (this.shapeType === 'MultiPolygon'){
+      //First point coordinate of the MultiPolygon shape
+      this.mapCenterLat = mapCenter[0][0][0][1];
+      this.mapCenterLng = mapCenter[0][0][0][0];
+      mapCenter = [this.mapCenterLng, this.mapCenterLat]
+   }
     return mapCenter;
   }
 
   loadVehicleLocationMap() {
     if (this.selectedGeofence.geofenceShapeJson) {
       // console.log("tttt", this.selectedGeofence.geofenceShapeJson)
+      const mapStyle = this.selectedGeofence.geofenceBaseConfig.mapThemeStyle || 'road';
       this.geoFenceMap = new Atlas.Map('azureGeoFenceMap', {
         center: this.getMapCenter(),
         zoom: this.selectedGeofence.geofenceBaseConfig.zoomLevel || this.defaultMapZoom,
@@ -758,6 +773,8 @@ export class GeofenceComponent implements OnInit {
         keyboardInteraction: true,
         showFeedbackLink: false,
         autoResize: true,
+        style: mapStyle,
+        // style: this.selectedGeofence.geofenceBaseConfig.mapThemeStyle,
         authOptions: {
           authType: Atlas.AuthenticationType.subscriptionKey,
           subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
@@ -852,6 +869,10 @@ export class GeofenceComponent implements OnInit {
       case 'Rectangle':
       case 'Polygon':
         dataSource.add(new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Polygon(this.selectedGeofence.geofenceShapeJson.geometry.coordinates)
+        )));
+        break;
+      case 'MultiPolygon':
+        dataSource.add(new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.MultiPolygon(this.selectedGeofence.geofenceShapeJson.geometry.coordinates)
         )));
         break;
     }
@@ -1520,6 +1541,7 @@ export class GeofenceComponent implements OnInit {
         email: user.username, // Replace email with username
         displayText: `${user.firstName} ${user.lastName}`, // Set displayText using firstName and lastName
       }));
+      this.createdBy = this.geofenceUsers.length > 0 ? this.geofenceUsers[0]?.username : ''
       console.log('geofenceAllUsers', resp)
     })
   }

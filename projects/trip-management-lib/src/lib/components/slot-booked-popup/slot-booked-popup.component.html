@@ -1,0 +1,15 @@
+<div class="container1">
+  <div class="header-text">
+    Repair Order 1017 Confirmed
+    <mat-divider class="divider"></mat-divider>
+  </div>
+  <div class="text">{{ data.selectedWorkshopData.name }}</div>
+  <div class="txt">{{ data.selectedWorkshopData.schedule }}</div>
+  <div style="text-align: right; margin-top: 20px">
+    <div style="display: inline-block">
+      <app-button style="margin-left: 10px" (click)="onOkClicked()"
+        >Okay</app-button
+      >
+    </div>
+  </div>
+</div>

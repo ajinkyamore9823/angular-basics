@@ -5,7 +5,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 
 import { DeviceTypeControllerService, FileUploadRequestResourceService } from 'api-lib';
-import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES, ErrorHandlingService } from 'common-lib';
+import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES, ErrorHandlingService, MenuService } from 'common-lib';
 import { PackageVersionResourceService, PackageDataResourceService } from 'api-lib';
 import { Pipe, PipeTransform } from '@angular/core';
 
@@ -31,6 +31,8 @@ export class NewPackagesScreenComponent implements OnInit {
     private httpClient: HttpClient,
     private packageDataResourceService: PackageDataResourceService,
     public errorHandlingService: ErrorHandlingService,
+    public menuService: MenuService
+
   ) { }
 
   formData: any;
@@ -109,6 +111,12 @@ export class NewPackagesScreenComponent implements OnInit {
     this.intercom.setSelectedModule('software-mgmt');
     this.child.showC = false;
   }
+
+  hasAuthority(authority: string): boolean {
+    const authorities = this.menuService.getClickedMenuItemAuthorities();
+    console.log('Checking Authority:', authority, 'User Authorities:', authorities);
+    return authorities.includes(authority);
+  }
   goBack() {
     this.router.navigateByUrl('/screens/package-management/packages');
   }
@@ -164,9 +172,20 @@ export class NewPackagesScreenComponent implements OnInit {
                     opswm.push(x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor);
                   }
                   return {
-                    'DOWNLOAD DESCRIPTOR': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['device-type'],
-                    'UPDATEID': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['UpdateId'],
-                    'COMPONENT COUNT': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.length,
+                    'UPDATEID': Array.isArray(x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor) ?
+                      x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor.map(y => y['UpdateId']) :
+                      [x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.['UpdateId']]?.map(id => {
+                        if (typeof id === 'object') {
+                          // If 'UpdateId' is an object, display its properties (customize as needed)
+                          return JSON.stringify(id);
+                        } else {
+                          return id;
+                        }
+                      }) || [],
+                    'COMPONENT COUNT': Array.isArray(x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor) ?
+                    x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.length || 1 :
+                    1,
+                  
                     children : Array.isArray(x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor) === false?
                     opswm.map((y: any) => {
                       return {'UPDATEID' : y['UpdateId'] , 'DDVERSION' : y['DDVersion'] , 'OBJECTURI' : y['ObjectURI'] , 'UPDATETITLE' : y['UpdateTitle'] , 'UPDATEVERSION' : y['UpdateVersion'] , 'RELEASENOTES' : y['ReleaseNotes'] , 'EIT' : y['EstimatedInstallTime'] , 'SIZE' : y['Size'] , 'UDIT' : y['UserDownloadInteractionType'] ,  'UUIT' : y['UserUpdateInteractionType'] ,  'LANGUAGE' : y['Language']};
@@ -394,6 +413,18 @@ export class NewPackagesScreenComponent implements OnInit {
     }
     console.log('form clear no error');
     this.searchPackage();
+    const dialogRef = this.dialog.open(PopupComponent, {
+      data: {
+        title: this.uploadInfo.title,
+        description: 'Processing….',
+        progressTitle: '',
+        showLoading: true,
+      }
+    });
+    setTimeout(() => {
+      this.loading = false;
+      dialogRef.close();
+    }, 4000);
   }
 
   formDataChanged(event) {
@@ -406,6 +437,7 @@ export class NewPackagesScreenComponent implements OnInit {
   }
 
   updatePackage(data) {
+   
     const payload = {
       id: this.uploadInfo.packageDataId,
       metadata: this.uploadInfo.metaData,

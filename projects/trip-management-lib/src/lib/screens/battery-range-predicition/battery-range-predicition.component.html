@@ -1,0 +1,97 @@
+<base-layout [pageTitle]="'Battery Range Prediction'" [breadcrumb]="'Vehicle Management > Battery Range Prediction'">
+    <div style="margin-left: 8px;margin-right: 8px;">
+        <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+            (afterTabSelected)="afterTabSelected($event)"></tabs>
+
+        <div class="dropdowncontainer">
+            <div style="width: 369px; height: 68px;">
+                <div class="inner-content" style="margin-left: 1px;"> Vehicle ID</div>
+                <app-dropdown #selectedvin style="display: block; width: 100%; font-size: 16px"
+                [options]="vinlist" [key]="'vin'" [value]="selectedVin" (afterSelected)="onVehicleChange($event)">
+            </app-dropdown> 
+            </div>
+        </div>
+
+
+
+        <div class="mid-upper-container mt-4">
+            <div class="inner-container set-bordr">
+                <div class="inner-content">
+                    Remaining Range
+                </div>
+                <div class="inner-text-val">
+                    {{dataResponse?.est_range != null ? dataResponse.est_range.toFixed(2) : '-'}} Kms
+                </div>
+            </div>
+            <div class="inner-container">
+                <div class="inner-content">
+                    Distance Travelled
+                </div>
+                <div class="inner-text-val">
+                    {{dataResponse?.total_od != null ? dataResponse.total_od.toFixed(2) : '-'}} Kms
+                </div>
+            </div>
+
+        </div>
+
+        <div class="graphcontainer mt-4">
+            <div id="container"></div>
+        </div>
+
+
+        <div class="setMap mt-4">
+            <div class="left-container">
+                <div class="left-map-content">
+                    <div class="left-map-value">
+                        Start Location
+                    </div>
+                    <div class="left-map-text">
+                        {{ currentLocation.name }}
+                    </div>
+                    <div class="left-map-value">
+                        Latitude
+                    </div>
+                    <div class="left-map-text">
+                        {{ currentLocation.latitude }}
+                    </div>
+                    <div class="left-map-value">
+                        Longitude
+                    </div>
+                    <div class="left-map-text">
+                        {{ currentLocation.longitude }}
+                    </div>
+                    <div class="left-map-value">
+                        End Location
+                    </div>
+                    <div class="left-map-text">
+                        {{ destinationLocation.name }}
+                    </div>
+                    <div class="left-map-value">
+                        Latitude
+                    </div>
+                    <div class="left-map-text">
+                        {{ destinationLocation.latitude }}
+                    </div>
+                    <div class="left-map-value">
+                        Longitude
+                    </div>
+                    <div class="left-map-text">
+                        {{ destinationLocation.longitude }}
+                    </div>
+                    <div class="left-map-value">
+                        GeoFence Radius
+                    </div>
+                    <div class="left-map-text">
+                        {{ geofenceRadius }}
+                    </div>
+                </div>
+            </div>
+            <div class="map-container-dashboard ryt-container">
+                <div id="myMap"></div>
+            </div>
+        </div>
+        <div class="graphcontainer1 mt-4">
+
+        </div>
+    </div>
+</base-layout>

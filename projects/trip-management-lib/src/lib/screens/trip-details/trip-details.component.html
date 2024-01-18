@@ -35,16 +35,11 @@
                 </div>
                 <div class="row" style="border-bottom: 1px solid #4E5458;height: 94px;">
                     <div class="col-md-4" style="border-right: 1px solid #4E5458;padding: 20px;">
-                        <p class="m-0 pt-2"><label for="inputPassword5" style="padding-left:20px; margin-bottom: 5px;"
-                                class="form-label content-heading">Driver</label></p>
-                        <p style="padding-left:18px;margin-bottom: 5px;">
-                            <label class="switch">
-
-                                <span>{{selectedTripDetails['Driver Name'] }}</span>
-                                &nbsp;<span style="color: #c1d82f;cursor: pointer;"
-                                    (click)="redirectToDriverscoreScreen();"> View Driver Score</span>
-
-                            </label>
+                        <p class="m-0 pt-2" style="padding-left: 20px;">
+                            <label for="inputPassword5" class="form-label content-heading" style="margin-bottom: 5px;">Driver</label>
+                        </p>
+                        <p class="content-desc" style="margin-bottom: 5px; padding-left: 20px;" >{{selectedTripDetails['Driver Name'] }} 
+                            &nbsp;<span (click)="redirectToDriverscoreScreen();" style="color: #c1d82f;cursor: pointer;" >View Driver Score</span>
                         </p>
                     </div>
                     <div class="col-md-4" style="border-right: 1px solid #4E5458;padding: 20px;">

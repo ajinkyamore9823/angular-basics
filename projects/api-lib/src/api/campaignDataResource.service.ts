@@ -26,6 +26,9 @@ import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables'
 import { Configuration }                                     from '../configuration';
 import { PageOfCampaignResponseDTO } from '../model/pageOfCampaignResponseDTO';
 import { DeviceFilterRequestDTO } from '../model/deviceFilterRequestDTO';
+import { CampaignSummaryReqDTO } from '../model/campaignSummaryReqDTO';
+import { CampaignSummaryDTO } from '../model/campaignSummaryDTO';
+import { CampaignApprovalReqDTO } from '../model/campaignApprovalReqDTO';
 
 
 @Injectable()
@@ -205,6 +208,53 @@ export class CampaignDataResourceService {
         );
     }
 
+      /**
+     * Check existing campaign with same device type is already running or not
+     * This API is used to check whether existing campaign with same device type is already running or not.  If campaign exist, then return details of campaign else return empty response
+     * @param campaignSummaryReqDTO campaignSummaryReqDTO
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+      public checkCampaignSummaryByDeviceTypeUsingPOST(campaignSummaryReqDTO: CampaignSummaryReqDTO, observe?: 'body', reportProgress?: boolean): Observable<CampaignSummaryDTO>;
+      public checkCampaignSummaryByDeviceTypeUsingPOST(campaignSummaryReqDTO: CampaignSummaryReqDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<CampaignSummaryDTO>>;
+      public checkCampaignSummaryByDeviceTypeUsingPOST(campaignSummaryReqDTO: CampaignSummaryReqDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<CampaignSummaryDTO>>;
+      public checkCampaignSummaryByDeviceTypeUsingPOST(campaignSummaryReqDTO: CampaignSummaryReqDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+  
+          if (campaignSummaryReqDTO === null || campaignSummaryReqDTO === undefined) {
+              throw new Error('Required parameter campaignSummaryReqDTO was null or undefined when calling checkCampaignSummaryByDeviceTypeUsingPOST.');
+          }
+  
+          let headers = this.defaultHeaders;
+  
+          // to determine the Accept header
+          let httpHeaderAccepts: string[] = [
+              '*/*'
+          ];
+          const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+          if (httpHeaderAcceptSelected != undefined) {
+              headers = headers.set('Accept', httpHeaderAcceptSelected);
+          }
+  
+          // to determine the Content-Type header
+          const consumes: string[] = [
+              'application/json'
+          ];
+          const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+          if (httpContentTypeSelected != undefined) {
+              headers = headers.set('Content-Type', httpContentTypeSelected);
+          }
+  
+          return this.httpClient.post<CampaignSummaryDTO>(`${this.basePath}/api/campaign-data/check/summary/device-type/`,
+              campaignSummaryReqDTO,
+              {
+                  withCredentials: this.configuration.withCredentials,
+                  headers: headers,
+                  observe: observe,
+                  reportProgress: reportProgress
+              }
+          );
+      }
+
     /**
      * getCampaignSummaryGraph
      * 
@@ -245,5 +295,100 @@ export class CampaignDataResourceService {
             }
         );
     }
+
+     /**
+     * To approve pending campaigns
+     * This api is used to approve pending campaigns. The request body consist of list of campaign ids that need to be approve. It will start the campaign and it&#39;s corresponding first batch and backend job. And also create a exchange for the campaign
+     * @param campaignApprovalReqDTO campaignApprovalReqDTO
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+     public approvePendingCampaignsUsingPOST(campaignApprovalReqDTO: CampaignApprovalReqDTO, observe?: 'body', reportProgress?: boolean): Observable<string>;
+     public approvePendingCampaignsUsingPOST(campaignApprovalReqDTO: CampaignApprovalReqDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<string>>;
+     public approvePendingCampaignsUsingPOST(campaignApprovalReqDTO: CampaignApprovalReqDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<string>>;
+     public approvePendingCampaignsUsingPOST(campaignApprovalReqDTO: CampaignApprovalReqDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+ 
+         if (campaignApprovalReqDTO === null || campaignApprovalReqDTO === undefined) {
+             throw new Error('Required parameter campaignApprovalReqDTO was null or undefined when calling approvePendingCampaignsUsingPOST.');
+         }
+ 
+         let headers = this.defaultHeaders;
+ 
+         // to determine the Accept header
+         let httpHeaderAccepts: string[] = [
+             '*/*'
+         ];
+         const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+         if (httpHeaderAcceptSelected != undefined) {
+             headers = headers.set('Accept', httpHeaderAcceptSelected);
+         }
+ 
+         // to determine the Content-Type header
+         const consumes: string[] = [
+             'application/json'
+         ];
+         const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+         if (httpContentTypeSelected != undefined) {
+             headers = headers.set('Content-Type', httpContentTypeSelected);
+         }
+ 
+         return this.httpClient.post<string>(`${this.basePath}/api/campaign-data/approve/campaigns`,
+             campaignApprovalReqDTO,
+             {
+                 withCredentials: this.configuration.withCredentials,
+                 headers: headers,
+                 observe: observe,
+                 reportProgress: reportProgress
+             }
+         );
+     }
+
+      /**
+     * To reject pending campaigns
+     * This api is used to reject pending campaigns. The request body consist of list of campaign ids that need to be reject. It will disabled the campaign and update the campaign&#39;s status , it&#39;s corresponding batches status and backend job&#39;s status to REJECTED.   And no exchange will be created for the campaign
+     * @param campaignApprovalReqDTO campaignApprovalReqDTO
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public rejectPendingCampaignsUsingPOST(campaignApprovalReqDTO: CampaignApprovalReqDTO, observe?: 'body', reportProgress?: boolean): Observable<string>;
+    public rejectPendingCampaignsUsingPOST(campaignApprovalReqDTO: CampaignApprovalReqDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<string>>;
+    public rejectPendingCampaignsUsingPOST(campaignApprovalReqDTO: CampaignApprovalReqDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<string>>;
+    public rejectPendingCampaignsUsingPOST(campaignApprovalReqDTO: CampaignApprovalReqDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (campaignApprovalReqDTO === null || campaignApprovalReqDTO === undefined) {
+            throw new Error('Required parameter campaignApprovalReqDTO was null or undefined when calling rejectPendingCampaignsUsingPOST.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<string>(`${this.basePath}/api/campaign-data/reject/campaigns`,
+            campaignApprovalReqDTO,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+ 
 
 }

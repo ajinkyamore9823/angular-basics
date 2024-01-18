@@ -30,7 +30,7 @@
             <div class="details-container">
               <div class="form-group form-flat">
                 <div class="w-100">
-                  <label for="geofence_name">GeoFence Name:</label>
+                  <label for="geofence_name">GeoFence Name: &nbsp;<span style="color: red;">*</span></label>
                   <input
                     placeholder="Enter Group Name"
                     id="geofence_name"
@@ -223,7 +223,7 @@
                     </calender>
                   </div>
                   <div class="flex-row">
-                    <div class="row-title">Location</div>
+                    <div class="row-title">Location &nbsp;<span style="color: red;">*</span></div>
                     <div class="row-details">Define geofence position</div>
                     <input
                       placeholder="Enter Address"
@@ -237,7 +237,7 @@
                     />
                   </div>
                   <div class="flex-row">
-                    <div class="row-title">Geofence Shape</div>
+                    <div class="row-title">Geofence Shape &nbsp;<span style="color: red;">*</span></div>
                     <div class="row-details">
                       Define boundaries for geofencing
                     </div>
@@ -259,7 +259,7 @@
                       </mat-slider>
                     </div> -->
                   <div class="flex-row">
-                    <div class="row-title">Select Violation Type</div>
+                    <div class="row-title">Select Violation Type &nbsp;<span style="color: red;">*</span></div>
                     <div class="row-details">
                       Define violation type for notification
                     </div>
@@ -275,9 +275,9 @@
                     </app-dropdown>
                   </div>
                   <div class="flex-row">
-                    <div class="row-title">Send me Alert</div>
+                    <div class="row-title">Send me Alert &nbsp;<span style="color: red;">*</span></div>
                     <div class="row-details">
-                      Receive device violation notification
+                      Receive vehicle/device violation notification
                     </div>
                     <app-dropdown
                       #dgnAlert
@@ -305,14 +305,14 @@
                     <div>
                       <button
                         mat-stroked-button
-                        style="margin-right: 10px"
+                        style="margin-right: 10px; background-color: #2695df;"
                         (click)="resetShapeDetails()"
                       >
                         RESET SHAPE
                       </button>
-                      <button mat-stroked-button [disabled]="true">
+                      <!-- <button mat-stroked-button [disabled]="true">
                         ADD SHAPE
-                      </button>
+                      </button> -->
                     </div>
                   </div>
 

@@ -7,9 +7,9 @@
         <mat-checkbox *ngIf="allowSelection||allowSelection === undefined" style="display: block;"
             title="{{one.serialNo}}" (click)="onChecked(one)" class="example-margin" [checked]="one.isChecked"
             [disabled]="true">
-            <span class="text-wrap">{{one.serialNo || "NA"}}</span>
+            <span class="text-wrap">{{showVehicle ? one.chassisNo || "NA"  : one.serialNo || "NA"}}</span>
         </mat-checkbox>
-        <span *ngIf="allowSelection == false" class="text-wrap">{{one.serialNo || "NA"}}</span>
+        <span *ngIf="allowSelection == false" class="text-wrap">{{showVehicle ? one.chassisNo : one.serialNo || "NA"}}</span>
         <!-- <span *ngIf="allowSelection == false" class="text-wrap">{{one.serialNo || "NA"}}</span> -->
     </div>
     <mat-divider></mat-divider>
@@ -101,6 +101,13 @@
             <div style=" font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 24px;width: 95%;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;" title="{{one.hierarchy.arrayName || 'NA'}}">
                 {{one.hierarchy.arrayName || "NA"}}</div>
         </div>
+        <div style="flex: 1; white-space: nowrap;
+    overflow: hidden;" *ngIf="checkToShow('vin')">
+            <div style="font-family: 'Helvetica Neue Light'; font-size: 10px; letter-spacing: 0; line-height: 24px;">
+                VIN: </div>
+            <div style=" font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 24px; ">
+                {{one.vin || "NA"}}</div>
+        </div>
         <ng-template #menu>
             <div>
                 <span *ngFor="let item of one.activeFaults.slice(1)" style="white-space: nowrap;
@@ -167,7 +174,7 @@
               text-overflow: ellipsis;overflow: hidden;">{{one.hierarchy.arrayName?one.hierarchy.arrayName: 'No data
               available'}} <br /></span>
     </div> -->
-    <div>
+    <div *ngIf="!showVehicle">
         <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Logical ID</label><br />
         <span style="white-space: nowrap;
           text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{one.logicalDeviceId ? one.logicalDeviceId : 'No data
@@ -266,4 +273,11 @@
             available'}} <br /></span>
         </div>
       </div>
+        <div *ngIf="showVehicle">
+            <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Model</label><br />
+            <span style="white-space: nowrap;
+            text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{one.tblVehicleModel ? one.tblVehicleModel.model : 'No data
+            available'}}">{{one.tblVehicleModel ? one.tblVehicleModel.model : 'No data available'}}
+            <br /></span>
+        </div>
 </ng-template>
