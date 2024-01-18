@@ -42,6 +42,6 @@
 }
 
 .h-100{
-  height: 95vh !important;
+  height: calc(100vh - 140px) !important;
   overflow: auto;
 }

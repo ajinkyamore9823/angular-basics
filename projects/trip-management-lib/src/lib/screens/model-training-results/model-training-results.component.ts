@@ -1,21 +1,43 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { BatteryRangeControllerService } from 'api-lib';
 import * as Highcharts from 'highcharts';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'lib-model-training-results',
   templateUrl: './model-training-results.component.html',
   styleUrls: ['./model-training-results.component.scss']
 })
-export class ModelTrainingResultsComponent implements OnInit {
+export class ModelTrainingResultsComponent implements OnInit, OnDestroy {
 
   options: any;
   chartDataSOH: any
 
-  constructor() { }
+  dataSetList: any = [];
+  datasetId: any;
+  selectedBatteryName: any;
+
+  paramSubscription: Subscription;
+  constructor(private batteryRangeControllerService: BatteryRangeControllerService,
+    private route: ActivatedRoute) { }
+  ngOnDestroy(): void {
+    this.paramSubscription.unsubscribe();
+  }
 
   ngOnInit(): void {
+
+    this.paramSubscription = this.route.queryParams.subscribe((params) => {
+      this.datasetId = params.dataSetId;
+      this.selectedBatteryName = params.selectedBatteryTitle
+    });
+
     this.createChartForSOH();
     this.createChartForRUL();
+  }
+
+  getGraphData() {
+
   }
 
   createChartForSOH() {
@@ -87,7 +109,7 @@ export class ModelTrainingResultsComponent implements OnInit {
       },
 
       plotOptions: {
-        
+
       },
 
       series: [{
@@ -181,7 +203,7 @@ export class ModelTrainingResultsComponent implements OnInit {
       },
 
       plotOptions: {
-        
+
       },
 
       series: [{

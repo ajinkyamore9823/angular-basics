@@ -18,6 +18,7 @@ export class TrainModelBatteryComponent implements OnInit {
   dataSetList: any = [];
   train = true;
   datasetId: any;
+  selectedBatteryTitle:any;
   disableDataset = true;
   checked: boolean;
   cycles: any[];
@@ -80,7 +81,8 @@ export class TrainModelBatteryComponent implements OnInit {
       if (cachedSelectedDataset) {
         this.datasetId = cachedSelectedDataset;
         const obj = this.dataSetList.find((ele: any) => ele.dataSetId === this.datasetId)
-        this.selectedBattery.setValue(obj.title);
+        this.selectedBatteryTitle = obj.title
+        this.selectedBattery.setValue(this.selectedBatteryTitle);
         this.fetchAnalysisIds();
       }
 
@@ -92,6 +94,7 @@ export class TrainModelBatteryComponent implements OnInit {
   onDatasetChange(event) {
     console.log(event);
     this.datasetId = event.dataSetId;
+    this.selectedBatteryTitle = event.title
     localStorage.setItem('selectedDataset_training', this.datasetId);
     if (!this.modelList) {
       this.fetchAnalysisIds();
@@ -261,6 +264,9 @@ export class TrainModelBatteryComponent implements OnInit {
 
   navigateToTrainingResults(row) {
     this.router.navigateByUrl('/screens/trip-mgmt/model-training-results')
+
+    this.router.navigate(['/screens/trip-mgmt/model-training-results'],
+        { queryParams: { selectedAlgorithm: this.selectedAlgorithm, dataSetId:this.datasetId,selectedBatteryTitle: this.selectedBatteryTitle} });
   }
 
   getModelsList() {
