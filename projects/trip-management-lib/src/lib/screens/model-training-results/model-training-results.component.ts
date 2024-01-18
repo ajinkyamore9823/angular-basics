@@ -17,8 +17,17 @@ export class ModelTrainingResultsComponent implements OnInit, OnDestroy {
   dataSetList: any = [];
   datasetId: any;
   selectedBatteryName: any;
-
+  selectedAlgorithm: any;
+  modelId: any;
   paramSubscription: Subscription;
+
+  rulActualResult: any = []
+  rulPredictedResult: any = []
+
+  sohActualResult: any = []
+  sohPredictedResult: any = []
+
+
   constructor(private batteryRangeControllerService: BatteryRangeControllerService,
     private route: ActivatedRoute) { }
   ngOnDestroy(): void {
@@ -30,14 +39,45 @@ export class ModelTrainingResultsComponent implements OnInit, OnDestroy {
     this.paramSubscription = this.route.queryParams.subscribe((params) => {
       this.datasetId = params.dataSetId;
       this.selectedBatteryName = params.selectedBatteryTitle
+      this.selectedAlgorithm = params.selectedAlgorithm;
+      this.modelId = params.modelId;
+      this.getGraphData()
     });
 
-    this.createChartForSOH();
-    this.createChartForRUL();
+
+  }
+
+  refreshArray() {
+    this.rulActualResult = []
+    this.rulPredictedResult = []
+
+    this.sohActualResult = []
+    this.sohPredictedResult = []
   }
 
   getGraphData() {
+    this.batteryRangeControllerService.getTrainingResultsUsingGET(this.datasetId, this.selectedAlgorithm, this.modelId).subscribe((res) => {
+      console.log(res);
 
+      const trainingResult = JSON.parse(res.trainingResult);
+      console.log('trainingResult -----------> ', trainingResult);
+      this.refreshArray();
+
+      this.rulActualResult = trainingResult.rul_data.Actual_RUL;
+      
+      this.rulPredictedResult = trainingResult.rul_data.Predicted_RUL;
+
+      this.sohActualResult = trainingResult.soh_data.Actual_Capacity;
+      this.sohPredictedResult = trainingResult.soh_data.Predicted_Capacity;
+
+      console.log('max rulActualResult-------------------',Math.max.apply(Math, this.rulActualResult));
+      console.log('max rulPredictedResult-------------------',Math.max.apply(Math, this.rulPredictedResult));
+
+
+      this.createChartForSOH();
+      this.createChartForRUL();
+
+    })
   }
 
   createChartForSOH() {
@@ -114,16 +154,14 @@ export class ModelTrainingResultsComponent implements OnInit, OnDestroy {
 
       series: [{
         name: 'Actual',
-        data: [43934, 48656, 65165, 81827, 112143, 142383,
-          171533, 165174, 155157, 161454, 154610],
+        data: this.sohActualResult,
         marker: {
           enabled: false
         }
       }, {
         color: 'white',
         name: 'Prediction',
-        data: [24916, 37941, 29742, 29851, 32490, 30282,
-          38121, 36885, 33726, 34243, 31050],
+        data: this.sohPredictedResult,
         marker: {
           enabled: false
         }
@@ -208,16 +246,14 @@ export class ModelTrainingResultsComponent implements OnInit, OnDestroy {
 
       series: [{
         name: 'Actual',
-        data: [43934, 48656, 65165, 81827, 112143, 142383,
-          171533, 165174, 155157, 161454, 154610],
+        data: this.rulActualResult,
         marker: {
           enabled: false
         }
       }, {
         color: 'white',
         name: 'Prediction',
-        data: [24916, 37941, 29742, 29851, 32490, 30282,
-          38121, 36885, 33726, 34243, 31050],
+        data: this.rulPredictedResult,
         marker: {
           enabled: false,
           symbol: 'circle'

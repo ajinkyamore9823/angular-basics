@@ -263,10 +263,12 @@ export class TrainModelBatteryComponent implements OnInit {
   }
 
   navigateToTrainingResults(row) {
-    this.router.navigateByUrl('/screens/trip-mgmt/model-training-results')
+    console.log(row);
+    
+    // this.router.navigateByUrl('/screens/trip-mgmt/model-training-results')
 
     this.router.navigate(['/screens/trip-mgmt/model-training-results'],
-        { queryParams: { selectedAlgorithm: this.selectedAlgorithm, dataSetId:this.datasetId,selectedBatteryTitle: this.selectedBatteryTitle} });
+        { queryParams: { selectedAlgorithm: this.selectedAlgorithm, dataSetId:this.datasetId,selectedBatteryTitle: this.selectedBatteryTitle,modelId:row.modelId} });
   }
 
   getModelsList() {
