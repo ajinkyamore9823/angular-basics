@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, HostListener, OnInit, ViewChild, ElementRef, OnDestroy } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -13,7 +13,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   templateUrl: './add-data-sets.component.html',
   styleUrls: ['./add-data-sets.component.scss']
 })
-export class AddDataSetsComponent implements OnInit {
+export class AddDataSetsComponent implements OnInit,OnDestroy {
   @ViewChild('upload', { static: false }) upload: ElementRef<HTMLElement>;
   activeSlide = 'Add Data';
   mainContentOptions = {
@@ -53,6 +53,9 @@ export class AddDataSetsComponent implements OnInit {
     public errorHandlingService: ErrorHandlingService,
     private route: ActivatedRoute,
     private snackBar: MatSnackBar) { }
+  ngOnDestroy(): void {
+    this.routeSubscribe.unsubscribe();
+  }
 
   ngOnInit() {
     this.intercom.setSelectedModule("trip-mgmt")
