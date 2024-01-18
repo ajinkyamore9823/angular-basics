@@ -148,10 +148,6 @@ export class ModelTrainingResultsComponent implements OnInit, OnDestroy {
         },
       },
 
-      plotOptions: {
-
-      },
-
       series: [{
         name: 'Actual',
         data: this.sohActualResult,
@@ -166,6 +162,21 @@ export class ModelTrainingResultsComponent implements OnInit, OnDestroy {
           enabled: false
         }
       }],
+      
+      tooltip: {
+        formatter: function () {
+          if(this.series.userOptions.name == 'Actual'){
+          return 'Actual Cell Capacity (unit Ah) : '  + this.y + ' <br/>Charge cycle number : ' + this.x;
+          }
+          else{
+            return 'Predicted Cell Capacity (unit Ah) : '  + this.y + ' <br/>Charge cycle number : ' + this.x;
+          }
+        },
+        backgroundColor: 'rgba(0, 0, 0, 0.85)',
+        style: {
+          color: 'white'
+        }
+      },
 
     }
 
@@ -240,10 +251,6 @@ export class ModelTrainingResultsComponent implements OnInit, OnDestroy {
         },
       },
 
-      plotOptions: {
-
-      },
-
       series: [{
         name: 'Actual',
         data: this.rulActualResult,
@@ -259,6 +266,21 @@ export class ModelTrainingResultsComponent implements OnInit, OnDestroy {
           symbol: 'circle'
         }
       }],
+
+      tooltip: {
+        formatter: function () {
+          if(this.series.userOptions.name == 'Actual'){
+          return 'Actual RUL(charge cycle number) : '  + this.y + ' <br/>Charge cycle number : ' + this.x;
+          }
+          else{
+            return 'Predicted RUL(charge cycle number) : '  + this.y + ' <br/>Charge cycle number : ' + this.x;
+          }
+        },
+        backgroundColor: 'rgba(0, 0, 0, 0.85)',
+        style: {
+          color: 'white'
+        }
+      },
 
     }
 
