@@ -1,5 +1,5 @@
 <base-layout [pageTitle]="'Model Training'"
-    [breadcrumb]="modelList ? 'Vehicle Management > Model Training > Li-ion Battery > Model List' : 'Vehicle Management > Model Training > Li-ion Battery'">
+    [breadcrumb]="activeSlide == 'Train Model' ? modelList ?'Vehicle Management > Model Training > Li-ion Battery > Model List' : 'Vehicle Management > Model Training > Li-ion Battery' : 'Vehicle Management > Model Training > Li-ion Battery > Status List'">
     <div
         style="position: sticky;right: 0px;background-color: #1f2327;z-index: 10000;margin-left: 20px;max-height: 80vh;overflow-y: auto;">
         <div *ngIf="!modelList && activeSlide == 'Train Model'" style="display: flex;position: absolute;right: 16px;top: 8px;z-index: 10;">

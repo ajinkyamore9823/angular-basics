@@ -144,6 +144,22 @@
   z-index: 9999 !important;
 }
 
+::ng-deep .battery-dropdown .menu-container {
+  display: inline-flex;
+  padding: .8em 1em;
+  border: 1px solid #7B7B7B !important;
+  border-radius: 8px !important;
+  flex-direction: row;
+  align-items: center;
+  background: #344754 !important;
+  min-width: 200px;
+  width: 100%;
+  overflow: hidden;
+  z-index: 100000000;
+  justify-content: space-between;
+  height: auto !important;
+}
+
 .checkbox-container {
   display: flex;
   // justify-content: start;
