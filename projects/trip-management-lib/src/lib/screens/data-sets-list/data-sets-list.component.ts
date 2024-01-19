@@ -50,7 +50,6 @@ export class DataSetsListComponent implements OnInit {
 
     this.routeSubscribe = this.route.paramMap.subscribe((params: any) => {
       const algorithm = params.get('algorithm');
-      console.log(params);
       if(algorithm == 'EV_RANGE_PREDICTION'){
         this.selectedAlgorithm = 'EV_RANGE_PREDICTION';
         this.pageTitle = 'Data Management - EV Range';
@@ -77,7 +76,6 @@ export class DataSetsListComponent implements OnInit {
     this.paginatedRows = [];
     this.rows1 = [];
     this.batteryRangeControllerService.getAllDataSetsUsingGET(this.selectedAlgorithm).subscribe((response: any) => {
-      console.log('data sets for EV Range', response);
       this.rows = response.content;
       this.rows = [...this.rows];
       this.rows1 = [...this.rows];
@@ -99,7 +97,6 @@ export class DataSetsListComponent implements OnInit {
    * @param row comment for tslint
    */
   navigateToEdit(row) {
-    console.log('row', row);
     const dataSet = {
       title: row.title,
       id: row.dataSetId
@@ -172,7 +169,6 @@ export class DataSetsListComponent implements OnInit {
   }
 
   afterPageSelected(page) {
-    console.log(page);
     this.CURR_PAGE = page;
   }
 

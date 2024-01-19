@@ -103,7 +103,6 @@ export class TrainModelBatteryComponent implements OnInit {
 
 
   onDatasetChange(event) {
-    console.log(event);
     this.datasetId = event.dataSetId;
     this.selectedBatteryTitle = event.title
     localStorage.setItem('selectedDataset_training', this.datasetId);
@@ -150,7 +149,6 @@ export class TrainModelBatteryComponent implements OnInit {
         }
 
       }
-      console.log('this cycles', this.cycles);
     });
   }
 
@@ -181,7 +179,6 @@ export class TrainModelBatteryComponent implements OnInit {
   }
 
   pushToTestData() {
-    console.log('testCheckBox', this.testCheckbox);
     for (const key in this.allCheckbox) {
       if (this.allCheckbox[key] === true) {
         this.testData.push(key);
@@ -260,7 +257,6 @@ export class TrainModelBatteryComponent implements OnInit {
     this.testData = [];
     this.allData.push.apply(this.allData, this.trainingData);
     this.trainingData = [];
-    console.log(this.testData.length);
   }
 
   navigateToModelList() {

@@ -47,7 +47,6 @@ export class ModelTrainingStatusComponent implements OnInit {
       this.paginatedRows = PaginationComponent.processPages(this.rows, this.PAGES, this.selectedPageSize)
       this.PAGES = this.paginatedRows.length;
       this.CURR_PAGE = 1;
-      console.log(this.rows);
 
     })
   }
