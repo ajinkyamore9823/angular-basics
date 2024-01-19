@@ -1,7 +1,8 @@
-<base-layout [pageTitle]="'Model Training'" [breadcrumb]="modelList ? 'Vehicle Management > Model Training > Li-ion Battery > Model List' : 'Vehicle Management > Model Training > Li-ion Battery'">
+<base-layout [pageTitle]="'Model Training'"
+    [breadcrumb]="modelList ? 'Vehicle Management > Model Training > Li-ion Battery > Model List' : 'Vehicle Management > Model Training > Li-ion Battery'">
     <div
         style="position: sticky;right: 0px;background-color: #1f2327;z-index: 10000;margin-left: 20px;max-height: 80vh;overflow-y: auto;">
-        <div *ngIf="!modelList" style="display: flex;position: absolute;right: 16px;top: 8px;z-index: 10;">
+        <div *ngIf="!modelList && activeSlide == 'Train Model'" style="display: flex;position: absolute;right: 16px;top: 8px;z-index: 10;">
             <button (click)="reset()"
                 style="color: #ffffff;background-color: #464545;border: 1px solid #111111;letter-spacing: 1px;width: 140px;height: 40px;">
                 RESET
@@ -11,19 +12,20 @@
                 SUBMIT
             </button>
         </div>
-        <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions">
+        <tabs #tabsComp (afterTabSelected)="afterTabSelected($event)" [tabs]="mainContentOptions.tabs"
+            [mainContentOptions]="mainContentOptions">
         </tabs>
     </div>
 
-    <div style=" background-color: #202C33;font-size: 16px;font-family: 'Helvetica Neue';margin: 20px;
+    <div *ngIf="activeSlide == 'Train Model'" style=" background-color: #202C33;font-size: 16px;font-family: 'Helvetica Neue';margin: 20px;
                   border-radius: 8px; padding: 15px; height: auto;">
 
         <div style="padding-left: 15px; padding-right: 15px;">
             <div style="margin-right: 1px;">Battery</div>
             <div style="display: flex;">
-                <app-dropdown #selectedBattery class="battery-dropdown" style="width: 369px; font-size: 16px;"
-                    [options]="dataSetList" [key]="'title'" [value]="datasetId"
-                    (afterSelected)="onDatasetChange($event)">
+                <app-dropdown id="selectedBattery" #selectedBattery class="battery-dropdown"
+                    style="width: 369px; font-size: 16px;" [options]="dataSetList" [key]="'title'"
+                    [value]="selectedBatteryTitle" (afterSelected)="onDatasetChange($event)">
                 </app-dropdown>
                 <button *ngIf="modelList" class="model-list" style="background-color: #464545;"
                     (click)="navigateToModelTrainTab()"> BACK</button>
@@ -128,5 +130,11 @@
 
         </div>
 
+    </div>
+    <div *ngIf="activeSlide == 'Status'">
+        <lib-model-training-status [selectedAlgorithm]="selectedAlgorithm" [dataSetList]="dataSetList"
+            [dataSetId]="datasetId" [selectedBatteryTitle]="selectedBatteryTitle" (batteryChange)="onBatteryChange($event)">
+
+        </lib-model-training-status>
     </div>
 </base-layout>

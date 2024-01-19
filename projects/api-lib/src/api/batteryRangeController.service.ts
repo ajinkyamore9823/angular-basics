@@ -518,6 +518,58 @@ export class BatteryRangeControllerService {
     }
 
     /**
+     * Api to get Jobs On algorithm and DatSetId
+     * 
+     * @param datasetId dataset-id
+     * @param metaAlgorithms meta-algorithms
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getJobsByAlgorithmIdAndDatSetIdUsingGET(datasetId: string, metaAlgorithms: 'EV_RANGE_PREDICTION' | 'LI_ION_BATTERY', observe?: 'body', reportProgress?: boolean): Observable<any>;
+    public getJobsByAlgorithmIdAndDatSetIdUsingGET(datasetId: string, metaAlgorithms: 'EV_RANGE_PREDICTION' | 'LI_ION_BATTERY', observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
+    public getJobsByAlgorithmIdAndDatSetIdUsingGET(datasetId: string, metaAlgorithms: 'EV_RANGE_PREDICTION' | 'LI_ION_BATTERY', observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
+    public getJobsByAlgorithmIdAndDatSetIdUsingGET(datasetId: string, metaAlgorithms: 'EV_RANGE_PREDICTION' | 'LI_ION_BATTERY', observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (datasetId === null || datasetId === undefined) {
+            throw new Error('Required parameter datasetId was null or undefined when calling getJobsByAlgorithmIdAndDatSetIdUsingGET.');
+        }
+
+        if (metaAlgorithms === null || metaAlgorithms === undefined) {
+            throw new Error('Required parameter metaAlgorithms was null or undefined when calling getJobsByAlgorithmIdAndDatSetIdUsingGET.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (metaAlgorithms !== undefined && metaAlgorithms !== null) {
+            queryParameters = queryParameters.set('meta-algorithms', <any>metaAlgorithms);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<any>(`https://kamp-backend-demo.azurefd.net/services/batteryrangeprediction/api/v1/battery-range/data-sets/${encodeURIComponent(String(datasetId))}/jobs`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * Get Meta ExploratoryAnalysis For AlgorithmId from PMP side
      * 
      * @param metaAlgorithms meta-algorithms

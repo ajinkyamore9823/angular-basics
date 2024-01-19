@@ -18,8 +18,7 @@ export class TrainModelBatteryComponent implements OnInit {
   dataSetList: any = [];
   train = true;
   datasetId: any;
-  selectedBatteryTitle:any;
-  disableDataset = true;
+  selectedBatteryTitle: any;
   checked: boolean;
   cycles: any[];
   trainingData: any[] = [];
@@ -31,8 +30,9 @@ export class TrainModelBatteryComponent implements OnInit {
   trainModel = true;
   dRef: any = null;
   mainContentOptions = {
-    tabs: ['Train Model']
+    tabs: ['Train Model', 'Status']
   };
+  activeSlide = 'Train Model'
   selectedAlgorithm: any = 'LI_ION_BATTERY';
   @ViewChild('selectedBattery') selectedBattery: any;
 
@@ -62,8 +62,19 @@ export class TrainModelBatteryComponent implements OnInit {
   ngOnInit() {
     this.modelList = false;
     this.getDataSets();
-    this.disableDataset = false;
+  }
 
+  afterTabSelected(event) {
+    if (this.activeSlide != event) {
+      this.activeSlide = event;
+      if (this.activeSlide == 'Train Model') {
+        if(this.modelList){
+          this.getModelsList();
+        }else{
+          this.fetchAnalysisIds();
+        }
+      }
+    }
 
   }
 
@@ -263,12 +274,8 @@ export class TrainModelBatteryComponent implements OnInit {
   }
 
   navigateToTrainingResults(row) {
-    console.log(row);
-    
-    // this.router.navigateByUrl('/screens/trip-mgmt/model-training-results')
-
     this.router.navigate(['/screens/trip-mgmt/model-training-results'],
-        { queryParams: { selectedAlgorithm: this.selectedAlgorithm, dataSetId:this.datasetId,selectedBatteryTitle: this.selectedBatteryTitle,modelId:row.modelId} });
+      { queryParams: { selectedAlgorithm: this.selectedAlgorithm, dataSetId: this.datasetId, selectedBatteryTitle: this.selectedBatteryTitle, modelId: row.modelId } });
   }
 
   getModelsList() {
@@ -297,5 +304,10 @@ export class TrainModelBatteryComponent implements OnInit {
 
   afterPageSelected(page) {
     this.CURR_PAGE = page;
+  }
+
+  onBatteryChange(event){
+    this.datasetId = event.dataSetId;
+    this.selectedBatteryTitle = event.title;
   }
 }
