@@ -43,6 +43,7 @@ import { UploadFilesComponent } from './components/upload-files/upload-files.com
 import { MatChipsModule } from '@angular/material/chips';
 import { TrainModelBatteryComponent } from './screens/train-model-battery/train-model-battery.component';
 import { ModelTrainingResultsComponent } from './screens/model-training-results/model-training-results.component';
+import { ModelTrainingStatusComponent } from './screens/model-training-status/model-training-status.component';
 
 
 @NgModule({
@@ -66,7 +67,8 @@ import { ModelTrainingResultsComponent } from './screens/model-training-results/
     TrainModelBatteryComponent,
     ModelTrainingResultsComponent,
     SlotBookingPopupComponent,
-    SlotBookedPopupComponent
+    SlotBookedPopupComponent,
+    ModelTrainingStatusComponent
   ],
   imports: [
     CommonModule,

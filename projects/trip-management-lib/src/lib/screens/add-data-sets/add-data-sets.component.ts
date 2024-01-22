@@ -62,7 +62,6 @@ export class AddDataSetsComponent implements OnInit,OnDestroy {
 
     this.routeSubscribe = this.route.paramMap.subscribe((params: any) => {
       const algorithm = params.get('algorithm');
-      console.log(params);
       if(algorithm == 'EV_RANGE_PREDICTION'){
         this.selectedAlgorithm = 'EV_RANGE_PREDICTION'
         this.pageTitle = 'Data Management - EV Range';
@@ -76,7 +75,6 @@ export class AddDataSetsComponent implements OnInit,OnDestroy {
     })
   
     this.route.queryParams.subscribe((params) => {
-      console.log('params', params);
 
       if (params.dataSet) {
         // this.selectedAlgorithm = params.selectedAlgorithm;
@@ -103,7 +101,6 @@ export class AddDataSetsComponent implements OnInit,OnDestroy {
     this.router.navigateByUrl(`/screens/trip-mgmt/data-sets-list/${this.selectedAlgorithm}`);
   }
   submitCall() {
-    console.log('form submitted', this.dataUploadForm.value);
     if (this.dataUploadForm.invalid) {
       this.snackBar.open('Form fields are not valid', '', {
         duration: 3000,
@@ -126,10 +123,8 @@ export class AddDataSetsComponent implements OnInit,OnDestroy {
         if (this.totalFiles) {
           this.intercom.showToaster('Please wait', `Uploading new dataset !`, TOASTER_TYPES.LOADING, 20);
           this.batteryRangeControllerService.createDataSetEntryUsingPOST(dataSetRequest, formValues.algorithm).subscribe((response: any) => {
-            console.log('response', response);
             this.selectedDataSetId = response.id;
             this.setDataMapping(response.id).subscribe((mappingResponse) => {
-              console.log('mapping response', mappingResponse);
               this.callUploadApi()
             });
           })
@@ -155,7 +150,6 @@ export class AddDataSetsComponent implements OnInit,OnDestroy {
       vin: formValues.vin
     }
     this.batteryRangeControllerService.updateDataSetUsingPATCH(this.dataSet.id, data).subscribe((res: any) => {
-      console.log(res);
       this.router.navigate([`/screens/trip-mgmt/data-sets-list/${this.selectedAlgorithm}`]);
     })
   }
@@ -167,7 +161,6 @@ export class AddDataSetsComponent implements OnInit,OnDestroy {
     let urlList = [];
     for (let i = 0; i < this.totalFiles; i++) {
       this.batteryRangeControllerService.getUploadURLUsingPOST(this.selectedDataSetId, this.dataUploadForm.value.algorithm, dataBody).subscribe((res: any) => {
-        console.log(res);
         this.apiUrl = res.uploadUrl;
         urlList.push(this.apiUrl);
         if (i === this.totalFiles - 1) {
@@ -182,7 +175,6 @@ export class AddDataSetsComponent implements OnInit,OnDestroy {
 
 
   setDataMapping(dataSetId) {
-    console.log('in set data mapping');
     const mappingBody = DataMappingJson;
     return this.batteryRangeControllerService.mapDatasetUsingPOST(dataSetId);
   }
@@ -208,7 +200,6 @@ export class AddDataSetsComponent implements OnInit,OnDestroy {
 
 
   onFileInputChange(event) {
-    console.log('selected files', event);
     const files = event.target.files;
     this.selectedFiles = [];
 
