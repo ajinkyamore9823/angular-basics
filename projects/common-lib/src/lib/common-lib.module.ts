@@ -94,6 +94,7 @@ import { DataTableLibComponent } from './data-table/data-table.component';
 import { MultiSelectTableVehicleComponent } from './multi-select-table-vehicle/multi-select-table-vehicle.component';
 import { CardListSidebarComponent } from './card-list-sidebar/card-list-sidebar.component';
 
+
 @NgModule({
   declarations: [
     // DefaultModalComponent,

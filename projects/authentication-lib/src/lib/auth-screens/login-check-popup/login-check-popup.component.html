@@ -1,0 +1,25 @@
+<div style="color: white;" class="roles-select-wrapper">
+    <div class="roles-select-header">
+      <div>
+        <label style="margin-left: 8px;font-weight: bolder;">{{title}}</label>
+      </div>   
+    </div>
+    <div style="color: white;" class="roles-select-body">    
+      <div style="    font-family: 'Roboto';
+      font-style: normal;
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 19px;
+      color: #FFFFFF;"> <input id="userNameSet" style="border-right: none;padding-left: 40px;" class="form-control"
+                  type="username" placeholder="Enter username" [(ngModel)]="userName"></div>
+    </div>
+      <div class="roles-select-footer">
+        <button mat-flat-button color="secondary" (click)="onClose()">
+          Cancel
+        </button>
+        <span class="p-2"></span>
+        <button  mat-flat-button  style="background-color: #2695DF;" (click)="onSignIn()">
+          Sign-In
+        </button>
+      </div>
+  </div>
