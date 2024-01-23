@@ -1,5 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { MatHorizontalStepper } from '@angular/material/stepper';
+import { PopupComponent } from 'common-lib';
 import * as moment from 'moment';
+import { DeletePopupComponent } from '../delete-popup/delete-popup.component';
 
 // const single1 = [
 //   {
@@ -27,7 +31,10 @@ import * as moment from 'moment';
 })
 export class JoinProgramComponent implements OnInit {
 
-  constructor() { }
+  constructor(private dialog: MatDialog) { }
+
+  @ViewChild('stepper') stepper: MatHorizontalStepper;
+
   searchQuery: string = '';
   // loggedinName: any;
   // totalDevice = '';
@@ -100,6 +107,27 @@ export class JoinProgramComponent implements OnInit {
   //     'value': 200
   //   },
   // ];
+  view: any[] = [1500, 180];
+Connlabel: string = 'Label';
+designatedTotal: number = 400;
+colorScheme1 = {
+  domain: ['#5AA454', '#A10A28', '#C7B42C', '#AAAAAA']
+};
+single1 = [
+  {
+    'name': 'Approved',
+    'value': 50
+  },
+  {
+    'name': 'Rejected',
+    'value': 20
+  },
+  {
+    'name': 'In Progress',
+    'value': 30
+  }
+  // Add more data points as needed
+];
   totalProjects: number = 42;
   appData: any = {
     "project1": {
@@ -120,10 +148,49 @@ export class JoinProgramComponent implements OnInit {
     "program2": "Program 2"
   };
 
+  isSubmitted: boolean = false;
+
+
   ngOnInit(): void {
     
   }
 
   applySearch() {}
 
+  submitProject() {
+    // Simulating a project submission with a delay (replace this with actual submission logic)
+    // For example, you might make an API call here
+    const dialogRefSuccess = this.dialog.open(PopupComponent, {
+      data: {
+        title: 'Success',
+        description: 'Project Submitted Successfully!',
+        progressTitle: '',
+        showLoading: false,
+      },
+    });
+    setTimeout(() => {
+      dialogRefSuccess.close();
+    }, 3000);
+  
+    setTimeout(() => {
+      // Assume the submission is successful
+      this.isSubmitted = true;
+      this.stepper.next(); // Go to the next step
+    }, 2000); // Simulated delay of 2 seconds
+  }
+
+  onDeletClick() {
+    const dialogRef = this.dialog.open(DeletePopupComponent, {
+      data: {
+        //...this.createCampaignData,
+      }
+    });
+    setTimeout(() => {
+      dialogRef.close();
+    }, 2000);
+    // dialogRef.afterClosed().subscribe(d => {
+    // });
+
+    
+  }
 }

@@ -2,6 +2,7 @@
 
 body {
     overflow-y: auto;
+    overflow-x: hidden;
   }
 
   .dashbord-rows{
@@ -81,10 +82,6 @@ body {
 .circle-position {
   padding-left: 21%;
   margin-top: 2%;
-}
-
-.lable-text {
-  padding-left: 6%;
 }
 
 
