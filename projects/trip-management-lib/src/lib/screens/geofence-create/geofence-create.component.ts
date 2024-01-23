@@ -830,7 +830,7 @@ export class GeofenceCreateComponent implements OnInit {
 
   loadMap() {
     console.log("Map start loaded!!!!");
-    const mapStyles = this.selectedGeofence.geofenceBaseConfig.mapThemeStyle
+    const mapStyles = this?.selectedGeofence?.geofenceBaseConfig?.mapThemeStyle
     this.map = new Atlas.Map('geoFenceMap', {
       center: this.editPageOpen ? this.getMapCenter() : this.defaultMapCenter,
       zoom: this.getZoomLevel(),
