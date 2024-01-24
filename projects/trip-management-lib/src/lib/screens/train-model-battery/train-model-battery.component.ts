@@ -6,6 +6,7 @@ import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { BatteryRangeControllerService } from 'api-lib';
 import { ColumnMode } from '@swimlane/ngx-datatable';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import * as utils from './../../utility'
 
 
 @Component({
@@ -305,5 +306,17 @@ export class TrainModelBatteryComponent implements OnInit {
   onBatteryChange(event){
     this.datasetId = event.dataSetId;
     this.selectedBatteryTitle = event.title;
+  }
+
+  sort(event) {
+    let sortArr = [...this.rows];
+    if(event.sorts[0].dir == 'asc'){
+      utils.sortAscTable(sortArr, event.sorts[0].prop)
+    }else{
+      utils.sortDescTable(sortArr, event.sorts[0].prop)
+    }
+    this.paginatedRows = PaginationComponent.processPages(sortArr, this.PAGES, this.selectedPageSize)
+    this.PAGES = this.paginatedRows.length;
+    this.CURR_PAGE = 1;    
   }
 }
