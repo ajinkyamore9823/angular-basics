@@ -5,7 +5,6 @@ import { BatteryRangeControllerService } from 'api-lib';
 import { ErrorHandlingService, IntercomService,PaginationComponent, TOASTER_TYPES, PopupComponent } from 'common-lib';
 import { MatDialog } from '@angular/material/dialog';
 import { Subscription } from 'rxjs';
-import { Utility } from 'dist/trip-management-lib/lib/utility';
 import * as utils from './../../utility'
 @Component({
   selector: 'lib-data-sets-list',
