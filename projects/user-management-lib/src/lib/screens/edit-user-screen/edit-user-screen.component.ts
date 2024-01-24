@@ -59,7 +59,7 @@ export class EditUserScreenComponent implements OnInit {
       // userDetails: new FormControl(null, [Validators.required, Validators.maxLength(100), Validators.minLength(3)]),
       roles: new FormControl(null, [Validators.required]),
       customers: new FormControl(null, [Validators.required]),
-      tenantId: new FormControl(4)
+      tenantId: new FormControl(2)
     });
     this.userModel = this.selectedUser;
     console.log('user to edit', this.selectedUser);
