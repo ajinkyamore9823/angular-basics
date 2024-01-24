@@ -505,6 +505,10 @@ export class GeofenceComponent implements OnInit {
         let geoId = dataa.geofenceId;
         let geocoordinates = JSON.parse(dataa.geofenceShapeJson)
         let shape = geocoordinates.properties.subType;
+        if (shape === 'Polygon' && geocoordinates.geometry.type === 'MultiPolygon') {
+          shape = geocoordinates.geometry.type
+        }
+
         let mapCenter1 = geocoordinates.geometry.coordinates;
         if (shape === 'Circle') {
           mapCenter1 = this.getcircleCenter(mapCenter1)
@@ -512,7 +516,9 @@ export class GeofenceComponent implements OnInit {
           mapCenter1 = this.getRectangleCenter(mapCenter1);
         } else if (shape === 'Polygon') {
           mapCenter1 = this.getpolygoncenter(mapCenter1)
-        } 
+        } else if (shape === 'MultiPolygon') {
+          mapCenter1 = this.getMultiPolygonCenter(mapCenter1)
+        }
         const markerColor = dataa.status === 'ACTIVE' ? 'Blue' : dataa.status === 'INACTIVE' ? 'Yellow' : 'default_color';
         console.log(`Marker color is ${markerColor}`)
         let markerss = new Atlas.HtmlMarker({
@@ -737,6 +743,12 @@ export class GeofenceComponent implements OnInit {
   getpolygoncenter(coordinates) {
     this.mapCenterLat = coordinates[0][0][1];
     this.mapCenterLng = coordinates[0][0][0];
+    return ([this.mapCenterLng, this.mapCenterLat]);
+  }
+
+  getMultiPolygonCenter(coordinates) {
+    this.mapCenterLat = coordinates[0][0][0][1];
+    this.mapCenterLng = coordinates[0][0][0][0];
     return ([this.mapCenterLng, this.mapCenterLat]);
   }
 
@@ -1661,7 +1673,7 @@ export class GeofenceComponent implements OnInit {
     }
   }
 
-  
+
 
   setValidationColor(violation: string) {
     if (violation === 'ENTRY' || violation === 'INBOUND')
