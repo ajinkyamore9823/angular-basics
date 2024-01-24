@@ -12,7 +12,7 @@
         </div>
     </div>
 
-    <div class="table-wrapper" #wrapper style="width: 92vw;padding-left: 15px; padding-right: 15px;padding-top: 20px;">
+    <div class="table-wrapper" #wrapper style="padding-left: 15px; padding-right: 15px;padding-top: 20px;">
         <div style="margin-bottom: 10px;"><b>Total {{ totalRowCount || 0 }} Samples</b></div>
         <ngx-datatable class="bootstrap" [rows]="paginatedRows[CURR_PAGE - 1]" [limit]="selectedPageSize"
             [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto" columnWidth="30px" (sort)="sort($event)">
