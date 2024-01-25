@@ -13,7 +13,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   templateUrl: './add-data-sets.component.html',
   styleUrls: ['./add-data-sets.component.scss']
 })
-export class AddDataSetsComponent implements OnInit,OnDestroy {
+export class AddDataSetsComponent implements OnInit, OnDestroy {
   @ViewChild('upload', { static: false }) upload: ElementRef<HTMLElement>;
   activeSlide = 'Add Data';
   mainContentOptions = {
@@ -42,7 +42,7 @@ export class AddDataSetsComponent implements OnInit,OnDestroy {
   files = [];
   file: any;
   matcher = new CustomErrorStateMatcher();
-  routeSubscribe : Subscription;
+  routeSubscribe: Subscription;
   selectedFiles = [];
 
   constructor(
@@ -62,18 +62,18 @@ export class AddDataSetsComponent implements OnInit,OnDestroy {
 
     this.routeSubscribe = this.route.paramMap.subscribe((params: any) => {
       const algorithm = params.get('algorithm');
-      if(algorithm == 'EV_RANGE_PREDICTION'){
+      if (algorithm == 'EV_RANGE_PREDICTION') {
         this.selectedAlgorithm = 'EV_RANGE_PREDICTION'
         this.pageTitle = 'Data Management - EV Range';
         this.breadCrumb = 'Vehicle Management > Data Management - EV Range';
-      }else{
+      } else {
         this.selectedAlgorithm = 'LI_ION_BATTERY'
         this.pageTitle = 'Data Management - Li-Ion';
         this.breadCrumb = 'Vehicle Management > Data Management - Li-Ion';
       }
-      
+
     })
-  
+
     this.route.queryParams.subscribe((params) => {
 
       if (params.dataSet) {
@@ -98,10 +98,10 @@ export class AddDataSetsComponent implements OnInit,OnDestroy {
   }
 
   onCancelClick() {
-    if(this.selectedAlgorithm === 'EV_RANGE_PREDICTION'){
+    if (this.selectedAlgorithm === 'EV_RANGE_PREDICTION') {
       //navigate to data management tab of ev range
       this.router.navigateByUrl(`/screens/trip-mgmt/battery-range-prediction/Data Management`);
-    }else{
+    } else {
       this.router.navigateByUrl(`/screens/trip-mgmt/data-sets-list/${this.selectedAlgorithm}`);
     }
   }
@@ -155,7 +155,12 @@ export class AddDataSetsComponent implements OnInit,OnDestroy {
       vin: formValues.vin
     }
     this.batteryRangeControllerService.updateDataSetUsingPATCH(this.dataSet.id, data).subscribe((res: any) => {
-      this.router.navigate([`/screens/trip-mgmt/data-sets-list/${this.selectedAlgorithm}`]);
+      if (this.selectedAlgorithm === 'EV_RANGE_PREDICTION') {
+        //navigate to data management tab of ev range
+        this.router.navigateByUrl(`/screens/trip-mgmt/battery-range-prediction/Data Management`);
+      } else {
+        this.router.navigateByUrl(`/screens/trip-mgmt/data-sets-list/${this.selectedAlgorithm}`);
+      }
     })
   }
 
@@ -220,7 +225,13 @@ export class AddDataSetsComponent implements OnInit,OnDestroy {
     if (this.fileUploadCount === this.totalFiles) {
       this.processFiles();
       this.uploadInProgress = false;
-      this.router.navigate([`/screens/trip-mgmt/data-sets-list/${this.selectedAlgorithm}`]);
+
+      if (this.selectedAlgorithm === 'EV_RANGE_PREDICTION') {
+        //navigate to data management tab of ev range
+        this.router.navigateByUrl(`/screens/trip-mgmt/battery-range-prediction/Data Management`);
+      } else {
+        this.router.navigateByUrl(`/screens/trip-mgmt/data-sets-list/${this.selectedAlgorithm}`);
+      }
     }
 
   }
@@ -230,7 +241,12 @@ export class AddDataSetsComponent implements OnInit,OnDestroy {
 
     this.fileUploadCount++;
     if (this.fileUploadCount === this.totalFiles) {
-      this.router.navigate([`/screens/trip-mgmt/data-sets-list/${this.selectedAlgorithm}`]);
+      if (this.selectedAlgorithm === 'EV_RANGE_PREDICTION') {
+        //navigate to data management tab of ev range
+        this.router.navigateByUrl(`/screens/trip-mgmt/battery-range-prediction/Data Management`);
+      } else {
+        this.router.navigateByUrl(`/screens/trip-mgmt/data-sets-list/${this.selectedAlgorithm}`);
+      }
     }
     this.uploadInProgress = false;
     // this.errorHandlingService.errorHandling(event.error.status);
