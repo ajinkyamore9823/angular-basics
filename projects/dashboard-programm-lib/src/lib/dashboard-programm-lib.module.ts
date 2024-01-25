@@ -18,12 +18,20 @@ import { MatStepperModule } from '@angular/material/stepper';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
+import { FlexLayoutModule } from '@angular/flex-layout';
+import { ProjectCreateComponent } from './components/screens/project-create/project-create.component';
+import { TCPopupComponent } from './components/popups/t-c-popup/t-c-popup.component';
+import { MatDialogModule } from '@angular/material/dialog';
+import { ProgramCreateComponent } from './components/screens/program-create/program-create.component';
 
 @NgModule({
   declarations: [
     DashboardProgrammLibComponent,
     PackagesScreenComponent,
-    JoinProgramComponent
+    JoinProgramComponent,
+    ProjectCreateComponent,
+    TCPopupComponent,
+    ProgramCreateComponent
   ],
   imports: [
     FormsModule,
@@ -42,7 +50,9 @@ import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
     MatStepperModule,
     MatFormFieldModule,
     MatInputModule,
-    DashboardProgrammRoutingModule
+    DashboardProgrammRoutingModule,
+    FlexLayoutModule,
+    MatDialogModule
   ],
   exports: [
     DashboardProgrammLibComponent

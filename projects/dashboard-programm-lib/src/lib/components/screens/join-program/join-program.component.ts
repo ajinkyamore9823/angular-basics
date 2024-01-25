@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import * as moment from 'moment';
 
 // const single1 = [
@@ -27,7 +28,7 @@ import * as moment from 'moment';
 })
 export class JoinProgramComponent implements OnInit {
 
-  constructor() { }
+  constructor(private router: Router) { }
   searchQuery: string = '';
   // loggedinName: any;
   // totalDevice = '';
@@ -125,5 +126,9 @@ export class JoinProgramComponent implements OnInit {
   }
 
   applySearch() {}
+
+  createProject() {
+    this.router.navigateByUrl('/screens/dashboard-programm/project-create');
+  }
 
 }

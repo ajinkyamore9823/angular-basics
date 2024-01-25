@@ -90,5 +90,9 @@ export class PackagesScreenComponent implements OnInit {
     this.router.navigateByUrl('/screens/dashboard-programm/join');
 
   }
+
+  createProject() {
+    this.router.navigateByUrl('/screens/dashboard-programm/project-create');
+  }
  
 }
