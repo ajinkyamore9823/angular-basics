@@ -132,17 +132,18 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
             this.setDataMapping(response.id).subscribe((mappingResponse) => {
               this.callUploadApi()
             });
-          })
+
+          },(err) => {
+            let title = "Dataset Already Exist"
+            let desc = "Dataset with below title or vehicle Id already exist."
+            if(err.status === 400){
+              this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+            }
+          }
+          )
         } else {
-          this.snackBar.open('Please select files to upload', '', {
-            duration: 3000,
-            verticalPosition: 'bottom',
-            horizontalPosition: 'right',
-            panelClass: 'snackbar-error'
-          });
+          this.intercom.showToaster('File Not Selected', 'Please select files to upload', TOASTER_TYPES.ERROR);
         }
-
-
       }
     }
   }

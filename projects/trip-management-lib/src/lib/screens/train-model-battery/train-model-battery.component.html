@@ -91,11 +91,11 @@
             </div>
         </div>
 
-        <div *ngIf="modelList" class="table-wrapper" #wrapper style="width: 92vw;">
+        <div *ngIf="modelList" class="table-wrapper" #wrapper >
             <div style="margin-bottom: 10px;"><b>Total {{ totalRowCount || 0 }} Samples</b></div>
             <ngx-datatable class="bootstrap" [rows]="paginatedRows[CURR_PAGE - 1]" [limit]="selectedPageSize"
                 [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
-                columnWidth="30px">
+                columnWidth="30px" (sort)="sort($event)">
                 <ngx-datatable-column prop="modelId" name="Model Id" [draggable]="false" [resizeable]="false">
                 </ngx-datatable-column>
                 <ngx-datatable-column prop="dateCreated" name="Date Created" [draggable]="false" [resizeable]="false"
@@ -122,7 +122,7 @@
                 </div>
                 <div class="px-3" *ngIf="PAGES > 1">
                     <pagination #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize"
-                        (afterPageSelected)="afterPageSelected($event)">
+                        (afterPageSelected)="afterPageSelected($event)" [currentPage]="CURR_PAGE">
                     </pagination>
                 </div>
             </div>

@@ -5,7 +5,7 @@ import { BatteryRangeControllerService } from 'api-lib';
 import { ErrorHandlingService, IntercomService,PaginationComponent, TOASTER_TYPES, PopupComponent } from 'common-lib';
 import { MatDialog } from '@angular/material/dialog';
 import { Subscription } from 'rxjs';
-
+import * as utils from './../../utility'
 @Component({
   selector: 'lib-data-sets-list',
   templateUrl: './data-sets-list.component.html',
@@ -170,6 +170,19 @@ export class DataSetsListComponent implements OnInit {
 
   afterPageSelected(page) {
     this.CURR_PAGE = page;
+  }
+
+  sort(event) {
+    let sortArr = [...this.rows1];
+    if(event.sorts[0].dir == 'asc'){
+      utils.sortAscTable(sortArr, event.sorts[0].prop)
+    }else{
+      utils.sortDescTable(sortArr, event.sorts[0].prop)
+    }
+    this.paginatedRows = PaginationComponent.processPages(sortArr, this.PAGES, this.selectedPageSize)
+    this.rows1 = [...sortArr]
+    this.PAGES = this.paginatedRows.length;
+    this.CURR_PAGE = 1;    
   }
 
 }
