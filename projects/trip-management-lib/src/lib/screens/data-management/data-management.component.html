@@ -20,7 +20,7 @@
             </div>
         </div>
 
-        <div class="table-wrapper" #wrapper style="width: 92vw;">
+        <div class="table-wrapper" #wrapper >
             <ngx-datatable class="bootstrap" [rows]="paginatedRows[CURR_PAGE - 1]" [limit]="selectedPageSize" [sorts]="[{prop: 'dateCreated', dir: 'desc'}]"
                 [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="39px">
                 <ngx-datatable-column prop="title" name="NAME" [draggable]="false" [resizeable]="false">
