@@ -7,7 +7,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { TCPopupComponent } from '../../popups/t-c-popup/t-c-popup.component';
 import { HttpClient } from '@angular/common/http';
-import { ProjectDataResourceService } from 'api-lib';
+import { BinaryFileReqDTO, CreateProjectDTO, ProjectDataResourceService, ScreenshotDetailsReqDTO } from 'api-lib';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 
 @Component({
@@ -29,7 +29,7 @@ export class ProjectCreateComponent implements OnInit {
   fileName:any;
   fileSize:any;
   fileData:any;
-  screenshotMetadata = [];
+  screenshotMetadata: Array<ScreenshotDetailsReqDTO> | any;
     
   termsConditionsFlag;
   uploadInfo = {
@@ -472,7 +472,8 @@ export class ProjectCreateComponent implements OnInit {
             (data:any) => {
               console.log("response data is coming from cloud....for binary file",data);
               uploadingPopup.close();
-              const binaryFileDetails = {
+              let binaryFileDetails: BinaryFileReqDTO | any;
+              binaryFileDetails = {
                 fileName: this.file.name,
                 fileSize: this.file.size,
                 fileStorageUrl7: x.fileStorageUrl,
@@ -510,20 +511,32 @@ export class ProjectCreateComponent implements OnInit {
 
 
   createNewProject(binaryFileDetails){
-    const uploadReq = {
+    let uploadReq: CreateProjectDTO | any;
+    uploadReq = {
       name: this.firstFormGroup.controls['applicationName'].value,
       email: this.firstFormGroup.controls['supportEmail'].value,
       description: this.firstFormGroup.controls['description'].value,
       locals: this.firstFormGroup.controls['locals'].value,
       termsConditionsFlag: this.termsConditionsFlag ? 'accepted' : 'declined',
-      fileDetails: binaryFileDetails,
-      screenshot: this.screenshotMetadata
+      binaryFileName: binaryFileDetails,
+      screenshotDetails: this.screenshotMetadata
     }
 
     console.log("upload request before api call 21212321313", uploadReq);
-    let successMessage = 'Project created successfully !';
-    this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
-    this.router.navigate(['/screens/dashboard-programm/join']);
+
+    this.projectDataResourceService.createProjectDataUsingPOST(uploadReq).subscribe((resp) => {
+        let successMessage = 'Project created successfully !';
+        this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+        this.router.navigate(['/screens/dashboard-programm/join']);
+    }, (err) => {
+      let title = 'Project Creation Failed';
+      let desc = `Project creation failed due to "${err?.error?.detail}"`;
+      if(err.status === 403){
+        title = "Access Denied"
+        desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+      }
+      this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+    });
   }
 
 }

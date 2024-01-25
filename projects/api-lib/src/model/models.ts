@@ -458,3 +458,5 @@ export * from './getProgramDTO';
 export * from './pageOfGetProgramDTO';
 export * from './pageOfGetProjectDTO';
 export * from './getProjectStatusDTO';
+export * from './screenshotDetailsReqDTO';
+export * from './binaryFileReqDTO';

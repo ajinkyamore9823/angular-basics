@@ -36,13 +36,12 @@ export class JoinProgramComponent implements OnInit {
   totalProjects: number;
 
   constructor(private dialog: MatDialog,   public projectResourceService : ProjectDataResourceService,
-    public programResourceService : ProgramDataResourceService
+    public programResourceService : ProgramDataResourceService, private router: Router
 
     ) { }
 
   @ViewChild('stepper') stepper: MatHorizontalStepper;
 
-  constructor(private router: Router) { }
   searchQuery: string = '';
   view: any[] = [450,185];
   single1: any[] = [];

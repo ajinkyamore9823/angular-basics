@@ -33,7 +33,7 @@ import { DeletePopupComponent } from './components/screens/delete-popup/delete-p
     JoinProgramComponent,
     ProjectCreateComponent,
     TCPopupComponent,
-    ProgramCreateComponent
+    ProgramCreateComponent,
     DeletePopupComponent
   ],
   imports: [

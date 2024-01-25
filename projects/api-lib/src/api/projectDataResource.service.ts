@@ -20,13 +20,14 @@ import { Observable }                                        from 'rxjs';
 
 import { BinaryFileUploadRespDTO } from '../model/binaryFileUploadRespDTO';
 import { CreateProjectDTO } from '../model/createProjectDTO';
+import { GetProjectDTO } from '../model/getProjectDTO';
+import { GetProjectStatusDTO } from '../model/getProjectStatusDTO';
 import { PageOfGetProjectDTO } from '../model/pageOfGetProjectDTO';
 import { ProjectRespDTO } from '../model/projectRespDTO';
 import { UploadReqDTO } from '../model/uploadReqDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
-import { GetProjectStatusDTO } from '../model/getProjectStatusDTO';
 
 
 @Injectable()
@@ -44,7 +45,7 @@ export class ProjectDataResourceService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://kamp-backend-demo.azurefd.net/services/infotainmentmgmt';
+this.basePath = 'https://kamp-backend-demo.azurefd.net/services/infotainmentmgmt';
 
     }
 
@@ -157,7 +158,53 @@ export class ProjectDataResourceService {
         );
     }
 
-}
+    /**
+     * getAllProjectByName
+     * 
+     * @param name name
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllProjectByNameUsingGET(name: string, observe?: 'body', reportProgress?: boolean): Observable<GetProjectDTO>;
+    public getAllProjectByNameUsingGET(name: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<GetProjectDTO>>;
+    public getAllProjectByNameUsingGET(name: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<GetProjectDTO>>;
+    public getAllProjectByNameUsingGET(name: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (name === null || name === undefined) {
+            throw new Error('Required parameter name was null or undefined when calling getAllProjectByNameUsingGET.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (name !== undefined && name !== null) {
+            queryParameters = queryParameters.set('name', <any>name);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<GetProjectDTO>(`${this.basePath}/api/get-project-data/name`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
     /**
      * getAllProject
      * 
@@ -214,40 +261,40 @@ export class ProjectDataResourceService {
         );
     }
 
- /**
+    /**
      * getProjectStatus
      * 
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
- public getProjectStatusUsingGET(observe?: 'body', reportProgress?: boolean): Observable<GetProjectStatusDTO>;
- public getProjectStatusUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<GetProjectStatusDTO>>;
- public getProjectStatusUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<GetProjectStatusDTO>>;
- public getProjectStatusUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getProjectStatusUsingGET(observe?: 'body', reportProgress?: boolean): Observable<GetProjectStatusDTO>;
+    public getProjectStatusUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<GetProjectStatusDTO>>;
+    public getProjectStatusUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<GetProjectStatusDTO>>;
+    public getProjectStatusUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
-     let headers = this.defaultHeaders;
+        let headers = this.defaultHeaders;
 
-     // to determine the Accept header
-     let httpHeaderAccepts: string[] = [
-         '*/*'
-     ];
-     const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
-     if (httpHeaderAcceptSelected != undefined) {
-         headers = headers.set('Accept', httpHeaderAcceptSelected);
-     }
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
 
-     // to determine the Content-Type header
-     const consumes: string[] = [
-     ];
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
 
-     return this.httpClient.get<GetProjectStatusDTO>(`${this.basePath}/api/get-project-status`,
-         {
-             withCredentials: this.configuration.withCredentials,
-             headers: headers,
-             observe: observe,
-             reportProgress: reportProgress
-         }
-     );
- }
+        return this.httpClient.get<GetProjectStatusDTO>(`${this.basePath}/api/get-project-status`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
 
 }

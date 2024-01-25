@@ -9,13 +9,15 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
+import { BinaryFileReqDTO } from './binaryFileReqDTO';
+import { ScreenshotDetailsReqDTO } from './screenshotDetailsReqDTO';
 
 
 export interface CreateProjectDTO { 
     /**
      * This will project binary file name from frontend
      */
-    binaryFileName: string;
+    binaryFileName: BinaryFileReqDTO;
     /**
      * This will project description from frontend
      */
@@ -43,7 +45,7 @@ export interface CreateProjectDTO {
     /**
      * This will project screenshot url from frontend
      */
-    screenshotUrl: Array<string>;
+    screenshotDetails: Array<ScreenshotDetailsReqDTO>;
     /**
      * This will project status from frontend
      */
