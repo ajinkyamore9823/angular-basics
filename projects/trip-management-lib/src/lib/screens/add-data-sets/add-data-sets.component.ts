@@ -98,7 +98,12 @@ export class AddDataSetsComponent implements OnInit,OnDestroy {
   }
 
   onCancelClick() {
-    this.router.navigateByUrl(`/screens/trip-mgmt/data-sets-list/${this.selectedAlgorithm}`);
+    if(this.selectedAlgorithm === 'EV_RANGE_PREDICTION'){
+      //navigate to data management tab of ev range
+      this.router.navigateByUrl(`/screens/trip-mgmt/battery-range-prediction/Data Management`);
+    }else{
+      this.router.navigateByUrl(`/screens/trip-mgmt/data-sets-list/${this.selectedAlgorithm}`);
+    }
   }
   submitCall() {
     if (this.dataUploadForm.invalid) {

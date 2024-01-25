@@ -13,6 +13,7 @@ import { DataSetsListComponent } from './screens/data-sets-list/data-sets-list.c
 import { AddDataSetsComponent } from './screens/add-data-sets/add-data-sets.component';
 import { TrainModelBatteryComponent } from './screens/train-model-battery/train-model-battery.component';
 import { ModelTrainingResultsComponent } from './screens/model-training-results/model-training-results.component';
+import { EvBatteryComponent } from './screens/ev-battery/ev-battery.component';
 
 const routes: Routes = [
   { path: 'vehicle-monitoring/:vin', component: VehicleMonitoringComponent },
@@ -23,7 +24,9 @@ const routes: Routes = [
   { path: 'geofence-edit', component: GeofenceCreateComponent },
   { path: 'edit-vehicle-monitoring', component: EditVehicleMonitoringComponent },
   { path: 'trip-details', component: TripDetailsComponent },
-  { path: 'battery-range-prediction', component: BatteryRangePredicitionComponent },
+  { path: 'battery-range-prediction', component: EvBatteryComponent },
+  { path: 'battery-range-prediction/:tab', component: EvBatteryComponent },
+
   { path: 'fleet-insights', component: FleetInsightsComponent },
   { path: 'vehicle-insights', component: VehicleInsightsComponent },
   { path: 'vehicle-insights/:vin', component: VehicleInsightsComponent },
