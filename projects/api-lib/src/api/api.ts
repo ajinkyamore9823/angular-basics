@@ -127,7 +127,10 @@ export * from './batteryRangeController.service';
 import { BatteryRangeControllerService } from './batteryRangeController.service';
 export * from './blobFileResource.service';
 import { BlobFileResourceService } from './blobFileResource.service';
-
+export * from './projectDataResource.service';
+import { ProjectDataResourceService } from './projectDataResource.service';
+export * from './programDataResource.service';
+import { ProgramDataResourceService } from './programDataResource.service';
 
 export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeResourceService,
     UserAssetPermissionResourceService, UserResourceService, DeviceControllerService,
@@ -157,5 +160,5 @@ export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeRes
     TblViolationDetailsResourceService,TblViolationDetailsControllerService,TblScheduleControllerService,
     TblViolationReportControllerService,GeofenceAssetMappingControllerService,GeofenceUserMappingControllerService,
     GeofenceReportGeneratorControllerService,TripSessionControllerService,VehicleResourceService,KdmServerResourceService,
-    BatteryRangeControllerService, BlobFileResourceService
+    BatteryRangeControllerService, BlobFileResourceService,ProjectDataResourceService,ProgramDataResourceService
 ];

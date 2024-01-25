@@ -20,6 +20,7 @@ import { MatInputModule } from '@angular/material/input';
 import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
 import { DeletePopupComponent } from './components/screens/delete-popup/delete-popup.component';
 
+
 @NgModule({
   declarations: [
     DashboardProgrammLibComponent,
@@ -44,7 +45,7 @@ import { DeletePopupComponent } from './components/screens/delete-popup/delete-p
     MatStepperModule,
     MatFormFieldModule,
     MatInputModule,
-    DashboardProgrammRoutingModule
+    DashboardProgrammRoutingModule,
   ],
   exports: [
     DashboardProgrammLibComponent

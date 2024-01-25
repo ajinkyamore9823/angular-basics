@@ -101,22 +101,42 @@
                     <img src="/assets/img/Group 58.svg" style="margin-left: 300px;"> 
                     <img src="/assets/img/Connection Status 2.svg" style="margin-left: 10px;">  -->
                   <!-- </div> -->
-                  <div style="text-align: -webkit-right; flex: 4; height: 200px;margin-top: 10px;">
-                    <a style="cursor: pointer;">
-                      <ngx-charts-pie-grid [view]="view" [label]="Connlabel" [designatedTotal]="designatedTotal"
-                        [scheme]="colorScheme1" [results]="single1" >
-                      </ngx-charts-pie-grid>
-                    </a>
-                    <div class="chart-labels" style="position: absolute; top: 0; right: -50px;">
-                      <div style="color: white;margin-right: 1100px;margin-top: 80px;font-size: 24px;">Approved</div>
-                      </div>
-                      <div class="chart-labels" style="position: absolute; top: 0; right: -50px;">
-                      <div style="color: white;margin-right: 650px;font-size: 24px;margin-top: 80px;">Rejected</div>
-                      </div>
-                      <div class="chart-labels" style="position: absolute; top: 0; right: -50px;">
-                      <div style="color: white;margin-right: 150px;font-size: 24px;margin-top: 80px;">In Progress</div>
-                      </div>
+                  <div class="row-vc" style="position: relative;margin-top: 20px;">
+                    <div style="text-align: -webkit-right;flex: 4;">
+                      <a style="cursor:pointer">
+                        <ngx-charts-pie-grid [view]="view" [label]="Connlabel" [designatedTotal]="designatedTotal"
+                          [scheme]="colorScheme1" [results]="single1">
+                        </ngx-charts-pie-grid>
+                      </a>
                     </div>
+                    <div style="text-align: -webkit-center;flex: 4;">
+                      <a  style="cursor:pointer">
+                        <ngx-charts-pie-grid [view]="view" [label]="Faultlabel" [designatedTotal]="designatedTotal"
+                          [scheme]="colorScheme2" [results]="single2" >
+                        </ngx-charts-pie-grid>
+                      </a>
+                    </div>
+                    <div style=" text-align: -webkit-left;flex: 4;">
+                      <a  style="cursor:pointer">
+                        <ngx-charts-pie-grid [view]="view" [label]="Opelabel" [designatedTotal]="designatedTotal"
+                          [scheme]="colorScheme3" [results]="single3" >
+                        </ngx-charts-pie-grid>
+                      </a>
+                    </div>
+                    <div class="chart-labels" style="position: absolute; top: 0; right: -50px;">
+                      <div style="color: white; margin-right: 980px; margin-top: 70px; font-size: 24px;">Approved</div>
+                    </div>
+                    <div class="chart-labels" style="position: absolute; top: 0; right: -50px;">
+                      <div style="color: white; margin-right: 550px; font-size: 24px; margin-top: 70px;">Rejected</div>
+                    </div>
+                    <div class="chart-labels" style="position: absolute; top: 0; right: -50px;">
+                      <div style="color: white; margin-right: 70px; font-size: 24px; margin-top: 70px;">In Progress</div>
+                    </div>
+          
+                  </div>
+          
+                  
+                  
                   
                 </div>
                 
@@ -153,9 +173,9 @@
               <div class="row-vc" style="position:relative ; height: 194px;">
                 <div style="padding-left: 3em; padding-top: 1.5em;padding-bottom: 1.5em;">
                   <div class="row-sb p-3 vcenter" >
-                    <p style="gap: 16px; font-size: 18px;">{{ appData?.project1?.appName }}
+                    <p style="gap: 16px; font-size: 18px;">Project1
                     </p>
-                    <p style="margin-left: 40px; gap: 16px; font-size: 18px;">{{ appData?.project1?.version }}</p>
+                    <p style="margin-left: 40px; gap: 16px; font-size: 18px;">version1</p>
                     <mat-horizontal-stepper [linear]="true" #stepper labelPosition="bottom"
                       style="width: 1200px; flex: 1; margin-top: 20px; margin-bottom: 0px; margin-left: 40px;">
                       <mat-step label="Submitted"></mat-step>
@@ -176,7 +196,7 @@
                       <button mat-raised-button style="background-color: transparent; color: white; margin-right: auto; border-radius: 5px; height: 40px; width: 111px; border: 1px solid white;gap: 10px;">
                         <img src="/assets/img/Edit.svg">EDIT
                       </button>
-                      <button mat-raised-button style="background-color: #127ACA; color: white; margin-right: auto; border-radius: 5px; height: 40px; width: 120px; border: none;">
+                      <button mat-raised-button style="background-color: #127ACA; color: white; margin-right: auto; border-radius: 5px; height: 40px; width: 120px; border: none;"(click)="submitProject()">
                         SUBMIT
                       </button>
                     </div>
@@ -196,7 +216,7 @@
                   <div class="row-sb p-3 vcenter" >
                     <p style="gap: 16px; font-size: 18px;">{{ appData?.project2?.appName }}</p>
                     <p style="margin-left: 40px; gap: 16px; font-size: 18px;">{{ appData?.project2?.version }}</p>
-                    <mat-horizontal-stepper [linear]="isSubmitted" #stepper labelPosition="bottom"
+                    <mat-horizontal-stepper [linear]="true" #stepper labelPosition="bottom"
                     style="width: 1200px; flex: 1; margin-top: 20px; margin-bottom: 0px; margin-left: 40px;">
                     <mat-step label="Submitted"></mat-step>
                     <mat-step label="Reviewed"></mat-step>
@@ -282,37 +302,17 @@
                   </div>
                   </div>
                   <div class="row-sb p-3  vcenter">
-                  <mat-card style="width: 510px; background-color:  #6684FF; height: 102px; margin-top: 30px; margin-right: 50px;">
-                    <mat-card-content style="display: flex; justify-content: center; align-items: center;">  
-                      <p style="font-size: 18px;font-weight: 700;margin-top: 24px;margin-right: 80px;align:center">{{ programData?.program1 }}
-                      </p> 
-                      <!-- <div class="row-sb p-3 vcenter" >
-                        <div class="button-container" style="display: flex; align-items: center;gap: 10px;justify-content: space-between;">
-                          <button mat-raised-button style="background-color: #127ACA; color: white; border-radius: 5px; height: 40px; width: 111px; border: none;gap: 8px;">
-                            DOCUMENTS
-                          </button>
-                          <button mat-raised-button style="background-color: #127ACA; color: white;  border-radius: 5px; height: 40px; width: 68px; border: none;gap: 8px;">
-                           TOOLS
-                          </button>
-                        </div>
-                      </div>           -->
-                    </mat-card-content>                    
-                  </mat-card>
-                  <mat-card style="width: 510px; background-color:  #6684FF; height: 102px; margin-top: 30px; margin-right: 50px;">
-                    <mat-card-content style="display: flex; justify-content: center; align-items: center;">  
-                      <p style="font-size: 18px;font-weight: 700;margin-top: 24px;margin-right: 80px;align:center">{{ programData?.program2 }}  </p> 
-                      <!-- <div class="row-sb p-3 vcenter" >
-                        <div class="button-container" style="display: flex; align-items: center;gap: 10px;justify-content: space-between;">
-                          <button mat-raised-button style="background-color: #127ACA; color: white; border-radius: 5px; height: 40px; width: 111px; border: none;gap: 8px;">
-                            DOCUMENTS
-                          </button>
-                          <button mat-raised-button style="background-color: #127ACA; color: white;  border-radius: 5px; height: 40px; width: 68px; border: none;gap: 8px;">
-                           TOOLS
-                          </button>
-                        </div>
-                      </div>           -->
-                    </mat-card-content>                    
-                  </mat-card>
+                    <div class="cards" style="display: flex; justify-content: space-between;">
+                      <!-- Use *ngFor to loop through the first 2 programs and render a card for each -->
+                      <ng-container *ngFor="let program of programs.slice(0, 2)">
+                        <mat-card *ngIf="program" style="width: 510px; background-color: #6684FF; height: 102px; margin-top: 30px; margin-right: 50px;">
+                          <mat-card-content style="display: flex; justify-content: center; align-items: center;">
+                            <p style="font-size: 18px; font-weight: 700; margin-top: 24px; margin-right: 80px; align:center">{{ program.name }}</p>
+                          </mat-card-content>
+                        </mat-card>
+                      </ng-container>
+                    </div>
+                    
                   </div>
                 </div>
               </div>
