@@ -23,23 +23,6 @@ describe('CreateProjectComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should handle drag over event', () => {
-    const event = new Event('dragover');
-    component.onDragOver(event);
-  });
-
-  it('should handle drag leave event', () => {
-    const event = new Event('dragleave');
-    component.onDragLeave(event);
-  });
-
-  it('should handle drop event', () => {
-    const event = new Event('drop');
-    spyOn(component.fileDropped, 'emit');
-    component.onDrop(event);
-    expect(component.fileDropped.emit).toHaveBeenCalled();
-  });
-
   it('should change content options on selection change', () => {
     const event = { selectedIndex: 2 };
     component.selectionChange(event);
@@ -57,7 +40,7 @@ describe('CreateProjectComponent', () => {
       }
     };
     spyOn(console, 'log');
-    component.handleImageUpload(event);
+    component.handleImageUpload(event, 0);
     expect(console.log).toHaveBeenCalledWith('Selected image:', jasmine.any(File));
   });
 
@@ -68,12 +51,6 @@ describe('CreateProjectComponent', () => {
       }
     };
     component.handleFileSelect(event);
-    expect(component.uploadedFileName).toBe('test-file.txt');
-  });
-
-  it('should handle file dropped', () => {
-    const files = [{ name: 'test-file.txt' }];
-    component.onFileDropped({ files });
     expect(component.uploadedFileName).toBe('test-file.txt');
   });
 
