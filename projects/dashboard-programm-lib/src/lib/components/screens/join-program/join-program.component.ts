@@ -1,6 +1,13 @@
-import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { MatHorizontalStepper } from '@angular/material/stepper';
+import { PopupComponent } from 'common-lib';
 import * as moment from 'moment';
+import { DeletePopupComponent } from '../delete-popup/delete-popup.component';
+import { PageOfGetProgramDTO, PageOfGetProjectDTO, ProgramDataResourceService, ProjectDataResourceService } from 'api-lib';
+import { GetProjectDTO } from 'api-lib/model/getProjectDTO';
+import { GetProgramDTO } from 'api-lib/model/getProgramDTO';
 
 // const single1 = [
 //   {
@@ -20,88 +27,41 @@ import * as moment from 'moment';
 //     value: 0,
 //   },
 // ];
-
 @Component({
   selector: 'lib-join-program',
   templateUrl: './join-program.component.html',
   styleUrls: ['./join-program.component.scss']
 })
 export class JoinProgramComponent implements OnInit {
+  totalProjects: number;
+
+  constructor(private dialog: MatDialog,   public projectResourceService : ProjectDataResourceService,
+    public programResourceService : ProgramDataResourceService
+
+    ) { }
+
+  @ViewChild('stepper') stepper: MatHorizontalStepper;
 
   constructor(private router: Router) { }
   searchQuery: string = '';
-  // loggedinName: any;
-  // totalDevice = '';
-  // deviceTypeOptions: object[] = [];
-  // hardwareComponentsOptions: object[] = [];
-  // deviceType: any = false;
-  // selectedCustomer;
-
-  // // element for pie graph 1
-  // single1: any[];
-  // view: any[] = [200, 200];
-  // colorScheme1 = {
-  //   domain: ['#76E9A1']
-  // };
-  // designatedTotal = 0;
-  // Connlabel = 'Connected';
-
-  // // element for pie graph 2
-  // single2: any[];
-
-  // colorScheme2 = {
-  //   domain: ['#F67570']
-  // };
-
-  // Faultlabel = 'Faulty';
-
-  // // element for pie graph 3
-  // single3: any[];
-  // colorScheme3 = {
-  //   domain: ['#FFD38B']
-  // };
-
-  // Opelabel = 'In Operation';
-  // // element for stacked graph
-  // multi: any[];
-  // views: any[] = [450, 210];
-
-  // // options
-  // showXAxis = true;
-  // showYAxis = true;
-  // gradient = false;
-  // showLegend = true;
-  // animations = true;
-  // colorScheme = {
-  //   domain: ['#6672FB', '#F8B849', '#E1E1E1'],
-  // };
-
-  // isAdmin = false;
-  // activeDeviceType;
-  // showMenu = false;
-  // showC = false;
-
-  // view: any[] = [400, 400];
-  // Connlabel = 'Connected';
-  // designatedTotal: number = 800;
-  // colorScheme1 = {
-  //   domain: ['#5AA454', '#A10A28', '#C7B42C', '#AAAAAA']
-  // };
-  // single1 = [
-  //   {
-  //     'name': 'Data 1',
-  //     'value': 500
-  //   },
-  //   {
-  //     'name': 'Data 2',
-  //     'value': 300
-  //   },
-  //   {
-  //     'name': 'Data 3',
-  //     'value': 200
-  //   },
-  // ];
-  totalProjects: number = 42;
+  view: any[] = [450,185];
+  single1: any[] = [];
+  single2: any[] = [];
+  single3: any[] = [];
+  
+  designatedTotal: number;
+  Connlabel = 'Approved';
+  Faultlabel = 'Rejected';
+  Opelabel = 'In Progress';
+  colorScheme1 = {
+    domain: ['#15CB35']
+  };
+  colorScheme2 = {
+    domain: ['#F67570']
+  };
+  colorScheme3 = {
+    domain: ['#00B3FF']
+  };
   appData: any = {
     "project1": {
       "appName": "MyApp2023",
@@ -116,19 +76,97 @@ export class JoinProgramComponent implements OnInit {
       "version": "V2.3"
     }
   };
-  programData: any = {
-    "program1": "Program 1",
-    "program2": "Program 2"
-  };
+ 
+  programs: Array<GetProgramDTO> = []; 
+
+
+  isSubmitted: boolean = false;
+
 
   ngOnInit(): void {
-    
+    this.fetchTotalProjects();
+    this.fetchPrograms() ;
+    this.fetchData();
   }
 
+  fetchData() {
+    // Make API calls to your backend to get data for the pie charts
+    this.projectResourceService.getProjectStatusUsingGET().subscribe(data => {
+      // Update your chart data based on the response from the backend
+      this.single1 = [{ name: '', value: data.approvedProject }];
+      this.single2 = [{ name: '', value: data.rejectedProject }];
+      this.single3 = [{ name: '', value: data.inProgressProject }];
+
+      // Update other properties if needed
+      this.designatedTotal = data.totalProject;
+    });
+  }
+
+  fetchTotalProjects() {
+    this.projectResourceService.getAllProjectUsingGET().subscribe(
+      (pageOfProjects: PageOfGetProjectDTO) => {
+        this.totalProjects = pageOfProjects.numberOfElements;
+        console.log("total projects", this.totalProjects);
+      },
+      (error) => {
+        console.error('Error fetching total projects:', error);
+      }
+    );
+  }
+
+  fetchPrograms() {
+    this.programResourceService.getAllProgramUsingGET().subscribe(
+      (pageOfPrograms: PageOfGetProgramDTO) => {
+        this.programs = pageOfPrograms.content;
+        console.log('Fetched Programs:', this.programs); // Add this line for debugging
+      },
+      (error) => {
+        console.error('Error fetching programs:', error);
+      }
+    );
+  }
+  
+  
   applySearch() {}
 
   createProject() {
     this.router.navigateByUrl('/screens/dashboard-programm/project-create');
   }
 
+  submitProject() {
+    // Simulating a project submission with a delay (replace this with actual submission logic)
+    // For example, you might make an API call here
+    const dialogRefSuccess = this.dialog.open(PopupComponent, {
+      data: {
+        title: 'Success',
+        description: 'Project Submitted Successfully!',
+        progressTitle: '',
+        showLoading: false,
+      },
+    });
+    setTimeout(() => {
+      dialogRefSuccess.close();
+    }, 3000);
+  
+    setTimeout(() => {
+      // Assume the submission is successful
+      this.isSubmitted = true;
+      this.stepper.next(); // Go to the next step
+    }, 2000); // Simulated delay of 2 seconds
+  }
+
+  onDeletClick() {
+    const dialogRef = this.dialog.open(DeletePopupComponent, {
+      data: {
+        //...this.createCampaignData,
+      }
+    });
+    setTimeout(() => {
+      dialogRef.close();
+    }, 2000);
+    // dialogRef.afterClosed().subscribe(d => {
+    // });
+
+    
+  }
 }

@@ -23,6 +23,8 @@ import { ProjectCreateComponent } from './components/screens/project-create/proj
 import { TCPopupComponent } from './components/popups/t-c-popup/t-c-popup.component';
 import { MatDialogModule } from '@angular/material/dialog';
 import { ProgramCreateComponent } from './components/screens/program-create/program-create.component';
+import { DeletePopupComponent } from './components/screens/delete-popup/delete-popup.component';
+
 
 @NgModule({
   declarations: [
@@ -32,6 +34,7 @@ import { ProgramCreateComponent } from './components/screens/program-create/prog
     ProjectCreateComponent,
     TCPopupComponent,
     ProgramCreateComponent
+    DeletePopupComponent
   ],
   imports: [
     FormsModule,

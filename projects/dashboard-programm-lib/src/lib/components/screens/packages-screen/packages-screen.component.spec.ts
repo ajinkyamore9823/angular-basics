@@ -40,5 +40,4 @@ describe('PackagesScreenComponent', () => {
     const programName = 'someProgramName';
     component.handleCardClick(programName);
   });
- 
 });

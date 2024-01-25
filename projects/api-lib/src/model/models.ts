@@ -456,3 +456,5 @@ export * from './programRespDTO';
 export * from './createProgramDTO';
 export * from './getProgramDTO';
 export * from './pageOfGetProgramDTO';
+export * from './pageOfGetProjectDTO';
+export * from './getProjectStatusDTO';

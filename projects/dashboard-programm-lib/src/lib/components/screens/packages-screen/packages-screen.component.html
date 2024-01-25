@@ -44,7 +44,7 @@
           <div class="row-vc" style="background-color:rgba(41,61,74,0.46) ;border-radius: 10px;padding: 10px;">
             <div style="flex: 9;">
               <div class="row-vc" style="position:relative ; height: 130px;">
-                <div style="padding-left: 3em; padding-top: 1.5em;padding-bottom: 1.5em;">
+                <div style=" padding-top: 1.5em;padding-bottom: 1.5em;">
                   <div style="padding-left: 3em; padding-top: 1.5em;padding-bottom: 1.5em;border-right: solid 1px #e4e7e9; padding-right: 1em;height: 100px;">
                     <p
                     style="color: #BBBDC0; font-family: 'Helvetica Neue'; font-size: 18px; letter-spacing: 0.86px; line-height: 22px;">
@@ -95,43 +95,15 @@
                     <div style="display: flex; justify-content: space-between;">
 
                       <div class="cards" style="display: flex; justify-content: space-between;">
-                    
-                        <mat-card style="width: 250px; background-color: #6684FF; height: 120px; margin-top: 30px; margin-right: 50px;"(click)="handleCardClick('Program 1')">
-                          <mat-card-content style="text-align: center;">
-                            {{ programData?.program1?.description }}
+                        <!-- Use *ngFor to loop through the programs and render a card for each -->
+                        <mat-card *ngFor="let program of programs" style="width: 290px; background-color: #6684FF; height: 120px; margin-top: 30px; margin-right: 20px;border-radius: 10px;" (click)="handleCardClick(program.name)">
+                          <mat-card-content style="text-align: center;font-size: 18px;">
+                            {{ program.description }}
                           </mat-card-content>
-                          <mat-card-footer style="text-align: center; margin-top: 40px;">
-                            {{ programData.program1.footerText }}
+                          <mat-card-footer style="text-align: center; margin-top: 40px;font-size: 18px;font-weight: 700;">
+                            {{ program.name }}
                           </mat-card-footer>
                         </mat-card>
-                    
-                        <mat-card style="width: 250px; background-color: #6684FF; height: 120px; margin-top: 30px; margin-right: 50px;"(click)="handleCardClick('Program 1')">
-                          <mat-card-content style="text-align: center;">
-                            {{ programData?.program2?.description }}
-                          </mat-card-content>
-                          <mat-card-footer style="text-align: center; margin-top: 40px;">
-                            {{ programData.program2.footerText }}
-                          </mat-card-footer>
-                        </mat-card>
-                    
-                        <mat-card style="width: 250px; background-color: #6684FF; height: 120px; margin-top: 30px; margin-right: 50px;"(click)="handleCardClick('Program 1')">
-                          <mat-card-content style="text-align: center;">
-                            {{ programData?.program3?.description }}
-                          </mat-card-content>
-                          <mat-card-footer style="text-align: center; margin-top: 40px;">
-                            {{ programData.program3.footerText }}
-                          </mat-card-footer>
-                        </mat-card>
-                    
-                        <mat-card style="width: 250px; background-color: #6684FF; height: 120px; margin-top: 30px;">
-                          <mat-card-content style="text-align: center;">
-                            {{ programData?.program4?.description }}
-                          </mat-card-content>
-                          <mat-card-footer style="text-align: center; margin-top: 40px;">
-                            {{ programData.program4.footerText }}
-                          </mat-card-footer>
-                        </mat-card>
-                    
                       </div>
                     
                       <div class="example-button-row" >
@@ -171,8 +143,8 @@
                     <mat-card-content style="display: flex; justify-content: center; align-items: center;">
                       <img src="/assets/img/Group 5899.svg" alt="" (click)="createProject()" style="cursor: pointer; filter: brightness(90%);">                    
                     </mat-card-content>                    
-                    <mat-card-footer style="text-align: center; margin-top: 40px;">
-                      {{ programData.program1.footerText }}
+                    <mat-card-footer style="text-align: center; margin-top: 40px;font-size: 18px;font-weight: 700;">
+                      New Application
                     </mat-card-footer>
                   </mat-card>
                   

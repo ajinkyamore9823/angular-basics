@@ -2,6 +2,7 @@
 
 body {
     overflow-y: auto;
+    overflow-x: hidden;
   }
 
   .dashbord-rows{
@@ -44,16 +45,16 @@ body {
 //   color: #FFF !important;
 // }
 
-::ng-deep .pie-grid .percent-label {
-  // fill: white;
-  color: #FFFFFF;
-  font-family: 'Helvetica NeueBold';
-  font-size: 20px;
-  font-weight: 500;
-  letter-spacing: 0;
-  line-height: 24px;
-  text-align: center;
-}
+// ::ng-deep .pie-grid .percent-label {
+//   // fill: white;
+//   color: #FFFFFF;
+//   font-family: 'Helvetica NeueBold';
+//   font-size: 20px;
+//   font-weight: 500;
+//   letter-spacing: 0;
+//   line-height: 24px;
+//   text-align: center;
+// }
 ::ng-deep .ngx-charts .label{
     fill:#BBBDC0 !important;
     font-size: 16px !important;
@@ -71,20 +72,6 @@ body {
   float: left;
   overflow: visible;
   margin-bottom: 5.5%;
-}
-
-.graph-text {
-  color: #BBBDC0;
-  font-size: 16px;
-}
-
-.circle-position {
-  padding-left: 21%;
-  margin-top: 2%;
-}
-
-.lable-text {
-  padding-left: 6%;
 }
 
 
