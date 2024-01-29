@@ -28,6 +28,7 @@ import { UploadReqDTO } from '../model/uploadReqDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
+import { PageOfGetAllProjectDataDTO } from '../model/pageOfGetAllProjectDataDTO';
 
 
 @Injectable()
@@ -296,5 +297,61 @@ this.basePath = 'https://kamp-backend-demo.azurefd.net/services/infotainmentmgmt
             }
         );
     }
+
+     /**
+     * getAllProjectData
+     * 
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+     public getAllProjectDataUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfGetAllProjectDataDTO>;
+     public getAllProjectDataUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfGetAllProjectDataDTO>>;
+     public getAllProjectDataUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfGetAllProjectDataDTO>>;
+     public getAllProjectDataUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+ 
+ 
+ 
+ 
+         let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+         if (page !== undefined && page !== null) {
+             queryParameters = queryParameters.set('page', <any>page);
+         }
+         if (size !== undefined && size !== null) {
+             queryParameters = queryParameters.set('size', <any>size);
+         }
+         if (sort) {
+             sort.forEach((element) => {
+                 queryParameters = queryParameters.append('sort', <any>element);
+             })
+         }
+ 
+         let headers = this.defaultHeaders;
+ 
+         // to determine the Accept header
+         let httpHeaderAccepts: string[] = [
+             '*/*'
+         ];
+         const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+         if (httpHeaderAcceptSelected != undefined) {
+             headers = headers.set('Accept', httpHeaderAcceptSelected);
+         }
+ 
+         // to determine the Content-Type header
+         const consumes: string[] = [
+         ];
+ 
+         return this.httpClient.get<PageOfGetAllProjectDataDTO>(`${this.basePath}/api/get-all-project-data`,
+             {
+                 params: queryParameters,
+                 withCredentials: this.configuration.withCredentials,
+                 headers: headers,
+                 observe: observe,
+                 reportProgress: reportProgress
+             }
+         );
+     }
 
 }

@@ -5,7 +5,7 @@ import { MatHorizontalStepper } from '@angular/material/stepper';
 import { PopupComponent } from 'common-lib';
 import * as moment from 'moment';
 import { DeletePopupComponent } from '../delete-popup/delete-popup.component';
-import { PageOfGetProgramDTO, PageOfGetProjectDTO, ProgramDataResourceService, ProjectDataResourceService } from 'api-lib';
+import { GetAllProjectDataDTO, PageOfGetProgramDTO, PageOfGetProjectDTO, ProgramDataResourceService, ProjectDataResourceService } from 'api-lib';
 import { GetProjectDTO } from 'api-lib/model/getProjectDTO';
 import { GetProgramDTO } from 'api-lib/model/getProgramDTO';
 
@@ -34,6 +34,7 @@ import { GetProgramDTO } from 'api-lib/model/getProgramDTO';
 })
 export class JoinProgramComponent implements OnInit {
   totalProjects: number;
+  projects: GetAllProjectDataDTO[] = [];
 
   constructor(private dialog: MatDialog,   public projectResourceService : ProjectDataResourceService,
     public programResourceService : ProgramDataResourceService, private router: Router
@@ -86,6 +87,7 @@ export class JoinProgramComponent implements OnInit {
     this.fetchTotalProjects();
     this.fetchPrograms() ;
     this.fetchData();
+    this.fetchProjects();
   }
 
   fetchData() {
@@ -113,6 +115,18 @@ export class JoinProgramComponent implements OnInit {
     );
   }
 
+  fetchProjects(): void {
+    this.projectResourceService.getAllProjectDataUsingGET().subscribe(
+      (data: any) => {
+        // Assuming the data contains an array of projects under the 'content' property
+        this.projects = data.content || [];
+      },
+      (error: any) => {
+        console.error('Error fetching projects:', error);
+      }
+    );
+  }
+
   fetchPrograms() {
     this.programResourceService.getAllProgramUsingGET().subscribe(
       (pageOfPrograms: PageOfGetProgramDTO) => {
@@ -125,6 +139,21 @@ export class JoinProgramComponent implements OnInit {
     );
   }
   
+
+  getVersion(): string | undefined {
+    if (this.projects.length > 0 && this.projects[0].binaryFile.length > 0) {
+      return this.projects[0].binaryFile[0].version;
+    }
+    return undefined;
+  }
+
+  hasPrograms(project: GetAllProjectDataDTO): boolean {
+    return project.programs && project.programs.length > 0;
+  }
+
+  getProgramName(project: GetAllProjectDataDTO): string {
+    return this.hasPrograms(project) ? project.programs[0].name : '';
+  }
   
   applySearch() {}
 
@@ -154,7 +183,7 @@ export class JoinProgramComponent implements OnInit {
     }, 2000); // Simulated delay of 2 seconds
   }
 
-  onDeletClick() {
+  onDeleteClick() {
     const dialogRef = this.dialog.open(DeletePopupComponent, {
       data: {
         //...this.createCampaignData,
