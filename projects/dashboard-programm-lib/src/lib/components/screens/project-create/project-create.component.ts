@@ -29,7 +29,7 @@ export class ProjectCreateComponent implements OnInit {
   fileName:any;
   fileSize:any;
   fileData:any;
-  screenshotMetadata: Array<ScreenshotDetailsReqDTO> | any;
+  screenshotMetadata = [];
     
   termsConditionsFlag;
   uploadInfo = {
@@ -474,9 +474,9 @@ export class ProjectCreateComponent implements OnInit {
               uploadingPopup.close();
               let binaryFileDetails: BinaryFileReqDTO | any;
               binaryFileDetails = {
-                fileName: this.file.name,
+                filename: this.file.name,
                 fileSize: this.file.size,
-                fileStorageUrl7: x.fileStorageUrl,
+                fileStorageUrl: x.fileStorageUrl,
                 uploadSecurityData: [x.uploadSecurityData],
                 fileSource: 'AZURE_BLOB_STORAGE',
                 signingAgent: 'CLIENT_SIGNED',
@@ -518,7 +518,9 @@ export class ProjectCreateComponent implements OnInit {
       description: this.firstFormGroup.controls['description'].value,
       locals: this.firstFormGroup.controls['locals'].value,
       termsConditionsFlag: this.termsConditionsFlag ? 'accepted' : 'declined',
+      heroImgUrl: 'test',
       binaryFileName: binaryFileDetails,
+      status: 'ACTIVE',
       screenshotDetails: this.screenshotMetadata
     }
 
