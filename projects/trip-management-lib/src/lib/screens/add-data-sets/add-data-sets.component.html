@@ -48,7 +48,7 @@
                 </mat-form-field>
 
                 <div *ngIf="!editMode" class="upload-box">
-                    <label class="for-label-upload">Upload file (Maximum size : 5MB)</label>
+                    <label class="for-label-upload">Upload file </label>
                     <lib-upload-file [apiUrl]="apiUrlList" [fileType]="docType" (submitSuccessEvent)="fileSubmittedSuccessfully($event)"
                     (submitErrorEvent)="fileSubmittedFailed($event)"
                     (filesAdded)="filesChanged($event)">></lib-upload-file>
