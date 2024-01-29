@@ -44,6 +44,8 @@ import { MatChipsModule } from '@angular/material/chips';
 import { TrainModelBatteryComponent } from './screens/train-model-battery/train-model-battery.component';
 import { ModelTrainingResultsComponent } from './screens/model-training-results/model-training-results.component';
 import { ModelTrainingStatusComponent } from './screens/model-training-status/model-training-status.component';
+import { EvBatteryComponent } from './screens/ev-battery/ev-battery.component';
+import { DataManagementComponent } from './screens/data-management/data-management.component';
 
 
 @NgModule({
@@ -68,7 +70,9 @@ import { ModelTrainingStatusComponent } from './screens/model-training-status/mo
     ModelTrainingResultsComponent,
     SlotBookingPopupComponent,
     SlotBookedPopupComponent,
-    ModelTrainingStatusComponent
+    ModelTrainingStatusComponent,
+    EvBatteryComponent,
+    DataManagementComponent
   ],
   imports: [
     CommonModule,
