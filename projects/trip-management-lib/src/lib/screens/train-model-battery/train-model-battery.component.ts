@@ -43,7 +43,6 @@ export class TrainModelBatteryComponent implements OnInit {
 
   rows = [];
   totalRowCount: number;
-  modelAccuracy: any;
 
   CURR_PAGE: 1;
   PAGES = 0;
@@ -283,12 +282,10 @@ export class TrainModelBatteryComponent implements OnInit {
 
 
     this.batteryRangeControllerService.getModelsByAlgorithmIdAndDatSetIdUsingGET(this.datasetId, this.selectedAlgorithm).subscribe((response) => {
-      let modelsList = response.content[0].modelAccuracy
-      this.modelAccuracy = JSON.parse(modelsList)
       this.rows = response.content;
       this.rows = [...this.rows];
       this.totalRowCount = this.rows.length;
-      const parsedObjects = this.rows.map(str => { return { name: JSON.parse(str.modelAccuracy), name1: JSON.parse(str.modelAccuracy), modelId: str.modelId, dateCreated: str.dateCreated }; });
+      const parsedObjects = this.rows.map(str => { return {  modelId: str.modelId, dateCreated: str.dateCreated }; });
       this.rows = parsedObjects
       this.paginatedRows = PaginationComponent.processPages(this.rows, this.PAGES, this.selectedPageSize)
       this.PAGES = this.paginatedRows.length;

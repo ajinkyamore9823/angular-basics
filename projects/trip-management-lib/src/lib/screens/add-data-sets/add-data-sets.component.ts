@@ -261,10 +261,9 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
 
 
   processFiles() {
-    this.batteryRangeControllerService.createDataSetEntryUsingPOST
-      (this.selectedAlgorithm, this.selectedDataSetId).subscribe((response) => {
-        console.log('file processed', response);
-      });
+    this.batteryRangeControllerService.processFileUsingPOST(this.selectedDataSetId, this.selectedAlgorithm).subscribe((response) => {
+      console.log('file processed', response);
+    });
   }
 
 
