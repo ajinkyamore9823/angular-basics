@@ -28,6 +28,7 @@ export class UploadFilesComponent implements OnInit, OnChanges, OnDestroy {
     this.submitFile(value);
     this.url = value;
   }
+  @Input() selectedAlgorithm;
 
   get apiUrl() {
     return this.url;
@@ -52,6 +53,8 @@ export class UploadFilesComponent implements OnInit, OnChanges, OnDestroy {
   filetypeString: 'fileType';
   ngOnInit() {
     this.modelName = localStorage.getItem('selectedAlgorithmname');
+    this.modelName = this.selectedAlgorithm;
+
   }
 
   ngOnChanges(changes: { [propName: string]: SimpleChange }) {
@@ -59,6 +62,8 @@ export class UploadFilesComponent implements OnInit, OnChanges, OnDestroy {
       console.log('fileType changed', this.fileType);
       this.refresh();
     }
+
+    this.modelName = this.selectedAlgorithm;
   }
 
   /**
@@ -185,12 +190,14 @@ export class UploadFilesComponent implements OnInit, OnChanges, OnDestroy {
         console.log('file uploading>>>>>', this.files[i]);
 
         let model ;
-        if (this.modelName === 'EV Range Prediction') {
+        if (this.modelName === 'EV_RANGE_PREDICTION') {
           model = 'model:evrange';
         } else if (this.modelName === 'Driver Score') {
           model = 'model:driverscore';
         } else if (this.modelName === 'Image RUL') {
           model = 'model:imagerul';
+        } else if (this.modelName === 'LI_ION_BATTERY') {
+          model = 'model:liion';
         }
         const file = this.files[i];
         // Add meta data to zip file to process in common data pipeline

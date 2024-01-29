@@ -10,7 +10,7 @@ import { Subscription } from 'rxjs';
 export class EvBatteryComponent implements OnInit {
 
   mainContentOptions = {
-    tabs: ['Data Management', 'EV Range Prediction']
+    tabs: ['Data Management', 'Range Prediction']
   };
   activeSlide = 'Data Management';
 
