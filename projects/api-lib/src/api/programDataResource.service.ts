@@ -19,6 +19,7 @@ import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 import { Observable }                                        from 'rxjs';
 
 import { CreateProgramDTO } from '../model/createProgramDTO';
+import { GetProgramDTO } from '../model/getProgramDTO';
 import { PageOfGetProgramDTO } from '../model/pageOfGetProgramDTO';
 import { ProgramRespDTO } from '../model/programRespDTO';
 
@@ -29,7 +30,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class ProgramDataResourceService {
 
-    protected basePath = 'https://kamp-backend-demo.azurefd.net/services/profileservice';
+    protected basePath = 'https://kamp-backend-demo.azurefd.net/services/infotainmentmgmt';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -42,7 +43,6 @@ export class ProgramDataResourceService {
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
         this.basePath = 'https://kamp-backend-demo.azurefd.net/services/infotainmentmgmt';
-
     }
 
     /**
@@ -99,6 +99,53 @@ export class ProgramDataResourceService {
         return this.httpClient.post<ProgramRespDTO>(`${this.basePath}/api/create-program`,
             programData,
             {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getAllProgramByName
+     * 
+     * @param tag tag
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllProgramByNameUsingGET(tag: string, observe?: 'body', reportProgress?: boolean): Observable<GetProgramDTO>;
+    public getAllProgramByNameUsingGET(tag: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<GetProgramDTO>>;
+    public getAllProgramByNameUsingGET(tag: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<GetProgramDTO>>;
+    public getAllProgramByNameUsingGET(tag: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (tag === null || tag === undefined) {
+            throw new Error('Required parameter tag was null or undefined when calling getAllProgramByNameUsingGET.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (tag !== undefined && tag !== null) {
+            queryParameters = queryParameters.set('tag', <any>tag);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<GetProgramDTO>(`${this.basePath}/api/get-program-data/name`,
+            {
+                params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,

@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatHorizontalStepper } from '@angular/material/stepper';
@@ -35,7 +36,7 @@ export class JoinProgramComponent implements OnInit {
   totalProjects: number;
 
   constructor(private dialog: MatDialog,   public projectResourceService : ProjectDataResourceService,
-    public programResourceService : ProgramDataResourceService
+    public programResourceService : ProgramDataResourceService, private router: Router
 
     ) { }
 
@@ -126,6 +127,10 @@ export class JoinProgramComponent implements OnInit {
   
   
   applySearch() {}
+
+  createProject() {
+    this.router.navigateByUrl('/screens/dashboard-programm/project-create');
+  }
 
   submitProject() {
     // Simulating a project submission with a delay (replace this with actual submission logic)

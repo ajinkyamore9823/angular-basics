@@ -160,5 +160,5 @@ export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeRes
     TblViolationDetailsResourceService,TblViolationDetailsControllerService,TblScheduleControllerService,
     TblViolationReportControllerService,GeofenceAssetMappingControllerService,GeofenceUserMappingControllerService,
     GeofenceReportGeneratorControllerService,TripSessionControllerService,VehicleResourceService,KdmServerResourceService,
-    BatteryRangeControllerService, BlobFileResourceService,ProjectDataResourceService,ProgramDataResourceService
+    BatteryRangeControllerService, BlobFileResourceService, ProjectDataResourceService, ProgramDataResourceService
 ];

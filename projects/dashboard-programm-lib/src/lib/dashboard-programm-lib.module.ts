@@ -18,6 +18,11 @@ import { MatStepperModule } from '@angular/material/stepper';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
+import { FlexLayoutModule } from '@angular/flex-layout';
+import { ProjectCreateComponent } from './components/screens/project-create/project-create.component';
+import { TCPopupComponent } from './components/popups/t-c-popup/t-c-popup.component';
+import { MatDialogModule } from '@angular/material/dialog';
+import { ProgramCreateComponent } from './components/screens/program-create/program-create.component';
 import { DeletePopupComponent } from './components/screens/delete-popup/delete-popup.component';
 
 
@@ -26,6 +31,9 @@ import { DeletePopupComponent } from './components/screens/delete-popup/delete-p
     DashboardProgrammLibComponent,
     PackagesScreenComponent,
     JoinProgramComponent,
+    ProjectCreateComponent,
+    TCPopupComponent,
+    ProgramCreateComponent,
     DeletePopupComponent
   ],
   imports: [
@@ -46,6 +54,8 @@ import { DeletePopupComponent } from './components/screens/delete-popup/delete-p
     MatFormFieldModule,
     MatInputModule,
     DashboardProgrammRoutingModule,
+    FlexLayoutModule,
+    MatDialogModule
   ],
   exports: [
     DashboardProgrammLibComponent
