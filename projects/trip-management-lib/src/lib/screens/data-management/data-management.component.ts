@@ -109,7 +109,7 @@ export class DataManagementComponent implements OnInit {
             let desc = `Dataset deletion failed due to "${err?.error?.detail}"`;
             if (err.status === 403) {
               title = "Access Denied"
-              desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+              desc = "Your current role doesn't have permission to perform the respective action please contact the administrator"
             }
             this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
           });

@@ -238,7 +238,6 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
   }
 
   fileSubmittedFailed(event) {
-    console.log(event);
 
     this.fileUploadCount++;
     if (this.fileUploadCount === this.totalFiles) {

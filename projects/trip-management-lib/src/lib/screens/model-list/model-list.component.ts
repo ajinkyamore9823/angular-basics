@@ -34,7 +34,6 @@ export class ModelListComponent implements OnInit,OnChanges {
     private batteryRangeControllerService:BatteryRangeControllerService) { }
 
   ngOnChanges(changes: SimpleChanges): void {
-    console.log(this.selectedAlgorithm,this.datasetId,this.selectedBatteryTitle);
 
     if(this.selectedBatteryTitle && this.selectedBattery){
       this.selectedBattery.setValue(this.selectedBatteryTitle);

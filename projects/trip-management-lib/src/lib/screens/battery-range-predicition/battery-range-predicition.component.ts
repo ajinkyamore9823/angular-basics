@@ -66,7 +66,6 @@ export class BatteryRangePredicitionComponent implements OnInit {
   getVin() {
     this.batteryRangeControllerService.getAllVinUsingGET().subscribe((res: any) => {
       this.vinlist = res;
-      console.log("vin", this.vinlist[0].vin)
       this.selectedVin = this.vinlist[0].vin;
       if (this.vinId) {
         this.vinId.setValue(this.selectedVin);
@@ -82,7 +81,6 @@ export class BatteryRangePredicitionComponent implements OnInit {
 
   onVehicleChange(event) {
     let value = event.vin
-    console.log("check",event)
     this.batteryRangeControllerService.getDetailsOfVinUsingGET(value).subscribe((res: any) => {
 
       this.xaxis = res.map(x => parseFloat(x.total_od.toFixed(2)));
