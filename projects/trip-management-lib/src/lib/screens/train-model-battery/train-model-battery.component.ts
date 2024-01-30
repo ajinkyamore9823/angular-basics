@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { IntercomService, PaginationComponent, TOASTER_TYPES } from 'common-lib';
@@ -7,6 +7,8 @@ import { BatteryRangeControllerService } from 'api-lib';
 import { ColumnMode } from '@swimlane/ngx-datatable';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import * as utils from './../../utility'
+import { DataTransferService } from '../../service/data-transfer.service';
+import { Subscription } from 'rxjs';
 
 
 @Component({
@@ -14,12 +16,14 @@ import * as utils from './../../utility'
   templateUrl: './train-model-battery.component.html',
   styleUrls: ['./train-model-battery.component.scss']
 })
-export class TrainModelBatteryComponent implements OnInit {
+export class TrainModelBatteryComponent implements OnInit,OnChanges,OnDestroy {
 
-  dataSetList: any = [];
-  train = true;
-  datasetId: any;
-  selectedBatteryTitle: any;
+  @Input() dataSetList: any = [];
+  @Input() datasetId: any;
+  @Input() selectedBatteryTitle: any;
+  @Input() selectedAlgorithm: any = 'LI_ION_BATTERY';
+  @Output() datasetChange: EventEmitter<any> = new EventEmitter<any>();
+
   checked: boolean;
   cycles: any[];
   trainingData: any[] = [];
@@ -28,17 +32,10 @@ export class TrainModelBatteryComponent implements OnInit {
   trainCheckbox = {};
   allCheckbox = {};
   testCheckbox = {};
-  trainModel = true;
-  dRef: any = null;
-  mainContentOptions = {
-    tabs: ['Train Model', 'Status']
-  };
-  activeSlide = 'Train Model'
-  selectedAlgorithm: any = 'LI_ION_BATTERY';
+ 
   @ViewChild('selectedBattery') selectedBattery: any;
 
 
-  modelList = false;
   ColumnMode = ColumnMode;
 
   rows = [];
@@ -51,66 +48,61 @@ export class TrainModelBatteryComponent implements OnInit {
   paginatedRows: any[] = [];
   @ViewChild('ndgFPg') elPagination: any
 
+  submitButtonSubscription:Subscription;
+  resetButtonSubscription:Subscription;
+
+
 
   constructor(private http: HttpClient,
-    private router: Router,
     private intercom: IntercomService,
     public dialog: MatDialog,
     private batteryRangeControllerService: BatteryRangeControllerService,
-    private snackBar: MatSnackBar) { }
+    private snackBar: MatSnackBar,
+    private dataTransferService : DataTransferService) { }
+
+  ngOnDestroy(): void {
+    this.submitButtonSubscription.unsubscribe();
+    this.resetButtonSubscription.unsubscribe();
+  }
 
   ngOnInit() {
-    this.modelList = false;
-    this.getDataSets();
+    
+    this.submitButtonSubscription = this.dataTransferService.onSubmitClick.subscribe((value) => {
+      if(value){
+        this.submit();
+      }
+    })
+
+    this.resetButtonSubscription = this.dataTransferService.onResetClick.subscribe((value) => {
+      if(value){
+        this.reset();
+      }
+    })
   }
 
-  afterTabSelected(event) {
-    if (this.activeSlide != event) {
-      this.activeSlide = event;
-      if (this.activeSlide == 'Train Model') {
-        if(this.modelList){
-          this.getModelsList();
-        }else{
-          this.fetchAnalysisIds();
-        }
-      }
+  ngOnChanges(changes: SimpleChanges): void {
+
+    if(this.selectedBatteryTitle && this.selectedBattery){
+      this.selectedBattery.setValue(this.selectedBatteryTitle);
     }
-
+    
+    if(this.datasetId){
+      this.fetchAnalysisIds();
+    } 
   }
 
-  getDataSets(algorithmId?) {
+  
 
-    this.batteryRangeControllerService.getAllDataSetsUsingGET(this.selectedAlgorithm).subscribe((response: any) => {
-      if (response.content.length > 0) {
-        response.content.sort((a, b) => {
-          return b.dateCreated > a.dateCreated ? 1 : -1;
-        });
-      }
-      this.dataSetList = response.content;
-
-      const cachedSelectedDataset = localStorage.getItem('selectedDataset_training');
-      if (cachedSelectedDataset) {
-        this.datasetId = cachedSelectedDataset;
-        const obj = this.dataSetList.find((ele: any) => ele.dataSetId === this.datasetId)
-        this.selectedBatteryTitle = obj.title
-        this.selectedBattery.setValue(this.selectedBatteryTitle);
-        this.fetchAnalysisIds();
-      }
-
-    });
-
-  }
+  
 
 
   onDatasetChange(event) {
     this.datasetId = event.dataSetId;
     this.selectedBatteryTitle = event.title
     localStorage.setItem('selectedDataset_training', this.datasetId);
-    if (!this.modelList) {
+    this.datasetChange.emit({datasetId:this.datasetId , selectedBatteryTitle:this.selectedBatteryTitle})
       this.fetchAnalysisIds();
-    } else {
-      this.getModelsList();
-    }
+    
   }
 
   resetColumns() {
@@ -242,7 +234,6 @@ export class TrainModelBatteryComponent implements OnInit {
         let successMessage = 'Success';
         let desc = 'Model is successfully submitted and model training initiated. It may take a while..'
         this.intercom.showToaster(successMessage, desc, TOASTER_TYPES.SUCCESS);
-        this.navigateToModelList();
 
       }, error => {
         if (error.error && error.error.message) {
@@ -259,41 +250,11 @@ export class TrainModelBatteryComponent implements OnInit {
     this.trainingData = [];
   }
 
-  navigateToModelList() {
-    this.modelList = true;
-    this.getModelsList()
-  }
-
-  navigateToModelTrainTab() {
-    this.fetchAnalysisIds();
-    this.modelList = false;
-  }
-
-  navigateToTrainingResults(row) {
-    this.router.navigate(['/screens/trip-mgmt/model-training-results'],
-      { queryParams: { selectedAlgorithm: this.selectedAlgorithm, dataSetId: this.datasetId, selectedBatteryTitle: this.selectedBatteryTitle, modelId: row.modelId } });
-  }
-
-  getModelsList() {
-
-    this.rows = [];
-    this.paginatedRows = [];
-    this.totalRowCount = this.rows.length;
+  
 
 
-    this.batteryRangeControllerService.getModelsByAlgorithmIdAndDatSetIdUsingGET(this.datasetId, this.selectedAlgorithm).subscribe((response) => {
-      this.rows = response.content;
-      this.rows = [...this.rows];
-      this.totalRowCount = this.rows.length;
-      const parsedObjects = this.rows.map(str => { return {  modelId: str.modelId, dateCreated: str.dateCreated }; });
-      this.rows = parsedObjects
-      this.paginatedRows = PaginationComponent.processPages(this.rows, this.PAGES, this.selectedPageSize)
-      this.PAGES = this.paginatedRows.length;
-      this.CURR_PAGE = 1;
 
-      window.dispatchEvent(new Event('resize'));
-    });
-  }
+
 
 
   afterPageSelected(page) {

@@ -53,7 +53,9 @@ export class UploadFilesComponent implements OnInit, OnChanges, OnDestroy {
   filetypeString: 'fileType';
   ngOnInit() {
     this.modelName = localStorage.getItem('selectedAlgorithmname');
-    this.modelName = this.selectedAlgorithm;
+    if(this.selectedAlgorithm){
+      this.modelName = this.selectedAlgorithm;
+    }
 
   }
 
@@ -63,7 +65,9 @@ export class UploadFilesComponent implements OnInit, OnChanges, OnDestroy {
       this.refresh();
     }
 
-    this.modelName = this.selectedAlgorithm;
+    if(this.selectedAlgorithm){
+      this.modelName = this.selectedAlgorithm;
+    }
   }
 
   /**
