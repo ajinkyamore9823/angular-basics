@@ -69,13 +69,6 @@ export class NavSidebarComponent implements OnInit {
       };
     });
     this.navItems = this.navItems.filter(item => item !== null);
-    this.navItems[8].children.push({
-      authorities : ['Model Training - Li-ion:vehicle-insights-battery'],
-      link: "/screens/trip-mgmt/li-ion-battery",
-      mode: 15,
-      tooltip: "Li-ion Battery"
-    })
-    console.log('Populated Nav Items:', this.navItems);
 
   }
 
