@@ -334,7 +334,7 @@ export class ProjectCreateComponent implements OnInit {
     if(this.myStepper.selectedIndex === 1) {
       this.myStepper.previous();
     } else {
-      this.router.navigate(['/screens/dashboard-programm/packages']);
+      this.router.navigate(['/screens/dashboard-programm/dashboard']);
     }
   }
 

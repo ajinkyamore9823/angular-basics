@@ -5,8 +5,10 @@
 
 <body>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-  <base-layout [pageTitle]="'Dashboard'" [breadcrumb]="'Dashboard'">
-    <div class="container-fluid py-4 px-5" style="width: 93vw;padding-top: 0px !important;">
+  <base-layout
+  pageTitle="Dashboard"
+  breadcrumb="Dashboard >  Join Program"
+>    <div class="container-fluid py-4 px-5" style="width: 93vw;padding-top: 0px !important;">
       <div style="position: relative;">
 
         <div class="py-3">
@@ -76,7 +78,7 @@
             </div>
           </div>
         </div>
-        <div style="height: 200px;gap: 24px;">
+        <div style="height: 280px;gap: 24px;">
           <p style="margin-left: 20px;height: 19px;">OVERALL STATUS</p>
           <!-- <div style="padding-left: 3em; padding-top: 1.5em; padding-bottom: 1.5em; border-right: solid 1px #e4e7e9; padding-right: 1em; height: 100px;">
                     <p style="color: #BBBDC0; font-family: 'Helvetica Neue'; font-size: 18px; letter-spacing: 0.86px; line-height: 22px;">
@@ -168,11 +170,11 @@
                   APP NAME
                 </p>
                 <p
-                  style="color: #BBBDC0; font-family: 'Helvetica Neue'; font-size: 13px; letter-spacing: 0.86px; line-height: 15.25px;margin-left: 4px;">
+                  style="color: #BBBDC0; font-family: 'Helvetica Neue'; font-size: 13px; letter-spacing: 0.86px; line-height: 15.25px;margin-left: 70px;">
                   VERSION
                 </p>
                 <p
-                  style="color: #BBBDC0; font-family: 'Helvetica Neue'; font-size: 13px; letter-spacing: 0.86px; line-height: 15.25px;margin-left: 4px;">
+                  style="color: #BBBDC0; font-family: 'Helvetica Neue'; font-size: 13px; letter-spacing: 0.86px; line-height: 15.25px;margin-left: 10px;">
                   PROGRESS
                 </p>
               </div>
@@ -301,15 +303,17 @@
         </div>
       </div> -->
         <div *ngFor="let project of projects">
-          <div class="py-3" style="margin-top: 80px;" *ngIf="project">
+          <div class="py-3"  *ngIf="project">
             <div style="background-color: rgba(41, 61, 74, 0.46); border-radius: 8px; margin: 1em; gap: 16px;">
               <div class="row-vc" style="background-color:rgba(41,61,74,0.46) ;border-radius: 10px;padding: 10px;">
                 <div style="flex: 9;">
                   <div class="row-vc" style="position:relative ; height: 194px;">
                     <div style="padding-left: 3em; padding-top: 1.5em; padding-bottom: 1.5em;">
                       <div class="row-sb p-3 vcenter">
-                        <p style="gap: 16px; font-size: 18px;">{{ project.name }}</p>
-                        <p style="margin-left: 40px; gap: 16px; font-size: 18px;">{{ getVersion() }}</p>
+                        <div style="width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                          <p style="gap: 16px; font-size: 18px;">{{ project.name }}</p>
+                        </div>
+                          <p style="margin-left: 40px; gap: 16px; font-size: 18px;">{{ getVersion() }}</p>
                         <mat-horizontal-stepper [linear]="true" #stepper labelPosition="bottom"
                           style="width: 1200px; flex: 1; margin-top: 20px; margin-bottom: 0px; margin-left: 40px;">
                           <mat-step label="Submitted"></mat-step>

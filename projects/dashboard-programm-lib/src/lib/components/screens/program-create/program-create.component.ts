@@ -94,7 +94,7 @@ export class ProgramCreateComponent implements OnInit {
           (resp: any) => {
             let successMessage = resp.msg ? resp.msg : 'Program Created successfully. !';
             this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
-            this.router.navigate(['/screens/dashboard-programm/packages']);
+            this.router.navigate(['/screens/dashboard-programm/dashboard']);
           }, (err) => {
             let title = 'Program creation failed';
             let desc = `Program creation failed due to "${err?.error?.detail}"`;
@@ -115,7 +115,7 @@ export class ProgramCreateComponent implements OnInit {
     if(this.myStepper.selectedIndex === 1) {
       this.myStepper.previous();
     } else {
-      this.router.navigate(['/screens/dashboard-programm/packages']);
+      this.router.navigate(['/screens/dashboard-programm/dashboard']);
     }
   }
 
