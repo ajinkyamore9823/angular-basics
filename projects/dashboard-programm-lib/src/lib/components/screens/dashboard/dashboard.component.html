@@ -2,47 +2,37 @@
 <head>
 </head>
 <body>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
 <base-layout [pageTitle]="'Dashboard'" [breadcrumb]="'Dashboard'">
-  <div class="container-fluid py-4 px-5" style="width: 93vw;padding-top: 0px !important;">
-    <div style="position: relative;">
-
-      <div class="py-3">
-        <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;gap: 16px;">
-
-          <div class="row-vc" style="background-color:rgba(41,61,74,0.46) ;border-radius: 10px;padding: 10px;">
-            <div style="flex: 9;">
-              <div class="row-vc" style="position:relative ; height: 214px;">
-                <div style="padding-left: 3em; padding-top: 1.5em;padding-bottom: 1.5em;">
-                  <div class="row"
-                    style="font-family:'Helvetica Neue Medium'; font-size: 36px; color:#FFFFFF; letter-spacing: 0.77px; line-height: 22px; ">
+  <div class="container-fluid py-4 " >
+      <!-- <div class="py-3"> -->
+        <div class="style">
+          <div class="row-vc1">
+              <div class="info">
+                <div class="flex">
+                  <div class="row">
                     <div>
                       Getting Started
                     </div>
                     
                   </div>
-                  <div class="row"
-                    style="font-family: 'Helvetica Neue'; font-size: 16px; font-weight: 300; color:#BBBDC0; letter-spacing: 0.77px; line-height: 24px;margin-top: 28px;">
+                  <div class="row-1-1">
                     <div>
-                      Welcome to the Developer Portal. One stop shop for developers to: </div>
-                    <div>
-                      Access tool and documentation  </div>
-                  <div>manage their software deliverables (projects) across multiple vehicle and system (programs)</div>
-                  <div>check status,</div>
-                  <div>submit software binaries, applications, config files, …</div>
+                      Welcome to the Developer Portal. One stop shop for developers to: 
+                    
+                     <br> <p>Access tool and documentation  
+                  manage their software deliverables (projects) across multiple vehicle and system (programs)
+                  check status,
+                  submit software binaries, applications, config files, …</p></div>
                   </div>
                 </div>
               </div>
-            </div>
           </div>
         </div>
-      </div>
+      <!-- </div> -->
       <p style="margin-left: 20px;">OVERALL STATUS</p>
-      <div class="py-3">
-        <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;gap: 16px;">
-
-          <div class="row-vc" style="background-color:rgba(41,61,74,0.46) ;border-radius: 10px;padding: 10px;">
-            <div style="flex: 9;">
+      <!-- <div class="py-3"> -->
+        <div class="style">
+          <div class="row-vc1">
               <div class="row-vc" style="position:relative ; height: 130px;">
                 <div style=" padding-top: 1.5em;padding-bottom: 1.5em;">
                   <div style="padding-left: 3em; padding-top: 1.5em;padding-bottom: 1.5em;border-right: solid 1px #e4e7e9; padding-right: 1em;height: 100px;">
@@ -53,10 +43,9 @@
                   </div>
                 </div>
               </div>
-            </div>
           </div>
         </div>
-      </div>
+      <!-- </div> -->
       <!-- <div class="row-vc" style="background-color:rgba(41,61,74,0.46) ;border-radius: 10px;padding: 5px;">
         <div style="flex: 9;">
           <div class="row-vc" style="position:relative ; height: 130px;">
@@ -68,20 +57,18 @@
           </div>
         </div>
       </div> -->
-      <div class="py-3">
-        <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;gap: 16px;">
+      <!-- <div class="py-3"> -->
+        <div class="style">
 
-          <div class="row-vc" style="background-color:rgba(41,61,74,0.46) ;border-radius: 10px;padding: 10px;">
-            <div style="flex: 9;">
-              <div class="row" style="position:relative ; height: 297px;">
-                <div style="padding-left: 3em; padding-top: 1.5em;padding-bottom: 1.5em;">
+          <div class="row-vc1">
+            <!-- <div style="flex: 9;"> -->
+              <div class="join">
+                <div class="flex">
                   <div class="row-sb p-3  vcenter">
-                    <div class="row"
-                    style="font-family:'Helvetica Neue Medium'; font-size: 36px; color:#FFFFFF; letter-spacing: 0.77px; line-height: 22px; ">
+                    <div class="row">
                     <div>
                       Join a Program
                     </div>
-                    
                   </div>
         
                   <div class="search-wrapper mt-3" style="width: 386px;margin-left: 40px;margin-right: 454px;">
@@ -92,22 +79,20 @@
                   </div>
                   </div>
                   
-                    <div style="display: flex; justify-content: space-between;">
-
-                      <div class="cards" style="display: flex; justify-content: space-between;">
-                        <!-- Use *ngFor to loop through the programs and render a card for each -->
-                        <mat-card *ngFor="let program of programs" style="width: 290px; background-color: #6684FF; height: 120px; margin-top: 30px; margin-right: 20px;border-radius: 10px;" (click)="handleCardClick(program.name)">
-                          <mat-card-content style="text-align: center;font-size: 18px;">
+                    <div class="cards1">
+                      <div class="cards">
+                        <mat-card *ngFor="let program of programs"  (click)="handleCardClick(program.name)">
+                          <mat-card-content >
                             {{ program.description }}
                           </mat-card-content>
-                          <mat-card-footer style="text-align: center; margin-top: 40px;font-size: 18px;font-weight: 700;">
+                          <mat-card-footer>
                             {{ program.name }}
                           </mat-card-footer>
                         </mat-card>
                       </div>
                     
                       <div class="example-button-row" >
-                        <button mat-raised-button style="background-color: transparent; color: white;margin-top: 70px;margin-right: 200px; border-radius: 5px; border-radius: 4px;  height: 35px; width: 100px;border: 1px solid white;" (click)="onViewAllClick()">VIEW ALL</button>
+                        <button mat-raised-button  (click)="onViewAllClick()">VIEW ALL</button>
                       </div>
                       <!-- <mat-card style="width: 290px; background-color: #6684FF; height: 120px; margin-top: 30px; margin-right: 20px;border-radius: 10px;" (click)="onViewAllClick()">
                         <mat-card-content style="font-size: 18px;font-weight: 700;text-align: center;margin-top: 40px;">
@@ -116,20 +101,14 @@
                       </mat-card> -->
                     
                     </div>
-                    
-                    
-                  
-                  
-                  <div class="row"
-                    style="font-family: 'Helvetica Neue'; font-size: 16px; font-weight: 300; color:#BBBDC0; letter-spacing: 0.77px; line-height: 24px;margin-top: 28px;">
-                  </div>
+                 
                 </div>
               </div>
-            </div>
+            <!-- </div> -->
           </div>
         </div>
-      </div>
-      <div class="py-3">
+      <!-- </div> -->
+      <!-- <div class="py-3"> -->
         <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;">
 
           <div class="row-vc" style="background-color:rgba(41,61,74,0.46) ;border-radius: 10px;padding: 10px;">
@@ -161,8 +140,7 @@
             </div>
           </div>
         </div>
-      </div>
-    </div>
+      <!-- </div> -->
   </div>
 </base-layout>
 </body>
