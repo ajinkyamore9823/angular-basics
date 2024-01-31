@@ -44,7 +44,7 @@ export class JoinProgramComponent implements OnInit {
   @ViewChild('stepper') stepper: MatHorizontalStepper;
 
   searchQuery: string = '';
-  view: any[] = [450,185];
+  view: any[] = [450,200];
   single1: any[] = [];
   single2: any[] = [];
   single3: any[] = [];
