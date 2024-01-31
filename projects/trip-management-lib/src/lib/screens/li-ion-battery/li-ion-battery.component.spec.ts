@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { DataSetsListComponent } from './data-sets-list.component';
+import { LiIonBatteryComponent } from './li-ion-battery.component';
 
-describe('DataSetsListComponent', () => {
-  let component: DataSetsListComponent;
-  let fixture: ComponentFixture<DataSetsListComponent>;
+describe('LiIonBatteryComponent', () => {
+  let component: LiIonBatteryComponent;
+  let fixture: ComponentFixture<LiIonBatteryComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ DataSetsListComponent ]
+      declarations: [ LiIonBatteryComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(DataSetsListComponent);
+    fixture = TestBed.createComponent(LiIonBatteryComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

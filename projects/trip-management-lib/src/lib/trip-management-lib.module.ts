@@ -37,7 +37,6 @@ import { MatRadioModule } from '@angular/material/radio';
 import { SlotBookedPopupComponent } from './components/slot-booked-popup/slot-booked-popup.component';
 import { FleetInsightsComponent } from './screens/fleet-insights/fleet-insights.component';
 import { VehicleInsightsComponent } from './screens/vehicle-insights/vehicle-insights.component';
-import { DataSetsListComponent } from './screens/data-sets-list/data-sets-list.component';
 import { AddDataSetsComponent } from './screens/add-data-sets/add-data-sets.component';
 import { UploadFilesComponent } from './components/upload-files/upload-files.component';
 import { MatChipsModule } from '@angular/material/chips';
@@ -46,6 +45,9 @@ import { ModelTrainingResultsComponent } from './screens/model-training-results/
 import { ModelTrainingStatusComponent } from './screens/model-training-status/model-training-status.component';
 import { EvBatteryComponent } from './screens/ev-battery/ev-battery.component';
 import { DataManagementComponent } from './screens/data-management/data-management.component';
+import { LiIonBatteryComponent } from './screens/li-ion-battery/li-ion-battery.component';
+import { ModelListComponent } from './screens/model-list/model-list.component';
+import { DataTransferService } from './service/data-transfer.service';
 
 
 @NgModule({
@@ -63,7 +65,6 @@ import { DataManagementComponent } from './screens/data-management/data-manageme
     BatteryRangePredicitionComponent,
     FleetInsightsComponent,
     VehicleInsightsComponent,
-    DataSetsListComponent,
     AddDataSetsComponent,
     UploadFilesComponent,
     TrainModelBatteryComponent,
@@ -72,7 +73,9 @@ import { DataManagementComponent } from './screens/data-management/data-manageme
     SlotBookedPopupComponent,
     ModelTrainingStatusComponent,
     EvBatteryComponent,
-    DataManagementComponent
+    DataManagementComponent,
+    LiIonBatteryComponent,
+    ModelListComponent
   ],
   imports: [
     CommonModule,
@@ -112,7 +115,8 @@ import { DataManagementComponent } from './screens/data-management/data-manageme
     {
       provide: RxStompService,
       useFactory: rxStompServiceFactory,
-    }
+    },
+    DataTransferService
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

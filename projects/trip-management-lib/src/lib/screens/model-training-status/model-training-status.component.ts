@@ -14,7 +14,7 @@ export class ModelTrainingStatusComponent implements OnInit {
   @Input() dataSetId: any;
   @Input() selectedBatteryTitle: any;
   @Input() selectedAlgorithm: any;
-  @Output() batteryChange = new EventEmitter<any>();
+  @Output() datasetChange = new EventEmitter<any>();
 
 
   totalRowCount;
@@ -56,7 +56,7 @@ export class ModelTrainingStatusComponent implements OnInit {
     this.selectedBatteryTitle = event.title;
     localStorage.setItem('selectedDataset_training', this.dataSetId);
     this.getData();
-    this.batteryChange.emit({ dataSetId: event.dataSetId, title: event.title })
+    this.datasetChange.emit({ datasetId: event.dataSetId, selectedBatteryTitle: event.title })
 
   }
 

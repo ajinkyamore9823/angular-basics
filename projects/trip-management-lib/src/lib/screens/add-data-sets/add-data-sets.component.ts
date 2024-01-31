@@ -102,7 +102,7 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
       //navigate to data management tab of ev range
       this.router.navigateByUrl(`/screens/trip-mgmt/battery-range-prediction/Data Management`);
     } else {
-      this.router.navigateByUrl(`/screens/trip-mgmt/data-sets-list/${this.selectedAlgorithm}`);
+      this.router.navigateByUrl(`/screens/trip-mgmt/li-ion-battery/Data Management`);
     }
   }
   submitCall() {
@@ -160,7 +160,7 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
         //navigate to data management tab of ev range
         this.router.navigateByUrl(`/screens/trip-mgmt/battery-range-prediction/Data Management`);
       } else {
-        this.router.navigateByUrl(`/screens/trip-mgmt/data-sets-list/${this.selectedAlgorithm}`);
+        this.router.navigateByUrl(`/screens/trip-mgmt/li-ion-battery/Data Management`);
       }
     })
   }
@@ -231,14 +231,13 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
         //navigate to data management tab of ev range
         this.router.navigateByUrl(`/screens/trip-mgmt/battery-range-prediction/Data Management`);
       } else {
-        this.router.navigateByUrl(`/screens/trip-mgmt/data-sets-list/${this.selectedAlgorithm}`);
+        this.router.navigateByUrl(`/screens/trip-mgmt/li-ion-battery/Data Management`);
       }
     }
 
   }
 
   fileSubmittedFailed(event) {
-    console.log(event);
 
     this.fileUploadCount++;
     if (this.fileUploadCount === this.totalFiles) {
@@ -246,7 +245,7 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
         //navigate to data management tab of ev range
         this.router.navigateByUrl(`/screens/trip-mgmt/battery-range-prediction/Data Management`);
       } else {
-        this.router.navigateByUrl(`/screens/trip-mgmt/data-sets-list/${this.selectedAlgorithm}`);
+        this.router.navigateByUrl(`/screens/trip-mgmt/li-ion-battery/Data Management`);
       }
     }
     this.uploadInProgress = false;

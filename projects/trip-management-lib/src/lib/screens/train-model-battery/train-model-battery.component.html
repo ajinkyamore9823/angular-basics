@@ -1,23 +1,6 @@
-<base-layout [pageTitle]="'Model Training'"
-    [breadcrumb]="activeSlide == 'Train Model' ? modelList ?'Vehicle Management > Model Training > Li-ion Battery > Model List' : 'Vehicle Management > Model Training > Li-ion Battery' : 'Vehicle Management > Model Training > Li-ion Battery > Status List'">
-    <div
-        style="position: sticky;right: 0px;background-color: #1f2327;z-index: 10000;margin-left: 20px;max-height: 80vh;overflow-y: auto;">
-        <div *ngIf="!modelList && activeSlide == 'Train Model'" style="display: flex;position: absolute;right: 16px;top: 8px;z-index: 10;">
-            <button (click)="reset()"
-                style="color: #ffffff;background-color: #464545;border: 1px solid #111111;letter-spacing: 1px;width: 140px;height: 40px;">
-                RESET
-            </button>
-            <button (click)="submit()" style="color: #ffffff; background-color: #42A5F5;border: 1px solid #42A5F5;letter-spacing: 1px ;width: 140px; height: 38px; 
-            margin-left: 5px;">
-                SUBMIT
-            </button>
-        </div>
-        <tabs #tabsComp (afterTabSelected)="afterTabSelected($event)" [tabs]="mainContentOptions.tabs"
-            [mainContentOptions]="mainContentOptions">
-        </tabs>
-    </div>
 
-    <div *ngIf="activeSlide == 'Train Model'" style=" background-color: #202C33;font-size: 16px;font-family: 'Helvetica Neue';margin: 20px;
+
+    <div  style=" background-color: #202C33;font-size: 16px;font-family: 'Helvetica Neue';margin: 20px;
                   border-radius: 8px; padding: 15px; height: auto;">
 
         <div style="padding-left: 15px; padding-right: 15px;">
@@ -27,14 +10,12 @@
                     style="width: 369px; font-size: 16px;" [options]="dataSetList" [key]="'title'"
                     [value]="selectedBatteryTitle" (afterSelected)="onDatasetChange($event)">
                 </app-dropdown>
-                <button *ngIf="modelList" class="model-list" style="background-color: #464545;"
-                    (click)="navigateToModelTrainTab()"> BACK</button>
-                <button *ngIf="!modelList" class="model-list" (click)="navigateToModelList()">MODEL LIST</button>
+                
             </div>
         </div>
 
 
-        <div *ngIf="!modelList" class="table-container">
+        <div class="table-container">
             <div class="header-row-last" style="display: flex; justify-content: center; align-items: normal;">
                 <div class="custom-column">
                     <div class="column-header">
@@ -91,50 +72,7 @@
             </div>
         </div>
 
-        <div *ngIf="modelList" class="table-wrapper" #wrapper >
-            <div style="margin-bottom: 10px;"><b>Total {{ totalRowCount || 0 }} Samples</b></div>
-            <ngx-datatable class="bootstrap" [rows]="paginatedRows[CURR_PAGE - 1]" [limit]="selectedPageSize"
-                [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
-                columnWidth="30px" (sort)="sort($event)">
-                <ngx-datatable-column prop="modelId" name="Model Id" [draggable]="false" [resizeable]="false">
-                </ngx-datatable-column>
-                <ngx-datatable-column prop="dateCreated" name="Date Created" [draggable]="false" [resizeable]="false"
-                    [sortable]="true">
-                    <ng-template let-value="value" ngx-datatable-cell-template>
-                        <div *ngIf="value">{{ value | date : "medium"}}</div>
-                        <div *ngIf="!value">-</div>
-                    </ng-template>
-                </ngx-datatable-column>
-                <ngx-datatable-column name="" [draggable]="false" [resizeable]="false" [sortable]="false" [width]="10">
-                    <ng-template let-row="row" ngx-datatable-cell-template>
-
-                        <span class="icon-device-management" (click)="navigateToTrainingResults(row)"
-                            title="Model Training Results"
-                            style="font-size: 20px; margin-right: 10px; cursor: pointer; padding: 16px 10px 16px 0;"></span>
-
-                    </ng-template>
-
-                </ngx-datatable-column>
-            </ngx-datatable>
-
-            <div class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
-                <div>
-                </div>
-                <div class="px-3" *ngIf="PAGES > 1">
-                    <pagination #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize"
-                        (afterPageSelected)="afterPageSelected($event)" [currentPage]="CURR_PAGE">
-                    </pagination>
-                </div>
-            </div>
-
-
-        </div>
+        
 
     </div>
-    <div *ngIf="activeSlide == 'Status'">
-        <lib-model-training-status [selectedAlgorithm]="selectedAlgorithm" [dataSetList]="dataSetList"
-            [dataSetId]="datasetId" [selectedBatteryTitle]="selectedBatteryTitle" (batteryChange)="onBatteryChange($event)">
 
-        </lib-model-training-status>
-    </div>
-</base-layout>

@@ -21,8 +21,8 @@
         </div>
 
         <div class="table-wrapper" #wrapper >
-            <ngx-datatable class="bootstrap" [rows]="paginatedRows[CURR_PAGE - 1]" [limit]="selectedPageSize" [sorts]="[{prop: 'dateCreated', dir: 'desc'}]"
-                [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="39px">
+            <ngx-datatable class="bootstrap" [rows]="paginatedRows[CURR_PAGE - 1]" [limit]="selectedPageSize" [sorts]="[{prop: 'dateCreated', dir: 'desc'}]" 
+                [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="39px" (sort)="sort($event)">
                 <ngx-datatable-column prop="title" name="NAME" [draggable]="false" [resizeable]="false">
                 </ngx-datatable-column>
                 <ngx-datatable-column prop="dateCreated" name="DATE CREATED" [draggable]="false" [resizeable]="false"
@@ -32,13 +32,13 @@
                         <div *ngIf="!value">-</div>
                     </ng-template>
                 </ngx-datatable-column>
-                <ngx-datatable-column [draggable]="false" [resizeable]="false" [sortable]="false">
+                <ngx-datatable-column prop="action" name="ACTION" [draggable]="false" [resizeable]="false" [sortable]="false">
                     <ng-template let-row="row" ngx-datatable-cell-template>
                         <span>
-                            <button mat-icon-button color="warn" (click)="navigateToEdit(row)">
+                            <button mat-icon-button color="warn" title="Edit" (click)="navigateToEdit(row)">
                                 <mat-icon>edit</mat-icon>
                             </button>
-                            <button mat-icon-button color="accent" (click)="deleteDataSetRow(row)">
+                            <button mat-icon-button color="accent" title="Delete" (click)="deleteDataSetRow(row)">
                                 <mat-icon style="color: rgb(191, 92, 92);">delete</mat-icon>
                             </button>
                         </span>
@@ -47,12 +47,13 @@
                 </ngx-datatable-column>
 
             </ngx-datatable>
+            <div *ngIf="rows1.length == 0"> No data available.</div>
             <div class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
                 <div>
                 </div>
                 <div class="px-3" *ngIf="PAGES > 1">
                     <pagination   #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize"
-                        (afterPageSelected)="afterPageSelected($event)">
+                        (afterPageSelected)="afterPageSelected($event)" [currentPage]="CURR_PAGE">
                     </pagination>
                 </div>
             </div>

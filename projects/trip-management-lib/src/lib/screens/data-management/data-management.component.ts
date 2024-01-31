@@ -5,6 +5,7 @@ import { ColumnMode } from '@swimlane/ngx-datatable';
 import { BatteryRangeControllerService } from 'api-lib';
 import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { Subscription } from 'rxjs';
+import * as utils from './../../utility'
 
 @Component({
   selector: 'lib-data-management',
@@ -109,7 +110,7 @@ export class DataManagementComponent implements OnInit {
             let desc = `Dataset deletion failed due to "${err?.error?.detail}"`;
             if (err.status === 403) {
               title = "Access Denied"
-              desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+              desc = "Your current role doesn't have permission to perform the respective action please contact the administrator"
             }
             this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
           });
@@ -139,6 +140,19 @@ export class DataManagementComponent implements OnInit {
 
   afterPageSelected(page) {
     this.CURR_PAGE = page;
+  }
+
+  sort(event) {
+    let sortArr = [...this.rows1];
+    if(event.sorts[0].dir == 'asc'){
+      utils.sortAscTable(sortArr, event.sorts[0].prop)
+    }else{
+      utils.sortDescTable(sortArr, event.sorts[0].prop)
+    }
+    this.paginatedRows = PaginationComponent.processPages(sortArr, this.PAGES, this.selectedPageSize)
+    this.rows1 = [...sortArr]
+    this.PAGES = this.paginatedRows.length;
+    this.CURR_PAGE = 1;    
   }
 
 }
