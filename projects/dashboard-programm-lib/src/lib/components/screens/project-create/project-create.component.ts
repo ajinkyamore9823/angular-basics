@@ -1,0 +1,544 @@
+import { Component, EventEmitter, HostListener, OnInit, Output, ViewChild } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
+import { MatStepper } from '@angular/material/stepper';
+import { Router } from '@angular/router';
+import { MatTableDataSource } from '@angular/material/table';
+import { IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
+import { TCPopupComponent } from '../../popups/t-c-popup/t-c-popup.component';
+import { HttpClient } from '@angular/common/http';
+import { BinaryFileReqDTO, CreateProjectDTO, ProjectDataResourceService, ScreenshotDetailsReqDTO } from 'api-lib';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+
+@Component({
+  selector: 'lib-project-create',
+  templateUrl: './project-create.component.html',
+  styleUrls: ['./project-create.component.scss']
+})
+export class ProjectCreateComponent implements OnInit {
+  @Output() fileDropped = new EventEmitter<any>();
+
+  @ViewChild('stepper') private myStepper: MatStepper;
+
+  firstFormGroup: FormGroup;
+  secondFormGroup: FormGroup;
+  thirdFormGroup: FormGroup;
+  public file:any;
+  public heroImage:any;
+  dataSource = new MatTableDataSource<any>();
+  fileName:any;
+  fileSize:any;
+  fileData:any;
+  screenshotMetadata = [];
+    
+  termsConditionsFlag;
+  uploadInfo = {
+    contentType: 'SOFTWARE',
+    target: 'DEVICE',
+    fileUrl: null,
+    applyCampaign: false,
+    fileUploadRequestUuid: null,
+    jobType: 'SW_BUNDLE_PARSER',
+    version: '1',
+    packageDataId: null,
+    deviceType: '',
+    activationDate: null, // from form
+    title: '', // from form
+    description: '', // from form
+    customerId: this.intercom.model && this.intercom.model.selectedCustomer && this.intercom.model.selectedCustomer.customerId,
+    blobPath: 'sw-manifests/',
+    createdOn: new Date(),
+    fileType: 'SW_BUNDLE_FILE',
+    signingAgent: 'CLIENT_SIGNED',
+    targetType: 'DEVICE',
+    metaData: null,
+    hardwareType: null,
+    fileName: '',
+    deviceTypeId: 55, // remove
+    expiryOn: null
+  };
+  uploadedFileName:any = null;
+  uploadedImageName:any = null;
+  projectName:any;
+  version:any;
+  heroImageUrl:any;
+  addMoreButtonClicked:any = false;
+  screenshots: File[] = [null, null, null];
+  screenshotUrls: SafeUrl[] = [null, null, null];
+  contentOptions = {
+    createBtn: 'Next',
+    cancleBtn: 'Cancel',
+    tab: ['Create Project'],
+    onCreateClicked: this.saveProject.bind(this),
+    onCancleClicked: this.cancelClicked.bind(this) 
+  };
+
+  constructor(
+    private router: Router,
+    private dialog: MatDialog,
+    private httpClient: HttpClient,
+    private _formBuilder: FormBuilder,
+    private intercom: IntercomService,
+    public projectDataResourceService: ProjectDataResourceService,
+    private sanitizer: DomSanitizer
+    ) {
+
+    this.firstFormGroup = this._formBuilder.group({
+      applicationName: ['', Validators.required],
+      supportEmail: ['', [Validators.required, Validators.email]],
+      description: ['', Validators.required],
+      locals: ['', Validators.required]
+    });
+
+    this.secondFormGroup = this._formBuilder.group({
+      
+    });
+
+    this.thirdFormGroup = this._formBuilder.group({
+      version: ['', Validators.required],
+      package_description: ['', Validators.required]
+    });
+   }
+
+  ngOnInit(): void {
+  }
+
+
+
+
+  selectionChange(event) {
+    if(event.selectedIndex == 2) {
+      this.contentOptions.createBtn = 'Submit';
+    } else {
+      this.contentOptions.createBtn = 'Next';
+    }
+    if(event.selectedIndex == 1) {
+      this.contentOptions.cancleBtn = 'Back';
+      this.contentOptions.createBtn = 'Next';
+    } else {
+      this.contentOptions.cancleBtn = 'Cancel';
+    }
+  }
+
+
+  checkMultipleSpace(ele) {
+    ele.value = ele.value.replace(/ {2,}/g, ' ').trim();
+  }
+
+
+  saveProject() {
+    if(this.myStepper.selectedIndex === 0) {
+      this.projectDetailsFormValidation();
+    } else if(this.myStepper.selectedIndex ===1) {
+      this.projectMediavalidation();
+    } else if(this.myStepper.selectedIndex === 2) {
+      this.projectBinariesValidation();
+    }
+  }
+
+  saveNewProject() {
+    const successPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "Confirm New Project Creation",
+        description: 'Do you want to proceed with Project Creation ?',
+        progressTitle: '',
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true
+      },
+      disableClose: true
+    });
+    successPopup.afterClosed().subscribe((d) => {
+      if (d?.data === "success") {
+        this.projectName = this.firstFormGroup.controls['applicationName'].value;
+        this.version = this.thirdFormGroup.controls['version'].value;
+        this.uplaodHeroImageFile();
+        this.uploadScreenshots();
+        this.uploadBinaryFile();
+      } else {
+      console.log("failure");
+      }
+    });
+  }
+
+  uplaodHeroImageFile() {
+    if (!this.heroImage) {
+      this.intercom.showToaster('No file selected', 'Please select a file', TOASTER_TYPES.ERROR);
+      return;
+    }
+
+    const uploadReq = {
+      blobPath: `${this.projectName}-${this.version}/`,
+      fileType: 'HERO_IMG_FILE',
+      filename: this.heroImage.name,
+      signingAgent: 'CLIENT_SIGNED'
+    };
+    console.log("request dto before api call", uploadReq);
+    const uploadingPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: this.heroImage.name,
+        description: 'The file is Uploading please wait…',
+        progressTitle: '',
+        showLoading: true,
+      }
+    });
+    
+    this.projectDataResourceService.createFlUpldReqUsingPOST(uploadReq as any).subscribe(
+      (x: any) => {
+        if(x.fileStorageUrl && x.uploadSecurityData) {
+          const url = x.fileStorageUrl + '?' + x.uploadSecurityData;
+          const formData: FormData = new FormData();
+          formData.append('file', this.heroImage);
+    
+          this.httpClient.put(url, this.heroImage, {
+            headers: {
+              'x-ms-blob-type': 'BlockBlob',
+              'x-ms-version': '2021-02-12',
+              'Access-Control-Allow-Origin': '*'
+            }
+          }).subscribe(
+            (data:any) => {
+              console.log("response data is coming from cloud....",data);
+              uploadingPopup.close();
+
+              this.screenshotMetadata.push({
+                screenshotUrl: x.fileStorageUrl,
+                fileSize: this.heroImage.size,
+                uploadSecurityData: [x.uploadSecurityData],
+                fileSource: "AZURE_BLOB_STORAGE",
+                isActive: true,
+                signingAgent: "CLIENT_SIGNED",
+                fileType: "HERO_IMG_FILE"
+            });
+            },
+            (error => {
+              uploadingPopup.close();
+              this.intercom.showToaster('Failed to upload file', 'It was not possible to upload this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+              console.log('Error: ', error);
+            })
+          );
+        } else if (x.status == 208) {
+          uploadingPopup.close();
+          this.intercom.showToaster('Failed to upload file', 'File is already present. Try some another file to upload.', TOASTER_TYPES.ERROR);
+        } else {
+          uploadingPopup.close();
+          this.intercom.showToaster('Failed to upload file', 'It was not possible to upload this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+        }
+      },
+      (error => {
+        uploadingPopup.close();
+        this.intercom.showToaster('Failed to create file upload request', 'There was an error uploading store hero image request.', TOASTER_TYPES.ERROR);
+        console.log('Error: ', error);
+      })
+    );
+  }
+
+  uploadScreenshots() {
+    this.screenshots.forEach((screenshot, index) => {
+      if (!screenshot) {
+        console.log('No file selected for screenshot ' + (index + 1) + ', skipping upload.');
+        return;
+      }
+
+    const uploadReq = {
+      blobPath: `${this.projectName}-${this.version}/`,
+      fileType: 'SCREENSHOT_FILE',
+      filename: screenshot.name,
+      signingAgent: 'CLIENT_SIGNED'
+    };
+    console.log("request of sreenshots dto before api call", uploadReq);
+    const uploadingPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: screenshot.name,
+        description: 'The file is Uploading please wait…',
+        progressTitle: '',
+        showLoading: true,
+      }
+    });
+    
+    this.projectDataResourceService.createFlUpldReqUsingPOST(uploadReq as any).subscribe(
+      (x: any) => {
+        if(x.fileStorageUrl && x.uploadSecurityData) {
+          const url = x.fileStorageUrl + '?' + x.uploadSecurityData;
+          const formData: FormData = new FormData();
+          formData.append('file', screenshot);
+    
+          this.httpClient.put(url, screenshot, {
+            headers: {
+              'x-ms-blob-type': 'BlockBlob',
+              'x-ms-version': '2021-02-12',
+              'Access-Control-Allow-Origin': '*'
+            }
+          }).subscribe(
+            (data:any) => {
+              console.log("response data is coming from cloud....",data);
+              uploadingPopup.close();
+              this.screenshotMetadata.push({
+                screenshotUrl: x.fileStorageUrl,
+                fileSize: screenshot.size,
+                uploadSecurityData: [x.uploadSecurityData],
+                fileSource: "AZURE_BLOB_STORAGE",
+                isActive: true,
+                signingAgent: "CLIENT_SIGNED",
+                fileType: "SCREENSHOT_FILE"
+            });
+            },
+            (error => {
+              uploadingPopup.close();
+              this.intercom.showToaster('Failed to upload file', 'It was not possible to upload this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+              console.log('Error: ', error);
+            })
+          );
+        } else if (x.status == 208) {
+          uploadingPopup.close();
+          this.intercom.showToaster('Failed to upload file', 'File is already present. Try some another file to upload.', TOASTER_TYPES.ERROR);
+        } else {
+          uploadingPopup.close();
+          this.intercom.showToaster('Failed to upload file', 'It was not possible to upload this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+        }
+      },
+      (error => {
+        uploadingPopup.close();
+        this.intercom.showToaster('Failed to create file upload request', 'There was an error uploading screenshot request.', TOASTER_TYPES.ERROR);
+        console.log('Error: ', error);
+      })
+    );
+    });
+  }
+
+  projectMediavalidation() {
+    if (!this.uploadedImageName) {
+      this.intercom.showToaster('Please fill missing details', `Please uplaod hero image`, TOASTER_TYPES.ERROR);
+      return;
+    } else {
+      const dialogRef = this.dialog.open(TCPopupComponent, {
+        width: '65%',
+        height: '60%',
+      });
+
+      dialogRef.componentInstance.accept.subscribe(() => {
+        this.termsConditionsFlag = true;
+        this.myStepper.next();
+        console.log('User accepted the terms');
+      });
+
+      dialogRef.componentInstance.decline.subscribe(() => {
+        this.termsConditionsFlag = false;
+        this.myStepper.next();
+        console.log('User declined the terms');
+      });
+    }
+  }
+
+  cancelClicked() {
+    if(this.myStepper.selectedIndex === 1) {
+      this.myStepper.previous();
+    } else {
+      this.router.navigate(['/screens/dashboard-programm/dashboard']);
+    }
+  }
+
+  addButtonClicked(event: Event){
+    console.log("add more button clicked", this.addMoreButtonClicked);
+    this.addMoreButtonClicked = true;
+    if (this.screenshots.length < 4) {
+      this.screenshots.push(null);
+      this.screenshotUrls.push(null);
+    }
+  }
+
+  projectDetailsFormValidation() {
+    if(this.firstFormGroup.invalid) {
+      this.firstFormGroup.markAllAsTouched();
+      let invalidField = 'support email';
+      if(!this.firstFormGroup.controls['applicationName'].value) {
+        invalidField = 'application name'
+      } else if(!this.firstFormGroup.controls['supportEmail'].value) {
+        invalidField = 'support email'
+      } else if(!this.firstFormGroup.controls['description'].value) {
+        invalidField = 'description'
+      } else if(!this.firstFormGroup.controls['locals'].value) {
+        invalidField = 'locals'
+      }
+      this.intercom.showToaster('Please fill missing details', `Please fill information for ${invalidField}`, TOASTER_TYPES.ERROR);
+      return;
+    } else {
+      this.myStepper.next();
+    }
+  }
+
+  projectBinariesValidation() {
+    if(this.thirdFormGroup.invalid) {
+      this.thirdFormGroup.markAllAsTouched;
+      let invalidField = '';
+      if(!this.thirdFormGroup.controls['version'].value) {
+        invalidField = 'version';
+      } else if(!this.thirdFormGroup.controls['package_description'].value) {
+        invalidField = 'package description'
+      }
+      this.intercom.showToaster('Please fill missing details', `Please fill information for ${invalidField}`, TOASTER_TYPES.ERROR);
+      return;
+    } else if(!this.uploadedFileName) {
+      this.intercom.showToaster('Please fill missing details', `Please upload binary file`, TOASTER_TYPES.ERROR);
+      return;
+    } else {
+      this.saveNewProject();
+    }
+  }
+  
+
+  handleHeroImageUpload(event: any) {
+    if (event.target.files && event.target.files.length > 0) {
+      this.heroImage = event.target.files[0];
+      console.log('Selected image:', this.heroImage);
+      this.uploadedImageName = this.heroImage.name;
+      console.log("file selected ", this.uploadedImageName);
+      this.heroImageUrl = this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(this.heroImage));
+    }
+  }
+
+  handleImageUpload(event: any, index: number) {
+    const file = event.target.files[0];
+    if (file && file.type.match(/image\/*/)) {
+      this.screenshots[index] = file;
+      this.screenshotUrls[index] = this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(file));
+    }
+  }
+
+  handleFileSelect(event: any) {
+    console.log("files selected in handle", event.target.files);
+    this.file = event.target.files[0];
+    if(this.file.type.includes('zip') || this.file.name.includes('.zip')) {
+      this.intercom.showToaster('Invalid File Format', 'Please upload RPM file.', TOASTER_TYPES.ERROR);
+    } else if (this.file) {
+      this.uploadInfo.fileName = this.file.name.replace('.bin', '');
+      const dialogRef = this.dialog.open(PopupComponent, {
+        data: {
+          title: 'Processing…',
+          description: `The file is extracting please wait Do not cancel the action.`,
+          progressTitle: this.file.name,
+          showLoading: true,
+        }
+      });
+      dialogRef.disableClose = true;
+      this.fileName = this.file.name;
+      this.fileSize = (this.file.size / (1024*1024)).toFixed(2);
+      this.fileData = true;
+      //this.contentOptions.isDisabled = false ;
+      dialogRef.close();
+    }
+    if (event.target.files && event.target.files.length > 0) {
+      this.uploadedFileName = event.target.files[0].name;
+      console.log("file selected ", this.uploadedFileName);
+    }
+  }
+
+  uploadBinaryFile() {
+    if (!this.file) {
+      this.intercom.showToaster('No file selected', 'Please select a file', TOASTER_TYPES.ERROR);
+      return;
+    }
+
+    const uploadReq = {
+      blobPath: `${this.projectName}-${this.version}/`,
+      fileType: 'BINARY_FILE',
+      filename: this.file.name,
+      signingAgent: 'CLIENT_SIGNED'
+    };
+    console.log("request dto before api call", uploadReq);
+    const uploadingPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: this.file.name,
+        description: 'The file is Uploading please wait…',
+        progressTitle: '',
+        showLoading: true,
+      }
+    });
+    
+    this.projectDataResourceService.createFlUpldReqUsingPOST(uploadReq as any).subscribe(
+      (x: any) => {
+        if(x.fileStorageUrl && x.uploadSecurityData) {
+          const url = x.fileStorageUrl + '?' + x.uploadSecurityData;
+          const formData: FormData = new FormData();
+          formData.append('file', this.file);
+    
+          this.httpClient.put(url, this.file, {
+            headers: {
+              'x-ms-blob-type': 'BlockBlob',
+              'x-ms-version': '2021-02-12',
+              'Access-Control-Allow-Origin': '*'
+            }
+          }).subscribe(
+            (data:any) => {
+              console.log("response data is coming from cloud....for binary file",data);
+              uploadingPopup.close();
+              let binaryFileDetails: BinaryFileReqDTO | any;
+              binaryFileDetails = {
+                filename: this.file.name,
+                fileSize: this.file.size,
+                fileStorageUrl: x.fileStorageUrl,
+                uploadSecurityData: [x.uploadSecurityData],
+                fileSource: 'AZURE_BLOB_STORAGE',
+                signingAgent: 'CLIENT_SIGNED',
+                fileType: 'BINARY_FILE',
+                isActive: true,
+                version: this.thirdFormGroup.controls['version'].value,
+                description: this.thirdFormGroup.controls['package_description'].value
+              }
+              this.createNewProject(binaryFileDetails);
+            },
+            (error => {
+              uploadingPopup.close();
+              this.intercom.showToaster('Failed to upload file', 'It was not possible to upload this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+              console.log('Error: ', error);
+            })
+          );
+        } else if (x.status == 208) {
+          uploadingPopup.close();
+          this.intercom.showToaster('Failed to upload file', 'File is already present. Try some another file to upload.', TOASTER_TYPES.ERROR);
+        } else {
+          uploadingPopup.close();
+          this.intercom.showToaster('Failed to upload file', 'It was not possible to upload this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+        }
+      },
+      (error => {
+        uploadingPopup.close();
+        this.intercom.showToaster('Failed to create file upload request', 'There was an error creating a file upload request.', TOASTER_TYPES.ERROR);
+        console.log('Error: ', error);
+      })
+    );
+  }
+
+
+  createNewProject(binaryFileDetails){
+    let uploadReq: CreateProjectDTO | any;
+    uploadReq = {
+      name: this.firstFormGroup.controls['applicationName'].value,
+      email: this.firstFormGroup.controls['supportEmail'].value,
+      description: this.firstFormGroup.controls['description'].value,
+      locals: this.firstFormGroup.controls['locals'].value,
+      termsConditionsFlag: this.termsConditionsFlag ? 'accepted' : 'declined',
+      heroImgUrl: 'test',
+      binaryFileName: binaryFileDetails,
+      status: 'ACTIVE',
+      screenshotDetails: this.screenshotMetadata
+    }
+
+    console.log("upload request before api call 21212321313", uploadReq);
+
+    this.projectDataResourceService.createProjectDataUsingPOST(uploadReq).subscribe((resp) => {
+        let successMessage = 'Project created successfully !';
+        this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+        this.router.navigate(['/screens/dashboard-programm/join']);
+    }, (err) => {
+      let title = 'Project Creation Failed';
+      let desc = `Project creation failed due to "${err?.error?.detail}"`;
+      if(err.status === 403){
+        title = "Access Denied"
+        desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+      }
+      this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+    });
+  }
+
+}
