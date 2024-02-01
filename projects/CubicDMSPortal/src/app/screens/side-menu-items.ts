@@ -21,7 +21,7 @@ export const navItems: NavItem[] = [
     displayName: 'DASHBOARD',
     iconName: 'dashboard',
     disabled: false,
-    route: 'screens/dashboard',
+    route: 'screens/fleet-mgmt/fleet-overview',
     permission: 'dashboardDrawer'
   }
 ];

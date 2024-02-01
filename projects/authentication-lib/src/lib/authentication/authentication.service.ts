@@ -217,12 +217,12 @@ export class AuthenticationService  {
 
   /*****Methods used for SSO login *****/
 
-  ssoSignIn() {
-    this.keyclockService.login();
+  ssoSignIn(idp:string,userName:string) {
+    this.keyclockService.login({idpHint:idp,loginHint:userName});
   }
 
   isSSOLoggedIn(): boolean {
-    return this.keyclockService.getKeycloakInstance().authenticated ? true : false
+    return this.keyclockService?.getKeycloakInstance()?.authenticated ? true : false
   }
 
   setSSOTokens() {

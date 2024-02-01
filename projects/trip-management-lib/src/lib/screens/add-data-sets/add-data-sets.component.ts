@@ -1,0 +1,292 @@
+import { Component, HostListener, OnInit, ViewChild, ElementRef, OnDestroy } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { ActivatedRoute, Router } from '@angular/router';
+import { BatteryRangeControllerService } from 'api-lib';
+import { IntercomService, FileType, TOASTER_TYPES, CustomErrorStateMatcher, ErrorHandlingService } from 'common-lib';
+import { Observable, Subscription } from 'rxjs';
+import { DataMappingJson } from './dataMappingJson';
+import { SnackBarService } from 'common-lib';
+import { MatSnackBar } from '@angular/material/snack-bar';
+@Component({
+  selector: 'lib-add-data-sets',
+  templateUrl: './add-data-sets.component.html',
+  styleUrls: ['./add-data-sets.component.scss']
+})
+export class AddDataSetsComponent implements OnInit, OnDestroy {
+  @ViewChild('upload', { static: false }) upload: ElementRef<HTMLElement>;
+  activeSlide = 'Add Data';
+  mainContentOptions = {
+    tabs: ['Add Data']
+  };
+  pageTitle = '';
+  breadCrumb = '';
+  dataUploadForm: FormGroup;
+  algorithmsList: [];
+  selectedAlgorithm: any = 'EV_RANGE_PREDICTION';
+  public apiUrl: any;
+  public docType: FileType = FileType.ZIP;
+  myFiles: any = [];
+  links: any;
+  dataSet: any;
+  editMode = false;
+  totalFiles: any = 0;
+  extensions: any = [];
+  apiUrlList: any;
+  fileUploadCount = 0;
+  selectedDataSetId: any;
+  vin = null;
+  uploadInProgress: boolean;
+  dRef: any = null;
+  uploadingInProgress = false;
+  files = [];
+  file: any;
+  matcher = new CustomErrorStateMatcher();
+  routeSubscribe: Subscription;
+  selectedFiles = [];
+
+  constructor(
+    private intercom: IntercomService,
+    private batteryRangeControllerService: BatteryRangeControllerService,
+    private router: Router,
+    public dialog: MatDialog,
+    public errorHandlingService: ErrorHandlingService,
+    private route: ActivatedRoute,
+    private snackBar: MatSnackBar) { }
+  ngOnDestroy(): void {
+    this.routeSubscribe.unsubscribe();
+  }
+
+  ngOnInit() {
+    this.intercom.setSelectedModule("trip-mgmt")
+
+    this.routeSubscribe = this.route.paramMap.subscribe((params: any) => {
+      const algorithm = params.get('algorithm');
+      if (algorithm == 'EV_RANGE_PREDICTION') {
+        this.selectedAlgorithm = 'EV_RANGE_PREDICTION'
+        this.pageTitle = 'Data Management - EV Range';
+        this.breadCrumb = 'Vehicle Management > Data Management - EV Range';
+      } else {
+        this.selectedAlgorithm = 'LI_ION_BATTERY'
+        this.pageTitle = 'Data Management - Li-Ion';
+        this.breadCrumb = 'Vehicle Management > Data Management - Li-Ion';
+      }
+
+    })
+
+    this.route.queryParams.subscribe((params) => {
+
+      if (params.dataSet) {
+        // this.selectedAlgorithm = params.selectedAlgorithm;
+        this.dataSet = JSON.parse(params.dataSet);
+        this.editMode = true;
+        this.selectedDataSetId = this.dataSet.id;
+        this.vin = params.vin;
+
+        this.mainContentOptions = {
+          tabs: ['Edit Data']
+        };
+      }
+    });
+
+    this.initForm();
+
+  }
+
+  afterTabSelected(label) {
+    this.activeSlide = label;
+  }
+
+  onCancelClick() {
+    if (this.selectedAlgorithm === 'EV_RANGE_PREDICTION') {
+      //navigate to data management tab of ev range
+      this.router.navigateByUrl(`/screens/trip-mgmt/battery-range-prediction/Data Management`);
+    } else {
+      this.router.navigateByUrl(`/screens/trip-mgmt/li-ion-battery/Data Management`);
+    }
+  }
+  submitCall() {
+    if (this.dataUploadForm.invalid) {
+      this.snackBar.open('Form fields are not valid', '', {
+        duration: 3000,
+        verticalPosition: 'bottom',
+        horizontalPosition: 'right',
+        panelClass: 'snackbar-error'
+      });
+
+    } else {
+      const formValues = this.dataUploadForm.value;
+
+      const dataSetRequest = { title: formValues.dataSetTitle, vin: formValues.vin };
+      this.selectedAlgorithm = formValues.algorithm;
+      if (this.editMode) {
+        this.updateForm();
+        // this.getUrl(formValues.algorithm, this.dataSet.id, formValues.vin);
+        let successMessage = 'The changes updated successfully for ' + formValues.dataSetTitle + '!';
+        this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+      } else {
+        if (this.totalFiles) {
+          this.intercom.showToaster('Please wait', `Uploading new dataset !`, TOASTER_TYPES.LOADING, 20);
+          this.batteryRangeControllerService.createDataSetEntryUsingPOST(dataSetRequest, formValues.algorithm).subscribe((response: any) => {
+            this.selectedDataSetId = response.id;
+            this.setDataMapping(response.id).subscribe((mappingResponse) => {
+              this.callUploadApi()
+            });
+
+          },(err) => {
+            let title = "Dataset Already Exist"
+            let desc = "Dataset with below title or vehicle Id already exist."
+            if(err.status === 400){
+              this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+            }
+          }
+          )
+        } else {
+          this.intercom.showToaster('File Not Selected', 'Please select files to upload', TOASTER_TYPES.ERROR);
+        }
+      }
+    }
+  }
+
+  updateForm() {
+    const formValues = this.dataUploadForm.value;
+    let data = {
+      id: this.dataSet.id,
+      title: formValues.dataSetTitle,
+      vin: formValues.vin
+    }
+    this.batteryRangeControllerService.updateDataSetUsingPATCH(this.dataSet.id, data).subscribe((res: any) => {
+      if (this.selectedAlgorithm === 'EV_RANGE_PREDICTION') {
+        //navigate to data management tab of ev range
+        this.router.navigateByUrl(`/screens/trip-mgmt/battery-range-prediction/Data Management`);
+      } else {
+        this.router.navigateByUrl(`/screens/trip-mgmt/li-ion-battery/Data Management`);
+      }
+    })
+  }
+
+  callUploadApi() {
+    let dataBody = {
+      vin: this.dataUploadForm.value.vin
+    }
+    let urlList = [];
+    for (let i = 0; i < this.totalFiles; i++) {
+      this.batteryRangeControllerService.getUploadURLUsingPOST(this.selectedDataSetId, this.dataUploadForm.value.algorithm, dataBody).subscribe((res: any) => {
+        this.apiUrl = res.uploadUrl;
+        urlList.push(this.apiUrl);
+        if (i === this.totalFiles - 1) {
+          this.uploadInProgress = true;
+          this.apiUrlList = urlList;
+        }
+      })
+    }
+  }
+
+
+
+
+  setDataMapping(dataSetId) {
+    const mappingBody = DataMappingJson;
+    return this.batteryRangeControllerService.mapDatasetUsingPOST(dataSetId);
+  }
+
+
+  initForm() {
+    let title = null;
+    if (this.dataSet) {
+      title = this.dataSet.title;
+    }
+    this.dataUploadForm = new FormGroup({
+      algorithm: new FormControl(this.selectedAlgorithm, [Validators.required]),
+      dataSetTitle: new FormControl(title, [Validators.required, Validators.maxLength(99)]),
+      vin: new FormControl(this.vin, [Validators.required, Validators.maxLength(17), Validators.minLength(3),
+      Validators.pattern(/^[A-Za-z0-9_-]+$/)])
+    });
+  }
+
+  dataUpload() {
+  }
+
+
+
+
+  onFileInputChange(event) {
+    const files = event.target.files;
+    this.selectedFiles = [];
+
+    for (let i = 0; i < files.length; i++) {
+      this.selectedFiles.push(files[i]);
+    }
+  }
+
+  fileSubmittedSuccessfully(event) {
+    let successMessage = 'Dataset uploaded successfully !';
+    this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+    this.fileUploadCount++;
+    if (this.fileUploadCount === this.totalFiles) {
+      this.processFiles();
+      this.uploadInProgress = false;
+
+      if (this.selectedAlgorithm === 'EV_RANGE_PREDICTION') {
+        //navigate to data management tab of ev range
+        this.router.navigateByUrl(`/screens/trip-mgmt/battery-range-prediction/Data Management`);
+      } else {
+        this.router.navigateByUrl(`/screens/trip-mgmt/li-ion-battery/Data Management`);
+      }
+    }
+
+  }
+
+  fileSubmittedFailed(event) {
+
+    this.fileUploadCount++;
+    if (this.fileUploadCount === this.totalFiles) {
+      if (this.selectedAlgorithm === 'EV_RANGE_PREDICTION') {
+        //navigate to data management tab of ev range
+        this.router.navigateByUrl(`/screens/trip-mgmt/battery-range-prediction/Data Management`);
+      } else {
+        this.router.navigateByUrl(`/screens/trip-mgmt/li-ion-battery/Data Management`);
+      }
+    }
+    this.uploadInProgress = false;
+    // this.errorHandlingService.errorHandling(event.error.status);
+
+  }
+
+  filesChanged(event) {
+    this.totalFiles = event.noOfFiles;
+    this.extensions = event.fileExtensions;
+  }
+
+
+  processFiles() {
+    this.batteryRangeControllerService.processFileUsingPOST(this.selectedDataSetId, this.selectedAlgorithm).subscribe((response) => {
+      console.log('file processed', response);
+    });
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+  // @HostListener allows us to also guard against browser refresh, close, etc.
+  @HostListener('window:beforeunload')
+  @HostListener('window:pagehide')
+  canDeactivate(): Observable<boolean> | boolean {
+    // returning true will navigate without confirmation
+    // returning false will show a confirm dialog before navigating away
+    if (this.uploadInProgress === true) {
+      return false;
+    } else {
+      return true;
+    }
+  }
+
+}

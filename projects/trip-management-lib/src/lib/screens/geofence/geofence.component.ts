@@ -495,7 +495,6 @@ export class GeofenceComponent implements OnInit {
     this.selectedGeofence = geoFenceList[0];
     this.intercom.setPersist('selectedGeofence', geoFenceList[0]);
     this.selectedGeofence = this.intercom.getPersist('selectedGeofence');
-    console.log("chcc", this.listOptions.list)
   }
   // All data of geofence map
   setAllGeofences() {
@@ -505,6 +504,10 @@ export class GeofenceComponent implements OnInit {
         let geoId = dataa.geofenceId;
         let geocoordinates = JSON.parse(dataa.geofenceShapeJson)
         let shape = geocoordinates.properties.subType;
+        if (shape === 'Polygon' && geocoordinates.geometry.type === 'MultiPolygon') {
+          shape = geocoordinates.geometry.type
+        }
+
         let mapCenter1 = geocoordinates.geometry.coordinates;
         if (shape === 'Circle') {
           mapCenter1 = this.getcircleCenter(mapCenter1)
@@ -512,9 +515,10 @@ export class GeofenceComponent implements OnInit {
           mapCenter1 = this.getRectangleCenter(mapCenter1);
         } else if (shape === 'Polygon') {
           mapCenter1 = this.getpolygoncenter(mapCenter1)
-        } 
+        } else if (shape === 'MultiPolygon') {
+          mapCenter1 = this.getMultiPolygonCenter(mapCenter1)
+        }
         const markerColor = dataa.status === 'ACTIVE' ? 'Blue' : dataa.status === 'INACTIVE' ? 'Yellow' : 'default_color';
-        console.log(`Marker color is ${markerColor}`)
         let markerss = new Atlas.HtmlMarker({
           position:[this.mapCenterLng, this.mapCenterLat],
           htmlContent: `<div><div class='pin' style="background:${markerColor}"></div><div class='pulse'></div></div>`,
@@ -737,6 +741,12 @@ export class GeofenceComponent implements OnInit {
   getpolygoncenter(coordinates) {
     this.mapCenterLat = coordinates[0][0][1];
     this.mapCenterLng = coordinates[0][0][0];
+    return ([this.mapCenterLng, this.mapCenterLat]);
+  }
+
+  getMultiPolygonCenter(coordinates) {
+    this.mapCenterLat = coordinates[0][0][0][1];
+    this.mapCenterLng = coordinates[0][0][0][0];
     return ([this.mapCenterLng, this.mapCenterLat]);
   }
 
@@ -1279,7 +1289,6 @@ export class GeofenceComponent implements OnInit {
   getAllViolationReportsSummary() {
     this.violationReportSummary = [];
     this.violationReportControllerService.getAllViolationReportsUsingGET().subscribe((resp: any) => {
-      console.log('violation reports ', resp)
       this.violationReportSummary = resp;
       this.violationReports = resp;
       this.violationReportSummary = [...this.violationReports]; // Assign all data to violationReportSummary
@@ -1288,12 +1297,8 @@ export class GeofenceComponent implements OnInit {
   }
 
   selectedTab(tab) {
-    console.log('tab>>>', tab)
     this.activeTab = tab;
     this.getAllAssetmappings()
-    console.log('all vehicles', this.vehicles);
-    console.log('selectedvehicels', this.selectedVehicleView);
-    console.log('filteredUnmappedVehicles', this.filteredUnmappedVehicles)
     this.filteredVehicles = [];
     this.clearAllSelectedVehicles();
     this.clearAllSelectedDevices();
@@ -1335,11 +1340,9 @@ export class GeofenceComponent implements OnInit {
     }
     else if (this.selectedDevices.filter((x: any) => { if (x.deviceId === device.deviceId) { return x } }).length) {
       this.selectedDevices = this.selectedDevices.filter((x: any) => { if (x.deviceId !== device.deviceId) { return x } });
-      console.log("device removed", this.selectedDevices)
       // this.selectedDevicesView = this.selectedDevicesView.filter((x: any) => { if (x.deviceId !== device.deviceId) { return x } })
     } else {
       this.selectedDevices.push(device)
-      console.log("device added", this.selectedDevices)
     }
   }
 
@@ -1349,21 +1352,17 @@ export class GeofenceComponent implements OnInit {
     }
     else if (this.selectedVehicles.filter((x: any) => { if (x.vin === vehicle.vin) { return x } }).length) {
       this.selectedVehicles = this.selectedVehicles.filter((x: any) => { if (x.vin !== vehicle.vin) { return x } });
-      console.log("vehicle removed", this.selectedVehicles)
     } else {
       this.selectedVehicles.push(vehicle)
-      console.log("vehicle added", this.selectedVehicles)
     }
   }
   onSelectDeviceView(device) {
-    console.log("device", device)
     if (this.selectedDevicesView.length && this.selectedDevicesView.some(e => e.deviceId === device.deviceId)) {
       this.selectedDevicesView = this.selectedDevicesView.filter(e => e.deviceId !== device.deviceId);
     }
     this.onSelectDevice(device)
   }
   onSelectVehicleView(vehicle) {
-    console.log("Vehicle", vehicle);
     if (this.selectedVehicleView.length && this.selectedVehicleView.some(e => e.vin === vehicle.vin)) {
       this.selectedVehicleView = this.selectedVehicleView.filter(e => e.vin !== vehicle.vin);
     }
@@ -1542,11 +1541,9 @@ export class GeofenceComponent implements OnInit {
         displayText: `${user.firstName} ${user.lastName}`, // Set displayText using firstName and lastName
       }));
       this.createdBy = this.geofenceUsers.length > 0 ? this.geofenceUsers[0]?.username : ''
-      console.log('geofenceAllUsers', resp)
     })
   }
   addUser(user) {
-    console.log('Add user:', user);
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
         title: "Confirm Geofence User Mapping",
@@ -1596,7 +1593,6 @@ export class GeofenceComponent implements OnInit {
   getAllAssetmappings() {
     this.geofenceAssetMappingControllerService.getAllGeofenceAssetMappingUsingGET(this.selectedGeofence.geofenceId).subscribe((resp) => {
       this.extractGeoFenceAssets(resp.content);
-      console.log('allAssetmappings', resp);
     })
   }
 
@@ -1614,7 +1610,6 @@ export class GeofenceComponent implements OnInit {
 
   toggleViolationMap() {
     this.displayViolationMap = !this.displayViolationMap;
-    console.log(this.selectedGeofence.geofenceShapeJson, this.violations)
     if (this.displayViolationMap && this.selectedGeofence.geofenceShapeJson) {
       setTimeout(() => {
         this.violationMap = new Atlas.Map('violationGeoFenceMap', {
@@ -1661,7 +1656,7 @@ export class GeofenceComponent implements OnInit {
     }
   }
 
-  
+
 
   setValidationColor(violation: string) {
     if (violation === 'ENTRY' || violation === 'INBOUND')
@@ -1687,7 +1682,6 @@ export class GeofenceComponent implements OnInit {
         });
       }
       else{
-        console.log("LAt Long", [this.violations[i]?.latitude, this.violations[i]?.longitude])
         markers = new Atlas.HtmlMarker({
           // htmlContent: `<div><div class='pin' style="background:red"></div><div class='pulse'></div></div>`,
           color: this.setValidationColor(this.violations[i]?.violationType),

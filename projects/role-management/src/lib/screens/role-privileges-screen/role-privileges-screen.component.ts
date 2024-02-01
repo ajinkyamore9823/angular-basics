@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { UserResourceService,AccountResourceService } from 'api-lib';
-import { IntercomService, COMPONENT_STATE, PopupComponent } from 'common-lib';
+import { IntercomService, COMPONENT_STATE, PopupComponent, MenuService } from 'common-lib';
 
 
 @Component({
@@ -38,9 +38,15 @@ export class RolePrivilegesScreenComponent implements OnInit {
     afterTabSelected: this.afterTabSelected.bind(this),
   };
 
-  constructor(public router: Router, private intercom: IntercomService, private userService: UserResourceService, private dialog: MatDialog,private accountResourceService:AccountResourceService) { }
+  constructor(public router: Router, private intercom: IntercomService, private userService: UserResourceService, private dialog: MatDialog,private accountResourceService:AccountResourceService,
+    public menuService: MenuService
+    ) { }
 
   ngOnInit(): void {
+    const createAuthority = 'roles:create-role';
+    const editAuthority = 'roles:update-role';
+    this.mainContentOptions.createBtn = this.hasAuthority(createAuthority) ? 'Create Role' : null;
+    this.mainContentOptions.cancleBtn = this.hasAuthority(editAuthority) ? 'Edit Role' : null;
     this.selectedRole = this.intercom.getPersist('selectedRole');
     console.log('ROLE: ', this.selectedRole);
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
@@ -49,6 +55,12 @@ export class RolePrivilegesScreenComponent implements OnInit {
 
     // Roles Sidebar Data
     this.getRoles();
+  }
+
+  hasAuthority(authority: string): boolean {
+    const authorities = this.menuService.getClickedMenuItemAuthorities();
+    console.log('Checking Authority:', authority, 'User Authorities:', authorities);
+    return authorities.includes(authority);
   }
 
   getRoles(){
@@ -96,7 +108,7 @@ let desc = "It was not possible to upload this file at moment please try again l
          });
 
          failPopup.afterClosed().subscribe(data =>{
-          this.router.navigate(['/screens/dashboard']);
+          this.router.navigate(['/fleet-mgmt/fleet-overview']);
          });
      }
     });

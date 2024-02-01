@@ -32,10 +32,25 @@ import { EditScheduleComponent } from './components/edit-schedule/edit-schedule.
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { TripDetailsComponent } from './screens/trip-details/trip-details.component';
 import { BatteryRangePredicitionComponent } from './screens/battery-range-predicition/battery-range-predicition.component';
+import { SlotBookingPopupComponent } from './components/slot-booking-popup/slot-booking-popup.component';
+import { MatRadioModule } from '@angular/material/radio';
+import { SlotBookedPopupComponent } from './components/slot-booked-popup/slot-booked-popup.component';
 import { FleetInsightsComponent } from './screens/fleet-insights/fleet-insights.component';
 import { VehicleInsightsComponent } from './screens/vehicle-insights/vehicle-insights.component';
 import { TripPlanningComponent } from './screens/trip-planning/trip-planning.component';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
+import { AddDataSetsComponent } from './screens/add-data-sets/add-data-sets.component';
+import { UploadFilesComponent } from './components/upload-files/upload-files.component';
+import { MatChipsModule } from '@angular/material/chips';
+import { TrainModelBatteryComponent } from './screens/train-model-battery/train-model-battery.component';
+import { ModelTrainingResultsComponent } from './screens/model-training-results/model-training-results.component';
+import { ModelTrainingStatusComponent } from './screens/model-training-status/model-training-status.component';
+import { EvBatteryComponent } from './screens/ev-battery/ev-battery.component';
+import { DataManagementComponent } from './screens/data-management/data-management.component';
+import { LiIonBatteryComponent } from './screens/li-ion-battery/li-ion-battery.component';
+import { ModelListComponent } from './screens/model-list/model-list.component';
+import { DataTransferService } from './service/data-transfer.service';
+
 
 @NgModule({
   declarations: [
@@ -52,7 +67,18 @@ import { MatButtonToggleModule } from '@angular/material/button-toggle';
     BatteryRangePredicitionComponent,
     FleetInsightsComponent,
     VehicleInsightsComponent,
-    TripPlanningComponent
+    TripPlanningComponent,
+    AddDataSetsComponent,
+    UploadFilesComponent,
+    TrainModelBatteryComponent,
+    ModelTrainingResultsComponent,
+    SlotBookingPopupComponent,
+    SlotBookedPopupComponent,
+    ModelTrainingStatusComponent,
+    EvBatteryComponent,
+    DataManagementComponent,
+    LiIonBatteryComponent,
+    ModelListComponent
   ],
   imports: [
     CommonModule,
@@ -74,8 +100,10 @@ import { MatButtonToggleModule } from '@angular/material/button-toggle';
     MatSliderModule,
     MatCheckboxModule,
     MatDialogModule,
+    MatChipsModule,
     MatSlideToggleModule,
     MatButtonToggleModule,
+    MatRadioModule,
     NgxDatatableModule.forRoot({
       messages: {
         emptyMessage: 'No data to display', // Message to show when array is presented, but contains no values
@@ -91,7 +119,8 @@ import { MatButtonToggleModule } from '@angular/material/button-toggle';
     {
       provide: RxStompService,
       useFactory: rxStompServiceFactory,
-    }
+    },
+    DataTransferService
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

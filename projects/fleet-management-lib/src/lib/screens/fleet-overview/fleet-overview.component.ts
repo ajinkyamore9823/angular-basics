@@ -1707,7 +1707,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit {
   }
   onClickYes: Subject<any> = new Subject();
   ngOnInit(): void {
-    this.intercom.setSelectedModule('fleet-mgmt');
+    this.intercom.setSelectedModule('dashboard');
     this.currentDistance = this.deviceTypeOptions[0].currentDistance;
     this.currentTrips = this.deviceTypeOptions[0].currentTrips;
     this.onClickYes.subscribe(data => {

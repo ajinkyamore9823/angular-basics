@@ -1,0 +1,68 @@
+@import "../../../../../../software-management-lib/src/lib/components/screens/packages-screen/packages-screen.component.scss";
+body {
+    overflow-y: auto;
+    overflow-x: auto;
+  }
+
+  .container-fluid py-4 px-5{
+    position: relative;
+    width: 93vw;
+    padding-top: 0px !important;
+  }
+
+  .row-vc{
+    background-color: rgba(41, 61, 74, 0.46); 
+    border-radius: 10px; 
+    padding: 10px; 
+    height: auto;
+    margin: 1em;
+  }
+
+  .flex{
+    padding-left: 3em; 
+    padding-top: 1.5em; 
+    padding-bottom: 1.5em;
+  }
+
+  .row{
+    font-family:'Helvetica Neue Medium'; 
+    font-size: 36px; 
+    color:#FFFFFF; 
+    letter-spacing: 0.77px; 
+    line-height: 22px;
+  }
+
+  .Card{
+    display: flex; 
+    justify-content: space-between;
+  }
+
+  .cards{
+    display: flex; 
+    flex-wrap: wrap; 
+    // justify-content: space-between;
+  }
+
+  .mat-card{
+    width: 280px;     
+    background-color: #6684FF; 
+    height: 120px; 
+    margin-top: 30px; 
+    margin-right: 20px; 
+    border-radius: 10px;
+  }
+
+  .mat-card-content{
+    text-align: center; 
+    font-size: 18px;
+  }
+
+  .mat-card-footer{
+    text-align: center; 
+    // margin-top: 40px; 
+    font-size: 18px; 
+    font-weight: 700;
+  }
+  
+
+ 

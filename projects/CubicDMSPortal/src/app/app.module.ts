@@ -19,6 +19,7 @@ import { environment } from '../environments/environment';
 import { ApplicationInterceptor } from './interceptors/application-interceptor.service';
 import { NgxPermissionsModule } from 'ngx-permissions';
 import { AccessControlModule } from 'access-control-lib';
+import { IntercomService } from 'common-lib';
 
 import 'hammerjs';
 
@@ -36,21 +37,8 @@ import * as atlas from 'azure-maps-control';
 
 import { KeycloakAngularModule, KeycloakService } from 'keycloak-angular';
 import { NgxSpinnerModule } from "ngx-spinner";
-
-function initializeKeycloak(keycloak: KeycloakService) {
-  return () =>
-    keycloak.init({
-      config: {
-        url: environment.keycloak.issuer,
-        realm: environment.keycloak.realm,
-        clientId: environment.keycloak.clientId,
-      },
-      initOptions: {
-        onLoad: 'check-sso',
-        silentCheckSsoRedirectUri: window.location.origin + '/auth/login',
-      }
-    });
-}
+import { LoginSsoServiceService } from 'authentication-lib';
+import { config } from 'process';
 
 /* ***************************************************** */
 
@@ -64,7 +52,6 @@ export function apiConfigFactory(): Configuration {
   };
   return new Configuration(params);
 }
-
 
 @NgModule({
   declarations: [
@@ -109,13 +96,13 @@ export function apiConfigFactory(): Configuration {
     deps: [AppConfig],
     multi: true
   }, 
-
   /* **************************************** */
+   // check if require
   {
     provide: APP_INITIALIZER,
     useFactory: initializeKeycloak,
     multi: true,
-    deps: [KeycloakService],
+    deps: [LoginSsoServiceService,KeycloakService,IntercomService], // check if login required
   },
 
   /* **************************************** */
@@ -127,3 +114,10 @@ export function apiConfigFactory(): Configuration {
   bootstrap: [AppComponent]
 })
 export class AppModule { }
+
+function initializeKeycloak(loginsso: LoginSsoServiceService, _keycloakInstance: KeycloakService, intercom:IntercomService){
+  return async() => {
+    const currentConfig = intercom?.getPersist('currentRealm') ? loginsso.getKeycloakConfig(intercom?.getPersist('currentRealm')) : loginsso.currentRealm;
+    await loginsso.init(currentConfig);
+  };
+};
