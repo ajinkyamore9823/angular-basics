@@ -96,7 +96,7 @@ export class ProgramDataResourceService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.post<ProgramRespDTO>(`${this.basePath}/api/create-program`,
+        return this.httpClient.post<ProgramRespDTO>(`${this.basePath}/api/program`,
             programData,
             {
                 withCredentials: this.configuration.withCredentials,
@@ -108,7 +108,7 @@ export class ProgramDataResourceService {
     }
 
     /**
-     * getAllProgramByName
+     * This api endpoint will return program data assosiated with the name.
      * 
      * @param tag tag
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
@@ -143,7 +143,7 @@ export class ProgramDataResourceService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<GetProgramDTO>(`${this.basePath}/api/get-program-data/name`,
+        return this.httpClient.get<GetProgramDTO>(`${this.basePath}/api/program/name`,
             {
                 params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
@@ -155,7 +155,7 @@ export class ProgramDataResourceService {
     }
 
     /**
-     * getAllProgram
+     * This api endpoint will return the list of all programs
      * 
      * @param page Page number of the requested page
      * @param size Size of a page
@@ -199,7 +199,7 @@ export class ProgramDataResourceService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<PageOfGetProgramDTO>(`${this.basePath}/api/get-program-data`,
+        return this.httpClient.get<PageOfGetProgramDTO>(`${this.basePath}/api/programs`,
             {
                 params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
