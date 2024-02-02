@@ -8,6 +8,7 @@ import { DeletePopupComponent } from '../delete-popup/delete-popup.component';
 import { GetAllProjectDataDTO, PageOfGetProgramDTO, PageOfGetProjectDTO, ProgramDataResourceService, ProjectDataResourceService } from 'api-lib';
 import { GetProjectDTO } from 'api-lib/model/getProjectDTO';
 import { GetProgramDTO } from 'api-lib/model/getProgramDTO';
+import { ProgramSelectionPopupComponent } from '../../popups/program-selection-popup/program-selection-popup.component';
 
 // const single1 = [
 //   {
@@ -196,5 +197,16 @@ export class JoinProgramComponent implements OnInit {
     // });
 
     
+  }
+
+  onAddProgramClick(){
+    const dialogRef = this.dialog.open(ProgramSelectionPopupComponent);
+    // dialogRef.afterClosed().subscribe(result => {
+
+    //   console.log('The dialog was closed', result);
+    //   // this.intercom.setPersist('customersVal',result);
+    //   this.selectedRoles = result;
+    //   this.newUserForm.patchValue({ userRoles: result.map(r => r.name).join(', ') });
+    // });
   }
 }

@@ -1,4 +1,4 @@
-@import "../../../../../../software-management-lib/src/lib/components/screens/packages-screen/packages-screen.component.scss";
+//@import "../../../../../../software-management-lib/src/lib/components/screens/packages-screen/packages-screen.component.scss";
 
 body {
     overflow-y: auto;
@@ -57,23 +57,28 @@ body {
     height: 130px;
   }
 
-  .join{
-    position:relative ; 
-    height: 297px;
+  .join {
+    display: flex;
+    flex-direction: column;
+    height: auto; /* Allow the container to grow based on its content */
   }
 
-  .cards1{
-    display: flex; 
-    justify-content: space-between;
+  .cards-wrapper {
+    flex-grow: 1; /* Allow the cards to take up the available space within .join */
   }
-
-  .cards{
-    display: flex; 
-    justify-content: space-between;
+  
+  .cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px; /* Adjust gap as needed */
+    flex-grow: 1; /* Allow the cards to take up the available space within .cards-wrapper */
   }
+// .view-all-btn {
+//   margin-top: 10px; /* Adjust margin-top as needed */
+// }
 
   .mat-card{
-    width: 320px; 
+    width: 280px; 
     background-color: #6684FF; 
     height: 120px; 
     margin-top: 30px; 
@@ -104,3 +109,38 @@ body {
     width: 100px;
     border: 1px solid white;
   }
+
+//   .row-sb {
+//     display: flex;
+//     justify-content: space-between;
+// }
+
+.join-text {
+  margin-right: 40px; /* Adjust the margin as needed to reduce space */
+}
+
+.search-wrapper {
+  display: flex;
+  border: 1px solid #7B7B7B;
+  border-radius: 5px;
+  padding: 10px 12px;
+  align-items: center;
+  width: 70%; /* Adjust the width as needed, this is just an example */
+  max-width: 400px; /* You can set a max-width if necessary */
+  height: 48px;
+  margin-right: auto;
+}
+
+.search-icon {
+    height: 16px;
+    width: 16px;
+    margin-right: 4px;
+}
+
+.search-input {
+    background: transparent;
+    outline: none;
+    border: none;
+    color: var(--text);
+    width: 100%;
+}

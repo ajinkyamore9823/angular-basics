@@ -1,8 +1,8 @@
-@import "../../../../../../software-management-lib/src/lib/components/screens/packages-screen/packages-screen.component.scss";
+//@import "../../../../../../software-management-lib/src/lib/components/screens/packages-screen/packages-screen.component.scss";
 
 body {
     overflow-y: auto;
-    overflow-x: hidden;
+    overflow-x: auto;
   }
 
   .dashbord-rows{
@@ -84,5 +84,29 @@ body {
 // }
 
 
+.search-wrapper {
+  display: flex;
+  border: 1px solid #7B7B7B;
+  border-radius: 5px;
+  padding: 10px 12px;
+  align-items: center;
+  width: 70%; /* Adjust the width as needed, this is just an example */
+  max-width: 400px; /* You can set a max-width if necessary */
+  height: 48px;
+  // margin-right: auto;
+}
 
+.search-icon {
+    height: 16px;
+    width: 16px;
+    margin-right: 4px;
+}
+
+.search-input {
+    background: transparent;
+    outline: none;
+    border: none;
+    color: var(--text);
+    width: 100%;
+}
 

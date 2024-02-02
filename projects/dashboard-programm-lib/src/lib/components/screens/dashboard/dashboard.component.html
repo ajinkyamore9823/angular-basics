@@ -61,17 +61,16 @@
         <div class="style">
 
           <div class="row-vc1">
-            <!-- <div style="flex: 9;"> -->
               <div class="join">
                 <div class="flex">
                   <div class="row-sb p-3  vcenter">
                     <div class="row">
-                    <div>
+                    <div class="join-text">
                       Join a Program
                     </div>
                   </div>
         
-                  <div class="search-wrapper mt-3" style="width: 386px;margin-left: 40px;margin-right: 454px;">
+                  <div class="search-wrapper mt-3" >
                     <input class="search-input" placeholder="Search" type="search"
                         [(ngModel)]="searchQuery"
                         (ngModelChange)="applySearch()">
@@ -79,7 +78,8 @@
                   </div>
                   </div>
                   
-                    <div class="cards1">
+                  <div class="row-sb p-3">
+                    <div class="cards-wrapper">
                       <div class="cards">
                         <mat-card *ngFor="let program of programs"  (click)="handleCardClick(program.name)">
                           <mat-card-content >
@@ -90,21 +90,17 @@
                           </mat-card-footer>
                         </mat-card>
                       </div>
+                    </div>
                     
-                      <div class="example-button-row" >
+                      <div class="view-all-btn">
                         <button mat-raised-button  (click)="onViewAllClick()">VIEW ALL</button>
                       </div>
-                      <!-- <mat-card style="width: 290px; background-color: #6684FF; height: 120px; margin-top: 30px; margin-right: 20px;border-radius: 10px;" (click)="onViewAllClick()">
-                        <mat-card-content style="font-size: 18px;font-weight: 700;text-align: center;margin-top: 40px;">
-                          VIEW ALL
-                        </mat-card-content>
-                      </mat-card> -->
-                    
                     </div>
+                    
+                    <!-- </div> -->
                  
                 </div>
               </div>
-            <!-- </div> -->
           </div>
         </div>
       <!-- </div> -->
