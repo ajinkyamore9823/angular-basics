@@ -110,3 +110,31 @@ body {
     width: 100%;
 }
 
+.stepper-section {
+	max-width: 100%;
+	flex: 1;
+	margin-top: 20px;
+	margin-bottom: 0px;
+  margin-left: 40px;
+
+	::ng-deep {
+		.mat-stepper-horizontal-line {
+			margin-top: 10px;
+		}
+	}
+}
+
+.content-wrapper {
+	::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::before,
+	::ng-deep [dir=rtl] .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::before,
+	::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::after,
+	::ng-deep [dir=rtl] .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::after {
+		top: 10px !important;
+	}
+}
+
+.project-blocks {
+  display: block;
+  padding: 0 25px;
+}
+
