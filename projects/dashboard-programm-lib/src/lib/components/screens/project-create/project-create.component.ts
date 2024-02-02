@@ -86,8 +86,8 @@ export class ProjectCreateComponent implements OnInit {
     this.firstFormGroup = this._formBuilder.group({
       applicationName: ['', Validators.required],
       supportEmail: ['', [Validators.required, Validators.email]],
-      description: ['', Validators.required]
-      // locals: ['', Validators.required]
+      description: ['', Validators.required],
+      locals: ['', Validators.required]
     });
 
     this.secondFormGroup = this._formBuilder.group({
@@ -169,7 +169,7 @@ export class ProjectCreateComponent implements OnInit {
 
     const uploadReq = {
       blobPath: `${this.projectName}-${this.version}/`,
-      fileType: 'HERO_IMG_FILE',
+      fileType: "HERO_IMG_FILE",
       filename: this.heroImage.name,
       signingAgent: 'CLIENT_SIGNED'
     };
@@ -183,7 +183,7 @@ export class ProjectCreateComponent implements OnInit {
       }
     });
     
-    this.projectDataResourceService.createFlUpldReqUsingPOST(uploadReq as any).subscribe(
+    this.projectDataResourceService.createFlUpldReqUsingGET(uploadReq.blobPath,uploadReq.filename,uploadReq.fileType).subscribe(
       (x: any) => {
         if(x.fileStorageUrl && x.uploadSecurityData) {
           const url = x.fileStorageUrl + '?' + x.uploadSecurityData;
@@ -256,7 +256,7 @@ export class ProjectCreateComponent implements OnInit {
       }
     });
     
-    this.projectDataResourceService.createFlUpldReqUsingPOST(uploadReq as any).subscribe(
+    this.projectDataResourceService.createFlUpldReqUsingGET(uploadReq.blobPath,uploadReq.filename,uploadReq.fileType).subscribe(
       (x: any) => {
         if(x.fileStorageUrl && x.uploadSecurityData) {
           const url = x.fileStorageUrl + '?' + x.uploadSecurityData;
@@ -455,7 +455,7 @@ export class ProjectCreateComponent implements OnInit {
       }
     });
     
-    this.projectDataResourceService.createFlUpldReqUsingPOST(uploadReq as any).subscribe(
+    this.projectDataResourceService.createFlUpldReqUsingGET(uploadReq.blobPath,uploadReq.filename,uploadReq.fileType).subscribe(
       (x: any) => {
         if(x.fileStorageUrl && x.uploadSecurityData) {
           const url = x.fileStorageUrl + '?' + x.uploadSecurityData;
