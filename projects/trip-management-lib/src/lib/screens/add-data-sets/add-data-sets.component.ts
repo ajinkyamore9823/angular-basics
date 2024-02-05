@@ -136,7 +136,7 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
           },(err) => {
             let title = "Dataset Already Exist"
             let desc = "Dataset with below title or vehicle Id already exist."
-            if(err.status === 400){
+            if(err.status === 400 && err.error.title === 'TITTLE_OR_VEHICLE_ID_ALREADY_PRESENT'){             
               this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
             }
           }

@@ -236,10 +236,13 @@ export class TrainModelBatteryComponent implements OnInit,OnChanges,OnDestroy {
         this.intercom.showToaster(successMessage, desc, TOASTER_TYPES.SUCCESS);
 
       }, error => {
-        if (error.error && error.error.message) {
+        if (error.status === 400 && error.error.title === 'ALREADY_IN_PROGRESS') {
+          let title = "Already In Progress"
+          let desc = 'Model training is already in progress for the same dataset.';
+          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+        } else if (error.error && error.error.message) {
           this.intercom.showToaster('Error', error.error.message, TOASTER_TYPES.ERROR);
         }
-
       });
   }
 
