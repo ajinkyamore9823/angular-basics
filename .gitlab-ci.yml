@@ -54,7 +54,6 @@ test:karma:
     - shell_fmp_04
 
 
-
 deploy-frontend:
   stage: deploy
   dependencies:
