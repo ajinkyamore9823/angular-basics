@@ -27,7 +27,6 @@ describe('PendingChangesGuardGuard', () => {
     const result = guard.canDeactivate(component);
   
     expect(result).toBe(false);
-  
     expect(canDeactivateSpy).toHaveBeenCalled();
   });
 
