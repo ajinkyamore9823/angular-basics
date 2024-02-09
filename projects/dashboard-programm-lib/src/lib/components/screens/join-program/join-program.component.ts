@@ -9,6 +9,7 @@ import { GetAllProjectDataDTO, PageOfGetProgramDTO, PageOfGetProjectDTO, Program
 import { GetProjectDTO } from 'api-lib/model/getProjectDTO';
 import { GetProgramDTO } from 'api-lib/model/getProgramDTO';
 import { ProgramSelectionPopupComponent } from '../../popups/program-selection-popup/program-selection-popup.component';
+import { SubmitPopupComponent } from '../../popups/submit-popup/submit-popup.component';
 
 // const single1 = [
 //   {
@@ -53,7 +54,7 @@ export class JoinProgramComponent implements OnInit {
   designatedTotal: number;
   Connlabel = 'Approved';
   Faultlabel = 'Rejected';
-  Opelabel = 'In Progress';
+  Opelabel = 'Submitted';
   colorScheme1 = {
     domain: ['#15CB35']
   };
@@ -100,7 +101,7 @@ export class JoinProgramComponent implements OnInit {
       // Update your chart data based on the response from the backend
       this.single1 = [{ name: '', value: data.approvedProject }];
       this.single2 = [{ name: '', value: data.rejectedProject }];
-      this.single3 = [{ name: '', value: data.inProgressProject }];
+      this.single3 = [{ name: '', value: data.submittedProject }];
 
       // Update other properties if needed
       this.designatedTotal = data.totalProject;
@@ -195,7 +196,7 @@ export class JoinProgramComponent implements OnInit {
         // Successful submission
         dialogRef.close();
   
-        const successDialogRef = this.dialog.open(PopupComponent, {
+        const successDialogRef = this.dialog.open(SubmitPopupComponent, {
           data: {
             title: 'Success',
             description: response.successMessage || 'Project Submitted Successfully!',
@@ -206,16 +207,6 @@ export class JoinProgramComponent implements OnInit {
   
         setTimeout(() => {
           successDialogRef.close();
-  
-          // // Update the project status
-          // project.status = 'SUBMITTED';
-  
-          // // Set the completion state on the stepper steps
-          // this.stepper.steps.toArray().forEach((step, index) => {
-          //   step.completed = index < 1; // Mark the first step as completed
-          // });
-  
-          // this.stepper.selectedIndex = 1; // Move to the second step
         }, 3000); 
 
       this.fetchProjects();

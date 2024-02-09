@@ -17,13 +17,13 @@ export interface GetProjectStatusDTO {
      */
     approvedProject: number;
     /**
-     * This will project locals from frontend
-     */
-    inProgressProject: number;
-    /**
      * This will project description from frontend
      */
     rejectedProject: number;
+    /**
+     * This will project locals from frontend
+     */
+    submittedProject: number;
     /**
      * This will project name from frontend
      */

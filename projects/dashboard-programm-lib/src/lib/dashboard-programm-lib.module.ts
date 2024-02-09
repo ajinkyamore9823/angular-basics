@@ -29,6 +29,7 @@ import { DashboardComponent } from './components/screens/dashboard/dashboard.com
 import { ProgramSelectionPopupComponent } from './components/popups/program-selection-popup/program-selection-popup.component';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatRadioButton, MatRadioModule } from '@angular/material/radio';
+import { SubmitPopupComponent } from './components/popups/submit-popup/submit-popup.component';
 
 
 @NgModule({
@@ -42,7 +43,8 @@ import { MatRadioButton, MatRadioModule } from '@angular/material/radio';
     DeletePopupComponent,
     ViewAllComponent,
     DashboardComponent,
-    ProgramSelectionPopupComponent
+    ProgramSelectionPopupComponent,
+    SubmitPopupComponent
   ],
   imports: [
     FormsModule,
