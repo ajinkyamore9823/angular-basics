@@ -41,6 +41,10 @@ body {
   // }
 }
 
+::ng-deep .mat-horizontal-stepper-header{
+  pointer-events: none !important;
+}
+
 // ::ng-deep  .mat-step-text-label {
 //   color: #FFF !important;
 // }
@@ -137,4 +141,26 @@ body {
   display: block;
   padding: 0 25px;
 }
+
+.vertical-line {
+  border-left: 2px solid #fff; /* Adjust the color and width as needed */
+  height: 188px; /* Adjust the height as needed */
+  margin: 0;
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+/* Add this to your component's CSS file or global styles */
+.disabled-button {
+  background-color: #127ACA; /* Set the desired background color when disabled */
+  color: white;
+  margin-right: auto;
+  border-radius: 5px;
+  height: 40px;
+  width: 120px;
+  border: none;
+  opacity: 0.5; /* Set the desired opacity for the faded appearance */
+  cursor: not-allowed; /* Change cursor to indicate the button is not clickable */
+}
+
 

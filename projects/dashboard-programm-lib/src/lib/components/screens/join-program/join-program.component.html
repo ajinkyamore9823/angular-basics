@@ -95,21 +95,17 @@
                   <div class="row" style="position:relative ;">
                     <div style="display: flex; align-items: center;">
                       <!-- <div class="row-sb p-3 vcenter"> -->
+                        <div style="border-right: 2px solid #6D6E70;height: 185px;">
                       <div
-                        style="padding-left: 3em; padding-top: 1.5em; padding-bottom: 1.5em; border-right: solid 1px #e4e7e9; padding-right: 1em; height: 150px;margin-bottom: 35px;margin-top: 30px;">
+                        style="padding-left: 3em; padding-top: 1.5em; padding-bottom: 1.5em;padding-right: 1em; height: 150px;margin-bottom: 35px;margin-top: 30px;">
                         <p
                           style="color: #BBBDC0; font-family: 'Helvetica Neue'; font-size: 18px; letter-spacing: 0.86px; line-height: 22px;">
                           Total Projects
                         </p>
                         <div style="font-size: 40px;">{{ totalProjects }}</div>
                       </div>
-                      <!-- <img src="/assets/img/Group 56.svg" style="margin-left: 80px;"> 
-                    <img src="/assets/img/Connection Status.svg" style="margin-left: 10px;"> 
-                    <img src="/assets/img/Group 57.svg" style="margin-left: 190px;">
-                    <img src="/assets/img/Connection Status 1.svg"style="margin-left: 10px;" > 
-                    <img src="/assets/img/Group 58.svg" style="margin-left: 300px;"> 
-                    <img src="/assets/img/Connection Status 2.svg" style="margin-left: 10px;">  -->
-                      <!-- </div> -->
+                    </div>
+        
                       <div class="row-vc" style="position: relative;margin-top: 20px;">
                         <div style="text-align: -webkit-right;flex: 4;">
                           <a style="cursor:pointer">
@@ -118,6 +114,7 @@
                             </ngx-charts-pie-grid>
                           </a>
                         </div>
+                        <hr class="vertical-line">
                         <div style="text-align: -webkit-center;flex: 4;">
                           <a style="cursor:pointer">
                             <ngx-charts-pie-grid [view]="view" [label]="Faultlabel" [designatedTotal]="designatedTotal"
@@ -125,6 +122,7 @@
                             </ngx-charts-pie-grid>
                           </a>
                         </div>
+                        <hr class="vertical-line">
                         <div style=" text-align: -webkit-left;flex: 4;">
                           <a style="cursor:pointer">
                             <ngx-charts-pie-grid [view]="view" [label]="Opelabel" [designatedTotal]="designatedTotal"
@@ -182,127 +180,6 @@
             </div>
           </div>
         
-        <!-- <div class="py-3" style="margin-top: 80px;">
-        <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;gap: 16px;">
-
-          <div class="row-vc" style="background-color:rgba(41,61,74,0.46) ;border-radius: 10px;padding: 10px;">
-            <div style="flex: 9;">
-              <div class="row-vc" style="position:relative ; height: 194px;">
-                <div style="padding-left: 3em; padding-top: 1.5em;padding-bottom: 1.5em;">
-                  <div class="row-sb p-3 vcenter" >
-                    <p style="gap: 16px; font-size: 18px;">Project1
-                    </p>
-                    <p style="margin-left: 40px; gap: 16px; font-size: 18px;">version1</p>
-                    <mat-horizontal-stepper [linear]="true" #stepper labelPosition="bottom"
-                      style="width: 1200px; flex: 1; margin-top: 20px; margin-bottom: 0px; margin-left: 40px;">
-                      <mat-step label="Submitted"></mat-step>
-                      <mat-step label="Reviewed"></mat-step>
-                      <mat-step label="Published"></mat-step>
-                    </mat-horizontal-stepper>
-                  </div>   
-                  <div class="row-sb p-3 vcenter" style="border-top: 1px solid rgb(102, 98, 98);" >
-                    <button mat-raised-button style="background-color:transparent; color: white; margin-right: 10px; border-radius: 5px; height: 40px; width: 193px; border: 1px solid white;">
-                      ADD TO PROGRAM
-                     </button>
-                    <div class="button-container" style="display: flex; align-items: center;gap: 10px;">
-                    
-                  
-                      <button mat-raised-button style="background-color: transparent; color: #F67570; margin-right: auto; border-radius: 5px; height: 40px; width: 136px; border: 1px solid #F67570;gap: 10px;" (click)="onDeletClick()">
-                        <img src="/assets/img/Delete1.svg"> DELETE
-                      </button>
-                      <button mat-raised-button style="background-color: transparent; color: white; margin-right: auto; border-radius: 5px; height: 40px; width: 111px; border: 1px solid white;gap: 10px;">
-                        <img src="/assets/img/Edit.svg">EDIT
-                      </button>
-                      <button mat-raised-button style="background-color: #127ACA; color: white; margin-right: auto; border-radius: 5px; height: 40px; width: 120px; border: none;"(click)="submitProject()">
-                        SUBMIT
-                      </button>
-                    </div>
-                  </div>                           
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div> -->
-        <!-- <div class="py-3" >
-        <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;gap: 16px;">
-          <div class="row-vc" style="background-color:rgba(41,61,74,0.46) ;border-radius: 10px;padding: 10px;">
-            <div style="flex: 9;">
-              <div class="row-vc" style="position:relative ; height: 194px;">
-                <div style="padding-left: 3em; padding-top: 1.5em;padding-bottom: 1.5em;">
-                  <div class="row-sb p-3 vcenter" >
-                    <p style="gap: 16px; font-size: 18px;">{{ appData?.project2?.appName }}</p>
-                    <p style="margin-left: 40px; gap: 16px; font-size: 18px;">{{ appData?.project2?.version }}</p>
-                    <mat-horizontal-stepper [linear]="true" #stepper labelPosition="bottom"
-                    style="width: 1200px; flex: 1; margin-top: 20px; margin-bottom: 0px; margin-left: 40px;">
-                    <mat-step label="Submitted"></mat-step>
-                    <mat-step label="Reviewed"></mat-step>
-                    <mat-step label="Published"></mat-step>
-                  </mat-horizontal-stepper>
-                  </div>   
-                  <div class="row-sb p-3 vcenter" style="border-top: 1px solid rgb(102, 98, 98);" >
-                    <button mat-raised-button style="background-color:transparent; color: white; margin-right: 10px; border-radius: 5px; height: 40px; width: 193px; border: 1px solid white;">
-                      PROGRAM 22
-                     </button>
-                    <div class="button-container" style="display: flex; align-items: center;gap: 10px;">
-                    
-                  
-                      <button mat-raised-button style="background-color: transparent; color: #F67570; margin-right: auto; border-radius: 5px; height: 40px; width: 136px; border: 1px solid #F67570;gap: 10px;" (click)="onDeletClick()">
-                        <img src="/assets/img/Delete1.svg"> DELETE
-                      </button>
-                      <button mat-raised-button style="background-color: transparent; color: white; margin-right: auto; border-radius: 5px; height: 40px; width: 111px; border: 1px solid white;gap: 10px;">
-                        <img src="/assets/img/Edit.svg">EDIT
-                      </button>
-                      <button mat-raised-button style="background-color: #127ACA; color: white; margin-right: auto; border-radius: 5px; height: 40px; width: 120px; border: none;"(click)="submitProject()">
-                        SUBMIT
-                      </button>
-                    </div>
-                  </div>                           
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div> -->
-        <!-- <div class="py-3" >
-        <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;gap: 16px;">
-
-          <div class="row-vc" style="background-color:rgba(41,61,74,0.46) ;border-radius: 10px;padding: 10px;">
-            <div style="flex: 9;">
-              <div class="row-vc" style="position:relative ; height: 194px;">
-                <div style="padding-left: 3em; padding-top: 1.5em;padding-bottom: 1.5em;">
-                  <div class="row-sb p-3 vcenter" >
-                    <p style="gap: 16px; font-size: 18px;">{{ appData?.project3?.appName }}</p>
-                    <p style="margin-left: 40px; gap: 16px; font-size: 18px;">{{ appData?.project3?.version }}</p>
-                    <mat-horizontal-stepper [linear]="true" #stepper labelPosition="bottom"
-                      style="width: 1200px; flex: 1; margin-top: 20px; margin-bottom: 0px; margin-left: 40px;">
-                      <mat-step label="Submitted"></mat-step>
-                      <mat-step label="Reviewed"></mat-step>
-                      <mat-step label="Published"></mat-step>
-                    </mat-horizontal-stepper>
-                  </div>   
-                  <div class="row-sb p-3 vcenter" style="border-top: 1px solid rgb(102, 98, 98);" >
-                    
-                    <div class="button-container" style="display: flex; align-items: center;gap: 10px;margin-left: 1020px;">
-                    
-                  
-                      <button mat-raised-button style="background-color: transparent; color: #F67570; margin-right: auto; border-radius: 5px; height: 40px; width: 136px; border: 1px solid #F67570;gap: 10px;"(click)="onDeletClick()">
-                        <img src="/assets/img/Delete1.svg"> DELETE
-                      </button>
-                      <button mat-raised-button style="background-color: transparent; color: white; margin-right: auto; border-radius: 5px; height: 40px; width: 111px; border: 1px solid white;gap: 10px;">
-                        <img src="/assets/img/Edit.svg">EDIT
-                      </button>
-                      <button mat-raised-button style="background-color: #127ACA; color: white; margin-right: auto; border-radius: 5px; height: 40px; width: 120px; border: none;">
-                        SUBMIT
-                      </button>
-                    </div>
-                  </div>                           
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div> -->
         <div *ngFor="let project of projects">
           <div  *ngIf="project">
             <div style="background-color: rgba(41, 61, 74, 0.46); border-radius: 8px; margin: 1em; gap: 16px;">
@@ -311,30 +188,56 @@
                   <!-- TO-DO - code need to  change in other blocks -->
                   <div class="project-blocks content-wrapper">
                     <div>
-                      <div class="row-sb p-3 vcenter">
+                      <div class="row-sb p-3 vcenter ">
                         <div style="width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
                           <p style="gap: 16px; font-size: 18px;">{{ project.name }}</p>
                         </div>
                           <p style="margin-left: 40px; gap: 16px; font-size: 18px;">{{ getVersion() }}</p>
-                        <mat-horizontal-stepper class="stepper-section" 
-                                                [linear]="true" 
-                                                #stepper 
-                                                labelPosition="bottom">
-                          <mat-step label="Submitted"></mat-step>
-                          <mat-step label="Reviewed"></mat-step>
-                          <mat-step label="Published"></mat-step>
-                        </mat-horizontal-stepper> <!-- Display version instead of description -->
+                          <mat-horizontal-stepper class="stepper-section" [linear]="true" #stepper [selectedIndex]="project.selectedTabIndex" labelPosition="bottom"
+                          style="width: 1200px; flex: 1; margin-top: 20px; margin-bottom: 0px; margin-left: 40px;">
+                          <!-- <mat-step label="Submitted"></mat-step> -->
+                          <mat-step label="SUBMITTED"
+                                    [state]="project.status === 'SUBMITTED' ||
+                                             project.status === 'Reviewed' || project.status === 'Published' ? 'done' : 'number' ">
+                          </mat-step>
+                          <mat-step label="Reviewed"
+                                    [state]="project.status === 'Reviewed' || project.status === 'Published' ? 'done' : 'number' "></mat-step>
+                          <mat-step label="Published" [state]="project.status === 'Published' ? 'done' : 'number' "></mat-step>
+                          
+                          <ng-template matStepperIcon="edit" let-index="index">
+                            <mat-icon>edit</mat-icon>
+                          </ng-template>
+                          <ng-template matStepperIcon="done" let-index="index">
+                            <mat-icon class="stepper-checked">checked</mat-icon>
+                          </ng-template>
+                          <ng-template matStepperIcon="number" let-index="index">
+                            {{index + 1}}
+                          </ng-template>
+                        </mat-horizontal-stepper>
                       </div>
                       <div class="row-sb p-3 vcenter" style="border-top: 1px solid rgb(102, 98, 98);">
                         <ng-container *ngIf="hasPrograms(project); else addToProgramButton">
-                          <p style="margin-right: 10px; font-size: 18px;">{{ getProgramName(project) }}</p>
-                        </ng-container>
+                          <button mat-raised-button
+                                  *ngIf="project.status === 'INPROGRESS'; else otherStyles"
+                                  style="background-color: transparent; color: white; margin-right: 10px; border-radius: 5px; height: 40px; width: 193px; border: 1px solid white; font-size: 16px;">
+                              {{ getProgramName(project) }}
+                          </button>
+                          <ng-template #otherStyles>
+                              <p
+                              style="margin-right: 10px; font-size: 18px; color: white;">
+                                  {{ getProgramName(project) }}
+                          </p>
+                          </ng-template>
+                      </ng-container>
+                      
                         <ng-template #addToProgramButton>
                           <button mat-raised-button
-                            style="background-color: transparent; color: white; margin-right: 10px; border-radius: 5px; height: 40px; width: 193px; border: 1px solid white;" (click)="onAddProgramClick()">
-                            ADD TO PROGRAM
+                                  style="background-color: transparent; color: white; margin-right: 10px; border-radius: 5px; height: 40px; width: 193px; border: 1px solid white;"
+                                  (click)="onAddProgramClick(project)">
+                            {{ mappedProgramName || 'ADD TO PROGRAM' }}
                           </button>
                         </ng-template>
+                        
 
                         <div class="button-container" style="display: flex; align-items: center; gap: 10px;">
                           <button mat-raised-button
@@ -347,8 +250,10 @@
                             <img src="/assets/img/Edit.svg">&nbsp;&nbsp;  EDIT
                           </button>
                           <button mat-raised-button
+                          [disabled]="project.status === 'SUBMITTED'"
+                          [ngClass]="{'disabled-button': project.status === 'SUBMITTED'}"
                             style="background-color: #127ACA; color: white; margin-right: auto; border-radius: 5px; height: 40px; width: 120px; border: none;"
-                            (click)="submitProject()">
+                            (click)="submitProject(project)">
                             SUBMIT
                           </button>
                         </div>
@@ -363,41 +268,37 @@
         </div>
 
         <!-- <div class="py-3"> -->
-          <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;gap: 16px;">
+          <div style="background-color: rgba(41, 61, 74, 0.46); border-radius: 8px; margin: 1em; gap: 16px;">
 
-            <div class="row-vc" style="background-color:rgba(41,61,74,0.46) ;border-radius: 10px;padding: 10px;">
-              <div style="flex: 9;">
-                <div class="row-vc" style="position:relative ; height: 240px;">
-                  <div style="padding-left: 3em; padding-top: 1.5em;padding-bottom: 1.5em;">
-                    <div class="row-sb p-3  vcenter">
-                      <div class="row"
-                        style="font-family:'Helvetica Neue Medium'; font-size: 36px; color:#FFFFFF; letter-spacing: 0.77px; line-height: 22px; ">
-                        <div>
-                          My Program
+            <div class="row-vc" style="background-color: rgba(41, 61, 74, 0.46); border-radius: 10px; padding: 10px;">
+                <div class="row-vc" style="position: relative; height: 240px;">
+                    <div style="padding-left: 3em; padding-top: 1.5em; padding-bottom: 1.5em;">
+                        <div class="row-sb p-3  vcenter">
+                            <div class="row"
+                                 style="font-family:'Helvetica Neue Medium'; font-size: 36px; color:#FFFFFF; letter-spacing: 0.77px; line-height: 22px; ">
+                                <div>
+                                    My Program
+                                </div>
+                            </div>
                         </div>
-                      </div>
+                        <div class="row-sb p-3  vcenter">
+                            <div class="cards" style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                                <ng-container *ngFor="let program of programs.slice(0, 2)">
+                                    <mat-card *ngIf="program"
+                                              style="flex: 0 0 calc(50% - 50px); background-color: #6684FF; height: 102px; margin-top: 30px; margin-right: 50px;width: 500px;">
+                                        <mat-card-content style="display: flex; justify-content: center; align-items: center;">
+                                            <p style="font-size: 18px; font-weight: 700; margin-top: 24px; margin-right: 80px; align:center">{{ program.name }}</p>
+                                        </mat-card-content>
+                                    </mat-card>
+                                </ng-container>
+                            </div>
+                        </div>
                     </div>
-                    <div class="row-sb p-3  vcenter">
-                      <div class="cards" style="display: flex; justify-content: space-between;">
-                        <!-- Use *ngFor to loop through the first 2 programs and render a card for each -->
-                        <ng-container *ngFor="let program of programs.slice(0, 2)">
-                          <mat-card *ngIf="program"
-                            style="width: 510px; background-color: #6684FF; height: 102px; margin-top: 30px; margin-right: 50px;">
-                            <mat-card-content style="display: flex; justify-content: center; align-items: center;">
-                              <p
-                                style="font-size: 18px; font-weight: 700; margin-top: 24px; margin-right: 80px; align:center">
-                                {{ program.name }}</p>
-                            </mat-card-content>
-                          </mat-card>
-                        </ng-container>
-                      </div>
-
-                    </div>
-                  </div>
                 </div>
-              </div>
             </div>
-          </div>
+        
+        </div>
+        
         <!-- </div> -->
       </div>
     </div>
