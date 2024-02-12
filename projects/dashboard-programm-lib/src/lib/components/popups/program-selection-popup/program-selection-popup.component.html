@@ -2,16 +2,16 @@
 <div class="block">
             <h2 class="h2">Add program</h2>
             <div *ngFor="let program of programs" class="program-container">
-                <mat-checkbox class="checkbox"></mat-checkbox>
+                <mat-radio-button class="checkbox" (click)="onProgramSelected(program)"></mat-radio-button>
                 <div class="program-info">
                     <span class="program-name">{{ program.name }}</span>
                 </div>
             </div>
             
-
         <div class="buttons">
             <div class="display">
-                <button class="Add" mat-raised-button>
+                <button class="Add" mat-raised-button
+                (click)="onDone()">
                     ADD
                    </button>
                 <button class="cancel" mat-raised-button 

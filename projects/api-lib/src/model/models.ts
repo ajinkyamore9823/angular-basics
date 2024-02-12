@@ -466,3 +466,4 @@ export * from './allProjectDataDTO';
 export * from './projectUpdateDTO';
 export * from './tokenRespDTO';
 export * from './binaryFileUpdateRequestDTO'
+export * from './projectProgramMappingDTO';

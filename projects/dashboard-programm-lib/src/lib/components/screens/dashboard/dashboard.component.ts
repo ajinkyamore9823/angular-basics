@@ -30,6 +30,8 @@ export class DashboardComponent implements OnInit {
   totalPrograms: number;
   programs: Array<GetProgramDTO> = []; 
   originalPrograms: Array<GetProgramDTO> = [];
+  apiCompleted: boolean = false;
+  
 
 
   ngOnInit(): void {
@@ -53,13 +55,21 @@ export class DashboardComponent implements OnInit {
   }
 
   fetchPrograms() {
-    const pageSize = 4;  
+    const pageSize = 4;
   
-    this.programResourceService.getAllProgramUsingGET(0, pageSize).subscribe(
+    this.programResourceService.getAllProgramUsingGET(0, this.totalPrograms).subscribe(
       (pageOfPrograms: PageOfGetProgramDTO) => {
         this.totalPrograms = pageOfPrograms.totalElements;
-        this.programs = pageOfPrograms.content;
-        this.originalPrograms = pageOfPrograms.content; 
+  
+        // Sort all programs by the 'createdOn' property in descending order
+        const sortedPrograms = pageOfPrograms.content.sort((a, b) => {
+          return new Date(b.createdOn).getTime() - new Date(a.createdOn).getTime();
+        });
+  
+        // Take the top N programs to display
+        this.programs = sortedPrograms.slice(0, pageSize);
+  
+        this.originalPrograms = pageOfPrograms.content;
       },
       (error) => {
         console.error('Error fetching programs:', error);
@@ -67,17 +77,52 @@ export class DashboardComponent implements OnInit {
     );
   }
   
+  
+  
   applySearch() {
     if (!this.searchQuery) {
-      this.programs = [...this.originalPrograms]; // spread operator to create a new array
+      this.fetchPrograms();
       return;
     }
+  
     const lowercaseQuery = this.searchQuery.toLowerCase();
-    this.programs = this.originalPrograms.filter(program =>
-      program.name.toLowerCase().includes(lowercaseQuery) ||
-      program.description.toLowerCase().includes(lowercaseQuery)
-    );
+  
+    // Use the entire list of programs for searching
+    this.programResourceService.getAllProgramUsingGET(0, /* Set a suitable large value for pageSize */)
+      .subscribe(
+        (pageOfPrograms: PageOfGetProgramDTO) => {
+          this.totalPrograms = pageOfPrograms.totalElements;
+  
+          // Sort all programs by the 'createdOn' property in descending order
+          const sortedPrograms = pageOfPrograms.content.sort((a, b) => {
+            return new Date(b.createdOn).getTime() - new Date(a.createdOn).getTime();
+          });
+  
+          // Filter programs based on search query
+          this.programs = sortedPrograms.filter(program =>
+            program.name?.toLowerCase().includes(lowercaseQuery) ||
+            program.description.toLowerCase().includes(lowercaseQuery)
+          );
+  
+          // Check if there are no matching programs
+          if (this.programs.length === 0) {
+            console.warn('Result not found');
+          }
+  
+          // Set the flag to true after the API call is complete
+          this.apiCompleted = true;
+        },
+        (error) => {
+          console.error('Error fetching programs:', error);
+        }
+      );
   }
+  
+  
+  
+  
+  
+  
   
   
 

@@ -1,8 +1,8 @@
 import { Router } from '@angular/router';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { MatHorizontalStepper } from '@angular/material/stepper';
 import { IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
+import { MatHorizontalStepper, MatStepper } from '@angular/material/stepper';
 import * as moment from 'moment';
 import { HttpClient } from '@angular/common/http';
 import { DeletePopupComponent } from '../delete-popup/delete-popup.component';
@@ -10,6 +10,7 @@ import { GetAllProjectDataDTO, PageOfGetProgramDTO, PageOfGetProjectDTO, Program
 import { GetProjectDTO } from 'api-lib/model/getProjectDTO';
 import { GetProgramDTO } from 'api-lib/model/getProgramDTO';
 import { ProgramSelectionPopupComponent } from '../../popups/program-selection-popup/program-selection-popup.component';
+import { SubmitPopupComponent } from '../../popups/submit-popup/submit-popup.component';
 
 // const single1 = [
 //   {
@@ -32,7 +33,7 @@ import { ProgramSelectionPopupComponent } from '../../popups/program-selection-p
 @Component({
   selector: 'lib-join-program',
   templateUrl: './join-program.component.html',
-  styleUrls: ['./join-program.component.scss']
+  styleUrls: ['./join-program.component.scss'],
 })
 export class JoinProgramComponent implements OnInit {
   totalProjects: number;
@@ -56,7 +57,7 @@ export class JoinProgramComponent implements OnInit {
   designatedTotal: number;
   Connlabel = 'Approved';
   Faultlabel = 'Rejected';
-  Opelabel = 'In Progress';
+  Opelabel = 'Submitted';
   colorScheme1 = {
     domain: ['#15CB35']
   };
@@ -85,14 +86,17 @@ export class JoinProgramComponent implements OnInit {
 
 
   isSubmitted: boolean = false;
-
+  selectedProject: GetProjectDTO;
+  mappedProgramName: string = '';
+  // projectStepCompletedMap: Map<number, boolean> = new Map<number, boolean>();
+  selectedStepIndex = -1;
 
   ngOnInit(): void {
     this.fetchTotalProjects();
     this.fetchPrograms() ;
     this.fetchData();
     this.fetchProjects();
-  }
+    }
 
   fetchData() {
     // Make API calls to your backend to get data for the pie charts
@@ -100,7 +104,7 @@ export class JoinProgramComponent implements OnInit {
       // Update your chart data based on the response from the backend
       this.single1 = [{ name: '', value: data.approvedProject }];
       this.single2 = [{ name: '', value: data.rejectedProject }];
-      this.single3 = [{ name: '', value: data.inProgressProject }];
+      this.single3 = [{ name: '', value: data.submittedProject }];
 
       // Update other properties if needed
       this.designatedTotal = data.totalProject;
@@ -123,6 +127,20 @@ export class JoinProgramComponent implements OnInit {
     this.projectResourceService.getAllProjectDataUsingGET().subscribe(
       (data: any) => {
         // Assuming the data contains an array of projects under the 'content' property
+        data.content.forEach((element) => {
+          // Set default status and selectedTabIndex
+          element.selectedTabIndex = 0;
+  
+          // Check project status and update selectedTabIndex accordingly
+          if (element.status === 'SUBMITTED') {
+            element.selectedTabIndex = 1; // Index of "Submitted" step
+          } else if (element.status === 'REVIEWED') {
+            element.selectedTabIndex = 2; // Index of "Reviewed" step
+          }
+        });
+  
+        console.log('Projects after update:', data.content);
+  
         this.projects = data.content || [];
       },
       (error: any) => {
@@ -130,7 +148,7 @@ export class JoinProgramComponent implements OnInit {
       }
     );
   }
-
+  
   fetchPrograms() {
     this.programResourceService.getAllProgramUsingGET().subscribe(
       (pageOfPrograms: PageOfGetProgramDTO) => {
@@ -164,31 +182,61 @@ export class JoinProgramComponent implements OnInit {
   createProject() {
     this.router.navigateByUrl('/screens/dashboard-programm/project-create');
   }
+  
 
-  submitProject() {
-    // Simulating a project submission with a delay (replace this with actual submission logic)
-    // For example, you might make an API call here
-    const dialogRefSuccess = this.dialog.open(PopupComponent, {
+  submitProject(project: GetAllProjectDataDTO): void {
+    const dialogRef = this.dialog.open(PopupComponent, {
       data: {
-        title: 'Success',
-        description: 'Project Submitted Successfully!',
-        progressTitle: '',
-        showLoading: false,
+        title: 'Submitting...',
+        description: 'Please wait while the project is being submitted.',
+        showLoading: true,
       },
     });
-    setTimeout(() => {
-      dialogRefSuccess.close();
-    }, 3000);
   
-    setTimeout(() => {
-      // Assume the submission is successful
-      this.isSubmitted = true;
-      this.stepper.next(); // Go to the next step
-    }, 2000); // Simulated delay of 2 seconds
-  }
+    // Simulate API call (replace this with your actual submission logic)
+    this.projectResourceService.updateProjectStatusUsingPUT(project.id).subscribe(
+      (response) => {
+        // Successful submission
+        dialogRef.close();
+  
+        const successDialogRef = this.dialog.open(SubmitPopupComponent, {
+          data: {
+            title: 'Success',
+            description: response.successMessage || 'Project Submitted Successfully!',
+            progressTitle: '',
+            showLoading: false,
+          },
+        });
+  
+        setTimeout(() => {
+          successDialogRef.close();
+        }, 3000); 
 
+      this.fetchProjects();
+      },
+      (error) => {
+        // Handle error
+        dialogRef.close();
+  
+        const errorDialogRef = this.dialog.open(PopupComponent, {
+          data: {
+            title: 'Error',
+            description: 'Failed to submit the project. Please try again.',
+            progressTitle: '',
+            showLoading: false,
+          },
+        });
+      }
+    );
+  }
+  
+  
+  
+  
+  
+  
   onDeleteClick(project) {
-    const successPopup = this.dialog.open(PopupComponent, {
+    const successPopup = this.dialog.open(DeletePopupComponent, {
       data: {
         title: "Confirm Project Deletion",
         description: 'Do you want to proceed with deletion of Project: ' + project.name + ' ?',
@@ -242,15 +290,16 @@ export class JoinProgramComponent implements OnInit {
     
   }
 
-  onAddProgramClick(){
-    const dialogRef = this.dialog.open(ProgramSelectionPopupComponent);
-    // dialogRef.afterClosed().subscribe(result => {
+  onAddProgramClick(project: GetProjectDTO): void {
+    const dialogRef = this.dialog.open(ProgramSelectionPopupComponent, {
+      data: { selectedProject: project, projects: this.projects }, // Pass the projects array to the dialog
+    });
 
-    //   console.log('The dialog was closed', result);
-    //   // this.intercom.setPersist('customersVal',result);
-    //   this.selectedRoles = result;
-    //   this.newUserForm.patchValue({ userRoles: result.map(r => r.name).join(', ') });
-    // });
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        // If the result is truthy, you may want to update or perform some action
+      }
+    });
   }
 
   redirectToEditProject(id) {
