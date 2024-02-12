@@ -6,7 +6,7 @@ import * as AtlasRest from "azure-maps-rest";
 import * as Atlas from "azure-maps-control";
 import { PlanTripControllerService } from "api-lib";
 import * as moment_ from "moment";
-import { FilterVehiclesResourceService } from "projects/api-lib/src";
+import { FilterVehiclesResourceService } from "api-lib";
 
 const moment = moment_;
 declare let FullscreenControl;
