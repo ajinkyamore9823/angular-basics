@@ -373,25 +373,25 @@
                         [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
                         columnWidth="30px">
 
-                        <ngx-datatable-column prop="MODEL" name="Model Id" [draggable]="false" [resizeable]="false">
+                        <ngx-datatable-column prop="model" name="Model Id" [draggable]="false" [resizeable]="false">
                             <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
                                 <mat-checkbox (change)="onRowCheckboxClick(row)"
-                                    [checked]="selectedVins.includes(row.VIN)">
+                                    [checked]="selectedVins.includes(row.vin)">
                                     {{value}}
                                 </mat-checkbox>
 
                             </ng-template>
                         </ngx-datatable-column>
 
-                        <ngx-datatable-column prop="REGISTRATION ID" name="REGISTRATION ID" [draggable]="false"
+                        <ngx-datatable-column prop="registrationNumber" name="registrationNumber" [draggable]="false"
                             [resizeable]="false" [sortable]="true">
                         </ngx-datatable-column>
 
-                        <ngx-datatable-column prop="VIN" name="VIN" [draggable]="false" [resizeable]="false"
+                        <ngx-datatable-column prop="vin" name="vin" [draggable]="false" [resizeable]="false"
                             [sortable]="true">
                         </ngx-datatable-column>
 
-                        <ngx-datatable-column prop="DRIVER" name="DRIVER" [draggable]="false" [resizeable]="false"
+                        <ngx-datatable-column prop="driverName" name="driverName" [draggable]="false" [resizeable]="false"
                             [sortable]="false">
                         </ngx-datatable-column>
 
@@ -417,10 +417,10 @@
                     <div class="card-box" *ngFor="let item of paginatedRows[CURR_PAGE - 1]">
 
                         <div class="card-top-row" (click)="onRowCheckboxClick(item)">
-                            <span class="model-name"> {{item.MODEL}}</span>
+                            <span class="model-name"> {{item.model}}</span>
                             <span>
                                 <mat-checkbox [disabled]="true" class="card-view-checkbox"
-                                    [checked]="selectedVins.includes(item.VIN)">
+                                    [checked]="selectedVins.includes(item.vin)">
 
                                 </mat-checkbox>
                             </span>
@@ -431,10 +431,10 @@
                         <div class="card-second-row">
                             <div class="card-vertical-div">
                                 <span class="label-class">
-                                    REGISTRATION ID :
+                                    registrationNumber :
                                 </span>
                                 <span class="value-class">
-                                    {{item['REGISTRATION ID']}}
+                                    {{item['registrationNumber']}}
                                 </span>
                             </div>
                             <div class="card-vertical-div">
@@ -442,7 +442,7 @@
                                     Driver :
                                 </span>
                                 <span class="value-class">
-                                    {{item.DRIVER}}
+                                    {{item.driverName}}
                                 </span>
                             </div>
 

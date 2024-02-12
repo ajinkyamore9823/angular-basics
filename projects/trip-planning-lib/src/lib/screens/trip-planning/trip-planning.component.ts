@@ -452,11 +452,11 @@ export class TripPlanningComponent implements OnInit {
   }
 
   onRowCheckboxClick(item) {
-    let ind = this.selectedVins.indexOf(item.VIN);
+    let ind = this.selectedVins.indexOf(item.vin);
     if (ind !== -1) {
       this.selectedVins.splice(ind, 1);
     } else {
-      this.selectedVins.push(item.VIN);
+      this.selectedVins.push(item.vin);
     }
 
   }
@@ -491,95 +491,95 @@ export class TripPlanningComponent implements OnInit {
     // this.batteryRangeControllerService.getModelsByAlgorithmIdAndDatSetIdUsingGET(this.datasetId, this.selectedAlgorithm).subscribe((response) => {
     this.rows = [
       {
-        MODEL: "BMW - X1 SZ",
-        "REGISTRATION ID": "40",
-        VIN: 20,
+        model: "BMW - X1 SZ",
+        "registrationNumber": "40",
+        vin: 20,
         PICKUP: "12PM",
-        DRIVER: "Tom",
+        driverName: "Tom",
       },
       {
-        MODEL: "Audi SZ",
-        "REGISTRATION ID": "41",
-        VIN: 21,
+        model: "Audi SZ",
+        "registrationNumber": "41",
+        vin: 21,
         PICKUP: "12PM",
-        DRIVER: "Jack",
+        driverName: "Jack",
       },
       {
-        MODEL: "Mercedes",
-        "REGISTRATION ID": "42",
-        VIN: 33,
+        model: "Mercedes",
+        "registrationNumber": "42",
+        vin: 33,
         PICKUP: "12PM",
-        DRIVER: "Tin",
+        driverName: "Tin",
       },
       {
-        MODEL: "Honda",
-        "REGISTRATION ID": "43",
-        VIN: 22,
+        model: "Honda",
+        "registrationNumber": "43",
+        vin: 22,
         PICKUP: "12PM",
-        DRIVER: "Dan",
+        driverName: "Dan",
       },
       {
-        MODEL: "Suzuki",
-        "REGISTRATION ID": "44",
-        VIN: 24,
+        model: "Suzuki",
+        "registrationNumber": "44",
+        vin: 24,
         PICKUP: "12PM",
-        DRIVER: "Ran",
+        driverName: "Ran",
       },
       {
-        MODEL: "Hyundai",
-        "REGISTRATION ID": "45",
-        VIN: 25,
+        model: "Hyundai",
+        "registrationNumber": "45",
+        vin: 25,
         PICKUP: "12PM",
-        DRIVER: "Sazi",
+        driverName: "Sazi",
       },
       {
-        MODEL: "Tata",
-        "REGISTRATION ID": "46",
-        VIN: 26,
+        model: "Tata",
+        "registrationNumber": "46",
+        vin: 26,
         PICKUP: "12PM",
-        DRIVER: "Porter",
+        driverName: "Porter",
       },
       {
-        MODEL: "Kia",
-        "REGISTRATION ID": "47",
-        VIN: 27,
+        model: "Kia",
+        "registrationNumber": "47",
+        vin: 27,
         PICKUP: "12PM",
-        DRIVER: "Harry",
+        driverName: "Harry",
       },
       {
-        MODEL: "Honda",
-        "REGISTRATION ID": "48",
-        VIN: 28,
+        model: "Honda",
+        "registrationNumber": "48",
+        vin: 28,
         PICKUP: "12PM",
-        DRIVER: "Sam",
+        driverName: "Sam",
       },
       {
-        MODEL: "VW Polo",
-        "REGISTRATION ID": "49",
-        VIN: 29,
+        model: "VW Polo",
+        "registrationNumber": "49",
+        vin: 29,
         PICKUP: "12PM",
-        DRIVER: "Jack",
+        driverName: "Jack",
       },
       {
-        MODEL: "Creta",
-        "REGISTRATION ID": "50",
-        VIN: 80,
+        model: "Creta",
+        "registrationNumber": "50",
+        vin: 80,
         PICKUP: "12PM",
-        DRIVER: "Tiger",
+        driverName: "Tiger",
       },
       {
-        MODEL: "Toyota",
-        "REGISTRATION ID": "51",
-        VIN: 812,
+        model: "Toyota",
+        "registrationNumber": "51",
+        vin: 812,
         PICKUP: "12PM",
-        DRIVER: "Mical",
+        driverName: "Mical",
       },
       {
-        MODEL: "Maruti",
-        "REGISTRATION ID": "52",
-        VIN: 811,
+        model: "Maruti",
+        "registrationNumber": "52",
+        vin: 811,
         PICKUP: "12PM",
-        DRIVER: "Jack",
+        driverName: "Jack",
       },
     ];
 
@@ -613,12 +613,10 @@ export class TripPlanningComponent implements OnInit {
 
   closeMap(){
     // this.allGeofenceMap.popups.clear();
-    this.allGeofenceMap.markers.clear();
-    this.allGeofenceMap.sources.clear();
+    // this.allGeofenceMap.markers.clear();
+    // this.allGeofenceMap.sources.clear();
     this.allGeofenceMap.clear();
     console.log('sdsdsd');
-    
-
 
   }
 
