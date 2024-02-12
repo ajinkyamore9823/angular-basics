@@ -29,7 +29,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class FilterVehiclesResourceService {
 
-    protected basePath = 'https://localhost:8080/services/vehicles-services';
+    protected basePath = 'http://localhost:8080/services/vehicles-services';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
