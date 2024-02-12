@@ -38,7 +38,7 @@ export class TripPlanningComponent implements OnInit {
   isCompValid: boolean = false;
   isCompValidReturn = false;
   filterCarType = false;
-  isListView: boolean = true;
+  isListView: boolean = false;
   mainContentOptions = {
     tabs: ["Trip Planning"],
   };
@@ -80,79 +80,7 @@ export class TripPlanningComponent implements OnInit {
 
   selectedFilters = [];
 
-  filterApiRes = [
-    {
-      filterName: "vehicle_types",
-      filterDisplayName: "Vehicle Type",
-      filterOrder: "1",
-      filterParameters: [
-        {
-          paramId: 1,
-          paramName: "car",
-          paramDisplayName: "car",
-          isActive: true,
-        },
-        {
-          paramId: 5,
-          paramName: "truck",
-          paramDisplayName: "truck",
-          isActive: true,
-        },
-      ],
-    },
-
-    {
-      filterName: "vehicle_model_types",
-      filterDisplayName: "Car Type",
-      filterOrder: "2",
-      filterParameters: [
-        {
-          paramId: 1,
-          paramName: "Hatchback",
-          paramDisplayName: "Hatchback",
-          isActive: true,
-        },
-        {
-          paramId: 2,
-          paramName: "Sedan",
-          paramDisplayName: "Sedan",
-          isActive: true,
-        },
-        {
-          paramId: 3,
-          paramName: "SUV",
-          paramDisplayName: "SUV",
-          isActive: false,
-        },
-      ],
-    },
-
-    {
-      filterName: "vehicle_fuel_types",
-      filterDisplayName: "Fuel Type",
-      filterOrder: "3",
-      filterParameters: [
-        {
-          paramId: 1,
-          paramName: "electric",
-          paramDisplayName: "electric",
-          isActive: true,
-        },
-        {
-          paramId: 2,
-          paramName: "petrol",
-          paramDisplayName: "petrol",
-          isActive: true,
-        },
-        {
-          paramId: 3,
-          paramName: "diesel",
-          paramDisplayName: "diesel",
-          isActive: false,
-        },
-      ],
-    },
-  ];
+  filterApiRes = [];
 
   filterApiResponseOriginal = this.filterApiRes;
 
@@ -168,7 +96,7 @@ export class TripPlanningComponent implements OnInit {
   ngOnInit(): void {
     this.intercom.setSelectedModule("trip-mgmt");
     this.createForm();
-    this.createFilterArr();
+
   }
 
   createForm() {
@@ -192,7 +120,7 @@ export class TripPlanningComponent implements OnInit {
       }
       this.selectedFilters.push(obj);
     })
-    this.manageFilter();
+    // this.manageFilter();
 
   }
 
@@ -264,6 +192,7 @@ export class TripPlanningComponent implements OnInit {
 
   onFindCarBtnClick() {
     if (this.vehicleForm.valid) {
+      this.getMasterFilter();
       this.findVehicleClick();
     } else {
       this.vehicleForm.markAllAsTouched();
@@ -277,7 +206,10 @@ export class TripPlanningComponent implements OnInit {
       this.selectedFilters[ind][parentObj.filterName].push(element.paramName);
     }else{
       this.selectedFilters[ind][parentObj.filterName].splice(indexOfParam,1);
-    }    
+    }
+
+    console.log(this.selectedFilters);
+    
     
   }
 
@@ -751,5 +683,83 @@ export class TripPlanningComponent implements OnInit {
   onClickMarker(){
     console.log('marker click');
     
+  }
+
+  getMasterFilter(){
+    this.filterApiRes = [
+      {
+        filterName: "vehicle_types",
+        filterDisplayName: "Vehicle Type",
+        filterOrder: "1",
+        filterParameters: [
+          {
+            paramId: 1,
+            paramName: "car",
+            paramDisplayName: "car",
+            isActive: true,
+          },
+          {
+            paramId: 5,
+            paramName: "truck",
+            paramDisplayName: "truck",
+            isActive: true,
+          },
+        ],
+      },
+  
+      {
+        filterName: "vehicle_model_types",
+        filterDisplayName: "Car Type",
+        filterOrder: "2",
+        filterParameters: [
+          {
+            paramId: 1,
+            paramName: "Hatchback",
+            paramDisplayName: "Hatchback",
+            isActive: true,
+          },
+          {
+            paramId: 2,
+            paramName: "Sedan",
+            paramDisplayName: "Sedan",
+            isActive: true,
+          },
+          {
+            paramId: 3,
+            paramName: "SUV",
+            paramDisplayName: "SUV",
+            isActive: false,
+          },
+        ],
+      },
+  
+      {
+        filterName: "vehicle_fuel_types",
+        filterDisplayName: "Fuel Type",
+        filterOrder: "3",
+        filterParameters: [
+          {
+            paramId: 1,
+            paramName: "electric",
+            paramDisplayName: "electric",
+            isActive: true,
+          },
+          {
+            paramId: 2,
+            paramName: "petrol",
+            paramDisplayName: "petrol",
+            isActive: true,
+          },
+          {
+            paramId: 3,
+            paramName: "diesel",
+            paramDisplayName: "diesel",
+            isActive: false,
+          },
+        ],
+      },
+    ];
+
+    this.createFilterArr();
   }
 }

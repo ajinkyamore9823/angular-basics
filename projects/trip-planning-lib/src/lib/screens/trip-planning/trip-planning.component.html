@@ -261,7 +261,7 @@
                             </button>
                         </div>
 
-                        <div class="col-1" *ngIf="selectedPickupData?.position?.lat && selectedDropData?.position?.lat">
+                        <div class="col-3" *ngIf="selectedPickupData?.position?.lat && selectedDropData?.position?.lat">
                             <button mat-flat-button class="btn-view-car" (click)="loadAllGeofenceMap(); snav4.toggle()">
                                 View on map
                             </button>
@@ -291,7 +291,7 @@
 
                         <div class="filter-car-type-content" *ngFor=" let check of item.filterParameters">
 
-                            <div class="checkbox-line">
+                            <div class="checkbox-line" *ngIf="check.isActive">
                                 <div class="checkbox-div">
                                     <mat-checkbox style="width: 100%;"
                                         [checked]="this.selectedFilters[ind][item.filterName].includes(check.paramName)"
