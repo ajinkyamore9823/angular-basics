@@ -462,3 +462,4 @@ export * from './screenshotDetailsReqDTO';
 export * from './binaryFileReqDTO';
 export * from './pageOfGetAllProjectDataDTO';
 export * from './getAllProjectDataDTO';
+export * from './projectProgramMappingDTO';
