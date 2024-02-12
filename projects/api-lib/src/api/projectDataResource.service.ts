@@ -18,6 +18,7 @@ import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
 import { Observable }                                        from 'rxjs';
 
+import { AllProjectDataDTO } from '../model/allProjectDataDTO';
 import { BinaryFileUploadRespDTO } from '../model/binaryFileUploadRespDTO';
 import { CreateProjectDTO } from '../model/createProjectDTO';
 import { GetProjectDTO } from '../model/getProjectDTO';
@@ -25,6 +26,8 @@ import { GetProjectStatusDTO } from '../model/getProjectStatusDTO';
 import { PageOfGetAllProjectDataDTO } from '../model/pageOfGetAllProjectDataDTO';
 import { PageOfGetProjectDTO } from '../model/pageOfGetProjectDTO';
 import { ProjectRespDTO } from '../model/projectRespDTO';
+import { ProjectUpdateDTO } from '../model/projectUpdateDTO';
+import { TokenRespDTO } from '../model/tokenRespDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
@@ -45,7 +48,7 @@ export class ProjectDataResourceService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://kamp-backend-demo.azurefd.net/services/infotainmentmgmt';
+this.basePath = 'https://kamp-backend-demo.azurefd.net/services/infotainmentmgmt';
     }
 
     /**
@@ -73,10 +76,10 @@ export class ProjectDataResourceService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public createFlUpldReqUsingGET(blobPath: string, fileName: string, fileType: string, observe?: 'body', reportProgress?: boolean): Observable<BinaryFileUploadRespDTO>;
-    public createFlUpldReqUsingGET(blobPath: string, fileName: string, fileType: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<BinaryFileUploadRespDTO>>;
-    public createFlUpldReqUsingGET(blobPath: string, fileName: string, fileType: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<BinaryFileUploadRespDTO>>;
-    public createFlUpldReqUsingGET(blobPath: string, fileName: string, fileType: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public createFlUpldReqUsingGET(blobPath: string, fileName: string, fileType: 'BINARY_FILE' | 'SCREENSHOT_FILE' | 'HERO_IMG_FILE', observe?: 'body', reportProgress?: boolean): Observable<BinaryFileUploadRespDTO>;
+    public createFlUpldReqUsingGET(blobPath: string, fileName: string, fileType: 'BINARY_FILE' | 'SCREENSHOT_FILE' | 'HERO_IMG_FILE', observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<BinaryFileUploadRespDTO>>;
+    public createFlUpldReqUsingGET(blobPath: string, fileName: string, fileType: 'BINARY_FILE' | 'SCREENSHOT_FILE' | 'HERO_IMG_FILE', observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<BinaryFileUploadRespDTO>>;
+    public createFlUpldReqUsingGET(blobPath: string, fileName: string, fileType: 'BINARY_FILE' | 'SCREENSHOT_FILE' | 'HERO_IMG_FILE', observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (blobPath === null || blobPath === undefined) {
             throw new Error('Required parameter blobPath was null or undefined when calling createFlUpldReqUsingGET.');
@@ -180,7 +183,89 @@ export class ProjectDataResourceService {
     }
 
     /**
-     * This api endpoint will return project data associated with name.
+     * This api endpoint will delete project data by id.
+     * 
+     * @param id id
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public deleteProjectFileUsingDELETE(id: number, observe?: 'body', reportProgress?: boolean): Observable<ProjectRespDTO>;
+    public deleteProjectFileUsingDELETE(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ProjectRespDTO>>;
+    public deleteProjectFileUsingDELETE(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ProjectRespDTO>>;
+    public deleteProjectFileUsingDELETE(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling deleteProjectFileUsingDELETE.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.delete<ProjectRespDTO>(`${this.basePath}/api/project/${encodeURIComponent(String(id))}`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * This api endpoint will return program data assosiated with the name.
+     * 
+     * @param id id
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllProgramByIdUsingGET(id: number, observe?: 'body', reportProgress?: boolean): Observable<AllProjectDataDTO>;
+    public getAllProgramByIdUsingGET(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<AllProjectDataDTO>>;
+    public getAllProgramByIdUsingGET(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<AllProjectDataDTO>>;
+    public getAllProgramByIdUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling getAllProgramByIdUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<AllProjectDataDTO>(`${this.basePath}/api/project/${encodeURIComponent(String(id))}`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * getAllProjectByName
      * 
      * @param name name
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
@@ -339,7 +424,7 @@ export class ProjectDataResourceService {
     }
 
     /**
-     * This api endpoint will return project status.
+     * getProjectStatus
      * 
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -366,6 +451,157 @@ export class ProjectDataResourceService {
 
         return this.httpClient.get<GetProjectStatusDTO>(`${this.basePath}/api/project-status`,
             {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * get valid Sas token
+     * This API endpoint will token to access files from cloud
+     * @param fileId fileId
+     * @param fileType fileType
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getSASTokenUsingGET(fileId: number, fileType: string, observe?: 'body', reportProgress?: boolean): Observable<TokenRespDTO>;
+    public getSASTokenUsingGET(fileId: number, fileType: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TokenRespDTO>>;
+    public getSASTokenUsingGET(fileId: number, fileType: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TokenRespDTO>>;
+    public getSASTokenUsingGET(fileId: number, fileType: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (fileId === null || fileId === undefined) {
+            throw new Error('Required parameter fileId was null or undefined when calling getSASTokenUsingGET.');
+        }
+
+        if (fileType === null || fileType === undefined) {
+            throw new Error('Required parameter fileType was null or undefined when calling getSASTokenUsingGET.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (fileId !== undefined && fileId !== null) {
+            queryParameters = queryParameters.set('fileId', <any>fileId);
+        }
+        if (fileType !== undefined && fileType !== null) {
+            queryParameters = queryParameters.set('fileType', <any>fileType);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<TokenRespDTO>(`${this.basePath}/api/sas-token`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * This api endpoint will update project data.
+     * 
+     * @param projectData projectData
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public updateProjectDataUsingPUT(projectData: ProjectUpdateDTO, observe?: 'body', reportProgress?: boolean): Observable<ProjectRespDTO>;
+    public updateProjectDataUsingPUT(projectData: ProjectUpdateDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ProjectRespDTO>>;
+    public updateProjectDataUsingPUT(projectData: ProjectUpdateDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ProjectRespDTO>>;
+    public updateProjectDataUsingPUT(projectData: ProjectUpdateDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (projectData === null || projectData === undefined) {
+            throw new Error('Required parameter projectData was null or undefined when calling updateProjectDataUsingPUT.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.put<ProjectRespDTO>(`${this.basePath}/api/project`,
+            projectData,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * This api endpoint will submit project for approval.
+     * 
+     * @param id id
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public updateProjectStatusUsingPUT(id: number, observe?: 'body', reportProgress?: boolean): Observable<ProjectRespDTO>;
+    public updateProjectStatusUsingPUT(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ProjectRespDTO>>;
+    public updateProjectStatusUsingPUT(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ProjectRespDTO>>;
+    public updateProjectStatusUsingPUT(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling updateProjectStatusUsingPUT.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (id !== undefined && id !== null) {
+            queryParameters = queryParameters.set('id', <any>id);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+
+        return this.httpClient.put<ProjectRespDTO>(`${this.basePath}/api/project/submit`,
+            null,
+            {
+                params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,

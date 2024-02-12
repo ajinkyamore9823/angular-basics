@@ -2,8 +2,9 @@ import { Router } from '@angular/router';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatHorizontalStepper } from '@angular/material/stepper';
-import { PopupComponent } from 'common-lib';
+import { IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import * as moment from 'moment';
+import { HttpClient } from '@angular/common/http';
 import { DeletePopupComponent } from '../delete-popup/delete-popup.component';
 import { GetAllProjectDataDTO, PageOfGetProgramDTO, PageOfGetProjectDTO, ProgramDataResourceService, ProjectDataResourceService } from 'api-lib';
 import { GetProjectDTO } from 'api-lib/model/getProjectDTO';
@@ -37,8 +38,10 @@ export class JoinProgramComponent implements OnInit {
   totalProjects: number;
   projects: GetAllProjectDataDTO[] = [];
 
-  constructor(private dialog: MatDialog,   public projectResourceService : ProjectDataResourceService,
-    public programResourceService : ProgramDataResourceService, private router: Router
+  constructor(private dialog: MatDialog,   public projectResourceService : ProjectDataResourceService, 
+    private intercom: IntercomService,
+    public programResourceService : ProgramDataResourceService, private router: Router,
+    private httpClient: HttpClient
 
     ) { }
 
@@ -184,17 +187,57 @@ export class JoinProgramComponent implements OnInit {
     }, 2000); // Simulated delay of 2 seconds
   }
 
-  onDeleteClick() {
-    const dialogRef = this.dialog.open(DeletePopupComponent, {
+  onDeleteClick(project) {
+    const successPopup = this.dialog.open(PopupComponent, {
       data: {
-        //...this.createCampaignData,
+        title: "Confirm Project Deletion",
+        description: 'Do you want to proceed with deletion of Project: ' + project.name + ' ?',
+        progressTitle: '',
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true
+      },
+      disableClose: true
+    });
+    successPopup.afterClosed().subscribe((d) => {
+      if (d?.data === "success") {
+        this.intercom.showToaster('Please wait', `Project deletion in progress !`, TOASTER_TYPES.LOADING, 20);
+        this.projectResourceService.deleteProjectFileUsingDELETE(project.id).subscribe((resp:any)=> {
+          if (resp) {
+            // const url = "https://sakampdemocentindia01.blob.core.windows.net/infotainment-storage/binary-storage/delete_test-2.4.1/binaryFileForDeleteTesting_01.rpm" + '?' +
+            // "sv=2019-07-07&st=2024-02-06T07%3A43%3A52Z&se=2024-02-07T07%3A43%3A52Z&sr=b&sp=rw&sig=qvhkHuuZRMG2%2B%2BsRVIbJ9WO3jTTSz3kH8iXzrR8sRL8%3D&rsce=UTF-8"
+            // this.httpClient.delete(url, {
+            //   headers: {
+            //     'x-ms-blob-type': 'BlockBlob',
+            //     'x-ms-version': '2021-02-12',
+            //     'Access-Control-Allow-Origin': '*'
+            //   }
+            // }).subscribe(
+            //   (data:any) => {
+            //     console.log("response data is coming from cloud....for delete.... file",data);
+                
+            //   },
+            //   (error => {
+            //     this.intercom.showToaster('Failed to delete project files', 'It was not possible to delete this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+            //   })
+            // );
+            let successMessage = resp.message ? resp.message : 'Project deleted successfully !';
+            this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+            this.fetchProjects();
+          } (err) => {
+            let title = 'Project Deletion Failed';
+            let desc = `Project deletion failed due to "${err?.error?.detail}"`;
+            if (err.status === 403) {
+              title = "Access Denied"
+              desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+            }
+            this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+          }
+        })
+      } else {
+        console.log("failure");
       }
     });
-    setTimeout(() => {
-      dialogRef.close();
-    }, 2000);
-    // dialogRef.afterClosed().subscribe(d => {
-    // });
 
     
   }
@@ -208,5 +251,9 @@ export class JoinProgramComponent implements OnInit {
     //   this.selectedRoles = result;
     //   this.newUserForm.patchValue({ userRoles: result.map(r => r.name).join(', ') });
     // });
+  }
+
+  redirectToEditProject(id) {
+    this.router.navigate(['/screens/dashboard-programm/project-edit'], { state: { id: id } });
   }
 }
