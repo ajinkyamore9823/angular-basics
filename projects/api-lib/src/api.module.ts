@@ -75,6 +75,7 @@ import { BlobFileResourceService } from './api/blobFileResource.service';
 import { ProjectDataResourceService } from './api/projectDataResource.service';
 import { ProgramDataResourceService } from './api/programDataResource.service';
 import { PlanTripControllerService } from './api/planTripController.service';
+import { FilterVehiclesResourceService } from './api/filterVehiclesResource.service';
 
 @NgModule({
   imports:      [],
@@ -147,7 +148,8 @@ import { PlanTripControllerService } from './api/planTripController.service';
     BlobFileResourceService,
     ProjectDataResourceService,
     ProgramDataResourceService,
-    PlanTripControllerService
+    PlanTripControllerService,
+    FilterVehiclesResourceService
  ]
 })
 export class ApiModule {

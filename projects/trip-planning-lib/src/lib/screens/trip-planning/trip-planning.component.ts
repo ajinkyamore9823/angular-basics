@@ -1,11 +1,12 @@
 import { Component, ElementRef, OnInit, ViewChild } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { ColumnMode, SelectionType } from "@swimlane/ngx-datatable";
-import { ErrorHandlingService, IntercomService, PaginationComponent, TOASTER_TYPES} from "common-lib";
+import { ErrorHandlingService, IntercomService, PaginationComponent, TOASTER_TYPES } from "common-lib";
 import * as AtlasRest from "azure-maps-rest";
 import * as Atlas from "azure-maps-control";
 import { PlanTripControllerService } from "api-lib";
 import * as moment_ from "moment";
+import { FilterVehiclesResourceService } from "projects/api-lib/src";
 
 const moment = moment_;
 declare let FullscreenControl;
@@ -90,7 +91,7 @@ export class TripPlanningComponent implements OnInit {
     private intercom: IntercomService,
     private formBuilder: FormBuilder,
     public errorHandlingService: ErrorHandlingService,
-    private planTripControllerService: PlanTripControllerService
+    private filterVehiclesResourceService: FilterVehiclesResourceService
   ) { }
 
   ngOnInit(): void {
@@ -111,12 +112,12 @@ export class TripPlanningComponent implements OnInit {
     });
   }
 
-  createFilterArr(){
+  createFilterArr() {
     this.selectedFilters = [];
     this.filterApiRes.forEach(ele => {
       let obj = {
-        filterName:ele.filterName,
-        [ele.filterName] : [],
+        filterName: ele.filterName,
+        [ele.filterName]: [],
       }
       this.selectedFilters.push(obj);
     })
@@ -124,10 +125,10 @@ export class TripPlanningComponent implements OnInit {
 
   }
 
-  manageFilter(){
-    this.filterApiRes.forEach((ele,index) => {
+  manageFilter() {
+    this.filterApiRes.forEach((ele, index) => {
       ele.filterParameters.forEach(element => {
-        if(element.isActive){
+        if (element.isActive) {
           this.selectedFilters[index][ele.filterName].push(element.paramName);
         }
       })
@@ -199,21 +200,21 @@ export class TripPlanningComponent implements OnInit {
     }
   }
 
-  toggleSelection(event,element,parentObj,ind) {
+  toggleSelection(event, element, parentObj, ind) {
 
     let indexOfParam = this.selectedFilters[ind][parentObj.filterName].indexOf(element.paramName)
-    if(indexOfParam  === -1){
+    if (indexOfParam === -1) {
       this.selectedFilters[ind][parentObj.filterName].push(element.paramName);
-    }else{
-      this.selectedFilters[ind][parentObj.filterName].splice(indexOfParam,1);
+    } else {
+      this.selectedFilters[ind][parentObj.filterName].splice(indexOfParam, 1);
     }
 
     console.log(this.selectedFilters);
-    
-    
+
+
   }
 
- 
+
 
   toggleView() {
     this.isListView = !this.isListView;
@@ -539,11 +540,11 @@ export class TripPlanningComponent implements OnInit {
     this.intercom.showToaster(successMessage, desc, TOASTER_TYPES.SUCCESS);
   }
 
-  onRestClick(){
+  onRestClick() {
     this.createFilterArr();
   }
 
-  closeMap(){
+  closeMap() {
     // this.allGeofenceMap.popups.clear();
     // this.allGeofenceMap.markers.clear();
     // this.allGeofenceMap.sources.clear();
@@ -580,20 +581,20 @@ export class TripPlanningComponent implements OnInit {
     });
     this.allGeofenceMap.events.add('ready', () => {
       this.allGeofenceMap.markers.clear();
-      this.AddMarkers(this.selectedPickupData , 'Start Location');
-      this.AddMarkers(this.selectedDropData , 'Destination');
+      this.AddMarkers(this.selectedPickupData, 'Start Location');
+      this.AddMarkers(this.selectedDropData, 'Destination');
       this.createRoute();
 
     });
 
   }
 
-  AddMarkers(element , locationType){
+  AddMarkers(element, locationType) {
     console.log('into add markers');
 
     const markerColor = 'Blue';
     let markers = new Atlas.HtmlMarker({
-      position:[element.position.lon, element.position.lat],
+      position: [element.position.lon, element.position.lat],
       htmlContent: `<div><div class='pin' style="background:${markerColor}"></div><div class='pulse'></div></div>`,
       pixelOffset: [5, -18],
       draggable: false,
@@ -611,10 +612,10 @@ export class TripPlanningComponent implements OnInit {
     });
     this.allGeofenceMap.markers.add(markers);
 
-    
+
   }
 
-  createRoute(){
+  createRoute() {
     //Use MapControlCredential to share authentication between a map control and the service module.
     let pipeline = AtlasRest.MapsURL.newPipeline(new AtlasRest.MapControlCredential(this.allGeofenceMap));
 
@@ -622,144 +623,151 @@ export class TripPlanningComponent implements OnInit {
     let routeURL = new AtlasRest.RouteURL(pipeline);
 
     //Wait until the map resources are ready.
-    
-      let dataSource = new Atlas.source.DataSource();
-      this.allGeofenceMap.sources.add(dataSource);
 
-      //Create the GeoJSON objects which represent the start and end points of the route.
-      let startPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedPickupData.position.lon, this.selectedPickupData.position.lat]),
+    let dataSource = new Atlas.source.DataSource();
+    this.allGeofenceMap.sources.add(dataSource);
+
+    //Create the GeoJSON objects which represent the start and end points of the route.
+    let startPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedPickupData.position.lon, this.selectedPickupData.position.lat]),
       {
         // title: "Pune",
         // icon: "pin-blue"
       });
 
-      let endPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedDropData.position.lon, this.selectedDropData.position.lat]),
+    let endPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedDropData.position.lon, this.selectedDropData.position.lat]),
       {
         // title: "Pune",
         // icon: "pin-round-blue"
       });
 
-      //Add the data to the data source.
-      dataSource.add([startPoint, endPoint]);
+    //Add the data to the data source.
+    dataSource.add([startPoint, endPoint]);
 
-      //Create a layer for rendering the route line under the road labels.
-      this.allGeofenceMap.layers.add(new Atlas.layer.LineLayer(dataSource, null, {
-        strokeColor: '#2272B9',
-        strokeWidth: 5,
-        lineJoin: 'round',
-        lineCap: 'round'
-      }), 'labels');
+    //Create a layer for rendering the route line under the road labels.
+    this.allGeofenceMap.layers.add(new Atlas.layer.LineLayer(dataSource, null, {
+      strokeColor: '#2272B9',
+      strokeWidth: 5,
+      lineJoin: 'round',
+      lineCap: 'round'
+    }), 'labels');
 
-      //Create a layer for rendering the start and end points of the route as symbols.
-      this.allGeofenceMap.layers.add(new Atlas.layer.SymbolLayer(dataSource, null, {
-        iconOptions: {
-          image: ['get', 'icon'],
-          allowOverlap: true,
-          ignorePlacement: true
-        },
-        textOptions: {
-          textField: ['get', 'title'],
-          offset: [0, 1.2]
-        },
-        filter: ['any', ['==', ['geometry-type'], 'Point'], ['==', ['geometry-type'], 'MultiPoint']] //Only render Point or MultiPoints in this layer.
-      }));
-
-      //Get the coordnates of the start and end points.
-      let coordinates = [
-        startPoint.geometry.coordinates,
-        endPoint.geometry.coordinates
-      ];
-
-      //Calculate a route.
-      routeURL.calculateRouteDirections(AtlasRest.Aborter.timeout(10000), coordinates).then((directions) => {
-        //Get the route data as GeoJSON and add it to the data source.
-        let data = directions.geojson.getFeatures();
-        dataSource.add(data);
-      });
-   
-  }
-
-
-  onClickMarker(){
-    console.log('marker click');
-    
-  }
-
-  getMasterFilter(){
-    this.filterApiRes = [
-      {
-        filterName: "vehicle_types",
-        filterDisplayName: "Vehicle Type",
-        filterOrder: "1",
-        filterParameters: [
-          {
-            paramId: 1,
-            paramName: "car",
-            paramDisplayName: "car",
-            isActive: true,
-          },
-          {
-            paramId: 5,
-            paramName: "truck",
-            paramDisplayName: "truck",
-            isActive: true,
-          },
-        ],
+    //Create a layer for rendering the start and end points of the route as symbols.
+    this.allGeofenceMap.layers.add(new Atlas.layer.SymbolLayer(dataSource, null, {
+      iconOptions: {
+        image: ['get', 'icon'],
+        allowOverlap: true,
+        ignorePlacement: true
       },
-  
-      {
-        filterName: "vehicle_model_types",
-        filterDisplayName: "Car Type",
-        filterOrder: "2",
-        filterParameters: [
-          {
-            paramId: 1,
-            paramName: "Hatchback",
-            paramDisplayName: "Hatchback",
-            isActive: true,
-          },
-          {
-            paramId: 2,
-            paramName: "Sedan",
-            paramDisplayName: "Sedan",
-            isActive: true,
-          },
-          {
-            paramId: 3,
-            paramName: "SUV",
-            paramDisplayName: "SUV",
-            isActive: false,
-          },
-        ],
+      textOptions: {
+        textField: ['get', 'title'],
+        offset: [0, 1.2]
       },
-  
-      {
-        filterName: "vehicle_fuel_types",
-        filterDisplayName: "Fuel Type",
-        filterOrder: "3",
-        filterParameters: [
-          {
-            paramId: 1,
-            paramName: "electric",
-            paramDisplayName: "electric",
-            isActive: true,
-          },
-          {
-            paramId: 2,
-            paramName: "petrol",
-            paramDisplayName: "petrol",
-            isActive: true,
-          },
-          {
-            paramId: 3,
-            paramName: "diesel",
-            paramDisplayName: "diesel",
-            isActive: false,
-          },
-        ],
-      },
+      filter: ['any', ['==', ['geometry-type'], 'Point'], ['==', ['geometry-type'], 'MultiPoint']] //Only render Point or MultiPoints in this layer.
+    }));
+
+    //Get the coordnates of the start and end points.
+    let coordinates = [
+      startPoint.geometry.coordinates,
+      endPoint.geometry.coordinates
     ];
 
-    this.createFilterArr();
+    //Calculate a route.
+    routeURL.calculateRouteDirections(AtlasRest.Aborter.timeout(10000), coordinates).then((directions) => {
+      //Get the route data as GeoJSON and add it to the data source.
+      let data = directions.geojson.getFeatures();
+      dataSource.add(data);
+    });
+
+  }
+
+
+  onClickMarker() {
+    console.log('marker click');
+
+  }
+
+  getMasterFilter() {
+
+
+    this.filterVehiclesResourceService.getAllAvailableVehicleFiltersUsingGET().subscribe((res:any) => {
+      console.log(res);
+      this.filterApiRes = res;
+      this.createFilterArr();
+    });
+
+    // this.filterApiRes = [
+    //   {
+    //     filterName: "vehicle_types",
+    //     filterDisplayName: "Vehicle Type",
+    //     filterOrder: "1",
+    //     filterParameters: [
+    //       {
+    //         paramId: 1,
+    //         paramName: "car",
+    //         paramDisplayName: "car",
+    //         isActive: true,
+    //       },
+    //       {
+    //         paramId: 5,
+    //         paramName: "truck",
+    //         paramDisplayName: "truck",
+    //         isActive: true,
+    //       },
+    //     ],
+    //   },
+
+    //   {
+    //     filterName: "vehicle_model_types",
+    //     filterDisplayName: "Car Type",
+    //     filterOrder: "2",
+    //     filterParameters: [
+    //       {
+    //         paramId: 1,
+    //         paramName: "Hatchback",
+    //         paramDisplayName: "Hatchback",
+    //         isActive: true,
+    //       },
+    //       {
+    //         paramId: 2,
+    //         paramName: "Sedan",
+    //         paramDisplayName: "Sedan",
+    //         isActive: true,
+    //       },
+    //       {
+    //         paramId: 3,
+    //         paramName: "SUV",
+    //         paramDisplayName: "SUV",
+    //         isActive: false,
+    //       },
+    //     ],
+    //   },
+
+    //   {
+    //     filterName: "vehicle_fuel_types",
+    //     filterDisplayName: "Fuel Type",
+    //     filterOrder: "3",
+    //     filterParameters: [
+    //       {
+    //         paramId: 1,
+    //         paramName: "electric",
+    //         paramDisplayName: "electric",
+    //         isActive: true,
+    //       },
+    //       {
+    //         paramId: 2,
+    //         paramName: "petrol",
+    //         paramDisplayName: "petrol",
+    //         isActive: true,
+    //       },
+    //       {
+    //         paramId: 3,
+    //         paramName: "diesel",
+    //         paramDisplayName: "diesel",
+    //         isActive: false,
+    //       },
+    //     ],
+    //   },
+    // ];
+
   }
 }
