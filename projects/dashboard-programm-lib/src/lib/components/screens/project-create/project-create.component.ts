@@ -179,7 +179,7 @@ export class ProjectCreateComponent implements OnInit {
   }
 
   loadHeroImage(project) {
-    this.projectDataResourceService.getSASTokenUsingGET(project.screenshotDetails[0].id, 'SCREENSHOT_FILE').subscribe((x: any) => {
+    this.projectDataResourceService.getSASTokenUsingGET(project.screenshotDetails[0].id, 'HERO_IMG_FILE').subscribe((x: any) => {
         const url = project.screenshotDetails[0].screenshotUrl + '?' + x.token;
         this.httpClient.get(url, {
           responseType: 'blob'
