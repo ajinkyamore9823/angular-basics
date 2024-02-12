@@ -417,11 +417,21 @@ export class TripPlanningComponent implements OnInit {
   }
 
   getVinList() {
+
+
+
     this.rows = [];
     this.paginatedRows = [];
     this.rows1 = [];
 
-    // this.batteryRangeControllerService.getModelsByAlgorithmIdAndDatSetIdUsingGET(this.datasetId, this.selectedAlgorithm).subscribe((response) => {
+    let reqObj = {
+      filterCriteria : '', 
+    }
+
+    this.filterVehiclesResourceService.getFilteredVehiclesListUsingPOST(reqObj,this.CURR_PAGE,undefined,this.selectedPageSize).subscribe(res => {
+      console.log(res);
+    });
+
     this.rows = [
       {
         model: "BMW - X1 SZ",
