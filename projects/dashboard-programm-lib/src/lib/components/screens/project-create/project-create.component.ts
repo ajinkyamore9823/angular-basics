@@ -7,8 +7,9 @@ import { MatTableDataSource } from '@angular/material/table';
 import { IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { TCPopupComponent } from '../../popups/t-c-popup/t-c-popup.component';
 import { HttpClient } from '@angular/common/http';
-import { BinaryFileReqDTO, CreateProjectDTO, ProjectDataResourceService, ScreenshotDetailsReqDTO } from 'api-lib';
+import { AllProjectDataDTO, BinaryFileReqDTO, BinaryFileUpdateRequestDTO, CreateProjectDTO, ProjectDataResourceService, ProjectUpdateDTO, ScreenshotDetailsReqDTO } from 'api-lib';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { ScreenshotDetailsDTO } from 'api-lib/model/screenshotDetailsDTO';
 
 @Component({
   selector: 'lib-project-create',
@@ -30,40 +31,17 @@ export class ProjectCreateComponent implements OnInit {
   fileSize:any;
   fileData:any;
   screenshotMetadata = [];
-    
+  editPageOpen: boolean = false;
   termsConditionsFlag;
-  uploadInfo = {
-    contentType: 'SOFTWARE',
-    target: 'DEVICE',
-    fileUrl: null,
-    applyCampaign: false,
-    fileUploadRequestUuid: null,
-    jobType: 'SW_BUNDLE_PARSER',
-    version: '1',
-    packageDataId: null,
-    deviceType: '',
-    activationDate: null, // from form
-    title: '', // from form
-    description: '', // from form
-    customerId: this.intercom.model && this.intercom.model.selectedCustomer && this.intercom.model.selectedCustomer.customerId,
-    blobPath: 'sw-manifests/',
-    createdOn: new Date(),
-    fileType: 'SW_BUNDLE_FILE',
-    signingAgent: 'CLIENT_SIGNED',
-    targetType: 'DEVICE',
-    metaData: null,
-    hardwareType: null,
-    fileName: '',
-    deviceTypeId: 55, // remove
-    expiryOn: null
-  };
+  currentProject: any;
   uploadedFileName:any = null;
-  uploadedImageName:any = null;
   projectName:any;
   version:any;
   heroImageUrl:any;
+  storeHeroImageUrl:any;
+  projectId:any;
   addMoreButtonClicked:any = false;
-  screenshots: File[] = [null, null, null];
+  screenshots: any[] = [null, null, null];
   screenshotUrls: SafeUrl[] = [null, null, null];
   contentOptions = {
     createBtn: 'Next',
@@ -83,6 +61,9 @@ export class ProjectCreateComponent implements OnInit {
     private sanitizer: DomSanitizer
     ) {
 
+    const navigation = this.router.getCurrentNavigation();
+    this.projectId = navigation?.extras.state?.id;
+
     this.firstFormGroup = this._formBuilder.group({
       applicationName: ['', Validators.required],
       supportEmail: ['', [Validators.required, Validators.email]],
@@ -101,10 +82,123 @@ export class ProjectCreateComponent implements OnInit {
    }
 
   ngOnInit(): void {
+    this.editPageOpen = this.checkEditPageOpen();
+    if(this.editPageOpen) {
+      this.setEditProjectDetails(this.projectId);
+    }
   }
 
+  checkEditPageOpen() {
+    let routeDetails = this.router.url.split('/');
+    return routeDetails[routeDetails.length - 1] === 'project-edit' ? true : false;
+  }
 
+  setEditProjectDetails(id) {
+    this.projectDataResourceService.getAllProgramByIdUsingGET(id).subscribe(
+      (data: any) => {
+        this.currentProject = data;
+        const project: AllProjectDataDTO = data;
 
+        console.log("data is coming from get project All detaill ", data);
+        const heroImage: ScreenshotDetailsDTO = project.screenshotDetails[0];
+
+        this.firstFormGroup.controls['applicationName'].setValue(project.name);
+        this.firstFormGroup.controls['supportEmail'].setValue(project.email);
+        this.firstFormGroup.controls['description'].setValue(project.description);
+        this.firstFormGroup.controls['locals'].setValue(project.locals);
+        // const url = heroImage.screenshotUrl + '?' + heroImage.uploadSecurityData;
+
+        this.loadHeroImage(project);
+        this.loadScreenshots(project);
+        this.loadBinaryFile(project);
+        this.uploadedFileName = project.binaryFile[0].binaryFileName;
+        this.thirdFormGroup.controls['version'].setValue(project.binaryFile[0].version);
+        this.thirdFormGroup.controls['package_description'].setValue(project.binaryFile[0].description);
+      },
+      (error: any) => {
+        console.error('Error fetching project data:', error);
+      }
+    );
+
+  }
+
+  loadBinaryFile(project) {
+    this.projectDataResourceService.getSASTokenUsingGET(project.id, 'BINARY_FILE').subscribe((x: any) => {
+      const url = project.binaryFile[0].fileUrl + '?' + x.token;
+      this.httpClient.get(url, {
+        responseType: 'blob'
+      }).subscribe(
+        (blob: Blob) => {
+          console.log("binary file is coming from cloud", blob);
+          const file = new File([blob], project.binaryFile[0].binaryFileName, {type: blob.type, lastModified: Date.now()});
+          this.file = file;
+        },
+        (error => {
+          console.log('Error: ', error);
+        })
+      );
+    }) 
+  }  
+
+  loadScreenshots(project) {
+    if (project.screenshotDetails && project.screenshotDetails.length > 1) {
+      if (project.screenshotDetails.length > 4) {
+        this.addMoreButtonClicked = true;
+        this.screenshots.push(null);
+        this.screenshotUrls.push(null);
+      }
+
+      for (let i = 1; i < project.screenshotDetails.length; i++) {
+        let screenshotDetail = project.screenshotDetails[i];
+        this.projectDataResourceService.getSASTokenUsingGET(screenshotDetail.id, 'SCREENSHOT_FILE').subscribe((x: any) => {
+          const url = screenshotDetail.screenshotUrl + '?' + x.token;
+          this.httpClient.get(url, {
+            responseType: 'blob'
+          }).subscribe(
+            (blob: Blob) => {
+              console.log("Screenshot is coming from cloud", blob);
+              // let screenshotUrl = "https://sakampdemocentindia01.blob.core.windows.net/infotainment-storage/project-storage/Maruti Application-v.2.1/Screenshot from 2024-01-11 16-21-31.png";
+
+              let url = new URL(screenshotDetail.screenshotUrl);
+              // let imageName = url.pathname.split('/').pop();
+              let fileName = decodeURIComponent(url.pathname.split('/').pop());
+
+              console.log(fileName);
+              this.screenshots[i - 1] = new File([blob], fileName, { type: blob.type, lastModified: Date.now() });;
+              this.screenshotUrls[i - 1] = this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(blob));
+            },
+            (error => {
+              console.log('Error fetching screenshot: ', error);
+            })
+          );
+        });
+      }
+    } else {
+      console.log('No additional screenshots available to load.');
+    }
+  }
+
+  loadHeroImage(project) {
+    this.projectDataResourceService.getSASTokenUsingGET(project.screenshotDetails[0].id, 'HERO_IMG_FILE').subscribe((x: any) => {
+        const url = project.screenshotDetails[0].screenshotUrl + '?' + x.token;
+        this.httpClient.get(url, {
+          responseType: 'blob'
+        }).subscribe(
+          (blob: Blob) => {
+            console.log("hero image is coming from cloud", blob);
+            let url = new URL(project.screenshotDetails[0].screenshotUrl);
+            // let imageName = url.pathname.split('/').pop();
+            let fileName = decodeURIComponent(url.pathname.split('/').pop());
+            console.log(fileName);
+            this.heroImage = new File([blob], fileName, { type: blob.type, lastModified: Date.now() });;;
+            this.heroImageUrl = this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(blob));
+          },
+          (error => {
+            console.log('Error: ', error);
+          })
+        );
+      }) 
+  }
 
   selectionChange(event) {
     if(event.selectedIndex == 2) {
@@ -166,10 +260,10 @@ export class ProjectCreateComponent implements OnInit {
       this.intercom.showToaster('No file selected', 'Please select a file', TOASTER_TYPES.ERROR);
       return;
     }
-
+    const fileType:any = "HERO_IMG_FILE";
     const uploadReq = {
       blobPath: `${this.projectName}-${this.version}/`,
-      fileType: "HERO_IMG_FILE",
+      fileType: fileType,
       filename: this.heroImage.name,
       signingAgent: 'CLIENT_SIGNED'
     };
@@ -182,7 +276,7 @@ export class ProjectCreateComponent implements OnInit {
         showLoading: true,
       }
     });
-    
+    console.log("upload re before api call 2344", uploadReq);
     this.projectDataResourceService.createFlUpldReqUsingGET(uploadReq.blobPath,uploadReq.filename,uploadReq.fileType).subscribe(
       (x: any) => {
         if(x.fileStorageUrl && x.uploadSecurityData) {
@@ -200,7 +294,7 @@ export class ProjectCreateComponent implements OnInit {
             (data:any) => {
               console.log("response data is coming from cloud....",data);
               uploadingPopup.close();
-
+              this.storeHeroImageUrl = x.fileStorageUrl;
               this.screenshotMetadata.push({
                 screenshotUrl: x.fileStorageUrl,
                 fileSize: this.heroImage.size,
@@ -239,10 +333,10 @@ export class ProjectCreateComponent implements OnInit {
         console.log('No file selected for screenshot ' + (index + 1) + ', skipping upload.');
         return;
       }
-
+    const fileType:any = 'SCREENSHOT_FILE';
     const uploadReq = {
       blobPath: `${this.projectName}-${this.version}/`,
-      fileType: 'SCREENSHOT_FILE',
+      fileType: fileType,
       filename: screenshot.name,
       signingAgent: 'CLIENT_SIGNED'
     };
@@ -271,7 +365,7 @@ export class ProjectCreateComponent implements OnInit {
             }
           }).subscribe(
             (data:any) => {
-              console.log("response data is coming from cloud....",data);
+              console.log("response data is coming from cloud....for screenshot",data);
               uploadingPopup.close();
               this.screenshotMetadata.push({
                 screenshotUrl: x.fileStorageUrl,
@@ -307,10 +401,10 @@ export class ProjectCreateComponent implements OnInit {
   }
 
   projectMediavalidation() {
-    if (!this.uploadedImageName) {
+    if (!this.heroImage) {
       this.intercom.showToaster('Please fill missing details', `Please uplaod hero image`, TOASTER_TYPES.ERROR);
       return;
-    } else {
+    } else if (!this.editPageOpen) {
       const dialogRef = this.dialog.open(TCPopupComponent, {
         width: '65%',
         height: '60%',
@@ -324,17 +418,28 @@ export class ProjectCreateComponent implements OnInit {
 
       dialogRef.componentInstance.decline.subscribe(() => {
         this.termsConditionsFlag = false;
-        this.myStepper.next();
+        //this.myStepper.next();
         console.log('User declined the terms');
       });
+    } else {
+      this.myStepper.next();
     }
+
   }
 
   cancelClicked() {
-    if(this.myStepper.selectedIndex === 1) {
-      this.myStepper.previous();
+    if (this.editPageOpen) {
+      if (this.myStepper.selectedIndex === 1) {
+        this.myStepper.previous();
+      } else {
+        this.router.navigate(['/screens/dashboard-programm/join']);
+      }
     } else {
-      this.router.navigate(['/screens/dashboard-programm/dashboard']);
+      if (this.myStepper.selectedIndex === 1) {
+        this.myStepper.previous();
+      } else {
+        this.router.navigate(['/screens/dashboard-programm/dashboard']);
+      }
     }
   }
 
@@ -382,8 +487,37 @@ export class ProjectCreateComponent implements OnInit {
       this.intercom.showToaster('Please fill missing details', `Please upload binary file`, TOASTER_TYPES.ERROR);
       return;
     } else {
-      this.saveNewProject();
+      if (this.editPageOpen) {
+        this.updateProject();
+      } else {
+        this.saveNewProject();
+      }
     }
+  }
+
+  updateProject(){
+    const successPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "Confirm Project Updation",
+        description: 'Do you want to proceed with Project Updation ?',
+        progressTitle: '',
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true
+      },
+      disableClose: true
+    });
+    successPopup.afterClosed().subscribe((d) => {
+      if (d?.data === "success") {
+        this.projectName = this.firstFormGroup.controls['applicationName'].value;
+        this.version = this.thirdFormGroup.controls['version'].value;
+        this.uplaodHeroImageFile();
+        this.uploadScreenshots();
+        this.uploadBinaryFile();
+      } else {
+      console.log("failure");
+      }
+    });
   }
   
 
@@ -391,8 +525,6 @@ export class ProjectCreateComponent implements OnInit {
     if (event.target.files && event.target.files.length > 0) {
       this.heroImage = event.target.files[0];
       console.log('Selected image:', this.heroImage);
-      this.uploadedImageName = this.heroImage.name;
-      console.log("file selected ", this.uploadedImageName);
       this.heroImageUrl = this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(this.heroImage));
     }
   }
@@ -411,7 +543,6 @@ export class ProjectCreateComponent implements OnInit {
     if(this.file.type.includes('zip') || this.file.name.includes('.zip')) {
       this.intercom.showToaster('Invalid File Format', 'Please upload RPM file.', TOASTER_TYPES.ERROR);
     } else if (this.file) {
-      this.uploadInfo.fileName = this.file.name.replace('.bin', '');
       const dialogRef = this.dialog.open(PopupComponent, {
         data: {
           title: 'Processing…',
@@ -438,10 +569,10 @@ export class ProjectCreateComponent implements OnInit {
       this.intercom.showToaster('No file selected', 'Please select a file', TOASTER_TYPES.ERROR);
       return;
     }
-
+    const fileType: any = 'BINARY_FILE'
     const uploadReq = {
       blobPath: `${this.projectName}-${this.version}/`,
-      fileType: 'BINARY_FILE',
+      fileType: fileType,
       filename: this.file.name,
       signingAgent: 'CLIENT_SIGNED'
     };
@@ -472,20 +603,40 @@ export class ProjectCreateComponent implements OnInit {
             (data:any) => {
               console.log("response data is coming from cloud....for binary file",data);
               uploadingPopup.close();
-              let binaryFileDetails: BinaryFileReqDTO | any;
-              binaryFileDetails = {
-                filename: this.file.name,
-                fileSize: this.file.size,
-                fileStorageUrl: x.fileStorageUrl,
-                uploadSecurityData: [x.uploadSecurityData],
-                fileSource: 'AZURE_BLOB_STORAGE',
-                signingAgent: 'CLIENT_SIGNED',
-                fileType: 'BINARY_FILE',
-                isActive: true,
-                version: this.thirdFormGroup.controls['version'].value,
-                description: this.thirdFormGroup.controls['package_description'].value
+              if(this.editPageOpen) {
+                let binaryFileDetails: BinaryFileUpdateRequestDTO | any;
+                binaryFileDetails = {
+                  id: this.currentProject.binaryFile[0].id,
+                  filename: this.file.name,
+                  fileSize: this.file.size,
+                  fileStorageUrl: x.fileStorageUrl,
+                  uploadSecurityData: [x.uploadSecurityData],
+                  fileSource: 'AZURE_BLOB_STORAGE',
+                  signingAgent: 'CLIENT_SIGNED',
+                  fileType: 'BINARY_FILE',
+                  isActive: true,
+                  version: this.thirdFormGroup.controls['version'].value,
+                  description: this.thirdFormGroup.controls['package_description'].value,
+                  createdBy: this.currentProject.binaryFile[0].createdBy,
+                  createdOn: this.currentProject.binaryFile[0].createdOn
+                }
+                this.updateProjectDetails(binaryFileDetails);
+              } else {
+                let binaryFileDetails: BinaryFileReqDTO | any;
+                binaryFileDetails = {
+                  filename: this.file.name,
+                  fileSize: this.file.size,
+                  fileStorageUrl: x.fileStorageUrl,
+                  uploadSecurityData: [x.uploadSecurityData],
+                  fileSource: 'AZURE_BLOB_STORAGE',
+                  signingAgent: 'CLIENT_SIGNED',
+                  fileType: 'BINARY_FILE',
+                  isActive: true,
+                  version: this.thirdFormGroup.controls['version'].value,
+                  description: this.thirdFormGroup.controls['package_description'].value
+                }
+                this.createNewProject(binaryFileDetails);
               }
-              this.createNewProject(binaryFileDetails);
             },
             (error => {
               uploadingPopup.close();
@@ -518,7 +669,7 @@ export class ProjectCreateComponent implements OnInit {
       description: this.firstFormGroup.controls['description'].value,
       locals: this.firstFormGroup.controls['locals'].value,
       termsConditionsFlag: this.termsConditionsFlag ? 'accepted' : 'declined',
-      heroImgUrl: 'test',
+      heroImgUrl: this.storeHeroImageUrl,
       binaryFileName: binaryFileDetails,
       status: 'ACTIVE',
       screenshotDetails: this.screenshotMetadata
@@ -539,6 +690,39 @@ export class ProjectCreateComponent implements OnInit {
       }
       this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
     });
+  }
+
+
+  updateProjectDetails(binaryFileDetails) {
+    let uploadReq: ProjectUpdateDTO | any;
+    uploadReq = {
+      id: this.currentProject.id,
+      createdBy: this.currentProject.createdBy,
+      createdOn: this.currentProject.createdOn,
+      name: this.firstFormGroup.controls['applicationName'].value,
+      email: this.firstFormGroup.controls['supportEmail'].value,
+      description: this.firstFormGroup.controls['description'].value,
+      locals: this.firstFormGroup.controls['locals'].value,
+      termsConditionsFlag:'accepted',
+      heroImgUrl: this.storeHeroImageUrl,
+      binaryFileName: binaryFileDetails,
+      status: 'ACTIVE',
+      screenshotDetails: this.screenshotMetadata
+    }
+    this.projectDataResourceService.updateProjectDataUsingPUT(uploadReq).subscribe((resp) => {
+      let successMessage = 'Project Updated successfully !';
+      this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+      this.router.navigate(['/screens/dashboard-programm/join']);
+    }, (err) => {
+      let title = 'Project Updation Failed';
+      let desc = `Project Updation failed due to "${err?.error?.detail}"`;
+      if (err.status === 403) {
+        title = "Access Denied"
+        desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+      }
+      this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+    });
+
   }
 
 }

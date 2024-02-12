@@ -240,11 +240,12 @@
 												<div class="button-container" style="display: flex; align-items: center; gap: 10px;">
 													<button mat-raised-button
 														style="background-color: transparent; color: #F67570; margin-right: auto; border-radius: 5px; height: 40px; width: 136px; border: 1px solid #F67570; gap: 10px;"
-														(click)="onDeleteClick()">
+														(click)="onDeleteClick(project)">
 														<img src="/assets/img/Delete1.svg">&nbsp;&nbsp; DELETE
 													</button>
 													<button mat-raised-button
-														style="background-color: transparent; color: white; margin-right: auto; border-radius: 5px; height: 40px; width: 111px; border: 1px solid white; gap: 10px;">
+														style="background-color: transparent; color: white; margin-right: auto; border-radius: 5px; height: 40px; width: 111px; border: 1px solid white; gap: 10px;"
+														(click)="redirectToEditProject(project.id)">
 														<img src="/assets/img/Edit.svg">&nbsp;&nbsp; EDIT
 													</button>
 													<button mat-raised-button [disabled]="project.status === 'SUBMITTED'"
