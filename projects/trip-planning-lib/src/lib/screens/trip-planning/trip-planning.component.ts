@@ -701,7 +701,7 @@ export class TripPlanningComponent implements OnInit {
 
     this.filterVehiclesResourceService.getAllAvailableVehicleFiltersUsingGET().subscribe((res:any) => {
       console.log(res);
-      this.filterApiRes = res;
+      this.filterApiRes = res.vehicleFilterDetails;
       this.createFilterArr();
     });
 
