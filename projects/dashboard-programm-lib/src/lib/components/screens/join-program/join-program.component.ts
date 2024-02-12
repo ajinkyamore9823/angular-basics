@@ -235,8 +235,8 @@ export class JoinProgramComponent implements OnInit {
   
   
   
-  onDeleteClick(project) {
-    const successPopup = this.dialog.open(DeletePopupComponent, {
+  onDeleteClick(project: any) {
+    const successPopup = this.dialog.open(PopupComponent, {
       data: {
         title: "Confirm Project Deletion",
         description: 'Do you want to proceed with deletion of Project: ' + project.name + ' ?',

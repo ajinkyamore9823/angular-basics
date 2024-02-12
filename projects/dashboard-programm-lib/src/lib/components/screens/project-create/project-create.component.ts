@@ -7,7 +7,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { TCPopupComponent } from '../../popups/t-c-popup/t-c-popup.component';
 import { HttpClient } from '@angular/common/http';
-import { AllProjectDataDTO, BinaryFileReqDTO, CreateProjectDTO, ProjectDataResourceService, ProjectUpdateDTO, ScreenshotDetailsReqDTO } from 'api-lib';
+import { AllProjectDataDTO, BinaryFileReqDTO, BinaryFileUpdateRequestDTO, CreateProjectDTO, ProjectDataResourceService, ProjectUpdateDTO, ScreenshotDetailsReqDTO } from 'api-lib';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { ScreenshotDetailsDTO } from 'api-lib/model/screenshotDetailsDTO';
 
@@ -33,7 +33,7 @@ export class ProjectCreateComponent implements OnInit {
   screenshotMetadata = [];
   editPageOpen: boolean = false;
   termsConditionsFlag;
-  
+  currentProject: any;
   uploadedFileName:any = null;
   projectName:any;
   version:any;
@@ -96,7 +96,9 @@ export class ProjectCreateComponent implements OnInit {
   setEditProjectDetails(id) {
     this.projectDataResourceService.getAllProgramByIdUsingGET(id).subscribe(
       (data: any) => {
+        this.currentProject = data;
         const project: AllProjectDataDTO = data;
+
         console.log("data is coming from get project All detaill ", data);
         const heroImage: ScreenshotDetailsDTO = project.screenshotDetails[0];
 
@@ -363,7 +365,7 @@ export class ProjectCreateComponent implements OnInit {
             }
           }).subscribe(
             (data:any) => {
-              console.log("response data is coming from cloud....",data);
+              console.log("response data is coming from cloud....for screenshot",data);
               uploadingPopup.close();
               this.screenshotMetadata.push({
                 screenshotUrl: x.fileStorageUrl,
@@ -402,7 +404,7 @@ export class ProjectCreateComponent implements OnInit {
     if (!this.heroImage) {
       this.intercom.showToaster('Please fill missing details', `Please uplaod hero image`, TOASTER_TYPES.ERROR);
       return;
-    } else {
+    } else if (!this.editPageOpen) {
       const dialogRef = this.dialog.open(TCPopupComponent, {
         width: '65%',
         height: '60%',
@@ -419,12 +421,19 @@ export class ProjectCreateComponent implements OnInit {
         //this.myStepper.next();
         console.log('User declined the terms');
       });
+    } else {
+      this.myStepper.next();
     }
+
   }
 
   cancelClicked() {
     if (this.editPageOpen) {
-      this.router.navigate(['/screens/dashboard-programm/join']);
+      if (this.myStepper.selectedIndex === 1) {
+        this.myStepper.previous();
+      } else {
+        this.router.navigate(['/screens/dashboard-programm/join']);
+      }
     } else {
       if (this.myStepper.selectedIndex === 1) {
         this.myStepper.previous();
@@ -594,22 +603,38 @@ export class ProjectCreateComponent implements OnInit {
             (data:any) => {
               console.log("response data is coming from cloud....for binary file",data);
               uploadingPopup.close();
-              let binaryFileDetails: BinaryFileReqDTO | any;
-              binaryFileDetails = {
-                filename: this.file.name,
-                fileSize: this.file.size,
-                fileStorageUrl: x.fileStorageUrl,
-                uploadSecurityData: [x.uploadSecurityData],
-                fileSource: 'AZURE_BLOB_STORAGE',
-                signingAgent: 'CLIENT_SIGNED',
-                fileType: 'BINARY_FILE',
-                isActive: true,
-                version: this.thirdFormGroup.controls['version'].value,
-                description: this.thirdFormGroup.controls['package_description'].value
-              }
               if(this.editPageOpen) {
+                let binaryFileDetails: BinaryFileUpdateRequestDTO | any;
+                binaryFileDetails = {
+                  id: this.currentProject.binaryFile[0].id,
+                  filename: this.file.name,
+                  fileSize: this.file.size,
+                  fileStorageUrl: x.fileStorageUrl,
+                  uploadSecurityData: [x.uploadSecurityData],
+                  fileSource: 'AZURE_BLOB_STORAGE',
+                  signingAgent: 'CLIENT_SIGNED',
+                  fileType: 'BINARY_FILE',
+                  isActive: true,
+                  version: this.thirdFormGroup.controls['version'].value,
+                  description: this.thirdFormGroup.controls['package_description'].value,
+                  createdBy: this.currentProject.binaryFile[0].createdBy,
+                  createdOn: this.currentProject.binaryFile[0].createdOn
+                }
                 this.updateProjectDetails(binaryFileDetails);
               } else {
+                let binaryFileDetails: BinaryFileReqDTO | any;
+                binaryFileDetails = {
+                  filename: this.file.name,
+                  fileSize: this.file.size,
+                  fileStorageUrl: x.fileStorageUrl,
+                  uploadSecurityData: [x.uploadSecurityData],
+                  fileSource: 'AZURE_BLOB_STORAGE',
+                  signingAgent: 'CLIENT_SIGNED',
+                  fileType: 'BINARY_FILE',
+                  isActive: true,
+                  version: this.thirdFormGroup.controls['version'].value,
+                  description: this.thirdFormGroup.controls['package_description'].value
+                }
                 this.createNewProject(binaryFileDetails);
               }
             },
@@ -671,11 +696,14 @@ export class ProjectCreateComponent implements OnInit {
   updateProjectDetails(binaryFileDetails) {
     let uploadReq: ProjectUpdateDTO | any;
     uploadReq = {
+      id: this.currentProject.id,
+      createdBy: this.currentProject.createdBy,
+      createdOn: this.currentProject.createdOn,
       name: this.firstFormGroup.controls['applicationName'].value,
       email: this.firstFormGroup.controls['supportEmail'].value,
       description: this.firstFormGroup.controls['description'].value,
       locals: this.firstFormGroup.controls['locals'].value,
-      termsConditionsFlag: this.termsConditionsFlag ? 'accepted' : 'declined',
+      termsConditionsFlag:'accepted',
       heroImgUrl: this.storeHeroImageUrl,
       binaryFileName: binaryFileDetails,
       status: 'ACTIVE',
