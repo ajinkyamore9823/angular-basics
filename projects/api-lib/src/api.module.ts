@@ -74,6 +74,7 @@ import { BatteryRangeControllerService } from './api/batteryRangeController.serv
 import { BlobFileResourceService } from './api/blobFileResource.service';
 import { ProjectDataResourceService } from './api/projectDataResource.service';
 import { ProgramDataResourceService } from './api/programDataResource.service';
+import { PlanTripControllerService } from './api/planTripController.service';
 
 @NgModule({
   imports:      [],
@@ -145,7 +146,8 @@ import { ProgramDataResourceService } from './api/programDataResource.service';
     BatteryRangeControllerService,
     BlobFileResourceService,
     ProjectDataResourceService,
-    ProgramDataResourceService
+    ProgramDataResourceService,
+    PlanTripControllerService
  ]
 })
 export class ApiModule {

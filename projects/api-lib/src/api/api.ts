@@ -132,6 +132,9 @@ import { ProjectDataResourceService } from './projectDataResource.service';
 export * from './programDataResource.service';
 import { ProgramDataResourceService } from './programDataResource.service';
 
+export * from './planTripController.service';
+import { PlanTripControllerService } from './planTripController.service';
+
 export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeResourceService,
     UserAssetPermissionResourceService, UserResourceService, DeviceControllerService,
     DeviceGroupControllerService, DeviceTypeControllerService,
@@ -160,5 +163,5 @@ export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeRes
     TblViolationDetailsResourceService,TblViolationDetailsControllerService,TblScheduleControllerService,
     TblViolationReportControllerService,GeofenceAssetMappingControllerService,GeofenceUserMappingControllerService,
     GeofenceReportGeneratorControllerService,TripSessionControllerService,VehicleResourceService,KdmServerResourceService,
-    BatteryRangeControllerService, BlobFileResourceService, ProjectDataResourceService, ProgramDataResourceService
+    BatteryRangeControllerService, BlobFileResourceService, ProjectDataResourceService, ProgramDataResourceService,PlanTripControllerService
 ];

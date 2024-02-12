@@ -37,7 +37,6 @@ import { MatRadioModule } from '@angular/material/radio';
 import { SlotBookedPopupComponent } from './components/slot-booked-popup/slot-booked-popup.component';
 import { FleetInsightsComponent } from './screens/fleet-insights/fleet-insights.component';
 import { VehicleInsightsComponent } from './screens/vehicle-insights/vehicle-insights.component';
-import { TripPlanningComponent } from './screens/trip-planning/trip-planning.component';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { AddDataSetsComponent } from './screens/add-data-sets/add-data-sets.component';
 import { UploadFilesComponent } from './components/upload-files/upload-files.component';
@@ -67,7 +66,6 @@ import { DataTransferService } from './service/data-transfer.service';
     BatteryRangePredicitionComponent,
     FleetInsightsComponent,
     VehicleInsightsComponent,
-    TripPlanningComponent,
     AddDataSetsComponent,
     UploadFilesComponent,
     TrainModelBatteryComponent,
