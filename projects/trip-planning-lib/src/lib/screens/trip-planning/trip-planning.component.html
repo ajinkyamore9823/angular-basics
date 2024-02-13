@@ -417,7 +417,7 @@
                     <div class="card-box" *ngFor="let item of rows">
 
                         <div class="card-top-row" (click)="onRowCheckboxClick(item)">
-                            <span class="model-name"> {{item.model}}</span>
+                            <span class="model-name"> {{item.make}} {{item.model}}</span>
                             <span>
                                 <mat-checkbox [disabled]="true" class="card-view-checkbox"
                                     [checked]="selectedVins.includes(item.vin)">
