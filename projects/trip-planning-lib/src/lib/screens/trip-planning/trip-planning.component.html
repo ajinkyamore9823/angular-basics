@@ -351,9 +351,9 @@
                 </div>
 
                 <div class="selected-text-div">
-                    <div *ngIf="selectedVins.length">
+                    <div *ngIf="selectedVins.length && this.rows?.length">
                         <span class="selected-span-text">
-                            Selected Vehicles ({{selectedVins.length}}/18)
+                            Selected Vehicles ({{selectedVins.length}}/{{this.rows?.length}})
                         </span>
                     </div>
 
