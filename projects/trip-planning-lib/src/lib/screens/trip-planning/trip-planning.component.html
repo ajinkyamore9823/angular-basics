@@ -118,7 +118,7 @@
 
                         <div class="col-3" style="align-self: flex-start;">
                             <div class="flex-row">
-                                <label class="row-title">Pick up date & time</label>
+                                <label class="row-title">Trip date & time</label>
 
                                 <div class="input-group " (click)="showFromCalendar()" style="
                                     display: flex;
@@ -145,7 +145,7 @@
                                         font-size: 14px;
                                         font-family: 'Helvetica Neue ';
                                         line-height: 19px;">
-                                            Add pick up date & time
+                                            Add trip date & time
                                         </span>
 
                                     </div>
@@ -154,7 +154,7 @@
 
                                 <calender #fromDateTime [(show)]="showCal"
                                     (afterDateSelected)="afterDateSelected($event)" [isCompValid]="isCompValid"
-                                    description="Are you sure for selecting the pick up date & time for trip?" style="
+                                    description="Are you sure for selecting the trip date & time for trip?" style="
                                     display: block;
                                     position: absolute;
                                     left: 43vw;
@@ -202,7 +202,7 @@
 
                         <div class="col-3" style="align-self: flex-start;">
                             <div class="flex-row">
-                                <label class="row-title">Pick up date & time</label>
+                                <label class="row-title">Return trip date & time</label>
 
                                 <div class="input-group " (click)="showFromCalendarForReturn()" style="
                                     display: flex;
@@ -229,7 +229,7 @@
                                         font-size: 14px;
                                         font-family: 'Helvetica Neue ';
                                         line-height: 19px;">
-                                            Add pick up date & time
+                                            Add Return trip date & time
                                         </span>
 
                                     </div>
@@ -239,7 +239,7 @@
                                 <calender #fromDateTimeReturn [(show)]="showCalReturn"
                                     (afterDateSelected)="afterDateSelectedForReturn($event)"
                                     [isCompValid]="isCompValidReturn"
-                                    description="Are you sure for selecting the pick up date & time for trip?" style="
+                                    description="Are you sure for selecting the return trip date & time for trip?" style="
                                     display: block;
                                     position: absolute;
                                     left: 43vw;
