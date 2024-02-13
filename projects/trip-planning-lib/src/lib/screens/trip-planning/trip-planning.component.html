@@ -313,7 +313,7 @@
                         style="color: #ffffff;background-color: transparent;border: 1px solid #fff;letter-spacing: 1px;width: 140px;height: 40px; border-radius: 8px; ">
                         RESET
                     </button>
-                    <button style="color: #ffffff; background-color: #42A5F5;border: 1px solid #42A5F5;letter-spacing: 1px ;width: 140px; height: 38px; 
+                    <button (click)="onApplyFilterClick()" style="color: #ffffff; background-color: #42A5F5;border: 1px solid #42A5F5;letter-spacing: 1px ;width: 140px; height: 38px; 
             margin-left: 5px; border-radius: 8px;">
                         Apply
                     </button>
@@ -369,7 +369,7 @@
 
                 <div class="table-wrapper" #wrapper style="margin-top: 1.5rem;" *ngIf="isListView">
 
-                    <ngx-datatable class="bootstrap" [rows]="paginatedRows[CURR_PAGE - 1]" [limit]="selectedPageSize"
+                    <ngx-datatable class="bootstrap" [rows]="rows" [limit]="selectedPageSize"
                         [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
                         columnWidth="30px">
 
@@ -414,7 +414,7 @@
 
                 <div class="card-view-container" *ngIf="!isListView">
 
-                    <div class="card-box" *ngFor="let item of paginatedRows[CURR_PAGE - 1]">
+                    <div class="card-box" *ngFor="let item of rows">
 
                         <div class="card-top-row" (click)="onRowCheckboxClick(item)">
                             <span class="model-name"> {{item.model}}</span>
