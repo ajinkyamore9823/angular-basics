@@ -23,6 +23,7 @@ export class TripPlanningComponent implements OnInit {
 
 
   allGeofenceMap: Atlas.Map;
+  isFindBtnClick = false;
 
 
   @ViewChild("fromDateTimeReturn") fromDateTimeReturn: any;
@@ -460,6 +461,7 @@ export class TripPlanningComponent implements OnInit {
       this.rows = res.content;
       this.PAGES = res.totalPages;
       this.totalDataSize = res.totalElements;
+      this.isFindBtnClick = true;
     });
 
   }
