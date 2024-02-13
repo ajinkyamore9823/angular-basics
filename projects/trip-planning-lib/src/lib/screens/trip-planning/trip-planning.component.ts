@@ -331,7 +331,7 @@ export class TripPlanningComponent implements OnInit {
     let selectedCustomer = this.intercom.getPersist('selectedCustomer');
 
     let obj = {
-      customerId: selectedCustomer,
+      customerId: selectedCustomer?.customerId,
       destPlaces: [
         {
           lat: this.selectedDropData.position.lat,
