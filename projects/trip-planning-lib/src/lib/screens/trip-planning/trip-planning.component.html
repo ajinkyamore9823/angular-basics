@@ -377,7 +377,7 @@
                             <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
                                 <mat-checkbox (change)="onRowCheckboxClick(row)"
                                     [checked]="selectedVins.includes(row.vin)">
-                                    {{value}}
+                                    {{row.make}} {{value}}
                                 </mat-checkbox>
 
                             </ng-template>
