@@ -120,6 +120,13 @@
   border-bottom: 1px solid #7b7b7b;
 }
 
+::ng-deep .trip-planning-checkbox{
+  .mat-checkbox-label{
+    font-size: 1rem !important;
+    font-family: "Work Sans" !important;
+  }
+}
+
 .table-div {
   padding: 20px;
   width: 75%;

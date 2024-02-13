@@ -271,7 +271,7 @@
             </form>
         </div>
 
-        <div class="body-wrap" *ngIf="this.rows?.length">
+        <div class="body-wrap" >
 
             <div class="filter-div">
                 <div class="filter-heading">
@@ -293,7 +293,7 @@
 
                             <div class="checkbox-line" *ngIf="check.isActive">
                                 <div class="checkbox-div">
-                                    <mat-checkbox style="width: 100%;"
+                                    <mat-checkbox style="width: 100%;" class="trip-planning-checkbox"
                                         [checked]="this.selectedFilters[ind][item.filterName].includes(check.paramName)"
                                         (change)="toggleSelection($event,check,item,ind)">
                                         {{check.paramDisplayName}}
