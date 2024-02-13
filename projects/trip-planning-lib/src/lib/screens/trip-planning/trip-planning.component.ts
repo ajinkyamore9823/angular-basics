@@ -431,6 +431,7 @@ export class TripPlanningComponent implements OnInit {
     console.log(finalStr);
 
 
+    this.CURR_PAGE = 1;
     this.getVinList(finalStr);
   }
 
