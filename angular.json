@@ -823,6 +823,68 @@
           }
         }
       }
+    },
+    "program-management-lib": {
+      "projectType": "library",
+      "root": "projects/program-management-lib",
+      "sourceRoot": "projects/program-management-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/program-management-lib/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/program-management-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/program-management-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/program-management-lib/src/test.ts",
+            "tsConfig": "projects/program-management-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/program-management-lib/karma.conf.js"
+          }
+        }
+      }
+    },
+    "project-management-lib": {
+      "projectType": "library",
+      "root": "projects/project-management-lib",
+      "sourceRoot": "projects/project-management-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/project-management-lib/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/project-management-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/project-management-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/project-management-lib/src/test.ts",
+            "tsConfig": "projects/project-management-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/project-management-lib/karma.conf.js"
+          }
+        }
+      }
     }
     
   },
