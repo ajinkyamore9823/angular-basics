@@ -629,6 +629,7 @@ export class TripPlanningComponent implements OnInit {
       console.log(res);
       this.filterApiRes = res.vehicleFilterDetails;
       this.createFilterArr();
+      this.isFindBtnClick = true;
     });
 
     // this.filterApiRes = [
