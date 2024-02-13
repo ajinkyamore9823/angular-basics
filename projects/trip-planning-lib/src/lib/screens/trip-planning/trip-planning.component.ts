@@ -404,7 +404,7 @@ export class TripPlanningComponent implements OnInit {
     }
 
 
-    if(indexOfDriver ! == -1){
+    if(indexOfDriver !== -1){
       this.selectedVinsAndDriver.splice(ind, 1);
     }else {
       this.selectedVinsAndDriver.push({vin: item.vin, driverId:1});
