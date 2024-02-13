@@ -85,6 +85,8 @@ export class TripPlanningComponent implements OnInit {
   filterApiResponseOriginal = this.filterApiRes;
 
   selectedVins = [];
+  selectedVinsAndDriver = [];
+
   typeOneWay = 'oneway';
   typeReturn = 'return';
   typeCar = 'car';
@@ -377,7 +379,7 @@ export class TripPlanningComponent implements OnInit {
       },
       tripType: this.vehicleForm.controls.journeyType.value,
       vehicleType: this.vehicleForm.controls.vehicleType.value,
-      vins: this.selectedVins
+      vehicleDriverMappings: this.selectedVinsAndDriver
     };
 
     this.planTripControllerService.createTripUsingPOST(obj).subscribe((res) => {
@@ -393,10 +395,19 @@ export class TripPlanningComponent implements OnInit {
 
   onRowCheckboxClick(item) {
     let ind = this.selectedVins.indexOf(item.vin);
+    let indexOfDriver = this.selectedVinsAndDriver.findIndex(ele => ele.vin === item.vin );
+    
     if (ind !== -1) {
       this.selectedVins.splice(ind, 1);
     } else {
       this.selectedVins.push(item.vin);
+    }
+
+
+    if(indexOfDriver ! == -1){
+      this.selectedVinsAndDriver.splice(ind, 1);
+    }else {
+      this.selectedVinsAndDriver.push({vin: item.vin, driverId:1});
     }
 
   }
