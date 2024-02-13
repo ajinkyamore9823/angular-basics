@@ -10,7 +10,7 @@
                         <div class="col-3">
                             <mat-button-toggle-group formControlName="vehicleType" appearance="default"
                                 name="vehicleType" class="mat-buttons-group" aria-label="Font Style">
-                                <mat-button-toggle class="mat-buttons" value="car">
+                                <mat-button-toggle class="mat-buttons" [value]="typeCar">
                                     <div class="toggle-btn-label">
                                         <span class="height-100">
                                             <img src="assets/img/trip-planning-car.png" alt="">
@@ -21,7 +21,7 @@
                                     </div>
 
                                 </mat-button-toggle>
-                                <mat-button-toggle class="mat-buttons" value="truck">
+                                <mat-button-toggle class="mat-buttons" [value]="typeTruck">
                                     <div class="toggle-btn-label">
                                         <span class="height-100">
                                             <img src="assets/img/trip-planning-truck.png" alt="">
@@ -38,7 +38,7 @@
                             <mat-button-toggle-group (change)="onJourneyTypeChange($event)" appearance="default"
                                 formControlName="journeyType" name="journeyType" class="mat-buttons-group"
                                 aria-label="Font Style">
-                                <mat-button-toggle class="mat-buttons" value="oneWay">
+                                <mat-button-toggle class="mat-buttons" [value]="typeOneWay">
                                     <div class="toggle-btn-label">
                                         <span class="height-100">
                                             <img src="assets/img/trip-planning-one-way.png" alt="">
@@ -48,7 +48,7 @@
                                         </span>
                                     </div>
                                 </mat-button-toggle>
-                                <mat-button-toggle class="mat-buttons" value="return">
+                                <mat-button-toggle class="mat-buttons" [value]="typeReturn">
                                     <div class="toggle-btn-label">
                                         <span class="height-100">
                                             <img src="assets/img/trip-planning-return.png" alt="">
@@ -168,7 +168,7 @@
                     </div>
 
 
-                    <div class="trip-inp-div-no-center" *ngIf="vehicleForm.controls.journeyType.value === 'return' ">
+                    <div class="trip-inp-div-no-center" *ngIf="vehicleForm.controls.journeyType.value === typeReturn ">
 
                         <div class="map-search-input col-3">
                             <label for="mapSearchInputReturnPickUp">Start location</label>

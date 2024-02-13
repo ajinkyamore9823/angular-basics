@@ -58,7 +58,7 @@ export class TripPlanningComponent implements OnInit {
   rows = [];
   CURR_PAGE = 1;
   PAGES = 0;
-  selectedPageSize = 5;
+  selectedPageSize = 10;
   ColumnMode = ColumnMode;
   @ViewChild("ndgFPg") elPagination: any;
   searchText;
@@ -85,12 +85,18 @@ export class TripPlanningComponent implements OnInit {
   filterApiResponseOriginal = this.filterApiRes;
 
   selectedVins = [];
+  typeOneWay = 'oneway';
+  typeReturn = 'return';
+  typeCar = 'car';
+  typeTruck = 'truck';
+
 
   constructor(
     private intercom: IntercomService,
     private formBuilder: FormBuilder,
     public errorHandlingService: ErrorHandlingService,
-    private filterVehiclesResourceService: FilterVehiclesResourceService
+    private filterVehiclesResourceService: FilterVehiclesResourceService,
+    private planTripControllerService:PlanTripControllerService
   ) { }
 
   ngOnInit(): void {
@@ -101,8 +107,8 @@ export class TripPlanningComponent implements OnInit {
 
   createForm() {
     this.vehicleForm = this.formBuilder.group({
-      vehicleType: ["car", Validators.required],
-      journeyType: ["oneWay", Validators.required],
+      vehicleType: [this.typeCar, Validators.required],
+      journeyType: [this.typeOneWay, Validators.required],
       tripName: ["", Validators.required],
       pickUpName: ["", Validators.required],
       dropName: ["", Validators.required],
@@ -147,7 +153,7 @@ export class TripPlanningComponent implements OnInit {
   }
 
   onJourneyTypeChange(event) {
-    if (event.value === "oneWay") {
+    if (event.value === this.typeOneWay) {
       this.vehicleForm.controls.returnPickUpName.reset();
       this.vehicleForm.controls.returnDropName.reset();
     } else {
@@ -193,7 +199,7 @@ export class TripPlanningComponent implements OnInit {
   onFindCarBtnClick() {
     if (this.vehicleForm.valid) {
       this.getMasterFilter();
-      this.findVehicleClick();
+      this.getVinList();
     } else {
       this.vehicleForm.markAllAsTouched();
     }
@@ -320,7 +326,7 @@ export class TripPlanningComponent implements OnInit {
     this.mapSearchResultsDrop = [];
   }
 
-  findVehicleClick() {
+  onAssignClick() {
     const tripDate = moment(this.fromDate).format("YYYY-MM-DD HH:mm:ss");
 
     let obj = {
@@ -370,17 +376,18 @@ export class TripPlanningComponent implements OnInit {
       },
       tripType: this.vehicleForm.controls.journeyType.value,
       vehicleType: this.vehicleForm.controls.vehicleType.value,
-      vins: ["string"],
+      vins: this.selectedVins
     };
 
-    console.log("obj ---->> ", obj);
+    this.planTripControllerService.createTripUsingPOST(obj).subscribe((res) => {
 
-    // this.planTripControllerService.createTripUsingPOST(obj).subscribe((res) => {
-    //   console.log(res);
+      console.log(res);
+      let successMessage = "Trip planned and Vehicles assigned successfully";
+      let desc = `From: ${this.selectedPickupData.name} To: ${this.selectedDropData.name}`;
+      this.intercom.showToaster(successMessage, desc, TOASTER_TYPES.SUCCESS);
 
-    // })
+    })
 
-    this.getVinList();
   }
 
   onRowCheckboxClick(item) {
@@ -470,11 +477,7 @@ export class TripPlanningComponent implements OnInit {
     console.log(text);
   }
 
-  onAssignClick() {
-    let successMessage = "Trip planned and Vehicles assigned successfully";
-    let desc = `From: ${this.selectedPickupData.name} To: ${this.selectedDropData.name}`;
-    this.intercom.showToaster(successMessage, desc, TOASTER_TYPES.SUCCESS);
-  }
+
 
   onRestClick() {
     this.createFilterArr();
