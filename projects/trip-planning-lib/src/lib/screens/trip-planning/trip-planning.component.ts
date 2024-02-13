@@ -55,7 +55,7 @@ export class TripPlanningComponent implements OnInit {
   selectedDropData;
 
   rows = [];
-  CURR_PAGE: 1;
+  CURR_PAGE = 1;
   PAGES = 0;
   selectedPageSize = 5;
   ColumnMode = ColumnMode;
