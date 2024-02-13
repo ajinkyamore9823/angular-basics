@@ -80,9 +80,9 @@
                   
                   <div class="row-sb p-3">
                     <div class="cards-wrapper">
-                      <div class="cards">
-                        <mat-card *ngFor="let program of programs"  (click)="handleCardClick(program.name)">
-                          <mat-card-content >
+                      <div class="cards" *ngIf="programs.length > 0">
+                        <mat-card *ngFor="let program of programs" (click)="handleCardClick(program.name)">
+                          <mat-card-content>
                             {{ program.description }}
                           </mat-card-content>
                           <mat-card-footer>
@@ -90,7 +90,11 @@
                           </mat-card-footer>
                         </mat-card>
                       </div>
+                      <div *ngIf="programs.length === 0 && apiCompleted">
+                        <div class="result-not-found">Result not found</div>
+                      </div>
                     </div>
+                    
                     
                       <div class="view-all-btn">
                         <button mat-raised-button  (click)="onViewAllClick()">VIEW ALL</button>

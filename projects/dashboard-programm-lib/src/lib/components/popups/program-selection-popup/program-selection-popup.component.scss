@@ -1,32 +1,12 @@
 @import "../selection-popup.scss" ;
 
-// @import "../../../../../role-management/src/lib/components/roles-selection-popup/roles-selection.scss" ;
-
 @import "../selection-popup2.scss" ;
+
 
 .block-with-scroll {
   max-height: 900px; 
   overflow-y: auto;
 }
-// .roles-select-wrapper {
-//     display: block;
-//     border: 1px solid var(--yellow);
-//     border-radius: 8px;
-//     width: 500px;
-//     position: absolute;
-//     top: 30%;
-//     left: 35%;
-//     background-color: #202E38;
-//     z-index: 1000;
-  
-//     .roles-select-header {
-//       display: flex;
-//       align-items: center;
-//       padding: 1em;
-//       justify-content: space-between;
-//       border-bottom: 1px solid #7B7B7B;
-//     }
-// }
 
 ::ng-deep .roles-select-body .mat-checkbox{
     margin: 5px 10px;
@@ -134,4 +114,8 @@
   height: 40px; 
   width: 95px; 
   border: none;
+}
+
+::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-inner-circle {
+  background-color: var(--yellow) !important;
 }

@@ -17,6 +17,7 @@ const routes = [
   { path: 'program-create' ,  component: ProgramCreateComponent},
   { path: 'join' ,  component: JoinProgramComponent},
   { path: 'project-create' ,  component: ProjectCreateComponent},
+  { path: 'project-edit', component: ProjectCreateComponent},
   { path: 'view' , component: ViewAllComponent},
   { path: '**', redirectTo: '/screens/dashboard-programm/programm', pathMath: 'full' },
 ];

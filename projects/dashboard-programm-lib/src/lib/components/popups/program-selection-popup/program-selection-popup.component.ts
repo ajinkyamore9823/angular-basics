@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
-import { MatDialogRef } from '@angular/material/dialog';
-import { GetProgramDTO, PageOfGetProgramDTO, ProgramDataResourceService } from 'api-lib';
+import { ChangeDetectorRef, Component, Inject, OnInit } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { GetAllProjectDataDTO, GetProgramDTO, PageOfGetProgramDTO, ProgramDataResourceService, ProgramRespDTO, ProjectProgramMappingDTO } from 'api-lib';
+import { GetProjectDTO } from 'api-lib/model/getProjectDTO';
 
 @Component({
   selector: 'lib-program-selection-popup',
@@ -11,11 +12,14 @@ export class ProgramSelectionPopupComponent implements OnInit {
 
   constructor(
     public dialogRef: MatDialogRef<ProgramSelectionPopupComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: { selectedProject: GetProjectDTO, projects: GetAllProjectDataDTO[] },
     public programResourceService : ProgramDataResourceService,
-
   ) { }
 
   programs: Array<GetProgramDTO> = []; 
+  selectedProgram: GetProgramDTO | null = null;
+  mappedProgramName: string = '';
+  
 
 
   ngOnInit(): void {
@@ -34,9 +38,43 @@ export class ProgramSelectionPopupComponent implements OnInit {
     );
   }
   
-  onDone() {
-   
+ 
+  onProgramSelected(selectedProgram: GetProgramDTO) {
+    console.log("Program selected:", selectedProgram);
+    this.selectedProgram = selectedProgram;
   }
+  
+  onDone(): void {
+    if (this.selectedProgram) {
+      const programMappingData: ProjectProgramMappingDTO = {
+        programId: this.selectedProgram.id,
+        projectId: this.data.selectedProject.id,
+      };
+  
+      this.programResourceService.createProgramProjectMappingDataUsingPOST(programMappingData).subscribe(
+        (response: ProgramRespDTO) => {
+          const updatedProject = this.data.projects.find(project => project.id === this.data.selectedProject.id);
+  
+          if (updatedProject) {
+            // Assuming you have a property like 'programs' in your GetAllProjectDataDTO
+            updatedProject.programs = [this.selectedProgram]; // Update the programs array
+          }
+  
+          // Close the dialog with a result
+          this.dialogRef.close({ success: true });
+        },
+        (error) => {
+          console.error('Error creating program and project mapping:', error);
+          // Handle the error, show a message, etc.
+        }
+      );
+    } else {
+      console.error('No program selected.');
+      // Handle the case where no program is selected
+    }
+  }
+  
+
   onCancleClicked() {
     this.dialogRef.close(null);
   }
