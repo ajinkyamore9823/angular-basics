@@ -435,8 +435,6 @@ export class TripPlanningComponent implements OnInit {
 
   getVinList() {
 
-
-
     this.rows = [];
 
     let reqObj = {
