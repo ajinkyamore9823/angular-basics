@@ -452,7 +452,7 @@ export class TripPlanningComponent implements OnInit {
     this.filterVehiclesResourceService.getFilteredVehiclesListUsingPOST(reqObj, this.CURR_PAGE-1, undefined, this.selectedPageSize).subscribe(res => {
       console.log(res);
       this.rows = res.content;
-      this.PAGES = Math.ceil(this.rows.length/this.selectedPageSize);
+      this.PAGES = res.totalPages;
     });
 
   }
