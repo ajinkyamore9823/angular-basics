@@ -43,7 +43,7 @@ export class TripPlanningComponent implements OnInit {
   mainContentOptions = {
     tabs: ["Trip Planning"],
   };
-
+  totalDataSize;
   mapSearchResultsPickUp = [];
   mapSearchResultsDrop = [];
 
@@ -457,6 +457,7 @@ export class TripPlanningComponent implements OnInit {
       console.log(res);
       this.rows = res.content;
       this.PAGES = res.totalPages;
+      this.totalDataSize = res.totalElements;
     });
 
   }
