@@ -9,14 +9,15 @@ import { TripDetailsComponent } from './screens/trip-details/trip-details.compon
 import { BatteryRangePredicitionComponent } from './screens/battery-range-predicition/battery-range-predicition.component';
 import { FleetInsightsComponent } from './screens/fleet-insights/fleet-insights.component';
 import { VehicleInsightsComponent } from './screens/vehicle-insights/vehicle-insights.component';
+import { CheckPermissionGuard, UserAuthority } from 'common-lib';
 
 const routes: Routes = [
   { path: 'vehicle-monitoring/:vin', component: VehicleMonitoringComponent },
   { path: 'vehicle-monitoring', component: VehicleMonitoringComponent },
   { path: 'vehicle-geofence', component: GeofenceComponent },
   { path: 'edit-schedule/:id', component: EditScheduleComponent },
-  { path: 'geofence-create', component: GeofenceCreateComponent },
-  { path: 'geofence-edit', component: GeofenceCreateComponent },
+  { path: 'geofence-create', component: GeofenceCreateComponent, data:{requiredPermission:UserAuthority.GEOFENCE.CREATE_GEOFENCE_CONFIG}, canActivate:[CheckPermissionGuard] },
+  { path: 'geofence-edit', component: GeofenceCreateComponent,data:{requiredPermission:UserAuthority.GEOFENCE.UPDATE_GEOFENCE_CONFIG  }, canActivate:[CheckPermissionGuard] },
   { path: 'edit-vehicle-monitoring', component: EditVehicleMonitoringComponent },
   { path: 'trip-details', component: TripDetailsComponent },
   { path: 'battery-range-prediction', component: BatteryRangePredicitionComponent },

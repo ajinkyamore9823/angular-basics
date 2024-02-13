@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { UserResourceService,AccountResourceService } from 'api-lib';
-import { IntercomService, COMPONENT_STATE, PopupComponent, MenuService } from 'common-lib';
+import { IntercomService, COMPONENT_STATE, PopupComponent, MenuService, UserAuthority } from 'common-lib';
 
 
 @Component({
@@ -36,6 +36,7 @@ export class RolePrivilegesScreenComponent implements OnInit {
     onCreateClicked: this.onCreateClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
+    permissions:[UserAuthority.ROLE.CREATE_ROLE, UserAuthority.ROLE.UPDATE_ROLE],
   };
 
   constructor(public router: Router, private intercom: IntercomService, private userService: UserResourceService, private dialog: MatDialog,private accountResourceService:AccountResourceService,
@@ -43,12 +44,12 @@ export class RolePrivilegesScreenComponent implements OnInit {
     ) { }
 
   ngOnInit(): void {
-    const createAuthority = 'roles:create-role';
-    const editAuthority = 'roles:update-role';
-    this.mainContentOptions.createBtn = this.hasAuthority(createAuthority) ? 'Create Role' : null;
-    this.mainContentOptions.cancleBtn = this.hasAuthority(editAuthority) ? 'Edit Role' : null;
+    // const createAuthority = 'roles:create-role';
+    // const editAuthority = 'roles:update-role';
+    // this.mainContentOptions.createBtn = this.hasAuthority(createAuthority) ? 'Create Role' : null;
+    // this.mainContentOptions.cancleBtn = this.hasAuthority(editAuthority) ? 'Edit Role' : null;
     this.selectedRole = this.intercom.getPersist('selectedRole');
-    console.log('ROLE: ', this.selectedRole);
+    // console.log('ROLE: ', this.selectedRole);
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.activeTab = this.mainContentOptions.tabs[0];
     this.intercom.setSelectedModule('role-mgmt');
@@ -57,11 +58,11 @@ export class RolePrivilegesScreenComponent implements OnInit {
     this.getRoles();
   }
 
-  hasAuthority(authority: string): boolean {
-    const authorities = this.menuService.getClickedMenuItemAuthorities();
-    console.log('Checking Authority:', authority, 'User Authorities:', authorities);
-    return authorities.includes(authority);
-  }
+  // hasAuthority(authority: string): boolean {
+  //   const authorities = this.menuService.getClickedMenuItemAuthorities();
+  //   console.log('Checking Authority:', authority, 'User Authorities:', authorities);
+  //   return authorities.includes(authority);
+  // }
 
   getRoles(){
     this.userService.getAllRolesUsingGET().subscribe((roles) => { // Fetching All Rows for Sidebar
@@ -139,7 +140,7 @@ let desc = "It was not possible to upload this file at moment please try again l
   onSelectItem(item) {
     this.intercom.setPersist('selectedRole', item);
     this.selectedRole = item;
-    console.log('Item: ', item);
+    // console.log('Item: ', item);
     if (this.selectedRole.name) {
       this.updateContent(this.selectedRole.name);
     }
@@ -213,9 +214,9 @@ let desc = "It was not possible to upload this file at moment please try again l
             disableClose: true
           })
         })
-        console.log("Delete role : "+ item);
+        // console.log("Delete role : "+ item);
       }else{
-        console.log("failure");
+        // console.log("failure");
       }
     });
   }

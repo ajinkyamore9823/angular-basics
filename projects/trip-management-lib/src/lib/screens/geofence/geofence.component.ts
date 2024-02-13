@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { emailValidator, IntercomService, TOASTER_TYPES } from 'common-lib';
+import { emailValidator, IntercomService, TOASTER_TYPES, UserAuthority, UserPermissionService } from 'common-lib';
 import { timeout } from 'rxjs/operators';
 import * as Atlas from 'azure-maps-control';
 import { MatSidenav } from '@angular/material/sidenav';
@@ -226,6 +226,7 @@ export class GeofenceComponent implements OnInit {
   mainContentOptions = {
     createBtn: 'New Geofence',
     tabs: ['Geofence Details', 'Violation Report'],
+    permissions:[UserAuthority.GEOFENCE.CREATE_GEOFENCE_CONFIG],
   };
   scheduleContentOptions = {
     tabs: ['Schedule Reports', 'Add New Schedule'],
@@ -372,6 +373,11 @@ export class GeofenceComponent implements OnInit {
   searchQuery: string = '';
   filteredUsersList: any[] = [];
   displayViolationMap = false;
+
+  editGeofencePermission:string = UserAuthority.GEOFENCE.UPDATE_GEOFENCE_CONFIG;
+  createGeofencePermission:string = UserAuthority.GEOFENCE.CREATE_GEOFENCE_CONFIG;
+  deletePermission:string = UserAuthority.GEOFENCE.DELETE_GEOFENCE_CONFIG;
+
   constructor(
     private router: Router,
     private intercom: IntercomService,
@@ -388,7 +394,8 @@ export class GeofenceComponent implements OnInit {
     private geofenceAssetMappingControllerService: GeofenceAssetMappingControllerService,
     private userService: UserResourceService,
     private geofenceUserMappingController: GeofenceUserMappingControllerService,
-    public geofenceReportGeneratorControllerService: GeofenceReportGeneratorControllerService) {
+    public geofenceReportGeneratorControllerService: GeofenceReportGeneratorControllerService,
+    private userPermission:UserPermissionService) {
     this.activeSlide = this.tabs[0];
     this.activeScheduleSlide = this.scheduleTabs[0];
   }

@@ -3,7 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { RoleGroupAuthoritiesDTO, UserDetailDTO, UserResourceService } from 'api-lib';
-import { emailValidator, ErrorHandlingService } from 'common-lib';
+import { emailValidator, ErrorHandlingService, UserAuthority } from 'common-lib';
 
 import { CustomerSelectionPopupComponent } from '../../popups/customer-selection-popup/customer-selection-popup.component';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
@@ -32,7 +32,8 @@ export class EditUserScreenComponent implements OnInit {
     cancleBtn: 'Cancel',
     tab: ['Edit User'],
     onCreateClicked: this.updateUser.bind(this),
-    onCancleClicked: this.goBack.bind(this)
+    onCancleClicked: this.goBack.bind(this),
+    permissions:[UserAuthority.USER.UPDATE_USER,UserAuthority.USER.UPDATE_USER],
   };
   constructor(
     private intercom: IntercomService,

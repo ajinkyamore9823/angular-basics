@@ -1,7 +1,7 @@
 import { Component, OnInit, ChangeDetectionStrategy, ElementRef, ViewChild, Input } from '@angular/core';
 import {FormBuilder, FormGroup, FormControl, Validators} from '@angular/forms';
 import { Router } from '@angular/router';
-import { ErrorHandlingService, IntercomService,PaginationComponent, TOASTER_TYPES, PopupComponent } from 'common-lib';
+import { ErrorHandlingService, IntercomService,PaginationComponent, TOASTER_TYPES, PopupComponent, UserAuthority } from 'common-lib';
 import {STEPPER_GLOBAL_OPTIONS} from '@angular/cdk/stepper';
 import { MatStepper } from '@angular/material/stepper';
 import {DeviceControllerService, VehicleResourceService, GeofenceConfigControllerService, GeofenceAssetMappingControllerService, DeviceTypeControllerService} from 'api-lib';
@@ -89,7 +89,8 @@ export class GeofenceCreateComponent implements OnInit {
     cancleBtn: 'Cancel',
     tab: ['Create GeoFence'],
     onCreateClicked: this.saveGeoFence.bind(this),
-    onCancleClicked: this.cancelClicked.bind(this) 
+    onCancleClicked: this.cancelClicked.bind(this),
+    permissions:[UserAuthority.GEOFENCE.CREATE_GEOFENCE_CONFIG,UserAuthority.GEOFENCE.CREATE_GEOFENCE_CONFIG],
   };
   shapeOptions = [
     {
