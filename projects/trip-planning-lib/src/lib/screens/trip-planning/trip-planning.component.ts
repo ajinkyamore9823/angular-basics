@@ -328,9 +328,10 @@ export class TripPlanningComponent implements OnInit {
 
   onAssignClick() {
     const tripDate = moment(this.fromDate).format("YYYY-MM-DD HH:mm:ss");
+    let selectedCustomer = this.intercom.getPersist('selectedCustomer');
 
     let obj = {
-      customerId: 0,
+      customerId: selectedCustomer,
       destPlaces: [
         {
           lat: this.selectedDropData.position.lat,
