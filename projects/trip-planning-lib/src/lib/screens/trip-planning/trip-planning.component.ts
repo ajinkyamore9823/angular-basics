@@ -394,6 +394,7 @@ export class TripPlanningComponent implements OnInit {
 
   afterSelectingPageSize(event) {
     this.selectedPageSize = event.value;
+    this.CURR_PAGE = 1;
     this.getVinList();
   }
 
