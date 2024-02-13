@@ -714,87 +714,87 @@ export class TripPlanningComponent implements OnInit {
   getMasterFilter() {
 
 
-    // this.filterVehiclesResourceService.getAllAvailableVehicleFiltersUsingGET().subscribe((res:any) => {
-    //   console.log(res);
-    //   this.filterApiRes = res.vehicleFilterDetails;
-    //   this.createFilterArr();
-    // });
+    this.filterVehiclesResourceService.getAllAvailableVehicleFiltersUsingGET().subscribe((res:any) => {
+      console.log(res);
+      this.filterApiRes = res.vehicleFilterDetails;
+      this.createFilterArr();
+    });
 
-    this.filterApiRes = [
-      {
-        filterName: "vehicle_types",
-        filterDisplayName: "Vehicle Type",
-        filterOrder: "1",
-        filterParameters: [
-          {
-            paramId: 1,
-            paramName: "car",
-            paramDisplayName: "car",
-            isActive: true,
-          },
-          {
-            paramId: 5,
-            paramName: "truck",
-            paramDisplayName: "truck",
-            isActive: true,
-          },
-        ],
-      },
+    // this.filterApiRes = [
+    //   {
+    //     filterName: "vehicle_types",
+    //     filterDisplayName: "Vehicle Type",
+    //     filterOrder: "1",
+    //     filterParameters: [
+    //       {
+    //         paramId: 1,
+    //         paramName: "car",
+    //         paramDisplayName: "car",
+    //         isActive: true,
+    //       },
+    //       {
+    //         paramId: 5,
+    //         paramName: "truck",
+    //         paramDisplayName: "truck",
+    //         isActive: true,
+    //       },
+    //     ],
+    //   },
 
-      {
-        filterName: "vehicle_model_types",
-        filterDisplayName: "Car Type",
-        filterOrder: "2",
-        filterParameters: [
-          {
-            paramId: 1,
-            paramName: "Hatchback",
-            paramDisplayName: "Hatchback",
-            isActive: true,
-          },
-          {
-            paramId: 2,
-            paramName: "Sedan",
-            paramDisplayName: "Sedan",
-            isActive: true,
-          },
-          {
-            paramId: 3,
-            paramName: "SUV",
-            paramDisplayName: "SUV",
-            isActive: false,
-          },
-        ],
-      },
+    //   {
+    //     filterName: "vehicle_model_types",
+    //     filterDisplayName: "Car Type",
+    //     filterOrder: "2",
+    //     filterParameters: [
+    //       {
+    //         paramId: 1,
+    //         paramName: "Hatchback",
+    //         paramDisplayName: "Hatchback",
+    //         isActive: true,
+    //       },
+    //       {
+    //         paramId: 2,
+    //         paramName: "Sedan",
+    //         paramDisplayName: "Sedan",
+    //         isActive: true,
+    //       },
+    //       {
+    //         paramId: 3,
+    //         paramName: "SUV",
+    //         paramDisplayName: "SUV",
+    //         isActive: false,
+    //       },
+    //     ],
+    //   },
 
-      {
-        filterName: "vehicle_fuel_types",
-        filterDisplayName: "Fuel Type",
-        filterOrder: "3",
-        filterParameters: [
-          {
-            paramId: 1,
-            paramName: "electric",
-            paramDisplayName: "electric",
-            isActive: true,
-          },
-          {
-            paramId: 2,
-            paramName: "petrol",
-            paramDisplayName: "petrol",
-            isActive: true,
-          },
-          {
-            paramId: 3,
-            paramName: "diesel",
-            paramDisplayName: "diesel",
-            isActive: false,
-          },
-        ],
-      },
-    ];
+    //   {
+    //     filterName: "vehicle_fuel_types",
+    //     filterDisplayName: "Fuel Type",
+    //     filterOrder: "3",
+    //     filterParameters: [
+    //       {
+    //         paramId: 1,
+    //         paramName: "electric",
+    //         paramDisplayName: "electric",
+    //         isActive: true,
+    //       },
+    //       {
+    //         paramId: 2,
+    //         paramName: "petrol",
+    //         paramDisplayName: "petrol",
+    //         isActive: true,
+    //       },
+    //       {
+    //         paramId: 3,
+    //         paramName: "diesel",
+    //         paramDisplayName: "diesel",
+    //         isActive: false,
+    //       },
+    //     ],
+    //   },
+    // ];
 
-    this.createFilterArr();
+    // this.createFilterArr();
 
 
   }
