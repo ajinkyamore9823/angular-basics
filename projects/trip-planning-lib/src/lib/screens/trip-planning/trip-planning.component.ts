@@ -394,6 +394,7 @@ export class TripPlanningComponent implements OnInit {
 
   afterSelectingPageSize(event) {
     this.selectedPageSize = event.value;
+    this.getVinList();
   }
 
   onApplyFilterClick() {
@@ -424,6 +425,8 @@ export class TripPlanningComponent implements OnInit {
       finalString = convertedFilters.join(",");
     }
     console.log(finalString);
+
+    this.getVinList(finalString);
   }
 
 
@@ -431,128 +434,26 @@ export class TripPlanningComponent implements OnInit {
 
   afterPageSelected(page: any) {
     this.CURR_PAGE = page;
+    this.getVinList();
   }
 
-  getVinList() {
+  getVinList(filterCriteria?:any) {
 
     this.rows = [];
+    let filterCriteriaFinalStr = '';
+    if(filterCriteria){
+      filterCriteriaFinalStr = filterCriteria;
+    }
 
     let reqObj = {
-      filterCriteria: '',
+      filterCriteria: filterCriteriaFinalStr,
     }
 
     this.filterVehiclesResourceService.getFilteredVehiclesListUsingPOST(reqObj, this.CURR_PAGE, undefined, this.selectedPageSize).subscribe(res => {
       console.log(res);
       this.rows = res.content;
-      
     });
 
-    // this.rows = [
-    //   {
-    //     model: "BMW - X1 SZ",
-    //     registrationNumber: "40",
-    //     vin: 20,
-    //     PICKUP: "12PM",
-    //     driverName: "Tom",
-    //   },
-    //   {
-    //     model: "Audi SZ",
-    //     registrationNumber: "41",
-    //     vin: 21,
-    //     PICKUP: "12PM",
-    //     driverName: "Jack",
-    //   },
-    //   {
-    //     model: "Mercedes",
-    //     registrationNumber: "42",
-    //     vin: 33,
-    //     PICKUP: "12PM",
-    //     driverName: "Tin",
-    //   },
-    //   {
-    //     model: "Honda",
-    //     registrationNumber: "43",
-    //     vin: 22,
-    //     PICKUP: "12PM",
-    //     driverName: "Dan",
-    //   },
-    //   {
-    //     model: "Suzuki",
-    //     registrationNumber: "44",
-    //     vin: 24,
-    //     PICKUP: "12PM",
-    //     driverName: "Ran",
-    //   },
-    //   {
-    //     model: "Hyundai",
-    //     registrationNumber: "45",
-    //     vin: 25,
-    //     PICKUP: "12PM",
-    //     driverName: "Sazi",
-    //   },
-    //   {
-    //     model: "Tata",
-    //     registrationNumber: "46",
-    //     vin: 26,
-    //     PICKUP: "12PM",
-    //     driverName: "Porter",
-    //   },
-    //   {
-    //     model: "Kia",
-    //     registrationNumber: "47",
-    //     vin: 27,
-    //     PICKUP: "12PM",
-    //     driverName: "Harry",
-    //   },
-    //   {
-    //     model: "Honda",
-    //     registrationNumber: "48",
-    //     vin: 28,
-    //     PICKUP: "12PM",
-    //     driverName: "Sam",
-    //   },
-    //   {
-    //     model: "VW Polo",
-    //     registrationNumber: "49",
-    //     vin: 29,
-    //     PICKUP: "12PM",
-    //     driverName: "Jack",
-    //   },
-    //   {
-    //     model: "Creta",
-    //     registrationNumber: "50",
-    //     vin: 80,
-    //     PICKUP: "12PM",
-    //     driverName: "Tiger",
-    //   },
-    //   {
-    //     model: "Toyota",
-    //     registrationNumber: "51",
-    //     vin: 812,
-    //     PICKUP: "12PM",
-    //     driverName: "Mical",
-    //   },
-    //   {
-    //     model: "Maruti",
-    //     registrationNumber: "52",
-    //     vin: 811,
-    //     PICKUP: "12PM",
-    //     driverName: "Jack",
-    //   },
-    // ];
-
-    // this.rows = [...this.rows];
-    // this.rows1 = [...this.rows];
-
-    // this.paginatedRows = PaginationComponent.processPages(
-    //   this.rows,
-    //   this.PAGES,
-    //   this.selectedPageSize
-    // );
-    // this.PAGES = this.paginatedRows.length;
-    // this.CURR_PAGE = 1;
-
-    // });
   }
 
   updateSearchModel(text) {
@@ -714,87 +615,87 @@ export class TripPlanningComponent implements OnInit {
   getMasterFilter() {
 
 
-    this.filterVehiclesResourceService.getAllAvailableVehicleFiltersUsingGET().subscribe((res:any) => {
-      console.log(res);
-      this.filterApiRes = res.vehicleFilterDetails;
-      this.createFilterArr();
-    });
+    // this.filterVehiclesResourceService.getAllAvailableVehicleFiltersUsingGET().subscribe((res:any) => {
+    //   console.log(res);
+    //   this.filterApiRes = res.vehicleFilterDetails;
+    //   this.createFilterArr();
+    // });
 
-    // this.filterApiRes = [
-    //   {
-    //     filterName: "vehicle_types",
-    //     filterDisplayName: "Vehicle Type",
-    //     filterOrder: "1",
-    //     filterParameters: [
-    //       {
-    //         paramId: 1,
-    //         paramName: "car",
-    //         paramDisplayName: "car",
-    //         isActive: true,
-    //       },
-    //       {
-    //         paramId: 5,
-    //         paramName: "truck",
-    //         paramDisplayName: "truck",
-    //         isActive: true,
-    //       },
-    //     ],
-    //   },
+    this.filterApiRes = [
+      {
+        filterName: "vehicle_types",
+        filterDisplayName: "Vehicle Type",
+        filterOrder: "1",
+        filterParameters: [
+          {
+            paramId: 1,
+            paramName: "car",
+            paramDisplayName: "car",
+            isActive: true,
+          },
+          {
+            paramId: 5,
+            paramName: "truck",
+            paramDisplayName: "truck",
+            isActive: true,
+          },
+        ],
+      },
 
-    //   {
-    //     filterName: "vehicle_model_types",
-    //     filterDisplayName: "Car Type",
-    //     filterOrder: "2",
-    //     filterParameters: [
-    //       {
-    //         paramId: 1,
-    //         paramName: "Hatchback",
-    //         paramDisplayName: "Hatchback",
-    //         isActive: true,
-    //       },
-    //       {
-    //         paramId: 2,
-    //         paramName: "Sedan",
-    //         paramDisplayName: "Sedan",
-    //         isActive: true,
-    //       },
-    //       {
-    //         paramId: 3,
-    //         paramName: "SUV",
-    //         paramDisplayName: "SUV",
-    //         isActive: false,
-    //       },
-    //     ],
-    //   },
+      {
+        filterName: "vehicle_model_types",
+        filterDisplayName: "Car Type",
+        filterOrder: "2",
+        filterParameters: [
+          {
+            paramId: 1,
+            paramName: "Hatchback",
+            paramDisplayName: "Hatchback",
+            isActive: true,
+          },
+          {
+            paramId: 2,
+            paramName: "Sedan",
+            paramDisplayName: "Sedan",
+            isActive: true,
+          },
+          {
+            paramId: 3,
+            paramName: "SUV",
+            paramDisplayName: "SUV",
+            isActive: false,
+          },
+        ],
+      },
 
-    //   {
-    //     filterName: "vehicle_fuel_types",
-    //     filterDisplayName: "Fuel Type",
-    //     filterOrder: "3",
-    //     filterParameters: [
-    //       {
-    //         paramId: 1,
-    //         paramName: "electric",
-    //         paramDisplayName: "electric",
-    //         isActive: true,
-    //       },
-    //       {
-    //         paramId: 2,
-    //         paramName: "petrol",
-    //         paramDisplayName: "petrol",
-    //         isActive: true,
-    //       },
-    //       {
-    //         paramId: 3,
-    //         paramName: "diesel",
-    //         paramDisplayName: "diesel",
-    //         isActive: false,
-    //       },
-    //     ],
-    //   },
-    // ];
+      {
+        filterName: "vehicle_fuel_types",
+        filterDisplayName: "Fuel Type",
+        filterOrder: "3",
+        filterParameters: [
+          {
+            paramId: 1,
+            paramName: "electric",
+            paramDisplayName: "electric",
+            isActive: true,
+          },
+          {
+            paramId: 2,
+            paramName: "petrol",
+            paramDisplayName: "petrol",
+            isActive: true,
+          },
+          {
+            paramId: 3,
+            paramName: "diesel",
+            paramDisplayName: "diesel",
+            isActive: false,
+          },
+        ],
+      },
+    ];
 
-    // this.createFilterArr();
+    this.createFilterArr();
 
 
   }
