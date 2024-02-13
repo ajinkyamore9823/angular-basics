@@ -443,7 +443,7 @@ export class TripPlanningComponent implements OnInit {
 
   getVinList(filterCriteria?:any) {
 
-    this.rows = [];
+    // this.rows = [];
     let filterCriteriaFinalStr = '';
     if(filterCriteria){
       filterCriteriaFinalStr = filterCriteria;
