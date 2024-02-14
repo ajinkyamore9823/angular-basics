@@ -20,7 +20,7 @@ border-radius: 8px; padding: 15px; height: auto;">
     </div>
 </div>
 
-    <div #graphDiv>
+    <div #graphDiv [ngClass]="{'hideChart' : rulActualResult.length === 0}">
         <div class="background-card">
             <div class="graphcontainer">
                 <div id="graph1"></div>

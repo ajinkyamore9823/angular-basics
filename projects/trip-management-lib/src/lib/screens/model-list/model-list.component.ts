@@ -24,7 +24,8 @@ export class ModelListComponent implements OnInit,OnChanges {
   rulPredictedResult: any = []
   sohActualResult: any = []
   sohPredictedResult: any = []
-  @ViewChild('graphDiv') graphDiv: ElementRef
+  @ViewChild('graphDiv') graphDiv: ElementRef;
+  @ViewChild('trainedModel') trainModelDropdown: any;
 
   constructor(private batteryRangeControllerService:BatteryRangeControllerService) { }
 
@@ -47,8 +48,13 @@ export class ModelListComponent implements OnInit,OnChanges {
     this.datasetId = event.dataSetId;
     this.selectedBatteryTitle = event.title
     localStorage.setItem('selectedDataset_training', this.datasetId);
-    this.datasetChange.emit({datasetId:this.datasetId , selectedBatteryTitle:this.selectedBatteryTitle})
+    this.datasetChange.emit({ datasetId: this.datasetId, selectedBatteryTitle: this.selectedBatteryTitle })
     this.getModelsList();
+    // reset dropdown
+    this.trainModelDropdown.resetLabel();
+    this.refreshArray();
+    this.createChartForSOH();
+    this.createChartForRUL();
   }
 
   getModelsList() {
