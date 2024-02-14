@@ -239,7 +239,8 @@
                                 <calender #fromDateTimeReturn [(show)]="showCalReturn"
                                     (afterDateSelected)="afterDateSelectedForReturn($event)"
                                     [isCompValid]="isCompValidReturn"
-                                    description="Are you sure for selecting the return trip date & time for trip?" style="
+                                    description="Are you sure for selecting the return trip date & time for trip?"
+                                    style="
                                     display: block;
                                     position: absolute;
                                     left: 43vw;
@@ -315,7 +316,7 @@
                     </button>
                     <button (click)="onApplyFilterClick()" style="color: #ffffff; background-color: #42A5F5;border: 1px solid #42A5F5;letter-spacing: 1px ;width: 140px; height: 38px; 
             margin-left: 5px; border-radius: 8px;">
-                        Apply
+                        APPLY
                     </button>
                 </div>
 
@@ -326,9 +327,15 @@
                 <div class="option-container">
 
                     <div class="col search-wrapper">
-                        <input class="search-input" placeholder="Search" type="search" [ngModel]="searchText"
-                            (ngModelChange)="updateSearchModel($event)">
+                        <input class="search-input" placeholder="Search" type="search" [(ngModel)]="searchText">
                         <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+                    </div>
+
+                    <div>
+                        <button (click)="searchBtnClick()" style="color: #ffffff; background-color: #42A5F5;border: 1px solid #42A5F5;letter-spacing: 1px ;width: 140px; height: 48px; 
+            margin-left: 5px; border-radius: 8px; margin-right: 2rem;">
+                            SEARCH
+                        </button>
                     </div>
 
                     <div>
@@ -373,7 +380,8 @@
                         [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
                         columnWidth="30px">
 
-                        <ngx-datatable-column prop="model" name="Model Id" [draggable]="false" [resizeable]="false" [sortable]="false">
+                        <ngx-datatable-column prop="model" name="Model Id" [draggable]="false" [resizeable]="false"
+                            [sortable]="false">
                             <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
                                 <mat-checkbox (change)="onRowCheckboxClick(row)"
                                     [checked]="selectedVins.includes(row.vin)">
@@ -391,8 +399,8 @@
                             [sortable]="true">
                         </ngx-datatable-column>
 
-                        <ngx-datatable-column prop="driverName" name="driverName" [draggable]="false" [resizeable]="false"
-                            [sortable]="false">
+                        <ngx-datatable-column prop="driverName" name="driverName" [draggable]="false"
+                            [resizeable]="false" [sortable]="false">
                         </ngx-datatable-column>
 
                         <ngx-datatable-column prop="" name="" [draggable]="false" [resizeable]="false"
@@ -483,7 +491,7 @@
 
 
 
-    
+
 
 
 

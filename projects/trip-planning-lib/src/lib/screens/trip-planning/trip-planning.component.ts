@@ -23,7 +23,7 @@ export class TripPlanningComponent implements OnInit {
 
 
   allGeofenceMap: Atlas.Map;
-  isFindBtnClick = false;
+  isFindBtnClick = true;
 
 
   @ViewChild("fromDateTimeReturn") fromDateTimeReturn: any;
@@ -475,7 +475,7 @@ export class TripPlanningComponent implements OnInit {
       filterCriteria: filterCriteriaFinalStr,
     }
 
-    this.filterVehiclesResourceService.getFilteredVehiclesListUsingPOST(reqObj, this.CURR_PAGE-1, undefined, this.selectedPageSize).subscribe(res => {
+    this.filterVehiclesResourceService.getFilteredVehiclesListUsingPOST(reqObj, this.CURR_PAGE-1, this.searchText?.length ? this.searchText : undefined, this.selectedPageSize).subscribe(res => {
       console.log(res);
       this.rows = res.content;
       this.PAGES = res.totalPages;
@@ -483,10 +483,6 @@ export class TripPlanningComponent implements OnInit {
       this.isFindBtnClick = true;
     });
 
-  }
-
-  updateSearchModel(text) {
-    console.log(text);
   }
 
 
@@ -725,4 +721,10 @@ export class TripPlanningComponent implements OnInit {
 
 
   }
+
+  searchBtnClick(){    
+    this.getVinList();
+  }
+
+
 }
