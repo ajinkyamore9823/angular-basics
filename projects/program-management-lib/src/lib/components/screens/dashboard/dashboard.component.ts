@@ -127,16 +127,16 @@ export class DashboardComponent implements OnInit {
   
 
   handleCardClick(programName: string) {
-    this.router.navigateByUrl('/screens/dashboard-programm/join');
+    this.router.navigateByUrl('/screens/program-management/projects');
 
   }
 
   onViewAllClick(){
-    this.router.navigateByUrl('/screens/dashboard-programm/view');
+    this.router.navigateByUrl('/screens/program-management/view-all-programs');
   }
 
-  createProject() {
-    this.router.navigateByUrl('/screens/dashboard-programm/project-create');
+  createProgram() {
+    this.router.navigateByUrl('/screens/program-management/create-program');
   }
  
 }

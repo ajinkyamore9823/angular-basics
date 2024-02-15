@@ -22,6 +22,11 @@ import { FlexLayoutModule } from '@angular/flex-layout';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatRadioButton, MatRadioModule } from '@angular/material/radio';
+import { ViewAllComponent } from './components/screens/view-all/view-all.component';
+import { ProjectsComponent } from './components/screens/projects/projects.component';
+import { ProgramSelectionPopupComponent } from './components/popups/program-selection-popup/program-selection-popup.component';
+import { SubmitPopupComponent } from './components/popups/submit-popup/submit-popup.component';
+import { JoinProgramPopupComponent } from './components/popups/join-program-popup/join-program-popup.component';
 
 
 
@@ -31,7 +36,12 @@ import { MatRadioButton, MatRadioModule } from '@angular/material/radio';
   declarations: [
     ProgramManagementLibComponent,
     DashboardComponent,
-    CreateProgramComponent
+    CreateProgramComponent,
+    ViewAllComponent,
+    ProjectsComponent,
+    ProgramSelectionPopupComponent,
+    SubmitPopupComponent,
+    JoinProgramPopupComponent
   ],
   imports: [
     ProgramManagementRoutingModule,
