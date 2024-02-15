@@ -1,34 +1,29 @@
-<div style=" background-color: #202C33;font-size: 16px;font-family: 'Helvetica Neue';margin: 20px;
-border-radius: 8px; padding: 15px; height: auto;">
+<div class="custom-container">
+    <div class="custom-dropdown">
+        <div>Vehicle</div>
+        <app-dropdown id="selectedBattery" #selectedBattery class="battery-dropdown" [options]="dataSetList"
+            [key]="'title'" [value]="selectedBatteryTitle" (afterSelected)="onDatasetChange($event)">
+        </app-dropdown>
 
-    <div style="display: flex;">
-        <div style="padding-left: 15px; padding-right: 15px; width: 340px;">
-            <div style="margin-right: 3px;">Vehicle</div>
-            <app-dropdown id="selectedBattery" #selectedBattery class="battery-dropdown" [options]="dataSetList"
-                [key]="'title'" [value]="selectedBatteryTitle" (afterSelected)="onDatasetChange($event)">
-            </app-dropdown>
+    </div>
 
-        </div>
-
-        <div style="padding-left: 15px; padding-right: 15px; width: 340px;">
-            <div style="margin-right: 3px;">Trained Model</div>
-            <app-dropdown id="trainedModel" #trainedModel class="battery-dropdown" [options]="rows"
-                [key]="'dateCreated'" [value]="selectedDate" (afterSelected)="getGraphData($event)">
-            </app-dropdown>
-        </div>
-
+    <div class="custom-dropdown">
+        <div>Trained Model</div>
+        <app-dropdown id="trainedModel" #trainedModel class="battery-dropdown" [options]="rows" [key]="'dateCreated'"
+            [value]="selectedDate" (afterSelected)="getGraphData($event)">
+        </app-dropdown>
     </div>
 </div>
 
-    <div #graphDiv [ngClass]="{'hideChart' : rulActualResult.length === 0}">
-        <div class="background-card">
-            <div class="graphcontainer">
-                <div id="graph1"></div>
-            </div>
-        </div>
-        <div class="background-card">
-            <div class="graphcontainer">
-                <div id="graph2"></div>
-            </div>
+<div #graphDiv [ngClass]="{'hideChart' : rulActualResult.length === 0}">
+    <div class="background-card">
+        <div class="graphcontainer">
+            <div id="graph1"></div>
         </div>
     </div>
+    <div class="background-card">
+        <div class="graphcontainer">
+            <div id="graph2"></div>
+        </div>
+    </div>
+</div>
