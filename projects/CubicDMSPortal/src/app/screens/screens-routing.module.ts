@@ -137,6 +137,16 @@ const routes: Routes = [
       },
 
       {
+        path: 'program-management',
+        loadChildren: () => import('../program-management/program-management.module').then(m => m.ProgramManagementModule),
+        data: {
+          breadcrumb: 'Trip Management',
+          subTitle: 'Trip Management'
+        },
+      },
+
+
+      {
         path: '',
         redirectTo: 'dashboard',
         pathMatch: 'full'

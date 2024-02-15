@@ -2,7 +2,28 @@ import { NgModule } from '@angular/core';
 import { ProgramManagementLibComponent } from './program-management-lib.component';
 import { DashboardComponent } from './components/screens/dashboard/dashboard.component';
 import { CreateProgramComponent } from './components/screens/create-program/create-program.component';
-import { ProgramManagementLibRoutingModule } from './program-management-lib-routing.module';
+import { ProgramManagementRoutingModule } from './program-management-routing.module';
+import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { CommonLibModule } from 'common-lib';
+import { MatTableModule } from '@angular/material/table';
+import { MatIconModule } from '@angular/material/icon';
+import {MatSidenavModule} from '@angular/material/sidenav';
+import {MatDividerModule} from '@angular/material/divider';
+import { MatListModule } from '@angular/material/list';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { NgxChartsModule } from '@swimlane/ngx-charts';
+import { MatStepperModule } from '@angular/material/stepper';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { FlexLayoutModule } from '@angular/flex-layout';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatRadioButton, MatRadioModule } from '@angular/material/radio';
+
+
 
 
 
@@ -13,10 +34,36 @@ import { ProgramManagementLibRoutingModule } from './program-management-lib-rout
     CreateProgramComponent
   ],
   imports: [
-    ProgramManagementLibRoutingModule
+    ProgramManagementRoutingModule,
+    FormsModule,
+    ReactiveFormsModule,
+    CommonModule,
+    CommonLibModule,
+    MatTableModule,
+    MatIconModule,
+    MatSidenavModule,
+    MatDividerModule,
+    MatListModule,
+    MatCardModule,
+    MatButtonModule,
+    NgxChartsModule,
+    MatButtonModule,
+    MatStepperModule,
+    MatFormFieldModule,
+    MatInputModule,
+    FlexLayoutModule,
+    MatDialogModule,
+    MatCheckboxModule,
+    MatRadioModule
   ],
   exports: [
     ProgramManagementLibComponent
-  ]
+  ],
+  providers: [
+    {
+      provide: STEPPER_GLOBAL_OPTIONS,
+      useValue: { displayDefaultIndicatorType: false }
+    }
+  ],
 })
 export class ProgramManagementLibModule { }
