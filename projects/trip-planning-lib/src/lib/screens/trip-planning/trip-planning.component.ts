@@ -454,13 +454,13 @@ export class TripPlanningComponent implements OnInit {
       finalString = convertedFilters.join(",");
     }
     console.log(finalString);
-    const arr = finalString.split('"');
-    let finalStr = arr.join('\\"');
-    console.log(finalStr);
+    // const arr = finalString.split('"');
+    // let finalStr = arr.join('\\"');
+    console.log(finalString);
 
 
     this.CURR_PAGE = 1;
-    this.getVinList(finalStr);
+    this.getVinList(finalString);
   }
 
 
