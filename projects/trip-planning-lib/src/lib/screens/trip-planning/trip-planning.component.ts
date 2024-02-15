@@ -23,7 +23,7 @@ export class TripPlanningComponent implements OnInit {
 
 
   allGeofenceMap: Atlas.Map;
-  isFindBtnClick = false;
+  isFindBtnClick = true;
 
 
   @ViewChild("fromDateTimeReturn") fromDateTimeReturn: any;
@@ -133,7 +133,7 @@ export class TripPlanningComponent implements OnInit {
   }
 
   onInputChange(e){
-    console.log(e);
+    this.searchText = e;
     if(!e.length){
       this.getVinList();
     }
