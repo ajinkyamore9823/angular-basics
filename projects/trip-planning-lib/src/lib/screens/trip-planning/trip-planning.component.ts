@@ -132,6 +132,14 @@ export class TripPlanningComponent implements OnInit {
 
   }
 
+  onInputChange(e){
+    console.log(e);
+    if(!e.length){
+      this.getVinList();
+    }
+    
+  }
+
   manageFilter() {
     this.filterApiRes.forEach((ele, index) => {
       ele.filterParameters.forEach(element => {
