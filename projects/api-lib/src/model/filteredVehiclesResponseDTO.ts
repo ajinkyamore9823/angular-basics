@@ -17,6 +17,7 @@ export interface FilteredVehiclesResponseDTO {
     createdAt?: Timestamp;
     createdBy?: string;
     driverName?: string;
+    driverId?:number;
     engineNo?: string;
     fabId?: number;
     fuelTypeId?: number;

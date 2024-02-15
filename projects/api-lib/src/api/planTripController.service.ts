@@ -32,17 +32,14 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class PlanTripControllerService {
 
-    protected basePath = 'https://kamp-backend-demo.azurefd.net/services/tracking';
+    protected basePath = 'http://localhost:8080/services/tracking';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
     constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
-        if (basePath) {
-            this.basePath = basePath;
-        }
+        
         if (configuration) {
             this.configuration = configuration;
-            this.basePath = basePath || configuration.basePath || this.basePath;
         }
     }
 
@@ -97,7 +94,7 @@ export class PlanTripControllerService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.post<PlanTripResponseDTO>(`https://kamp-backend-demo.azurefd.net/services/tracking/api/v1/plan/trip`,
+        return this.httpClient.post<PlanTripResponseDTO>(`${this.basePath}/api/v1/plan/trip`,
             createTripRequestDTO,
             {
                 withCredentials: this.configuration.withCredentials,
