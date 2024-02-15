@@ -23,7 +23,7 @@ export class TripPlanningComponent implements OnInit {
 
 
   allGeofenceMap: Atlas.Map;
-  isFindBtnClick = true;
+  isFindBtnClick = false;
 
 
   @ViewChild("fromDateTimeReturn") fromDateTimeReturn: any;
