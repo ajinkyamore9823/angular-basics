@@ -55,14 +55,4 @@ export class ViewAllComponent implements OnInit {
     this.router.navigateByUrl('/screens/dashboard-programm/join');
 
   }
-
-  calculateRowVcHeight(): number {
-    // Assuming 5 cards in a row, adjust the calculation based on your needs
-    const cardsPerRow = 5;
-    const cardHeight = 120; // Adjust this based on the actual height of your cards
-    const totalRows = Math.ceil(this.programs.length / cardsPerRow);
-    const rowVcHeight = totalRows * cardHeight + (totalRows - 1) * 30; // Adjust the spacing between rows
-
-    return rowVcHeight;
-  }
 }

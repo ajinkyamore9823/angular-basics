@@ -33,6 +33,10 @@ export interface GetProgramDTO {
      */
     email: string;
     /**
+     * This will project name from frontend
+     */
+    id: number;
+    /**
      * name for identifying program details. If not present then Filename should be used to identify it.
      */
     name?: string;

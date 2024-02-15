@@ -1,45 +1,26 @@
-@import "../../../../../../software-management-lib/src/lib/components/screens/packages-screen/packages-screen.component.scss";
+//@import "../../../../../../software-management-lib/src/lib/components/screens/packages-screen/packages-screen.component.scss";
 
 body {
-    overflow-y: auto;
-    overflow-x: hidden;
-  }
-
-  .dashbord-rows{
-    background-color:rgba(41,61,74,0.46) ; margin-top: 2%; border-radius: 12px;
+  overflow-y: auto;
+  overflow-x: auto;
 }
-.dashbord-inside-row{
-    padding: 2%;
-    padding-left: 3%;
+
+.dashbord-rows {
+  background-color: rgba(41, 61, 74, 0.46);
+  margin-top: 2%;
+  border-radius: 12px;
+}
+
+.dashbord-inside-row {
+  padding: 2%;
+  padding-left: 3%;
 }
 
 ::ng-deep .mat-step-icon-content {
   display: flex;
 }
 
-::ng-deep .mat-step-header .mat-step-label{
-  color: white;
-}
-::ng-deep .mat-step-header .mat-step-icon {
-  color: rgba(202, 197, 197, 0.54);
-  background-color: grey;
-}
 
-::ng-deep .mat-step-header .mat-step-icon-state-done, .mat-step-header .mat-step-icon-state-edit {
-  background-color:  #C1D82F;
-  color: white;
-  // +.mat-step-label{
-  //   color: #C1D82F !important;
-  //}
-}
-
-::ng-deep .mat-step-header .mat-step-icon-selected{
-  background-color:  grey;
-  color: white;
-  // +.mat-step-label{
-  //   color: #C1D82F !important;
-  // }
-}
 
 // ::ng-deep  .mat-step-text-label {
 //   color: #FFF !important;
@@ -55,14 +36,14 @@ body {
 //   line-height: 24px;
 //   text-align: center;
 // }
-::ng-deep .ngx-charts .label{
-    fill:#BBBDC0 !important;
-    font-size: 16px !important;
-    font-family: 'Helvetica Neue';
-    font-size: 16px;
-    letter-spacing: 0.86px;
-    line-height: 22px;
-  }
+::ng-deep .ngx-charts .label {
+  fill: #BBBDC0 !important;
+  font-size: 16px !important;
+  font-family: 'Helvetica Neue';
+  font-size: 16px;
+  letter-spacing: 0.86px;
+  line-height: 22px;
+}
 
 ::ng-deep .tick text {
   fill: #A4A4A4;
@@ -84,5 +65,109 @@ body {
 // }
 
 
+.search-wrapper {
+  display: flex;
+  border: 1px solid #7B7B7B;
+  border-radius: 5px;
+  padding: 10px 12px;
+  align-items: center;
+  width: 70%;
+  /* Adjust the width as needed, this is just an example */
+  max-width: 400px;
+  /* You can set a max-width if necessary */
+  height: 48px;
+  // margin-right: auto;
+}
 
+.search-icon {
+  height: 16px;
+  width: 16px;
+  margin-right: 4px;
+}
 
+.search-input {
+  background: transparent;
+  outline: none;
+  border: none;
+  color: var(--text);
+  width: 100%;
+}
+
+.stepper-section {
+  max-width: 100%;
+  flex: 1;
+  margin-top: 20px;
+  margin-bottom: 0px;
+  margin-left: 40px;
+
+  ::ng-deep {
+    .mat-stepper-horizontal-line {
+      margin-top: 10px;
+    }
+  }
+
+  ::ng-deep .mat-step-header .mat-step-label {
+    color: white;
+  }
+
+  ::ng-deep .mat-step-header .mat-step-icon {
+    color: rgba(202, 197, 197, 0.54);
+    background-color: grey !important;
+  }
+
+  ::ng-deep .mat-step-header .mat-step-icon-state-done,
+  .mat-step-header .mat-step-icon-state-edit {
+    background-color: #C1D82F !important;
+    color: black;
+  }
+
+  ::ng-deep .mat-step-header .mat-step-icon-selected {
+    background-color: grey !important;
+    color: white;
+  }
+
+  ::ng-deep .mat-horizontal-stepper-header {
+    pointer-events: none !important;
+  }
+}
+
+.content-wrapper {
+
+  ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::before,
+  ::ng-deep [dir=rtl] .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::before,
+  ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::after,
+  ::ng-deep [dir=rtl] .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::after {
+    top: 10px !important;
+  }
+}
+
+.project-blocks {
+  display: block;
+  padding: 0 25px;
+}
+
+.vertical-line {
+  border-left: 2px solid #fff;
+  /* Adjust the color and width as needed */
+  height: 188px;
+  /* Adjust the height as needed */
+  margin: 0;
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+/* Add this to your component's CSS file or global styles */
+.disabled-button {
+  background-color: #127ACA;
+  /* Set the desired background color when disabled */
+  color: white;
+  margin-right: auto;
+  border-radius: 5px;
+  height: 40px;
+  width: 120px;
+  border: none;
+  opacity: 0.5;
+  /* Set the desired opacity for the faded appearance */
+  cursor: not-allowed;
+  /* Change cursor to indicate the button is not clickable */
+}

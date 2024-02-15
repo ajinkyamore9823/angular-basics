@@ -33,6 +33,10 @@ export interface GetProjectDTO {
      */
     heroImgUrl: string;
     /**
+     * This will project name from frontend
+     */
+    id: number;
+    /**
      * This will project locals from frontend
      */
     locals: string;
