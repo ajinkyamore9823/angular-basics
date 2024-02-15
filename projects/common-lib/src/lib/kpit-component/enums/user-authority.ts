@@ -2,7 +2,8 @@ export const UserAuthority = Object.freeze({
     ROLE:{
         'CREATE_ROLE':"roles:create-role",
         'UPDATE_ROLE':"roles:update-role",
-        'VIEW_ALL_ROLES':'roles:view-all-roles'
+        'VIEW_ALL_ROLES':'roles:view-all-roles',
+        'View_MY_ROLE':'roles:view-my-roles'
     },
     USER:{
         'CREATE_USER':"users:create-user",

@@ -9,11 +9,14 @@ export class HasPermissionDirective {
 
   @Input('hasPermission')
   set hasPermission(roleOrPermission: string) {
-    // check using the service file if the condition is true or false
+    // to check the permission is present for the logged in user or not and show the element
+    // in the DOM accordingly
     if(this.userPermissionService.checkAuthority(roleOrPermission)){
+      // to add the element in the DOM
       this.viewContainer.createEmbeddedView(this.template);
     }
     else{
+      // to remove the element from the DOM
        this.viewContainer.clear();
     }
   }
