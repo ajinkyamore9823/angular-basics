@@ -83,15 +83,17 @@ export class ModelListComponent implements OnInit,OnChanges {
   }
 
   getGraphData(row) {
-    this.batteryRangeControllerService.getTrainingResultsUsingGET(this.datasetId, this.selectedAlgorithm, row.modelId,this.selectedDate).subscribe((res) => {
+    this.batteryRangeControllerService.getTrainingResultsUsingGET(this.datasetId, this.selectedAlgorithm, row.modelId, this.selectedDate).subscribe((res) => {
       const trainingResult = JSON.parse(res.trainingResult);
       this.refreshArray();
-      this.rulActualResult = trainingResult.rul_data.Actual_RUL;
-      this.rulPredictedResult = trainingResult.rul_data.Predicted_RUL;
-      this.sohActualResult = trainingResult.soh_data.Actual_Capacity;
-      this.sohPredictedResult = trainingResult.soh_data.Predicted_Capacity;
-      this.createChartForSOH();
-      this.createChartForRUL();
+      if (trainingResult && trainingResult.rul_data) {
+        this.rulActualResult = trainingResult.rul_data.Actual_RUL;
+        this.rulPredictedResult = trainingResult.rul_data.Predicted_RUL;
+        this.sohActualResult = trainingResult.soh_data.Actual_Capacity;
+        this.sohPredictedResult = trainingResult.soh_data.Predicted_Capacity;
+        this.createChartForSOH();
+        this.createChartForRUL();
+      }
     })
   }
 
