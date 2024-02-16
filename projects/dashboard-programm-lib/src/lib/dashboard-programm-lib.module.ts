@@ -26,6 +26,10 @@ import { ProgramCreateComponent } from './components/screens/program-create/prog
 import { DeletePopupComponent } from './components/screens/delete-popup/delete-popup.component';
 import { ViewAllComponent } from './components/screens/view-all/view-all.component';
 import { DashboardComponent } from './components/screens/dashboard/dashboard.component';
+import { ProgramSelectionPopupComponent } from './components/popups/program-selection-popup/program-selection-popup.component';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatRadioButton, MatRadioModule } from '@angular/material/radio';
+import { SubmitPopupComponent } from './components/popups/submit-popup/submit-popup.component';
 
 
 @NgModule({
@@ -38,7 +42,9 @@ import { DashboardComponent } from './components/screens/dashboard/dashboard.com
     ProgramCreateComponent,
     DeletePopupComponent,
     ViewAllComponent,
-    DashboardComponent
+    DashboardComponent,
+    ProgramSelectionPopupComponent,
+    SubmitPopupComponent
   ],
   imports: [
     FormsModule,
@@ -59,7 +65,9 @@ import { DashboardComponent } from './components/screens/dashboard/dashboard.com
     MatInputModule,
     DashboardProgrammRoutingModule,
     FlexLayoutModule,
-    MatDialogModule
+    MatDialogModule,
+    MatCheckboxModule,
+    MatRadioModule
   ],
   exports: [
     DashboardProgrammLibComponent
