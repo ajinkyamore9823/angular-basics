@@ -338,6 +338,8 @@ export class TripPlanningComponent implements OnInit {
 
   onAssignClick() {
     const tripDate = moment(this.fromDate).format("YYYY-MM-DD HH:mm:ss");
+    console.log(this.fromDate);
+    
     let selectedCustomer = this.intercom.getPersist('selectedCustomer');
 
     let obj = {
@@ -349,42 +351,15 @@ export class TripPlanningComponent implements OnInit {
           location: this.selectedDropData.name,
         },
       ],
-      returnTripTime: {
-        date: 0,
-        hours: 0,
-        minutes: 0,
-        month: 0,
-        nanos: 0,
-        seconds: 0,
-        time: 0,
-        year: 0,
-      },
+      returnTripTime: "",
       srcPlace: {
         lat: this.selectedPickupData.position.lat,
         lng: this.selectedPickupData.position.lon,
         location: this.selectedPickupData.name,
       },
-      tripEndTime: {
-        date: 0,
-        hours: 0,
-        minutes: 0,
-        month: 0,
-        nanos: 0,
-        seconds: 0,
-        time: 0,
-        year: 0,
-      },
+      tripEndTime: "",
       tripName: this.vehicleForm.controls.tripName.value,
-      tripStartTime: {
-        date: moment(this.fromDate).date(),
-        hours: moment(this.fromDate).hour(),
-        minutes: moment(this.fromDate).minute(),
-        month: moment(this.fromDate).month(),
-        nanos: 0,
-        seconds: moment(this.fromDate).second(),
-        time: 0,
-        year: moment(this.fromDate).year(),
-      },
+      tripStartTime: tripDate,
       tripType: this.vehicleForm.controls.journeyType.value,
       vehicleType: this.vehicleForm.controls.vehicleType.value,
       vehicleDriverMappings: this.selectedVinsAndDriver

@@ -11,17 +11,27 @@
  */
 import { TimestampReq } from './timestampReq';
 import { TripLocationDTO } from './tripLocationDTO';
+import { VehicleDriverRequestDTO } from './vehicleDriverRequestDTO';
 
 
 export interface CreateTripRequestDTO { 
     customerId?: number;
     destPlaces?: Array<TripLocationDTO>;
-    returnTripTime?: TimestampReq;
+    /**
+     * yyyy-MM-dd HH:mm:ss
+     */
+    returnTripTime: string;
     srcPlace?: TripLocationDTO;
-    tripEndTime?: TimestampReq;
+    /**
+     * yyyy-MM-dd HH:mm:ss
+     */
+    tripEndTime: string;
     tripName?: string;
-    tripStartTime?: TimestampReq;
+    /**
+     * yyyy-MM-dd HH:mm:ss
+     */
+    tripStartTime: string;
     tripType?: string;
+    vehicleDriverMappings?: Array<VehicleDriverRequestDTO>;
     vehicleType?: string;
-    vins?: Array<string>;
 }
