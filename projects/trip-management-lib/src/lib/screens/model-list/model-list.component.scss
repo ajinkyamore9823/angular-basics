@@ -1,85 +1,38 @@
-:host::ng-deep .ngx-datatable.bootstrap .datatable-header {
-    background: rgb(0, 67, 115) !important;
-    border-radius: 8px !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
+  .custom-container {
+    background-color: #202C33;
+    font-size: 16px;
+    font-family: 'Helvetica Neue';
+    margin: 20px;
+    border-radius: 8px;
+    padding: 15px;
+    height: auto;
+    display: flex;
   }
-  
-  ::ng-deep .ngx-datatable .datatable-body {
-    max-height: 535px !important;
-    overflow: hidden auto;
+
+  .custom-dropdown {
+    padding-left: 15px;
+    padding-right: 15px;
+    width: 340px;
   }
-  
-  :host::ng-deep .ngx-datatable.bootstrap .datatable-header .datatable-header-cell {
-    border-bottom: 0px;
+
+  .background-card {
+    border-radius: 10px;
+    background: #202b37;
+    display: flex;
+    width: auto;
+    padding: 20px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 20px;
   }
-  
-  :host::ng-deep .ngx-datatable .datatable-body .datatable-row-wrapper:first-child {
-    border-bottom: 0;
-    border-top: 0;
+
+  .graphcontainer {
+    background: #202b37;
+    border-radius: 10px;
+    width: 100%;
+    max-height: 100%;
   }
-  
-  :host::ng-deep .ngx-datatable .datatable-body .datatable-row-wrapper {
-    border-bottom: 0;
-    border-top: 1px solid #7B7B7B;
-  }
-  
-  :host::ng-deep .ngx-datatable.bootstrap .datatable-body .datatable-body-row {
-    border-top: 0;
-    padding-top: 5px;
-    padding-bottom: 5px;
-    background-color: #252d3700;
-  }
-  
-  :host::ng-deep .datatable-row-wrapper {
-    padding-left: 0px !important;
-    padding-right: 0px !important;
-  }
-  
-  :host::ng-deep .datatable-body-cell {
-    border-right: 0px;
-    padding-left: 1rem;
-  }
-  
-  :host::ng-deep .ngx-datatable.bootstrap .datatable-body .datatable-body-row .datatable-body-cell {
-    padding-left: 1rem;
-  }
-  
-  :host::ng-deep .datatable-body-cell:first-child {
-    padding-left: 1px !important;
-  }
-  
-  :host::ng-deep .ngx-datatable.bootstrap .datatable-body .datatable-body-row.active {
-    background-color: #252d3700;
-  }
-  
-  :host::ng-deep .datatable-body-row.active .datatable-row-group {
-    background-color: #252d3700 !important;
-  }
-  
-  :host::ng-deep datatable-body-cell:not(:first-child)>.datatable-body-cell-label {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  
-  ::ng-deep .ind-grey {
-    background: #797d8136 !important;
-  }
-  
-  :host::ng-deep .datatable-body-cell:first-child {
-    padding-left: 15px !important;
-    border-radius: 8px 0 0 8px
-  }
-  
-  :host::ng-deep .datatable-body-cell:last-child {
-    border-radius: 0 8px 8px 0
-  }
-  
-  :host::ng-deep .ngx-datatable.bootstrap .datatable-footer {
-    display: none;
-  }
-  
-  .table-wrapper {
-    padding: 20px;
+
+  .hideChart {
+    visibility: hidden;
   }
