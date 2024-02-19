@@ -10,6 +10,7 @@ import { GetProjectDTO } from 'api-lib/model/getProjectDTO';
 import { GetProgramDTO } from 'api-lib/model/getProgramDTO';
 import { SubmitPopupComponent } from '../submit-popup/submit-popup.component';
 import { ProgramSelectionPopupComponent } from '../program-selection-popup/program-selection-popup.component';
+import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
 
 // const single1 = [
 //   {
@@ -33,6 +34,9 @@ import { ProgramSelectionPopupComponent } from '../program-selection-popup/progr
   selector: 'lib-dashboard',
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss'],
+  providers: [{
+    provide: STEPPER_GLOBAL_OPTIONS, useValue: { displayDefaultIndicatorType: false }
+  }]
 })
 export class DashboardComponent implements OnInit {
   totalProjects: number;
