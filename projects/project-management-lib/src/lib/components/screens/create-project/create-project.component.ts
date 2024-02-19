@@ -52,13 +52,13 @@ export class CreateProjectComponent implements OnInit {
   };
 
   constructor(
-    private router: Router,
-    private dialog: MatDialog,
-    private httpClient: HttpClient,
-    private _formBuilder: FormBuilder,
-    private intercom: IntercomService,
+    public router: Router,
+    public dialog: MatDialog,
+    public httpClient: HttpClient,
+    public _formBuilder: FormBuilder,
+    public intercom: IntercomService,
     public projectDataResourceService: ProjectDataResourceService,
-    private sanitizer: DomSanitizer
+    public sanitizer: DomSanitizer
     ) {
 
     const navigation = this.router.getCurrentNavigation();
