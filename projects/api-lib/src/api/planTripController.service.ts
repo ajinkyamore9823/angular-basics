@@ -32,7 +32,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class PlanTripControllerService {
 
-    protected basePath = 'http://localhost:8080/services/tracking';
+    protected basePath = 'https://kamp-backend-demo.azurefd.net/services/tracking';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
