@@ -138,6 +138,7 @@ body {
   ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::after,
   ::ng-deep [dir=rtl] .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::after {
     top: 10px !important;
+    width: calc(50% - 12px);
   }
 }
 
