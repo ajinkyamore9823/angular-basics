@@ -145,6 +145,15 @@ const routes: Routes = [
         },
       },
 
+      {
+        path: 'project-management',
+        loadChildren: () => import('../project-management/project-management.module').then(m => m.ProjectManagementModule),
+        data: {
+          breadcrumb: 'Trip Management',
+          subTitle: 'Trip Management'
+        },
+      },
+
 
       {
         path: '',

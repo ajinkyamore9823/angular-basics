@@ -1,1 +1,262 @@
-<p>create-project works!</p>
+<base-layout
+  pageTitle="Project Management"
+  breadcrumb="Project Management > {{editPageOpen ? 'Edit Project' : 'New Project'}}"
+>
+  <div
+    class="container-fluid py-4 px-5 content-wrapper"
+    style="padding-right: 24px !important; height: 80vh; overflow-y: scroll"
+  >
+    <creation-content-area [contentOptions]="contentOptions">
+      <mat-horizontal-stepper
+        [linear]="true"
+        #stepper
+        labelPosition="bottom"
+        class="stepper-section"
+        (selectionChange)="selectionChange($event)"
+      >
+        <mat-step [stepControl]="firstFormGroup">
+          <form
+            [formGroup]="firstFormGroup"
+            style="
+              padding: 40px 0px;
+              width: 100%;
+              display: flex;
+              justify-content: center;
+            "
+          >
+            <ng-template matStepLabel>Basic Information</ng-template>
+            <div class="details-container">
+              <div class="form-group form-flat">
+                <div class="w-100">
+                  <label for="geofence_name">Application Name: </label>
+                  <input
+                    placeholder="Enter Application Name"
+                    id="application_name"
+                    formControlName="applicationName"
+                    class="form-control"
+                    type="text"
+                    autocomplete="off"
+                    (change)="checkMultipleSpace($event.target)"
+                  />
+                </div>
+              </div>
+              <div class="form-group form-flat">
+                <div class="w-100">
+                  <label for="support_email">Support Email: </label>
+                  <input
+                    placeholder="help@mycompany.com"
+                    id="support_email"
+                    formControlName="supportEmail"
+                    class="form-control"
+                    type="text"
+                    autocomplete="off"
+                    (change)="checkMultipleSpace($event.target)"
+                  />
+                </div>
+              </div>
+              <div class="form-group form-flat">
+                <div class="w-100">
+                  <label for="description">Description: </label>
+                  <textarea
+                    placeholder="Add Description"
+                    id="description"
+                    formControlName="description"
+                    class="form-control"
+                    type="text"
+                    autocomplete="off"
+                    (change)="checkMultipleSpace($event.target)"
+                  >
+                  </textarea>
+                </div>
+              </div>
+              <div class="form-group form-flat">
+                <div class="w-100">
+                  <label for="locals">Locals: </label>
+                  <input
+                    placeholder="Select Locals"
+                    id="locals"
+                    formControlName="locals"
+                    class="form-control"
+                    type="text"
+                    autocomplete="off"
+                    (change)="checkMultipleSpace($event.target)"
+                  />
+                </div>
+              </div>
+            </div>
+          </form>
+        </mat-step>
+        <mat-step [stepControl]="secondFormGroup">
+          <form [formGroup]="secondFormGroup">
+            <ng-template matStepLabel>Media</ng-template>
+            <div class="form-group form-flat">
+              <div class="media-container">
+                <div class="media-controls">
+                  <div class="form-group form-flat">
+                    <div class="w-100">
+                      <label for="image">Store page hero image: </label>
+                      <p style="color: #8f9fae; font-size: 13px;">Recommended size: 1000px * 300px | 1MB | JPG, PNG</p>
+                      <div class="text-center drag-area"
+                        style="background: rgba(0, 84, 143, 0.16); padding: 10px; border: dashed #57627B 2px; border-radius: 10px; height: 180px;">
+                        <div class="d-flex align-items-center justify-content-center" style="margin: 30px;">
+                          <img *ngIf="heroImage" [src]="heroImageUrl" alt="Uploaded image" (click)="imageFileInput.click()" style="cursor: pointer; width: 210px; height: 100px; margin-right: 10px;">
+                          <img *ngIf="!heroImage" src="assets/img/import-icon.svg" alt="Upload image" (click)="imageFileInput.click()" style="cursor: pointer; width: 100px; height: 100px; margin-right: 10px;">
+                        </div>
+                        <input #imageFileInput type="file" style="display: none;" (change)="handleHeroImageUpload($event)" accept=".png, .jpg">
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-group form-flat">
+                    <div class="w-100">
+                      <label for="screenshot">Application screenshot: </label>
+                      <p style="color: #8f9fae; font-size: 13px;">Recommended size: 1000px * 300px | 1MB | JPG, PNG</p>
+                      <div fxLayout="row" fxLayoutGap="15px">
+                        <div class="text-center drag-area" style="background: rgba(0, 84, 143, 0.16); padding: 10px; border: dashed #57627B 2px; border-radius: 10px; height: 180px; width: 32%;" >
+                          <div class="d-flex align-items-center justify-content-center" style="margin: 30px;">
+                            <img *ngIf="screenshots[0]" [src]="screenshotUrls[0]" alt="Uploaded image" (click)="imageFileInput0.click()" style="cursor: pointer; width: 180px; height: 100px; margin-right: 10px;">
+                            <img *ngIf="!screenshots[0]" src="assets/img/import-icon.svg" alt="Upload image" (click)="imageFileInput0.click()" style="cursor: pointer; width: 100px; height: 100px; margin-right: 10px;">
+                          </div>
+                          <input #imageFileInput0 type="file" style="display: none;" (change)="handleImageUpload($event, 0)">
+                        </div>
+                      
+
+                        <div class="text-center drag-area" style="background: rgba(0, 84, 143, 0.16); padding: 10px; border: dashed #57627B 2px; border-radius: 10px; height: 180px; width: 32%;" >
+                          <div class="d-flex align-items-center justify-content-center" style="margin: 30px;">
+                            <img *ngIf="screenshots[1]" [src]="screenshotUrls[1]" alt="Uploaded image" (click)="imageFileInput1.click()" style="cursor: pointer; width: 180px; height: 100px; margin-right: 10px;">
+                            <img *ngIf="!screenshots[1]" src="assets/img/import-icon.svg" alt="Upload image" (click)="imageFileInput1.click()" style="cursor: pointer; width: 100px; height: 100px; margin-right: 10px;">
+                          </div>
+                          <input #imageFileInput1 type="file" style="display: none;" (change)="handleImageUpload($event, 1)">
+                        </div>
+                        
+                        
+                        <div class="text-center drag-area" style="background: rgba(0, 84, 143, 0.16); padding: 10px; border: dashed #57627B 2px; border-radius: 10px; height: 180px; width: 32%;" >
+                          <div class="d-flex align-items-center justify-content-center" style="margin: 30px;">
+                            <img *ngIf="screenshots[2]" [src]="screenshotUrls[2]" alt="Uploaded image" (click)="imageFileInput2.click()" style="cursor: pointer; width: 180px; height: 100px; margin-right: 10px;">
+                            <img *ngIf="!screenshots[2]" src="assets/img/import-icon.svg" alt="Upload image" (click)="imageFileInput2.click()" style="cursor: pointer; width: 100px; height: 100px; margin-right: 10px;">
+                          </div>
+                          <input #imageFileInput2 type="file" style="display: none;" (change)="handleImageUpload($event, 2)">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div *ngIf="addMoreButtonClicked" class="form-group form-flat">
+                    <div class="w-100">
+                      <div fxLayout="row" fxLayoutGap="15px">
+                        <div class="text-center drag-area" style="background: rgba(0, 84, 143, 0.16); padding: 10px; border: dashed #57627B 2px; border-radius: 10px; height: 180px; width: 32%;" >
+                          <div class="d-flex align-items-center justify-content-center" style="margin: 30px;">
+                            <img *ngIf="screenshots[3]" [src]="screenshotUrls[3]" alt="Uploaded image" (click)="imageFileInput3.click()" style="cursor: pointer; width: 180px; height: 100px; margin-right: 10px;">
+                            <img *ngIf="!screenshots[3]" src="assets/img/import-icon.svg" alt="Upload image" (click)="imageFileInput3.click()" style="cursor: pointer; width: 100px; height: 100px; margin-right: 10px;">
+                          </div>
+                          <input #imageFileInput3 type="file" style="display: none;" (change)="handleImageUpload($event, 3)">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div *ngIf="!addMoreButtonClicked" class="form-group form-flat">
+                    <div class="w-100">
+                        <div class="text-center drag-area" style="background: rgba(0, 84, 143, 0.16); padding: 10px; border: dashed #57627B 2px; border-radius: 10px; height: 50px;">
+                          <div class="d-flex align-items-center justify-content-center" style="margin: 5px;">
+                            <span style="cursor: pointer;" (click)="addButtonClicked($event)">+ Add More Screenshot</span>
+                          </div>
+                        </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </mat-step>
+        <mat-step [stepControl]="thirdFormGroup">
+          <form [formGroup]="thirdFormGroup">
+            <ng-template matStepLabel>Binaries</ng-template>
+            <div class="form-group form-flat">
+              <div class="media-container">
+                <div class="media-controls">
+
+                      <label for="fileInput">Select Package: </label>
+                      <div class="text-center drag-area"
+                        style="background: rgba(0, 84, 143, 0.16); padding: 10px; border: dashed #57627B 2px; border-radius: 10px; height: 120px; margin-bottom: 10px;">
+                        <div class="d-flex align-items-center justify-content-center" style="margin: 30px;">
+                          <img src="assets/img/upload-doc.svg" alt="Upload Icon" style="width: 40px; height: 40px; margin-right: 10px;">
+                          <div style="color: #BBBDC0;">
+                            <p style="font-family: 'Helvetica Neue'; font-size: 12px; margin: 0;">
+                              Drag and drop or
+                              <a (click)="fileInput.click()" style="cursor: pointer; color: #009AFF;">browse</a> your file here
+                            </p>
+                            <span *ngIf="uploadedFileName" style="font-weight: bold;">{{ uploadedFileName }}</span>
+                          </div>
+                        </div>
+                        <input #fileInput type="file" style="display: none;" id="file_input" (change)="handleFileSelect($event)" accept=".rpm">
+                      </div>
+                      
+                      
+                      <div class="form-group form-flat">
+                        <div class="w-100">
+                          <label for="version">Version: </label>
+                          <input placeholder="v.2.1" id="version" formControlName="version" class="form-control" type="text"
+                            autocomplete="off" (change)="checkMultipleSpace($event.target)">
+                        </div>
+                      </div>
+                      <div class="form-group form-flat">
+                        <div class="w-100">
+                          <label for="description">Description: </label>
+                          <textarea
+                        placeholder="Add Description"
+                        id="description"
+                        formControlName="package_description"
+                        class="form-control"
+                        type="text"
+                        autocomplete="off"
+                        (change)="checkMultipleSpace($event.target)"
+                      >
+                      </textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </mat-step>
+        <!-- Icon overrides. -->
+        <ng-template matStepperIcon="edit">
+          <i class="fa fa-dot-circle-o" style="font-size: 22px"></i>
+        </ng-template>
+        <ng-template matStepperIcon="active">
+          <i class="fa fa-dot-circle-o" style="font-size: 22px"></i>
+        </ng-template>
+        <ng-template matStepperIcon="done">
+          <i class="fa fa-check-circle-o" style="font-size: 22px"></i>
+        </ng-template>
+        <ng-template matStepperIcon="number">
+          <i class="fa fa-dot-circle-o" style="font-size: 22px"></i>
+        </ng-template>
+      </mat-horizontal-stepper>
+      <!-- <div>
+      <mat-horizontal-stepper [linear]="true" #stepper1 labelPosition="bottom">
+        <mat-step label="Name" >
+        
+        </mat-step>
+        <mat-step label="Password" >
+        
+        </mat-step>
+        <mat-step label="Address" >
+        
+        </mat-step>
+        <ng-template matStepperIcon="edit">
+          <i class="fa fa-dot-circle-o" style="font-size: 22px;"></i>
+        </ng-template>
+        <ng-template matStepperIcon="active">
+          <i class="fa fa-dot-circle-o" style="font-size: 22px;"></i>
+        </ng-template>
+        <ng-template matStepperIcon="done">
+          <i class="fa fa-check-circle-o" style="font-size: 22px;"></i>
+        </ng-template>
+        <ng-template matStepperIcon="number">
+          <i class="fa fa-dot-circle-o" style="font-size: 22px;"></i>
+        </ng-template>
+      </mat-horizontal-stepper>
+    </div> -->
+    </creation-content-area>
+  </div>
+</base-layout>
+
