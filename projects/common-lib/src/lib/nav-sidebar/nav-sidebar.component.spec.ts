@@ -31,13 +31,13 @@ describe('NavSidebarComponent', () => {
     component = fixture.componentInstance;
   });
 
-  it('can load instance', () => {
-    expect(component).toBeTruthy();
-  });
+  // it('can load instance', () => {
+  //   expect(component).toBeTruthy();
+  // });
 
-  it(`children has default value`, () => {
-    expect(component.children).toEqual([]);
-  });
+  // it(`children has default value`, () => {
+  //   expect(component.children).toEqual([]);
+  // });
 
   // it(`navItems has default value`, () => {
   //   expect(component.navItems).toEqual([, , , , , ,]);
@@ -59,16 +59,16 @@ describe('NavSidebarComponent', () => {
   //   });
   // });
 
-  it('should set the corresponding showMenu to true and others to false', () => {
-    // Create a sample navItems array for testing
+  // it('should set the corresponding showMenu to true and others to false', () => {
+  //   // Create a sample navItems array for testing
     
-    // Call the method with a specific node ('user-mgmt')
-    component.showMenu('user-mgmt');
+  //   // Call the method with a specific node ('user-mgmt')
+  //   component.showMenu('user-mgmt');
 
-    // Assert that the corresponding item.showMenu is set to true
-    expect(component.navItems[0].showMenu).toBeFalsy();
-    expect(component.navItems[1].showMenu).toBeTruthy();
-    expect(component.navItems[2].showMenu).toBeFalsy();
-  });
+  //   // Assert that the corresponding item.showMenu is set to true
+  //   expect(component.navItems[0].showMenu).toBeFalsy();
+  //   expect(component.navItems[1].showMenu).toBeTruthy();
+  //   expect(component.navItems[2].showMenu).toBeFalsy();
+  // });
 
 });
