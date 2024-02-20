@@ -19,7 +19,7 @@ export class LiIonBatteryComponent implements OnInit {
 
   tabDataManagement = 'Data Management';
   tabModelTraining = 'Model Training';
-  tabModelList = 'Model List'
+  tabModelList = 'Predictions'
   tabStatus = 'Status';
 
 

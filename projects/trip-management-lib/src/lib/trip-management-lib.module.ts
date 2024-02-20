@@ -41,7 +41,6 @@ import { AddDataSetsComponent } from './screens/add-data-sets/add-data-sets.comp
 import { UploadFilesComponent } from './components/upload-files/upload-files.component';
 import { MatChipsModule } from '@angular/material/chips';
 import { TrainModelBatteryComponent } from './screens/train-model-battery/train-model-battery.component';
-import { ModelTrainingResultsComponent } from './screens/model-training-results/model-training-results.component';
 import { ModelTrainingStatusComponent } from './screens/model-training-status/model-training-status.component';
 import { EvBatteryComponent } from './screens/ev-battery/ev-battery.component';
 import { DataManagementComponent } from './screens/data-management/data-management.component';
@@ -68,7 +67,6 @@ import { DataTransferService } from './service/data-transfer.service';
     AddDataSetsComponent,
     UploadFilesComponent,
     TrainModelBatteryComponent,
-    ModelTrainingResultsComponent,
     SlotBookingPopupComponent,
     SlotBookedPopupComponent,
     ModelTrainingStatusComponent,

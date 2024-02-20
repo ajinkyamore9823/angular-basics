@@ -9,7 +9,6 @@ import { TripDetailsComponent } from './screens/trip-details/trip-details.compon
 import { FleetInsightsComponent } from './screens/fleet-insights/fleet-insights.component';
 import { VehicleInsightsComponent } from './screens/vehicle-insights/vehicle-insights.component';
 import { AddDataSetsComponent } from './screens/add-data-sets/add-data-sets.component';
-import { ModelTrainingResultsComponent } from './screens/model-training-results/model-training-results.component';
 import { EvBatteryComponent } from './screens/ev-battery/ev-battery.component';
 import { LiIonBatteryComponent } from './screens/li-ion-battery/li-ion-battery.component';
 
@@ -30,7 +29,6 @@ const routes: Routes = [
   { path: 'vehicle-insights', component: VehicleInsightsComponent },
   { path: 'vehicle-insights/:vin', component: VehicleInsightsComponent },
   { path: 'add-data-sets/:algorithm', component:AddDataSetsComponent},
-  { path: 'model-training-results', component:ModelTrainingResultsComponent},
 
 ];
 
