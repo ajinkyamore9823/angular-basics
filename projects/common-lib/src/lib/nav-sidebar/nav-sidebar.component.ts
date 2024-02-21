@@ -12,7 +12,6 @@ import { MenuService } from '../services/menu.service';
 
 export class NavSidebarComponent implements OnInit {
   activeGroupIndex: number | null = null;
-
   mode: any;
   user: UserDTO | any;
   children: any = [];
@@ -70,7 +69,6 @@ export class NavSidebarComponent implements OnInit {
       };
     });
     this.navItems = this.navItems.filter(item => item !== null);
-   // console.log('Populated Nav Items:', this.navItems);
   }
 
   checkLocalStorage(item) {

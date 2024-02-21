@@ -1,0 +1,62 @@
+.upload-container {
+    height: 100%;
+    width: 100%;
+    min-height: 130px;
+    box-sizing: border-box;
+    border: 1px dashed #57627B;
+    border-radius: 4px;
+    background-color:rgba(0, 84, 143, 0.15);
+    
+}
+.upload-col {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 30px;
+    flex-direction: column;
+    row-gap: 20px;
+}
+.upload-text {
+    color: #FFFF;
+    font-size: 16px;
+    line-height: 22px;
+    margin-left: 20px;
+    display: flex;
+    flex-direction: column;
+    row-gap: 15px;
+}
+#errorMsg {
+    color: #DE350B;
+    font-weight: bold;
+}
+
+
+.browse {
+    margin-left: 5px;
+    color: #2E2E2E;
+    font-weight: 600;
+}
+
+.browse u {
+    color: #0676ED;
+}
+
+a {
+    cursor: pointer;
+    text-decoration-color: #2E2E2E;
+    text-decoration: underline;
+}
+.uploading{
+    display:none
+}
+.button-dimensions{	
+    height: 36px;
+    width: 140px;
+
+}
+.button-text {
+    font-weight: bold;
+    font-size: 14px;
+}

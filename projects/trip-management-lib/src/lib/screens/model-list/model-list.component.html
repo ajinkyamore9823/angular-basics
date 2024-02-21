@@ -1,0 +1,29 @@
+<div class="custom-container">
+    <div class="custom-dropdown">
+        <div>Vehicle</div>
+        <app-dropdown id="selectedBattery" #selectedBattery class="battery-dropdown" [options]="dataSetList"
+            [key]="'title'" [value]="selectedBatteryTitle" (afterSelected)="onDatasetChange($event)">
+        </app-dropdown>
+
+    </div>
+
+    <div class="custom-dropdown">
+        <div>Trained Model</div>
+        <app-dropdown id="trainedModel" #trainedModel class="battery-dropdown" [options]="rows" [key]="'dateCreated'"
+            [value]="selectedDate" (afterSelected)="getGraphData($event)">
+        </app-dropdown>
+    </div>
+</div>
+
+<div #graphDiv [ngClass]="{'hideChart' : rulActualResult.length === 0}">
+    <div class="background-card">
+        <div class="graphcontainer">
+            <div id="graph1"></div>
+        </div>
+    </div>
+    <div class="background-card">
+        <div class="graphcontainer">
+            <div id="graph2"></div>
+        </div>
+    </div>
+</div>

@@ -57,6 +57,10 @@
       "api-lib/*": [
         "dist/api-lib/*"
       ],
+      "dashboard-programm-lib": [
+        "dist/dashboard-programm-lib/dashboard-programm-lib",
+        "dist/dashboard-programm-lib"
+      ],
       
       "access-control-lib": [
         "dist/access-control-lib"

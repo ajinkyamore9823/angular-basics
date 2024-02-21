@@ -92,7 +92,29 @@ export class DriverDetailsScreenComponent implements OnInit {
     }else {
       this.intercom.setPersist('selectedTripDetails', null)
     }
-
+    if(this.activeOption !== 'SCORE'){
+      this.fetchDriverScoreData();
+    }
+  }
+  
+  fetchDriverScoreData() {
+    this.driverService.getDriverScoreUsingGET(this.selectedDriver.driverId)
+      .subscribe({
+        next: (data) => {
+          const score = (data.finalScore / 10).toFixed(1);
+          this.setFinalDriverScore(score);
+        },
+        error: error => {
+          console.log(error);
+          let title = 'Driver score fetch Failed';
+          let desc = `Driver score fetch failed due to "${error?.error?.detail}"`;
+          if (error.status === 403) {
+            title = "Access Denied"
+            desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+          }
+          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+        }
+      })
   }
 
   selectSidebarItem(user) {

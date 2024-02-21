@@ -4,6 +4,8 @@ import { FormGroup , Validators, FormControl } from '@angular/forms';
 import { AuthenticationService } from '../../authentication/authentication.service';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { MatDialog } from '@angular/material/dialog';
+import { LoginCheckPopupComponent } from '../../auth-screens/login-check-popup/login-check-popup.component';
 
 @Component({
   selector: 'app-login',
@@ -20,12 +22,12 @@ export class LoginComponent implements OnInit {
 
   constructor(
     private authService: AuthenticationService,
-    public router: Router,
+    public router: Router,  private dialog: MatDialog,
     public localStorageService: LocalStorageService,
     public errorHandlingService: ErrorHandlingService,
     private cryptoService: CryptoServiceService,
     private spinnerService: NgxSpinnerService,
-    private loggingService: LoggingService
+    private loggingService: LoggingService,
   ) {
     this.theme = cryptoService.decryptData(localStorage.getItem('config')).theme;
     this.initForm();
@@ -83,8 +85,28 @@ export class LoginComponent implements OnInit {
 
   // Method for SSO login
   ssologin() {
+    // popup -> get domain 
+    // on signin -> keycloak.login
+    this.checkLogin();
     this.isLoading = true;
-    this.authService.ssoSignIn();
+  }
+
+  checkLogin() {
+    const dialogRef = this.dialog.open(LoginCheckPopupComponent, {
+      data: {
+        title: 'Id Required',
+        description: `Enter your Email Id`,
+        submitClicked: false
+      }
+    })
+    dialogRef.afterClosed().subscribe(result => {
+      if (result && result.submitClicked) {
+        this.authService.ssoSignIn(result.idp,result.userName);
+        return;
+      }
+
+      this.isLoading = false;
+    });
   }
 
   login() { // calling login on Form Submit Button

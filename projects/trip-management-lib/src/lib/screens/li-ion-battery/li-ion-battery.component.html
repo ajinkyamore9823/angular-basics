@@ -1,0 +1,50 @@
+<base-layout [pageTitle]="pageTitle" [breadcrumb]="breadcrumb">
+
+    <div style="position: sticky;right: 0px;background-color: #1f2327;z-index: 10000;margin-left: 20px;">
+        <div style="display: flex;position: absolute;right: 16px;top: 8px;z-index: 10;">
+            <button *ngIf="activeSlide === tabDataManagement" (click)="navigateToAdd()" type="button"
+                class="btn btn-primary"
+                style="margin-left: 10px;background-color: #127aca;font-size: 14px;letter-spacing: 0;line-height: 36px;width: 10rem;padding: 0 16px;border-radius: 4px;cursor: pointer;">
+                <i class="fa fa-plus" style="opacity: 0.8"></i>&nbsp;&nbsp; NEW DATA
+            </button>
+
+            <button *ngIf="activeSlide === tabModelTraining" (click)="reset()"
+                style="color: #ffffff;background-color: #464545;border: 1px solid #111111;letter-spacing: 1px;width: 140px;height: 40px;">
+                RESET
+            </button>
+            <button *ngIf="activeSlide === tabModelTraining" (click)="submit()" style="color: #ffffff; background-color: #42A5F5;border: 1px solid #42A5F5;letter-spacing: 1px ;width: 140px; height: 38px; 
+            margin-left: 5px;">
+                SUBMIT
+            </button>
+        </div>
+        <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+            (afterTabSelected)="afterTabSelected($event)" [activeSlide]="activeSlide">
+        </tabs>
+    </div>
+
+    <div *ngIf="activeSlide === tabDataManagement">
+        <lib-data-management [selectedAlgorithm]="selectedAlgorithm"> </lib-data-management>
+    </div>
+
+    <div *ngIf="activeSlide === tabModelTraining">
+        <lib-train-model-battery (datasetChange)="datasetChange($event)" [dataSetList]="dataSetList"
+            [selectedAlgorithm]="selectedAlgorithm" [datasetId]="datasetId"
+            [selectedBatteryTitle]="selectedBatteryTitle"> </lib-train-model-battery>
+    </div>
+
+    <div *ngIf="activeSlide === tabModelList">
+        <lib-model-list (datasetChange)="datasetChange($event)" [dataSetList]="dataSetList"
+            [selectedAlgorithm]="selectedAlgorithm" [datasetId]="datasetId"
+            [selectedBatteryTitle]="selectedBatteryTitle"> </lib-model-list>
+    </div>
+
+    <div *ngIf="activeSlide === tabStatus">
+        <lib-model-training-status (datasetChange)="datasetChange($event)" [selectedAlgorithm]="selectedAlgorithm"
+            [dataSetList]="dataSetList" [dataSetId]="datasetId" [selectedBatteryTitle]="selectedBatteryTitle">
+
+        </lib-model-training-status>
+    </div>
+
+
+
+</base-layout>

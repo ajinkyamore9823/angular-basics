@@ -96,6 +96,7 @@ import { CardListSidebarComponent } from './card-list-sidebar/card-list-sidebar.
 import { DirectivesModule } from './directives/directives.module';
 import { HasPermissionDirective } from './directives/has-permission.directive';
 
+
 @NgModule({
   declarations: [
     // DefaultModalComponent,

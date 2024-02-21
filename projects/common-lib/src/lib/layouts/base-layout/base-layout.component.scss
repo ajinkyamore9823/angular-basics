@@ -28,7 +28,7 @@
 .main-content-wrapper {
   background-color: var(--brand-regular);
   height: 100%;
-  width: 100%;
+  width: 90%;
   color: var(--white);
 }
 
@@ -39,4 +39,9 @@
   font-size: 14px;
   letter-spacing: 0;
   line-height: 19px;
+}
+
+.h-100{
+  height: calc(100vh - 140px) !important;
+  overflow: auto;
 }

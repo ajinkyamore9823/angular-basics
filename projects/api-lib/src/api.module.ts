@@ -72,6 +72,8 @@ import { TripSessionControllerService } from './api/tripSessionController.servic
 import { KdmServerResourceService } from './api/kdmServerResource.service';
 import { BatteryRangeControllerService } from './api/batteryRangeController.service';
 import { BlobFileResourceService } from './api/blobFileResource.service';
+import { ProjectDataResourceService } from './api/projectDataResource.service';
+import { ProgramDataResourceService } from './api/programDataResource.service';
 
 @NgModule({
   imports:      [],
@@ -141,7 +143,9 @@ import { BlobFileResourceService } from './api/blobFileResource.service';
     TripSessionControllerService,
     KdmServerResourceService,
     BatteryRangeControllerService,
-    BlobFileResourceService
+    BlobFileResourceService,
+    ProjectDataResourceService,
+    ProgramDataResourceService
  ]
 })
 export class ApiModule {

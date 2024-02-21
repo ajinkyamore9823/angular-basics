@@ -1,0 +1,25 @@
+<base-layout [pageTitle]="pageTitle" [breadcrumb]="breadcrumb">
+
+    <div style="position: sticky;right: 0px;background-color: #1f2327;z-index: 10000;margin-left: 20px;">
+        <div style="display: flex;position: absolute;right: 16px;top: 8px;z-index: 10;">
+            <button *ngIf="activeSlide === 'Data Management'" (click)="navigateToAdd()" type="button" class="btn btn-primary"
+                style="margin-left: 10px;background-color: #127aca;font-size: 14px;letter-spacing: 0;line-height: 36px;width: 10rem;padding: 0 16px;border-radius: 4px;cursor: pointer;">
+                <i class="fa fa-plus" style="opacity: 0.8"></i>&nbsp;&nbsp; NEW DATA
+            </button>
+        </div>
+        <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+            (afterTabSelected)="afterTabSelected($event)" [activeSlide]="activeSlide">
+        </tabs>
+    </div>
+
+    <div *ngIf="activeSlide === 'Data Management'">
+        <lib-data-management [selectedAlgorithm]="selectedAlgorithm"> </lib-data-management>
+    </div>
+
+    <div *ngIf="activeSlide === 'Range Prediction'">
+        <lib-battery-range-predicition > </lib-battery-range-predicition>
+    </div>
+
+
+
+</base-layout>

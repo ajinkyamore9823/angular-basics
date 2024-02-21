@@ -792,6 +792,37 @@
           }
         }
       }
+    },
+    "dashboard-programm-lib": {
+      "projectType": "library",
+      "root": "projects/dashboard-programm-lib",
+      "sourceRoot": "projects/dashboard-programm-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/dashboard-programm-lib/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/dashboard-programm-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/dashboard-programm-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/dashboard-programm-lib/src/test.ts",
+            "tsConfig": "projects/dashboard-programm-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/dashboard-programm-lib/karma.conf.js"
+          }
+        }
+      }
     }
     
   },

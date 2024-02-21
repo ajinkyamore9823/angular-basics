@@ -6,10 +6,12 @@ import { GeofenceCreateComponent } from './screens/geofence-create/geofence-crea
 import { EditVehicleMonitoringComponent } from './components/edit-vehicle-monitoring/edit-vehicle-monitoring.component';
 import { EditScheduleComponent } from './components/edit-schedule/edit-schedule.component';
 import { TripDetailsComponent } from './screens/trip-details/trip-details.component';
-import { BatteryRangePredicitionComponent } from './screens/battery-range-predicition/battery-range-predicition.component';
 import { FleetInsightsComponent } from './screens/fleet-insights/fleet-insights.component';
 import { VehicleInsightsComponent } from './screens/vehicle-insights/vehicle-insights.component';
 import { CheckPermissionGuard, UserAuthority } from 'common-lib';
+import { AddDataSetsComponent } from './screens/add-data-sets/add-data-sets.component';
+import { EvBatteryComponent } from './screens/ev-battery/ev-battery.component';
+import { LiIonBatteryComponent } from './screens/li-ion-battery/li-ion-battery.component';
 
 const routes: Routes = [
   { path: 'vehicle-monitoring/:vin', component: VehicleMonitoringComponent },
@@ -20,10 +22,14 @@ const routes: Routes = [
   { path: 'geofence-edit', component: GeofenceCreateComponent,data:{requiredPermission:UserAuthority.GEOFENCE.UPDATE_GEOFENCE_CONFIG  }, canActivate:[CheckPermissionGuard] },
   { path: 'edit-vehicle-monitoring', component: EditVehicleMonitoringComponent },
   { path: 'trip-details', component: TripDetailsComponent },
-  { path: 'battery-range-prediction', component: BatteryRangePredicitionComponent },
+  { path: 'battery-range-prediction', component: EvBatteryComponent },
+  { path: 'battery-range-prediction/:tab', component: EvBatteryComponent },
+  { path: 'li-ion-battery', component: LiIonBatteryComponent },
+  { path: 'li-ion-battery/:tab', component: LiIonBatteryComponent },
   { path: 'fleet-insights', component: FleetInsightsComponent },
   { path: 'vehicle-insights', component: VehicleInsightsComponent },
   { path: 'vehicle-insights/:vin', component: VehicleInsightsComponent },
+  { path: 'add-data-sets/:algorithm', component:AddDataSetsComponent},
 
 ];
 
