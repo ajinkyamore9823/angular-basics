@@ -25,6 +25,10 @@
                             <ng-template let-row="row" let-expanded="expanded" ngx-datatable-row-detail-template>
                                 <div class="inner-table">
 
+                                    <div class="view-all-btn">
+                                        <span class="span-cursor">View All</span>
+                                    </div>
+
                                     <ngx-datatable #innerTable class="bootstrap" [rows]="row.vins"
                                         [limit]="selectedPageSize" [columnMode]="ColumnMode.force" [headerHeight]="50"
                                         [footerHeight]="50" [rowHeight]="'auto'" columnWidth="30px">
@@ -85,7 +89,7 @@
                             [sortable]="false">
                             <ng-template let-value="value" ngx-datatable-cell-template>
                                 <div class="col-12 dot-status">
-                                    <span class="color-green"></span>
+                                    <span class="draw-circle" [ngClass]="getColorClass(value)"></span>
                                     <span class=""> {{value}} </span>
                                 </div>
                             </ng-template>

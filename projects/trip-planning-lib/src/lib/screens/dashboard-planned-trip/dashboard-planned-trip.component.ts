@@ -25,19 +25,29 @@ export class DashboardPlannedTripComponent implements OnInit {
       { make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom2' }]
   },
   {
-    tripName: 'Box Delivery',noOfVehicles:3, tripStatus:'in-progress', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: { location: 'Nashik' },
+    tripName: 'Box Delivery',noOfVehicles:3, tripStatus:'pending', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: { location: 'Nashik' },
     vins:
       [{ make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
       { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
       { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
   },
   {
-    tripName: 'Cement Delivery',noOfVehicles:3, tripStatus:'in-progress', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: { location: 'Nashik' },
+    tripName: 'Cement Delivery',noOfVehicles:3, tripStatus:'completed', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: { location: 'Nashik' },
     vins:
       [{ make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
       { make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
       { make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
+  },
+  {
+    tripName: 'ABC Delivery',noOfVehicles:3, tripStatus:'canceled', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: { location: 'Nashik' },
+    vins:
+      [{ make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
+      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
+      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
   },];
+
+
+  
   CURR_PAGE = 1;
   PAGES = 10;
   selectedPageSize = 10;
@@ -91,6 +101,23 @@ export class DashboardPlannedTripComponent implements OnInit {
 
   onCreateTripClick(){
     this.route.navigateByUrl('/screens/trip-planning/assign-trip')
+  }
+
+  getColorClass(value){
+    switch(value){
+      case 'completed' :{
+        return 'color-green';
+      }
+      case 'in-progress':{
+        return 'color-blue'
+      }
+      case 'pending':{
+        return 'color-yellow'
+      }
+      case 'canceled':{
+        return 'color-red'
+      }
+    }
   }
 
 }
