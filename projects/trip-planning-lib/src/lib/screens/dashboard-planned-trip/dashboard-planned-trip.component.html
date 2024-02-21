@@ -77,8 +77,18 @@
                             [sortable]="false">
                         </ngx-datatable-column>
 
-                        <ngx-datatable-column prop="tripStartTime" name="Date" [draggable]="false" [resizeable]="false"
+                        <ngx-datatable-column prop="noOfVehicles" name="Vehicles" [draggable]="false" [resizeable]="false"
                             [sortable]="false">
+                        </ngx-datatable-column>
+
+                        <ngx-datatable-column prop="tripStatus" name="Trip Status" [draggable]="false" [resizeable]="false"
+                            [sortable]="false">
+                            <ng-template let-value="value" ngx-datatable-cell-template>
+                                <div class="col-12 dot-status">
+                                    <span class="color-green"></span>
+                                    <span class=""> {{value}} </span>
+                                </div>
+                            </ng-template>
                         </ngx-datatable-column>
 
                         <ngx-datatable-column prop="srcPlace.location" name="Start Location" [draggable]="false"
@@ -87,6 +97,10 @@
 
                         <ngx-datatable-column prop="destPlaces.location" name="Destination" [draggable]="false"
                             [resizeable]="false" [sortable]="false">
+                        </ngx-datatable-column>
+
+                        <ngx-datatable-column prop="tripStartTime" name="Date and time" [draggable]="false" [resizeable]="false"
+                            [sortable]="false">
                         </ngx-datatable-column>
 
                         <ngx-datatable-column prop="action" name="ACTION" [draggable]="false" [resizeable]="false"

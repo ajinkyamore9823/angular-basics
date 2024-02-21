@@ -18,21 +18,21 @@ export class DashboardPlannedTripComponent implements OnInit {
   activeSlide = 'Trip Overview'
 
   rows = [{
-    tripName: 'TV Delivery', tripStartTime: '12PM', srcPlace: { location: 'Pune' }, destPlaces: { location: 'Nashik' },
+    tripName: 'TV Delivery', noOfVehicles:3, tripStatus:'in-progress', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: { location: 'Nashik' },
     vins:
       [{ make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom' },
       { make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom1' },
       { make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom2' }]
   },
   {
-    tripName: 'Box Delivery', tripStartTime: '12PM', srcPlace: { location: 'Pune' }, destPlaces: { location: 'Nashik' },
+    tripName: 'Box Delivery',noOfVehicles:3, tripStatus:'in-progress', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: { location: 'Nashik' },
     vins:
       [{ make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
       { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
       { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
   },
   {
-    tripName: 'Cement Delivery', tripStartTime: '12PM', srcPlace: { location: 'Pune' }, destPlaces: { location: 'Nashik' },
+    tripName: 'Cement Delivery',noOfVehicles:3, tripStatus:'in-progress', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: { location: 'Nashik' },
     vins:
       [{ make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
       { make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
