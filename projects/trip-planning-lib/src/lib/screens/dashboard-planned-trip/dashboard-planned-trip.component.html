@@ -15,7 +15,7 @@
 
         <div class="table-container-top">
             <div class="table-container">
-                <div class="table-wrapper-trip-dashboard" #wrapper >
+                <div class="table-wrapper-trip-dashboard" #wrapper>
 
                     <ngx-datatable #myTable class="bootstrap" [rows]="rows" [limit]="selectedPageSize"
                         [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
@@ -124,12 +124,11 @@
                     </ngx-datatable>
                 </div>
 
-                <div class="row-sb p-3 mt-3 vcenter page-container-top" >
+                <div class="row-sb p-3 mt-3 vcenter page-container-top">
                     <div class="page-size-container">
                         <span class="page-size-title">Row per page</span>
-                        <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class"
-                            [options]="pageSizeOptions" [key]="'value'" (afterSelected)="afterSelectingPageSize($event)"
-                            [value]="selectedPageSize">
+                        <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptions"
+                            [key]="'value'" (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
                         </app-dropdown>
                     </div>
                     <div class="px-3" *ngIf="PAGES > 1">

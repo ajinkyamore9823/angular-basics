@@ -15,7 +15,7 @@
   border-radius: 4px;
 }
 
-.view-all-btn{
+.view-all-btn {
   position: absolute;
   top: 6px;
   right: 15px;
@@ -24,26 +24,26 @@
   z-index: 1;
 }
 
-.action-btn-row{
+.action-btn-row {
   display: flex;
   align-items: center;
   column-gap: 15px;
 }
 
-.span-cursor{
+.span-cursor {
   cursor: pointer;
 }
 
-.edit-btn{
+.edit-btn {
   margin-top: 6px;
 }
 
-.dot-status{
+.dot-status {
   display: flex;
   align-items: center;
 }
 
-.draw-circle{
+.draw-circle {
   display: inline-block;
   height: 14px;
   width: 14px;
@@ -51,19 +51,19 @@
   border-radius: 50%;
 }
 
-.color-green{
+.color-green {
   background-color: #00b918;
 }
 
-.color-blue{
+.color-blue {
   background-color: #0676ED;
 }
 
-.color-yellow{
+.color-yellow {
   background-color: #FFBF00;
 }
 
-.color-red{
+.color-red {
   background-color: #DF1E16;
 }
 
@@ -80,7 +80,8 @@
   column-gap: 20px;
 }
 
-.left-container, .right-container {
+.left-container,
+.right-container {
   background-color: #212C38;
   border-radius: 8px;
 
@@ -135,6 +136,7 @@
     flex-direction: column;
     border-right: 1px solid #4D5660;
   }
+
   .row-two-col-three {
     display: flex;
     flex-direction: column;
