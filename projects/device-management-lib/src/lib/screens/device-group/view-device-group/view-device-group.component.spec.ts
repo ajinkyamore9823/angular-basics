@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed, fakeAsync, tick, waitForAsync } from '@angul
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { SearchService } from 'ng-azure-maps';
 import { WeatherService } from 'ng-azure-maps';
-import { CommandExecutionResourceService } from 'api-lib';
+import { AccountResourceService, CommandExecutionResourceService } from 'api-lib';
 import { DeviceGroupControllerService } from 'api-lib';
 import { DeviceTypeControllerService } from 'api-lib';
 import { CommandResourceService } from 'api-lib';
@@ -14,12 +14,18 @@ import { ViewDeviceGroupComponent } from './view-device-group.component';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
 import { RouterTestingModule } from '@angular/router/testing';
+import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
 
 describe('ViewDeviceGroupComponent', () => {
   let component: ViewDeviceGroupComponent;
   let fixture: ComponentFixture<ViewDeviceGroupComponent>;
   let router: Router;
   let intercomService: IntercomService;
+  let httpClient: HttpClient;
+  let httpTestingController: HttpTestingController;
+  let accountResourceServiceStub: Partial<AccountResourceService>; // Create a stub for AccountResourceService
+
   
 
   
@@ -68,7 +74,7 @@ describe('ViewDeviceGroupComponent', () => {
     });
     const routerStub = () => ({ navigateByUrl: string => ({}) });
     TestBed.configureTestingModule({
-      imports: [FormsModule,RouterTestingModule],
+      imports: [FormsModule,RouterTestingModule,HttpClientTestingModule, HttpClientModule],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [ViewDeviceGroupComponent],
       providers: [
@@ -92,13 +98,17 @@ describe('ViewDeviceGroupComponent', () => {
         },
         { provide: IntercomService, useFactory: intercomServiceStub },
         { provide: MatDialog, useFactory: matDialogStub },
-        { provide: Router, useFactory: routerStub }
+        { provide: Router, useFactory: routerStub },
+        { provide: AccountResourceService, useValue: accountResourceServiceStub } // Provide the stub instead of the actual service
+
       ]
     });
     fixture = TestBed.createComponent(ViewDeviceGroupComponent);
     component = fixture.componentInstance;
     router = TestBed.inject(Router);
     intercomService = TestBed.inject(IntercomService);
+    httpClient = TestBed.inject(HttpClient);
+    httpTestingController = TestBed.inject(HttpTestingController);
 
   });
 
