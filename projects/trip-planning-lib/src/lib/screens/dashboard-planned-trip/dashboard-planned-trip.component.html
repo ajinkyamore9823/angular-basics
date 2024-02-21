@@ -81,12 +81,12 @@
                             [sortable]="false">
                         </ngx-datatable-column>
 
-                        <ngx-datatable-column prop="noOfVehicles" name="Vehicles" [draggable]="false" [resizeable]="false"
-                            [sortable]="false">
+                        <ngx-datatable-column prop="noOfVehicles" name="Vehicles" [draggable]="false"
+                            [resizeable]="false" [sortable]="false">
                         </ngx-datatable-column>
 
-                        <ngx-datatable-column prop="tripStatus" name="Trip Status" [draggable]="false" [resizeable]="false"
-                            [sortable]="false">
+                        <ngx-datatable-column prop="tripStatus" name="Trip Status" [draggable]="false"
+                            [resizeable]="false" [sortable]="false">
                             <ng-template let-value="value" ngx-datatable-cell-template>
                                 <div class="col-12 dot-status">
                                     <span class="draw-circle" [ngClass]="getColorClass(value)"></span>
@@ -103,16 +103,18 @@
                             [resizeable]="false" [sortable]="false">
                         </ngx-datatable-column>
 
-                        <ngx-datatable-column prop="tripStartTime" name="Date and time" [draggable]="false" [resizeable]="false"
-                            [sortable]="false">
+                        <ngx-datatable-column prop="tripStartTime" name="Date and time" [draggable]="false"
+                            [resizeable]="false" [sortable]="false">
                         </ngx-datatable-column>
 
                         <ngx-datatable-column prop="action" name="ACTION" [draggable]="false" [resizeable]="false"
                             [sortable]="false">
                             <ng-template let-row="row" ngx-datatable-cell-template>
                                 <span class="action-btn-row">
-                                    <img (click)="onEditClick(row)" class="span-cursor" style="margin-top: 6px;" src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit">
-                                    <img (click)="onDeleteClick(row)" class="span-cursor" src="/assets/img/icon/trip-planning-delete.png" alt="Delete">
+                                    <img (click)="onEditClick(row)" class="span-cursor" style="margin-top: 6px;"
+                                        src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit">
+                                    <img (click)="onDeleteClick(row)" class="span-cursor"
+                                        src="/assets/img/icon/trip-planning-delete.png" alt="Delete">
                                 </span>
                             </ng-template>
 
@@ -224,7 +226,7 @@
                             <div class="value-class">4000</div>
                         </div>
                     </div>
-                    
+
                 </div>
             </div>
 
