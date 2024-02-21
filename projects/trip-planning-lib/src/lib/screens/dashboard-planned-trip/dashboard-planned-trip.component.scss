@@ -1,0 +1,298 @@
+.page-container {
+  padding: 20px;
+  font-family: 'Work Sans';
+
+}
+
+.primary-button {
+  color: #ffffff;
+  background-color: #42A5F5;
+  border: 1px solid #42A5F5;
+  letter-spacing: 1px;
+  height: 38px;
+  // padding: 15px;
+  width: 140px;
+  border-radius: 4px;
+}
+
+
+.table-container-top {
+  background-color: #212C38;
+  padding: 20px 20px 0 20px;
+  border-radius: 8px;
+}
+
+.trip-dashboard-bottom-container {
+  margin-top: 20px;
+  display: flex;
+  column-gap: 20px;
+}
+
+.left-container {
+  background-color: #212C38;
+  border-radius: 8px;
+
+  .top-row {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    font-weight: bold;
+    border-bottom: 1px solid #4D5660;
+  }
+
+  .label-class {
+    opacity: 50%;
+    font-size: 14px;
+  }
+
+  .value-class {
+    font-size: 20px;
+    line-height: 23px;
+    font-weight: bold;
+  }
+
+  .value-box {
+    padding: 20px;
+    row-gap: 6px;
+    display: grid;
+  }
+
+  .vehicle-img {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    row-gap: 10px;
+    border-right: 1px solid #4D5660;
+
+    .count {
+      font-size: 40px;
+      font-weight: bold;
+      line-height: 47px;
+    }
+  }
+
+  .row-two {
+    display: flex;
+  }
+
+  .row-two-col-two {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #4D5660;
+  }
+  .row-two-col-three {
+    display: flex;
+    flex-direction: column;
+    // border-right: 1px solid #4D5660;
+  }
+
+  .border-bottom-class {
+    border-bottom: 1px solid #4D5660;
+    ;
+  }
+}
+
+.right-container {
+  background-color: #212C38;
+  border-radius: 8px;
+}
+
+
+
+
+.page-size-container {
+  display: inline-flex;
+  align-items: center;
+
+  .page-size-title {
+    font-size: 14px;
+    font-family: 'Helvetica Neue';
+    color: #DADDE0;
+    ;
+    margin-right: 10px;
+  }
+}
+
+
+.table-icon {
+  cursor: pointer;
+}
+
+.driver-span {
+  display: inline-block;
+}
+
+.change-driver-btn {
+  margin-left: 20px;
+  color: #2695DF;
+  cursor: pointer;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+::ng-deep .table-wrapper-trip-dashboard {
+  .ngx-datatable.bootstrap .datatable-header {
+    background: rgb(0, 67, 115) !important;
+    border-radius: 8px !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .ngx-datatable .datatable-body {
+    max-height: 80vh !important;
+    overflow: hidden auto;
+  }
+
+  .ngx-datatable.bootstrap .datatable-header .datatable-header-cell {
+    border-bottom: 0px;
+  }
+
+  .ngx-datatable .datatable-body .datatable-row-wrapper:first-child {
+    border-bottom: 0;
+    border-top: 0;
+  }
+
+  .ngx-datatable .datatable-body .datatable-row-wrapper {
+    border-bottom: 0;
+    border-top: 1px solid #7B7B7B;
+  }
+
+  .ngx-datatable.bootstrap .datatable-body .datatable-body-row {
+    border-top: 0;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    background-color: #252d3700;
+  }
+
+  .datatable-row-wrapper {
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+  }
+
+  .datatable-body-cell {
+    border-right: 0px;
+    padding-left: 1rem;
+  }
+
+  .ngx-datatable.bootstrap .datatable-body .datatable-body-row .datatable-body-cell {
+    padding-left: 1rem;
+    display: flex;
+    align-items: center;
+
+  }
+
+  .datatable-body-cell:first-child {
+    padding-left: 1px !important;
+  }
+
+  input[type=checkbox]:checked {
+    border-color: #FFAD09 !important;
+    background-color: #FFAD09 !important;
+  }
+
+
+  .form-check-input:checked {
+    background-color: #FFAD09;
+    border-color: #FFAD09;
+  }
+
+  .form-check-input {
+    background-color: #232e3700;
+    border-color: #7B7B7B;
+  }
+
+  .ngx-datatable.bootstrap .datatable-body .datatable-body-row.active {
+    background-color: #252d3700;
+  }
+
+  .datatable-body-row.active .datatable-row-group {
+    background-color: #252d3700 !important;
+  }
+
+  datatable-body-cell:not(:first-child)>.datatable-body-cell-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ind-green:first-child {
+    border-left: 5px solid #00B918;
+  }
+
+  .ind-yellow:first-child {
+    border-left: 5px solid #FFD600;
+  }
+
+  .ind-orange:first-child {
+    border-left: 5px solid #F77C00;
+  }
+
+  .ind-red:first-child {
+    border-left: 5px solid #C01109;
+  }
+
+  .ind-grey {
+    background: #797d8136 !important;
+  }
+
+  .datatable-body-cell:first-child {
+    padding-left: 15px !important;
+    border-radius: 8px 0 0 8px
+  }
+
+  .datatable-body-cell:last-child {
+    border-radius: 0 8px 8px 0
+  }
+
+  .ngx-datatable.bootstrap .datatable-footer {
+    display: none;
+  }
+
+  .filterSelect2 .mat-checkbox-layout,
+  .multiSelect .mat-checkbox-layout {
+    display: inline-flex !important;
+  }
+
+  .menu-container {
+    height: 35px !important;
+  }
+
+  .popover {
+    border: 1px solid #ffd600;
+  }
+
+
+  .inner-table {
+
+    .ngx-datatable.bootstrap .datatable-header {
+      background: transparent !important;
+      border-radius: 8px !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+
+    .ngx-datatable .datatable-body {
+      background: #3D50614D;
+    }
+
+    datatable-body-cell:not(:first-child)>.datatable-body-cell-label {
+      width: 100%;
+    }
+  }
+}
