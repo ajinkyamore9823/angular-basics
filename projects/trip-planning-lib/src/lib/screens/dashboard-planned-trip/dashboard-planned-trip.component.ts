@@ -90,7 +90,12 @@ export class DashboardPlannedTripComponent implements OnInit {
   }
 
   onCreateTripClick(){
-    this.route.navigateByUrl('/screens/trip-planning/assign-trip')
+    this.route.navigateByUrl('/screens/trip-planning/assign-trip');
+  }
+
+  onDriverChange(row) {
+    this.route.navigateByUrl('/screens/trip-planning/assign-driver');
+    
   }
 
 }
