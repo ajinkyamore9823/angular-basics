@@ -19,9 +19,15 @@
   position: absolute;
   top: 6px;
   right: 15px;
-  font-size: 14px;
+  font-size: 16px;
   color: #2695DF;
   z-index: 1;
+}
+
+.action-btn-row{
+  display: flex;
+  align-items: center;
+  column-gap: 15px;
 }
 
 .span-cursor{

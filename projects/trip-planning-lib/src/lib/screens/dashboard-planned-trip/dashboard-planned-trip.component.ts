@@ -120,4 +120,13 @@ export class DashboardPlannedTripComponent implements OnInit {
     }
   }
 
+  onEditClick(row){
+    console.log(row);    
+  }
+
+  onDeleteClick(row){
+    console.log(row);
+    
+  }
+
 }
