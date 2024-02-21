@@ -18,26 +18,36 @@ export class DashboardPlannedTripComponent implements OnInit {
   activeSlide = 'Trip Overview'
 
   rows = [{
-    tripName: 'TV Delivery', tripStartTime: '12PM', srcPlace: { location: 'Pune' }, destPlaces: { location: 'Nashik' },
+    tripName: 'TV Delivery', noOfVehicles: 3, tripStatus: 'in-progress', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: { location: 'Nashik' },
     vins:
       [{ make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom' },
       { make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom1' },
       { make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom2' }]
   },
   {
-    tripName: 'Box Delivery', tripStartTime: '12PM', srcPlace: { location: 'Pune' }, destPlaces: { location: 'Nashik' },
+    tripName: 'Box Delivery', noOfVehicles: 3, tripStatus: 'pending', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: { location: 'Nashik' },
     vins:
       [{ make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
       { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
       { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
   },
   {
-    tripName: 'Cement Delivery', tripStartTime: '12PM', srcPlace: { location: 'Pune' }, destPlaces: { location: 'Nashik' },
+    tripName: 'Cement Delivery', noOfVehicles: 3, tripStatus: 'completed', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: { location: 'Nashik' },
     vins:
       [{ make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
       { make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
       { make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
+  },
+  {
+    tripName: 'ABC Delivery', noOfVehicles: 3, tripStatus: 'canceled', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: { location: 'Nashik' },
+    vins:
+      [{ make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
+      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
+      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
   },];
+
+
+
   CURR_PAGE = 1;
   PAGES = 10;
   selectedPageSize = 10;
@@ -57,7 +67,7 @@ export class DashboardPlannedTripComponent implements OnInit {
     },
   ];
 
-  constructor(private planTripControllerService: PlanTripControllerService,private route:Router) { }
+  constructor(private planTripControllerService: PlanTripControllerService, private route: Router) { }
 
   ngOnInit(): void {
     this.getAllTrips();
@@ -95,7 +105,32 @@ export class DashboardPlannedTripComponent implements OnInit {
 
   onDriverChange(row) {
     this.route.navigateByUrl('/screens/trip-planning/assign-driver');
-    
+  }
+
+  getColorClass(value) {
+    switch (value) {
+      case 'completed': {
+        return 'color-green';
+      }
+      case 'in-progress': {
+        return 'color-blue'
+      }
+      case 'pending': {
+        return 'color-yellow'
+      }
+      case 'canceled': {
+        return 'color-red'
+      }
+    }
+  }
+
+  onEditClick(row) {
+    console.log(row);
+  }
+
+  onDeleteClick(row) {
+    console.log(row);
+
   }
 
 }

@@ -1,8 +1,8 @@
 <base-layout [pageTitle]="'View Planned trips'" [breadcrumb]="'Trip Management > View Planned trips'">
-    <div style="position: sticky;right: 0px;background-color: #1f2327;z-index: 10000;margin-left: 20px;">
-        <div style="display: flex;position: absolute;right: 16px;top: 8px;z-index: 10;">
-            <button style="color: #ffffff; background-color: #42A5F5;border: 1px solid #42A5F5;letter-spacing: 1px ;width: 140px; height: 38px; 
-        border-radius: 4px;" (click)="onCreateTripClick()">
+
+    <div class="tab-outer-div">
+        <div class="tab-inner-div">
+            <button class="primary-button" (click)="onCreateTripClick()">
                 CREATE TRIP
             </button>
         </div>
@@ -15,7 +15,7 @@
 
         <div class="table-container-top">
             <div class="table-container">
-                <div class="table-wrapper-trip-dashboard" #wrapper style="margin-top: 1.5rem;">
+                <div class="table-wrapper-trip-dashboard" #wrapper>
 
                     <ngx-datatable #myTable class="bootstrap" [rows]="rows" [limit]="selectedPageSize"
                         [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
@@ -24,6 +24,10 @@
                         <ngx-datatable-row-detail [rowHeight]="'auto'" #myDetailRow (toggle)="onDetailToggle($event)">
                             <ng-template let-row="row" let-expanded="expanded" ngx-datatable-row-detail-template>
                                 <div class="inner-table">
+
+                                    <div class="view-all-btn">
+                                        <span class="span-cursor">View All</span>
+                                    </div>
 
                                     <ngx-datatable #innerTable class="bootstrap" [rows]="row.vins"
                                         [limit]="selectedPageSize" [columnMode]="ColumnMode.force" [headerHeight]="50"
@@ -77,8 +81,18 @@
                             [sortable]="false">
                         </ngx-datatable-column>
 
-                        <ngx-datatable-column prop="tripStartTime" name="Date" [draggable]="false" [resizeable]="false"
-                            [sortable]="false">
+                        <ngx-datatable-column prop="noOfVehicles" name="Vehicles" [draggable]="false"
+                            [resizeable]="false" [sortable]="false">
+                        </ngx-datatable-column>
+
+                        <ngx-datatable-column prop="tripStatus" name="Trip Status" [draggable]="false"
+                            [resizeable]="false" [sortable]="false">
+                            <ng-template let-value="value" ngx-datatable-cell-template>
+                                <div class="col-12 dot-status">
+                                    <span class="draw-circle" [ngClass]="getColorClass(value)"></span>
+                                    <span class=""> {{value}} </span>
+                                </div>
+                            </ng-template>
                         </ngx-datatable-column>
 
                         <ngx-datatable-column prop="srcPlace.location" name="Start Location" [draggable]="false"
@@ -89,16 +103,18 @@
                             [resizeable]="false" [sortable]="false">
                         </ngx-datatable-column>
 
+                        <ngx-datatable-column prop="tripStartTime" name="Date and time" [draggable]="false"
+                            [resizeable]="false" [sortable]="false">
+                        </ngx-datatable-column>
+
                         <ngx-datatable-column prop="action" name="ACTION" [draggable]="false" [resizeable]="false"
                             [sortable]="false">
                             <ng-template let-row="row" ngx-datatable-cell-template>
-                                <span>
-                                    <button mat-icon-button color="warn" title="Edit">
-                                        <mat-icon>edit</mat-icon>
-                                    </button>
-                                    <button mat-icon-button color="accent" title="Delete">
-                                        <mat-icon style="color: rgb(191, 92, 92);">delete</mat-icon>
-                                    </button>
+                                <span class="action-btn-row">
+                                    <img (click)="onEditClick(row)" class="span-cursor edit-btn"
+                                        src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit">
+                                    <img (click)="onDeleteClick(row)" class="span-cursor"
+                                        src="/assets/img/icon/trip-planning-delete.png" alt="Delete">
                                 </span>
                             </ng-template>
 
@@ -108,13 +124,11 @@
                     </ngx-datatable>
                 </div>
 
-                <div class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
+                <div class="row-sb p-3 mt-3 vcenter page-container-top">
                     <div class="page-size-container">
                         <span class="page-size-title">Row per page</span>
-                        <app-dropdown #dgnRowPerPage id="dgnRowPerPage"
-                            style="font-size: 16px; margin-right: 5px; min-width: auto !important;"
-                            [options]="pageSizeOptions" [key]="'value'" (afterSelected)="afterSelectingPageSize($event)"
-                            [value]="selectedPageSize">
+                        <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptions"
+                            [key]="'value'" (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
                         </app-dropdown>
                     </div>
                     <div class="px-3" *ngIf="PAGES > 1">
@@ -180,7 +194,38 @@
             </div>
 
             <div class="right-container col-5">
+                <div class="top-row">
+                    <span>
+                        Drivers Comprehensive Metrics
+                    </span>
+                    <span>
+                        <button class="primary-button">
+                            View More
+                        </button>
+                    </span>
+                </div>
+                <div class="col-12 row-two">
+                    <div class="col-5 vehicle-img">
+                        <div> <img src="/assets/img/truck-driver.png" alt=""></div>
+                        <div class="label-class"> Total Drivers</div>
+                        <div class="count"> 100 </div>
+                    </div>
+                    <div class="row-two-col-three col-7">
+                        <div class="value-box border-bottom-class">
+                            <div class="label-class">Driver's Score</div>
+                            <div class="value-class">9.1/10</div>
+                        </div>
+                        <div class="value-box border-bottom-class">
+                            <div class="label-class">Delivery Time Window</div>
+                            <div class="value-class">100 hours</div>
+                        </div>
+                        <div class="value-box ">
+                            <div class="label-class">Total deliveries</div>
+                            <div class="value-class">4000</div>
+                        </div>
+                    </div>
 
+                </div>
             </div>
 
         </div>

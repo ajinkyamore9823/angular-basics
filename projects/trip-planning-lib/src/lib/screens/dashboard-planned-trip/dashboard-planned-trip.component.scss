@@ -1,5 +1,5 @@
 .page-container {
-  padding: 20px;
+  padding: 20px 20px 50px;
   font-family: 'Work Sans';
 
 }
@@ -15,6 +15,57 @@
   border-radius: 4px;
 }
 
+.view-all-btn {
+  position: absolute;
+  top: 6px;
+  right: 15px;
+  font-size: 16px;
+  color: #2695DF;
+  z-index: 1;
+}
+
+.action-btn-row {
+  display: flex;
+  align-items: center;
+  column-gap: 15px;
+}
+
+.span-cursor {
+  cursor: pointer;
+}
+
+.edit-btn {
+  margin-top: 6px;
+}
+
+.dot-status {
+  display: flex;
+  align-items: center;
+}
+
+.draw-circle {
+  display: inline-block;
+  height: 14px;
+  width: 14px;
+  margin-right: 15px;
+  border-radius: 50%;
+}
+
+.color-green {
+  background-color: #00b918;
+}
+
+.color-blue {
+  background-color: #0676ED;
+}
+
+.color-yellow {
+  background-color: #FFBF00;
+}
+
+.color-red {
+  background-color: #DF1E16;
+}
 
 .table-container-top {
   background-color: #212C38;
@@ -24,11 +75,13 @@
 
 .trip-dashboard-bottom-container {
   margin-top: 20px;
+  padding-right: 20px;
   display: flex;
   column-gap: 20px;
 }
 
-.left-container {
+.left-container,
+.right-container {
   background-color: #212C38;
   border-radius: 8px;
 
@@ -83,10 +136,10 @@
     flex-direction: column;
     border-right: 1px solid #4D5660;
   }
+
   .row-two-col-three {
     display: flex;
     flex-direction: column;
-    // border-right: 1px solid #4D5660;
   }
 
   .border-bottom-class {
@@ -95,26 +148,11 @@
   }
 }
 
-.right-container {
-  background-color: #212C38;
-  border-radius: 8px;
-}
 
 
 
 
-.page-size-container {
-  display: inline-flex;
-  align-items: center;
 
-  .page-size-title {
-    font-size: 14px;
-    font-family: 'Helvetica Neue';
-    color: #DADDE0;
-    ;
-    margin-right: 10px;
-  }
-}
 
 
 .table-icon {
@@ -147,6 +185,9 @@
 
 
 ::ng-deep .table-wrapper-trip-dashboard {
+
+  margin-top: 1.5rem;
+
   .ngx-datatable.bootstrap .datatable-header {
     background: rgb(0, 67, 115) !important;
     border-radius: 8px !important;
@@ -279,6 +320,7 @@
 
 
   .inner-table {
+    position: relative;
 
     .ngx-datatable.bootstrap .datatable-header {
       background: transparent !important;
