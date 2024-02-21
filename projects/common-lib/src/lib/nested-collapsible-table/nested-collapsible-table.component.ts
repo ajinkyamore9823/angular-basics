@@ -59,7 +59,7 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
   
   ngOnInit(): void {
     this.debugOutput(); 
-    console.log("datasource>>>>>>>>>>.", this.dataSource);
+    // console.log("datasource>>>>>>>>>>.", this.dataSource);
     if (this.forSoftware) {
       this.dataSource = this.processSW(this.dataSource);
     } else {
@@ -71,8 +71,8 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
       this.fontStyleBold = 'font-weight: bold';
     }
     
-    console.log('Opened Element: ', typeof this.openedElement);
-    console.log('Data source:', this.dataSource);
+    // console.log('Opened Element: ', typeof this.openedElement);
+    // console.log('Data source:', this.dataSource);
   }
   
   
@@ -91,9 +91,9 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
     }
   }
    private debugOutput() {
-    console.log("Data Source:", this.dataSource);
-    console.log("Displayed Columns:", this.displayedColumns);
-    console.log("Expanded Element:", this.expandedElement);
+    // console.log("Data Source:", this.dataSource);
+    // console.log("Displayed Columns:", this.displayedColumns);
+    // console.log("Expanded Element:", this.expandedElement);
   }
   processSW(data: any[]): any[] {
     const processedData = [];

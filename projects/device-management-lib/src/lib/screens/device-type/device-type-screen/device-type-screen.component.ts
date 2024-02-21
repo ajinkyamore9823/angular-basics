@@ -1,6 +1,6 @@
 import { Component, OnInit, Renderer2 } from '@angular/core';
 import { DeviceTypeControllerService, ContentDataMappingResourceService, PackageVersionResourceService, DeviceControllerService, ReferenceDataFilesControllerService, } from 'api-lib';
-import { IntercomService, MenuService } from 'common-lib';
+import { IntercomService, MenuService, UserAuthority } from 'common-lib';
 import { Router } from '@angular/router';
 import { COMPONENT_STATE } from 'common-lib';
 import { Subject } from 'rxjs';
@@ -68,6 +68,7 @@ export class DeviceTypeScreenComponent implements OnInit {
     onCreateClicked: this.onCreateClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
+    permissions:[UserAuthority.DEVICE.CREATE_DEVICE_TYPE,UserAuthority.DEVICE.UPDATE_DEVICE_TYPE],
   };
 
   componentSelected = 'software-component';
@@ -120,7 +121,7 @@ export class DeviceTypeScreenComponent implements OnInit {
   showNewDeviceButton=false;
   showEditDeviceButton= false;
   authorities: any;
-
+  viewPermission:string = UserAuthority.DEVICE.VIEW_ALL_DEVICES;
 
   selectedTab(tab) {
     this.activeTab = tab;
