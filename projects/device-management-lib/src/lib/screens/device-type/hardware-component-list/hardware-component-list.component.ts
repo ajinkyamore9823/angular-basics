@@ -3,7 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { DeviceControllerService, DeviceTypeControllerService, ReferenceDataFilesControllerService, ReferenceFileRequestDTO } from 'api-lib';
-import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES } from 'common-lib';
+import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES, UserAuthority } from 'common-lib';
 
 
 @Component({
@@ -24,7 +24,8 @@ export class HardwareComponentListComponent implements OnInit {
     cancleBtn: 'Cancel',
     tab: ['Hardware Components'],
     onCreateClicked: this.uploadHWFile.bind(this),
-    onCancleClicked: this.cancleClicked.bind(this)
+    onCancleClicked: this.cancleClicked.bind(this),
+    permissions:[UserAuthority.DEVICE.CREATE_COMMAND_DEFINITION,UserAuthority.DEVICE.CREATE_COMMAND_DEFINITION],
   };
 
   cancleClicked() {
