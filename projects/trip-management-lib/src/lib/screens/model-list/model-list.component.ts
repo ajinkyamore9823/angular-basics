@@ -41,7 +41,8 @@ export class ModelListComponent implements OnInit,OnChanges {
   }
 
   ngOnInit(): void {
-    
+    this.chartForSOHFeatureImportance();
+    this.chartForRULFeatureImportance();
   }
 
   onDatasetChange(event) {
@@ -333,6 +334,219 @@ export class ModelListComponent implements OnInit,OnChanges {
     }
 
     Highcharts.chart('graph2', this.options);
+  }
+
+  chartForSOHFeatureImportance() {
+    // const headElement = this.graphDiv.nativeElement as HTMLElement
+    const margin = { top: 20, right: 30, bottom: 40, left: 90 };
+    const width = 1018;
+    const height = 450 - margin.top - margin.bottom;
+    this.options = {
+      chart: {
+        type: 'bar',
+        zoomType: 'xy',
+        // width: headElement.scrollWidth - 80 - 90 - 30,
+        height: height + margin.top + margin.bottom,
+        backgroundColor: '#202B37',
+      },
+      credits: {
+        enabled: false
+      },
+      title: {
+        text: 'Key Factors for SOH',
+        align: 'center',
+        style: {
+          color: 'white'
+        }
+      },
+
+      yAxis: {
+        tickInterval: 0.01,
+        min: 0.00,
+        max: 0.10,
+        title: {
+          text: 'Feature Relevance Score (MAE)',
+          margin: 15,
+          style: {
+            color: 'white',
+            fontSize: '1.3em',
+          }
+        },
+        labels: {
+          overflow: 'justify',
+          style: {
+            color: '#a9adb2'
+          }
+        },
+        gridLineColor: 'grey',
+        plotLines:[{
+          color: 'orange',
+          width: 2,
+          value: 0.018568623,
+          zIndex: 5,
+          dashStyle: 'dash',
+        }],
+      },
+
+      xAxis: {
+        categories: ['Voltage', 'Current', 'Temperature', 'Cycle number'],
+        title: {
+          text: 'Feature',
+          margin: 15,
+          style: {
+            color: 'white',
+            fontSize: '1.3em',
+          }
+        },
+        labels: {
+          overflow: 'justify',
+          style: {
+            color: '#a9adb2'
+          }
+        },
+      },
+
+      plotOptions: {
+        series: {
+          borderColor: '#a9adb2'
+        }
+      },
+
+      series: [{
+        name: 'Feature Relevance Score (MAE)',
+        data: [0.017541974, 0.018453941, 0.018725988, 0.084179683],
+        showInLegend: false,
+      },
+      // {
+      //   name: 'Baseline',
+      //   type: 'line',
+      //   data: [0.018568623], 
+      //   legend: {
+      //     align: 'left',
+      //     itemStyle: {
+      //       color: 'white',
+      //       lineHeight: "20px",
+      //     },
+      //   },
+      //   showInLegend: true,
+      //   enableMouseTracking: false
+      // }
+    ],
+
+      tooltip: {
+        formatter: function () {
+          return 'Feature : ' + this.x + ' <br/>Feature Relevance Score (MAE) : ' + this.y;
+        },
+        backgroundColor: 'rgba(0, 0, 0, 0.85)',
+        style: {
+          color: 'white'
+        }
+      },
+
+    }
+
+    Highcharts.chart('graph3', this.options);
+  }
+
+  chartForRULFeatureImportance() {
+    // const headElement = this.graphDiv.nativeElement as HTMLElement
+    const margin = { top: 20, right: 30, bottom: 40, left: 90 };
+    const width = 1018;
+    const height = 450 - margin.top - margin.bottom;
+    this.options = {
+      chart: {
+        type: 'bar',
+        zoomType: 'xy',
+        // width: headElement.scrollWidth - 80 - 90 - 30,
+        height: height + margin.top + margin.bottom,
+        backgroundColor: '#202B37',
+      },
+      credits: {
+        enabled: false
+      },
+      title: {
+        text: 'Key Factors for RUL',
+        align: 'center',
+        style: {
+          color: 'white'
+        }
+      },
+
+      yAxis: {
+        tickInterval: 10,
+        min: 0,
+        max: 100,
+        title: {
+          text: 'Feature Relevance Score (MAE)',
+          margin: 15,
+          style: {
+            color: 'white',
+            fontSize: '1.3em',
+          }
+        },
+        labels: {
+          overflow: 'justify',
+          style: {
+            color: '#a9adb2'
+          }
+        },
+        gridLineColor: 'grey',
+        plotLines:[{
+          color: 'orange',
+          width: 2,
+          value: 29.07920237,
+          zIndex: 5,
+          dashStyle: 'dash'
+        }]
+      },
+
+      xAxis: {
+        categories: ['Voltage', 'Current', 'Temperature','Capacity','Cycle number'],
+        title: {
+          text: 'Feature',
+          margin: 15,
+          style: {
+            color: 'white',
+            fontSize: '1.3em',
+          }
+        },
+        labels: {
+          overflow: 'justify',
+          style: {
+            color: '#a9adb2'
+          }
+        },
+      },
+
+      legend: {
+        enabled: false
+      },
+
+      plotOptions: {
+        series: {
+          borderColor: '#a9adb2'
+        }
+      },
+
+      series: [{
+        name: 'Feature Relevance Score (MAE)',
+        data: [29.70215319, 30.1010603, 29.34149746, 38.75133352, 59.86469562],
+      },
+    ],
+
+      tooltip: {
+        formatter: function () {
+          return 'Feature : ' + this.x + ' <br/>Feature Relevance Score (MAE) : ' + this.y;
+        },
+        backgroundColor: 'rgba(0, 0, 0, 0.85)',
+        style: {
+          color: 'white'
+        }
+      },
+
+    }
+
+    Highcharts.chart('graph4', this.options);
   }
 
 }
