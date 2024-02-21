@@ -1,8 +1,8 @@
 <base-layout [pageTitle]="'View Planned trips'" [breadcrumb]="'Trip Management > View Planned trips'">
-    <div style="position: sticky;right: 0px;background-color: #1f2327;z-index: 10000;margin-left: 20px;">
-        <div style="display: flex;position: absolute;right: 16px;top: 8px;z-index: 10;">
-            <button style="color: #ffffff; background-color: #42A5F5;border: 1px solid #42A5F5;letter-spacing: 1px ;width: 140px; height: 38px; 
-        border-radius: 4px;" (click)="onCreateTripClick()">
+
+    <div class="tab-outer-div">
+        <div class="tab-inner-div">
+            <button class="primary-button" (click)="onCreateTripClick()">
                 CREATE TRIP
             </button>
         </div>
@@ -15,7 +15,7 @@
 
         <div class="table-container-top">
             <div class="table-container">
-                <div class="table-wrapper-trip-dashboard" #wrapper style="margin-top: 1.5rem;">
+                <div class="table-wrapper-trip-dashboard" #wrapper >
 
                     <ngx-datatable #myTable class="bootstrap" [rows]="rows" [limit]="selectedPageSize"
                         [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
@@ -111,7 +111,7 @@
                             [sortable]="false">
                             <ng-template let-row="row" ngx-datatable-cell-template>
                                 <span class="action-btn-row">
-                                    <img (click)="onEditClick(row)" class="span-cursor" style="margin-top: 6px;"
+                                    <img (click)="onEditClick(row)" class="span-cursor edit-btn"
                                         src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit">
                                     <img (click)="onDeleteClick(row)" class="span-cursor"
                                         src="/assets/img/icon/trip-planning-delete.png" alt="Delete">
@@ -124,11 +124,10 @@
                     </ngx-datatable>
                 </div>
 
-                <div class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
+                <div class="row-sb p-3 mt-3 vcenter page-container-top" >
                     <div class="page-size-container">
                         <span class="page-size-title">Row per page</span>
-                        <app-dropdown #dgnRowPerPage id="dgnRowPerPage"
-                            style="font-size: 16px; margin-right: 5px; min-width: auto !important;"
+                        <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class"
                             [options]="pageSizeOptions" [key]="'value'" (afterSelected)="afterSelectingPageSize($event)"
                             [value]="selectedPageSize">
                         </app-dropdown>

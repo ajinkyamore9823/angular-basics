@@ -34,6 +34,10 @@
   cursor: pointer;
 }
 
+.edit-btn{
+  margin-top: 6px;
+}
+
 .dot-status{
   display: flex;
   align-items: center;
@@ -145,18 +149,8 @@
 
 
 
-.page-size-container {
-  display: inline-flex;
-  align-items: center;
 
-  .page-size-title {
-    font-size: 14px;
-    font-family: 'Helvetica Neue';
-    color: #DADDE0;
-    ;
-    margin-right: 10px;
-  }
-}
+
 
 
 .table-icon {
@@ -189,6 +183,9 @@
 
 
 ::ng-deep .table-wrapper-trip-dashboard {
+
+  margin-top: 1.5rem;
+
   .ngx-datatable.bootstrap .datatable-header {
     background: rgb(0, 67, 115) !important;
     border-radius: 8px !important;
