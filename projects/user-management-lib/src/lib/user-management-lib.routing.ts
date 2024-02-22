@@ -12,7 +12,7 @@ import { CheckPermissionGuard, UserAuthority } from 'common-lib';
 const routes = [
     { path: 'customer-selection', component: CustomerSelectionScreenComponent },
     { path: 'upload-ref-data', component: NewCustomerPackagesScreenComponent },
-    { path: 'customer-details', component: CustomerDetailsScreenComponent,data: { breadcrumb: 'New User',requiredPermission:UserAuthority.CUSTOMER.VIEW_ALL_CUSTOMERS}, canActivate:[CheckPermissionGuard] },
+    { path: 'customer-details', component: CustomerDetailsScreenComponent,data: { requiredPermission:UserAuthority.CUSTOMER.VIEW_ALL_CUSTOMERS}, canActivate:[CheckPermissionGuard] },
     {
         path: 'new-customer',
         component: NewCustomerScreenComponent, data: { breadcrumb: 'New Customer',requiredPermission:UserAuthority.CUSTOMER.CREATE_CUSTOMER }, canActivate:[CheckPermissionGuard]
