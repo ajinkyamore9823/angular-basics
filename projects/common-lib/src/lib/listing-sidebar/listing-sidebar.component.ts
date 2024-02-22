@@ -221,7 +221,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
         }
       } else {
         this.sort(0, false);
-        console.log(444444444444, this)
+        // console.log(444444444444, this)
         if (Object.keys(this.content[0]).length > 0) {
           // this.selectSidebarItem(this.content[0]);
           if (this.intercom.getPersist('selectedDevice')) {
@@ -237,7 +237,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
       this.searchDevices();
     }
     if (changes.selectedDeviceGrp && changes.selectedDeviceGrp.currentValue) {
-      console.log('############', changes)
+      // console.log('############', changes)
       this.selectedItem = changes.selectedDeviceGrp.currentValue;
     }
   }
@@ -251,12 +251,12 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
       this.intercom.setPersist('selectedDevice', item)
     }
     this.listOptions.onSelectItem(item);
-    console.log('item from bar', item);
-    console.log('item from bar1', this.selectedItem);
+    // console.log('item from bar', item);
+    // console.log('item from bar1', this.selectedItem);
   }
   getDeviceByGroupId(deviceId) {
     this.deviceGroupControllerService.getDeviceGroupSummaryUsingGET(deviceId, 0, 2000, this.sortType).subscribe((x: any) => {
-      console.log('devices by groupId', x);
+      // console.log('devices by groupId', x);
       let devices = x.content.map(device => {
         device.activeFaults = (device.activeFaults != undefined && device.activeFaults != null) ? device.activeFaults : []
         return device;
@@ -305,7 +305,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   onSideSelectItem(item) {
     this.selectedDeviceGroup = item;
     if (this.selectedDevice === 'Device Groups') {
-      console.log('selected device group', item);
+      // console.log('selected device group', item);
       this.getDeviceByGroupId(item.deviceGroupId);
     } else {
 
@@ -325,12 +325,12 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     });
     if (this.selectedModule === 'user-mgmt') {
       this.selectedUser = this.intercom.getPersist('selectedUser');
-      console.log('this.user', this.selectedUser);
+      // console.log('this.user', this.selectedUser);
       this.selectSidebarItem(this.selectedUser);
     }
     else if (this.selectedModule === 'customer-mgmt') {
       this.selectedCustomer = this.intercom.getPersist('selectionCustomer');
-      console.log('this.custom', this.selectedCustomer);
+      // console.log('this.custom', this.selectedCustomer);
       this.selectSidebarItem(this.selectedCustomer);
     }
     // else if(this.selectedModule === 'device-mgmt'){
@@ -338,9 +338,9 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     //   console.log('this.device',this.selectedCustomer);
     //   this.selectSidebarItem(this.selectedDevice);
     // } 
-    console.log('sideListOptions', this.sideListOptions);
-    console.log('listOptions', this.listOptions);
-    console.log('**********', this.selectedDeviceGrp)
+    // console.log('sideListOptions', this.sideListOptions);
+    // console.log('listOptions', this.listOptions);
+    // console.log('**********', this.selectedDeviceGrp)
   }
 
   getActiveFaults() {
@@ -777,10 +777,10 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     let selectedCustomer = this.intercom.getPersist('selectedCustomer');
     let dgSearchCriteria = "{\"customer_id\":" + selectedCustomer.customerId + "}";
     this.deviceGroupControllerService.getDevicesWithFilterUsingPOST({ filterCriteria: dgSearchCriteria } as any, 0, 1000).subscribe((x: any) => {
-      console.log('device groups>>>>>>>>>>>>>>>>>>>>>>', x);
+      // console.log('device groups>>>>>>>>>>>>>>>>>>>>>>', x);
       this.deviceGroups = x.content;
       this.sideListOptions.list = [...this.deviceGroups];
-      console.log('listoptn from listing bar', this.sideListOptions.list);
+      // console.log('listoptn from listing bar', this.sideListOptions.list);
     })
   }
   afterSelectingPositions(event) {
@@ -1161,7 +1161,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
       }
 
       localStorage.setItem("filterCriteria", JSON.stringify(this.filterCriteria));
-      console.log("query array", filter);
+      // console.log("query array", filter);
       if (['deviceType', 'agency', 'operator', 'facility', 'station', 'subStation', 'stationDevicePosition', 'gateArray', 'arrayPosition'].includes(this.currentSelectedFilter)) {
         this.getHierarchyData(filter);
         // this.getBusIds(filter);

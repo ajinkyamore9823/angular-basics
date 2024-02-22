@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { CustomerDTO } from 'api-lib';
-import { IntercomService, emailValidator, ErrorHandlingService, TOASTER_TYPES, MenuService } from 'common-lib';
+import { IntercomService, emailValidator, ErrorHandlingService, TOASTER_TYPES, MenuService, UserAuthority } from 'common-lib';
 import { UserResourceService } from 'api-lib';
 import { Router } from '@angular/router';
 
@@ -22,7 +22,8 @@ export class NewCustomerScreenComponent implements OnInit {
     cancleBtn: 'Cancel',
     tab: ['New Customer'],
     onCreateClicked: this.saveCustomer.bind(this),
-    onCancleClicked: this.goBack.bind(this)
+    onCancleClicked: this.goBack.bind(this),
+    permissions:[UserAuthority.CUSTOMER.CREATE_CUSTOMER,UserAuthority.CUSTOMER.CREATE_CUSTOMER],
   };
   missedFields = [];
 
@@ -43,11 +44,11 @@ export class NewCustomerScreenComponent implements OnInit {
     });
   }
 
-  hasAuthority(authority: string): boolean {
-    const authorities = this.menuService.getClickedMenuItemAuthorities();
-    console.log('Checking Authority:', authority, 'User Authorities:', authorities);
-    return authorities.includes(authority);
-  }
+  // hasAuthority(authority: string): boolean {
+  //   const authorities = this.menuService.getClickedMenuItemAuthorities();
+  //   console.log('Checking Authority:', authority, 'User Authorities:', authorities);
+  //   return authorities.includes(authority);
+  // }
 
   get formControls() {
     return this.newCustomerForm.controls;

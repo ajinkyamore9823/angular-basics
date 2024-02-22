@@ -1,0 +1,75 @@
+import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
+import { TripPlanningLibComponent } from './trip-planning-lib.component';
+import { CommonModule } from '@angular/common';
+import { CommonLibModule } from 'common-lib';
+import { TripPlanningLibRoutingModule } from './trip-planning-lib-routing.module';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatInputModule } from '@angular/material/input';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { MatButtonToggleModule } from '@angular/material/button-toggle';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatListModule } from '@angular/material/list';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { MatSliderModule } from '@angular/material/slider';
+import { MatStepperModule } from '@angular/material/stepper';
+import { MatTableModule } from '@angular/material/table';
+import { NgxChartsModule } from '@swimlane/ngx-charts';
+import { UiSwitchModule } from 'ngx-ui-switch';
+import { TripPlanningComponent } from './screens/trip-planning/trip-planning.component';
+import { NgxDatatableModule } from '@swimlane/ngx-datatable';
+import { MatCardModule } from '@angular/material/card';
+import { MatDividerModule } from '@angular/material/divider';
+
+
+
+@NgModule({
+  declarations: [
+    TripPlanningLibComponent,TripPlanningComponent
+  ],
+  imports: [
+    TripPlanningLibRoutingModule,
+    MatCardModule,
+    MatDividerModule,
+    CommonModule,
+    CommonLibModule,
+    MatIconModule,
+    MatTableModule,
+    MatSidenavModule,
+    MatListModule,
+    NgxChartsModule,
+    MatButtonModule,
+    UiSwitchModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatStepperModule,
+    MatSelectModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSliderModule,
+    MatCheckboxModule,
+    MatDialogModule,
+    MatChipsModule,
+    MatSlideToggleModule,
+    MatButtonToggleModule,
+    MatRadioModule,
+    NgxDatatableModule.forRoot({
+      messages: {
+        emptyMessage: 'No data to display', // Message to show when array is presented, but contains no values
+        totalMessage: 'total', // Footer total message
+        selectedMessage: 'selected' // Footer selected message
+      }
+    }),
+  ],
+  exports: [
+    TripPlanningLibComponent
+  ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
+})
+export class TripPlanningLibModule { }

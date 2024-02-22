@@ -2,7 +2,7 @@ import { Component, OnInit, Renderer2 } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService, PackageDataResourceService, AccountResourceService } from 'api-lib';
-import { ErrorHandlingService, IntercomService, MenuService, PaginationComponent, PopupComponent } from 'common-lib';
+import { ErrorHandlingService, IntercomService, MenuService, PaginationComponent, PopupComponent, UserAuthority } from 'common-lib';
 import * as moment_ from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -143,8 +143,8 @@ export class PackagesScreenComponent implements OnInit {
   showPackageButton=false;
   showCreateButton=false;
   showUploadButton=false;
-
-
+  createPermission:string = UserAuthority.PACKAGES.CREATE_PACKAGES;
+  uploadPermission:string = UserAuthority.PACKAGES.UPLOAD_CONTENT;
 
   onUploadFileClicked() {
     this.router.navigateByUrl('/screens/software-management/new');
