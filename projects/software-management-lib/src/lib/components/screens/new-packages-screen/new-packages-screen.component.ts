@@ -5,7 +5,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 
 import { DeviceTypeControllerService, FileUploadRequestResourceService } from 'api-lib';
-import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES, ErrorHandlingService, MenuService } from 'common-lib';
+import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES, ErrorHandlingService, MenuService, UserAuthority } from 'common-lib';
 import { PackageVersionResourceService, PackageDataResourceService } from 'api-lib';
 import { Pipe, PipeTransform } from '@angular/core';
 
@@ -70,7 +70,8 @@ export class NewPackagesScreenComponent implements OnInit {
     tab: ['Upload Bundled Package'],
     onCreateClicked: this.startUploadFlow.bind(this),
     onCancleClicked: this.goBack.bind(this),
-    isDisabled : this.isDisabled
+    isDisabled : this.isDisabled,
+    permissions:[UserAuthority.FILE_MANAGEMENT.CREATE_PACKAGE_VERSION,UserAuthority.FILE_MANAGEMENT.CREATE_PACKAGE_VERSION],
   };
 
   componentSelected = 'software-component';
@@ -112,11 +113,11 @@ export class NewPackagesScreenComponent implements OnInit {
     this.child.showC = false;
   }
 
-  hasAuthority(authority: string): boolean {
-    const authorities = this.menuService.getClickedMenuItemAuthorities();
-    console.log('Checking Authority:', authority, 'User Authorities:', authorities);
-    return authorities.includes(authority);
-  }
+  // hasAuthority(authority: string): boolean {
+  //   const authorities = this.menuService.getClickedMenuItemAuthorities();
+  //   console.log('Checking Authority:', authority, 'User Authorities:', authorities);
+  //   return authorities.includes(authority);
+  // }
   goBack() {
     this.router.navigateByUrl('/screens/package-management/packages');
   }

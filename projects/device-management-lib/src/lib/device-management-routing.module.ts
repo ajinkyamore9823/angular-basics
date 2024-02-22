@@ -14,14 +14,14 @@ import { DeviceGroupListComponent } from './screens/device-monitoring/device-gro
 import { EditDeviceTypeScreenComponent } from './screens/device-type/edit-device-type-screen/edit-device-type-screen.component';
 import { DeviceStatusCodesComponent } from './screens/device-type/device-status-codes/device-status-codes.component';
 import { EditableParameterComponent } from './screens/device-type/editable-parameter/editable-parameter.component';
-
+import { CheckPermissionGuard, UserAuthority } from 'common-lib';
 
 const routes = [
-  { path: 'new-device', component: NewDeviceScreenComponent },
-  { path: 'device-type', component: DeviceTypeScreenComponent },
-  { path: 'new-device-group', component: NewDeviceGroupScreenComponent },
-  { path: 'edit-device-group', component: EditDeviceGroupScreenComponent },
-  { path: 'view-device-group', component: ViewDeviceGroupComponent },
+  { path: 'new-device', component: NewDeviceScreenComponent, data:{requiredPermission:UserAuthority.DEVICE.CREATE_DEVICE_TYPE}, canActivate:[CheckPermissionGuard] },
+  { path: 'device-type', component: DeviceTypeScreenComponent, canActivate:[CheckPermissionGuard] },
+  { path: 'new-device-group', component: NewDeviceGroupScreenComponent,data:{requiredPermission:UserAuthority.DEVICE.CREATE_DEVICE_GROUP}, canActivate:[CheckPermissionGuard]  },
+  { path: 'edit-device-group', component: EditDeviceGroupScreenComponent,data:{requiredPermission:UserAuthority.DEVICE.UPDATE_DEVICE_GROUP}, canActivate:[CheckPermissionGuard]  },
+  { path: 'view-device-group', component: ViewDeviceGroupComponent, canActivate:[CheckPermissionGuard]  },
   { path: 'software-component-list', component: SoftwareComponentListComponent },
   { path: 'hardware-component-list', component: HardwareComponentListComponent },
   { path: 'writeback-commands-list', component: WritebackCommandListComponent },
@@ -30,7 +30,7 @@ const routes = [
   { path: 'view-device-monitoring', component: ViewDeviceMonitorScreenComponent },
   { path: 'device-message', component: DeviceMessageComponent},
   { path: 'device-groups-list', component: DeviceGroupListComponent},
-  { path: 'edit-device-type', component: EditDeviceTypeScreenComponent},
+  { path: 'edit-device-type', component: EditDeviceTypeScreenComponent,  data:{requiredPermission:UserAuthority.DEVICE.UPDATE_DEVICE_TYPE}, canActivate:[CheckPermissionGuard]},
   { path: '**', redirectTo: '/screens/device-mgmt/device-type', pathMath: 'full' },
 ];
 

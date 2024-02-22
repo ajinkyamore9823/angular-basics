@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
-import { IntercomService } from 'common-lib';
+import { IntercomService, UserAuthority } from 'common-lib';
 import * as Atlas from 'azure-maps-control';
 import { DeviceControllerService } from 'api-lib';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
@@ -63,6 +63,7 @@ export class FleetDetailsComponent implements OnInit {
     createBtn: 'New Fleet',
     cancleBtn: 'Edit Fleet',
     tabs: ['Fleet Details', 'No of Vehicles', 'Reports'],
+    permissions:[UserAuthority.USER.CREATE_USER,UserAuthority.USER.UPDATE_USER],
   };
   breadHeight = 0;
   map: Atlas.Map;

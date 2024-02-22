@@ -11,7 +11,7 @@ import { LocalStorageService } from '../services/local-storage.service';
 import { IntercomService } from '../services/intercom.service';
 import { Router } from '@angular/router';
 import { of } from 'rxjs';
-import { PaginationComponent } from 'common-lib/public-api';
+
 
 describe('ListingSidebarComponent', () => {
   let component: ListingSidebarComponent;

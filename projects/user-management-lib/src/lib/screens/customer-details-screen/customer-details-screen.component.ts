@@ -1,7 +1,7 @@
 import { Component, EventEmitter, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { CustomerDetailsDTO, CustomerDTO, CustomerInfoDTO, CustomerSummaryDTO, UserResourceService, DeviceControllerService, ReferenceDataFilesControllerService } from 'api-lib';
-import { COMPONENT_STATE, IntercomService, MenuService, PaginationComponent } from 'common-lib';
+import { COMPONENT_STATE, IntercomService, MenuService, PaginationComponent, UserAuthority } from 'common-lib';
 import { isString } from 'util';
 import { Utility } from '../../utility';
 import { CustomerDetailsHierarchyScreenComponent } from '../customer-details-hierarchy-screen/customer-details-hierarchy-screen.component';
@@ -43,13 +43,14 @@ export class CustomerDetailsScreenComponent implements OnInit {
   colsD = [];
   showPrevious = false;
   totalHierarchy = 0;
+  permission:string = UserAuthority.CUSTOMER.CREATE_CUSTOMER;
 
   constructor(private profileService: UserResourceService, private intercom: IntercomService, private router: Router, private deviceControllerService: DeviceControllerService,
     private referenceDataFilesControllerService: ReferenceDataFilesControllerService, private renderer: Renderer2,
     public menuService: MenuService,
     ) {
     // this.activeSlide = this.tabs[0];
-    console.log('active tabs--->', this.activeSlide);
+    // console.log('active tabs--->', this.activeSlide);
     this.cols = ['operationalStatus', 'activeFaults'];
   }
   snakeToHypen = str => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
@@ -836,9 +837,10 @@ export class CustomerDetailsScreenComponent implements OnInit {
   cardKeys = [];
   selectableCols = [];
   cardKeys1 = []
+  createPermission:string = UserAuthority.CUSTOMER.CREATE_CUSTOMER;
 
   afterSelectingRefDataType(event: any) {
-    console.log(event);
+    // console.log(event);
     this.activeSlide = event?.key;
     this.cardKeys.length = 0;
     this.CURR_PAGE = 1
@@ -1159,7 +1161,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
     else {
       this.isActiveAgency = false;
     }
-    console.log('slide', this.activeSlide);
+    // console.log('slide', this.activeSlide);
     this.checkSortOptions();
     this.checkDataView();
   }
@@ -1182,7 +1184,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
     this.breadHeight = this.intercom.getPersist('breadHeight');
 
     this.selectionCustomer = this.intercom.getPersist('selectionCustomer');
-    console.log(1111111111111133333, this.selectionCustomer)
+    // console.log(1111111111111133333, this.selectionCustomer)
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.intercom.setSelectedModule('customer-mgmt');
     if (this.selectionCustomer && Object.keys(this.selectionCustomer).length > 0) {
@@ -1202,7 +1204,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.selectionCustomer = customerList[0];
         this.updateCustomerContent(customerList[0]);
       }
-      console.log('all customers', customers);
+      // console.log('all customers', customers);
 
       this.deviceControllerService.getAllAgencyByCustomerIdUsingGET(this.selectionCustomer?.customerId, this.CURR_PAGE - 1, this.PER_PAGE).subscribe((data: any) => {
         this.agencyData = [...data?.content];
@@ -1609,7 +1611,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
     });
   }
   afterSelectingSortKey(key) {
-    console.log("sort key selected", key)
+    // console.log("sort key selected", key)
     if (this.currentSortKey === key?.value && this.currentSortOrder === ',asc') {
       this.getRefDataForKey(this.activeSlide, key?.value + ',desc')
       this.currentSortKey = key?.value;
@@ -1648,7 +1650,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
     else if (this.activeSlide === 'Station Device Position') {
       this.allDataView.push(this.sortOptionsByStationDevicePosition);
     }
-    console.log('allSortType', this.allSortType);
+    // console.log('allSortType', this.allSortType);
   }
   checkDataView() {
     this.allDataView = [];
@@ -1676,10 +1678,10 @@ export class CustomerDetailsScreenComponent implements OnInit {
     else if (this.activeSlide === 'Station Device Position') {
       this.allDataView.push(this.selectColsForStationDevicePosition);
     }
-    console.log('allDataView', this.allDataView);
+    // console.log('allDataView', this.allDataView);
   }
   onHumbergClick() {
-    console.log('clicked from cusotmer');
+    // console.log('clicked from cusotmer');
 
     this.router.navigateByUrl("/screens/user-mgmt/upload-ref-data");
   }
@@ -1704,7 +1706,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
     } else if (event.key === 'Sort by Device Position') {
       this.sortType.push('position,asc');
     }
-    console.log('event.key--->', event.key);
+    // console.log('event.key--->', event.key);
     this.isSortViewClicked = true;
     this.afterSortClicked.emit(this.sortType);
   }
@@ -1722,14 +1724,14 @@ export class CustomerDetailsScreenComponent implements OnInit {
       this.selectedDevices.push(device);
     }
     this.selectedDevicesForFilter = this.selectedDevices;
-    console.log('selectedDevicesForFilter from customer', this.selectedDevicesForFilter)
+    // console.log('selectedDevicesForFilter from customer', this.selectedDevicesForFilter)
   }
   changeView(view: string) {
     this.showView = view;
   }
 
   ss(event: any) {
-    console.log(event);
+    // console.log(event);
   }
 
   onViewExistingFiles() {
@@ -1758,14 +1760,14 @@ export class CustomerDetailsScreenComponent implements OnInit {
   }
 
   downloadFile(event: any) {
-    console.log(event);
+    // console.log(event);
     if (event?.fileId) {
       this.deviceControllerService.downloadFileUsingGET(this.selectionCustomer.customerId, event?.fileId, this.snakeToHypen(localStorage.getItem('upload title')), 'DEVICE_HIERARCHY').subscribe(data => {
         const link = this.renderer.createElement('a');
         link.setAttribute('target', '_blank');
         link.setAttribute('href', data['downloadUrl']);
         window.open(data['downloadUrl'], "_blank");
-        console.log('File download completed');
+        // console.log('File download completed');
       }
         , error => {
           if (error?.url) {
@@ -1773,7 +1775,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
             link.setAttribute('target', '_blank');
             link.setAttribute('href', error['error']['text']);
             window.open(error['error']['text'], "_blank");
-            console.log('File download completed');
+            // console.log('File download completed');
           }
         })
     }
@@ -1781,7 +1783,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   }
 
   afterPageSelected(page) {
-    console.log(page);
+    // console.log(page);
     this.CURR_PAGE = page;
     localStorage.setItem('currentPage', this.CURR_PAGE)
     let sortOrder = this.currentSortKey + this.currentSortOrder
@@ -1813,7 +1815,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.hData = this.hierarcyData.filter(file => {
          return  (`${file?.[id]}`.toLowerCase()).indexOf(`${data}`.toLowerCase()) >= 0
         });
-        console.log(this.hData)
+        // console.log(this.hData)
       }
     }
 
@@ -1901,7 +1903,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   getHierarchyData(id) {
     let activeComp = this.activeSlide.toLowerCase()
     this.deviceControllerService.getIntermediateHierarchyUsingGET(this.selectionCustomer.customerId, activeComp, id).subscribe(response => {
-      console.log(22222222, response, this);
+      // console.log(22222222, response, this);
 
       switch (this.activeSlide) {
         case 'Agency':

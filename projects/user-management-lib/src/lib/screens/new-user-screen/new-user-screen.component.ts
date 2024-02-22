@@ -3,7 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { AccountResourceService } from 'api-lib';
 import { AuthenticationService } from 'authentication-lib';
-import {  emailValidator, ErrorHandlingService } from 'common-lib';
+import {  emailValidator, ErrorHandlingService, UserAuthority } from 'common-lib';
 import { UserResourceService } from 'api-lib';
 import { CustomerSelectionPopupComponent } from '../../popups/customer-selection-popup/customer-selection-popup.component';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
@@ -30,7 +30,8 @@ export class NewUserScreenComponent implements OnInit {
     cancleBtn: 'Cancel',
     tab: ['New User'],
     onCreateClicked: this.saveUser.bind(this),
-    onCancleClicked: this.goBack.bind(this)
+    onCancleClicked: this.goBack.bind(this),
+    permissions:[UserAuthority.USER.CREATE_USER,UserAuthority.USER.CREATE_USER],
   };
 
   constructor(private intercom: IntercomService,

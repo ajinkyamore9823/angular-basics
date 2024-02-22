@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
-import { MenuService, Page, PaginationComponent, TOASTER_TYPES } from 'common-lib';
+import { MenuService, Page, PaginationComponent, TOASTER_TYPES, UserAuthority } from 'common-lib';
 import { IMapEvent, SearchService, WeatherService } from 'ng-azure-maps';
 import { CommandExecutionResourceService, DeviceGroupControllerService, DeviceGroupResponseDTO, DeviceTypeControllerService, CommandResourceService} from 'api-lib';
 import { SelectionModel } from '@angular/cdk/collections';
@@ -58,7 +58,8 @@ export class ViewDeviceGroupComponent implements OnInit {
     tabs: ['Group Details', 'Group Commands'],
     onCreateClicked: this.onCreateClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
-    afterTabSelected: this.afterTabSelected.bind(this)
+    afterTabSelected: this.afterTabSelected.bind(this),
+    permissions:[UserAuthority.USER.CREATE_USER,UserAuthority.USER.UPDATE_USER],
   };
 
   private deviceTypeListData: Array<DeviceGroupResponseDTO> | any;
@@ -173,6 +174,8 @@ export class ViewDeviceGroupComponent implements OnInit {
   showNewGroup = false;
   showEditGroup = false;
   authorities: any;
+  createPermission:string = UserAuthority.DEVICE.CREATE_DEVICE_GROUP;
+  editPermission:string = UserAuthority.DEVICE.UPDATE_DEVICE_GROUP;
 
   onSelectItem(deviceGroup) {
     this.selectedDeviceGroup = deviceGroup;

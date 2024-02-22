@@ -1,14 +1,14 @@
 <listing-content-area [listOptions]="listOptions" pageTitle="Role Management" breadcrumb="Role Management > Role Privileges">
   <tabs-content-area [mainContentOptions]="mainContentOptions" id="btnMrgnStyle">
     <div class="py-3">
-      <div *ngIf="activeTab == mainContentOptions.tabs[0] ">
+      <div *ngIf="activeTab == mainContentOptions?.tabs[0] ">
         <div
           style="display: flex;background-color: rgba(41,61,74,0.46); border-radius: 8px; margin: 1em 0;flex-direction: column;">
 
           <div>
             <!-- 1st row -->
             <div class="dispalye-role-name">
-              {{selectedRole.name}}
+              {{selectedRole?.name}}
             </div>
 
             <!-- 2nd row -->
@@ -24,8 +24,8 @@
                 </div>
                 <div class="col-md-10"
                   style="font-family: 'Helvetica Neue Bold'; font-size: 16px; font-weight: 700;line-height: 20px; margin-bottom: 0.5%;">
-                  {{one.authorityName }}
-                  <div style="font-family: 'Helvetica Neue';; font-size: 14px;font-weight: 400;line-height: 17px; margin-top: 1%;">{{ one.description }}</div>
+                  {{one?.authorityName }}
+                  <div style="font-family: 'Helvetica Neue';; font-size: 14px;font-weight: 400;line-height: 17px; margin-top: 1%;">{{ one?.description }}</div>
                 </div>
               </div>
             </div>
