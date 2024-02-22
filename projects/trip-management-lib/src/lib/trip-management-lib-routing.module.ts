@@ -29,6 +29,7 @@ const routes: Routes = [
   { path: 'fleet-insights', component: FleetInsightsComponent },
   { path: 'vehicle-insights', component: VehicleInsightsComponent },
   { path: 'vehicle-insights/:vin', component: VehicleInsightsComponent },
+  // { path: 'trip-planning', component: TripPlanningComponent },
   { path: 'add-data-sets/:algorithm', component:AddDataSetsComponent},
 
 ];

@@ -135,6 +135,14 @@ const routes: Routes = [
           subTitle: 'Trip Management'
         },
       },
+      {
+        path: 'trip-planning',
+        loadChildren: () => import('../trip-planning/trip-planning.module').then(m => m.TripPlanningModule),
+        data: {
+          breadcrumb: 'Trip Planning',
+          subTitle: 'Trip Planning'
+        },
+      },
 
       {
         path: '',

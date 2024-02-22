@@ -37,6 +37,7 @@ import { MatRadioModule } from '@angular/material/radio';
 import { SlotBookedPopupComponent } from './components/slot-booked-popup/slot-booked-popup.component';
 import { FleetInsightsComponent } from './screens/fleet-insights/fleet-insights.component';
 import { VehicleInsightsComponent } from './screens/vehicle-insights/vehicle-insights.component';
+import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { AddDataSetsComponent } from './screens/add-data-sets/add-data-sets.component';
 import { UploadFilesComponent } from './components/upload-files/upload-files.component';
 import { MatChipsModule } from '@angular/material/chips';
@@ -97,6 +98,7 @@ import { DataTransferService } from './service/data-transfer.service';
     MatDialogModule,
     MatChipsModule,
     MatSlideToggleModule,
+    MatButtonToggleModule,
     MatRadioModule,
     NgxDatatableModule.forRoot({
       messages: {
