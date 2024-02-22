@@ -11,6 +11,8 @@ import { VehicleInsightsComponent } from './screens/vehicle-insights/vehicle-ins
 import { AddDataSetsComponent } from './screens/add-data-sets/add-data-sets.component';
 import { EvBatteryComponent } from './screens/ev-battery/ev-battery.component';
 import { LiIonBatteryComponent } from './screens/li-ion-battery/li-ion-battery.component';
+import { ElectricPowerSteeringComponent } from './screens/electric-power-steering/electric-power-steering.component';
+import { EpsUploadDataComponent } from './screens/eps-upload-data/eps-upload-data.component';
 
 const routes: Routes = [
   { path: 'vehicle-monitoring/:vin', component: VehicleMonitoringComponent },
@@ -29,6 +31,9 @@ const routes: Routes = [
   { path: 'vehicle-insights', component: VehicleInsightsComponent },
   { path: 'vehicle-insights/:vin', component: VehicleInsightsComponent },
   { path: 'add-data-sets/:algorithm', component:AddDataSetsComponent},
+  { path: 'electric-power-steering', component:ElectricPowerSteeringComponent},
+  { path: 'electric-power-steering/:tab', component:ElectricPowerSteeringComponent},
+  { path: 'eps-upload-data',component:EpsUploadDataComponent},
 
 ];
 

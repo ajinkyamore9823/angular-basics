@@ -47,6 +47,9 @@ import { DataManagementComponent } from './screens/data-management/data-manageme
 import { LiIonBatteryComponent } from './screens/li-ion-battery/li-ion-battery.component';
 import { ModelListComponent } from './screens/model-list/model-list.component';
 import { DataTransferService } from './service/data-transfer.service';
+import { ElectricPowerSteeringComponent } from './screens/electric-power-steering/electric-power-steering.component';
+import { EpsDataManagementComponent } from './screens/eps-data-management/eps-data-management.component';
+import { EpsUploadDataComponent } from './screens/eps-upload-data/eps-upload-data.component';
 
 
 @NgModule({
@@ -73,7 +76,10 @@ import { DataTransferService } from './service/data-transfer.service';
     EvBatteryComponent,
     DataManagementComponent,
     LiIonBatteryComponent,
-    ModelListComponent
+    ModelListComponent,
+    ElectricPowerSteeringComponent,
+    EpsDataManagementComponent,
+    EpsUploadDataComponent
   ],
   imports: [
     CommonModule,
