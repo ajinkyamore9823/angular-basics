@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { DeviceTypeControllerService, CommandResourceService } from 'api-lib';
-import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES } from 'common-lib';
+import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES, UserAuthority } from 'common-lib';
 
 
 @Component({
@@ -20,11 +20,12 @@ export class WritebackCommandListComponent implements OnInit {
   public selectedDevice;
 
   contentOptions = {
-    createBtn: 'Upload',
+    createBtn: '  ',
     cancleBtn: 'Cancel',
     tab: ['Writeback Commands'],
     onCreateClicked: this.uploadWriteBackCommandFile.bind(this),
-    onCancleClicked: this.cancleClicked.bind(this)
+    onCancleClicked: this.cancleClicked.bind(this),
+    permissions:[UserAuthority.DEVICE.CREATE_DEVICE_TYPE,UserAuthority.DEVICE.CREATE_DEVICE_TYPE],
   };
 
   cancleClicked() {

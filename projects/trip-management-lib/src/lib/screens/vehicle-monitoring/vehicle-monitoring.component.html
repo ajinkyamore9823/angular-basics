@@ -5,8 +5,10 @@
   <div style="position: sticky;right:0px; background-color: #1f2327;z-index: 10000;">
     <div  style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
 
+     <ng-container *hasPermission="enableTrackingPermission">
       <app-button *ngIf="selectedTripDetails.Status === 'TERMINATED'else isDisable;"
       style="margin-left: 10px;" class="newBtn" (click)="openConfirmPopup();">Enable Tracking</app-button>
+     </ng-container>
 
     </div>
     <ng-container #isDisable >

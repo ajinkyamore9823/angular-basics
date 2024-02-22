@@ -53,8 +53,10 @@
           </div>
         <div class="device-type col-md-3" style="border-left: 1px solid #636465; ">
           <h5 class="mb-1 content-heading" style="white-space: nowrap;">Neighbouring Devices:</h5>
-          <h3 style="color: #C1D82F;white-space: nowrap; cursor: pointer;" mat-stroked-button color="primary" (click)="snav.toggle();getNeighbouringDevices()">View Devices
-      </h3>
+          <ng-container *hasPermission="viewPermission"> 
+            <h3 style="color: #C1D82F;white-space: nowrap; cursor: pointer;" mat-stroked-button color="primary" (click)="snav.toggle();getNeighbouringDevices()">View Devices
+          </h3>
+        </ng-container>
         </div>
       </div>
       <div class="col-md-12">

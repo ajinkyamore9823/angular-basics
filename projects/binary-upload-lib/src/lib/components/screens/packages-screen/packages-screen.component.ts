@@ -2,7 +2,7 @@ import { Component, OnInit, Renderer2,Inject,InjectionToken, ViewChild  } from '
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService, BinaryFileDetailsResourceService } from 'api-lib';
-import { ErrorHandlingService, IntercomService, MenuService, PaginationComponent } from 'common-lib';
+import { ErrorHandlingService, IntercomService, MenuService, PaginationComponent, UserAuthority } from 'common-lib';
 import * as moment_ from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
 
@@ -67,6 +67,7 @@ export class PackagesScreenComponent implements OnInit {
   ];
   createNewFile = false;
   authorities: any;
+  createFilePermission:string = UserAuthority.FILE_MANAGEMENT.UPLOAD_BINARY_FILE;
 
 
   onNewFileClicked() {

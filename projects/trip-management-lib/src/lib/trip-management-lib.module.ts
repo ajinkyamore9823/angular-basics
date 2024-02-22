@@ -37,11 +37,11 @@ import { MatRadioModule } from '@angular/material/radio';
 import { SlotBookedPopupComponent } from './components/slot-booked-popup/slot-booked-popup.component';
 import { FleetInsightsComponent } from './screens/fleet-insights/fleet-insights.component';
 import { VehicleInsightsComponent } from './screens/vehicle-insights/vehicle-insights.component';
+import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { AddDataSetsComponent } from './screens/add-data-sets/add-data-sets.component';
 import { UploadFilesComponent } from './components/upload-files/upload-files.component';
 import { MatChipsModule } from '@angular/material/chips';
 import { TrainModelBatteryComponent } from './screens/train-model-battery/train-model-battery.component';
-import { ModelTrainingResultsComponent } from './screens/model-training-results/model-training-results.component';
 import { ModelTrainingStatusComponent } from './screens/model-training-status/model-training-status.component';
 import { EvBatteryComponent } from './screens/ev-battery/ev-battery.component';
 import { DataManagementComponent } from './screens/data-management/data-management.component';
@@ -68,7 +68,6 @@ import { DataTransferService } from './service/data-transfer.service';
     AddDataSetsComponent,
     UploadFilesComponent,
     TrainModelBatteryComponent,
-    ModelTrainingResultsComponent,
     SlotBookingPopupComponent,
     SlotBookedPopupComponent,
     ModelTrainingStatusComponent,
@@ -99,6 +98,7 @@ import { DataTransferService } from './service/data-transfer.service';
     MatDialogModule,
     MatChipsModule,
     MatSlideToggleModule,
+    MatButtonToggleModule,
     MatRadioModule,
     NgxDatatableModule.forRoot({
       messages: {

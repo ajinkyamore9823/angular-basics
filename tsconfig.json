@@ -126,6 +126,10 @@
         "dist/software-version-lib/software-version-lib",
         "dist/software-version-lib"
       ],
+      "trip-planning-lib": [
+        "dist/trip-planning-lib/trip-planning-lib",
+        "dist/trip-planning-lib"
+      ],
       "user-management-lib": [
          "dist/user-management-lib"
       ]
