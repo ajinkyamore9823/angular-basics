@@ -17,9 +17,9 @@
             <div class="table-container">
                 <div class="table-wrapper-trip-dashboard" #wrapper>
 
-                    <ngx-datatable #myTable class="bootstrap" [rows]="rows" [limit]="selectedPageSize"
-                        [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
-                        columnWidth="30px">
+                    <ngx-datatable #myTable class="bootstrap" [rows]="paginatedRows[CURR_PAGE - 1]"
+                        [limit]="selectedPageSize" [columnMode]="ColumnMode.force" [headerHeight]="50"
+                        [footerHeight]="50" rowHeight="auto" columnWidth="30px">
 
                         <ngx-datatable-row-detail [rowHeight]="'auto'" #myDetailRow (toggle)="onDetailToggle($event)">
                             <ng-template let-row="row" let-expanded="expanded" ngx-datatable-row-detail-template>
@@ -51,7 +51,8 @@
                                                 <div class="col-12">
                                                     <span class="col-4 driver-span"> {{value}} </span>
                                                     <span class="driver-spanv"> | </span>
-                                                    <span class="change-driver-btn" (click)="onDriverChange(row)"> Change Driver </span>
+                                                    <span class="change-driver-btn" (click)="onDriverChange(row)">
+                                                        Change Driver </span>
                                                 </div>
                                             </ng-template>
                                         </ngx-datatable-column>
@@ -99,7 +100,7 @@
                             [resizeable]="false" [sortable]="false">
                         </ngx-datatable-column>
 
-                        <ngx-datatable-column prop="destPlaces.location" name="Destination" [draggable]="false"
+                        <ngx-datatable-column prop="destination.location" name="Destination" [draggable]="false"
                             [resizeable]="false" [sortable]="false">
                         </ngx-datatable-column>
 
